@@ -1,0 +1,15 @@
+.activity-journal { display:grid; gap:7px; padding:13px 10px 8px; border:1px solid var(--border); border-radius:12px; }
+.activity-journal h3 { margin:0; display:flex; align-items:center; gap:8px; line-height:1.28; font-size:1rem; overflow-wrap:anywhere; }
+.activity-journal h3 svg { flex:none; color:var(--amber); }
+.journal-list { list-style:none; padding:0; margin:4px 0; border-top:1px solid var(--border); }
+.journal-list li { padding:7px 2px; border-bottom:1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; gap:3px 12px; overflow-wrap:anywhere; }
+.journal-list strong { font-size:.92rem; }
+.journal-list time { font-size:.83rem; color:var(--muted); }
+.activity-journal > button, .journal-clear { justify-self:start; }
+.journal-clear { padding:8px; border:1px solid var(--border); border-radius:8px; }
+.journal-clear button { margin-right:12px; }
+.persona-bio:not([open]) { display:block; }
+.persona-bio summary { display:list-item; padding:5px 0; cursor:pointer; font-size:1rem; font-weight:700; }
+.persona-details { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:5px 8px; margin:4px 0; font-size:.86rem; overflow-wrap:anywhere; }
+.persona-details dt { font-weight:700; }
+.persona-details dd { margin:0; color:var(--muted); }
