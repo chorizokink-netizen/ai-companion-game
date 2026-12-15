@@ -3,6 +3,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath,pathToFileURL } from 'node:url';
 import { activityOf,clean,compose,demoReply } from './character.mjs';
 import { createMemory,extractFacts,memoryOwner } from './memory.mjs';
+import { isNameQuestion,isProfileKind } from '../shared/profile-facts.mjs';
 import { blockedReply,crisisReply,isCrisis,isSexual,isUnderage,languageOf } from './policy.mjs';
 
 const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -178,8 +179,13 @@ export function createApp(config, fetcher = fetch) {
       starts = starts.filter(t => t > now - 60_000);
       if (inflight >= 2 || starts.length >= config.perMinute) return send(429, {error:'TRY_AGAIN_LATER'}, {'retry-after':'60'});
       starts.push(now);
+      if (isNameQuestion(message)) {
+        return send(200,{reply:demoReply(message,language,activityOf(input),[],[{kind:'name',text:memory.name(owner)}]),mode,language});
+      }
       inflight++;
-      const pending = {cancelled:false};
+      const extracted = extractFacts(message);
+      const profile = new Set(extracted.filter(f=>isProfileKind(f.kind)).map(f=>f.kind));
+      const pending = {cancelled:false,profile,superseded:new Set()};
       if (owner) {
         if (!pendingWrites.has(owner)) pendingWrites.set(owner,new Set());
         pendingWrites.get(owner).add(pending);
@@ -187,17 +193,25 @@ export function createApp(config, fetcher = fetch) {
       try {
         const activity = activityOf(input);
         const facts = memory.relevant(owner,message,activity.id + ' ' + activity.scene);
-        const extracted = extractFacts(message);
+        const mergedFacts = [...extracted.filter(f=>profile.has(f.kind)),...facts.filter(f=>!profile.has(f.kind))];
         let reply;
         let replyMode = mode;
         if (mode === 'live') {
-          try { reply = await generate(config,compose(input,message,facts,activity,language),fetcher); }
+          try { reply = await generate(config,compose(input,message,mergedFacts,activity,language),fetcher); }
           catch { replyMode = 'demo'; }
         }
         if (!reply) reply = demoReply(message,language,activity,extracted,facts);
         if (isSexual(reply) && replyMode === 'live') return send(200,
           {reply:blockedReply('sexual',language),mode:replyMode,language,blocked:'sexual'});
-        if (!pending.cancelled) memory.add(owner,extracted);
+        if (!pending.cancelled) {
+          const writable = extracted.filter(f=>!pending.superseded.has(f.kind));
+          memory.add(owner,writable);
+          // A slow older reply must not revert a newer successful update.
+          for (const earlier of pendingWrites.get(owner) ?? []) {
+            if (earlier === pending) break;
+            for (const f of writable) if (earlier.profile.has(f.kind)) earlier.superseded.add(f.kind);
+          }
+        }
         return send(200,{reply,mode:replyMode,language});
       } finally {
         if (owner) {

@@ -9,15 +9,10 @@ export const initialAvatar={gender:'female',name:'Міра',skin:'#bd8366',hair:
 const crisis=/(?:самогуб|суїцид|суицид|самоушкод|самопошкод|самоповреж|вбит[иь] себ[ея]|убить себя|покінчити з собою|накласти на себе руки|нашкодити собі|порізати себ[ея]|не хоч(?:у|еться) жити|не хочу жить|хочу померти|хочу умереть|ментальн\p{L}* криз|психологічн\p{L}* криз|криз\p{L}* стан|я в кризі|у мене криза|мені небезпечно|kill myself|end my life|want to die|hurt myself|self[- ]harm|suicid|in crisis|samobój|samookalecz|chcę umrzeć|nie chcę żyć|zabić się|jestem w kryzysie)/iu;
 export function isCrisis(text){return crisis.test(text)}
 export const crisisReply='Мені шкода, що тобі зараз так боляче. Якщо є ризик, що ти нашкодиш собі зараз, телефонуй 112. Якщо можеш, відійди від усього, чим можна поранитись, і попроси близьку людину побути поруч. У Польщі можна також зателефонувати 116 123 для емоційної підтримки.';
-export function updateMemory(m,text){
- const name=text.match(/(?:мене звати|моє ім’я|моє ім'я|my name is|mam na imię)\s+([\p{L}’'\-]+)/iu)?.[1];
- const fact=text.match(/(?:запам[’'ʼ]?ятай[:,]?\s*(?:що\s+)?|remember[:,]?\s*(?:that\s+)?|я\s+(?:люблю|обожнюю|захоплююсь)\s+)([^!?\n.]{2,130})/iu)?.[1]?.trim();
- return {name:name||m.name,facts:fact?[...new Set([...m.facts,fact])].slice(-12):m.facts};
-}
 export function localReply(text,m,next,activity,count){
  const who=next.name?', '+next.name:'';
  if(next.name!==m.name)return 'Приємно познайомитися'+who+'! Я запам’ятаю твоє ім’я.';
- if(/пам[’'ʼ]?ятаєш|що.*знаєш|моє ім[’'ʼ]я|remember/iu.test(text))return next.name||next.facts.length?'Пам’ятаю '+[next.name?'тебе звати '+next.name:null,next.facts.length?'ти розповідав(ла): '+next.facts.join('; '):null].filter(Boolean).join(', а ще ')+'.':'Ти ще не залишав(ла) нотаток. Можеш сказати, як тебе звати.';
+ if(/як мене звати|пам[’'ʼ]?ятаєш|що.*знаєш|моє ім[’'ʼ]я|remember/iu.test(text))return next.name||next.facts.length?'Пам’ятаю '+[next.name?'тебе звати '+next.name:null,next.facts.length?'ти розповідав(ла): '+next.facts.join('; '):null].filter(Boolean).join(', а ще ')+'.':'Ти ще не залишав(ла) нотаток. Можеш сказати, як тебе звати.';
  if(next.facts.length!==m.facts.length)return 'Запам’ятаю'+who+'. Дякую, що ділишся зі мною такими дрібницями.';
  if(/втом|погано|сумно|самот|важк|стрес|anxious|tired/iu.test(text))return 'Чую тебе'+who+'. Можемо просто побути тут, без поспіху. Що зараз відчувається найважчим?';
  if(/привіт|добрий|hello|^hi\b/iu.test(text))return 'Привіт'+who+'! Добре, що ти тут. Що хочеш сьогодні: поговорити чи чимось зайнятися разом?';
