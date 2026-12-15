@@ -26,7 +26,13 @@ async function run(t, provider = 'ollama', opts = {}, fake = null) {
   });
   app.listen(0, '127.0.0.1');
   await once(app,'listening');
-  const close = () => app.listening ? new Promise((resolve,reject) => app.close(e => e ? reject(e) : resolve())) : undefined;
+  let closing;
+  const close = () => closing ??= new Promise((resolve, reject) => {
+    app.close(error => error ? reject(error) : resolve());
+    // An assertion can throw before a fetch body is consumed. Never leave its
+    // socket holding the test process or the SQLite close handler open.
+    app.closeAllConnections();
+  });
   t.after(close);
   const base = 'http://127.0.0.1:'+app.address().port;
   const post = (body, headers={}, raw=false) => fetch(base+'/api/chat',{method:'POST',
@@ -101,9 +107,15 @@ test('unsafe configuration rejected',() => {
 
 test('SQLite facts survive server restart, stay private and are deletable', async t => {
   const temp = mkdtempSync(join(tmpdir(),'companion-memory-'));
-  t.after(()=>rmSync(temp,{recursive:true,force:true}));
   const opts = {MEMORY_DB:join(temp,'memory.db')};
-  const first = await run(t,'demo',opts);
+  let first, second;
+  t.after(async () => {
+    // SQLite keeps the file open until the server closes. Windows cannot
+    // remove it first, even when individual fixtures also have after hooks.
+    await Promise.all([first?.close(), second?.close()]);
+    rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:100});
+  });
+  first = await run(t,'demo',opts);
   async function send(server,message,extra={}) {
     const res = await server.post({message,adultConfirmed:true,...extra});
     assert.equal(res.status,200);
@@ -120,7 +132,7 @@ test('SQLite facts survive server restart, stay private and are deletable', asyn
   assert.deepEqual(await (await first.facts('DELETE','/'+stored.facts[0].id,otherKey)).json(),{deleted:false});
   assert.equal(first.calls.length,0);
   await first.close();
-  const second = await run(t,'demo',opts);
+  second = await run(t,'demo',opts);
   assert.match((await send(second,'What is my name?')).reply,/Alex/);
   const name = stored.facts.find(f=>f.kind==='name');
   assert.deepEqual(await (await second.facts('DELETE','/'+name.id)).json(),{deleted:true});
