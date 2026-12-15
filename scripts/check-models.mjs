@@ -58,3 +58,27 @@ for(const [file,declared] of Object.entries(manifest.files)){
   }
   console.log(file+': geometry and textures verified');
 }
+
+// Runtime hair cards replace (they do not layer on top of) the exported hair.
+const {Group}=await import('three');
+const {makeHairCards}=await import('../src/HairCards.js');
+const metrics=JSON.parse(await readFile(new URL('../assets-src/avatar-metrics.json',import.meta.url),'utf8'));
+for(const [sex,key] of [['woman','F'],['man','M']]){
+  const budget=manifest.characters[sex];
+  const geometry=metrics[key];
+  const counts=[];
+  for(const [style,declared] of Object.entries(budget.runtimeHairCardTriangles)){
+    const scene=new Group(),head=new Group();
+    scene.add(head);
+    const {hair,depth}=makeHairCards(scene,head,style,sex==='man');
+    const triangles=hair.geometry.index.count/3;
+    if(triangles!==declared)throw Error(sex+' '+style+': stale runtime hair budget');
+    const atlas=hair.material.map.image;
+    if(Math.max(atlas.width,atlas.height)>manifest.textureMaxDimension)throw Error('Hair atlas exceeds budget');
+    counts.push(triangles);
+    hair.geometry.dispose();hair.material.dispose();depth.dispose();
+  }
+  const total=geometry.accessories+Math.max(...Object.values(geometry.outfits))+Math.max(...counts);
+  if(total!==budget.maxRuntimeActiveTriangles||total>30_000)throw Error(sex+': invalid runtime triangle budget '+total);
+  console.log(sex+': runtime model ≤ '+total+' triangles');
+}

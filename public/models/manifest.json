@@ -60,6 +60,13 @@
         "wave": 3.4
       },
       "maxActiveTriangles": 24868,
+      "runtimeHairCardTriangles": {
+        "crop": 5328,
+        "sweep": 6096,
+        "bob": 6096,
+        "tied": 7440
+      },
+      "maxRuntimeActiveTriangles": 28072,
       "default": {
         "hair": "bob",
         "outfit": "home"
@@ -165,7 +172,14 @@
         "drink_tea": 5.7,
         "wave": 3.4
       },
-      "maxActiveTriangles": 25351,
+      "maxActiveTriangles": 25475,
+      "runtimeHairCardTriangles": {
+        "crop": 5328,
+        "sweep": 6096,
+        "bob": 6096,
+        "tied": 7440
+      },
+      "maxRuntimeActiveTriangles": 28679,
       "default": {
         "hair": "crop",
         "outfit": "home"
@@ -428,8 +442,8 @@
       "sha256": "8301c7b3dcc39d1284b2b5a7c2e42abb69e65f4f36a35017a3f124ff7852d1a0"
     },
     "outfit-man-home.glb": {
-      "bytes": 2144664,
-      "sha256": "aa843137e2b1880bba6b49a33031344e58ccf7c2422ccfd59414bba8e7c7d90d"
+      "bytes": 2352728,
+      "sha256": "4497d1a53f5741c65970cf281a53345f05b4bdfc11b5286efaa3225ab655076c"
     },
     "outfit-man-sport.glb": {
       "bytes": 2223124,
@@ -444,8 +458,8 @@
       "sha256": "b8c175077ee8aba6213ce07760e492f3dc802f09ce4bbb0dc145895c538cb8a3"
     },
     "outfit-woman-home.glb": {
-      "bytes": 2614136,
-      "sha256": "8b5cba00f5ae2978ba842e419e6d3eee921a304009032a34754a55f80ad585c9"
+      "bytes": 2881860,
+      "sha256": "863131acfedbe9977dc76d7af93c5417f84305f086c85192f0cfb0848ca99669"
     },
     "outfit-woman-sport.glb": {
       "bytes": 2270008,

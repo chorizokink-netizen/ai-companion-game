@@ -7,6 +7,7 @@ import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js'
 
 import {makeHairCards} from './HairCards.js'
 import {makeSeatedTea} from './tea-pose.js'
+import {makeMovieWatch} from './movie-pose.js'
 
 const setupLoader=loader=>loader.setMeshoptDecoder(MeshoptDecoder)
 const aliasHair={wave:'sweep',bun:'tied',long:'bob'}
@@ -33,39 +34,103 @@ function adultGeometry(source,jaw){
 }
 
 function skinFinish(mat,male){
-  mat.roughness=.83
+  mat.roughness=.61
+  mat.roughnessMap=null
   mat.metalness=0
-  mat.envMapIntensity=.25
-  if('specularIntensity' in mat)mat.specularIntensity=.30
+  mat.envMapIntensity=.19
+  if('specularIntensity' in mat)mat.specularIntensity=.29
   mat.onBeforeCompile=shader=>{
     shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vSkinRest;')
       .replace('#include <begin_vertex>','#include <begin_vertex>\nvSkinRest = position;')
     shader.fragmentShader=shader.fragmentShader
-      .replace('#include <common>','#include <common>\nvarying vec3 vSkinRest;')
+      .replace('#include <common>',`#include <common>
+        varying vec3 vSkinRest;
+        float skinHash(vec3 p) {
+          p = fract(p * 0.1031);
+          p += dot(p,p.yzx+33.33);
+          return fract((p.x+p.y)*p.z);
+        }
+        float skinPore(vec3 p) {
+          vec3 q = p*680.0;
+          vec3 f = fract(q)-0.5;
+          float seed = skinHash(floor(q));
+          f -= (seed-0.5)*vec3(0.35,-0.23,0.28);
+          float footprint = max(length(dFdx(q)),length(dFdy(q)));
+          return (1.0-smoothstep(0.04,0.36,length(f))) * (0.50+seed*0.50)
+            * (1.0-smoothstep(0.24,0.93,footprint));
+        }
+      `)
       .replace('#include <color_fragment>',`#include <color_fragment>
-      ${male?`
       vec3 p = vSkinRest;
+      float sock = 1.0-smoothstep(0.113,0.115,p.y);
+      float pore = skinPore(p)*(1.0-sock);
+      vec3 cheekD = (vec3(abs(p.x),p.y,p.z)-vec3(0.047,1.581,0.087))
+                  / vec3(0.026,0.024,0.051);
+      float cheeks = exp(-1.35*dot(cheekD,cheekD)) * smoothstep(0.016,0.057,p.z);
+      float hands = smoothstep(0.425,0.535,abs(p.x)) *
+                    smoothstep(0.91,1.0,p.y) * (1.0-smoothstep(1.18,1.24,p.y));
+      float skinBlush = max(cheeks*0.52,hands*0.33);
+      diffuseColor.rgb *= mix(vec3(1.0),vec3(1.11,0.86,0.87),skinBlush)*(1.0-0.043*pore);
+      ${male?`
       float cheek = smoothstep(0.012,0.038,abs(p.x));
-      float upper = mix(1.539,1.572,cheek);
-      float band = smoothstep(1.488,1.526,p.y) * (1.0-smoothstep(upper,upper+0.013,p.y));
+      float upper = mix(1.539,1.565,cheek);
+      float band = smoothstep(1.488,1.528,p.y) * (1.0-smoothstep(upper,upper+0.016,p.y));
       float front = smoothstep(0.043,0.103,p.z);
-      float points = step(0.72,fract(sin(dot(floor(p*2200.0),vec3(19.09,67.17,8.29)))*2321.13));
-      diffuseColor.rgb *= mix(vec3(1.0),vec3(0.59,0.64,0.66),band*front*(0.39+0.22*points));
+      float points = step(0.72,skinHash(floor(p*1760.0)));
+      diffuseColor.rgb *= mix(vec3(1.0),vec3(0.72,0.75,0.78),band*front*(0.40+0.14*points));
       ` : ''}
       // Socks follow the fitted skin and its toe deformers, avoiding slide or gaps.
-      vec3 sockRest = vSkinRest;
-      float sock = 1.0-smoothstep(0.113,0.115,sockRest.y);
-      float rib = 0.92+0.08*sin((abs(sockRest.x)*1.30+sockRest.z)*730.0);
-      float cuff = smoothstep(0.098,0.100,sockRest.y);
-      float weave = 0.97+0.03*cos(sockRest.y*870.0)*cos(sockRest.z*760.0);
+      float rib = 0.92+0.08*sin((abs(p.x)*1.30+p.z)*730.0);
+      float cuff = smoothstep(0.098,0.100,p.y);
+      float weave = 0.97+0.03*cos(p.y*870.0)*cos(p.z*760.0);
       vec3 oatmeal = mix(vec3(0.43,0.34,0.25),vec3(0.52,0.43,0.34),cuff);
       diffuseColor.rgb = mix(diffuseColor.rgb, oatmeal*mix(weave,rib,cuff),sock);
       `)
+      .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+      float nose = (1.0-smoothstep(0.01,0.037,abs(p.x))) *
+                   smoothstep(1.54,1.58,p.y)*(1.0-smoothstep(1.61,1.64,p.y))*smoothstep(0.07,0.10,p.z);
+      roughnessFactor = clamp(roughnessFactor-0.07*nose+0.04*skinBlush+0.024*pore,0.50,0.70);
+      `)
+      .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      // Surface-gradient bump in view space, attached to rest positions through skinning.
+      vec3 dpdx=dFdx(-vViewPosition), dpdy=dFdy(-vViewPosition);
+      vec3 rx=cross(dpdy,normal), ry=cross(normal,dpdx);
+      float det=dot(dpdx,rx);
+      vec2 dh=vec2(dFdx(pore),dFdy(pore))*(-0.00006);
+      vec3 gradient=rx*dh.x+ry*dh.y;
+      normal=normalize(normal-sign(det)*gradient/max(abs(det),1e-10));
+      `)
       .replace('#include <opaque_fragment>',`float grazing = 1.0-max(0.0,dot(normal,normalize(vViewPosition)));
-      outgoingLight += diffuseColor.rgb * vec3(0.045,0.014,0.009) * grazing*grazing;
+      // Approximate shallow red diffusion from the received light, not emission.
+      outgoingLight += (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse)
+                     * vec3(0.18,0.060,0.029) * (grazing*grazing+skinBlush*0.25) * (1.0-sock);
       #include <opaque_fragment>`)
   }
-  mat.customProgramCacheKey=()=>male?'matte-skin-stubble-socks-v3':'matte-skin-socks-v3'
+  mat.customProgramCacheKey=()=>male?'skin-pores-diffusion-m-v4':'skin-pores-diffusion-f-v4'
+}
+
+function homeFabricFinish(mat){
+  // UV fold normals and seams are baked in the GLB. Add subdued cotton yarn
+  // contrast in rest space so plain-shirt tint remains user editable.
+  mat.onBeforeCompile=shader=>{
+    shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vClothRest;')
+      .replace('#include <begin_vertex>','#include <begin_vertex>\nvClothRest = position;')
+    shader.fragmentShader=shader.fragmentShader
+      .replace('#include <common>','#include <common>\nvarying vec3 vClothRest;')
+      .replace('#include <map_fragment>',`
+        #ifdef USE_MAP
+          vec4 clothTexel=texture2D(map,vMapUv);
+          float seam=dot(clothTexel.rgb,vec3(0.2126,0.7152,0.0722));
+          diffuseColor*=vec4(vec3(0.43+0.30*sqrt(clamp(1.4*seam,0.0,1.0))),clothTexel.a);
+        #endif
+        vec3 q = vClothRest*vec3(318.0,300.0,367.0);
+        float blend = 1.0-smoothstep(0.26,0.87,length(fwidth(q)));
+        float loops = cos(q.y*6.28318)*cos((q.x+q.z+sin(q.y*6.28318)*0.15)*6.28318);
+        float slub = sin(q.y*0.53+sin(q.x*0.23+q.z*0.5)*1.5);
+        diffuseColor.rgb *= 1.0 + loops*0.043*blend + slub*0.026;
+      `)
+  }
+  mat.customProgramCacheKey=()=> 'home-cotton-v4'
 }
 
 // Preserve texture contrast and cutout alpha, but replace the baked hue so
@@ -132,7 +197,8 @@ function buildActor(character,outfit,spec,style,outfitSpec,male){
       ownedMaterials.push(copy);tints[slot].push(copy)
       if(slot==='skin')skinFinish(copy,male)
       if(slot==='clothes'){
-        dyeFinish(copy,'clothes')
+        if(outfitSpec.fittedSkinMesh.endsWith('_home'))homeFabricFinish(copy)
+        else dyeFinish(copy,'clothes')
         copy.roughness=Math.max(copy.roughness,.89)
         copy.roughnessMap=null
         if('specularIntensity' in copy)copy.specularIntensity=.45
@@ -181,7 +247,8 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   const active=useRef(null)
   useLayoutEffect(()=>{
     const name=manifest.animations.includes(wanted)?wanted:'idle'
-    const source=name==='drink_tea' ? makeSeatedTea(base.animations) : base.animations.find(c=>c.name===name)
+    const assetClip=base.animations.find(c=>c.name===name)
+    const source=name==='drink_tea'?makeSeatedTea(base.animations):name==='watch_movie'?makeMovieWatch(assetClip):assetClip
     if(!source)return
     const next=actor.mixer.clipAction(source)
     const previous=active.current

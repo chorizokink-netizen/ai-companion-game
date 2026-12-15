@@ -1,26 +1,35 @@
-import React, {Component, Suspense, use, useEffect, useMemo, useState} from 'react'
+import React, {Component, Suspense, use, useEffect, useMemo, useLayoutEffect, useRef, useState} from 'react'
 import {Canvas, useFrame, useThree} from '@react-three/fiber'
 import {useGLTF, useTexture} from '@react-three/drei'
 import {LinearFilter, SRGBColorSpace, Vector3} from 'three'
+import {ScanFace} from 'lucide-react'
 import Avatar from './Avatar.jsx'
 
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
 function getManifest(){
-  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=3`).then(r=>{
+  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=4`).then(r=>{
     if(!r.ok)throw Error('Could not load 3D asset manifest')
     return r.json()
   })
 }
+// The portrait cinema blocking keeps the seated actor and the same television
+// in a single shot. The seat is centered between the cushion seams, with the
+// pelvis near the cushion's back half rather than its rounded front lip.
+const movieSeat = [-2.49,.008,1.534]
+const tvHome = new Vector3(3.016,1.018,1.62)
+const movieScreen = new Vector3(-.83,1.018,-.75)
+const movieScreenTurn = .85
 const activities = {
   room:  {anchor:'Anchor_Spawn', clip:'idle',        eye:[ .47,1.55,5.04], focus:[ .00,.89,1.96], fov:40},
-  movie: {anchor:'Anchor_MovieSeat', clip:'watch_movie',eye:[-.18,1.19,3.05], focus:[-2.31,.63,1.46], fov:36},
+  movie: {anchor:'Anchor_MovieSeat', clip:'watch_movie',eye:[-1.60,1.16,3.86], focus:[-1.67,.86,1.19], fov:67},
   cook:  {anchor:'Anchor_Cook', clip:'cook',         eye:[-.63,1.56,-2.24], focus:[2.26,.91,-2.13], fov:42},
   paint: {anchor:'Anchor_Paint', clip:'paint',       eye:[-1.67,1.56,2.62], focus:[1.35,.90,1.81], fov:42},
   game:  {anchor:'Anchor_BoardGame', clip:'board_game',eye:[.41,1.21,-.57], focus:[-1.87,.65,-1.53], fov:41},
   tea:   {anchor:'Anchor_Tea', clip:'drink_tea',     eye:[ .07,1.24,.83], focus:[2.43,.79,-.88], fov:38},
 }
 const previewCamera = {eye:[.34,1.24,3.33],focus:[0,.90,0],fov:36}
+const portraitCamera = {eye:[.245,1.633,.648],focus:[0,1.602,.015],fov:33}
 const teaSeat = [2.20,.008,-1.17]
 const teaYaw = -.16
 const labels={room:'дім',movie:'кіно',cook:'кухня',paint:'малювання',game:'настільна гра',tea:'чай'}
@@ -39,7 +48,7 @@ function Frame({settings}) {
   return null
 }
 
-function RoomModel({manifest}) {
+function RoomModel({manifest,movie}) {
   const gltf=useGLTF(modelUrl(manifest,manifest.room.file),false,true)
   const lm=useTexture(modelUrl(manifest,manifest.room.lightmap.file))
   const {scene,materials}=useMemo(()=>{
@@ -107,17 +116,39 @@ function RoomModel({manifest}) {
       scene.add(copy)
     }
     repeat('GameChairA','TeaChair',[-1.87,.008,-1.064],teaSeat,teaYaw-Math.PI)
+    // Give the board-game reach physical clearance. The old
+    // dining top passed through both avatars' hands as they approached it.
+    // Bring the table's near rim forward while keeping the board at reach.
+    for(const [name,depth,offset] of [['GameTable',.50,-.17],['BoardGame',.67,-.10]]){
+      const piece=scene.getObjectByName(name)
+      if(!piece)continue
+      const centerZ=manifest.room.anchors.Anchor_BoardSurface.position[2]
+      piece.scale.z=depth
+      piece.position.z=centerZ*(1-depth)+offset
+    }
     repeat('TeaCup','SecondTeaCup',[2.772,.752,-.537],[2.683,.750,-.392],.4,.91)
     repeat('Kettle','TeaKettle',[1.74,.881,-2.79],[2.88,.742,-.66],-.63,.69)
     return {scene,materials:[...clones.values(),...matte.values()]}
   },[gltf.scene,lm])
   useEffect(()=>()=>materials.forEach(m=>m.dispose()),[materials])
+  useLayoutEffect(()=>{
+    // Put the TV and its cabinet on the same transform; their baked geometry
+    // uses room-space coordinates. Keep the standing console on the floor.
+    for(const material of materials)if(material.lightMap)material.lightMapIntensity=movie ? .88 : 1.22
+    const delta=movieScreen.clone().setY(tvHome.y)
+    for(const name of ['Television','MediaConsole']){
+      const piece=scene.getObjectByName(name)
+      if(!piece)continue
+      piece.rotation.y=movie?movieScreenTurn:0
+      if(movie)piece.position.copy(delta).sub(tvHome.clone().applyQuaternion(piece.quaternion))
+      else piece.position.set(0,0,0)
+    }
+  },[scene,materials,movie])
   return <primitive object={scene} dispose={null}/>
 }
 
 // Each animation is in-place at its station; changing activities relocates the
 // avatar directly, rather than playing a straight-line path through furniture.
-const screenCenter = new Vector3(3.016,1.018,1.62)
 function LivingBackdrop(){
   return <group position={[-3.52,1.4,.15]} rotation={[0,Math.PI/2,0]}>
     <mesh>
@@ -142,21 +173,56 @@ function LivingBackdrop(){
     </mesh>
   </group>
 }
+// Original fictional film frame, drawn in the screen shader so it needs no
+// video download and remains readable at phone size.
 function MovieScreen(){
-  return <mesh position={[3.010,1.018,1.62]} rotation={[0,-Math.PI/2,0]}>
+  const mat=useRef(null)
+  const uniforms=useMemo(()=>({uTime:{value:0}}),[])
+  useFrame((_,dt)=>{if(mat.current)mat.current.uniforms.uTime.value+=Math.min(.08,dt)})
+  return <mesh position={[movieScreen.x-.007*Math.cos(movieScreenTurn),movieScreen.y,movieScreen.z+.007*Math.sin(movieScreenTurn)]} rotation={[0,-Math.PI/2+movieScreenTurn,0]}>
     <planeGeometry args={[1.58,.85]}/>
-    <shaderMaterial toneMapped={false}
+    <shaderMaterial ref={mat} uniforms={uniforms} toneMapped={false}
       vertexShader="varying vec2 vUV; void main(){vUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}"
       fragmentShader={`
         varying vec2 vUV;
+        uniform float uTime;
+        float hash(float p){return fract(sin(p*127.1)*43758.5453);}
+        float trees(vec2 p,float density,float phase){
+          float cell=p.x*density, id=floor(cell);
+          float stem=abs(fract(cell)-.5), high=.14+.36*hash(id+phase);
+          float y=p.y/high;
+          float width=clamp(.46*(1.-y)*(.83+.17*cos(y*57.)),.032,.45);
+          return 1.-smoothstep(width-.055,width+.055,stem+.6*step(1.,y));
+        }
         void main(){
           float t=vUV.x,y=vUV.y;
-          vec3 sky=mix(vec3(.37,.45,.57),vec3(.11,.18,.34),y);
-          vec3 rgb=mix(sky,vec3(.96,.83,.66),1.0-smoothstep(.058,.063,distance(vUV*vec2(1.8,1.0),vec2(1.25,.67))));
-          float ridge=.36+.14*sin(t*6.2)+.052*sin(t*25.0);
-          rgb=mix(vec3(.21,.32,.40),rgb,smoothstep(ridge-.008,ridge+.008,y));
-          ridge=.20+.06*sin(t*9.5+1.0)+.025*sin(t*22.0);
-          rgb=mix(vec3(.11,.21,.23),rgb,smoothstep(ridge-.008,ridge+.008,y));
+          if(y<.075||y>.925){gl_FragColor=vec4(.023,.026,.032,1.);return;}
+          float pan=sin(uTime*.13)*.018;
+          vec2 uv=vec2(t+pan,(y-.075)/.85);
+          vec3 sky=mix(vec3(.84,.57,.40),vec3(.18,.32,.49),smoothstep(.06,.98,uv.y));
+          vec2 sun=(uv-vec2(.68,.66))*vec2(1.86,1.);
+          sky+=vec3(.50,.31,.16)*exp(-length(sun)*8.0);
+          sky=mix(sky,vec3(1.,.88,.67),1.-smoothstep(.053,.056,length(sun)));
+          vec3 rgb=sky;
+          float ridge=.32+.16*sin(uv.x*5.2+.65)+.043*sin(uv.x*17.)+.014*sin(uv.x*56.);
+          rgb=mix(vec3(.28,.36,.48),rgb,smoothstep(ridge-.008,ridge+.008,uv.y));
+          ridge=.27+.107*sin(uv.x*10.4-1.6)+.02*sin(uv.x*32.);
+          rgb=mix(vec3(.20,.29,.37),rgb,smoothstep(ridge-.008,ridge+.008,uv.y));
+          float mask=max(1.-smoothstep(.19,.21,uv.y),trees(vec2(uv.x+.041,uv.y-.18),42.,3.)*.86);
+          rgb=mix(rgb,vec3(.11,.21,.23),mask*.88);
+          mask=max(1.-smoothstep(.14,.155,uv.y),trees(vec2(uv.x,uv.y-.11),69.,21.)*.93);
+          rgb=mix(rgb,vec3(.064,.12,.15),mask);
+          float river=.54+.22*(uv.y-.07)+.038*sin(uv.y*28.);
+          float width=.072+.35*(.20-uv.y);
+          float water=(1.-smoothstep(width-.009,width+.007,abs(uv.x-river)))*(1.-smoothstep(.19,.215,uv.y));
+          rgb=mix(rgb,vec3(.43,.39,.39)+.035*sin(uv.y*270.+sin(uv.x*56.)),water*.81);
+          vec2 h=(uv-vec2(.62,.226))*vec2(1.86,1.);
+          float figure=(1.-smoothstep(.018,.022,length(h-vec2(.0,.053))))*.97;
+          figure=max(figure,(1.-smoothstep(.020,.025,abs(h.x)))*step(-.02,h.y)*step(h.y,.038));
+          figure=max(figure,(1.-smoothstep(.007,.011,abs(abs(h.x)-.011)))*step(-.073,h.y)*step(h.y,-.014));
+          rgb=mix(rgb,vec3(.085,.074,.092),figure);
+          float grain=hash(floor(t*511.)*173.+floor(y*301.)+floor(uTime*24.)*.37)-.5;
+          rgb=(rgb+grain*.022)*(1.-.24*pow(length((vUV-.5)*vec2(1.4,1.)),2.));
           gl_FragColor=vec4(rgb,1.0);
         }`}
     />
@@ -165,10 +231,11 @@ function MovieScreen(){
 function Pose({manifest,avatar,activity,speaking,preview}){
   const scene=activities[activity]??activities.room
   const anchor=manifest.room.anchors[scene.anchor]
-  const pos=preview?[0,0,0]:activity==='tea'?teaSeat:[...anchor.position]
+  const male=avatar?.gender==='male'||avatar?.gender==='man'
+  const pos=preview?[0,0,0]:activity==='tea'?teaSeat:activity==='movie'?[movieSeat[0],movieSeat[1]+(male ? .019 : 0),movieSeat[2]]:[...anchor.position]
   let yaw=preview?.12:anchor.yawYRadians
   if(!preview&&activity==='room')yaw=.10
-  if(!preview&&activity==='movie')yaw=Math.atan2(screenCenter.x-pos[0],screenCenter.z-pos[2])
+  if(!preview&&activity==='movie')yaw=Math.atan2(movieScreen.x-pos[0],movieScreen.z-pos[2])
   if(!preview&&activity==='tea')yaw=teaYaw
   const clip=preview||activity==='room'?(speaking?'talk':'idle'):scene.clip
   return <group position={pos} rotation={[0,yaw,0]}>
@@ -193,7 +260,7 @@ function EveningWindow({manifest}) {
 function Scene({avatar,activity,speaking,preview,onReady}){
   const manifest=use(getManifest())
   return <>
-    {preview?<Platform/>:<RoomModel manifest={manifest}/>}
+    {preview?<Platform/>:<RoomModel manifest={manifest} movie={activity==='movie'}/>}
     {!preview&&manifest.room.windowView&&<Suspense fallback={null}><EveningWindow manifest={manifest}/></Suspense>}
     {!preview&&<LivingBackdrop/>}
     {!preview&&activity==='movie'&&<MovieScreen/>}
@@ -205,7 +272,7 @@ function Lights({movie,preview}) {
   return <>
     <hemisphereLight args={[movie?'#b4d2ec':'#fff2e0',movie?'#625467':'#89715d',movie?1.40:1.70]}/>
     <directionalLight position={[-3,5,4]} color={movie?'#e4e9ff':'#fff1d2'} intensity={movie?1.48:2.2}/>
-    {movie&&<pointLight position={[2.8,1.26,1.63]} color='#b6d2fb' intensity={18} distance={7} decay={2}/>}
+    {movie&&<pointLight position={[movieScreen.x-.19,movieScreen.y+.04,movieScreen.z]} color='#b6d2fb' intensity={18} distance={7} decay={2}/>}
     <directionalLight position={[3,2,-3]} color='#b6d6ef' intensity={preview?1.35:.85}/>
   </>
 }
@@ -224,8 +291,9 @@ const Fallback=({loading=false})=><div style={{display:'grid',placeItems:'center
 
 export default function Room({avatar,activity='room',speaking=false,preview=false}){
   const [ready,setReady]=useState(false)
-  const settings=preview?previewCamera:(activities[activity]??activities.room)
-  return <div className="companion-canvas" data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden'}} role="img"
+  const [portrait,setPortrait]=useState(false)
+  const settings=preview?(portrait?portraitCamera:previewCamera):(activities[activity]??activities.room)
+  return <div className="companion-canvas" data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden'}} role={preview?"group":"img"}
     aria-label={preview?'Тривимірний персонаж':`Тривимірна кімната: ${labels[activity]??labels.room}`}>
     <SceneBoundary fallback={<Fallback/>}>
       <Canvas camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[1,1.25]}
@@ -238,5 +306,9 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
         </Suspense>
       </Canvas>
     </SceneBoundary>
+    {preview&&ready&&<button type="button" className="ic stage-home" aria-label="Великий план обличчя"
+      aria-pressed={portrait} title="Великий план обличчя" onClick={()=>setPortrait(show=>!show)}>
+      <ScanFace size={18} aria-hidden="true"/>
+    </button>}
   </div>
 }
