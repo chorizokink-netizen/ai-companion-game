@@ -1,9 +1,12 @@
 import React, {Suspense, useEffect, useLayoutEffect, useMemo, useRef} from 'react'
 import {useFrame, useLoader} from '@react-three/fiber'
-import {AnimationMixer, Color, DoubleSide, Float32BufferAttribute, MathUtils, Skeleton} from 'three'
+import {AnimationMixer, Color, Float32BufferAttribute, MathUtils, Skeleton} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js'
+
+import {makeHairCards} from './HairCards.js'
+import {makeSeatedTea} from './tea-pose.js'
 
 const setupLoader=loader=>loader.setMeshoptDecoder(MeshoptDecoder)
 const aliasHair={wave:'sweep',bun:'tied',long:'bob'}
@@ -48,12 +51,21 @@ function skinFinish(mat,male){
       float front = smoothstep(0.043,0.103,p.z);
       float points = step(0.72,fract(sin(dot(floor(p*2200.0),vec3(19.09,67.17,8.29)))*2321.13));
       diffuseColor.rgb *= mix(vec3(1.0),vec3(0.59,0.64,0.66),band*front*(0.39+0.22*points));
-      ` : ''}`)
+      ` : ''}
+      // Socks follow the fitted skin and its toe deformers, avoiding slide or gaps.
+      vec3 sockRest = vSkinRest;
+      float sock = 1.0-smoothstep(0.113,0.115,sockRest.y);
+      float rib = 0.92+0.08*sin((abs(sockRest.x)*1.30+sockRest.z)*730.0);
+      float cuff = smoothstep(0.098,0.100,sockRest.y);
+      float weave = 0.97+0.03*cos(sockRest.y*870.0)*cos(sockRest.z*760.0);
+      vec3 oatmeal = mix(vec3(0.43,0.34,0.25),vec3(0.52,0.43,0.34),cuff);
+      diffuseColor.rgb = mix(diffuseColor.rgb, oatmeal*mix(weave,rib,cuff),sock);
+      `)
       .replace('#include <opaque_fragment>',`float grazing = 1.0-max(0.0,dot(normal,normalize(vViewPosition)));
       outgoingLight += diffuseColor.rgb * vec3(0.045,0.014,0.009) * grazing*grazing;
       #include <opaque_fragment>`)
   }
-  mat.customProgramCacheKey=()=>male?'matte-skin-stubble-v2':'matte-skin-v2'
+  mat.customProgramCacheKey=()=>male?'matte-skin-stubble-socks-v3':'matte-skin-socks-v3'
 }
 
 // Preserve texture contrast and cutout alpha, but replace the baked hue so
@@ -76,7 +88,7 @@ function dyeFinish(mat,slot){
 
 function pick(table,value,fallback){return Object.hasOwn(table,value)?table[value]:table[fallback]}
 
-function buildActor(character,hair,outfit,spec,hairSpec,outfitSpec,male){
+function buildActor(character,outfit,spec,style,outfitSpec,male){
   const scene=cloneRig(character.scene)
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
@@ -98,13 +110,15 @@ function buildActor(character,hair,outfit,spec,hairSpec,outfitSpec,male){
     body.parent.add(target)
     return target
   }
-  bind(hair.scene.getObjectByName(hairSpec.mesh),'hair')
   bind(outfit.scene.getObjectByName(outfitSpec.mesh),'clothes')
+  const {hair,depth}=makeHairCards(scene,bones.get('Head'),style,male)
+  dyeFinish(hair.material,'hair')
+  ownedMaterials.push(hair.material,depth);ownedGeometry.push(hair.geometry);tints.hair.push(hair.material)
   const fitted=outfit.scene.getObjectByName(outfitSpec.fittedSkinMesh)
   body.geometry=male?adultGeometry(fitted.geometry,true):fitted.geometry
   if(male)ownedGeometry.push(body.geometry)
   body.updateMorphTargets()
-  const slots={skin:new Set(spec.skinColorSlots),hair:new Set(hairSpec.colorSlots),clothes:new Set(outfitSpec.colorSlots)}
+  const slots={skin:new Set(spec.skinColorSlots),clothes:new Set(outfitSpec.colorSlots)}
   scene.traverse(o=>{
     if(!o.isMesh)return
     o.castShadow=true
@@ -117,19 +131,6 @@ function buildActor(character,hair,outfit,spec,hairSpec,outfitSpec,male){
       const copy=m.clone()
       ownedMaterials.push(copy);tints[slot].push(copy)
       if(slot==='skin')skinFinish(copy,male)
-      if(slot==='hair'){
-        // MakeHuman strands already carry an alpha atlas. Keep the texture's
-        // cutouts and use alpha-to-coverage rather than sorting blended cards.
-        copy.alphaTest=.32
-        copy.alphaToCoverage=true
-        copy.transparent=false
-        copy.side=DoubleSide
-        dyeFinish(copy,'hair')
-        copy.roughness=.73
-        copy.metalness=0
-        copy.envMapIntensity=.35
-        if('specularIntensity' in copy)copy.specularIntensity=.38
-      }
       if(slot==='clothes'){
         dyeFinish(copy,'clothes')
         copy.roughness=Math.max(copy.roughness,.89)
@@ -159,10 +160,10 @@ function HeldProp({manifest,name,bone}){
 export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,onReady}){
   const male=avatar?.gender==='male'||avatar?.gender==='man'
   const spec=manifest.characters[male?'man':'woman']
-  const hairSpec=pick(spec.hairStyles,aliasHair[avatar?.hair]||avatar?.hair,spec.default.hair)
+  const style=aliasHair[avatar?.hair]||avatar?.hair||spec.default.hair
   const outfitSpec=pick(spec.outfits,aliasOutfit[avatar?.outfit]||avatar?.outfit,spec.default.outfit)
-  const [base,hair,outfit]=useLoader(GLTFLoader,[spec.file,spec.hairPack,outfitSpec.file].map(f=>asset(manifest,f)),setupLoader)
-  const actor=useMemo(()=>buildActor(base,hair,outfit,spec,hairSpec,outfitSpec,male),[base,hair,outfit,spec,hairSpec,outfitSpec,male])
+  const [base,outfit]=useLoader(GLTFLoader,[spec.file,outfitSpec.file].map(f=>asset(manifest,f)),setupLoader)
+  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male),[base,outfit,spec,style,outfitSpec,male])
   useEffect(()=>()=>{actor.mixer.stopAllAction();actor.mixer.uncacheRoot(actor.scene);actor.ownedMaterials.forEach(m=>m.dispose());actor.ownedGeometry.forEach(g=>g.dispose());actor.scene.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.dispose()})},[actor])
   useEffect(()=>{
     const a=avatar||{}
@@ -180,7 +181,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   const active=useRef(null)
   useLayoutEffect(()=>{
     const name=manifest.animations.includes(wanted)?wanted:'idle'
-    const source=base.animations.find(c=>c.name===name)
+    const source=name==='drink_tea' ? makeSeatedTea(base.animations) : base.animations.find(c=>c.name===name)
     if(!source)return
     const next=actor.mixer.clipAction(source)
     const previous=active.current

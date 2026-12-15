@@ -386,6 +386,14 @@
         "yawYRadians": 0,
         "interaction": "spawn"
       }
+    },
+    "windowView": {
+      "file": "window-evening.webp",
+      "colorSpace": "srgb",
+      "dimensions": [
+        696,
+        478
+      ]
     }
   },
   "interactionProps": {
@@ -448,12 +456,16 @@
       "sha256": "559954bf5982c15119619aa6544470d9d1a951f5667269451932d65d5af6c662"
     },
     "room-lightmap.png": {
-      "bytes": 604560,
-      "sha256": "adfa9c32940c5cce973e7558047c9132e08302042dc1e55dcbeee8c5563d344b"
+      "bytes": 531892,
+      "sha256": "e54aa6a1bcd1cbec7c922ff77e4ade20a7032bedaf51adb16c950670d2b4608c"
     },
     "room.glb": {
       "bytes": 3928716,
       "sha256": "5a0ab9e75b10728f74464e4ea7e69693fb25584553b900c9bb8f8a5a00dd3565"
+    },
+    "window-evening.webp": {
+      "bytes": 27058,
+      "sha256": "b67ee20cadbc041fccb0540f731671acd3b9c01920ce7e223e741414154205cf"
     },
     "woman.glb": {
       "bytes": 4977384,

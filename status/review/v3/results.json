@@ -1,0 +1,16 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium · iPhone 13 viewport emulation",
+  "shots": [
+    "01-room.jpg",
+    "02-movie.jpg",
+    "03-cook.jpg",
+    "04-paint.jpg",
+    "05-game.jpg",
+    "06-tea.jpg"
+  ],
+  "errors": []
+}

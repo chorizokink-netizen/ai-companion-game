@@ -112,3 +112,5 @@ These files come from the official [MakeHuman CC0 System asset pack](https://fil
 | `status/review/assets/room-*.jpg` | Original Blender renders of the room. |
 
 The JSON manifests/locks and the Python, JavaScript and Markdown build and integration files were authored for the project. Dependencies are not vendored.
+
+- `public/models/window-evening.webp`: photographic window plate adapted from a CC0 Poly Haven panorama; see [window source and license](WINDOW-EVENING.md).
