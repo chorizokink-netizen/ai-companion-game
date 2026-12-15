@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "format": "glTF 2.0 GLB",
+  "meshCompression": "EXT_meshopt_compression",
+  "units": "meters",
+  "upAxis": "+Y",
+  "forwardAxis": "+Z",
+  "textureMaxDimension": 1024,
+  "maxFileBytes": 8000000,
+  "rootMotion": "in-place",
+  "walkGroundSpeedMetersPerSecond": 0.79,
+  "animations": [
+    "idle",
+    "talk",
+    "walk",
+    "sit_sofa",
+    "watch_movie",
+    "cook",
+    "paint",
+    "board_game",
+    "drink_tea",
+    "wave"
+  ],
+  "characters": {
+    "woman": {
+      "file": "woman.glb",
+      "rig": "CompanionRig",
+      "jointCount": 52,
+      "bodyMesh": "Female_Body",
+      "skinColorSlots": [
+        "Skin_Female"
+      ],
+      "facialMorphsByMesh": {
+        "Female_Body": [
+          "Blink_Left",
+          "Blink_Right",
+          "Mouth_Open",
+          "Mouth_Wide",
+          "Mouth_Round",
+          "Smile"
+        ],
+        "Female_Lashes": [
+          "Blink_Left",
+          "Blink_Right"
+        ],
+        "Female_Teeth": [
+          "Mouth_Open"
+        ]
+      },
+      "clipDurationsSeconds": {
+        "idle": 4.8,
+        "talk": 4.2,
+        "walk": 1.3,
+        "sit_sofa": 5,
+        "watch_movie": 5.8,
+        "cook": 4.8,
+        "paint": 5.4,
+        "board_game": 5.6,
+        "drink_tea": 5.7,
+        "wave": 3.4
+      },
+      "maxActiveTriangles": 24868,
+      "default": {
+        "hair": "bob",
+        "outfit": "home"
+      },
+      "hairPack": "hair-woman.glb",
+      "hairStyles": {
+        "crop": {
+          "mesh": "Hair_F_Crop",
+          "colorSlots": [
+            "Hair_short02"
+          ]
+        },
+        "sweep": {
+          "mesh": "Hair_F_Sweep",
+          "colorSlots": [
+            "Hair_short04"
+          ]
+        },
+        "bob": {
+          "mesh": "Hair_F_Bob",
+          "colorSlots": [
+            "Hair_bob01"
+          ]
+        },
+        "tied": {
+          "mesh": "Hair_F_Tied",
+          "colorSlots": [
+            "Hair_ponytail01"
+          ]
+        }
+      },
+      "outfits": {
+        "home": {
+          "file": "outfit-woman-home.glb",
+          "mesh": "Outfit_F_home",
+          "fittedSkinMesh": "Skin_F_home",
+          "colorSlots": [
+            "Clothing_female_casualsuit02",
+            "Clothing_Home_Tee_F"
+          ]
+        },
+        "sweater": {
+          "file": "outfit-woman-sweater.glb",
+          "mesh": "Outfit_F_sweater",
+          "fittedSkinMesh": "Skin_F_sweater",
+          "colorSlots": [
+            "Clothing_male_casualsuit01",
+            "Clothing_Knit_F"
+          ]
+        },
+        "formal": {
+          "file": "outfit-woman-formal.glb",
+          "mesh": "Outfit_F_formal",
+          "fittedSkinMesh": "Skin_F_formal",
+          "colorSlots": [
+            "Clothing_female_elegantsuit01"
+          ]
+        },
+        "sport": {
+          "file": "outfit-woman-sport.glb",
+          "mesh": "Outfit_F_sport",
+          "fittedSkinMesh": "Skin_F_sport",
+          "colorSlots": [
+            "Clothing_female_sportsuit01"
+          ]
+        }
+      }
+    },
+    "man": {
+      "file": "man.glb",
+      "rig": "CompanionRig",
+      "jointCount": 52,
+      "bodyMesh": "Male_Body",
+      "skinColorSlots": [
+        "Skin_Male"
+      ],
+      "facialMorphsByMesh": {
+        "Male_Body": [
+          "Blink_Left",
+          "Blink_Right",
+          "Mouth_Open",
+          "Mouth_Wide",
+          "Mouth_Round",
+          "Smile"
+        ],
+        "Male_Lashes": [
+          "Blink_Left",
+          "Blink_Right"
+        ],
+        "Male_Teeth": [
+          "Mouth_Open"
+        ]
+      },
+      "clipDurationsSeconds": {
+        "idle": 4.8,
+        "talk": 4.2,
+        "walk": 1.3,
+        "sit_sofa": 5,
+        "watch_movie": 5.8,
+        "cook": 4.8,
+        "paint": 5.4,
+        "board_game": 5.6,
+        "drink_tea": 5.7,
+        "wave": 3.4
+      },
+      "maxActiveTriangles": 25351,
+      "default": {
+        "hair": "crop",
+        "outfit": "home"
+      },
+      "hairPack": "hair-man.glb",
+      "hairStyles": {
+        "crop": {
+          "mesh": "Hair_M_Crop",
+          "colorSlots": [
+            "Hair_short02"
+          ]
+        },
+        "sweep": {
+          "mesh": "Hair_M_Sweep",
+          "colorSlots": [
+            "Hair_short04"
+          ]
+        },
+        "bob": {
+          "mesh": "Hair_M_Bob",
+          "colorSlots": [
+            "Hair_bob01"
+          ]
+        },
+        "tied": {
+          "mesh": "Hair_M_Tied",
+          "colorSlots": [
+            "Hair_ponytail01"
+          ]
+        }
+      },
+      "outfits": {
+        "home": {
+          "file": "outfit-man-home.glb",
+          "mesh": "Outfit_M_home",
+          "fittedSkinMesh": "Skin_M_home",
+          "colorSlots": [
+            "Clothing_male_casualsuit06",
+            "Clothing_Home_Tee_M"
+          ]
+        },
+        "sweater": {
+          "file": "outfit-man-sweater.glb",
+          "mesh": "Outfit_M_sweater",
+          "fittedSkinMesh": "Skin_M_sweater",
+          "colorSlots": [
+            "Clothing_male_casualsuit01",
+            "Clothing_Knit_M"
+          ]
+        },
+        "formal": {
+          "file": "outfit-man-formal.glb",
+          "mesh": "Outfit_M_formal",
+          "fittedSkinMesh": "Skin_M_formal",
+          "colorSlots": [
+            "Clothing_male_casualsuit03"
+          ]
+        },
+        "sport": {
+          "file": "outfit-man-sport.glb",
+          "mesh": "Outfit_M_sport",
+          "fittedSkinMesh": "Skin_M_sport",
+          "colorSlots": [
+            "Clothing_female_sportsuit01",
+            "Clothing_Sport_Tee"
+          ]
+        }
+      }
+    }
+  },
+  "room": {
+    "file": "room.glb",
+    "lightmap": {
+      "file": "room-lightmap.png",
+      "type": "diffuseIrradiance",
+      "colorSpace": "srgb",
+      "texCoord": 1,
+      "threeTextureChannel": 1,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "flipY": false
+    },
+    "triangles": 48326,
+    "meshTriangles": {
+      "Architecture": 2744,
+      "Window": 2952,
+      "Sofa": 3176,
+      "LivingRug": 708,
+      "CoffeeTable": 1108,
+      "MediaConsole": 3948,
+      "Television": 440,
+      "KitchenCabinetry": 2904,
+      "Counters": 1288,
+      "Cooktop": 516,
+      "Backsplash": 5720,
+      "KitchenShelves": 4528,
+      "Kettle": 1324,
+      "KitchenDetails": 1752,
+      "GameTable": 652,
+      "GameChairA": 828,
+      "GameChairB": 828,
+      "BoardGame": 2696,
+      "Easel": 1667,
+      "ArtistStool": 1028,
+      "TeaTable": 1184,
+      "TeaCup": 832,
+      "WindowPlant": 936,
+      "SofaPlant": 1188,
+      "KitchenHerbs": 852,
+      "WallDecor": 851,
+      "FloorLamp": 880,
+      "Pendant": 796
+    },
+    "anchorForward": [
+      0,
+      0,
+      1
+    ],
+    "anchors": {
+      "Anchor_SofaSeat": {
+        "position": [
+          -2.42,
+          0.008,
+          0.84
+        ],
+        "yawYRadians": 1.5707963267948966,
+        "interaction": "sit_sofa"
+      },
+      "Anchor_MovieSeat": {
+        "position": [
+          -2.42,
+          0.008,
+          1.49
+        ],
+        "yawYRadians": 1.5707963267948966,
+        "interaction": "watch_movie"
+      },
+      "Anchor_Cook": {
+        "position": [
+          2.37,
+          0.008,
+          -1.998
+        ],
+        "yawYRadians": 3.141592653589793,
+        "interaction": "cook"
+      },
+      "Anchor_CookSurface": {
+        "position": [
+          2.37,
+          0.9,
+          -2.635
+        ],
+        "yawYRadians": 3.141592653589793,
+        "interaction": "hand_target"
+      },
+      "Anchor_Paint": {
+        "position": [
+          1.22,
+          0.008,
+          1.59
+        ],
+        "yawYRadians": 0,
+        "interaction": "paint"
+      },
+      "Anchor_PaintSurface": {
+        "position": [
+          1.22,
+          1.422,
+          2.245
+        ],
+        "yawYRadians": 3.141592653589793,
+        "interaction": "hand_target"
+      },
+      "Anchor_BoardGame": {
+        "position": [
+          -1.87,
+          0.008,
+          -1.064
+        ],
+        "yawYRadians": 3.141592653589793,
+        "interaction": "board_game"
+      },
+      "Anchor_BoardSurface": {
+        "position": [
+          -1.83,
+          0.795,
+          -1.944
+        ],
+        "yawYRadians": 3.141592653589793,
+        "interaction": "hand_target"
+      },
+      "Anchor_Tea": {
+        "position": [
+          2.26,
+          0.008,
+          -0.59
+        ],
+        "yawYRadians": 1.5707963267948966,
+        "interaction": "drink_tea"
+      },
+      "Anchor_TeaSurface": {
+        "position": [
+          2.772,
+          0.752,
+          -0.537
+        ],
+        "yawYRadians": 1.5707963267948966,
+        "interaction": "hand_target"
+      },
+      "Anchor_Spawn": {
+        "position": [
+          -0.16,
+          0.008,
+          2.01
+        ],
+        "yawYRadians": 0,
+        "interaction": "spawn"
+      }
+    }
+  },
+  "interactionProps": {
+    "file": "interaction-props.glb",
+    "meshesByClip": {
+      "drink_tea": "Prop_TeaCup",
+      "cook": "Prop_CookingSpoon",
+      "paint": "Prop_PaintBrush",
+      "board_game": "Prop_BoardPawn"
+    },
+    "gripBone": "R_Hand"
+  },
+  "files": {
+    "hair-man.glb": {
+      "bytes": 1339532,
+      "sha256": "f0b4a181d18fd45880b6c00db265860cf243d52a342fb99c51cbf4b8fe63f81e"
+    },
+    "hair-woman.glb": {
+      "bytes": 1338192,
+      "sha256": "82889c9423391eafcaaf6c9f93d486ee03d5cc44d572289461a0fd5e507754b3"
+    },
+    "interaction-props.glb": {
+      "bytes": 53860,
+      "sha256": "7709b2962c8618885e9af5c7a997778bb5402d36d9107a4f1100ba271631cb8c"
+    },
+    "man.glb": {
+      "bytes": 4451700,
+      "sha256": "8f648aea7670e99cf7eb9f9cc53e8bc418a2516fcd114221b8a9a9dbc6a386a6"
+    },
+    "outfit-man-formal.glb": {
+      "bytes": 2529284,
+      "sha256": "8301c7b3dcc39d1284b2b5a7c2e42abb69e65f4f36a35017a3f124ff7852d1a0"
+    },
+    "outfit-man-home.glb": {
+      "bytes": 2144664,
+      "sha256": "aa843137e2b1880bba6b49a33031344e58ccf7c2422ccfd59414bba8e7c7d90d"
+    },
+    "outfit-man-sport.glb": {
+      "bytes": 2223124,
+      "sha256": "1ab892baf3d72975419567bbfc95c581a09b4f7f74caa3c55b57b8a47824d5c7"
+    },
+    "outfit-man-sweater.glb": {
+      "bytes": 2377556,
+      "sha256": "d7b7d2095d845b2246bc9a08d601202c4622f8b8f9e0c83ac95e3e4fe1085457"
+    },
+    "outfit-woman-formal.glb": {
+      "bytes": 2527324,
+      "sha256": "b8c175077ee8aba6213ce07760e492f3dc802f09ce4bbb0dc145895c538cb8a3"
+    },
+    "outfit-woman-home.glb": {
+      "bytes": 2614136,
+      "sha256": "8b5cba00f5ae2978ba842e419e6d3eee921a304009032a34754a55f80ad585c9"
+    },
+    "outfit-woman-sport.glb": {
+      "bytes": 2270008,
+      "sha256": "0c70aa0572df429c25ff7478a210727b2bd4ff4665b172b37dbd40021d0e9ea5"
+    },
+    "outfit-woman-sweater.glb": {
+      "bytes": 2672640,
+      "sha256": "559954bf5982c15119619aa6544470d9d1a951f5667269451932d65d5af6c662"
+    },
+    "room-lightmap.png": {
+      "bytes": 604560,
+      "sha256": "adfa9c32940c5cce973e7558047c9132e08302042dc1e55dcbeee8c5563d344b"
+    },
+    "room.glb": {
+      "bytes": 3928716,
+      "sha256": "5a0ab9e75b10728f74464e4ea7e69693fb25584553b900c9bb8f8a5a00dd3565"
+    },
+    "woman.glb": {
+      "bytes": 4977384,
+      "sha256": "1194a370702e419620da5293d8221392ec99930c714445ff1bc2f2073e43cc95"
+    }
+  }
+}

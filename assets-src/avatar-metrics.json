@@ -1,0 +1,34 @@
+{
+  "F": {
+    "accessories": 1693,
+    "outfits": {
+      "Outfit_F_home": 18939,
+      "Outfit_F_sweater": 16061,
+      "Outfit_F_formal": 16343,
+      "Outfit_F_sport": 16435
+    },
+    "hair": {
+      "Hair_F_Crop": 3344,
+      "Hair_F_Sweep": 1050,
+      "Hair_F_Bob": 4236,
+      "Hair_F_Tied": 2676
+    },
+    "maxActive": 24868
+  },
+  "M": {
+    "accessories": 1692,
+    "outfits": {
+      "Outfit_M_home": 19423,
+      "Outfit_M_sweater": 16204,
+      "Outfit_M_formal": 15960,
+      "Outfit_M_sport": 19123
+    },
+    "hair": {
+      "Hair_M_Crop": 3344,
+      "Hair_M_Sweep": 1050,
+      "Hair_M_Bob": 4236,
+      "Hair_M_Tied": 2675
+    },
+    "maxActive": 25351
+  }
+}

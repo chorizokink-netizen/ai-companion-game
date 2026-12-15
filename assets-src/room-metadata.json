@@ -1,0 +1,151 @@
+{
+  "file": "room.glb",
+  "lightmap": {
+    "file": "room-lightmap.png",
+    "type": "diffuseIrradiance",
+    "colorSpace": "srgb",
+    "texCoord": 1,
+    "threeTextureChannel": 1,
+    "dimensions": [
+      1024,
+      1024
+    ]
+  },
+  "triangles": 48326,
+  "meshTriangles": {
+    "Architecture": 2744,
+    "Window": 2952,
+    "Sofa": 3176,
+    "LivingRug": 708,
+    "CoffeeTable": 1108,
+    "MediaConsole": 3948,
+    "Television": 440,
+    "KitchenCabinetry": 2904,
+    "Counters": 1288,
+    "Cooktop": 516,
+    "Backsplash": 5720,
+    "KitchenShelves": 4528,
+    "Kettle": 1324,
+    "KitchenDetails": 1752,
+    "GameTable": 652,
+    "GameChairA": 828,
+    "GameChairB": 828,
+    "BoardGame": 2696,
+    "Easel": 1667,
+    "ArtistStool": 1028,
+    "TeaTable": 1184,
+    "TeaCup": 832,
+    "WindowPlant": 936,
+    "SofaPlant": 1188,
+    "KitchenHerbs": 852,
+    "WallDecor": 851,
+    "FloorLamp": 880,
+    "Pendant": 796
+  },
+  "anchorForward": [
+    0,
+    0,
+    1
+  ],
+  "anchors": {
+    "Anchor_SofaSeat": {
+      "position": [
+        -2.42,
+        0.008,
+        0.84
+      ],
+      "yawYRadians": 1.5707963267948966,
+      "interaction": "sit_sofa"
+    },
+    "Anchor_MovieSeat": {
+      "position": [
+        -2.42,
+        0.008,
+        1.49
+      ],
+      "yawYRadians": 1.5707963267948966,
+      "interaction": "watch_movie"
+    },
+    "Anchor_Cook": {
+      "position": [
+        2.37,
+        0.008,
+        -1.998
+      ],
+      "yawYRadians": 3.141592653589793,
+      "interaction": "cook"
+    },
+    "Anchor_CookSurface": {
+      "position": [
+        2.37,
+        0.9,
+        -2.635
+      ],
+      "yawYRadians": 3.141592653589793,
+      "interaction": "hand_target"
+    },
+    "Anchor_Paint": {
+      "position": [
+        1.22,
+        0.008,
+        1.59
+      ],
+      "yawYRadians": 0,
+      "interaction": "paint"
+    },
+    "Anchor_PaintSurface": {
+      "position": [
+        1.22,
+        1.422,
+        2.245
+      ],
+      "yawYRadians": 3.141592653589793,
+      "interaction": "hand_target"
+    },
+    "Anchor_BoardGame": {
+      "position": [
+        -1.87,
+        0.008,
+        -1.064
+      ],
+      "yawYRadians": 3.141592653589793,
+      "interaction": "play_board_game"
+    },
+    "Anchor_BoardSurface": {
+      "position": [
+        -1.83,
+        0.795,
+        -1.944
+      ],
+      "yawYRadians": 3.141592653589793,
+      "interaction": "hand_target"
+    },
+    "Anchor_Tea": {
+      "position": [
+        2.26,
+        0.008,
+        -0.59
+      ],
+      "yawYRadians": 1.5707963267948966,
+      "interaction": "drink_tea"
+    },
+    "Anchor_TeaSurface": {
+      "position": [
+        2.772,
+        0.752,
+        -0.537
+      ],
+      "yawYRadians": 1.5707963267948966,
+      "interaction": "hand_target"
+    },
+    "Anchor_Spawn": {
+      "position": [
+        -0.16,
+        0.008,
+        2.01
+      ],
+      "yawYRadians": 0,
+      "interaction": "spawn"
+    }
+  }
+}
