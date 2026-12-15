@@ -4,3 +4,9 @@ node_modules/
 *.ipa
 *.xcarchive
 .DS_Store
+
+# Local Android signing material
+*.jks
+*.keystore
+key.properties
+*.p12

@@ -53,3 +53,22 @@ xcodebuild -project ios/App/App.xcodeproj -scheme App \
 Після змін у грі повтори `npm run sync:android` або `npm run sync:ios`. Налаштування сервера не вшиваються в збірку. Дозволи на мікрофон запитує система; iOS показує український опис дозволів на мікрофон і розпізнавання мовлення.
 
 Довідка: [налаштування середовища Capacitor 8](https://capacitorjs.com/docs/v8/getting-started/environment-setup).
+
+## Підписаний Android App Bundle для Google Play
+
+Використовуй власний ключ завантаження Play. Файл ключа тримай **поза репозиторієм**, паролі задавай через секрети CI або інший захищений спосіб. Не вставляй їх безпосередньо в команди, що зберігаються в історії термінала.
+
+Перед збіркою встанови змінні середовища **TYKHO_KEYSTORE_PATH** (абсолютний шлях до .jks/.keystore), **TYKHO_KEYSTORE_PASSWORD**, **TYKHO_KEY_ALIAS** і **TYKHO_KEY_PASSWORD**. Версія за замовчуванням: versionCode 2, versionName 1.1.0. Для наступних випусків встановлюй **TYKHO_VERSION_CODE** більшим за попередній код у Play Console і задавай **TYKHO_VERSION_NAME**.
+
+~~~sh
+npm ci
+cd native
+npm ci
+npm run sync:android
+cd android
+./gradlew --no-daemon bundleRelease
+~~~
+
+На Windows виконай **.\gradlew.bat --no-daemon bundleRelease**. Результат: **native/android/app/build/outputs/bundle/release/app-release.aab**. Release-збірка вмикає R8 і стиснення ресурсів; без повного набору змінних підпису Gradle зупинить її. Debug-збірка не вимагає ключа завантаження. [Матеріали Google Play](../store/README.md).
+
+Щоденне нагадування Android вимкнене за замовчуванням. У налаштуваннях гри вибери місцевий час і збережи перемикач; Android 13+ попросить дозвіл на сповіщення. Нагадування не використовує мережу чи дозвіл на точні будильники. Android може відкласти доставку; після примусової зупинки застосунку запусти його знову, щоб відновити розклад.

@@ -1,0 +1,11 @@
+<resources>
+    <string name="daily_reminder_channel">Codzienne przypomnienia</string>
+    <string name="daily_reminder_description">Opcjonalne przypomnienie o wybranej porze.</string>
+    <string-array name="daily_reminder_ideas">
+        <item>Jeśli masz ochotę, urządź dziś wieczór filmowy.</item>
+        <item>Masz chwilę? W pokoju możesz wypić herbatę przy oknie.</item>
+        <item>Pomysł na wieczór: wybierz kolor i chwilę pomaluj.</item>
+        <item>Jeśli masz ochotę, zagraj w grę planszową.</item>
+        <item>Pomysł na spokojny wieczór: ugotujcie coś razem.</item>
+    </string-array>
+</resources>

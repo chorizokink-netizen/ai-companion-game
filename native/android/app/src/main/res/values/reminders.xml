@@ -1,0 +1,11 @@
+<resources>
+    <string name="daily_reminder_channel">Щоденні нагадування</string>
+    <string name="daily_reminder_description">Необов’язкове нагадування у вибраний час.</string>
+    <string-array name="daily_reminder_ideas">
+        <item>Якщо маєш настрій, сьогодні можна влаштувати вечір кіно.</item>
+        <item>Є час для паузи? У кімнаті можна випити чаю біля вікна.</item>
+        <item>Ідея на вечір: обери колір і трохи помалюй.</item>
+        <item>Можна зіграти в настільну гру, якщо сьогодні хочеться.</item>
+        <item>Ідея для затишного вечора: приготувати щось разом.</item>
+    </string-array>
+</resources>

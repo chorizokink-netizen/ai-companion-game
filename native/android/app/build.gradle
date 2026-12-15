@@ -1,5 +1,27 @@
 apply plugin: 'com.android.application'
 
+def codeText = providers.environmentVariable('TYKHO_VERSION_CODE').getOrElse('2')
+def releaseName = providers.environmentVariable('TYKHO_VERSION_NAME').getOrElse('1.1.0')
+if (!(codeText ==~ /[1-9][0-9]{0,9}/) || codeText.toLong() > 2100000000L) {
+    throw new GradleException('TYKHO_VERSION_CODE must be an integer from 1 to 2100000000.')
+}
+if (!(releaseName ==~ /[0-9][0-9A-Za-z.+_-]{0,39}/)) {
+    throw new GradleException('TYKHO_VERSION_NAME must be a non-empty version label.')
+}
+
+def signingKeys = ['TYKHO_KEYSTORE_PATH', 'TYKHO_KEYSTORE_PASSWORD', 'TYKHO_KEY_ALIAS', 'TYKHO_KEY_PASSWORD']
+def releaseSigning = signingKeys.collectEntries { [(it): providers.environmentVariable(it).orNull] }
+def signingReady = signingKeys.every { releaseSigning[it] != null && !releaseSigning[it].isEmpty() }
+def verifyReleaseSigning = tasks.register('verifyTykhoReleaseSigning') {
+    doLast {
+        if (!signingReady) throw new GradleException('Release signing requires all TYKHO_KEYSTORE_PATH, TYKHO_KEYSTORE_PASSWORD, TYKHO_KEY_ALIAS and TYKHO_KEY_PASSWORD variables.')
+        if (!file(releaseSigning['TYKHO_KEYSTORE_PATH']).isFile()) throw new GradleException('The TYKHO_KEYSTORE_PATH file does not exist.')
+    }
+}
+tasks.configureEach { task ->
+    if (task.name == 'preReleaseBuild') task.dependsOn(verifyReleaseSigning)
+}
+
 android {
     namespace = "com.lppl.tyhovdoma"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -7,8 +29,8 @@ android {
         applicationId "com.lppl.tyhovdoma"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode codeText.toInteger()
+        versionName releaseName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,10 +38,22 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    if (signingReady) {
+        signingConfigs {
+            release {
+                storeFile file(releaseSigning['TYKHO_KEYSTORE_PATH'])
+                storePassword releaseSigning['TYKHO_KEYSTORE_PASSWORD']
+                keyAlias releaseSigning['TYKHO_KEY_ALIAS']
+                keyPassword releaseSigning['TYKHO_KEY_PASSWORD']
+            }
+        }
+    }
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (signingReady) signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 }
