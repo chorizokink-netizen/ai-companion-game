@@ -1,0 +1,75 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {setImmediate as flush} from 'node:timers/promises';
+import {speakLine,startRecognition,stopSpeech} from './voice.js';
+
+function setup(overrides={}){
+  const events=new Map(),calls=[];
+  const plugin={
+    async addListener(name,fn){if(!events.has(name))events.set(name,new Set());events.get(name).add(fn);return {remove(){events.get(name).delete(fn)}}},
+    async availability(){return {available:true,onDevice:true}},
+    async start(opts){calls.push(['start',opts])},
+    async stop(){calls.push(['stop'])},
+    async cancel(){calls.push(['cancel'])},
+    async speak(opts){calls.push(['speak',opts])},
+    async stopSpeaking(){calls.push(['stopSpeaking'])},
+    ...overrides
+  };
+  globalThis.window={Capacitor:{isNativePlatform:()=>true,getPlatform:()=> 'android',Plugins:{CompanionSpeech:plugin}}};
+  return {calls,emit(name,data){for(const handler of [...events.get(name)??[]])handler(data)}};
+}
+
+test('native recognition subscribes before start, produces final text, and detaches listeners',async()=>{
+  const {calls,emit}=setup();
+  let started=0,ended=0;
+  const texts=[];
+  const recording=startRecognition('pl',{onStart:()=>started++,onText:text=>texts.push(text),onEnd:()=>ended++,onError:assert.fail});
+  await flush();
+  assert.deepEqual(calls,[['start',{lang:'pl-PL'}]]);
+  assert.equal(started,1);
+  await recording.stop();
+  emit('result',{transcript:' dzień dobry '});
+  emit('end',{});
+  emit('result',{transcript:'ignored'});
+  assert.deepEqual(texts,['dzień dobry']);
+  assert.equal(ended,1);
+});
+
+test('permission denial and unavailable device recognizer cleanly end',async()=>{
+  for(const [overrides,code] of [
+    [{async start(){throw Object.assign(new Error(),{code:'not-allowed'})}},'not-allowed'],
+    [{async availability(){return {available:false}}},'service-unavailable'],
+  ]){
+    const {emit}=setup(overrides);
+    const results=[];
+    startRecognition('uk',{onText:assert.fail,onError:err=>results.push(err),onEnd:()=>results.push('end')});
+    await flush();
+    emit('result',{transcript:'ignored'});
+    assert.deepEqual(results,[code,'end']);
+  }
+});
+
+test('native playback ignores unrelated utterance events',async()=>{
+  const {calls,emit}=setup();
+  const states=[];
+  assert.equal(speakLine('Hello','en',{onStart:()=>states.push('start'),onEnd:()=>states.push('end')}),true);
+  await flush();
+  const [type,data]=calls[0];
+  assert.equal(type,'speak');
+  assert.equal(data.lang,'en-US');
+  emit('speechEnd',{requestId:'old'});
+  emit('speechStart',{requestId:data.requestId});
+  emit('speechEnd',{requestId:data.requestId});
+  assert.deepEqual(states,['start','end']);
+  stopSpeech();
+  await flush();
+  assert.equal(calls.at(-1)[0],'stopSpeaking');
+});
+
+test('browser recognition starts synchronously on the user event stack',()=>{
+  let started=false;
+  globalThis.window={webkitSpeechRecognition:class {start(){started=true}}};
+  const r=startRecognition('uk',{onText(){},onEnd(){},onError(){}});
+  assert.ok(started);
+  assert.equal(r.lang,'uk-UA');
+});

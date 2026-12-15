@@ -1,10 +1,110 @@
 import {speechTag} from './companion.js';
+import {nativePlugin} from './platform.js';
+
+const remove=handle=>Promise.resolve(handle?.remove()).catch(()=>{});
+const call=(fn)=>Promise.resolve().then(fn);
+let playback,sequence=0;
+
+function startNativeRecognition(plugin,lang,{onText,onStart,onEnd,onError}){
+  let active=true,stopPending=false,started=false,timer;
+  const handles=[];
+  const close=()=>{
+    if(!active)return false;
+    active=false;
+    clearTimeout(timer);
+    handles.splice(0).forEach(remove);
+    return true;
+  };
+  const finish=error=>{
+    if(!close())return;
+    if(error)onError(error);
+    onEnd();
+  };
+  async function add(name,handler){
+    const handle=await plugin.addListener(name,data=>{if(active)handler(data)});
+    if(active)handles.push(handle);else await remove(handle);
+  }
+  async function stop(){
+    stopPending=true;
+    if(!active||!started)return;
+    try{
+      await plugin.stop();
+      if(active)timer=setTimeout(()=>{call(()=>plugin.cancel()).catch(()=>{});finish('no-speech')},5000);
+    }catch{finish('audio-capture')}
+  }
+  (async()=>{
+    try{
+      await Promise.all([
+        add('result',data=>{if(data?.transcript?.trim())onText(data.transcript.trim())}),
+        add('error',data=>finish(data?.error||'audio-capture')),
+        add('end',()=>finish())
+      ]);
+      if(!active)return;
+      const service=await plugin.availability();
+      if(!active)return;
+      if(!service.available){finish('service-unavailable');return}
+      await plugin.start({lang:speechTag(lang)});
+      if(!active){call(()=>plugin.cancel()).catch(()=>{});return}
+      started=true;
+      onStart?.();
+      if(stopPending)void stop();
+    }catch(error){finish(error?.code||'audio-capture')}
+  })();
+  return {stop,abort(){
+    if(!close())return;
+    call(()=>plugin.cancel()).catch(()=>{});
+    onEnd();
+  }};
+}
+
+function speakNative(plugin,line,lang,{onStart,onEnd,onError}){
+  playback?.cancel();
+  const requestId=String(++sequence);
+  const handles=[];
+  let active=true;
+  const cancel=()=>{
+    if(!active)return;
+    active=false;handles.splice(0).forEach(remove);
+    if(playback?.requestId===requestId)playback=null;
+  };
+  playback={requestId,cancel,plugin};
+  const finish=(error)=>{
+    if(!active)return;
+    cancel();
+    if(error)onError?.(error);
+    onEnd?.();
+  };
+  async function add(event,handler){
+    const handle=await plugin.addListener(event,data=>{
+      if(active&&data?.requestId===requestId)handler(data);
+    });
+    if(active)handles.push(handle);else await remove(handle);
+  }
+  (async()=>{
+    try{
+      await Promise.all([
+        add('speechStart',()=>onStart?.()),
+        add('speechEnd',()=>finish()),
+        add('speechError',data=>finish(data?.error||'speech-error'))
+      ]);
+      if(active)await plugin.speak({text:line,lang:speechTag(lang),rate:.9,requestId});
+    }catch(error){finish(error?.code||'speech-error')}
+  })();
+  return true;
+}
+
+export function stopSpeech(){
+  const plugin=playback?.plugin??nativePlugin('CompanionSpeech');
+  playback?.cancel();
+  if(plugin?.stopSpeaking)call(()=>plugin.stopSpeaking()).catch(()=>{});
+  window.speechSynthesis?.cancel();
+}
 
 export function unlockSpeech(){
+  if(nativePlugin('CompanionSpeech'))return;
   const engine=window.speechSynthesis;
   if(!engine||!window.SpeechSynthesisUtterance)return;
-  // iOS may only unlock its synthesizer during a real tap. Send a silent
-  // utterance from the submit gesture, before a network reply arrives.
+  // iOS may only unlock its synthesizer during a real tap.
   try{
     engine.resume();
     const unlock=new window.SpeechSynthesisUtterance('Hi');
@@ -12,7 +112,9 @@ export function unlockSpeech(){
     engine.speak(unlock);
   }catch{}
 }
-export function speakLine(line,lang,{onStart,onEnd}={}){
+export function speakLine(line,lang,{onStart,onEnd,onError}={}){
+  const plugin=nativePlugin('CompanionSpeech');
+  if(plugin?.speak)return speakNative(plugin,line,lang,{onStart,onEnd,onError});
   const engine=window.speechSynthesis;
   if(!engine||!window.SpeechSynthesisUtterance)return false;
   try{
@@ -25,12 +127,14 @@ export function speakLine(line,lang,{onStart,onEnd}={}){
     if(voice)utterance.voice=voice;
     utterance.onstart=onStart;
     utterance.onend=onEnd;
-    utterance.onerror=onEnd;
+    utterance.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')onError?.(e.error);onEnd?.()};
     engine.speak(utterance);
     return true;
   }catch{return false}
 }
-export function startRecognition(lang,{onText,onEnd,onError}){
+export function startRecognition(lang,{onText,onStart,onEnd,onError}){
+  const plugin=nativePlugin('CompanionSpeech');
+  if(plugin?.start)return startNativeRecognition(plugin,lang,{onText,onStart,onEnd,onError});
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!Recognition)return null;
   const r=new Recognition();
@@ -38,6 +142,7 @@ export function startRecognition(lang,{onText,onEnd,onError}){
   r.interimResults=false;
   r.continuous=false;
   r.maxAlternatives=1;
+  r.onstart=onStart;
   r.onresult=e=>{
     const transcript=e.results[e.resultIndex??0]?.[0]?.transcript;
     if(transcript)onText(transcript);
