@@ -9,17 +9,26 @@ const icons=[Clapperboard,CookingPot,Palette,Dices,CupSoda];
 const stored=(k,f)=>{try{return JSON.parse(localStorage.getItem('tykho:'+k))??f}catch{return f}};
 const put=(k,v)=>{try{localStorage.setItem('tykho:'+k,JSON.stringify(v))}catch{}};
 const colors={skin:['#edbe9f','#bd8366','#9a614a','#663c32'],hairColor:['#422921','#211d21','#ad6c4a','#d2a775'],clothes:['#b16d53','#8d9474','#596786','#cfad7a']};
+const hairOptions=['crop','sweep','bob','tied'], outfitOptions=['home','sweater','formal','sport'];
+const hairLabels=['Коротка','Набік','Каре','Зібрана'], outfitLabels=['Домашнє','Светр','Класичне','Спортивне'];
+function normalizeAvatar(raw){
+ if(!raw||typeof raw!=='object')return null;
+ const next={...initialAvatar,...raw};
+ const hair={wave:'sweep',bun:'tied',long:'bob'}[next.hair]??next.hair;
+ const outfit={knit:'sweater',shirt:'formal',hoodie:'sport',overalls:'home'}[next.outfit]??next.outfit;
+ return {...next,gender:next.gender==='male'?'male':'female',hair:hairOptions.includes(hair)?hair:initialAvatar.hair,outfit:outfitOptions.includes(outfit)?outfit:initialAvatar.outfit};
+}
 const skinNames=['Світла','Тепла','Мідна','Темна'],hairNames=['Каштанове','Темне','Мідне','Золотисте'],clothesNames=['Теракота','Шавлія','Синій','Медовий'];
 const speech=()=>window.speechSynthesis;
 function Mark(){return <span className="mark" aria-hidden="true"><span/><i/></span>}
 function App(){
- const [accepted,setAccepted]=useState(()=>stored('age',false)),[avatar,setAvatar]=useState(()=>stored('avatar',null)),[draft,setDraft]=useState(()=>stored('avatar',null)||initialAvatar);
+ const [accepted,setAccepted]=useState(()=>stored('age',false)),[avatar,setAvatar]=useState(()=>normalizeAvatar(stored('avatar',null))),[draft,setDraft]=useState(()=>normalizeAvatar(stored('avatar',null))||initialAvatar);
  const [view,setView]=useState(()=>stored('avatar',null)?'room':'create'),[activity,setActivity]=useState('room'),[acted,setActed]=useState(null),[panel,setPanel]=useState(null),[step,setStep]=useState(0);
  const [memory,setMemory]=useState(()=>stored('memory',{name:'',facts:[]})),[messages,setMessages]=useState(()=>stored('messages',[])),[draftText,setDraftText]=useState(''),[sending,setSending]=useState(false);
  const [config,setConfig]=useState(()=>({...stored('server',{url:'',voice:false}),token:''})),[serverMode,setServerMode]=useState('demo'),[modeNote,setModeNote]=useState('');
  const [speaking,setSpeaking]=useState(false),[listening,setListening]=useState(false),[voiceNote,setVoiceNote]=useState('');
  const chatBottom=useRef(null),rec=useRef(null),speakTimer=useRef(0),lastFocus=useRef(null);
- const a=activities.find(x=>x.id===activity), who=avatar||draft;
+ const a=activities.find(x=>x.id===activity), who=view==='create'?draft:(avatar||draft);
  useEffect(()=>{if(panel==='chat')chatBottom.current?.scrollIntoView({block:'end'})},[panel,messages,sending]);
  useEffect(()=>{function esc(e){if(e.key==='Escape')setPanel(null)} window.addEventListener('keydown',esc);return()=>window.removeEventListener('keydown',esc)},[]);
  useEffect(()=>{if(!config.url){setServerMode('demo');return}const abort=new AbortController();const timeout=setTimeout(()=>abort.abort(),3500);setServerMode('demo');try{
@@ -73,9 +82,9 @@ function App(){
   </section>
   {make?<section className="create-controls" aria-label="Зовнішність персонажа">
     <div className="tabs"><button className={step===0?'on':''} onClick={()=>setStep(0)}>01 · Персонаж</button><button className={step===1?'on':''} onClick={()=>setStep(1)}>02 · Стиль</button></div>
-    {step===0?<><div className="duo"><label>Ім’я<input value={draft.name} onChange={e=>edit('name',e.target.value.slice(0,24))} placeholder="Ім’я персонажа"/></label><div><span className="small-label">Персонаж</span><div className="seg"><button className={draft.gender==='female'?'on':''} onClick={()=>chooseGender('female')}>Жінка</button><button className={draft.gender==='male'?'on':''} onClick={()=>chooseGender('male')}>Чоловік</button></div></div></div>
+    {step===0?<><div className="duo"><label>Ім’я<input value={draft.name} onChange={e=>edit('name',e.target.value.slice(0,24))} placeholder="Ім’я персонажа"/></label><div><span className="small-label">Персонаж</span><div className="seg"><button className={draft.gender==='female'?'on':''} aria-pressed={draft.gender==='female'} onClick={()=>chooseGender('female')}>Жінка</button><button className={draft.gender==='male'?'on':''} aria-pressed={draft.gender==='male'} onClick={()=>chooseGender('male')}>Чоловік</button></div></div></div>
       <Swatches label="Колір шкіри" values={colors.skin} names={skinNames} active={draft.skin} choose={v=>edit('skin',v)}/><button className="primary" onClick={()=>setStep(1)}>Обрати стиль <ArrowRight size={18}/></button></>:<>
-      <div className="style-rows"><Choices label="Зачіска" values={['crop','wave','bun','long']} names={['Коротка','Хвилі','Пучок','Довга']} active={draft.hair} choose={v=>edit('hair',v)}/><Swatches label="Волосся" values={colors.hairColor} names={hairNames} active={draft.hairColor} choose={v=>edit('hairColor',v)}/><Choices label="Вбрання" values={['knit','shirt','hoodie','overalls']} names={['Светр','Сорочка','Худі','Комбінезон']} active={draft.outfit} choose={v=>edit('outfit',v)}/><Swatches label="Колір одягу" values={colors.clothes} names={clothesNames} active={draft.clothes} choose={v=>edit('clothes',v)}/></div>
+      <div className="style-rows"><Choices label="Зачіска" values={hairOptions} names={hairLabels} active={draft.hair} choose={v=>edit('hair',v)}/><Swatches label="Волосся" values={colors.hairColor} names={hairNames} active={draft.hairColor} choose={v=>edit('hairColor',v)}/><Choices label="Вбрання" values={outfitOptions} names={outfitLabels} active={draft.outfit} choose={v=>edit('outfit',v)}/><Swatches label="Колір одягу" values={colors.clothes} names={clothesNames} active={draft.clothes} choose={v=>edit('clothes',v)}/></div>
       <button className="primary" onClick={saveAvatar}>Увійти до кімнати <ArrowRight size={18}/></button></>}
   </section>:<>
    <section className="home-body">

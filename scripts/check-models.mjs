@@ -1,0 +1,50 @@
+import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+const root=new URL('../public/models/',import.meta.url);
+const manifest=JSON.parse(await readFile(new URL('manifest.json',root),'utf8'));
+const dimensions=(bytes)=>{
+  if(bytes.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex'))) {
+    return [bytes.readUInt32BE(16),bytes.readUInt32BE(20)];
+  }
+  if(bytes.readUInt16BE(0)===0xffd8) {
+    for(let i=2;i+8<bytes.length;) {
+      if(bytes[i++]!==255)throw new Error('Invalid JPEG marker');
+      while(bytes[i]===255)i++;
+      const marker=bytes[i++];
+      const length=bytes.readUInt16BE(i);
+      if([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker)) {
+        return [bytes.readUInt16BE(i+5),bytes.readUInt16BE(i+3)];
+      }
+      if(length<2)break;
+      i+=length;
+    }
+  }
+  throw new Error('Unsupported or invalid image');
+};
+const checkImage=(label,bytes)=>{
+  const size=dimensions(bytes);
+  if(size.some(n=>n<1||n>manifest.textureMaxDimension))throw new Error(label+': '+size.join(' x '));
+};
+for(const [file,declared] of Object.entries(manifest.files)){
+  const bytes=await readFile(new URL(file,root));
+  if(bytes.length!==declared.bytes||createHash('sha256').update(bytes).digest('hex')!==declared.sha256)
+    throw new Error(file+': does not match manifest hash/size');
+  if(bytes.length>manifest.maxFileBytes)throw new Error(file+': exceeds model budget');
+  if(file.endsWith('.png'))checkImage(file,bytes);
+  if(!file.endsWith('.glb'))continue;
+  if(bytes.toString('ascii',0,4)!=='glTF')throw new Error(file+': invalid GLB header');
+  const jsonEnd=20+bytes.readUInt32LE(12);
+  const gltf=JSON.parse(bytes.toString('utf8',20,jsonEnd));
+  if(!gltf.extensionsUsed?.includes(manifest.meshCompression))throw new Error(file+': no mesh compression');
+  for(const mesh of gltf.meshes??[])for(const primitive of mesh.primitives){
+    const position=gltf.accessors[primitive.attributes.POSITION];
+    const index=gltf.accessors[primitive.indices];
+    const compressed=a=>gltf.bufferViews[a?.bufferView]?.extensions?.[manifest.meshCompression];
+    if(!compressed(position)||!compressed(index))throw new Error(file+': uncompressed mesh '+mesh.name);
+  }
+  for(const image of gltf.images??[]){
+    const view=gltf.bufferViews[image.bufferView],offset=jsonEnd+8+(view.byteOffset??0);
+    checkImage(file+': '+(image.name??image.mimeType), bytes.subarray(offset,offset+view.byteLength));
+  }
+  console.log(file+': geometry and textures verified');
+}

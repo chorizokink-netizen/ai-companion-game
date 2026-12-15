@@ -1,4 +1,4 @@
-const CACHE='tykho-shell-v1';
+const CACHE='tykho-shell-v2';
 const root=new URL('./',self.location.href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{
  const page=await fetch(root,{cache:'reload'});if(!page.ok)throw Error('offline app shell');

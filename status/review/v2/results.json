@@ -1,0 +1,44 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium · iPhone 13 viewport emulation (not physical iPhone)",
+  "shots": [
+    "01-woman-character.jpg",
+    "01-woman-style-1.jpg",
+    "01-woman-style-2.jpg",
+    "01-woman-style-3.jpg",
+    "01-woman-style-4.jpg",
+    "01-man-character.jpg",
+    "01-man-style-1.jpg",
+    "01-man-style-2.jpg",
+    "01-man-style-3.jpg",
+    "01-man-style-4.jpg",
+    "02-room.jpg",
+    "03-chat.jpg",
+    "04-movie.jpg",
+    "04-movie-after.jpg",
+    "05-cook.jpg",
+    "06-paint.jpg",
+    "07-game.jpg",
+    "08-tea.jpg",
+    "08-tea-after.jpg",
+    "09-safety.jpg"
+  ],
+  "passed": [
+    "18+ gate",
+    "both adult avatar presets, all hairstyles, outfits and color palettes",
+    "3D scene visible on each screen",
+    "chat and remembered name/fact",
+    "five activities",
+    "safety numbers & no crisis storage",
+    "API failure fallback",
+    "PWA offline reload under GitHub project path"
+  ],
+  "untested": [
+    "physical iPhone FPS",
+    "Safari mic permission and on-device voices",
+    "public deployment"
+  ]
+}
