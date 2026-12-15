@@ -10,7 +10,7 @@ import {initialAvatar} from './content.js';
 import {crisisMessage,defaultMemory,demoReply,crisisResources,language,safetyFor,safetyRegion} from './ai/companion.js';
 import {endpoint,serverRequest} from './ai/server.js';
 import {speakLine,startRecognition,stopSpeech,unlockSpeech} from './ai/voice.js';
-import {backDestination,isAndroidApp,isTextEditor,listenForAndroidBack,nativePlugin,trackAndroidViewport} from './ai/platform.js';
+import {backDestination,isAndroidApp,isTextEditor,listenForAndroidBack,nativePlugin,trackAppViewport} from './ai/platform.js';
 import MemorySettings from './ai/MemorySettings.jsx';
 import ReminderSettings from './ai/ReminderSettings.jsx';
 import './style.css';
@@ -118,7 +118,7 @@ function App(){
    // A saved preference may resume after the first real touch, not autoplay.
    if(view==='room'&&config.voice&&!event.target.closest?.('[data-sound-toggle]'))roomAudio(true);
  }
- useEffect(()=>trackAndroidViewport(),[]);
+ useEffect(()=>trackAppViewport(),[]);
  useEffect(()=>listenForAndroidBack(app=>{
    const editor=document.activeElement;
    const target=backDestination({...backState.current,editing:isTextEditor(editor),keyboard:document.documentElement.dataset.nativeKeyboard==='true'});

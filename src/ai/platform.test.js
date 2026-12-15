@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {backDestination,isAndroidApp,listenForAndroidBack,nativePlugin,viewportMetrics} from './platform.js';
+import {backDestination,isAndroidApp,listenForAndroidBack,nativePlugin,trackWebViewport,viewportMetrics} from './platform.js';
 
 const root={keyboard:false,editing:false,panel:null,view:'room',step:0,avatar:true,activity:'room'};
 
@@ -40,4 +40,47 @@ test('native back listener unregisters deterministically',async()=>{
   fire();
   assert.equal(clicks,1);
   assert.equal(removals,1);
+});
+
+test('Safari sheet follows keyboard viewport and panning, ignores zoom, restores on blur',()=>{
+  const values=new Map();
+  const element={clientHeight:844,dataset:{},style:{
+    setProperty:(key,value)=>values.set(key,value),
+    removeProperty:key=>values.delete(key)
+  }};
+  const host=Object.assign(new EventTarget(),{innerHeight:844});
+  const document=Object.assign(new EventTarget(),{documentElement:element,activeElement:null});
+  const viewport=Object.assign(new EventTarget(),{height:844,offsetTop:0,scale:1});
+  let callback,next=0;
+  Object.assign(host,{document,visualViewport:viewport,
+    requestAnimationFrame(fn){callback=fn;return ++next;},
+    cancelAnimationFrame(){callback=null;}
+  });
+  const flush=()=>{const fn=callback;callback=null;fn?.();};
+  const trigger=(event='resize')=>{viewport.dispatchEvent(new Event(event));flush();};
+  const stop=trackWebViewport(host);
+  viewport.height=510;
+  trigger();
+  assert.equal(element.dataset.webKeyboard,undefined,'resize without editor does not move sheet');
+  document.activeElement={matches:()=>true};
+  document.dispatchEvent(new Event('focusin'));flush();
+  assert.equal(element.dataset.webKeyboard,'');
+  assert.equal(values.get('--web-viewport-height'),'510px');
+  assert.equal(values.get('--web-viewport-bottom'),'334px');
+  viewport.offsetTop=80;trigger('scroll');
+  assert.equal(values.get('--web-viewport-bottom'),'254px');
+  viewport.scale=1.3;trigger();
+  assert.equal(element.dataset.webKeyboard,undefined,'pinch zoom is not an onscreen keyboard');
+  assert.equal(values.size,0);
+  viewport.scale=1;trigger();
+  assert.equal(element.dataset.webKeyboard,'');
+  viewport.height=844;viewport.offsetTop=0;trigger();
+  assert.equal(values.size,0,'dismissal clears offset even if editor remains focused');
+  viewport.height=510;trigger();
+  document.activeElement=null;
+  document.dispatchEvent(new Event('focusout'));flush();
+  assert.equal(values.size,0);
+  stop();
+  document.activeElement={matches:()=>true};trigger();
+  assert.equal(values.size,0,'cleanup removes the listener');
 });

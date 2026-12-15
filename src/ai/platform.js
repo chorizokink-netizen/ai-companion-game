@@ -83,6 +83,45 @@ export function trackAndroidViewport(host=window){
   };
 }
 
+export function trackWebViewport(host=window){
+  const viewport=host.visualViewport;
+  if(!viewport||isAndroidApp(host))return ()=>{};
+  const root=host.document.documentElement;
+  let frame=0;
+  const clear=()=>{
+    delete root.dataset.webKeyboard;
+    root.style.removeProperty('--web-viewport-height');
+    root.style.removeProperty('--web-viewport-bottom');
+  };
+  const update=()=>{
+    frame=0;
+    // Safari can resize and pan only its visual viewport while CSS fixed
+    // positioning still uses the layout viewport. Ignore zoom and browser
+    // chrome changes unless a text field is actually being edited.
+    const layoutHeight=Math.max(host.innerHeight,root.clientHeight);
+    const editing=isTextEditor(host.document.activeElement);
+    const metrics=viewportMetrics(layoutHeight,viewport,layoutHeight,editing);
+    if(!editing||!metrics.keyboard){clear();return;}
+    root.dataset.webKeyboard='';
+    root.style.setProperty('--web-viewport-height',metrics.height+'px');
+    root.style.setProperty('--web-viewport-bottom',metrics.bottom+'px');
+  };
+  const schedule=()=>{if(!frame)frame=host.requestAnimationFrame(update);};
+  const events=[[host,'resize'],[viewport,'resize'],[viewport,'scroll'],
+    [host.document,'focusin'],[host.document,'focusout']];
+  for(const [target,event] of events)target.addEventListener(event,schedule);
+  update();
+  return ()=>{
+    if(frame)host.cancelAnimationFrame(frame);
+    for(const [target,event] of events)target.removeEventListener(event,schedule);
+    clear();
+  };
+}
+
+export function trackAppViewport(host=window){
+  return isAndroidApp(host)?trackAndroidViewport(host):trackWebViewport(host);
+}
+
 export function listenForAndroidBack(onBack,host=window){
   const app=nativePlugin('App',host);
   if(!app?.addListener)return ()=>{};
