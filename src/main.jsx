@@ -4,11 +4,13 @@ import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Check,ChevronRight,Clapperboard,CookingPot,Dices,Heart,House,MessageCircle,Mic,Palette,CupSoda,Settings2,Sparkles,Volume2,VolumeX,X} from 'lucide-react';
 import Room from './Room.jsx';
+import {createAmbience} from './ambience.js';
+import {registerPwa} from './pwa.js';
 import {initialAvatar} from './content.js';
 import {crisisMessage,defaultMemory,demoReply,crisisResources,language,safetyFor,safetyRegion} from './ai/companion.js';
 import {endpoint,serverRequest} from './ai/server.js';
 import {speakLine,startRecognition,stopSpeech,unlockSpeech} from './ai/voice.js';
-import {backDestination,isAndroidApp,isTextEditor,listenForAndroidBack,nativePlugin,trackAndroidViewport} from './ai/platform.js';
+import {backDestination,isAndroidApp,isTextEditor,listenForAndroidBack,nativePlugin,trackAppViewport} from './ai/platform.js';
 import MemorySettings from './ai/MemorySettings.jsx';
 import ActivityJournal from './ui/ActivityJournal.jsx';
 import {journalEntries,recordActivity} from './ui/journal.js';
@@ -48,10 +50,25 @@ function LanguagePicker({value,change,t}){
    <option value="auto">{t('Як на пристрої')}</option>{Object.entries(languages).map(([id,name])=><option key={id} lang={id} value={id}>{name}</option>)}
  </select></label>;
 }
+function useReleaseNotice(){
+ const [visible,setVisible]=useState(false);
+ useEffect(()=>{
+   let timer;
+   const remove=registerPwa(()=>{
+     setVisible(true);
+     clearTimeout(timer);
+     timer=setTimeout(()=>setVisible(false),3500);
+   });
+   return ()=>{clearTimeout(timer);remove();};
+ },[]);
+ return visible;
+}
 function App(){
  const [prefs,setPrefs]=useState(()=>preferences(stored('preferences',defaultPreferences)));
  const [systemLocales,setSystemLocales]=useState(deviceLocales);
  const ui=uiLanguage(prefs.language,systemLocales), t=(key,values)=>translate(ui,key,values);
+ const updated=useReleaseNotice();
+ const notice=<div className="pwa-notice" style={{position:"fixed",zIndex:99}} aria-live="polite" aria-atomic="true">{updated&&<div className="pwa-toast" data-update-notice><Check size={16} aria-hidden="true"/> {t('Оновлено')}</div>}</div>;
  const region=safetyRegion(prefs.region,systemLocales);
  const activities=localizedActivities(ui);
  const [tutorialStep,setTutorialStep]=useState(0);
@@ -84,10 +101,28 @@ function App(){
    if(!panel||!dialog.current)return;
    dialog.current.querySelector('[data-dialog-focus]')?.focus({preventScroll:true});
  },[panel,tutorialStep]);
+ const ambience=useRef(null);
  const chatLog=useRef(null),backState=useRef(null),rec=useRef(null),recognitionVersion=useRef(0),speakTimer=useRef(0),speechVersion=useRef(0),lastFocus=useRef(null),liveHistory=useRef([]),requesting=useRef(false);
  const a=activities.find(x=>x.id===activity), who=view==='create'?draft:(avatar||draft);
+ const nativeSound=window.Capacitor?.isNativePlatform?.();
  backState.current={panel,view,step,avatar,activity,finishTutorial};
- useEffect(()=>trackAndroidViewport(),[]);
+ useEffect(()=>{
+   ambience.current?.setActivity(activity);
+   if(!accepted||view!=='room'||!config.voice)void ambience.current?.setEnabled(false);
+ },[accepted,activity,view,config.voice]);
+ useEffect(()=>()=>ambience.current?.dispose(),[]);
+ function roomAudio(enabled){
+   if(nativeSound)return;
+   if(!enabled){void ambience.current?.setEnabled(false);return}
+   ambience.current??=createAmbience();
+   ambience.current.setActivity(activity);
+   void ambience.current.setEnabled(true);
+ }
+ function primeRoomAudio(event){
+   // A saved preference may resume after the first real touch, not autoplay.
+   if(view==='room'&&config.voice&&!event.target.closest?.('[data-sound-toggle]'))roomAudio(true);
+ }
+ useEffect(()=>trackAppViewport(),[]);
  useEffect(()=>listenForAndroidBack(app=>{
    const editor=document.activeElement;
    const target=backDestination({...backState.current,editing:isTextEditor(editor),keyboard:document.documentElement.dataset.nativeKeyboard==='true'});
@@ -197,7 +232,7 @@ function App(){
    e.preventDefault();const fd=new FormData(e.currentTarget);const url=String(fd.get('url')||'').trim();
    try{if(url)endpoint(url,'/api/health')}catch(err){setModeNote('Введи дійсну адресу сервера.');return}
    const next={url,token:String(fd.get('token')||'').trim(),voice:fd.get('voice')==='on'};
-   if(next.voice&&!config.voice)unlockSpeech();
+   if(next.voice&&!config.voice){unlockSpeech();roomAudio(true);}else if(!next.voice)roomAudio(false);
    const lang=String(fd.get('voiceLanguage')||'auto');
    setVoiceLanguage(lang);put('voiceLanguage',lang);
    setConfig(next);put('server',{url:next.url,voice:next.voice});setModeNote('Налаштування збережено.');
@@ -309,10 +344,11 @@ function App(){
    catch{setModeNote('Локальну пам’ять очищено. Серверні факти не видалено: сервер недоступний.')}
    finally{setMemoryBusy(false)}
  }
- if(!accepted)return <main className="app gate"><header className="top"><div className="brand"><Mark/><span>{t('тихо вдома')}<small>{t('ІНТЕРАКТИВНА 3D-КІМНАТА')}</small></span></div></header><div className="gate-art" aria-hidden="true"><i/><b/><span>☾</span></div><div className="gate-body"><LanguagePicker value={prefs.language} change={v=>updatePrefs('language',v)} t={t}/><div className="eyebrow"><span className="tag">18+</span> {t('ПЕРЕД ТИМ ЯК УВІЙТИ')}</div><h1>{t('Тихий вечір починається тут.')}</h1><p>{t('Затишна кімната і віртуальний компаньйон. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.')}</p><button className="primary" disabled={ageDenied} onClick={()=>{put('age',true);setAccepted(true)}}>{t('Мені є 18')} <ArrowRight size={19}/></button><button className="plain" onClick={()=>setModeNote('Гру можна відкрити, лише якщо тобі є 18 років.')}>{t('Мені немає 18')}</button>{(modeNote||ageDenied)&&<p role="status">{t(modeNote||'Гру можна відкрити, лише якщо тобі є 18 років.')}</p>}</div></main>;
+ if(!accepted)return <main className="app gate">{notice}<header className="top"><div className="brand"><Mark/><span>{t('тихо вдома')}<small>{t('ІНТЕРАКТИВНА 3D-КІМНАТА')}</small></span></div></header><div className="gate-art" aria-hidden="true"><i/><b/><span>☾</span></div><div className="gate-body"><LanguagePicker value={prefs.language} change={v=>updatePrefs('language',v)} t={t}/><div className="eyebrow"><span className="tag">18+</span> {t('ПЕРЕД ТИМ ЯК УВІЙТИ')}</div><h1>{t('Тихий вечір починається тут.')}</h1><p>{t('Затишна кімната і віртуальний компаньйон. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.')}</p><button className="primary" disabled={ageDenied} onClick={()=>{put('age',true);setAccepted(true)}}>{t('Мені є 18')} <ArrowRight size={19}/></button><button className="plain" onClick={()=>setModeNote('Гру можна відкрити, лише якщо тобі є 18 років.')}>{t('Мені немає 18')}</button>{(modeNote||ageDenied)&&<p role="status">{t(modeNote||'Гру можна відкрити, лише якщо тобі є 18 років.')}</p>}</div></main>;
  const make=view==='create';
  const persona=personaFor(who.gender,ui);
- return <main className={'app '+(make?'creator':'home')+(panel?' has-panel':'')}>
+ return <main className={'app '+(make?'creator':'home')+(panel?' has-panel':'')} onClickCapture={primeRoomAudio}>
+  {notice}
   <div className="app-content" inert={!!panel}>
   <header className="top"><div className="brand"><Mark/><span>{t('тихо вдома')}<small>{make?t('НАЛАШТУВАННЯ ПЕРСОНАЖА'):t('КОМПАНЬЙОН · 3D-ДЕМО')}</small></span></div>
     {!make?<button className="ic ghost" aria-label={t('Налаштування')} onClick={e=>openPanel('settings',e)}><Settings2 size={20}/></button>:avatar?<button className="ic ghost" aria-label={t('Назад до кімнати')} onClick={()=>setView('room')}><X size={20}/></button>:<span className="tag dim">18+</span>}
@@ -329,7 +365,7 @@ function App(){
       <button className="primary" onClick={saveAvatar}>{t('Увійти до кімнати')} <ArrowRight size={18}/></button></>}
   </section>:<>
    <section className="home-body">
-     <div className="room-title"><div><div className="eyebrow"><span className="dot"/> {a?t('РАЗОМ')+' · '+a.n+'/05':t('ХВИЛИНА ДЛЯ СЕБЕ')}</div><h1 tabIndex={-1}>{a?a.title:t('{name} вдома',{name:who.name})}</h1></div><button className="ic ghost" aria-pressed={config.voice} aria-label={config.voice?t('Вимкнути озвучку'):t('Увімкнути озвучку')} onClick={()=>{const next={...config,voice:!config.voice};setConfig(next);put('server',{url:next.url,voice:next.voice});if(!next.voice)stopSpeech();else animate(a?.say||t('Привіт! Добре, що ти тут.'),true,ui)}}>{config.voice?<Volume2 size={20}/>:<VolumeX size={20}/>}</button></div>
+     <div className="room-title"><div><div className="eyebrow"><span className="dot"/> {a?t('РАЗОМ')+' · '+a.n+'/05':t('ХВИЛИНА ДЛЯ СЕБЕ')}</div><h1 tabIndex={-1}>{a?a.title:t('{name} вдома',{name:who.name})}</h1></div><button className="ic ghost" data-sound-toggle aria-pressed={config.voice} aria-label={nativeSound?t(config.voice?'Вимкнути озвучку':'Увімкнути озвучку'):t(config.voice?'Вимкнути звук':'Увімкнути звук')} onClick={()=>{const next={...config,voice:!config.voice};roomAudio(next.voice);setConfig(next);put('server',{url:next.url,voice:next.voice});if(!next.voice)stopSpeech();else animate(a?.say||t('Привіт! Добре, що ти тут.'),true,ui)}}>{config.voice?<Volume2 size={20}/>:<VolumeX size={20}/>}</button></div>
      <p className="room-copy">{a?<><span className="quote">“</span>{acted===a.id?a.answer:a.say}</>:t('Тут можна поговорити, провести вечір разом або просто відпочити.')}</p>
      {a&&acted!==a.id?<button className="primary" onClick={()=>completeActivity(a)}><span><Sparkles size={18}/> {a.cta}</span><ArrowRight size={19}/></button>:<button className="primary" onClick={e=>openPanel('chat',e)}><span><MessageCircle size={18}/> {t('Поговорити')}</span><ArrowUp size={19}/></button>}
    </section>
@@ -361,7 +397,7 @@ function App(){
       <p id="region-note" className="settings-note">{t('Вибери країну, у якій ти зараз перебуваєш. Мова інтерфейсу її не змінює.')}</p>
       <label>{t('Адреса сервера')}<input name="url" type="url" inputMode="url" autoCapitalize="none" placeholder="https://…trycloudflare.com" defaultValue={config.url}/></label>
       <label>{t('Токен доступу')}<input type="password" name="token" autoComplete="off" placeholder={t('Із .env твого сервера')} defaultValue={config.token}/></label>
-      <label className="checkbox"><input type="checkbox" name="voice" defaultChecked={config.voice}/> {t('Автоматично озвучувати відповіді')}</label>
+      <label className="checkbox"><input type="checkbox" name="voice" defaultChecked={config.voice}/> {t(nativeSound?'Автоматично озвучувати відповіді':'Озвучувати відповіді та звуки оточення')}</label>
       <label>{t('Мова мікрофона')}<select name="voiceLanguage" defaultValue={voiceLanguage}><option value="auto">{t('Авто · мова розмови')}</option><option value="uk">{t('Українська')}</option><option value="pl">Polski</option><option value="en">English</option></select></label>
       <p className="settings-note">{t('Якщо сервер недоступний, гра відповідає локально. Підключений сервер отримує повідомлення і зберігає короткі факти; локальні демо-нотатки на сервер не надсилаються. Поточні дані профілю можуть лишатися на пристрої для демо-режиму.')} {isAndroidApp()?t('Для голосового введення застосунок користується службою розпізнавання Android, якщо вона доступна.'):t('Голосове введення залежить від браузера й може використовувати його сервіс розпізнавання.')}</p>
       <button type="submit" className="primary" disabled={sending||memoryBusy}>{t('Зберегти')} <Check size={18}/></button>
@@ -408,4 +444,3 @@ function Tutorial({index,step,finish,t,dialog}){
 }
 class SceneGuard extends React.Component{state={failed:false};static getDerivedStateFromError(){return {failed:true}};render(){return this.state.failed?<main className="app"><p>{translate(uiLanguage(stored('preferences',defaultPreferences).language,deviceLocales()),'Не вдалося відкрити 3D. Онови сторінку або спробуй Safari з підтримкою WebGL.')}</p></main>:this.props.children}}
 createRoot(document.getElementById('root')).render(<SceneGuard><App/></SceneGuard>);
-if(import.meta.env.PROD&&'serviceWorker' in navigator&&!window.Capacitor?.isNativePlatform?.())window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));

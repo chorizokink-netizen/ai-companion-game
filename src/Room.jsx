@@ -1,9 +1,14 @@
-import React, {Component, Suspense, use, useEffect, useMemo, useLayoutEffect, useRef, useState} from 'react'
+import React, {Component, Suspense, use, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react'
 import {Canvas, useFrame, useThree} from '@react-three/fiber'
 import {useGLTF, useTexture} from '@react-three/drei'
-import {LinearFilter, SRGBColorSpace, Vector3} from 'three'
+import {LinearFilter, Mesh, OrthographicCamera, PlaneGeometry, Scene as ThreeScene,
+  ShaderMaterial, SRGBColorSpace, Vector3, WebGLRenderTarget} from 'three'
 import {ScanFace} from 'lucide-react'
 import Avatar from './Avatar.jsx'
+import SceneLoading from './SceneLoading.jsx'
+import {StaticRoomPass,roomLayer} from './StaticRoomPass.jsx'
+import {batchRoomFurniture,buildRoomVisibility} from './room-batches.js'
+import {MobileFrameBudget,pixelTiers} from './MobileFrameBudget.jsx'
 
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
@@ -35,9 +40,9 @@ const portraitCamera = {eye:[.062,1.654,2.823],focus:[-.158,1.618,2.06],fov:30}
 const teaSeat = [2.20,.008,-1.17]
 const teaYaw = -.16
 
-function Frame({settings}) {
+function Frame({settings,revision}) {
   const {size,camera}=useThree()
-  useFrame(()=>{
+  useLayoutEffect(()=>{
     const {focus,eye,fov}=settings
     camera.position.set(...eye)
     camera.lookAt(...focus)
@@ -45,14 +50,19 @@ function Frame({settings}) {
     const aspect=size.width/Math.max(1,size.height)
     const lens=fov + Math.max(0,.61-aspect)*16
     if(camera.fov!==lens){camera.fov=lens;camera.updateProjectionMatrix()}
-  })
+    camera.layers.enable(roomLayer)
+    camera.updateMatrixWorld()
+    revision.current.key++
+  },[settings,size.width,size.height,camera,revision])
   return null
 }
 
-function RoomModel({manifest,movie}) {
+const moveableFurniture=new Set(['Television','MediaConsole'])
+function RoomModel({manifest,activity,revision}) {
   const gltf=useGLTF(modelUrl(manifest,manifest.room.file),false,true)
   const lm=useTexture(modelUrl(manifest,manifest.room.lightmap.file))
-  const {scene,materials}=useMemo(()=>{
+  const {camera,size}=useThree()
+  const {scene,materials,geometry,updateVisibility}=useMemo(()=>{
     lm.colorSpace=SRGBColorSpace;lm.channel=manifest.room.lightmap.threeTextureChannel
     lm.flipY=manifest.room.lightmap.flipY;lm.minFilter=LinearFilter;lm.generateMipmaps=false;lm.needsUpdate=true
     const scene=gltf.scene.clone(true), clones=new Map(), matte=new Map()
@@ -129,12 +139,15 @@ function RoomModel({manifest,movie}) {
     }
     repeat('TeaCup','SecondTeaCup',[2.772,.752,-.537],[2.683,.750,-.392],.4,.91)
     repeat('Kettle','TeaKettle',[1.74,.881,-2.79],[2.88,.742,-.66],-.63,.69)
-    return {scene,materials:[...clones.values(),...matte.values()]}
+    const geometry=batchRoomFurniture(scene,moveableFurniture)
+    scene.traverse(o=>{if(o.isMesh)o.layers.set(roomLayer)})
+    return {scene,geometry,updateVisibility:buildRoomVisibility(scene),materials:[...clones.values(),...matte.values()]}
   },[gltf.scene,lm])
-  useEffect(()=>()=>materials.forEach(m=>m.dispose()),[materials])
+  useEffect(()=>()=>{materials.forEach(m=>m.dispose());geometry.forEach(g=>g.dispose())},[materials,geometry])
   useLayoutEffect(()=>{
     // Put the TV and its cabinet on the same transform; their baked geometry
     // uses room-space coordinates. Keep the standing console on the floor.
+    const movie=activity==='movie'
     for(const material of materials)if(material.lightMap)material.lightMapIntensity=movie ? .88 : 1.22
     const delta=movieScreen.clone().setY(tvHome.y)
     for(const name of ['Television','MediaConsole']){
@@ -144,14 +157,17 @@ function RoomModel({manifest,movie}) {
       if(movie)piece.position.copy(delta).sub(tvHome.clone().applyQuaternion(piece.quaternion))
       else piece.position.set(0,0,0)
     }
-  },[scene,materials,movie])
+    updateVisibility(camera)
+    revision.current.key++
+  },[scene,materials,activity,updateVisibility,camera,size.width,size.height,revision])
   return <primitive object={scene} dispose={null}/>
 }
 
 // Each animation is in-place at its station; changing activities relocates the
 // avatar directly, rather than playing a straight-line path through furniture.
 function LivingBackdrop(){
-  return <group position={[-3.52,1.4,.15]} rotation={[0,Math.PI/2,0]}>
+  const setLayer=node=>node?.traverse(o=>{if(o.isMesh)o.layers.set(roomLayer)})
+  return <group ref={setLayer} position={[-3.52,1.4,.15]} rotation={[0,Math.PI/2,0]}>
     <mesh>
       <planeGeometry args={[6.02,2.8]}/>
       <meshStandardMaterial color="#aca294" roughness={.96}/>
@@ -176,17 +192,9 @@ function LivingBackdrop(){
 }
 // Original fictional film frame, drawn in the screen shader so it needs no
 // video download and remains readable at phone size.
-function MovieScreen(){
-  const mat=useRef(null)
-  const uniforms=useMemo(()=>({uTime:{value:0}}),[])
-  useFrame((_,dt)=>{if(mat.current)mat.current.uniforms.uTime.value+=Math.min(.08,dt)})
-  return <mesh position={[movieScreen.x-.007*Math.cos(movieScreenTurn),movieScreen.y,movieScreen.z+.007*Math.sin(movieScreenTurn)]} rotation={[0,-Math.PI/2+movieScreenTurn,0]}>
-    <planeGeometry args={[1.58,.85]}/>
-    <shaderMaterial ref={mat} uniforms={uniforms} toneMapped={false}
-      vertexShader="varying vec2 vUV; void main(){vUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}"
-      fragmentShader={`
+const filmVertex="varying vec2 vUV; void main(){vUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}"
+const filmArt=`
         varying vec2 vUV;
-        uniform float uTime;
         float hash(float p){return fract(sin(p*127.1)*43758.5453);}
         float trees(vec2 p,float density,float phase){
           float cell=p.x*density, id=floor(cell);
@@ -198,8 +206,7 @@ function MovieScreen(){
         void main(){
           float t=vUV.x,y=vUV.y;
           if(y<.075||y>.925){gl_FragColor=vec4(.023,.026,.032,1.);return;}
-          float pan=sin(uTime*.13)*.018;
-          vec2 uv=vec2(t+pan,(y-.075)/.85);
+          vec2 uv=vec2(t,(y-.075)/.85);
           vec3 sky=mix(vec3(.84,.57,.40),vec3(.18,.32,.49),smoothstep(.06,.98,uv.y));
           vec2 sun=(uv-vec2(.68,.66))*vec2(1.86,1.);
           sky+=vec3(.50,.31,.16)*exp(-length(sun)*8.0);
@@ -222,11 +229,65 @@ function MovieScreen(){
           figure=max(figure,(1.-smoothstep(.020,.025,abs(h.x)))*step(-.02,h.y)*step(h.y,.038));
           figure=max(figure,(1.-smoothstep(.007,.011,abs(abs(h.x)-.011)))*step(-.073,h.y)*step(h.y,-.014));
           rgb=mix(rgb,vec3(.085,.074,.092),figure);
-          float grain=hash(floor(t*511.)*173.+floor(y*301.)+floor(uTime*24.)*.37)-.5;
-          rgb=(rgb+grain*.022)*(1.-.24*pow(length((vUV-.5)*vec2(1.4,1.)),2.));
+          rgb=rgb*(1.-.24*pow(length((vUV-.5)*vec2(1.4,1.)),2.));
           gl_FragColor=vec4(rgb,1.0);
-        }`}
-    />
+        }`
+
+function MovieScreen(){
+  const gl=useThree(state=>state.gl)
+  const film=useMemo(()=>{
+    const target=new WebGLRenderTarget(256,144,{depthBuffer:false})
+    const geometry=new PlaneGeometry(2,2)
+    const material=new ShaderMaterial({vertexShader:filmVertex,fragmentShader:filmArt,toneMapped:false})
+    const scene=new ThreeScene(), camera=new OrthographicCamera(-1,1,1,-1,.01,2)
+    camera.position.z=1
+    scene.add(new Mesh(geometry,material))
+    return {scene,camera,geometry,material,target,uniforms:{uTime:{value:0},art:{value:target.texture}},drawn:false}
+  },[])
+  useEffect(()=>{
+    const reset=()=>{film.drawn=false}
+    gl.domElement.addEventListener('webglcontextrestored',reset)
+    return ()=>{
+      gl.domElement.removeEventListener('webglcontextrestored',reset)
+      film.geometry.dispose();film.material.dispose();film.target.dispose()
+    }
+  },[film,gl])
+  useFrame((_,dt)=>{
+    // The movie's detailed landscape is generated once. Only the original
+    // slow pan and subtle animated grain need per-frame work.
+    if(!film.drawn){
+      const previous=gl.getRenderTarget()
+      gl.setRenderTarget(film.target)
+      gl.render(film.scene,film.camera)
+      gl.setRenderTarget(previous)
+      film.drawn=true
+    }
+    film.uniforms.uTime.value+=Math.min(.08,dt)
+  })
+  return <mesh position={[movieScreen.x-.007*Math.cos(movieScreenTurn),movieScreen.y,movieScreen.z+.007*Math.sin(movieScreenTurn)]} rotation={[0,-Math.PI/2+movieScreenTurn,0]}>
+    <planeGeometry args={[1.58,.85]}/>
+    <shaderMaterial uniforms={film.uniforms} toneMapped={false} vertexShader={filmVertex}
+      fragmentShader={`
+        varying vec2 vUV;
+        uniform sampler2D art;
+        uniform float uTime;
+        void main(){
+          float t=vUV.x,y=vUV.y;
+          if(y<.075||y>.925){gl_FragColor=vec4(.023,.026,.032,1.);return;}
+          float pan=sin(uTime*.13)*.018;
+          vec3 look=texture2D(art,vec2(clamp(t+pan,0.,1.),y)).rgb;
+          float grain=fract(sin((floor(t*511.)*173.+floor(y*301.)+floor(uTime*24.)*.37)*127.1)*43758.5453)-.5;
+          gl_FragColor=vec4(look+grain*.022,1.);
+        }`}/>
+  </mesh>
+}
+function ContactShade({anchor}) {
+  const [x,,z]=anchor
+  return <mesh position={[x,.024,z]} rotation={[-Math.PI/2,0,0]}>
+    <planeGeometry args={[.53,.39]}/>
+    <shaderMaterial transparent depthWrite={false} toneMapped={false}
+      vertexShader="varying vec2 coord; void main(){coord=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}"
+      fragmentShader="varying vec2 coord; void main(){vec2 p=coord*2.0-1.0;float fade=1.0-smoothstep(0.06,1.0,dot(p,p));gl_FragColor=vec4(0.12,0.09,0.07,0.15*fade*fade);}"/>
   </mesh>
 }
 function Pose({manifest,avatar,activity,speaking,preview}){
@@ -244,37 +305,43 @@ function Pose({manifest,avatar,activity,speaking,preview}){
   </group>
 }
 function Ready({notify}) {
-  useEffect(()=>{notify(true);return ()=>notify(false)},[notify])
+  const frames=useRef(0)
+  useLayoutEffect(()=>{frames.current=0;return ()=>notify(false)},[notify])
+  useFrame(()=>{if(frames.current<2&&++frames.current===2)notify(true)})
   return null
 }
-function EveningWindow({manifest}) {
+function EveningWindow({manifest,revision}) {
   const texture=useTexture(modelUrl(manifest,manifest.room.windowView.file))
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     texture.colorSpace=SRGBColorSpace
     texture.needsUpdate=true
-  },[texture])
+    revision.current.key++
+  },[texture,revision])
   return <mesh position={[3.53,1.585,-.535]} rotation={[0,-Math.PI/2,0]}>
     <planeGeometry args={[2.17,1.49]}/>
     <meshBasicMaterial map={texture} toneMapped={false}/>
   </mesh>
 }
-function Scene({avatar,activity,speaking,preview,portrait,onReady}){
+function Scene({avatar,activity,speaking,preview,portrait,onReady,revision,contactShade}){
   const manifest=use(getManifest())
   return <>
-    {preview&&!portrait?<Platform/>:<RoomModel manifest={manifest} movie={!preview&&activity==='movie'}/>}
-    {(!preview||portrait)&&manifest.room.windowView&&<Suspense fallback={null}><EveningWindow manifest={manifest}/></Suspense>}
+    {preview&&!portrait?<Platform/>:<RoomModel manifest={manifest} activity={preview?'room':activity} revision={revision}/>}
+    {(!preview||portrait)&&manifest.room.windowView&&<Suspense fallback={null}><EveningWindow manifest={manifest} revision={revision}/></Suspense>}
     {(!preview||portrait)&&<LivingBackdrop/>}
     {!preview&&activity==='movie'&&<MovieScreen/>}
+    {contactShade&&['room','cook','paint'].includes(activity)&&
+      <ContactShade anchor={manifest.room.anchors[activities[activity].anchor].position}/>}
     <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={preview&&!portrait}/>
     <Ready notify={onReady}/>
   </>
 }
 function Lights({movie,preview}) {
+  const lightLayer=node=>node?.layers.enable(roomLayer)
   return <>
-    <hemisphereLight args={[movie?'#b4d2ec':'#fff2e0',movie?'#625467':'#89715d',movie?1.40:1.70]}/>
-    <directionalLight position={movie?[-3,5,4]:[-2.8,4.0,5.5]} color={movie?'#e4e9ff':'#fff4e8'} intensity={movie?1.48:1.98}/>
-    {movie&&<pointLight position={[movieScreen.x-.19,movieScreen.y+.04,movieScreen.z]} color='#b6d2fb' intensity={18} distance={7} decay={2}/>}
-    <directionalLight position={movie||preview?[3,2,-3]:[3,2.4,1.8]} color={movie||preview?'#b6d6ef':'#d7e5ef'} intensity={preview?1.35:movie?.85:.78}/>
+    <hemisphereLight ref={lightLayer} args={[movie?'#b4d2ec':'#fff2e0',movie?'#625467':'#89715d',movie?1.40:1.70]}/>
+    <directionalLight ref={lightLayer} position={movie?[-3,5,4]:[-2.8,4.0,5.5]} color={movie?'#e4e9ff':'#fff4e8'} intensity={movie?1.48:1.98}/>
+    {movie&&<pointLight ref={lightLayer} position={[movieScreen.x-.19,movieScreen.y+.04,movieScreen.z]} color='#b6d2fb' intensity={18} distance={7} decay={2}/>}
+    <directionalLight ref={lightLayer} position={movie||preview?[3,2,-3]:[3,2.4,1.8]} color={movie||preview?'#b6d6ef':'#d7e5ef'} intensity={preview?1.35:movie?.85:.78}/>
   </>
 }
 function Platform(){
@@ -288,24 +355,36 @@ class SceneBoundary extends Component {
   static getDerivedStateFromError(){return {failed:true}}
   render(){return this.state.failed?this.props.fallback:this.props.children}
 }
-const Fallback=({t})=><div style={{display:'grid',placeItems:'center',height:'100%',background:'#36534e',color:'#f8e6ce',padding:'1rem',textAlign:'center'}}>{t('3D недоступне. Чат і налаштування залишаються доступними.')}</div>
+function Fallback({t}) {
+  return <div className="scene-unavailable" role="status">{t('3D недоступне. Чат і налаштування залишаються доступними.')}</div>
+}
 
 export default function Room({avatar,activity='room',speaking=false,preview=false,t=(key)=>key,activityLabel}){
   const [ready,setReady]=useState(false)
+  const revision=useRef({key:0,ready:false})
+  const notify=React.useCallback(value=>{revision.current.ready=value;revision.current.key++;setReady(value)},[])
+  const [pixelRatio,setPixelRatio]=useState(pixelTiers[0])
   const [portrait,setPortrait]=useState(false)
+  const touch=typeof window!=='undefined'&&window.matchMedia('(pointer:coarse)').matches
+  const mobileRoom=touch&&!preview&&!globalThis.Capacitor?.isNativePlatform?.()
+  // The static layer retains MSAA, but a second multisample pass for moving
+  // objects costs too much on mobile WebKit. Keep the editor and desktop intact.
   const settings=preview?(portrait?portraitCamera:previewCamera):(activities[activity]??activities.room)
-  return <div className="companion-canvas" data-portrait-light={preview&&portrait?'room':undefined} data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden'}} role={preview?"group":"img"}
+  return <div className="companion-canvas" data-portrait-light={preview&&portrait?'room':undefined} data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden',position:'relative'}} role={preview?'group':'img'}
     aria-label={preview?t('Тривимірний персонаж'):activityLabel||t('3D-кімната')}>
     <SceneBoundary fallback={<Fallback t={t}/>}>
-      <Canvas camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[1,1.25]}
+      <Canvas key={mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[pixelTiers.at(-1),preview?pixelTiers[0]:pixelRatio]} shadows={false}
         style={{width:'100%',height:'100%',touchAction:'auto'}}
-        gl={{alpha:false,antialias:true,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
+        gl={{alpha:false,antialias:!mobileRoom,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
         <color attach="background" args={[preview&&!portrait?'#36564e':'#625950']}/>
-        <Frame settings={settings}/><Lights preview={preview&&!portrait} movie={!preview&&activity==='movie'}/>
+        <MobileFrameBudget enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
+        <Frame settings={settings} revision={revision}/><Lights preview={preview&&!portrait} movie={!preview&&activity==='movie'}/>
         <Suspense fallback={null}>
-          <Scene avatar={avatar} activity={activity} speaking={speaking} preview={preview} portrait={preview&&portrait} onReady={setReady}/>
+          <Scene avatar={avatar} activity={activity} speaking={speaking} preview={preview} portrait={preview&&portrait} onReady={notify} revision={revision} contactShade={mobileRoom&&pixelRatio>1}/>
         </Suspense>
+        {!preview&&<StaticRoomPass revision={revision}/>}
       </Canvas>
+      <SceneLoading ready={ready} t={t}/>
     </SceneBoundary>
     {preview&&ready&&<button type="button" className="ic stage-home" aria-label={t('Великий план обличчя')}
       aria-pressed={portrait} title={t('Великий план обличчя')} onClick={()=>setPortrait(show=>!show)}>

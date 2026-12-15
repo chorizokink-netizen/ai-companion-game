@@ -1,5 +1,6 @@
 import {settingsCopy} from './settings-copy.js';
 
+
 // Ukrainian is the source locale. UI copy is separate from user content and chat language.
 const rows = [
  ['Що ми робили разом','Co robiliśmy razem','What we did together'],
@@ -14,6 +15,14 @@ const rows = [
  ['Захоплення','Zainteresowania','Interests'],
  ['Улюблений фільм','Ulubiony film','Favourite film'],
  ['Улюблена страва','Ulubione danie','Favourite dish'],
+ ['Оновлено','Zaktualizowano','Updated'],
+ ['Увімкнути звук','Włącz dźwięk','Turn on sound'],
+ ['Вимкнути звук','Wyłącz dźwięk','Turn off sound'],
+ ['Озвучувати відповіді та звуки оточення','Odczytuj odpowiedzi i odtwarzaj dźwięki otoczenia','Read replies aloud and play ambient sounds'],
+ ['Готуємо кімнату','Przygotowujemy pokój','Getting the room ready'],
+ ['Усе готово','Wszystko gotowe','Ready'],
+ ['Завантажуємо 3D-сцену','Wczytujemy scenę 3D','Loading the 3D scene'],
+ ['Завантаження 3D-сцени','Wczytywanie sceny 3D','3D scene loading'],
  ['Тривимірний персонаж','Postać w 3D','3D character'],
  ['Великий план обличчя','Zbliżenie twarzy','Face close-up'],
  ['3D недоступне. Чат і налаштування залишаються доступними.','Widok 3D jest niedostępny. Nadal możesz korzystać z czatu i ustawień.','The 3D view is unavailable. Chat and settings are still available.'],
