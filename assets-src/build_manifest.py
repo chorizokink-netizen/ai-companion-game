@@ -51,6 +51,8 @@ assert set(room['anchors'])<={a.get('name') for a in region['nodes']}
 assert all('TEXCOORD_1' in p['attributes'] for m in region['meshes'] for p in m['primitives'])
 room['anchors']['Anchor_BoardGame']['interaction']='board_game'
 room['lightmap']['flipY']=False
+if (models/'window-evening.webp').exists():
+    room['windowView']={'file':'window-evening.webp','colorSpace':'srgb','dimensions':[696,478]}
 proproles={'drink_tea':'Prop_TeaCup','cook':'Prop_CookingSpoon','paint':'Prop_PaintBrush','board_game':'Prop_BoardPawn'}
 props=glb('interaction-props.glb')
 assert set(proproles.values())<={n.get('name') for n in props['nodes']}
@@ -59,5 +61,5 @@ manifest={'schemaVersion':1,'format':'glTF 2.0 GLB','meshCompression':'EXT_mesho
           'walkGroundSpeedMetersPerSecond':.79,'animations':list(ACTOR_CLIPS),'characters':actors,'room':room,
           'interactionProps':{'file':'interaction-props.glb','meshesByClip':proproles,'gripBone':'R_Hand'},
           'files':{p.name:{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
-                   for p in sorted(models.iterdir()) if p.suffix in ('.glb','.png')}}
+                   for p in sorted(models.iterdir()) if p.suffix in ('.glb','.png','.webp')}}
 (models/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n')
