@@ -306,7 +306,7 @@ function App(){
     {!make?<button className="ic ghost" aria-label={t('Налаштування')} onClick={e=>openPanel('settings',e)}><Settings2 size={20}/></button>:avatar?<button className="ic ghost" aria-label={t('Назад до кімнати')} onClick={()=>setView('room')}><X size={20}/></button>:<span className="tag dim">18+</span>}
   </header>
   {make&&<section className="create-heading"><span className="eyebrow"><span className="dot"/> {t('ПЕРШЕ ЗНАЙОМСТВО')}</span><h1>{t('Твій компаньйон')}</h1></section>}
-  <section className={'stage '+(make?'stage-preview':'stage-room')} aria-label={make?t('3D-перегляд персонажа'):t('3D-кімната')}><Room avatar={who} activity={make?'room':activity} speaking={speaking} preview={make}/>
+  <section className={'stage '+(make?'stage-preview':'stage-room')} aria-label={make?t('3D-перегляд персонажа'):t('3D-кімната')}><Room avatar={who} activity={make?'room':activity} speaking={speaking} preview={make} t={t} activityLabel={a?.title}/>
     {make?<div className="stage-label"><span className="live-dot"/> {t('ПЕРЕГЛЯД У 3D')}</div>:<><div className="stage-label"><span className="live-dot"/>{a?a.sub.toLocaleUpperCase(ui):t('КІМНАТА · ВЕЧІР')}</div>{a?<button className="stage-home ic" onClick={()=>setActivity('room')} aria-label={t('Повернутися до кімнати')}><ArrowLeft size={17}/></button>:null}</>}
   </section>
   {make?<section className="create-controls" aria-label={t('Зовнішність персонажа')}>

@@ -32,7 +32,6 @@ const previewCamera = {eye:[.34,1.24,3.33],focus:[0,.90,0],fov:36}
 const portraitCamera = {eye:[.245,1.633,.648],focus:[0,1.602,.015],fov:33}
 const teaSeat = [2.20,.008,-1.17]
 const teaYaw = -.16
-const labels={room:'дім',movie:'кіно',cook:'кухня',paint:'малювання',game:'настільна гра',tea:'чай'}
 
 function Frame({settings}) {
   const {size,camera}=useThree()
@@ -287,18 +286,18 @@ class SceneBoundary extends Component {
   static getDerivedStateFromError(){return {failed:true}}
   render(){return this.state.failed?this.props.fallback:this.props.children}
 }
-const Fallback=({loading=false})=><div style={{display:'grid',placeItems:'center',height:'100%',background:'#36534e',color:'#f8e6ce',padding:'1rem',textAlign:'center'}}>{loading?'Завантаження 3D…':'3D недоступне. Чат і налаштування залишаються доступними.'}</div>
+const Fallback=({t})=><div style={{display:'grid',placeItems:'center',height:'100%',background:'#36534e',color:'#f8e6ce',padding:'1rem',textAlign:'center'}}>{t('3D недоступне. Чат і налаштування залишаються доступними.')}</div>
 
-export default function Room({avatar,activity='room',speaking=false,preview=false}){
+export default function Room({avatar,activity='room',speaking=false,preview=false,t=(key)=>key,activityLabel}){
   const [ready,setReady]=useState(false)
   const [portrait,setPortrait]=useState(false)
   const settings=preview?(portrait?portraitCamera:previewCamera):(activities[activity]??activities.room)
   return <div className="companion-canvas" data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden'}} role={preview?"group":"img"}
-    aria-label={preview?'Тривимірний персонаж':`Тривимірна кімната: ${labels[activity]??labels.room}`}>
-    <SceneBoundary fallback={<Fallback/>}>
+    aria-label={preview?t('Тривимірний персонаж'):activityLabel||t('3D-кімната')}>
+    <SceneBoundary fallback={<Fallback t={t}/>}>
       <Canvas camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[1,1.25]}
         style={{width:'100%',height:'100%',touchAction:'auto'}}
-        gl={{alpha:false,antialias:true,powerPreference:'high-performance'}} fallback={<Fallback/>}>
+        gl={{alpha:false,antialias:true,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
         <color attach="background" args={[preview?'#36564e':'#625950']}/>
         <Frame settings={settings}/><Lights preview={preview} movie={!preview&&activity==='movie'}/>
         <Suspense fallback={null}>
@@ -306,8 +305,8 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
         </Suspense>
       </Canvas>
     </SceneBoundary>
-    {preview&&ready&&<button type="button" className="ic stage-home" aria-label="Великий план обличчя"
-      aria-pressed={portrait} title="Великий план обличчя" onClick={()=>setPortrait(show=>!show)}>
+    {preview&&ready&&<button type="button" className="ic stage-home" aria-label={t('Великий план обличчя')}
+      aria-pressed={portrait} title={t('Великий план обличчя')} onClick={()=>setPortrait(show=>!show)}>
       <ScanFace size={18} aria-hidden="true"/>
     </button>}
   </div>

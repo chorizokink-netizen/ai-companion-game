@@ -2,6 +2,9 @@ import {settingsCopy} from './settings-copy.js';
 
 // Ukrainian is the source locale. UI copy is separate from user content and chat language.
 const rows = [
+ ['Тривимірний персонаж','Postać w 3D','3D character'],
+ ['Великий план обличчя','Zbliżenie twarzy','Face close-up'],
+ ['3D недоступне. Чат і налаштування залишаються доступними.','Widok 3D jest niedostępny. Nadal możesz korzystać z czatu i ustawień.','The 3D view is unavailable. Chat and settings are still available.'],
  ['тихо вдома','cicho w domu','quiet at home'],
  ['ІНТЕРАКТИВНА 3D-КІМНАТА','INTERAKTYWNY POKÓJ 3D','INTERACTIVE 3D ROOM'],
  ['ПЕРЕД ТИМ ЯК УВІЙТИ','ZANIM WEJDZIESZ','BEFORE YOU ENTER'],

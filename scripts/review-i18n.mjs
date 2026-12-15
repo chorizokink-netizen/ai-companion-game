@@ -14,6 +14,7 @@ const local = {
  'en-GB':{lang:'en',age:'I’m 18 or older',style:'Choose a style',room:'Enter the room',settings:'Settings',together:'Together',tea:'Tea by the window'},
 };
 async function capture(page,name) {
+ await expect(page.locator('.companion-canvas')).toHaveAttribute('data-scene-ready','true',{timeout:45000});
  await page.evaluate(()=>document.fonts.ready);
  const bounds=await page.evaluate(()=>{
    const root=document.documentElement;
