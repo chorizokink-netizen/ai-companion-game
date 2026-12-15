@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Тихо вдома</string>
+    <string name="title_activity_main">Тихо вдома</string>
+    <string name="package_name">com.lppl.tyhovdoma</string>
+    <string name="custom_url_scheme">com.lppl.tyhovdoma</string>
+</resources>

@@ -1,0 +1,11 @@
+{
+  "appId": "com.lppl.tyhovdoma",
+  "appName": "Тихо вдома",
+  "webDir": "../dist",
+  "backgroundColor": "#1c221b",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
