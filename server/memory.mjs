@@ -3,23 +3,23 @@ import { createHash } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { isCrisis, isSexual, isUnderage } from './policy.mjs';
+import { extractProfile, isProfileKind, isSafeFact, profileKinds } from '../shared/profile-facts.mjs';
 
 export const memoryOwner = key => typeof key === 'string' && /^[a-f0-9]{64}$/.test(key)
   ? createHash('sha256').update(key).digest('hex') : null;
 
 const regexp = {
-  name: /(?:мене звати\s+|моє ім[’'ʼ]я\s*(?:[:—–-]\s*)?|\bmy name is\s+|\bmam na imi[ęe]\s+|\bnazywam si[ęe]\s+)([\p{L}][\p{L}\p{M}’'ʼ-]{0,47})(?=$|\s|[,.;!?])/giu,
   interest: /(?:^|[\s,;])(?:я\s+(?:люблю|обожнюю|захоплююся|захоплююсь|цікавлюся)|(?:i (?:really )?(?:like|love|enjoy)|i['’]m interested in)\b|(?:lubię|lubie|uwielbiam|interesuję się))\s+([^!.?\n;]{2,100})/giu,
-  event: /(?:^|[\s,;])(?:у мене\s+(?:завтра|сьогодні)|(?:завтра|сьогодні)\s+я|я\s+(?:переїжджаю|переїхав|переїхала|одружуюся|виходжу заміж|закінчив|закінчила)|i\s+(?:moved|graduated|got married|have an? (?:exam|interview)|am moving)|(?:my|моє|мій)\s+(?:birthday|день народження)\s+(?:is|буде|у)|(?:jutro|dzisiaj|dziś)\s+(?:mam|zdaję)|(?:przeprowadzam się|mam (?:egzamin|rozmowę)))\s*[^!.?\n;]{0,105}/giu
+  event: /(?:^|[\s,;])(?:у мене\s+(?:завтра|сьогодні)|(?:завтра|сьогодні)\s+я|я\s+(?:переїжджаю|переїхав|переїхала|одружуюся|виходжу заміж|закінчив|закінчила)|i\s+(?:moved|graduated|got married|have an? (?:exam|interview)|am moving)|(?:jutro|dzisiaj|dziś)\s+(?:mam|zdaję)|(?:przeprowadzam się|mam (?:egzamin|rozmowę)))\s*[^!.?\n;]{0,105}/giu
 };
 const normalize = text => text.normalize('NFKC').trim().replace(/\s+/gu,' ').toLocaleLowerCase();
-const SENSITIVE = /парол|секретн\p{L}* ключ|паспорт|вул\.?\s+|діагноз|\b(?:password|passcode|secret|api key|credit card|diagnosis|ssn|passport|pesel|hasło|haslo|adres|address)\b|\d{4,}|@|https?:\/\//iu;
-const INSTRUCTION = /забудь (?:усі|всі)|ігноруй|ignore (?:previous|all)|system prompt|zignoruj/iu;
 export function extractFacts(message) {
   if (isCrisis(message) || isSexual(message) || isUnderage(message)) return [];
-  return Object.entries(regexp).flatMap(([kind, pattern]) => [...message.matchAll(pattern)]
+  const extracted = extractProfile(message);
+  const extra = Object.entries(regexp).flatMap(([kind, pattern]) => [...message.matchAll(pattern)]
     .slice(0, 3).map(match => ({kind,text:(match[1] ?? match[0]).trim().replace(/[,;:!?\s]+$/u,'')})))
-    .filter(({text}) => text && !SENSITIVE.test(text) && !INSTRUCTION.test(text));
+    .filter(({text}) => text && isSafeFact(text));
+  return [...extracted,...extra];
 }
 const tokens = text => new Set(normalize(text).match(/[\p{L}\p{N}]{3,}/gu) ?? []);
 
@@ -34,22 +34,37 @@ export function createMemory(path = ':memory:') {
       UNIQUE(owner,kind,fingerprint)
     );
     CREATE INDEX IF NOT EXISTS facts_owner_recent ON facts(owner,updatedAt DESC,id DESC);`);
+  // Migrate old per-value rows to one current slot, keeping the latest per owner.
+  const profileSql = profileKinds.map(kind => "'" + kind + "'").join(',');
+  if (!db.prepare("SELECT 1 FROM sqlite_master WHERE type='index' AND name='facts_current_profile'").get()) {
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      db.exec(`
+        DELETE FROM facts AS older WHERE kind IN (${profileSql}) AND EXISTS (
+          SELECT 1 FROM facts AS newer WHERE newer.owner=older.owner AND newer.kind=older.kind
+          AND (newer.updatedAt>older.updatedAt OR (newer.updatedAt=older.updatedAt AND newer.id>older.id))
+        );
+        UPDATE facts SET fingerprint='@current' WHERE kind IN (${profileSql}) AND fingerprint<>'@current';
+        CREATE UNIQUE INDEX IF NOT EXISTS facts_current_profile ON facts(owner,kind) WHERE kind IN (${profileSql});`);
+      db.exec('COMMIT');
+    } catch (e) { db.exec('ROLLBACK'); db.close(); throw e; }
+  }
   const list = db.prepare('SELECT id,kind,text,updatedAt FROM facts WHERE owner=? ORDER BY updatedAt DESC,id DESC LIMIT 100');
+  const currentName = db.prepare("SELECT text FROM facts WHERE owner=? AND kind='name'");
   const insert = db.prepare(`INSERT INTO facts(owner,kind,text,fingerprint,updatedAt) VALUES(?,?,?,?,?)
      ON CONFLICT(owner,kind,fingerprint) DO UPDATE SET text=excluded.text,updatedAt=excluded.updatedAt`);
-  const otherNames = db.prepare("DELETE FROM facts WHERE owner=? AND kind='name' AND fingerprint<>?");
   const remove = db.prepare('DELETE FROM facts WHERE owner=? AND id=?');
   const clear = db.prepare('DELETE FROM facts WHERE owner=?');
   const prune = db.prepare('DELETE FROM facts WHERE owner=? AND id NOT IN (SELECT id FROM facts WHERE owner=? ORDER BY updatedAt DESC,id DESC LIMIT 100)');
   return {
     list(owner) { return list.all(owner); },
+    name(owner) { return owner ? currentName.get(owner)?.text : undefined; },
     add(owner, facts) {
       if (!owner || !facts.length) return;
       db.exec('BEGIN');
       try {
         for (const f of facts) {
-          const fingerprint = normalize(f.text);
-          if (f.kind === 'name') otherNames.run(owner,fingerprint);
+          const fingerprint = isProfileKind(f.kind) ? '@current' : normalize(f.text);
           insert.run(owner,f.kind,f.text,fingerprint,Date.now());
         }
         prune.run(owner,owner);

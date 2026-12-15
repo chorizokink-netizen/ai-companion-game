@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
 import { once } from 'node:events';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -222,4 +223,60 @@ for (const clearAll of [false,true]) test('deleting '+(clearAll?'all facts':'a f
   // A chat started after deletion can still add a new explicit fact.
   assert.equal((await server.post({message:'I like tea.',adultConfirmed:true})).status,200);
   assert.equal((await (await server.facts()).json()).facts[0].text,'tea');
+});
+
+test('updated profile facts survive restart and the model cannot answer a direct name recall from old history',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'companion-profile-'));
+  const opts={MEMORY_DB:join(dir,'memory.db')};
+  let first,second;
+  t.after(async()=>{await Promise.all([first?.close(),second?.close()]);rmSync(dir,{recursive:true,force:true});});
+  first=await run(t,'demo',opts);
+  async function send(server,message,extra={}){
+    const res=await server.post({message,adultConfirmed:true,...extra});assert.equal(res.status,200);return res.json();
+  }
+  await send(first,'Мене звати Марко. Мені 31 рік. Я живу в Києві. Мій день народження 12 травня. Я працюю дизайнером.');
+  await send(first,'Я люблю джаз.');
+  await send(first,'Мене звати Олена. Мені 32 роки. Я живу у Львові. Мій день народження 25 червня. Я працюю редакторкою.');
+  await first.close();
+  second=await run(t,'ollama',opts);
+  const saved=(await (await second.facts()).json()).facts;
+  assert.equal(saved.length,6);
+  assert.deepEqual(Object.fromEntries(saved.map(({kind,text})=>[kind,text])),
+    {name:'Олена',age:'32',city:'Львові',birthday:'25 червня',occupation:'редакторкою',interest:'джаз'});
+  const data=await send(second,'Як мене звати?',{history:[{role:'user',content:'Мене звати Марко.'}]});
+  assert.match(data.reply,/Олена/);assert.doesNotMatch(data.reply,/Марко/);assert.equal(second.calls.length,0);
+});
+
+test('out-of-order provider responses cannot restore a previous name',async t=>{
+  let started,finish,count=0;
+  const waiting=new Promise(r=>started=r), release=new Promise(r=>finish=r);
+  const s=await run(t,'ollama',{},async()=>{if(++count===1){started();await release;}return Response.json({message:{content:'Привіт!'}});});
+  const old=s.post({message:'Мене звати Марко.',adultConfirmed:true});
+  try {await waiting;assert.equal((await s.post({message:'Мене звати Олена.',adultConfirmed:true})).status,200);}
+  finally {finish();}
+  assert.equal((await old).status,200);
+  assert.deepEqual((await (await s.facts()).json()).facts.map(f=>f.text),['Олена']);
+});
+
+test('legacy SQLite duplicates migrate to the newest slot per owner and keep unrelated facts', t=>{
+  const dir=mkdtempSync(join(tmpdir(),'companion-legacy-profile-'));
+  const path=join(dir,'legacy.db');
+  const legacy=new DatabaseSync(path);
+  try{
+    legacy.exec(`CREATE TABLE facts(
+      id INTEGER PRIMARY KEY, owner TEXT NOT NULL, kind TEXT NOT NULL, text TEXT NOT NULL,
+      fingerprint TEXT NOT NULL, updatedAt INTEGER NOT NULL, UNIQUE(owner,kind,fingerprint));`);
+    const insert=legacy.prepare('INSERT INTO facts(owner,kind,text,fingerprint,updatedAt) VALUES(?,?,?,?,?)');
+    for(const entry of [['me','name','Марко','марко',10],['me','name','Олена','олена',20],
+      ['me','city','Київ','київ',20],['me','city','Львів','львів',20],
+      ['me','interest','джаз','джаз',7],['other','name','Марко','марко',12]])insert.run(...entry);
+  }finally{legacy.close();}
+  const updated=createMemory(path);
+  t.after(()=>{updated.close();rmSync(dir,{recursive:true,force:true});});
+  assert.equal(updated.name('me'),'Олена');
+  assert.equal(updated.name('other'),'Марко');
+  assert.deepEqual(updated.list('me').map(f=>f.text),['Львів','Олена','джаз']);
+  updated.add('me',extractFacts('Мене звати Ліна.'));
+  assert.equal(updated.name('me'),'Ліна');
+  assert.equal(updated.list('me').filter(f=>f.kind==='name').length,1);
 });

@@ -1,3 +1,5 @@
+import {normalizeMemory,updateProfile,forgetLocal} from './ai/memory.js';
+import {isNameQuestion,isProfileKind} from '../shared/profile-facts.mjs';
 import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Check,ChevronRight,Clapperboard,CookingPot,Dices,Heart,House,MessageCircle,Mic,Palette,CupSoda,Settings2,Sparkles,Volume2,VolumeX,X} from 'lucide-react';
@@ -28,7 +30,7 @@ function Mark(){return <span className="mark" aria-hidden="true"><span/><i/></sp
 function App(){
  const [ageDenied,setAgeDenied]=useState(()=>stored('ageDenied',false)===true),[accepted,setAccepted]=useState(()=>stored('age',false)===true&&stored('ageDenied',false)!==true),[avatar,setAvatar]=useState(()=>normalizeAvatar(stored('avatar',null))),[draft,setDraft]=useState(()=>normalizeAvatar(stored('avatar',null))||initialAvatar);
  const [view,setView]=useState(()=>stored('avatar',null)?'room':'create'),[activity,setActivity]=useState('room'),[acted,setActed]=useState(null),[panel,setPanel]=useState(null),[step,setStep]=useState(0);
- const [memory,setMemory]=useState(()=>stored('memory',defaultMemory())),[messages,setMessages]=useState(()=>stored('messages',[]).filter(m=>typeof m?.text==='string'&&!m.private&&!m.crisis&&!safetyFor(m.text,m.lang||language(m.text)))),[draftText,setDraftText]=useState(''),[sending,setSending]=useState(false);
+ const [memory,setMemory]=useState(()=>normalizeMemory(stored('memory',defaultMemory()))),[messages,setMessages]=useState(()=>stored('messages',[]).filter(m=>typeof m?.text==='string'&&!m.private&&!m.crisis&&!safetyFor(m.text,m.lang||language(m.text)))),[draftText,setDraftText]=useState(''),[sending,setSending]=useState(false);
  const [config,setConfig]=useState(()=>({...stored('server',{url:'',voice:false}),token:''})),[serverMode,setServerMode]=useState('demo'),[modeNote,setModeNote]=useState('');
  const [remoteFacts,setRemoteFacts]=useState([]),[remoteStatus,setRemoteStatus]=useState(''),[memoryBusy,setMemoryBusy]=useState(false),[memoryRevision,setMemoryRevision]=useState(0);
  const [voiceLanguage,setVoiceLanguage]=useState(()=>stored('voiceLanguage','auto')),[lastLanguage,setLastLanguage]=useState(()=>stored('lastLanguage','uk'));
@@ -138,6 +140,8 @@ function App(){
    const localSafety=safetyFor(text,lang);
    let reply=localSafety?.reply, resultLanguage=lang, blocked=localSafety?.type, received=false;
    try{
+     // A name corrected while offline outranks the server’s older copy until re-confirmed there.
+     if(!reply&&memory.pending?.includes('name')&&isNameQuestion(text))reply=demoReply(text,memory,activity,phase,0,lang).reply;
      if(!reply&&config.url){
        try{
          const data=await serverRequest(config,'/api/chat',{method:'POST',timeout:45000,body:{
@@ -148,6 +152,10 @@ function App(){
          received=true;
          resultLanguage=['uk','pl','en'].includes(data.language)?data.language:lang;
          blocked=data.crisis?'crisis':data.blocked;
+         if(!blocked){
+           const next=updateProfile(memory,text);
+           setMemory(next);put('memory',next);
+         }
          reply=blocked==='crisis'?crisisMessage(resultLanguage):data.reply.slice(0,1600);
          setServerMode(data.mode==='demo'?'demo':'live');
        }catch{setServerMode('demo')}
@@ -201,14 +209,19 @@ function App(){
    }catch{setVoiceNote('Не вдалося запустити мікрофон. Можна надрукувати повідомлення.')}
  }
  function forgetHistory(){liveHistory.current=[];setMessages([]);put('messages',[]);put('memoryRevision',Date.now()+':'+Math.random())}
- async function removeFact(scope,id){
+ async function removeFact(scope,id,kind){
    if(requesting.current||memoryBusy)return;
    if(scope==='local'){
-     const next=id==='name'?{...memory,name:''}:{...memory,facts:memory.facts.filter((_,index)=>String(index)!==String(id))};
+     const next=forgetLocal(memory,id);
      setMemory(next);put('memory',next);forgetHistory();setModeNote('Локальний факт видалено.');return;
    }
    setMemoryBusy(true);
-   try{await serverRequest(config,'/api/memory/'+encodeURIComponent(id),{method:'DELETE'});setRemoteFacts(old=>old.filter(f=>String(f.id)!==String(id)));forgetHistory();setModeNote('Факт видалено із сервера.')}
+   try{
+     await serverRequest(config,'/api/memory/'+encodeURIComponent(id),{method:'DELETE'});
+     setRemoteFacts(old=>old.filter(f=>String(f.id)!==String(id)));
+     if(isProfileKind(kind)){const next=forgetLocal(memory,kind);setMemory(next);put('memory',next)}
+     forgetHistory();setModeNote('Факт видалено із сервера.');
+   }
    catch{setModeNote('Не вдалося видалити факт із сервера. Спробуй ще раз, коли він доступний.')}
    finally{setMemoryBusy(false)}
  }
@@ -259,7 +272,7 @@ function App(){
       <label>Токен доступу<input type="password" name="token" autoComplete="off" placeholder="Із .env твого сервера" defaultValue={config.token}/></label>
       <label className="checkbox"><input type="checkbox" name="voice" defaultChecked={config.voice}/> Автоматично озвучувати відповіді</label>
       <label>Мова мікрофона<select name="voiceLanguage" defaultValue={voiceLanguage}><option value="auto">Авто · мова розмови</option><option value="uk">Українська</option><option value="pl">Polski</option><option value="en">English</option></select></label>
-      <p className="settings-note">Якщо сервер недоступний, гра відповідає локально. Підключений сервер отримує повідомлення і зберігає короткі факти; локальні демо-нотатки на сервер не надсилаються. {isAndroidApp()?'Для голосового введення застосунок користується службою розпізнавання Android, якщо вона доступна.':'Голосове введення залежить від браузера й може використовувати його сервіс розпізнавання.'}</p>
+      <p className="settings-note">Якщо сервер недоступний, гра відповідає локально. Підключений сервер отримує повідомлення і зберігає короткі факти; локальні демо-нотатки на сервер не надсилаються. Поточні дані профілю можуть лишатися на пристрої для демо-режиму. {isAndroidApp()?'Для голосового введення застосунок користується службою розпізнавання Android, якщо вона доступна.':'Голосове введення залежить від браузера й може використовувати його сервіс розпізнавання.'}</p>
       <button type="submit" className="primary" disabled={sending||memoryBusy}>Зберегти <Check size={18}/></button>
       <div className="settings-actions"><button type="button" className="plain" onClick={()=>{setDraft(who);setStep(0);setView('create');closePanel()}}>Змінити персонажа</button></div>
       <MemorySettings memory={memory} remoteFacts={remoteFacts} remoteStatus={remoteStatus} onRemove={removeFact} onClear={resetMemory} busy={memoryBusy||sending}/>
