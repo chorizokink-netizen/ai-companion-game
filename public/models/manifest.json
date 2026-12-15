@@ -61,12 +61,12 @@
       },
       "maxActiveTriangles": 24868,
       "runtimeHairCardTriangles": {
-        "crop": 5328,
-        "sweep": 6096,
-        "bob": 6096,
-        "tied": 7440
+        "crop": 4736,
+        "sweep": 4736,
+        "bob": 4736,
+        "tied": 5888
       },
-      "maxRuntimeActiveTriangles": 28072,
+      "maxRuntimeActiveTriangles": 26520,
       "default": {
         "hair": "bob",
         "outfit": "home"
@@ -174,12 +174,12 @@
       },
       "maxActiveTriangles": 25475,
       "runtimeHairCardTriangles": {
-        "crop": 5328,
-        "sweep": 6096,
-        "bob": 6096,
-        "tied": 7440
+        "crop": 4752,
+        "sweep": 4640,
+        "bob": 4640,
+        "tied": 4600
       },
-      "maxRuntimeActiveTriangles": 28679,
+      "maxRuntimeActiveTriangles": 25991,
       "default": {
         "hair": "crop",
         "outfit": "home"

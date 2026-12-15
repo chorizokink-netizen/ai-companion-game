@@ -33,6 +33,7 @@ const rows = [
  ['Зачіска','Fryzura','Hairstyle'], ['Волосся','Włosy','Hair colour'], ['Вбрання','Strój','Outfit'],
  ['Колір одягу','Kolor ubrania','Clothing colour'], ['Увійти до кімнати','Wejdź do pokoju','Enter the room'],
  ['Коротка','Krótkie','Short'], ['Набік','Na bok','Side-swept'], ['Каре','Bob','Bob'], ['Зібрана','Spięte','Tied back'],
+ ['Кроп','Crop','Crop'], ['Проділ','Przedziałek','Side part'], ['Текстурна','Teksturowana','Textured'], ['Зачіс назад','Zaczesane do tyłu','Brushed back'],
  ['Домашнє','Domowy','Loungewear'], ['Светр','Sweter','Sweater'], ['Класичне','Klasyczny','Classic'], ['Спортивне','Sportowy','Sportswear'],
  ['Світла','Jasna','Light'], ['Тепла','Ciepła','Warm'], ['Мідна','Miedziana','Copper'], ['Темна','Ciemna','Dark'],
  ['Каштанове','Kasztanowy','Chestnut'], ['Темне','Ciemny','Dark'], ['Мідне','Miedziany','Copper'], ['Золотисте','Złocisty','Golden'],
