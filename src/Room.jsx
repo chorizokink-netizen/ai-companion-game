@@ -290,7 +290,7 @@ function ContactShade({anchor}) {
       fragmentShader="varying vec2 coord; void main(){vec2 p=coord*2.0-1.0;float fade=1.0-smoothstep(0.06,1.0,dot(p,p));gl_FragColor=vec4(0.12,0.09,0.07,0.15*fade*fade);}"/>
   </mesh>
 }
-function Pose({manifest,avatar,activity,speaking,preview}){
+function Pose({manifest,avatar,activity,speaking,preview,lowDetail}){
   const scene=activities[activity]??activities.room
   const anchor=manifest.room.anchors[scene.anchor]
   const male=avatar?.gender==='male'||avatar?.gender==='man'
@@ -301,7 +301,7 @@ function Pose({manifest,avatar,activity,speaking,preview}){
   if(!preview&&activity==='tea')yaw=teaYaw
   const clip=preview||activity==='room'?(speaking?'talk':'idle'):scene.clip
   return <group position={pos} rotation={[0,yaw,0]}>
-    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={preview?'preview':activity}/>
+    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={preview?'preview':activity} lowDetail={lowDetail}/>
   </group>
 }
 function Ready({notify}) {
@@ -322,7 +322,7 @@ function EveningWindow({manifest,revision}) {
     <meshBasicMaterial map={texture} toneMapped={false}/>
   </mesh>
 }
-function Scene({avatar,activity,speaking,preview,portrait,onReady,revision,contactShade}){
+function Scene({avatar,activity,speaking,preview,portrait,onReady,revision,contactShade,lowDetail}){
   const manifest=use(getManifest())
   return <>
     {preview&&!portrait?<Platform/>:<RoomModel manifest={manifest} activity={preview?'room':activity} revision={revision}/>}
@@ -331,7 +331,7 @@ function Scene({avatar,activity,speaking,preview,portrait,onReady,revision,conta
     {!preview&&activity==='movie'&&<MovieScreen/>}
     {contactShade&&['room','cook','paint'].includes(activity)&&
       <ContactShade anchor={manifest.room.anchors[activities[activity].anchor].position}/>}
-    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={preview&&!portrait}/>
+    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={preview&&!portrait} lowDetail={lowDetail}/>
     <Ready notify={onReady}/>
   </>
 }
@@ -380,7 +380,7 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
         <MobileFrameBudget enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
         <Frame settings={settings} revision={revision}/><Lights preview={preview&&!portrait} movie={!preview&&activity==='movie'}/>
         <Suspense fallback={null}>
-          <Scene avatar={avatar} activity={activity} speaking={speaking} preview={preview} portrait={preview&&portrait} onReady={notify} revision={revision} contactShade={mobileRoom&&pixelRatio>1}/>
+          <Scene avatar={avatar} activity={activity} speaking={speaking} preview={preview} portrait={preview&&portrait} onReady={notify} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80}/>
         </Suspense>
         {!preview&&<StaticRoomPass revision={revision}/>}
       </Canvas>
