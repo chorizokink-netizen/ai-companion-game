@@ -111,7 +111,7 @@ try {
  {
   const {context,page,button,send,ui}=await fresh('uk-UA');
   await button(ui.chat).click();
-  await expect(await send('Пофліртуй зі мною.')).not.toBeEmpty();
+  await expect(await send('Пофліртуй зі мною.')).toContainText('дружній');
   await capture(page,'04-uk-boundary');
   await context.close();
  }

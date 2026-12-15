@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath,pathToFileURL } from 'node:url';
-import { activityOf,clean,compose,demoReply } from './character.mjs';
+import { activityOf,clean,compose,demoReply,isRepeatedReply } from './character.mjs';
 import { createMemory,extractFacts,memoryOwner } from './memory.mjs';
 import { isNameQuestion,isProfileKind } from '../shared/profile-facts.mjs';
 import { blockedReply,isCrisis,isSexual,isUnderage,languageOf } from './policy.mjs';
@@ -181,7 +181,7 @@ export function createApp(config, fetcher = fetch) {
       if (inflight >= 2 || starts.length >= config.perMinute) return send(429, {error:'TRY_AGAIN_LATER'}, {'retry-after':'60'});
       starts.push(now);
       if (isNameQuestion(message)) {
-        return send(200,{reply:demoReply(message,language,activityOf(input),[],[{kind:'name',text:memory.name(owner)}]),mode,language});
+        return send(200,{reply:demoReply(message,language,activityOf(input),[],[{kind:'name',text:memory.name(owner)}],input),mode,language});
       }
       inflight++;
       const extracted = extractFacts(message);
@@ -198,10 +198,13 @@ export function createApp(config, fetcher = fetch) {
         let reply;
         let replyMode = mode;
         if (mode === 'live') {
-          try { reply = await generate(config,compose(input,message,mergedFacts,activity,language),fetcher); }
+          try {
+            reply = await generate(config,compose(input,message,mergedFacts,activity,language),fetcher);
+            if (isRepeatedReply(reply,input)) { reply = ''; replyMode = 'demo'; }
+          }
           catch { replyMode = 'demo'; }
         }
-        if (!reply) reply = demoReply(message,language,activity,extracted,facts);
+        if (!reply) reply = demoReply(message,language,activity,extracted,facts,input);
         if (isSexual(reply) && replyMode === 'live') return send(200,
           {reply:blockedReply('sexual',language),mode:replyMode,language,blocked:'sexual'});
         if (!pending.cancelled) {
