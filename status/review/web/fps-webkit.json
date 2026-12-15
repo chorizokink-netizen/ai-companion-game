@@ -1,0 +1,168 @@
+{
+  "source": "http://127.0.0.1:4173/ai-companion-game/",
+  "browser": "Playwright WebKit 26.0, iPhone 13 viewport emulation",
+  "host": "linux x64",
+  "renderingEnvironment": {
+    "forcedMesaSoftware": true,
+    "mesaGalliumDriver": "llvmpipe",
+    "linuxDriDevicePresent": false,
+    "reportedRendererCanBeMasked": true
+  },
+  "methodology": "Foreground scene, 2 s warm-up. Wall-clock rate of requestAnimationFrame ticks containing at least one WebGL color-buffer clear. Measures WebGL submissions, not presentation timestamps or iPhone hardware.",
+  "sampleMs": 9000,
+  "targetFps": 30,
+  "allScenesAtTarget": false,
+  "physicalIPhoneVerified": false,
+  "scenes": [
+    {
+      "id": "room",
+      "submittedFrameTicks": 222,
+      "rawColorClears": 222,
+      "durationMs": 9029,
+      "framesPerSecond": 24.59,
+      "p95FrameMs": 50,
+      "over33msIntervals": 196,
+      "backingSize": [
+        356,
+        518
+      ],
+      "cssSize": [
+        356,
+        518
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "devicePixelRatio": 3,
+      "reportedRenderer": "Apple GPU",
+      "antialias": true,
+      "webglVersion": "WebGL 2.0"
+    },
+    {
+      "id": "movie",
+      "submittedFrameTicks": 225,
+      "rawColorClears": 225,
+      "durationMs": 9007,
+      "framesPerSecond": 24.98,
+      "p95FrameMs": 47,
+      "over33msIntervals": 222,
+      "backingSize": [
+        356,
+        518
+      ],
+      "cssSize": [
+        356,
+        518
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "devicePixelRatio": 3,
+      "reportedRenderer": "Apple GPU",
+      "antialias": true,
+      "webglVersion": "WebGL 2.0"
+    },
+    {
+      "id": "cook",
+      "submittedFrameTicks": 228,
+      "rawColorClears": 228,
+      "durationMs": 9002,
+      "framesPerSecond": 25.33,
+      "p95FrameMs": 47,
+      "over33msIntervals": 225,
+      "backingSize": [
+        356,
+        518
+      ],
+      "cssSize": [
+        356,
+        518
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "devicePixelRatio": 3,
+      "reportedRenderer": "Apple GPU",
+      "antialias": true,
+      "webglVersion": "WebGL 2.0"
+    },
+    {
+      "id": "paint",
+      "submittedFrameTicks": 231,
+      "rawColorClears": 231,
+      "durationMs": 9010,
+      "framesPerSecond": 25.64,
+      "p95FrameMs": 45,
+      "over33msIntervals": 226,
+      "backingSize": [
+        356,
+        518
+      ],
+      "cssSize": [
+        356,
+        518
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "devicePixelRatio": 3,
+      "reportedRenderer": "Apple GPU",
+      "antialias": true,
+      "webglVersion": "WebGL 2.0"
+    },
+    {
+      "id": "game",
+      "submittedFrameTicks": 239,
+      "rawColorClears": 239,
+      "durationMs": 9029,
+      "framesPerSecond": 26.47,
+      "p95FrameMs": 43,
+      "over33msIntervals": 225,
+      "backingSize": [
+        356,
+        518
+      ],
+      "cssSize": [
+        356,
+        518
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "devicePixelRatio": 3,
+      "reportedRenderer": "Apple GPU",
+      "antialias": true,
+      "webglVersion": "WebGL 2.0"
+    },
+    {
+      "id": "tea",
+      "submittedFrameTicks": 236,
+      "rawColorClears": 236,
+      "durationMs": 9000,
+      "framesPerSecond": 26.22,
+      "p95FrameMs": 47,
+      "over33msIntervals": 217,
+      "backingSize": [
+        356,
+        518
+      ],
+      "cssSize": [
+        356,
+        518
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "devicePixelRatio": 3,
+      "reportedRenderer": "Apple GPU",
+      "antialias": true,
+      "webglVersion": "WebGL 2.0"
+    }
+  ]
+}

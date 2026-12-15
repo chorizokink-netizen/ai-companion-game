@@ -37,10 +37,11 @@ function skinFinish(mat,male){
         }
         float skinPore(vec3 p) {
           vec3 q = p*680.0;
+          float footprint = max(length(dFdx(q)),length(dFdy(q)));
+          if (footprint>=0.93) return 0.0;
           vec3 f = fract(q)-0.5;
           float seed = skinHash(floor(q));
           f -= (seed-0.5)*vec3(0.35,-0.23,0.28);
-          float footprint = max(length(dFdx(q)),length(dFdy(q)));
           return (1.0-smoothstep(0.04,0.36,length(f))) * (0.50+seed*0.50)
             * (1.0-smoothstep(0.24,0.93,footprint));
         }
@@ -104,9 +105,10 @@ function homeFabricFinish(mat){
         #endif
         vec3 q = vClothRest*vec3(318.0,300.0,367.0);
         float blend = 1.0-smoothstep(0.26,0.87,length(fwidth(q)));
-        float loops = cos(q.y*6.28318)*cos((q.x+q.z+sin(q.y*6.28318)*0.15)*6.28318);
+        float yarn = 0.0;
+        if(blend>0.0) yarn = blend*cos(q.y*6.28318)*cos((q.x+q.z+sin(q.y*6.28318)*0.15)*6.28318);
         float slub = sin(q.y*0.53+sin(q.x*0.23+q.z*0.5)*1.5);
-        diffuseColor.rgb *= 1.0 + loops*0.043*blend + slub*0.026;
+        diffuseColor.rgb *= 1.0 + yarn*0.043 + slub*0.026;
       `)
   }
   mat.customProgramCacheKey=()=> 'home-cotton-v4'

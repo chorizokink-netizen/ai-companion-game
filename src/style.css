@@ -33,3 +33,26 @@ html[data-native-android] .settings-form {
   min-height:0;
   overscroll-behavior:contain;
 }
+
+/* Web loading and update status. The opaque slate masks WebGL's first frame. */
+.scene-loader{position:absolute;inset:0;z-index:2;display:grid;align-content:center;justify-items:center;gap:8px;overflow:hidden;padding:18px;color:#f6e5cb;background:radial-gradient(ellipse at 50% 27%,#3d5144 0%,#26372f 49%,#1e2b25 100%);text-align:center;opacity:1;transition:opacity 180ms ease;pointer-events:none}
+.scene-loader-done{opacity:0}
+.scene-load-art{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;width:62px;height:53px;padding:5px;border:1px solid #e8c89c72;border-radius:12px 12px 7px 7px;box-shadow:0 10px 24px #17231e8f;margin-bottom:8px;transform:rotate(-4deg);background:#253a32}
+.scene-load-art i{border-radius:3px;background:linear-gradient(145deg,#b3865e,#dcbf86)}
+.scene-load-art i:nth-child(2){background:radial-gradient(circle at 68% 32%,#ecd1a0 0 15%,transparent 17%),linear-gradient(145deg,#667f72,#3f6257)}
+.scene-load-art i:nth-child(3){background:linear-gradient(145deg,#496356,#758678)}
+.scene-load-art i:nth-child(4){background:linear-gradient(145deg,#9a7160,#ddac79)}
+.scene-load-kicker{display:flex;align-items:center;gap:6px;color:#f3cb98;font-weight:750;font-size:10px;letter-spacing:.18em}
+.scene-load-kicker span{width:5px;height:5px;border-radius:100%;background:#dfad75}
+.scene-loader h2{color:#fcebd1;font:400 clamp(24px,6.6vw,32px)/1.07 Georgia,serif;margin:1px 0}
+.scene-loader p{font-size:12px;color:#e5d6c1;margin:0}
+.scene-load-meter{display:flex;align-items:center;gap:9px;width:min(205px,75%);margin-top:5px;color:#f5dcad;font-size:12px;font-variant-numeric:tabular-nums}
+.scene-load-meter span{min-width:34px;text-align:right}
+.scene-load-meter progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:6px;border:0;border-radius:10px;overflow:hidden;background:#1a2a23;accent-color:#e9ba88}
+.scene-load-meter progress::-webkit-progress-bar{background:#1a2a23}
+.scene-load-meter progress::-webkit-progress-value{background:linear-gradient(90deg,#c98962,#ebbc86);border-radius:10px}
+.scene-load-meter progress::-moz-progress-bar{background:#e8b786;border-radius:10px}
+.scene-unavailable{display:grid;place-items:center;height:100%;background:#36534e;color:#f8e6ce;padding:1rem;text-align:center}
+.pwa-toast{position:fixed;z-index:20;top:calc(68px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #e9c69185;border-radius:999px;background:#283a2f;color:#f8e6cb;box-shadow:0 8px 26px #0f191477;font-size:13px;font-weight:700;pointer-events:none;animation:toast-in 180ms ease-out both}
+@keyframes toast-in{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.scene-loader{transition:none}.pwa-toast{animation:none}}
