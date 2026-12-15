@@ -11,6 +11,9 @@ const minute = 60_000;
 export function loadConfig(file = envFile) {
   // Read only our file: an inherited PORT, ACCESS_TOKEN, etc. must not silently win.
   const env = parseEnv(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+  if ((env.PROVIDER ?? 'ollama') !== 'ollama' || (env.OLLAMA_URL ?? 'http://127.0.0.1:11434') !== 'http://127.0.0.1:11434') {
+    throw new Error('PC setup requires Ollama on 127.0.0.1:11434');
+  }
   const config = configFromEnv({ ...env, MEMORY_DB: env.MEMORY_DB || defaultMemory });
   if (!/^[0-9a-f]{64}$/i.test(config.token)) throw new Error('ACCESS_TOKEN is required');
   if (config.origins.size === 0) throw new Error('ALLOWED_ORIGINS is required');
@@ -77,6 +80,12 @@ export async function probe(config, publicUrl, fetcher = fetch) {
 
 async function main(args) {
   const config = loadConfig();
+  if (args.length === 1 && args[0] === '--install-model') {
+    // This value becomes one executable argument, never a PowerShell command.
+    if (!/^[a-z0-9][a-z0-9_.-]*:[a-z0-9][a-z0-9_.-]*$/i.test(config.model)) throw new Error('A named Ollama model and tag are required');
+    console.log(config.model);
+    return;
+  }
   if (args.length === 1 && args[0] === '--port') { console.log(config.port); return; }
   if (args[0] === '--probe' && args.length <= 2) {
     try { if (!await probe(config, args[1])) process.exitCode = 1; }

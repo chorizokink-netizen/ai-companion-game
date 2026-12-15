@@ -3,9 +3,23 @@ param([switch]$Disable)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $taskName = 'TykhoVdoma-PC-Server'
+. (Join-Path $PSScriptRoot 'common.ps1')
 try {
+    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+    $existing = Get-ScheduledTask -TaskName $taskName -TaskPath '\' -ErrorAction SilentlyContinue
+    if ($existing) {
+        $principalId = $existing.Principal.UserId
+        $sid = if ($principalId -match '^S-1-') { [Security.Principal.SecurityIdentifier]::new($principalId) } else {
+            [Security.Principal.NTAccount]::new($principalId).Translate([Security.Principal.SecurityIdentifier])
+        }
+        $actions = @($existing.Actions)
+        if ($sid.Value -ne $identity.User.Value -or $actions.Count -ne 1 -or
+            $actions[0].Arguments -notmatch '(?i)-File\s+"[^"]+[\/]start\.ps1"\s*$' -or
+            $existing.Description -ne 'Starts the Tykho Vdoma local game server at Windows sign-in.') {
+            throw 'The existing scheduled task does not belong to this PC-server setup and was left untouched.'
+        }
+    }
     if ($Disable) {
-        $existing = Get-ScheduledTask -TaskName $taskName -TaskPath '\' -ErrorAction SilentlyContinue
         if ($existing) {
             Disable-ScheduledTask -TaskName $taskName -TaskPath '\' | Out-Null
             Write-Host 'Автозапуск вимкнено. Якщо сервер зараз працює, зупиніть його вікно через Ctrl+C.'
@@ -13,13 +27,14 @@ try {
         exit 0
     }
 
-    $account = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+    Assert-PcPrivateEnv (Join-Path $PSScriptRoot '.env')
+    $account = $identity.Name
     $powershell = Join-Path $PSHOME 'powershell.exe'
     if (-not (Test-Path -LiteralPath $powershell -PathType Leaf)) {
         $powershell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
     }
     $script = Join-Path $PSScriptRoot 'start.ps1'
-    $action = New-ScheduledTaskAction -Execute $powershell -Argument ('-NoLogo -NoProfile -ExecutionPolicy Bypass -File "' + $script + '"') -WorkingDirectory $PSScriptRoot
+    $action = New-ScheduledTaskAction -Execute $powershell -Argument ('-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -File "' + $script + '"') -WorkingDirectory $PSScriptRoot
     $trigger = New-ScheduledTaskTrigger -AtLogOn -User $account
     $principal = New-ScheduledTaskPrincipal -UserId $account -LogonType Interactive -RunLevel Limited
     $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -RestartCount 20 -RestartInterval (New-TimeSpan -Minutes 1) -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries

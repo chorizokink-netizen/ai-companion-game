@@ -10,6 +10,7 @@ function Install-PcPackage {
     if (-not $winget) { throw 'Потрібен App Installer з Microsoft Store. Встановіть або оновіть його, тоді повторіть.' }
     Write-Host "Встановлення: $Id"
     & $winget.Source install --id $Id --exact --source winget --accept-package-agreements --accept-source-agreements | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "winget failed to install $Id (exit $LASTEXITCODE)." }
     try { return (Find-PcExecutable -Name $Name) }
     catch { throw "Не вдалося знайти $Name після winget. Якщо інсталяція завершилась, відкрийте новий PowerShell і повторіть." }
 }
@@ -25,6 +26,7 @@ try {
         $winget = Get-Command winget.exe -CommandType Application -ErrorAction SilentlyContinue
         if (-not $winget) { throw 'Для оновлення Node.js потрібен App Installer з Microsoft Store.' }
         & $winget.Source upgrade --id OpenJS.NodeJS.LTS --exact --source winget --accept-package-agreements --accept-source-agreements | Out-Host
+        if ($LASTEXITCODE -ne 0) { throw 'winget could not upgrade Node.js.' }
         $node = Find-PcExecutable -Name 'node.exe'
         if (-not (Test-PcNodeVersion $node)) { throw 'Потрібен Node.js LTS версії 22.15 або новіший. Оновіть його через winget upgrade --id OpenJS.NodeJS.LTS --exact.' }
     }
@@ -39,15 +41,16 @@ try {
         $token = [BitConverter]::ToString($bytes).Replace('-', '').ToLowerInvariant()
         $template = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '.env.example'))
         $data = [Text.Encoding]::UTF8.GetBytes($template.Replace('__GENERATE_ACCESS_TOKEN__', $token))
-        # CreateNew protects a configuration created by another install in parallel.
-        $file = [IO.File]::Open($envPath, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
-        try { $file.Write($data, 0, $data.Length) } finally { $file.Dispose() }
+        New-PcPrivateEnv -Path $envPath -Data $data
     }
 
-    $cfg = & $node -e 'const fs=require("node:fs"),u=require("node:util");const c=u.parseEnv(fs.readFileSync(process.argv[1],"utf8"));if(!/^[a-f0-9]{64}$/i.test(c.ACCESS_TOKEN??"")||!/^[a-z0-9][a-z0-9_.-]*:[a-z0-9][a-z0-9_.-]*$/i.test(c.MODEL??"")||c.OLLAMA_URL!=="http://127.0.0.1:11434"||c.PROVIDER!=="ollama"){process.exit(1)}console.log(c.MODEL)' $envPath
+    Assert-PcPrivateEnv $envPath
+    $entry = Join-Path $PSScriptRoot 'pc-api.mjs'
+    $cfg = (& $node $entry --install-model | Out-String).Trim()
     if ($LASTEXITCODE -ne 0 -or -not $cfg) {
         throw 'Наявний .env не змінено. Перевірте токен, модель і локальну адресу за шаблоном .env.example.'
     }
+    Assert-PcOllamaLoopback
     Set-PcOllamaEnvironment
     function Test-LocalOllama {
         try {
@@ -56,6 +59,7 @@ try {
         } catch { return $false }
     }
     if (-not (Test-LocalOllama)) {
+        if (@(Get-NetTCPConnection -State Listen -LocalPort 11434 -ErrorAction SilentlyContinue).Count) { throw 'Порт 11434 зайнятий іншим процесом.' }
         $child = Start-Process -FilePath $ollama -ArgumentList 'serve' -WindowStyle Hidden -PassThru
         $deadline = (Get-Date).AddSeconds(30)
         while (-not (Test-LocalOllama)) {

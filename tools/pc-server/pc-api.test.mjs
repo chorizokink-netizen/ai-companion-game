@@ -30,6 +30,19 @@ test('only the local dotenv determines access; missing token refuses startup', a
   }
 });
 
+test('PC configuration refuses nonlocal provider modes and mappings', async t => {
+  const dir=await mkdtemp(join(tmpdir(),'tykho-pc-config-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const file=join(dir,'.env');
+  const baseline='ALLOWED_ORIGINS='+origin+'\nACCESS_TOKEN='+token+'\n';
+  for(const disallowed of ['PROVIDER=demo','OLLAMA_URL=http://localhost:11434','OLLAMA_URL=http://127.0.0.1:8080']){
+    await writeFile(file,baseline+disallowed+'\n');
+    assert.throws(()=>loadConfig(file),/requires Ollama/);
+  }
+  await writeFile(file,baseline+'PROVIDER=ollama\nOLLAMA_URL=http://127.0.0.1:11434\n');
+  assert.equal(loadConfig(file).host,'127.0.0.1');
+});
+
 test('loopback API: CORS, token, age gate, Ukrainian provider request and global 429', async t => {
   let tick = 0, calls = 0;
   const config = configFromEnv(env);

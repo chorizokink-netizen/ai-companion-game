@@ -15,7 +15,7 @@ function Start-PcChild {
     $info.RedirectStandardError = $Capture.IsPresent
     if ($TunnelEnvironment) {
         foreach ($key in @($info.EnvironmentVariables.Keys)) {
-            if ($key -match '^(TUNNEL_|CLOUDFLARED_)') { $info.EnvironmentVariables.Remove($key) }
+            if ($key -match '^(TUNNEL_|CLOUDFLARED_|ACCESS_TOKEN$|OPENAI_API_KEY$|ANTHROPIC_API_KEY$|GEMINI_API_KEY$)') { $info.EnvironmentVariables.Remove($key) }
         }
     }
     [System.Diagnostics.Process]::Start($info)
@@ -54,6 +54,7 @@ try {
         return
     }
 
+    Assert-PcPrivateEnv (Join-Path $PSScriptRoot '.env')
     $node = Find-PcExecutable -Name 'node.exe'
     $ollama = Find-PcExecutable -Name 'ollama.exe'
     $cloudflared = Find-PcExecutable -Name 'cloudflared.exe'
@@ -65,7 +66,9 @@ try {
     $port = [int]$portText
     $runtime = Join-Path $PSScriptRoot '.runtime'
     $status = Join-Path $runtime 'current-url.txt'
+    Assert-PcNotLinked $runtime
     [void][System.IO.Directory]::CreateDirectory($runtime)
+    Assert-PcNotLinked $status
     [System.IO.File]::WriteAllText($status, '')
     $runningStatus = $status
 
@@ -88,8 +91,8 @@ try {
             $ollamaReady = Test-Ollama
         } until ($ollamaReady -or [DateTime]::UtcNow -ge $end)
         if (-not $ollamaReady) { throw 'Ollama не відповіла вчасно.' }
-        Assert-PcOllamaLoopback
     }
+    Assert-PcOllamaLoopback
     if (@(Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue).Count) {
         throw "Порт $port уже зайнятий. Закрийте інший сервер гри або змініть PORT у .env."
     }
@@ -110,7 +113,15 @@ try {
     # An explicit empty config isolates the Quick Tunnel from any existing
     # personal Cloudflare configuration without removing or changing it.
     $config = Join-Path $runtime 'quick-tunnel.yml'
-    [System.IO.File]::WriteAllText($config, "{}`n")
+    Assert-PcNotLinked $config
+    if (Test-Path -LiteralPath $config) {
+        if ([System.IO.File]::ReadAllText($config).Trim() -ne '{}') {
+            throw 'Unexpected Quick Tunnel config. The existing file was not changed.'
+        }
+    } else {
+        $configFile = [IO.File]::Open($config, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
+        try { $configFile.Write([byte[]](123,125,10), 0, 3) } finally { $configFile.Dispose() }
+    }
     $arguments = "tunnel --config `"$config`" --no-autoupdate --protocol http2 --loglevel info --url http://127.0.0.1:$port"
     $tunnel = Start-PcChild -File $cloudflared -Arguments $arguments -Capture -TunnelEnvironment
     $owned.Add($tunnel)
