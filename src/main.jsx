@@ -10,6 +10,7 @@ import {endpoint,serverRequest} from './ai/server.js';
 import {speakLine,startRecognition,stopSpeech,unlockSpeech} from './ai/voice.js';
 import {backDestination,isAndroidApp,isTextEditor,listenForAndroidBack,nativePlugin,trackAndroidViewport} from './ai/platform.js';
 import MemorySettings from './ai/MemorySettings.jsx';
+import ReminderSettings from './ai/ReminderSettings.jsx';
 import './style.css';
 
 const icons=[Clapperboard,CookingPot,Palette,Dices,CupSoda];
@@ -275,7 +276,9 @@ function App(){
       <p className="settings-note">Якщо сервер недоступний, гра відповідає локально. Підключений сервер отримує повідомлення і зберігає короткі факти; локальні демо-нотатки на сервер не надсилаються. Поточні дані профілю можуть лишатися на пристрої для демо-режиму. {isAndroidApp()?'Для голосового введення застосунок користується службою розпізнавання Android, якщо вона доступна.':'Голосове введення залежить від браузера й може використовувати його сервіс розпізнавання.'}</p>
       <button type="submit" className="primary" disabled={sending||memoryBusy}>Зберегти <Check size={18}/></button>
       <div className="settings-actions"><button type="button" className="plain" onClick={()=>{setDraft(who);setStep(0);setView('create');closePanel()}}>Змінити персонажа</button></div>
+      <ReminderSettings/>
       <MemorySettings memory={memory} remoteFacts={remoteFacts} remoteStatus={remoteStatus} onRemove={removeFact} onClear={resetMemory} busy={memoryBusy||sending}/>
+      <a className="settings-note" href="./privacy.html">Політика конфіденційності</a>
       {modeNote&&<div role="status" className="settings-note">{modeNote}</div>}
     </form>}
   </section>}

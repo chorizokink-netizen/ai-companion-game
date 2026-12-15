@@ -1,0 +1,11 @@
+<resources>
+    <string name="daily_reminder_channel">Daily reminders</string>
+    <string name="daily_reminder_description">An optional reminder around the time you chose.</string>
+    <string-array name="daily_reminder_ideas">
+        <item>If you feel like it, make tonight a movie night.</item>
+        <item>Have a moment? Try a cup of tea by the window.</item>
+        <item>An idea for tonight: pick a color and paint for a while.</item>
+        <item>Feel like a board game? Play a round whenever it suits you.</item>
+        <item>An idea for a quiet evening: cook something together.</item>
+    </string-array>
+</resources>

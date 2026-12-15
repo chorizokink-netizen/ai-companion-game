@@ -12,9 +12,16 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(CompanionSpeechPlugin.class);
+        registerPlugin(DailyReminderPlugin.class);
         SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
         hideSystemBars();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        DailyReminder.ensureScheduled(this);
     }
 
     @Override

@@ -1,0 +1,33 @@
+# Політика конфіденційності «Тихо вдома»
+
+Дата набрання чинності: 15 грудня 2026 року. Ця політика описує застосунок «Тихо вдома» (com.lppl.tyhovdoma) і його вебверсію. Гра призначена лише для осіб від 18 років.
+
+## Що лишається на пристрої
+
+Гра зберігає налаштування персонажа й застосунку, підтвердження віку, мову, адресу вибраного сервера, недавню історію чату та короткі факти пам’яті, наприклад ім’я, місто чи вподобання, про які ти розповів або розповіла. Деякі поточні факти профілю можуть лишатися і на пристрої, і на під’єднаному сервері, щоб гра могла згадати їх у демо-режимі. Токен під’єднання використовується в поточному сеансі й не зберігається в локальній історії чи як постійне налаштування гри.
+
+Якщо ввімкнути щоденне нагадування, Android зберігає обрану годину, стан нагадування та службові дані його розкладу на пристрої. Нагадування працює без сервера й не додає до тексту твоє ім’я чи повідомлення з чату.
+
+## Що надсилається на сервер
+
+У демо-режимі без під’єднаного сервера повідомлення не надсилаються на сервер гри. Якщо ти під’єднуєш сумісний сервер, він отримує введене повідомлення, короткий контекст чат-сеансу й заняття, відомості про вигаданого компаньйона та випадковий ідентифікатор для доступу до твоєї пам’яті. Для під’єднання може знадобитися токен. Надсилай його лише довіреному серверу. Сервер гри зберігає короткі факти в базі SQLite, а не повну історію чату; записи пов’язані з хешем випадкового ідентифікатора. Кризові повідомлення гра не записує в пам’ять.
+
+Якщо на власному сервері ввімкнено хмарного провайдера ШІ або тунель, ці сервіси можуть обробляти дані, потрібні для встановлення з’єднання чи відповіді. На них поширюються їхні правила. Голосові функції необов’язкові: після дозволу мова обробляється системною службою розпізнавання чи озвучення; залежно від пристрою вона може використовувати мережу. Гра не зберігає аудіозаписів і не надсилає їх на сервер гри. Вебверсія розміщена на GitHub Pages; хостинг може обробляти стандартні мережеві дані, наприклад IP-адресу.
+
+## Строк зберігання та видалення
+
+Гра зберігає обмежену недавню історію; локальні дані лишаються, доки ти їх не очистиш або не видалиш дані застосунку. Актуальні факти пам’яті лишаються до заміни, видалення або автоматичного витіснення старих записів за лімітом. У меню «Налаштування → Що пам’ятає компаньйон» можна видалити окремі факти або вибрати «Очистити пам’ять та історію». Для видалення серверних фактів сервер має бути доступним і, за потреби, ти маєш повторно ввести токен. Якщо гра повідомляє, що серверне видалення не вдалося, під’єднайся знову або звернись до адміністратора сервера. Видалення застосунку чи даних сайту не стирає копії на сервері або в його резервних копіях.
+
+Доступ до мікрофона та сповіщень можна відкликати в налаштуваннях Android. Гра не продає персональні дані та не використовує їх для реклами. Для запитань про дані звернися до [супровідників проєкту](https://github.com/chorizokink-netizen/ai-companion-game/issues). Цей канал публічний: не публікуй там токени, повідомлення з чату чи інші особисті відомості.
+
+## English summary
+
+The app is for adults 18+. Your device stores settings, recent chat history, short remembered facts and optional local reminder settings. Demo chat without a connected server does not send messages to a game server. If you connect your own server, chat and contextual data are sent there; the server stores short facts in SQLite rather than full chat history. Optional AI services, tunnels and device speech providers may process data under their own policies. The app does not record or upload audio to its own game server, sell personal data or use it for advertising.
+
+Use Settings to delete individual facts or clear memory and recent chat history. Server deletion requires a reachable server and may require its token; uninstalling the app does not delete server data or backups. Questions: [project maintainers](https://github.com/chorizokink-netizen/ai-companion-game/issues). Do not share private information in public issues.
+
+## Podsumowanie po polsku
+
+Gra jest przeznaczona dla osób 18+. Urządzenie zapisuje ustawienia, ostatnią historię rozmów, krótkie fakty i opcjonalne ustawienia przypomnień. Działający bez połączenia tryb demonstracyjny nie przesyła wiadomości do serwera gry. Po podłączeniu własnego serwera otrzyma on wiadomości i kontekst rozmowy, a krótkie fakty zapisze w SQLite zamiast pełnej historii. Opcjonalne usługi AI, tunele i systemowe usługi głosowe mają własne zasady przetwarzania danych. Gra nie wysyła nagrań audio na własny serwer, nie sprzedaje danych i nie używa ich do celów reklamowych.
+
+W ustawieniach można usunąć poszczególne fakty albo wyczyścić pamięć i historię. Usunięcie danych z serwera wymaga połączenia i może wymagać ponownego podania tokenu. Odinstalowanie gry nie usuwa danych z serwera ani jego kopii zapasowych. Pytania: [opiekunowie projektu](https://github.com/chorizokink-netizen/ai-companion-game/issues). Nie udostępniaj danych osobowych w publicznych zgłoszeniach.
