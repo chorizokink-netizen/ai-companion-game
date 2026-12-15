@@ -1,0 +1,33 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium · iPhone 13 viewport emulation (not physical iPhone)",
+  "shots": [
+    "01-character.png",
+    "02-room.png",
+    "03-chat.png",
+    "04-movie.png",
+    "05-cook.png",
+    "06-paint.png",
+    "07-game.png",
+    "08-tea.png",
+    "09-safety.png"
+  ],
+  "passed": [
+    "18+ gate",
+    "avatar options",
+    "3D scene visible on each screen",
+    "chat and remembered name/fact",
+    "five activities",
+    "safety numbers & no crisis storage",
+    "API failure fallback",
+    "PWA offline reload under GitHub project path"
+  ],
+  "untested": [
+    "physical iPhone FPS",
+    "Safari mic permission and on-device voices",
+    "public deployment"
+  ]
+}
