@@ -32,7 +32,7 @@ try{
  browser=await webkit.launch({
   ...(process.env.WEBKIT_BIN?{executablePath:process.env.WEBKIT_BIN}:{}),
  });
- const page=await browser.newPage({...devices['iPhone 13'],locale:'uk-UA',viewport:{width:390,height:844},serviceWorkers:'block'});
+ const page=await browser.newPage({...devices['iPhone 13'],locale:'uk-UA',...(process.env.REVIEW_FPS_VIEWPORT==='browser'?{}:{viewport:{width:390,height:844}}),serviceWorkers:'block'});
  const errors=[];
 
  page.on('pageerror',error=>errors.push(String(error)));
