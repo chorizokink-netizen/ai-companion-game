@@ -8,7 +8,7 @@ import Avatar from './Avatar.jsx'
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
 function getManifest(){
-  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=4`).then(r=>{
+  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=5`).then(r=>{
     if(!r.ok)throw Error('Could not load 3D asset manifest')
     return r.json()
   })
@@ -29,7 +29,9 @@ const activities = {
   tea:   {anchor:'Anchor_Tea', clip:'drink_tea',     eye:[ .07,1.24,.83], focus:[2.43,.79,-.88], fov:38},
 }
 const previewCamera = {eye:[.34,1.24,3.33],focus:[0,.90,0],fov:36}
-const portraitCamera = {eye:[.245,1.633,.648],focus:[0,1.602,.015],fov:33}
+// Close-up in the actual room, just in front of Anchor_Spawn. Match the
+// standing avatar's eye level without using a short, distorting portrait lens.
+const portraitCamera = {eye:[.062,1.654,2.823],focus:[-.158,1.618,2.06],fov:30}
 const teaSeat = [2.20,.008,-1.17]
 const teaYaw = -.16
 const labels={room:'дім',movie:'кіно',cook:'кухня',paint:'малювання',game:'настільна гра',tea:'чай'}
@@ -257,23 +259,23 @@ function EveningWindow({manifest}) {
     <meshBasicMaterial map={texture} toneMapped={false}/>
   </mesh>
 }
-function Scene({avatar,activity,speaking,preview,onReady}){
+function Scene({avatar,activity,speaking,preview,portrait,onReady}){
   const manifest=use(getManifest())
   return <>
-    {preview?<Platform/>:<RoomModel manifest={manifest} movie={activity==='movie'}/>}
-    {!preview&&manifest.room.windowView&&<Suspense fallback={null}><EveningWindow manifest={manifest}/></Suspense>}
-    {!preview&&<LivingBackdrop/>}
+    {preview&&!portrait?<Platform/>:<RoomModel manifest={manifest} movie={!preview&&activity==='movie'}/>}
+    {(!preview||portrait)&&manifest.room.windowView&&<Suspense fallback={null}><EveningWindow manifest={manifest}/></Suspense>}
+    {(!preview||portrait)&&<LivingBackdrop/>}
     {!preview&&activity==='movie'&&<MovieScreen/>}
-    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={preview}/>
+    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={preview&&!portrait}/>
     <Ready notify={onReady}/>
   </>
 }
 function Lights({movie,preview}) {
   return <>
     <hemisphereLight args={[movie?'#b4d2ec':'#fff2e0',movie?'#625467':'#89715d',movie?1.40:1.70]}/>
-    <directionalLight position={[-3,5,4]} color={movie?'#e4e9ff':'#fff1d2'} intensity={movie?1.48:2.2}/>
+    <directionalLight position={movie?[-3,5,4]:[-2.8,4.0,5.5]} color={movie?'#e4e9ff':'#fff4e8'} intensity={movie?1.48:1.98}/>
     {movie&&<pointLight position={[movieScreen.x-.19,movieScreen.y+.04,movieScreen.z]} color='#b6d2fb' intensity={18} distance={7} decay={2}/>}
-    <directionalLight position={[3,2,-3]} color='#b6d6ef' intensity={preview?1.35:.85}/>
+    <directionalLight position={movie||preview?[3,2,-3]:[3,2.4,1.8]} color={movie||preview?'#b6d6ef':'#d7e5ef'} intensity={preview?1.35:movie?.85:.78}/>
   </>
 }
 function Platform(){
@@ -293,16 +295,16 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
   const [ready,setReady]=useState(false)
   const [portrait,setPortrait]=useState(false)
   const settings=preview?(portrait?portraitCamera:previewCamera):(activities[activity]??activities.room)
-  return <div className="companion-canvas" data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden'}} role={preview?"group":"img"}
+  return <div className="companion-canvas" data-portrait-light={preview&&portrait?'room':undefined} data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden'}} role={preview?"group":"img"}
     aria-label={preview?'Тривимірний персонаж':`Тривимірна кімната: ${labels[activity]??labels.room}`}>
     <SceneBoundary fallback={<Fallback/>}>
       <Canvas camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[1,1.25]}
         style={{width:'100%',height:'100%',touchAction:'auto'}}
         gl={{alpha:false,antialias:true,powerPreference:'high-performance'}} fallback={<Fallback/>}>
-        <color attach="background" args={[preview?'#36564e':'#625950']}/>
-        <Frame settings={settings}/><Lights preview={preview} movie={!preview&&activity==='movie'}/>
+        <color attach="background" args={[preview&&!portrait?'#36564e':'#625950']}/>
+        <Frame settings={settings}/><Lights preview={preview&&!portrait} movie={!preview&&activity==='movie'}/>
         <Suspense fallback={null}>
-          <Scene avatar={avatar} activity={activity} speaking={speaking} preview={preview} onReady={setReady}/>
+          <Scene avatar={avatar} activity={activity} speaking={speaking} preview={preview} portrait={preview&&portrait} onReady={setReady}/>
         </Suspense>
       </Canvas>
     </SceneBoundary>

@@ -119,3 +119,7 @@ The JSON manifests/locks and the Python, JavaScript and Markdown build and integ
 
 - The home outfit GLBs are derivatives of the same CC0 meshes and maps listed above. The fitted cuts, cotton normal-map weave and wrinkle adjustments are original project work.
 - The runtime hair-card geometry and procedural RGBA atlas, skin microstructure shader, and the animated fictional film image on the TV are original project work. No external film material or new third-party file was added.
+
+## Web scene v5
+
+- The alpha-card texture and layouts, facial deformation and stubble, and optical eye material are original scene work. Hair roots use samples from the previously listed CC0 head mesh; iris fibers and capillaries use the same listed CC0 eye maps. No new external file was added.

@@ -1,6 +1,6 @@
 import React, {Suspense, useEffect, useLayoutEffect, useMemo, useRef} from 'react'
 import {useFrame, useLoader} from '@react-three/fiber'
-import {AnimationMixer, Color, Float32BufferAttribute, MathUtils, Skeleton} from 'three'
+import {AnimationMixer, Color, MathUtils, Skeleton} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js'
@@ -8,6 +8,8 @@ import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js'
 import {makeHairCards} from './HairCards.js'
 import {makeSeatedTea} from './tea-pose.js'
 import {makeMovieWatch} from './movie-pose.js'
+import {finishEyeMaterial} from './EyeFinish.js'
+import {adultGeometry, fullerMaleBrows, stubbleColor, stubbleFunctions} from './male-profile.js'
 
 const setupLoader=loader=>loader.setMeshoptDecoder(MeshoptDecoder)
 const aliasHair={wave:'sweep',bun:'tied',long:'bob'}
@@ -15,23 +17,6 @@ const aliasOutfit={knit:'sweater',shirt:'formal',hoodie:'sport',overalls:'home'}
 const actionClips={movie:'watch_movie',cook:'cook',paint:'paint',game:'board_game',tea:'drink_tea'}
 const white=new Color('white')
 const asset=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
-
-/* Broaden the torso through the fitted clothes and skin together; broaden only
-   the lower head so neither the hairline nor the eyes move. */
-function adultGeometry(source,jaw){
-  const g=source.clone(),p=source.attributes.position, values=new Float32Array(p.count*3)
-  for(let i=0;i<p.count;i++){
-    const x=p.getX(i),y=p.getY(i),z=p.getZ(i)
-    const shoulder=MathUtils.smoothstep(y,1.14,1.36)*(1-MathUtils.smoothstep(y,1.43,1.51))*(1-MathUtils.smoothstep(Math.abs(x),.22,.39))
-    const lowerFace=MathUtils.smoothstep(y,1.49,1.53)*(1-MathUtils.smoothstep(y,1.59,1.63))*MathUtils.smoothstep(z,.024,.094)
-    values[3*i]=x*(1+.13*shoulder+(jaw ? .14*lowerFace : 0))
-    values[3*i+1]=y
-    values[3*i+2]=z
-  }
-  g.setAttribute('position',new Float32BufferAttribute(values,3))
-  g.computeBoundingBox();g.computeBoundingSphere()
-  return g
-}
 
 function skinFinish(mat,male){
   mat.roughness=.61
@@ -59,6 +44,7 @@ function skinFinish(mat,male){
           return (1.0-smoothstep(0.04,0.36,length(f))) * (0.50+seed*0.50)
             * (1.0-smoothstep(0.24,0.93,footprint));
         }
+        ${male?stubbleFunctions:''}
       `)
       .replace('#include <color_fragment>',`#include <color_fragment>
       vec3 p = vSkinRest;
@@ -71,14 +57,7 @@ function skinFinish(mat,male){
                     smoothstep(0.91,1.0,p.y) * (1.0-smoothstep(1.18,1.24,p.y));
       float skinBlush = max(cheeks*0.52,hands*0.33);
       diffuseColor.rgb *= mix(vec3(1.0),vec3(1.11,0.86,0.87),skinBlush)*(1.0-0.043*pore);
-      ${male?`
-      float cheek = smoothstep(0.012,0.038,abs(p.x));
-      float upper = mix(1.539,1.565,cheek);
-      float band = smoothstep(1.488,1.528,p.y) * (1.0-smoothstep(upper,upper+0.016,p.y));
-      float front = smoothstep(0.043,0.103,p.z);
-      float points = step(0.72,skinHash(floor(p*1760.0)));
-      diffuseColor.rgb *= mix(vec3(1.0),vec3(0.72,0.75,0.78),band*front*(0.40+0.14*points));
-      ` : ''}
+      ${male?stubbleColor:''}
       // Socks follow the fitted skin and its toe deformers, avoiding slide or gaps.
       float rib = 0.92+0.08*sin((abs(p.x)*1.30+p.z)*730.0);
       float cuff = smoothstep(0.098,0.100,p.y);
@@ -106,7 +85,7 @@ function skinFinish(mat,male){
                      * vec3(0.18,0.060,0.029) * (grazing*grazing+skinBlush*0.25) * (1.0-sock);
       #include <opaque_fragment>`)
   }
-  mat.customProgramCacheKey=()=>male?'skin-pores-diffusion-m-v4':'skin-pores-diffusion-f-v4'
+  mat.customProgramCacheKey=()=>male?'skin-pores-stubble-m-v5':'skin-pores-diffusion-f-v4'
 }
 
 function homeFabricFinish(mat){
@@ -183,6 +162,11 @@ function buildActor(character,outfit,spec,style,outfitSpec,male){
   body.geometry=male?adultGeometry(fitted.geometry,true):fitted.geometry
   if(male)ownedGeometry.push(body.geometry)
   body.updateMorphTargets()
+  const brow=male&&scene.getObjectByName('Male_Brows')
+  if(brow?.isSkinnedMesh){
+    const detail=fullerMaleBrows(brow)
+    ownedGeometry.push(detail.geometry);ownedMaterials.push(detail.material)
+  }
   const slots={skin:new Set(spec.skinColorSlots),clothes:new Set(outfitSpec.colorSlots)}
   scene.traverse(o=>{
     if(!o.isMesh)return
@@ -191,6 +175,11 @@ function buildActor(character,outfit,spec,style,outfitSpec,male){
     if(o.isSkinnedMesh)o.frustumCulled=false
     const base=Array.isArray(o.material)?o.material:[o.material]
     const adjusted=base.map(m=>{
+      if(m.name===(male?'Eyes_Male':'Eyes_Female')){
+        const detail=finishEyeMaterial(m,male)
+        ownedMaterials.push(detail)
+        return detail
+      }
       const slot=Object.keys(slots).find(k=>slots[k].has(m.name))
       if(!slot)return m
       const copy=m.clone()
