@@ -29,6 +29,8 @@ cd android
 
 На Windows остання команда: `.\gradlew.bat --no-daemon assembleDebug`. Задай `ANDROID_HOME` на шлях до SDK або відкрий проєкт `native/android` в Android Studio. APK: `native/android/app/build/outputs/apk/debug/app-debug.apk`.
 
+Для локальної налагоджувальної перевірки через USB можна перенаправити порт сервера: `adb reverse tcp:8787 tcp:8787`, а в грі вказати `http://127.0.0.1:8787`. Виняток для HTTP діє лише для цієї loopback-адреси в Android debug-збірці. Для віддаленого сервера, як і раніше, потрібен HTTPS.
+
 ## Зібрати iOS у Xcode
 
 Потрібні macOS, **Xcode 26+** та Node.js 22 або новіший. Код підтягує залежності через Swift Package Manager, CocoaPods не потрібен.

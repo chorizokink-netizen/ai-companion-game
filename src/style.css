@@ -9,3 +9,27 @@
 @media(min-height:800px){.creator:not(.has-panel) .create-controls{padding-top:14px}.creator .create-heading{padding-bottom:16px}.style-rows .field{min-height:45px}}
 @media(max-height:745px){.top{min-height:58px;padding-top:8px;padding-bottom:8px}.create-heading h1{font-size:32px}.stage-preview{height:clamp(185px,32svh,275px)}.stage-room{height:clamp(238px,calc(100svh - 304px),450px)}.create-heading{padding-bottom:8px}}
 @media (max-width:355px){.create-controls{padding-inline:13px}.stage{margin-inline:12px}.chips button{padding-inline:4px}.field .small-label{font-size:11px}.swatches button{width:34px}}
+
+/* Android WebView may resize either the layout viewport or only its visible area. */
+html[data-native-android] .sheet {
+  bottom:var(--native-viewport-bottom,0px);
+  max-height:min(86dvh,750px,calc(var(--native-viewport-height,100dvh) - 8px));
+}
+html[data-native-android] .sheet.chat {
+  min-height:min(300px,calc(var(--native-viewport-height,100dvh) - 8px));
+}
+html[data-native-android][data-native-keyboard="true"] .sheet {
+  max-height:calc(var(--native-viewport-height,100dvh) - 4px);
+  padding-bottom:7px;
+}
+html[data-native-android][data-native-keyboard="true"] .sheet.chat {
+  height:min(610px,calc(var(--native-viewport-height,100dvh) - 4px));
+  min-height:0;
+}
+html[data-native-android][data-native-keyboard="true"] .sheet-handle { display:none; }
+html[data-native-android][data-native-keyboard="true"] .sheet-head { padding-top:2px; padding-bottom:3px; }
+html[data-native-android][data-native-keyboard="true"] .sheet h2 { font-size:24px; }
+html[data-native-android] .settings-form {
+  min-height:0;
+  overscroll-behavior:contain;
+}

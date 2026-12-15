@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- A USB/ADB-reversed local dev server is the only cleartext exception. -->
+    <application android:networkSecurityConfig="@xml/debug_loopback_security" />
+</manifest>

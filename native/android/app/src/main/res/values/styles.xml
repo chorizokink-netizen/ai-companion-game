@@ -6,7 +6,6 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:windowBackground">@color/room_background</item>
-        <item name="android:windowFullscreen">true</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 
@@ -14,7 +13,6 @@
         <item name="windowSplashScreenBackground">@color/room_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/room_splash_icon</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
-        <item name="android:windowFullscreen">true</item>
     </style>
 
     <color name="room_background">#1C221B</color>
