@@ -1,22 +1,111 @@
-const CACHE='tykho-shell-v3';
-const root=new URL('./',self.location.href);
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{
- const page=await fetch(root,{cache:'reload'});if(!page.ok)throw Error('offline app shell');
- const html=await page.clone().text();await c.put(root,page);
- const files=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(a=>new URL(a[1],root)).filter(u=>u.origin===root.origin&&u.pathname.startsWith(root.pathname));
- await c.addAll([...new Set([...files.map(String),...['icon-512.png'].map(x=>new URL(x,root).href)])]);
- await self.skipWaiting();
-})));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('tykho-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{
- const u=new URL(e.request.url);
- if(e.request.method!=='GET'||u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;
- e.respondWith(caches.open(CACHE).then(async c=>{
-  if(e.request.mode==='navigate'){try{return await fetch(e.request)}catch{return await c.match(root)||Response.error()}}
-  const hit=await c.match(e.request);
-  if(hit)return hit;
-  const r=await fetch(e.request);
-  if(r.ok)await c.put(e.request,r.clone());
-  return r;
- }));
+// Vite injects this metadata into dist/sw.js after building the release.
+const release = /* RELEASE */ null;
+const root = new URL('./', self.location.href);
+const prefix = 'tykho-release:' + root.pathname + ':';
+const cacheName = prefix + release.id;
+const migrationKey = new URL('.pwa-legacy-migrated', root).href;
+const manifestUrl = new URL('models/manifest.json?v=3', root).href;
+const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+const absolute = file => new URL(file, root).href;
+const modelHash = url => {
+  const key=url.href.slice(root.href.length);
+  return Object.hasOwn(release.modelHashes,key) ? release.modelHashes[key] : undefined;
+};
+const isModel = url => Boolean(modelHash(url));
+const inScope = url => url.origin === root.origin && url.pathname.startsWith(root.pathname);
+const digest = async response => [...new Uint8Array(await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer()))].map(x => x.toString(16).padStart(2,'0')).join('');
+
+async function checked(request, hash) {
+  const response = await fetch(request, {cache:'reload'});
+  if (!response.ok || (hash && await digest(response) !== hash)) throw Error('Incomplete PWA release');
+  return response;
+}
+async function previousModel(keys, request, hash) {
+  for (const key of keys) {
+    const response = await (await caches.open(key)).match(request);
+    if (response?.ok && await digest(response) === hash) return response;
+  }
+}
+function older(keys) {
+  return keys.filter(key => key !== cacheName && (key.startsWith(prefix) || key.startsWith('tykho-shell-')));
+}
+
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(cacheName);
+  try {
+    const prior = older(await caches.keys());
+    const [page, manifest] = await Promise.all([
+      checked(absolute('index.html'), release.shellHash),
+      checked(manifestUrl, release.manifestHash)
+    ]);
+    const html = await page.clone().text();
+    const files = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
+      .map(match => new URL(match[1], root)).filter(inScope).map(url => url.href);
+    const shell = [...new Set([...files, ...paths.slice(1).map(absolute), ...release.buildAssets.map(absolute)])];
+    // This cache isn't used until the complete install finishes; model and
+    // shell failures leave the previous version working.
+    await Promise.all([
+      cache.put(root.href, page),
+      cache.put(manifestUrl, manifest),
+      ...shell.map(async url => cache.put(url, await checked(url))),
+      ...release.minimalModels.map(async path => {
+        const url = absolute(path), hash = release.modelHashes[path];
+        if (!hash) throw Error('Missing model checksum');
+        return cache.put(url, await previousModel(prior, url, hash) || await checked(url, hash));
+      })
+    ]);
+    // Do not skipWaiting: a live session keeps its current release.
+  } catch (error) {
+    await caches.delete(cacheName);
+    throw error;
+  }
+})()));
+
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  const cache = await caches.open(cacheName);
+  const old = older(await caches.keys());
+  // Bring forward previously used hairstyles/outfits which have immutable
+  // revisioned URLs. Do not copy an old HTML/manifest or unversioned assets.
+  for (const key of old) {
+    const prior = await caches.open(key);
+    const requests = await prior.keys();
+    if (key.startsWith('tykho-shell-') && requests.some(request => inScope(new URL(request.url)))) {
+      try { await cache.put(migrationKey, new Response('1')); } catch { /* quota */ }
+    }
+    for (const request of requests) {
+      if (!inScope(new URL(request.url)) || !isModel(new URL(request.url)) || await cache.match(request)) continue;
+      const response = await prior.match(request);
+      if (response?.ok) { try { await cache.put(request, response); } catch { /* quota */ } }
+    }
+    await caches.delete(key);
+  }
+  await self.clients.claim();
+})()));
+
+self.addEventListener('message', event => {
+  if (event.data !== 'TYKHO_RELEASE' || !event.ports[0]) return;
+  event.waitUntil(caches.open(cacheName).then(cache => cache.match(migrationKey)).then(legacy =>
+    event.ports[0].postMessage({id:release.id, migrated:Boolean(legacy)})));
+});
+
+self.addEventListener('fetch', event => {
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET' || !inScope(url)) return;
+  if (event.request.mode === 'navigate') {
+    event.respondWith(caches.open(cacheName).then(async cache => await cache.match(root.href) || fetch(event.request)));
+    return;
+  }
+  // Other origin paths and game/server API traffic are never cached.
+  const path = url.pathname.slice(root.pathname.length);
+  if (url.href !== manifestUrl && !isModel(url) && !path.startsWith('assets/') && !paths.includes(path)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(cacheName);
+    const hit = await cache.match(event.request);
+    if (hit) return hit;
+    const response = await fetch(event.request);
+    if (isModel(url) && response.ok) {
+      try { await cache.put(event.request, response.clone()); } catch { /* quota: stay playable online */ }
+    }
+    return response;
+  })());
 });

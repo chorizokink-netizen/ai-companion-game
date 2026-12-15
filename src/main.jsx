@@ -2,6 +2,8 @@ import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Check,ChevronRight,Clapperboard,CookingPot,Dices,Heart,House,MessageCircle,Mic,Palette,CupSoda,Settings2,Sparkles,Volume2,VolumeX,X} from 'lucide-react';
 import Room from './Room.jsx';
+import { createAmbience } from './ambience.js';
+import { registerPwa } from './pwa.js';
 import {activities,initialAvatar} from './content.js';
 import {crisisMessage,defaultMemory,demoReply,helpLabels,language,safetyFor} from './ai/companion.js';
 import {endpoint,serverRequest} from './ai/server.js';
@@ -25,6 +27,20 @@ function normalizeAvatar(raw){
 }
 const skinNames=['Світла','Тепла','Мідна','Темна'],hairNames=['Каштанове','Темне','Мідне','Золотисте'],clothesNames=['Теракота','Шавлія','Синій','Медовий'];
 function Mark(){return <span className="mark" aria-hidden="true"><span/><i/></span>}
+function UpdateNotice() {
+ const [visible,setVisible]=useState(false);
+ useEffect(()=>{
+   if(window.Capacitor?.isNativePlatform?.())return;
+   let timer;
+   const remove=registerPwa(()=>{
+     setVisible(true);
+     clearTimeout(timer);
+     timer=setTimeout(()=>setVisible(false),3500);
+   });
+   return ()=>{clearTimeout(timer);remove();};
+ },[]);
+ return <div aria-live="polite" aria-atomic="true">{visible&&<div className="pwa-toast" data-update-notice><Check size={16} aria-hidden="true"/> Оновлено</div>}</div>;
+}
 function App(){
  const [ageDenied,setAgeDenied]=useState(()=>stored('ageDenied',false)===true),[accepted,setAccepted]=useState(()=>stored('age',false)===true&&stored('ageDenied',false)!==true),[avatar,setAvatar]=useState(()=>normalizeAvatar(stored('avatar',null))),[draft,setDraft]=useState(()=>normalizeAvatar(stored('avatar',null))||initialAvatar);
  const [view,setView]=useState(()=>stored('avatar',null)?'room':'create'),[activity,setActivity]=useState('room'),[acted,setActed]=useState(null),[panel,setPanel]=useState(null),[step,setStep]=useState(0);
@@ -33,9 +49,27 @@ function App(){
  const [remoteFacts,setRemoteFacts]=useState([]),[remoteStatus,setRemoteStatus]=useState(''),[memoryBusy,setMemoryBusy]=useState(false),[memoryRevision,setMemoryRevision]=useState(0);
  const [voiceLanguage,setVoiceLanguage]=useState(()=>stored('voiceLanguage','auto')),[lastLanguage,setLastLanguage]=useState(()=>stored('lastLanguage','uk'));
  const [speaking,setSpeaking]=useState(false),[listening,setListening]=useState(false),[voiceNote,setVoiceNote]=useState('');
+ const ambience=useRef(null);
  const chatLog=useRef(null),backState=useRef(null),rec=useRef(null),recognitionVersion=useRef(0),speakTimer=useRef(0),speechVersion=useRef(0),lastFocus=useRef(null),liveHistory=useRef([]),requesting=useRef(false);
  const a=activities.find(x=>x.id===activity), who=view==='create'?draft:(avatar||draft);
+ const nativeSound=window.Capacitor?.isNativePlatform?.();
  backState.current={panel,view,step,avatar,activity};
+ useEffect(()=>{
+   ambience.current?.setActivity(activity);
+   if(!accepted||view!=='room'||!config.voice)void ambience.current?.setEnabled(false);
+ },[accepted,activity,view,config.voice]);
+ useEffect(()=>()=>ambience.current?.dispose(),[]);
+ function roomAudio(enabled){
+   if(nativeSound)return;
+   if(!enabled){void ambience.current?.setEnabled(false);return}
+   ambience.current??=createAmbience();
+   ambience.current.setActivity(activity);
+   void ambience.current.setEnabled(true);
+ }
+ function primeRoomAudio(event){
+   // A saved preference may resume after the first real touch, not autoplay.
+   if(view==='room'&&config.voice&&!event.target.closest?.('[data-sound-toggle]'))roomAudio(true);
+ }
  useEffect(()=>trackAndroidViewport(),[]);
  useEffect(()=>listenForAndroidBack(app=>{
    const editor=document.activeElement;
@@ -120,7 +154,7 @@ function App(){
    e.preventDefault();const fd=new FormData(e.currentTarget);const url=String(fd.get('url')||'').trim();
    try{if(url)endpoint(url,'/api/health')}catch(err){setModeNote(err.message);return}
    const next={url,token:String(fd.get('token')||'').trim(),voice:fd.get('voice')==='on'};
-   if(next.voice&&!config.voice)unlockSpeech();
+   if(next.voice&&!config.voice){unlockSpeech();roomAudio(true);}else if(!next.voice)roomAudio(false);
    const lang=String(fd.get('voiceLanguage')||'auto');
    setVoiceLanguage(lang);put('voiceLanguage',lang);
    setConfig(next);put('server',{url:next.url,voice:next.voice});setModeNote('Налаштування збережено.');
@@ -222,7 +256,7 @@ function App(){
  }
  if(!accepted)return <main className="app gate"><header className="top"><div className="brand"><Mark/><span>тихо вдома<small>ІНТЕРАКТИВНА 3D-КІМНАТА</small></span></div></header><div className="gate-art" aria-hidden="true"><i/><b/><span>☾</span></div><div className="gate-body"><div className="eyebrow"><span className="tag">18+</span> ПЕРЕД ТИМ ЯК УВІЙТИ</div><h1>Тихий вечір<br/>починається тут.</h1><p>Затишна кімната і віртуальний компаньйон. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.</p><button className="primary" disabled={ageDenied} onClick={()=>{put('age',true);setAccepted(true)}}>Мені є 18 <ArrowRight size={19}/></button><button className="plain" onClick={()=>setModeNote('Гру можна відкрити, лише якщо тобі є 18 років.')}>Мені немає 18</button>{(modeNote||ageDenied)&&<p role="status">{modeNote||'Гру можна відкрити, лише якщо тобі є 18 років.'}</p>}</div></main>;
  const make=view==='create';
- return <main className={'app '+(make?'creator':'home')+(panel?' has-panel':'')}>
+ return <main className={'app '+(make?'creator':'home')+(panel?' has-panel':'')} onClickCapture={primeRoomAudio}>
   <header className="top"><div className="brand"><Mark/><span>тихо вдома<small>{make?'НАЛАШТУВАННЯ ПЕРСОНАЖА':'КОМПАНЬЙОН · 3D-ДЕМО'}</small></span></div>
     {!make?<button className="ic ghost" aria-label="Налаштування" onClick={e=>openPanel('settings',e)}><Settings2 size={20}/></button>:avatar?<button className="ic ghost" aria-label="Назад до кімнати" onClick={()=>setView('room')}><X size={20}/></button>:<span className="tag dim">18+</span>}
   </header>
@@ -238,7 +272,7 @@ function App(){
       <button className="primary" onClick={saveAvatar}>Увійти до кімнати <ArrowRight size={18}/></button></>}
   </section>:<>
    <section className="home-body">
-     <div className="room-title"><div><div className="eyebrow"><span className="dot"/> {a?'РАЗОМ · '+a.n+'/05':'ХВИЛИНА ДЛЯ СЕБЕ'}</div><h1>{a?a.title:who.name+' вдома'}</h1></div><button className="ic ghost" aria-label={config.voice?'Вимкнути озвучку':'Увімкнути озвучку'} onClick={()=>{const next={...config,voice:!config.voice};setConfig(next);put('server',{url:next.url,voice:next.voice});if(!next.voice)stopSpeech();else animate(a?.say||'Привіт! Добре, що ти тут.',true)}}>{config.voice?<Volume2 size={20}/>:<VolumeX size={20}/>}</button></div>
+     <div className="room-title"><div><div className="eyebrow"><span className="dot"/> {a?'РАЗОМ · '+a.n+'/05':'ХВИЛИНА ДЛЯ СЕБЕ'}</div><h1>{a?a.title:who.name+' вдома'}</h1></div><button className="ic ghost" data-sound-toggle aria-label={(config.voice?'Вимкнути ':'Увімкнути ')+(nativeSound?'озвучку':'звук')} aria-pressed={config.voice} onClick={()=>{const next={...config,voice:!config.voice};roomAudio(next.voice);setConfig(next);put('server',{url:next.url,voice:next.voice});if(!next.voice)stopSpeech();else animate(a?.say||'Привіт! Добре, що ти тут.',true)}}>{config.voice?<Volume2 size={20}/>:<VolumeX size={20}/>}</button></div>
      <p className="room-copy">{a?<><span className="quote">“</span>{acted===a.id?a.answer:a.say}</>:'Тут можна поговорити, провести вечір разом або просто відпочити.'}</p>
      {a&&acted!==a.id?<button className="primary" onClick={()=>{setActed(a.id);animate(a.answer)}}><span><Sparkles size={18}/> {a.cta}</span><ArrowRight size={19}/></button>:<button className="primary" onClick={e=>openPanel('chat',e)}><span><MessageCircle size={18}/> Поговорити</span><ArrowUp size={19}/></button>}
    </section>
@@ -257,7 +291,7 @@ function App(){
     {panel==='settings'&&<form className="settings-form" onSubmit={saveSettings}>
       <label>Адреса сервера<input name="url" type="url" inputMode="url" autoCapitalize="none" placeholder="https://…trycloudflare.com" defaultValue={config.url}/></label>
       <label>Токен доступу<input type="password" name="token" autoComplete="off" placeholder="Із .env твого сервера" defaultValue={config.token}/></label>
-      <label className="checkbox"><input type="checkbox" name="voice" defaultChecked={config.voice}/> Автоматично озвучувати відповіді</label>
+      <label className="checkbox"><input type="checkbox" name="voice" defaultChecked={config.voice}/> {nativeSound?'Автоматично озвучувати відповіді':'Озвучувати відповіді та звуки оточення'}</label>
       <label>Мова мікрофона<select name="voiceLanguage" defaultValue={voiceLanguage}><option value="auto">Авто · мова розмови</option><option value="uk">Українська</option><option value="pl">Polski</option><option value="en">English</option></select></label>
       <p className="settings-note">Якщо сервер недоступний, гра відповідає локально. Підключений сервер отримує повідомлення і зберігає короткі факти; локальні демо-нотатки на сервер не надсилаються. {isAndroidApp()?'Для голосового введення застосунок користується службою розпізнавання Android, якщо вона доступна.':'Голосове введення залежить від браузера й може використовувати його сервіс розпізнавання.'}</p>
       <button type="submit" className="primary" disabled={sending||memoryBusy}>Зберегти <Check size={18}/></button>
@@ -271,5 +305,4 @@ function App(){
 function Swatches({label,values,names,active,choose}){return <div className="field swatch-field"><span className="small-label">{label}</span><div className="swatches">{values.map((v,i)=><button type="button" key={v} title={names[i]} aria-label={label+': '+names[i]} aria-pressed={active===v} onClick={()=>choose(v)} className={active===v?'on':''} style={{'--swatch':v}}>{active===v?<Check size={14}/>:null}</button>)}</div></div>}
 function Choices({label,values,names,active,choose}){return <div className="field choice-field"><span className="small-label">{label}</span><div className="chips">{values.map((v,i)=><button type="button" key={v} aria-pressed={active===v} onClick={()=>choose(v)} className={active===v?'on':''}>{names[i]}</button>)}</div></div>}
 class SceneGuard extends React.Component{state={failed:false};static getDerivedStateFromError(){return {failed:true}};render(){return this.state.failed?<main className="app"><p>Не вдалося відкрити 3D. Онови сторінку або спробуй Safari з підтримкою WebGL.</p></main>:this.props.children}}
-createRoot(document.getElementById('root')).render(<SceneGuard><App/></SceneGuard>);
-if(import.meta.env.PROD&&'serviceWorker' in navigator&&!window.Capacitor?.isNativePlatform?.())window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+createRoot(document.getElementById('root')).render(<><SceneGuard><App/></SceneGuard><UpdateNotice/></>);

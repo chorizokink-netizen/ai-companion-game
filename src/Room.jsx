@@ -1,8 +1,10 @@
-import React, {Component, Suspense, use, useEffect, useMemo, useState} from 'react'
+import React, {Component, Suspense, use, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react'
 import {Canvas, useFrame, useThree} from '@react-three/fiber'
 import {useGLTF, useTexture} from '@react-three/drei'
 import {LinearFilter, SRGBColorSpace, Vector3} from 'three'
 import Avatar from './Avatar.jsx'
+import SceneLoading from './SceneLoading.jsx'
+import {MobileFrameBudget,pixelTiers} from './MobileFrameBudget.jsx'
 
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
@@ -176,7 +178,9 @@ function Pose({manifest,avatar,activity,speaking,preview}){
   </group>
 }
 function Ready({notify}) {
-  useEffect(()=>{notify(true);return ()=>notify(false)},[notify])
+  const frames=useRef(0)
+  useLayoutEffect(()=>{frames.current=0;return ()=>notify(false)},[notify])
+  useFrame(()=>{if(frames.current<2&&++frames.current===2)notify(true)})
   return null
 }
 function EveningWindow({manifest}) {
@@ -220,23 +224,29 @@ class SceneBoundary extends Component {
   static getDerivedStateFromError(){return {failed:true}}
   render(){return this.state.failed?this.props.fallback:this.props.children}
 }
-const Fallback=({loading=false})=><div style={{display:'grid',placeItems:'center',height:'100%',background:'#36534e',color:'#f8e6ce',padding:'1rem',textAlign:'center'}}>{loading?'Завантаження 3D…':'3D недоступне. Чат і налаштування залишаються доступними.'}</div>
+function Fallback() {
+  return <div className="scene-unavailable" role="status">3D недоступне. Чат і налаштування залишаються доступними.</div>
+}
 
 export default function Room({avatar,activity='room',speaking=false,preview=false}){
   const [ready,setReady]=useState(false)
+  const [pixelRatio,setPixelRatio]=useState(pixelTiers[0])
+  const touch=typeof window!=='undefined'&&window.matchMedia('(pointer:coarse)').matches
   const settings=preview?previewCamera:(activities[activity]??activities.room)
-  return <div className="companion-canvas" data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden'}} role="img"
+  return <div className="companion-canvas" data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden',position:'relative'}} role="group"
     aria-label={preview?'Тривимірний персонаж':`Тривимірна кімната: ${labels[activity]??labels.room}`}>
     <SceneBoundary fallback={<Fallback/>}>
-      <Canvas camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[1,1.25]}
+      <Canvas camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[1,preview?pixelTiers[0]:pixelRatio]} shadows={false}
         style={{width:'100%',height:'100%',touchAction:'auto'}}
         gl={{alpha:false,antialias:true,powerPreference:'high-performance'}} fallback={<Fallback/>}>
         <color attach="background" args={[preview?'#36564e':'#625950']}/>
+        <MobileFrameBudget enabled={touch&&!preview} ready={ready} onTier={setPixelRatio}/>
         <Frame settings={settings}/><Lights preview={preview} movie={!preview&&activity==='movie'}/>
         <Suspense fallback={null}>
           <Scene avatar={avatar} activity={activity} speaking={speaking} preview={preview} onReady={setReady}/>
         </Suspense>
       </Canvas>
+      <SceneLoading ready={ready}/>
     </SceneBoundary>
   </div>
 }
