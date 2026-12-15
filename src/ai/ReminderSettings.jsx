@@ -3,7 +3,7 @@ import {nativePlugin} from './platform.js';
 import {DEFAULT_REMINDER_MINUTE,minuteFromTime,timeFromMinute} from './reminder.js';
 import './reminder.css';
 
-export default function ReminderSettings(){
+export default function ReminderSettings({t = value=>value}){
   const plugin=nativePlugin('DailyReminder');
   const app=nativePlugin('App');
   const [ready,setReady]=useState(false),[busy,setBusy]=useState(false);
@@ -49,16 +49,16 @@ export default function ReminderSettings(){
     }catch{if(active.current)setNotice('Не вдалося зберегти нагадування. Спробуй ще раз.')}
     finally{saving.current=false;if(active.current)setBusy(false)}
   }
-  return <section className="reminder-settings" aria-label="Щоденне нагадування">
-    <h3>Щоденне нагадування</h3>
+  return <section className="reminder-settings" aria-labelledby="daily-reminder-heading">
+    <h3 id="daily-reminder-heading">{t('Щоденне нагадування')}</h3>
     <label className="checkbox"><input type="checkbox" checked={enabled} disabled={!ready||busy}
-      onChange={event=>{dirty.current=true;setEnabled(event.target.checked);setNotice('')}}/> Нагадувати раз на день</label>
-    <label className="reminder-time">Місцевий час<input type="time" aria-label="Час нагадування"
+      onChange={event=>{dirty.current=true;setEnabled(event.target.checked);setNotice('')}}/> {t('Нагадувати раз на день')}</label>
+    <label className="reminder-time">{t('Місцевий час')}<input type="time" aria-label={t('Час нагадування')}
       value={time} disabled={!ready||busy||!enabled}
       onChange={event=>{dirty.current=true;setTime(event.target.value);setNotice('')}}/></label>
-    <p className="settings-note">Нагадування з’явиться приблизно в цей час. Android може затримати його, щоб заощадити заряд.</p>
+    <p className="settings-note">{t('Нагадування з’явиться приблизно в цей час. Android може затримати його, щоб заощадити заряд.')}</p>
     <button type="button" className="plain reminder-save" disabled={!ready||busy||minuteFromTime(time)===null}
-      onClick={save}>Зберегти нагадування</button>
-    {notice&&<p className="settings-note" role="status">{notice}</p>}
+      onClick={save}>{t('Зберегти нагадування')}</button>
+    {notice&&<p className="settings-note" role="status">{t(notice)}</p>}
   </section>;
 }

@@ -4,12 +4,13 @@ import { fileURLToPath,pathToFileURL } from 'node:url';
 import { activityOf,clean,compose,demoReply } from './character.mjs';
 import { createMemory,extractFacts,memoryOwner } from './memory.mjs';
 import { isNameQuestion,isProfileKind } from '../shared/profile-facts.mjs';
-import { blockedReply,crisisReply,isCrisis,isSexual,isUnderage,languageOf } from './policy.mjs';
+import { blockedReply,isCrisis,isSexual,isUnderage,languageOf } from './policy.mjs';
+import {crisisMessage} from '../shared/crisis.mjs';
 
 const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
 const MAX_BODY_BYTES = 16_384;
 const MAX_TOKENS = 240;
-export const CRISIS_REPLY = crisisReply.uk;
+export const CRISIS_REPLY = crisisMessage('uk');
 
 const integer = (x, fallback, min, max) => {
   const n = Number(x ?? fallback);
@@ -168,7 +169,7 @@ export function createApp(config, fetcher = fetch) {
       if (!message) return send(400, {error:'MESSAGE_REQUIRED'});
       const language = languageOf(message,input.language);
       const mode = config.provider === 'demo' ? 'demo' : 'live';
-      if (isCrisis(message)) return send(200, {reply:crisisReply[language],mode,language,crisis:true});
+      if (isCrisis(message)) return send(200, {reply:crisisMessage(language,input.crisisRegion),mode,language,crisis:true});
       if (isUnderage(message) || (owner && knownMinors.has(owner))) {
         if (owner && knownMinors.size < 10000) knownMinors.add(owner);
         return send(200,{reply:blockedReply('underage',language),mode,language,blocked:'underage'});

@@ -41,7 +41,7 @@ GitHub Pages запускає гру без сервера в сценарном
 
 Передавай налаштований `Authorization: Bearer …` з усіма запитами. Пам’ять використовує `X-Memory-Key`: окремий випадковий 32-байтовий секрет (64 малі шістнадцяткові символи), стабільний для інсталяції гри в цьому браузері. Він не є ключем провайдера. Не вставляй жоден токен в URL або логи.
 
-- `POST /api/chat`: JSON із `message`, `adultConfirmed:true`, необов’язковими `history`, `companion`, `activity` і `phase`. Підтримувані заняття: `movie`, `cook`, `paint`, `game`, `tea` і `room`; фази: `intro` і `engaged`. Відповідь містить `reply`, `mode`, `language`, а для відповідних повідомлень також `crisis` або `blocked`.
+- `POST /api/chat`: JSON із `message`, `adultConfirmed:true`, необов’язковими `history`, `companion`, `activity`, `phase` і `crisisRegion` (`PL`, `UA` або `GB`; невідома країна дає загальну пораду без номера). Підтримувані заняття: `movie`, `cook`, `paint`, `game`, `tea` і `room`; фази: `intro` і `engaged`. Відповідь містить `reply`, `mode`, `language`, а для відповідних повідомлень також `crisis` або `blocked`.
 - `GET /api/memory`: список `facts` цього ключа, без доступу до інших профілів.
 - `DELETE /api/memory/:id`: видалити факт; `DELETE /api/memory`: очистити факти цього ключа.
 

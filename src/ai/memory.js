@@ -2,7 +2,6 @@ import {extractProfile,isProfileKind,isSafeFact,profileKinds} from '../../shared
 
 export const defaultMemory=()=>({name:'',profile:{},facts:[]});
 const labels={name:'Ім’я',age:'Вік',city:'Місто',birthday:'День народження',occupation:'Професія'};
-const label=(kind,text)=>labels[kind]+': '+text;
 
 export function normalizeMemory(raw){
   const name=typeof raw?.name==='string'?raw.name:'';
@@ -41,7 +40,8 @@ export function forgetLocal(memory,id){
   return next;
 }
 
-export function memoryRows(memory,remoteFacts){
+export function memoryRows(memory,remoteFacts,t = value=>value){
+  const label=(kind,text)=>t(labels[kind])+': '+text;
   const next=normalizeMemory(memory);
   const remoteSlots=new Set();
   const localSlots={name:next.name,...next.profile};

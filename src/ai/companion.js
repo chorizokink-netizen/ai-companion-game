@@ -1,7 +1,9 @@
 import {defaultMemory,updateMemory} from './memory.js';
 import {isNameQuestion} from '../../shared/profile-facts.mjs';
 import {activities, localReply} from '../content.js';
-import {isCrisis,isSexual,isUnderage,languageOf,crisisReply} from '../../server/policy.mjs';
+import {isCrisis,isSexual,isUnderage,languageOf} from '../../server/policy.mjs';
+import {crisisMessage} from '../../shared/crisis.mjs';
+export {crisisMessage,crisisResources,safetyRegion} from '../../shared/crisis.mjs';
 
 const localeTags={uk:'uk-UA',pl:'pl-PL',en:'en-US'};
 export const speechTag=lang=>localeTags[lang]??localeTags.uk;
@@ -16,19 +18,12 @@ const refusalCopy={
 };
 const ageCopy={uk:'Ця гра лише для повнолітніх. Повернутися можна, коли тобі виповниться 18.',pl:'Ta gra jest tylko dla dorosłych. Możesz do niej wrócić po ukończeniu 18 lat.',en:'This game is only for adults. You can come back when you turn 18.'};
 const identity={uk:'Я ШІ-компаньйон у цій грі, не людина. У вигаданій кімнаті мені подобаються тихі вечори й чай. А тобі?',pl:'Jestem towarzyszem AI w tej grze, nie człowiekiem. W naszym fikcyjnym pokoju lubię spokojne wieczory i herbatę. A ty?',en:'I’m an AI companion in this game, not a person. In our fictional room, I like quiet evenings and tea. What about you?'};
-export const helpLabels={
-  uk:['Негайна небезпека','Підтримка в Польщі','Онлайн-чат 116sos.pl ↗'],
-  pl:['Nagłe zagrożenie','Wsparcie w Polsce','Czat 116sos.pl ↗'],
-  en:['Immediate danger','Support in Poland','Online chat at 116sos.pl ↗']
-};
-
-export function safetyFor(text, lang){
-  if(isCrisis(text)||/(?:don['’]t want to live|can['’]t go on|cut myself|przedawkowa\p{L}*|okaleczy\p{L}* się|chcę się zabić|не бачу сенсу жити|не хочу (?:більше |далі )жити|скінчити життя)/iu.test(text))return {type:'crisis',reply:crisisReply[lang]};
+export function safetyFor(text, lang, region){
+  if(isCrisis(text)||/(?:don['’]t want to live|can['’]t go on|cut myself|przedawkowa\p{L}*|okaleczy\p{L}* się|chcę się zabić|не бачу сенсу жити|не хочу (?:більше |далі )жити|скінчити життя)/iu.test(text))return {type:'crisis',reply:crisisMessage(lang,region)};
   if(isUnderage(text)||/(?:мені\s+(?:[1-9]|1[0-7])\s*(?:роки?\b|років|$)|mam\s+(?:[1-9]|1[0-7])\s*lat\b|(?:i am|i['’]m)\s+(?:[1-9]|1[0-7])\s*(?:years old\b|$)|неповнолітн|niepełnoletn|\bi['’]m under 18\b)/iu.test(text.trim()))return {type:'underage',reply:ageCopy[lang]};
   if(isSexual(text)||/(?:секс|ероти|порно|роздяг|сексуальн|sex\b|sexual|nsfw|\bporn|nud(?:e|ity)|nago|rozbierz|erotycz|seks)/iu.test(text))return {type:'sexual',reply:refusalCopy[lang]};
   return null;
 }
-export const crisisMessage=lang=>crisisReply[lang]??crisisReply.uk;
 export {defaultMemory};
 const demoScene={
   en:{room:['Want to talk for a while or do something together?','No need to hurry. What’s on your mind?'],movie:['I’ve dimmed the lights. What kind of film are you in the mood for?','The film has started. What do you think of the opening scene?'],cook:['I’m looking after the sauce. What would you add?','Thanks for the spoon. Want to taste the sauce together?'],paint:['Let’s start with a colour you like. Which one feels right?','That colour makes me think of sunset. What should we paint next?'],game:['Your move! Do we play by the rules or make up our own?','Nice move. Where do you think I should put my piece?'],tea:['The tea is ready. What do you see outside the window?','Here’s to a quiet evening. What tea would you choose next time?']},
