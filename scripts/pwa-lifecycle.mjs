@@ -46,7 +46,7 @@ try {
   await tab.waitForFunction(id=>localStorage.getItem('tykho:pwa-release')===id,first);
   assert.equal(await tab.locator('[data-update-notice]').count(),0);
   const optionalOutfit = await tab.evaluate(async()=>{
-    const m=await fetch('models/manifest.json?v=5').then(r=>r.json());
+    const m=await fetch('models/manifest.json?v=6').then(r=>r.json());
     const file=m.characters.man.outfits.sweater.file;
     const url='models/'+file+'?v='+m.files[file].sha256.slice(0,12);
     const response=await fetch(url);
@@ -82,7 +82,7 @@ try {
     await tab.screenshot({path:process.env.PWA_SCREENSHOT,type:'jpeg',quality:92,animations:'disabled'});
   }
   const results = await tab.evaluate(async () => {
-    const manifest = await fetch('models/manifest.json?v=5').then(r=>r.json());
+    const manifest = await fetch('models/manifest.json?v=6').then(r=>r.json());
     const files=[manifest.room.file,manifest.room.lightmap.file,manifest.room.windowView.file,
       manifest.interactionProps.file,manifest.characters.woman.file,
       manifest.characters.woman.outfits[manifest.characters.woman.default.outfit].file];

@@ -123,3 +123,14 @@ The JSON manifests/locks and the Python, JavaScript and Markdown build and integ
 ## Web scene v5
 
 - The alpha-card texture and layouts, facial deformation and stubble, and optical eye material are original scene work. Hair roots use samples from the previously listed CC0 head mesh; iris fibers and capillaries use the same listed CC0 eye maps. No new external file was added.
+
+## v6 grooms and face sculpts
+
+- The strand grooms, alpha/normal atlases, and beard-fiber proxy are new
+  Blender-authored CC0 1.0 material. The stubble diffuse is derived from the
+  listed CC0 MakeHuman male skin.
+- The morph deltas add three official MakeHuman CC0 1.0 source files:
+  `asian-male-old.target`, `caucasian-male-old.target`, and
+  `caucasian-female-old.target`. Exact release commit, source path, and SHA-256
+  appear in [the face build notes](characters/FACE-V6.md). These upstream
+  files are build inputs, not redistributed separately.
