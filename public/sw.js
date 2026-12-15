@@ -4,8 +4,8 @@ const root = new URL('./', self.location.href);
 const prefix = 'tykho-release:' + root.pathname + ':';
 const cacheName = prefix + release.id;
 const migrationKey = new URL('.pwa-legacy-migrated', root).href;
-const manifestUrl = new URL('models/manifest.json?v=3', root).href;
-const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+const manifestUrl = new URL('models/manifest.json?v=5', root).href;
+const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'privacy.html'];
 const absolute = file => new URL(file, root).href;
 const modelHash = url => {
   const key=url.href.slice(root.href.length);
@@ -91,12 +91,13 @@ self.addEventListener('message', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || !inScope(url)) return;
-  if (event.request.mode === 'navigate') {
+  const path = url.pathname.slice(root.pathname.length);
+  if (event.request.mode === 'navigate' && (path === '' || path === 'index.html')) {
     event.respondWith(caches.open(cacheName).then(async cache => await cache.match(root.href) || fetch(event.request)));
     return;
   }
+  // Serve other cached pages (like privacy.html) as themselves, never the game.
   // Other origin paths and game/server API traffic are never cached.
-  const path = url.pathname.slice(root.pathname.length);
   if (url.href !== manifestUrl && !isModel(url) && !path.startsWith('assets/') && !paths.includes(path)) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);

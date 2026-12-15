@@ -13,12 +13,19 @@
       "Hair_F_Bob": 4236,
       "Hair_F_Tied": 2676
     },
-    "maxActive": 24868
+    "maxActive": 24868,
+    "runtimeHair": {
+      "crop": 4736,
+      "sweep": 4736,
+      "bob": 4736,
+      "tied": 5888
+    },
+    "maxRuntimeActive": 26520
   },
   "M": {
     "accessories": 1692,
     "outfits": {
-      "Outfit_M_home": 19423,
+      "Outfit_M_home": 19547,
       "Outfit_M_sweater": 16204,
       "Outfit_M_formal": 15960,
       "Outfit_M_sport": 19123
@@ -29,6 +36,13 @@
       "Hair_M_Bob": 4236,
       "Hair_M_Tied": 2675
     },
-    "maxActive": 25351
+    "maxActive": 25475,
+    "runtimeHair": {
+      "crop": 4752,
+      "sweep": 4640,
+      "bob": 4640,
+      "tied": 4600
+    },
+    "maxRuntimeActive": 25991
   }
 }

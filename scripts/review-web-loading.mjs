@@ -25,7 +25,7 @@ const errors=[];
 try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN||undefined,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--no-sandbox']});
-  const context=await browser.newContext({...devices['iPhone 13'],viewport:{width:390,height:844},deviceScaleFactor:1,serviceWorkers:'block'});
+  const context=await browser.newContext({...devices['iPhone 13'],locale:'uk-UA',viewport:{width:390,height:844},deviceScaleFactor:1,serviceWorkers:'block'});
   page=await context.newPage();
   page.on('pageerror',error=>errors.push(String(error)));
   let releaseOutfit;
@@ -54,6 +54,8 @@ try{
   await expect(progress).not.toBeVisible();
   await page.getByRole('button',{name:'Обрати стиль',exact:true}).click();
   await page.getByRole('button',{name:'Увійти до кімнати',exact:true}).click();
+  const skip=page.getByRole('button',{name:'Пропустити',exact:true});
+  if(await skip.isVisible())await skip.click();
   const on=page.getByRole('button',{name:'Увімкнути звук',exact:true});
   const off=page.getByRole('button',{name:'Вимкнути звук',exact:true});
   await expect(on).toHaveAttribute('aria-pressed','false');

@@ -9,7 +9,7 @@ import {initialAvatar} from '../src/content.js';
 
 const temp = await mkdtemp(join(tmpdir(), 'tykho-pwa-'));
 const dirs = [join(temp,'first'), join(temp,'second')];
-const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json'};
+const mime = {'.webp':'image/webp','.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json'};
 let browser, server;
 try {
   for (const [i,outDir] of dirs.entries()) {
@@ -33,7 +33,7 @@ try {
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
   const url = 'http://127.0.0.1:'+server.address().port+prefix;
   browser = await chromium.launch({executablePath:process.env.CHROMIUM_BIN||undefined,args:['--no-sandbox','--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
-  const context = await browser.newContext({...devices['iPhone 13'],viewport:{width:390,height:844},deviceScaleFactor:1});
+  const context = await browser.newContext({...devices['iPhone 13'],locale:'uk-UA',viewport:{width:390,height:844},deviceScaleFactor:1});
   let tab = await context.newPage();
   await tab.goto(url);
   await tab.waitForFunction(() => !!navigator.serviceWorker.controller, {timeout:30000});
@@ -46,7 +46,7 @@ try {
   await tab.waitForFunction(id=>localStorage.getItem('tykho:pwa-release')===id,first);
   assert.equal(await tab.locator('[data-update-notice]').count(),0);
   const optionalOutfit = await tab.evaluate(async()=>{
-    const m=await fetch('models/manifest.json?v=3').then(r=>r.json());
+    const m=await fetch('models/manifest.json?v=5').then(r=>r.json());
     const file=m.characters.man.outfits.sweater.file;
     const url='models/'+file+'?v='+m.files[file].sha256.slice(0,12);
     const response=await fetch(url);
@@ -82,7 +82,7 @@ try {
     await tab.screenshot({path:process.env.PWA_SCREENSHOT,type:'jpeg',quality:92,animations:'disabled'});
   }
   const results = await tab.evaluate(async () => {
-    const manifest = await fetch('models/manifest.json?v=3').then(r=>r.json());
+    const manifest = await fetch('models/manifest.json?v=5').then(r=>r.json());
     const files=[manifest.room.file,manifest.room.lightmap.file,manifest.room.windowView.file,
       manifest.interactionProps.file,manifest.characters.woman.file,
       manifest.characters.woman.outfits[manifest.characters.woman.default.outfit].file];
@@ -100,6 +100,9 @@ try {
   await tab.waitForFunction(() => !!navigator.serviceWorker.controller);
   await tab.waitForTimeout(500);
   assert.equal(await notice.count(),0);
+  const privacy=await context.newPage();
+  await privacy.goto(url+'privacy.html');
+  assert.match(await privacy.title(),/Політика конфіденційності/);
   console.log('PWA: atomic staged release, active game kept, reopen offline and scene assets OK.');
 } finally {
   await browser?.close();

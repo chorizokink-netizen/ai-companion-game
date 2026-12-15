@@ -25,6 +25,7 @@ for key,g,p in [('woman','F','Female'),('man','M','Male')]:
     uri=key+'.glb'; j=glb(uri); body=p+'_Body'
     assert set(a['name'] for a in j['animations'])==set(ACTOR_CLIPS) and len(j['animations'])==10
     assert len(j['skins'])==1 and metrics[g]['maxActive'] <= 30000
+    assert metrics[g]['maxRuntimeActive'] <= 30000
     morph_names=morphs(j,body)
     face={t:morphs(j,t) for t in dict.fromkeys(t for a in j['animations'] for t in targets(j,a))}
     h_uri='hair-'+key+'.glb'; h=glb(h_uri)
@@ -40,6 +41,7 @@ for key,g,p in [('woman','F','Female'),('man','M','Male')]:
     actors[key]={'file':uri,'rig':'CompanionRig','jointCount':len(j['skins'][0]['joints']),
                  'bodyMesh':body,'skinColorSlots':material_slots(j,body),'facialMorphsByMesh':face,
                  'clipDurationsSeconds':lengths,'maxActiveTriangles':metrics[g]['maxActive'],
+                 'runtimeHairCardTriangles':metrics[g]['runtimeHair'],'maxRuntimeActiveTriangles':metrics[g]['maxRuntimeActive'],
                  'default':{'hair':'bob' if key=='woman' else 'crop','outfit':'home'},
                  'hairPack':h_uri,
                  'hairStyles':{s.lower():{'mesh':n,'colorSlots':material_slots(h,n)}

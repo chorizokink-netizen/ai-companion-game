@@ -1,5 +1,6 @@
 import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
+import sharp from 'sharp';
 import {createHash} from 'node:crypto';
 import {readFile, readdir, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -15,10 +16,23 @@ function offlineRelease() {
       const html = await readFile(resolve(out, 'index.html'));
       const workerPath = resolve(out, 'sw.js');
       const worker = await readFile(workerPath, 'utf8');
-      const manifest = await readFile(resolve(out, 'models/manifest.json'));
-      // The application currently requests v=3; the cached response and its
-      // fingerprint are tied to this worker release, not to that URL alone.
-      const m = JSON.parse(manifest);
+      const manifestPath = resolve(out, 'models/manifest.json');
+      const m = JSON.parse(await readFile(manifestPath));
+      // Leave the authored PNG and source manifest untouched. Production uses
+      // the lossless WebP bake and revisioned checksums for offline installs.
+      const lightmap = m.room.lightmap.file;
+      if (lightmap.endsWith('.png')) {
+        const original = await readFile(resolve(out, 'models', lightmap));
+        const texture = await sharp(original).removeAlpha().webp({lossless:true,effort:6}).toBuffer();
+        if (texture.length < original.length) {
+          const file = lightmap.replace(/\.png$/, '.webp');
+          await writeFile(resolve(out, 'models', file), texture);
+          m.files[file] = {...m.files[lightmap], bytes:texture.length, sha256:digest(texture)};
+          m.room.lightmap.file = file;
+        }
+      }
+      const manifest = Buffer.from(JSON.stringify(m, null, 2) + '\n');
+      await writeFile(manifestPath, manifest);
       const modelUrl = file => 'models/' + file + '?v=' + (m.files[file]?.sha256?.slice(0,12) ?? m.schemaVersion);
       const modelHashes = Object.fromEntries(Object.entries(m.files).map(([file, info])=>[modelUrl(file),info.sha256]));
       const defaultCharacter = m.characters.woman;

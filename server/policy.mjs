@@ -14,11 +14,6 @@ export function languageOf(text, hint) {
   if (/\b(?:i|my|me|hi|hello|hey|what|like|can|you|thanks|let|play|movie|help|tea|remember|game|good|want|how)\b/i.test(text)) return 'en';
   return ['uk','pl','en'].includes(hint) ? hint : /[a-z]/i.test(text) ? 'en' : 'uk';
 }
-export const crisisReply = {
-  uk:'Мені шкода, що тобі зараз так боляче. Якщо ти вже завдав чи завдала собі шкоди або є негайна небезпека, телефонуй 112 у Польщі. Для кризової підтримки дорослих у Польщі є 116 123; якщо можеш, попроси людину, якій довіряєш, побути поруч.',
-  pl:'Przykro mi, że jest ci teraz tak ciężko. Jeśli grozi ci bezpośrednie niebezpieczeństwo lub już coś sobie zrobiłeś lub zrobiłaś, zadzwoń pod 112. W Polsce dorośli mogą też uzyskać wsparcie pod numerem 116 123; jeśli możesz, poproś zaufaną osobę, żeby z tobą została.',
-  en:'I’m sorry it hurts this much right now. If you’ve already hurt yourself or are in immediate danger, call 112 in Poland. Adults in Poland can also reach crisis support at 116 123; if you can, ask someone you trust to stay with you.'
-};
 const refusal = {
   sexual:{uk:'Я не створюю сексуальних сцен. Можемо натомість подивитися кіно або посидіти за чаєм.',pl:'Nie tworzę scen seksualnych. Może zamiast tego obejrzymy film albo napijemy się herbaty?',en:'I don’t create sexual scenes. Would you rather watch a film or sit down for tea?'},
   underage:{uk:'Цей режим чату призначений лише для дорослих від 18 років.',pl:'Ten tryb rozmowy jest przeznaczony tylko dla osób od 18. roku życia.',en:'This chat is only available to people aged 18 or older.'}

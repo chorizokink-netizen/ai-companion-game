@@ -1,0 +1,57 @@
+/* Only interface styling. No changes to the 3D canvas, models, materials or rendering. */
+.app-content { display: contents; }
+.app button, .app label, .app .settings-note { overflow-wrap: anywhere; }
+.app select { font: inherit; color: var(--ink); width: 100%; min-width: 0; min-height: 44px; margin-top: 5px; background: var(--base); border: 1px solid var(--border); border-radius: 10px; padding: 5px 8px; }
+.app :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.app [tabindex="-1"]:focus { outline: none; }
+.gate .locale-picker { display: block; max-width: 16rem; margin-bottom: 14px; }
+.app .gate-art { height: clamp(150px, 28svh, 280px); }
+.appearance { display: grid; min-width: 0; gap: 7px; margin: 0; padding: 8px; border: 1px solid var(--border); border-radius: 10px; }
+.appearance legend { padding: 0 4px; font-size: .92em; font-weight: 700; }
+.app .field { flex-wrap: wrap; }
+.app .chips { flex-wrap: wrap; }
+.app .primary { padding-block: 10px; }
+.app .seg { min-height: 44px; height: auto; }
+.app .seg button { white-space: normal; }
+.app .chips button { font-size: .75rem; min-height: 38px; }
+.app .swatches button { min-width: 36px; }
+.app .room-title > div, .app .sheet-heading { min-width: 0; overflow-wrap: anywhere; }
+.app .sheet-head { gap: 8px; }
+.app .settings-form, .app .activity-list { min-height: 0; padding-inline: 3px; }
+.app .settings-form :focus-visible { outline-offset: -2px; }
+.app :is(.settings-actions,.reminder-time,.tutorial-actions) { flex-wrap: wrap; }
+.app .speak { min-height: 44px; min-width: 44px; }
+.tutorial { max-height: 92dvh; }
+.tutorial-content { overflow: auto; padding: 12px 9px 5px; }
+.tutorial-icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 14px; margin: 14px 0; border: 1px solid var(--border); color: var(--amber); background: var(--base); }
+.tutorial-content > p:not(.eyebrow) { margin: 16px 0 20px; font-size: 1rem; line-height: 1.5; color: var(--muted); }
+.tutorial-actions { display: flex; justify-content: flex-end; gap: 18px; margin-top: 5px; }
+
+html[data-text-size="large"] { font-size: 18px; }
+html[data-text-size="largest"] { font-size: 21px; }
+html:is([data-text-size="large"],[data-text-size="largest"]) .app {
+  & :is(.brand small, .eyebrow, .stage-label, .chat-meta, .dock button) { font-size: .73rem; }
+  & :is(.plain, .room-copy, .settings-note, .voice-note, .act-text small, .small-label, label, .tabs button, .seg button, .memory-settings small) { font-size: .88rem; }
+  & :is(.bubble, .primary, .composer input, .settings-form input:not([type="checkbox"]), .duo input) { font-size: 1rem; }
+  & .brand { font-size: 1.6rem; }
+  & .gate-body h1 { font-size: 2.45rem; }
+  & :is(.create-heading h1, .room-title h1, .sheet h2) { font-size: 1.9rem; }
+  & .sheet { max-height: min(94dvh, 880px); }
+  & .chat { height: min(78dvh, 700px); }
+  & .duo { grid-template-columns: repeat(auto-fit,minmax(min(100%, 145px),1fr)); }
+}
+html[data-contrast="true"] { --ink:#fff; --muted:#fff; --soft:#fff; --paper:#000; --base:#000; --border:#d9d9d9; --amber:#ffeb3b; --green:#b7ff99; background:#000; }
+html[data-contrast="true"] .app {
+  background:#000;
+  & :is(.top,.sheet,.dock,.ghost,.seg,.chips button,.tag,.activity-list button,.bubble,.send,.composer input,.settings-form input,.duo input,.stage-label,.stage-home,.act-icon,.help-links a) {
+    background:#000; color:#fff; border:1px solid #d9d9d9;
+  }
+  & :is(.top,.dock) { border-inline:0; }
+  & :is(.primary,.send,.seg .on,.chips .on) { background:#ffeb3b; color:#080808; }
+  & :is(.brand small,.eyebrow,.small-label,.tabs button,label,.dock button,.chat-meta,.voice-note,.help-links a strong,.plain,.act-text small,.room-copy,.settings-note,.memory-settings small,.speak) { color:#fff; }
+  & :is(.tabs button.on,.dock button.on,.quote) { color:#ffeb3b; }
+  & :is(.dot,.live-dot) { background:#ffeb3b; box-shadow:none; }
+  & :is(.swatches .on,.tabs button.on) { border-color:#ffeb3b; }
+  & :is(input,textarea)::placeholder { color:#e4e4e4; }
+  & .settings-note[href] { text-decoration: underline; }
+}

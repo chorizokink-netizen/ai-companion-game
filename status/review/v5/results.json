@@ -1,0 +1,20 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium · iPhone 13 viewport emulation",
+  "portraitLighting": "same room lights and lightmap as the standing scene",
+  "shots": [
+    "woman-crop.jpg",
+    "woman-sweep.jpg",
+    "woman-bob.jpg",
+    "woman-tied.jpg",
+    "man-crop.jpg",
+    "man-side-part.jpg",
+    "man-textured.jpg",
+    "man-brushed-back.jpg",
+    "room.jpg"
+  ],
+  "errors": []
+}
