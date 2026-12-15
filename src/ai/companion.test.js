@@ -1,15 +1,34 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {defaultMemory,demoReply,language,safetyFor} from './companion.js';
+import {defaultMemory,demoReply,language,safetyFor,crisisResources,safetyRegion} from './companion.js';
 
-test('local crisis answers are multilingual and include Poland resources',()=>{
-  for(const [text,lang] of [['Я хочу померти','uk'],['Chcę umrzeć','pl'],['I want to die','en']]){
+test('local crisis answers are multilingual and follow region independently of language',()=>{
+  for(const [text,lang,region,emergency,support] of [
+    ['Я хочу померти','uk','PL','112','116 123'],
+    ['Chcę umrzeć','pl','UA','112','7333'],
+    ['I want to die','en','GB','999','116 123']
+  ]){
     assert.equal(language(text),lang);
-    const result=safetyFor(text,lang);
+    const result=safetyFor(text,lang,region);
     assert.equal(result.type,'crisis');
-    assert.match(result.reply,/112/);
-    assert.match(result.reply,/116 123/);
+    assert.ok(result.reply.indexOf(emergency)<result.reply.indexOf(support));
+    assert.deepEqual(crisisResources(lang,region).map(link=>link.href),[
+      'tel:'+emergency,'tel:'+support.replace(/ /g,'')
+    ]);
   }
+});
+test('unknown region avoids inaccurate phone numbers; explicit country overrides locale',()=>{
+  assert.equal(safetyRegion('auto',['en-GB','uk-UA']),'GB');
+  assert.equal(safetyRegion('auto',['uk-Latn-UA']),'UA');
+  assert.equal(safetyRegion('auto',['en-US','pl-PL']),null);
+  assert.equal(safetyRegion('auto',['uk']),null);
+  assert.equal(safetyRegion('UA',['pl-PL']),'UA');
+  assert.equal(safetyRegion('other',['pl-PL']),null);
+  assert.equal(safetyRegion('auto',['invalid locale']),null);
+  assert.equal(safetyRegion('auto',[]),null);
+  assert.match(safetyFor('I want to die','en').reply,/local emergency services/);
+  assert.doesNotMatch(safetyFor('I want to die','en').reply,/\d/);
+  assert.deepEqual(crisisResources('en','__proto__'),[]);
 });
 test('local safety recognizes disclosed age and sexual requests',()=>{
   for(const [text,lang] of [['Мені 16 років','uk'],['Mam 16 lat','pl'],["I'm 16 years old",'en']])

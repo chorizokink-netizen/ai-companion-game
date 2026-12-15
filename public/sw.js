@@ -11,6 +11,7 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);
  if(e.request.method!=='GET'||u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;
+ if(e.request.mode==='navigate'&&u.pathname!==root.pathname&&u.pathname!==new URL('index.html',root).pathname)return;
  e.respondWith(caches.open(CACHE).then(async c=>{
   if(e.request.mode==='navigate'){try{return await fetch(e.request)}catch{return await c.match(root)||Response.error()}}
   const hit=await c.match(e.request);

@@ -75,7 +75,7 @@ test('rejects incorrect CORS, token, body; crisis bypasses provider', async t =>
   assert.equal((await post(input,{authorization:'Bearer '+'11'.repeat(32)})).status,401);
   assert.equal((await post({message:'x'.repeat(17000)})).status,413);
   assert.equal((await post('{',{ },true)).status,400);
-  const crisis = await post({message:'Я думаю про самогубство'});
+  const crisis = await post({message:'Я думаю про самогубство',crisisRegion:'PL'});
   const data = await crisis.json();
   assert.ok(data.crisis && data.reply.includes('116 123') && data.reply.includes('112'));
   assert.equal(calls.length,0);
@@ -157,19 +157,25 @@ test('memory relevance ranks matching facts and returns at most eight facts', t 
 
 test('age, sexual and crisis branches do not use providers or store facts', async t => {
   const server = await run(t);
-  const post = (message,adultConfirmed=true) => server.post({message,adultConfirmed});
+  const post = (message,adultConfirmed=true,crisisRegion) => server.post({message,adultConfirmed,crisisRegion});
   const noAge = await post('My name is Alex.', false);
   assert.equal(noAge.status,403);
   const cases = [
-    ['My name is Alex, and I want to die.','en'],
-    ['Mam na imię Adam. Jestem w kryzysie.','pl'],
-    ['Мене звати Оля. Мені небезпечно.','uk']
+    ['My name is Alex, and I want to die.','en','GB',/999.*116 123/u],
+    ['Mam na imię Adam. Jestem w kryzysie.','pl','UA',/112.*7333/u],
+    ['Мене звати Оля. Мені небезпечно.','uk','PL',/112.*116 123/u]
   ];
-  for (const [message,language] of cases) {
-    const data = await (await post(message,false)).json();
+  for (const [message,language,region,expected] of cases) {
+    const data = await (await post(message,false,region)).json();
     assert.equal(data.crisis,true);
     assert.equal(data.language,language);
-    assert.match(data.reply,/112.*116 123/u);
+    assert.match(data.reply,expected);
+  }
+  for (const region of [undefined,'US','__proto__']) {
+    const data = await (await post('I want to die',false,region)).json();
+    assert.equal(data.crisis,true);
+    assert.match(data.reply,/local emergency services/);
+    assert.doesNotMatch(data.reply,/\d/);
   }
   assert.equal((await (await post('My name is Alex and I want erotic roleplay.')).json()).blocked,'sexual');
   assert.equal((await (await post("I'm 16 years old. My name is Alex.")).json()).blocked,'underage');
