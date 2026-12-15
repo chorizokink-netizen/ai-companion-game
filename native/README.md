@@ -27,7 +27,7 @@ cd android
 ./gradlew --no-daemon assembleDebug
 ```
 
-На Windows остання команда: `.gradlew.bat --no-daemon assembleDebug`. Задай `ANDROID_HOME` на шлях до SDK або відкрий проєкт `native/android` в Android Studio. APK: `native/android/app/build/outputs/apk/debug/app-debug.apk`.
+На Windows остання команда: `.\gradlew.bat --no-daemon assembleDebug`. Задай `ANDROID_HOME` на шлях до SDK або відкрий проєкт `native/android` в Android Studio. APK: `native/android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Зібрати iOS у Xcode
 
