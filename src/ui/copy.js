@@ -3,6 +3,18 @@ import {settingsCopy} from './settings-copy.js';
 
 // Ukrainian is the source locale. UI copy is separate from user content and chat language.
 const rows = [
+ ['Що ми робили разом','Co robiliśmy razem','What we did together'],
+ ['Лише на цьому пристрої: дата та назва завершеного заняття.','Tylko na tym urządzeniu: data i nazwa ukończonego zajęcia.','Only on this device: the date and name of each completed activity.'],
+ ['Завершених занять ще немає.','Nie ma jeszcze ukończonych zajęć.','No completed activities yet.'],
+ ['Щоденник очищено.','Dziennik jest pusty.','Journal cleared.'],
+ ['Очистити щоденник','Wyczyść dziennik','Clear journal'],
+ ['Видалити всі записи щоденника? Пам’ять і чат не зміняться.','Usunąć wszystkie wpisy z dziennika? Pamięć i czat pozostaną bez zmian.','Delete all journal entries? Memory and chat will stay as they are.'],
+ ['Скасувати','Anuluj','Cancel'],
+ ['Так, очистити','Tak, wyczyść','Yes, clear'],
+ ['Про компаньйона','O towarzyszu','About your companion'],
+ ['Захоплення','Zainteresowania','Interests'],
+ ['Улюблений фільм','Ulubiony film','Favourite film'],
+ ['Улюблена страва','Ulubione danie','Favourite dish'],
  ['Оновлено','Zaktualizowano','Updated'],
  ['Увімкнути звук','Włącz dźwięk','Turn on sound'],
  ['Вимкнути звук','Wyłącz dźwięk','Turn off sound'],
