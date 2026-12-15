@@ -56,3 +56,17 @@ html[data-native-android] .settings-form {
 .pwa-toast{position:fixed;z-index:20;top:calc(68px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #e9c69185;border-radius:999px;background:#283a2f;color:#f8e6cb;box-shadow:0 8px 26px #0f191477;font-size:13px;font-weight:700;pointer-events:none;animation:toast-in 180ms ease-out both}
 @keyframes toast-in{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){.scene-loader{transition:none}.pwa-toast{animation:none}}
+
+/* Safari keeps fixed sheets in the layout viewport when the keyboard opens. */
+html[data-web-keyboard] .app .sheet:is(.chat,.settings) {
+  bottom:var(--web-viewport-bottom);
+  max-height:calc(var(--web-viewport-height) - 4px);
+  padding-bottom:7px;
+}
+html[data-web-keyboard] .app .sheet.chat {
+  height:min(610px,calc(var(--web-viewport-height) - 4px));
+  min-height:0;
+}
+html[data-web-keyboard] .sheet-handle { display:none; }
+html[data-web-keyboard] .sheet-head { padding-top:2px; padding-bottom:3px; }
+html[data-web-keyboard] .settings-form { min-height:0; }
