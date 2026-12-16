@@ -9,6 +9,7 @@ import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
 import {makeBootPosters} from './scripts/boot-posters.mjs';
 import {compactTalkingHead} from './scripts/compact-talkinghead.mjs';
 import {callHairstyles} from './src/call-hair-catalog.js';
+import {idleAssetPaths,idleCupPath} from './src/call-idle-catalog.js';
 import {callBackdrop} from './src/call-backdrop.js';
 import {callTops as availableCallTops} from './src/call-top-options.js';
 
@@ -81,6 +82,21 @@ function offlineRelease() {
         const sha=digest(bytes);
         modelHashes[callTops[file]=file+'?v='+sha.slice(0,12)]=sha;
       }
+      const idleAnims={};
+      for(const path of idleAssetPaths){
+        const bytes=await readFile(resolve(out,path));
+        if(bytes.length>150_000||bytes.length<20||bytes.readUInt32LE(0)!==0x46546c67)
+          throw Error('Invalid idle GLB: '+path);
+        const json=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());
+        if(path===idleCupPath){
+          if(!json.meshes?.length||json.animations?.length)throw Error('Expected static Blender cup');
+        }else if(json.animations?.length!==1||json.meshes?.length||
+          json.animations[0].channels.some(channel=>channel.target.path!=='rotation')){
+          throw Error('Expected one rotation-only Mixamo action: '+path);
+        }
+        const sha=digest(bytes);
+        modelHashes[idleAnims[path]=path+'?v='+sha.slice(0,12)]=sha;
+      }
       const callModels={};
       for(const sex of ['female','male']){
         const file='avatars/'+(sex==='male'?'marko':'mira')+'.glb', path=resolve(out,file);
@@ -133,7 +149,7 @@ function offlineRelease() {
       const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops,callTops,callHair,wardrobePosters})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops,callTops,callHair,wardrobePosters,idleAnims})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);

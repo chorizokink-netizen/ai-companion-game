@@ -199,3 +199,10 @@ All four standalone variants are released under CC0 1.0:
 - `public/avatars/marko-hair-brushed-back.glb`
 
 See [the call hair source guide](talkinghead/hair/README.md).
+
+## Video-call idle animations
+
+- `assets-src/talkinghead/idle/`, `public/anims/*.glb`, and the contributing
+  motion review material are original hand-keyed Blender animations and a
+  Blender-modeled cup, CC0 1.0, using the existing CC0 call rigs above. No
+  third-party motion clips, external meshes or generated imagery were added.

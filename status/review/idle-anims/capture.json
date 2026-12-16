@@ -1,0 +1,895 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 3,
+  "backing": [
+    1170,
+    2532
+  ],
+  "referenceTime": "2026-12-16T19:00:00Z",
+  "fullWardrobeMatrix": true,
+  "casts": [
+    {
+      "cast": "mira",
+      "looks": [
+        {
+          "outfit": "tee",
+          "hair": "default",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair.glb?v=21ec67637afe"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/mira-idle-listen-cheek.glb?v=79d27b25d2d4"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/mira-idle-sip-cup.glb?v=d8cd675fc9a9"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "tee",
+          "hair": "low-ponytail",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair.glb?v=21ec67637afe"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/mira-idle-listen-cheek.glb?v=79d27b25d2d4"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/mira-idle-sip-cup.glb?v=d8cd675fc9a9"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "tee",
+          "hair": "shoulder-waves",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair-shoulder-waves.glb?v=2b55fe3cf3d6"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/mira-idle-listen-cheek.glb?v=79d27b25d2d4"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/mira-idle-sip-cup.glb?v=d8cd675fc9a9"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "sweater",
+          "hair": "default",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair.glb?v=21ec67637afe"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/mira-idle-listen-cheek.glb?v=79d27b25d2d4"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/mira-idle-sip-cup.glb?v=d8cd675fc9a9"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "sweater",
+          "hair": "low-ponytail",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair.glb?v=21ec67637afe"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/mira-idle-listen-cheek.glb?v=79d27b25d2d4"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/mira-idle-sip-cup.glb?v=d8cd675fc9a9"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "sweater",
+          "hair": "shoulder-waves",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair-shoulder-waves.glb?v=2b55fe3cf3d6"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/mira-idle-listen-cheek.glb?v=79d27b25d2d4"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/mira-idle-sip-cup.glb?v=d8cd675fc9a9"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "plaid",
+          "hair": "default",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair.glb?v=21ec67637afe"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/mira-idle-listen-cheek.glb?v=79d27b25d2d4"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/mira-idle-sip-cup.glb?v=d8cd675fc9a9"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "plaid",
+          "hair": "low-ponytail",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair.glb?v=21ec67637afe"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/mira-idle-listen-cheek.glb?v=79d27b25d2d4"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/mira-idle-sip-cup.glb?v=d8cd675fc9a9"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "plaid",
+          "hair": "shoulder-waves",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair-shoulder-waves.glb?v=2b55fe3cf3d6"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/mira-idle-listen-cheek.glb?v=79d27b25d2d4"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/mira-idle-sip-cup.glb?v=d8cd675fc9a9"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "file": "mira-breath-shift.webp",
+          "bytes": 94490,
+          "sha256": "6bac18bdfec3b15326d073703459dab1d3f9d860ab2bc4893939c6d2a903b363",
+          "outfit": "sweater",
+          "hair": "low-ponytail",
+          "time": 3.4166667461395264,
+          "duration": 6.833333492279053
+        },
+        {
+          "file": "mira-tuck-hair.webp",
+          "bytes": 105688,
+          "sha256": "4ad8a2bf1fdd93dbd228d23668bdb82666cd1a9bc389ab1775ae175ea25f26b8",
+          "outfit": "sweater",
+          "hair": "low-ponytail",
+          "time": 2.5999999046325684,
+          "duration": 5.199999809265137
+        },
+        {
+          "file": "mira-listen-cheek.webp",
+          "bytes": 110814,
+          "sha256": "84a652907fb6d5dd1695e30e40904067bf3a3548a50217d6c9e90bc1a1045482",
+          "outfit": "sweater",
+          "hair": "low-ponytail",
+          "time": 3.049999952316284,
+          "duration": 6.099999904632568
+        },
+        {
+          "file": "mira-sip-cup.webp",
+          "bytes": 106166,
+          "sha256": "424fb30257036a240710e1b1eec1627440825076c65fd1d58e49710fba999e01",
+          "outfit": "sweater",
+          "hair": "low-ponytail",
+          "time": 3.200000047683716,
+          "duration": 6.400000095367432
+        },
+        {
+          "file": "mira-shoulder-stretch.webp",
+          "bytes": 101728,
+          "sha256": "6a7d7b962a45ccd9a52f2f67daa1008f5f9262d19ce909d31a9e00c71c6adc3e",
+          "outfit": "sweater",
+          "hair": "low-ponytail",
+          "time": 3.0166666507720947,
+          "duration": 6.0333333015441895
+        },
+        {
+          "file": "mira-soft-laugh.webp",
+          "bytes": 104834,
+          "sha256": "422f84c07d0d3e294af270e3f16e93613f0398dde20369e1ac76ad9938283c9d",
+          "outfit": "sweater",
+          "hair": "low-ponytail",
+          "time": 2.4166667461395264,
+          "duration": 4.833333492279053
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "cast": "marko",
+      "looks": [
+        {
+          "outfit": "tee",
+          "hair": "default",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair.glb?v=f04d2d5aff55"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/marko-idle-listen-cheek.glb?v=1255eb651fe6"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/marko-idle-sip-cup.glb?v=20cfd5610b8b"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "tee",
+          "hair": "side-sweep",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair.glb?v=f04d2d5aff55"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/marko-idle-listen-cheek.glb?v=1255eb651fe6"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/marko-idle-sip-cup.glb?v=20cfd5610b8b"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "tee",
+          "hair": "brushed-back",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair.glb?v=f04d2d5aff55"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/marko-idle-listen-cheek.glb?v=1255eb651fe6"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/marko-idle-sip-cup.glb?v=20cfd5610b8b"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "hoodie",
+          "hair": "default",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair.glb?v=f04d2d5aff55"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/marko-idle-listen-cheek.glb?v=1255eb651fe6"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/marko-idle-sip-cup.glb?v=20cfd5610b8b"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "hoodie",
+          "hair": "side-sweep",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair.glb?v=f04d2d5aff55"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/marko-idle-listen-cheek.glb?v=1255eb651fe6"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/marko-idle-sip-cup.glb?v=20cfd5610b8b"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "hoodie",
+          "hair": "brushed-back",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair.glb?v=f04d2d5aff55"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/marko-idle-listen-cheek.glb?v=1255eb651fe6"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/marko-idle-sip-cup.glb?v=20cfd5610b8b"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "turtleneck",
+          "hair": "default",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair.glb?v=f04d2d5aff55"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/marko-idle-listen-cheek.glb?v=1255eb651fe6"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/marko-idle-sip-cup.glb?v=20cfd5610b8b"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "turtleneck",
+          "hair": "side-sweep",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair.glb?v=f04d2d5aff55"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/marko-idle-listen-cheek.glb?v=1255eb651fe6"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/marko-idle-sip-cup.glb?v=20cfd5610b8b"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        },
+        {
+          "outfit": "turtleneck",
+          "hair": "brushed-back",
+          "actions": [
+            {
+              "id": "breath-shift",
+              "duration": 6.833333492279053,
+              "cup": false,
+              "path": "anims/idle-breath-shift.glb?v=2837c1fc2835"
+            },
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair.glb?v=f04d2d5aff55"
+            },
+            {
+              "id": "listen-cheek",
+              "duration": 6.099999904632568,
+              "cup": false,
+              "path": "anims/marko-idle-listen-cheek.glb?v=1255eb651fe6"
+            },
+            {
+              "id": "sip-cup",
+              "duration": 6.400000095367432,
+              "cup": true,
+              "path": "anims/marko-idle-sip-cup.glb?v=20cfd5610b8b"
+            },
+            {
+              "id": "shoulder-stretch",
+              "duration": 6.0333333015441895,
+              "cup": false,
+              "path": "anims/idle-shoulder-stretch.glb?v=81d5a768e333"
+            },
+            {
+              "id": "soft-laugh",
+              "duration": 4.833333492279053,
+              "cup": false,
+              "path": "anims/idle-soft-laugh.glb?v=d562786a6c8f"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "file": "marko-breath-shift.webp",
+          "bytes": 66886,
+          "sha256": "6b9eec4f53cb56ab8b2f303d78a3d1ada61fe746071aba562173e55590f41dad",
+          "outfit": "hoodie",
+          "hair": "side-sweep",
+          "time": 3.4166667461395264,
+          "duration": 6.833333492279053
+        },
+        {
+          "file": "marko-tuck-hair.webp",
+          "bytes": 76360,
+          "sha256": "dc5b50c23b69f6cb38988ebd3490fc56d5422ce0ced6aacc2ac2672dc59f7ae6",
+          "outfit": "hoodie",
+          "hair": "side-sweep",
+          "time": 2.5999999046325684,
+          "duration": 5.199999809265137
+        },
+        {
+          "file": "marko-listen-cheek.webp",
+          "bytes": 76228,
+          "sha256": "fad9948611c682bf192a28ad2324d2d27d142e3dbeb4f73e3201214fffd6d9c5",
+          "outfit": "hoodie",
+          "hair": "side-sweep",
+          "time": 3.049999952316284,
+          "duration": 6.099999904632568
+        },
+        {
+          "file": "marko-sip-cup.webp",
+          "bytes": 77386,
+          "sha256": "a6816d25fd44990db220c9afc4c633ffd5a63775042b07d29174babd2eb94f7d",
+          "outfit": "hoodie",
+          "hair": "side-sweep",
+          "time": 3.200000047683716,
+          "duration": 6.400000095367432
+        },
+        {
+          "file": "marko-shoulder-stretch.webp",
+          "bytes": 71200,
+          "sha256": "d93aecdf3b8f20789e78d543273d15ac04e89549d0ee21c3b8ae8839a7d95c8d",
+          "outfit": "hoodie",
+          "hair": "side-sweep",
+          "time": 3.0166666507720947,
+          "duration": 6.0333333015441895
+        },
+        {
+          "file": "marko-soft-laugh.webp",
+          "bytes": 74788,
+          "sha256": "f1b78ea56b0fab4393a6131c9e669cf8b29551b4abd0eab95eed5e8b3111def9",
+          "outfit": "hoodie",
+          "hair": "side-sweep",
+          "time": 2.4166667461395264,
+          "duration": 4.833333492279053
+        }
+      ],
+      "pageErrors": []
+    }
+  ]
+}
