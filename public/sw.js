@@ -8,6 +8,8 @@ const migrationKey = new URL('.pwa-legacy-migrated', root).href;
 const manifestUrl = new URL(release.manifestUrl, root).href;
 const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'privacy.html', 'models/call-background.webp'];
 const absolute = file => new URL(file, root).href;
+const scripts = new Set(release.buildAssets.filter(path => path.endsWith('.js')));
+const backgrounds = new Set(paths.filter(path => path.endsWith('.webp')));
 const modelHash = url => {
   const key=url.href.slice(root.href.length);
   return Object.hasOwn(release.modelHashes,key) ? release.modelHashes[key] : undefined;
@@ -126,17 +128,37 @@ self.addEventListener('fetch', event => {
   }
   // Serve other cached pages (like privacy.html) as themselves, never the game.
   // Other origin paths and game/server API traffic are never cached.
-  if (url.href !== manifestUrl && !isModel(url) && !path.startsWith('assets/') && !paths.includes(path)) return;
-  event.respondWith((async () => {
-    const cache = await caches.open(cacheName);
-    const hit = await cache.match(event.request);
-    if (hit) return hit;
+  const model = isModel(url), background = backgrounds.has(path);
+  const script = !url.search && scripts.has(path);
+  if (url.href !== manifestUrl && !model && !script && !path.startsWith('assets/') && !paths.includes(path)) return;
+  const cached = caches.open(cacheName).then(async cache => ({cache, hit:await cache.match(event.request)}));
+  if (script) {
+    // Only this release's hashed modules may revalidate. Stale JS serves
+    // immediately; a failed/redirected refresh never replaces it.
+    const refresh = cached.then(async ({cache,hit}) => {
+      const response = await fetch(event.request, {cache:hit?'no-cache':'default',redirect:'error'});
+      if (response.ok && /(?:java|ecma)script/i.test(response.headers.get('content-type')||'')) {
+        try { await cache.put(event.request, response.clone()); } catch { /* quota */ }
+      }
+      return response;
+    });
+    event.waitUntil(refresh.then(()=>{},()=>{}));
+    event.respondWith(cached.then(({hit}) => hit || refresh));
+    return;
+  }
+  // Posters are inline WebP in the cache-first HTML. Model and background
+  // hits stay entirely offline; only a miss goes to the origin.
+  const lookup = cached.then(async ({cache,hit}) => {
+    if (hit) return {response:hit};
     const response = await fetch(event.request);
-    if (isModel(url) && response.ok) {
-      try { await cache.put(event.request, response.clone()); } catch { /* quota: stay playable online */ }
+    if ((model || background) && response.ok) {
+      // Hand back the response without waiting on the disk write.
+      return {response, write:cache.put(event.request,response.clone()).catch(()=>{})};
     }
-    return response;
-  })());
+    return {response};
+  });
+  event.waitUntil(lookup.then(({write})=>write,()=>{}));
+  event.respondWith(lookup.then(({response})=>response));
 });
 
 // Evening reminders are emitted by the running app with opt-in permission.

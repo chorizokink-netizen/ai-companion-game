@@ -33,26 +33,28 @@ export function registerPwa(onUpdated,{observeOnly=false}={}) {
     try{saveOfflineAvatar(JSON.parse(localStorage.getItem('tykho:avatar')))}catch{}
   };
   sw.addEventListener('controllerchange',controllerChanged);
-  controllerChanged();
+  detect();
   const register=()=>sw.register('./sw.js', {updateViaCache:'none'})
     .then(registration=>registration.update()).catch(()=>{});
-  let firstFrame;
-  if(sw.controller&&!observeOnly)void register();
-  else if(!observeOnly) {
-    // Don't download the full offline room while the first avatar is loading.
+  let firstFrame, fallback;
+  if(!observeOnly) {
+    // On both fresh and returning calls, keep the update check and release
+    // pre-cache off the first-frame path. Keep a fallback for WebGL failures.
     const start=()=>{
       firstFrame?.disconnect();
+      clearTimeout(fallback);
       if(alive)void register();
     };
-    firstFrame=new MutationObserver(()=>{
-      if(document.querySelector('.companion-canvas[data-avatar-ready="true"]'))start();
-    });
+    const ready=()=>document.querySelector('.companion-canvas[data-avatar-ready="true"]');
+    firstFrame=new MutationObserver(()=>{if(ready())start()});
     firstFrame.observe(document,{subtree:true,attributes:true,attributeFilter:['data-avatar-ready']});
-    if(document.querySelector('.companion-canvas[data-avatar-ready="true"]'))start();
+    fallback=setTimeout(start,8000);
+    if(ready())start();
   }
   return () => {
     alive = false;
     firstFrame?.disconnect();
+    clearTimeout(fallback);
     sw.removeEventListener('controllerchange',controllerChanged);
   };
 }

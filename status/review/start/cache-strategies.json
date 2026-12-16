@@ -1,0 +1,230 @@
+{
+  "url": "http://127.0.0.1:4188/",
+  "engine": "Chromium 140 mobile profiles, CDP CPU ×4, warm with network disabled; no physical iPhone",
+  "results": [
+    {
+      "profile": "iPhone 13",
+      "gender": "female",
+      "cold": {
+        "ms": {
+          "boot-start": 130,
+          "poster-paint": 328,
+          "avatar-bytes-ready": 475,
+          "main-ready": 705,
+          "avatar-parse-ready": 1571,
+          "avatar-model-ready": 1628,
+          "avatar-first-frame": 2815,
+          "wave-first-frame": 2815,
+          "wave-hand-visible": 2952
+        },
+        "errors": [],
+        "responses": [
+          {
+            "path": "call-background.webp",
+            "sw": false,
+            "status": 200
+          },
+          {
+            "path": "mira.glb",
+            "sw": false,
+            "status": 200
+          }
+        ]
+      },
+      "warm": {
+        "ms": {
+          "boot-start": 62,
+          "poster-paint": 128,
+          "avatar-bytes-ready": 278,
+          "main-ready": 484,
+          "avatar-parse-ready": 1153,
+          "avatar-model-ready": 1202,
+          "avatar-first-frame": 2859,
+          "wave-first-frame": 2860,
+          "wave-hand-visible": 2996
+        },
+        "errors": [],
+        "responses": [
+          {
+            "path": "call-background.webp",
+            "sw": true,
+            "status": 200
+          },
+          {
+            "path": "mira.glb",
+            "sw": true,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "profile": "iPhone 13",
+      "gender": "male",
+      "cold": {
+        "ms": {
+          "boot-start": 89,
+          "poster-paint": 244,
+          "avatar-bytes-ready": 400,
+          "main-ready": 588,
+          "avatar-parse-ready": 1694,
+          "avatar-model-ready": 1761,
+          "avatar-first-frame": 3140,
+          "wave-first-frame": 3140,
+          "wave-hand-visible": 3340
+        },
+        "errors": [],
+        "responses": [
+          {
+            "path": "call-background.webp",
+            "sw": false,
+            "status": 200
+          },
+          {
+            "path": "marko.glb",
+            "sw": false,
+            "status": 200
+          }
+        ]
+      },
+      "warm": {
+        "ms": {
+          "boot-start": 63,
+          "poster-paint": 152,
+          "avatar-bytes-ready": 279,
+          "main-ready": 480,
+          "avatar-parse-ready": 1317,
+          "avatar-model-ready": 1341,
+          "avatar-first-frame": 2786,
+          "wave-first-frame": 2786,
+          "wave-hand-visible": 2892
+        },
+        "errors": [],
+        "responses": [
+          {
+            "path": "call-background.webp",
+            "sw": true,
+            "status": 200
+          },
+          {
+            "path": "marko.glb",
+            "sw": true,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "profile": "iPhone SE",
+      "gender": "female",
+      "cold": {
+        "ms": {
+          "boot-start": 61,
+          "poster-paint": 148,
+          "avatar-bytes-ready": 260,
+          "main-ready": 437,
+          "avatar-parse-ready": 988,
+          "avatar-model-ready": 1033,
+          "avatar-first-frame": 2053,
+          "wave-first-frame": 2054,
+          "wave-hand-visible": 2144
+        },
+        "errors": [],
+        "responses": [
+          {
+            "path": "call-background.webp",
+            "sw": false,
+            "status": 200
+          },
+          {
+            "path": "mira.glb",
+            "sw": false,
+            "status": 200
+          }
+        ]
+      },
+      "warm": {
+        "ms": {
+          "boot-start": 110,
+          "poster-paint": 236,
+          "avatar-bytes-ready": 311,
+          "main-ready": 652,
+          "avatar-parse-ready": 1419,
+          "avatar-model-ready": 1481,
+          "avatar-first-frame": 2667,
+          "wave-first-frame": 2667,
+          "wave-hand-visible": 2792
+        },
+        "errors": [],
+        "responses": [
+          {
+            "path": "call-background.webp",
+            "sw": true,
+            "status": 200
+          },
+          {
+            "path": "mira.glb",
+            "sw": true,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "profile": "iPhone SE",
+      "gender": "male",
+      "cold": {
+        "ms": {
+          "boot-start": 89,
+          "poster-paint": 160,
+          "avatar-bytes-ready": 403,
+          "main-ready": 1046,
+          "avatar-parse-ready": 2490,
+          "avatar-model-ready": 2592,
+          "avatar-first-frame": 4231,
+          "wave-first-frame": 4231,
+          "wave-hand-visible": 4379
+        },
+        "errors": [],
+        "responses": [
+          {
+            "path": "call-background.webp",
+            "sw": false,
+            "status": 200
+          },
+          {
+            "path": "marko.glb",
+            "sw": false,
+            "status": 200
+          }
+        ]
+      },
+      "warm": {
+        "ms": {
+          "boot-start": 72,
+          "poster-paint": 164,
+          "avatar-bytes-ready": 339,
+          "main-ready": 546,
+          "avatar-parse-ready": 1498,
+          "avatar-model-ready": 1545,
+          "avatar-first-frame": 3143,
+          "wave-first-frame": 3143,
+          "wave-hand-visible": 3252
+        },
+        "errors": [],
+        "responses": [
+          {
+            "path": "call-background.webp",
+            "sw": true,
+            "status": 200
+          },
+          {
+            "path": "marko.glb",
+            "sw": true,
+            "status": 200
+          }
+        ]
+      }
+    }
+  ]
+}
