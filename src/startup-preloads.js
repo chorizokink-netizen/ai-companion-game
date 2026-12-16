@@ -13,6 +13,11 @@ export function preloadSelection(saved){
       link.rel='modulepreload';
       link.crossOrigin='anonymous';link.href=path;document.head.append(link);
     };
+    if(plan.callModels){
+      for(const url of plan.modules)greet(url);
+      if(saved)greet(plan.callModels[saved.gender==='male'?'male':'female']);
+      return;
+    }
     for(const url of [...plan.modules,plan.manifestUrl,c.base,
       Object.hasOwn(c.outfits,outfit)?c.outfits[outfit]:c.outfits[c.default.outfit],
       Object.hasOwn(c.hair,hair)?c.hair[hair]:null].filter(Boolean))greet(url);

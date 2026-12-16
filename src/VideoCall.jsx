@@ -2,7 +2,7 @@ import React,{Component,Suspense,memo,useEffect,useMemo,useRef,useState} from 'r
 import {Mic,MicOff,Phone,PhoneOff,Send,Settings2,Video,VideoOff,Volume2,X} from 'lucide-react';
 import {createVoiceCall} from './ai/voice-call.js';
 import {newCallId,finishCall,runCallTurn,unlockCallVoice} from './ai/call-brain.js';
-import {stopSpeech} from './ai/voice.js';
+import {speakLine,stopSpeech} from './ai/voice.js';
 import {crisisResources,defaultMemory,demoReply,language as messageLanguage,safetyFor,safetyRegion} from './ai/companion.js';
 import {checkCallServer,normaliseCallUrl} from './ai/call-settings.js';
 import {portraitSource} from './startup-portrait.js';
@@ -48,6 +48,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const video=useRef(null),stream=useRef(null),version=useRef(0),generation=useRef(0),mounted=useRef(false);
  const current=useRef(null),controller=useRef(null),title=useRef(null),request=useRef(null),queued=useRef(null);
  const call=useRef(null),visemeRef=useRef(null),captionRef=useRef(null),picture=useRef(null),check=useRef(null),dialog=useRef(null),settingsButton=useRef(null);
+ const head=useRef(null),browserSpeech=useRef(null);
  const callConfig=useRef(config);callConfig.current=config;
  current.current={t,language,safety,onUnderage};
  const portrait=portraitSource(avatar);
@@ -55,8 +56,45 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    const value={text,lang,crisis,crisisRegion,emotion:responseEmotion({text,crisis})};
    captionRef.current=value;setCaption(value);
  }
+ function onHead(next){
+   head.current=next;
+   const item=browserSpeech.current;
+   if(next&&item?.at)next.browserStart(item.text,item.lang,item.at);
+ }
  function speakLocal(text,lang){
-   if(!controller.current?.speak(text,{lang}))setNeedsSound(true);
+   // The existing controller owns speech recognition and echo suppression.
+   browserSpeech.current={text,lang,at:null};
+   if(!controller.current?.speak(text,{lang,onBoundary:index=>head.current?.browserBoundary(index)}))
+     setNeedsSound(true);
+ }
+ function speakFromServer(text,lang,opts){
+   const fallback=()=>{
+     if(opts.signal?.aborted)return;
+     const spoken=speakLine(text,lang,{...opts,wave:undefined,
+       onStart(){browserSpeech.current={text,lang,at:performance.now()};head.current?.browserStart(text,lang);opts.onStart?.()},
+       onBoundary(index){head.current?.browserBoundary(index)},
+       onEnd(){browserSpeech.current=null;head.current?.browserEnd();opts.onEnd?.()},
+       onError(){setNeedsSound(true)}
+     });
+     if(!spoken){setNeedsSound(true);opts.onEnd?.()}
+   };
+   const submit=()=>{
+     if(opts.signal?.aborted)return;
+     if(!head.current?.audio(text,lang,{...opts,onError:fallback})){
+       // No WAV or a renderer which could not initialize: retain captions and
+       // use the built-in voice without making the same audio play twice.
+       fallback();
+     }
+   };
+   if(opts.wave&&!head.current){
+     (async()=>{
+       const deadline=performance.now()+1150;
+       while(!head.current&&!opts.signal?.aborted&&performance.now()<deadline)
+         await new Promise(resolve=>setTimeout(resolve,42));
+       submit();
+     })();
+   }else submit();
+   return true;
  }
  function replaySound(){
    unlockCallVoice();setNeedsSound(false);
@@ -101,7 +139,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
            message:opening?hello[lang]:phrase,language:lang,adultConfirmed:true,crisisRegion:safety||'other',
            companion:{gender:avatar.gender},history:c.history.slice(-8),callId:c.id,
          },{
-           signal:networkSignal,
+           signal:networkSignal,speak:speakFromServer,stop:()=>{head.current?.stop();stopSpeech()},
            onEvent(event){
              if(!valid())return;
              if(event.type==='start'){
@@ -143,7 +181,13 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
      if(!opening)c.memory=reply.memory;
      const line=opening?reply:reply.reply;
      c.previous=line;
-     captionFor(line,lang);speakLocal(line,lang);
+     captionFor(line,lang);
+     if(opening&&!head.current){
+       const deadline=performance.now()+1550;
+       while(!head.current&&valid()&&performance.now()<deadline)
+         await new Promise(resolve=>setTimeout(resolve,42));
+     }
+     if(valid())speakLocal(line,lang);
    }finally{
      if(generation.current!==id)return;
      visemeRef.current=null;controller.current?.endExternal?.();setStreamTalking(false);request.current=null;setWaiting(false);
@@ -158,7 +202,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  }
  function stopCall(){
    ++generation.current;queued.current=null;request.current?.abort();request.current=null;
-   visemeRef.current=null;captionRef.current=null;stopSpeech();controller.current?.end();stopCamera();
+   visemeRef.current=null;captionRef.current=null;browserSpeech.current=null;head.current?.stop();stopSpeech();controller.current?.end();stopCamera();
    const c=call.current;call.current=null;
    if(c?.id&&c.config.url)void finishCall(c.config,c.id).catch(()=>{});
  }
@@ -178,9 +222,15 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  useEffect(()=>{
    mounted.current=true;
    controller.current=createVoiceCall({
-     lang:language,onState:state=>{if(mounted.current)setVoice(state)},
+     lang:language,onState:state=>{
+       if(!mounted.current)return;
+       setVoice(state);
+       const item=browserSpeech.current;
+       if(item&&state.speaking&&!item.at){item.at=performance.now();head.current?.browserStart(item.text,item.lang,item.at)}
+       else if(item?.at&&!state.speaking&&!request.current){browserSpeech.current=null;head.current?.browserEnd()}
+     },
      onUtterance:text=>void sendRef.current(text),
-     onInterrupt:()=>request.current?.abort()
+     onInterrupt:()=>{head.current?.stop();request.current?.abort()}
    });
    startCall();
    const stopOnPageHide=event=>{stopCall();if(event.persisted){setCaption(null);setInput('');setScreen('ended');setCamera('off')}};
@@ -267,7 +317,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const phase=voice.speaking||streamTalking?'speaking':(voice.listening||voice.microphone)?'listening':'idle';
  const status=waiting&&!streamTalking?t('Готує відповідь…'):phase==='speaking'?t('Говорить'):phase==='listening'?t('Слухає'):t('На зв’язку');
  const emotion=caption?.emotion||'neutral';
- const pose=useMemo(()=>({phase,emotion,greeting:wave,visemeRef,onWaveComplete:()=>setWave(false)}),[phase,emotion,wave]);
+ const pose=useMemo(()=>({phase:waiting&&!streamTalking?'thinking':phase,emotion,greeting:wave,visemeRef,onHead,onWaveComplete:()=>setWave(false)}),[phase,emotion,wave,waiting,streamTalking]);
  const connectionText={unset:copy[4],offline:copy[5],'server-demo':copy[6],checking:copy[7],online:copy[3]}[connection];
  const fallback=<img className="scene-startup-portrait call-portrait" src={portrait} alt=""/>;
  const closeSettings=()=>{setSettings(false);requestAnimationFrame(()=>settingsButton.current?.focus({preventScroll:true}))};

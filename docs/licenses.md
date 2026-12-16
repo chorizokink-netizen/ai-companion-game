@@ -1,0 +1,12 @@
+# TalkingHead call: third-party licenses
+
+| Distributed material | Source and license | Changes |
+| --- | --- | --- |
+| `@met4citizen/talkinghead` 1.8.2 (including its motion library, playback worklet, and dynamic bones) | [TalkingHead](https://github.com/met4citizen/TalkingHead), © Mika Suominen, [MIT](../public/talkinghead/LICENSE-TalkingHead.txt) | Library used as an npm dependency. The app supplies server audio, camera framing, and a Ukrainian text estimator; no Google TTS credentials or endpoints are used. |
+| Three.js used by TalkingHead | [Three.js](https://github.com/mrdoob/three.js), [MIT](../public/talkinghead/LICENSE-three.txt) | npm dependency, bundled with the call. |
+| `public/talkinghead/female.glb` (temporary Mira) | [TalkingHead MPFB example](https://github.com/met4citizen/TalkingHead/blob/e3facf9551020fa19fdbc9d6abb92f223498abb6/avatars/mpfb.glb), Blender and MakeHuman MPFB; upstream [identifies it as CC0 1.0](https://github.com/met4citizen/TalkingHead/blob/e3facf9551020fa19fdbc9d6abb92f223498abb6/README.md#3d-models). [CC0 text](https://creativecommons.org/publicdomain/zero/1.0/legalcode). | Reduced texture sizes and mesh complexity, WebP and meshopt packaging; named rig and face targets retained. Only the ponytail uses dynamic bones. |
+| `public/talkinghead/male.glb` (temporary Mark) | Tiffany Do and VALID contributors, [original VALID](https://github.com/xrtlab/Validated-Avatar-Library-for-Inclusion-and-Diversity---VALID), [c-frame GLB conversion, White_M_1_Casual](https://github.com/c-frame/valid-avatars-glb/blob/c4719df7a2b60a96cc7f56d67e247674b68c4ea7/avatars/White/White_M_1_Casual.glb), [MIT](../public/talkinghead/LICENSE-VALID.txt). | Reduced model and texture sizes; aliased compatible face targets to Oculus/ARKit names. |
+| Background, startup visual and prior project artwork | [Existing project asset credits](../assets-src/LICENSES.md). | The call continues to use the project's room background. |
+| `status/review/talkinghead/` | Deterministic locally captured screenshots of the above models and the project interface. | The license and attribution for the pictured assets are the same as above. |
+
+The Ready Player Me brunette example is not part of this release; its CC BY-NC license is separate from the TalkingHead engine's MIT license. EdgeSpeaker is a reference only; no EdgeSpeaker, Whisper, WebLLM or HeadTTS code/assets are bundled here.

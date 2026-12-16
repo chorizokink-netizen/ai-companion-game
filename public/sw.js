@@ -29,6 +29,7 @@ async function previousModel(keys, request, hash) {
 }
 function avatarModels(avatar){
   if(!avatar)return [];
+  if(release.callModels)return [release.callModels[avatar.gender==='male'?'male':'female']];
   const c=release.avatars[avatar.gender==='male'?'man':'woman'];
   const hair=Object.hasOwn(c.hair,avatar.hair)?c.hair[avatar.hair]:undefined;
   const outfit=Object.hasOwn(c.outfits,avatar.outfit)?c.outfits[avatar.outfit]:c.outfits[c.default.outfit];

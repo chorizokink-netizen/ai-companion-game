@@ -120,8 +120,8 @@ export function createVoiceCall({
       if(session!==run)return;
       run.echo=echoAtSpeechStart();
       // Stop on detected speech without waiting for a final transcription.
-      interruptInternal();
-      if(external)onInterrupt();
+      const stoppedLocal=interruptInternal();
+      if(stoppedLocal||external)onInterrupt();
     };
     r.onresult=event=>{
       if(session!==run)return;
@@ -139,8 +139,8 @@ export function createVoiceCall({
       const text=finals.filter(line=>!echo||!resemblesCallEcho(line,echo)).join(' ').slice(0,800);
       if(!text)return;
       // Some engines omit speechstart. Interrupt here as a backstop.
-      interruptInternal();
-      if(external)onInterrupt();
+      const stoppedLocal=interruptInternal();
+      if(stoppedLocal||external)onInterrupt();
       disruptions=0;
       onUtterance(text);
     };
@@ -186,7 +186,7 @@ export function createVoiceCall({
       update({microphone:false,listening:false,recognition:'idle',error:null});
       return true;
     },
-    speak(line,{lang:replyLanguage=lang,wave}={}){
+    speak(line,{lang:replyLanguage=lang,wave,onBoundary}={}){
       if(!state.active||typeof line!=='string'||!line.trim())return false;
       interruptInternal();
       const token={text:line,started:false,timer:null};
@@ -203,7 +203,7 @@ export function createVoiceCall({
       },speechTimeout);
       try{
         const supported=audio.speak(line,replyLanguage,{
-          wave,
+          wave,onBoundary,
           onStart:()=>{
             if(output!==token)return;
             token.started=true;

@@ -1,0 +1,12 @@
+Temporary TalkingHead avatars
+
+female.glb: TalkingHead MPFB example (Mika Suominen / MakeHuman MPFB), CC0 1.0.
+https://github.com/met4citizen/TalkingHead/blob/e3facf9551020fa19fdbc9d6abb92f223498abb6/avatars/mpfb.glb
+https://creativecommons.org/publicdomain/zero/1.0/
+
+male.glb: VALID, Tiffany Do and contributors, in the c-frame GLB conversion, MIT.
+https://github.com/c-frame/valid-avatars-glb/blob/c4719df7a2b60a96cc7f56d67e247674b68c4ea7/avatars/White/White_M_1_Casual.glb
+Licensed under the accompanying LICENSE-VALID.txt.
+
+Both avatars were optimized for web delivery. The male morph names were adapted
+for TalkingHead. TalkingHead and Three.js license notices accompany this file.

@@ -1,0 +1,9 @@
+.talking-head,.talking-head-canvas{position:absolute;inset:0;overflow:hidden}
+.talking-head{
+ background:#465550 center / cover no-repeat;
+}
+.talking-head-canvas canvas{width:100%!important;height:100%!important;display:block;touch-action:pan-y}
+
+/* Keep the animated WebGL surface off the static controls paint path. */
+.talking-head-canvas{contain:strict}
+.talking-head-canvas canvas{transform:translateZ(0);will-change:transform}

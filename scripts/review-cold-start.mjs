@@ -3,15 +3,16 @@ const url=process.env.REVIEW_URL||'http://127.0.0.1:4173/ai-companion-game/';
 const samples=Number(process.env.REVIEW_SAMPLES||3),limit=Number(process.env.REVIEW_COLD_MAX_MS||3000);
 const profiles=process.env.REVIEW_DEVICE?[process.env.REVIEW_DEVICE]:['iPhone 13','iPhone SE'];
 if(!Number.isInteger(samples)||samples<1||!Number.isFinite(limit)||limit<0)throw Error('Invalid measurement parameters');
+const genders=process.env.REVIEW_GENDER?[process.env.REVIEW_GENDER]:['female','male'];
 const browser=await webkit.launch(),results=[];
 try{
- for(const profile of profiles)for(let i=0;i<samples;i++){
+ for(const profile of profiles)for(const gender of genders)for(let i=0;i<samples;i++){
    const context=await browser.newContext({...devices[profile],locale:'uk-UA',serviceWorkers:'block'});
    const page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(String(e)));
-   await page.addInitScript(()=>{
+   await page.addInitScript(gender=>{
      localStorage.setItem('tykho:age','true');
-     localStorage.setItem('tykho:avatar',JSON.stringify({gender:'female'}));
+     localStorage.setItem('tykho:avatar',JSON.stringify({gender}));
      let launched=false,avatar=false;
      new MutationObserver((_,observer)=>{
        const call=document.querySelector('main[data-call-screen=active]');
@@ -25,14 +26,14 @@ try{
        }
        if(launched&&avatar)observer.disconnect();
      }).observe(document,{subtree:true,attributes:true,childList:true});
-   });
+   },gender);
    expect((await page.goto(url,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
    await expect(page.locator('main[data-call-screen=active]')).toBeVisible({timeout:Math.max(3000,limit)});
    await page.waitForFunction(()=>window.firstAvatarFrame,{},{timeout:20000});
    const [callMs,avatarMs]=await page.evaluate(()=>[window.firstUsableCall,window.firstAvatarFrame]);
    expect(Number.isFinite(callMs)&&Number.isFinite(avatarMs)).toBe(true);
    expect(errors).toEqual([]);
-   results.push({profile,callMs,avatarMs});await context.close();
+   results.push({profile,gender,callMs,avatarMs});await context.close();
  }
 }finally{await browser.close()}
 console.log(JSON.stringify({url,browser:'Playwright WebKit profile emulation',results,physicalIPhoneVerified:false},null,2));
