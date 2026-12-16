@@ -1,0 +1,27 @@
+{
+  "capture": {
+    "frame": 3,
+    "canvas": [
+      585,
+      1266
+    ],
+    "outfit": "sweater",
+    "hair": "shoulder-waves",
+    "room": "mira-day",
+    "ready": "true",
+    "elapsed": 401,
+    "roomSource": "backgrounds/mira-day-v3@3x.webp?v=a641eea6d11a",
+    "dpr": 3,
+    "supersededPosterSource": "avatars/wardrobe/start/mira-sweater-shoulder-waves.webp?v=aa02613ffb64"
+  },
+  "request": "avatars/mira-top-sweater.glb?v=dfc530ecbd71",
+  "format": "webp",
+  "pixels": [
+    390,
+    844
+  ],
+  "bytes": 14908,
+  "sha256": "ec9c380588a9e9a13029dfc7df4354ea14095e95fe01139aacaa84da24b04867",
+  "poster": "public/avatars/wardrobe/start/mira-sweater-shoulder-waves.webp",
+  "method": "Production build, ordinary saved outfit and hair; froze further animation-frame callbacks when the true-to-false poster fade began after the first fully dressed call frame."
+}

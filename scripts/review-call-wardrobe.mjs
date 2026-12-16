@@ -42,6 +42,16 @@ try{
    assert.deepEqual([info.width,info.height],evidence.viewport);
    await sharp(png).jpeg({quality:93,mozjpeg:true,chromaSubsampling:'4:4:4'}).toFile(resolve(output,name+'.jpg'));
  };
+ async function captureCombination(cast,top,style){
+   await capture(cast+'-'+top+'-'+style);
+   if(process.env.REVIEW_POSTERS!=='1')return;
+   const folder=resolve('public/avatars/wardrobe/start');
+   await mkdir(folder,{recursive:true});
+   const png=await scene.screenshot({scale:'css',type:'png',animations:'disabled',timeout:15000});
+   const {width,height}=await sharp(png).metadata();
+   assert.deepEqual([width,height],evidence.viewport);
+   await sharp(png).webp({quality:89}).toFile(resolve(folder,cast+'-'+top+'-'+style+'.webp'));
+ }
  async function stage(sex){
    await expect(call).toHaveAttribute('data-call-companion',sex);
    await expect(canvas).toBeVisible({timeout:45000});
@@ -125,6 +135,16 @@ try{
    await expect(menu).toHaveCount(0);
    await page.waitForTimeout(140);
    await capture(cast+'-hair-and-outfit');
+   await captureCombination(cast,two,grooms[0]);
+   await pick(one);
+   await pickHair(grooms[1]);
+   if(await menu.isVisible())await close();
+   await expect(menu).toHaveCount(0);
+   await page.waitForTimeout(140);
+   await captureCombination(cast,one,grooms[1]);
+   await pick(two);
+   await pickHair(grooms[0]);
+   if(await menu.isVisible())await close();
    assert.equal(await canvas.evaluate((current,initial)=>current===initial,origin),true,'hair and top swapped without replacing canvas');
    assert.equal(base(),baseRequests,'outfit swaps must not re-download the base avatar');
    assert.equal(requested.filter(path=>path.includes('/'+cast+'-top-')).length,2,'each added garment must only fetch once per call');

@@ -10,6 +10,7 @@ import {makeBootPosters} from './scripts/boot-posters.mjs';
 import {callPosterFiles} from './src/call-poster.js';
 import {compactTalkingHead} from './scripts/compact-talkinghead.mjs';
 import {callHairstyles} from './src/call-hair-catalog.js';
+import {idleAssetPaths,idleCupPath} from './src/call-idle-catalog.js';
 import {callBackdrop} from './src/call-backdrop.js';
 import {callTops as availableCallTops} from './src/call-top-options.js';
 
@@ -102,6 +103,22 @@ function offlineRelease() {
           throw Error('Invalid opaque iOS app art: '+file);
         return digest(bytes);
       }));
+
+      const idleAnims={};
+      for(const path of idleAssetPaths){
+        const bytes=await readFile(resolve(out,path));
+        if(bytes.length>150_000||bytes.length<20||bytes.readUInt32LE(0)!==0x46546c67)
+          throw Error('Invalid idle GLB: '+path);
+        const json=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());
+        if(path===idleCupPath){
+          if(!json.meshes?.length||json.animations?.length)throw Error('Expected static Blender cup');
+        }else if(json.animations?.length!==1||json.meshes?.length||
+          json.animations[0].channels.some(channel=>channel.target.path!=='rotation')){
+          throw Error('Expected one rotation-only Mixamo action: '+path);
+        }
+        const sha=digest(bytes);
+        modelHashes[idleAnims[path]=path+'?v='+sha.slice(0,12)]=sha;
+      }
       const callModels={};
       for(const sex of ['female','male']){
         const file='avatars/'+(sex==='male'?'marko':'mira')+'.glb', path=resolve(out,file);
@@ -118,6 +135,27 @@ function offlineRelease() {
         const sha=digest(bytes);
         modelHashes[callHair[path]=path+'?v='+sha.slice(0,12)]=sha;
       }
+      // Only authored combinations are advertised; every other mix uses the base portrait.
+      const wardrobePosters={};
+      const folder='avatars/wardrobe/start/';
+      const items=await readdir(resolve(out,folder)).catch(error=>{
+        if(error.code==='ENOENT')return [];
+        throw error;
+      });
+      for(const name of items){
+        const match=/^(mira|marko)-([a-z]+)-([a-z-]+)\.webp$/.exec(name);
+        if(!match)continue;
+        const [,cast,top,style]=match, gender=cast==='mira'?'female':'male';
+        if(!Object.hasOwn(availableCallTops[gender],top)||!callHairstyles[gender].some(h=>h.id===style))
+          throw Error('Invalid wardrobe poster combination: '+name);
+        const file=folder+name,bytes=await readFile(resolve(out,file));
+        const meta=await sharp(bytes).metadata();
+        if(meta.format!=='webp'||meta.width!==390||meta.height!==844||bytes.length>100_000)
+          throw Error('Invalid wardrobe poster format: '+name);
+        const sha=digest(bytes),url=file+'?v='+sha.slice(0,12);
+        modelHashes[url]=sha;
+        wardrobePosters[[gender,top,style].join(':')]=url;
+      }
       const minimalModels = Object.values(callModels);
       const avatars=Object.fromEntries(Object.entries(m.characters).map(([id,spec])=>[id,{
         base:modelUrl(spec.file),
@@ -133,7 +171,7 @@ function offlineRelease() {
       const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops,callTops,callHair,callPosters})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops,callTops,callHair,callPosters,idleAnims})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);

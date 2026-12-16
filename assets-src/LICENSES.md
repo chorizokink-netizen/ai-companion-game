@@ -209,3 +209,10 @@ See [the call hair source guide](talkinghead/hair/README.md).
 - `public/posters/*.webp` and `status/review/app-art/poster-*.webp`:
   direct first-frame captures of the existing CC0 call avatars, wardrobe and
   rooms documented above. No new external image sources.
+
+## Video-call idle animations
+
+- `assets-src/talkinghead/idle/`, `public/anims/*.glb`, and the contributing
+  motion review material are original hand-keyed Blender animations and a
+  Blender-modeled cup, CC0 1.0, using the existing CC0 call rigs above. No
+  third-party motion clips, external meshes or generated imagery were added.
