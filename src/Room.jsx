@@ -6,17 +6,19 @@ import {LinearFilter, Mesh, OrthographicCamera, PlaneGeometry, Scene as ThreeSce
 import {ScanFace} from 'lucide-react'
 import Avatar,{preloadAvatar} from './Avatar.jsx'
 import SceneLoading from './SceneLoading.jsx'
+import {portraitKey,portraitSource,storePortrait} from './startup-portrait.js'
 import {StaticRoomPass,roomLayer} from './StaticRoomPass.jsx'
 import {batchRoomFurniture,buildRoomVisibility} from './room-batches.js'
 import {MobileFrameBudget,pixelTiers} from './MobileFrameBudget.jsx'
 
+import {manifestPath} from './model-manifest.js'
+import {readStartupAsset} from './startup-assets.js'
+
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
 function getManifest(){
-  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=9`).then(r=>{
-    if(!r.ok)throw Error('Could not load 3D asset manifest')
-    return r.json()
-  })
+  return manifestPromise ??= readStartupAsset(`${import.meta.env.BASE_URL}${manifestPath}`).then(bytes=>JSON.parse(new TextDecoder().decode(bytes)))
+    .catch(error=>{manifestPromise=undefined;throw error})
 }
 // The portrait cinema blocking keeps the seated actor and the same television
 // in a single shot. The seat is centered between the cushion seams, with the
@@ -290,7 +292,7 @@ function ContactShade({anchor}) {
       fragmentShader="varying vec2 coord; void main(){vec2 p=coord*2.0-1.0;float fade=1.0-smoothstep(0.06,1.0,dot(p,p));gl_FragColor=vec4(0.12,0.09,0.07,0.15*fade*fade);}"/>
   </mesh>
 }
-function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail}){
+function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail,fastLighting,firstPass}){
   const scene=activities[activity]??activities.room
   const anchor=manifest.room.anchors[scene.anchor]
   const male=avatar?.gender==='male'||avatar?.gender==='man'
@@ -301,13 +303,13 @@ function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail}){
   if(!preview&&activity==='tea')yaw=teaYaw
   const clip=preview||activity==='room'?(speaking?'talk':'idle'):scene.clip
   return <group position={pos} rotation={[0,yaw,0]}>
-    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={preview?'preview':activity} greeting={greeting} lowDetail={lowDetail}/>
+    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={preview?'preview':activity} greeting={greeting} lowDetail={lowDetail} fastLighting={fastLighting} firstPass={firstPass}/>
   </group>
 }
 function Ready({notify}) {
   const frames=useRef(0)
   useLayoutEffect(()=>{frames.current=0;return ()=>notify(false)},[notify])
-  useFrame(()=>{if(frames.current<2&&++frames.current===2)notify(true)})
+  useFrame(()=>{if(frames.current<2&&++frames.current===2){performance.mark('tykho:avatar-first-frame');notify(true)}})
   return null
 }
 function EveningWindow({manifest,revision}) {
@@ -322,17 +324,42 @@ function EveningWindow({manifest,revision}) {
     <meshBasicMaterial map={texture} toneMapped={false}/>
   </mesh>
 }
-function Scene({avatar,activity,speaking,preview,portrait,onReady,revision,contactShade,lowDetail}){
+function CapturePortrait({avatar,enabled}){
+  const key=portraitKey(avatar), captured=useRef(''),due=useRef(Infinity)
+  useEffect(()=>{
+    due.current=enabled?performance.now()+240:Infinity
+  },[key,enabled])
+  useFrame(({gl,scene,camera})=>{
+    if(!enabled||captured.current===key||performance.now()<due.current)return
+    captured.current=key
+    // Capture once with the current exact preset while the drawing buffer
+    // still contains that frame. No preserveDrawingBuffer on the live canvas.
+    gl.render(scene,camera)
+    storePortrait(avatar,gl.domElement)
+  })
+  return null
+}
+function Backdrop({manifest,activity,revision,onLoaded}){
+  useLayoutEffect(()=>{onLoaded(true);return ()=>onLoaded(false)},[onLoaded])
+  return <>
+    <RoomModel manifest={manifest} activity={activity} revision={revision}/>
+    {manifest.room.windowView&&<Suspense fallback={null}><EveningWindow manifest={manifest} revision={revision}/></Suspense>}
+    <LivingBackdrop/>
+  </>
+}
+function Scene({avatar,activity,speaking,preview,world,roomAllowed,onFirstFrame,onLoaded,revision,contactShade,lowDetail,fastLighting,firstPass}){
   const manifest=use(getManifest())
   return <>
-    {preview&&!portrait?<Platform/>:<RoomModel manifest={manifest} activity={preview?'room':activity} revision={revision}/>}
-    {(!preview||portrait)&&manifest.room.windowView&&<Suspense fallback={null}><EveningWindow manifest={manifest} revision={revision}/></Suspense>}
-    {(!preview||portrait)&&<LivingBackdrop/>}
-    {!preview&&activity==='movie'&&<MovieScreen/>}
-    {contactShade&&['room','cook','paint'].includes(activity)&&
+    {!world&&<Platform simple={firstPass}/>}
+    {roomAllowed&&<Suspense fallback={null}>
+      <Backdrop manifest={manifest} activity={preview?'room':activity} revision={revision} onLoaded={onLoaded}/>
+    </Suspense>}
+    {world&&!preview&&activity==='movie'&&<MovieScreen/>}
+    {world&&contactShade&&['room','cook','paint'].includes(activity)&&
       <ContactShade anchor={manifest.room.anchors[activities[activity].anchor].position}/>}
-    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={preview&&!portrait} greeting={activity==='room'&&(!preview||portrait)} lowDetail={lowDetail}/>
-    <Ready notify={onReady}/>
+    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={!world} greeting={activity==='room'&&world} lowDetail={world&&lowDetail} fastLighting={fastLighting} firstPass={firstPass}/>
+    <Ready notify={onFirstFrame}/>
+    <CapturePortrait avatar={avatar} enabled={!world&&!fastLighting}/>
   </>
 }
 function Lights({movie,preview}) {
@@ -344,10 +371,10 @@ function Lights({movie,preview}) {
     <directionalLight ref={lightLayer} position={movie||preview?[3,2,-3]:[3,2.4,1.8]} color={movie||preview?'#b6d6ef':'#d7e5ef'} intensity={preview?1.35:movie?.85:.78}/>
   </>
 }
-function Platform(){
+function Platform({simple}){
   return <mesh position={[0,-.055,0]}>
     <cylinderGeometry args={[.53,.61,.105,48]}/>
-    <meshStandardMaterial color='#6b8f82' roughness={.95}/>
+    {simple?<meshBasicMaterial color='#6b8f82'/>:<meshStandardMaterial color='#6b8f82' roughness={.95}/>}
   </mesh>
 }
 class SceneBoundary extends Component {
@@ -363,33 +390,57 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
   useLayoutEffect(()=>{
     // Start the GLB decode before the editor's canvas initializes. Only the
     // selected model files are passed to the same cache used by the renderer.
-    if(preview)void getManifest().then(manifest=>preloadAvatar(manifest,avatar)).catch(()=>{})
-  },[preview,avatar?.gender,avatar?.hair,avatar?.outfit])
-  const [ready,setReady]=useState(false)
+    void getManifest().then(manifest=>preloadAvatar(manifest,avatar)).catch(()=>{})
+  },[avatar?.gender,avatar?.hair,avatar?.outfit])
+  const [avatarReady,onFirstFrame]=useState(false)
+  const [roomAllowed,setRoomAllowed]=useState(false)
+  const [fullLighting,setFullLighting]=useState(false)
+  useEffect(()=>{
+    if(!avatarReady)return
+    const timer=setTimeout(()=>setFullLighting(true),450)
+    return ()=>clearTimeout(timer)
+  },[avatarReady])
+  const [roomLoaded,onLoaded]=useState(false)
   const revision=useRef({key:0,ready:false})
-  const notify=React.useCallback(value=>{revision.current.ready=value;revision.current.key++;setReady(value)},[])
   const [pixelRatio,setPixelRatio]=useState(pixelTiers[0])
   const [portrait,setPortrait]=useState(false)
+  useEffect(()=>{
+    if(!avatarReady||preview&&!portrait)return
+    let a,b
+    a=requestAnimationFrame(()=>{b=requestAnimationFrame(()=>setRoomAllowed(true))})
+    return ()=>{cancelAnimationFrame(a);cancelAnimationFrame(b)}
+  },[avatarReady,preview,portrait])
+  const wantsRoom=!preview||portrait, world=wantsRoom&&roomLoaded
+  const ready=avatarReady&&(!wantsRoom||world)
+  useLayoutEffect(()=>{
+    revision.current.ready=ready
+    revision.current.key++
+  },[ready])
   const touch=typeof window!=='undefined'&&window.matchMedia('(pointer:coarse)').matches
   const mobileRoom=touch&&!preview&&!globalThis.Capacitor?.isNativePlatform?.()
   // The static layer retains MSAA, but a second multisample pass for moving
   // objects costs too much on mobile WebKit. Keep the editor and desktop intact.
-  const settings=preview?(portrait?portraitCamera:previewCamera):(activities[activity]??activities.room)
-  return <div className="companion-canvas" data-portrait-light={preview&&portrait?'room':undefined} data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden',position:'relative'}} role={preview?'group':'img'}
+  // Keep the first render small and free of costly lighting shader variants.
+  // The actual selected avatar is drawn before the portrait fades; normal
+  // resolution, lighting and soft hair edges return after that first draw.
+  const touchWeb=touch&&!globalThis.Capacitor?.isNativePlatform?.()
+  const firstPass=touchWeb&&!fullLighting
+  const settings=world?(preview?portraitCamera:(activities[activity]??activities.room)):previewCamera
+  return <div className="companion-canvas" data-portrait-light={preview&&portrait?'room':undefined} data-avatar-ready={avatarReady?'true':'false'} data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden',position:'relative'}} role={preview?'group':'img'}
     aria-label={preview?t('Тривимірний персонаж'):activityLabel||t('3D-кімната')}>
     <SceneBoundary fallback={<Fallback t={t}/>}>
-      <Canvas key={mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[pixelTiers.at(-1),preview?pixelTiers[0]:pixelRatio]} shadows={false}
+      <Canvas key={mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[pixelTiers.at(-1),firstPass?.68:preview?pixelTiers[0]:pixelRatio]} shadows={false}
         style={{width:'100%',height:'100%',touchAction:'auto'}}
-        gl={{alpha:false,antialias:!mobileRoom,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
-        <color attach="background" args={[preview&&!portrait?'#36564e':'#625950']}/>
+        gl={{alpha:false,antialias:!mobileRoom&&!touchWeb,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
+        <color attach="background" args={[!world?'#36564e':'#625950']}/>
         <MobileFrameBudget enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
-        <Frame settings={settings} revision={revision}/><Lights preview={preview&&!portrait} movie={!preview&&activity==='movie'}/>
+        <Frame settings={settings} revision={revision}/><Lights preview={!world} movie={world&&!preview&&activity==='movie'}/>
         <Suspense fallback={null}>
-          <Scene avatar={avatar} activity={activity} speaking={speaking} preview={preview} portrait={preview&&portrait} onReady={notify} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80}/>
+          <Scene avatar={avatar} activity={activity} speaking={speaking} preview={preview} world={world} roomAllowed={roomAllowed&&wantsRoom} onFirstFrame={onFirstFrame} onLoaded={onLoaded} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80} firstPass={firstPass} fastLighting={(!world&&touch&&!fullLighting)||(world&&mobileRoom&&pixelRatio<=.68)}/>
         </Suspense>
-        {!preview&&<StaticRoomPass revision={revision}/>}
+        {world&&!preview&&<StaticRoomPass revision={revision}/>}
       </Canvas>
-      <SceneLoading ready={ready} t={t}/>
+      <SceneLoading ready={avatarReady} image={portraitSource(avatar)} t={t}/>
     </SceneBoundary>
     {preview&&ready&&<button type="button" className="ic stage-home" aria-label={t('Великий план обличчя')}
       aria-pressed={portrait} title={t('Великий план обличчя')} onClick={()=>setPortrait(show=>!show)}>

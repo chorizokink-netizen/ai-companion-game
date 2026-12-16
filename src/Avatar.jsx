@@ -1,6 +1,6 @@
 import React, {Suspense, use, useEffect, useLayoutEffect, useMemo, useRef} from 'react'
 import {useFrame, useLoader} from '@react-three/fiber'
-import {AnimationMixer, Color, Mesh, MathUtils, Quaternion, Skeleton, Vector2, Vector3} from 'three'
+import {AnimationMixer, Color, Mesh, MathUtils, MeshLambertMaterial, MeshBasicMaterial, Quaternion, Skeleton, Vector2, Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js'
@@ -11,6 +11,7 @@ import {eyePivots, finishEyeMaterial} from './EyeFinish.js'
 import {applyFaceMotion, collectFaceBindings, createFaceMotion, replaceFittedSkin, restoreFaceBindings, sampleFaceBindings} from './faceMotion.js'
 import {readSpeechLevel} from './ai/voice.js'
 import {adultGeometry} from './male-profile.js'
+import {readStartupAsset} from './startup-assets.js'
 
 const loadLod=()=>import('./avatar-lod.js')
 
@@ -130,7 +131,7 @@ function homeFabricFinish(mat){
 
 // The Blender groom's atlas and vertex tint are achromatic. Keep the
 // selected sRGB dye as the albedo; don't lift dark swatches toward white.
-function hairFinish(mat,edge=false){
+function hairFinish(mat,edge=false,fastLighting=false){
   mat.roughness=.91
   mat.metalness=0
   mat.envMapIntensity=.22
@@ -152,13 +153,13 @@ function hairFinish(mat,edge=false){
         if (diffuseColor.a <= 0.016 || diffuseColor.a >= 0.62) discard;
         diffuseColor.a = smoothstep(0.016, 0.62, diffuseColor.a);
       `:`#include <alphatest_fragment>`)
-      .replace('#include <lights_fragment_end>',`
+    if(!fastLighting)shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>',`
         #include <lights_fragment_end>
         reflectedLight.directSpecular *= .28;
         reflectedLight.indirectSpecular *= .22;
       `)
   }
-  mat.customProgramCacheKey=()=> edge?'hair-pigment-v9-edge':'hair-pigment-v9-core'
+  mat.customProgramCacheKey=()=> `hair-pigment-v9-${edge?'edge':'core'}-${fastLighting?'fast':'full'}`
 }
 
 function dyeFinish(mat){
@@ -177,12 +178,16 @@ function dyeFinish(mat){
 
 function pick(table,value,fallback){return Object.hasOwn(table,value)?table[value]:table[fallback]}
 
-function buildActor(character,outfit,spec,style,outfitSpec,male,groom){
+function buildActor(character,outfit,spec,style,outfitSpec,male,groom,fastLighting,firstPass){
   const scene=cloneRig(character.scene)
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
   const ownedMaterials=[],ownedGeometry=[],tints={skin:[],hair:[],clothes:[]}
   const gaze={value:new Vector2()}
+  const surface=mat=>fastLighting?new (firstPass?MeshBasicMaterial:MeshLambertMaterial)({
+    map:mat.map,color:mat.color,side:mat.side,alphaMap:mat.alphaMap,
+    alphaTest:mat.alphaTest,opacity:mat.opacity,transparent:mat.transparent
+  }):mat.clone()
   const defaultOutfit=scene.getObjectByName(spec.outfits[spec.default.outfit].mesh)
   defaultOutfit?.removeFromParent()
   const skeletons=new Set()
@@ -217,11 +222,16 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom){
   // Only the chosen style enters the scene graph and shadow pass.
   for(const node of [...hairMount.children]){
     if(node.name!==activeHair){node.removeFromParent();continue}
-    const mat=node.material.clone()
+    const mat=surface(node.material)
     // Keep an opaque depth-writing core for interleaved cards, then blend
     // the partial coverage separately, even on iPhones without MSAA.
     mat.alphaToCoverage=false
-    mat.alphaTest=.62
+    mat.alphaTest=firstPass?.35:.62
+    node.material=mat
+    node.frustumCulled=false
+    hairFinish(mat,false,fastLighting)
+    ownedMaterials.push(mat);tints.hair.push(mat)
+    if(firstPass)continue
     const edge=mat.clone()
     edge.transparent=true
     edge.depthWrite=false
@@ -231,10 +241,8 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom){
     feather.name=node.name+'_Feather'
     feather.frustumCulled=false
     node.add(feather)
-    node.material=mat
-    node.frustumCulled=false
-    hairFinish(mat);hairFinish(edge,true)
-    ownedMaterials.push(mat,edge);tints.hair.push(mat,edge)
+    hairFinish(edge,true,fastLighting)
+    ownedMaterials.push(edge);tints.hair.push(edge)
   }
   const fitted=outfit.scene.getObjectByName(outfitSpec.fittedSkinMesh)
   replaceFittedSkin(body,fitted,spec.facialMorphsByMesh[spec.bodyMesh])
@@ -244,19 +252,21 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom){
     o.castShadow=o.name!=='Male_Beard_V6'&&!o.name.startsWith('Hair_')
     o.receiveShadow=false
     if(o.isSkinnedMesh)o.frustumCulled=false
+    if(tints.hair.includes(o.material))return
     const base=Array.isArray(o.material)?o.material:[o.material]
     const adjusted=base.map(m=>{
-      if(m.name===(male?'Eyes_Male':'Eyes_Female')){
+      if(!fastLighting&&m.name===(male?'Eyes_Male':'Eyes_Female')){
         const detail=finishEyeMaterial(m,male,gaze,eyePivots(o.geometry))
         ownedMaterials.push(detail)
         return detail
       }
       const slot=Object.keys(slots).find(k=>slots[k].has(m.name))
-      if(!slot)return m
-      const copy=m.clone()
-      ownedMaterials.push(copy);tints[slot].push(copy)
-      if(slot==='skin')skinFinish(copy)
-      if(slot==='clothes'){
+      if(!slot&&!fastLighting)return m
+      const copy=surface(m)
+      ownedMaterials.push(copy);if(slot)tints[slot].push(copy)
+      if(slot==='skin'&&!fastLighting)skinFinish(copy)
+      if(slot==='clothes'&&fastLighting)dyeFinish(copy)
+      if(slot==='clothes'&&!fastLighting){
         if(outfitSpec.fittedSkinMesh.endsWith('_home'))homeFabricFinish(copy)
         else dyeFinish(copy)
         copy.roughness=Math.max(copy.roughness,.89)
@@ -268,6 +278,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom){
     })
     o.material=Array.isArray(o.material)?adjusted:adjusted[0]
   })
+  performance.mark('tykho:avatar-assembled')
   const face=createFaceMotion(), bindings=collectFaceBindings(scene)
   const chest=bones.get('Chest'), chestBase=new Quaternion(), offset=new Quaternion()
   if(chest)chestBase.copy(chest.quaternion)
@@ -307,13 +318,13 @@ function readAvatarFiles(files){
   if(!pending){
     pending=Promise.all(files.map(file=>{
       if(!parsedFiles.has(file)){
-        parsedFiles.set(file,avatarLoader.loadAsync(file).catch(error=>{
+        parsedFiles.set(file,readStartupAsset(file).then(bytes=>avatarLoader.parseAsync(bytes,new URL('.',new URL(file,document.baseURI)).href)).catch(error=>{
           parsedFiles.delete(file)
           throw error
         }))
       }
       return parsedFiles.get(file)
-    })).catch(error=>{
+    })).then(values=>{performance.mark('tykho:avatar-assets-ready');return values}).catch(error=>{
       selections.delete(key)
       throw error
     })
@@ -325,10 +336,10 @@ export function preloadAvatar(manifest,avatar){
   return readAvatarFiles(avatarAssets(manifest,avatar).files)
 }
 
-export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false}){
+export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,fastLighting=false,firstPass=false}){
   const {male,spec,style,outfitSpec,files}=avatarAssets(manifest,avatar)
   const [base,outfit,groom]=use(readAvatarFiles(files))
-  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom),[base,outfit,groom,spec,style,outfitSpec,male])
+  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom,fastLighting,firstPass),[base,outfit,groom,spec,style,outfitSpec,male,fastLighting,firstPass])
   useEffect(()=>()=>{actor.mixer.stopAllAction();actor.mixer.uncacheRoot(actor.scene);actor.ownedMaterials.forEach(m=>m.dispose());actor.ownedGeometry.forEach(g=>g.dispose());actor.skeletons.forEach(skeleton=>skeleton.dispose())},[actor])
   useEffect(()=>{
     if(!lowDetail)return

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useProgress } from '@react-three/drei';
 
-export default function SceneLoading({ ready, t = key => key }) {
+export default function SceneLoading({ ready, image, t = key => key }) {
   // Three's loading manager counts real completed resource items (not a timer).
   const progress = useProgress(state => state.active ? state.progress : null);
   const [shown, setShown] = useState(!ready);
@@ -29,6 +29,7 @@ export default function SceneLoading({ ready, t = key => key }) {
   if (!shown) return null;
   const percent = ready ? 100 : peak;
   return <div className={'scene-loader'+(ready?' scene-loader-done':'')} data-scene-loading>
+    {image&&<img className="scene-startup-portrait" src={image} alt=""/>}
     <div className="scene-load-art" aria-hidden="true"><i /><i /><i /><i /></div>
     <span className="scene-load-kicker"><span /> {t('тихо вдома').toUpperCase()}</span>
     <h2>{t('Готуємо кімнату')}</h2>

@@ -16,12 +16,13 @@ try {
     await build({build:{outDir}, plugins:[{
       name:'release-marker',
       transformIndexHtml(html){return html.replace('</head>',`<meta name="test-release" content="${i}"></head>`);},
-      transform(code,id){if(id.replaceAll('\\','/').endsWith('/src/main.jsx'))return code+`\nwindow.testReleaseBundle=${i};\n`;}
+      transform(code,id){if(id.replaceAll('\\','/').endsWith('/src/bootstrap.js'))return code+`\nwindow.testReleaseBundle=${i};\n`;}
     }]});
   }
   let live = dirs[0],networkAvailable=true;
   const prefix='/ai-companion-game/';
   server = createServer(async (req,res) => {
+    if(process.env.PWA_DEBUG)console.log('PWA request',req.url);
     if(!networkAvailable){res.destroy();return}
     const url = new URL(req.url,'http://127.0.0.1');
     const file = url.pathname.startsWith(prefix) ? url.pathname.slice(prefix.length) || 'index.html' : null;
@@ -36,7 +37,10 @@ try {
   browser = process.env.PWA_BROWSER==='webkit'?await webkit.launch():await chromium.launch({executablePath:process.env.CHROMIUM_BIN||undefined,args:['--no-sandbox','--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
   const context = await browser.newContext({...devices['iPhone 13'],locale:'uk-UA',viewport:{width:390,height:844},deviceScaleFactor:1});
   let tab = await context.newPage();
+  if(process.env.PWA_DEBUG){tab.on('pageerror',console.error);tab.on('console',m=>console.log('PWA browser',m.text()));}
   await tab.goto(url);
+  await tab.getByRole('button',{name:'Мені є 18',exact:true}).click();
+  await tab.locator('.companion-canvas[data-avatar-ready="true"] canvas').waitFor();
   await tab.waitForFunction(() => !!navigator.serviceWorker.controller, {timeout:30000});
   const first = await tab.evaluate(() => new Promise(resolve=>{
     const channel=new MessageChannel();

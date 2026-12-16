@@ -1,9 +1,10 @@
 import {normalizeMemory,updateProfile,forgetLocal} from './ai/memory.js';
 import {isNameQuestion,isProfileKind} from '../shared/profile-facts.mjs';
-import React,{useEffect,useRef,useState} from 'react';
+import React,{lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Check,ChevronRight,Clapperboard,CookingPot,Dices,Heart,House,MessageCircle,Mic,Palette,CupSoda,Settings2,Sparkles,Volume2,VolumeX,X} from 'lucide-react';
-import Room from './Room.jsx';
+import {portraitSource} from './startup-portrait.js';
+const Room=lazy(()=>import('./Room.jsx'));
 import {createAmbience} from './ambience.js';
 import {registerPwa,saveOfflineAvatar} from './pwa.js';
 import {initialAvatar} from './content.js';
@@ -358,7 +359,9 @@ function App(){
     {!make?<button className="ic ghost" aria-label={t('Налаштування')} onClick={e=>openPanel('settings',e)}><Settings2 size={20}/></button>:avatar?<button className="ic ghost" aria-label={t('Назад до кімнати')} onClick={()=>setView('room')}><X size={20}/></button>:<span className="tag dim">18+</span>}
   </header>
   {make&&<section className="create-heading"><span className="eyebrow"><span className="dot"/> {t('ПЕРШЕ ЗНАЙОМСТВО')}</span><h1>{t('Твій компаньйон')}</h1></section>}
-  <section className={'stage '+(make?'stage-preview':'stage-room')} aria-label={make?t('3D-перегляд персонажа'):t('3D-кімната')}><Room avatar={who} activity={make?'room':activity} speaking={speaking} preview={make} t={t} activityLabel={a?.title}/>
+  <section className={'stage '+(make?'stage-preview':'stage-room')} aria-label={make?t('3D-перегляд персонажа'):t('3D-кімната')}><Suspense fallback={<img className="scene-startup-portrait" src={portraitSource(who)} alt=""/>}>
+  <Room avatar={who} activity={make?'room':activity} speaking={speaking} preview={make} t={t} activityLabel={a?.title}/>
+  </Suspense>
     {make?<div className="stage-label"><span className="live-dot"/> {t('ПЕРЕГЛЯД У 3D')}</div>:<><div className="stage-label"><span className="live-dot"/>{a?a.sub.toLocaleUpperCase(ui):t('КІМНАТА · ВЕЧІР')}</div>{a?<button className="stage-home ic" onClick={()=>setActivity('room')} aria-label={t('Повернутися до кімнати')}><ArrowLeft size={17}/></button>:null}</>}
   </section>
   {make?<section className="create-controls" aria-label={t('Зовнішність персонажа')}>
@@ -447,4 +450,4 @@ function Tutorial({index,step,finish,t,dialog}){
  </section>;
 }
 class SceneGuard extends React.Component{state={failed:false};static getDerivedStateFromError(){return {failed:true}};render(){return this.state.failed?<main className="app"><p>{translate(uiLanguage(stored('preferences',defaultPreferences).language,deviceLocales()),'Не вдалося відкрити 3D. Онови сторінку або спробуй Safari з підтримкою WebGL.')}</p></main>:this.props.children}}
-createRoot(document.getElementById('root')).render(<SceneGuard><App/></SceneGuard>);
+export function mountGame(){createRoot(document.getElementById('root')).render(<SceneGuard><App/></SceneGuard>);}
