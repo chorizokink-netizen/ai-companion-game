@@ -376,6 +376,8 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
              dpr:head.renderer.getPixelRatio(),renderMs:metricFrames?metricCpu/metricFrames:renderMs
            };
            metricStart=now;metricFrames=metricCpu=0;
+         }else if(canvas.__callRenderMetrics.dpr!==head.renderer.getPixelRatio()){
+           canvas.__callRenderMetrics={...canvas.__callRenderMetrics,dpr:head.renderer.getPixelRatio()};
          }
          if(waveOn&&!waved&&raisedHand&&raisedElbow){
            raisedHand.getWorldPosition(handPos);raisedElbow.getWorldPosition(elbowPos);

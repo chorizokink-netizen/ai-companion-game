@@ -177,9 +177,9 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    if(corner?.id===event.pointerId){
      cornerPointer.current=null;
      if(!cancelled&&diagnosticsCorner(event)&&Math.hypot(event.clientX-corner.x,event.clientY-corner.y)<15){
-       const now=performance.now(),previous=cornerTap.current;
-       cornerTap.current={at:now,count:now-previous.at<=430?previous.count+1:1};
-       if(cornerTap.current.count===3){cornerTap.current.count=0;setDiagnostics(value=>!value);}
+       const now=event.timeStamp,previous=cornerTap.current;
+       cornerTap.current={at:now,count:now-previous.at<=850?previous.count+1:1};
+       if(cornerTap.current.count===3){cornerTap.current.count=0;flushSync(()=>setDiagnostics(value=>!value));}
      }else cornerTap.current.count=0;
      return;
    }

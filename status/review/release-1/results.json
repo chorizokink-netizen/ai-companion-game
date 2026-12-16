@@ -1,0 +1,88 @@
+{
+  "engine": "chromium",
+  "viewport": [
+    390,
+    844
+  ],
+  "deviceDpr": 3,
+  "hardwareIPhone": false,
+  "captures": [
+    {
+      "file": "mira-wave.jpg",
+      "gender": "female",
+      "deviceDpr": 3,
+      "actualDpr": 1.5,
+      "metrics": {
+        "fps": null,
+        "dpr": 1.5,
+        "renderMs": 308
+      }
+    },
+    {
+      "file": "mira-front.jpg",
+      "gender": "female",
+      "deviceDpr": 3,
+      "actualDpr": 1,
+      "metrics": {
+        "fps": 13.806706114398422,
+        "dpr": 1.25,
+        "renderMs": 1.2428571429170137
+      }
+    },
+    {
+      "file": "mira-close.jpg",
+      "gender": "female",
+      "deviceDpr": 3,
+      "actualDpr": 1,
+      "metrics": {
+        "fps": 20.37414335987619,
+        "dpr": 1,
+        "renderMs": 1.0999999999873002
+      }
+    },
+    {
+      "file": "mira-diagnostics.jpg",
+      "gender": "female",
+      "deviceDpr": 3,
+      "actualDpr": 1,
+      "metrics": {
+        "fps": 19.409937888200513,
+        "dpr": 1,
+        "renderMs": 0.8000000000232831
+      }
+    },
+    {
+      "file": "marko-wave.jpg",
+      "gender": "male",
+      "deviceDpr": 3,
+      "actualDpr": 1.5,
+      "metrics": {
+        "fps": null,
+        "dpr": 1.5,
+        "renderMs": 304.5
+      }
+    },
+    {
+      "file": "marko-front.jpg",
+      "gender": "male",
+      "deviceDpr": 3,
+      "actualDpr": 1.2487179487179487,
+      "metrics": {
+        "fps": 25.346071358932463,
+        "dpr": 1.25,
+        "renderMs": 1.0461538461789202
+      }
+    },
+    {
+      "file": "marko-close.jpg",
+      "gender": "male",
+      "deviceDpr": 3,
+      "actualDpr": 1,
+      "metrics": {
+        "fps": 23.80952380952381,
+        "dpr": 1,
+        "renderMs": 1.0923076923041104
+      }
+    }
+  ]
+}

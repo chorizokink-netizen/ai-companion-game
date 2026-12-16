@@ -48,7 +48,7 @@ export function createPortraitRender(renderer,camera,options={}){
  const upper=target(),lower=target();
  const uniforms={
   topMap:{value:upper.texture},bodyMap:{value:lower.texture},
-  bodyFrac:{value:0},pixel:{value:new Vector2(1,1)},useAA:{value:aa},
+  bodyFrac:{value:0},aaStart:{value:0},pixel:{value:new Vector2(1,1)},useAA:{value:aa},
  };
  const material=new ShaderMaterial({
    uniforms, depthTest:false,depthWrite:false,blending:NoBlending,
@@ -59,7 +59,7 @@ export function createPortraitRender(renderer,camera,options={}){
    fragmentShader:`
     varying vec2 uv0;
     uniform sampler2D topMap,bodyMap;
-    uniform float bodyFrac;
+    uniform float bodyFrac,aaStart;
     uniform vec2 pixel;
     uniform bool useAA;
     float luma(vec4 c){return dot(c.rgb,vec3(.299,.587,.114))+.20*c.a;}
@@ -70,7 +70,7 @@ export function createPortraitRender(renderer,camera,options={}){
       }else{
         vec2 uv=vec2(uv0.x,(uv0.y-bodyFrac)/(1.-bodyFrac));
         c=texture2D(topMap,uv);
-        if(useAA&&c.a>.0001){
+        if(useAA&&uv0.y>=aaStart&&c.a>.0001){
           float nw=luma(texture2D(topMap,uv+vec2(-1.,1.)*pixel));
           float ne=luma(texture2D(topMap,uv+pixel));
           float sw=luma(texture2D(topMap,uv-pixel));
@@ -95,7 +95,7 @@ export function createPortraitRender(renderer,camera,options={}){
  const scene=new Scene(), ortho=new OrthographicCamera(-1,1,1,-1,0,1), plane=new PlaneGeometry(2,2);
  const quad=new Mesh(plane,material);quad.frustumCulled=false;scene.add(quad);
  const size=new Vector2(),samples={avatar:[],body:[],composite:[],total:[]};
- let width=0,height=0,ratio=0,config=null;
+ let width=0,height=0,ratio=0,config=null,bandsActive=false;
  const sync=()=>{if(profile)gl.finish()};
  function step(key,action){
   if(!profile){action();return}
@@ -110,16 +110,20 @@ export function createPortraitRender(renderer,camera,options={}){
    if(cssWidth<1||cssHeight<1)return false;
    if(cssWidth!==width||cssHeight!==height||ratio!==deviceRatio){
     width=cssWidth;height=cssHeight;ratio=deviceRatio;
-    config=portraitBands(width,height,ratio,split);
+    // When both bands are 1×, draw the model once. FXAA still covers the
+    // portrait, while shoulders and background do not pay for a second pass.
+    bandsActive=split&&ratio>1;
+    config=portraitBands(width,height,ratio,bandsActive);
     upper.setSize(...config.upper);
-    if(split)lower.setSize(...config.lower);
+    if(bandsActive)lower.setSize(...config.lower);
     uniforms.bodyFrac.value=config.lowerFrac;
+    uniforms.aaStart.value=split?1-FOCUS:0;
     uniforms.pixel.value.set(1/upper.width,1/upper.height);
    }
-   if(split)camera.setViewOffset(width,height,0,0,width,config.y);
+   if(bandsActive)camera.setViewOffset(width,height,0,0,width,config.y);
    renderer.setRenderTarget(upper);
    step('avatar',draw);
-   if(split){
+   if(bandsActive){
     camera.setViewOffset(width,height,0,config.y,width,height-config.y);
     renderer.setRenderTarget(lower);
     const auto=avatarScene.matrixWorldAutoUpdate;

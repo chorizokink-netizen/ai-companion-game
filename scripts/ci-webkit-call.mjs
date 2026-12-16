@@ -174,6 +174,8 @@ try{
    await expect(b('Увімкнути мікрофон')).toHaveAttribute('aria-pressed','false');
    await expect.poll(()=>page.evaluate(()=>callTest.localSpoken.length)).toBeGreaterThan(0);
    await shot('menu');
+   // The speech fixture reports the utterance before its asynchronous start mark.
+   await page.waitForFunction(()=>performance.getEntriesByName('fixture:first-speech').length>0);
    const entered=await page.evaluate(()=>{
      const at=name=>performance.getEntriesByName(name)[0]?.startTime;
      const pick=at('test:avatar-pick');
