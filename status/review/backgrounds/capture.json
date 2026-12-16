@@ -1,0 +1,127 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "devicePixelRatio": 3,
+  "variants": {
+    "mira-day": {
+      "background": "mira-day@3x.webp",
+      "bytes": 208140,
+      "sha256": "76b11d891ad5fbd551efcd0251ca69b739d857ddaccc2c7e881e25db3df85e36",
+      "requestedBackgroundFiles": 1,
+      "localHour": 12,
+      "productionAvatarSha256": "be3b2c26f5f25d6263e7af31d25028cbfda5e94dfbd149c9b186565a5bc9afaf",
+      "roomAtFirstDraw": true,
+      "backing": [
+        1170,
+        2532
+      ],
+      "ratio": 3,
+      "bands": {
+        "y": 531,
+        "upper": [
+          1170,
+          1593
+        ],
+        "lower": [
+          390,
+          313
+        ],
+        "lowerFrac": 0.3708530805687204
+      }
+    },
+    "marko-day": {
+      "background": "marko-day@3x.webp",
+      "bytes": 123294,
+      "sha256": "a330c04e09c36c17cbeafd972ffe944780a3f548f3d9864eef749037cec7fd58",
+      "requestedBackgroundFiles": 1,
+      "localHour": 12,
+      "productionAvatarSha256": "e1683d01aad4bf58c50425ce49321c7cda03af6c0d9c218c26fd318912b5212e",
+      "roomAtFirstDraw": true,
+      "backing": [
+        1170,
+        2532
+      ],
+      "ratio": 3,
+      "bands": {
+        "y": 531,
+        "upper": [
+          1170,
+          1593
+        ],
+        "lower": [
+          390,
+          313
+        ],
+        "lowerFrac": 0.3708530805687204
+      }
+    },
+    "mira-evening": {
+      "background": "mira-evening@3x.webp",
+      "bytes": 223566,
+      "sha256": "155133d1c225c655f64d8a8ebdf330d3411ebcec60a23eeaee7bbfdda2e63157",
+      "requestedBackgroundFiles": 1,
+      "localHour": 19,
+      "productionAvatarSha256": "be3b2c26f5f25d6263e7af31d25028cbfda5e94dfbd149c9b186565a5bc9afaf",
+      "roomAtFirstDraw": true,
+      "backing": [
+        1170,
+        2532
+      ],
+      "ratio": 3,
+      "bands": {
+        "y": 531,
+        "upper": [
+          1170,
+          1593
+        ],
+        "lower": [
+          390,
+          313
+        ],
+        "lowerFrac": 0.3708530805687204
+      }
+    },
+    "marko-evening": {
+      "background": "marko-evening@3x.webp",
+      "bytes": 129802,
+      "sha256": "bfe20053948d7b41e4bdde1cefb9affa23990c3beb6ab26c0f015fe478923c78",
+      "requestedBackgroundFiles": 1,
+      "localHour": 19,
+      "productionAvatarSha256": "e1683d01aad4bf58c50425ce49321c7cda03af6c0d9c218c26fd318912b5212e",
+      "roomAtFirstDraw": true,
+      "backing": [
+        1170,
+        2532
+      ],
+      "ratio": 3,
+      "bands": {
+        "y": 531,
+        "upper": [
+          1170,
+          1593
+        ],
+        "lower": [
+          390,
+          313
+        ],
+        "lowerFrac": 0.3708530805687204
+      }
+    }
+  },
+  "releaseSmoke": [
+    {
+      "file": "mira-evening.webp",
+      "dpr": 1,
+      "bytes": 19762,
+      "sha": "ebe9e7a715761b122b94202482a1afb5db42c115f794e5b770018a45b1646739"
+    },
+    {
+      "file": "marko-day@3x.webp",
+      "dpr": 3,
+      "bytes": 123294,
+      "sha": "a330c04e09c36c17cbeafd972ffe944780a3f548f3d9864eef749037cec7fd58"
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
 import {Euler,MeshLambertMaterial,Quaternion,Vector3} from 'three';
 import {createPortraitRender,portraitBudget} from './portrait-render.js';
 import {lightPortraitMaterial} from './portrait-light.js';
+import {callBackdrop} from './call-backdrop.js';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
@@ -221,6 +222,11 @@ function sceneBridge(head,node,pronunciation){
  };
 }
 
+function backdropPath(path){
+ try{return new URL(JSON.parse(document.getElementById('boot-plan').textContent).callBackdrops?.[path]??path,document.baseURI).href}
+ catch{return new URL(path,document.baseURI).href}
+}
+
 function assetPath(sex){
  try {return JSON.parse(document.getElementById('boot-plan').textContent).callModels[sex]}
  catch{return 'avatars/'+(sex==='male'?'marko':'mira')+'.glb'}
@@ -231,6 +237,9 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
  const browserSpeech=useRef(null);
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const gender=avatar?.gender==='male'?'male':'female';
+ const [roomHour]=useState(()=>new Date().getHours());
+ const [roomDiagnostics]=useState(()=>import.meta.env.MODE==='review'&&window.__portraitProfileSettings?.hideRoom===true);
+ const backdrop=callBackdrop(gender,roomHour);
  useEffect(()=>{
    let active=true,head,url,fxaa;
    const node=mount.current;
@@ -250,7 +259,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        url=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}));
        const audioCtx=voiceContext();
        if(!audioCtx)throw Error('Web Audio unavailable');
-       head=new TalkingHead(node,{...defaults,...narrow,audioCtx,modelRoot:'Armature',
+       head=new TalkingHead(node,{...defaults,...narrow,...backdrop.lighting,audioCtx,modelRoot:'Armature',
          modelPixelRatio:backingRatio/(window.devicePixelRatio||1),
          update(){
            lastPose++;
@@ -287,7 +296,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
              const material=new MeshLambertMaterial({name:orig.name,map:orig.map,color:orig.color,
                alphaMap:orig.alphaMap,alphaTest:clip?Math.max(.36,orig.alphaTest):orig.alphaTest,transparent:clip?false:orig.transparent,
                opacity:orig.opacity,side:orig.side,forceSinglePass:true,depthWrite:clip?true:orig.depthWrite,vertexColors:orig.vertexColors});
-             materials.set(orig,settings.vertexLight===false?material:lightPortraitMaterial(material,head.lightAmbient,head.lightDirect));
+             materials.set(orig,settings.vertexLight===false?material:lightPortraitMaterial(material,head.lightAmbient,head.lightDirect,backdrop.rim));
            }
            mesh.material=materials.get(orig);
          });
@@ -296,7 +305,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        if(!active){head.dispose();return}
        if(settings.morphPositions===false)
          head.armature.traverse(mesh=>{if(mesh.isMesh)delete mesh.geometry.morphAttributes.position});
-       if(settings.hideRoom)node.parentElement.style.backgroundImage='none';
        if(settings.sync){
          const update=head.updateMorphTargets.bind(head);
          head.updateMorphTargets=(...args)=>{
@@ -459,9 +467,17 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
      fxaa?.dispose();
      try{head?.dispose()}catch{}
    };
- },[gender]);
+ },[gender,roomHour]);
  useEffect(()=>{bridge.current?.setState(call?.phase,call?.reaction,call?.greeting)},[call?.phase,call?.reaction,call?.greeting]);
- return <div className="companion-canvas talking-head" style={{backgroundImage:'url("'+new URL('models/call-background.webp',document.baseURI).href+'")'}} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
+ return <div className="companion-canvas talking-head" style={{backgroundColor:backdrop.fallback}} data-call-backdrop={backdrop.cast+'-'+backdrop.variant} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
+   {!roomDiagnostics&&<img key={backdrop.regular} className="talking-head-room" alt="" aria-hidden="true"
+     src={backdropPath(backdrop.regular)}
+     srcSet={backdropPath(backdrop.regular)+' 390w, '+backdropPath(backdrop.large)+' 1170w'}
+     sizes="max(100vw, 46.21dvh)" decoding="async" fetchPriority="low"
+     onError={({currentTarget:img})=>{
+       if(img.currentSrc!==img.src){img.removeAttribute('srcset');return}
+       img.style.visibility='hidden';
+     }}/>}
    <div className="talking-head-canvas" ref={mount}/>
    {(!ready||failed)&&<img className="scene-startup-portrait call-portrait" src={portraitSource(avatar)} alt=""/>}
  </div>;

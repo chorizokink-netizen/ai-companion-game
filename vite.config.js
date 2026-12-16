@@ -7,6 +7,7 @@ import {posix,resolve} from 'node:path';
 import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
 import {makeBootPosters} from './scripts/boot-posters.mjs';
 import {compactTalkingHead} from './scripts/compact-talkinghead.mjs';
+import {callBackdrop} from './src/call-backdrop.js';
 
 
 import {manifestPath as manifestUrl} from './src/model-manifest.js';
@@ -53,6 +54,20 @@ function offlineRelease() {
       await writeFile(manifestPath, manifest);
       const modelUrl = file => 'models/' + file + '?v=' + (m.files[file]?.sha256?.slice(0,12) ?? m.schemaVersion);
       const modelHashes = Object.fromEntries(Object.entries(m.files).map(([file, info])=>[modelUrl(file),info.sha256]));
+      // Hash room stills for on-demand PWA caching, but never prefetch them
+      // at install or add them to the consent path.
+      const callBackdrops={};
+      for(const sex of ['female','male'])for(const hour of [12,19]){
+        const {regular,large}=callBackdrop(sex,hour);
+        for(const [file,width,height] of [[regular,390,844],[large,1170,2532]]){
+          const bytes=await readFile(resolve(out,file));
+          const info=await sharp(bytes).metadata();
+          if(bytes.length>250_000||info.format!=='webp'||info.width!==width||info.height!==height)
+            throw Error('Invalid call backdrop: '+file);
+          const sha=digest(bytes);
+          modelHashes[callBackdrops[file]=file+'?v='+sha.slice(0,12)]=sha;
+        }
+      }
       const callModels={};
       for(const sex of ['female','male']){
         const file='avatars/'+(sex==='male'?'marko':'mira')+'.glb', path=resolve(out,file);
@@ -74,7 +89,7 @@ function offlineRelease() {
       const modules=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.js$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,avatars,manifestUrl,callModels})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,avatars,manifestUrl,callModels,callBackdrops})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);
