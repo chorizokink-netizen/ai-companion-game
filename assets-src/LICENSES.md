@@ -205,3 +205,15 @@ Hair, stubble and skin texture bytes inherit the original licenses above.
 The cat geometry, skeleton, original coat atlas, and authored prop/motion
 assets are original Blender work dedicated under CC0 1.0. No external
 mesh or texture is included. See [cat Blender replay](CAT-V21.md).
+
+## v22 domestic cat and adult faces (CC0 1.0)
+
+The feline base is [Simple Cat by Drummyfish](https://opengameart.org/content/simple-cat),
+explicitly dedicated to CC0 1.0. [Source manifest and replay](CAT-V22.md). The domestic head, proportions, coat and poses
+were finished in Blender. The combined runtime asset is
+`public/models/pets/cat-v22.glb`; the original donor needs no separate runtime download.
+
+Male face geometry still uses the licensed v20 MPFB2 base and official CC0
+stock targets. The adult jaw, fuller brow cards and age normal and silver
+details are Blender-authored CC0 derivatives. No additional image sources are
+redistributed. [Adult face replay](characters/ADULT-MALE-V22.md).

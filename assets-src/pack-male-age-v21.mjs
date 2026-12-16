@@ -33,6 +33,15 @@ for(const n of r.listNodes().filter(n=>n.getName().startsWith('FaceCustomization
       await fs.writeFile(path.join(dir,'BASE.bin'),binary(g.getAttribute('POSITION')))
     }
     for(const [i,key] of keys.entries()){
+      // V22's optional positive mature recipe reuses this verified stock
+      // head-fat positive target. It is an input read, never overwritten.
+      if(key==='PhysiqueFaceFull'&&command==='extract'){
+        for(const sem of ['POSITION','NORMAL']){
+          const a=g.listTargets()[i].getAttribute(sem)
+          if(a)await fs.writeFile(path.join(dir,key+'.'+sem+'.bin'),binary(a))
+        }
+        continue
+      }
       if(!['CustomAge','CustomAgeNeg','CustomAgeLines'].includes(key))continue
       const t=g.listTargets()[i];parts.push({label,key})
       for(const sem of ['POSITION','NORMAL']){

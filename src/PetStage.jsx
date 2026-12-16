@@ -4,7 +4,7 @@ import {AnimationMixer,LoopOnce,LoopRepeat} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {clone} from 'three/addons/utils/SkeletonUtils.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
-import {catCoats,catWalkSpeed,isSofaPet,petActions,petPose,petWalkPose} from './pet.js'
+import {catCoats,catReviewPose,catWalkSpeed,isSofaPet,petActions,petPose,petWalkPose} from './pet.js'
 
 const catCache=new Map()
 function loadCat(url){
@@ -32,7 +32,7 @@ export function useCatAsset(url,retry,onStatus){
 export function catHumanClip(asset,gender){
   return asset?.animations.find(a=>a.name==='pet_cat_'+(gender==='male'?'man':'woman'))
 }
-export default function PetStage({asset,coat,mode,replay,phase,visible=true,coatReview=false}){
+export default function PetStage({asset,coat,mode,replay,phase,visible=true,coatReview=false,petClock}){
   const root=useRef(null),active=useRef(null),distance=useRef(0),reduced=useRef(false)
   const coatNumber=catCoats.findIndex(c=>c.id===coat)
   const cat=useMemo(()=>{
@@ -51,7 +51,15 @@ export default function PetStage({asset,coat,mode,replay,phase,visible=true,coat
       }
       node.material=Array.isArray(node.material)?node.material.map(tint):tint(node.material)
     })
-    return {scene,mixer:new AnimationMixer(scene),materials,textures,ball:scene.getObjectByName('Cat_Ball')}
+    let eyelids
+    if(import.meta.env.VITE_V22_REVIEW==='1'){
+      // Multi-material glTF weights animate each primitive below the mesh group.
+      scene.getObjectByName('Cat_Details')?.traverse(part=>{
+        const i=part.morphTargetDictionary?.Cat_Lids_Closed
+        if(eyelids===undefined&&i!==undefined)eyelids={part,i}
+      })
+    }
+    return {scene,mixer:new AnimationMixer(scene),materials,textures,ball:scene.getObjectByName('Cat_Ball'),eyelids}
   },[asset,coatNumber])
   useEffect(()=>()=>{cat.mixer.stopAllAction();cat.mixer.uncacheRoot(cat.scene)
     cat.materials.forEach(m=>m.dispose());cat.textures.forEach(t=>t.dispose())
@@ -71,7 +79,7 @@ export default function PetStage({asset,coat,mode,replay,phase,visible=true,coat
     const action=cat.mixer.clipAction(clip),old=active.current
     if(old?.cat!==cat)active.current=null
     if(old?.cat===cat&&old.action!==action){
-      if(isSofaPet(old.mode)&&isSofaPet(effective))old.action.fadeOut(.22)
+      if(isSofaPet(old.mode)&&isSofaPet(effective)&&old.mode!=='pet'&&effective!=='pet')old.action.fadeOut(.22)
       else old.action.stop()
     }
     const once=effective==='sofa'||effective==='rub'
@@ -87,12 +95,18 @@ export default function PetStage({asset,coat,mode,replay,phase,visible=true,coat
     if(!root.current||!visible)return
     const moving=effective==='walk'
     const step=Math.min(.066,dt)
-    if(!Number.isFinite(phase)&&!reduced.current){
+    const action=active.current?.action
+    if(reduced.current&&effective==='pet'&&!Number.isFinite(phase)&&action){
+      // A quiet still of the palm resting on the cat rather than hovering.
+      action.time=action.getClip().duration*.35
+      cat.mixer.update(0)
+    }else if(!Number.isFinite(phase)&&!reduced.current){
       if(moving)distance.current+=step*catWalkSpeed
       cat.mixer.update(step)
     }
+    if(petClock)petClock.current=effective==='pet'&&action?action.time/action.getClip().duration:null
     if(coatReview&&moving){
-      root.current.position.set(.46,.008,1.63);root.current.rotation.y=-.64
+      root.current.position.set(...catReviewPose);root.current.rotation.y=0
     }else if(moving){
       const p=petWalkPose(distance.current)
       root.current.position.set(p.x,.008,p.z)
@@ -104,13 +118,13 @@ export default function PetStage({asset,coat,mode,replay,phase,visible=true,coat
     gl.domElement.dataset.petCoat=coat
     gl.domElement.dataset.petMode=effective
     gl.domElement.dataset.petClip=clipName
+    if(import.meta.env.VITE_V22_REVIEW==='1'){
+      gl.domElement.dataset.petPhase=petClock?.current?.toFixed(3)??''
+      const lids=cat.eyelids
+      gl.domElement.dataset.petEyesClosed=(lids?.part.morphTargetInfluences[lids.i]??0).toFixed(3)
+    }
     gl.domElement.dataset.petPosition=root.current.position.toArray().map(n=>n.toFixed(3)).join(',')
-  },-.92)
-  useEffect(()=>()=>{
-    // Canvas gets recycled on editor/home changes. State lives on the scene,
-    // not in a stale previous review frame.
-    active.current=null
-  },[])
+  },-1.05)
   return <group ref={root} visible={visible}>
     <mesh position={[effective==='sleep'?-.035:0,.003,.025]} rotation={[-Math.PI/2,0,0]}>
       <planeGeometry args={[effective==='sleep'?.49:.31,effective==='sleep'?.47:.58]}/>

@@ -15,13 +15,15 @@ import {heightScale} from './avatarCustomization.js'
 import {MobileFrameBudget,pixelTiers} from './MobileFrameBudget.jsx'
 import {loadLifePack} from './lifePack.js'
 import PetStage,{catHumanClip,useCatAsset} from './PetStage.jsx'
-import {isSofaPet} from './pet.js'
+import {catReviewPose,isSofaPet} from './pet.js'
 import {CinemaScenery,preloadActivity,TeaScenery} from './ActivitySet.jsx'
+
+const latestReview=import.meta.env.VITE_V22_REVIEW==='1'||import.meta.env.VITE_V21_REVIEW==='1'
 
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
 function getManifest(){
-  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=21`).then(r=>{
+  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=22`).then(r=>{
     if(!r.ok)throw Error('Could not load 3D asset manifest')
     return r.json()
   })
@@ -48,7 +50,7 @@ const portraitCamera = {eye:[.062,1.654,2.823],focus:[-.158,1.618,2.06],fov:30}
 const teaSeat = [2.20,.008,-1.17]
 const teaYaw = -.16
 const cookStation = [2.14,.008,-1.998]
-const reviewV10=((import.meta.env.VITE_V21_REVIEW==='1'||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')?new URLSearchParams(location.search):null
+const reviewV10=((latestReview||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')?new URLSearchParams(location.search):null
 const handCamera={eye:[1.65,1.44,-2.14],focus:[2.24,1.14,-2.425],fov:34}
 const hairCamera={eye:[.009,1.754,2.52],focus:[-.157,1.688,2.07],fov:30}
 
@@ -64,6 +66,13 @@ const clothesCloseCamera={eye:[.63,1.15,2.38],focus:[0,1.06,0],fov:32}
 const openHandCamera={eye:[.36,1.54,3.77],focus:[-.19,1.34,2.04],fov:38}
 const windowDesignCamera={eye:[-.25,1.53,.22],focus:[3.34,1.36,-.46],fov:53}
 const petCoatCamera={eye:[.88,1.03,2.86],focus:[.46,.202,1.62],fov:43}
+const [cx,,cz]=catReviewPose
+const petProofCameras={
+  'coat-front':{eye:[cx,.26,cz+1.00],focus:[cx,.180,cz+.165],fov:36},
+  'coat-side':{eye:[cx+.97,.255,cz+.29],focus:[cx,.192,cz+.29],fov:37},
+  'sleep-close':{eye:[-2.08,.82,1.21],focus:[-1.77,.223,1.92],fov:41},
+  'pet-close':{eye:[-1.37,1.07,-.055],focus:[-2.38,.67,.47],fov:34},
+}
 const PET_CAMERAS={
   sleep:{eye:[-2.27,1.06,1.08],focus:[-1.75,.205,1.93],fov:36},
   walk:{eye:[1.66,1.33,3.42],focus:[.64,.42,1.90],fov:42},
@@ -410,7 +419,7 @@ function anchorsFor(manifest,male){
     return [id,{x:pos[0],y:pos[1],z:pos[2],yaw}]
   }))
 }
-function Pose({manifest,avatar,activity,speaking,speechCue,preview,greeting,lowDetail,journey,travelling,pack,hasTea,faceEditor,petClip,seatedPet=false,petPhase,petStill=false,petReplay=0}){
+function Pose({manifest,avatar,activity,speaking,speechCue,preview,greeting,lowDetail,journey,travelling,pack,hasTea,faceEditor,petClip,seatedPet=false,petPhase,petStill=false,petReplay=0,petClock}){
   const male=avatar?.gender==='male'||avatar?.gender==='man'
   const anchors=useMemo(()=>anchorsFor(manifest,male),[manifest,male])
   const p=anchors[activity]??anchors.room
@@ -419,9 +428,9 @@ function Pose({manifest,avatar,activity,speaking,speechCue,preview,greeting,lowD
   return <Avatar avatar={avatar} clip={clip} speaking={speaking} speechCue={speechCue} manifest={manifest}
     position={preview?[0,0,0]:[p.x,p.y,p.z]} yaw={preview?(reviewV10?.get('custom')?.startsWith('physique-')?0:.12):p.yaw}
     station={preview?'preview':activity} phase={phase} greeting={greeting} lowDetail={lowDetail}
-    journey={journey?{...journey,anchors}:undefined} travelling={travelling} pack={pack} teaScenery={hasTea} faceEditor={faceEditor} petClip={petClip} seatedPet={seatedPet} petStill={petStill} petReplay={petReplay}
+    journey={journey?{...journey,anchors}:undefined} travelling={travelling} pack={pack} teaScenery={hasTea} faceEditor={faceEditor} petClip={petClip} seatedPet={seatedPet} petStill={petStill} petReplay={petReplay} petClock={petClock}
     reviewEmotion={reviewV10?.get('emotion')} reviewGesture={reviewV10?.get('gesture')}
-    reviewFaceStill={((import.meta.env.VITE_V21_REVIEW==='1'||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')&&['sheet','slider','physique-front','physique-side','male-profile','male-beard','male-mouth'].includes(reviewV10?.get('custom'))}/>
+    reviewFaceStill={((latestReview||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')&&['sheet','slider','physique-front','physique-side','male-profile','male-beard','male-mouth'].includes(reviewV10?.get('custom'))}/>
 }
 function Ready({notify}) {
   const frames=useRef(0)
@@ -448,9 +457,12 @@ function Scene({avatar,activity,speaking,speechCue,preview,portrait,onReady,revi
   const cat=useCatAsset(catFile?modelUrl(manifest,catFile):null,petRetry,onPetStatus)
   const focusedPet=activity==='room'&&!preview&&!designEditing&&!conversation&&cat&&petMode!=='ambient'
   const mode=focusedPet?petMode:'ambient'
+  const petClock=useRef(null)
   const sceneDesign=useMemo(()=>mode==='sleep'&&!design?.decor?.includes('cat-bed')
     ?{...design,decor:[...(design?.decor??[]),'cat-bed']}:design,[design,mode])
   const {theme,decor,working,error}=useRoomDesignAssets(manifest,sceneDesign,designRetry,onDesignStatus)
+  const coatReview=import.meta.env.VITE_V22_REVIEW==='1'&&Boolean(cat)&&
+    ['coat-front','coat-side'].includes(reviewV10?.get('pet-focus'))
   const catSofa=focusedPet&&isSofaPet(mode)
   const catPace=catSofa?catHumanClip(cat,avatar?.gender):undefined
   const bedReady=mode!=='sleep'||decor.some(item=>item.id==='cat-bed')
@@ -498,10 +510,10 @@ function Scene({avatar,activity,speaking,speechCue,preview,portrait,onReady,revi
     {wantsTea&&<SceneBoundary fallback={null}><Suspense fallback={null}><TeaScenery manifest={manifest} onReady={teaReady} style={theme?.swatches}/></Suspense></SceneBoundary>}
     {contactShade&&!travelling&&['room','cook','paint'].includes(shown)&&
       <ContactShade anchor={manifest.room.anchors[activities[shown].anchor].position}/>}
-    <group visible={!designEditing}><Pose manifest={manifest} avatar={avatar} activity={catSofa?'movie':shown} speaking={speaking} speechCue={speechCue}
+    <group visible={!designEditing&&!coatReview}><Pose manifest={manifest} avatar={avatar} activity={catSofa?'movie':shown} speaking={speaking} speechCue={speechCue}
       preview={preview&&!portrait} greeting={!catSofa&&shown==='room'&&(!preview||portrait)} lowDetail={lowDetail}
-      journey={journey} travelling={!catSofa&&travelling} pack={pack} hasTea={hasTea} faceEditor={faceEditor} petClip={catPace} seatedPet={Boolean(catSofa)} petStill={catSofa&&mode!=='pet'} petPhase={petPhase} petReplay={petReplay}/></group>
-    {cat&&pet&&bedReady&&<PetStage asset={cat} coat={pet} mode={mode} replay={petReplay} phase={petPhase} visible={!designEditing} coatReview={import.meta.env.VITE_V21_REVIEW==='1'&&reviewV10?.get('pet-focus')==='coat'}/>}
+      journey={journey} travelling={!catSofa&&travelling} pack={pack} hasTea={hasTea} faceEditor={faceEditor} petClip={catPace} seatedPet={Boolean(catSofa)} petStill={catSofa&&mode!=='pet'} petPhase={petPhase} petReplay={petReplay} petClock={mode==='pet'?petClock:undefined}/></group>
+    {cat&&pet&&bedReady&&<PetStage asset={cat} coat={pet} mode={mode} replay={petReplay} phase={petPhase} petClock={petClock} visible={!designEditing} coatReview={coatReview}/>}
     <Ready notify={onReady}/>
   </>
 }
@@ -562,7 +574,7 @@ export default function Room({avatar,activity='room',speaking=false,speechCue,co
   const [pixelRatio,setPixelRatio]=useState(pixelTiers[0])
   const [manualPortrait,setPortrait]=useState(false)
   const portrait=manualPortrait||faceEditor
-  const reviewCustom=((import.meta.env.VITE_V21_REVIEW==='1'||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')?reviewV10?.get('custom'):null
+  const reviewCustom=((latestReview||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')?reviewV10?.get('custom'):null
   const raisedPortrait=useMemo(()=>{
     const rise=1.57*(heightScale(avatar?.height)-1)
     const view=reviewCustom==='male-mouth'?reviewMaleMouth:reviewCustom==='male-profile'?reviewMaleProfile:reviewCustom==='male-beard'?reviewMaleBeard:
@@ -587,9 +599,10 @@ export default function Room({avatar,activity='room',speaking=false,speechCue,co
     return {eye,focus:anchor,fov:36}
   },[conversation,sceneView])
   const gallery=!preview&&(designEditing||reviewCustom==='gallery'||reviewCustom==='decor')
-  const petPhase=import.meta.env.VITE_V21_REVIEW==='1'&&reviewV10?.has('pet-phase')?Number(reviewV10.get('pet-phase')):undefined
+  const petPhase=latestReview&&reviewV10?.has('pet-phase')?Number(reviewV10.get('pet-phase')):undefined
+  const petProof=import.meta.env.VITE_V22_REVIEW==='1'?petProofCameras[reviewV10?.get('pet-focus')]:null
   const petCamera=!preview&&pet&&petMode!=='ambient'&&activity==='room'&&!conversation&&!gallery
-    ?(import.meta.env.VITE_V21_REVIEW==='1'&&reviewV10?.get('pet-focus')==='coat'?petCoatCamera:PET_CAMERAS[petMode==='purr'?'sofa':petMode]):null
+    ?(petProof??(latestReview&&reviewV10?.get('pet-focus')==='coat'?petCoatCamera:PET_CAMERAS[petMode==='purr'?'sofa':petMode])):null
   const settings=petCamera??(gallery?(designAngle==='window'?windowDesignCamera:decorCamera):preview?(portrait?(detail==='hair'?hairCamera:raisedPortrait):
     reviewCustom==='clothes'?clothesCloseCamera:reviewCustom==='physique-side'?physiqueSideCamera:
     ['physique','physique-front'].includes(reviewCustom)?physiqueCamera:previewCamera):

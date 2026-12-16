@@ -470,24 +470,24 @@
       "sha256": "7709b2962c8618885e9af5c7a997778bb5402d36d9107a4f1100ba271631cb8c"
     },
     "man.glb": {
-      "bytes": 1811644,
-      "sha256": "087ae0bdc5741b1a7c55f18fa909b6872cea4972326530756e93a48d69eb5152"
+      "bytes": 1811768,
+      "sha256": "0ab5cd2c4942211982027e3548ed9f3c9e13ed60efdeee3256bc5c3224de1a82"
     },
     "outfit-man-formal.glb": {
-      "bytes": 527728,
-      "sha256": "c36c006676bb9300ab9513a1d002316a4f8dd3b1dcef7febe8fe37bf3a13fc7a"
+      "bytes": 527784,
+      "sha256": "c378da32134a63be80a00912258329c0b926e4cd52db4d03f40f8714ac67792c"
     },
     "outfit-man-home.glb": {
-      "bytes": 497456,
-      "sha256": "a782395734c7469f2bbf867701b653bcfd50cffca4b986cc5dc0c4ce81cfc2f5"
+      "bytes": 497492,
+      "sha256": "b556014bec4431fb9271c999b28fa5ad3d9c57c09943826e56e3acb2282948b6"
     },
     "outfit-man-sport.glb": {
-      "bytes": 487560,
-      "sha256": "7d095c29eb910694a6050f2aee726d4dc308f5fd40d405e9f3d65ab084d2b22d"
+      "bytes": 487612,
+      "sha256": "aeea096e87b614923e524f3a01182ec96fc80e9307bd3450492d62a7bdd3b6ce"
     },
     "outfit-man-sweater.glb": {
-      "bytes": 478152,
-      "sha256": "c1a7f7bbce4642349f6db5297fd161fa85419da1ecf373914a3e83aaf0c5d6e6"
+      "bytes": 478192,
+      "sha256": "1a33e59f0788c4f699e9fcc793c8e1749afbd51df081bc59c02b6fedd9676d98"
     },
     "outfit-woman-formal.glb": {
       "bytes": 473976,
@@ -526,8 +526,8 @@
       "sha256": "b4435daed33100b440b932f7ee51ec12402af9f408ce54a1cc67988a904a77df"
     },
     "outfit-man-hoodie.glb": {
-      "bytes": 493388,
-      "sha256": "a19494b66c23392e807f307d2471c73a5de502003a7785950d8a7004acd883c2"
+      "bytes": 493424,
+      "sha256": "65a77d44655ef8a6818a1e1d82533faf46cf5e114545b72899b2f5b59728ea18"
     },
     "activities/cook.glb": {
       "bytes": 103892,
@@ -570,8 +570,8 @@
       "sha256": "ccd80f562d3804e886673c7a14810f71ed7aa62080c3f28f521112f0f75e9a68"
     },
     "activities/life-v12.glb": {
-      "bytes": 556656,
-      "sha256": "55ebb7e2660e1b75a5cd3da8c0f5029d716f9168c88da047d445aa65b1189355"
+      "bytes": 556668,
+      "sha256": "497f571df827a6a0ae7223a5e290fcd079af8dc9a4fb4edaf60a01effd60523c"
     },
     "activities/movie-woman-v13.glb": {
       "bytes": 140572,
@@ -590,8 +590,8 @@
       "sha256": "d700a7fc6f43d1782e1fd361e3b9461dfc497c6fc236eb9aa48da6205bdb486d"
     },
     "customization-v15.glb": {
-      "bytes": 272764,
-      "sha256": "b57e22fcb577bc8c53259cd029107289e7aeb08b7d597bfca6568aaf84e3889b"
+      "bytes": 273352,
+      "sha256": "3fc5a5a7d2565c12a27bb7862ec8edb138854e6fcd2cb7bfc5d4295723e22533"
     },
     "styles/scandinavian.glb": {
       "bytes": 168620,
@@ -625,13 +625,13 @@
       "bytes": 144360,
       "sha256": "22d7a7ca7343e4231c1ec9cd691c9af9e00b3df02a565cdfed091db98a306c89"
     },
-    "pets/cat-v21.glb": {
-      "bytes": 379592,
-      "sha256": "8e264831b9aed392243124470ace64cf7a3b0a28eaa729e4a5aa013a8ccc7189"
+    "pets/cat-v22.glb": {
+      "bytes": 364556,
+      "sha256": "4b1276d1aa89bc33ddcb780e3f04777e00a3b7d3444f76053cc974e76cd98f18"
     },
-    "male-age-v21.webp": {
-      "bytes": 22336,
-      "sha256": "f768c134e1fa298a4395d48b7960687c0223a4ab7cc77a0fc142176506b0f134"
+    "male-age-v22.webp": {
+      "bytes": 25712,
+      "sha256": "94389aee8d40311d157b1ec012d05a0b351879f509d838b691606297372e3068"
     }
   },
   "activities": {
@@ -748,7 +748,7 @@
     ],
     "physiqueFaceLink": true,
     "maleStockEndpoints": true,
-    "maleAgeTexture": "male-age-v21.webp"
+    "maleAgeTexture": "male-age-v22.webp"
   },
   "roomDesign": {
     "styles": {
@@ -810,13 +810,13 @@
     }
   },
   "pet": {
-    "file": "pets/cat-v21.glb",
+    "file": "pets/cat-v22.glb",
     "coats": [
       "ginger",
       "gray",
       "black-white"
     ],
-    "trianglesIncludingToy": 2890,
+    "trianglesIncludingToy": 2888,
     "walkSpeedMetersPerSecond": 0.44,
     "animations": [
       "cat_sleep",
@@ -825,6 +825,7 @@
       "cat_purr",
       "cat_rub",
       "cat_play",
+      "cat_petting",
       "pet_cat_woman",
       "pet_cat_man"
     ],

@@ -10,7 +10,7 @@ export const petActions=[
   {id:'purr',name:'Муркоче',clip:'cat_purr'},
   {id:'rub',name:'Треться об ногу',clip:'cat_rub'},
   {id:'play',name:'Грається з м’ячиком',clip:'cat_play'},
-  {id:'pet',name:'Погладити кота',clip:'cat_purr'},
+  {id:'pet',name:'Погладити кота',clip:'cat_petting'},
 ]
 export const normalizePet=value=>catCoats.find(c=>c.id===value)?.id??null
 export const isSofaPet=mode=>['sofa','purr','pet'].includes(mode)
@@ -21,6 +21,8 @@ export const petPose={
   play:{position:[.35,.008,1.61],yaw:0},
 }
 export const catWalkSpeed=.44
+// Fixed staging exclusively for the two review cameras, never for gameplay.
+export const catReviewPose=[.58,.008,1.58]
 // A continuous tangent path on the free strip of living-room floor, away
 // from the seated area, wardrobe, coffee table and standing companion.
 const centerX=.65,r=.31, near=1.42,far=2.16

@@ -24,7 +24,7 @@ try {
   server = createServer(async (req,res) => {
     if(!networkAvailable){res.destroy();return}
     const url = new URL(req.url,'http://127.0.0.1');
-    if(url.pathname.endsWith('/pets/cat-v21.glb'))catRequests++;
+    if(url.pathname.endsWith('/pets/cat-v22.glb'))catRequests++;
     const file = url.pathname.startsWith(prefix) ? url.pathname.slice(prefix.length) || 'index.html' : null;
     if (!file || file.includes('..')) return res.writeHead(404).end();
     try {
@@ -50,7 +50,7 @@ try {
   assert.equal(catRequests,0,'new installs do not request the optional cat');
   const avatar={...initialAvatar,gender:'male',hair:'sweep',outfit:'hoodie',face:{nose:.55,age:.4},physique:'full',height:181};
   const optionalOutfit = await tab.evaluate(async()=>{
-    const m=await fetch('models/manifest.json?v=21').then(r=>r.json());
+    const m=await fetch('models/manifest.json?v=22').then(r=>r.json());
     const file=m.characters.man.outfits.hoodie.file;
     const url='models/'+file+'?v='+m.files[file].sha256.slice(0,12);
     const response=await fetch(url);
@@ -116,7 +116,7 @@ try {
     await tab.screenshot({path:process.env.PWA_SCREENSHOT,type:'jpeg',quality:92,animations:'disabled'});
   }
   const results = await tab.evaluate(async () => {
-    const manifest = await fetch('models/manifest.json?v=21').then(r=>r.json());
+    const manifest = await fetch('models/manifest.json?v=22').then(r=>r.json());
     const files=[manifest.room.file,manifest.room.lightmap.file,manifest.room.windowView.file,
       manifest.interactionProps.file,manifest.characters.woman.file,
       manifest.characters.woman.outfits[manifest.characters.woman.default.outfit].file,

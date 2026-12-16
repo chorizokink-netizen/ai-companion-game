@@ -5,7 +5,9 @@ import bpy
 import numpy as np
 
 W=Path(sys.argv[sys.argv.index('--')+1]);D=512
-MULT={'CustomAge':.86/.51,'CustomAgeNeg':.66/.51,'CustomAgeLines':1.55}
+ADULT='--adult-v22' in sys.argv
+MULT={'CustomAge':.98/.86,'CustomAgeNeg':1.,'CustomAgeLines':1.22} if ADULT else {
+  'CustomAge':.86/.51,'CustomAgeNeg':.66/.51,'CustomAgeLines':1.55}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 def load(p,n=3,kind='<f4'):return np.fromfile(p,dtype=kind).reshape(-1,n)
 def save(p,a):a.astype('<f4').tofile(p)
@@ -28,14 +30,27 @@ for item in json.loads((W/'parts.json').read_text()):
         obj=bpy.data.objects.new(part,mesh);bpy.context.scene.collection.objects.link(obj)
         obj.shape_key_add(name='Basis',from_mix=False)
     slot=obj.shape_key_add(name=key,from_mix=False)
-    posed=to_blender(basis+src*MULT[key])
+    d=src*MULT[key]
+    blend=None
+    fat=folder/'PhysiqueFaceFull.POSITION.bin'
+    if ADULT and key=='CustomAge' and fat.exists():
+        x,y,z=basis.T
+        cheek=soft(.023,.037,abs(x))*soft(1.515,1.548,y)*(1-soft(1.591,1.609,y))
+        # Additional 0.11 of the existing MPFB2 stock head-fat-incr.
+        blend=(.11/.23)*cheek[:,None]
+        d=d+load(fat)*blend
+    posed=to_blender(basis+d)
     slot.data.foreach_set('co',posed.ravel())
     vals=np.empty_like(posed);slot.data.foreach_get('co',vals.ravel())
     delta=from_blender(vals)-basis
-    delta[np.abs(src)<1.e-7]=0
+    delta[np.abs(d)<1.e-7]=0
     save(folder/(key+'.POSITION.new'),delta)
     n=folder/(key+'.NORMAL.bin')
-    if n.exists():save(folder/(key+'.NORMAL.new'),load(n)*MULT[key])
+    if n.exists():
+        normal=load(n)*MULT[key]
+        extra=folder/'PhysiqueFaceFull.NORMAL.bin'
+        if blend is not None and extra.exists():normal=normal+load(extra)*blend
+        save(folder/(key+'.NORMAL.new'),normal)
     audit[part+'/'+key]=float(np.max(np.linalg.norm(delta,axis=1))*1000)
 
 # R: height only (no painted wrinkles in the complexion).
@@ -51,14 +66,14 @@ def face_height(p):
     eye=np.zeros_like(u)
     for slope,base,a,w in ((-.62,1.6339,.165,.00070),(-.19,1.6362,.215,.00077),(.26,1.6382,.138,.00071)):
         y0=base+slope*t+.00037*np.sin(t*190)
-        eye+=a*bell(y-y0,w)*gate
+        eye+=a*bell(y-y0,w*(1.12 if ADULT else 1.))*gate
     # Small fold between the nose wing and mouth corner; don't ink the lips
     # or the cheek. The broad raised side keeps the bump direction legible.
     nosecurve=.0235+.57*(1.595-y)+.00125*np.sin((y-1.56)*79)
     naso=soft(1.550,1.563,y)*(1-soft(1.585,1.600,y))*front
     fold=.255*bell(u-nosecurve,.00116)*naso
     skinr=.052*bell(u-nosecurve-.0020,.00115)*naso
-    return np.clip(.50-eye-fold+skinr,0.,1.)
+    return np.clip(.50-(eye+fold)*(1.12 if ADULT else 1.)+skinr,0.,1.)
 
 def face_chart():
     p=load(W/'SKIN.POSITION.bin')
@@ -93,10 +108,12 @@ def face_chart():
 U,V=np.meshgrid((np.arange(D)+.5)/D,(np.arange(D)+.5)/D)
 Y=1.50+.30*V
 A=(U-.5)*2*np.pi
-temples=bell(np.abs(A)-.97,.45)*soft(1.616,1.650,Y)*(1-soft(1.687,1.731,Y))
+temples=(bell(np.abs(A)-.97,.55)*soft(1.615,1.646,Y)*(1-soft(1.697,1.739,Y)) if ADULT
+         else bell(np.abs(A)-.97,.45)*soft(1.616,1.650,Y)*(1-soft(1.687,1.731,Y)))
 hair_wave=np.sin((U*167.+V*4.8+.22*np.sin(V*31.+U*8.))*2*np.pi)
 hair_slots=(.50+.50*np.cos((U*59.-V*.47)*2*np.pi))**2
 hair=temples*(.115+.53*soft(.17,.91,hair_wave)*hair_slots+.14*soft(.64,.93,np.sin(27*U+63*V)))
+if ADULT:hair+=temples*(.10+.12*np.clip((.55+.45*hair_wave)*hair_slots,0.,1.))
 # Stratified tiny patches, not added white dots: only existing dark stubble
 # fibers use this potential when the user has not selected clean shaving.
 grain=.36+.14*np.sin((4*U+3*V)*2*np.pi)+.10*np.cos((3*V-5*U)*2*np.pi)

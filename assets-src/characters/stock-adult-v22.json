@@ -1,0 +1,42 @@
+{
+  "commit": "f4f4f1ffa8203585730a7ce433b66738777ba168",
+  "license": "CC0-1.0",
+  "targets": {
+    "head/head-square": {
+      "weight": 0.79,
+      "sha256": "94b484ae145970e5368706d4f42711f50e18fcbf7d9f1ee800572c3fa69f855a"
+    },
+    "chin/chin-bones-incr": {
+      "weight": 0.114,
+      "sha256": "72c76aeb7956fb083aaf0d5efa00b2cdfa0f328eefc01d5e28f4610719de50c3"
+    },
+    "chin/chin-width-incr": {
+      "weight": 0.34,
+      "sha256": "68764b6ec7c923597beaaf643f71c41f00c93639d9bb522c169c279db2ad299e"
+    },
+    "chin/chin-prominent-incr": {
+      "weight": 0.55,
+      "sha256": "e0d5ec5e213b88719def0f43ddaa7107796fc02f7447e2b2f140d9fe513a6ac8"
+    },
+    "chin/chin-height-incr": {
+      "weight": 0.094,
+      "sha256": "4f05b61b39266801b0a333c208d274ff109250fe9e4512c486a455806878e15c"
+    },
+    "cheek/l-cheek-bones-incr": {
+      "weight": 0.34,
+      "sha256": "ea5aa60abcc2926e61cdabf5d40701c2b23b3f8027f949cea0b80bcbc55df301"
+    },
+    "cheek/r-cheek-bones-incr": {
+      "weight": 0.34,
+      "sha256": "c608528b9e5e1c670179cfb502dab3d9478a77bb942f7c8186cd072a7369e9b9"
+    },
+    "cheek/l-cheek-volume-decr": {
+      "weight": 0.095,
+      "sha256": "202ff036e39abea154e0896ad34641184c5e8b77610dca9e1e8e4ce4a5db1bc4"
+    },
+    "cheek/r-cheek-volume-decr": {
+      "weight": 0.095,
+      "sha256": "ea12455c7a85e7b3b5e6e4882b4b68823a00bcaef4ea048cc49be452a139c1bc"
+    }
+  }
+}

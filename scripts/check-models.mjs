@@ -228,6 +228,17 @@ if(manifest.pet){
   const names=new Set(pack.animations.map(a=>a.name))
   const expected=['cat_sleep','cat_walk_in_place','cat_sofa_sit','cat_purr','cat_rub','cat_play','pet_cat_woman','pet_cat_man']
   if(expected.some(n=>!names.has(n)))throw Error('Cat pack is missing activity clips')
+  if(pet.file==='pets/cat-v22.glb'){
+    const clip=pack.animations.find(a=>a.name==='cat_petting')
+    if(!clip?.channels.some(c=>c.target.path==='weights')||
+       !clip.channels.some(c=>c.target.path==='rotation'))
+      throw Error('Synchronized cat petting needs eyes and body animation')
+    const duration=a=>Math.max(...a.samplers.map(s=>pack.accessors[s.input].max[0]))
+    for(const n of ['pet_cat_man','pet_cat_woman'])
+      if(Math.abs(duration(clip)-duration(pack.animations.find(a=>a.name===n)))>.001)
+        throw Error('Cat and human petting loops have different durations')
+  }
+
   const ball=pack.nodes.findIndex(n=>n.name===pet.ballNode)
   if(!pack.animations.find(a=>a.name==='cat_play').channels.some(c=>c.target.node===ball&&c.target.path==='translation'))
     throw Error('Cat ball does not move')

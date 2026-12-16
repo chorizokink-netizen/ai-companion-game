@@ -22,6 +22,7 @@ import {physiqueFullness,skinTone,usesAppearanceCarrier} from './avatarCustomiza
 import {applyPhysiqueGeometry} from './avatar-physique.js'
 import TravelContacts from './TravelContacts.jsx'
 
+const latestReview=import.meta.env.VITE_V22_REVIEW==='1'||import.meta.env.VITE_V21_REVIEW==='1'
 const loadLod=()=>import('./avatar-lod.js')
 class OptionalActivity extends Component{
   state={failed:false}
@@ -426,7 +427,7 @@ export function preloadAvatar(manifest,avatar){
   return readAvatarFiles(avatarAssets(manifest,avatar).files)
 }
 
-export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,journey,travelling=false,pack,speechCue,reviewEmotion,reviewGesture,reviewFaceStill=false,teaScenery=false,faceEditor=false,petClip,seatedPet=false,petStill=false,petReplay=0}){
+export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,journey,travelling=false,pack,speechCue,reviewEmotion,reviewGesture,reviewFaceStill=false,teaScenery=false,faceEditor=false,petClip,seatedPet=false,petStill=false,petReplay=0,petClock}){
   const {male,spec,style,outfitSpec,files}=avatarAssets(manifest,avatar)
   const [base,outfit,groom]=use(readAvatarFiles(files))
   const physique=avatar?.physique
@@ -594,12 +595,12 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     node.dataset.blink=blink.toFixed(3)
     node.dataset.faceIdentity=String(currentFace.current.identity??0)
     node.dataset.avatarHeight=String(avatar.height??175)
-    if(import.meta.env.VITE_V21_REVIEW==='1'){
+    if(latestReview){
       node.dataset.petActor=seatedPet?(petStill?'seated':'petting'):'none'
       node.dataset.petActorClip=seatedPet?(petClip?.name??'missing'):'none'
       node.dataset.maleAgeAmount=(actor.stockAge?.amount.value??0).toFixed(3)
     }
-    if((import.meta.env.VITE_V21_REVIEW==='1'||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')){
+    if((latestReview||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')){
       node.dataset.lipSlider=String(currentFace.current.lips??0)
       const body=actor.scene.getObjectByName(spec.bodyMesh)
       const influence=key=>body?.morphTargetInfluences?.[body?.morphTargetDictionary?.[key]]??0
@@ -612,7 +613,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   }
   useFrame(({camera,gl},dt)=>{
     if(Number.isFinite(phase)&&!reviewEmotion&&!reviewGesture){
-      if((import.meta.env.VITE_V21_REVIEW==='1'||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1')auditAppearance(gl.domElement,0)
+      if((latestReview||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1')auditAppearance(gl.domElement,0)
       return
     }
     const step=Math.min(dt,.06)
@@ -648,6 +649,15 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
         g.fading-=step
         if(g.fading<=0)g.action.stop()
       }
+    }
+    if(petClock&&active.current?.next&&Number.isFinite(petClock.current)){
+      // Cat pose is evaluated earlier this frame. Sample the Blender hand
+      // track at exactly that cycle position, including after any replay.
+      const petAction=active.current.next
+      petAction.time=petClock.current*petAction.getClip().duration
+      petAction.paused=true
+      if(import.meta.env.VITE_V22_REVIEW==='1')
+        gl.domElement.dataset.petActorPhase=petClock.current.toFixed(3)
     }
     actor.mixer.update(step)
     customControl.current?.restore()
@@ -685,8 +695,8 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     }
     actor.gaze.value.set(motion.gazeX*sceneGaze+(cueLook.x+towardCamera)*blink,
       motion.gazeY*sceneGaze+cueLook.y*blink)
-    if((import.meta.env.VITE_V21_REVIEW==='1'||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
-      if((import.meta.env.VITE_V21_REVIEW==='1'||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')auditAppearance(gl.domElement,motion.blinkLeft)
+    if((latestReview||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
+      if((latestReview||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')auditAppearance(gl.domElement,motion.blinkLeft)
       if(emotionTarget&&emotionControl.current){
         gl.domElement.dataset.lifeEmotion=emotionTarget+':'+weights[emotionTarget]?.toFixed(2)
         gl.domElement.dataset.lifeGaze=actor.gaze.value.toArray().map(n=>n.toFixed(3)).join(',')

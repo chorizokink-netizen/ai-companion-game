@@ -22,3 +22,9 @@ test('cat floor path is a continuous tangent loop travelled at the authored gait
   }
   assert(Math.abs(.90*catWalkSpeed-.396)<1e-9,'one Blender foot cycle travels 396 mm')
 })
+
+test('synchronized petting preserves the independently selectable purr',()=>{
+  const clip=mode=>petActions.find(action=>action.id===mode).clip
+  assert.equal(clip('purr'),'cat_purr')
+  assert.equal(clip('pet'),'cat_petting')
+})
