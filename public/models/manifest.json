@@ -61,12 +61,12 @@
       },
       "maxActiveTriangles": 24868,
       "runtimeHairCardTriangles": {
-        "crop": 3876,
-        "sweep": 3708,
-        "bob": 3708,
-        "tied": 5184
+        "crop": 3532,
+        "sweep": 3420,
+        "bob": 3816,
+        "tied": 4644
       },
-      "maxRuntimeActiveTriangles": 25816,
+      "maxRuntimeActiveTriangles": 25651,
       "default": {
         "hair": "bob",
         "outfit": "home"
@@ -76,25 +76,25 @@
         "crop": {
           "mesh": "Hair_F_Crop",
           "colorSlots": [
-            "Hair_V7_Pigment"
+            "Hair_V8_Pigment"
           ]
         },
         "sweep": {
           "mesh": "Hair_F_Sweep",
           "colorSlots": [
-            "Hair_V7_Pigment"
+            "Hair_V8_Pigment"
           ]
         },
         "bob": {
           "mesh": "Hair_F_Bob",
           "colorSlots": [
-            "Hair_V7_Pigment"
+            "Hair_V8_Pigment"
           ]
         },
         "tied": {
           "mesh": "Hair_F_Tied",
           "colorSlots": [
-            "Hair_V7_Pigment"
+            "Hair_V8_Pigment"
           ]
         }
       },
@@ -134,7 +134,7 @@
           ]
         }
       },
-      "runtimeHair": "Hair_V7_RestSpace",
+      "runtimeHair": "Hair_V8_RestSpace",
       "beardProxyTriangles": 0
     },
     "man": {
@@ -176,12 +176,12 @@
       },
       "maxActiveTriangles": 25475,
       "runtimeHairCardTriangles": {
-        "crop": 3708,
-        "sweep": 3848,
-        "bob": 3848,
-        "tied": 3848
+        "crop": 3420,
+        "sweep": 3518,
+        "bob": 3518,
+        "tied": 3518
       },
-      "maxRuntimeActiveTriangles": 26578,
+      "maxRuntimeActiveTriangles": 26624,
       "default": {
         "hair": "crop",
         "outfit": "home"
@@ -191,25 +191,25 @@
         "crop": {
           "mesh": "Hair_M_Crop",
           "colorSlots": [
-            "Hair_V7_Pigment"
+            "Hair_V8_Pigment"
           ]
         },
         "sweep": {
           "mesh": "Hair_M_Sweep",
           "colorSlots": [
-            "Hair_V7_Pigment"
+            "Hair_V8_Pigment"
           ]
         },
         "bob": {
           "mesh": "Hair_M_Bob",
           "colorSlots": [
-            "Hair_V7_Pigment"
+            "Hair_V8_Pigment"
           ]
         },
         "tied": {
           "mesh": "Hair_M_Tied",
           "colorSlots": [
-            "Hair_V7_Pigment"
+            "Hair_V8_Pigment"
           ]
         }
       },
@@ -250,7 +250,7 @@
           ]
         }
       },
-      "runtimeHair": "Hair_V7_RestSpace",
+      "runtimeHair": "Hair_V8_RestSpace",
       "beardProxyTriangles": 1491
     }
   },
@@ -438,40 +438,40 @@
       "sha256": "7709b2962c8618885e9af5c7a997778bb5402d36d9107a4f1100ba271631cb8c"
     },
     "man.glb": {
-      "bytes": 2071708,
-      "sha256": "cadc240c33600abfbeb23657733c35296921ce855eb817954b700d641654ff95"
+      "bytes": 1854664,
+      "sha256": "20a02a1112080f414d35eea3217b28bb43c6f67cbf63b306a2547b979a3bfed8"
     },
     "outfit-man-formal.glb": {
-      "bytes": 552432,
-      "sha256": "a08d539436e26acbdce7a8119ab658c3b3f8836cdf52e94c4bd5ececa1a332de"
+      "bytes": 550948,
+      "sha256": "0b25bba4a0e6bd84cdb780b5518e55d64439cb4c0b580cb87dfd46306ad18fc0"
     },
     "outfit-man-home.glb": {
-      "bytes": 559988,
-      "sha256": "3f8d0aa8970757a609453bde19111f682cd91a83ebd148f612e88ed83ae7e116"
+      "bytes": 558084,
+      "sha256": "610eda2de3fc13bc68edb74a195fd2cf01305518a969237c17585b62ce735706"
     },
     "outfit-man-sport.glb": {
-      "bytes": 512476,
-      "sha256": "b41a96f9d4e35e61fe1172b125c70ed556560072e719e8f0404181d31200620c"
+      "bytes": 510736,
+      "sha256": "8a01b41834f8911a94fcfb73d438cf25ad4b876577eb6602d50701be213a3c9c"
     },
     "outfit-man-sweater.glb": {
-      "bytes": 483416,
-      "sha256": "1c8b13042acf6dba1cfecd61a7b700d33569bad4a9b89b47118fca54464b1dca"
+      "bytes": 481956,
+      "sha256": "73f26c30600f69d605d85657f45dd8a818a15656aa040b1a593632ce0ae4fcae"
     },
     "outfit-woman-formal.glb": {
-      "bytes": 476688,
-      "sha256": "88a96edbe2a6c9c8fd7bd7ddccfc52012b72b969ea52ff51256cc5190def7146"
+      "bytes": 473996,
+      "sha256": "a25de6e12b2f0f31f6bb9c698cd6dbc6f62ae0bb062b9419899f1da95dee9f2f"
     },
     "outfit-woman-home.glb": {
-      "bytes": 600472,
-      "sha256": "8514a69dd921017581fda18b44fc10f1bae25f594fce928d3127be4872302482"
+      "bytes": 597616,
+      "sha256": "a76a483d9c7e683536660e8cad9da74fa54ac035ec0ee7605e4e6036e9438efd"
     },
     "outfit-woman-sport.glb": {
-      "bytes": 439844,
-      "sha256": "e80738bf5f5430279a5f22c23fb0d53568ad87a4c298841ed6f05f18eb174f36"
+      "bytes": 436984,
+      "sha256": "33f922073ddd3391ed3dcc0ca13011e3364aff41d22ab0df487c8d74aeeb7ca9"
     },
     "outfit-woman-sweater.glb": {
-      "bytes": 484256,
-      "sha256": "b073dfe3675fee5e6aff8e66e0ec59137b72c212c3a9b60995332391a7c3dd3b"
+      "bytes": 481636,
+      "sha256": "55704a6772be20df03f929fd28a49a080ce97c2111a31e31d96db2308ac2e930"
     },
     "room-lightmap.png": {
       "bytes": 531892,
@@ -486,8 +486,8 @@
       "sha256": "b67ee20cadbc041fccb0540f731671acd3b9c01920ce7e223e741414154205cf"
     },
     "woman.glb": {
-      "bytes": 2073652,
-      "sha256": "82204d2cb768b6fcf7acd6e9099bae427cff1b327399b65f09ee54650ba41469"
+      "bytes": 1854664,
+      "sha256": "c665e46f01d2ef60c5824ee9ebfba84d578fdd8169be5fc58093f41f42ad39d2"
     }
   }
 }

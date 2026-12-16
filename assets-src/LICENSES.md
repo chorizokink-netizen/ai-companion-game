@@ -137,3 +137,6 @@ The JSON manifests/locks and the Python, JavaScript and Markdown build and integ
 
 The v7-specific crown cards, revised Blender grooms and their neutral baked
 maps are original CC0 1.0 additions. No additional third-party assets are used.
+
+The v8 groom support cards, diffuse alpha and normal bake, and updates to
+the existing character sculpts are original Blender-authored CC0 additions.

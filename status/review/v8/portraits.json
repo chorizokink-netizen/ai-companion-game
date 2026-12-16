@@ -1,0 +1,206 @@
+{
+  "build": {
+    "runtimeCommit": "1e3e47e7288eed7e0296718e120c6d0c8f6460fc",
+    "builtModelManifestSha256": "500afef39ce8b375937c89432cdd2620f9787803ad6fb2d48c0800d00d29f8de"
+  },
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium 140.0.7339.186 · iPhone 13 viewport emulation",
+  "shots": [
+    {
+      "file": "woman-crop-copper.jpg",
+      "sha256": "9b49974e00e204a437d3d5f05e6528cfab0a6e73166e1f1d4f9159b26b053ba5",
+      "gender": "woman",
+      "style": "crop",
+      "color": "Мідне",
+      "materials": [
+        {
+          "name": "Hair_V8_Pigment",
+          "color": [
+            0.4178850708380236,
+            0.1499597898006365,
+            0.06847816983662762
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "renderedFrames": 5,
+      "view": "game portrait",
+      "crownMedian": {
+        "luma": 106.057,
+        "redMinusGreen": 75,
+        "greenMinusBlue": 40
+      }
+    },
+    {
+      "file": "woman-sweep-dark.jpg",
+      "sha256": "d8ced247baefea6aab052003d075648dc75096cdc2423ea3f869cc4e0290fdf8",
+      "gender": "woman",
+      "style": "sweep",
+      "color": "Темне",
+      "materials": [
+        {
+          "name": "Hair_V8_Pigment",
+          "color": [
+            0.015208514418949472,
+            0.012286488353353374,
+            0.015208514418949472
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "renderedFrames": 5,
+      "view": "game portrait"
+    },
+    {
+      "file": "woman-bob-chestnut.jpg",
+      "sha256": "85bf3602a81780023a0ebb8533c0f0be8161b26aa918ee5ca5e482ac301e30aa",
+      "gender": "woman",
+      "style": "bob",
+      "color": "Каштанове",
+      "materials": [
+        {
+          "name": "Hair_V8_Pigment",
+          "color": [
+            0.054480276435339814,
+            0.02217388478862708,
+            0.015208514418949472
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "renderedFrames": 5,
+      "view": "game portrait"
+    },
+    {
+      "file": "woman-tied-golden.jpg",
+      "sha256": "ab556a4d347189c62187d578f0fd474fe71f748ccbf81588b23dc1e7f7e628db",
+      "gender": "woman",
+      "style": "tied",
+      "color": "Золотисте",
+      "materials": [
+        {
+          "name": "Hair_V8_Pigment",
+          "color": [
+            0.6444796819634361,
+            0.38642943377667954,
+            0.17788841597328695
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "renderedFrames": 5,
+      "view": "game portrait, 30° turn to show the ponytail"
+    },
+    {
+      "file": "man-crop-dark.jpg",
+      "sha256": "f16a55b52ba4dc2ca9a9aabfa72a4a3c42f4df8ca994c4af0cdb93e041bd899a",
+      "gender": "man",
+      "style": "crop",
+      "color": "Темне",
+      "materials": [
+        {
+          "name": "Hair_V8_Pigment",
+          "color": [
+            0.015208514418949472,
+            0.012286488353353374,
+            0.015208514418949472
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "renderedFrames": 5,
+      "view": "game portrait",
+      "crownMedian": {
+        "luma": 12.9226,
+        "redMinusGreen": 4,
+        "greenMinusBlue": -1
+      }
+    },
+    {
+      "file": "man-side-part-golden.jpg",
+      "sha256": "e78b1f0e91af8359257952fb0df8bce998a6b894119d7cb0d549efc94dd84b15",
+      "gender": "man",
+      "style": "sweep",
+      "color": "Золотисте",
+      "materials": [
+        {
+          "name": "Hair_V8_Pigment",
+          "color": [
+            0.6444796819634361,
+            0.38642943377667954,
+            0.17788841597328695
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "renderedFrames": 5,
+      "view": "game portrait"
+    },
+    {
+      "file": "man-textured-copper.jpg",
+      "sha256": "33c2bcaf482ab7933e118d6b60d9361dc2eab0ece4f7928a7c51b95f6b0d098e",
+      "gender": "man",
+      "style": "bob",
+      "color": "Мідне",
+      "materials": [
+        {
+          "name": "Hair_V8_Pigment",
+          "color": [
+            0.4178850708380236,
+            0.1499597898006365,
+            0.06847816983662762
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "renderedFrames": 5,
+      "view": "game portrait"
+    },
+    {
+      "file": "man-brushed-back-chestnut.jpg",
+      "sha256": "a5a817f9126453d3c3e2ced05ed468bd009db21c442c2970acc190140ae681fe",
+      "gender": "man",
+      "style": "tied",
+      "color": "Каштанове",
+      "materials": [
+        {
+          "name": "Hair_V8_Pigment",
+          "color": [
+            0.054480276435339814,
+            0.02217388478862708,
+            0.015208514418949472
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "renderedFrames": 5,
+      "view": "game portrait"
+    }
+  ],
+  "note": "Eight exact game portraits, all four swatches per gender; editor test contexts are independent. Selection, rendered material and actual screen were reviewed.",
+  "errors": [],
+  "recoveredAborts": [
+    "/ai-companion-game/models/outfit-woman-home.glb",
+    "/ai-companion-game/models/room.glb",
+    "/ai-companion-game/models/man.glb"
+  ]
+}

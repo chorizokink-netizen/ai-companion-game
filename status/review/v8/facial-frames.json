@@ -1,0 +1,280 @@
+{
+  "build": {
+    "runtimeCommit": "1e3e47e7288eed7e0296718e120c6d0c8f6460fc",
+    "builtModelManifestSha256": "500afef39ce8b375937c89432cdd2620f9787803ad6fb2d48c0800d00d29f8de"
+  },
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium 140.0.7339.186 · iPhone 13 viewport emulation",
+  "portraitLighting": "Actual in-room renderer. Styles/colors are selected with game controls; blink/greeting/voiced response use actual production animation events. Browser QA only observes mesh morphs and freezes at real frames; the voice frame uses the same portrait lens over the normal room camera and an actual spoken PCM response from a local test endpoint. No runtime source was modified.",
+  "shots": [
+    {
+      "file": "face-smile-greeting.jpg",
+      "sha256": "4ae1b392efdf1abb0e2351d383e4915631c20a5abf613ef764526bbaaeb5cbfa",
+      "gender": "woman",
+      "gesture": "Greeting smile from the application portrait entry transition",
+      "values": {
+        "Blink_Left": 0,
+        "Blink_Right": 0,
+        "Mouth_Open": 0,
+        "Mouth_Wide": 0,
+        "Mouth_Round": 0,
+        "Smile": 0.48
+      },
+      "actual": {
+        "blinkLeft": 0,
+        "blinkRight": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "breath": 0.10983760452395408,
+        "smile": 0.48,
+        "open": 0,
+        "wide": 0,
+        "round": 0,
+        "source": "idle",
+        "level": 0
+      },
+      "regions": {
+        "gender": "woman",
+        "eyes": [
+          [
+            149.45,
+            307.57,
+            177.63,
+            335.69
+          ],
+          [
+            204.2,
+            310.01,
+            232.78,
+            338.52
+          ]
+        ],
+        "teeth": [
+          165.14,
+          376.1,
+          212.66,
+          388.78
+        ]
+      },
+      "morphStrength": 0.48,
+      "observedMs": 1355,
+      "audioRms": 0,
+      "voicePcmRms": 0,
+      "audioReads": 0,
+      "peakAudioRms": 0
+    },
+    {
+      "file": "face-blink.jpg",
+      "sha256": "355288af3153565ffd7ab042e9c26e22ad59ff84c2c501237500ae253f6eb27a",
+      "referenceSha256": "dd3cebee92f2a2494d27d16cdefbcb06bd669195657ad9b6795c160ca2bbde4b",
+      "gender": "woman",
+      "gesture": "Scheduled simultaneous bilateral blink with image-space clearance check",
+      "values": {
+        "Blink_Left": 1,
+        "Blink_Right": 1,
+        "Mouth_Open": 0,
+        "Mouth_Wide": 0,
+        "Mouth_Round": 0,
+        "Smile": 0
+      },
+      "actual": {
+        "blinkLeft": 1,
+        "blinkRight": 1,
+        "gazeX": -0.003919631888515587,
+        "gazeY": 0.007153975701760906,
+        "breath": 0.7122169683265506,
+        "smile": 0,
+        "open": 0,
+        "wide": 0,
+        "round": 0,
+        "source": "idle",
+        "level": 0
+      },
+      "regions": {
+        "gender": "woman",
+        "eyes": [
+          [
+            160.4,
+            311.13,
+            188.51,
+            339.22
+          ],
+          [
+            215.52,
+            312.37,
+            244.1,
+            340.8
+          ]
+        ],
+        "teeth": [
+          177.05,
+          380.14,
+          224.84,
+          391.96
+        ]
+      },
+      "morphStrength": 1,
+      "observedMs": 866,
+      "audioRms": 0,
+      "voicePcmRms": 0,
+      "audioReads": 0,
+      "peakAudioRms": 0,
+      "visualEyeClearance": {
+        "metric": "Green iris and near-neutral sclera disappearance against per-eye open reference, with visible skin/lid rather than just black mask.",
+        "eyes": [
+          {
+            "side": "screenLeft",
+            "neutral": {
+              "pixels": 650,
+              "green": 26,
+              "weakGreen": 31,
+              "white": 40,
+              "skin": 507,
+              "window": {
+                "left": 165,
+                "top": 313,
+                "right": 190,
+                "bottom": 337
+              }
+            },
+            "blink": {
+              "pixels": 624,
+              "green": 0,
+              "weakGreen": 0,
+              "white": 0,
+              "skin": 477,
+              "window": {
+                "left": 162,
+                "top": 314,
+                "right": 187,
+                "bottom": 337
+              }
+            },
+            "greenResidual": 0,
+            "whiteResidual": 0,
+            "skinFraction": 0.7644230769230769,
+            "pass": true
+          },
+          {
+            "side": "screenRight",
+            "neutral": {
+              "pixels": 650,
+              "green": 34,
+              "weakGreen": 39,
+              "white": 42,
+              "skin": 388,
+              "window": {
+                "left": 221,
+                "top": 316,
+                "right": 246,
+                "bottom": 340
+              }
+            },
+            "blink": {
+              "pixels": 624,
+              "green": 0,
+              "weakGreen": 0,
+              "white": 0,
+              "skin": 426,
+              "window": {
+                "left": 217,
+                "top": 315,
+                "right": 242,
+                "bottom": 338
+              }
+            },
+            "greenResidual": 0,
+            "whiteResidual": 0,
+            "skinFraction": 0.6826923076923077,
+            "pass": true
+          }
+        ],
+        "pass": true
+      }
+    },
+    {
+      "file": "face-voiced-response.jpg",
+      "sha256": "b7dd14af241e6eee4dc94c230efbb002e728678ba7251a51b2d551943f2c42a1",
+      "gender": "woman",
+      "gesture": "Actual response audio streamed through Web Audio and native facial driver; enamel checked in screen space",
+      "voice": {
+        "health": 1,
+        "chat": 1,
+        "sentAudio": 1,
+        "fixtureBytes": 105998,
+        "fixtureSha256": "09a431f8e378279e07b511b03a4834ef99d49ee54861cb936187b8e8524d892e"
+      },
+      "values": {
+        "Blink_Left": 0,
+        "Blink_Right": 0,
+        "Mouth_Open": 0.2433712656179548,
+        "Mouth_Wide": 0.03650568984269322,
+        "Mouth_Round": 0.08274623031010464,
+        "Smile": 0.34829324925333305
+      },
+      "actual": {
+        "blinkLeft": 0,
+        "blinkRight": 0,
+        "gazeX": -0.027032396766471466,
+        "gazeY": 0.0038302013532353035,
+        "breath": 0.725941161557883,
+        "smile": 0.34829324925333305,
+        "open": 0.2433712656179548,
+        "wide": 0.03650568984269322,
+        "round": 0.08274623031010464,
+        "source": "pcm",
+        "level": 0.482939995031987
+      },
+      "regions": {
+        "gender": "woman",
+        "eyes": [
+          [
+            134.94,
+            334.46,
+            179.9,
+            379.68
+          ],
+          [
+            222.67,
+            339.1,
+            268.79,
+            384.87
+          ]
+        ],
+        "teeth": [
+          159.34,
+          444.89,
+          234.62,
+          468.53
+        ]
+      },
+      "morphStrength": 0.2433712656179548,
+      "observedMs": 825,
+      "audioRms": 0.08823627919518189,
+      "voicePcmRms": 0.08386209023001932,
+      "audioReads": 5,
+      "peakAudioRms": 0.08823627919518189,
+      "visibleTeeth": {
+        "metric": "Continuity of near-neutral illuminated enamel across the strongest 3-row band of the projected dental mesh; manual review checks geometry and symmetry.",
+        "box": {
+          "left": 165,
+          "top": 445,
+          "right": 229,
+          "bottom": 468
+        },
+        "visiblePixels": 160,
+        "strongestRow": 463,
+        "strongestRowPixels": 34,
+        "coverageSpan": 47,
+        "enamelCoverage": 0.9574468085106383,
+        "maxDarkGap": 1,
+        "pass": true
+      }
+    }
+  ],
+  "recoveredAborts": [],
+  "errors": []
+}

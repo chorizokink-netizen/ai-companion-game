@@ -1,6 +1,6 @@
 {
   "F": {
-    "accessories": 1693,
+    "accessories": 2068,
     "outfits": {
       "Outfit_F_home": 18939,
       "Outfit_F_sweater": 16061,
@@ -15,15 +15,15 @@
     },
     "maxActive": 24868,
     "runtimeHair": {
-      "crop": 3876,
-      "sweep": 3708,
-      "bob": 3708,
-      "tied": 5184
+      "crop": 3532,
+      "sweep": 3420,
+      "bob": 3816,
+      "tied": 4644
     },
-    "maxRuntimeActive": 25816
+    "maxRuntimeActive": 25651
   },
   "M": {
-    "accessories": 1692,
+    "accessories": 2068,
     "outfits": {
       "Outfit_M_home": 19547,
       "Outfit_M_sweater": 16204,
@@ -38,11 +38,11 @@
     },
     "maxActive": 25475,
     "runtimeHair": {
-      "crop": 3708,
-      "sweep": 3848,
-      "bob": 3848,
-      "tied": 3848
+      "crop": 3420,
+      "sweep": 3518,
+      "bob": 3518,
+      "tied": 3518
     },
-    "maxRuntimeActive": 26578
+    "maxRuntimeActive": 26624
   }
 }

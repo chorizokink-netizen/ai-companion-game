@@ -1,6 +1,6 @@
 """Blender-only front/profile/rear contact frames of native v6 card grooms.
-blender -b /tmp/companion-grooms/strand-grooms-v7.blend --factory-startup \
-  --python assets-src/characters/review_grooms_v7.py -- /tmp/groom-inspection
+blender -b /tmp/companion-grooms/strand-grooms-v8.blend --factory-startup \
+  --python assets-src/characters/review_grooms_v8.py -- /tmp/groom-inspection
 """
 import bpy
 import math
@@ -30,7 +30,7 @@ sc.view_settings.view_transform='AgX'
 cards=[o for o in sc.objects if o.name.startswith(('Hair_F_','Hair_M_')) and o.type=='MESH']
 sc.render.threads_mode='FIXED';sc.render.threads=4
 # Preview the default brunette game tint on the authored white-label atlas.
-hairmat=bpy.data.materials['Hair_V7_Pigment']
+hairmat=bpy.data.materials['Hair_V8_Pigment']
 n=hairmat.node_tree.nodes;l=hairmat.node_tree.links;dst=n.get('Principled BSDF').inputs['Base Color']
 tex=dst.links[0].from_socket
 shade=n.new('ShaderNodeMixRGB');shade.blend_type='MULTIPLY';shade.inputs[0].default_value=1
@@ -43,7 +43,7 @@ for hair in sorted(cards,key=lambda o:o.name):
         if ob.name.startswith(('Female_','Male_')):ob.hide_render=not ob.name.startswith(gender)
         if ob in cards:ob.hide_render=(ob!=hair)
     for label,yaw in (('front',0),('side',math.pi/2),('rear',math.pi)):
-        target=Vector((0,-.02,1.62))
+        target=Vector((0,-.032,1.62))
         cam.location=target+Vector((.73*math.sin(yaw),-.73*math.cos(yaw),.035))
         cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler()
         sc.render.filepath=str(out/(hair.name+'-'+label+'.jpg'))
