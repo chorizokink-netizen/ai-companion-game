@@ -7,12 +7,39 @@
   "variants": {
     "mira-day": {
       "background": "mira-day@3x.webp",
-      "bytes": 208140,
-      "sha256": "76b11d891ad5fbd551efcd0251ca69b739d857ddaccc2c7e881e25db3df85e36",
+      "bytes": 55250,
+      "sha256": "2113ae8d579cc8bc6f61af8529b3373fccfec1439782fdce980e9527a0410196",
       "requestedBackgroundFiles": 1,
       "localHour": 12,
       "productionAvatarSha256": "be3b2c26f5f25d6263e7af31d25028cbfda5e94dfbd149c9b186565a5bc9afaf",
       "roomAtFirstDraw": true,
+      "lighting": {
+        "id": "mira-day",
+        "exposure": 1.4,
+        "rim": {
+          "color": 11982591,
+          "intensity": 0.42,
+          "direction": [
+            -0.76,
+            0.37,
+            -0.54
+          ]
+        },
+        "fill": {
+          "color": "#eff6ff",
+          "intensity": 1.53
+        },
+        "front": {
+          "color": "#eef6ff",
+          "intensity": 1.92,
+          "direction": [
+            -0.23998800089992497,
+            0.6399680023998001,
+            0.7299635027372718
+          ]
+        }
+      },
+      "closeUpZoomDistance": 0.7,
       "backing": [
         1170,
         2532
@@ -33,12 +60,39 @@
     },
     "marko-day": {
       "background": "marko-day@3x.webp",
-      "bytes": 123294,
-      "sha256": "a330c04e09c36c17cbeafd972ffe944780a3f548f3d9864eef749037cec7fd58",
+      "bytes": 51436,
+      "sha256": "b82b8e6eefc685c4278dba1ed8b9cbdca3f75573bdd5ecc4b0015abe624e27d7",
       "requestedBackgroundFiles": 1,
       "localHour": 12,
       "productionAvatarSha256": "e1683d01aad4bf58c50425ce49321c7cda03af6c0d9c218c26fd318912b5212e",
       "roomAtFirstDraw": true,
+      "lighting": {
+        "id": "marko-day",
+        "exposure": 1.5,
+        "rim": {
+          "color": 12376575,
+          "intensity": 0.48,
+          "direction": [
+            0.76,
+            0.37,
+            -0.54
+          ]
+        },
+        "fill": {
+          "color": "#e1efff",
+          "intensity": 1.77
+        },
+        "front": {
+          "color": "#e2f2ff",
+          "intensity": 2.36,
+          "direction": [
+            0.2603386605313065,
+            0.6308206005181657,
+            0.7309508545686682
+          ]
+        }
+      },
+      "closeUpZoomDistance": 0.7,
       "backing": [
         1170,
         2532
@@ -59,12 +113,39 @@
     },
     "mira-evening": {
       "background": "mira-evening@3x.webp",
-      "bytes": 223566,
-      "sha256": "155133d1c225c655f64d8a8ebdf330d3411ebcec60a23eeaee7bbfdda2e63157",
+      "bytes": 56522,
+      "sha256": "b542c3bf2c530f9b80fa4e56592fe9e2d300885c302a3d1a4b0f92357a3aa079",
       "requestedBackgroundFiles": 1,
       "localHour": 19,
       "productionAvatarSha256": "be3b2c26f5f25d6263e7af31d25028cbfda5e94dfbd149c9b186565a5bc9afaf",
       "roomAtFirstDraw": true,
+      "lighting": {
+        "id": "mira-evening",
+        "exposure": 1.26,
+        "rim": {
+          "color": 16759677,
+          "intensity": 0.73,
+          "direction": [
+            -0.76,
+            0.36,
+            -0.55
+          ]
+        },
+        "fill": {
+          "color": "#fff3e9",
+          "intensity": 1.36
+        },
+        "front": {
+          "color": "#fff2e4",
+          "intensity": 1.6,
+          "direction": [
+            -0.19063971637562968,
+            0.6421548341073842,
+            0.742491526936663
+          ]
+        }
+      },
+      "closeUpZoomDistance": 0.7,
       "backing": [
         1170,
         2532
@@ -85,12 +166,39 @@
     },
     "marko-evening": {
       "background": "marko-evening@3x.webp",
-      "bytes": 129802,
-      "sha256": "bfe20053948d7b41e4bdde1cefb9affa23990c3beb6ab26c0f015fe478923c78",
+      "bytes": 45012,
+      "sha256": "e3d4a8c9a52dbf4935ac87c4c26cc80356732bfe8b32a379c24c83c1779fb328",
       "requestedBackgroundFiles": 1,
       "localHour": 19,
       "productionAvatarSha256": "e1683d01aad4bf58c50425ce49321c7cda03af6c0d9c218c26fd318912b5212e",
       "roomAtFirstDraw": true,
+      "lighting": {
+        "id": "marko-evening",
+        "exposure": 1.38,
+        "rim": {
+          "color": 16761481,
+          "intensity": 0.65,
+          "direction": [
+            -0.76,
+            0.36,
+            -0.55
+          ]
+        },
+        "fill": {
+          "color": "#f4f4ff",
+          "intensity": 1.51
+        },
+        "front": {
+          "color": "#fff5eb",
+          "intensity": 1.94,
+          "direction": [
+            -0.20006002701350709,
+            0.6301890850925473,
+            0.7502251013006517
+          ]
+        }
+      },
+      "closeUpZoomDistance": 0.7,
       "backing": [
         1170,
         2532
@@ -114,14 +222,33 @@
     {
       "file": "mira-evening.webp",
       "dpr": 1,
-      "bytes": 19762,
-      "sha": "ebe9e7a715761b122b94202482a1afb5db42c115f794e5b770018a45b1646739"
+      "bytes": 18242,
+      "sha": "ee3aae6f85c9bb29589c7f9df59bc69502ac01911efafbe52ac6c58eb3945e82"
     },
     {
       "file": "marko-day@3x.webp",
       "dpr": 3,
-      "bytes": 123294,
-      "sha": "a330c04e09c36c17cbeafd972ffe944780a3f548f3d9864eef749037cec7fd58"
+      "bytes": 51436,
+      "sha": "b82b8e6eefc685c4278dba1ed8b9cbdca3f75573bdd5ecc4b0015abe624e27d7"
     }
-  ]
+  ],
+  "cyclesApertureFStop": 1.8,
+  "markoDayCheekSamples": {
+    "before": {
+      "meanRgb": [
+        143.04,
+        100.17,
+        73.03
+      ],
+      "meanLuma": 107.33
+    },
+    "after": {
+      "meanRgb": [
+        152.2,
+        115.43,
+        89.53
+      ],
+      "meanLuma": 121.38
+    }
+  }
 }

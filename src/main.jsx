@@ -2,7 +2,7 @@ import React,{lazy,useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowRight} from 'lucide-react';
 import {initialAvatar} from './content.js';
-import {portraitSource} from './startup-portrait.js';
+import {portraitSource} from './call-poster.js';
 import {preloadSelection} from './startup-preloads.js';
 import {registerPwa,saveOfflineAvatar} from './pwa.js';
 import {unlockCallVoice} from './ai/call-brain.js';
@@ -60,7 +60,7 @@ function App(){
        </button>})}
      </div>
    </main>:<VideoCall avatar={selected(gender,lang)} Room={Room} language={lang} region={prefs.region} t={t} onUnderage={deny}/>}
-   {notice&&<p className="entry-toast call-release" role="status">{t('Оновлено')}</p>}
+   {notice&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
  </>;
 }
 export function mountGame(){createRoot(document.getElementById('root')).render(<App/>);}

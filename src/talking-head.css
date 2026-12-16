@@ -8,3 +8,8 @@
 /* Keep the animated WebGL surface off the static controls paint path. */
 .talking-head-canvas{contain:strict}
 .talking-head-canvas canvas{transform:translateZ(0);will-change:transform}
+
+/* Keep the poster above the canvas until the first complete frame is drawn. */
+.talking-head .call-portrait-fade{opacity:1;transition:opacity 240ms ease-out;object-position:center}
+.talking-head .call-portrait-fade[data-poster-visible="false"]{opacity:0}
+@media (prefers-reduced-motion:reduce){.talking-head .call-portrait-fade{transition:none}}

@@ -3,7 +3,7 @@
 const slot=Symbol.for('tykho.startupAssets');
 function key(path){return new URL(path,document.baseURI).href}
 function read(url){
-  return fetch(url).then(response=>{
+  return fetch(url,{priority:"high"}).then(response=>{
     if(!response.ok)throw Error('Could not load '+new URL(url).pathname);
     return response.arrayBuffer();
   });

@@ -1,0 +1,30 @@
+{
+  "mira-day": {
+    "fallback": "#666d77",
+    "exposure": 1.40,
+    "fill": {"color": "#eff6ff", "intensity": 1.53},
+    "front": {"color": "#eef6ff", "intensity": 1.92, "direction": [-0.24, 0.64, 0.73]},
+    "rim": {"color": "#b6d6ff", "intensity": 0.42, "direction": [-0.76, 0.37, -0.54]}
+  },
+  "mira-evening": {
+    "fallback": "#574439",
+    "exposure": 1.26,
+    "fill": {"color": "#fff3e9", "intensity": 1.36},
+    "front": {"color": "#fff2e4", "intensity": 1.60, "direction": [-0.19, 0.64, 0.74]},
+    "rim": {"color": "#ffbb7d", "intensity": 0.73, "direction": [-0.76, 0.36, -0.55]}
+  },
+  "marko-day": {
+    "fallback": "#68737d",
+    "exposure": 1.50,
+    "fill": {"color": "#e1efff", "intensity": 1.77},
+    "front": {"color": "#e2f2ff", "intensity": 2.36, "direction": [0.26, 0.63, 0.73]},
+    "rim": {"color": "#bcd9ff", "intensity": 0.48, "direction": [0.76, 0.37, -0.54]}
+  },
+  "marko-evening": {
+    "fallback": "#4d474b",
+    "exposure": 1.38,
+    "fill": {"color": "#f4f4ff", "intensity": 1.51},
+    "front": {"color": "#fff5eb", "intensity": 1.94, "direction": [-0.20, 0.63, 0.75]},
+    "rim": {"color": "#ffc289", "intensity": 0.65, "direction": [-0.76, 0.36, -0.55]}
+  }
+}

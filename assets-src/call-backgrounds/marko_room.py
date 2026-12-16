@@ -6,14 +6,14 @@ import bpy
 from mathutils import Vector
 
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
-OUT=Path(args[0] if args else '/tmp/marko-room')
+OUT=Path(args[0] if args else '/tmp/marko-room-v2')
 MODES=[x for x in args[1:] if x in ('day','dusk')] or ['day','dusk']
 PREVIEW='preview' in args
 OUT.mkdir(exist_ok=True,parents=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S=bpy.context.scene
 S.render.engine='CYCLES'
-S.cycles.samples=18 if PREVIEW else 28
+S.cycles.samples=18 if PREVIEW else 32
 S.cycles.adaptive_threshold=.026
 S.cycles.adaptive_min_samples=12
 S.cycles.use_denoising=False
@@ -37,9 +37,9 @@ nodes=C.nodes; links=C.links
 raw=next(n for n in nodes if n.type=='R_LAYERS')
 out_node=next(n for n in nodes if n.type=='COMPOSITE')
 guide=nodes.new('CompositorNodeBlur');guide.filter_type='GAUSS'
-guide.size_x=guide.size_y=1 if PREVIEW else 2
+guide.size_x=guide.size_y=2 if PREVIEW else 4
 filter_=nodes.new('CompositorNodeBilateralblur');filter_.iterations=2
-filter_.sigma_space=1.6 if PREVIEW else 3.7;filter_.sigma_color=.175
+filter_.sigma_space=2.3 if PREVIEW else 4.3;filter_.sigma_color=.24
 links.new(raw.outputs['Image'],guide.inputs[0]);links.new(raw.outputs['Image'],filter_.inputs['Image'])
 links.new(guide.outputs[0],filter_.inputs['Determinator'])
 smooth_=nodes.new('CompositorNodeBlur');smooth_.filter_type='GAUSS'
@@ -324,11 +324,11 @@ line('Mug handle',[(cupx+.045+.023*sin(j*pi/18),cupy,.995+.024*cos(j*pi/18)) for
 bpy.ops.object.camera_add(location=(0,-1.62,1.602))
 camera=bpy.context.object;camera.name='Phone portrait 17 degree vertical'
 camera.rotation_euler=(Vector((0,3.7,1.604))-camera.location).to_track_quat('-Z','Y').to_euler()
-camera.data.sensor_fit='VERTICAL';camera.data.sensor_height=24.;camera.data.lens=80.3
+camera.data.sensor_fit='VERTICAL';camera.data.sensor_height=15.6;camera.data.lens=52.195
 camera.data.dof.use_dof=True
 bpy.ops.object.empty_add(type='PLAIN_AXES',location=(0,.34,1.602))
 focus=bpy.context.object;focus.name='Invisible avatar focus distance';camera.data.dof.focus_object=focus
-camera.data.dof.aperture_fstop=24.;camera.data.dof.aperture_blades=9
+camera.data.dof.aperture_fstop=1.8;camera.data.dof.aperture_blades=9
 S.camera=camera
 
 def area(name,loc,aim,power,color,size):
@@ -346,34 +346,35 @@ S.world=bpy.data.worlds.new('Indirect room ambiance');S.world.use_nodes=True
 worldbg=S.world.node_tree.nodes.get('Background')
 def setlook(m):
  dusk=m=='dusk'
- win.energy=70 if dusk else 192
- win.color=(.38,.52,1.) if dusk else (.64,.77,1.)
- windowwash.energy=29 if dusk else 75
- windowwash.color=(.40,.53,1.) if dusk else (.65,.77,1.)
- day.energy=15 if dusk else 111
- day.color=(.69,.75,.91) if dusk else (.76,.86,1.)
- warm.energy=112 if dusk else 70
- warm.color=(1.,.73,.46) if dusk else (1.,.86,.68)
- rim.energy=30 if dusk else 4
- roomfill.energy=25 if dusk else 60
- roomfill.color=(1.,.84,.70) if dusk else (.88,.94,1.)
- worldbg.inputs['Color'].default_value=(.48,.57,.70,1.) if dusk else (.70,.79,.91,1.)
- worldbg.inputs['Strength'].default_value=.115 if dusk else .39
- color_emit(sky,(.093,.146,.299) if dusk else (.44,.60,.84),.68 if dusk else .92)
- color_emit(citynear,(.045,.068,.106) if dusk else (.18,.24,.31),.35)
- color_emit(cityfar,(.076,.105,.161) if dusk else (.255,.342,.43),.36)
- color_emit(citytree,(.034,.047,.061) if dusk else (.114,.16,.154),.28)
- color_emit(lightoutside,(.97,.59,.19) if dusk else (.51,.56,.58),1.15 if dusk else .08)
- color_emit(linenglow,(.74,.51,.28) if dusk else (.69,.57,.42),.48 if dusk else .03)
- color_emit(lightcore,(.99,.63,.24),1.9 if dusk else .03)
- S.view_settings.exposure=-.48 if dusk else -.26
+ # Blue sky through the right window by day, low blue-hour ambient by dusk.
+ win.energy=38 if dusk else 235
+ win.color=(.29,.43,1.) if dusk else (.55,.72,1.)
+ windowwash.energy=14 if dusk else 94
+ windowwash.color=(.29,.45,1.) if dusk else (.57,.74,1.)
+ day.energy=13 if dusk else 91
+ day.color=(.65,.71,.88) if dusk else (.71,.84,1.)
+ warm.energy=74 if dusk else 37
+ warm.color=(1.,.67,.37) if dusk else (1.,.86,.70)
+ rim.energy=48 if dusk else 3
+ roomfill.energy=20 if dusk else 56
+ roomfill.color=(1.,.78,.57) if dusk else (.83,.91,1.)
+ worldbg.inputs['Color'].default_value=(.42,.51,.73,1.) if dusk else (.64,.77,.96,1.)
+ worldbg.inputs['Strength'].default_value=.074 if dusk else .41
+ color_emit(sky,(.049,.083,.194) if dusk else (.39,.60,.88),.51 if dusk else .94)
+ color_emit(citynear,(.027,.049,.097) if dusk else (.16,.24,.34),.35)
+ color_emit(cityfar,(.046,.077,.148) if dusk else (.23,.34,.45),.34)
+ color_emit(citytree,(.023,.033,.053) if dusk else (.106,.15,.152),.27)
+ color_emit(lightoutside,(.97,.59,.19) if dusk else (.51,.56,.58),1.01 if dusk else .06)
+ color_emit(linenglow,(.81,.49,.21) if dusk else (.69,.57,.42),.77 if dusk else .025)
+ color_emit(lightcore,(.99,.63,.24),2.3 if dusk else .025)
+ S.view_settings.exposure=-.73 if dusk else -.21
 
 if not PREVIEW:
- for m in ['day','dusk']:
+ for m in MODES:
   S['Marko lighting preset']=m
   setlook(m)
-  S.render.filepath=str(OUT/f'marko-{m}.png')
-  bpy.ops.wm.save_as_mainfile(filepath=str(OUT/f'marko-room-{m}.blend'),compress=True)
+  S.render.filepath=f'//marko-{m}.png'
+  bpy.ops.wm.save_as_mainfile(filepath=str((OUT/f'marko-room-{m}.blend').resolve()),compress=True)
 for m in MODES:
  setlook(m)
  S.render.filepath=str(OUT/(f'marko-{m}'+('-preview' if PREVIEW else '')+'.png'))

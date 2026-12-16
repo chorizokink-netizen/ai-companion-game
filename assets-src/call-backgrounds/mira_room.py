@@ -178,12 +178,14 @@ for i in range(23):
     p=Vector(tip)+direction*.55
     b=ball('Elliptic waxleaf',p,(.038+rng.random()*.013,.10+rng.random()*.029,.0055),leafm[i%4])
     b.rotation_euler=direction.to_track_quat('Y','Z').to_euler()
-# Phone portrait. Physical camera focus at avatar plane, backdrop slightly soft.
+# 45 mm full-frame portrait field of view, matched to v1's 30 mm / 24 mm
+# framing (both 1.25 focal/sensor-height). F1.8 is now a physical 25 mm entrance
+# pupil. Focus remains on the implied face 2.42 m away, room props ~5 m away.
 scene=bpy.context.scene
-bpy.ops.object.camera_add(location=(0,0.,1.585)); cam=bpy.context.object;cam.name='Call portrait 1170×2532'
+bpy.ops.object.camera_add(location=(0,0.,1.585)); cam=bpy.context.object;cam.name='Call portrait • 45mm f/1.8'
 cam.rotation_euler=(Vector((0,5.30,1.58))-cam.location).to_track_quat('-Z','Y').to_euler()
-cam.data.sensor_fit='VERTICAL';cam.data.sensor_height=24;cam.data.lens=30;cam.data.dof.use_dof=True
-cam.data.dof.focus_distance=2.42;cam.data.dof.aperture_fstop=5.0;cam.data.dof.aperture_blades=8
+cam.data.sensor_fit='VERTICAL';cam.data.sensor_height=36;cam.data.lens=45;cam.data.dof.use_dof=True
+cam.data.dof.focus_distance=2.42;cam.data.dof.aperture_fstop=1.8;cam.data.dof.aperture_blades=8
 scene.camera=cam
 def light(name,typ,loc,color,power,target=None,size=2):
     l=bpy.data.lights.new(name,typ); l.color=rgb(color);l.energy=power
@@ -192,33 +194,51 @@ def light(name,typ,loc,color,power,target=None,size=2):
     o=bpy.data.objects.new(name,l);bpy.context.collection.objects.link(o);o.location=loc
     if target:o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler()
     return l
-window=light('Window bounce','AREA',(-1.22,3.25,2.62),'d5e8ff',125,(.10,5.11,1.41),2.40)
-front=light('Screen broad reflection','AREA',(.10,2.15,1.67),'eef4ff',43,(.08,5.45,1.61),2.50)
-lamp=light('Lamp practical pool','POINT',(lx,ly,2.083),'ffc48a',22,None,.20)
-low=light('Lamp practical lower pool','POINT',(lx,ly,1.727),'ffc997',13,None,.14)
-rear=light('Warm rear wall bounce','AREA',(-.78,4.31,2.45),'ffd3a0',51,(-.29,5.45,1.41),1.35)
-scene.world.color=(0.10,0.10,0.10)
-scene.render.engine='CYCLES';scene.cycles.samples=18 if PREVIEW else 68
-scene.cycles.use_denoising=False;scene.cycles.max_bounces=6;scene.cycles.diffuse_bounces=4
-scene.render.resolution_x=1170;scene.render.resolution_y=2532;scene.render.resolution_percentage=33 if PREVIEW else 100
+window=light('Cool daylight on screen left','AREA',(-1.22,3.25,2.62),'b9daff',194,(.10,5.11,1.41),2.40)
+front=light('Pale daylight front fill','AREA',(.10,2.15,1.67),'e1eeff',55,(.08,5.45,1.61),2.50)
+lamp=light('Luminous evening lamp top','POINT',(lx,ly,2.083),'ffbc79',23,None,.16)
+low=light('Warm lamp practical lower pool','POINT',(lx,ly,1.727),'ffc48a',13,None,.14)
+rear=light('Warm evening rear reflectance','AREA',(-.78,4.31,2.45),'ffc997',20,(-.29,5.45,1.41),1.16)
+scene.world.use_nodes=True
+world=scene.world.node_tree.nodes.get('Background')
+scene.render.engine='CYCLES';scene.cycles.use_denoising=False;scene.cycles.max_bounces=5;scene.cycles.diffuse_bounces=3
+scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.016
+scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG';scene.render.film_transparent=False
 scene.render.threads_mode='FIXED';scene.render.threads=8
 scene.view_settings.view_transform='AgX';scene.view_settings.look='AgX - Medium High Contrast'
-if not PREVIEW:
-    scene.use_nodes=True
-    nd=scene.node_tree.nodes; lk=scene.node_tree.links
-    rl=next(n for n in nd if n.type=='R_LAYERS')
-    comp=next(n for n in nd if n.type=='COMPOSITE')
-    filt=nd.new('CompositorNodeBilateralblur')
-    filt.iterations=2;filt.sigma_color=.073;filt.sigma_space=3.0
-    lk.new(rl.outputs['Image'],filt.inputs['Image']); lk.new(rl.outputs['Image'],filt.inputs['Determinator'])
-    lk.new(filt.outputs['Image'],comp.inputs['Image'])
+scene.use_nodes=True
+nd=scene.node_tree.nodes; lk=scene.node_tree.links
+rl=next(n for n in nd if n.type=='R_LAYERS')
+comp=next(n for n in nd if n.type=='COMPOSITE')
+filt=nd.new('CompositorNodeBilateralblur')
+filt.iterations=2;filt.sigma_color=.073;filt.sigma_space=3.
+lk.new(rl.outputs['Image'],filt.inputs['Image']); lk.new(rl.outputs['Image'],filt.inputs['Determinator'])
+lk.new(filt.outputs['Image'],comp.inputs['Image'])
 ss=shade.node_tree.nodes.get('Principled BSDF').inputs['Emission Strength']
-for name in ('day','evening'):
-    if name=='day':
-        window.energy=162;front.energy=60;lamp.energy=0;low.energy=0;rear.energy=5;scene.view_settings.exposure=-.22;ss.default_value=0.
+
+
+def lighting(theme):
+    if theme=='day':
+        window.energy=194;front.energy=55;front.color=rgb('e1eeff');lamp.energy=0;low.energy=0;rear.energy=1.
+        world.inputs['Color'].default_value=(*rgb('c5dbff'),1.);world.inputs['Strength'].default_value=.15
+        scene.view_settings.exposure=-.08;ss.default_value=0.
     else:
-        window.energy=7;front.energy=29;lamp.energy=27;low.energy=18;rear.energy=48;scene.view_settings.exposure=.04;ss.default_value=1.19
-    scene.render.filepath=str(OUT/('mira-'+name+('-preview' if PREVIEW else '')+'.png'))
-    if not PREVIEW and name=='evening':bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'mira-evening.blend'),compress=True)
-    bpy.ops.render.render(write_still=True)
+        window.energy=1.5;front.energy=10;front.color=rgb('ffecda');lamp.energy=23;low.energy=13;rear.energy=20
+        world.inputs['Color'].default_value=(*rgb('999bca'),1.);world.inputs['Strength'].default_value=.033
+        scene.view_settings.exposure=-.32;ss.default_value=1.69
+
+
+# Run native mobile renders first for immediate game checks and render the full
+# delivery separately, not by scaling the smaller image.
+for suffix,w,h,samples in (('',390,844,45),('@3x',1170,2532,48)):
+    scene.render.resolution_x=w;scene.render.resolution_y=h;scene.cycles.samples=samples
+    for theme in ('day','evening'):
+        lighting(theme)
+        name='mira-'+theme+suffix
+        # The editable native file opens with a safe relative output path.
+        if theme=='evening' and suffix=='@3x':
+            scene.render.filepath='//'+name+'.png'
+            bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'mira-evening-compressed.blend'),compress=True)
+        scene.render.filepath=str(OUT/(name+'.png'))
+        bpy.ops.render.render(write_still=True)

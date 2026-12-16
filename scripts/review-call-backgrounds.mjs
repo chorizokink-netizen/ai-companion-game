@@ -9,6 +9,7 @@ import sharp from 'sharp';
 const url=process.env.REVIEW_URL||'http://127.0.0.1:4175/';
 const output=resolve(process.env.REVIEW_OUTPUT||'status/review/backgrounds');
 const avatars=process.env.REVIEW_ASSETS;
+const profiles=JSON.parse(await readFile(new URL('../public/backgrounds/lighting.json',import.meta.url)));
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN||undefined,args:[
  '--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage',
@@ -35,11 +36,28 @@ try{
      const text=await response.text();
      const mark='performance.mark("tykho:avatar-first-frame");';
      assert.equal(text.split(mark).length,2,'first game draw hook changed');
-     await route.fulfill({response,body:text.replace(mark,mark+'window.__roomAtFirstDraw=!!node.parentElement.querySelector(".talking-head-room")?.naturalWidth;head.stop();')});
+     const hook=`
+       window.__roomAtFirstDraw=!!node.parentElement.querySelector(".talking-head-room")?.naturalWidth;
+       head.stop();
+       window.__roomReview={
+         id:backdrop.id,exposure:head.renderer.toneMappingExposure,rim:roomLight.rim,
+         fill:{color:'#'+head.lightAmbient.color.getHexString(),intensity:head.lightAmbient.intensity},
+         front:{color:'#'+head.lightDirect.color.getHexString(),intensity:head.lightDirect.intensity,
+           direction:head.lightDirect.position.clone().normalize().toArray()},
+         close(){
+           const camera=head.camera;
+           const focus=head.objectLeftEye.getWorldPosition(camera.position.clone())
+             .lerp(head.objectRightEye.getWorldPosition(camera.position.clone()),.5);
+           focus.y-=.042;
+           camera.position.lerp(focus,.30); camera.lookAt(focus); camera.updateMatrixWorld(true);
+           fxaa.draw(()=>head.renderer.render(head.scene,camera),head.scene);
+         }
+       }; `;
+     await route.fulfill({response,body:text.replace(mark,mark+hook)});
    });
    page.on('pageerror',err=>errors.push(String(err)));
    page.on('console',message=>{if(message.type()==='error'&&/shader|WebGL/i.test(message.text()))errors.push(message.text())});
-   page.on('request',req=>{if(new URL(req.url()).pathname.includes('/backgrounds/'))rooms.push(req.url())});
+   page.on('request',req=>{if(/\/backgrounds\/.*\.webp$/.test(new URL(req.url()).pathname))rooms.push(req.url())});
    const delivered=page.waitForResponse(r=>r.ok()&&decodeURIComponent(new URL(r.url()).pathname).endsWith('/backgrounds/'+file+'@3x.webp'));
    await page.goto(url);
    assert.deepEqual(rooms,[],'room should not be fetched before the call');
@@ -59,19 +77,35 @@ try{
    assert.deepEqual(metrics.backing,[1170,2532]);
    assert.equal(metrics.ratio,3);
    await expect.poll(()=>canvas.evaluate(el=>el.__callRenderedFrames)).toBe(1);
-   const full=await surface.screenshot({type:'png',scale:'device',style:`
-     .video-call--active > :not(.video-call-picture) { visibility:hidden!important }
-     .video-call-surface { visibility:hidden!important }
-   `});
-   const raw=await sharp(full).metadata();
-   assert.deepEqual([raw.width,raw.height],[1170,2532]);
-   await sharp(full).resize(390,844,{kernel:'lanczos3'}).jpeg({quality:93,mozjpeg:true,chromaSubsampling:'4:4:4'}).toFile(resolve(output,file+'.jpg'));
+   const lighting=await page.evaluate(()=>JSON.parse(JSON.stringify(window.__roomReview)));
+   const expected=profiles[file];
+   assert.equal(lighting.id,file);
+   assert.equal(lighting.exposure,expected.exposure);
+   assert.deepEqual(lighting.fill,expected.fill);
+   assert.equal(lighting.front.color,expected.front.color);
+   assert.equal(lighting.front.intensity,expected.front.intensity);
+   const v=expected.front.direction,l=Math.hypot(...v);
+   assert(lighting.front.direction.every((n,i)=>Math.abs(n-v[i]/l)<1e-5),'front light directions must match');
+   assert.deepEqual(lighting.rim,{...expected.rim,color:Number.parseInt(expected.rim.color.slice(1),16)});
+   const capture=async(tag)=>{
+     const full=await surface.screenshot({type:'png',scale:'device',style:`
+       .video-call--active > :not(.video-call-picture) { visibility:hidden!important }
+       .video-call-surface,.talking-head .call-portrait-fade[data-poster-visible="false"] { visibility:hidden!important }
+     `});
+     const raw=await sharp(full).metadata();
+     assert.deepEqual([raw.width,raw.height],[1170,2532]);
+     await sharp(full).resize(390,844,{kernel:'lanczos3'}).jpeg({quality:93,mozjpeg:true,chromaSubsampling:'4:4:4'})
+       .toFile(resolve(output,file+tag+'.jpg'));
+   };
+   await capture('');
+   await page.evaluate(()=>window.__roomReview.close());
+   await capture('-close-up');
    assert.deepEqual(errors,[]);
    evidence.variants[file]={background:new URL(source).pathname.split('/').pop(),
      bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),
      requestedBackgroundFiles:new Set(rooms).size,localHour:hour,
      productionAvatarSha256:glb&&createHash('sha256').update(glb).digest('hex'),
-     roomAtFirstDraw:await page.evaluate(()=>window.__roomAtFirstDraw),...metrics};
+     roomAtFirstDraw:await page.evaluate(()=>window.__roomAtFirstDraw),lighting,closeUpZoomDistance:.70,...metrics};
    console.log(file,JSON.stringify(evidence.variants[file]));
    await page.close();
   }

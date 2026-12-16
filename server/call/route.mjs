@@ -5,7 +5,7 @@ import { blockedReply, isCrisis, isSexual } from '../policy.mjs';
 import { callContext, healthyBoundary, reinforcingDependency } from './conversation.mjs';
 import { configuredProviders, streamReply, streamSentences } from './providers.mjs';
 
-const MAX_SENTENCES = 3;
+const MAX_SENTENCES = 2;
 const BROWSER = {engine:'browser',audio:null,durationMs:null,visemes:[],timing:'none'};
 const localeTags = {uk:'uk-UA',pl:'pl-PL',en:'en-GB'};
 const inventedSharedPast = /пам[’'ʼ]?ятаєш,? як ми (?:завжди|колись)|ми завжди разом|remember when we used to|pamiętasz,? jak zawsze razem/iu;
@@ -93,7 +93,7 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
           fillerTimer.unref();
         }
         const seen = new Set();
-        const echoes = echoCandidates([message,...ctx.messages.filter(x=>x.role==='assistant').slice(-2).map(x=>x.content)],language);
+        const echoes = echoCandidates([message,...ctx.messages.filter(x=>x.role==='assistant').slice(-3).map(x=>x.content)],language);
         let questions = 0, priorText='';
         let maxChunks=MAX_SENTENCES;
         // The cloud chain shares one first-sentence clock. Failures before any

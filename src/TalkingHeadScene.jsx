@@ -1,14 +1,16 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
 import {Euler,MeshLambertMaterial,Quaternion,Vector3} from 'three';
 import {createPortraitRender,portraitBudget} from './portrait-render.js';
 import {lightPortraitMaterial} from './portrait-light.js';
-import {callBackdrop} from './call-backdrop.js';
+import {callBackdrop,callRoomLighting} from './call-backdrop.js';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
-import {portraitSource} from './startup-portrait.js';
+import {portraitSource} from './call-poster.js';
 import './talking-head.css';
 
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
@@ -232,6 +234,27 @@ function assetPath(sex){
  catch{return 'avatars/'+(sex==='male'?'marko':'mira')+'.glb'}
 }
 
+// The shell can start parsing while React loads, not after its first render.
+const startupParses=new Map();
+export function warmCallAvatar(sex){
+ const key=sex==='male'?'male':'female';
+ if(startupParses.has(key))return;
+ const url=assetPath(key);
+ const pending=readStartupAsset(url).then(bytes=>{
+   performance.mark('tykho:avatar-bytes-ready');
+   return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+     .parseAsync(bytes,new URL('.',new URL(url,document.baseURI)).href);
+ });
+ startupParses.set(key,pending);
+ void pending.catch(()=>{if(startupParses.get(key)===pending)startupParses.delete(key)});
+}
+function callAsset(sex){
+ warmCallAvatar(sex);
+ const load=startupParses.get(sex);
+ startupParses.delete(sex);
+ return load;
+}
+
 export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
  const mount=useRef(null),bridge=useRef(null),latest=useRef(call);latest.current=call;
  const browserSpeech=useRef(null);
@@ -240,8 +263,9 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
  const [roomHour]=useState(()=>new Date().getHours());
  const [roomDiagnostics]=useState(()=>import.meta.env.MODE==='review'&&window.__portraitProfileSettings?.hideRoom===true);
  const backdrop=callBackdrop(gender,roomHour);
+ const roomLight=callRoomLighting(backdrop.id,__CALL_BACKGROUND_LIGHTING__);
  useEffect(()=>{
-   let active=true,head,url,fxaa;
+   let active=true,head,fxaa;
    const node=mount.current;
    let rendered=0,lastShape,firstDraw=false,lastPose=0,lastDrawPose=-1;
    let metricStart,metricFrames=0,metricCpu=0,normalLayers=0,hairMeshes=0;
@@ -253,13 +277,13 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    document.addEventListener('visibilitychange',visibility);
    async function load(){
      try{
-       // Await bytes before allocating WebGL; a dismissed call cannot leak a renderer.
-       const bytes=await readStartupAsset(assetPath(gender));
-       if(!active)return;
-       url=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}));
+       const url=assetPath(gender);
+       // WebGL setup and GLB parsing can overlap. Wrap rejection now so an
+       // early device failure cannot leave an unhandled parsing rejection.
+       const pending=callAsset(gender).then(gltf=>({gltf}),error=>({error}));
        const audioCtx=voiceContext();
        if(!audioCtx)throw Error('Web Audio unavailable');
-       head=new TalkingHead(node,{...defaults,...narrow,...backdrop.lighting,audioCtx,modelRoot:'Armature',
+       head=new TalkingHead(node,{...defaults,...narrow,...roomLight.lighting,audioCtx,modelRoot:'Armature',
          modelPixelRatio:backingRatio/(window.devicePixelRatio||1),
          update(){
            lastPose++;
@@ -280,7 +304,10 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          'eyeLookInLeft','eyeLookOutLeft','eyeLookInRight','eyeLookOutRight','browInnerUp'])
          if(!head.mtCustoms.includes(key))head.mtCustoms.push(key);
        head.camera.fov=17;head.camera.updateProjectionMatrix();
-       await head.showAvatar({url,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
+       const {gltf,error}=await pending;
+       if(!active)return;
+       if(error)throw error;
+       await head.showAvatar({url,gltf,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
          // The portrait uses diffuse lighting only. Skip per-fragment PBR,
          // derivatives, and reflection lookups on the call textures.
          const materials=new Map();
@@ -296,13 +323,14 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
              const material=new MeshLambertMaterial({name:orig.name,map:orig.map,color:orig.color,
                alphaMap:orig.alphaMap,alphaTest:clip?Math.max(.36,orig.alphaTest):orig.alphaTest,transparent:clip?false:orig.transparent,
                opacity:orig.opacity,side:orig.side,forceSinglePass:true,depthWrite:clip?true:orig.depthWrite,vertexColors:orig.vertexColors});
-             materials.set(orig,settings.vertexLight===false?material:lightPortraitMaterial(material,head.lightAmbient,head.lightDirect,backdrop.rim));
+             materials.set(orig,settings.vertexLight===false?material:lightPortraitMaterial(material,head.lightAmbient,head.lightDirect,roomLight.rim));
            }
            mesh.material=materials.get(orig);
          });
          for(const material of materials.keys())material.dispose();
        });
        if(!active){head.dispose();return}
+       performance.mark('tykho:avatar-model-ready');
        if(settings.morphPositions===false)
          head.armature.traverse(mesh=>{if(mesh.isMesh)delete mesh.geometry.morphAttributes.position});
        if(settings.sync){
@@ -315,7 +343,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        }
        head.scene.background=null;
        head.renderer.setClearAlpha(0);
-       head.renderer.toneMappingExposure=1.38;
+       head.renderer.toneMappingExposure=roomLight.exposure;
        head.renderer.shadowMap.enabled=false;
        const draw=head.render.bind(head);
        fxaa=createPortraitRender(head.renderer,head.camera,{split:settings.split!==false,aa:settings.aa!==false,profile:settings.sync===true});
@@ -457,7 +485,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        if(!active)return;
        console.warn('TalkingHead avatar failed:',String(error));
        setFailed(true);
-     }finally{if(url)URL.revokeObjectURL(url)}
+     }
    }
    void load();
    return()=>{
@@ -469,7 +497,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    };
  },[gender,roomHour]);
  useEffect(()=>{bridge.current?.setState(call?.phase,call?.reaction,call?.greeting)},[call?.phase,call?.reaction,call?.greeting]);
- return <div className="companion-canvas talking-head" style={{backgroundColor:backdrop.fallback}} data-call-backdrop={backdrop.cast+'-'+backdrop.variant} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
+ return <div className="companion-canvas talking-head" style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
    {!roomDiagnostics&&<img key={backdrop.regular} className="talking-head-room" alt="" aria-hidden="true"
      src={backdropPath(backdrop.regular)}
      srcSet={backdropPath(backdrop.regular)+' 390w, '+backdropPath(backdrop.large)+' 1170w'}
@@ -479,6 +507,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        img.style.visibility='hidden';
      }}/>}
    <div className="talking-head-canvas" ref={mount}/>
-   {(!ready||failed)&&<img className="scene-startup-portrait call-portrait" src={portraitSource(avatar)} alt=""/>}
+   <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={portraitSource(avatar)} alt=""/>
  </div>;
 }

@@ -39,6 +39,7 @@ test('warm whisper.cpp uses fixed loopback, Ukrainian and no redirects',async ()
     assert.equal(String(url),'http://127.0.0.1:8080/inference');
     assert.equal(request.redirect,'error');
     assert.equal(request.body.get('language'),'uk');
+    assert.equal(request.body.get('no_context'),'true');
     assert.equal(request.body.get('response_format'),'json');
     assert.deepEqual(Buffer.from(await request.body.get('file').arrayBuffer()),wav());
     return Response.json({text:'  Привіт, Міро! '});
