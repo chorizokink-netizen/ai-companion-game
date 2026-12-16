@@ -172,3 +172,17 @@ blender -b --factory-startup --threads 3 --python-exit-code 1 \
   --python assets-src/characters/call_surface_v25.py -- /tmp/call-v25-input.json public/models
 python assets-src/manifest-call-v25.py
 ```
+
+## TalkingHead cast exports
+
+- `public/avatars/mira.glb`: project Mira (v17 bob and original CC0
+  game textures, fitted sports outfit), with Blender retarget and CC0
+  MakeHuman/MPFB functional units.
+- `public/avatars/marko.glb`: project Marko (MPFB2 v20 neutral and CC0
+  game skin, groom, beard, and outfit), same function units and Blender
+  retarget.
+- The MPFB2 `base.obj` and official `faceunits01` / `visemes02`
+  packs are the pinned CC0 inputs documented in [the replay guide](talkinghead/README.md).
+  The TalkingHead MIT demo is loaded separately for testing. The
+  non-project reference avatar is not redistributed, and no mesh or
+  texture from it is present in these exports.

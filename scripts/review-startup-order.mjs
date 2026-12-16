@@ -15,7 +15,7 @@ try{
  });
  await b('Мені є 18').tap();
  await expect(fresh.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
- await b('Марк').tap();
+ await b('Марко').tap();
  await expect(fresh.locator('.call-portrait')).toBeVisible();
  const bytes=await fresh.locator('.call-portrait').evaluate(image=>{
   const raw=image.src.split(',')[1]||'';
@@ -25,7 +25,7 @@ try{
  await expect(fresh.locator('[data-avatar-ready=true] canvas')).toBeVisible({timeout:20000});
  await fresh.unroute('**/assets/TalkingHeadScene-*.js');
  await fresh.reload();
- await expect(fresh.locator('main[data-call-screen=active] h1')).toHaveText('Марк');
+ await expect(fresh.locator('main[data-call-screen=active] h1')).toHaveText('Марко');
  await expect(fresh.locator('main[data-call-screen=character]')).toHaveCount(0);
  await expect(fresh.locator('[data-scene-ready=true] canvas')).toBeVisible({timeout:20000});
  const first=await fresh.evaluate(()=>performance.getEntriesByName('tykho:avatar-first-frame')[0]?.startTime);

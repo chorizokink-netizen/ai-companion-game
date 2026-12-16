@@ -8,11 +8,6 @@ import {portraitSource} from './startup-portrait.js';
 import './talking-head.css';
 
 const moods={happy:'happy',warm:'happy',thoughtful:'neutral',concerned:'sad'};
-const hair=[
- {bone:'Ponytail1',type:'mix2',stiffness:100,damping:4,limits:[null,null,[null,.02],null],pivot:true},
- {bone:'Ponytail2',type:'mix2',stiffness:150,damping:4,limits:[null,null,[null,.01],null]},
- {bone:'Ponytail3',type:'mix2',stiffness:200,damping:4,limits:[null,null,[null,.01],null]},
-];
 const shapes=[...new Set(Object.values(oculus))].filter(x=>x!=='sil');
 const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:.65,lightDirectIntensity:1.5,lightDirectColor:0xffeee0,
  avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
@@ -74,7 +69,7 @@ function sceneBridge(head,node,pronunciation){
 
 function assetPath(sex){
  try {return JSON.parse(document.getElementById('boot-plan').textContent).callModels[sex]}
- catch{return 'talkinghead/'+sex+'.glb'}
+ catch{return 'avatars/'+(sex==='male'?'marko':'mira')+'.glb'}
 }
 
 export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
@@ -96,7 +91,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        url=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}));
        const audioCtx=voiceContext();
        if(!audioCtx)throw Error('Web Audio unavailable');
-       head=new TalkingHead(node,{...defaults,...narrow,audioCtx,modelRoot:gender==='male'?'Scene':'Armature',
+       head=new TalkingHead(node,{...defaults,...narrow,audioCtx,modelRoot:'Armature',
          modelPixelRatio:dprs[0]/devicePixelRatio,
          update(){
            const clock=browserSpeech.current;
@@ -114,8 +109,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          'eyeLookInLeft','eyeLookOutLeft','eyeLookInRight','eyeLookOutRight','browInnerUp'])
          if(!head.mtCustoms.includes(key))head.mtCustoms.push(key);
        head.camera.fov=17;head.camera.updateProjectionMatrix();
-       await head.showAvatar({url,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk',
-         ...(gender==='female'?{modelDynamicBones:hair}:{})},null,({scene})=>{
+       await head.showAvatar({url,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
          // The portrait uses diffuse lighting only. Skip per-fragment PBR,
          // derivatives, and reflection lookups on these temporary textures.
          const materials=new Map();

@@ -23,9 +23,9 @@ try{
  expect((await page.goto(url,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
  await b('Мені є 18').tap();
  await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
- await b('Марк').tap();
+ await b('Марко').tap();
  const active=page.locator('main[data-call-screen=active]');
- await expect(active.getByRole('heading',{name:'Марк'})).toBeVisible({timeout:3000});
+ await expect(active.getByRole('heading',{name:'Марко'})).toBeVisible({timeout:3000});
  await expect(page.locator('.video-call-caption')).toContainText('Привіт!');
  await expect(active).toHaveAttribute('data-call-connection','unset');
  await expect(active.locator('.companion-canvas[data-avatar-ready=true] canvas')).toBeVisible({timeout:20000});
@@ -39,7 +39,7 @@ try{
  await b('Завершити дзвінок').tap();
  await expect(page.getByRole('heading',{name:'Дзвінок завершено'})).toBeVisible();
  await page.reload({waitUntil:'domcontentloaded'});
- await expect(active.getByRole('heading',{name:'Марк'})).toBeVisible({timeout:3000});
+ await expect(active.getByRole('heading',{name:'Марко'})).toBeVisible({timeout:3000});
  expect(errors).toEqual([]);
  console.log('iPhone 13: age gate, once-only avatar, automatic first greeting, two demo replies, hang-up, direct reload; no JavaScript errors');
 }finally{await browser?.close();server?.kill()}
