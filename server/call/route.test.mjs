@@ -26,7 +26,7 @@ async function start(t,{env={},fetcher,tts=voice}={}) {
   const memory=(owner,method='GET',suffix='')=>fetch(root+'/api/memory'+suffix,{method,headers:{'X-Memory-Key':owner}});
   const end=(callId,owner)=>fetch(root+'/api/call/end',{method:'POST',
     headers:{'Content-Type':'application/json',...(owner ? {'X-Memory-Key':owner} : {})},body:JSON.stringify({callId})});
-  return {post,memory,end,close};
+  return {post,memory,end,close,root};
 }
 async function* events(res) {
   assert.equal(res.status,200);
@@ -281,4 +281,50 @@ test('does not voice model claims of an invented shared past',async t=>{
   )});
   const f=await all(post(input('Хочу написати старому другові.')));
   assert.equal(reply(f),'Можеш написати другові «Привіт»!');
+});
+
+test('a late turn sends a cached Piper filler without counting it as an answer', {timeout:3000}, async t=>{
+  let stream;
+  const {post}=await start(t,{env:{CALL_PROVIDER:'ollama'},fetcher:async()=>new Response(new ReadableStream({
+    start(c){stream=c}
+  }).pipeThrough(new TextEncoderStream())),tts:{
+    synthesize:async()=>stubAudio,
+    filler(gender, previous){assert.equal(gender,'male');assert.equal(previous,0);
+      return {id:1,text:'Зараз подумаю.',engine:'piper',audio:{base64:'xx'}};
+    },
+  }});
+  const it=events(await post(input('Розкажи щось цікаве.',{filler:true,lastFiller:0,elapsedSinceSpeechMs:1190,companion:{gender:'male'}})));
+  assert.equal((await it.next()).value.type,'start');
+  const fill=(await it.next()).value;
+  assert.equal(fill.type,'filler');
+  assert.equal(fill.id,1);
+  stream.enqueue(delta('Цікаві історії часто починаються з дрібниць.',true));
+  stream.close();
+  const remaining=await Array.fromAsync(it);
+  assert.equal(finish(remaining).sentences,1);
+  assert.equal(reply(remaining),'Цікаві історії часто починаються з дрібниць.');
+});
+
+test('call entry warm-up is authenticated and deduplicates Ollama loading', async t=>{
+  let modelLoads=0;
+  let piperLoads=0;
+  const {root}=await start(t,{env:{CALL_PROVIDER:'ollama',ACCESS_TOKEN:key},tts:{
+    warmup(){piperLoads++;},synthesize:async()=>stubAudio,
+  },fetcher:async(url, init)=>{
+    modelLoads++;
+    const req=JSON.parse(init.body);
+    assert.equal(new URL(url).hostname,'127.0.0.1');
+    assert.equal(req.stream,false);
+    assert.deepEqual(req.messages,[]);
+    return Response.json({done:true});
+  }});
+  const unauth=await fetch(root+'/api/call/warm',{method:'POST'});
+  assert.equal(unauth.status,401);await unauth.json();
+  assert.equal(modelLoads,0);
+  for(let i=0;i<2;i++){
+    const response=await fetch(root+'/api/call/warm',{method:'POST',headers:{Authorization:'Bearer '+key}});
+    assert.equal(response.status,202);await response.json();
+  }
+  assert.equal(modelLoads,1);
+  assert.ok(piperLoads>=1);
 });

@@ -2,7 +2,7 @@ import React,{Component,Suspense,memo,useEffect,useMemo,useRef,useState} from 'r
 import {Mic,MicOff,Phone,PhoneOff,Send,Settings2,Video,VideoOff,Volume2,X} from 'lucide-react';
 import {createVoiceCall} from './ai/voice-call.js';
 import {transcribeCallWav} from './ai/call-stt.js';
-import {newCallId,finishCall,runCallTurn,unlockCallVoice} from './ai/call-brain.js';
+import {newCallId,finishCall,runCallTurn,unlockCallVoice,warmCall} from './ai/call-brain.js';
 import {speakLine,stopSpeech} from './ai/voice.js';
 import {crisisResources,defaultMemory,demoReply,language as messageLanguage,safetyFor,safetyRegion} from './ai/companion.js';
 import {checkCallServer,normaliseCallUrl} from './ai/call-settings.js';
@@ -111,14 +111,15 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    const item=captionRef.current;
    if(item&&!item.crisis&&!request.current)speakLocal(item.text,item.lang);
  }
- async function run(phrase,opening=false){
+ async function run(phrase,opening=false,timing){
    const c=call.current;
    if(!c||!controller.current?.getState().active)return;
    if(!opening&&!phrase)return;
    if(request.current){
-     queued.current={phrase,opening};request.current.abort();
+     queued.current={phrase,opening,timing};request.current.abort();
      return;
    }
+   const speechEndedAt=timing?.speechEndedAt??performance.now();
    controller.current.interrupt();
    visemeRef.current=null;
    const attempt=new AbortController(),id=++generation.current;
@@ -148,6 +149,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
          const result=await runCallTurn(target,{
            message:opening?hello[lang]:phrase,language:lang,adultConfirmed:true,crisisRegion:safety||'other',
            companion:{gender:avatar.gender},history:c.history.slice(-8),callId:c.id,
+           ...(!opening?{filler:true,lastFiller:c.lastFiller,elapsedSinceSpeechMs:Math.round(performance.now()-speechEndedAt)}:{}),
          },{
            signal:networkSignal,speak:speakFromServer,stop:()=>{browserSpeech.current=null;head.current?.stop();stopSpeech()},
            onEvent(event){
@@ -163,10 +165,13 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
              }
            },
            onViseme(value){if(valid())visemeRef.current=value},
-           onSpeaking(value,seq){
+           onSpeaking(value,seq,text,fillerId){
              if(valid()){
                setStreamTalking(value);
-               if(value)controller.current?.beginExternal?.(sentences[seq]??'');
+               if(value){
+                 if(fillerId!==undefined)c.lastFiller=fillerId;
+                 controller.current?.beginExternal?.(text??sentences[seq]??'');
+               }
                else controller.current?.endExternal?.();
              }
            }
@@ -202,7 +207,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    }finally{
      if(generation.current!==id)return;
      visemeRef.current=null;controller.current?.endExternal?.();setStreamTalking(false);request.current=null;setWaiting(false);
-     if(queued.current){const next=queued.current;queued.current=null;void sendRef.current(next.phrase,next.opening)}
+     if(queued.current){const next=queued.current;queued.current=null;void sendRef.current(next.phrase,next.opening,next.timing)}
    }
  }
  const sendRef=useRef(run);sendRef.current=run;
@@ -230,6 +235,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    captionRef.current=null;setCaption(null);setInput('');setCameraError(false);setCamera('off');setNeedsSound(false);
    setConnection(target.url?'checking':'unset');setWaiting(false);setStreamTalking(false);setSeconds(0);setStarted(Date.now());
    setWave(true);setScreen('active');
+   if(target.url)void warmCall(target).catch(()=>{});
    void sendRef.current(hello[language],true);
  }
  function finish(){
@@ -251,7 +257,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
        if(!target)throw Error('Transcription unavailable');
        return transcribeCallWav(target,wav,{signal});
      },
-     onUtterance:text=>void sendRef.current(text),
+     onUtterance:(text,timing)=>void sendRef.current(text,false,timing),
      onInterrupt:()=>{head.current?.stop();request.current?.abort()}
    });
    startCall();

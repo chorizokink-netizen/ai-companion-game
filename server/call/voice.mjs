@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
+const fillerLines = ['Хм…', 'Зараз подумаю.'];
 const workerPath = fileURLToPath(new URL('./voice_worker.py', import.meta.url));
 const browser = () => ({ engine: 'browser', audio: null, durationMs: null, visemes: [], timing: 'none' });
 const idFor = value => {
@@ -191,16 +192,44 @@ export function createCallVoice({ env = process.env, fetchImpl = globalThis.fetc
   let piper;
   let closed = false;
   let restartAfter = 0;
+  let clips = new Map(), warmedWorker, warming;
   function getPiper() {
     if (closed || !['piper', 'cloud'].includes(mode) || !env.PIPER_MODEL) return null;
     if (!piper?.active && Date.now() >= restartAfter) {
       piper = worker({ env });
+      clips = new Map();
       restartAfter = Date.now() + 5000;
     }
     return piper;
   }
+  const speakerFor = marko => Number((marko ? env.PIPER_MARKO_SPEAKER : env.PIPER_MIRA_SPEAKER) ?? (marko ? 1 : 0));
   return {
-    warmup() { return getPiper()?.ready ?? Promise.resolve(false); },
+    warmup() {
+      const local = getPiper();
+      if (!local) return Promise.resolve(false);
+      if (warmedWorker === local) return warming;
+      warmedWorker = local;
+      const cache = clips;
+      warming = (async () => {
+        if (!await local.ready) return false;
+        // A phoneme-free run is not valid Piper input. Use a short private
+        // discard run on each speaker, then cache the two dialogue fillers.
+        for (const marko of [false,true]) {
+          const speaker = speakerFor(marko);
+          if (!await local.run('А.',speaker,AbortSignal.timeout(6000))) return false;
+          for (const [id,text] of fillerLines.entries()) {
+            const output = await local.run(text,speaker,AbortSignal.timeout(6000));
+            if (!output) return false;
+            cache.set(`${marko}:${id}`,{id,text,...payload('piper',text,output.base64,output.alignment,output.sampleRate)});
+          }
+        }
+        return true;
+      })().catch(()=>false);
+      return warming;
+    },
+    filler(companion, previous) {
+      return clips.get(`${companion==='male'}:${previous===0?1:0}`);
+    },
     close() { closed = true; piper?.close(); },
     async synthesize({ text, language = 'uk', companion, signal, localOnly = false }) {
       if (closed || signal?.aborted || typeof text !== 'string' || !text.trim() || text.length > 800) return browser();
@@ -234,7 +263,7 @@ export function createCallVoice({ env = process.env, fetchImpl = globalThis.fetc
           // Do not block the first turn on a cold model. Browser speech handles
           // this sentence while warmup finishes for the next turn.
           if (local?.usable) {
-            const speaker = Number((marko ? env.PIPER_MARKO_SPEAKER : env.PIPER_MIRA_SPEAKER) ?? (marko ? 1 : 0));
+            const speaker = speakerFor(marko);
             const deadline = AbortSignal.timeout(1350);
             const output = await local.run(text, speaker, signal ? AbortSignal.any([signal, deadline]) : deadline);
             if (output) return payload('piper', text, output.base64, output.alignment, output.sampleRate);

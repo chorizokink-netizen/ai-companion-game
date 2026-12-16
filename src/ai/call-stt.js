@@ -1,6 +1,7 @@
 import {endpoint} from './server.js';
 
-const RATE=16000, BLOCK_MS=20, PRE=6, END=9, MAX=600, MIN_VOICED=3;
+export const CALL_SILENCE_MS=600;
+const RATE=16000, BLOCK_MS=20, PRE=6, END=CALL_SILENCE_MS/BLOCK_MS, MAX=600, TAIL=9, MIN_VOICED=3;
 export function callWav(frames,sourceRate){
   const count=frames.reduce((n,f)=>n+f.length,0);
   const samples=new Float32Array(count);
@@ -36,11 +37,12 @@ export function callVoiceGate({onStart,onEnd,isPlaying=()=>false}){
     }
     speech.push(frame);if(loud)voiced++;release=loud?0:release+1;
     if(release>=END||speech.length>=MAX){
-      const ended=speech, audible=voiced>=MIN_VOICED;
+      const quietMs=release*BLOCK_MS, audible=voiced>=MIN_VOICED;
+      const ended=release>TAIL?speech.slice(0,-(release-TAIL)):speech;
       speech=null;lead=[];attack=0;release=0;voiced=0;
-      // Two loud frames stop playback immediately; a little more evidence is
-      // needed before shipping an utterance, so an isolated click sends no WAV.
-      if(audible)onEnd(ended);
+      // Stop playback at speech onset, but don't upload an isolated click.
+      // Wait out the pause while keeping only a short tail in the uploaded WAV.
+      if(audible)onEnd(ended,quietMs);
     }
   }};
 }
@@ -86,7 +88,7 @@ export async function openCallMic(host,{signal,onStart,onAudio,isPlaying}){
     source=ctx.createMediaStreamSource(stream);
     node=new WorkletNode(ctx,'call-pcm',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],
       processorOptions:{size:Math.round(ctx.sampleRate*BLOCK_MS/1000)}});
-    const gate=callVoiceGate({onStart,onEnd:frames=>onAudio(callWav(frames,ctx.sampleRate)),isPlaying});
+    const gate=callVoiceGate({onStart,onEnd:(frames,quietMs)=>onAudio(callWav(frames,ctx.sampleRate),{speechEndedAt:performance.now()-quietMs}),isPlaying});
     node.port.onmessage=event=>{if(!closed)gate.push(new Float32Array(event.data))};
     quiet=ctx.createGain();quiet.gain.value=0;
     source.connect(node).connect(quiet).connect(ctx.destination);

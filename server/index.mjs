@@ -141,6 +141,13 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
   const serveTranscription=callTranscriptionRoute(transcribe,config.perMinute);
   appWarmup(voice);
   let starts = [], inflight = 0;
+  let warmStarted=-Infinity, warming=false;
+  const warm=()=>{
+    appWarmup(voice);
+    if(warming||performance.now()-warmStarted<45_000)return;
+    warmStarted=performance.now(); warming=true;
+    void warmCallModel(config.callEnv,fetcher).catch(()=>{}).finally(()=>{warming=false});
+  };
   const memory = createMemory(config.memoryPath);
   const knownMinors = new Set();
   const pendingWrites = new Map();
@@ -157,9 +164,10 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
     if (origin && !config.origins.has(origin)) return send(403, {error:'ORIGIN_NOT_ALLOWED'});
     const memoryMatch = /^\/api\/memory(?:\/([1-9]\d{0,14}))?$/.exec(req.url);
     const call = req.url === '/api/call/turn';
+    const warmCall = req.url === '/api/call/warm';
     const endCall = req.url === '/api/call/end';
     const transcribing = req.url === '/api/call/transcribe';
-    if (!call && !endCall && !transcribing && !memoryMatch && req.url !== '/api/chat' && req.url !== '/api/health') return send(404, {error:'NOT_FOUND'});
+    if (!call && !warmCall && !endCall && !transcribing && !memoryMatch && req.url !== '/api/chat' && req.url !== '/api/health') return send(404, {error:'NOT_FOUND'});
     if (req.method === 'OPTIONS') return send(204, undefined, {
       'access-control-allow-methods':'GET, POST, DELETE, OPTIONS', 'access-control-allow-headers':'Content-Type, Authorization, X-Memory-Key',
       'access-control-max-age':'600'
@@ -173,6 +181,12 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
       return send(401, {error:'ACCESS_TOKEN_REQUIRED'});
     }
     if (transcribing) return serveTranscription(req,res,send);
+    if (warmCall) {
+      if (req.method !== 'POST') return send(405,{error:'METHOD_NOT_ALLOWED'});
+      req.resume();
+      warm();
+      return send(202,{ok:true});
+    }
     const owner = memoryOwner(req.headers['x-memory-key']);
     if (req.method === 'GET' && req.url === '/api/health') return send(200, {ok:true,mode:config.provider === 'demo' ? 'demo' : 'live',speechFallback:Boolean(transcribe)});
     if (memoryMatch) {
@@ -312,6 +326,7 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
       return send(code, {error:code === 413 ? 'BODY_TOO_LARGE' : code === 400 ? 'INVALID_JSON' : 'PROVIDER_UNAVAILABLE'});
     }
   });
+  app.on('callWarmup',warm);
   app.once('close', () => { clearInterval(sweepSessions); memory.close(); voice.close?.(); });
   return app;
 }
@@ -323,7 +338,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     app.on('error', () => { console.error('Cannot open server port'); process.exitCode = 1; });
     app.listen(config.port, config.host, () => {
       console.log('Companion API: http://' + config.host + ':' + config.port);
-      void warmCallModel(config.callEnv).catch(() => {});
+      app.emit('callWarmup');
     });
   } catch (e) {
     console.error(e.message);

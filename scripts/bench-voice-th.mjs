@@ -56,7 +56,14 @@ function waveStats(wav,threshold=.015) {
     if(Math.sqrt(sum/len)>threshold){first??=i;last=i+len;}
   }
   if(first===null)throw Error('No audible signal');
-  return {hz,onsetMs:Math.round(first*1000/hz),endMs:Math.round(last*1000/hz),durationMs:Math.round(bytes*500/hz)};
+  return {hz,data,bytes,onsetMs:Math.round(first*1000/hz),endMs:Math.round(last*1000/hz),durationMs:Math.round(bytes*500/hz)};
+}
+function cappedTail(wav, stats) {
+  const size=Math.min(stats.bytes,Math.round((stats.endMs+180)*stats.hz/1000)*2);
+  const clipped=Buffer.from(wav.subarray(0,stats.data+size));
+  clipped.writeUInt32LE(clipped.length-8,4);
+  clipped.writeUInt32LE(size,stats.data-4);
+  return clipped;
 }
 const time=()=>performance.now();
 const ms=n=>Math.round(n);
@@ -79,6 +86,7 @@ function wordErrors(actual,reference) {
 async function run() {
   const {createApp,configFromEnv}=await import('../server/index.mjs');
   const {createCallVoice}=await import('../server/call/voice.mjs');
+  const before=args.includes('--before');
   const mode=args.includes('--transcript-only')?'transcript-only':'whisper-cpp';
   const env={...process.env,MEMORY_DB:':memory:',ACCESS_TOKEN:randomBytes(32).toString('hex'),MAX_REQUESTS_PER_MINUTE:'120'};
   const voice=createCallVoice({env}),config=configFromEnv(env), app=createApp(config,fetch,{voice});
@@ -86,20 +94,23 @@ async function run() {
   if(manifest.length!==10||new Set(manifest.map(x=>x.id)).size!==10)throw Error('Expected 10 different recordings');
   const origin='http://127.0.0.1:5173';
   const headers={'authorization':'Bearer '+env.ACCESS_TOKEN,origin};
-  const vadMs=Number(process.env.BENCH_VAD_MS||'180');
+  const vadMs=Number(process.env.BENCH_VAD_MS||(before?'180':'600'));
   if(!Number.isFinite(vadMs)||vadMs<0||vadMs>5000)throw Error('Invalid BENCH_VAD_MS');
   app.listen(0,'127.0.0.1');await once(app,'listening');
   const root='http://127.0.0.1:'+app.address().port;
   const rows=[];
   const now=time();
+  let lastFiller, modelWarmupMs;
   try{
     if(!await voice.warmup())throw Error('Piper warmup failed');
     const piperWarmupMs=ms(time()-now);
+    const modelStart=time();
     if(/^https?:\/\/127\.0\.0\.1:\d+$/.test(env.OLLAMA_URL||'')&&env.CALL_OLLAMA_MODEL){
       const res=await fetch(env.OLLAMA_URL+'/api/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({model:env.CALL_OLLAMA_MODEL,prompt:'Коротке вітання українською.',stream:false,keep_alive:'15m',options:{num_predict:12}}),signal:AbortSignal.timeout(60000)});
       if(!res.ok)throw Error('Ollama warmup HTTP '+res.status);
       await res.json();
     }
+    modelWarmupMs=ms(time()-modelStart);
     for(const [i,sample] of manifest.entries()){
       const result={id:sample.id,voice:i%2?'Marko':'Mira',sha256:sample.sha256};
       try{
@@ -112,7 +123,7 @@ async function run() {
         let message=sample.reference;
         const start=time();
         if(mode==='whisper-cpp'){
-          const res=await fetch(root+'/api/call/transcribe',{method:'POST',headers:{...headers,'content-type':'audio/wav'},body:wav,signal:AbortSignal.timeout(50000)});
+          const res=await fetch(root+'/api/call/transcribe',{method:'POST',headers:{...headers,'content-type':'audio/wav'},body:before?wav:cappedTail(wav,input),signal:AbortSignal.timeout(50000)});
           if(!res.ok){await res.body?.cancel();throw Error('ASR HTTP '+res.status)}
           const body=await res.json();
           message=String(body.transcript||'').trim();
@@ -122,9 +133,11 @@ async function run() {
         }
         const turnStart=time();
         const response=await fetch(root+'/api/call/turn',{method:'POST',headers:{...headers,'content-type':'application/json'},
-          body:JSON.stringify({message,language:'uk',adultConfirmed:true,companion:{gender:i%2?'male':'female'}}),signal:AbortSignal.timeout(50000)});
+          body:JSON.stringify({message,...(!before?{filler:true,lastFiller,measureLatency:true,
+            elapsedSinceSpeechMs:Math.round(turnStart-start)+(mode==='whisper-cpp'?(before?Math.max(vadMs,result.inputTailMs):vadMs):0)}:{}),language:'uk',adultConfirmed:true,companion:{gender:i%2?'male':'female'}}),signal:AbortSignal.timeout(50000)});
         if(!response.ok){await response.body?.cancel();throw Error('Turn HTTP '+response.status)}
         const dec=new TextDecoder();
+        const speechTail=mode==='whisper-cpp'?(before?Math.max(vadMs,result.inputTailMs):vadMs):0;
         let pending='';
         for await(const bytes of response.body){
           pending+=dec.decode(bytes,{stream:true});
@@ -133,11 +146,23 @@ async function run() {
             const event=JSON.parse(pending.slice(0,eol));pending=pending.slice(eol+1);
             if(event.type==='error')throw Error('Turn '+event.code);
             if(event.type==='sentence'&&event.seq===0)result.sentenceMs=ms(time()-turnStart);
+            if(event.type==='filler'){
+              const wave=waveStats(Buffer.from(event.audio.base64,'base64'));
+              const received=ms(time()-start)+speechTail;
+              result.fillerMs=received+wave.onsetMs;
+              result.fillerId=event.id;
+              lastFiller=event.id;
+            }
             if(event.type==='audio'&&event.seq===0){
               if(event.engine!=='piper'||!event.audio?.base64)throw Error('First audio is not Piper');
               result.piperReadyMs=ms(time()-turnStart);
               result.leadingQuietMs=waveStats(Buffer.from(event.audio.base64,'base64')).onsetMs;
-              result.onsetProxyMs=ms(time()-start)+result.leadingQuietMs+(mode==='whisper-cpp'?Math.max(vadMs,result.inputTailMs):0);
+              result.modelFirstDeltaMs=event.latency?.firstDeltaMs;
+              result.serverAcceptedMs=event.latency?.acceptedMs;
+              result.piperComputeMs=event.latency?.synthesisMs;
+              result.answerWithNoFillerMs=ms(time()-start)+speechTail+result.leadingQuietMs;
+              result.answerOnsetMs=result.answerWithNoFillerMs;
+              result.onsetProxyMs=Math.min(result.answerOnsetMs,result.fillerMs??Infinity);
             }
             if(event.type==='done'){result.provider=event.mode;result.providerFallback=!!event.fallback;}
           }
@@ -148,7 +173,8 @@ async function run() {
     }
     const successful=rows.filter(x=>!x.error).map(x=>x.onsetProxyMs);
     const report={mode,os:platform()+' '+release(),arch:arch(),cpu:cpus()[0]?.model,threads:availableParallelism(),
-      model:env.CALL_OLLAMA_MODEL||null,vadMs:mode==='whisper-cpp'?vadMs:null,piperWarmupMs,rows,expected:10,success:successful.length,
+      model:env.CALL_OLLAMA_MODEL||null,vadMs:mode==='whisper-cpp'?vadMs:null,piperWarmupMs,modelWarmupMs,rows,expected:10,success:successful.length,
+      answerWithinTarget:rows.filter(x=>!x.error && x.answerOnsetMs<=2000).length,
       withinTarget:successful.filter(x=>x<=2000).length,p50:pct(successful,.5),p95:pct(successful,.95),max:successful.length?Math.max(...successful):null};
     const output=JSON.stringify(report,null,2)+'\n';
     if(args[2]&&!args[2].startsWith('--'))await writeFile(args[2],output);
