@@ -61,12 +61,12 @@
       },
       "maxActiveTriangles": 24868,
       "runtimeHairCardTriangles": {
-        "crop": 3532,
-        "sweep": 3420,
-        "bob": 3816,
-        "tied": 4644
+        "crop": 3664,
+        "sweep": 3552,
+        "bob": 3864,
+        "tied": 4776
       },
-      "maxRuntimeActiveTriangles": 24770,
+      "maxRuntimeActiveTriangles": 24902,
       "default": {
         "hair": "bob",
         "outfit": "home"
@@ -185,12 +185,12 @@
       },
       "maxActiveTriangles": 25475,
       "runtimeHairCardTriangles": {
-        "crop": 3420,
-        "sweep": 3518,
-        "bob": 3518,
-        "tied": 3518
+        "crop": 3552,
+        "sweep": 3650,
+        "bob": 3650,
+        "tied": 3650
       },
-      "maxRuntimeActiveTriangles": 26200,
+      "maxRuntimeActiveTriangles": 26332,
       "default": {
         "hair": "crop",
         "outfit": "home"
@@ -456,40 +456,40 @@
       "sha256": "7709b2962c8618885e9af5c7a997778bb5402d36d9107a4f1100ba271631cb8c"
     },
     "man.glb": {
-      "bytes": 1806324,
-      "sha256": "f4516dd9afb0e10250c92dbcad901fe3fd58ccb33d6abd4addf9e0cec7d5834e"
+      "bytes": 1819532,
+      "sha256": "ddef686262ddf57129ed09f598ceb62ff461684a4f7269838878f361ae016398"
     },
     "outfit-man-formal.glb": {
-      "bytes": 550944,
-      "sha256": "4bf644d0d8c324e26ca2d32862f1ffe173843a1d7493178fb605263d4e03d0c5"
+      "bytes": 550884,
+      "sha256": "03843171210918b8ea6ba56856b145c63433fb59e8c66607882b423e7983fe4c"
     },
     "outfit-man-home.glb": {
-      "bytes": 520624,
-      "sha256": "0be6e3a3bc9819d8df4f9002bb36848329909fc3df83ac25fb0defbea2db98f1"
+      "bytes": 520528,
+      "sha256": "84ba433af19954cc48168b02ad11de6525cef2a59186db59dfaf59941a55573c"
     },
     "outfit-man-sport.glb": {
-      "bytes": 510732,
-      "sha256": "49ff1b196ac3fdb3cc5be79c1d6753ab3bb9c34c25a5a849a87e9143743c471d"
+      "bytes": 510660,
+      "sha256": "8fadc44139e764e86f3dfa01ee9670da28b29b2b763c49fb16df32f364be05da"
     },
     "outfit-man-sweater.glb": {
-      "bytes": 501324,
-      "sha256": "a85962ecde9f48921f6185acc8f9d4fa1cbe6a664e384dfa17197bdfeb7b343b"
+      "bytes": 501228,
+      "sha256": "fcdfe5b446e53ad8eb6cac1d2085bc879d2e0ff97fe274220e78bc53619b2541"
     },
     "outfit-woman-formal.glb": {
-      "bytes": 474012,
-      "sha256": "2c8e27232c559665b950a69509480c53631ada1a1e3bce38c7e78c49b6e01a3c"
+      "bytes": 473976,
+      "sha256": "dbfd87161b8e9a93b136859bb880f9288f87a019cf26ce68e839e4dca1f1e317"
     },
     "outfit-woman-home.glb": {
-      "bytes": 520212,
-      "sha256": "4ec39d893ae15a2083c622acc54693eee595298b35d5b975dd79dfcccd428a7d"
+      "bytes": 520200,
+      "sha256": "16dac81ca45d06e8ea88fb6e84b6ff90e688c30ec970bfea44937e58a678f0ed"
     },
     "outfit-woman-sport.glb": {
-      "bytes": 436996,
-      "sha256": "dae73d6114fb041b50e4690cbdf00eb2f09ee6b844ada90be6e99ae21e7d8306"
+      "bytes": 436952,
+      "sha256": "5dcc80c1bebf5faed05e7f1fd44e55b0f48a2eafa1219e83ce5706be46c2d3ad"
     },
     "outfit-woman-sweater.glb": {
-      "bytes": 500492,
-      "sha256": "fd843701588f652724b86baa8851df5fbee377ac5fadb7a9755a8f9c24ea0052"
+      "bytes": 500484,
+      "sha256": "869997dd905ca1d58bbcbdf04ef2345730d7bae051eebe6597f41a8fbaed2ed6"
     },
     "room-lightmap.png": {
       "bytes": 531892,
@@ -504,16 +504,90 @@
       "sha256": "b67ee20cadbc041fccb0540f731671acd3b9c01920ce7e223e741414154205cf"
     },
     "woman.glb": {
-      "bytes": 1805892,
-      "sha256": "446f2b905fb78b65e9ceff034634f70186662f70436f66eb0aebae0128de96c9"
+      "bytes": 1824212,
+      "sha256": "11ed0ee79301c2bf34620d4f752ed91da51743791469ec70ebf4e96cb812248c"
     },
     "outfit-woman-hoodie.glb": {
-      "bytes": 515756,
-      "sha256": "a899de77a177af58604604428513f18395509ffa8190a1ea5df7b5021c7edce9"
+      "bytes": 515748,
+      "sha256": "b4435daed33100b440b932f7ee51ec12402af9f408ce54a1cc67988a904a77df"
     },
     "outfit-man-hoodie.glb": {
-      "bytes": 516556,
-      "sha256": "d0e7afd5547c42b85f3b72540c65b33c669b071583df5269419d7ad8e4a53126"
+      "bytes": 516460,
+      "sha256": "6e1a74fcd47de4c84d1d0e2cae4b589530b92dbc19a6a7925497fdbbbb149a7c"
+    },
+    "activities/cook.glb": {
+      "bytes": 103892,
+      "sha256": "b59014d87e0a83cef23fbf539896820c45324f69ebe5b892a01d4bcfc3d019bf"
+    },
+    "activities/cook-motion.glb": {
+      "bytes": 188272,
+      "sha256": "3ab945462c5c555cea3fc190133e6f1eff068028aa8b72665fdbbac8cc5fea3c"
+    },
+    "activities/movie.glb": {
+      "bytes": 161284,
+      "sha256": "9d26ff1e85d2c9efb737e9b1da7ae5e950e8b42a06afe9408666fd3b5522111c"
+    },
+    "activities/movie-motion.glb": {
+      "bytes": 82064,
+      "sha256": "9f55090317b37ecfe947ce5ccdf767116acb862d6b1c9e6d3f5740e79a4c80ef"
+    },
+    "activities/game.glb": {
+      "bytes": 91596,
+      "sha256": "abe88487a0e217e11a6b41255b6bc04cbdefb597b32326cd833ade6983cadff4"
+    },
+    "activities/game-motion.glb": {
+      "bytes": 171028,
+      "sha256": "3421c29814c63e900e343aa577cb732f87926257c9072ff65396c8878d950e69"
+    },
+    "activities/cook-motion-man.glb": {
+      "bytes": 188272,
+      "sha256": "c3f2044156ee57b5c47bc80515b50e973f6e523ff0d90db100fd865bd6ab9938"
+    }
+  },
+  "activities": {
+    "cook": {
+      "fixed": {
+        "CookBoard": [
+          1.96,
+          0.881,
+          -2.445
+        ],
+        "CookPot": [
+          2.267,
+          0.9,
+          -2.547
+        ]
+      },
+      "attached": [
+        "CookKnife",
+        "CookSpoon"
+      ],
+      "file": "activities/cook.glb",
+      "motion": "activities/cook-motion.glb",
+      "maleMotion": "activities/cook-motion-man.glb"
+    },
+    "movie": {
+      "fixed": {},
+      "attached": [
+        "MovieBowl",
+        "MovieBlanket"
+      ],
+      "file": "activities/movie.glb",
+      "motion": "activities/movie-motion.glb"
+    },
+    "game": {
+      "fixed": {
+        "GameBoard": [
+          -1.83,
+          0.749,
+          -1.8
+        ]
+      },
+      "attached": [
+        "GamePiece"
+      ],
+      "file": "activities/game.glb",
+      "motion": "activities/game-motion.glb"
     }
   }
 }

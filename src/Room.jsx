@@ -27,10 +27,10 @@ const movieScreen = new Vector3(-.83,1.018,-.75)
 const movieScreenTurn = .85
 const activities = {
   room:  {anchor:'Anchor_Spawn', clip:'idle',        eye:[ .47,1.55,5.04], focus:[ .00,.89,1.96], fov:40},
-  movie: {anchor:'Anchor_MovieSeat', clip:'watch_movie',eye:[-1.60,1.16,3.86], focus:[-1.67,.86,1.19], fov:67},
-  cook:  {anchor:'Anchor_Cook', clip:'cook',         eye:[-.63,1.56,-2.24], focus:[2.26,.91,-2.13], fov:42},
+  movie: {anchor:'Anchor_MovieSeat', clip:'watch_movie',eye:[-1.06,1.28,3.83], focus:[-1.77,.91,1.22], fov:66},
+  cook:  {anchor:'Anchor_Cook', clip:'cook',         eye:[-.42,1.54,-2.66], focus:[2.15,.92,-2.13], fov:43},
   paint: {anchor:'Anchor_Paint', clip:'paint',       eye:[-1.67,1.56,2.62], focus:[1.35,.90,1.81], fov:42},
-  game:  {anchor:'Anchor_BoardGame', clip:'board_game',eye:[.41,1.21,-.57], focus:[-1.87,.65,-1.53], fov:41},
+  game:  {anchor:'Anchor_BoardGame', clip:'board_game',eye:[.37,1.26,-1.92], focus:[-1.87,.74,-1.46], fov:43},
   tea:   {anchor:'Anchor_Tea', clip:'drink_tea',     eye:[ .07,1.24,.83], focus:[2.43,.79,-.88], fov:38},
 }
 const previewCamera = {eye:[.34,1.24,3.33],focus:[0,.90,0],fov:36}
@@ -39,6 +39,10 @@ const previewCamera = {eye:[.34,1.24,3.33],focus:[0,.90,0],fov:36}
 const portraitCamera = {eye:[.062,1.654,2.823],focus:[-.158,1.618,2.06],fov:30}
 const teaSeat = [2.20,.008,-1.17]
 const teaYaw = -.16
+const cookStation = [2.14,.008,-1.998]
+const reviewV10=import.meta.env.VITE_V10_REVIEW==='1'?new URLSearchParams(location.search):null
+const handCamera={eye:[1.65,1.44,-2.14],focus:[2.24,1.14,-2.425],fov:34}
+const hairCamera={eye:[.009,1.754,2.52],focus:[-.157,1.688,2.07],fov:30}
 
 function Frame({settings,revision}) {
   const {size,camera}=useThree()
@@ -57,7 +61,7 @@ function Frame({settings,revision}) {
   return null
 }
 
-const moveableFurniture=new Set(['Television','MediaConsole'])
+const moveableFurniture=new Set(['Television','MediaConsole','BoardGame','GameTable'])
 function RoomModel({manifest,activity,revision}) {
   const gltf=useGLTF(modelUrl(manifest,manifest.room.file),false,true)
   const lm=useTexture(modelUrl(manifest,manifest.room.lightmap.file))
@@ -157,9 +161,18 @@ function RoomModel({manifest,activity,revision}) {
       if(movie)piece.position.copy(delta).sub(tvHome.clone().applyQuaternion(piece.quaternion))
       else piece.position.set(0,0,0)
     }
+    const gameTable=scene.getObjectByName('GameTable')
+    if(gameTable){
+      const center=manifest.room.anchors.Anchor_BoardSurface.position[2]
+      gameTable.position.z=center*(1-gameTable.scale.z)-(activity==='game'&&manifest.activities?.game?0:.17)
+    }
     updateVisibility(camera)
+    if(activity==='game'&&manifest.activities?.game){
+      const oldBoard=scene.getObjectByName('BoardGame')
+      if(oldBoard)oldBoard.visible=false
+    }
     revision.current.key++
-  },[scene,materials,activity,updateVisibility,camera,size.width,size.height,revision])
+  },[scene,materials,activity,updateVisibility,camera,size.width,size.height,revision,manifest])
   return <primitive object={scene} dispose={null}/>
 }
 
@@ -294,14 +307,15 @@ function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail}){
   const scene=activities[activity]??activities.room
   const anchor=manifest.room.anchors[scene.anchor]
   const male=avatar?.gender==='male'||avatar?.gender==='man'
-  const pos=preview?[0,0,0]:activity==='tea'?teaSeat:activity==='movie'?[movieSeat[0],movieSeat[1]+(male ? .019 : 0),movieSeat[2]]:[...anchor.position]
+  const pos=preview?[0,0,0]:activity==='tea'?teaSeat:activity==='cook'&&manifest.activities?.cook?cookStation:activity==='movie'?[movieSeat[0],movieSeat[1]+(male ? .019 : 0),movieSeat[2]]:[...anchor.position]
   let yaw=preview?.12:anchor.yawYRadians
   if(!preview&&activity==='room')yaw=.10
   if(!preview&&activity==='movie')yaw=Math.atan2(movieScreen.x-pos[0],movieScreen.z-pos[2])
   if(!preview&&activity==='tea')yaw=teaYaw
   const clip=preview||activity==='room'?(speaking?'talk':'idle'):scene.clip
+  const phase=reviewV10?.has('phase')?Number(reviewV10.get('phase')):undefined
   return <group position={pos} rotation={[0,yaw,0]}>
-    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={preview?'preview':activity} greeting={greeting} lowDetail={lowDetail}/>
+    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={preview?'preview':activity} phase={phase} greeting={greeting} lowDetail={lowDetail}/>
   </group>
 }
 function Ready({notify}) {
@@ -336,11 +350,17 @@ function Scene({avatar,activity,speaking,preview,portrait,onReady,revision,conta
   </>
 }
 function Lights({movie,preview}) {
+  const tvLight=useRef(null)
   const lightLayer=node=>node?.layers.enable(roomLayer)
+  useFrame(({clock})=>{
+    if(!tvLight.current)return
+    const t=clock.elapsedTime
+    tvLight.current.intensity=25+2.6*Math.sin(t*.72)+1.2*Math.sin(t*1.77)
+  })
   return <>
     <hemisphereLight ref={lightLayer} args={[movie?'#b4d2ec':'#fff2e0',movie?'#625467':'#89715d',movie?1.40:1.70]}/>
     <directionalLight ref={lightLayer} position={movie?[-3,5,4]:[-2.8,4.0,5.5]} color={movie?'#e4e9ff':'#fff4e8'} intensity={movie?1.48:1.98}/>
-    {movie&&<pointLight ref={lightLayer} position={[movieScreen.x-.19,movieScreen.y+.04,movieScreen.z]} color='#b6d2fb' intensity={18} distance={7} decay={2}/>}
+    {movie&&<pointLight ref={node=>{tvLight.current=node;lightLayer(node)}} position={[movieScreen.x-.19,movieScreen.y+.04,movieScreen.z]} color='#b6d2fb' intensity={25} distance={7} decay={2}/>}
     <directionalLight ref={lightLayer} position={movie||preview?[3,2,-3]:[3,2.4,1.8]} color={movie||preview?'#b6d6ef':'#d7e5ef'} intensity={preview?1.35:movie?.85:.78}/>
   </>
 }
@@ -374,7 +394,9 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
   const mobileRoom=touch&&!preview&&!globalThis.Capacitor?.isNativePlatform?.()
   // The static layer retains MSAA, but a second multisample pass for moving
   // objects costs too much on mobile WebKit. Keep the editor and desktop intact.
-  const settings=preview?(portrait?portraitCamera:previewCamera):(activities[activity]??activities.room)
+  const detail=reviewV10?.get('detail')
+  const settings=preview?(portrait?(detail==='hair'?hairCamera:portraitCamera):previewCamera):
+    (detail==='hand'&&activity==='cook'?handCamera:(activities[activity]??activities.room))
   return <div className="companion-canvas" data-portrait-light={preview&&portrait?'room':undefined} data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden',position:'relative'}} role={preview?'group':'img'}
     aria-label={preview?t('Тривимірний персонаж'):activityLabel||t('3D-кімната')}>
     <SceneBoundary fallback={<Fallback t={t}/>}>
@@ -389,6 +411,7 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
         </Suspense>
         {!preview&&<StaticRoomPass revision={revision}/>}
       </Canvas>
+      {!preview&&ready&&<span key={activity} className="station-dissolve" aria-hidden="true"/>}
       <SceneLoading ready={ready} t={t}/>
     </SceneBoundary>
     {preview&&ready&&<button type="button" className="ic stage-home" aria-label={t('Великий план обличчя')}

@@ -51,7 +51,7 @@ for(const [file,declared] of Object.entries(manifest.files)){
   if(bytes.toString('ascii',0,4)!=='glTF')throw new Error(file+': invalid GLB header');
   const jsonEnd=20+bytes.readUInt32LE(12);
   const gltf=parsed[file]=JSON.parse(bytes.toString('utf8',20,jsonEnd));
-  if(!gltf.extensionsUsed?.includes(manifest.meshCompression))throw new Error(file+': no mesh compression');
+  if(gltf.meshes?.length&&!gltf.extensionsUsed?.includes(manifest.meshCompression))throw new Error(file+': no mesh compression');
   for(const mesh of gltf.meshes??[])for(const primitive of mesh.primitives){
     const position=gltf.accessors[primitive.attributes.POSITION];
     const index=gltf.accessors[primitive.indices];
@@ -128,4 +128,23 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
     Math.max(...Object.values(spec.outfits).map(({file})=>manifest.files[file].bytes));
   if(bytes>9_400_000)throw Error(sex+': avatar, room and props exceed 9.4 MB');
   console.log(sex+': '+total+' active triangles, '+cold+' cold GLB bytes, '+bytes+' with all activities available');
+}
+
+for(const [station,spec] of Object.entries(manifest.activities??{})){
+  const props=parsed[spec.file]
+  const files=[spec.file,spec.motion,spec.maleMotion].filter(Boolean)
+  const nameOf=channel=>channel.target.node
+  const mustMove=spec.attached.filter(n=>n!=='MovieBlanket')
+  if(!props||!files.every(f=>f.startsWith('activities/'+station)))throw Error(station+': assets not isolated')
+  for(const name of [...spec.attached,...Object.keys(spec.fixed)])
+    if(!props.nodes.some(n=>n.name===name))throw Error(station+': missing prop '+name)
+  for(const file of files.slice(1)){
+    const motion=parsed[file], anim=motion?.animations?.[0]
+    const targets=new Set(anim?.channels.map(channel=>motion.nodes[nameOf(channel)].name))
+    if(motion?.meshes?.length||!['R_Hand','L_Hand',...mustMove].every(n=>targets.has(n)))
+      throw Error(file+': expected standalone body and prop tracks')
+  }
+  const bytes=manifest.files[spec.file].bytes+Math.max(...files.slice(1).map(f=>manifest.files[f].bytes))
+  if(bytes>750_000)throw Error(station+': activity over mobile budget')
+  console.log(station+': '+bytes+' bytes on selection')
 }

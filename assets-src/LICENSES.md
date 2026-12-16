@@ -148,3 +148,6 @@ The simulated sweater and long-sleeve shells derive from the listed CC0 `male_ca
 The v9 forehead coverage atlas and card shaping, separated hand sculpt, and
 standing/seated motion updates are original Blender-authored CC0 additions to
 the previously listed assets.
+
+The original Blender activity sets and their optional GLB delivery files are
+documented in [ACTIVITIES-V10.md](ACTIVITIES-V10.md) and dedicated under CC0 1.0.

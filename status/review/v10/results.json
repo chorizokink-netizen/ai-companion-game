@@ -1,0 +1,241 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Playwright WebKit / iPhone 13 profile",
+  "results": [
+    {
+      "file": "cook-woman-chop",
+      "gender": "female",
+      "id": "cook",
+      "phase": 0.125,
+      "frame": "1.351",
+      "cold": [
+        "/ai-companion-game/models/room.glb",
+        "/ai-companion-game/models/woman.glb",
+        "/ai-companion-game/models/outfit-woman-home.glb"
+      ],
+      "requests": [
+        "/ai-companion-game/models/room.glb",
+        "/ai-companion-game/models/woman.glb",
+        "/ai-companion-game/models/outfit-woman-home.glb",
+        "/ai-companion-game/models/activities/cook.glb",
+        "/ai-companion-game/models/activities/cook-motion.glb"
+      ],
+      "transfers": {
+        "/ai-companion-game/models/room.glb": 3928716,
+        "/ai-companion-game/models/outfit-woman-home.glb": 520200,
+        "/ai-companion-game/models/woman.glb": 1380432,
+        "/ai-companion-game/models/activities/cook.glb": 103892,
+        "/ai-companion-game/models/activities/cook-motion.glb": 188272
+      },
+      "errors": [],
+      "initialGLBBytes": 5829348,
+      "activityGLBBytes": 292164
+    },
+    {
+      "file": "cook-man-stir",
+      "gender": "male",
+      "id": "cook",
+      "phase": 0.63,
+      "frame": "6.805",
+      "cold": [
+        "/ai-companion-game/models/room.glb",
+        "/ai-companion-game/models/man.glb",
+        "/ai-companion-game/models/outfit-man-sweater.glb"
+      ],
+      "requests": [
+        "/ai-companion-game/models/room.glb",
+        "/ai-companion-game/models/man.glb",
+        "/ai-companion-game/models/outfit-man-sweater.glb",
+        "/ai-companion-game/models/activities/cook.glb",
+        "/ai-companion-game/models/activities/cook-motion-man.glb"
+      ],
+      "transfers": {
+        "/ai-companion-game/models/room.glb": 3928716,
+        "/ai-companion-game/models/outfit-man-sweater.glb": 501228,
+        "/ai-companion-game/models/man.glb": 1469004,
+        "/ai-companion-game/models/activities/cook.glb": 103892,
+        "/ai-companion-game/models/activities/cook-motion-man.glb": 188272
+      },
+      "errors": [],
+      "initialGLBBytes": 5898948,
+      "activityGLBBytes": 292164
+    },
+    {
+      "file": "movie-woman",
+      "gender": "female",
+      "id": "movie",
+      "phase": 0.18,
+      "frame": "1.045",
+      "cold": [
+        "/ai-companion-game/models/room.glb",
+        "/ai-companion-game/models/woman.glb",
+        "/ai-companion-game/models/outfit-woman-home.glb"
+      ],
+      "requests": [
+        "/ai-companion-game/models/room.glb",
+        "/ai-companion-game/models/woman.glb",
+        "/ai-companion-game/models/outfit-woman-home.glb",
+        "/ai-companion-game/models/activities/movie.glb",
+        "/ai-companion-game/models/activities/movie-motion.glb"
+      ],
+      "transfers": {
+        "/ai-companion-game/models/room.glb": 3928716,
+        "/ai-companion-game/models/woman.glb": 1380432,
+        "/ai-companion-game/models/outfit-woman-home.glb": 520200,
+        "/ai-companion-game/models/activities/movie.glb": 161284,
+        "/ai-companion-game/models/activities/movie-motion.glb": 82064
+      },
+      "errors": [],
+      "initialGLBBytes": 5829348,
+      "activityGLBBytes": 243348
+    },
+    {
+      "file": "movie-man",
+      "gender": "male",
+      "id": "movie",
+      "phase": 0.48,
+      "frame": "2.785",
+      "cold": [
+        "/ai-companion-game/models/room.glb",
+        "/ai-companion-game/models/man.glb",
+        "/ai-companion-game/models/outfit-man-sweater.glb"
+      ],
+      "requests": [
+        "/ai-companion-game/models/room.glb",
+        "/ai-companion-game/models/man.glb",
+        "/ai-companion-game/models/outfit-man-sweater.glb",
+        "/ai-companion-game/models/activities/movie.glb",
+        "/ai-companion-game/models/activities/movie-motion.glb"
+      ],
+      "transfers": {
+        "/ai-companion-game/models/room.glb": 3928716,
+        "/ai-companion-game/models/outfit-man-sweater.glb": 501228,
+        "/ai-companion-game/models/man.glb": 1469004,
+        "/ai-companion-game/models/activities/movie.glb": 161284,
+        "/ai-companion-game/models/activities/movie-motion.glb": 82064
+      },
+      "errors": [],
+      "initialGLBBytes": 5898948,
+      "activityGLBBytes": 243348
+    },
+    {
+      "file": "game-woman-think",
+      "gender": "female",
+      "id": "game",
+      "phase": 0.11,
+      "frame": "1.101",
+      "cold": [
+        "/ai-companion-game/models/room.glb",
+        "/ai-companion-game/models/woman.glb",
+        "/ai-companion-game/models/outfit-woman-home.glb"
+      ],
+      "requests": [
+        "/ai-companion-game/models/room.glb",
+        "/ai-companion-game/models/woman.glb",
+        "/ai-companion-game/models/outfit-woman-home.glb",
+        "/ai-companion-game/models/activities/game.glb",
+        "/ai-companion-game/models/activities/game-motion.glb"
+      ],
+      "transfers": {
+        "/ai-companion-game/models/room.glb": 3928716,
+        "/ai-companion-game/models/outfit-woman-home.glb": 520200,
+        "/ai-companion-game/models/woman.glb": 1380432,
+        "/ai-companion-game/models/activities/game.glb": 91596,
+        "/ai-companion-game/models/activities/game-motion.glb": 171028
+      },
+      "errors": [],
+      "initialGLBBytes": 5829348,
+      "activityGLBBytes": 262624
+    },
+    {
+      "file": "game-man-move",
+      "gender": "male",
+      "id": "game",
+      "phase": 0.415,
+      "frame": "4.151",
+      "cold": [
+        "/ai-companion-game/models/room.glb",
+        "/ai-companion-game/models/man.glb",
+        "/ai-companion-game/models/outfit-man-sweater.glb"
+      ],
+      "requests": [
+        "/ai-companion-game/models/room.glb",
+        "/ai-companion-game/models/man.glb",
+        "/ai-companion-game/models/outfit-man-sweater.glb",
+        "/ai-companion-game/models/activities/game.glb",
+        "/ai-companion-game/models/activities/game-motion.glb"
+      ],
+      "transfers": {
+        "/ai-companion-game/models/room.glb": 3928716,
+        "/ai-companion-game/models/outfit-man-sweater.glb": 501228,
+        "/ai-companion-game/models/man.glb": 1469004,
+        "/ai-companion-game/models/activities/game.glb": 91596,
+        "/ai-companion-game/models/activities/game-motion.glb": 171028
+      },
+      "errors": [],
+      "initialGLBBytes": 5898948,
+      "activityGLBBytes": 262624
+    },
+    {
+      "file": "hand-spoon-close",
+      "gender": "male",
+      "id": "cook",
+      "phase": 0.63,
+      "detail": "hand",
+      "frame": "6.805",
+      "cold": [
+        "/ai-companion-game/models/room.glb",
+        "/ai-companion-game/models/man.glb",
+        "/ai-companion-game/models/outfit-man-sweater.glb"
+      ],
+      "requests": [
+        "/ai-companion-game/models/room.glb",
+        "/ai-companion-game/models/man.glb",
+        "/ai-companion-game/models/outfit-man-sweater.glb",
+        "/ai-companion-game/models/activities/cook.glb",
+        "/ai-companion-game/models/activities/cook-motion-man.glb"
+      ],
+      "transfers": {
+        "/ai-companion-game/models/room.glb": 3928716,
+        "/ai-companion-game/models/outfit-man-sweater.glb": 501228,
+        "/ai-companion-game/models/man.glb": 1469004,
+        "/ai-companion-game/models/activities/cook.glb": 103892,
+        "/ai-companion-game/models/activities/cook-motion-man.glb": 188272
+      },
+      "errors": [],
+      "initialGLBBytes": 5898948,
+      "activityGLBBytes": 292164
+    },
+    {
+      "file": "hairline-close",
+      "gender": "female",
+      "phase": 0.1,
+      "detail": "hair",
+      "frame": null,
+      "cold": [
+        "/ai-companion-game/models/woman.glb",
+        "/ai-companion-game/models/outfit-woman-home.glb",
+        "/ai-companion-game/models/woman.glb",
+        "/ai-companion-game/models/outfit-woman-home.glb"
+      ],
+      "requests": [
+        "/ai-companion-game/models/woman.glb",
+        "/ai-companion-game/models/outfit-woman-home.glb",
+        "/ai-companion-game/models/woman.glb",
+        "/ai-companion-game/models/outfit-woman-home.glb",
+        "/ai-companion-game/models/room.glb"
+      ],
+      "transfers": {
+        "/ai-companion-game/models/outfit-woman-home.glb": 520200,
+        "/ai-companion-game/models/woman.glb": 1380432,
+        "/ai-companion-game/models/room.glb": 3928716
+      },
+      "errors": [],
+      "initialGLBBytes": 1900632,
+      "activityGLBBytes": 0
+    }
+  ]
+}

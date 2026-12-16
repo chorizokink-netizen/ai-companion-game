@@ -23,7 +23,8 @@ TW=72
 TH=160
 W=TW*4
 H=TH*3
-SOFT_HAIRLINE='--soft-hairline' in sys.argv
+V10_HAIRLINE='--feathered-hairline' in sys.argv
+SOFT_HAIRLINE=V10_HAIRLINE or '--soft-hairline' in sys.argv
 OUT=Path(sys.argv[sys.argv.index('--')+1]);OUT.mkdir(parents=True,exist_ok=True)
 def mix(a,b,t):return a+(b-a)*t
 def sm(a,b,x):
@@ -74,10 +75,15 @@ def atlas():
             # this breaks up the rectangular feet without fraying the crown.
             ripple=(.52+.22*np.sin(U*45+j*2.7)+.15*np.sin(U*75-j*1.1)
                     +.095*np.cos(U*112+j*.78))
-            root=np.clip((V-0.032*ripple)/(.036+.040*ripple),0.,1.)
+            root=np.clip((V-(.016 if V10_HAIRLINE else .032)*ripple)
+                         /((.076+.047*ripple) if V10_HAIRLINE else (.036+.040*ripple)),0.,1.)
             root=root*root*(3-2*root)
             edge*=root
             tip=tip*tip*(3-2*tip)
+            if V10_HAIRLINE:
+                # Spread short, uneven filament endings across several texture
+                # samples before they reach the depth-writing core threshold.
+                tip=tip*(.40+.60*np.clip((1.-V)/(.037+.083*ripple),0.,1.))
         floor_alpha=(.985,.76,.35)[L]*edge*tip
         alpha=np.maximum((1.-np.exp(-density*(6.4,4.7,2.4)[L]))*edge*tip,floor_alpha)
         dry=np.clip(value/(density+.001),.32,.68)
@@ -196,22 +202,39 @@ def groom(name, cfg, scalp, mat):
         # rest of the hem remains on the same jaw-height trim plane.
         nearFront=sm(.045,.109,-q.y)*(1-sm(1.619,1.648,q.z))
         x=abs(q.x)
-        q.x=m.copysign(x+max(0.,.062-x)*nearFront,q.x)
-        q.y+=.013*nearFront*ga(abs(angle(a))-.72,.37)
+        if V10_HAIRLINE:
+            q.x+=m.sin(a)*.008*nearFront
+            q.y+=.010*nearFront*ga(abs(angle(a))-.72,.37)
+        else:
+            q.x=m.copysign(x+max(0.,.062-x)*nearFront,q.x)
+            q.y+=.013*nearFront*ga(abs(angle(a))-.72,.37)
         return q
-    def add(L,tile,path,rows=N,pigment=.83):
+    def add(L,tile,path,rows=N,pigment=.83,opacity=None,front_feather=0.):
         # A bob is deliberately scissor-cut. Keep the dense UV cluster at
         # the same hem; preserve the naturally rounded outer feather.
-        vmax=(.925,.946,.978)[L] if long else 1.
+        vmax=mix((.925,.946,.978)[L],1.,front_feather) if long else 1.
         layer_counts[L]+=1
         b=len(vertices)
         # Export one bent strip per group of groom strands, with center
         # curvature preserved and a shared single material/draw call.
         for v in np.linspace(0,1,rows+1):
             for u in (0.,1.):
-                vertices.append(path(u,float(v)))
+                point=path(u,float(v))
+                vertices.append(point)
                 t=min(1.,pigment*(.88+.16*sm(.03,.63,v)-.017*(1-u)))
-                tint.extend((t,t,t,1.))
+                coverage=1. if opacity is None else opacity(v)
+                if V10_HAIRLINE and long:
+                    # All foreground bob layers, including the hidden root
+                    # cards, need the same continuously curved temple opening.
+                    # Bake the coverage in the Blender card vertices, so a
+                    # wide cheek card cannot leave a square corner on top of
+                    # the newly feathered fringe. Leave the jaw hem opaque.
+                    high=sm(1.603,1.717,point.z)
+                    rim=.069*(1.-high**2)
+                    distance=abs(point.x)-rim
+                    face=(1.-sm(.007,.032,point.y))*sm(1.544,1.582,point.z)
+                    coverage*=mix(1.,sm(-.012,.013,distance),face)
+                tint.extend((t,t,t,coverage))
                 uvs.append(((tile%4*TW+.6+u*(TW-1.2))/W,(tile//4*TH+.6+v*vmax*(TH-1.2))/H))
         for i in range(rows):
             k=b+i*2
@@ -256,6 +279,12 @@ def groom(name, cfg, scalp, mat):
             reverse=(kind=='brush' and f>.33)
             travel=1-v if reverse else v
             z=mix(start,end,travel)
+            if V10_HAIRLINE and not male:
+                # The rectangular ribbon ends in a plane, but the boundary
+                # of the scalp does not. Re-evaluate the perimeter at each
+                # side of the ribbon to remove the shelf between thick locks.
+                bend=(endline(a+d)-endline(a))*ga(abs(angle(a))-.34,.67)
+                z+=bend*sm(.61,1.,travel)
             if SOFT_HAIRLINE and reverse:
                 z+=(.016*m.sin(u*P*2+phase)+.014*m.sin(P*u))*ga(v,.115)
 
@@ -283,7 +312,31 @@ def groom(name, cfg, scalp, mat):
             if kind=='bob':lift*=.72
             return shell(b,min(z,2.613) if long else z,lift)
         pigment=(.70,.83,.94)[L]+(.048+.025*L)*m.sin(a*(6 if kind!='crop' else 13)+part)+.015*m.sin(19*a+.3)+.024*(2*weight-1)
-        add(L,tile,path,8 if long else 7,max(.55,min(.99,pigment)))
+        # Only the chin-length hem uses shortened UVs. Forehead strands
+        # must retain the full fading tip of the atlas, including its
+        # final transparent texels rather than ending with visible alpha.
+        forehead=(1.-sm(.57,.84,abs(angle(a)))) if V10_HAIRLINE and long else 0.
+        add(L,tile,path,8 if long else 7,max(.55,min(.99,pigment)),front_feather=forehead)
+    if V10_HAIRLINE:
+        # A low-opacity transition card goes from the dense roots to the
+        # shorter flyaways. It follows the real scalp tangent, never a plate
+        # projected over the forehead. Non-uniform short overlaps break the
+        # strip outline without changing any of the authored hairstyles.
+        for j in range(22):
+            a=mix(-1.06,1.06,(j+.44)/22)
+            if long and abs(a)>.408:continue
+            w=.115+.020*m.cos(j*2.731)
+            stop=endline(a)
+            if kind=='brush':stop+=.016
+            short=.047+.019*m.sin(j*1.713)+.012*m.sin(j*2.347)
+            def baby(u,v,a=a,w=w,short=short,stop=stop):
+                b=a+(u-.5)*w*(1.-.20*v)+flow*.029*v
+                edge=mix(endline(b),stop,.42)+.026*m.cos((u-.25)*P)
+                if kind=='brush':edge+=.014
+                t=edge-.113+(.113+short)*v
+                return scalp(b,t,.00165+.00105*m.sin(P*v))
+            def opacity(v):return (.36+.07*m.sin(j*1.92))*(1.-sm(.57,1.0,v))
+            add(2,8+j%4,baby,3,.79,opacity)
     # Short, overlapping crown root cards cross the primary radial seams.
     # This second undercoat remains close to the head and cannot make spikes.
     for j in range(46):
@@ -378,5 +431,5 @@ for gender in 'fm':
     bpy.ops.export_scene.gltf(filepath=str(OUT/('groom-'+gender+'.glb')),export_format='GLB',use_selection=True,
                              export_animations=False,export_extras=True,export_yup=True,export_vertex_color='ACTIVE')
 strandColl.hide_render=True;strandColl.hide_viewport=True
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/('strand-grooms-v9.blend' if SOFT_HAIRLINE else 'strand-grooms-v8.blend')),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT/('strand-grooms-v10.blend' if V10_HAIRLINE else 'strand-grooms-v9.blend' if SOFT_HAIRLINE else 'strand-grooms-v8.blend')),compress=True)
 (OUT/'groom-metrics.json').write_text(json.dumps(meta,indent=2)+'\n')

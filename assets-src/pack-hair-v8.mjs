@@ -11,8 +11,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 
-const softHairline=process.argv.includes('--soft-hairline');
-const [input,grooms,output,faceStage]=process.argv.slice(2).filter(p=>p!=='--soft-hairline').map(p=>resolve(p));
+const feather=process.argv.includes('--feathered-hairline');
+const softHairline=feather||process.argv.includes('--soft-hairline');
+const [input,grooms,output,faceStage]=process.argv.slice(2).filter(p=>p!=='--soft-hairline'&&p!=='--feathered-hairline').map(p=>resolve(p));
 if(!output||input===output)throw Error('Use distinct input, groom, and output directories.');
 await mkdir(output,{recursive:true});
 await Promise.all([MeshoptEncoder.ready,MeshoptDecoder.ready]);
@@ -92,7 +93,8 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
     }
     const before=[file,outfit.file,'room.glb'].reduce((t,f)=>t+limits[f],0);
     const after=[file,outfit.file,'room.glb'].reduce((t,f)=>t+manifest.files[f].bytes,0);
-    if(after>before)throw Error(outfit.file+' exceeds input budget: '+after+' > '+before);
+    const budget=before+(feather?32*1024:0);
+    if(after>budget)throw Error(outfit.file+' exceeds input budget: '+after+' > '+budget);
   }
   const cold=[file,spec.outfits[spec.default.outfit].file,'room.glb'].reduce((t,f)=>t+manifest.files[f].bytes,0);
   console.log(sex,`GLB ${data.length} (was ${limits[file]}); cold models: ${cold} bytes`);

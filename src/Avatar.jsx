@@ -1,4 +1,4 @@
-import React, {Suspense, use, useEffect, useLayoutEffect, useMemo, useRef} from 'react'
+import React, {Component, Suspense, use, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react'
 import {useFrame, useLoader} from '@react-three/fiber'
 import {AnimationMixer, Color, Mesh, MathUtils, Quaternion, Skeleton, Vector2, Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -11,8 +11,14 @@ import {eyePivots, finishEyeMaterial} from './EyeFinish.js'
 import {applyFaceMotion, collectFaceBindings, createFaceMotion, replaceFittedSkin, restoreFaceBindings, sampleFaceBindings} from './faceMotion.js'
 import {readSpeechLevel} from './ai/voice.js'
 import {adultGeometry} from './male-profile.js'
+import ActivitySet from './ActivitySet.jsx'
 
 const loadLod=()=>import('./avatar-lod.js')
+class OptionalActivity extends Component{
+  state={failed:false}
+  static getDerivedStateFromError(){return {failed:true}}
+  render(){return this.state.failed?null:this.props.children}
+}
 
 const setupLoader=loader=>loader.setMeshoptDecoder(MeshoptDecoder)
 const aliasHair={wave:'sweep',bun:'tied',long:'bob'}
@@ -377,6 +383,9 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   },[actor,avatar?.skin,avatar?.hairColor,avatar?.clothes])
   const wanted=clip||(preview?'idle':actionClips[activity]||(speaking?'talk':'idle'))
   const active=useRef(null), reducedMotion=useRef(false)
+  const [motion,setMotion]=useState(null)
+  const activitySpec=manifest.activities?.[station]
+  const activityMotion=motion?.name==='activity_'+station&&activitySpec?motion:null
   useEffect(()=>{
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)')
     const update=()=>{reducedMotion.current=preference.matches}
@@ -388,7 +397,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   useLayoutEffect(()=>{
     const name=manifest.animations.includes(wanted)?wanted:'idle'
     const assetClip=base.animations.find(c=>c.name===name)
-    const source=name==='drink_tea'?makeSeatedTea(base.animations):name==='watch_movie'?makeMovieWatch(assetClip):assetClip
+    const source=activityMotion||(name==='drink_tea'?makeSeatedTea(base.animations):name==='watch_movie'?makeMovieWatch(assetClip):assetClip)
     if(!source)return
     restoreFaceBindings(actor.bindings)
     if(actor.chest)actor.chest.quaternion.copy(actor.chestBase)
@@ -404,7 +413,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     const sameActor=previous?.actor===actor
     // Locations change instantly. Never blend a sitting pose into a different station.
     previous?.oldAction?.stop()
-    const oldAction=sameActor&&previous.station===station?previous.next:null
+    const oldAction=sameActor&&previous.station===station&&!activityMotion&&!Number.isFinite(phase)?previous.next:null
     if(oldAction)next.crossFadeFrom(oldAction,.22,false)
     else if(sameActor&&previous.next!==next)previous.next.stop()
     if(Number.isFinite(phase))next.time=MathUtils.clamp(phase,0,.999)*source.duration
@@ -412,7 +421,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     actor.mixer.update(.001)
     sampleFaceBindings(actor.bindings)
     if(actor.chest)actor.chestBase.copy(actor.chest.quaternion)
-  },[actor,base,wanted,manifest,phase,station])
+  },[actor,base,wanted,manifest,phase,station,activityMotion])
   useEffect(()=>{onReady?.()},[actor,onReady])
   useFrame((_,dt)=>{
     if(Number.isFinite(phase))return
@@ -430,10 +439,11 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     }
     const a=active.current
     if(a?.oldAction&&(a.fadeLeft-=step)<=0){a.oldAction.stop();a.oldAction=null}
-  })
-  const propName=manifest.interactionProps?.meshesByClip[wanted]
+  },-1)
+  const propName=!activitySpec&&manifest.interactionProps?.meshesByClip[wanted]
   return <group position={position} rotation-y={yaw}>
     <primitive object={actor.scene} dispose={null}/>
+    {activitySpec&&<OptionalActivity key={station}><Suspense fallback={null}><ActivitySet actor={actor} manifest={manifest} station={station} setMotion={setMotion} male={male}/></Suspense></OptionalActivity>}
     {propName&&<Suspense fallback={null}><HeldProp manifest={manifest} name={propName} bone={actor.bones.get(manifest.interactionProps.gripBone)}/></Suspense>}
   </group>
 }

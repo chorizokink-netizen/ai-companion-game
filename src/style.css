@@ -74,3 +74,8 @@ html[data-web-keyboard] .settings-form { min-height:0; }
 /* Five garment slots wrap instead of squeezing the mobile controls. */
 .garment-choices .chips{justify-content:flex-end;flex-wrap:wrap;row-gap:4px}
 .app .garment-choices .chips button{font-size:.68rem;padding-inline:5px;min-height:38px}
+
+/* A short dip softens camera cuts without sliding the actor through furniture. */
+.station-dissolve{position:absolute;inset:0;pointer-events:none;background:#242821;animation:station-dissolve 240ms ease-out both}
+@keyframes station-dissolve{from{opacity:.68}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.station-dissolve{display:none}}

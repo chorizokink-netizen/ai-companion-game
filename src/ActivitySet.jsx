@@ -1,0 +1,76 @@
+import {useEffect,useLayoutEffect,useMemo} from 'react'
+import {useFrame,useLoader} from '@react-three/fiber'
+import {AnimationClip,AnimationMixer,Group,Quaternion,Vector3} from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+
+const decoder=loader=>loader.setMeshoptDecoder(MeshoptDecoder)
+const modelUrl=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${manifest.files[file].sha256.slice(0,12)}`
+
+// This boundary is mounted only at the selected station. Never preload the
+// optional scenes for the landing page, creator, room or other activities.
+export default function ActivitySet({actor,manifest,station,setMotion,male}){
+  const spec=manifest.activities[station]
+  const motionFile=(male&&spec.maleMotion)||spec.motion
+  const [props,motion]=useLoader(GLTFLoader,[modelUrl(manifest,spec.file),modelUrl(manifest,motionFile)],decoder)
+  const set=useMemo(()=>{
+    const group=new Group()
+    const tracks=motion.animations[0]
+    for(const id of [...Object.keys(spec.fixed),...spec.attached]){
+      const source=props.scene.getObjectByName(id)
+      if(!source)throw Error('Missing activity object: '+id)
+      group.add(source.clone(true))
+    }
+    const clip=new AnimationClip('activity_'+station,tracks.duration,tracks.tracks.filter(t=>{
+      const [target,property]=t.name.split('.')
+      if(actor.bones.has(target))return property==='quaternion'||(property==='position'&&['Hips','Root'].includes(target))
+      return spec.attached.includes(target)&&['position','quaternion'].includes(property)
+    }))
+    const steam=props.animations.find(c=>c.name==='CookSteam')
+    return {group,clip,steam,mixer:steam?new AnimationMixer(group):null}
+  },[actor,props,motion,spec,station])
+  useLayoutEffect(()=>{
+    // Local geometry/prop tracks share the same mixer clock as the avatar.
+    // Stationary room props instead keep their actual world contact points.
+    actor.scene.add(set.group)
+    actor.scene.updateWorldMatrix(true,false)
+    const orientation=actor.scene.getWorldQuaternion(new Quaternion()).invert()
+    for(const [name,point] of Object.entries(spec.fixed)){
+      const node=set.group.getObjectByName(name)
+      node.position.copy(actor.scene.worldToLocal(new Vector3(...point)))
+      node.quaternion.premultiply(orientation)
+    }
+    if(station==='movie'){
+      // The hips/knees are squared to the sofa, while the seat root faces
+      // the screen. Match the blanket to the same sofa-space turn as the bake.
+      const blanket=set.group.getObjectByName('MovieBlanket')
+      blanket.rotation.y=Math.PI/2-Math.atan2(1.660,-2.284)
+    }
+    if(set.steam)set.mixer.clipAction(set.steam).play()
+    setMotion(set.clip)
+    return ()=>{
+      setMotion(current=>current===set.clip?null:current)
+      set.group.removeFromParent()
+      set.mixer?.stopAllAction()
+    }
+  },[actor,set,spec,setMotion,station])
+  useEffect(()=>()=>actor.mixer.uncacheClip(set.clip),[actor,set])
+  useFrame(({gl},dt)=>{
+    const active=actor.mixer.existingAction(set.clip)
+    if(import.meta.env.VITE_V10_REVIEW==='1'&&active?.isRunning()){
+      gl.domElement.dataset.activityMotion=station
+      gl.domElement.dataset.activityTime=active.time.toFixed(3)
+    }
+    set.mixer?.update(Math.min(dt,.06))
+    if(station==='cook'){
+      const seconds=active?.time??0
+      const whole=set.group.getObjectByName('CookCarrotWhole')
+      const slices=set.group.getObjectByName('CookCarrotSlices')
+      if(whole&&slices){
+        whole.visible=seconds<2.8
+        slices.visible=!whole.visible
+      }
+    }
+  })
+  return null
+}
