@@ -2,9 +2,11 @@ import {normalizeMemory,updateProfile,forgetLocal} from './ai/memory.js';
 import {isNameQuestion,isProfileKind} from '../shared/profile-facts.mjs';
 import React,{lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Check,ChevronRight,Clapperboard,CookingPot,Dices,Heart,House,MessageCircle,Mic,Palette,CupSoda,Settings2,Sparkles,Volume2,VolumeX,X} from 'lucide-react';
+import {ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Check,ChevronRight,Clapperboard,CookingPot,Dices,Heart,House,MessageCircle,Mic,Video,Palette,CupSoda,Settings2,Sparkles,Volume2,VolumeX,X} from 'lucide-react';
 import {portraitSource} from './startup-portrait.js';
 const Room=lazy(()=>import('./Room.jsx'));
+const VideoCall=lazy(()=>import('./VideoCall.jsx').then(module=>({default:module.VideoCall})));
+import {eveningInviteDay,invitePermission,showEveningCall} from './ai/call-invites.js';
 import {createAmbience} from './ambience.js';
 import {registerPwa,saveOfflineAvatar} from './pwa.js';
 import {initialAvatar} from './content.js';
@@ -97,6 +99,16 @@ function App(){
  const [remoteFacts,setRemoteFacts]=useState([]),[remoteStatus,setRemoteStatus]=useState(''),[memoryBusy,setMemoryBusy]=useState(false),[memoryRevision,setMemoryRevision]=useState(0);
  const [voiceLanguage,setVoiceLanguage]=useState(()=>stored('voiceLanguage','auto')),[lastLanguage,setLastLanguage]=useState(()=>stored('lastLanguage',null));
  const [speaking,setSpeaking]=useState(false),[listening,setListening]=useState(false),[voiceNote,setVoiceNote]=useState('');
+ const [call,setCall]=useState(null), [eveningCalls,setEveningCalls]=useState(()=>stored('eveningCalls',false)),[inviteStatus,setInviteStatus]=useState('');
+ const pendingInvite=useRef(new URL(location.href).searchParams.has('incoming-call'));
+ async function toggleEveningCalls(){
+   const enabled=!eveningCalls;
+   setEveningCalls(enabled);put('eveningCalls',enabled);
+   if(!enabled){setInviteStatus('');return}
+   const permission=await invitePermission();
+   setInviteStatus(permission==='granted'?'Сповіщення увімкнено. Дзвінок з’явиться, коли гра відкрита.':'Вечірній дзвінок з’явиться в грі, коли вона відкрита.');
+ }
+
  useEffect(()=>{
    if(view!=='create'||avatar)return;
    setDraft(d=>Object.values(autoNames).flat().includes(d.name)?{...d,name:suggestedName(d.gender,ui)}:d);
@@ -108,6 +120,32 @@ function App(){
  const ambience=useRef(null);
  const chatLog=useRef(null),backState=useRef(null),rec=useRef(null),recognitionVersion=useRef(0),speakTimer=useRef(0),speechVersion=useRef(0),lastFocus=useRef(null),liveHistory=useRef([]),requesting=useRef(false);
  const a=activities.find(x=>x.id===activity), who=view==='create'?draft:(avatar||draft);
+ function openCall(kind){
+   if(requesting.current)return;
+   stopSpeech();speechVersion.current++;clearTimeout(speakTimer.current);setSpeaking(false);
+   abortRecording();roomAudio(false);setPanel(null);unlockSpeech();setCall(kind);
+ }
+ useEffect(()=>{
+   if(!accepted||view!=='room'||!avatar||call||panel)return;
+   const check=()=>{
+     if(document.visibilityState!=='visible'||requesting.current)return;
+     if(pendingInvite.current){
+       pendingInvite.current=false;
+       const url=new URL(location.href);url.searchParams.delete('incoming-call');history.replaceState(history.state,'',url);
+       openCall('incoming');return;
+     }
+     if(!eveningCalls)return;
+     const day=eveningInviteDay(new Date(),stored('lastCallInvite',''));
+     if(!day)return;
+     put('lastCallInvite',day);openCall('incoming');showEveningCall(avatar.name);
+   };
+   const notification=event=>{if(event.data?.type==='TYKHO_INCOMING_CALL'){pendingInvite.current=true;check()}};
+   check();const timer=setInterval(check,30000);
+   document.addEventListener('visibilitychange',check);
+   navigator.serviceWorker?.addEventListener('message',notification);
+   return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',check);navigator.serviceWorker?.removeEventListener('message',notification)};
+ },[accepted,avatar,call,eveningCalls,panel,view]);
+
  const nativeSound=window.Capacitor?.isNativePlatform?.();
  backState.current={panel,view,step,avatar,activity,finishTutorial};
  useEffect(()=>{
@@ -241,8 +279,9 @@ function App(){
    setVoiceLanguage(lang);put('voiceLanguage',lang);
    setConfig(next);put('server',{url:next.url,voice:next.voice});setModeNote('Налаштування збережено.');
  }
- async function send(e){
-   e.preventDefault();const text=draftText.trim().slice(0,800);
+ function send(e){e.preventDefault();void sendMessage(draftText)}
+ async function sendMessage(raw,onCallReply,signal){
+   const text=raw.trim().slice(0,800);
    if(!text||requesting.current||memoryBusy)return;
    if(rec.current)abortRecording();
    requesting.current=true;setSending(true);setDraftText('');setVoiceNote('');
@@ -259,7 +298,7 @@ function App(){
      if(!reply&&memory.pending?.includes('name')&&isNameQuestion(text))reply=demoReply(text,memory,activity,phase,0,lang,previousReply,region,who.gender).reply;
      if(!reply&&config.url){
        try{
-         const data=await serverRequest(config,'/api/chat',{method:'POST',timeout:45000,body:{
+         const data=await serverRequest(config,'/api/chat',{method:'POST',timeout:45000,signal,body:{
            message:text,companion:{name:who.name,gender:who.gender},activity,phase,language:lang,crisisRegion:region||'other',
            history:liveHistory.current.slice(-8),adultConfirmed:accepted===true
          }});
@@ -272,9 +311,9 @@ function App(){
            setMemory(next);put('memory',next);
          }
          reply=blocked==='crisis'?crisisMessage(resultLanguage,region):data.reply.slice(0,1600);
-         if(!blocked&&config.voice)wave=replyWave(data.audio);
+         if(!blocked&&(config.voice||onCallReply))wave=replyWave(data.audio);
          setServerMode(data.mode==='demo'?'demo':'live');
-       }catch{setServerMode('demo')}
+       }catch{if(signal?.aborted)return;setServerMode('demo')}
      }
      if(!reply){
        const demo=demoReply(text,memory,activity,phase,Math.floor(messages.length/2),lang,previousReply,region,who.gender);
@@ -286,7 +325,8 @@ function App(){
      put('messages',transcript.filter(m=>!m.private&&!m.crisis));
      if(received&&!blocked)liveHistory.current=[...liveHistory.current,{role:'user',content:text},{role:'assistant',content:reply}].slice(-8);
      if(blocked==='underage'){put('age',false);put('ageDenied',true);setAgeDenied(true);setAccepted(false);setModeNote('Гру можна відкрити, лише якщо тобі є 18 років.');return}
-     animate(reply,false,resultLanguage,wave);
+     if(onCallReply)onCallReply({...assistant,wave});
+     else animate(reply,false,resultLanguage,wave);
    }finally{requesting.current=false;setSending(false)}
  }
  function abortRecording(){
@@ -350,6 +390,7 @@ function App(){
    finally{setMemoryBusy(false)}
  }
  if(!accepted)return <main className="app gate">{notice}<header className="top"><div className="brand"><Mark/><span>{t('тихо вдома')}<small>{t('ІНТЕРАКТИВНА 3D-КІМНАТА')}</small></span></div></header><div className="gate-art" aria-hidden="true"><i/><b/><span>☾</span></div><div className="gate-body"><LanguagePicker value={prefs.language} change={v=>updatePrefs('language',v)} t={t}/><div className="eyebrow"><span className="tag">18+</span> {t('ПЕРЕД ТИМ ЯК УВІЙТИ')}</div><h1>{t('Тихий вечір починається тут.')}</h1><p>{t('Затишна кімната і віртуальний компаньйон. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.')}</p><button className="primary" disabled={ageDenied} onClick={()=>{put('age',true);setAccepted(true)}}>{t('Мені є 18')} <ArrowRight size={19}/></button><button className="plain" onClick={()=>setModeNote('Гру можна відкрити, лише якщо тобі є 18 років.')}>{t('Мені немає 18')}</button>{(modeNote||ageDenied)&&<p role="status">{t(modeNote||'Гру можна відкрити, лише якщо тобі є 18 років.')}</p>}</div></main>;
+ if(call) return <Suspense fallback={<main style={{position:'fixed',inset:0,background:'#1a2220'}}><img className="scene-startup-portrait" src={portraitSource(who)} alt=""/></main>}><VideoCall incoming={call==='incoming'} avatar={who} Room={Room} t={t} onReply={sendMessage} onClose={()=>{setCall(null);requestAnimationFrame(()=>document.querySelector('.video-call-entry')?.focus({preventScroll:true}))}}/></Suspense>;
  const make=view==='create';
  const persona=personaFor(who.gender,ui);
  return <main className={'app '+(make?'creator':'home')+(panel?' has-panel':'')} onClickCapture={primeRoomAudio}>
@@ -373,6 +414,7 @@ function App(){
   </section>:<>
    <section className="home-body">
      <div className="room-title"><div><div className="eyebrow"><span className="dot"/> {a?t('РАЗОМ')+' · '+a.n+'/05':t('ХВИЛИНА ДЛЯ СЕБЕ')}</div><h1 tabIndex={-1}>{a?a.title:t('{name} вдома',{name:who.name})}</h1></div><button className="ic ghost" data-sound-toggle aria-pressed={config.voice} aria-label={nativeSound?t(config.voice?'Вимкнути озвучку':'Увімкнути озвучку'):t(config.voice?'Вимкнути звук':'Увімкнути звук')} onClick={()=>{const next={...config,voice:!config.voice};roomAudio(next.voice);setConfig(next);put('server',{url:next.url,voice:next.voice});if(!next.voice)stopSpeech();else animate(a?.say||t('Привіт! Добре, що ти тут.'),true,ui)}}>{config.voice?<Volume2 size={20}/>:<VolumeX size={20}/>}</button></div>
+     {!a&&<button type="button" className="primary video-call-entry" onClick={()=>openCall('outgoing')}><Video size={20}/> {who.name==='Міра'?t('Подзвонити Мірі'):t('Подзвонити: {name}',{name:who.name})}</button>}
      <p className="room-copy">{a?<><span className="quote">“</span>{acted===a.id?a.answer:a.say}</>:t('Тут можна поговорити, провести вечір разом або просто відпочити.')}</p>
      {a&&acted!==a.id?<button className="primary" onClick={()=>completeActivity(a)}><span><Sparkles size={18}/> {a.cta}</span><ArrowRight size={19}/></button>:<button className="primary" onClick={e=>openPanel('chat',e)}><span><MessageCircle size={18}/> {t('Поговорити')}</span><ArrowUp size={19}/></button>}
    </section>
@@ -420,7 +462,7 @@ function App(){
         </dl>
       </details>
       <ActivityJournal entries={journal} activities={activities} onClear={clearJournal} t={t} lang={ui}/>
-      <ReminderSettings t={t}/>
+      <div className="video-call-invite-settings"><button type="button" className="plain" aria-pressed={eveningCalls} onClick={toggleEveningCalls}>{t('Вечірній відеодзвінок')}</button>{inviteStatus&&<p role="status">{t(inviteStatus)}</p>}</div><ReminderSettings t={t}/>
       <MemorySettings t={t} memory={memory} remoteFacts={remoteFacts} remoteStatus={t(remoteStatus)} onRemove={removeFact} onClear={resetMemory} busy={memoryBusy||sending}/>
       <a className="settings-note" href="./privacy.html">{t('Політика конфіденційності')}</a>
       {modeNote&&<div role="status" className="settings-note">{t(modeNote)}</div>}

@@ -10,12 +10,13 @@ const pulse = (t, up, hold, down) => smooth(0, up, t) * (1 - smooth(hold, down, 
 export function createFaceMotion(random = Math.random) {
   const state = {
     blinkLeft: 0, blinkRight: 0, gazeX: 0, gazeY: 0, breath: 0,
-    smile: 0, open: 0, wide: 0, round: 0, source: 'idle', level: 0,
+    smile: 0, open: 0, wide: 0, round: 0, source: 'idle', level: 0, nod: 0, tilt: 0,
   }
   let t = 0, nextBlink = 3 + random() * 3, blinkAt = -1, blinkWasClosed = true
   let nextGaze = 0.8 + random() * 1.4, lookX = 0, lookY = 0
   let greetingAt = -10, speakingAt = 0, lastSource = 'idle'
-  function step(elapsed, speech, reduced = false) {
+  let callPhase, callPhaseStarted = 0, callExpression = 0
+  function step(elapsed, speech, reduced = false, call = null) {
     const dt = clamp(Number(elapsed) || 0, 0, .25)
     t += dt
     if (t >= nextBlink) {
@@ -36,8 +37,10 @@ export function createFaceMotion(random = Math.random) {
       lookY = (.55 - random()) * .059
       nextGaze = t + .92 + random() * 2.45
     }
-    state.gazeX = blend(state.gazeX, reduced ? 0 : lookX * (1 - state.blinkLeft), dt, .085)
-    state.gazeY = blend(state.gazeY, reduced ? 0 : lookY * (1 - state.blinkLeft), dt, .093)
+    // Keep eyes predominantly on the call lens without freezing micro-saccades.
+    const gazeRange = call ? .24 : 1
+    state.gazeX = blend(state.gazeX, reduced ? 0 : lookX * gazeRange * (1 - state.blinkLeft), dt, .085)
+    state.gazeY = blend(state.gazeY, reduced ? 0 : lookY * gazeRange * (1 - state.blinkLeft), dt, .093)
     state.breath = reduced ? 0 : .5 - .5 * Math.cos(Math.PI * 2 * t / 4.65)
     const source = speech?.source ?? 'idle'
     const level = clamp(Number(speech?.level) || 0)
@@ -51,7 +54,19 @@ export function createFaceMotion(random = Math.random) {
     const vowel = Math.sin((t - speakingAt) * 13.4 + Math.sin((t - speakingAt) * 7.3) * .91)
     state.wide = state.open * (.15 + .22 * smooth(-.75, .8, vowel))
     state.round = state.open * (.080 + .26 * smooth(-.8, .68, -vowel))
-    state.smile = .48 * pulse(t - greetingAt, .41, 1.32, 2.14) * (1 - .66 * state.open)
+    const phase=call?.phase
+    if(phase!==callPhase){callPhase=phase;callPhaseStarted=t}
+    const phaseAge=t-callPhaseStarted
+    const listening=phase==='listening', talking=phase==='speaking'
+    const emotion=call?.emotion
+    const smiling=call?(emotion==='happy'?.42:emotion==='warm'?.25:emotion==='concerned'?0:.07)+(listening?.026:0):0
+    callExpression=blend(callExpression,smiling,dt,.19)
+    state.smile = (.48 * pulse(t - greetingAt, .41, 1.32, 2.14) + callExpression) * (1 - .66 * state.open)
+    // A soft acknowledgement at the start of speech and during sustained listening.
+    const nodTarget=listening?.084*pulse(phaseAge%3.8,.26,.38,.76):talking?.037*pulse(phaseAge,.15,.25,.56):0
+    const tiltTarget=emotion==='concerned'?.038:emotion==='happy'?-.024:0
+    state.nod=blend(state.nod,reduced?0:nodTarget,dt,.075)
+    state.tilt=blend(state.tilt,reduced?0:tiltTarget,dt,.20)
     return state
   }
   return {state, step, greet(){greetingAt = t}}
@@ -98,12 +113,12 @@ export function sampleFaceBindings(bindings) {
     for (let i=0;i<keys.length;i++) base[i] = weights[keys[i][0]]
 }
 
-export function applyFaceMotion(bindings, frame, speaking, talkClip, greet) {
+export function applyFaceMotion(bindings, frame, speaking, talkClip, greet, call = false) {
   const speechOwnsMouth = speaking || talkClip || frame.source !== 'idle' || frame.open > .009
   for (const [weights, keys] of bindings) for (const [index, channel] of keys) {
     if (channel === 'blinkLeft' || channel === 'blinkRight') weights[index] = frame[channel]
     else if (channel === 'smile') {
-      if (greet || speechOwnsMouth) weights[index] = frame.smile
+      if (greet || call || speechOwnsMouth) weights[index] = frame.smile
     } else if (speechOwnsMouth) weights[index] = frame[channel]
   }
 }
