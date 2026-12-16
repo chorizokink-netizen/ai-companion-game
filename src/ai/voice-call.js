@@ -120,8 +120,8 @@ export function createVoiceCall({
       if(session!==run)return;
       run.echo=echoAtSpeechStart();
       // Stop on detected speech without waiting for a final transcription.
-      interruptInternal();
-      if(external)onInterrupt();
+      const stoppedLocal=interruptInternal();
+      if(stoppedLocal||external)onInterrupt();
     };
     r.onresult=event=>{
       if(session!==run)return;
@@ -139,8 +139,8 @@ export function createVoiceCall({
       const text=finals.filter(line=>!echo||!resemblesCallEcho(line,echo)).join(' ').slice(0,800);
       if(!text)return;
       // Some engines omit speechstart. Interrupt here as a backstop.
-      interruptInternal();
-      if(external)onInterrupt();
+      const stoppedLocal=interruptInternal();
+      if(stoppedLocal||external)onInterrupt();
       disruptions=0;
       onUtterance(text);
     };

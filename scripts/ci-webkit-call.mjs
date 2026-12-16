@@ -5,6 +5,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {devices,expect,webkit} from '@playwright/test';
 
 const profiles=process.env.CALL_DEVICE?[process.env.CALL_DEVICE]:['iPhone 13','iPhone SE'];
+const avatars=process.env.CALL_AVATAR?[process.env.CALL_AVATAR]:['Міра','Марк'];
 const site=process.env.CALL_URL||'http://127.0.0.1:4175/ai-companion-game/';
 const artifacts=process.env.CALL_ARTIFACTS||'artifacts';
 await mkdir(artifacts,{recursive:true});
@@ -34,7 +35,7 @@ try{
    browserEnv.LP_NUM_THREADS=String(Math.min(4,Math.max(1,Math.floor(availableParallelism()/2))));
  }
  browser=await webkit.launch({env:browserEnv});
- for(const profile of profiles){
+ for(const profile of profiles)for(const avatar of avatars){
    const page=await browser.newPage({...devices[profile],locale:'uk-UA',serviceWorkers:'block'});
    const errors=[],turns=[],audioStarts=[];
    let returning=false;
@@ -101,7 +102,7 @@ try{
    await b('Мені є 18').tap();
    await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
    await page.evaluate(()=>document.addEventListener('click',()=>performance.mark('test:avatar-pick'),{once:true,capture:true}));
-   await b(profile==='iPhone SE'?'Марк':'Міра').tap();
+   await b(avatar).tap();
    await expect(active).toBeVisible({timeout:3000});
    await expect(active.locator('time')).toHaveText('00:00');
    await expect(caption).toContainText('Привіт!');
@@ -114,7 +115,7 @@ try{
    const canvas=page.locator('.companion-canvas[data-call-scene=true][data-scene-ready=true] canvas');
    await expect(canvas).toBeVisible({timeout:45000});
 
-   await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-hand-visible').length>0);
+   await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-hand-visible').length>0,undefined,{timeout:10000});
    const entered=await page.evaluate(()=>{
      const at=name=>performance.getEntriesByName(name)[0]?.startTime;
      const pick=at('test:avatar-pick');
@@ -160,7 +161,9 @@ try{
    expect(new Set(turns.map(body=>body.callId)).size).toBe(1);
    expect(turns[2].history).toHaveLength(2);
    expect(await page.evaluate(()=>callTest.localSpoken.length)).toBe(1);
-   await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:6000});
+   await expect(active).toHaveAttribute('data-call-phase','speaking');
+   await page.evaluate(()=>callTest.recognizer.onspeechstart());
+   await expect(active).toHaveAttribute('data-call-phase','listening',{timeout:2200});
    const sample=await canvas.evaluate(async el=>{
      await new Promise(resolve=>setTimeout(resolve,2000));
      const start=performance.now(), first=el.__callRenderedFrames;
@@ -177,10 +180,10 @@ try{
      return {fps:+(1000*frames.count/frames.elapsed).toFixed(2),rafFps:+(1000*frames.ticks/frames.elapsed).toFixed(2),
        dpr:frames.widths.map(width=>+(width/el.clientWidth).toFixed(2))};
    });
-   const label=profile==='iPhone SE'?'se':'13';
-   await writeFile(artifacts+'/fps-iphone-'+label+'.json',JSON.stringify({profile,...sample,physicalIPhoneVerified:false},null,2)+'\n');
-   console.log(JSON.stringify({profile,...sample,streamedTurns:turns.length,noErrors:!errors.length}));
-   expect(sample.fps,profile+' visible call draws per second').toBeGreaterThanOrEqual(30);
+   const label=(profile==='iPhone SE'?'se':'13')+'-'+(avatar==='Марк'?'mark':'mira');
+   await writeFile(artifacts+'/fps-iphone-'+label+'.json',JSON.stringify({profile,avatar,...sample,physicalIPhoneVerified:false},null,2)+'\n');
+   console.log(JSON.stringify({profile,avatar,...sample,streamedTurns:turns.length,noErrors:!errors.length}));
+   expect(sample.fps,profile+' '+avatar+' visible call draws per second').toBeGreaterThanOrEqual(30);
    await b('Увімкнути камеру').tap();
    await expect(page.locator('.video-call-self video')).toBeVisible();
    expect(await page.evaluate(()=>callTest.camera[0].audio)).toBe(false);
@@ -197,9 +200,9 @@ try{
    await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toHaveCount(0);
    await expect(b('Подзвонити знову')).toHaveCount(0);
    await expect(canvas).toBeVisible({timeout:20000});
-   await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-hand-visible').length>0);
+   await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-hand-visible').length>0,undefined,{timeout:10000});
    const returnWaveMs=await page.evaluate(()=>Math.round(performance.getEntriesByName('tykho:wave-hand-visible')[0].startTime));
-   console.log(JSON.stringify({profile,...entered,returnWaveMs,audio:'HTTPS WAV fixture; local speech stub'}));
+   console.log(JSON.stringify({profile,avatar,...entered,returnWaveMs,audio:'HTTPS WAV fixture; local speech stub'}));
    await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:6000});
    await expect(active).toHaveAttribute('data-call-connection','server-demo');
    expect(turns).toHaveLength(4);

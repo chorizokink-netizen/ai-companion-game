@@ -14,7 +14,7 @@ const hair=[
  {bone:'Ponytail3',type:'mix2',stiffness:200,damping:4,limits:[null,null,[null,.01],null]},
 ];
 const shapes=[...new Set(Object.values(oculus))].filter(x=>x!=='sil');
-const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:false,modelAlpha:false,lightAmbientIntensity:1.55,lightDirectIntensity:3.2,lightDirectColor:0xffe6d6,
+const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:1.25,lightDirectIntensity:2.3,lightDirectColor:0xffeee0,
  avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
  avatarIdleHeadMove:.22,avatarSpeakingHeadMove:.33,lipsyncLang:'uk',lipsyncModules:[]};
 const narrow={cameraDistance:.33,cameraX:0,cameraY:.84};
@@ -86,8 +86,8 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    let active=true,head,url,waveTimer,background;
    const waveBeats=[];
    const node=mount.current;
-   let rendered=0,lastShape,shortStart=0,shortFrames=0,tier=0,good=0;
-   const dprs=[.92,.76,.64,.54,.46,.39,.33,.29,.25,.22];
+   let rendered=0,lastShape,shortStart=0,shortFrames=0,tier=0,good=0,firstDraw=false;
+   const dprs=[.72,.62,.54,.47,.40,.34,.29];
    async function load(){
      try{
        // Await bytes before allocating WebGL; a dismissed call cannot leak a renderer.
@@ -110,7 +110,8 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        head.lipsync.uk=new LipsyncUk();
        // Upstream's eye callbacks rely on these state slots even on rigs that
        // use bones (rather than shapes) to aim the eyes.
-       for(const key of [...head.mtRandomized,'eyeBlinkLeft','eyeBlinkRight','browDownLeft','browDownRight','eyesLookDown','eyesClosed'])
+       for(const key of [...head.mtRandomized,'eyeBlinkLeft','eyeBlinkRight','browDownLeft','browDownRight','eyesLookDown','eyesLookUp','eyesClosed',
+         'eyeLookInLeft','eyeLookOutLeft','eyeLookInRight','eyeLookOutRight','browInnerUp'])
          if(!head.mtCustoms.includes(key))head.mtCustoms.push(key);
        head.camera.fov=17;head.camera.updateProjectionMatrix();
        await head.showAvatar({url,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk',
@@ -127,9 +128,19 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        const handPos=leftHand?.position.clone(),elbowPos=leftElbow?.position.clone();
        let waved=false,waveOn=true;
        head.render=()=>{
-         draw();
          if(!active||!head.renderer)return;
-         const canvas=head.renderer.domElement,now=performance.now();
+         const now=performance.now();
+         if(!shortStart)shortStart=now;
+         shortFrames++;
+         if(now-shortStart>780){
+           const fps=1000*shortFrames/(now-shortStart);shortStart=now;shortFrames=0;
+           if(fps<34&&tier<dprs.length-1){head.renderer.setPixelRatio(dprs[++tier]);good=0}
+           else if(fps>51&&tier>0&&++good>=15){head.renderer.setPixelRatio(dprs[--tier]);good=0}
+           else if(fps<48)good=0;
+         }
+         // Changing the backing size clears WebGL. Always do it before the draw.
+         draw();
+         const canvas=head.renderer.domElement;
          canvas.__callRenderedFrames=++rendered;
          if(waveOn&&!waved&&leftHand&&leftElbow){
            leftHand.getWorldPosition(handPos);leftElbow.getWorldPosition(elbowPos);
@@ -144,16 +155,14 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            }
          }
          if(import.meta.env.MODE==='review'){
-           const target=shapes.map(name=>[name,head.getValue('viseme_'+name)??0]).sort((a,b)=>b[1]-a[1])[0];
-           canvas.__callMouthProbe={rigReady:true,source:target[1]>.08?'viseme':'idle',viseme:target[0],open:target[1]};
+           let viseme=shapes[0],open=0;
+           for(const name of shapes){const strength=head.getValue('viseme_'+name)??0;if(strength>open){viseme=name;open=strength}}
+           canvas.__callMouthProbe={rigReady:true,source:open>.08?'viseme':'idle',viseme,open};
          }
-         if(!shortStart)shortStart=now;
-         shortFrames++;
-         if(now-shortStart>780){
-           const fps=1000*shortFrames/(now-shortStart);shortStart=now;shortFrames=0;
-           if(fps<34&&tier<dprs.length-1){head.renderer.setPixelRatio(dprs[++tier]);good=0}
-           else if(fps>51&&tier>0&&++good>=15){head.renderer.setPixelRatio(dprs[--tier]);good=0}
-           else if(fps<48)good=0;
+         if(!firstDraw){
+           firstDraw=true;
+           performance.mark('tykho:avatar-first-frame');performance.mark('tykho:wave-first-frame');
+           setReady(true);
          }
        };
        const api=sceneBridge(head,node,browserSpeech);bridge.current=api;
@@ -175,11 +184,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          else waveBeats.push(setTimeout(()=>{if(active)head.playGesture(name,1.1,false,105)},index*240));
        }
        head.lookAtCamera(1700);
-       requestAnimationFrame(()=>{
-         if(!active)return;
-         performance.mark('tykho:avatar-first-frame');performance.mark('tykho:wave-first-frame');
-         setReady(true);
-       });
        waveTimer=setTimeout(()=>{if(active){waveOn=false;head.setView('head',narrow);latest.current?.onWaveComplete?.()}},2000);
      }catch(error){
        if(!active)return;

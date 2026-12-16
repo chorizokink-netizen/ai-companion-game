@@ -6,6 +6,7 @@ import {readFile, readdir, writeFile} from 'node:fs/promises';
 import {posix,resolve} from 'node:path';
 import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
 import {makeBootPosters} from './scripts/boot-posters.mjs';
+import {compactTalkingHead} from './scripts/compact-talkinghead.mjs';
 
 
 import {manifestPath as manifestUrl} from './src/model-manifest.js';
@@ -54,7 +55,9 @@ function offlineRelease() {
       const modelHashes = Object.fromEntries(Object.entries(m.files).map(([file, info])=>[modelUrl(file),info.sha256]));
       const callModels={};
       for(const sex of ['female','male']){
-        const file='talkinghead/'+sex+'.glb', sha=digest(await readFile(resolve(out,file)));
+        const file='talkinghead/'+sex+'.glb', path=resolve(out,file);
+        await compactTalkingHead(path);
+        const sha=digest(await readFile(path));
         callModels[sex]=file+'?v='+sha.slice(0,12);
         modelHashes[callModels[sex]]=sha;
       }
@@ -89,10 +92,12 @@ function offlineRelease() {
 // animation, cameras, audio, or viseme implementation.
 function talkingHeadRendererOptions(){
   const target='new THREE.WebGLRenderer({ antialias: true, alpha: true })';
+  const environment=/const pmremGenerator = new THREE\.PMREMGenerator\( this\.renderer \);[\s\S]*?this\.scene\.environment = pmremGenerator\.fromScene\( new RoomEnvironment\(\) \)\.texture;/;
   return {name:'talkinghead-renderer-options',enforce:'pre',transform(code,id){
     if(!id.replaceAll('\\','/').includes('/@met4citizen/talkinghead/modules/talkinghead.mjs'))return;
-    if(!code.includes(target))throw Error('TalkingHead renderer options need review after dependency upgrade');
-    return {code:code.replace(target,"new THREE.WebGLRenderer({ antialias: this.opt.modelAntialias !== false, alpha: this.opt.modelAlpha !== false, powerPreference: 'high-performance' })"),map:null};
+    if(!code.includes(target)||!environment.test(code))throw Error('TalkingHead renderer options need review after dependency upgrade');
+    return {code:code.replace(target,"new THREE.WebGLRenderer({ antialias: this.opt.modelAntialias !== false, alpha: this.opt.modelAlpha !== false, powerPreference: 'high-performance' })")
+      .replace(environment,block=>"if (this.opt.modelEnvironment !== false) { "+block+" pmremGenerator.dispose(); }"),map:null};
   }};
 }
 export default defineConfig({base:'./',plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100}});
