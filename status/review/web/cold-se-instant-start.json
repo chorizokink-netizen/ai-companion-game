@@ -1,0 +1,171 @@
+{
+  "url": "http://127.0.0.1:4173/ai-companion-game/",
+  "profile": "Playwright WebKit / iPhone SE",
+  "results": [
+    {
+      "ms": 3511,
+      "marks": [
+        [
+          "tykho:boot-start",
+          11
+        ],
+        [
+          "tykho:main-ready",
+          81
+        ],
+        [
+          "tykho:avatar-assets-ready",
+          834
+        ],
+        [
+          "tykho:avatar-assembled",
+          838
+        ],
+        [
+          "tykho:avatar-first-frame",
+          3215
+        ]
+      ],
+      "models": [
+        "woman.glb",
+        "outfit-woman-home.glb"
+      ],
+      "resources": [
+        {
+          "file": "manifest.json?v=8",
+          "end": 15
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 19
+        },
+        {
+          "file": "woman.glb?v=6cd98e2eabf9",
+          "end": 21
+        },
+        {
+          "file": "manifest.json?v=8",
+          "end": 313
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 702
+        },
+        {
+          "file": "woman.glb?v=6cd98e2eabf9",
+          "end": 704
+        }
+      ]
+    },
+    {
+      "ms": 3698,
+      "marks": [
+        [
+          "tykho:boot-start",
+          8
+        ],
+        [
+          "tykho:main-ready",
+          65
+        ],
+        [
+          "tykho:avatar-assets-ready",
+          726
+        ],
+        [
+          "tykho:avatar-assembled",
+          1455
+        ],
+        [
+          "tykho:avatar-first-frame",
+          3444
+        ]
+      ],
+      "models": [
+        "woman.glb",
+        "outfit-woman-home.glb"
+      ],
+      "resources": [
+        {
+          "file": "manifest.json?v=8",
+          "end": 10
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 14
+        },
+        {
+          "file": "woman.glb?v=6cd98e2eabf9",
+          "end": 19
+        },
+        {
+          "file": "manifest.json?v=8",
+          "end": 641
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 645
+        },
+        {
+          "file": "woman.glb?v=6cd98e2eabf9",
+          "end": 651
+        }
+      ]
+    },
+    {
+      "ms": 3850,
+      "marks": [
+        [
+          "tykho:boot-start",
+          14
+        ],
+        [
+          "tykho:main-ready",
+          111
+        ],
+        [
+          "tykho:avatar-assets-ready",
+          1049
+        ],
+        [
+          "tykho:avatar-assembled",
+          1056
+        ],
+        [
+          "tykho:avatar-first-frame",
+          3581
+        ]
+      ],
+      "models": [
+        "woman.glb",
+        "outfit-woman-home.glb"
+      ],
+      "resources": [
+        {
+          "file": "manifest.json?v=8",
+          "end": 18
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 23
+        },
+        {
+          "file": "woman.glb?v=6cd98e2eabf9",
+          "end": 24
+        },
+        {
+          "file": "manifest.json?v=8",
+          "end": 378
+        },
+        {
+          "file": "woman.glb?v=6cd98e2eabf9",
+          "end": 760
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 759
+        }
+      ]
+    }
+  ]
+}

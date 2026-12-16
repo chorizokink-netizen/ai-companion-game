@@ -58,10 +58,9 @@ self.addEventListener('install', event => event.waitUntil((async () => {
       checked(absolute('index.html'), release.shellHash),
       checked(manifestUrl, release.manifestHash)
     ]);
-    const html = await page.clone().text();
-    const files = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
-      .map(match => new URL(match[1], root)).filter(inScope).map(url => url.href);
-    const shell = [...new Set([...files, ...paths.slice(1).map(absolute), ...release.buildAssets.map(absolute)])];
+    // The build enumerates its assets. Do not scrape HTML: the tiny inline
+    // bootstrap contains JavaScript string templates that look like links.
+    const shell = [...new Set([...paths.slice(1), ...release.buildAssets].map(absolute))];
     // This cache isn't used until the complete install finishes; model and
     // shell failures leave the previous version working.
     await Promise.all([

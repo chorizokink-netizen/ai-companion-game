@@ -70,3 +70,12 @@ html[data-web-keyboard] .app .sheet.chat {
 html[data-web-keyboard] .sheet-handle { display:none; }
 html[data-web-keyboard] .sheet-head { padding-top:2px; padding-bottom:3px; }
 html[data-web-keyboard] .settings-form { min-height:0; }
+
+/* A matching offline-ready portrait stays visible until the canvas has drawn. */
+.scene-startup-portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;background:#34443a;pointer-events:none}
+.scene-loader>.scene-startup-portrait{opacity:1}
+.scene-loader:has(>.scene-startup-portrait) .scene-load-art{display:none}
+.scene-loader:has(>.scene-startup-portrait){align-content:end;background:#34443a}
+.scene-loader:has(>.scene-startup-portrait)>:not(img){position:relative;text-shadow:0 1px 5px #090e0a,0 1px 6px #090e0a}
+.scene-loader:has(>.scene-startup-portrait)::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#121a13db);z-index:0;pointer-events:none}
+.scene-loader:has(>.scene-startup-portrait)>:not(img){z-index:1}

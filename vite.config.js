@@ -3,20 +3,31 @@ import react from '@vitejs/plugin-react';
 import sharp from 'sharp';
 import {createHash} from 'node:crypto';
 import {readFile, readdir, writeFile} from 'node:fs/promises';
-import {resolve} from 'node:path';
+import {posix,resolve} from 'node:path';
 import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
-import {startupPreloads} from './scripts/startup-preloads.mjs';
+import {makeBootPosters} from './scripts/boot-posters.mjs';
+
 
 function offlineRelease() {
-  let out;
+  let out,root;
   return {
     name: 'tykho-offline-release',
     apply: 'build',
-    configResolved(config) { out = resolve(config.root, config.build.outDir); },
+    configResolved(config) { root=config.root;out=resolve(root,config.build.outDir); },
     async closeBundle() {
       const digest = data => createHash('sha256').update(data).digest('hex');
       const htmlPath=resolve(out,'index.html');
       let html=await readFile(htmlPath);
+      const posters=await makeBootPosters(root);
+      // The shell and its tiny binding code share the HTML response. The
+      // main game, CSS, Three.js and all models stay off the consent path.
+      const source=html.toString();
+      const bootstrap=source.match(/<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/);
+      if(!bootstrap)throw Error('Startup entry bundle missing');
+      const bundle=await readFile(resolve(out,bootstrap[1]),'utf8');
+      const dir=posix.dirname(bootstrap[1]);
+      const code=bundle.replace(/(["'])\.\/([A-Za-z0-9_-]+\.(?:js|css))\1/g,(_,quote,file)=>quote+dir+'/'+file+quote);
+      html=Buffer.from(source.replace(bootstrap[0],()=>'<script type="module">'+code+'</script>'));
       const workerPath = resolve(out, 'sw.js');
       const worker = await readFile(workerPath, 'utf8');
       const manifestPath = resolve(out, 'models/manifest.json');
@@ -40,10 +51,6 @@ function offlineRelease() {
       const modelUrl = file => 'models/' + file + '?v=' + (m.files[file]?.sha256?.slice(0,12) ?? m.schemaVersion);
       const modelHashes = Object.fromEntries(Object.entries(m.files).map(([file, info])=>[modelUrl(file),info.sha256]));
       const defaultCharacter = m.characters.woman;
-      const preload=['models/manifest.json?v=8',modelUrl(defaultCharacter.file),
-        modelUrl(defaultCharacter.outfits[defaultCharacter.default.outfit].file)];
-      html=Buffer.from(html.toString().replace('</head>',startupPreloads(preload)+'</head>'));
-      await writeFile(htmlPath,html);
       const minimalModels = [m.room.file, m.room.lightmap.file, m.room.windowView?.file, m.interactionProps.file,
         defaultCharacter.file, defaultCharacter.outfits[defaultCharacter.default.outfit].file].filter(Boolean).map(modelUrl);
       const avatars=Object.fromEntries(Object.entries(m.characters).map(([id,spec])=>[id,{
@@ -55,6 +62,13 @@ function offlineRelease() {
       const buildAssets = (await readdir(resolve(out, 'assets'), {recursive:true,withFileTypes:true}))
         .filter(entry => entry.isFile())
         .map(entry => (entry.parentPath ?? entry.path).slice(out.length + 1).replaceAll('\\','/') + '/' + entry.name);
+      const modules=buildAssets.filter(path=>/^assets\/(main|Room)-.*\.js$/.test(path));
+      html=Buffer.from(html.toString().replace('</head>',[
+        '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,avatars})+'</script>',
+        '</head>'
+      ].join('')));
+      await writeFile(htmlPath,html);
       const release = {
         id: digest(Buffer.concat([html, manifest, Buffer.from(worker)])).slice(0,20),
         shellHash: digest(html),

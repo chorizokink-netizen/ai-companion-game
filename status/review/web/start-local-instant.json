@@ -1,0 +1,64 @@
+[
+  {
+    "device": "iPhone 13",
+    "url": "http://127.0.0.1:4173/ai-companion-game/",
+    "agePaint": 601,
+    "nav": [
+      {
+        "ttfb": 5,
+        "end": 7,
+        "dom": 12,
+        "transfer": 37976
+      }
+    ],
+    "resource": [
+      {
+        "path": "/ai-companion-game/manifest.webmanifest",
+        "s": 9,
+        "ttfb": 9,
+        "end": 9,
+        "transfer": 706,
+        "body": 406
+      }
+    ],
+    "responses": {
+      "/ai-companion-game/": {
+        "status": 200
+      },
+      "/ai-companion-game/manifest.webmanifest": {
+        "status": 200
+      }
+    }
+  },
+  {
+    "device": "iPhone SE",
+    "url": "http://127.0.0.1:4173/ai-companion-game/",
+    "agePaint": 496,
+    "nav": [
+      {
+        "ttfb": 3,
+        "end": 4,
+        "dom": 10,
+        "transfer": 37976
+      }
+    ],
+    "resource": [
+      {
+        "path": "/ai-companion-game/manifest.webmanifest",
+        "s": 7,
+        "ttfb": 9,
+        "end": 9,
+        "transfer": 706,
+        "body": 406
+      }
+    ],
+    "responses": {
+      "/ai-companion-game/": {
+        "status": 200
+      },
+      "/ai-companion-game/manifest.webmanifest": {
+        "status": 200
+      }
+    }
+  }
+]

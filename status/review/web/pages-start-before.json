@@ -1,0 +1,148 @@
+[
+  {
+    "device": "iPhone 13",
+    "url": "https://chorizokink-netizen.github.io/ai-companion-game/",
+    "agePaint": 12158,
+    "nav": [
+      {
+        "ttfb": 6056,
+        "end": 6073,
+        "dom": 10839,
+        "transfer": 1140
+      }
+    ],
+    "resource": [
+      {
+        "path": "/ai-companion-game/manifest.webmanifest",
+        "s": 6080,
+        "ttfb": 6228,
+        "end": 6229,
+        "transfer": 545,
+        "body": 245
+      },
+      {
+        "path": "/ai-companion-game/assets/index-WpHBHzl_.js",
+        "s": 6081,
+        "ttfb": 6548,
+        "end": 6598,
+        "transfer": 406138,
+        "body": 405838
+      },
+      {
+        "path": "/ai-companion-game/assets/index-BFA-miPR.css",
+        "s": 6082,
+        "ttfb": 10781,
+        "end": 10782,
+        "transfer": 6517,
+        "body": 6217
+      }
+    ],
+    "responses": {
+      "/ai-companion-game/": {
+        "cache": "max-age=600",
+        "age": "0",
+        "encoding": "gzip",
+        "via": "1.1 varnish",
+        "etag": "W/\"6b21ef72-598\"",
+        "status": 200
+      },
+      "/ai-companion-game/manifest.webmanifest": {
+        "cache": "max-age=600",
+        "age": "0",
+        "encoding": "gzip",
+        "via": "1.1 varnish",
+        "etag": "W/\"6b21ef72-18a\"",
+        "status": 200
+      },
+      "/ai-companion-game/assets/index-WpHBHzl_.js": {
+        "cache": "max-age=600",
+        "age": "0",
+        "encoding": "gzip",
+        "via": "1.1 varnish",
+        "etag": "W/\"6b21ef72-152a3d\"",
+        "status": 200
+      },
+      "/ai-companion-game/assets/index-BFA-miPR.css": {
+        "cache": "max-age=600",
+        "age": "0",
+        "encoding": "gzip",
+        "via": "1.1 varnish",
+        "etag": "W/\"6b21ef72-581c\"",
+        "status": 200
+      }
+    }
+  },
+  {
+    "device": "iPhone SE",
+    "url": "https://chorizokink-netizen.github.io/ai-companion-game/",
+    "agePaint": 11839,
+    "nav": [
+      {
+        "ttfb": 4693,
+        "end": 4704,
+        "dom": 10825,
+        "transfer": 1140
+      }
+    ],
+    "resource": [
+      {
+        "path": "/ai-companion-game/manifest.webmanifest",
+        "s": 4709,
+        "ttfb": 4728,
+        "end": 4728,
+        "transfer": 545,
+        "body": 245
+      },
+      {
+        "path": "/ai-companion-game/assets/index-BFA-miPR.css",
+        "s": 4710,
+        "ttfb": 10680,
+        "end": 10681,
+        "transfer": 6517,
+        "body": 6217
+      },
+      {
+        "path": "/ai-companion-game/assets/index-WpHBHzl_.js",
+        "s": 4710,
+        "ttfb": 10725,
+        "end": 10778,
+        "transfer": 406138,
+        "body": 405838
+      }
+    ],
+    "responses": {
+      "/ai-companion-game/": {
+        "cache": "max-age=600",
+        "age": "11",
+        "encoding": "gzip",
+        "via": "1.1 varnish",
+        "etag": "W/\"6b21ef72-598\"",
+        "status": 200
+      },
+      "/ai-companion-game/manifest.webmanifest": {
+        "cache": "max-age=600",
+        "age": "11",
+        "encoding": "gzip",
+        "via": "1.1 varnish",
+        "etag": "W/\"6b21ef72-18a\"",
+        "status": 200
+      },
+      "/ai-companion-game/assets/index-BFA-miPR.css": {
+        "cache": "max-age=600",
+        "age": "0",
+        "encoding": "gzip",
+        "via": "1.1 varnish",
+        "etag": "W/\"6b21ef72-581c\"",
+        "status": 200
+      },
+      "/ai-companion-game/assets/index-WpHBHzl_.js": {
+        "cache": "max-age=600",
+        "age": "0",
+        "encoding": "gzip",
+        "via": "1.1 varnish",
+        "etag": "W/\"6b21ef72-152a3d\"",
+        "status": 200
+      }
+    }
+  }
+]
