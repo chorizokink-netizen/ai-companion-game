@@ -44,8 +44,8 @@ function offlineRelease() {
         modelUrl(defaultCharacter.outfits[defaultCharacter.default.outfit].file)];
       html=Buffer.from(html.toString().replace('</head>',startupPreloads(preload)+'</head>'));
       await writeFile(htmlPath,html);
-      const minimalModels = [m.room.file, m.room.lightmap.file, m.room.windowView?.file, m.interactionProps.file,
-        defaultCharacter.file, defaultCharacter.outfits[defaultCharacter.default.outfit].file].filter(Boolean).map(modelUrl);
+      const call=m.call
+      const minimalModels = call?[call.roomPlate,call.grain].filter(Boolean).map(modelUrl):[]
       const avatars=Object.fromEntries(Object.entries(m.characters).map(([id,spec])=>[id,{
         base:modelUrl(spec.file),
         hair:Object.fromEntries(Object.entries(spec.hairStyles).filter(([,h])=>h.file).map(([key,h])=>[key,modelUrl(h.file)])),
@@ -63,7 +63,8 @@ function offlineRelease() {
         customFace:m.customization?.faceFile?modelUrl(m.customization.faceFile):null,
         maleAgeTexture:m.customization?.maleAgeTexture?modelUrl(m.customization.maleAgeTexture):null,
         pet:m.pet?.file?modelUrl(m.pet.file):null,
-        call:m.call?{portraitOutfit:m.call.portraitOutfit,shared:[m.call.motion,m.call.visemes,m.call.expressions].map(modelUrl),
+        call:m.call?{portraitOutfit:m.call.portraitOutfit,shared:[m.call.motion,m.call.visemes,m.call.roomPlate,m.call.grain].filter(Boolean).map(modelUrl),
+          expressions:Object.fromEntries(Object.entries(m.call.expressions).map(([k,f])=>[k,modelUrl(f)])),
           details:Object.fromEntries(Object.entries(m.call.faceAtlas).map(([k,f])=>[k,modelUrl(f)])),
           surfaces:Object.fromEntries(Object.entries(m.call.surface??{}).map(([k,f])=>[k,modelUrl(f)])),
           browFibres:m.call.browFibres?modelUrl(m.call.browFibres):null}:null,

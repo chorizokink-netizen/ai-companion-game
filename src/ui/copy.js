@@ -3,6 +3,9 @@ import {settingsCopy} from './settings-copy.js';
 
 // Ukrainian is the source locale. UI copy is separate from user content and chat language.
 const rows = [
+ ['Натисни «Поговорити», щоб почати відеодзвінок. Можеш написати повідомлення або продиктувати його через мікрофон.','Wybierz „Porozmawiaj”, aby rozpocząć rozmowę wideo. Możesz napisać wiadomość lub podyktować ją do mikrofonu.','Choose “Talk” to start a video call. You can type a message or dictate it with the microphone.'],
+ ['Увімкни голос','Włącz głos','Turn on voice'],
+ ['У налаштуваннях можна ввімкнути озвучення відповідей або залишити розмову в тексті.','W ustawieniach możesz włączyć głosowe odpowiedzi albo pozostać przy rozmowie tekstowej.','In Settings, turn on spoken replies or keep the conversation in text.'],
  ['Кіт','Kot','Cat'], ['Домашній улюбленець','Zwierzaczek','Pet companion'],
  ['Забарвлення кота','Umaszczenie kota','Cat coat'],
  ['Рудий','Rudy','Ginger'], ['Сірий таббі','Szary pręgowany','Gray tabby'], ['Чорно-білий','Czarno-biały','Black and white'],

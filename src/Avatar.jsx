@@ -16,6 +16,7 @@ import ActivitySet from './ActivitySet.jsx'
 import {useLifeJourney} from './useLifeJourney.js'
 import {createEmotionBlend,emotionLook,gestureFor} from './lifeConversation.js'
 import {attachEmotionMorphs,attachFaceMorphLayer} from './emotionMorphAssets.js'
+import {callGaze,reactionEmotion} from './callPresence.js'
 import {applyCallSurface,callFiberFinish,callSkinFinish,upperBodyGeometry} from './callAppearance.js'
 import {createVisemeClock,visemeNames} from './ai/visemes.js'
 import {readSpeechVisemes} from './ai/voice.js'
@@ -387,7 +388,8 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique,c
       const key=o===body?(male?'Skin_M_sport':'Skin_F_sport'):o.name
       const edited=applyCallSurface(o.geometry,callSurface?.[key],o.morphTargetDictionary)
       if(edited!==o.geometry){o.geometry=edited;ownedGeometry.push(edited)}
-      const upper=upperBodyGeometry(o.geometry)
+      const arms=new Set(o.skeleton?.bones.flatMap((b,i)=>/^[LR]_(?:UpperArm|Forearm|Hand|Thumb|Index|Middle|Ring|Pinky)/.test(b.name)?[i]:[]))
+      const upper=upperBodyGeometry(o.geometry,1.19,arms)
       if(upper!==o.geometry){o.geometry=upper;ownedGeometry.push(upper)}
     })
   }
@@ -490,7 +492,7 @@ export function preloadAvatar(manifest,avatar){
   return readAvatarFiles(avatarAssets(manifest,avatar).files)
 }
 
-export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,journey,travelling=false,pack,speechCue,reviewEmotion,reviewGesture,reviewFaceStill=false,teaScenery=false,faceEditor=false,petClip,seatedPet=false,petStill=false,petReplay=0,petClock,call=false,callTexture,callMotions,callVisemes,callReview,callSurface,callBrow}){
+export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,journey,travelling=false,pack,speechCue,reviewEmotion,reviewGesture,reviewFaceStill=false,teaScenery=false,faceEditor=false,petClip,seatedPet=false,petStill=false,petReplay=0,petClock,call=false,callTexture,callMotions,callVisemes,callReview,callSurface,callBrow,callBeat,onCallBeatEnd}){
   const {male,spec,style,outfitSpec,files}=avatarAssets(manifest,avatar)
   const [base,outfit,groom]=use(readAvatarFiles(files))
   const physique=call?undefined:avatar?.physique
@@ -616,6 +618,9 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     preference.addEventListener?.('change',update)
     return()=>preference.removeEventListener?.('change',update)
   },[])
+  const beat=callReview?.beat??callBeat
+  const beatName=beat?.name??beat
+  const presenceClock=useRef(0),lastCompletedBeat=useRef(null)
   useLayoutEffect(()=>{if(greeting)actor.face.greet()},[actor,greeting])
   useLayoutEffect(()=>{
     if(travelling)return
@@ -623,7 +628,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     const held=actor.holdTravelPose
     const name=manifest.animations.includes(wanted)?wanted:'idle'
     const assetClip=base.animations.find(c=>c.name===name)
-    const callPose=callMotions?.animations.find(a=>a.name===(speaking?'call_speak':'call_listen'))
+    const callPose=callMotions?.animations.find(a=>a.name===('call_'+(beatName??(speaking?'speak':'listen'))))
     const source=callPose||petClip||activityMotion||(name==='drink_tea'?makeSeatedTea(base.animations):name==='watch_movie'?makeMovieWatch(assetClip):assetClip)
     if(!source)return
     actor.heightRig.restore()
@@ -655,11 +660,12 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
       return
     }
     next.reset().setEffectiveWeight(1).setEffectiveTimeScale(1).play()
+    if(callPose&&beatName){next.setLoop(LoopOnce,1);next.clampWhenFinished=true}
     const sameActor=previous?.actor===actor
     // The travel tracks already finish in the opening pose of the seated activity.
     previous?.oldAction?.stop()
     const oldAction=sameActor&&previous.station===station&&!activityMotion&&!Number.isFinite(phase)?previous.next:null
-    if(oldAction)next.crossFadeFrom(oldAction,.22,false)
+    if(oldAction&&!(callPose&&Number.isFinite(callReview?.phase)))next.crossFadeFrom(oldAction,.22,false)
     else if(sameActor&&previous.next!==next)previous.next.stop()
     if(Number.isFinite(phase))next.time=MathUtils.clamp(phase,0,.999)*source.duration
     if(callPose&&Number.isFinite(callReview?.phase))next.time=MathUtils.clamp(callReview.phase,0,.999)*source.duration
@@ -670,7 +676,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     sampleFaceBindings(actor.bindings)
     if(actor.chest)actor.chestBase.copy(actor.chest.quaternion)
     actor.heightRig.apply(avatar.height,{station,moving:false})
-  },[actor,base,wanted,manifest,phase,station,activityMotion,travelling,journey?.settled,petClip,seatedPet,petStill,petReplay,avatar.height,call,callMotions,callReview,speaking])
+  },[actor,base,wanted,manifest,phase,station,activityMotion,travelling,journey?.settled,petClip,seatedPet,petStill,petReplay,avatar.height,call,callMotions,callReview,speaking,beatName,beat])
   useEffect(()=>{onReady?.()},[actor,onReady])
   const auditAppearance=(node,blink)=>{
     node.dataset.customFace=customControl.current?'active':needsFace?'loading':'default'
@@ -701,7 +707,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
       if((latestReview||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1')auditAppearance(gl.domElement,0)
       return
     }
-    const step=Math.min(dt,.06)
+    const step=Math.min(dt,call?.10:.06)
     actor.heightRig.restore()
     restoreFaceBindings(actor.bindings)
     if(actor.chest)actor.chest.quaternion.copy(actor.chestBase)
@@ -748,15 +754,24 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     customControl.current?.restore()
     sampleFaceBindings(actor.bindings)
     const motion=actor.face.step(dt,readSpeechLevel(),reducedMotion.current)
-    const emotionTarget=reviewEmotion??(speaking&&!moving?speechCue?.emotion:null)
+    const action=active.current?.next
+    const actionPhase=action?action.time/action.getClip().duration:0
+    if(callBeat?.id!=null&&!callReview?.beat&&actionPhase>=.99&&
+      action?.getClip().name==='call_'+callBeat.name&&lastCompletedBeat.current!==callBeat.id){
+      lastCompletedBeat.current=callBeat.id
+      onCallBeatEnd?.(callBeat)
+    }
+    const wantedReaction=beatName&&actionPhase<.69?reactionEmotion(beatName):null
+    const emotionTarget=reviewEmotion??(speaking&&!moving?speechCue?.emotion:wantedReaction)
     const weights=blend.step(emotionControl.current?emotionTarget:null,step)
     if(call&&speaking&&visemeLayer.current){
       emotionControl.current?.set({...weights,joy:weights.joy*.54,shySmile:weights.shySmile*.64,surprise:weights.surprise*.37,sadness:weights.sadness*.65})
-    }else emotionControl.current?.set(weights)
+    }else if(call&&beatName==='surprise'&&!reviewEmotion)emotionControl.current?.set({...weights,surprise:weights.surprise*.59})
+    else emotionControl.current?.set(weights)
     // The Blender surprise key opens the jaw on its own. Leave room for
     // animated syllables, without stacking two full-open shapes.
     const jaw=1-.48*weights.surprise
-    if(reviewEmotion||reviewFaceStill||callReview?.mouth){
+    if(reviewEmotion||reviewFaceStill||callReview?.mouth||Number.isFinite(callReview?.phase)){
       motion.blinkLeft=motion.blinkRight=0
     }
     if(reviewEmotion)motion.smile=0 // Isolate the stock expression from the entrance greeting.
@@ -793,8 +808,20 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
       const yaw=Math.atan2(gazeTmp.cross.crossVectors(gazeTmp.front,gazeTmp.world).dot(gazeTmp.up),gazeTmp.front.dot(gazeTmp.world))
       towardCamera=MathUtils.clamp(yaw,-.45,.45)*.15*(1-cueLook.attention)
     }
-    actor.gaze.value.set(motion.gazeX*sceneGaze+(cueLook.x+towardCamera)*blink,
-      motion.gazeY*sceneGaze+(cueLook.y-(call&&male?.052:0))*blink)
+    let away=false
+    if(call){
+      presenceClock.current+=step
+      const head=actor.bones.get('Head')
+      head.getWorldPosition(gazeTmp.from)
+      head.getWorldQuaternion(gazeTmp.rotation).invert()
+      gazeTmp.world.copy(camera.position).sub(gazeTmp.from).normalize().applyQuaternion(gazeTmp.rotation)
+      const camYaw=MathUtils.clamp(Math.atan2(gazeTmp.world.x,gazeTmp.world.z),-.17,.17)
+      const focus=callGaze(Number.isFinite(callReview?.phase)?callReview.phase*5.4:presenceClock.current,beatName,actionPhase)
+      const strength=reducedMotion.current?.45:1
+      actor.gaze.value.set((camYaw*.62+focus.x*strength)*blink,(-(male?.048:.018)+focus.y*strength)*blink)
+      away=focus.away
+    }else actor.gaze.value.set(motion.gazeX*sceneGaze+(cueLook.x+towardCamera)*blink,
+      (motion.gazeY*sceneGaze+cueLook.y)*blink)
     if((latestReview||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
       if((latestReview||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')auditAppearance(gl.domElement,motion.blinkLeft)
       if(emotionTarget&&emotionControl.current){
@@ -813,6 +840,8 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
       d.callMotionTime=(active.current?.next?.time??0).toFixed(3)
       d.callTriangles=String(gl.info.render.triangles)
       d.callBlink=motion.blinkLeft.toFixed(3)
+      d.callFocus=away?'away':'camera'
+      d.callReaction=emotionTarget??'neutral'
     }
     if(actor.chest){
       actor.chestBase.copy(actor.chest.quaternion)

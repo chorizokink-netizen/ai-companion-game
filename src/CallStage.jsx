@@ -7,6 +7,7 @@ import {heightScale} from './avatarCustomization.js'
 import {getManifest} from './Room.jsx'
 import {loadMaleAgeMap} from './maleAgeFinish.js'
 import {MobileFrameBudget,callPixelTiers} from './MobileFrameBudget.jsx'
+import {callBeats} from './callPresence.js'
 import {visemeNames} from './ai/visemes.js'
 import SceneLoading from './SceneLoading.jsx'
 
@@ -39,7 +40,7 @@ function readCallBundle(manifest,male){
   }
   const key=unpack(spec.faceAtlas?.[male?'man':'woman'])
   const motion=unpack(spec.motion),visemes=unpack(spec.visemes)
-  const expressions=unpack(spec.expressions)
+  const expressions=unpack(spec.expressions?.[male?'man':'woman'])
   const surface=unpack(spec.surface?.[male?'man':'woman'])
   const brow=male?unpack(spec.browFibres):null
   const id=[key,motion,visemes,expressions,surface,brow,male].join('|')
@@ -68,29 +69,37 @@ function Camera({rise,detail}){
       camera.lookAt(0,1.557+rise,.098)
       camera.fov=27
     }else{
-      camera.position.set(.020,1.655+rise,.725)
-      camera.lookAt(-.002,1.545+rise,.04)
-      camera.fov=41+Math.max(0,.68-size.width/Math.max(1,size.height))*11
+      camera.position.set(-.026,1.655+rise,.741)
+      camera.lookAt(-.023,1.545+rise,.04)
+      camera.fov=43+Math.max(0,.68-size.width/Math.max(1,size.height))*11
     }
     camera.updateProjectionMatrix()
     camera.updateMatrixWorld()
   },[camera,rise,detail,size.width,size.height])
   return null
 }
-function Lights({light,rise}){
+function Lights({light,rise,locked}){
+  const screen=useRef(null),key=useRef(null),clock=useRef(0)
+  useFrame((_,dt)=>{
+    clock.current+=Math.min(.066,dt)
+    const t=clock.current
+    const ev=locked?1:1+.018*Math.sin(.82*t)+.010*Math.sin(.23*t+1.6)
+    if(screen.current)screen.current.intensity=light.screenPower*ev
+    if(key.current)key.current.intensity=light.keyPower*(1+(ev-1)*.52)
+  })
   return <>
     <hemisphereLight args={['#fff1e0','#676373',light.hemisphere]}/>
-    <directionalLight position={[.24,1.94+rise,2.24]} color={light.screen} intensity={light.screenPower}/>
-    <directionalLight position={[light.keyAt[0],light.keyAt[1]+rise,light.keyAt[2]]} color={light.key} intensity={light.keyPower}/>
+    <directionalLight ref={screen} position={[.24,1.94+rise,2.24]} color={light.screen} intensity={light.screenPower}/>
+    <directionalLight ref={key} position={[light.keyAt[0],light.keyAt[1]+rise,light.keyAt[2]]} color={light.key} intensity={light.keyPower}/>
   </>
 }
-function CallAvatar({avatar,speaking,speechCue,onReady,review}){
+function CallAvatar({avatar,speaking,speechCue,onReady,review,beat,onBeatEnd}){
   const manifest=use(getManifest())
   const [detail,motions,visemes,emotion,surface,brow]=use(readCallBundle(manifest,avatar?.gender==='male'))
   // The fitted sports knit has a closed collar for the eye-level video
   // crop. Keep the saved room wardrobe, user tint, build and hairstyle.
   const callAvatar={...avatar,outfit:manifest.call?.portraitOutfit??avatar.outfit}
-  return <Avatar avatar={callAvatar} call={true} callTexture={detail} callMotions={motions} callVisemes={visemes} callSurface={surface} callBrow={brow}
+  return <Avatar avatar={callAvatar} call={true} callTexture={detail} callMotions={motions} callVisemes={visemes} callSurface={surface} callBrow={brow} callBeat={beat} onCallBeatEnd={onBeatEnd}
     station="call" clip="idle" manifest={manifest} speaking={speaking} speechCue={speechCue}
     pack={emotion} reviewEmotion={review?.emotion} callReview={review} onReady={onReady} greeting/>
 }
@@ -118,8 +127,18 @@ class CallBoundary extends Component{
 }
 const reviewDetails=new Set(['mouth','hair','eyes','neck'])
 const reviewQuery=import.meta.env.VITE_V24_REVIEW==='1'?new URLSearchParams(location.search):null
-export default function CallStage({avatar,speaking=false,speechCue,light='evening',t}){
+export default function CallStage({avatar,speaking=false,speechCue,light='evening',beat,onBeatEnd,t}){
   const [ready,setReady]=useState(false)
+  const [cameraAssets,setCameraAssets]=useState({})
+  useEffect(()=>{
+    let live=true
+    getManifest().then(m=>{
+      const url=k=>m.call?.[k]&&m.files?.[m.call[k]]?
+        'url("'+new URL(import.meta.env.BASE_URL+'models/'+m.call[k]+'?v='+m.files[m.call[k]].sha256.slice(0,12),document.baseURI).href+'")':undefined
+      if(live)setCameraAssets({'--call-room':url('roomPlate'),'--call-grain':url('grain')})
+    }).catch(()=>{})
+    return()=>{live=false}
+  },[])
   const [baseTier]=useState(()=>globalThis.matchMedia?.('(max-height: 740px)')?.matches?1:0)
   const [tier,setTier]=useState(callPixelTiers[baseTier])
   const rise=1.57*(heightScale(avatar?.height)-1)
@@ -129,12 +148,12 @@ export default function CallStage({avatar,speaking=false,speechCue,light='evenin
     if(!reviewQuery)return null
     const name=reviewQuery.get('mouth')
     return {mouth:visemeNames.includes(name)?name:null,phase:reviewQuery.has('call-phase')?Number(reviewQuery.get('call-phase')):undefined,
-      emotion:reviewQuery.get('call-emotion'),detail:reviewQuery.get('call-detail'),talking:reviewQuery.get('call-speaking')==='1'}
+      beat:callBeats.includes(reviewQuery.get('call-beat'))?reviewQuery.get('call-beat'):null,emotion:reviewQuery.get('call-emotion'),detail:reviewQuery.get('call-detail'),talking:reviewQuery.get('call-speaking')==='1'}
   })
   useEffect(()=>{
     if(import.meta.env.VITE_V24_REVIEW!=='1')return
     const receive=({detail:d})=>setReview({mouth:visemeNames.includes(d?.mouth)?d.mouth:null,
-      phase:Number.isFinite(d?.phase)?d.phase:undefined,emotion:d?.emotion??null,
+      phase:Number.isFinite(d?.phase)?d.phase:undefined,beat:callBeats.includes(d?.beat)?d.beat:null,emotion:d?.emotion??null,
       detail:reviewDetails.has(d?.detail)?d.detail:null,talking:d?.talking===true})
     window.addEventListener('tykho:call-review',receive)
     return()=>window.removeEventListener('tykho:call-review',receive)
@@ -145,15 +164,16 @@ export default function CallStage({avatar,speaking=false,speechCue,light='evenin
   const talking=speaking||review?.talking
   const locked=Number.isFinite(review?.phase)
   return <div className="companion-canvas call-canvas" data-call-light={selected} data-scene-ready={ready?'true':'false'}
-    style={{'--call-bg':lighting.bg,'--call-mist':lighting.mist}} role="img" aria-label={t('Тривимірний персонаж')}>
+    style={{...cameraAssets,'--call-bg':lighting.bg,'--call-mist':lighting.mist}} role="img" aria-label={t('Тривимірний персонаж')}>
     <CallBoundary fallback={fallback}>
       <Canvas camera={{near:.07,far:12}} dpr={locked?1:[.50,tier]} gl={options} fallback={fallback}>
         <Camera rise={rise} detail={review?.detail}/>
-        <Lights light={lighting} rise={rise}/>
+        <Lights light={lighting} rise={rise} locked={locked}/>
         <MobileFrameBudget enabled={!locked} ready={ready} onTier={setTier} call startingTier={baseTier}/>
         {import.meta.env.VITE_V24_REVIEW==='1'&&<FrameAudit ready={ready}/>}
-        <Suspense fallback={null}><CallAvatar avatar={avatar} speaking={talking} speechCue={speechCue} onReady={notify} review={review}/></Suspense>
+        <Suspense fallback={null}><CallAvatar avatar={avatar} speaking={talking} speechCue={speechCue} onReady={notify} review={review} beat={beat} onBeatEnd={onBeatEnd}/></Suspense>
       </Canvas>
+      <i className="call-grain" aria-hidden="true"/>
       <SceneLoading ready={ready} t={t}/>
       {ready&&<span className="call-activity" aria-hidden="true">{t(talking?'Говорить':'Слухає')}</span>}
     </CallBoundary>

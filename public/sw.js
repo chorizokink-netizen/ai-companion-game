@@ -35,7 +35,7 @@ function avatarModels(avatar){
   const c=release.avatars[sex];
   const hair=Object.hasOwn(c.hair,avatar.hair)?c.hair[avatar.hair]:undefined;
   const outfit=Object.hasOwn(c.outfits,avatar.outfit)?c.outfits[avatar.outfit]:c.outfits[c.default.outfit];
-  return [c.base,hair,outfit,c.outfits[release.call?.portraitOutfit],release.call?.details?.[sex],release.call?.surfaces?.[sex],sex==='man'?release.call?.browFibres:undefined,...(release.call?.shared??[]),avatar.customFace===true?release.customFace:undefined,avatar.mature===true?release.maleAgeTexture:undefined].filter(Boolean);
+  return [c.base,hair,outfit,c.outfits[release.call?.portraitOutfit],release.call?.details?.[sex],release.call?.expressions?.[sex],release.call?.surfaces?.[sex],sex==='man'?release.call?.browFibres:undefined,...(release.call?.shared??[]),avatar.customFace===true?release.customFace:undefined,avatar.mature===true?release.maleAgeTexture:undefined].filter(Boolean);
 }
 const knownPet=coat=>['ginger','gray','black-white'].includes(coat);
 function petModels(coat){
@@ -85,7 +85,7 @@ self.addEventListener('install', event => event.waitUntil((async () => {
       cache.put(root.href, page),
       cache.put(manifestUrl, manifest),
       ...shell.map(async url => cache.put(url, await checked(url))),
-      cacheModels(cache,prior,[...release.minimalModels,...avatarModels(avatar),...designModels(design),...petModels(coat)]),
+      cacheModels(cache,prior,[...release.minimalModels,...avatarModels(avatar),...(!release.call?[...designModels(design),...petModels(coat)]:[])]),
       ...(avatar?[cache.put(avatarKey,new Response(JSON.stringify(avatar)))]:[]),
       ...(design?[cache.put(designKey,new Response(JSON.stringify(design)))]:[]),
       ...(coat!==undefined?[cache.put(petKey,new Response(JSON.stringify(knownPet(coat)?coat:null)))]:[])

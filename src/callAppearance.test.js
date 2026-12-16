@@ -36,3 +36,14 @@ test('Blender rest patch keeps original morph registration and the closed lid co
   assert.ok(Math.abs(geometry.morphAttributes.position[0].getY(0)+.006)<1e-6)
   assert.equal(g.morphAttributes.position[1].getY(0),0)
 })
+
+test('the call budget keeps arm-weighted triangles below the rest-pose crop',()=>{
+  const geometry=new BufferGeometry()
+  geometry.setAttribute('position',new Float32BufferAttribute([0,.76,0,.2,.77,0,.2,.82,0,0,.27,0,.2,.27,0,.2,.31,0],3))
+  geometry.setAttribute('skinIndex',new Uint8BufferAttribute([6,0,0,0,7,0,0,0,8,0,0,0,14,0,0,0,14,0,0,0,14,0,0,0],4))
+  geometry.setAttribute('skinWeight',new Uint8BufferAttribute(Array.from({length:24},(_,i)=>i%4?0:255),4,true))
+  geometry.setIndex([0,1,2,3,4,5])
+  const g=upperBodyGeometry(geometry,1.19,new Set([6,7,8]))
+  assert.deepEqual(Array.from(g.index.array),[0,1,2])
+  assert.equal(g.attributes.skinIndex.getX(2),8)
+})

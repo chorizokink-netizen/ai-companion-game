@@ -1,0 +1,145 @@
+{
+  "browser": "Playwright WebKit",
+  "viewport": [
+    375,
+    667
+  ],
+  "physicalDevice": false,
+  "scenes": [
+    {
+      "kind": "woman",
+      "bytes": 2848612,
+      "files": {
+        "call-room-v26.webp": 27790,
+        "call-grain-v26.webp": 2164,
+        "call-motion-v26.glb": 176312,
+        "visemes-v24.glb": 133176,
+        "call-expressions-woman-v26.glb": 146224,
+        "call-surface-woman-v25.json": 35702,
+        "call-face-woman-v24.webp": 509288,
+        "outfit-woman-sport.glb": 436952,
+        "woman.glb": 1381004
+      },
+      "frames": [],
+      "samples": [
+        {
+          "fps": 54.9,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 21257
+        },
+        {
+          "fps": 52.5,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 21257
+        },
+        {
+          "fps": 54.1,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 21257
+        },
+        {
+          "fps": 46.4,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 21257
+        },
+        {
+          "fps": 46,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 21257
+        },
+        {
+          "fps": 50.9,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 21257
+        },
+        {
+          "fps": 48.9,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 21257
+        },
+        {
+          "fps": 48,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 21257
+        }
+      ],
+      "errors": []
+    },
+    {
+      "kind": "man",
+      "bytes": 2938131,
+      "files": {
+        "call-room-v26.webp": 27790,
+        "call-grain-v26.webp": 2164,
+        "call-motion-v26.glb": 176312,
+        "visemes-v24.glb": 133176,
+        "call-expressions-man-v26.glb": 101032,
+        "call-surface-man-v25.json": 56969,
+        "call-brow-fibres-v25.png": 87562,
+        "call-face-man-v24.webp": 527086,
+        "outfit-man-sport.glb": 487612,
+        "man.glb": 1338428
+      },
+      "frames": [],
+      "samples": [
+        {
+          "fps": 54,
+          "dpr": 0.9,
+          "msaa": 0,
+          "triangles": 23323
+        },
+        {
+          "fps": 41.6,
+          "dpr": 0.9,
+          "msaa": 0,
+          "triangles": 23323
+        },
+        {
+          "fps": 55.9,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 23323
+        },
+        {
+          "fps": 58.3,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 23323
+        },
+        {
+          "fps": 59.5,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 23323
+        },
+        {
+          "fps": 59.5,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 23323
+        },
+        {
+          "fps": 55.4,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 23323
+        },
+        {
+          "fps": 59.8,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 23323
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

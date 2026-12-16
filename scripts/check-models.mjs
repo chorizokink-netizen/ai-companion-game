@@ -164,7 +164,7 @@ for(const [station,spec] of Object.entries(manifest.activities??{})){
   console.log(station+': '+bytes+' bytes on selection')
 }
 
-const callFiles=manifest.call?[...Object.values(manifest.call.faceAtlas),...Object.values(manifest.call.surface??{}),manifest.call.browFibres,manifest.call.motion,manifest.call.visemes,manifest.call.expressions]:[]
+const callFiles=manifest.call?[...Object.values(manifest.call.faceAtlas),...Object.values(manifest.call.surface??{}),manifest.call.browFibres,manifest.call.roomPlate,manifest.call.grain,manifest.call.motion,manifest.call.visemes,...Object.values(manifest.call.expressions)]:[]
 if(manifest.life){
   if(manifest.activities?.movie?.scenery&&Object.entries(manifest.files).reduce((sum,[name,f])=>sum+([manifest.customization?.faceFile,manifest.customization?.maleAgeTexture,manifest.pet?.file,...callFiles].includes(name)||/^(styles|decor)\//.test(name)?0:f.bytes),0)>18_277_718)throw Error('v13: declared model payload exceeds v12');
   const file=manifest.life.file, pack=parsed[file]
@@ -251,23 +251,26 @@ if(manifest.pet){
 
 if(manifest.call){
   const c=manifest.call
-  const p=parsed[c.visemes], motion=parsed[c.motion], expression=parsed[c.expressions]
+  const p=parsed[c.visemes], motion=parsed[c.motion]
   const labels=['A','E','I','O','U','MBP','FV','Rest'].map(x=>'Viseme_'+x)
   for(const name of ['FaceVisemesWomanBody','FaceVisemesManBody']){
     const node=p.nodes.find(n=>n.name===name)
     const keys=p.meshes[node?.mesh]?.extras?.targetNames
     if(!keys||labels.some(k=>!keys.includes(k)))throw Error('Missing call mouth shape '+name)
   }
-  if(motion.animations?.map(a=>a.name).sort().join()!=='call_listen,call_speak'||
-    expression.animations?.length||!expression.nodes.some(n=>n.name==='FaceExpressionsManBody')||
-    !expression.nodes.some(n=>n.name==='FaceExpressionsWomanBody'))throw Error('Incomplete portable call assets')
+  if(motion.animations?.map(a=>a.name).sort().join()!=='call_bye,call_cheek,call_hair,call_hello,call_listen,call_mhm,call_nod,call_speak,call_surprise,call_think')throw Error('Incomplete portable call assets')
   for(const [sex,spec] of Object.entries(manifest.characters)){
-    const persistent=[spec.file,c.faceAtlas[sex],c.motion,c.visemes,c.expressions,manifest.customization.faceFile,
+    const expression=parsed[c.expressions[sex]]
+    const family=sex[0].toUpperCase()+sex.slice(1)
+    if(expression.animations?.length||!expression.nodes.some(n=>n.name==='FaceExpressions'+family+'Body'))throw Error('Incomplete expressions '+sex)
+    const persistent=[spec.file,c.faceAtlas[sex],c.motion,c.visemes,c.expressions[sex],c.roomPlate,c.grain,manifest.customization.faceFile,
       sex==='man'?manifest.customization.maleAgeTexture:undefined].filter(Boolean)
-    const base=Object.values(spec.outfits).flatMap(outfit=>Object.values(spec.hairStyles).map(hair=>{
+    const outfit=spec.outfits[c.portraitOutfit]
+    if(!outfit)throw Error('Missing call portrait outfit: '+sex)
+    const base=Object.values(spec.hairStyles).map(hair=>{
       const paths=[...persistent,outfit.file,hair.file].filter(Boolean)
       return [...new Set(paths)].reduce((n,f)=>n+manifest.files[f].bytes,0)
-    }))
+    })
     const peak=Math.max(...base)
     const closeup=peak+(manifest.files[c.surface?.[sex]]?.bytes??0)+(sex==='man'?(manifest.files[c.browFibres]?.bytes??0):0)
     if(closeup>c.headByteCap)throw Error(sex+' call '+closeup+' exceeds '+c.headByteCap)
