@@ -1,9 +1,28 @@
 import {useEffect,useLayoutEffect,useMemo} from 'react'
 import {useFrame,useLoader} from '@react-three/fiber'
-import {AnimationClip,AnimationMixer,Group,Quaternion,Vector3} from 'three'
+import {AnimationClip,AnimationMixer,Group,Mesh,PlaneGeometry,Quaternion,ShaderMaterial,Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 
+function groundContacts(group,actor,station){
+  if(!['game','movie','tea'].includes(station))return null
+  const geometry=new PlaneGeometry(.157,.285)
+  geometry.rotateX(-Math.PI/2)
+  const material=new ShaderMaterial({
+    transparent:true,depthWrite:false,toneMapped:false,
+    vertexShader:`varying vec2 vUV;void main(){vUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec2 vUV;void main(){
+      vec2 p=vUV*2.-1.;float a=(1.-smoothstep(.05,.95,dot(p,p)));
+      gl_FragColor=vec4(.10,.075,.05,.33*a*a);
+    }`
+  })
+  const nodes=['L','R'].map(side=>{
+    const mesh=new Mesh(geometry,material)
+    group.add(mesh)
+    return {mesh,ankle:actor.bones.get(side+'_Foot'),toe:actor.bones.get(side+'_Toe')}
+  })
+  return {nodes,geometry,material,heel:new Vector3(),tip:new Vector3()}
+}
 const decoder=loader=>loader.setMeshoptDecoder(MeshoptDecoder)
 const modelUrl=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${manifest.files[file].sha256.slice(0,12)}`
 
@@ -16,7 +35,7 @@ export default function ActivitySet({actor,manifest,station,setMotion,male}){
   const set=useMemo(()=>{
     const group=new Group()
     const tracks=motion.animations[0]
-    for(const id of [...Object.keys(spec.fixed),...spec.attached]){
+    for(const id of [...Object.keys(spec.fixed),...(spec.local??[]),...spec.attached]){
       const source=props.scene.getObjectByName(id)
       if(!source)throw Error('Missing activity object: '+id)
       group.add(source.clone(true))
@@ -26,8 +45,8 @@ export default function ActivitySet({actor,manifest,station,setMotion,male}){
       if(actor.bones.has(target))return property==='quaternion'||(property==='position'&&['Hips','Root'].includes(target))
       return spec.attached.includes(target)&&['position','quaternion'].includes(property)
     }))
-    const steam=props.animations.find(c=>c.name==='CookSteam')
-    return {group,clip,steam,mixer:steam?new AnimationMixer(group):null}
+    const steam=props.animations.find(c=>c.name===(spec.ambientClip??'CookSteam'))
+    return {group,clip,steam,mixer:steam?new AnimationMixer(group):null,contacts:groundContacts(group,actor,station)}
   },[actor,props,motion,spec,station])
   useLayoutEffect(()=>{
     // Local geometry/prop tracks share the same mixer clock as the avatar.
@@ -40,7 +59,7 @@ export default function ActivitySet({actor,manifest,station,setMotion,male}){
       node.position.copy(actor.scene.worldToLocal(new Vector3(...point)))
       node.quaternion.premultiply(orientation)
     }
-    if(station==='movie'){
+    if(station==='movie'&&!spec.pose){
       // The hips/knees are squared to the sofa, while the seat root faces
       // the screen. Match the blanket to the same sofa-space turn as the bake.
       const blanket=set.group.getObjectByName('MovieBlanket')
@@ -54,14 +73,29 @@ export default function ActivitySet({actor,manifest,station,setMotion,male}){
       set.mixer?.stopAllAction()
     }
   },[actor,set,spec,setMotion,station])
-  useEffect(()=>()=>actor.mixer.uncacheClip(set.clip),[actor,set])
+  useEffect(()=>()=>{
+    actor.mixer.uncacheClip(set.clip)
+    set.contacts?.geometry.dispose()
+    set.contacts?.material.dispose()
+  },[actor,set])
   useFrame(({gl},dt)=>{
     const active=actor.mixer.existingAction(set.clip)
-    if(import.meta.env.VITE_V10_REVIEW==='1'&&active?.isRunning()){
+    if((import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')&&active?.isRunning()){
       gl.domElement.dataset.activityMotion=station
       gl.domElement.dataset.activityTime=active.time.toFixed(3)
     }
     set.mixer?.update(Math.min(dt,.06))
+    if(set.contacts){
+      const {heel,tip,nodes}=set.contacts
+      for(const {mesh,ankle,toe} of nodes){
+        if(!ankle||!toe)continue
+        set.group.worldToLocal(ankle.getWorldPosition(heel))
+        set.group.worldToLocal(toe.getWorldPosition(tip))
+        mesh.rotation.y=Math.atan2(tip.x-heel.x,tip.z-heel.z)
+        mesh.position.copy(heel.lerp(tip,.58))
+        mesh.position.y=station==='movie'?.023:.012
+      }
+    }
     if(station==='cook'){
       const seconds=active?.time??0
       const whole=set.group.getObjectByName('CookCarrotWhole')

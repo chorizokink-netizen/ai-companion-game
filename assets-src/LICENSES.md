@@ -151,3 +151,6 @@ the previously listed assets.
 
 The original Blender activity sets and their optional GLB delivery files are
 documented in [ACTIVITIES-V10.md](ACTIVITIES-V10.md) and dedicated under CC0 1.0.
+
+[Activities v11](ACTIVITIES-V11.md) documents the new Blender tea assets
+and pose refinements, dedicated under CC0 1.0.

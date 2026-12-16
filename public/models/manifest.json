@@ -521,27 +521,43 @@
     },
     "activities/cook-motion.glb": {
       "bytes": 188272,
-      "sha256": "3ab945462c5c555cea3fc190133e6f1eff068028aa8b72665fdbbac8cc5fea3c"
+      "sha256": "e2026cfad5a6276c773c101bebd4c93befd0da0b006bfc590108ba4405608540"
     },
     "activities/movie.glb": {
-      "bytes": 161284,
-      "sha256": "9d26ff1e85d2c9efb737e9b1da7ae5e950e8b42a06afe9408666fd3b5522111c"
+      "bytes": 161028,
+      "sha256": "155fca7796f18457822793ac20ea2adc2eacefbbb0572369b45cc445125649c6"
     },
     "activities/movie-motion.glb": {
-      "bytes": 82064,
-      "sha256": "9f55090317b37ecfe947ce5ccdf767116acb862d6b1c9e6d3f5740e79a4c80ef"
+      "bytes": 65084,
+      "sha256": "55f59b905861030b29cc1214d42ee21b08ed06ec01ea2728ae64c2430b9195ec"
     },
     "activities/game.glb": {
       "bytes": 91596,
       "sha256": "abe88487a0e217e11a6b41255b6bc04cbdefb597b32326cd833ade6983cadff4"
     },
     "activities/game-motion.glb": {
-      "bytes": 171028,
-      "sha256": "3421c29814c63e900e343aa577cb732f87926257c9072ff65396c8878d950e69"
+      "bytes": 171032,
+      "sha256": "532785567be5de52be66a0cc235f3b52b6a6f9b20e50a023af2591134e2e7d47"
     },
     "activities/cook-motion-man.glb": {
       "bytes": 188272,
-      "sha256": "c3f2044156ee57b5c47bc80515b50e973f6e523ff0d90db100fd865bd6ab9938"
+      "sha256": "d4d2fe009cc70cec2d743124d512739ce1dc34c4a202bb1d65d557496f885d68"
+    },
+    "activities/tea.glb": {
+      "bytes": 88216,
+      "sha256": "69fde2e8bbc163b23da3731b3100b9521b7b38239b1e465e911ac372281927ff"
+    },
+    "activities/tea-motion.glb": {
+      "bytes": 90720,
+      "sha256": "2938daad4776231c6af18a60e87864fea7cc896d1e23b3fcb58257933b7ab17b"
+    },
+    "activities/movie-motion-man.glb": {
+      "bytes": 65268,
+      "sha256": "195c67dd3b1fcb923161e3f79b1844f3879af4300972441b18951670265c7001"
+    },
+    "activities/game-motion-man.glb": {
+      "bytes": 171032,
+      "sha256": "ccd80f562d3804e886673c7a14810f71ed7aa62080c3f28f521112f0f75e9a68"
     }
   },
   "activities": {
@@ -573,7 +589,16 @@
         "MovieBlanket"
       ],
       "file": "activities/movie.glb",
-      "motion": "activities/movie-motion.glb"
+      "motion": "activities/movie-motion.glb",
+      "pose": {
+        "world": [
+          -2.6,
+          0.008,
+          0.84
+        ],
+        "yaw": 1.5707963267948966
+      },
+      "maleMotion": "activities/movie-motion-man.glb"
     },
     "game": {
       "fixed": {
@@ -587,7 +612,29 @@
         "GamePiece"
       ],
       "file": "activities/game.glb",
-      "motion": "activities/game-motion.glb"
+      "motion": "activities/game-motion.glb",
+      "tableAdvance": 0.17,
+      "maleMotion": "activities/game-motion-man.glb"
+    },
+    "tea": {
+      "file": "activities/tea.glb",
+      "motion": "activities/tea-motion.glb",
+      "pose": {
+        "world": [
+          2.15,
+          0.008,
+          -1.23
+        ],
+        "yaw": 1.5707963267948966
+      },
+      "fixed": {},
+      "local": [
+        "TeaArmchair"
+      ],
+      "attached": [
+        "TeaCupHeld"
+      ],
+      "ambientClip": "TeaSteam"
     }
   }
 }

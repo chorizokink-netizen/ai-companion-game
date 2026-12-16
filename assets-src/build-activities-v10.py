@@ -214,10 +214,10 @@ def movie():
         for i in range(nu):
             u=i/(nu-1);s=u*2-1
             x=s*(.231+.038*math.sin(math.pi*v)+.014*v)+.009*math.sin(5.2*v+u*5)
-            y=-.157-v*.343-.025*v*v*math.cos(3.2*s)
-            knee=.070*math.exp(-((v-.59)/.34)**2)*math.exp(-((abs(x)-.098)/.087)**2)
-            drop=.203*(max(0.,(v-.66)/.34)**1.3)
-            z=.582+knee-drop-.087*abs(s)**7+.008*math.cos(23*u+4*v)+(.013+.010*v)*math.sin(40*u+3.1*v)
+            y=-.147-v*.400-.012*v*v*math.cos(3.2*s)
+            knee=.029*math.exp(-((v-.47)/.48)**2)*math.exp(-((abs(x)-.104)/.082)**2)
+            drop=.122*(max(0.,(v-.82)/.18)**1.30)
+            z=.597-.064*v+knee-drop-.055*abs(s)**7+.005*math.cos(23*u+4*v)+(.007+.009*v)*math.sin(40*u+3.1*v)
             verts.append((x,y,z))
     for j in range(nv-1):
         for i in range(nu-1):
@@ -282,7 +282,9 @@ def game():
 
 def main():
     out=Path(sys.argv[sys.argv.index('--')+1]).resolve();out.mkdir(parents=True,exist_ok=True)
-    for name,build in [('cook',cooking),('movie',movie),('game',game)]:
+    builders={'cook':cooking,'movie':movie,'game':game}
+    for name in (sys.argv[sys.argv.index('--')+2:] or builders):
+        build=builders[name]
         bpy.ops.wm.read_factory_settings(use_empty=True)
         s=bpy.context.scene
         s.render.fps=24

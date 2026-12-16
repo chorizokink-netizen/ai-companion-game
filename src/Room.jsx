@@ -27,11 +27,11 @@ const movieScreen = new Vector3(-.83,1.018,-.75)
 const movieScreenTurn = .85
 const activities = {
   room:  {anchor:'Anchor_Spawn', clip:'idle',        eye:[ .47,1.55,5.04], focus:[ .00,.89,1.96], fov:40},
-  movie: {anchor:'Anchor_MovieSeat', clip:'watch_movie',eye:[-1.06,1.28,3.83], focus:[-1.77,.91,1.22], fov:66},
+  movie: {anchor:'Anchor_MovieSeat', clip:'watch_movie',eye:[-.35,1.29,3.04], focus:[-1.76,.91,.42], fov:65},
   cook:  {anchor:'Anchor_Cook', clip:'cook',         eye:[-.42,1.54,-2.66], focus:[2.15,.92,-2.13], fov:43},
   paint: {anchor:'Anchor_Paint', clip:'paint',       eye:[-1.67,1.56,2.62], focus:[1.35,.90,1.81], fov:42},
   game:  {anchor:'Anchor_BoardGame', clip:'board_game',eye:[.37,1.26,-1.92], focus:[-1.87,.74,-1.46], fov:43},
-  tea:   {anchor:'Anchor_Tea', clip:'drink_tea',     eye:[ .07,1.24,.83], focus:[2.43,.79,-.88], fov:38},
+  tea:   {anchor:'Anchor_Tea', clip:'drink_tea',     eye:[1.66,1.39,.95], focus:[2.57,.99,-.98], fov:55},
 }
 const previewCamera = {eye:[.34,1.24,3.33],focus:[0,.90,0],fov:36}
 // Close-up in the actual room, just in front of Anchor_Spawn. Match the
@@ -40,7 +40,7 @@ const portraitCamera = {eye:[.062,1.654,2.823],focus:[-.158,1.618,2.06],fov:30}
 const teaSeat = [2.20,.008,-1.17]
 const teaYaw = -.16
 const cookStation = [2.14,.008,-1.998]
-const reviewV10=import.meta.env.VITE_V10_REVIEW==='1'?new URLSearchParams(location.search):null
+const reviewV10=(import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')?new URLSearchParams(location.search):null
 const handCamera={eye:[1.65,1.44,-2.14],focus:[2.24,1.14,-2.425],fov:34}
 const hairCamera={eye:[.009,1.754,2.52],focus:[-.157,1.688,2.07],fov:30}
 
@@ -61,7 +61,7 @@ function Frame({settings,revision}) {
   return null
 }
 
-const moveableFurniture=new Set(['Television','MediaConsole','BoardGame','GameTable'])
+const moveableFurniture=new Set(['Television','MediaConsole','BoardGame','GameTable','TeaChair','TeaCup'])
 function RoomModel({manifest,activity,revision}) {
   const gltf=useGLTF(modelUrl(manifest,manifest.room.file),false,true)
   const lm=useTexture(modelUrl(manifest,manifest.room.lightmap.file))
@@ -164,12 +164,19 @@ function RoomModel({manifest,activity,revision}) {
     const gameTable=scene.getObjectByName('GameTable')
     if(gameTable){
       const center=manifest.room.anchors.Anchor_BoardSurface.position[2]
-      gameTable.position.z=center*(1-gameTable.scale.z)-(activity==='game'&&manifest.activities?.game?0:.17)
+      const advance=activity==='game'&&manifest.activities?.game?(manifest.activities.game.tableAdvance??0):-.17
+      gameTable.position.z=center*(1-gameTable.scale.z)+advance
     }
     updateVisibility(camera)
     if(activity==='game'&&manifest.activities?.game){
       const oldBoard=scene.getObjectByName('BoardGame')
       if(oldBoard)oldBoard.visible=false
+    }
+    if(activity==='tea'&&manifest.activities?.tea){
+      const legacySeat=scene.getObjectByName('TeaChair')
+      if(legacySeat)legacySeat.visible=false
+      const cupOnTable=scene.getObjectByName('TeaCup')
+      if(cupOnTable)cupOnTable.visible=false
     }
     revision.current.key++
   },[scene,materials,activity,updateVisibility,camera,size.width,size.height,revision,manifest])
@@ -307,11 +314,13 @@ function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail}){
   const scene=activities[activity]??activities.room
   const anchor=manifest.room.anchors[scene.anchor]
   const male=avatar?.gender==='male'||avatar?.gender==='man'
-  const pos=preview?[0,0,0]:activity==='tea'?teaSeat:activity==='cook'&&manifest.activities?.cook?cookStation:activity==='movie'?[movieSeat[0],movieSeat[1]+(male ? .019 : 0),movieSeat[2]]:[...anchor.position]
+  const stagePose=!preview?manifest.activities?.[activity]?.pose:null
+  const pos=preview?[0,0,0]:stagePose?.world??(activity==='tea'?teaSeat:activity==='cook'&&manifest.activities?.cook?cookStation:activity==='movie'?[movieSeat[0],movieSeat[1]+(male ? .019 : 0),movieSeat[2]]:[...anchor.position])
   let yaw=preview?.12:anchor.yawYRadians
   if(!preview&&activity==='room')yaw=.10
   if(!preview&&activity==='movie')yaw=Math.atan2(movieScreen.x-pos[0],movieScreen.z-pos[2])
   if(!preview&&activity==='tea')yaw=teaYaw
+  if(stagePose)yaw=stagePose.yaw
   const clip=preview||activity==='room'?(speaking?'talk':'idle'):scene.clip
   const phase=reviewV10?.has('phase')?Number(reviewV10.get('phase')):undefined
   return <group position={pos} rotation={[0,yaw,0]}>

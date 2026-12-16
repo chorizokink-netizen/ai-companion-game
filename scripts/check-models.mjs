@@ -136,8 +136,9 @@ for(const [station,spec] of Object.entries(manifest.activities??{})){
   const nameOf=channel=>channel.target.node
   const mustMove=spec.attached.filter(n=>n!=='MovieBlanket')
   if(!props||!files.every(f=>f.startsWith('activities/'+station)))throw Error(station+': assets not isolated')
-  for(const name of [...spec.attached,...Object.keys(spec.fixed)])
+  for(const name of [...spec.attached,...(spec.local??[]),...Object.keys(spec.fixed)])
     if(!props.nodes.some(n=>n.name===name))throw Error(station+': missing prop '+name)
+  if(spec.ambientClip&&!props.animations?.some(a=>a.name===spec.ambientClip))throw Error(station+': missing ambient track')
   for(const file of files.slice(1)){
     const motion=parsed[file], anim=motion?.animations?.[0]
     const targets=new Set(anim?.channels.map(channel=>motion.nodes[nameOf(channel)].name))
