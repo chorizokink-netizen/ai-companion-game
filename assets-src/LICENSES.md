@@ -199,3 +199,13 @@ All four standalone variants are released under CC0 1.0:
 - `public/avatars/marko-hair-brushed-back.glb`
 
 See [the call hair source guide](talkinghead/hair/README.md).
+
+## App icon, launch art and wardrobe posters
+
+- `assets-src/app-art/`, `public/icon-{1024,512,192}.png`, `public/apple-touch-icon.png`,
+  `public/splash/iphone-*.png` and `status/review/app-art/ios-home-grid.webp`:
+  original Blender geometry, materials and illustration, CC0 1.0; no downloaded
+  icons, models, textures or generated imagery.
+- `public/posters/*.webp` and `status/review/app-art/poster-*.webp`:
+  direct first-frame captures of the existing CC0 call avatars, wardrobe and
+  rooms documented above. No new external image sources.
