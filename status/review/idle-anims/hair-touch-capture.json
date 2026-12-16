@@ -1,0 +1,301 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 3,
+  "backing": [
+    1170,
+    2532
+  ],
+  "referenceTime": "2026-12-16T19:00:00Z",
+  "fullWardrobeMatrix": true,
+  "casts": [
+    {
+      "cast": "mira",
+      "looks": [
+        {
+          "outfit": "tee",
+          "hair": "default",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair.glb?v=4c5210d715f0"
+            }
+          ]
+        },
+        {
+          "outfit": "tee",
+          "hair": "low-ponytail",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair-low-ponytail.glb?v=9b040728178e"
+            }
+          ]
+        },
+        {
+          "outfit": "tee",
+          "hair": "shoulder-waves",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair-shoulder-waves.glb?v=f11e7c74ad87"
+            }
+          ]
+        },
+        {
+          "outfit": "sweater",
+          "hair": "default",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair.glb?v=4c5210d715f0"
+            }
+          ]
+        },
+        {
+          "outfit": "sweater",
+          "hair": "low-ponytail",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair-low-ponytail.glb?v=9b040728178e"
+            }
+          ]
+        },
+        {
+          "outfit": "sweater",
+          "hair": "shoulder-waves",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair-shoulder-waves.glb?v=f11e7c74ad87"
+            }
+          ]
+        },
+        {
+          "outfit": "plaid",
+          "hair": "default",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair.glb?v=4c5210d715f0"
+            }
+          ]
+        },
+        {
+          "outfit": "plaid",
+          "hair": "low-ponytail",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair-low-ponytail.glb?v=9b040728178e"
+            }
+          ]
+        },
+        {
+          "outfit": "plaid",
+          "hair": "shoulder-waves",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/mira-idle-tuck-hair-shoulder-waves.glb?v=f11e7c74ad87"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "file": "mira-tuck-hair-default.webp",
+          "bytes": 116058,
+          "sha256": "452870adce36c650441bfa5d53c38ecd2420f097badfb93b81e567d5079b536f",
+          "outfit": "sweater",
+          "hair": "default",
+          "time": 1.9599999281076284,
+          "duration": 5.199999809265137
+        },
+        {
+          "file": "mira-tuck-hair-low-ponytail.webp",
+          "bytes": 118264,
+          "sha256": "d1742083f3dceb364080ef2b7c3a5492bf0507bdde008585e45359292c34ecae",
+          "outfit": "sweater",
+          "hair": "low-ponytail",
+          "time": 1.9799999273740327,
+          "duration": 5.199999809265137
+        },
+        {
+          "file": "mira-tuck-hair-shoulder-waves.webp",
+          "bytes": 111856,
+          "sha256": "3a96329290342c91abe84fcb71bdc0a1c9a0d4984dd7f5703bea51de2024f28c",
+          "outfit": "sweater",
+          "hair": "shoulder-waves",
+          "time": 1.9699999277408307,
+          "duration": 5.199999809265137
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "cast": "marko",
+      "looks": [
+        {
+          "outfit": "tee",
+          "hair": "default",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair.glb?v=ea55cd3102a9"
+            }
+          ]
+        },
+        {
+          "outfit": "tee",
+          "hair": "side-sweep",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair-side-sweep.glb?v=c27cede4c673"
+            }
+          ]
+        },
+        {
+          "outfit": "tee",
+          "hair": "brushed-back",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair-brushed-back.glb?v=86ad1cea1cd3"
+            }
+          ]
+        },
+        {
+          "outfit": "hoodie",
+          "hair": "default",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair.glb?v=ea55cd3102a9"
+            }
+          ]
+        },
+        {
+          "outfit": "hoodie",
+          "hair": "side-sweep",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair-side-sweep.glb?v=c27cede4c673"
+            }
+          ]
+        },
+        {
+          "outfit": "hoodie",
+          "hair": "brushed-back",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair-brushed-back.glb?v=86ad1cea1cd3"
+            }
+          ]
+        },
+        {
+          "outfit": "turtleneck",
+          "hair": "default",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair.glb?v=ea55cd3102a9"
+            }
+          ]
+        },
+        {
+          "outfit": "turtleneck",
+          "hair": "side-sweep",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair-side-sweep.glb?v=c27cede4c673"
+            }
+          ]
+        },
+        {
+          "outfit": "turtleneck",
+          "hair": "brushed-back",
+          "actions": [
+            {
+              "id": "tuck-hair",
+              "duration": 5.199999809265137,
+              "cup": false,
+              "path": "anims/marko-idle-tuck-hair-brushed-back.glb?v=86ad1cea1cd3"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "file": "marko-tuck-hair-default.webp",
+          "bytes": 63368,
+          "sha256": "6f0b92405ffa0cc8ef8f765b5bf035d34ff72c0bafa5cf64d66985f69c07788d",
+          "outfit": "turtleneck",
+          "hair": "default",
+          "time": 2.3799999127021203,
+          "duration": 5.199999809265137
+        },
+        {
+          "file": "marko-tuck-hair-side-sweep.webp",
+          "bytes": 64798,
+          "sha256": "25ac2a6e82793f1401349c6ce78510db918e6d01b4a950c51a14e9702f1a9604",
+          "outfit": "turtleneck",
+          "hair": "side-sweep",
+          "time": 2.3799999127021203,
+          "duration": 5.199999809265137
+        },
+        {
+          "file": "marko-tuck-hair-brushed-back.webp",
+          "bytes": 63212,
+          "sha256": "0facd2c35df08794193867e1e366ef2f2c32e6a24b6f204821ffd9ab0a3797c3",
+          "outfit": "turtleneck",
+          "hair": "brushed-back",
+          "time": 2.3799999127021203,
+          "duration": 5.199999809265137
+        }
+      ],
+      "pageErrors": []
+    }
+  ]
+}

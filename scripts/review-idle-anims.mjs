@@ -13,11 +13,15 @@ import {callHairstyles} from '../src/call-hair-catalog.js';
 const url=process.env.REVIEW_URL||'http://127.0.0.1:4197/ai-companion-game/';
 const out=resolve(process.env.REVIEW_OUTPUT||'status/review/idle-anims');
 const actions=process.env.REVIEW_ACTIONS?.split(',')??idleIds;
+const touch=process.env.REVIEW_HAIR_TOUCH==='1';
+const touchTime={mira:{default:1.96,'low-ponytail':1.98,'shoulder-waves':1.97},
+  marko:{default:2.38,'side-sweep':2.38,'brushed-back':2.38}};
+if(touch)assert.deepEqual(actions,['tuck-hair']);
 const full=process.env.REVIEW_FAST!=='1',viewport={width:390,height:844},dpr=3;
 const castKeys={female:'mira',male:'marko'},time='2026-12-16T19:00:00Z';
 const hide='.video-call--active > :not(.video-call-picture), .video-call-surface, .call-portrait {visibility:hidden!important}';
 await mkdir(out,{recursive:true});
-const browser=await chromium.launch({args:[
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:[
  '--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage',
 ]});
 
@@ -45,13 +49,13 @@ async function reviewCast(gender){
      const capture=searchParams.has('capture');
      window.__portraitProfileSettings={ratio:capture?3:1.5,fixed:true,idleProbe:true,idlePresentation:true,idleSettle:capture};
    },gender);
-   const defaultTop=Object.keys(callTops[gender])[1];
+   const defaultTop=touch&&cast==='marko'?'turtleneck':Object.keys(callTops[gender])[1];
    const defaultHair=callHairstyles[gender][0].id;
    const outfits=full?Object.keys(callTops[gender]):[defaultTop];
-   const hairStyles=full?['default',...callHairstyles[gender].map(look=>look.id)]:[defaultHair];
+   const hairStyles=full||touch?['default',...callHairstyles[gender].map(look=>look.id)]:[defaultHair];
    for(const top of outfits)for(const hair of hairStyles){
      const path=new URL(url);path.searchParams.set('outfit',top);path.searchParams.set('hair',hair);
-     const captureLook=top===defaultTop&&hair===defaultHair;
+     const captureLook=top===defaultTop&&(touch||hair===defaultHair);
      if(captureLook)path.searchParams.set('capture','1');
      await page.goto(path.href,{waitUntil:'domcontentloaded'});
      assets??=await page.evaluate(()=>JSON.parse(document.getElementById('boot-plan')?.textContent??'{}').idleAnims??null);
@@ -67,12 +71,13 @@ async function reviewCast(gender){
      const types=[];
      for(const id of actions){
        const spec=idleClip(gender,id,hair);
-       const clip=await scene.locator('.talking-head-canvas').evaluate((node,id)=>node.__seekIdle(id,.5),id);
+       const position=touch?touchTime[cast][hair]/5.2:.5;
+       const clip=await scene.locator('.talking-head-canvas').evaluate((node,{id,position})=>node.__seekIdle(id,position),{id,position});
        const node=scene.locator('.talking-head-canvas');
        await expect(node).toHaveAttribute('data-idle-frozen',id,{timeout:45000});
        const frame=await node.evaluate(n=>({...n.__idleFrame}));
        assert.equal(frame.id,id);
-       assert.equal(frame.time,clip.duration*.5);
+       assert(Math.abs(frame.time-clip.duration*position)<1e-6);
        assert.equal(frame.weight,1);
        assert.equal(frame.cup,spec.cup);
        assert.equal(clip.path,spec.path);
@@ -80,7 +85,7 @@ async function reviewCast(gender){
        assert(await canvas.evaluate(el=>el.isConnected));
        types.push({id,duration:clip.duration,cup:frame.cup,path:assets?.[spec.path]??spec.path});
        if(captureLook){
-         const file=cast+'-'+id+'.webp';
+         const file=cast+'-'+id+(touch?'-'+hair:'')+'.webp';
          const capture=await page.screenshot({scale:'device',style:hide,timeout:60000});
          const image=sharp(capture);const {width,height}=await image.metadata();
          assert.deepEqual([width,height],dims.slice(0,2));
@@ -101,10 +106,10 @@ try{
  if(process.env.REVIEW_PARALLEL==='1')casts.push(...await Promise.all(Object.keys(castKeys).map(reviewCast)));
  else for(const gender of Object.keys(castKeys))casts.push(await reviewCast(gender));
  const files=casts.flatMap(r=>r.files);
- assert.equal(files.length,actions.length*2);
+ assert.equal(files.length,actions.length*(touch?6:2));
  assert.equal(new Set(files.map(file=>file.sha256)).size,files.length);
  if(full)assert.equal(casts.flatMap(r=>r.looks).length,18);
- await writeFile(resolve(out,'capture.json'),JSON.stringify({
+ await writeFile(resolve(out,touch?'hair-touch-capture.json':'capture.json'),JSON.stringify({
   viewport:[viewport.width,viewport.height],dpr,backing:[viewport.width*dpr,viewport.height*dpr],
   referenceTime:time,fullWardrobeMatrix:full,casts,
  },null,2)+'\n');

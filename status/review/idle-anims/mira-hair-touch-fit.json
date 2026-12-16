@@ -1,0 +1,41 @@
+{
+  "default": {
+    "file": "mira-idle-tuck-hair.glb",
+    "bytes": 48372,
+    "samples": 126,
+    "interpolatedSamples": 125,
+    "nominalCaptureSeconds": 1.96,
+    "nearestCaptureSeconds": 1.9552,
+    "captureHairGapMm": 1.178,
+    "minimumHairGapMm": 0.747,
+    "minimumHalfFrameGapMm": 0.547,
+    "maxWristResidualMm": 0.001,
+    "collisionSamples": []
+  },
+  "low-ponytail": {
+    "file": "mira-idle-tuck-hair-low-ponytail.glb",
+    "bytes": 48372,
+    "samples": 126,
+    "interpolatedSamples": 125,
+    "nominalCaptureSeconds": 1.98,
+    "nearestCaptureSeconds": 1.9968,
+    "captureHairGapMm": 2.49,
+    "minimumHairGapMm": 1.147,
+    "minimumHalfFrameGapMm": 1.082,
+    "maxWristResidualMm": 0.001,
+    "collisionSamples": []
+  },
+  "shoulder-waves": {
+    "file": "mira-idle-tuck-hair-shoulder-waves.glb",
+    "bytes": 48372,
+    "samples": 126,
+    "interpolatedSamples": 125,
+    "nominalCaptureSeconds": 1.97,
+    "nearestCaptureSeconds": 1.9552,
+    "captureHairGapMm": 1.477,
+    "minimumHairGapMm": 1.093,
+    "minimumHalfFrameGapMm": 0.83,
+    "maxWristResidualMm": 0.001,
+    "collisionSamples": []
+  }
+}
