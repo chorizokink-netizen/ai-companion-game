@@ -1,11 +1,11 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
 import {Euler,MeshLambertMaterial,Quaternion,Vector3} from 'three';
 import {createPortraitRender,portraitBudget} from './portrait-render.js';
-import {lightPortraitMaterial} from './portrait-light.js';
+import {createPortraitLight,lightPortraitMaterial} from './portrait-light.js';
 import {createCallWardrobe} from './call-wardrobe.js';
 import {callBackdrop,callRoomLighting} from './call-backdrop.js';
 import {voiceContext} from './ai/speech-level.js';
@@ -270,10 +270,10 @@ async function loadCallHair(path,signal){
  return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await response.arrayBuffer(),new URL('.',url).href);
 }
 
-export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,onHairStatus}){
+export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,onHairStatus,room='default',roomHour,onRoomStatus}){
  const mount=useRef(null),bridge=useRef(null),latest=useRef(call);latest.current=call;
  const selection=useRef(null);selection.current={hairstyle,onHairStatus};
- const roomImage=useRef(null);
+ const roomImage=useRef(null),applyRoomLight=useRef(null);
  const browserSpeech=useRef(null),wardrobe=useRef(null);
  const hairRig=useRef(null),hairStage=useRef(null);
  const [hairId,setHairId]=useState(null);
@@ -281,12 +281,19 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const [shownTop,setShownTop]=useState('tee');
  const gender=avatar?.gender==='male'?'male':'female';
- const [roomHour]=useState(()=>new Date().getHours());
+ const [fallbackHour]=useState(()=>new Date().getHours());
+ const hour=roomHour??fallbackHour;
  const [roomDiagnostics]=useState(()=>import.meta.env.MODE==='review'&&window.__portraitProfileSettings?.hideRoom===true);
- const backdrop=callBackdrop(gender,roomHour);
+ const [shownRoom,setShownRoom]=useState(room);
+ const backdrop=callBackdrop(gender,hour,shownRoom);
+ const requested=callBackdrop(gender,hour,room);
+ const pendingRoom=requested.id!==backdrop.id;
+ const want=useRef(requested.id);want.current=requested.id;
  const roomLight=callRoomLighting(backdrop.id,__CALL_BACKGROUND_LIGHTING__);
+ const latestRoomLight=useRef(roomLight);latestRoomLight.current=roomLight;
+ useLayoutEffect(()=>applyRoomLight.current?.(latestRoomLight.current),[backdrop.id]);
  const poster=useRef(null);
- if(!ready||failed)poster.current=wardrobePortrait(avatar,call?.top,hairstyle?.id,roomHour);
+ if(!ready||failed)poster.current=wardrobePortrait(avatar,call?.top,hairstyle?.id,hour,shownRoom);
  useEffect(()=>{
    let active=true,head,fxaa,closet,idle,initialWardrobeReady=false;
    const reportHair=result=>{
@@ -323,6 +330,13 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
              for(const name of shapes)setClockMouth(head,name,(name===from?(1-mix)*.62:0)+(name===to?mix*.62:0));
            }
          }});
+       const vertexLights=createPortraitLight(head.lightAmbient,head.lightDirect,roomLight.rim);
+       applyRoomLight.current=({lighting,exposure,rim})=>{
+         head.setLighting(lighting);
+         head.renderer.toneMappingExposure=exposure;
+         vertexLights.update(rim);
+       };
+       applyRoomLight.current(latestRoomLight.current);
        head.lipsync.uk=new LipsyncUk();
        installCallMoods(head);
        // Upstream's eye callbacks rely on these state slots even on rigs that
@@ -340,7 +354,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            alphaMap:original.alphaMap,alphaTest:clip?Math.max(.36,original.alphaTest):original.alphaTest,
            transparent:clip?false:original.transparent,opacity:original.opacity,side:original.side,
            forceSinglePass:true,depthWrite:clip?true:original.depthWrite,vertexColors:original.vertexColors});
-         return settings.vertexLight===false?material:lightPortraitMaterial(material,head.lightAmbient,head.lightDirect,roomLight.rim);
+         return settings.vertexLight===false?material:lightPortraitMaterial(material,vertexLights);
        };
        await head.showAvatar({url,gltf,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
          // The portrait uses diffuse lighting only. Skip per-fragment PBR,
@@ -367,7 +381,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            const material=new MeshLambertMaterial({name:orig.name,map:orig.map,color:orig.color,alphaMap:orig.alphaMap,
              alphaTest:clip?Math.max(.36,orig.alphaTest):orig.alphaTest,transparent:false,
              opacity:orig.opacity,side:orig.side,forceSinglePass:true,depthWrite:true,vertexColors:orig.vertexColors});
-           return settings.vertexLight===false?material:lightPortraitMaterial(material,head.lightAmbient,head.lightDirect,roomLight.rim);
+           return settings.vertexLight===false?material:lightPortraitMaterial(material,vertexLights);
          }
        };
        performance.mark('tykho:avatar-model-ready');
@@ -383,7 +397,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        }
        head.scene.background=null;
        head.renderer.setClearAlpha(0);
-       head.renderer.toneMappingExposure=roomLight.exposure;
+       applyRoomLight.current(latestRoomLight.current);
        head.renderer.shadowMap.enabled=false;
        const draw=head.render.bind(head);
        fxaa=createPortraitRender(head.renderer,head.camera,{split:settings.split!==false,aa:settings.aa!==false,profile:settings.sync===true});
@@ -532,6 +546,26 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          if(!firstDraw){
            firstDraw=true;
            performance.mark('tykho:avatar-first-frame');performance.mark('tykho:wave-first-frame');
+           if(import.meta.env.MODE==='review'&&settings.roomProbe){
+             // The matching close-up must keep the actual first-frame pose,
+             // rather than advancing to a blink while the screenshot saves.
+             if(settings.holdFirstFrame)head.stop();
+             canvas.__roomProbe=()=>{
+               const light=latestRoomLight.current;
+               return {exposure:head.renderer.toneMappingExposure,rim:light.rim,
+                 fill:{color:'#'+head.lightAmbient.color.getHexString(),intensity:head.lightAmbient.intensity},
+                 front:{color:'#'+head.lightDirect.color.getHexString(),intensity:head.lightDirect.intensity,
+                   direction:head.lightDirect.position.clone().normalize().toArray()}};
+             };
+             canvas.__roomClose=()=>{
+               const camera=head.camera;
+               const focus=head.objectLeftEye.getWorldPosition(new Vector3())
+                 .lerp(head.objectRightEye.getWorldPosition(new Vector3()),.5);
+               focus.y-=.042;
+               camera.position.lerp(focus,.30);camera.lookAt(focus);camera.updateMatrixWorld(true);
+               fxaa.draw(()=>head.renderer.render(head.scene,camera),head.scene);
+             };
+           }
            setReady(true);
            if(!idlePresentation)latest.current?.onGreetingDraw?.();
          }
@@ -583,10 +617,10 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
      closet?.dispose();wardrobe.current=null;
      hairStage.current?.dispose();hairStage.current=null;hairRig.current=null;
      idle?.dispose();
-     fxaa?.dispose();
+     fxaa?.dispose();applyRoomLight.current=null;
      try{head?.dispose()}catch{}
    };
- },[gender,roomHour]);
+ },[gender]);
  useEffect(()=>{if(ready)void wardrobe.current?.select(call?.top)},[call?.top,ready]);
  useEffect(()=>{bridge.current?.setState(call?.phase,call?.reaction,call?.greeting)},[call?.phase,call?.reaction,call?.greeting]);
  useEffect(()=>{
@@ -597,14 +631,25 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
    });
  },[hairstyle,onHairStatus,ready]);
  return <div className="companion-canvas talking-head" data-call-hair={hairId??'default'} data-call-top={shownTop} style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
-   {!roomDiagnostics&&<img key={backdrop.regular} ref={roomImage} className="talking-head-room" alt="" aria-hidden="true"
-     src={backdropPath(backdrop.regular)}
-     srcSet={backdropPath(backdrop.regular)+' 390w, '+backdropPath(backdrop.large)+' 1170w'}
-     sizes="max(100vw, 46.21dvh)" decoding="async" fetchPriority="low"
-     onError={({currentTarget:img})=>{
-       if(img.currentSrc!==img.src){img.removeAttribute('srcset');return}
-       img.style.visibility='hidden';
-     }}/>}
+   {!roomDiagnostics&&[backdrop,...(pendingRoom?[requested]:[])].map(item=>{
+     const incoming=item.id!==backdrop.id;
+     return <img key={item.id} ref={incoming?undefined:roomImage} className="talking-head-room"
+       data-room-staged={incoming?'true':undefined} style={incoming?{visibility:'hidden'}:undefined}
+       alt="" aria-hidden="true" src={backdropPath(item.regular)}
+       srcSet={backdropPath(item.regular)+' 390w, '+backdropPath(item.large)+' 1170w'}
+       sizes="max(100vw, 46.21dvh)" decoding="async" fetchPriority="low"
+       onLoad={incoming?async({currentTarget:img})=>{
+         try{await img.decode()}catch{if(img.isConnected&&want.current===item.id)onRoomStatus?.(shownRoom,false);return}
+         if(img.isConnected&&want.current===item.id){
+           setShownRoom(item.room);onRoomStatus?.(item.room,true);
+         }
+       }:undefined}
+       onError={({currentTarget:img})=>{
+         if(img.hasAttribute('srcset')&&img.currentSrc!==img.src){img.removeAttribute('srcset');return}
+         if(incoming){if(want.current===item.id)onRoomStatus?.(shownRoom,false);}
+         else img.style.visibility='hidden';
+       }}/>;
+   })}
    <div className="talking-head-canvas" ref={mount}/>
    <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={poster.current} {...posterBackdrop(poster.current,avatar)} onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>
  </div>;

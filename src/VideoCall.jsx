@@ -1,7 +1,7 @@
 import {CALL_CONTEXT_MESSAGES} from '../shared/call-history.mjs';
 import React,{Component,Suspense,memo,useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {flushSync} from 'react-dom';
-import {MessageCircle,Mic,MicOff,Phone,PhoneOff,Scissors,Send,Settings2,Shirt,UserRoundCog,Video,VideoOff,X} from 'lucide-react';
+import {MessageCircle,Mic,MicOff,Phone,PhoneOff,PanelsTopLeft,Scissors,Send,Settings2,Shirt,UserRoundCog,Video,VideoOff,X} from 'lucide-react';
 import {createVoiceCall} from './ai/voice-call.js';
 import {transcribeCallWav} from './ai/call-stt.js';
 import {newCallId,finishCall,runCallTurn,unlockCallVoice,warmCall} from './ai/call-brain.js';
@@ -15,6 +15,7 @@ import {personaFor} from '../shared/persona.mjs';
 import {browserCallFact,callReaction,nextSilencePrompt,readReaction,recallCallFact,requestsQuiet} from '../shared/call-life.mjs';
 import {serverRequest} from './ai/server.js';
 import {CallHairPicker,hairPickerCopy} from './CallHairPicker.jsx';
+import {callRooms,savedCallRoom,saveCallRoom} from './call-backdrop.js';
 import {callHairstyle,savedHair,saveHair} from './call-hair-catalog.js';
 import './video-call.css';
 
@@ -60,10 +61,29 @@ const castCopy={
  pl:['Zmień na','Zmień rozmówcę','Ładowanie stroju…'],
  en:['Switch to','Switch companion','Loading outfit…'],
 };
+const roomCopy={
+ uk:['Кімната','Завантажуємо кімнату…','Не вдалося завантажити кімнату. Залишився попередній фон.'],
+ pl:['Pokój','Wczytujemy pokój…','Nie udało się wczytać pokoju. Pozostało poprzednie tło.'],
+ en:['Room','Loading room…','Could not load the room. The previous background is still on.'],
+};
 const wardrobePreview=(gender,key)=>`${import.meta.env.BASE_URL}avatars/wardrobe/${gender==='male'?'marko':'mira'}-${key}.webp`;
 
 export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=noop,onSwitchAvatar}){
  const [hairStyles,setHairStyles]=useState(()=>({female:savedHair('female'),male:savedHair('male')}));
+ const [rooms,setRooms]=useState(()=>({female:savedCallRoom('female'),male:savedCallRoom('male')}));
+ const appliedRooms=useRef({...rooms});
+ const [roomHour,setRoomHour]=useState(()=>new Date().getHours());
+ const [roomStatus,setRoomStatus]=useState('ready');
+ const room=rooms[avatar.gender]??'default';
+ const [roomLabel,roomLoading,roomError]=(roomCopy[language]??roomCopy.uk);
+ const onRoomStatus=useCallback((id,success)=>{
+   appliedRooms.current[avatar.gender]=id;
+   if(success){saveCallRoom(avatar.gender,id);setRoomStatus('ready');}
+   else{
+     setRooms(previous=>({...previous,[avatar.gender]:id}));
+     setRoomStatus('error');
+   }
+ },[avatar.gender]);
  const [hairStatus,setHairStatus]=useState({id:null,status:'ready'});
  const choice=callHairstyle(avatar.gender,hairStyles[avatar.gender]);
  const currentHairStatus=hairStatus.gender===avatar.gender?hairStatus:{id:null,status:'ready'};
@@ -193,6 +213,13 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  }
  function toggleWardrobe(section){
    setTyping(false);setWardrobe(current=>current===section?null:section);showControls();
+ }
+ function chooseRoom(id){
+   if(id!==room){
+     markActivity();setRoomStatus(id===appliedRooms.current[avatar.gender]?'ready':'loading');
+     setRooms(previous=>({...previous,[avatar.gender]:id}));
+   }
+   showControls();
  }
  function chooseTop(key){
    if(top!==key){
@@ -389,7 +416,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    closeControls();setDiagnostics(false);cornerTap.current={at:-Infinity,count:0};cornerPointer.current=null;orbit.current=createCallOrbit();
    captionRef.current=null;setCaption(null);setInput('');setCameraError(false);setCamera('off');
    setConnection(target.url?'checking':'unset');setWaiting(false);setStreamTalking(false);setStarted(Date.now());
-   setWave(true);setScreen('active');
+   setWave(true);setRoomHour(new Date().getHours());setRoomStatus('ready');setScreen('active');
    if(target.url)void warmCall(target).catch(()=>{});
    void sendRef.current(hello[language],true);
  }
@@ -544,7 +571,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const reaction=caption?.reaction;
  const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,top,onTopChange,onTopError,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,waiting,streamTalking,top,topSex]);
  const connectionText={unset:copy[4],offline:copy[5],'server-demo':copy[6],checking:copy[7],online:copy[3]}[connection];
- const fallbackSrc=screen==='active'?wardrobePortrait(avatar,top,choice?.id):portrait;
+ const fallbackSrc=screen==='active'?wardrobePortrait(avatar,top,choice?.id,roomHour,room):portrait;
  const fallback=<img className="scene-startup-portrait call-portrait"
    src={fallbackSrc} {...posterBackdrop(fallbackSrc,avatar)}
    onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>;
@@ -553,7 +580,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const closeSettings=()=>{setSettings(false);requestAnimationFrame(()=>settingsButton.current?.focus({preventScroll:true}))};
  return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} aria-label={t('Відеодзвінок')}>
    <div className="video-call-picture" ref={picture}>
-    {screen==='active'?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} hairstyle={choice} onHairStatus={onHairStatus}/></Suspense></SceneGuard>:fallback}
+    {screen==='active'?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} hairstyle={choice} onHairStatus={onHairStatus} room={room} roomHour={roomHour} onRoomStatus={onRoomStatus}/></Suspense></SceneGuard>:fallback}
     {screen==='active'&&<button ref={surface} type="button" className="video-call-surface" aria-label={controlsLabel}
      aria-expanded={controls} aria-controls={controls?'clean-call-controls':undefined}
      onPointerDown={surfaceDown} onPointerMove={surfaceMove} onPointerUp={e=>surfaceEnd(e)}
@@ -576,14 +603,23 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
        <button type="button" aria-expanded={wardrobe==='hair'} aria-controls={wardrobe==='hair'?'call-wardrobe':undefined} onClick={()=>toggleWardrobe('hair')}>
         <Scissors size={17} aria-hidden="true"/><span>{hairLabel}</span>
        </button>
+       <button type="button" aria-expanded={wardrobe==='rooms'} aria-controls={wardrobe==='rooms'?'call-wardrobe':undefined} onClick={()=>toggleWardrobe('rooms')}>
+        <PanelsTopLeft size={17} aria-hidden="true"/><span>{roomLabel}</span>
+       </button>
       </div>
-      {wardrobe&&<div className="call-wardrobe" id="call-wardrobe" role="group" aria-label={wardrobe==='tops'?outfitCopy.title:hairLabel}>
+      {wardrobe&&<div className="call-wardrobe" id="call-wardrobe" role="group" aria-label={wardrobe==='tops'?outfitCopy.title:wardrobe==='hair'?hairLabel:roomLabel}>
        {wardrobe==='tops'?<>
         {Object.keys(callTops[topSex]).map(key=><button type="button" className="call-wardrobe-option" key={key} aria-pressed={top===key} data-call-top-option={key} onClick={()=>chooseTop(key)}>
           <img src={wardrobePreview(topSex,key)} alt=""/><span>{outfitCopy[key]}</span>
         </button>)}
         {topStatus!=='ready'&&<p role="status">{topStatus==='loading'?cast[2]:outfitCopy.error}</p>}
-       </>:<CallHairPicker gender={avatar.gender} language={language} selection={choice} status={currentHairStatus} onChange={chooseHair}/>}
+       </>:wardrobe==='hair'?<CallHairPicker gender={avatar.gender} language={language} selection={choice} status={currentHairStatus} onChange={chooseHair}/>:<>
+        {(callRooms[avatar.gender]??callRooms.female).map(({id,labels})=>
+          <button type="button" key={id} className="call-room-option" aria-pressed={room===id} data-call-room-option={id} onClick={()=>chooseRoom(id)}>
+            {labels[language]??labels.uk}
+          </button>)}
+        {roomStatus!=='ready'&&<p role="status">{roomStatus==='loading'?roomLoading:roomError}</p>}
+       </>}
       </div>}
       {(cameraError||voice.recognition==='text-only')&&<p className="video-call-note" role="status">{cameraError?t('Камера недоступна. Дзвінок продовжується без відео з твого боку.'):t('Мікрофон недоступний. Можна написати повідомлення.')}</p>}
       {language==='uk'&&speechFallback&&(!voice.microphone||voice.recognition==='server-listening')&&<p className="video-call-note" role="status">{(speechNotice[language]??speechNotice.uk)[voice.microphone?1:0]}</p>}

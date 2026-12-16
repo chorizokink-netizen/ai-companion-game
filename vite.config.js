@@ -11,7 +11,7 @@ import {callPosterFiles} from './src/call-poster.js';
 import {compactTalkingHead} from './scripts/compact-talkinghead.mjs';
 import {callHairstyles} from './src/call-hair-catalog.js';
 import {idleAssetPaths,idleCupPath} from './src/call-idle-catalog.js';
-import {callBackdrop} from './src/call-backdrop.js';
+import {callBackdrop,callRooms} from './src/call-backdrop.js';
 import {callTops as availableCallTops} from './src/call-top-options.js';
 
 
@@ -63,8 +63,8 @@ function offlineRelease() {
       // Hash room stills for on-demand PWA caching, but never prefetch them
       // at install or add them to the consent path.
       const callBackdrops={};
-      for(const sex of ['female','male'])for(const hour of [12,19]){
-        const {regular,large}=callBackdrop(sex,hour);
+      for(const [sex,rooms] of Object.entries(callRooms))for(const {id} of rooms)for(const hour of [12,19]){
+        const {regular,large}=callBackdrop(sex,hour,id);
         for(const [file,width,height] of [[regular,390,844],[large,1170,2532]]){
           const bytes=await readFile(resolve(out,file));
           const info=await sharp(bytes).metadata();

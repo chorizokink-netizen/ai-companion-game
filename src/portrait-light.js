@@ -3,12 +3,20 @@ import {Color,Vector3} from 'three';
 // Diffuse front key and room rim on the authored albedo of the call Lambert
 // materials. Evaluate the smooth, skinned lights on vertices; textures, alpha
 // test, output curve and the signed light on two-sided cards stay per pixel.
-export function lightPortraitMaterial(material,ambient,directional,rim) {
- const keyDir=directional.position.clone().sub(directional.target?.position??new Vector3()).normalize();
- const key=directional.color.clone().multiplyScalar(directional.intensity/Math.PI);
- const fill=ambient.color.clone().multiplyScalar(ambient.intensity/Math.PI);
- const rimDir=new Vector3().fromArray(rim.direction).normalize();
- const edge=new Color(rim.color).multiplyScalar(rim.intensity/Math.PI);
+export function createPortraitLight(ambient,directional,rim){
+ const keyDir=new Vector3(),key=new Color(),fill=new Color(),rimDir=new Vector3(),edge=new Color();
+ function update(rim){
+   keyDir.copy(directional.position).sub(directional.target?.position??new Vector3()).normalize();
+   key.copy(directional.color).multiplyScalar(directional.intensity/Math.PI);
+   fill.copy(ambient.color).multiplyScalar(ambient.intensity/Math.PI);
+   rimDir.fromArray(rim.direction).normalize();
+   edge.set(rim.color).multiplyScalar(rim.intensity/Math.PI);
+ }
+ update(rim);
+ return {keyDir,key,fill,rimDir,edge,update};
+}
+
+export function lightPortraitMaterial(material,{keyDir,key,fill,rimDir,edge}) {
  material.onBeforeCompile=shader=>{
    shader.uniforms.portraitKeyDirection={value:keyDir};
    shader.uniforms.portraitKey={value:key};

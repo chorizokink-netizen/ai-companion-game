@@ -88,3 +88,8 @@ html[data-web-keyboard] .video-call-header{display:none}
 .call-wardrobe-option[aria-pressed=true] img{border-color:#ffdf9a;box-shadow:0 0 0 2px #ffdf9a49}
 .call-wardrobe-option[aria-pressed=true] span{color:#ffdf9a}
 .call-wardrobe p{flex-basis:100%;margin:1px 5px;color:#edebdf;font-size:12px}
+.call-room-option{
+ min-height:44px;padding:0 15px;border:1px solid #e4dcc24a;border-radius:22px;
+ background:#27352dd9;color:inherit;font:650 13px/1.2 system-ui;
+}
+.call-room-option[aria-pressed=true]{border-color:#ffdf9a;color:#ffdf9a}
