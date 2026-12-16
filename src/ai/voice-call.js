@@ -1,0 +1,227 @@
+import {speechTag} from './companion.js';
+import {speakLine,stopSpeech,unlockSpeech} from './voice.js';
+
+const echoWindow=1600, startTimeout=15000, speechTimeout=30000, maxReconnects=4;
+const initial=Object.freeze({active:false,microphone:false,listening:false,speaking:false,recognition:'idle',error:null});
+const browserClock={
+  now:()=>performance.now(),
+  setTimeout:(callback,ms)=>setTimeout(callback,ms),
+  clearTimeout:id=>clearTimeout(id),
+};
+const synthesis={speak:speakLine,stop:stopSpeech,unlock:unlockSpeech};
+const normalizeWords=text=>String(text).toLocaleLowerCase().replace(/[’ʼ']/gu,'').match(/[\p{L}\p{N}]+/gu)??[];
+
+/** Speaker output is often audible to browser dictation. Drop only unmistakable
+ * copies from the recent utterance, not arbitrary nearby speech or all short
+ * answers. Without an isolated audio path we cannot guarantee acoustic echo
+ * cancellation or distinguish a user deliberately repeating a long phrase. */
+export function resemblesCallEcho(transcript,spoken){
+  const words=normalizeWords(transcript), heard=normalizeWords(spoken);
+  if(!words.length||!heard.length)return false;
+  if(words.length===heard.length&&words.every((word,i)=>word===heard[i]))return true;
+  if(words.length<3||spoken.length<12)return false;
+  if(heard.some((_,i)=>words.every((word,j)=>word===heard[i+j])))return true;
+  if(words.length<5)return false;
+  // Recognizers sometimes add/drop one word. Permit one edit only when a
+  // longer, mostly exact portion aligns; don't discard merely topical speech.
+  for(let i=0;i<heard.length;i++){
+    let j=0,k=i,edits=0;
+    while(j<words.length&&k<heard.length&&edits<=1){
+      if(words[j]===heard[k]){j++;k++;continue}
+      edits++;
+      if(words[j+1]===heard[k])j++;
+      else if(words[j]===heard[k+1])k++;
+      else{j++;k++}
+    }
+    if(edits<=1&&j>=words.length-(edits===0?1:0))return true;
+  }
+  return false;
+}
+
+/** One call at a time for this view. The consumer owns message history and
+ * sending, and should ignore awaited replies after end(). No recording begins
+ * before accept({microphone:true}) or setMicrophone(true) from a user gesture. */
+export function createVoiceCall({
+  lang='uk',host=globalThis.window,onState=()=>{},onUtterance=()=>{},
+  clock=browserClock,audio=synthesis,
+}={}){
+  let state=initial, session=null, retry=null, output=null, lastOutput=null;
+  let disruptions=0;
+
+  function update(patch){
+    const changed=Object.keys(patch).some(k=>state[k]!==patch[k]);
+    if(changed){state=Object.freeze({...state,...patch});onState(state)}
+  }
+  function stopRetry(){
+    if(retry!==null)clock.clearTimeout(retry);
+    retry=null;
+  }
+  function detach(run,abort=false){
+    if(session!==run)return;
+    session=null;
+    clock.clearTimeout(run.timer);
+    const r=run.recognizer;
+    r.onstart=r.onaudiostart=r.onaudioend=r.onspeechstart=r.onresult=r.onerror=r.onend=null;
+    if(abort)try{r.abort()}catch{}
+  }
+  function fallback(error){
+    stopRetry();
+    if(session)detach(session,true);
+    update({microphone:false,listening:false,recognition:'text-only',error});
+  }
+  function interruptInternal(publish=true){
+    if(!output)return false;
+    const token=output;
+    output=null;
+    clock.clearTimeout(token.timer);
+    if(token.started)lastOutput={text:token.text,until:clock.now()+echoWindow};
+    try{audio.stop()}catch{}
+    if(publish)update({speaking:false});
+    return true;
+  }
+  function echoAtSpeechStart(){
+    return output?.started?output.text:lastOutput?.until>=clock.now()?lastOutput.text:null;
+  }
+  function resetListening(run,abort=false){
+    if(session!==run)return;
+    detach(run,abort);
+    if(!state.active||!state.microphone)return;
+    disruptions++;
+    if(disruptions>maxReconnects){fallback('service-unavailable');return}
+    const wait=Math.min(250*2**(disruptions-1),2000);
+    retry=clock.setTimeout(()=>{
+      retry=null;
+      if(state.active&&state.microphone)openRecognizer();
+    },wait);
+    update({listening:false,recognition:'starting'});
+  }
+  function began(run){
+    if(session!==run)return;
+    clock.clearTimeout(run.timer);
+    update({listening:true,recognition:'listening',error:null});
+  }
+  function openRecognizer(){
+    const Recognition=host?.SpeechRecognition||host?.webkitSpeechRecognition;
+    if(!Recognition){fallback('unsupported');return false}
+    let r;
+    try{r=new Recognition()}catch{fallback('audio-capture');return false}
+    const run={recognizer:r,seen:new Set(),echo:null,timer:null};
+    session=run;
+    r.lang=speechTag(lang);
+    r.continuous=true;
+    r.interimResults=false;
+    r.maxAlternatives=1;
+    r.onstart=()=>began(run);
+    r.onaudiostart=()=>began(run);
+    r.onaudioend=()=>{
+      if(session===run)update({listening:false,recognition:'starting'});
+    };
+    r.onspeechstart=()=>{
+      if(session!==run)return;
+      run.echo=echoAtSpeechStart();
+      // Stop on detected speech without waiting for a final transcription.
+      interruptInternal();
+    };
+    r.onresult=event=>{
+      if(session!==run)return;
+      const finals=[];
+      for(let i=event.resultIndex??0;i<event.results.length;i++){
+        const entry=event.results[i];
+        if(!entry.isFinal||run.seen.has(i))continue;
+        run.seen.add(i);
+        const text=entry[0]?.transcript?.trim();
+        if(text)finals.push(text);
+      }
+      if(!finals.length)return;
+      const echo=run.echo??echoAtSpeechStart();
+      run.echo=null;
+      const text=finals.filter(line=>!echo||!resemblesCallEcho(line,echo)).join(' ').slice(0,800);
+      if(!text)return;
+      // Some engines omit speechstart. Interrupt here as a backstop.
+      interruptInternal();
+      disruptions=0;
+      onUtterance(text);
+    };
+    r.onerror=event=>{
+      if(session!==run)return;
+      const error=event.error||'audio-capture';
+      if(error==='no-speech')resetListening(run,true);
+      else fallback(error);
+    };
+    r.onend=()=>resetListening(run);
+    run.timer=clock.setTimeout(()=>{
+      if(session===run)fallback('service-unavailable');
+    },startTimeout);
+    try{
+      // Do not defer the first start out of the acceptance / microphone tap.
+      r.start();
+      return session===run;
+    }catch(error){
+      fallback(error?.name==='NotAllowedError'?'not-allowed':'audio-capture');
+      return false;
+    }
+  }
+
+  return {
+    accept({microphone=false}={}){
+      if(state.active)return;
+      disruptions=0;
+      lastOutput=null;
+      try{audio.unlock?.()}catch{}
+      update({active:true,microphone:false,listening:false,speaking:false,recognition:'idle',error:null});
+      if(microphone)this.setMicrophone(true);
+    },
+    setMicrophone(enabled){
+      if(!state.active)return false;
+      if(enabled){
+        if(state.microphone)return true;
+        disruptions=0;
+        update({microphone:true,listening:false,recognition:'starting',error:null});
+        return openRecognizer();
+      }
+      stopRetry();
+      if(session)detach(session,true);
+      update({microphone:false,listening:false,recognition:'idle',error:null});
+      return true;
+    },
+    speak(line,{lang:replyLanguage=lang,wave}={}){
+      if(!state.active||typeof line!=='string'||!line.trim())return false;
+      interruptInternal();
+      const token={text:line,started:false,timer:null};
+      output=token;
+      const finish=(error)=>{
+        if(output!==token)return;
+        output=null;
+        clock.clearTimeout(token.timer);
+        if(token.started)lastOutput={text:line,until:clock.now()+echoWindow};
+        update(error?{speaking:false,error}:{speaking:false});
+      };
+      token.timer=clock.setTimeout(()=>{
+        if(output===token){interruptInternal();update({error:'speech-unavailable'})}
+      },speechTimeout);
+      try{
+        const supported=audio.speak(line,replyLanguage,{
+          wave,
+          onStart:()=>{
+            if(output!==token)return;
+            token.started=true;
+            update({speaking:true});
+          },
+          onEnd:()=>finish(),
+          onError:()=>finish('speech-unavailable'),
+        });
+        if(!supported)finish('speech-unavailable');
+        return !!supported;
+      }catch{finish('speech-unavailable');return false}
+    },
+    interrupt(){return interruptInternal()},
+    end(){
+      stopRetry();
+      if(session)detach(session,true);
+      interruptInternal(false);
+      lastOutput=null;
+      update(initial);
+    },
+    getState(){return state},
+  };
+}

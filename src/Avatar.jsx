@@ -21,6 +21,7 @@ const aliasOutfit={knit:'sweater',shirt:'formal',overalls:'home'}
 const actionClips={movie:'watch_movie',cook:'cook',paint:'paint',game:'board_game',tea:'drink_tea'}
 const white=new Color('white')
 const breathAxis=new Vector3(1,0,0)
+const callTiltAxis=new Vector3(0,0,1)
 const asset=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 
 function skinFinish(mat){
@@ -178,7 +179,7 @@ function dyeFinish(mat){
 
 function pick(table,value,fallback){return Object.hasOwn(table,value)?table[value]:table[fallback]}
 
-function buildActor(character,outfit,spec,style,outfitSpec,male,groom,fastLighting,firstPass){
+function buildActor(character,outfit,spec,style,outfitSpec,male,groom,fastLighting,firstPass,inCall){
   const scene=cloneRig(character.scene)
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
@@ -255,7 +256,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,fastLighti
     if(tints.hair.includes(o.material))return
     const base=Array.isArray(o.material)?o.material:[o.material]
     const adjusted=base.map(m=>{
-      if(!fastLighting&&m.name===(male?'Eyes_Male':'Eyes_Female')){
+      if((!fastLighting||inCall&&!firstPass)&&m.name===(male?'Eyes_Male':'Eyes_Female')){
         const detail=finishEyeMaterial(m,male,gaze,eyePivots(o.geometry))
         ownedMaterials.push(detail)
         return detail
@@ -281,10 +282,12 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,fastLighti
   performance.mark('tykho:avatar-assembled')
   const face=createFaceMotion(), bindings=collectFaceBindings(scene)
   const chest=bones.get('Chest'), chestBase=new Quaternion(), offset=new Quaternion()
+  const head=bones.get('Head'), headBase=new Quaternion()
   if(chest)chestBase.copy(chest.quaternion)
+  if(head)headBase.copy(head.quaternion)
   scene.userData.companionFace=face.state
   return {scene,bones,tints,ownedMaterials,ownedGeometry,skeletons,lod:new Map(),
-    mixer:new AnimationMixer(scene),face,bindings,gaze,chest,chestBase,offset}
+    mixer:new AnimationMixer(scene),face,bindings,gaze,chest,chestBase,head,headBase,offset}
 }
 
 function HeldProp({manifest,name,bone}){
@@ -336,10 +339,11 @@ export function preloadAvatar(manifest,avatar){
   return readAvatarFiles(avatarAssets(manifest,avatar).files)
 }
 
-export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,fastLighting=false,firstPass=false}){
+export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,fastLighting=false,firstPass=false,call}){
   const {male,spec,style,outfitSpec,files}=avatarAssets(manifest,avatar)
   const [base,outfit,groom]=use(readAvatarFiles(files))
-  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom,fastLighting,firstPass),[base,outfit,groom,spec,style,outfitSpec,male,fastLighting,firstPass])
+  const inCall=Boolean(call)
+  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom,fastLighting,firstPass,inCall),[base,outfit,groom,spec,style,outfitSpec,male,fastLighting,firstPass,inCall])
   useEffect(()=>()=>{actor.mixer.stopAllAction();actor.mixer.uncacheRoot(actor.scene);actor.ownedMaterials.forEach(m=>m.dispose());actor.ownedGeometry.forEach(g=>g.dispose());actor.skeletons.forEach(skeleton=>skeleton.dispose())},[actor])
   useEffect(()=>{
     if(!lowDetail)return
@@ -425,16 +429,33 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     if(actor.chest)actor.chestBase.copy(actor.chest.quaternion)
   },[actor,base,wanted,manifest,phase,station])
   useEffect(()=>{onReady?.()},[actor,onReady])
-  useFrame((_,dt)=>{
+  useFrame(({gl},dt)=>{
     if(Number.isFinite(phase))return
     const step=Math.min(dt,.06)
     restoreFaceBindings(actor.bindings)
     if(actor.chest)actor.chest.quaternion.copy(actor.chestBase)
+    if(call&&actor.head)actor.head.quaternion.copy(actor.headBase)
     actor.mixer.update(step)
     sampleFaceBindings(actor.bindings)
-    const motion=actor.face.step(dt,readSpeechLevel(),reducedMotion.current)
-    applyFaceMotion(actor.bindings,motion,speaking,wanted==='talk',greeting)
+    const motion=actor.face.step(dt,readSpeechLevel(),reducedMotion.current,call)
+    applyFaceMotion(actor.bindings,motion,speaking,wanted==='talk',greeting,Boolean(call))
     actor.gaze.value.set(motion.gazeX,motion.gazeY)
+    if(call&&actor.head){
+      actor.headBase.copy(actor.head.quaternion)
+      actor.head.quaternion.multiply(actor.offset.setFromAxisAngle(breathAxis,motion.nod))
+      actor.head.quaternion.multiply(actor.offset.setFromAxisAngle(callTiltAxis,motion.tilt))
+    }
+    if(import.meta.env.MODE==='review'&&call){
+      // Probe the applied GLTF influences, not a UI speaking state or a mock CSS transform.
+      // Keep diagnostic samples off the DOM so the review build does not
+      // invalidate style or compositing on each animation tick.
+      const probe=gl.domElement.__callMouthProbe ??= {open:0,source:'idle'}
+      let peak=0
+      for(const [weights,keys] of actor.bindings)for(const [index,channel] of keys)
+        if(channel==='open')peak=Math.max(peak,weights[index])
+      probe.open=peak
+      probe.source=motion.source
+    }
     if(actor.chest){
       actor.chestBase.copy(actor.chest.quaternion)
       if(wanted==='idle')actor.chest.quaternion.multiply(actor.offset.setFromAxisAngle(breathAxis,-.008*motion.breath))

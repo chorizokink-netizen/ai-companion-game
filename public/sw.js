@@ -137,3 +137,17 @@ self.addEventListener('fetch', event => {
     return response;
   })());
 });
+
+// Evening reminders are emitted by the running app with opt-in permission.
+// Notification taps reopen or focus the app without starting media capture.
+self.addEventListener('notificationclick',event=>{
+ if(event.notification.data?.kind!=='tykho-evening-call')return;
+ event.notification.close();
+ event.waitUntil((async()=>{
+   const all=await clients.matchAll({type:'window',includeUncontrolled:true});
+   const active=all.find(client=>inScope(new URL(client.url)));
+   if(active){await active.focus();active.postMessage({type:'TYKHO_INCOMING_CALL'});return}
+   const target=new URL('./',root);target.searchParams.set('incoming-call','1');
+   await clients.openWindow(target.href);
+ })());
+});
