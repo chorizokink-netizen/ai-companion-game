@@ -6,7 +6,7 @@ import {createVoiceCall} from './voice-call.js';
 test('voice detection triggers barge-in before upload, waits 30 quiet 20ms frames, then emits mono PCM16 WAV',()=>{
  const pumping=[], speech=new Float32Array(960).fill(.08), silence=new Float32Array(960);
  const gate=callVoiceGate({onStart:()=>pumping.push('start'),onEnd:frames=>pumping.push(callWav(frames,48000))});
- for(let i=0;i<6;i++)gate.push(silence);
+ for(let i=0;i<12;i++)gate.push(i===4?new Float32Array(960).fill(.009):silence);
  gate.push(speech);assert.equal(pumping.length,0);
  gate.push(speech);assert.deepEqual(pumping,['start']);
  gate.push(speech);
@@ -17,8 +17,9 @@ test('voice detection triggers barge-in before upload, waits 30 quiet 20ms frame
  assert.equal(v.getUint16(22,true),1);
  assert.equal(v.getUint32(24,true),16000);
  assert.equal(v.getUint16(34,true),16);
- assert.equal(v.getUint32(40,true),16*320*2);
- assert(v.getInt16(44+4*320*2,true)>2000);
+ assert.equal(v.getUint32(40,true),22*320*2);
+ assert(v.getInt16(44+2*320*2,true)>200);
+ assert(v.getInt16(44+10*320*2,true)>2000);
  gate.push(speech);gate.push(speech);
  for(let i=0;i<30;i++)gate.push(silence);
  assert.equal(pumping.length,3);
