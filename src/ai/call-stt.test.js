@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {callVoiceGate,callWav,transcribeCallWav} from './call-stt.js';
+import {callPcmFrames,callVoiceGate,callWav,transcribeCallWav} from './call-stt.js';
 import {createVoiceCall} from './voice-call.js';
 
 test('voice detection triggers barge-in before upload, waits 30 quiet 20ms frames, then emits mono PCM16 WAV',()=>{
  const pumping=[], speech=new Float32Array(960).fill(.08), silence=new Float32Array(960);
  const gate=callVoiceGate({onStart:()=>pumping.push('start'),onEnd:frames=>pumping.push(callWav(frames,48000))});
- for(let i=0;i<6;i++)gate.push(silence);
+ for(let i=0;i<12;i++)gate.push(i===4?new Float32Array(960).fill(.009):silence);
  gate.push(speech);assert.equal(pumping.length,0);
  gate.push(speech);assert.deepEqual(pumping,['start']);
  gate.push(speech);
@@ -17,8 +17,9 @@ test('voice detection triggers barge-in before upload, waits 30 quiet 20ms frame
  assert.equal(v.getUint16(22,true),1);
  assert.equal(v.getUint32(24,true),16000);
  assert.equal(v.getUint16(34,true),16);
- assert.equal(v.getUint32(40,true),16*320*2);
- assert(v.getInt16(44+4*320*2,true)>2000);
+ assert.equal(v.getUint32(40,true),22*320*2);
+ assert(v.getInt16(44+2*320*2,true)>200);
+ assert(v.getInt16(44+10*320*2,true)>2000);
  gate.push(speech);gate.push(speech);
  for(let i=0;i<30;i++)gate.push(silence);
  assert.equal(pumping.length,3);
@@ -68,4 +69,14 @@ test('speech clips go only to the configured endpoint and never follow a redirec
   },
  });
  assert.equal(text,'Привіт!');
+});
+
+test('fallback joins browser audio buffers into the same non-overlapping gate frames',()=>{
+ const seen=[];const feed=callPcmFrames(4,array=>seen.push(array));
+ const first=Float32Array.of(1,.5,-.5);
+ feed(first);first.fill(0);
+ feed(Float32Array.of(-1,.25,.5,.75,1,0));
+ assert.deepEqual(seen.map(a=>[...a]),[[1,.5,-.5,-1],[.25,.5,.75,1]]);
+ feed(Float32Array.of(0,0,1));
+ assert.deepEqual([...seen[2]],[0,0,0,1]);
 });

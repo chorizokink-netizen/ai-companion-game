@@ -1,3 +1,4 @@
+import {CALL_CONTEXT_MESSAGES} from '../../shared/call-history.mjs';
 import { personaReply } from '../../shared/persona.mjs';
 import { dialogueIntent } from '../dialogue-copy.mjs';
 import { activityOf, demoReply } from '../character.mjs';
@@ -82,10 +83,10 @@ export function callContext(input, message, language, facts, fresh, memoryCue) {
     gender:input.companion?.gender,language,scene:activity.id==='room'?'':activity.scene,memoryCue:cue,
     facts:facts.filter(f=>f.kind==='name')
   };
-  const history=(Array.isArray(input.history) ? input.history : []).slice(-4).flatMap(turn=>{
+  const history=(Array.isArray(input.history) ? input.history : []).slice(-CALL_CONTEXT_MESSAGES).flatMap(turn=>{
     const role=turn?.role==='user' ? 'user' : ['assistant','companion','bot'].includes(turn?.role) ? 'assistant' : null;
     const value=turn?.content ?? turn?.text;
-    const content=typeof value==='string' ? value.trim().slice(0,320) : '';
+    const content=typeof value==='string' ? value.trim().slice(0,160) : '';
     return role && content && !callCrisis(content) && !isSexual(content) && !isUnderage(content) &&
       !reinforcingDependency(content) ? [{role,content}] : [];
   });
