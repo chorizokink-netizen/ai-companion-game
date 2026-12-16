@@ -57,6 +57,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const [voice,setVoice]=useState(initialState);
  const [controls,setControls]=useState(false),[typing,setTyping]=useState(false);
  const menuTimer=useRef(null),audioAllowed=useRef(false);
+ const [diagnostics,setDiagnostics]=useState(false),cornerTap=useRef({at:-Infinity,count:0});
  const orbit=useRef(null); if(!orbit.current)orbit.current=createCallOrbit();
  const [camera,setCamera]=useState('off'),[cameraError,setCameraError]=useState(false);
  const [input,setInput]=useState(''),[caption,setCaption]=useState(null),[waiting,setWaiting]=useState(false);
@@ -157,17 +158,34 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    // is keeping lower-priority React updates queued.
    menuTimer.current=setTimeout(()=>flushSync(closeControls),3000);
  }
+ function diagnosticsCorner(event){
+   const box=event.currentTarget.getBoundingClientRect();
+   const x=event.clientX-box.left,y=event.clientY-box.top;
+   return x>=0&&x<=52&&y>=0&&y<=68;
+ }
+ const cornerPointer=useRef(null);
  function surfaceDown(event){
    if(event.pointerType==='mouse'&&event.button!==0)return;
    event.currentTarget.setPointerCapture?.(event.pointerId);
+   if(diagnosticsCorner(event)&&event.isPrimary){cornerPointer.current={id:event.pointerId,x:event.clientX,y:event.clientY};return;}
    orbit.current.down(event.pointerId,event.clientX,event.clientY,performance.now());
  }
  function surfaceMove(event){orbit.current.move(event.pointerId,event.clientX,event.clientY,performance.now())}
  function surfaceEnd(event,cancelled=false){
    if(event.pointerType==='mouse'&&event.button!==0&&!cancelled)return;
+   const corner=cornerPointer.current;
+   if(corner?.id===event.pointerId){
+     cornerPointer.current=null;
+     if(!cancelled&&diagnosticsCorner(event)&&Math.hypot(event.clientX-corner.x,event.clientY-corner.y)<15){
+       const now=event.timeStamp,previous=cornerTap.current;
+       cornerTap.current={at:now,count:now-previous.at<=850?previous.count+1:1};
+       if(cornerTap.current.count===3){cornerTap.current.count=0;flushSync(()=>setDiagnostics(value=>!value));}
+     }else cornerTap.current.count=0;
+     return;
+   }
    if(!cancelled)activateAudio();
    const action=orbit.current.end(event.pointerId,event.clientX,event.clientY,performance.now(),cancelled);
-   if(action==='tap')showControls();
+   if(action==='tap'){cornerTap.current.count=0;showControls();}
    if(action==='reset')closeControls();
  }
  async function run(phrase,opening=false,timing){
@@ -311,7 +329,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    call.current={id:newCallId(),config:target,history:[],memory:defaultMemory(),turn:0,checkedUrl:'',offlineUrl:'',
      browserFact:target.browserMemory?loadLocalFact():null,lastActivity:performance.now(),lastPrompt:-Infinity,promptCount:0,quiet:false,humanSpeaking:false};
    controller.current?.accept({microphone:false});
-   closeControls();orbit.current=createCallOrbit();
+   closeControls();setDiagnostics(false);cornerTap.current={at:-Infinity,count:0};cornerPointer.current=null;orbit.current=createCallOrbit();
    captionRef.current=null;setCaption(null);setInput('');setCameraError(false);setCamera('off');
    setConnection(target.url?'checking':'unset');setWaiting(false);setStreamTalking(false);setStarted(Date.now());
    setWave(true);setScreen('active');
@@ -474,6 +492,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
      onClick={e=>{if(e.detail===0){activateAudio();showControls()}}}/>}
    </div>
    {screen==='active'?<>
+    {diagnostics&&<CallDiagnostics picture={picture}/>}
     {camera==='on'&&<div className="video-call-self"><video ref={video} muted autoPlay playsInline aria-label={t('Локальне зображення твоєї камери')}/></div>}
     {caption&&<div className={caption.crisis?'video-call-crisis':'video-call-caption sr-call'} aria-live={caption.crisis?'assertive':'polite'} lang={caption.lang}>
      <p>{caption.text}</p>{caption.crisis&&crisisResources(caption.lang,caption.crisisRegion).map(link=><a key={link.href} href={link.href}>{link.number} {link.label}</a>)}</div>}
@@ -515,6 +534,18 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
      </form>
    </dialog>
  </main>;
+}
+
+function CallDiagnostics({picture}){
+ const [metrics,setMetrics]=useState(null);
+ useEffect(()=>{
+   const read=()=>setMetrics(picture.current?.querySelector('[data-call-scene] canvas')?.__callRenderMetrics??null);
+   read();const timer=setInterval(read,300);
+   return ()=>clearInterval(timer);
+ },[picture]);
+ return <aside className="call-diagnostics" aria-label="Render diagnostics" data-call-diagnostics="">
+   FPS {metrics?.fps?.toFixed(1)??'…'} · DPR {metrics?.dpr?.toFixed(2)??'…'} · CPU {metrics?.renderMs?.toFixed(1)??'…'} ms/frame
+ </aside>;
 }
 
 function CallButton({icon:Icon,label,action,tone='',pressed}){

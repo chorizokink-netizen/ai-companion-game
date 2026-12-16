@@ -1,0 +1,198 @@
+{
+  "engine": "webkit",
+  "viewport": [
+    390,
+    844
+  ],
+  "physicalIPhoneVerified": false,
+  "captureDprFixed": 1.5,
+  "aa": "fxaa",
+  "proof": [
+    {
+      "file": "mira-front.png",
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "dpr": 3,
+      "ratio": 1.5,
+      "antialias": false,
+      "fxaa": [
+        585,
+        797
+      ],
+      "bands": {
+        "y": 531,
+        "upper": [
+          585,
+          797
+        ],
+        "lower": [
+          390,
+          313
+        ],
+        "lowerFrac": 0.3708530805687204
+      },
+      "backing": [
+        585,
+        1266
+      ]
+    },
+    {
+      "file": "mira-left.png",
+      "orbit": {
+        "yaw": -40.94659211760999,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "dpr": 3,
+      "ratio": 1.5,
+      "antialias": false,
+      "fxaa": [
+        585,
+        797
+      ],
+      "bands": {
+        "y": 531,
+        "upper": [
+          585,
+          797
+        ],
+        "lower": [
+          390,
+          313
+        ],
+        "lowerFrac": 0.3708530805687204
+      },
+      "backing": [
+        585,
+        1266
+      ]
+    },
+    {
+      "file": "mira-close.png",
+      "orbit": {
+        "yaw": -0.0008238249895746632,
+        "pitch": 0,
+        "zoom": 0.7914705329242359
+      },
+      "dpr": 3,
+      "ratio": 1.5,
+      "antialias": false,
+      "fxaa": [
+        585,
+        797
+      ],
+      "bands": {
+        "y": 531,
+        "upper": [
+          585,
+          797
+        ],
+        "lower": [
+          390,
+          313
+        ],
+        "lowerFrac": 0.3708530805687204
+      },
+      "backing": [
+        585,
+        1266
+      ]
+    },
+    {
+      "file": "marko-front.png",
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "dpr": 3,
+      "ratio": 1.5,
+      "antialias": false,
+      "fxaa": [
+        585,
+        797
+      ],
+      "bands": {
+        "y": 531,
+        "upper": [
+          585,
+          797
+        ],
+        "lower": [
+          390,
+          313
+        ],
+        "lowerFrac": 0.3708530805687204
+      },
+      "backing": [
+        585,
+        1266
+      ]
+    },
+    {
+      "file": "marko-left.png",
+      "orbit": {
+        "yaw": -41.71758990047369,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "dpr": 3,
+      "ratio": 1.5,
+      "antialias": false,
+      "fxaa": [
+        585,
+        797
+      ],
+      "bands": {
+        "y": 531,
+        "upper": [
+          585,
+          797
+        ],
+        "lower": [
+          390,
+          313
+        ],
+        "lowerFrac": 0.3708530805687204
+      },
+      "backing": [
+        585,
+        1266
+      ]
+    },
+    {
+      "file": "marko-close.png",
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 0.7805980596616635
+      },
+      "dpr": 3,
+      "ratio": 1.5,
+      "antialias": false,
+      "fxaa": [
+        585,
+        797
+      ],
+      "bands": {
+        "y": 531,
+        "upper": [
+          585,
+          797
+        ],
+        "lower": [
+          390,
+          313
+        ],
+        "lowerFrac": 0.3708530805687204
+      },
+      "backing": [
+        585,
+        1266
+      ]
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
 import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
-import {Color,Euler,MeshLambertMaterial,Quaternion,SRGBColorSpace,TextureLoader,Vector3} from 'three';
+import {Euler,MeshLambertMaterial,Quaternion,Vector3} from 'three';
+import {createPortraitRender,portraitBudget} from './portrait-render.js';
+import {lightPortraitMaterial} from './portrait-light.js';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
@@ -9,7 +11,7 @@ import {portraitSource} from './startup-portrait.js';
 import './talking-head.css';
 
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
-const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:60,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:1.12,lightDirectIntensity:2.05,lightDirectColor:0xffeee0,
+const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:false,modelAlpha:true,modelEnvironment:false,lightAmbientIntensity:1.40,lightDirectIntensity:1.82,lightDirectColor:0xfff8f2,lightDirectPhi:.82,lightDirectTheta:.28,
  avatarMood:'neutral',avatarIdleEyeContact:1,avatarSpeakingEyeContact:1,
  avatarIdleHeadMove:.22,avatarSpeakingHeadMove:.33,lipsyncLang:'uk',lipsyncModules:[]};
 const narrow={cameraDistance:.38,cameraX:0,cameraY:.84};
@@ -230,10 +232,16 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const gender=avatar?.gender==='male'?'male':'female';
  useEffect(()=>{
-   let active=true,head,url,background;
+   let active=true,head,url,fxaa;
    const node=mount.current;
-   let rendered=0,lastShape,shortStart=0,shortFrames=0,tier=0,good=0,firstDraw=false;
-   const dprs=[.65,.55,.47,.39,.33,.28,.24,.20,.17,.14];
+   let rendered=0,lastShape,firstDraw=false,lastPose=0,lastDrawPose=-1;
+   let metricStart,metricFrames=0,metricCpu=0,normalLayers=0,hairMeshes=0;
+   const morphCpu=[];
+   const settings=import.meta.env.MODE==='review'?(window.__portraitProfileSettings??{}):{};
+   const budget=portraitBudget();
+   const backingRatio=settings.ratio??budget.ratio;
+   const visibility=()=>{budget.reset();metricStart=undefined;metricFrames=metricCpu=0;};
+   document.addEventListener('visibilitychange',visibility);
    async function load(){
      try{
        // Await bytes before allocating WebGL; a dismissed call cannot leak a renderer.
@@ -243,8 +251,9 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        const audioCtx=voiceContext();
        if(!audioCtx)throw Error('Web Audio unavailable');
        head=new TalkingHead(node,{...defaults,...narrow,audioCtx,modelRoot:'Armature',
-         modelPixelRatio:dprs[0]/devicePixelRatio,
+         modelPixelRatio:backingRatio/(window.devicePixelRatio||1),
          update(){
+           lastPose++;
            const clock=browserSpeech.current;
            if(!clock){lastShape=null;return;}
            const {from,to,mix}=clock.sample(performance.now());
@@ -269,22 +278,39 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          scene.traverse(mesh=>{
            const orig=mesh.material;
            if(!mesh.isMesh||!orig?.isMeshStandardMaterial)return;
+           normalLayers+=mesh.geometry.morphAttributes.normal?.length??0;
+           if(settings.morphNormals!==true)delete mesh.geometry.morphAttributes.normal;
+           const hair=orig.transparent&&/hair|fringe|locks|tips|franja|bob/i.test(orig.name+' '+mesh.name);
+           if(hair){hairMeshes++;if(settings.hideHair)mesh.visible=false;}
+           const clip=hair&&settings.hairBlend!==true;
            if(!materials.has(orig)){
-             materials.set(orig,new MeshLambertMaterial({name:orig.name,map:orig.map,color:orig.color,
-               alphaMap:orig.alphaMap,alphaTest:orig.alphaTest,transparent:orig.transparent,
-               opacity:orig.opacity,side:orig.side,forceSinglePass:true,depthWrite:orig.depthWrite,vertexColors:orig.vertexColors}));
+             const material=new MeshLambertMaterial({name:orig.name,map:orig.map,color:orig.color,
+               alphaMap:orig.alphaMap,alphaTest:clip?Math.max(.36,orig.alphaTest):orig.alphaTest,transparent:clip?false:orig.transparent,
+               opacity:orig.opacity,side:orig.side,forceSinglePass:true,depthWrite:clip?true:orig.depthWrite,vertexColors:orig.vertexColors});
+             materials.set(orig,settings.vertexLight===false?material:lightPortraitMaterial(material,head.lightAmbient,head.lightDirect));
            }
            mesh.material=materials.get(orig);
          });
          for(const material of materials.keys())material.dispose();
        });
        if(!active){head.dispose();return}
-       head.scene.background=new Color('#43504a');
-       void new TextureLoader().loadAsync(new URL('models/call-background.webp',document.baseURI).href).then(texture=>{
-         if(!active){texture.dispose();return}
-         background=texture;texture.colorSpace=SRGBColorSpace;head.scene.background=texture;
-       }).catch(()=>{});
+       if(settings.morphPositions===false)
+         head.armature.traverse(mesh=>{if(mesh.isMesh)delete mesh.geometry.morphAttributes.position});
+       if(settings.hideRoom)node.parentElement.style.backgroundImage='none';
+       if(settings.sync){
+         const update=head.updateMorphTargets.bind(head);
+         head.updateMorphTargets=(...args)=>{
+           const began=performance.now();const value=update(...args);
+           if(morphCpu.length<420)morphCpu.push(performance.now()-began);
+           return value;
+         };
+       }
+       head.scene.background=null;
+       head.renderer.setClearAlpha(0);
+       head.renderer.toneMappingExposure=1.38;
+       head.renderer.shadowMap.enabled=false;
        const draw=head.render.bind(head);
+       fxaa=createPortraitRender(head.renderer,head.camera,{split:settings.split!==false,aa:settings.aa!==false,profile:settings.sync===true});
        const eyeCenter=head.objectLeftEye.getWorldPosition(new Vector3())
          .lerp(head.objectRightEye.getWorldPosition(new Vector3()),.5);
        const headView={...narrow,cameraX:-(eyeCenter.x+.025)/(Math.tan(head.camera.fov*Math.PI/360)*(2+narrow.cameraDistance))};
@@ -300,7 +326,8 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        let waved=false,waveOn=true,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
        const radians=Math.PI/180;
        head.render=()=>{
-         if(!active||!head.renderer)return;
+         if(!active||!head.renderer||document.hidden||(firstDraw&&lastDrawPose===lastPose))return;
+         lastDrawPose=lastPose;
          const now=performance.now();
          if(waveOn&&firstDraw){
            // Shader compilation and tab stalls must not skip the greeting.
@@ -313,14 +340,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          }
          waveLast=now;
          bridge.current?.tick(now);
-         if(!shortStart)shortStart=now;
-         shortFrames++;
-         if(now-shortStart>520){
-           const fps=1000*shortFrames/(now-shortStart);shortStart=now;shortFrames=0;
-           if(fps<37&&tier<dprs.length-1){head.renderer.setPixelRatio(dprs[++tier]);good=0}
-           else if(fps>51&&tier>0&&++good>=24){head.renderer.setPixelRatio(dprs[--tier]);good=0}
-           else if(fps<48)good=0;
-         }
          const orbit=latest.current?.orbit?.current;
          const view=orbit?.tick(lastOrbit?now-lastOrbit:16);
          lastOrbit=now;
@@ -341,9 +360,25 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            if(now-lastGaze>115&&(Math.abs(view.yaw-gazeYaw)>1||Math.abs(view.pitch-gazePitch)>1)){bridge.current?.focus(200);lastGaze=now;gazeYaw=view.yaw;gazePitch=view.pitch}
          }
          // Changing the backing size clears WebGL. Always do it before the draw.
-         draw();
+         if(firstDraw&&settings.fixed!==true&&budget.frame(now)){
+           head.renderer.setPixelRatio(budget.ratio);
+         }
+         const beforeRender=performance.now();
+         if(!fxaa.draw(draw,head.scene))return;
          const canvas=head.renderer.domElement;
+         const renderMs=performance.now()-beforeRender;
          canvas.__callRenderedFrames=++rendered;
+         if(metricStart===undefined){metricStart=now;}
+         else{metricFrames++;metricCpu+=renderMs;}
+         if(!canvas.__callRenderMetrics||now-metricStart>=500){
+           canvas.__callRenderMetrics={
+             fps:now>metricStart?1000*metricFrames/(now-metricStart):null,
+             dpr:head.renderer.getPixelRatio(),renderMs:metricFrames?metricCpu/metricFrames:renderMs
+           };
+           metricStart=now;metricFrames=metricCpu=0;
+         }else if(canvas.__callRenderMetrics.dpr!==head.renderer.getPixelRatio()){
+           canvas.__callRenderMetrics={...canvas.__callRenderMetrics,dpr:head.renderer.getPixelRatio()};
+         }
          if(waveOn&&!waved&&raisedHand&&raisedElbow){
            raisedHand.getWorldPosition(handPos);raisedElbow.getWorldPosition(elbowPos);
            const rise=handPos.y-elbowPos.y;
@@ -362,6 +397,13 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            for(const name of shapes){const strength=head.getValue('viseme_'+name)??0;if(strength>open){viseme=name;open=strength}}
            canvas.__callMouthProbe={rigReady:true,source:open>.08?'viseme':'idle',viseme,open};
            canvas.__callOrbit=view&&{...view};
+           canvas.__callFXAA=fxaa.size;canvas.__portraitBands=fxaa.bands;
+           canvas.__callBlink=Math.max(head.getValue('eyeBlinkLeft')??0,head.getValue('eyeBlinkRight')??0);
+           if(settings.sync)canvas.__portraitReadProfile=()=>({
+             ...fxaa.profile,normalLayers,hairMeshes,shadowEnabled:head.renderer.shadowMap.enabled,
+             morphCpuMedian:morphCpu.length?morphCpu.slice().sort((a,b)=>a-b)[Math.floor(morphCpu.length/2)]:null,
+             gpu:head.renderer.getContext().getParameter(head.renderer.getContext().RENDERER),
+           });
            canvas.__callHeadFramed=!waveOn&&head.cameraClock>=1000;
            const expression={browInnerUp:head.getValue('browInnerUp')??0,view:head.viewName};
            if(motionReview){
@@ -413,7 +455,8 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    return()=>{
      active=false;bridge.current?.stop();
      latest.current?.onHead?.(null);bridge.current=null;
-     background?.dispose();
+     document.removeEventListener('visibilitychange',visibility);
+     fxaa?.dispose();
      try{head?.dispose()}catch{}
    };
  },[gender]);

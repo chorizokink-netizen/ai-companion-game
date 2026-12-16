@@ -13,7 +13,7 @@ try{
    if(i===79||server.exitCode!==null)throw Error('No production preview');
    await new Promise(resolve=>setTimeout(resolve,150));
  }
- // Visible WebGL call FPS is already enforced in ci-webkit-call for both profiles.
+ // Visible WebGL draw liveness and DPR bounds are covered in ci-webkit-call.
  await node('scripts/review-cold-start.mjs',{REVIEW_COLD_MAX_MS:'4000',REVIEW_COLD_AVATAR_GUARD_MS:'4000',REVIEW_SAMPLES:'3'});
  await node('scripts/review-startup-order.mjs',{});
 }finally{server.kill()}
