@@ -34,3 +34,13 @@ test('idle clock starts after 8 s, waits 20 s between prompts and honors explici
   assert.ok(requestsQuiet('Давай трохи помовчимо'));
   assert.equal(nextSilencePrompt({...state,quiet:true},30000,'uk'),'');
 });
+
+test('call moods recognize common spoken Ukrainian reactions without relying on the reply',()=>{
+ for(const [text,mood] of [
+  ['Засмутився, бо зламалося моє радіо.','sad'],
+  ['Мене розчарувала сьогоднішня новина.','sad'],
+  ['Мені сьогодні дуже пощастило!','happy'],
+  ['Я раптом зустрів старого друга.','surprised'],
+  ['Думаю, яку рослину поставити на підвіконні.','thinking'],
+ ])assert.equal(callReaction(text,'Розкажи більше.').mood,mood);
+});

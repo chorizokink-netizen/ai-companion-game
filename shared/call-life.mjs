@@ -6,10 +6,10 @@ export const idleWait = 8_000;
 export const idleCooldown = 20_000;
 const week = 7 * 86400_000;
 const patterns = {
-  sad: /сумно|сумую|боляче|важко|втратив|втратила|тривожно|розплакав|поганий день|не вдалось|не вдалося|\b(?:sad|lonely|grief|sorry|heartbroken)\b|smutno|przykro|samotn/iu,
-  surprised: /несподіван|неочікуван|здивова|не повіриш|ого[!,. ]|surpris|unexpected|you won.t believe|niespodziew|zaskocz/iu,
-  happy: /раді[сєю]|щаслив|чудов|ура[!,. ]|вдалося|нарешті|вітаю|перемог|отримав роботу|отримала роботу|склав іспит|\b(?:happy|excited|great|congratulations|passed|won)\b|świetn|gratul|cieszę/iu,
-  thinking: /як гадаєш|що думаєш|порадь|не знаю|вагаюся|обираю|обирати|сумніваюся|розміркову|дай подумати|\b(?:what do you think|not sure|let me think|i wonder)\b|jak myślisz|zastanawiam|nie wiem/iu,
+  sad: /сумно|засмутив|засмутил|розчарув|сумую|боляче|важко|втратив|втратила|тривожно|розплакав|поганий день|не вдалось|не вдалося|\b(?:sad|lonely|grief|sorry|heartbroken)\b|smutno|przykro|samotn/iu,
+  surprised: /несподіван|раптом|уявляєш|неочікуван|здивова|не повіриш|ого[!,. ]|surpris|unexpected|you won.t believe|niespodziew|zaskocz/iu,
+  happy: /раді[сєю]|пощастил|виграв|виграла|зрадів|зраділа|щаслив|чудов|ура[!,. ]|вдалося|нарешті|вітаю|перемог|отримав роботу|отримала роботу|склав іспит|\b(?:happy|excited|great|congratulations|passed|won)\b|świetn|gratul|cieszę/iu,
+  thinking: /як гадаєш|думаю, чи|думаю, яку|що думаєш|порадь|не знаю|вагаюся|обираю|обирати|сумніваюся|розміркову|дай подумати|\b(?:what do you think|not sure|let me think|i wonder)\b|jak myślisz|zastanawiam|nie wiem/iu,
   wave: /^(?:привіт|бувай|до зустрічі|побачимось|вітаю|hello|hi|bye|cześć|do zobaczenia)(?![\p{L}])/iu,
   nod: /(?:^|[\s,.])(?:так|саме так|згоден|згодна|розумію|слухаю|дякую|yes|exactly|thanks|rozumiem|dziękuję)(?![\p{L}])/iu,
   shrug: /(?:не знаю|не впевнен|не певн|not sure|don.t know|nie wiem)/iu,

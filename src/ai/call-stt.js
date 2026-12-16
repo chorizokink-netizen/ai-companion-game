@@ -1,7 +1,7 @@
 import {endpoint} from './server.js';
 
 export const CALL_SILENCE_MS=600;
-const RATE=16000, BLOCK_MS=20, PRE=6, END=CALL_SILENCE_MS/BLOCK_MS, MAX=600, TAIL=9, MIN_VOICED=3;
+const RATE=16000, BLOCK_MS=20, PRE=12, END=CALL_SILENCE_MS/BLOCK_MS, MAX=600, TAIL=9, MIN_VOICED=3;
 export function callWav(frames,sourceRate){
   const count=frames.reduce((n,f)=>n+f.length,0);
   const samples=new Float32Array(count);

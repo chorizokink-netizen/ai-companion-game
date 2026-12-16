@@ -84,6 +84,8 @@ export function createCallTranscriber({env = process.env,fetchImpl = fetch,execI
       const form=new FormData();
       form.append('file',new Blob([wav],{type:'audio/wav'}),'utterance.wav');
       form.append('language','uk');form.append('response_format','json');
+      // Each uploaded turn belongs to one isolated capture, not the last caller's audio.
+      form.append('no_context','true');
       form.append('temperature','0');form.append('temperature_inc','0');
       const response=await fetchImpl(endpoint,{method:'POST',body:form,signal:bounded,redirect:'error'});
       if (!response.ok || !response.body) {
