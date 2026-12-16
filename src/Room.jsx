@@ -19,7 +19,7 @@ import {CinemaScenery,preloadActivity,TeaScenery} from './ActivitySet.jsx'
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
 function getManifest(){
-  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=16`).then(r=>{
+  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=17`).then(r=>{
     if(!r.ok)throw Error('Could not load 3D asset manifest')
     return r.json()
   })
@@ -46,7 +46,7 @@ const portraitCamera = {eye:[.062,1.654,2.823],focus:[-.158,1.618,2.06],fov:30}
 const teaSeat = [2.20,.008,-1.17]
 const teaYaw = -.16
 const cookStation = [2.14,.008,-1.998]
-const reviewV10=(import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')?new URLSearchParams(location.search):null
+const reviewV10=(import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')?new URLSearchParams(location.search):null
 const handCamera={eye:[1.65,1.44,-2.14],focus:[2.24,1.14,-2.425],fov:34}
 const hairCamera={eye:[.009,1.754,2.52],focus:[-.157,1.688,2.07],fov:30}
 
@@ -54,7 +54,7 @@ const gestureCamera={eye:[.18,1.50,3.44],focus:[-.15,1.37,2.01],fov:36}
 const physiqueCamera={eye:[0,.92,3.48],focus:[0,.92,0],fov:32}
 const physiqueSideCamera={eye:[3.48,.92,0],focus:[0,.92,0],fov:32}
 const nominalPortraitFront={eye:[-.16,1.65,2.825],focus:[-.16,1.62,2.02],fov:29}
-const nominalPortraitThreeQuarter={eye:[.24,1.65,2.79],focus:[-.16,1.62,2.02],fov:29}
+const nominalPortraitThreeQuarter={eye:[.16,1.65,2.80],focus:[-.16,1.62,2.02],fov:29}
 const clothesCloseCamera={eye:[.63,1.15,2.38],focus:[0,1.06,0],fov:32}
 const openHandCamera={eye:[.36,1.54,3.77],focus:[-.19,1.34,2.04],fov:38}
 const windowDesignCamera={eye:[-.25,1.53,.22],focus:[3.34,1.36,-.46],fov:53}
@@ -407,7 +407,7 @@ function Pose({manifest,avatar,activity,speaking,speechCue,preview,greeting,lowD
     station={preview?'preview':activity} phase={phase} greeting={greeting} lowDetail={lowDetail}
     journey={journey?{...journey,anchors}:undefined} travelling={travelling} pack={pack} teaScenery={hasTea} faceEditor={faceEditor}
     reviewEmotion={reviewV10?.get('emotion')} reviewGesture={reviewV10?.get('gesture')}
-    reviewFaceStill={(import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')&&['sheet','slider','physique-front','physique-side'].includes(reviewV10?.get('custom'))}/>
+    reviewFaceStill={(import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')&&['sheet','slider','physique-front','physique-side'].includes(reviewV10?.get('custom'))}/>
 }
 function Ready({notify}) {
   const frames=useRef(0)
@@ -480,7 +480,7 @@ function Scene({avatar,activity,speaking,speechCue,preview,portrait,onReady,revi
     <Ready notify={onReady}/>
   </>
 }
-function Lights({movie,preview,portrait,style}) {
+function Lights({movie,preview,portrait,style,hairReference}) {
   const tvLight=useRef(null)
   const lightLayer=node=>node?.layers.enable(roomLayer)
   useFrame(({clock})=>{
@@ -488,11 +488,16 @@ function Lights({movie,preview,portrait,style}) {
     const t=clock.elapsedTime
     tvLight.current.intensity=25+2.6*Math.sin(t*.72)+1.2*Math.sin(t*1.77)
   })
+  if(hairReference)return <>
+    <hemisphereLight ref={lightLayer} args={['#fff2e0','#89715d',1.70]}/>
+    <directionalLight ref={lightLayer} position={[-2.8,4,5.5]} color='#fff4e8' intensity={1.98}/>
+    <directionalLight ref={lightLayer} position={[3,2.4,1.8]} color='#d7e5ef' intensity={.78}/>
+  </>
   if(portrait)return <>
-    <hemisphereLight ref={lightLayer} args={['#f2f4f6','#72777f',1.22]}/>
-    <directionalLight ref={lightLayer} position={[-2.30,3.66,4.60]} color='#f6f7fb' intensity={1.45}/>
-    <directionalLight ref={lightLayer} position={[2.60,2.15,3.20]} color='#e5edf7' intensity={.44}/>
-    <directionalLight ref={lightLayer} position={[.92,2.46,-1.58]} color='#e5d9d4' intensity={.32}/>
+    <hemisphereLight ref={lightLayer} args={['#f8f3eb','#83756b',1.28]}/>
+    <directionalLight ref={lightLayer} position={[-1.95,3.55,4.70]} color='#fff7ef' intensity={1.53}/>
+    <directionalLight ref={lightLayer} position={[2.60,2.15,3.20]} color='#edf1ed' intensity={.48}/>
+    <directionalLight ref={lightLayer} position={[.92,2.46,-1.58]} color='#f1ddd1' intensity={.29}/>
   </>
   const theme=roomLighting[style]
   return <>
@@ -532,7 +537,7 @@ export default function Room({avatar,activity='room',speaking=false,speechCue,co
   const [pixelRatio,setPixelRatio]=useState(pixelTiers[0])
   const [manualPortrait,setPortrait]=useState(false)
   const portrait=manualPortrait||faceEditor
-  const reviewCustom=(import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')?reviewV10?.get('custom'):null
+  const reviewCustom=(import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')?reviewV10?.get('custom'):null
   const raisedPortrait=useMemo(()=>{
     const rise=1.57*(heightScale(avatar?.height)-1)
     const view=reviewCustom==='slider'?nominalPortraitFront:faceEditor?nominalPortraitThreeQuarter:portraitCamera
@@ -569,7 +574,7 @@ export default function Room({avatar,activity='room',speaking=false,speechCue,co
         gl={{alpha:false,antialias:!mobileRoom,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
         <color attach="background" args={[preview&&!portrait?'#36564e':'#625950']}/>
         <MobileFrameBudget enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
-        <Frame settings={settings} revision={revision} travel={gallery?null:travel}/><Lights preview={preview&&!portrait} portrait={portrait} movie={!preview&&sceneView.id==='movie'} style={sceneView.theme}/>
+        <Frame settings={settings} revision={revision} travel={gallery?null:travel}/><Lights preview={preview&&!portrait} portrait={portrait} movie={!preview&&sceneView.id==='movie'} style={sceneView.theme} hairReference={import.meta.env.VITE_V17_REVIEW==='1'&&reviewCustom==='compare-hair'}/>
         <Suspense fallback={null}>
           <Scene avatar={avatar} activity={activity} speaking={speaking} speechCue={speechCue} conversation={conversation} travel={travel} onVisual={onVisual} design={design} designEditing={gallery} designRetry={designRetry} onDesignStatus={onDesignStatus} preview={preview} portrait={preview&&portrait} faceEditor={faceEditor} onReady={notify} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80}/>
         </Suspense>

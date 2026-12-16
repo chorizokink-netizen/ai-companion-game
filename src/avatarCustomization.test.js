@@ -4,7 +4,7 @@ import {apparentAge,facePresets,facialFields,heightScale,matchingFacePreset,norm
 
 test('legacy avatars keep their skin swatch and get neutral face, height and build',()=>{
   const legacy=normalizeAppearance({skin:'#663c32'})
-  assert.equal(legacy.skin,'#5d3d39')
+  assert.equal(legacy.skin,'#6c4638')
   assert.equal(legacy.beard,'stubble')
   assert.equal(normalizeAppearance({beard:'shaved'}).beard,'shaved')
   assert.equal(legacy.height,175)
@@ -18,7 +18,7 @@ test('legacy avatars keep their skin swatch and get neutral face, height and bui
 })
 test('untrusted profile fields clamp independently and never manufacture a default morph load',()=>{
   assert.deepEqual(normalizeAppearance({face:{jaw:-4,age:6,brows:NaN},height:200,physique:'invalid'}),{
-    face:{eyeShape:0,nose:0,lips:0,jaw:-1,brows:0,age:1,identity:0},height:184,physique:'standard',skin:'#ae7f6d',beard:'stubble',
+    face:{eyeShape:0,nose:0,lips:0,jaw:-1,brows:0,age:1,identity:0},height:184,physique:'standard',skin:'#c38e76',beard:'stubble',
   })
   assert.equal(heightScale(166),166/175)
   assert.equal(heightScale(184),184/175)

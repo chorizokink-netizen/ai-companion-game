@@ -1,11 +1,18 @@
 export const facialFields=['eyeShape','nose','lips','jaw','brows','age']
 export const physiques=['lean','standard','full']
 export const heightLimits={min:166,max:184,default:175}
-const previousSkin=['#f2cdb8','#edbe9f','#d69e78','#bd8366','#9a614a','#663c32']
-export const skinTones=['#e8c9bc','#dcb1a3','#c7947d','#ae7f6d','#906456','#5d3d39']
+const priorPalettes=[
+  ['#f2cdb8','#edbe9f','#d69e78','#bd8366','#9a614a','#663c32'],
+  ['#e8c9bc','#dcb1a3','#c7947d','#ae7f6d','#906456','#5d3d39'],
+]
+export const skinTones=['#f1cbb8','#e6bda8','#d7a58d','#c38e76','#9e6d55','#6c4638']
 export const skinTone=value=>{
-  const previous=previousSkin.indexOf(value)
-  return previous>=0?skinTones[previous]:skinTones.includes(value)?value:skinTones[3]
+  if(skinTones.includes(value))return value
+  for(const palette of priorPalettes){
+    const previous=palette.indexOf(value)
+    if(previous>=0)return skinTones[previous]
+  }
+  return skinTones[3]
 }
 export const presetLabels=['Збалансовані риси','М’які риси','Кутові риси','Вузьке обличчя','Зрілі риси']
 const identity=(index,age)=>Object.freeze({identity:index,eyeShape:0,nose:0,lips:0,jaw:0,brows:0,age})

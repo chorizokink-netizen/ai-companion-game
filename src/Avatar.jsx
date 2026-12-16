@@ -37,7 +37,7 @@ const breathAxis=new Vector3(1,0,0)
 const asset=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 
 function skinFinish(mat,male,ageDetail,beardRoot){
-  mat.roughness=.68
+  mat.roughness=male?.71:.66
   mat.roughnessMap=null
   mat.metalness=0
   mat.envMapIntensity=.19
@@ -77,13 +77,16 @@ function skinFinish(mat,male,ageDetail,beardRoot){
       // chroma or broad contrast fighting the player's chosen complexion.
       vec3 skinTexel = clamp(diffuseColor.rgb / max(diffuse, vec3(0.012)), 0.0, 1.0);
       float skinGrain = dot(skinTexel, vec3(0.2126,0.7152,0.0722));
-      diffuseColor.rgb = diffuse * (0.957+0.091*skinGrain);
+      // Preserve restrained local chroma from the Blender skin instead of
+      // replacing all complexion detail with one flat, gray diffuse color.
+      vec3 localHue=clamp(skinTexel/max(skinGrain,.085),vec3(.84),vec3(1.16));
+      diffuseColor.rgb=diffuse*(.952+.138*skinGrain)*mix(vec3(1.),localHue,.18);
       // Preserve localized vermilion instead of painting the lips skin-colored.
       float mouthY=${male?'1.5609':'1.5700'};
-      float lipRegion=(1.0-smoothstep(.005,.014,abs(p.y-mouthY+.001)))
+      float lipRegion=(1.0-smoothstep(.004,${male?'.0108':'.014'},abs(p.y-mouthY+.001)))
                       *(1.0-smoothstep(.020,.036,abs(p.x)))*smoothstep(.087,.117,p.z);
       float pigment=clamp(.65*(skinTexel.r/max(skinTexel.g,.035)-1.04),.2,.9);
-      diffuseColor.rgb*=mix(vec3(1.),vec3(.79,.55,.57),lipRegion*(.38+.39*pigment));
+      diffuseColor.rgb*=mix(vec3(1.),vec3(.79,.55,.57),lipRegion*(${male?'.26':'.41'}+.31*pigment));
       ${male?`
       // The beard root tint belongs under the existing Blender fiber shell.
       // Keep cheek/brow skin even and taper before the vermilion and neck.
@@ -109,7 +112,7 @@ function skinFinish(mat,male,ageDetail,beardRoot){
                     +.59*creaseLine(p.y-(eyeHeight+.58*t-.0011),.0014))*corner;
         float trough=creaseLine(p.y-(eyeHeight-.0145+.12*(ux-.028)),.00185)
                      *smoothstep(.017,.023,ux)*(1.0-smoothstep(.042,.054,ux))*smoothstep(.091,.127,p.z);
-        diffuseColor.rgb*=1.0-avatarAgeDetail*min(.29,.25*fold+.16*crow+.12*trough);
+        diffuseColor.rgb*=1.0-avatarAgeDetail*min(.29,${male?'.16':'.20'}*fold+.15*crow+.10*trough);
       }
       float sock = 1.0-smoothstep(0.113,0.115,p.y);
       #ifdef AVATAR_DISTANT
@@ -124,8 +127,8 @@ function skinFinish(mat,male,ageDetail,beardRoot){
                     smoothstep(0.91,1.0,p.y) * (1.0-smoothstep(1.18,1.24,p.y));
       vec3 noseD=(p-vec3(0.,1.602,.145))/vec3(.016,.018,.026);
       float noseFlush=exp(-dot(noseD,noseD)*1.45);
-      float skinBlush = max(cheeks*.30,noseFlush*.24)+hands*.05;
-      diffuseColor.rgb *= mix(vec3(1.0),vec3(1.12,0.88,0.97),skinBlush)*(1.0-0.043*pore);
+      float skinBlush = max(cheeks*.29,noseFlush*.22)+hands*.05;
+      diffuseColor.rgb *= mix(vec3(1.0),vec3(1.13,0.90,0.91),skinBlush)*(1.0-0.043*pore);
       // Socks follow the fitted skin and its toe deformers, avoiding slide or gaps.
       #ifdef AVATAR_DISTANT
       float rib = 0.92, weave = 0.97;
@@ -156,10 +159,10 @@ function skinFinish(mat,male,ageDetail,beardRoot){
       .replace('#include <opaque_fragment>',`float grazing = 1.0-max(0.0,dot(normal,normalize(vViewPosition)));
       // Approximate shallow red diffusion from the received light, not emission.
       outgoingLight += (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse)
-                     * vec3(0.081,0.037,0.035) * (0.14+grazing*grazing+skinBlush*0.25) * (1.0-sock);
+                     * vec3(0.094,0.042,0.026) * (0.14+grazing*grazing+skinBlush*0.25) * (1.0-sock);
       #include <opaque_fragment>`)
   }
-  mat.customProgramCacheKey=()=> 'skin-even-diffusion-v16-'+(male?'man':'woman')
+  mat.customProgramCacheKey=()=> 'skin-peach-diffusion-v17-'+(male?'man':'woman')
 }
 
 function homeFabricFinish(mat){
@@ -248,11 +251,11 @@ function stubbleFinish(source){
   mat.onBeforeCompile=shader=>{
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       float mask=diffuseColor.a;
-      diffuseColor.rgb=vec3(.024,.022,.021)*(.89+.20*mask);
+      diffuseColor.rgb=vec3(.027,.022,.020)*(.86+.21*mask);
       diffuseColor.a=min(.58,1.22*mask);
     `)
   }
-  mat.customProgramCacheKey=()=> 'matte-stubble-v16'
+  mat.customProgramCacheKey=()=> 'matte-stubble-v17'
   return mat
 }
 
@@ -569,7 +572,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   }
   useFrame(({camera,gl},dt)=>{
     if(Number.isFinite(phase)&&!reviewEmotion&&!reviewGesture){
-      if(import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1')auditAppearance(gl.domElement,0)
+      if(import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1')auditAppearance(gl.domElement,0)
       return
     }
     const step=Math.min(dt,.06)
@@ -640,8 +643,8 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     }
     actor.gaze.value.set(motion.gazeX*sceneGaze+(cueLook.x+towardCamera)*blink,
       motion.gazeY*sceneGaze+cueLook.y*blink)
-    if(import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
-      if(import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')auditAppearance(gl.domElement,motion.blinkLeft)
+    if(import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
+      if(import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')auditAppearance(gl.domElement,motion.blinkLeft)
       if(emotionTarget&&emotionControl.current){
         gl.domElement.dataset.lifeEmotion=emotionTarget+':'+weights[emotionTarget]?.toFixed(2)
         gl.domElement.dataset.lifeGaze=actor.gaze.value.toArray().map(n=>n.toFixed(3)).join(',')

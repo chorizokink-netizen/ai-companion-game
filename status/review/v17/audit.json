@@ -1,0 +1,279 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium / iPhone 13 profile",
+  "faceSheets": [
+    {
+      "file": "faces-woman.jpg",
+      "presets": [
+        {
+          "preset": 1,
+          "age": 35,
+          "keys": {
+            "identity": 0,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": 0
+          }
+        },
+        {
+          "preset": 2,
+          "age": 25,
+          "keys": {
+            "identity": 1,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": -1
+          }
+        },
+        {
+          "preset": 3,
+          "age": 32,
+          "keys": {
+            "identity": 2,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": -0.3
+          }
+        },
+        {
+          "preset": 4,
+          "age": 39,
+          "keys": {
+            "identity": 3,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": 0.4
+          }
+        },
+        {
+          "preset": 5,
+          "age": 45,
+          "keys": {
+            "identity": 4,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": 1
+          }
+        }
+      ],
+      "load": {
+        "files": [
+          "room.glb",
+          "woman.glb",
+          "outfit-woman-home.glb",
+          "customization-v15.glb"
+        ],
+        "bytes": {
+          "room.glb": 3928716,
+          "outfit-woman-home.glb": 520200,
+          "woman.glb": 1381004,
+          "customization-v15.glb": 229512
+        },
+        "errors": []
+      }
+    },
+    {
+      "file": "faces-man.jpg",
+      "presets": [
+        {
+          "preset": 1,
+          "age": 35,
+          "keys": {
+            "identity": 0,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": 0
+          }
+        },
+        {
+          "preset": 2,
+          "age": 25,
+          "keys": {
+            "identity": 1,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": -1
+          }
+        },
+        {
+          "preset": 3,
+          "age": 31,
+          "keys": {
+            "identity": 2,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": -0.4
+          }
+        },
+        {
+          "preset": 4,
+          "age": 39,
+          "keys": {
+            "identity": 3,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": 0.4
+          }
+        },
+        {
+          "preset": 5,
+          "age": 45,
+          "keys": {
+            "identity": 4,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": 1
+          }
+        }
+      ],
+      "load": {
+        "files": [
+          "room.glb",
+          "man.glb",
+          "outfit-man-formal.glb",
+          "customization-v15.glb"
+        ],
+        "bytes": {
+          "room.glb": 3928716,
+          "outfit-man-formal.glb": 550940,
+          "man.glb": 1447460,
+          "customization-v15.glb": 229512
+        },
+        "errors": []
+      }
+    }
+  ],
+  "beard": {
+    "file": "stubble-close.jpg",
+    "cleanOption": "passed",
+    "loading": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "customization-v15.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "outfit-man-formal.glb": 550940,
+        "man.glb": 1447460,
+        "customization-v15.glb": 229512
+      },
+      "errors": []
+    }
+  },
+  "hair": {
+    "reference": "life-v13 @ 676d4749ef665e54aa5399dd5d0463958c294057",
+    "style": "bob",
+    "color": "#56311f",
+    "loads": [
+      {
+        "version": "v13",
+        "loading": {
+          "files": [
+            "room.glb",
+            "woman.glb",
+            "outfit-woman-home.glb",
+            "life-v12.glb"
+          ],
+          "bytes": {
+            "room.glb": 3928716,
+            "outfit-woman-home.glb": 520200,
+            "woman.glb": 1380432,
+            "life-v12.glb": 621480
+          },
+          "errors": []
+        }
+      },
+      {
+        "version": "v17",
+        "loading": {
+          "files": [
+            "room.glb",
+            "woman.glb",
+            "outfit-woman-home.glb",
+            "life-v12.glb"
+          ],
+          "bytes": {
+            "room.glb": 3928716,
+            "outfit-woman-home.glb": 520200,
+            "woman.glb": 1381004,
+            "life-v12.glb": 657660
+          },
+          "errors": []
+        }
+      }
+    ]
+  },
+  "live": {
+    "loading": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "customization-v15.glb",
+        "life-v12.glb",
+        "scandinavian.glb",
+        "plant.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "man.glb": 1447460,
+        "outfit-man-formal.glb": 550940,
+        "customization-v15.glb": 229512,
+        "life-v12.glb": 657660,
+        "scandinavian.glb": 168620,
+        "plant.glb": 107456
+      },
+      "errors": []
+    }
+  },
+  "checks": {
+    "nodeTests": 152,
+    "modelValidation": "passed",
+    "productionBuild": "passed",
+    "pwaLifecycle": "passed",
+    "allFourImagesReviewed": true,
+    "tenPresetsReviewed": true,
+    "maleNeutralAndJoyChecked": true,
+    "maleFullerLipExtremesChecked": true,
+    "maleProjectionNotes": "Across the five original profiles, cheek peak decreased about 3.5–7.8 mm and lip peak about 5.2–6.1 mm. All 22 shared and ten base male action tracks retain identical decoded key samples.",
+    "bobColdBytes": {
+      "v13": 1380432,
+      "v17": 1381004
+    }
+  }
+}
