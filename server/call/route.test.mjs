@@ -347,3 +347,40 @@ test('call-life: ten HTTP replies carry bounded expression metadata, and recall 
   assert.match(reply(await greeting(key)),/намалювати море/u);
   assert.doesNotMatch(reply(await greeting(other)),/намалювати море/u);
 });
+
+test('a topic-specific Piper sentence arrives before the provider, which still streams the continuation', {timeout:3000}, async t=>{
+ let release;
+ const gate=new Promise(resolve=>{release=resolve});
+ const {post}=await start(t,{env:{CALL_PROVIDER:'ollama'},fetcher:async()=>{
+   await gate;
+   return new Response(delta('Що ти хочеш намалювати?',true));
+ },tts:{async synthesize(){return {...stubAudio,engine:'piper'}}}});
+ try{
+  const it=events(await post(input('Хочу спробувати малювати аквареллю.',{contextualLead:true})));
+  const start=(await it.next()).value;
+  const first=(await it.next()).value;
+  const audio=(await it.next()).value;
+  assert.equal(start.type,'start');
+  assert.equal(first.contextualLead,true);
+  assert.match(first.text,/творче/u);
+  const words=first.text.match(/[\p{L}]+/gu).length;
+  assert.ok(words>=5&&words<=8);
+  assert.equal(audio.contextualLead,true);
+  assert.equal(audio.engine,'piper');
+  release();
+  const continuation=await Array.fromAsync(it);
+  assert.match(reply(continuation),/намалювати/u);
+  assert.equal(finish(continuation).mode,'live');
+ }finally{release()}
+});
+
+test('direct recall uses opt-in facts from an earlier call, not another owner',async t=>{
+ const {post}=await start(t);
+ const headers={'X-Memory-Key':key};
+ await all(post(input('Мій улюблений десерт — лимонний пиріг.',{callId:'c'.repeat(32)}),headers));
+ const ask=input('Нагадай, який мій улюблений десерт?',{callId:'d'.repeat(32)});
+ const found=await all(post(ask,headers));
+ assert.equal(finish(found).mode,'local');
+ assert.match(reply(found),/лимонний пиріг/u);
+ assert.doesNotMatch(reply(await all(post(ask,{'X-Memory-Key':other}))),/лимонний пиріг/u);
+});
