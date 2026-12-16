@@ -6,6 +6,7 @@ import {runInNewContext} from 'node:vm';
 const source=await readFile(new URL('../public/sw.js',import.meta.url),'utf8');
 const root='https://example.test/ai-companion-game/';
 const release={id:'test',manifestUrl:'models/manifest.json',
+  callPosters:{'posters/mira-sweater-low-ponytail.webp':'posters/mira-sweater-low-ponytail.webp?v=test'},
   modelHashes:{'avatars/mira.glb?v=abc':'abc'},buildAssets:['assets/main-X.js']};
 
 function fixture({network=()=>{throw Error('Unexpected network request')}}={}){
@@ -56,4 +57,19 @@ test('offline refresh keeps cached JS usable',async()=>{
   const {response,done}=get(path);
   assert.equal(await (await response).text(),'cached');
   await done;
+});
+
+test('only requested versioned wardrobe art is cached and works offline',async()=>{
+  const {storage,get,requests}=fixture({network:()=>new Response('webp',{headers:{'content-type':'image/webp'}})});
+  const path='posters/mira-sweater-low-ponytail.webp?v=test';
+  assert.equal(get(path.replace('v=test','v=old')).response,undefined);
+  assert.equal(get('posters/other.webp?v=test').response,undefined);
+  const first=get(path);
+  assert.equal(await (await first.response).text(),'webp');
+  await first.done;
+  assert.ok(storage.has(root+path));
+  const cached=get(path);
+  assert.equal(await (await cached.response).text(),'webp');
+  await cached.done;
+  assert.equal(requests.length,1);
 });

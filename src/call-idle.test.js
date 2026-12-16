@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {AnimationClip,Bone,Group,QuaternionKeyframeTrack,VectorKeyframeTrack} from 'three';
-import {idleAssetPaths,idleClip,idleIds,nextIdleAccent} from './call-idle-catalog.js';
+import {idleAssetPaths,idleClip,idleIds,createIdleSchedule} from './call-idle-catalog.js';
 import {createCallIdle,prepareIdleClip} from './call-idle.js';
 
 test('six actions are available for both casts; contact and cup fits are local',()=>{
@@ -16,12 +16,22 @@ test('six actions are available for both casts; contact and cup fits are local',
  assert.equal(idleClip('female','breath-shift').path,idleClip('male','breath-shift').path);
  assert.equal(idleClip('female','unknown'),null);
 });
-test('listening, thinking, gentle pauses and positive reactions select distinct accents',()=>{
- assert.equal(nextIdleAccent('listening',false,0),'listen-cheek');
- assert.equal(nextIdleAccent('thinking',false,0),'tuck-hair');
- assert.equal(nextIdleAccent('idle',false,1),'sip-cup');
- assert.equal(nextIdleAccent('idle',true,1),'soft-laugh');
- assert.notEqual(nextIdleAccent('thinking',true,1),'soft-laugh');
+test('listening, six seconds of quiet, humor and the global cooldown',()=>{
+ const s=createIdleSchedule();
+ assert.equal(s.pick(0,'listening',null,false,true),null);
+ assert.equal(s.pick(1250,'listening',null,false,true),'listen-cheek');
+ assert.equal(s.pick(5000,'speaking',null,true,true),null);
+ assert.equal(s.pick(8000,'listening',null,false,true),null);
+ assert.equal(s.pick(16249,'idle',null,false,true),null);
+ assert.equal(s.pick(16250,'idle',null,false,true),'sip-cup');
+ assert.equal(s.pick(33750,'idle',null,false,true),'shoulder-stretch');
+ assert.equal(s.pick(53750,'idle',{humor:true,id:1},false,true),'soft-laugh');
+ assert.equal(s.pick(68750,'idle',{humor:true,id:1},false,true),'sip-cup');
+ assert.equal(s.pick(86250,'idle',{humor:true,id:1},false,true),'shoulder-stretch');
+ const early=createIdleSchedule();
+ early.pick(0,'idle',null,false,true);
+ assert.equal(early.pick(5999,'idle',null,false,true),null);
+ assert.equal(early.pick(6000,'idle',null,false,true),'sip-cup');
 });
 test('only one bounded quaternion action on the actual named bones can bind',()=>{
  const root=new Group(),head=new Bone();head.name='Head';root.add(head);

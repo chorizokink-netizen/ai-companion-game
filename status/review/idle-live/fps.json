@@ -1,0 +1,82 @@
+{
+  "engine": "webkit",
+  "physicalDevice": false,
+  "results": [
+    {
+      "profile": "iPhone 13",
+      "gender": "female",
+      "version": "baseline",
+      "fps": 62.62,
+      "dpr": 2,
+      "poses": []
+    },
+    {
+      "profile": "iPhone 13",
+      "gender": "female",
+      "version": "candidate",
+      "fps": 62.67,
+      "dpr": 2,
+      "poses": [
+        "breath-shift",
+        "sip-cup"
+      ]
+    },
+    {
+      "profile": "iPhone 13",
+      "gender": "male",
+      "version": "baseline",
+      "fps": 62.65,
+      "dpr": 2,
+      "poses": []
+    },
+    {
+      "profile": "iPhone 13",
+      "gender": "male",
+      "version": "candidate",
+      "fps": 62.61,
+      "dpr": 2,
+      "poses": [
+        "breath-shift",
+        "sip-cup"
+      ]
+    },
+    {
+      "profile": "iPhone SE",
+      "gender": "female",
+      "version": "baseline",
+      "fps": 62.62,
+      "dpr": 2,
+      "poses": []
+    },
+    {
+      "profile": "iPhone SE",
+      "gender": "female",
+      "version": "candidate",
+      "fps": 62.64,
+      "dpr": 2,
+      "poses": [
+        "breath-shift",
+        "sip-cup"
+      ]
+    },
+    {
+      "profile": "iPhone SE",
+      "gender": "male",
+      "version": "baseline",
+      "fps": 62.63,
+      "dpr": 2,
+      "poses": []
+    },
+    {
+      "profile": "iPhone SE",
+      "gender": "male",
+      "version": "candidate",
+      "fps": 62.58,
+      "dpr": 2,
+      "poses": [
+        "breath-shift",
+        "sip-cup"
+      ]
+    }
+  ]
+}

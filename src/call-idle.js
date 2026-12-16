@@ -1,6 +1,6 @@
 import {Quaternion} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {idleClip,idleCupPath,nextIdleAccent} from './call-idle-catalog.js';
+import {idleClip,idleCupPath,createIdleSchedule} from './call-idle-catalog.js';
 import {idleCupSocket} from './call-idle-cup.js';
 
 const ease=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
@@ -50,8 +50,9 @@ export function createCallIdle({head,gender,material,read=gltf,onPose=null}){
  const controller=new AbortController(),cache=new Map();
  const sample=new Quaternion();
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
- let cup=null,cupLoad=null,active=null,outgoing=null,fixed=null,desired=null,lastNow,quiet=0,accentAt=9.4;
- let lastPhase,phaseAge=0,sequence=0,seenLaugh,held=false,serial=0;
+ const schedule=createIdleSchedule();
+ let cup=null,cupLoad=null,active=null,outgoing=null,fixed=null,desired=null,lastNow,quietStart=null;
+ let held=false,serial=0;
  const waitForCup=()=>{
    if(!cupLoad)cupLoad=(async()=>{
      const socket=idleCupSocket[gender];
@@ -112,30 +113,22 @@ export function createCallIdle({head,gender,material,read=gltf,onPose=null}){
      outgoing.mixAge+=dt*(held?2:1);
      if(outgoing.mixAge>=fadeIn)outgoing=null;
    }
-   if(phase!==lastPhase){lastPhase=phase;phaseAge=0}else phaseAge+=dt;
+   const action=schedule.pick(now,phase,reaction,held,!active||active.clip.loop);
    if(held){
-     quiet=0;accentAt=9.4;
+     quietStart=null;
      if(desired!==null){desired=null;++serial;}
-     if(active)active.exit=(active.exit??0)+dt;
-     if(active?.exit>=.34)active=null;
+     // Don't apply a pose over speech, even on the first frame of an interruption.
+     active=null;outgoing=null;
      return;
    }
-   quiet+=dt;
+   quietStart??=now;
    if(active){
      active.age+=dt;
-     if(active.exit!==null){active.exit+=dt;if(active.exit>=.34)active=null}
-     if(active&&!active.clip.loop&&active.age>=active.clip.duration){
-       active=null;desired=null;
-       accentAt=Math.max(accentAt,quiet+9.2+sequence%3*1.6);
-     }
+     if(!active.clip.loop&&active.age>=active.clip.duration){active=null;desired=null}
    }
-   if(quiet<1.25)return;
-   if((!active||active.clip.loop)&&phaseAge>1.3&&quiet>=accentAt){
-     const happy=reaction?.mood==='happy'&&reaction.gesture&&reaction.id!==seenLaugh;
-     if(happy&&phase!=='thinking')seenLaugh=reaction.id;
-     accentAt=quiet+11.5+sequence%3*1.5;
-     queue(nextIdleAccent(phase,happy,sequence++),hair);
-   }else if(!desired)queue('breath-shift',hair);
+   if(action)queue(action,hair);
+   else if(!desired&&now-quietStart>=1250)queue('breath-shift',hair);
+
  }
  function apply(clip,t,weight){
    for(const {bone,track,saved} of clip.tracks){
@@ -169,6 +162,7 @@ export function createCallIdle({head,gender,material,read=gltf,onPose=null}){
 
  return {
    step,draw,
+   resetQuiet(){quietStart=null;schedule.resetQuiet()},
    async seek(id,fraction,hair){
      const clip=await get(id,hair);
      if(controller.signal.aborted)return;
@@ -176,7 +170,7 @@ export function createCallIdle({head,gender,material,read=gltf,onPose=null}){
      outgoing=null;fixed={clip,age:Math.max(0,Math.min(1,fraction))*clip.duration,exit:null};
      return {id,path:clip.path,duration:clip.duration};
    },
-   clear(){fixed=null;active=null;outgoing=null;desired=null;quiet=0;accentAt=9.4;++serial;},
+   clear(){fixed=null;active=null;outgoing=null;desired=null;quietStart=null;schedule.resetQuiet();++serial;},
    dispose(){controller.abort();++serial;cache.clear();if(cup)disposeCup(cup);cup=null;fixed=null;active=null;outgoing=null;},
  };
 }

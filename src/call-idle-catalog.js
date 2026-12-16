@@ -10,10 +10,29 @@ export function idleClip(gender,id,hair){
 }
 export const idleAssetPaths=[...new Set(['female','male'].flatMap(gender=>idleIds.map(id=>idleClip(gender,id).path))),idleClip('female','tuck-hair','shoulder-waves').path,idleCupPath];
 
-// Accents depend on the call, never on a new timer waking a background tab.
-export function nextIdleAccent(phase,happy,sequence){
- if(happy&&phase!=='thinking')return 'soft-laugh';
- if(phase==='listening')return sequence%2===0?'listen-cheek':'tuck-hair';
- if(phase==='thinking')return sequence%2===0?'tuck-hair':'shoulder-stretch';
- return ['shoulder-stretch','sip-cup','tuck-hair'][sequence%3];
+
+// Holds no timers; the visible renderer ticks this policy. Continuous breathing
+// is not an accent. Enforce cooldown across phase changes and interrupted clips.
+export function createIdleSchedule(){
+ let quietSince=null,nextAt=-Infinity,last=null,seenLaugh,sequence=0;
+ return {
+   resetQuiet(){quietSince=null},
+   pick(now,phase,reaction,blocked,available){
+     if(blocked){quietSince=null;return null}
+     quietSince??=now;
+     const quiet=now-quietSince;
+     if(!available||quiet<1250||now<nextAt)return null;
+     const laugh=reaction?.humor===true&&reaction.id!==seenLaugh;
+     let action;
+     if(laugh&&last!=='soft-laugh'&&phase!=='thinking'){
+       seenLaugh=reaction.id;action='soft-laugh';
+     }else if(quiet>=6000){
+       action=last==='sip-cup'?'shoulder-stretch':'sip-cup';
+     }else if(phase==='listening'&&last!=='listen-cheek')action='listen-cheek';
+     if(!action)return null;
+     nextAt=now+[15000,17500,20000][sequence++%3];
+     last=action;
+     return action;
+   }
+ };
 }

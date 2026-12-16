@@ -11,7 +11,7 @@ import {callBackdrop,callRoomLighting} from './call-backdrop.js';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
-import {callPortrait,restoreBasePoster} from './call-poster.js';
+import {fallbackPortrait,posterBackdrop,wardrobePortrait} from './call-poster.js';
 import {callHairRestInverse,createCallHairStage} from './call-hair.js';
 import {createCallIdle} from './call-idle.js';
 import './talking-head.css';
@@ -261,38 +261,38 @@ function callAsset(sex){
  return load;
 }
 
+async function loadCallHair(path,signal){
+ let file=path;
+ try{file=JSON.parse(document.getElementById('boot-plan').textContent).callHair?.[path]??path}catch{}
+ const url=new URL(file,document.baseURI);
+ const response=await fetch(url,{signal,priority:'low'});
+ if(!response.ok)throw Error('Hairstyle download failed');
+ return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await response.arrayBuffer(),new URL('.',url).href);
+}
+
 export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,onHairStatus}){
  const mount=useRef(null),bridge=useRef(null),latest=useRef(call);latest.current=call;
+ const selection=useRef(null);selection.current={hairstyle,onHairStatus};
+ const roomImage=useRef(null);
  const browserSpeech=useRef(null),wardrobe=useRef(null);
  const hairRig=useRef(null),hairStage=useRef(null);
  const [hairId,setHairId]=useState(null);
  const visibleHair=useRef(null);visibleHair.current=hairId;
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const [shownTop,setShownTop]=useState('tee');
- const [poster]=useState(()=>callPortrait(avatar,call?.top,hairstyle?.id??'default'));
- const [revealed,setRevealed]=useState(false);
- const [revealDeadline,setRevealDeadline]=useState(false);
- useEffect(()=>{
-   if(!ready||revealed)return;
-   const limit=setTimeout(()=>setRevealDeadline(true),2000);
-   return()=>clearTimeout(limit);
- },[ready,revealed]);
- useEffect(()=>{
-   if(!ready||revealed)return;
-   const matched=shownTop===(call?.top??'tee')&&hairId===(hairstyle?.id??null);
-   if(!matched&&!revealDeadline)return;
-   // Paint the fully dressed avatar before fading out its still.
-   let second;
-   const first=requestAnimationFrame(()=>{second=requestAnimationFrame(()=>setRevealed(true))});
-   return()=>{cancelAnimationFrame(first);if(second)cancelAnimationFrame(second)};
- },[ready,revealed,shownTop,hairId,call?.top,hairstyle?.id,revealDeadline]);
  const gender=avatar?.gender==='male'?'male':'female';
  const [roomHour]=useState(()=>new Date().getHours());
  const [roomDiagnostics]=useState(()=>import.meta.env.MODE==='review'&&window.__portraitProfileSettings?.hideRoom===true);
  const backdrop=callBackdrop(gender,roomHour);
  const roomLight=callRoomLighting(backdrop.id,__CALL_BACKGROUND_LIGHTING__);
+ const poster=useRef(null);
+ if(!ready||failed)poster.current=wardrobePortrait(avatar,call?.top,hairstyle?.id,roomHour);
  useEffect(()=>{
-   let active=true,head,fxaa,closet,idle;
+   let active=true,head,fxaa,closet,idle,initialWardrobeReady=false;
+   const reportHair=result=>{
+     if(active){setHairId(result.id);selection.current.onHairStatus?.(result)}
+   };
+   const backdropReady=roomImage.current?.decode?.().catch(()=>{});
    const node=mount.current;
    let rendered=0,lastShape,firstDraw=false,lastPose=0,lastDrawPose=-1;
    let metricStart,metricFrames=0,metricCpu=0,normalLayers=0,hairMeshes=0;
@@ -300,7 +300,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
    const settings=import.meta.env.MODE==='review'?(window.__portraitProfileSettings??{}):{};
    const budget=portraitBudget();
    const backingRatio=settings.ratio??budget.ratio;
-   const visibility=()=>{budget.reset();metricStart=undefined;metricFrames=metricCpu=0;};
+   const visibility=()=>{idle?.resetQuiet();budget.reset();metricStart=undefined;metricFrames=metricCpu=0;};
    document.addEventListener('visibilitychange',visibility);
    async function load(){
      try{
@@ -426,7 +426,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        let waved=false,waveOn=!idlePresentation,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
        const radians=Math.PI/180;
        head.render=()=>{
-         if(!active||!head.renderer||document.hidden||idleReviewDrawn||(firstDraw&&lastDrawPose===lastPose))return;
+         if(!active||!head.renderer||document.hidden||idleReviewDrawn||!initialWardrobeReady||(firstDraw&&(settings.holdFirstFrame||lastDrawPose===lastPose)))return;
          lastDrawPose=lastPose;
          const now=performance.now();
          if(waveOn&&firstDraw){
@@ -466,7 +466,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          const beforeRender=performance.now();
          const phase=latest.current?.phase;
          idle.step(now,phase,latest.current?.reaction,!firstDraw||waveOn||phase==='speaking'||
-           head.isSpeaking||Boolean(browserSpeech.current)||bridge.current?.gestureActive(now),visibleHair.current);
+           head.isSpeaking||head.isAudioPlaying||Boolean(browserSpeech.current)||bridge.current?.gestureActive(now),visibleHair.current);
          if(!idle.draw(()=>fxaa.draw(draw,head.scene)))return;
          if(idlePresentation){
            const action=node.dataset.idleAction;
@@ -556,9 +556,19 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          onChange:key=>{if(active){setShownTop(key);latest.current?.onTopChange?.(key)}},
          onError:key=>{if(active)latest.current?.onTopError?.(key)}});
        wardrobe.current=closet;
-       void closet.select(latest.current?.top);
        api.setState(latest.current?.phase,latest.current?.reaction,waveOn);
        head.lookAtCamera(1700);
+       // Keep the poster up until the first draw has the saved clothes,
+       // hair and room. A failed optional garment still lets the call open.
+       let initialTop,initialHair;
+       do{
+         initialTop=latest.current?.top;
+         initialHair=selection.current.hairstyle;
+         if(initialHair&&!hairStage.current)
+           hairStage.current=createCallHairStage({...hairRig.current,load:loadCallHair});
+         await Promise.all([closet.select(initialTop),hairStage.current?.set(initialHair,reportHair),backdropReady]);
+       }while(active&&(initialTop!==latest.current?.top||initialHair!==selection.current.hairstyle));
+       initialWardrobeReady=active;
      }catch(error){
        if(!active)return;
        console.warn('TalkingHead avatar failed:',String(error));
@@ -577,24 +587,17 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
      try{head?.dispose()}catch{}
    };
  },[gender,roomHour]);
- useEffect(()=>{void wardrobe.current?.select(call?.top)},[call?.top]);
+ useEffect(()=>{if(ready)void wardrobe.current?.select(call?.top)},[call?.top,ready]);
  useEffect(()=>{bridge.current?.setState(call?.phase,call?.reaction,call?.greeting)},[call?.phase,call?.reaction,call?.greeting]);
  useEffect(()=>{
    if(!ready||!hairRig.current||(!hairstyle&&!hairStage.current))return;
-   hairStage.current??=createCallHairStage({...hairRig.current,load:async(path,signal)=>{
-     let file=path;
-     try{file=JSON.parse(document.getElementById('boot-plan').textContent).callHair?.[path]??path}catch{}
-     const url=new URL(file,document.baseURI);
-     const response=await fetch(url,{signal,priority:'low'});
-     if(!response.ok)throw Error('Hairstyle download failed');
-     return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await response.arrayBuffer(),new URL('.',url).href);
-   }});
+   hairStage.current??=createCallHairStage({...hairRig.current,load:loadCallHair});
    void hairStage.current.set(hairstyle,result=>{
      setHairId(result.id);onHairStatus?.(result);
    });
  },[hairstyle,onHairStatus,ready]);
  return <div className="companion-canvas talking-head" data-call-hair={hairId??'default'} data-call-top={shownTop} style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
-   {!roomDiagnostics&&<img key={backdrop.regular} className="talking-head-room" alt="" aria-hidden="true"
+   {!roomDiagnostics&&<img key={backdrop.regular} ref={roomImage} className="talking-head-room" alt="" aria-hidden="true"
      src={backdropPath(backdrop.regular)}
      srcSet={backdropPath(backdrop.regular)+' 390w, '+backdropPath(backdrop.large)+' 1170w'}
      sizes="max(100vw, 46.21dvh)" decoding="async" fetchPriority="low"
@@ -603,6 +606,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        img.style.visibility='hidden';
      }}/>}
    <div className="talking-head-canvas" ref={mount}/>
-   <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!revealed||failed} data-poster-kind={poster.kind} data-base-poster={poster.base} style={poster.kind==='wardrobe'?{backgroundImage:'url("'+poster.base+'")'}:undefined} src={poster.src} onError={restoreBasePoster} alt=""/>
+   <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={poster.current} {...posterBackdrop(poster.current,avatar)} onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>
  </div>;
 }

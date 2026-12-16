@@ -1,0 +1,42 @@
+{
+  "engine": "webkit",
+  "physicalDevice": false,
+  "results": [
+    {
+      "cast": "mira",
+      "shot": "listening",
+      "action": "listen-cheek",
+      "cup": false
+    },
+    {
+      "cast": "mira",
+      "shot": "drinking",
+      "action": "sip-cup",
+      "cup": true
+    },
+    {
+      "cast": "mira",
+      "shot": "laughing",
+      "action": "soft-laugh",
+      "cup": false
+    },
+    {
+      "cast": "marko",
+      "shot": "listening",
+      "action": "listen-cheek",
+      "cup": false
+    },
+    {
+      "cast": "marko",
+      "shot": "drinking",
+      "action": "sip-cup",
+      "cup": true
+    },
+    {
+      "cast": "marko",
+      "shot": "laughing",
+      "action": "soft-laugh",
+      "cup": false
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import {preloadSelection} from './startup-preloads.js';
-import {callPortrait,restoreBasePoster} from './call-poster.js';
+import {fallbackPortrait,posterBackdrop,savedWardrobePortrait} from './call-poster.js';
 import {registerPwa} from './pwa.js';
 import {uiLanguage} from './ui/preferences.js';
 
@@ -32,13 +32,11 @@ async function start(){
   $('entry-splash').hidden=false;
   const previous=read('avatar',null);
   const saved=previous?{gender:previous.gender==='male'?'male':'female',hair:previous.gender==='male'?'crop':'bob',outfit:'sport'}:null;
-  const portrait=callPortrait(saved);
-  const image=$('entry-portrait');
-  image.dataset.basePoster=portrait.base;
-  image.dataset.posterKind=portrait.kind;
-  image.onerror=restoreBasePoster;
-  if(portrait.kind==='wardrobe')image.style.backgroundImage='url("'+portrait.base+'")';
-  image.src=portrait.src;
+  const portrait=$('entry-portrait');
+  portrait.onerror=()=>fallbackPortrait(portrait,saved);
+  const src=savedWardrobePortrait(saved);
+  portrait.style.backgroundImage=posterBackdrop(src,saved).style?.backgroundImage??'';
+  portrait.src=src;
   preloadSelection(saved);
   stopPwa();
   // Start evaluating the engine in parallel with React for returning callers.

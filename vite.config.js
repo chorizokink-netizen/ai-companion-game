@@ -7,6 +7,7 @@ import {readFile, readdir, writeFile} from 'node:fs/promises';
 import {posix,resolve} from 'node:path';
 import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
 import {makeBootPosters} from './scripts/boot-posters.mjs';
+import {callPosterFiles} from './src/call-poster.js';
 import {compactTalkingHead} from './scripts/compact-talkinghead.mjs';
 import {callHairstyles} from './src/call-hair-catalog.js';
 import {idleAssetPaths,idleCupPath} from './src/call-idle-catalog.js';
@@ -82,6 +83,27 @@ function offlineRelease() {
         const sha=digest(bytes);
         modelHashes[callTops[file]=file+'?v='+sha.slice(0,12)]=sha;
       }
+      // Validate and version the exact wardrobe portraits, but don't add
+      // any to the install cache. Only the current selection downloads.
+      const callPosters=Object.fromEntries(await Promise.all(callPosterFiles.map(async file=>{
+        const bytes=await readFile(resolve(out,file));
+        const {format,width,height,hasAlpha}=await sharp(bytes).metadata();
+        if(format!=='webp'||width!==390||height!==844||hasAlpha||bytes.length>60_000)
+          throw Error('Invalid 390×844 wardrobe poster: '+file);
+        return [file,file+'?v='+digest(bytes).slice(0,12)];
+      })));
+      const artHashes=await Promise.all([
+        ['icon-1024.png',1024,1024],['icon-512.png',512,512],['icon-192.png',192,192],
+        ['apple-touch-icon.png',180,180],['splash/iphone-13.png',1170,2532],
+        ['splash/iphone-se.png',750,1334],['splash/iphone-se-1.png',640,1136],
+      ].map(async ([file,expectedWidth,expectedHeight])=>{
+        const bytes=await readFile(resolve(out,file));
+        const {format,width,height,hasAlpha}=await sharp(bytes).metadata();
+        if(format!=='png'||width!==expectedWidth||height!==expectedHeight||hasAlpha)
+          throw Error('Invalid opaque iOS app art: '+file);
+        return digest(bytes);
+      }));
+
       const idleAnims={};
       for(const path of idleAssetPaths){
         const bytes=await readFile(resolve(out,path));
@@ -149,15 +171,15 @@ function offlineRelease() {
       const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops,callTops,callHair,wardrobePosters,idleAnims})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops,callTops,callHair,callPosters,idleAnims})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);
       const release = {
-        id: digest(Buffer.concat([html, manifest, Buffer.from(worker)])).slice(0,20),
+        id: digest(Buffer.concat([html, manifest, Buffer.from(worker), Buffer.from(artHashes.join(''))])).slice(0,20),
         shellHash: digest(html),
         manifestHash: digest(manifest), manifestUrl,
-        minimalModels, modelHashes, buildAssets:cachedAssets, avatars, callModels
+        minimalModels, modelHashes, buildAssets:cachedAssets, avatars, callModels, callPosters
       };
       await writeFile(workerPath, worker.replace('/* RELEASE */ null', JSON.stringify(release)));
     }

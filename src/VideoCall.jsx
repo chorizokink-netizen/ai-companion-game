@@ -9,7 +9,7 @@ import {speakLine,stopSpeech} from './ai/voice.js';
 import {crisisResources,defaultMemory,demoReply,language as messageLanguage,safetyFor,safetyRegion} from './ai/companion.js';
 import {checkCallServer,normaliseCallUrl} from './ai/call-settings.js';
 import {callTops,savedTop,saveTop,topGender,topLabels,validTop} from './call-top-options.js';
-import {callPortrait,restoreBasePoster} from './call-poster.js';
+import {fallbackPortrait,portraitSource,posterBackdrop,wardrobePortrait} from './call-poster.js';
 import {createCallOrbit} from './call-orbit.js';
 import {personaFor} from '../shared/persona.mjs';
 import {browserCallFact,callReaction,nextSilencePrompt,readReaction,recallCallFact,requestsQuiet} from '../shared/call-life.mjs';
@@ -108,7 +108,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const head=useRef(null),browserSpeech=useRef(null);
  const callConfig=useRef(config);callConfig.current=config;
  current.current={t,language,safety,onUnderage};
- const portrait=callPortrait(avatar,top,choice?.id??'default');
+ const portrait=portraitSource(avatar);
  function captionFor(text,lang,{crisis=false,crisisRegion=safety,reaction,continued=false}={}){
    const appearance=continued?captionRef.current?.reaction:null;
    const value={text,lang,crisis,crisisRegion,reaction:appearance??{...(reaction??callReaction('',text,{crisis})),id:++reactionId.current}};
@@ -544,7 +544,10 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const reaction=caption?.reaction;
  const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,top,onTopChange,onTopError,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,waiting,streamTalking,top,topSex]);
  const connectionText={unset:copy[4],offline:copy[5],'server-demo':copy[6],checking:copy[7],online:copy[3]}[connection];
- const fallback=<img className="scene-startup-portrait call-portrait" src={portrait.src} data-base-poster={portrait.base} style={portrait.kind==='wardrobe'?{backgroundImage:'url("'+portrait.base+'")'}:undefined} data-poster-kind={portrait.kind} onError={restoreBasePoster} alt=""/>;
+ const fallbackSrc=screen==='active'?wardrobePortrait(avatar,top,choice?.id):portrait;
+ const fallback=<img className="scene-startup-portrait call-portrait"
+   src={fallbackSrc} {...posterBackdrop(fallbackSrc,avatar)}
+   onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>;
  const controlsLabel={uk:'Керування дзвінком',pl:'Sterowanie połączeniem',en:'Call controls'}[language]??'Call controls';
  const textLabel={uk:'Написати повідомлення',pl:'Napisz wiadomość',en:'Write a message'}[language]??'Write a message';
  const closeSettings=()=>{setSettings(false);requestAnimationFrame(()=>settingsButton.current?.focus({preventScroll:true}))};
@@ -598,7 +601,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    </>:<>
      <button ref={settingsButton} type="button" className="video-call-settings-button" aria-label={t('Налаштування')} onClick={()=>{setFormStatus(null);setMemoryStatus(null);setSettings(true)}}><Settings2 size={20} aria-hidden="true"/></button>
      <header className="video-call-header"><h1 tabIndex={-1} ref={title}>{t('Дзвінок завершено')}</h1></header>
-     <div className="video-call-identity" aria-hidden="true"><img src={portrait.src} data-base-poster={portrait.base} style={portrait.kind==='wardrobe'?{backgroundImage:'url("'+portrait.base+'")'}:undefined} data-poster-kind={portrait.kind} onError={restoreBasePoster} alt=""/><span><PhoneOff size={17}/></span></div>
+     <div className="video-call-identity" aria-hidden="true"><img src={portrait} alt=""/><span><PhoneOff size={17}/></span></div>
      <div className="video-call-bottom video-call-controls">
        <CallButton label={copy[9]} action={()=>{audioAllowed.current=true;unlockCallVoice();startCall()}} icon={Phone} tone="green"/>
      </div>
