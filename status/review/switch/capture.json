@@ -1,0 +1,13 @@
+{
+  "browser": "Chromium",
+  "viewport": [
+    390,
+    844
+  ],
+  "devicePixelRatio": 3,
+  "lastCompanionSurvivesReload": true,
+  "reverseSwitch": true,
+  "realPosterFade": true,
+  "wardrobeDefaultOnly": true,
+  "pageErrors": []
+}

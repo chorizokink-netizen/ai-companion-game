@@ -87,6 +87,15 @@ try{
    const original=await page.evaluate(()=>window.__outfitsReview.head.armature.uuid);
    const baseRequests=requested.filter(path=>path.endsWith('/'+cast+'.glb')).length;
    evidence.cast[cast]={armature:original,room:await img.evaluate(el=>el.currentSrc),options:{}};
+   async function select(key){
+     const choice=page.locator(`[data-call-top-option="${key}"]`);
+     if(!await choice.isVisible()){
+       const wardrobe=page.getByRole('button',{name:'Одяг',exact:true});
+       if(!await wardrobe.isVisible())await page.getByRole('button',{name:'Керування дзвінком',exact:true}).press('Enter');
+       await wardrobe.tap();
+     }
+     await choice.tap();
+   }
    let gestureId=1000;
    async function state(gesture){
      await page.evaluate(({gesture,id})=>{
@@ -139,10 +148,8 @@ try{
      if(process.env.REVIEW_TOP&&key!==process.env.REVIEW_TOP)continue;
      await state(false);
      if(key!=='tee'){
-       const picker=page.getByRole('combobox',{name:'Одяг',exact:true});
-       if(!await picker.isVisible())await page.getByRole('button',{name:'Керування дзвінком',exact:true}).press('Enter');
-       await picker.selectOption(key);
-       try{await expect(surface).toHaveAttribute('data-call-top',key,{timeout:15000});}catch(error){console.log({requests:requested,notice:await page.locator('[role=status]').allTextContents(),selection:await picker.count()?await picker.inputValue():null});throw error;}
+       await select(key);
+       await expect(surface).toHaveAttribute('data-call-top',key,{timeout:15000});
      }
      await state(false);
      const front=await frame(key,'front');
@@ -161,9 +168,7 @@ try{
    }
    if(!process.env.REVIEW_TOP){
      await state(false);
-     const picker=page.getByRole('combobox',{name:'Одяг',exact:true});
-     if(!await picker.isVisible())await page.getByRole('button',{name:'Керування дзвінком',exact:true}).press('Enter');
-     await picker.selectOption('tee');
+     await select('tee');
      await expect(surface).toHaveAttribute('data-call-top','tee');
      assert.equal(await page.evaluate(()=>window.__outfitsReview.head.armature.uuid),original);
      assert.equal(requested.filter(path=>path.includes('-top-')).length,2);

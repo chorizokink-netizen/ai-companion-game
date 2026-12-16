@@ -485,7 +485,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        head.gestureTemplates['tykho-shrug']={...shoulderLift(head),'Head.rotation':{x:.014,y:0,z:-.038}};
        head.gestureTemplates['tykho-nod']={'Head.rotation':{x:.22,y:0,z:0}};
        closet=createCallWardrobe({armature:head.armature,gender,portraitMaterial:makePortraitMaterial,
-         onChange:key=>{if(active)setShownTop(key)},
+         onChange:key=>{if(active){setShownTop(key);latest.current?.onTopChange?.(key)}},
          onError:key=>{if(active)latest.current?.onTopError?.(key)}});
        wardrobe.current=closet;
        void closet.select(latest.current?.top);

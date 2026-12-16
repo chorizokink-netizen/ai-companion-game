@@ -110,7 +110,7 @@ export function createCallWardrobe({armature,gender,portraitMaterial,onChange,on
  }
  async function select(value){
    const key=validTop(gender,value),serial=++sequence;
-   if(key===active)return;
+   if(key===active){onChange(key);return}
    if(key==='tee'){setActive(key);return}
    if(!loaded.has(key)){
      let promise=pending.get(key);
