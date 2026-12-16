@@ -27,7 +27,7 @@ export function VideoCall({incoming=false,avatar,Room,t,locale='uk',micLanguage=
  const [fallbackVoice,setFallbackVoice]=useState(false),[fallbackAnswer,setFallbackAnswer]=useState(false);
  const video=useRef(null),stream=useRef(null),version=useRef(0),generation=useRef(0),mounted=useRef(false);
  const current=useRef(null),controller=useRef(null),title=useRef(null),request=useRef(null),queued=useRef('');
- const prior=useRef([]),demo=useRef(defaultMemory()),previousDemo=useRef(''),demoCount=useRef(0),callId=useRef(null);
+ const prior=useRef([]),demo=useRef(defaultMemory()),previousDemo=useRef(''),demoCount=useRef(0),callId=useRef(null),visemeTimeline=useRef(null);
  current.current={onClose,pairing,connection,onConnectionLost,onRestricted};
  const send=text=>{
    const phrase=String(text||'').trim().slice(0,800);
@@ -66,6 +66,7 @@ export function VideoCall({incoming=false,avatar,Room,t,locale='uk',micLanguage=
      signal:attempt.signal,fetchImpl:socketCallFetch(pair),
      speak:(line,language,hooks)=>controller.current?.speak(line,{...hooks,lang:language}),
      stop:()=>controller.current?.interrupt(),
+     onAudioTimeline:read=>{if(generation.current===id)visemeTimeline.current=read},
      onPlaybackFallback:()=>{if(usable())setFallbackVoice(true)},
      onEvent:event=>{
        if(!usable())return;
@@ -95,7 +96,7 @@ export function VideoCall({incoming=false,avatar,Room,t,locale='uk',micLanguage=
    if(video.current)video.current.srcObject=null;
  }
  function stopCall(){
-   ++generation.current;queued.current='';request.current?.abort();request.current=null;prior.current=[];demo.current=defaultMemory();previousDemo.current='';callId.current=null;controller.current?.end();stopCamera();
+   ++generation.current;queued.current='';request.current?.abort();request.current=null;prior.current=[];demo.current=defaultMemory();previousDemo.current='';callId.current=null;visemeTimeline.current=null;controller.current?.end();stopCamera();
  }
  useEffect(()=>{
    mounted.current=true;
@@ -149,7 +150,7 @@ export function VideoCall({incoming=false,avatar,Room,t,locale='uk',micLanguage=
  const status=!canSend?connection==='invalid'?t('Відкрий нове посилання з ПК.'):t('Відновлюємо з’єднання з ПК…'):waiting?t('Готує відповідь…'):phase==='speaking'?t('Говорить'):phase==='listening'?t('Слухає'):t('На зв’язку');
  const portrait=portraitSource(avatar);
  const emotion=caption?.emotion||'neutral';
- const pose=useMemo(()=>({phase,emotion}),[phase,emotion]);
+ const pose=useMemo(()=>({phase,emotion,readViseme:()=>visemeTimeline.current?.()}),[phase,emotion]);
  return <main className={`video-call video-call--${screen}`} data-call-server={pairing?connection:'demo'} data-call-screen={screen} data-call-phase={phase} aria-label={t('Відеодзвінок')}>
    <div className="video-call-picture">
     {screen==='active'?<Suspense fallback={<img src={portrait} alt=""/>}><CallScene Room={Room} avatar={avatar} call={pose} t={t}/></Suspense>:<img src={portrait} alt=""/>}

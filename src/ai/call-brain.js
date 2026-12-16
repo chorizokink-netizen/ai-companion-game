@@ -93,7 +93,7 @@ export function visemeAt(cues,elapsedMs) {
  * for done. Abort the current turn before starting another, or on hang-up.
  */
 export async function runCallTurn(config,body,{
-  signal,fetchImpl,onEvent=()=>{},onViseme=()=>{},onSpeaking=()=>{},
+  signal,fetchImpl,onEvent=()=>{},onViseme,onAudioTimeline=()=>{},onSpeaking=()=>{},
   speak=speakLine,stop=stopSpeech,onPlaybackFallback=()=>{},raf=globalThis.requestAnimationFrame,
   caf=globalThis.cancelAnimationFrame
 }={}) {
@@ -115,7 +115,8 @@ export async function runCallTurn(config,body,{
       clearTimeout(timer);
       active.removeEventListener('abort',cancel);
       if (frame!==undefined) caf?.(frame);
-      onViseme(SIL);
+      onAudioTimeline(null);
+      onViseme?.(SIL);
       onSpeaking(false,event.seq);
       resolve();
     };
@@ -133,7 +134,12 @@ export async function runCallTurn(config,body,{
       if (!speak(text,language,{
         wave,onStart:()=>onSpeaking(true,event.seq),onEnd:finish,onError:finish,
         onFallback:()=>onPlaybackFallback(event.seq),
-        onAudioClock:audioTime=>tick(audioTime)
+        onAudioClock:audioTime=>{
+          if(visemes.length){
+            onAudioTimeline(()=>visemeAt(visemes,audioTime()*1000));
+            if(onViseme)tick(audioTime);
+          }
+        }
       })) finish();
     } catch { finish(); }
   });
