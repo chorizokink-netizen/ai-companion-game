@@ -1,0 +1,56 @@
+import {preloadSelection} from './startup-preloads.js';
+import {portraitSource} from './startup-portrait.js';
+import {registerPwa} from './pwa.js';
+import {uiLanguage} from './ui/preferences.js';
+
+const copy={
+  uk:['Як на пристрої','Мова інтерфейсу','ПЕРЕД ТИМ ЯК УВІЙТИ','Тихий вечір починається тут.','Затишна кімната і віртуальний компаньйон. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.','Мені є 18','Мені немає 18','Гру можна відкрити, лише якщо тобі є 18 років.','Завантажуємо 3D-сцену','Оновлено','Не вдалося завантажити гру. Онови сторінку.'],
+  pl:['Jak na urządzeniu','Język interfejsu','ZANIM WEJDZIESZ','Spokojny wieczór zaczyna się tutaj.','Przytulny pokój i wirtualny towarzysz. Demo dla dorosłych, bez scen seksualnych. Nie zastępuje kontaktu z ludźmi ani profesjonalnej pomocy.','Mam co najmniej 18 lat','Nie mam 18 lat','Gra jest dostępna tylko dla osób pełnoletnich.','Wczytujemy scenę 3D','Zaktualizowano','Nie udało się wczytać gry. Odśwież stronę.'],
+  en:['Follow device','Interface language','BEFORE YOU ENTER','A quiet evening starts here.','A cosy room and a virtual companion. A demo for adults, with no sexual scenes. It does not replace human connection or professional help.','I’m 18 or older','I’m under 18','You must be 18 or older to play.','Loading the 3D scene','Updated','Could not load the game. Reload the page.']
+};
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('tykho:'+k))??f}catch{return f}};
+const write=(k,v)=>{try{localStorage.setItem('tykho:'+k,JSON.stringify(v))}catch{}};
+const $=id=>document.getElementById(id);
+let stopPwa=()=>{}, starting=false;
+function renderCopy(){
+  const prefs=read('preferences',{});
+  const lang=uiLanguage(prefs.language,navigator.languages);
+  document.documentElement.lang=lang;
+  document.documentElement.dataset.textSize=prefs.fontSize||'standard';
+  document.documentElement.dataset.contrast=String(!!prefs.contrast);
+  const c=copy[lang]; const select=$('entry-language');
+  select.options[0].textContent=c[0];select.setAttribute('aria-label',c[1]);
+  select.value=prefs.language||'auto';
+  for(const [i,id] of ['entry-kicker','entry-title','entry-description','entry-yes','entry-no','entry-denied','entry-loading'].entries())$(id).textContent=c[i+2];
+  return c;
+}
+async function start(){
+  if(starting||read('ageDenied',false))return;
+  starting=true;performance.mark('tykho:boot-start');
+  const c=renderCopy();
+  $('entry-gate').hidden=true;
+  $('entry-splash').hidden=false;
+  const saved=read('avatar',null);
+  const portrait=portraitSource(saved);if(portrait)$('entry-portrait').src=portrait;
+  preloadSelection(saved);
+  stopPwa();
+  try{const entry=await import('./main.jsx');performance.mark('tykho:main-ready');entry.mountGame()}
+  catch{$('entry-loading').textContent=c[10]}
+}
+// Production inlines this entry but Rollup may also import its shared exports
+// from lazy chunks. Attach listeners and mount React once per document.
+const booted=Symbol.for('tykho.booted');
+if(!window[booted]){
+  window[booted]=true;
+  renderCopy();
+  $('entry-language').addEventListener('change',e=>{write('preferences',{...read('preferences',{}),language:e.target.value});renderCopy()});
+  $('entry-yes').disabled=read('ageDenied',false)===true;
+  $('entry-yes').addEventListener('click',()=>{write('age',true);void start()});
+  $('entry-no').addEventListener('click',()=>{$('entry-denied').hidden=false});
+  if(read('age',false)===true&&!read('ageDenied',false))void start();
+  else stopPwa=registerPwa(()=>{
+    const msg=$('entry-update');if(!msg)return;
+    msg.textContent=renderCopy()[9];msg.hidden=false;msg.setAttribute('data-update-notice','');
+    setTimeout(()=>{msg.hidden=true;msg.removeAttribute('data-update-notice')},3500);
+  });
+}

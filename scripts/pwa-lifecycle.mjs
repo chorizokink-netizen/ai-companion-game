@@ -16,7 +16,7 @@ try {
     await build({build:{outDir}, plugins:[{
       name:'release-marker',
       transformIndexHtml(html){return html.replace('</head>',`<meta name="test-release" content="${i}"></head>`);},
-      transform(code,id){if(id.replaceAll('\\','/').endsWith('/src/main.jsx'))return code+`\nwindow.testReleaseBundle=${i};\n`;}
+      transform(code,id){if(id.replaceAll('\\','/').endsWith('/src/bootstrap.js'))return code+`\nwindow.testReleaseBundle=${i};\n`;}
     }]});
   }
   let live = dirs[0],networkAvailable=true;
