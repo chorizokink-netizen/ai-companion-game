@@ -1,0 +1,96 @@
+[
+  {
+    "cast": "mira",
+    "bytes": 1796968,
+    "sha256": "e69bf893324814fb3c1182f93efcb406aa91bd789f314fc1350b3e8e1331e616",
+    "dentalSurpriseVerticalMm": [
+      -9.7,
+      0.8
+    ],
+    "skin": {
+      "roughness": 0.5899999737739563,
+      "metalness": 0,
+      "normalScale": 0.41999998688697815,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hairAlpha": [
+      {
+        "mode": "BLEND",
+        "cutoff": null
+      }
+    ],
+    "articulation": {
+      "aApertureMm": 28.77,
+      "oApertureMm": 14.15,
+      "ppApertureMm": -0.15,
+      "oProtrusionMm": 12.5,
+      "oCornerContractionMm": 8.07
+    },
+    "mixamoBoneCount": 67,
+    "referenceWorldBasisMaxDegrees": 0.0018995203072243248,
+    "morphCounts": {
+      "arkit": 52,
+      "oculus": 15,
+      "callExpression": 4
+    },
+    "callMorphPeakMm": {
+      "callJoyV7": 17,
+      "callSadV7": 10.3,
+      "callSurpriseV7": 10.3,
+      "callThoughtV7": 9.4
+    }
+  },
+  {
+    "cast": "marko",
+    "bytes": 1619876,
+    "sha256": "68984672b4551de219a2bdc85e7f5628a6118c7204ad29b88efddcb76a6fede8",
+    "dentalSurpriseVerticalMm": [
+      -8.2,
+      2.3
+    ],
+    "skin": {
+      "roughness": 0.6349999904632568,
+      "metalness": 0,
+      "normalScale": 0.3700000047683716,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hairAlpha": [
+      {
+        "mode": "MASK",
+        "cutoff": 0.5
+      },
+      {
+        "mode": "BLEND",
+        "cutoff": null
+      }
+    ],
+    "articulation": {
+      "aApertureMm": 29.63,
+      "oApertureMm": 14.11,
+      "ppApertureMm": -0.2,
+      "oProtrusionMm": 12.36,
+      "oCornerContractionMm": 10.36
+    },
+    "mixamoBoneCount": 67,
+    "referenceWorldBasisMaxDegrees": 0.0018995203072243248,
+    "morphCounts": {
+      "arkit": 52,
+      "oculus": 15,
+      "callExpression": 4
+    },
+    "callMorphPeakMm": {
+      "callJoyV7": 16.3,
+      "callSadV7": 10,
+      "callSurpriseV7": 10.4,
+      "callThoughtV7": 9.5
+    }
+  }
+]
