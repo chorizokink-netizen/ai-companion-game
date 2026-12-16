@@ -67,3 +67,10 @@ html[data-web-keyboard] .video-call-header{display:none}
 .video-call-dialog .call-memory-choice input{width:auto;margin:.2rem 0 0}
 
 .call-diagnostics{position:absolute;z-index:6;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));padding:6px 9px;border-radius:6px;background:#101718e8;color:#f5fff6;font:600 11px/1.3 ui-monospace,monospace;white-space:nowrap;pointer-events:none}
+
+.call-appearance-actions,.call-wardrobe{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:0 auto 10px;max-width:388px}
+.call-appearance-actions button,.call-wardrobe button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid #e4dcc24a;border-radius:22px;background:#1a2825ed;color:inherit;font:650 13px/1.2 system-ui}
+.call-appearance-actions button:focus-visible,.call-wardrobe button:focus-visible{outline:2px solid #ffdc93;outline-offset:3px}
+.call-wardrobe{padding:7px;border:1px solid #e4dcc24a;border-radius:13px;background:#1a2825f5}
+.call-wardrobe p{flex-basis:100%;margin:4px 8px;color:#edebdf;font-size:13px}
+.call-wardrobe button[aria-pressed=true]{background:#e2edde;color:#14251e}

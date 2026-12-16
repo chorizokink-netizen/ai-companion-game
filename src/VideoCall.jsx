@@ -1,7 +1,7 @@
 import {CALL_CONTEXT_MESSAGES} from '../shared/call-history.mjs';
 import React,{Component,Suspense,memo,useEffect,useMemo,useRef,useState} from 'react';
 import {flushSync} from 'react-dom';
-import {MessageCircle,Mic,MicOff,Phone,PhoneOff,Send,Settings2,Video,VideoOff,X} from 'lucide-react';
+import {MessageCircle,Mic,MicOff,Phone,PhoneOff,Send,Settings2,Shirt,UserRoundCog,Video,VideoOff,X} from 'lucide-react';
 import {createVoiceCall} from './ai/voice-call.js';
 import {transcribeCallWav} from './ai/call-stt.js';
 import {newCallId,finishCall,runCallTurn,unlockCallVoice,warmCall} from './ai/call-brain.js';
@@ -10,6 +10,8 @@ import {crisisResources,defaultMemory,demoReply,language as messageLanguage,safe
 import {checkCallServer,normaliseCallUrl} from './ai/call-settings.js';
 import {portraitSource} from './call-poster.js';
 import {createCallOrbit} from './call-orbit.js';
+import {callOutfits} from './call-outfit-catalog.js';
+import {personaFor} from '../shared/persona.mjs';
 import {browserCallFact,callReaction,nextSilencePrompt,readReaction,recallCallFact,requestsQuiet} from '../shared/call-life.mjs';
 import {serverRequest} from './ai/server.js';
 import './video-call.css';
@@ -51,12 +53,26 @@ const speechNotice={
  en:['If Safari speech recognition is unavailable, enabling your mic sends short speech clips to your server for transcription.','Speech recognition on your server'],
 };
 
-export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=noop}){
+const castCopy={
+ uk:['Змінити на','Перемкнути співрозмовника','Одяг','Поки є лише стандартний одяг.','Стандартний верх','Завантажуємо одяг…','Не вдалося завантажити одяг. Попередній верх залишився.'],
+ pl:['Zmień na','Zmień rozmówcę','Strój','Na razie dostępny jest tylko strój standardowy.','Standardowa góra','Ładowanie stroju…','Nie udało się załadować stroju. Poprzedni strój pozostał.'],
+ en:['Switch to','Switch companion','Outfit','Only the default outfit is available for now.','Default top','Loading outfit…','Could not load outfit. The previous top is still on.'],
+};
+
+export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=noop,onSwitchAvatar}){
  const copy=localCopy[language]??localCopy.uk, safety=safetyRegion(region,navigator.languages);
  const memoryCopy=memoryLabels[language]??memoryLabels.uk;
  const [screen,setScreen]=useState('active'),[started,setStarted]=useState(Date.now);
  const [voice,setVoice]=useState(initialState);
  const [controls,setControls]=useState(false),[typing,setTyping]=useState(false);
+ const [wardrobe,setWardrobe]=useState(false),[outfit,setOutfit]=useState(null);
+ const [outfitStatus,setOutfitStatus]=useState({id:null,status:'ready'});
+ const cast=castCopy[language]??castCopy.uk;
+ const otherGender=avatar.gender==='male'?'female':'male';
+ const otherName=personaFor(otherGender,language).name;
+ const targetName=language==='uk'?(otherGender==='male'?'Марка':'Міру'):otherName;
+ const outfits=callOutfits[avatar.gender]??[];
+ const activeCast=useRef(avatar.gender),surface=useRef(null);
  const menuTimer=useRef(null),audioAllowed=useRef(false);
  const [diagnostics,setDiagnostics]=useState(false),cornerTap=useRef({at:-Infinity,count:0});
  const orbit=useRef(null); if(!orbit.current)orbit.current=createCallOrbit();
@@ -151,13 +167,25 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    }
  }
  function closeControls(){
-   clearTimeout(menuTimer.current);setControls(false);setTyping(false);
+   clearTimeout(menuTimer.current);setControls(false);setTyping(false);setWardrobe(false);
  }
  function showControls(){
    clearTimeout(menuTimer.current);setControls(true);
    // Finish the three-second controls timeout even if continuous rendering
    // is keeping lower-priority React updates queued.
    menuTimer.current=setTimeout(()=>flushSync(closeControls),3000);
+ }
+ function toggleWardrobe(){
+   clearTimeout(menuTimer.current);
+   if(wardrobe){setWardrobe(false);showControls();}
+   else {setTyping(false);setWardrobe(true);}
+ }
+ function switchCompanion(){
+   if(!onSwitchAvatar)return;
+   stopCall();
+   closeControls();setCaption(null);setOutfit(null);setOutfitStatus({id:null,status:'ready'});
+   onSwitchAvatar(otherGender);
+   requestAnimationFrame(()=>surface.current?.focus({preventScroll:true}));
  }
  function diagnosticsCorner(event){
    const box=event.currentTarget.getBoundingClientRect();
@@ -186,7 +214,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    }
    if(!cancelled)activateAudio();
    const action=orbit.current.end(event.pointerId,event.clientX,event.clientY,performance.now(),cancelled);
-   if(action==='tap'){cornerTap.current.count=0;showControls();}
+   if(action==='tap'){cornerTap.current.count=0;if(wardrobe)closeControls();else showControls();}
    if(action==='reset')closeControls();
  }
  async function run(phrase,opening=false,timing){
@@ -373,10 +401,19 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    };
  },[]);
  useEffect(()=>{
+   // New call ID/history for the new person, but preserve this tab's server token.
+   if(activeCast.current!==avatar.gender){activeCast.current=avatar.gender;startCall();}
+ },[avatar.gender]);
+ useEffect(()=>{
    title.current?.focus({preventScroll:true});
-   const escape=e=>{if(e.key==='Escape'&&screen==='active'&&!settings){e.preventDefault();finish()}};
+   const escape=e=>{
+     if(e.key!=='Escape'||screen!=='active'||settings)return;
+     e.preventDefault();
+     if(controls){closeControls();surface.current?.focus({preventScroll:true});}
+     else finish();
+   };
    window.addEventListener('keydown',escape);return ()=>window.removeEventListener('keydown',escape);
- },[screen,settings]);
+ },[screen,settings,controls]);
  useEffect(()=>{
    if(!wave||screen!=='active'||!picture.current)return;
    let timer;
@@ -483,21 +520,38 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const controlsLabel={uk:'Керування дзвінком',pl:'Sterowanie połączeniem',en:'Call controls'}[language]??'Call controls';
  const textLabel={uk:'Написати повідомлення',pl:'Napisz wiadomość',en:'Write a message'}[language]??'Write a message';
  const closeSettings=()=>{setSettings(false);requestAnimationFrame(()=>settingsButton.current?.focus({preventScroll:true}))};
- return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} aria-label={t('Відеодзвінок')}>
+ return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} aria-label={t('Відеодзвінок')}>
    <div className="video-call-picture" ref={picture}>
-    {screen==='active'?<SceneGuard fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t}/></Suspense></SceneGuard>:fallback}
-    {screen==='active'&&<button type="button" className="video-call-surface" aria-label={controlsLabel}
+    {screen==='active'?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} outfit={outfit} onOutfitStatus={setOutfitStatus}/></Suspense></SceneGuard>:fallback}
+    {screen==='active'&&<button ref={surface} type="button" className="video-call-surface" aria-label={controlsLabel}
      aria-expanded={controls} aria-controls={controls?'clean-call-controls':undefined}
      onPointerDown={surfaceDown} onPointerMove={surfaceMove} onPointerUp={e=>surfaceEnd(e)}
      onPointerCancel={e=>surfaceEnd(e,true)} onLostPointerCapture={e=>surfaceEnd(e,true)}
-     onClick={e=>{if(e.detail===0){activateAudio();showControls()}}}/>}
+     onClick={e=>{if(e.detail===0){activateAudio();if(wardrobe)closeControls();else showControls()}}}/>}
    </div>
    {screen==='active'?<>
     {diagnostics&&<CallDiagnostics picture={picture}/>}
     {camera==='on'&&<div className="video-call-self"><video ref={video} muted autoPlay playsInline aria-label={t('Локальне зображення твоєї камери')}/></div>}
     {caption&&<div className={caption.crisis?'video-call-crisis':'video-call-caption sr-call'} aria-live={caption.crisis?'assertive':'polite'} lang={caption.lang}>
      <p>{caption.text}</p>{caption.crisis&&crisisResources(caption.lang,caption.crisisRegion).map(link=><a key={link.href} href={link.href}>{link.number} {link.label}</a>)}</div>}
-    {controls&&<div className="video-call-bottom clean-call-menu" id="clean-call-controls">
+    {controls&&<div className="video-call-bottom clean-call-menu" id="clean-call-controls" onFocus={e=>{if(e.target.matches(':focus-visible'))clearTimeout(menuTimer.current)}}>
+      <div className="call-appearance-actions">
+       {onSwitchAvatar&&<button type="button" data-switch-companion aria-label={cast[1]+': '+otherName} onClick={switchCompanion}>
+        <UserRoundCog size={17} aria-hidden="true"/><span>{cast[0]} {targetName}</span>
+       </button>}
+       <button type="button" aria-expanded={wardrobe} aria-controls={wardrobe?'call-wardrobe':undefined} onClick={toggleWardrobe}>
+        <Shirt size={17} aria-hidden="true"/><span>{cast[2]}</span>
+       </button>
+      </div>
+      {wardrobe&&<div className="call-wardrobe" id="call-wardrobe" role="group" aria-label={cast[2]}>
+       {outfits.length===0?<p>{cast[3]}</p>:<>
+        <button type="button" aria-pressed={outfitStatus.id===null} onClick={()=>setOutfit(null)}>{cast[4]}</button>
+        {outfits.map(option=><button type="button" key={option.id} aria-pressed={outfitStatus.id===option.id} onClick={()=>setOutfit(option)}>
+         {option.labels[language]??option.labels.uk}
+        </button>)}
+        {outfitStatus.status!=='ready'&&<p role="status">{outfitStatus.status==='loading'?cast[5]:cast[6]}</p>}
+       </>}
+      </div>}
       {(cameraError||voice.recognition==='text-only')&&<p className="video-call-note" role="status">{cameraError?t('Камера недоступна. Дзвінок продовжується без відео з твого боку.'):t('Мікрофон недоступний. Можна написати повідомлення.')}</p>}
       {language==='uk'&&speechFallback&&(!voice.microphone||voice.recognition==='server-listening')&&<p className="video-call-note" role="status">{(speechNotice[language]??speechNotice.uk)[voice.microphone?1:0]}</p>}
       {typing&&<form className="video-call-form" onSubmit={typed}>
@@ -508,7 +562,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
        <CallButton label={t(voice.microphone?'Вимкнути мікрофон':'Увімкнути мікрофон')} pressed={voice.microphone} action={()=>{activateAudio();showControls();controller.current?.setMicrophone(!voice.microphone)}} icon={voice.microphone?Mic:MicOff}/>
        <CallButton label={t(camera==='off'?'Увімкнути камеру':'Вимкнути камеру')} pressed={camera==='on'} action={()=>{showControls();void toggleCamera()}} icon={camera==='on'?Video:VideoOff}/>
        <CallButton label={t('Завершити дзвінок')} action={finish} icon={PhoneOff} tone="red"/>
-       <CallButton label={textLabel} pressed={typing} action={()=>{markActivity();showControls();setTyping(!typing)}} icon={MessageCircle} tone="compact"/>
+       <CallButton label={textLabel} pressed={typing} action={()=>{markActivity();showControls();setWardrobe(false);setTyping(!typing)}} icon={MessageCircle} tone="compact"/>
       </div>
     </div>}
    </>:<>

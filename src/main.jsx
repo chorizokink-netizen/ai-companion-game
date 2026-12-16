@@ -59,7 +59,7 @@ function App(){
          <img src={portraitSource(avatar)} alt=""/><span>{avatar.name}<ArrowRight size={17} aria-hidden="true"/></span>
        </button>})}
      </div>
-   </main>:<VideoCall avatar={selected(gender,lang)} Room={Room} language={lang} region={prefs.region} t={t} onUnderage={deny}/>}
+   </main>:<VideoCall avatar={selected(gender,lang)} Room={Room} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose}/>}
    {notice&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
  </>;
 }
