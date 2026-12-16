@@ -1,0 +1,1558 @@
+{
+  "mira": {
+    "tuck-hair": {
+      "duration": 5.2,
+      "bytes": 48372,
+      "tracks": [
+        "Spine2",
+        "Head",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightHandThumb1",
+        "RightHandThumb2",
+        "RightHandThumb3",
+        "RightHandIndex1",
+        "RightHandIndex2",
+        "RightHandIndex3",
+        "RightHandMiddle1",
+        "RightHandMiddle2",
+        "RightHandMiddle3",
+        "RightHandRing1",
+        "RightHandRing2",
+        "RightHandRing3",
+        "RightHandPinky1",
+        "RightHandPinky2",
+        "RightHandPinky3"
+      ],
+      "maxWristResidualM": 4.933162140025749e-07,
+      "fitSamples": {
+        "0.0": {
+          "faceHandPairs": 0
+        },
+        "0.125": {
+          "faceHandPairs": 0
+        },
+        "0.25": {
+          "faceHandPairs": 0
+        },
+        "0.374": {
+          "faceHandPairs": 0
+        },
+        "0.499": {
+          "faceHandPairs": 0
+        },
+        "0.624": {
+          "faceHandPairs": 0
+        },
+        "0.749": {
+          "faceHandPairs": 0
+        },
+        "0.874": {
+          "faceHandPairs": 0
+        },
+        "0.998": {
+          "faceHandPairs": 0
+        },
+        "1.123": {
+          "faceHandPairs": 0
+        },
+        "1.248": {
+          "faceHandPairs": 0
+        },
+        "1.373": {
+          "faceHandPairs": 0
+        },
+        "1.498": {
+          "faceHandPairs": 0
+        },
+        "1.622": {
+          "faceHandPairs": 0
+        },
+        "1.747": {
+          "faceHandPairs": 0
+        },
+        "1.872": {
+          "faceHandPairs": 0
+        },
+        "1.997": {
+          "faceHandPairs": 0
+        },
+        "2.122": {
+          "faceHandPairs": 0
+        },
+        "2.246": {
+          "faceHandPairs": 0
+        },
+        "2.371": {
+          "faceHandPairs": 0
+        },
+        "2.496": {
+          "faceHandPairs": 0
+        },
+        "2.621": {
+          "faceHandPairs": 0
+        },
+        "2.746": {
+          "faceHandPairs": 0
+        },
+        "2.87": {
+          "faceHandPairs": 0
+        },
+        "2.995": {
+          "faceHandPairs": 0
+        },
+        "3.12": {
+          "faceHandPairs": 0
+        },
+        "3.245": {
+          "faceHandPairs": 0
+        },
+        "3.37": {
+          "faceHandPairs": 0
+        },
+        "3.494": {
+          "faceHandPairs": 0
+        },
+        "3.619": {
+          "faceHandPairs": 0
+        },
+        "3.744": {
+          "faceHandPairs": 0
+        },
+        "3.869": {
+          "faceHandPairs": 0
+        },
+        "3.994": {
+          "faceHandPairs": 0
+        },
+        "4.118": {
+          "faceHandPairs": 0
+        },
+        "4.243": {
+          "faceHandPairs": 0
+        },
+        "4.368": {
+          "faceHandPairs": 0
+        },
+        "4.493": {
+          "faceHandPairs": 0
+        },
+        "4.618": {
+          "faceHandPairs": 0
+        },
+        "4.742": {
+          "faceHandPairs": 0
+        },
+        "4.867": {
+          "faceHandPairs": 0
+        },
+        "4.992": {
+          "faceHandPairs": 0
+        },
+        "5.117": {
+          "faceHandPairs": 0
+        }
+      },
+      "contactSample": {
+        "intent": "finger brushes along temple then behind ear",
+        "measuredAnchor": [
+          -0.09665706753730774,
+          -0.10633884370326996,
+          1.6629998683929443
+        ]
+      }
+    },
+    "listen-cheek": {
+      "duration": 6.1,
+      "bytes": 58104,
+      "tracks": [
+        "Spine2",
+        "Neck",
+        "Head",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightHandThumb1",
+        "RightHandThumb2",
+        "RightHandThumb3",
+        "RightHandIndex1",
+        "RightHandIndex2",
+        "RightHandIndex3",
+        "RightHandMiddle1",
+        "RightHandMiddle2",
+        "RightHandMiddle3",
+        "RightHandRing1",
+        "RightHandRing2",
+        "RightHandRing3",
+        "RightHandPinky1",
+        "RightHandPinky2",
+        "RightHandPinky3"
+      ],
+      "maxWristResidualM": 6.336060650786549e-07,
+      "fitSamples": {
+        "0.0": {
+          "faceHandPairs": 0
+        },
+        "0.125": {
+          "faceHandPairs": 0
+        },
+        "0.251": {
+          "faceHandPairs": 0
+        },
+        "0.376": {
+          "faceHandPairs": 0
+        },
+        "0.501": {
+          "faceHandPairs": 0
+        },
+        "0.627": {
+          "faceHandPairs": 0
+        },
+        "0.752": {
+          "faceHandPairs": 0
+        },
+        "0.877": {
+          "faceHandPairs": 0
+        },
+        "1.003": {
+          "faceHandPairs": 0
+        },
+        "1.128": {
+          "faceHandPairs": 0
+        },
+        "1.253": {
+          "faceHandPairs": 0
+        },
+        "1.379": {
+          "faceHandPairs": 0
+        },
+        "1.504": {
+          "faceHandPairs": 0
+        },
+        "1.629": {
+          "faceHandPairs": 0
+        },
+        "1.755": {
+          "faceHandPairs": 0
+        },
+        "1.88": {
+          "faceHandPairs": 0
+        },
+        "2.005": {
+          "faceHandPairs": 0
+        },
+        "2.131": {
+          "faceHandPairs": 0
+        },
+        "2.256": {
+          "faceHandPairs": 0
+        },
+        "2.382": {
+          "faceHandPairs": 0
+        },
+        "2.507": {
+          "faceHandPairs": 0
+        },
+        "2.632": {
+          "faceHandPairs": 0
+        },
+        "2.758": {
+          "faceHandPairs": 0
+        },
+        "2.883": {
+          "faceHandPairs": 0
+        },
+        "3.008": {
+          "faceHandPairs": 0
+        },
+        "3.134": {
+          "faceHandPairs": 0
+        },
+        "3.259": {
+          "faceHandPairs": 0
+        },
+        "3.384": {
+          "faceHandPairs": 0
+        },
+        "3.51": {
+          "faceHandPairs": 0
+        },
+        "3.635": {
+          "faceHandPairs": 0
+        },
+        "3.76": {
+          "faceHandPairs": 0
+        },
+        "3.886": {
+          "faceHandPairs": 0
+        },
+        "4.011": {
+          "faceHandPairs": 0
+        },
+        "4.136": {
+          "faceHandPairs": 0
+        },
+        "4.262": {
+          "faceHandPairs": 0
+        },
+        "4.387": {
+          "faceHandPairs": 0
+        },
+        "4.512": {
+          "faceHandPairs": 0
+        },
+        "4.638": {
+          "faceHandPairs": 0
+        },
+        "4.763": {
+          "faceHandPairs": 0
+        },
+        "4.888": {
+          "faceHandPairs": 0
+        },
+        "5.014": {
+          "faceHandPairs": 0
+        },
+        "5.139": {
+          "faceHandPairs": 0
+        },
+        "5.264": {
+          "faceHandPairs": 0
+        },
+        "5.39": {
+          "faceHandPairs": 0
+        },
+        "5.515": {
+          "faceHandPairs": 0
+        },
+        "5.64": {
+          "faceHandPairs": 0
+        },
+        "5.766": {
+          "faceHandPairs": 0
+        },
+        "5.891": {
+          "faceHandPairs": 0
+        },
+        "6.016": {
+          "faceHandPairs": 0
+        }
+      },
+      "contactSample": {
+        "intent": "palm heel supports outer cheek",
+        "skinAnchor": [
+          -0.045666225254535675,
+          -0.2173820585012436,
+          1.5304714441299438
+        ]
+      }
+    },
+    "cupSocket": {
+      "parent": "RightHand",
+      "position": [
+        -0.009135112166404724,
+        0.05549786984920502,
+        0.03600523620843887
+      ],
+      "quaternion": [
+        -0.38324853777885437,
+        -0.648967981338501,
+        -0.4207485616207123,
+        0.5049077868461609
+      ]
+    },
+    "sip-cup": {
+      "duration": 6.4,
+      "bytes": 58232,
+      "tracks": [
+        "Spine2",
+        "Head",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightHandThumb1",
+        "RightHandThumb2",
+        "RightHandThumb3",
+        "RightHandIndex1",
+        "RightHandIndex2",
+        "RightHandIndex3",
+        "RightHandMiddle1",
+        "RightHandMiddle2",
+        "RightHandMiddle3",
+        "RightHandRing1",
+        "RightHandRing2",
+        "RightHandRing3",
+        "RightHandPinky1",
+        "RightHandPinky2",
+        "RightHandPinky3"
+      ],
+      "maxWristResidualM": 6.542950391799256e-07,
+      "fitSamples": {
+        "0.0": {
+          "faceHandPairs": 0
+        },
+        "0.125": {
+          "faceHandPairs": 0
+        },
+        "0.249": {
+          "faceHandPairs": 0
+        },
+        "0.374": {
+          "faceHandPairs": 0
+        },
+        "0.499": {
+          "faceHandPairs": 0
+        },
+        "0.623": {
+          "faceHandPairs": 0
+        },
+        "0.748": {
+          "faceHandPairs": 0
+        },
+        "0.873": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "0.997": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.122": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.247": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.371": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.496": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.621": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.745": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.87": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.995": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.119": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.244": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.369": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.494": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.618": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.743": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.868": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.992": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.117": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.242": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.366": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.491": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.616": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.74": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.865": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.99": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.114": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.239": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.364": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.488": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.613": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.738": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.862": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.987": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "5.112": {
+          "faceHandPairs": 0
+        },
+        "5.236": {
+          "faceHandPairs": 0
+        },
+        "5.361": {
+          "faceHandPairs": 0
+        },
+        "5.486": {
+          "faceHandPairs": 0
+        },
+        "5.61": {
+          "faceHandPairs": 0
+        },
+        "5.735": {
+          "faceHandPairs": 0
+        },
+        "5.86": {
+          "faceHandPairs": 0
+        },
+        "5.984": {
+          "faceHandPairs": 0
+        },
+        "6.109": {
+          "faceHandPairs": 0
+        },
+        "6.234": {
+          "faceHandPairs": 0
+        },
+        "6.358": {
+          "faceHandPairs": 0
+        }
+      },
+      "contactSample": {
+        "intendedRimDistanceM": 0.006708224252446366,
+        "lip": [
+          0.016399331390857697,
+          -0.19423231482505798,
+          1.5670050382614136
+        ]
+      }
+    },
+    "tuck-hair-shoulder-waves": {
+      "duration": 5.2,
+      "bytes": 48372,
+      "tracks": [
+        "Spine2",
+        "Head",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightHandThumb1",
+        "RightHandThumb2",
+        "RightHandThumb3",
+        "RightHandIndex1",
+        "RightHandIndex2",
+        "RightHandIndex3",
+        "RightHandMiddle1",
+        "RightHandMiddle2",
+        "RightHandMiddle3",
+        "RightHandRing1",
+        "RightHandRing2",
+        "RightHandRing3",
+        "RightHandPinky1",
+        "RightHandPinky2",
+        "RightHandPinky3"
+      ],
+      "maxWristResidualM": 4.828528090125218e-07,
+      "fitSamples": {
+        "0.0": {
+          "faceHandPairs": 0
+        },
+        "0.125": {
+          "faceHandPairs": 0
+        },
+        "0.25": {
+          "faceHandPairs": 0
+        },
+        "0.374": {
+          "faceHandPairs": 0
+        },
+        "0.499": {
+          "faceHandPairs": 0
+        },
+        "0.624": {
+          "faceHandPairs": 0
+        },
+        "0.749": {
+          "faceHandPairs": 0
+        },
+        "0.874": {
+          "faceHandPairs": 0
+        },
+        "0.998": {
+          "faceHandPairs": 0
+        },
+        "1.123": {
+          "faceHandPairs": 0
+        },
+        "1.248": {
+          "faceHandPairs": 0
+        },
+        "1.373": {
+          "faceHandPairs": 0
+        },
+        "1.498": {
+          "faceHandPairs": 0
+        },
+        "1.622": {
+          "faceHandPairs": 0
+        },
+        "1.747": {
+          "faceHandPairs": 0
+        },
+        "1.872": {
+          "faceHandPairs": 0
+        },
+        "1.997": {
+          "faceHandPairs": 0
+        },
+        "2.122": {
+          "faceHandPairs": 0
+        },
+        "2.246": {
+          "faceHandPairs": 0
+        },
+        "2.371": {
+          "faceHandPairs": 0
+        },
+        "2.496": {
+          "faceHandPairs": 0
+        },
+        "2.621": {
+          "faceHandPairs": 0
+        },
+        "2.746": {
+          "faceHandPairs": 0
+        },
+        "2.87": {
+          "faceHandPairs": 0
+        },
+        "2.995": {
+          "faceHandPairs": 0
+        },
+        "3.12": {
+          "faceHandPairs": 0
+        },
+        "3.245": {
+          "faceHandPairs": 0
+        },
+        "3.37": {
+          "faceHandPairs": 0
+        },
+        "3.494": {
+          "faceHandPairs": 0
+        },
+        "3.619": {
+          "faceHandPairs": 0
+        },
+        "3.744": {
+          "faceHandPairs": 0
+        },
+        "3.869": {
+          "faceHandPairs": 0
+        },
+        "3.994": {
+          "faceHandPairs": 0
+        },
+        "4.118": {
+          "faceHandPairs": 0
+        },
+        "4.243": {
+          "faceHandPairs": 0
+        },
+        "4.368": {
+          "faceHandPairs": 0
+        },
+        "4.493": {
+          "faceHandPairs": 0
+        },
+        "4.618": {
+          "faceHandPairs": 0
+        },
+        "4.742": {
+          "faceHandPairs": 0
+        },
+        "4.867": {
+          "faceHandPairs": 0
+        },
+        "4.992": {
+          "faceHandPairs": 0
+        },
+        "5.117": {
+          "faceHandPairs": 0
+        }
+      },
+      "contactSample": {
+        "intent": "finger brushes along temple then behind ear",
+        "measuredAnchor": [
+          -0.11175304651260376,
+          -0.11450157314538956,
+          1.657570242881775
+        ]
+      }
+    }
+  },
+  "marko": {
+    "tuck-hair": {
+      "duration": 5.2,
+      "bytes": 48372,
+      "tracks": [
+        "Spine2",
+        "Head",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightHandThumb1",
+        "RightHandThumb2",
+        "RightHandThumb3",
+        "RightHandIndex1",
+        "RightHandIndex2",
+        "RightHandIndex3",
+        "RightHandMiddle1",
+        "RightHandMiddle2",
+        "RightHandMiddle3",
+        "RightHandRing1",
+        "RightHandRing2",
+        "RightHandRing3",
+        "RightHandPinky1",
+        "RightHandPinky2",
+        "RightHandPinky3"
+      ],
+      "maxWristResidualM": 4.995779578161303e-07,
+      "fitSamples": {
+        "0.0": {
+          "faceHandPairs": 0
+        },
+        "0.125": {
+          "faceHandPairs": 0
+        },
+        "0.25": {
+          "faceHandPairs": 0
+        },
+        "0.374": {
+          "faceHandPairs": 0
+        },
+        "0.499": {
+          "faceHandPairs": 0
+        },
+        "0.624": {
+          "faceHandPairs": 0
+        },
+        "0.749": {
+          "faceHandPairs": 0
+        },
+        "0.874": {
+          "faceHandPairs": 0
+        },
+        "0.998": {
+          "faceHandPairs": 0
+        },
+        "1.123": {
+          "faceHandPairs": 0
+        },
+        "1.248": {
+          "faceHandPairs": 0
+        },
+        "1.373": {
+          "faceHandPairs": 0
+        },
+        "1.498": {
+          "faceHandPairs": 0
+        },
+        "1.622": {
+          "faceHandPairs": 0
+        },
+        "1.747": {
+          "faceHandPairs": 0
+        },
+        "1.872": {
+          "faceHandPairs": 0
+        },
+        "1.997": {
+          "faceHandPairs": 0
+        },
+        "2.122": {
+          "faceHandPairs": 0
+        },
+        "2.246": {
+          "faceHandPairs": 0
+        },
+        "2.371": {
+          "faceHandPairs": 0
+        },
+        "2.496": {
+          "faceHandPairs": 0
+        },
+        "2.621": {
+          "faceHandPairs": 0
+        },
+        "2.746": {
+          "faceHandPairs": 0
+        },
+        "2.87": {
+          "faceHandPairs": 0
+        },
+        "2.995": {
+          "faceHandPairs": 0
+        },
+        "3.12": {
+          "faceHandPairs": 0
+        },
+        "3.245": {
+          "faceHandPairs": 0
+        },
+        "3.37": {
+          "faceHandPairs": 0
+        },
+        "3.494": {
+          "faceHandPairs": 0
+        },
+        "3.619": {
+          "faceHandPairs": 0
+        },
+        "3.744": {
+          "faceHandPairs": 0
+        },
+        "3.869": {
+          "faceHandPairs": 0
+        },
+        "3.994": {
+          "faceHandPairs": 0
+        },
+        "4.118": {
+          "faceHandPairs": 0
+        },
+        "4.243": {
+          "faceHandPairs": 0
+        },
+        "4.368": {
+          "faceHandPairs": 0
+        },
+        "4.493": {
+          "faceHandPairs": 0
+        },
+        "4.618": {
+          "faceHandPairs": 0
+        },
+        "4.742": {
+          "faceHandPairs": 0
+        },
+        "4.867": {
+          "faceHandPairs": 0
+        },
+        "4.992": {
+          "faceHandPairs": 0
+        },
+        "5.117": {
+          "faceHandPairs": 0
+        }
+      },
+      "contactSample": {
+        "intent": "finger brushes along temple then behind ear",
+        "measuredAnchor": [
+          -0.06516701728105545,
+          -0.09575411677360535,
+          1.6653224229812622
+        ]
+      }
+    },
+    "listen-cheek": {
+      "duration": 6.1,
+      "bytes": 58104,
+      "tracks": [
+        "Spine2",
+        "Neck",
+        "Head",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightHandThumb1",
+        "RightHandThumb2",
+        "RightHandThumb3",
+        "RightHandIndex1",
+        "RightHandIndex2",
+        "RightHandIndex3",
+        "RightHandMiddle1",
+        "RightHandMiddle2",
+        "RightHandMiddle3",
+        "RightHandRing1",
+        "RightHandRing2",
+        "RightHandRing3",
+        "RightHandPinky1",
+        "RightHandPinky2",
+        "RightHandPinky3"
+      ],
+      "maxWristResidualM": 6.085806446272772e-07,
+      "fitSamples": {
+        "0.0": {
+          "faceHandPairs": 0
+        },
+        "0.125": {
+          "faceHandPairs": 0
+        },
+        "0.251": {
+          "faceHandPairs": 0
+        },
+        "0.376": {
+          "faceHandPairs": 0
+        },
+        "0.501": {
+          "faceHandPairs": 0
+        },
+        "0.627": {
+          "faceHandPairs": 0
+        },
+        "0.752": {
+          "faceHandPairs": 0
+        },
+        "0.877": {
+          "faceHandPairs": 0
+        },
+        "1.003": {
+          "faceHandPairs": 0
+        },
+        "1.128": {
+          "faceHandPairs": 0
+        },
+        "1.253": {
+          "faceHandPairs": 0
+        },
+        "1.379": {
+          "faceHandPairs": 0
+        },
+        "1.504": {
+          "faceHandPairs": 0
+        },
+        "1.629": {
+          "faceHandPairs": 0
+        },
+        "1.755": {
+          "faceHandPairs": 0
+        },
+        "1.88": {
+          "faceHandPairs": 0
+        },
+        "2.005": {
+          "faceHandPairs": 0
+        },
+        "2.131": {
+          "faceHandPairs": 0
+        },
+        "2.256": {
+          "faceHandPairs": 0
+        },
+        "2.382": {
+          "faceHandPairs": 0
+        },
+        "2.507": {
+          "faceHandPairs": 0
+        },
+        "2.632": {
+          "faceHandPairs": 0
+        },
+        "2.758": {
+          "faceHandPairs": 0
+        },
+        "2.883": {
+          "faceHandPairs": 0
+        },
+        "3.008": {
+          "faceHandPairs": 0
+        },
+        "3.134": {
+          "faceHandPairs": 0
+        },
+        "3.259": {
+          "faceHandPairs": 0
+        },
+        "3.384": {
+          "faceHandPairs": 0
+        },
+        "3.51": {
+          "faceHandPairs": 0
+        },
+        "3.635": {
+          "faceHandPairs": 0
+        },
+        "3.76": {
+          "faceHandPairs": 0
+        },
+        "3.886": {
+          "faceHandPairs": 0
+        },
+        "4.011": {
+          "faceHandPairs": 0
+        },
+        "4.136": {
+          "faceHandPairs": 0
+        },
+        "4.262": {
+          "faceHandPairs": 0
+        },
+        "4.387": {
+          "faceHandPairs": 0
+        },
+        "4.512": {
+          "faceHandPairs": 0
+        },
+        "4.638": {
+          "faceHandPairs": 0
+        },
+        "4.763": {
+          "faceHandPairs": 0
+        },
+        "4.888": {
+          "faceHandPairs": 0
+        },
+        "5.014": {
+          "faceHandPairs": 0
+        },
+        "5.139": {
+          "faceHandPairs": 0
+        },
+        "5.264": {
+          "faceHandPairs": 0
+        },
+        "5.39": {
+          "faceHandPairs": 0
+        },
+        "5.515": {
+          "faceHandPairs": 0
+        },
+        "5.64": {
+          "faceHandPairs": 0
+        },
+        "5.766": {
+          "faceHandPairs": 0
+        },
+        "5.891": {
+          "faceHandPairs": 0
+        },
+        "6.016": {
+          "faceHandPairs": 0
+        }
+      },
+      "contactSample": {
+        "intent": "palm heel supports outer cheek",
+        "skinAnchor": [
+          -0.05617455020546913,
+          -0.17267505824565887,
+          1.5364660024642944
+        ]
+      }
+    },
+    "cupSocket": {
+      "parent": "RightHand",
+      "position": [
+        -0.040810476988554,
+        0.07704348117113113,
+        0.010878775268793106
+      ],
+      "quaternion": [
+        -0.19501575827598572,
+        -0.7981821298599243,
+        -0.4101027250289917,
+        0.39584073424339294
+      ]
+    },
+    "sip-cup": {
+      "duration": 6.4,
+      "bytes": 58232,
+      "tracks": [
+        "Spine2",
+        "Head",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightHandThumb1",
+        "RightHandThumb2",
+        "RightHandThumb3",
+        "RightHandIndex1",
+        "RightHandIndex2",
+        "RightHandIndex3",
+        "RightHandMiddle1",
+        "RightHandMiddle2",
+        "RightHandMiddle3",
+        "RightHandRing1",
+        "RightHandRing2",
+        "RightHandRing3",
+        "RightHandPinky1",
+        "RightHandPinky2",
+        "RightHandPinky3"
+      ],
+      "maxWristResidualM": 0.002834948344392527,
+      "fitSamples": {
+        "0.0": {
+          "faceHandPairs": 0
+        },
+        "0.125": {
+          "faceHandPairs": 0
+        },
+        "0.249": {
+          "faceHandPairs": 0
+        },
+        "0.374": {
+          "faceHandPairs": 0
+        },
+        "0.499": {
+          "faceHandPairs": 0
+        },
+        "0.623": {
+          "faceHandPairs": 0
+        },
+        "0.748": {
+          "faceHandPairs": 0
+        },
+        "0.873": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "0.997": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.122": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.247": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.371": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.496": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.621": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.745": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.87": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "1.995": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.119": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.244": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.369": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.494": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.618": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.743": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.868": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "2.992": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.117": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.242": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.366": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.491": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.616": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.74": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.865": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "3.99": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.114": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.239": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.364": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.488": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.613": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.738": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.862": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "4.987": {
+          "faceHandPairs": 0,
+          "cupFacePairs": 0,
+          "cupHandPairs": 0,
+          "cupBodyHandPairs": 0,
+          "cupHandleHandPairs": 0
+        },
+        "5.112": {
+          "faceHandPairs": 0
+        },
+        "5.236": {
+          "faceHandPairs": 0
+        },
+        "5.361": {
+          "faceHandPairs": 0
+        },
+        "5.486": {
+          "faceHandPairs": 0
+        },
+        "5.61": {
+          "faceHandPairs": 0
+        },
+        "5.735": {
+          "faceHandPairs": 0
+        },
+        "5.86": {
+          "faceHandPairs": 0
+        },
+        "5.984": {
+          "faceHandPairs": 0
+        },
+        "6.109": {
+          "faceHandPairs": 0
+        },
+        "6.234": {
+          "faceHandPairs": 0
+        },
+        "6.358": {
+          "faceHandPairs": 0
+        }
+      },
+      "contactSample": {
+        "intendedRimDistanceM": 0.006708237539180553,
+        "lip": [
+          0.017074666917324066,
+          -0.19214336574077606,
+          1.5719190835952759
+        ]
+      }
+    }
+  }
+}

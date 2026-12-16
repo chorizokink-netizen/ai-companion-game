@@ -1,0 +1,36 @@
+[
+  {
+    "browser": "Chromium",
+    "checks": [
+      {
+        "reducedMotion": "no-preference",
+        "assetRequests": [
+          "idle-breath-shift.glb"
+        ],
+        "pageErrors": []
+      },
+      {
+        "reducedMotion": "reduce",
+        "assetRequests": [],
+        "pageErrors": []
+      }
+    ]
+  },
+  {
+    "browser": "WebKit",
+    "checks": [
+      {
+        "reducedMotion": "no-preference",
+        "assetRequests": [
+          "idle-breath-shift.glb"
+        ],
+        "pageErrors": []
+      },
+      {
+        "reducedMotion": "reduce",
+        "assetRequests": [],
+        "pageErrors": []
+      }
+    ]
+  }
+]

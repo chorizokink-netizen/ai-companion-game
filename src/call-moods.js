@@ -22,8 +22,11 @@ export function installCallMoods(head) {
    baseline.jawOpen=jaw[name]??0;
    // Suppress random mouth or brow embellishments during a deliberate pose;
    // keeping breathing, posture, eyes and blink leaves the avatar live.
-   local[name]={...template,anims:name==='neutral'?template.anims:
-     template.anims.filter(a=>a.name!=='mouth'&&a.name!=='misc'),baseline};
+   // The hand contacts are fitted to the call stance. Leave stock blinks,
+  // speech and explicit gestures intact, but don't jump to a different
+  // whole-body pose underneath a fitted Blender track.
+  local[name]={...template,anims:template.anims.filter(a=>a.name!=='pose'&&
+    (name==='neutral'||(a.name!=='mouth'&&a.name!=='misc'))),baseline};
  }
  head.animMoods=local;
 }

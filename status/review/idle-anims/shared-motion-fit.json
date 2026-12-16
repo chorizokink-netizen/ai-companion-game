@@ -1,0 +1,2130 @@
+{
+  "mira": {
+    "motions": {
+      "breath-shift": {
+        "0": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        },
+        "3": {
+          "eyeMm": [
+            29.83,
+            -1.7,
+            -3.7
+          ],
+          "shoulderLiftMm": [
+            -8.63,
+            7.03
+          ]
+        },
+        "6": {
+          "eyeMm": [
+            -2.07,
+            1.02,
+            -3.56
+          ],
+          "shoulderLiftMm": [
+            1.98,
+            0.52
+          ]
+        },
+        "0.3": {
+          "eyeMm": [
+            0,
+            0.08,
+            -0.29
+          ],
+          "shoulderLiftMm": [
+            0.06,
+            0.05
+          ]
+        },
+        "0.6": {
+          "eyeMm": [
+            0.61,
+            0.64,
+            -2.46
+          ],
+          "shoulderLiftMm": [
+            0.44,
+            0.6
+          ]
+        },
+        "0.9": {
+          "eyeMm": [
+            4.75,
+            2.04,
+            -8.92
+          ],
+          "shoulderLiftMm": [
+            1.08,
+            2.9
+          ]
+        },
+        "1.2": {
+          "eyeMm": [
+            11.1,
+            3.44,
+            -16.84
+          ],
+          "shoulderLiftMm": [
+            1.42,
+            6.1
+          ]
+        },
+        "1.5": {
+          "eyeMm": [
+            18.02,
+            4.04,
+            -22.35
+          ],
+          "shoulderLiftMm": [
+            0.83,
+            8.93
+          ]
+        },
+        "1.55": {
+          "eyeMm": [
+            19.11,
+            4.02,
+            -22.75
+          ],
+          "shoulderLiftMm": [
+            0.61,
+            9.27
+          ]
+        },
+        "1.8": {
+          "eyeMm": [
+            23.95,
+            3.39,
+            -22.27
+          ],
+          "shoulderLiftMm": [
+            -1.04,
+            10.29
+          ]
+        },
+        "2.1": {
+          "eyeMm": [
+            28.44,
+            1.92,
+            -17.93
+          ],
+          "shoulderLiftMm": [
+            -3.78,
+            10.22
+          ]
+        },
+        "2.4": {
+          "eyeMm": [
+            31.24,
+            0.49,
+            -13.14
+          ],
+          "shoulderLiftMm": [
+            -6.16,
+            9.63
+          ]
+        },
+        "2.63": {
+          "eyeMm": [
+            31.99,
+            -0.59,
+            -9.09
+          ],
+          "shoulderLiftMm": [
+            -7.63,
+            8.79
+          ]
+        },
+        "2.7": {
+          "eyeMm": [
+            31.94,
+            -0.87,
+            -7.92
+          ],
+          "shoulderLiftMm": [
+            -7.98,
+            8.49
+          ]
+        },
+        "3.3": {
+          "eyeMm": [
+            24.51,
+            -1.77,
+            -1.21
+          ],
+          "shoulderLiftMm": [
+            -7.7,
+            5.39
+          ]
+        },
+        "3.6": {
+          "eyeMm": [
+            19.55,
+            -1.38,
+            -0.73
+          ],
+          "shoulderLiftMm": [
+            -6.2,
+            4.27
+          ]
+        },
+        "3.9": {
+          "eyeMm": [
+            13.91,
+            -0.79,
+            -1.05
+          ],
+          "shoulderLiftMm": [
+            -4.29,
+            3.22
+          ]
+        },
+        "4.2": {
+          "eyeMm": [
+            6.2,
+            0.67,
+            -4.3
+          ],
+          "shoulderLiftMm": [
+            -1.02,
+            2.37
+          ]
+        },
+        "4.5": {
+          "eyeMm": [
+            -2.21,
+            2.61,
+            -9.92
+          ],
+          "shoulderLiftMm": [
+            3.31,
+            1.9
+          ]
+        },
+        "4.8": {
+          "eyeMm": [
+            -7,
+            3.93,
+            -14.36
+          ],
+          "shoulderLiftMm": [
+            6.31,
+            1.89
+          ]
+        },
+        "4.87": {
+          "eyeMm": [
+            -7.53,
+            4.05,
+            -14.82
+          ],
+          "shoulderLiftMm": [
+            6.68,
+            1.89
+          ]
+        },
+        "5.1": {
+          "eyeMm": [
+            -8.54,
+            4.07,
+            -14.74
+          ],
+          "shoulderLiftMm": [
+            7.1,
+            1.69
+          ]
+        },
+        "5.4": {
+          "eyeMm": [
+            -8.21,
+            3.48,
+            -12.34
+          ],
+          "shoulderLiftMm": [
+            6.42,
+            1.25
+          ]
+        },
+        "5.7": {
+          "eyeMm": [
+            -5.35,
+            2.36,
+            -8.22
+          ],
+          "shoulderLiftMm": [
+            4.42,
+            0.92
+          ]
+        },
+        "6.3": {
+          "eyeMm": [
+            -0.57,
+            0.13,
+            -0.4
+          ],
+          "shoulderLiftMm": [
+            0.39,
+            0.01
+          ]
+        },
+        "6.6": {
+          "eyeMm": [
+            -0.07,
+            0.01,
+            0
+          ],
+          "shoulderLiftMm": [
+            0.03,
+            -0.02
+          ]
+        },
+        "6.83": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        }
+      },
+      "shoulder-stretch": {
+        "0": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        },
+        "3": {
+          "eyeMm": [
+            -0.95,
+            6.55,
+            -33.79
+          ],
+          "shoulderLiftMm": [
+            26.53,
+            26.51
+          ]
+        },
+        "6": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        },
+        "0.3": {
+          "eyeMm": [
+            0.03,
+            0.11,
+            -0.36
+          ],
+          "shoulderLiftMm": [
+            0.04,
+            0.04
+          ]
+        },
+        "0.6": {
+          "eyeMm": [
+            0.18,
+            0.59,
+            -1.92
+          ],
+          "shoulderLiftMm": [
+            0.24,
+            0.24
+          ]
+        },
+        "0.9": {
+          "eyeMm": [
+            0.48,
+            1.91,
+            -6.55
+          ],
+          "shoulderLiftMm": [
+            5.57,
+            1.06
+          ]
+        },
+        "1.2": {
+          "eyeMm": [
+            0.52,
+            3.72,
+            -14.36
+          ],
+          "shoulderLiftMm": [
+            15.48,
+            6.79
+          ]
+        },
+        "1.5": {
+          "eyeMm": [
+            0.37,
+            5.48,
+            -23.22
+          ],
+          "shoulderLiftMm": [
+            24.47,
+            15.43
+          ]
+        },
+        "1.8": {
+          "eyeMm": [
+            0.13,
+            6.85,
+            -31.38
+          ],
+          "shoulderLiftMm": [
+            30.1,
+            22.99
+          ]
+        },
+        "2.05": {
+          "eyeMm": [
+            -0.15,
+            7.42,
+            -35.79
+          ],
+          "shoulderLiftMm": [
+            31.87,
+            27.28
+          ]
+        },
+        "2.1": {
+          "eyeMm": [
+            -0.23,
+            7.44,
+            -36.22
+          ],
+          "shoulderLiftMm": [
+            31.89,
+            27.85
+          ]
+        },
+        "2.23": {
+          "eyeMm": [
+            -0.49,
+            7.3,
+            -36.42
+          ],
+          "shoulderLiftMm": [
+            31.73,
+            28.76
+          ]
+        },
+        "2.4": {
+          "eyeMm": [
+            -0.79,
+            7.04,
+            -36.08
+          ],
+          "shoulderLiftMm": [
+            31.06,
+            28.87
+          ]
+        },
+        "2.65": {
+          "eyeMm": [
+            -1.02,
+            6.8,
+            -35.52
+          ],
+          "shoulderLiftMm": [
+            29.35,
+            28.31
+          ]
+        },
+        "2.7": {
+          "eyeMm": [
+            -1.04,
+            6.76,
+            -35.38
+          ],
+          "shoulderLiftMm": [
+            29.03,
+            28.1
+          ]
+        },
+        "3.3": {
+          "eyeMm": [
+            -0.79,
+            5.68,
+            -28.24
+          ],
+          "shoulderLiftMm": [
+            21.5,
+            22.66
+          ]
+        },
+        "3.6": {
+          "eyeMm": [
+            -0.02,
+            4.9,
+            -21.54
+          ],
+          "shoulderLiftMm": [
+            16.08,
+            16.83
+          ]
+        },
+        "3.9": {
+          "eyeMm": [
+            0.94,
+            4.04,
+            -14.63
+          ],
+          "shoulderLiftMm": [
+            9.01,
+            10.63
+          ]
+        },
+        "4.2": {
+          "eyeMm": [
+            0.8,
+            1.69,
+            -4.85
+          ],
+          "shoulderLiftMm": [
+            0.97,
+            3.56
+          ]
+        },
+        "4.5": {
+          "eyeMm": [
+            -0.05,
+            -0.98,
+            3.67
+          ],
+          "shoulderLiftMm": [
+            -2.58,
+            -1.46
+          ]
+        },
+        "4.56": {
+          "eyeMm": [
+            -0.13,
+            -1.22,
+            4.37
+          ],
+          "shoulderLiftMm": [
+            -2.61,
+            -1.92
+          ]
+        },
+        "4.8": {
+          "eyeMm": [
+            -0.23,
+            -1.27,
+            4.35
+          ],
+          "shoulderLiftMm": [
+            -2.11,
+            -2.02
+          ]
+        },
+        "5.1": {
+          "eyeMm": [
+            -0.23,
+            -0.91,
+            3
+          ],
+          "shoulderLiftMm": [
+            -1.06,
+            -1.14
+          ]
+        },
+        "5.4": {
+          "eyeMm": [
+            -0.14,
+            -0.45,
+            1.45
+          ],
+          "shoulderLiftMm": [
+            -0.22,
+            -0.28
+          ]
+        },
+        "5.7": {
+          "eyeMm": [
+            -0.04,
+            -0.13,
+            0.42
+          ],
+          "shoulderLiftMm": [
+            -0.04,
+            -0.05
+          ]
+        },
+        "6.03": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        }
+      },
+      "soft-laugh": {
+        "0": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        },
+        "3": {
+          "eyeMm": [
+            18.73,
+            -10.84,
+            18.55
+          ],
+          "shoulderLiftMm": [
+            -4.23,
+            2.1
+          ]
+        },
+        "0.3": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        },
+        "0.6": {
+          "eyeMm": [
+            0.99,
+            -0.55,
+            1.09
+          ],
+          "shoulderLiftMm": [
+            -0.29,
+            0.08
+          ]
+        },
+        "0.9": {
+          "eyeMm": [
+            10.42,
+            -5.85,
+            10.85
+          ],
+          "shoulderLiftMm": [
+            -3,
+            1.02
+          ]
+        },
+        "1.2": {
+          "eyeMm": [
+            25.21,
+            -12.63,
+            18.15
+          ],
+          "shoulderLiftMm": [
+            -5.04,
+            5.45
+          ]
+        },
+        "1.41": {
+          "eyeMm": [
+            32.72,
+            -13.54,
+            9.58
+          ],
+          "shoulderLiftMm": [
+            1.47,
+            12.63
+          ]
+        },
+        "1.5": {
+          "eyeMm": [
+            32.94,
+            -14.45,
+            11.09
+          ],
+          "shoulderLiftMm": [
+            2.88,
+            12.16
+          ]
+        },
+        "1.58": {
+          "eyeMm": [
+            32.14,
+            -15.6,
+            15.81
+          ],
+          "shoulderLiftMm": [
+            1.68,
+            9.88
+          ]
+        },
+        "1.8": {
+          "eyeMm": [
+            28.91,
+            -19.51,
+            34.59
+          ],
+          "shoulderLiftMm": [
+            -8.65,
+            0.5
+          ]
+        },
+        "2.04": {
+          "eyeMm": [
+            30.76,
+            -13.53,
+            13.72
+          ],
+          "shoulderLiftMm": [
+            -2.19,
+            9.99
+          ]
+        },
+        "2.1": {
+          "eyeMm": [
+            31.95,
+            -14.91,
+            15.24
+          ],
+          "shoulderLiftMm": [
+            -0.25,
+            9.99
+          ]
+        },
+        "2.26": {
+          "eyeMm": [
+            33.79,
+            -18.85,
+            25.62
+          ],
+          "shoulderLiftMm": [
+            -3.18,
+            6.67
+          ]
+        },
+        "2.4": {
+          "eyeMm": [
+            31.57,
+            -20.58,
+            34.62
+          ],
+          "shoulderLiftMm": [
+            -8.1,
+            1.79
+          ]
+        },
+        "2.63": {
+          "eyeMm": [
+            24.48,
+            -12.22,
+            17.71
+          ],
+          "shoulderLiftMm": [
+            -5.05,
+            5.26
+          ]
+        },
+        "2.7": {
+          "eyeMm": [
+            23.01,
+            -11.47,
+            15.61
+          ],
+          "shoulderLiftMm": [
+            -2.62,
+            5.4
+          ]
+        },
+        "3.3": {
+          "eyeMm": [
+            13.98,
+            -8.55,
+            16.53
+          ],
+          "shoulderLiftMm": [
+            -4.77,
+            0.53
+          ]
+        },
+        "3.6": {
+          "eyeMm": [
+            9.6,
+            -5.74,
+            11.44
+          ],
+          "shoulderLiftMm": [
+            -3.44,
+            0.37
+          ]
+        },
+        "3.9": {
+          "eyeMm": [
+            5.66,
+            -3.21,
+            6.29
+          ],
+          "shoulderLiftMm": [
+            -1.78,
+            0.42
+          ]
+        },
+        "4.2": {
+          "eyeMm": [
+            1.55,
+            -0.86,
+            1.71
+          ],
+          "shoulderLiftMm": [
+            -0.46,
+            0.12
+          ]
+        },
+        "4.5": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        },
+        "4.8": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        },
+        "4.83": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "clips": {
+      "breath-shift": {
+        "timeSamples": 27,
+        "hairstyleTopChecks": 243,
+        "pairs": {
+          "default/tee": {
+            "minimumSampledGapMm": 38.8607,
+            "intersectionSamples": [],
+            "minimumObservedAt": 5.4
+          },
+          "default/plaid": {
+            "minimumSampledGapMm": 39.7306,
+            "intersectionSamples": [],
+            "minimumObservedAt": 5.4
+          },
+          "default/sweater": {
+            "minimumSampledGapMm": 39.8664,
+            "intersectionSamples": [],
+            "minimumObservedAt": 5.4
+          },
+          "low-ponytail/tee": {
+            "minimumSampledGapMm": 40.3551,
+            "intersectionSamples": [],
+            "minimumObservedAt": 6.6
+          },
+          "low-ponytail/plaid": {
+            "minimumSampledGapMm": 38.4892,
+            "intersectionSamples": [],
+            "minimumObservedAt": 6.3
+          },
+          "low-ponytail/sweater": {
+            "minimumSampledGapMm": 38.6681,
+            "intersectionSamples": [],
+            "minimumObservedAt": 6.3
+          },
+          "shoulder-waves/tee": {
+            "minimumSampledGapMm": 20.8496,
+            "intersectionSamples": [],
+            "minimumObservedAt": 6
+          },
+          "shoulder-waves/plaid": {
+            "minimumSampledGapMm": 22.198,
+            "intersectionSamples": [],
+            "minimumObservedAt": 6
+          },
+          "shoulder-waves/sweater": {
+            "minimumSampledGapMm": 22.9002,
+            "intersectionSamples": [],
+            "minimumObservedAt": 6
+          }
+        },
+        "bareShoulderArm": {
+          "checks": 81,
+          "intersections": []
+        },
+        "skinGarmentOverlapExistingVsMax": {
+          "tee": {
+            "neutral": 626,
+            "max": 626,
+            "maxAt": 0
+          },
+          "plaid": {
+            "neutral": 822,
+            "max": 832,
+            "maxAt": 3.6
+          },
+          "sweater": {
+            "neutral": 776,
+            "max": 776,
+            "maxAt": 0
+          }
+        }
+      },
+      "shoulder-stretch": {
+        "timeSamples": 26,
+        "hairstyleTopChecks": 234,
+        "pairs": {
+          "default/tee": {
+            "minimumSampledGapMm": 39.1504,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          },
+          "default/plaid": {
+            "minimumSampledGapMm": 40.0249,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          },
+          "default/sweater": {
+            "minimumSampledGapMm": 40.1538,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          },
+          "low-ponytail/tee": {
+            "minimumSampledGapMm": 40.2159,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          },
+          "low-ponytail/plaid": {
+            "minimumSampledGapMm": 38.3481,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          },
+          "low-ponytail/sweater": {
+            "minimumSampledGapMm": 38.5275,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          },
+          "shoulder-waves/tee": {
+            "minimumSampledGapMm": 16.2837,
+            "intersectionSamples": [],
+            "minimumObservedAt": 2.4
+          },
+          "shoulder-waves/plaid": {
+            "minimumSampledGapMm": 16.8911,
+            "intersectionSamples": [],
+            "minimumObservedAt": 2.4
+          },
+          "shoulder-waves/sweater": {
+            "minimumSampledGapMm": 17.3654,
+            "intersectionSamples": [],
+            "minimumObservedAt": 2.4
+          }
+        },
+        "bareShoulderArm": {
+          "checks": 78,
+          "intersections": []
+        },
+        "skinGarmentOverlapExistingVsMax": {
+          "tee": {
+            "neutral": 626,
+            "max": 682,
+            "maxAt": 4.8
+          },
+          "plaid": {
+            "neutral": 822,
+            "max": 877,
+            "maxAt": 4.8
+          },
+          "sweater": {
+            "neutral": 776,
+            "max": 824,
+            "maxAt": 4.56
+          }
+        }
+      },
+      "soft-laugh": {
+        "timeSamples": 23,
+        "hairstyleTopChecks": 207,
+        "pairs": {
+          "default/tee": {
+            "minimumSampledGapMm": 33.2098,
+            "intersectionSamples": [],
+            "minimumObservedAt": 2.26
+          },
+          "default/plaid": {
+            "minimumSampledGapMm": 34.724,
+            "intersectionSamples": [],
+            "minimumObservedAt": 2.26
+          },
+          "default/sweater": {
+            "minimumSampledGapMm": 34.9469,
+            "intersectionSamples": [],
+            "minimumObservedAt": 2.26
+          },
+          "low-ponytail/tee": {
+            "minimumSampledGapMm": 40.3628,
+            "intersectionSamples": [],
+            "minimumObservedAt": 0
+          },
+          "low-ponytail/plaid": {
+            "minimumSampledGapMm": 38.5,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.83
+          },
+          "low-ponytail/sweater": {
+            "minimumSampledGapMm": 38.6794,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.83
+          },
+          "shoulder-waves/tee": {
+            "minimumSampledGapMm": 21.2359,
+            "intersectionSamples": [],
+            "minimumObservedAt": 0
+          },
+          "shoulder-waves/plaid": {
+            "minimumSampledGapMm": 22.5922,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.83
+          },
+          "shoulder-waves/sweater": {
+            "minimumSampledGapMm": 23.3001,
+            "intersectionSamples": [],
+            "minimumObservedAt": 0
+          }
+        },
+        "bareShoulderArm": {
+          "checks": 69,
+          "intersections": []
+        },
+        "skinGarmentOverlapExistingVsMax": {
+          "tee": {
+            "neutral": 626,
+            "max": 626,
+            "maxAt": 0
+          },
+          "plaid": {
+            "neutral": 822,
+            "max": 832,
+            "maxAt": 1.8
+          },
+          "sweater": {
+            "neutral": 776,
+            "max": 778,
+            "maxAt": 0.6
+          }
+        }
+      }
+    }
+  },
+  "marko": {
+    "motions": {
+      "breath-shift": {
+        "0": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        },
+        "3": {
+          "eyeMm": [
+            29.86,
+            -1.71,
+            -3.71
+          ],
+          "shoulderLiftMm": [
+            -8.63,
+            7.12
+          ]
+        },
+        "6": {
+          "eyeMm": [
+            -2.07,
+            1.01,
+            -3.57
+          ],
+          "shoulderLiftMm": [
+            1.98,
+            0.55
+          ]
+        },
+        "0.3": {
+          "eyeMm": [
+            0,
+            0.08,
+            -0.29
+          ],
+          "shoulderLiftMm": [
+            0.06,
+            0.05
+          ]
+        },
+        "0.6": {
+          "eyeMm": [
+            0.62,
+            0.63,
+            -2.46
+          ],
+          "shoulderLiftMm": [
+            0.44,
+            0.62
+          ]
+        },
+        "0.9": {
+          "eyeMm": [
+            4.76,
+            2.01,
+            -8.95
+          ],
+          "shoulderLiftMm": [
+            1.08,
+            2.99
+          ]
+        },
+        "1.2": {
+          "eyeMm": [
+            11.11,
+            3.4,
+            -16.89
+          ],
+          "shoulderLiftMm": [
+            1.42,
+            6.28
+          ]
+        },
+        "1.5": {
+          "eyeMm": [
+            18.04,
+            3.99,
+            -22.41
+          ],
+          "shoulderLiftMm": [
+            0.83,
+            9.16
+          ]
+        },
+        "1.55": {
+          "eyeMm": [
+            19.13,
+            3.96,
+            -22.81
+          ],
+          "shoulderLiftMm": [
+            0.61,
+            9.52
+          ]
+        },
+        "1.8": {
+          "eyeMm": [
+            23.97,
+            3.34,
+            -22.33
+          ],
+          "shoulderLiftMm": [
+            -1.04,
+            10.54
+          ]
+        },
+        "2.1": {
+          "eyeMm": [
+            28.47,
+            1.88,
+            -17.98
+          ],
+          "shoulderLiftMm": [
+            -3.78,
+            10.44
+          ]
+        },
+        "2.4": {
+          "eyeMm": [
+            31.27,
+            0.45,
+            -13.18
+          ],
+          "shoulderLiftMm": [
+            -6.16,
+            9.8
+          ]
+        },
+        "2.63": {
+          "eyeMm": [
+            32.01,
+            -0.61,
+            -9.12
+          ],
+          "shoulderLiftMm": [
+            -7.63,
+            8.93
+          ]
+        },
+        "2.7": {
+          "eyeMm": [
+            31.97,
+            -0.89,
+            -7.94
+          ],
+          "shoulderLiftMm": [
+            -7.98,
+            8.62
+          ]
+        },
+        "3.3": {
+          "eyeMm": [
+            24.53,
+            -1.77,
+            -1.21
+          ],
+          "shoulderLiftMm": [
+            -7.7,
+            5.43
+          ]
+        },
+        "3.6": {
+          "eyeMm": [
+            19.56,
+            -1.38,
+            -0.73
+          ],
+          "shoulderLiftMm": [
+            -6.2,
+            4.3
+          ]
+        },
+        "3.9": {
+          "eyeMm": [
+            13.92,
+            -0.79,
+            -1.05
+          ],
+          "shoulderLiftMm": [
+            -4.29,
+            3.25
+          ]
+        },
+        "4.2": {
+          "eyeMm": [
+            6.2,
+            0.66,
+            -4.31
+          ],
+          "shoulderLiftMm": [
+            -1.02,
+            2.41
+          ]
+        },
+        "4.5": {
+          "eyeMm": [
+            -2.22,
+            2.6,
+            -9.95
+          ],
+          "shoulderLiftMm": [
+            3.31,
+            1.99
+          ]
+        },
+        "4.8": {
+          "eyeMm": [
+            -7.01,
+            3.9,
+            -14.4
+          ],
+          "shoulderLiftMm": [
+            6.31,
+            2.01
+          ]
+        },
+        "4.87": {
+          "eyeMm": [
+            -7.54,
+            4.02,
+            -14.86
+          ],
+          "shoulderLiftMm": [
+            6.68,
+            2.02
+          ]
+        },
+        "5.1": {
+          "eyeMm": [
+            -8.55,
+            4.04,
+            -14.79
+          ],
+          "shoulderLiftMm": [
+            7.1,
+            1.82
+          ]
+        },
+        "5.4": {
+          "eyeMm": [
+            -8.22,
+            3.46,
+            -12.37
+          ],
+          "shoulderLiftMm": [
+            6.42,
+            1.35
+          ]
+        },
+        "5.7": {
+          "eyeMm": [
+            -5.35,
+            2.34,
+            -8.24
+          ],
+          "shoulderLiftMm": [
+            4.42,
+            1
+          ]
+        },
+        "6.3": {
+          "eyeMm": [
+            -0.56,
+            0.13,
+            -0.4
+          ],
+          "shoulderLiftMm": [
+            0.39,
+            0.02
+          ]
+        },
+        "6.6": {
+          "eyeMm": [
+            -0.07,
+            0.01,
+            0
+          ],
+          "shoulderLiftMm": [
+            0.03,
+            -0.02
+          ]
+        },
+        "6.83": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        }
+      },
+      "shoulder-stretch": {
+        "0": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        },
+        "3": {
+          "eyeMm": [
+            -1.13,
+            6.52,
+            -33.87
+          ],
+          "shoulderLiftMm": [
+            26.53,
+            27.3
+          ]
+        },
+        "6": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        },
+        "0.3": {
+          "eyeMm": [
+            0.03,
+            0.11,
+            -0.36
+          ],
+          "shoulderLiftMm": [
+            0.04,
+            0.05
+          ]
+        },
+        "0.6": {
+          "eyeMm": [
+            0.18,
+            0.59,
+            -1.92
+          ],
+          "shoulderLiftMm": [
+            0.24,
+            0.25
+          ]
+        },
+        "0.9": {
+          "eyeMm": [
+            0.47,
+            1.89,
+            -6.58
+          ],
+          "shoulderLiftMm": [
+            5.57,
+            1.12
+          ]
+        },
+        "1.2": {
+          "eyeMm": [
+            0.49,
+            3.69,
+            -14.41
+          ],
+          "shoulderLiftMm": [
+            15.48,
+            7.01
+          ]
+        },
+        "1.5": {
+          "eyeMm": [
+            0.29,
+            5.44,
+            -23.3
+          ],
+          "shoulderLiftMm": [
+            24.47,
+            15.91
+          ]
+        },
+        "1.8": {
+          "eyeMm": [
+            0.01,
+            6.8,
+            -31.48
+          ],
+          "shoulderLiftMm": [
+            30.1,
+            23.69
+          ]
+        },
+        "2.05": {
+          "eyeMm": [
+            -0.31,
+            7.37,
+            -35.89
+          ],
+          "shoulderLiftMm": [
+            31.87,
+            28.1
+          ]
+        },
+        "2.1": {
+          "eyeMm": [
+            -0.39,
+            7.39,
+            -36.32
+          ],
+          "shoulderLiftMm": [
+            31.89,
+            28.69
+          ]
+        },
+        "2.23": {
+          "eyeMm": [
+            -0.66,
+            7.26,
+            -36.52
+          ],
+          "shoulderLiftMm": [
+            31.73,
+            29.62
+          ]
+        },
+        "2.4": {
+          "eyeMm": [
+            -0.98,
+            7,
+            -36.17
+          ],
+          "shoulderLiftMm": [
+            31.06,
+            29.73
+          ]
+        },
+        "2.65": {
+          "eyeMm": [
+            -1.21,
+            6.76,
+            -35.6
+          ],
+          "shoulderLiftMm": [
+            29.35,
+            29.16
+          ]
+        },
+        "2.7": {
+          "eyeMm": [
+            -1.22,
+            6.73,
+            -35.47
+          ],
+          "shoulderLiftMm": [
+            29.03,
+            28.94
+          ]
+        },
+        "3.3": {
+          "eyeMm": [
+            -0.94,
+            5.66,
+            -28.31
+          ],
+          "shoulderLiftMm": [
+            21.5,
+            23.34
+          ]
+        },
+        "3.6": {
+          "eyeMm": [
+            -0.1,
+            4.87,
+            -21.6
+          ],
+          "shoulderLiftMm": [
+            16.08,
+            17.33
+          ]
+        },
+        "3.9": {
+          "eyeMm": [
+            0.93,
+            4,
+            -14.68
+          ],
+          "shoulderLiftMm": [
+            9.01,
+            10.95
+          ]
+        },
+        "4.2": {
+          "eyeMm": [
+            0.82,
+            1.67,
+            -4.88
+          ],
+          "shoulderLiftMm": [
+            0.97,
+            3.67
+          ]
+        },
+        "4.5": {
+          "eyeMm": [
+            -0.04,
+            -0.97,
+            3.68
+          ],
+          "shoulderLiftMm": [
+            -2.58,
+            -1.51
+          ]
+        },
+        "4.56": {
+          "eyeMm": [
+            -0.12,
+            -1.21,
+            4.39
+          ],
+          "shoulderLiftMm": [
+            -2.61,
+            -1.98
+          ]
+        },
+        "4.8": {
+          "eyeMm": [
+            -0.23,
+            -1.26,
+            4.36
+          ],
+          "shoulderLiftMm": [
+            -2.11,
+            -2.08
+          ]
+        },
+        "5.1": {
+          "eyeMm": [
+            -0.23,
+            -0.91,
+            3.01
+          ],
+          "shoulderLiftMm": [
+            -1.06,
+            -1.18
+          ]
+        },
+        "5.4": {
+          "eyeMm": [
+            -0.14,
+            -0.45,
+            1.46
+          ],
+          "shoulderLiftMm": [
+            -0.22,
+            -0.29
+          ]
+        },
+        "5.7": {
+          "eyeMm": [
+            -0.04,
+            -0.13,
+            0.42
+          ],
+          "shoulderLiftMm": [
+            -0.04,
+            -0.06
+          ]
+        },
+        "6.03": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        }
+      },
+      "soft-laugh": {
+        "0": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        },
+        "3": {
+          "eyeMm": [
+            18.88,
+            -10.75,
+            18.74
+          ],
+          "shoulderLiftMm": [
+            -4.23,
+            2.04
+          ]
+        },
+        "0.3": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        },
+        "0.6": {
+          "eyeMm": [
+            1,
+            -0.54,
+            1.1
+          ],
+          "shoulderLiftMm": [
+            -0.29,
+            0.08
+          ]
+        },
+        "0.9": {
+          "eyeMm": [
+            10.5,
+            -5.8,
+            10.95
+          ],
+          "shoulderLiftMm": [
+            -3,
+            0.98
+          ]
+        },
+        "1.2": {
+          "eyeMm": [
+            25.42,
+            -12.53,
+            18.37
+          ],
+          "shoulderLiftMm": [
+            -5.04,
+            5.43
+          ]
+        },
+        "1.41": {
+          "eyeMm": [
+            33.01,
+            -13.43,
+            9.86
+          ],
+          "shoulderLiftMm": [
+            1.47,
+            12.74
+          ]
+        },
+        "1.5": {
+          "eyeMm": [
+            33.24,
+            -14.33,
+            11.39
+          ],
+          "shoulderLiftMm": [
+            2.88,
+            12.26
+          ]
+        },
+        "1.58": {
+          "eyeMm": [
+            32.43,
+            -15.47,
+            16.12
+          ],
+          "shoulderLiftMm": [
+            1.68,
+            9.93
+          ]
+        },
+        "1.8": {
+          "eyeMm": [
+            29.15,
+            -19.36,
+            34.91
+          ],
+          "shoulderLiftMm": [
+            -8.65,
+            0.34
+          ]
+        },
+        "2.04": {
+          "eyeMm": [
+            31.02,
+            -13.42,
+            13.98
+          ],
+          "shoulderLiftMm": [
+            -2.19,
+            10.04
+          ]
+        },
+        "2.1": {
+          "eyeMm": [
+            32.22,
+            -14.79,
+            15.53
+          ],
+          "shoulderLiftMm": [
+            -0.25,
+            10.04
+          ]
+        },
+        "2.26": {
+          "eyeMm": [
+            34.08,
+            -18.71,
+            25.96
+          ],
+          "shoulderLiftMm": [
+            -3.18,
+            6.63
+          ]
+        },
+        "2.4": {
+          "eyeMm": [
+            31.83,
+            -20.43,
+            34.97
+          ],
+          "shoulderLiftMm": [
+            -8.1,
+            1.65
+          ]
+        },
+        "2.63": {
+          "eyeMm": [
+            24.67,
+            -12.12,
+            17.93
+          ],
+          "shoulderLiftMm": [
+            -5.05,
+            5.24
+          ]
+        },
+        "2.7": {
+          "eyeMm": [
+            23.2,
+            -11.37,
+            15.83
+          ],
+          "shoulderLiftMm": [
+            -2.62,
+            5.4
+          ]
+        },
+        "3.3": {
+          "eyeMm": [
+            14.09,
+            -8.47,
+            16.68
+          ],
+          "shoulderLiftMm": [
+            -4.77,
+            0.46
+          ]
+        },
+        "3.6": {
+          "eyeMm": [
+            9.67,
+            -5.68,
+            11.54
+          ],
+          "shoulderLiftMm": [
+            -3.44,
+            0.32
+          ]
+        },
+        "3.9": {
+          "eyeMm": [
+            5.7,
+            -3.18,
+            6.35
+          ],
+          "shoulderLiftMm": [
+            -1.78,
+            0.4
+          ]
+        },
+        "4.2": {
+          "eyeMm": [
+            1.56,
+            -0.85,
+            1.73
+          ],
+          "shoulderLiftMm": [
+            -0.46,
+            0.12
+          ]
+        },
+        "4.5": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        },
+        "4.8": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        },
+        "4.83": {
+          "eyeMm": [
+            0,
+            0,
+            0
+          ],
+          "shoulderLiftMm": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "clips": {
+      "breath-shift": {
+        "timeSamples": 27,
+        "hairstyleTopChecks": 243,
+        "pairs": {
+          "default/tee": {
+            "minimumSampledGapMm": 125.9337,
+            "intersectionSamples": [],
+            "minimumObservedAt": 6.3
+          },
+          "default/hoodie": {
+            "minimumSampledGapMm": 78.3228,
+            "intersectionSamples": [],
+            "minimumObservedAt": 6.3
+          },
+          "default/turtleneck": {
+            "minimumSampledGapMm": 84.2567,
+            "intersectionSamples": [],
+            "minimumObservedAt": 3.3
+          },
+          "side-sweep/tee": {
+            "minimumSampledGapMm": 140.073,
+            "intersectionSamples": [],
+            "minimumObservedAt": 6.6
+          },
+          "side-sweep/hoodie": {
+            "minimumSampledGapMm": 92.843,
+            "intersectionSamples": [],
+            "minimumObservedAt": 6.3
+          },
+          "side-sweep/turtleneck": {
+            "minimumSampledGapMm": 98.4731,
+            "intersectionSamples": [],
+            "minimumObservedAt": 6.3
+          },
+          "brushed-back/tee": {
+            "minimumSampledGapMm": 140.0094,
+            "intersectionSamples": [],
+            "minimumObservedAt": 6.6
+          },
+          "brushed-back/hoodie": {
+            "minimumSampledGapMm": 92.8415,
+            "intersectionSamples": [],
+            "minimumObservedAt": 6.3
+          },
+          "brushed-back/turtleneck": {
+            "minimumSampledGapMm": 98.4775,
+            "intersectionSamples": [],
+            "minimumObservedAt": 6.3
+          }
+        },
+        "bareShoulderArm": {
+          "checks": 81,
+          "intersections": []
+        },
+        "skinGarmentOverlapExistingVsMax": {
+          "tee": {
+            "neutral": 140,
+            "max": 141,
+            "maxAt": 3
+          },
+          "hoodie": {
+            "neutral": 153,
+            "max": 154,
+            "maxAt": 3.3
+          },
+          "turtleneck": {
+            "neutral": 179,
+            "max": 182,
+            "maxAt": 2.4
+          }
+        }
+      },
+      "shoulder-stretch": {
+        "timeSamples": 26,
+        "hairstyleTopChecks": 234,
+        "pairs": {
+          "default/tee": {
+            "minimumSampledGapMm": 125.6559,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          },
+          "default/hoodie": {
+            "minimumSampledGapMm": 78.018,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          },
+          "default/turtleneck": {
+            "minimumSampledGapMm": 84.4593,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          },
+          "side-sweep/tee": {
+            "minimumSampledGapMm": 139.7974,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          },
+          "side-sweep/hoodie": {
+            "minimumSampledGapMm": 92.5385,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          },
+          "side-sweep/turtleneck": {
+            "minimumSampledGapMm": 98.319,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          },
+          "brushed-back/tee": {
+            "minimumSampledGapMm": 139.7328,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          },
+          "brushed-back/hoodie": {
+            "minimumSampledGapMm": 92.5381,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          },
+          "brushed-back/turtleneck": {
+            "minimumSampledGapMm": 98.3239,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.2
+          }
+        },
+        "bareShoulderArm": {
+          "checks": 78,
+          "intersections": []
+        },
+        "skinGarmentOverlapExistingVsMax": {
+          "tee": {
+            "neutral": 140,
+            "max": 141,
+            "maxAt": 4.5
+          },
+          "hoodie": {
+            "neutral": 153,
+            "max": 153,
+            "maxAt": 0
+          },
+          "turtleneck": {
+            "neutral": 179,
+            "max": 189,
+            "maxAt": 4.56
+          }
+        }
+      },
+      "soft-laugh": {
+        "timeSamples": 23,
+        "hairstyleTopChecks": 207,
+        "pairs": {
+          "default/tee": {
+            "minimumSampledGapMm": 125.9517,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.83
+          },
+          "default/hoodie": {
+            "minimumSampledGapMm": 78.3388,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.83
+          },
+          "default/turtleneck": {
+            "minimumSampledGapMm": 84.5926,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.83
+          },
+          "side-sweep/tee": {
+            "minimumSampledGapMm": 140.0838,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.83
+          },
+          "side-sweep/hoodie": {
+            "minimumSampledGapMm": 92.8596,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.83
+          },
+          "side-sweep/turtleneck": {
+            "minimumSampledGapMm": 98.4845,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.83
+          },
+          "brushed-back/tee": {
+            "minimumSampledGapMm": 140.0208,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.83
+          },
+          "brushed-back/hoodie": {
+            "minimumSampledGapMm": 92.8605,
+            "intersectionSamples": [],
+            "minimumObservedAt": 4.83
+          },
+          "brushed-back/turtleneck": {
+            "minimumSampledGapMm": 98.4902,
+            "intersectionSamples": [],
+            "minimumObservedAt": 0
+          }
+        },
+        "bareShoulderArm": {
+          "checks": 69,
+          "intersections": []
+        },
+        "skinGarmentOverlapExistingVsMax": {
+          "tee": {
+            "neutral": 140,
+            "max": 140,
+            "maxAt": 0
+          },
+          "hoodie": {
+            "neutral": 153,
+            "max": 155,
+            "maxAt": 3.3
+          },
+          "turtleneck": {
+            "neutral": 179,
+            "max": 181,
+            "maxAt": 3
+          }
+        }
+      }
+    }
+  }
+}

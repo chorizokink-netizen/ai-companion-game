@@ -13,6 +13,7 @@ import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.m
 import {readStartupAsset} from './startup-assets.js';
 import {callPortrait,restoreBasePoster} from './call-poster.js';
 import {callHairRestInverse,createCallHairStage} from './call-hair.js';
+import {createCallIdle} from './call-idle.js';
 import './talking-head.css';
 
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
@@ -96,7 +97,7 @@ function shoulderLift(head){
  return pose;
 }
 function sceneBridge(head,node,pronunciation){
- let current=null,serial=0,lastMood,lastPhase,played=null;
+ let current=null,serial=0,lastMood,lastPhase,played=null,gestureUntil=0;
  let beats=[],poseIndex=0,poseAt=Infinity,tiltX=null;
  let speechAt=null,lastNod=-Infinity,nodUntil=0,glanceUntil=0,glanceStart=0,glancing=false,glanceSide=1,glanceFrom=0;
  const focus=ms=>{if(!glancing)head.lookAtCamera(ms)};
@@ -119,6 +120,7 @@ function sceneBridge(head,node,pronunciation){
  function gesture(kind,id){
    if(!kind||played===id)return;
    stopGesture();played=id;
+   gestureUntil=performance.now()+(kind==='wave'?1900:kind==='shrug'?1350:750);
    node.dataset.headGesture=kind;
    if(kind==='wave'){
      head.playGesture('tykho-wave-0',0,false,150);
@@ -161,6 +163,7 @@ function sceneBridge(head,node,pronunciation){
  };
  return {
    audio,stop,focus,
+   gestureActive:now=>now<gestureUntil,
    silentGreeting(text,lang){
      const clock=browserMouth(text,lang);
      // No sound begins before a gesture. Pace this visual-only greeting by
@@ -263,6 +266,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
  const browserSpeech=useRef(null),wardrobe=useRef(null);
  const hairRig=useRef(null),hairStage=useRef(null);
  const [hairId,setHairId]=useState(null);
+ const visibleHair=useRef(null);visibleHair.current=hairId;
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const [shownTop,setShownTop]=useState('tee');
  const [poster]=useState(()=>callPortrait(avatar,call?.top,hairstyle?.id??'default'));
@@ -288,7 +292,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
  const backdrop=callBackdrop(gender,roomHour);
  const roomLight=callRoomLighting(backdrop.id,__CALL_BACKGROUND_LIGHTING__);
  useEffect(()=>{
-   let active=true,head,fxaa,closet;
+   let active=true,head,fxaa,closet,idle;
    const node=mount.current;
    let rendered=0,lastShape,firstDraw=false,lastPose=0,lastDrawPose=-1;
    let metricStart,metricFrames=0,metricCpu=0,normalLayers=0,hairMeshes=0;
@@ -390,15 +394,39 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        const raisedElbow=head.armature.getObjectByName('RightForeArm');
        const palm=head.armature.getObjectByName('RightHandMiddle1');
        const handPos=raisedHand?.position.clone(),elbowPos=raisedElbow?.position.clone();
+       const idleReview=import.meta.env.MODE==='review'&&settings.idleProbe===true;
+       let idleReviewDrawn=false,idleReviewAt=0;
+       const idlePresentation=idleReview&&settings.idlePresentation===true;
+       const idlePoint=new Vector3();
+       const reviewPose=idleReview?(frame)=>{
+         if(!frame){delete node.dataset.idleAction;return;}
+         node.dataset.idleAction=frame.id;
+         const anchors=['RightHand','RightHandMiddle3','RightHandThumb3','RightForeArm'];
+         const screen=Object.fromEntries(anchors.map(name=>{
+           const position=head.armature.getObjectByName(name)?.getWorldPosition(idlePoint).project(head.camera);
+           return [name,position&&[(position.x+1)*.5,(1-position.y)*.5]];
+         }));
+         node.__idleFrame={...frame,screen};
+       }:null;
+       idle=createCallIdle({head,gender,material:makePortraitMaterial,onPose:reviewPose});
+       if(idleReview)node.__seekIdle=async(id,fraction=.5)=>{
+         delete node.dataset.idleFrozen;
+         if(idlePresentation&&settings.idleSettle)applyCallMood(head,'idle',id==='soft-laugh'?'happy':'neutral');
+         const result=await idle.seek(id,fraction,visibleHair.current);
+         idleReviewAt=performance.now();
+         idleReviewDrawn=false;
+         return result;
+       };
+
        // The dedicated motion review needs bone projections; the FPS probe does not.
        const motionReview=import.meta.env.MODE==='review'&&window.__callMotionReview===true;
        const shoulders=motionReview?['LeftArm','RightArm'].map(name=>head.armature.getObjectByName(name)):null;
        const probePoint=new Vector3();
        let blinkCount=0,wasBlinking=false;
-       let waved=false,waveOn=true,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
+       let waved=false,waveOn=!idlePresentation,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
        const radians=Math.PI/180;
        head.render=()=>{
-         if(!active||!head.renderer||document.hidden||(firstDraw&&lastDrawPose===lastPose))return;
+         if(!active||!head.renderer||document.hidden||idleReviewDrawn||(firstDraw&&lastDrawPose===lastPose))return;
          lastDrawPose=lastPose;
          const now=performance.now();
          if(waveOn&&firstDraw){
@@ -436,7 +464,16 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            head.renderer.setPixelRatio(budget.ratio);
          }
          const beforeRender=performance.now();
-         if(!fxaa.draw(draw,head.scene))return;
+         const phase=latest.current?.phase;
+         idle.step(now,phase,latest.current?.reaction,!firstDraw||waveOn||phase==='speaking'||
+           head.isSpeaking||Boolean(browserSpeech.current)||bridge.current?.gestureActive(now),visibleHair.current);
+         if(!idle.draw(()=>fxaa.draw(draw,head.scene)))return;
+         if(idlePresentation){
+           const action=node.dataset.idleAction;
+           const blinking=(head.getValue('eyeBlinkLeft')??0)>.16||(head.getValue('eyeBlinkRight')??0)>.16;
+           idleReviewDrawn=!action||!settings.idleSettle||(!blinking&&now-idleReviewAt>=320)||now-idleReviewAt>=1700;
+           if(action&&idleReviewDrawn)node.dataset.idleFrozen=action;
+         }
          const canvas=head.renderer.domElement;
          const renderMs=performance.now()-beforeRender;
          canvas.__callRenderedFrames=++rendered;
@@ -496,7 +533,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            firstDraw=true;
            performance.mark('tykho:avatar-first-frame');performance.mark('tykho:wave-first-frame');
            setReady(true);
-           latest.current?.onGreetingDraw?.();
+           if(!idlePresentation)latest.current?.onGreetingDraw?.();
          }
        };
        const api=sceneBridge(head,node,browserSpeech);bridge.current=api;
@@ -535,6 +572,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
      document.removeEventListener('visibilitychange',visibility);
      closet?.dispose();wardrobe.current=null;
      hairStage.current?.dispose();hairStage.current=null;hairRig.current=null;
+     idle?.dispose();
      fxaa?.dispose();
      try{head?.dispose()}catch{}
    };
