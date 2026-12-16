@@ -5,6 +5,7 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {chromium,devices,expect} from '@playwright/test';
 import sharp from 'sharp';
+import {callBackdrop} from '../src/call-backdrop.js';
 
 const url=process.env.REVIEW_URL||'http://127.0.0.1:4175/';
 const output=resolve(process.env.REVIEW_OUTPUT||'status/review/backgrounds');
@@ -18,6 +19,7 @@ const evidence={viewport:[390,844],devicePixelRatio:3,variants:{}};
 try{
  for(const [cast,label] of [['mira','Міра'],['marko','Марко']]){
   for(const [variant,hour] of [['day',12],['evening',19]]){
+   if(process.env.REVIEW_CAST&&cast!==process.env.REVIEW_CAST)continue;
    if(process.env.REVIEW_VARIANT&&variant!==process.env.REVIEW_VARIANT)continue;
    const file=cast+'-'+variant;
    const page=await browser.newPage({...devices['iPhone 13'],viewport:{width:390,height:844},deviceScaleFactor:3,timezoneId:'UTC',locale:'uk-UA',serviceWorkers:'block'});
@@ -58,7 +60,8 @@ try{
    page.on('pageerror',err=>errors.push(String(err)));
    page.on('console',message=>{if(message.type()==='error'&&/shader|WebGL/i.test(message.text()))errors.push(message.text())});
    page.on('request',req=>{if(/\/backgrounds\/.*\.webp$/.test(new URL(req.url()).pathname))rooms.push(req.url())});
-   const delivered=page.waitForResponse(r=>r.ok()&&decodeURIComponent(new URL(r.url()).pathname).endsWith('/backgrounds/'+file+'@3x.webp'));
+   const path=callBackdrop(cast==='marko'?'male':'female',hour).large;
+   const delivered=page.waitForResponse(r=>r.ok()&&decodeURIComponent(new URL(r.url()).pathname).endsWith('/'+path));
    await page.goto(url);
    assert.deepEqual(rooms,[],'room should not be fetched before the call');
    await page.getByRole('button',{name:'Мені є 18',exact:true}).tap();

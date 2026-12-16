@@ -21,10 +21,10 @@
     "rim": {"color": "#bcd9ff", "intensity": 0.48, "direction": [0.76, 0.37, -0.54]}
   },
   "marko-evening": {
-    "fallback": "#4d474b",
-    "exposure": 1.38,
-    "fill": {"color": "#f4f4ff", "intensity": 1.51},
-    "front": {"color": "#fff5eb", "intensity": 1.94, "direction": [-0.20, 0.63, 0.75]},
-    "rim": {"color": "#ffc289", "intensity": 0.65, "direction": [-0.76, 0.36, -0.55]}
+    "fallback": "#2c2526",
+    "exposure": 1.24,
+    "fill": {"color": "#f8e6d6", "intensity": 1.27},
+    "front": {"color": "#ffe6cb", "intensity": 1.37, "direction": [-0.48, 0.35, 0.80]},
+    "rim": {"color": "#ffc387", "intensity": 0.58, "direction": [-0.77, 0.18, -0.61]}
   }
 }

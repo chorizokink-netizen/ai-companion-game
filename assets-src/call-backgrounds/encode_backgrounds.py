@@ -16,9 +16,13 @@ for cast,folder in [('mira',args.mira_render_dir),('marko',args.marko_render_dir
     for variant in ('day','evening'):
         preset='dusk' if cast=='marko' and variant=='evening' else variant
         for tag,dims in [('@3x',(1170,2532)),('',(390,844))]:
-            target=args.destination/f'{cast}-{variant}{tag}.webp'
+            version='' if cast=='marko' and variant=='day' else '-v3'
+            target=args.destination/f'{cast}-{variant}{version}{tag}.webp'
             stem=f'{cast}-{preset}'
-            source=folder/(stem+tag+'-finished.png' if cast=='mira' else stem+'.png')
+            if cast=='mira':
+                source=folder/(stem+tag+'-finished.png')
+            else:
+                source=folder/(stem+('-finished' if variant=='evening' else '')+'.png')
             picture=Image.open(source).convert('RGB')
             if cast=='marko':
                 assert picture.size==(1170,2532),picture.size

@@ -8,8 +8,9 @@ test('calls select their own room and one local-time lighting preset',()=>{
   for(const [h,variant] of [[6,'evening'],[7,'day'],[17,'day'],[18,'evening'],[23,'evening']]){
    const x=callBackdrop(gender,h);
    assert.equal(x.variant,variant);
-   assert.equal(x.regular,`backgrounds/${cast}-${variant}.webp`);
-   assert.equal(x.large,`backgrounds/${cast}-${variant}@3x.webp`);
+   const version=x.id==='marko-day'?'':'-v3';
+   assert.equal(x.regular,`backgrounds/${cast}-${variant}${version}.webp`);
+   assert.equal(x.large,`backgrounds/${cast}-${variant}${version}@3x.webp`);
    const light=callRoomLighting(x.id,profiles);
    assert.equal(Math.sign(light.rim.direction[0]),cast==='marko'&&variant==='day'?1:-1);
    assert(light.rim.direction[2]<0);

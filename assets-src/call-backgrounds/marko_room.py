@@ -6,7 +6,7 @@ import bpy
 from mathutils import Vector
 
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
-OUT=Path(args[0] if args else '/tmp/marko-room-v2')
+OUT=Path(args[0] if args else '/tmp/marko-room-v3')
 MODES=[x for x in args[1:] if x in ('day','dusk')] or ['day','dusk']
 PREVIEW='preview' in args
 OUT.mkdir(exist_ok=True,parents=True)
@@ -16,6 +16,8 @@ S.render.engine='CYCLES'
 S.cycles.samples=18 if PREVIEW else 32
 S.cycles.adaptive_threshold=.026
 S.cycles.adaptive_min_samples=12
+DAY_CLAMP_DIRECT=S.cycles.sample_clamp_direct
+DAY_CLAMP_INDIRECT=S.cycles.sample_clamp_indirect
 S.cycles.use_denoising=False
 S.cycles.max_bounces=6
 S.cycles.diffuse_bounces=3
@@ -344,28 +346,65 @@ rim=area('Warm reflected desk light',(-.36,3.68,1.364),(-.14,4.71,1.36),55,(1.,.
 roomfill=area('Soft front call-side fill',(-.01,1.1,1.83),(0,4.72,1.68),42,(1.,.85,.72),2.00)
 S.world=bpy.data.worlds.new('Indirect room ambiance');S.world.use_nodes=True
 worldbg=S.world.node_tree.nodes.get('Background')
+def route_emission(material, shadow_transmission=None):
+ # Window glow is visible to the camera, with no energy entering the room.
+ # Night shade is visibly warm linen; its shadow rays transmit the bulb's light.
+ t=material.node_tree
+ o=next(n for n in t.nodes if n.type=='OUTPUT_MATERIAL')
+ emission=t.nodes.get('Principled BSDF')
+ lightpath=t.nodes.new('ShaderNodeLightPath')
+ mix=t.nodes.new('ShaderNodeMixShader')
+ transparent=t.nodes.new('ShaderNodeBsdfTransparent')
+ if shadow_transmission:
+  transparent.inputs[0].default_value=(*shadow_transmission,1.)
+  t.links.new(lightpath.outputs['Is Shadow Ray'],mix.inputs[0])
+  t.links.new(emission.outputs[0],mix.inputs[1])
+  t.links.new(transparent.outputs[0],mix.inputs[2])
+ else:
+  t.links.new(lightpath.outputs['Is Camera Ray'],mix.inputs[0])
+  t.links.new(transparent.outputs[0],mix.inputs[1])
+  t.links.new(emission.outputs[0],mix.inputs[2])
+ t.links.new(mix.outputs[0],o.inputs['Surface'])
+ return (o,emission,mix)
+
+lamp_data=bpy.data.lights.new('Night practical • housed frosted bulb','POINT')
+lamp_data.energy=0
+lamp_data.shadow_soft_size=.058
+lamp_data.color=(1.,.74,.47)
+lamp=bpy.data.objects.new(lamp_data.name,lamp_data);S.collection.objects.link(lamp)
+lamp.location=(lx,ly,1.319)
+night_routes=[route_emission(m) for m in (sky,citynear,cityfar,citytree,lightoutside)]
+night_routes.append(route_emission(linenglow,(.72,.66,.54)))
 def setlook(m):
  dusk=m=='dusk'
- # Blue sky through the right window by day, low blue-hour ambient by dusk.
- win.energy=38 if dusk else 235
+ S.cycles.sample_clamp_direct=2.8 if dusk else DAY_CLAMP_DIRECT
+ S.cycles.sample_clamp_indirect=1.5 if dusk else DAY_CLAMP_INDIRECT
+ S.cycles.samples=(26 if PREVIEW else 48) if dusk else (18 if PREVIEW else 32)
+ S.cycles.adaptive_min_samples=22 if dusk else 12
+ # Every non-practical source is completely off at night.
+ win.energy=0 if dusk else 235
  win.color=(.29,.43,1.) if dusk else (.55,.72,1.)
- windowwash.energy=14 if dusk else 94
+ windowwash.energy=0 if dusk else 94
  windowwash.color=(.29,.45,1.) if dusk else (.57,.74,1.)
- day.energy=13 if dusk else 91
+ day.energy=0 if dusk else 91
  day.color=(.65,.71,.88) if dusk else (.71,.84,1.)
- warm.energy=74 if dusk else 37
+ warm.energy=0 if dusk else 37
  warm.color=(1.,.67,.37) if dusk else (1.,.86,.70)
- rim.energy=48 if dusk else 3
- roomfill.energy=20 if dusk else 56
+ rim.energy=0 if dusk else 3
+ roomfill.energy=0 if dusk else 56
  roomfill.color=(1.,.78,.57) if dusk else (.83,.91,1.)
+ lamp_data.energy=31.0 if dusk else 0
+ lamp.hide_render=not dusk
  worldbg.inputs['Color'].default_value=(.42,.51,.73,1.) if dusk else (.64,.77,.96,1.)
- worldbg.inputs['Strength'].default_value=.074 if dusk else .41
- color_emit(sky,(.049,.083,.194) if dusk else (.39,.60,.88),.51 if dusk else .94)
- color_emit(citynear,(.027,.049,.097) if dusk else (.16,.24,.34),.35)
- color_emit(cityfar,(.046,.077,.148) if dusk else (.23,.34,.45),.34)
- color_emit(citytree,(.023,.033,.053) if dusk else (.106,.15,.152),.27)
- color_emit(lightoutside,(.97,.59,.19) if dusk else (.51,.56,.58),1.01 if dusk else .06)
- color_emit(linenglow,(.81,.49,.21) if dusk else (.69,.57,.42),.77 if dusk else .025)
+ worldbg.inputs['Strength'].default_value=0 if dusk else .41
+ for o,emission,mix in night_routes:
+  o.id_data.links.new((mix if dusk else emission).outputs[0],o.inputs['Surface'])
+ color_emit(sky,(.026,.061,.163) if dusk else (.39,.60,.88),.40 if dusk else .94)
+ color_emit(citynear,(.018,.034,.076) if dusk else (.16,.24,.34),.29 if dusk else .35)
+ color_emit(cityfar,(.037,.063,.133) if dusk else (.23,.34,.45),.28 if dusk else .34)
+ color_emit(citytree,(.019,.025,.048) if dusk else (.106,.15,.152),.23 if dusk else .27)
+ color_emit(lightoutside,(.97,.59,.19) if dusk else (.51,.56,.58),.65 if dusk else .06)
+ color_emit(linenglow,(.81,.49,.21) if dusk else (.69,.57,.42),.55 if dusk else .025)
  color_emit(lightcore,(.99,.63,.24),2.3 if dusk else .025)
  S.view_settings.exposure=-.73 if dusk else -.21
 

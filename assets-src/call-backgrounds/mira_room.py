@@ -178,13 +178,15 @@ for i in range(23):
     p=Vector(tip)+direction*.55
     b=ball('Elliptic waxleaf',p,(.038+rng.random()*.013,.10+rng.random()*.029,.0055),leafm[i%4])
     b.rotation_euler=direction.to_track_quat('Y','Z').to_euler()
-# 45 mm full-frame portrait field of view, matched to v1's 30 mm / 24 mm
-# framing (both 1.25 focal/sensor-height). F1.8 is now a physical 25 mm entrance
-# pupil. Focus remains on the implied face 2.42 m away, room props ~5 m away.
+# 156 mm / 124.8 mm large-format virtual portrait optics keeps exactly the
+# 1.25 focal-length-to-gate ratio of the original room camera. At f/1.8 the
+# 86.7 mm entrance pupil gives a physically traced ~22 CSS-px disk on the wall
+# (~5.4 m), matching the accepted Marko portrait while retaining the unchanged
+# 2.42 m face-plane focus. No screen-space background blur is added at runtime.
 scene=bpy.context.scene
-bpy.ops.object.camera_add(location=(0,0.,1.585)); cam=bpy.context.object;cam.name='Call portrait • 45mm f/1.8'
+bpy.ops.object.camera_add(location=(0,0.,1.585)); cam=bpy.context.object;cam.name='Call portrait • large-format f/1.8'
 cam.rotation_euler=(Vector((0,5.30,1.58))-cam.location).to_track_quat('-Z','Y').to_euler()
-cam.data.sensor_fit='VERTICAL';cam.data.sensor_height=36;cam.data.lens=45;cam.data.dof.use_dof=True
+cam.data.sensor_fit='VERTICAL';cam.data.sensor_height=124.8;cam.data.lens=156;cam.data.dof.use_dof=True
 cam.data.dof.focus_distance=2.42;cam.data.dof.aperture_fstop=1.8;cam.data.dof.aperture_blades=8
 scene.camera=cam
 def light(name,typ,loc,color,power,target=None,size=2):
@@ -201,7 +203,7 @@ low=light('Warm lamp practical lower pool','POINT',(lx,ly,1.727),'ffc48a',13,Non
 rear=light('Warm evening rear reflectance','AREA',(-.78,4.31,2.45),'ffc997',20,(-.29,5.45,1.41),1.16)
 scene.world.use_nodes=True
 world=scene.world.node_tree.nodes.get('Background')
-scene.render.engine='CYCLES';scene.cycles.use_denoising=False;scene.cycles.max_bounces=5;scene.cycles.diffuse_bounces=3
+scene.render.engine='CYCLES';scene.cycles.use_denoising=False;scene.cycles.sample_clamp_indirect=3.0;scene.cycles.max_bounces=5;scene.cycles.diffuse_bounces=3
 scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.016
 scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG';scene.render.film_transparent=False
@@ -231,7 +233,7 @@ def lighting(theme):
 
 # Run native mobile renders first for immediate game checks and render the full
 # delivery separately, not by scaling the smaller image.
-for suffix,w,h,samples in (('',390,844,45),('@3x',1170,2532,48)):
+for suffix,w,h,samples in (('',390,844,42),('@3x',1170,2532,40)):
     scene.render.resolution_x=w;scene.render.resolution_y=h;scene.cycles.samples=samples
     for theme in ('day','evening'):
         lighting(theme)

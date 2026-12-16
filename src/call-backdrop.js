@@ -6,7 +6,11 @@ const rgb=color=>Number.parseInt(color.slice(1),16);
 export function callBackdrop(gender,hour){
  const cast=gender==='male'?'marko':'mira';
  const variant=hour>=7&&hour<18?'day':'evening';
- const id=cast+'-'+variant,stem='backgrounds/'+id;
+ const id=cast+'-'+variant;
+ // A new pathname also invalidates older cache-first PWA installs;
+ // the build adds a second, content-derived revision to each URL.
+ const revised=id!=='marko-day';
+ const stem='backgrounds/'+id+(revised?'-v3':'');
  return {id,cast,variant,regular:stem+'.webp',large:stem+'@3x.webp'};
 }
 

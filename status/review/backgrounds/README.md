@@ -1,16 +1,16 @@
-# Call backgrounds · f/1.8 update
+# Call backgrounds · deeper portrait DOF and lamp-only night
 
-The four rooms render with the **Cycles camera at f/1.8**, focused at the avatar plane. The live face stays sharp; the shelves, lamps, guitar and window sit behind the focal plane and remain recognizable. The backdrops have real optical blur, not a CSS filter. The day presets let cool window light dominate; evening lowers the room exposure and restores a warm practical lamp. Marko’s window goes deep blue after dark.
+Mira’s rooms were re-rendered with a larger **f/1.8 physical entrance pupil** at the same face distance and field of view. The room drops out of focus like the accepted Marko portrait; the face is still rendered live and stays sharp. Both Mira versions retain enough silhouette for the lamp, bookcase, and chair to read. A shelf-edge check on the native day assets measured roughly 2.4 → 14.0 CSS pixels from 20% to 80% luminance through comparable edges.
 
-| Room | 390×844 WebP | 1170×2532 WebP | In game, 390×844 · DPR 3 |
+Marko’s accepted day assets are byte-for-byte unchanged. At night the room’s **only interior light is the bulb in the desk lamp**, with its actual Cycles spill and bounce. The deep navy exterior remains visible to the camera but no longer lights the room. The avatar’s dark, warm night profile follows that practical in [lighting.json](../../../public/backgrounds/lighting.json).
+
+| Room | 390×844 WebP | 1170×2532 WebP | Game view, 390×844 · DPR 3 |
 | --- | ---: | ---: | --- |
-| Mira · day | [22,136 B](../../../public/backgrounds/mira-day.webp) | [55,250 B](../../../public/backgrounds/mira-day%403x.webp) | [Portrait](mira-day.jpg) · [Close-up](mira-day-close-up.jpg) |
-| Mira · evening | [18,242 B](../../../public/backgrounds/mira-evening.webp) | [56,522 B](../../../public/backgrounds/mira-evening%403x.webp) | [Portrait](mira-evening.jpg) · [Close-up](mira-evening-close-up.jpg) |
+| Mira · day | [22,320 B](../../../public/backgrounds/mira-day-v3.webp) | [55,208 B](../../../public/backgrounds/mira-day-v3%403x.webp) | [Portrait](mira-day.jpg) · [Close-up](mira-day-close-up.jpg) |
+| Mira · evening | [16,994 B](../../../public/backgrounds/mira-evening-v3.webp) | [51,880 B](../../../public/backgrounds/mira-evening-v3%403x.webp) | [Portrait](mira-evening.jpg) · [Close-up](mira-evening-close-up.jpg) |
 | Marko · day | [10,440 B](../../../public/backgrounds/marko-day.webp) | [51,436 B](../../../public/backgrounds/marko-day%403x.webp) | [Portrait](marko-day.jpg) · [Close-up](marko-day-close-up.jpg) |
-| Marko · twilight | [10,372 B](../../../public/backgrounds/marko-evening.webp) | [45,012 B](../../../public/backgrounds/marko-evening%403x.webp) | [Portrait](marko-evening.jpg) · [Close-up](marko-evening-close-up.jpg) |
+| Marko · evening | [8,654 B](../../../public/backgrounds/marko-evening-v3.webp) | [35,580 B](../../../public/backgrounds/marko-evening-v3%403x.webp) | [Portrait](marko-evening.jpg) · [Close-up](marko-evening-close-up.jpg) |
 
-The room ID also selects its own profile in [lighting.json](../../../public/backgrounds/lighting.json). The file controls front, ambient and rim lighting plus exposure. Light direction is in camera coordinates: +X right, +Y up, +Z toward the viewer. Marko’s day profile adds a more neutral front fill and cooler window-side rim. The game embeds the authored JSON at build time to avoid a call-start fetch.
+The live build changes both the revised filenames and content-hash URLs. An actual service-worker upgrade test filled the previous PWA cache with all six old room files, activated the new release, and proved that none migrated. A real Mira call requested the new DPR-3 URL, and all six new responses matched their build hashes online and after disconnecting. No changes were made to the active-call update boundary. The eight captures use the same production avatar GLBs and live shader as the game; the close-ups bring the review camera nearer without changing gameplay.
 
-The app selects day from 07:00 to 17:59 in the device’s local time, otherwise evening. It selects only the current character, time and responsive size at call entry. Neither the avatar geometry nor the startup transition was changed.
-
-The eight stills are from the game with the production avatar meshes and live shading. The close-ups move the review camera to 70% of the original distance without altering the shipped call camera. The CSS viewport was 390×844; WebGL-backed captures were 1170×2532 with the app’s usual 1× lower band and a 3× face band. See [capture evidence](capture.json) and [the Blender source and rebuild instructions](../../../assets-src/call-backgrounds/README.md).
+[Review and warm-cache evidence](capture.json) · [Rebuild the scenes](../../../assets-src/call-backgrounds/README.md)

@@ -243,7 +243,8 @@ export function warmCallAvatar(sex){
  const pending=readStartupAsset(url).then(bytes=>{
    performance.mark('tykho:avatar-bytes-ready');
    return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-     .parseAsync(bytes,new URL('.',new URL(url,document.baseURI)).href);
+     .parseAsync(bytes,new URL('.',new URL(url,document.baseURI)).href)
+     .then(gltf=>{performance.mark('tykho:avatar-parse-ready');return gltf});
  });
  startupParses.set(key,pending);
  void pending.catch(()=>{if(startupParses.get(key)===pending)startupParses.delete(key)});

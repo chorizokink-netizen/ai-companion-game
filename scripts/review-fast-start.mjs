@@ -61,7 +61,7 @@ try{
    await writeFile(folder+'/results.json',JSON.stringify({url,results},null,2)+'\n');
    await context.close();
  }
- for(const gender of ['female','male']){
+ for(const gender of process.env.REVIEW_TIMINGS_ONLY?[]:['female','male']){
    const c=await browser.newContext({...devices['iPhone 13'],viewport:{width:390,height:844},locale:'uk-UA',serviceWorkers:'block',ignoreHTTPSErrors:!!process.env.REVIEW_PROXY});
    const page=await c.newPage();
    await page.addInitScript(g=>{localStorage.setItem('tykho:age','true');localStorage.setItem('tykho:avatar',JSON.stringify({gender:g}));},gender);
@@ -95,4 +95,4 @@ try{
 const run={url,engine:'Chromium 140 mobile profiles, CDP CPU ×4, warm with network disabled; no physical iPhone',results};
 await writeFile(folder+'/results.json',JSON.stringify(run,null,2)+'\n');
 console.log(JSON.stringify(run,null,2));
-if(results.some(r=>r.cold.errors.length||r.warm.errors.length||!Number.isFinite(r.cold.ms['avatar-first-frame'])||!Number.isFinite(r.warm.ms['avatar-first-frame'])||r.cold.ms['avatar-first-frame']>3000||r.warm.ms['avatar-first-frame']>1500))process.exitCode=1;
+if(results.some(r=>r.cold.errors.length||r.warm.errors.length||!Number.isFinite(r.cold.ms['avatar-first-frame'])||!Number.isFinite(r.warm.ms['avatar-first-frame'])||r.cold.ms['avatar-first-frame']>3000||r.warm.ms['avatar-first-frame']>1200))process.exitCode=1;
