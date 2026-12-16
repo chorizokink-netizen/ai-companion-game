@@ -2,12 +2,14 @@ import {spawn} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {availableParallelism} from 'node:os';
 import {setTimeout as delay} from 'node:timers/promises';
-import {devices,expect,webkit} from '@playwright/test';
+import {chromium,devices,expect,webkit} from '@playwright/test';
 
 const profiles=process.env.CALL_DEVICE?[process.env.CALL_DEVICE]:['iPhone 13','iPhone SE'];
 const avatars=process.env.CALL_AVATAR?[process.env.CALL_AVATAR]:['Міра','Марко'];
 const site=process.env.CALL_URL||'http://127.0.0.1:4175/ai-companion-game/';
 const artifacts=process.env.CALL_ARTIFACTS||'artifacts';
+const screenshots=process.env.CALL_SCREENSHOTS;
+if(screenshots)await mkdir(screenshots,{recursive:true});
 await mkdir(artifacts,{recursive:true});
 const server=process.env.CALL_URL?null:spawn(process.execPath,['scripts/review-server.mjs'],{
  env:{...process.env,REVIEW_PORT:'4175',REVIEW_DIST:process.env.CALL_DIST||'dist-call'},stdio:'inherit',
@@ -34,9 +36,9 @@ try{
    // Keep software raster workers from starving the WebKit compositor.
    browserEnv.LP_NUM_THREADS=String(Math.min(4,Math.max(1,availableParallelism())));
  }
- browser=await webkit.launch({env:browserEnv});
+ browser=await (process.env.CALL_ENGINE==='chromium'?chromium:webkit).launch({env:browserEnv});
  for(const profile of profiles)for(const avatar of avatars){
-   const page=await browser.newPage({...devices[profile],locale:'uk-UA',serviceWorkers:'block'});
+   const page=await browser.newPage({...devices[profile],...(screenshots?{viewport:{width:390,height:844}}:{}),locale:'uk-UA',serviceWorkers:'block'});
    const errors=[],turns=[],audioStarts=[];
    const serverMic=process.env.CALL_SERVER_MIC==='1'||(profile==='iPhone SE'&&avatar!=='Міра');
    let clips=0;
@@ -132,24 +134,36 @@ try{
    const b=name=>page.getByRole('button',{name,exact:true});
    const active=page.locator('main[data-call-screen=active]');
    const caption=page.locator('.video-call-caption');
+   const surface=b('Керування дзвінком');
+   const menu=page.locator('#clean-call-controls');
+   const showMenu=async()=>{if(!await menu.isVisible())await surface.tap()};
+   const label=(profile==='iPhone SE'?'se':'13')+'-'+(avatar==='Марко'?'mark':'mira');
+   const shot=async(name)=>{if(screenshots)await page.screenshot({path:screenshots+'/'+label+'-'+name+'.png',scale:'css'})};
    await page.goto(site);
    await b('Мені є 18').tap();
    await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
    await page.evaluate(()=>document.addEventListener('click',()=>performance.mark('test:avatar-pick'),{once:true,capture:true}));
    await b(avatar).tap();
    await expect(active).toBeVisible({timeout:3000});
-   await expect(active.locator('time')).toHaveText('00:00');
+   await expect(active.locator('time, h1, .video-call-settings-button, .video-call-mode, .video-call-form')).toHaveCount(0);
+   await expect(menu).toHaveCount(0);
    await expect(caption).toContainText('Привіт!');
-   await expect.poll(()=>page.evaluate(()=>callTest.localSpoken.length)).toBeGreaterThan(0);
+   expect(await page.evaluate(()=>callTest.localSpoken.length)).toBe(0);
    await expect(active).toHaveAttribute('data-call-connection','unset');
    for(const name of ['Подзвонити Мірі','Прийняти','Дім','Разом','Кіт'])await expect(b(name)).toHaveCount(0);
-   await expect(b('Увімкнути камеру')).toHaveAttribute('aria-pressed','false');
-   await expect(b('Увімкнути мікрофон')).toHaveAttribute('aria-pressed','false');
    expect(await page.evaluate(()=>callTest.camera.length)).toBe(0);
    const canvas=page.locator('.companion-canvas[data-call-scene=true][data-scene-ready=true] canvas');
    await expect(canvas).toBeVisible({timeout:45000});
 
    await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-hand-visible').length>0,undefined,{timeout:10000});
+   await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.length)).toBeGreaterThan(0);
+   if(screenshots)await delay(2100);
+   await shot('clean');
+   await surface.tap();
+   await expect(b('Увімкнути камеру')).toHaveAttribute('aria-pressed','false');
+   await expect(b('Увімкнути мікрофон')).toHaveAttribute('aria-pressed','false');
+   await expect.poll(()=>page.evaluate(()=>callTest.localSpoken.length)).toBeGreaterThan(0);
+   await shot('menu');
    const entered=await page.evaluate(()=>{
      const at=name=>performance.getEntriesByName(name)[0]?.startTime;
      const pick=at('test:avatar-pick');
@@ -158,6 +172,9 @@ try{
    expect(entered.waveMs).toBeGreaterThan(0);
    expect(entered.speechFixtureMs).toBeGreaterThan(0);
 
+   await expect(menu).toHaveCount(0,{timeout:3900});
+   await surface.tap();
+   await b('Завершити дзвінок').tap();
    await b('Налаштування').tap();
    const dialog=page.getByRole('dialog',{name:'Налаштування'});
    await expect(dialog).toBeVisible();
@@ -165,7 +182,6 @@ try{
    await b('Перевірити й зберегти').tap();
    await expect(dialog.getByRole('status')).toContainText('Сервер підключений');
    await b('Закрити').tap();
-   await b('Завершити дзвінок').tap();
    await expect(page.getByRole('heading',{name:'Дзвінок завершено'})).toBeVisible();
    await b('Подзвонити знову').tap();
    await expect(active).toBeVisible();
@@ -176,6 +192,8 @@ try{
    await page.waitForFunction(()=>document.querySelector('[data-call-scene=true] canvas')?.__callMouthProbe?.rigReady,undefined,{timeout:20000});
    await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:5000});
    await page.evaluate(()=>{callTest.mouthFrames=[]});
+   await showMenu();
+   await b('Написати повідомлення').tap();
    const field=page.getByRole('textbox',{name:'Повідомлення під час дзвінка'});
    await field.fill('Мене звати Олена.');
    await b('Надіслати повідомлення').tap();
@@ -184,6 +202,7 @@ try{
    await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.some(frame=>frame.viseme==='aa'&&frame.open>.035))).toBe(true);
    await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.some(frame=>frame.viseme==='PP'))).toBe(true);
    await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:5000});
+   await showMenu();
    await b('Увімкнути мікрофон').tap();
    await expect(active).toHaveAttribute('data-call-phase','listening');
    if(serverMic){
@@ -203,15 +222,53 @@ try{
    await expect(active).toHaveAttribute('data-call-phase','speaking');
    await page.evaluate(serverMic=>serverMic?callTest.emitPCM(2,0):callTest.recognizer.onspeechstart(),serverMic);
    await expect(active).toHaveAttribute('data-call-phase','listening',{timeout:2200});
+   await expect(menu).toHaveCount(0,{timeout:3900});
+   await surface.evaluate(el=>{
+     // Pointer events are injected in WebKit; the menu is opened with trusted touch taps.
+     el.setPointerCapture=()=>{};
+   });
+   const drag=async (from,to)=>surface.evaluate(async(el,{from,to})=>{
+     const emit=(type,x)=>el.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerType:'touch',pointerId:1,clientX:x,clientY:180}));
+     emit('pointerdown',from);
+     for(let i=1;i<=12;i++){await new Promise(r=>requestAnimationFrame(r));emit('pointermove',from+(to-from)*i/12)}
+     emit('pointerup',to);
+   },{from,to});
+   const readOrbit=()=>canvas.evaluate(el=>el.__callOrbit);
+   await drag(36,290);
+   await expect.poll(async()=>(await readOrbit()).yaw).toBeLessThan(-48);
+   await expect(menu).toHaveCount(0);
+   await shot('left');
+   await drag(300,42);await drag(300,42);
+   await expect.poll(async()=>(await readOrbit()).yaw).toBeGreaterThan(48);
+   await expect(menu).toHaveCount(0);
+   await shot('right');
+   await surface.evaluate(async(el)=>{
+     const emit=(type,id,x)=>el.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerType:'touch',pointerId:id,clientX:x,clientY:185}));
+     emit('pointerdown',1,130);emit('pointerdown',2,185);
+     emit('pointermove',1,90);emit('pointermove',2,225);
+     emit('pointerup',2,225);emit('pointerup',1,90);
+   });
+   await expect.poll(async()=>(await readOrbit()).zoom).toBeLessThan(.82);
+   await expect(menu).toHaveCount(0);
+   await shot('zoom');
+   // Use two touch taps at a fixed point, with no delay defaults.
+   await page.touchscreen.tap(155,190);await page.touchscreen.tap(155,190);
+   await expect.poll(async()=>(await readOrbit()).yaw).toBeCloseTo(0,0);
+   await expect.poll(async()=>(await readOrbit()).zoom).toBeCloseTo(1,1);
+   await expect(menu).toHaveCount(0);
+   if(screenshots){await page.close();continue}
    const sample=await canvas.evaluate(async el=>{
-     await new Promise(resolve=>setTimeout(resolve,2000));
+     const surface=document.querySelector('.video-call-surface');
+     const emit=(type,x)=>surface.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerType:'touch',pointerId:3,clientX:x,clientY:180}));
+     emit('pointerdown',160);
      const start=performance.now(), first=el.__callRenderedFrames;
      const frames=await new Promise(resolve=>{
        let ticks=0;
        const widths=new Set([el.width]);
        function frame(time){
          ticks++;widths.add(el.width);
-         if(time-start>=6000)resolve({count:el.__callRenderedFrames-first,ticks,elapsed:time-start,widths:[...widths]});
+         emit('pointermove',160+115*Math.sin((time-start)/270));
+         if(time-start>=6000){emit('pointercancel',160);resolve({count:el.__callRenderedFrames-first,ticks,elapsed:time-start,widths:[...widths]})}
          else requestAnimationFrame(frame);
        }
        requestAnimationFrame(frame);
@@ -219,10 +276,11 @@ try{
      return {fps:+(1000*frames.count/frames.elapsed).toFixed(2),rafFps:+(1000*frames.ticks/frames.elapsed).toFixed(2),
        dpr:frames.widths.map(width=>+(width/el.clientWidth).toFixed(2))};
    });
-   const label=(profile==='iPhone SE'?'se':'13')+'-'+(avatar==='Марко'?'mark':'mira');
+   await expect(menu).toHaveCount(0);
    await writeFile(artifacts+'/fps-iphone-'+label+'.json',JSON.stringify({profile,avatar,...sample,physicalIPhoneVerified:false},null,2)+'\n');
    console.log(JSON.stringify({profile,avatar,...sample,streamedTurns:turns.length,noErrors:!errors.length}));
    expect(sample.fps,profile+' '+avatar+' visible call draws per second').toBeGreaterThanOrEqual(30);
+   await showMenu();
    await b('Увімкнути камеру').tap();
    await expect(page.locator('.video-call-self video')).toBeVisible();
    expect(await page.evaluate(()=>callTest.camera[0].audio)).toBe(false);

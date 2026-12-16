@@ -9,7 +9,7 @@ import './talking-head.css';
 
 const moods={happy:'happy',warm:'happy',thoughtful:'neutral',concerned:'sad'};
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
-const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:1.12,lightDirectIntensity:2.05,lightDirectColor:0xffeee0,
+const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:60,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:1.12,lightDirectIntensity:2.05,lightDirectColor:0xffeee0,
  avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
  avatarIdleHeadMove:.22,avatarSpeakingHeadMove:.33,lipsyncLang:'uk',lipsyncModules:[]};
 const narrow={cameraDistance:.33,cameraX:0,cameraY:.84};
@@ -82,7 +82,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    let active=true,head,url,background;
    const node=mount.current;
    let rendered=0,lastShape,shortStart=0,shortFrames=0,tier=0,good=0,firstDraw=false;
-   const dprs=[.72,.62,.54,.47,.40,.34,.29,.25,.21,.18];
+   const dprs=[.65,.55,.47,.39,.33,.28,.24,.20,.17,.14];
    async function load(){
      try{
        // Await bytes before allocating WebGL; a dismissed call cannot leak a renderer.
@@ -119,7 +119,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            if(!materials.has(orig)){
              materials.set(orig,new MeshLambertMaterial({name:orig.name,map:orig.map,color:orig.color,
                alphaMap:orig.alphaMap,alphaTest:orig.alphaTest,transparent:orig.transparent,
-               opacity:orig.opacity,side:orig.side,depthWrite:orig.depthWrite,vertexColors:orig.vertexColors}));
+               opacity:orig.opacity,side:orig.side,forceSinglePass:true,depthWrite:orig.depthWrite,vertexColors:orig.vertexColors}));
            }
            mesh.material=materials.get(orig);
          });
@@ -135,7 +135,8 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        const leftHand=head.armature.getObjectByName('LeftHand');
        const leftElbow=head.armature.getObjectByName('LeftForeArm');
        const handPos=leftHand?.position.clone(),elbowPos=leftElbow?.position.clone();
-       let waved=false,waveOn=true,waveAge=0,waveLast=0,waveBeat=-1;
+       let waved=false,waveOn=true,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
+       const radians=Math.PI/180;
        const wristAngles=[-.24,.20,-.16,.11];
        head.render=()=>{
          if(!active||!head.renderer)return;
@@ -158,6 +159,25 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            else if(fps>51&&tier>0&&++good>=24){head.renderer.setPixelRatio(dprs[--tier]);good=0}
            else if(fps<48)good=0;
          }
+         const orbit=latest.current?.orbit?.current;
+         const view=orbit?.tick(lastOrbit?now-lastOrbit:16);
+         lastOrbit=now;
+         if(orbit?.engaged&&view){
+           // Rotate in true 3D around the established face framing target.
+           head.cameraClock=1000;
+           const base=head.controlsEnd;
+           const radius=head.cameraEnd.distanceTo(base)*view.zoom*(waveOn?.58:1);
+           const y=view.yaw*radians, p=view.pitch*radians;
+           head.controls.target.copy(base);
+           // If the user swipes during the wave, pivot at the face, not the chest.
+           if(waveOn)head.controls.target.y=head.avatarHeight*.8+.06;
+           head.camera.position.copy(head.controls.target);
+           head.camera.position.x+=radius*Math.cos(p)*Math.sin(y);
+           head.camera.position.y+=radius*Math.sin(p);
+           head.camera.position.z+=radius*Math.cos(p)*Math.cos(y);
+           head.camera.lookAt(head.controls.target);
+           if(now-lastGaze>115&&(Math.abs(view.yaw-gazeYaw)>1||Math.abs(view.pitch-gazePitch)>1)){head.lookAtCamera(200);lastGaze=now;gazeYaw=view.yaw;gazePitch=view.pitch}
+         }
          // Changing the backing size clears WebGL. Always do it before the draw.
          draw();
          const canvas=head.renderer.domElement;
@@ -178,6 +198,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            let viseme=shapes[0],open=0;
            for(const name of shapes){const strength=head.getValue('viseme_'+name)??0;if(strength>open){viseme=name;open=strength}}
            canvas.__callMouthProbe={rigReady:true,source:open>.08?'viseme':'idle',viseme,open};
+           canvas.__callOrbit=view&&{...view};
          }
          if(!firstDraw){
            firstDraw=true;
