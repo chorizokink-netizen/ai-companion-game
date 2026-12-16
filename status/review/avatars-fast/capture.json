@@ -1,0 +1,128 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 3,
+  "comparisonZoom": 1.62,
+  "casts": {
+    "mira": {
+      "productionBefore": {
+        "bytes": 686132,
+        "sha256": "73ddfe54a4bbdab3f2ec90a661546731e1de8568c4c01740a3ad9b5c2919a108"
+      },
+      "productionAfter": {
+        "bytes": 610920,
+        "sha256": "be3b2c26f5f25d6263e7af31d25028cbfda5e94dfbd149c9b186565a5bc9afaf"
+      },
+      "firstFrame": {
+        "drawCount": 1,
+        "position": [
+          0.04773484550165648,
+          1.5868335575101713,
+          2.9229162875698517e-18
+        ],
+        "dpr": 3,
+        "ratio": 3,
+        "backing": [
+          1170,
+          2532
+        ],
+        "bands": {
+          "y": 531,
+          "upper": [
+            1170,
+            1593
+          ],
+          "lower": [
+            390,
+            313
+          ],
+          "lowerFrac": 0.3708530805687204
+        },
+        "camera": [
+          0.047734845501659746,
+          1.5868335575101709,
+          2.3800000000000003
+        ],
+        "quaternion": [
+          9.329605248950894e-17,
+          6.866006362899799e-16,
+          -6.40571290026402e-32,
+          1
+        ],
+        "fov": 17,
+        "mood": "happy",
+        "smile": [
+          0,
+          0,
+          0.00201627964348404
+        ]
+      },
+      "targets": {
+        "arkit": 52,
+        "oculus": 15,
+        "call": 4
+      }
+    },
+    "marko": {
+      "productionBefore": {
+        "bytes": 668280,
+        "sha256": "79b35e01085711c81360d5f6f6dcb8bccb146d7d077e0547b3d98aba60d5fff6"
+      },
+      "productionAfter": {
+        "bytes": 583372,
+        "sha256": "e1683d01aad4bf58c50425ce49321c7cda03af6c0d9c218c26fd318912b5212e"
+      },
+      "firstFrame": {
+        "drawCount": 1,
+        "position": [
+          0.048204065360824985,
+          1.5888689112518237,
+          2.951647717501206e-18
+        ],
+        "dpr": 3,
+        "ratio": 3,
+        "backing": [
+          1170,
+          2532
+        ],
+        "bands": {
+          "y": 531,
+          "upper": [
+            1170,
+            1593
+          ],
+          "lower": [
+            390,
+            313
+          ],
+          "lowerFrac": 0.3708530805687204
+        },
+        "camera": [
+          0.04820406536082569,
+          1.588868911251824,
+          2.38
+        ],
+        "quaternion": [
+          -4.664802624475448e-17,
+          1.486905836551549e-16,
+          6.936122248693527e-33,
+          1
+        ],
+        "fov": 17,
+        "mood": "happy",
+        "smile": [
+          0,
+          0,
+          0.0036808612748520982
+        ]
+      },
+      "targets": {
+        "arkit": 52,
+        "oculus": 15,
+        "call": 4
+      }
+    }
+  }
+}

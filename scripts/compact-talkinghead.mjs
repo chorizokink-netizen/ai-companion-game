@@ -8,14 +8,21 @@ export async function compactTalkingHead(path){
  const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder,'meshopt.encoder':MeshoptEncoder});
  const doc=await io.read(path);
  const root=doc.getRoot();
- // The source ships the full expression set on all face pieces. Drop
- // only targets whose deltas are all zero on every primitive in the mesh.
+ const faceMeshes=new Set(root.listNodes().filter(n=>/^Skin_[FM]_sport$/.test(n.getName())).map(n=>n.getMesh()));
+ // The call scene converts these assets to Lambert and reads no normal,
+ // AO, emissive or metallic-roughness textures. Keep authored maps in
+ // public source GLBs, but don't send the unused maps to the browser.
+ for(const material of root.listMaterials()){
+  material.setNormalTexture(null).setOcclusionTexture(null).setEmissiveTexture(null).setMetallicRoughnessTexture(null);
+ }
+ // Keep the entire ARKit/Oculus registry on the primary skin even for a
+ // neutral/no-op key. Drop redundant zero layers on secondary meshes only.
  // This keeps the original cast and lip shapes, but avoids many empty
  // morph-texture layers and vertex-shader iterations in mobile WebKit.
  for(const mesh of root.listMeshes()){
   const names=mesh.getExtras().targetNames;
   const primitives=mesh.listPrimitives();
-  if(!names?.length||!primitives.length)continue;
+  if(!names?.length||!primitives.length||faceMeshes.has(mesh))continue;
   const targets=primitives.map(p=>p.listTargets());
   const weights=mesh.getWeights();
   const live=names.map((_,i)=>targets.some(ts=>ts[i]?.listSemantics().some(
@@ -48,6 +55,6 @@ export async function compactTalkingHead(path){
   }
   node.setSkin(next);
  }
- await doc.transform(prune({keepAttributes:true,keepSolidTextures:true}),meshopt({encoder:MeshoptEncoder,level:'medium'}));
+ await doc.transform(prune({keepAttributes:true,keepSolidTextures:true}),meshopt({encoder:MeshoptEncoder,level:'high',quantizePosition:15,quantizeTexcoord:14,quantizeNormal:10,quantizeWeight:12}));
  await io.write(path,doc);
 }

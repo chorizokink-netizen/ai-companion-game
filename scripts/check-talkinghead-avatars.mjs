@@ -5,6 +5,7 @@ import {NodeIO} from '@gltf-transform/core'
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions'
 import {MeshoptDecoder} from 'meshoptimizer'
 import {Matrix4,Quaternion} from 'three'
+import {decodeForAudit} from './decode-talkinghead-audit.mjs'
 import {CALL_EXPRESSION_TARGETS} from '../src/call-moods.js'
 await MeshoptDecoder.ready
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder})
@@ -65,7 +66,7 @@ const audit=[]
 for(const cast of ['mira','marko']){
   const file='public/avatars/'+cast+'.glb',payload=await fs.readFile(file)
   assert.ok(payload.length<=2_000_000)
-  const root=(await io.readBinary(payload)).getRoot()
+  const root=await decodeForAudit(await io.readBinary(payload))
   const scene=root.getDefaultScene()
   assert.deepEqual(scene.listChildren().map(n=>n.getName()),['Armature'])
   const nodes=new Map(root.listNodes().map(n=>[n.getName(),n]))
