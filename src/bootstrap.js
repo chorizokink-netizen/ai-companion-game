@@ -1,5 +1,5 @@
 import {preloadSelection} from './startup-preloads.js';
-import {portraitSource} from './startup-portrait.js';
+import {portraitSource} from './call-poster.js';
 import {registerPwa} from './pwa.js';
 import {uiLanguage} from './ui/preferences.js';
 
@@ -35,8 +35,10 @@ async function start(){
   const portrait=portraitSource(saved);if(portrait)$('entry-portrait').src=portrait;
   preloadSelection(saved);
   stopPwa();
+  // Start evaluating the engine in parallel with React for returning callers.
+  if(saved)void import('./TalkingHeadScene.jsx').catch(()=>{});
   try{const entry=await import('./main.jsx');performance.mark('tykho:main-ready');entry.mountGame()}
-  catch{$('entry-loading').textContent=c[10]}
+  catch{const status=$('entry-loading');status.dataset.failed='';status.textContent=c[10]}
 }
 // Production inlines this entry but Rollup may also import its shared exports
 // from lazy chunks. Attach listeners and mount React once per document.

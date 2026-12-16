@@ -1,17 +1,13 @@
 import sharp from 'sharp';
 import {resolve} from 'node:path';
 
-const sources={
-  'female-crop':'woman-crop-copper', 'female-sweep':'woman-sweep-dark',
-  'female-bob':'woman-bob-chestnut', 'female-tied':'woman-tied-golden',
-  'male-crop':'man-crop-dark', 'male-sweep':'man-side-part-golden',
-  'male-bob':'man-textured-copper', 'male-tied':'man-brushed-back-chestnut'
-};
 export async function makeBootPosters(root){
-  return Object.fromEntries(await Promise.all(Object.entries(sources).map(async([id,name])=>{
-    const data=await sharp(resolve(root,'status/review/v8',name+'.jpg'))
-      .extract({left:75,top:202,width:240,height:268}).resize({width:132}).webp({quality:72}).toBuffer();
-    if(data.length>60000)throw Error('Startup WebP exceeds 60 KB: '+id);
-    return [id,'data:image/webp;base64,'+data.toString('base64')];
-  })));
+  return Object.fromEntries(await Promise.all(
+    [['female','mira'],['male','marko']].map(async([gender,cast])=>{
+      // Source: Leonid’s v10 neutral in-game review, not a different rig.
+      const source=resolve(root,'status/review/avatars-v10',cast+'-front.jpg');
+      const data=await sharp(source).resize(390,844,{fit:'cover'}).webp({quality:79}).toBuffer();
+      if(data.length>34000)throw Error('Call poster exceeds 34 KB: '+cast);
+      return [gender,'data:image/webp;base64,'+data.toString('base64')];
+    })));
 }

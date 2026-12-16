@@ -7,7 +7,7 @@ import {lightPortraitMaterial} from './portrait-light.js';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
-import {portraitSource} from './startup-portrait.js';
+import {portraitSource} from './call-poster.js';
 import './talking-head.css';
 
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
@@ -232,7 +232,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const gender=avatar?.gender==='male'?'male':'female';
  useEffect(()=>{
-   let active=true,head,url,fxaa;
+   let active=true,head,fxaa;
    const node=mount.current;
    let rendered=0,lastShape,firstDraw=false,lastPose=0,lastDrawPose=-1;
    let metricStart,metricFrames=0,metricCpu=0,normalLayers=0,hairMeshes=0;
@@ -244,10 +244,10 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    document.addEventListener('visibilitychange',visibility);
    async function load(){
      try{
-       // Await bytes before allocating WebGL; a dismissed call cannot leak a renderer.
-       const bytes=await readStartupAsset(assetPath(gender));
-       if(!active)return;
-       url=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}));
+       const url=assetPath(gender);
+       // Start transport immediately, and construct the WebGL renderer while
+       // the bytes arrive. The loader parses those very bytes, not a blob URL.
+       const pending=readStartupAsset(url).then(bytes=>({bytes}),error=>({error}));
        const audioCtx=voiceContext();
        if(!audioCtx)throw Error('Web Audio unavailable');
        head=new TalkingHead(node,{...defaults,...narrow,audioCtx,modelRoot:'Armature',
@@ -271,7 +271,11 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          'eyeLookInLeft','eyeLookOutLeft','eyeLookInRight','eyeLookOutRight','browInnerUp'])
          if(!head.mtCustoms.includes(key))head.mtCustoms.push(key);
        head.camera.fov=17;head.camera.updateProjectionMatrix();
-       await head.showAvatar({url,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
+       const {bytes,error}=await pending;
+       if(!active)return;
+       if(error)throw error;
+       performance.mark('tykho:avatar-bytes-ready');
+       await head.showAvatar({url,buffer:bytes,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
          // The portrait uses diffuse lighting only. Skip per-fragment PBR,
          // derivatives, and reflection lookups on the call textures.
          const materials=new Map();
@@ -294,6 +298,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          for(const material of materials.keys())material.dispose();
        });
        if(!active){head.dispose();return}
+       performance.mark('tykho:avatar-model-ready');
        if(settings.morphPositions===false)
          head.armature.traverse(mesh=>{if(mesh.isMesh)delete mesh.geometry.morphAttributes.position});
        if(settings.hideRoom)node.parentElement.style.backgroundImage='none';
@@ -449,7 +454,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        if(!active)return;
        console.warn('TalkingHead avatar failed:',String(error));
        setFailed(true);
-     }finally{if(url)URL.revokeObjectURL(url)}
+     }
    }
    void load();
    return()=>{
@@ -463,6 +468,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
  useEffect(()=>{bridge.current?.setState(call?.phase,call?.reaction,call?.greeting)},[call?.phase,call?.reaction,call?.greeting]);
  return <div className="companion-canvas talking-head" style={{backgroundImage:'url("'+new URL('models/call-background.webp',document.baseURI).href+'")'}} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
    <div className="talking-head-canvas" ref={mount}/>
-   {(!ready||failed)&&<img className="scene-startup-portrait call-portrait" src={portraitSource(avatar)} alt=""/>}
+   <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={portraitSource(avatar)} alt=""/>
  </div>;
 }

@@ -2,7 +2,7 @@ import React,{lazy,useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowRight} from 'lucide-react';
 import {initialAvatar} from './content.js';
-import {portraitSource} from './startup-portrait.js';
+import {portraitSource} from './call-poster.js';
 import {preloadSelection} from './startup-preloads.js';
 import {registerPwa,saveOfflineAvatar} from './pwa.js';
 import {unlockCallVoice} from './ai/call-brain.js';
