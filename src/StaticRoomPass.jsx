@@ -73,9 +73,9 @@ export function StaticRoomPass({revision,focusDistance=0}) {
       uniform sampler2D roomColor,roomDepth;
       void main(){
         gl_FragColor=texture2D(roomColor,vUV);
-        gl_FragDepth=texture2D(roomDepth,vUV).r;
+        ${focusDistance?'':'gl_FragDepth=texture2D(roomDepth,vUV).r;'}
       }
-    `)
+    `,!focusDistance)
     composite.mesh.removeFromParent()
     composite.mesh.visible=false
     composite.mesh.renderOrder=-Infinity
@@ -140,8 +140,11 @@ export function StaticRoomPass({revision,focusDistance=0}) {
       camera.layers.set(0)
       scene.background=null
       gl.autoClear=false
-      // Same render list as the avatar: the quad replaces the entire previous
-      // color and depth before Three draws any other opaque/transparent objects.
+      // The fixed call lens has no room geometry between it and the avatar.
+      // Retain room depth for the cached focus blur, but avoid rewriting every
+      // screen pixel's depth from a texture in the foreground call render.
+      if(focusDistance)gl.clearDepth()
+      // Regular activities still need the depth composite for prop occlusion.
       pass.composite.mesh.visible=true
       gl.render(scene,camera)
     } finally {

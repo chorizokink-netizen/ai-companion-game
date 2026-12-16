@@ -121,10 +121,11 @@ try{
      });
      state.canvas=null;
      return {fps:+(1000*frames.count/frames.elapsed).toFixed(2),
+       floatTargets:el.getContext('webgl2')?.getSupportedExtensions().includes('EXT_color_buffer_float'),
        dpr:frames.backingWidths.map(width=>+(width/el.clientWidth).toFixed(2))};
    });
-   const {fps,dpr}=performanceSample;
-   console.log(JSON.stringify({profile,fps,dpr}));
+   const {fps}=performanceSample;
+   console.log(JSON.stringify({profile,...performanceSample}));
    expect(fps,`${profile} sustained visible call draws per second`).toBeGreaterThanOrEqual(30);
    await b('Завершити дзвінок').tap();
    await expect(page.getByRole('heading',{name:'Дзвінок завершено'})).toBeVisible();

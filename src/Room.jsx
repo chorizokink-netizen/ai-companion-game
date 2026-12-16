@@ -434,6 +434,10 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
   // resolution, lighting and soft hair edges return after that first draw.
   const touchWeb=touch&&!globalThis.Capacitor?.isNativePlatform?.()
   const firstPass=touchWeb&&!fullLighting
+  // The head and shoulders fill this frame; DPR alone cannot keep full PBR
+  // shading above budget on slower WebKit devices. Keep the existing lightweight
+  // avatar shader as a second quality lever without changing the model or morphs.
+  const fastLighting=(!world&&touch&&!fullLighting)||(world&&mobileRoom&&pixelRatio<=(inCall?.80:.68))
   const settings=inCall?callCamera:world?(preview?portraitCamera:(activities[activity]??activities.room)):previewCamera
   return <div className="companion-canvas" data-call-scene={inCall?'true':undefined} data-portrait-light={preview&&portrait?'room':undefined} data-avatar-ready={avatarReady?'true':'false'} data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden',position:'relative'}} role={preview?'group':'img'}
     aria-label={preview||inCall?t('Тривимірний персонаж'):activityLabel||t('3D-кімната')}>
@@ -445,7 +449,7 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
         <MobileFrameBudget call={inCall} enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
         <Frame settings={settings} revision={revision}/><Lights preview={!world||inCall} movie={world&&!preview&&!inCall&&activity==='movie'}/>
         <Suspense fallback={null}>
-          <Scene call={call} avatar={avatar} activity={activity} speaking={inCall?call.phase==='speaking':speaking} preview={preview} world={world} roomAllowed={roomAllowed&&wantsRoom} onFirstFrame={onFirstFrame} onLoaded={onLoaded} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80} firstPass={firstPass} fastLighting={(!world&&touch&&!fullLighting)||(world&&mobileRoom&&!inCall&&pixelRatio<=.68)}/>
+          <Scene call={call} avatar={avatar} activity={activity} speaking={inCall?call.phase==='speaking':speaking} preview={preview} world={world} roomAllowed={roomAllowed&&wantsRoom} onFirstFrame={onFirstFrame} onLoaded={onLoaded} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80} firstPass={firstPass} fastLighting={fastLighting}/>
         </Suspense>
         {world&&(!preview||inCall)&&<StaticRoomPass revision={revision} focusDistance={inCall?.94:0}/>}
       </Canvas>

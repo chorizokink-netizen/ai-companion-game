@@ -179,7 +179,7 @@ function dyeFinish(mat){
 
 function pick(table,value,fallback){return Object.hasOwn(table,value)?table[value]:table[fallback]}
 
-function buildActor(character,outfit,spec,style,outfitSpec,male,groom,fastLighting,firstPass){
+function buildActor(character,outfit,spec,style,outfitSpec,male,groom,fastLighting,firstPass,inCall){
   const scene=cloneRig(character.scene)
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
@@ -256,7 +256,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,fastLighti
     if(tints.hair.includes(o.material))return
     const base=Array.isArray(o.material)?o.material:[o.material]
     const adjusted=base.map(m=>{
-      if(!fastLighting&&m.name===(male?'Eyes_Male':'Eyes_Female')){
+      if((!fastLighting||inCall&&!firstPass)&&m.name===(male?'Eyes_Male':'Eyes_Female')){
         const detail=finishEyeMaterial(m,male,gaze,eyePivots(o.geometry))
         ownedMaterials.push(detail)
         return detail
@@ -342,7 +342,8 @@ export function preloadAvatar(manifest,avatar){
 export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,fastLighting=false,firstPass=false,call}){
   const {male,spec,style,outfitSpec,files}=avatarAssets(manifest,avatar)
   const [base,outfit,groom]=use(readAvatarFiles(files))
-  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom,fastLighting,firstPass),[base,outfit,groom,spec,style,outfitSpec,male,fastLighting,firstPass])
+  const inCall=Boolean(call)
+  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom,fastLighting,firstPass,inCall),[base,outfit,groom,spec,style,outfitSpec,male,fastLighting,firstPass,inCall])
   useEffect(()=>()=>{actor.mixer.stopAllAction();actor.mixer.uncacheRoot(actor.scene);actor.ownedMaterials.forEach(m=>m.dispose());actor.ownedGeometry.forEach(g=>g.dispose());actor.skeletons.forEach(skeleton=>skeleton.dispose())},[actor])
   useEffect(()=>{
     if(!lowDetail)return
