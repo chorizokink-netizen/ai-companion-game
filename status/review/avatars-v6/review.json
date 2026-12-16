@@ -1,0 +1,718 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "devicePixelRatio": 3,
+  "renderedBacking": [
+    1170,
+    2532
+  ],
+  "deliveredDimensions": [
+    390,
+    844
+  ],
+  "source": "Production GLBs in the running Vite game",
+  "avatars": {
+    "mira": {
+      "frames": {
+        "front": {
+          "mood": "neutral",
+          "active": {
+            "callBrowKnit": {
+              "weight": 0.07,
+              "declared": 0.07,
+              "meshes": 3,
+              "influences": [
+                0.07,
+                0.07,
+                0.07
+              ]
+            },
+            "callBrowLift": {
+              "weight": 0.04,
+              "declared": 0.04,
+              "meshes": 3,
+              "influences": [
+                0.04,
+                0.04,
+                0.04
+              ]
+            },
+            "callHalfSmile": {
+              "weight": 0.08407276410118719,
+              "declared": 0.06,
+              "meshes": 1,
+              "influences": [
+                0.08407276410118719
+              ]
+            },
+            "callSquint": {
+              "weight": 0.08745916634121292,
+              "declared": 0.08,
+              "meshes": 2,
+              "influences": [
+                0.08745916634121292,
+                0.08745916634121292
+              ]
+            }
+          },
+          "devicePixelRatio": 3,
+          "adaptive": 0.28,
+          "backing": [
+            1170,
+            2532
+          ],
+          "orbit": {
+            "yaw": 0,
+            "pitch": 0,
+            "zoom": 1
+          },
+          "profileReframed": false
+        },
+        "mood-neutral": {
+          "mood": "neutral",
+          "active": {
+            "callBrowKnit": {
+              "weight": 0.07,
+              "declared": 0.07,
+              "meshes": 3,
+              "influences": [
+                0.07,
+                0.07,
+                0.07
+              ]
+            },
+            "callBrowLift": {
+              "weight": 0.04,
+              "declared": 0.04,
+              "meshes": 3,
+              "influences": [
+                0.04,
+                0.04,
+                0.04
+              ]
+            },
+            "callHalfSmile": {
+              "weight": 0.06,
+              "declared": 0.06,
+              "meshes": 1,
+              "influences": [
+                0.06
+              ]
+            },
+            "callSquint": {
+              "weight": 0.08,
+              "declared": 0.08,
+              "meshes": 2,
+              "influences": [
+                0.08,
+                0.08
+              ]
+            }
+          },
+          "devicePixelRatio": 3,
+          "adaptive": 0.24,
+          "backing": [
+            1170,
+            2532
+          ],
+          "orbit": {
+            "yaw": 0,
+            "pitch": 0,
+            "zoom": 1
+          },
+          "profileReframed": false
+        },
+        "mood-happy": {
+          "mood": "happy",
+          "active": {
+            "callBrowKnit": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            },
+            "callBrowLift": {
+              "weight": 0.12,
+              "declared": 0.12,
+              "meshes": 3,
+              "influences": [
+                0.12,
+                0.12,
+                0.12
+              ]
+            },
+            "callHalfSmile": {
+              "weight": 0.7465541482607084,
+              "declared": 0.77,
+              "meshes": 1,
+              "influences": [
+                0.7465541482607084
+              ]
+            },
+            "callSquint": {
+              "weight": 0.29273508819345895,
+              "declared": 0.3,
+              "meshes": 2,
+              "influences": [
+                0.29273508819345895,
+                0.29273508819345895
+              ]
+            }
+          },
+          "devicePixelRatio": 3,
+          "adaptive": 0.2,
+          "backing": [
+            1170,
+            2532
+          ],
+          "orbit": {
+            "yaw": 0,
+            "pitch": 0,
+            "zoom": 1
+          },
+          "profileReframed": false
+        },
+        "mood-sad": {
+          "mood": "sad",
+          "active": {
+            "callBrowKnit": {
+              "weight": 0.59,
+              "declared": 0.59,
+              "meshes": 3,
+              "influences": [
+                0.59,
+                0.59,
+                0.59
+              ]
+            },
+            "callBrowLift": {
+              "weight": 0.03,
+              "declared": 0.03,
+              "meshes": 3,
+              "influences": [
+                0.03,
+                0.03,
+                0.03
+              ]
+            },
+            "callHalfSmile": {
+              "weight": 0.02444939880285808,
+              "declared": 0,
+              "meshes": 1,
+              "influences": [
+                0.02444939880285808
+              ]
+            },
+            "callSquint": {
+              "weight": 0.35,
+              "declared": 0.35,
+              "meshes": 2,
+              "influences": [
+                0.35,
+                0.35
+              ]
+            }
+          },
+          "devicePixelRatio": 3,
+          "adaptive": 0.17,
+          "backing": [
+            1170,
+            2532
+          ],
+          "orbit": {
+            "yaw": 0,
+            "pitch": 0,
+            "zoom": 1
+          },
+          "profileReframed": false
+        },
+        "mood-surprised": {
+          "mood": "surprised",
+          "active": {
+            "callBrowKnit": {
+              "weight": 0.006988912072354519,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0.006988912072354519,
+                0.006988912072354519,
+                0.006988912072354519
+              ]
+            },
+            "callBrowLift": {
+              "weight": 0.9292204915494192,
+              "declared": 0.94,
+              "meshes": 3,
+              "influences": [
+                0.9292204915494192,
+                0.9292204915494192,
+                0.9292204915494192
+              ]
+            },
+            "callHalfSmile": {
+              "weight": 0.0284971963751475,
+              "declared": 0.05,
+              "meshes": 1,
+              "influences": [
+                0.0284971963751475
+              ]
+            },
+            "callSquint": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 2,
+              "influences": [
+                0,
+                0
+              ]
+            }
+          },
+          "devicePixelRatio": 3,
+          "adaptive": 0.14,
+          "backing": [
+            1170,
+            2532
+          ],
+          "orbit": {
+            "yaw": 0,
+            "pitch": 0,
+            "zoom": 1
+          },
+          "profileReframed": false
+        },
+        "profile": {
+          "mood": "happy",
+          "active": {
+            "callBrowKnit": {
+              "weight": 0.03831747053992468,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0.03831747053992468,
+                0.03831747053992468,
+                0.03831747053992468
+              ]
+            },
+            "callBrowLift": {
+              "weight": 0,
+              "declared": 0.12,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            },
+            "callHalfSmile": {
+              "weight": 0.3813513702379069,
+              "declared": 0.77,
+              "meshes": 1,
+              "influences": [
+                0.3813513702379069
+              ]
+            },
+            "callSquint": {
+              "weight": 0.17957366401737956,
+              "declared": 0.3,
+              "meshes": 2,
+              "influences": [
+                0.17957366401737956,
+                0.17957366401737956
+              ]
+            }
+          },
+          "devicePixelRatio": 3,
+          "adaptive": 0.14,
+          "backing": [
+            1170,
+            2532
+          ],
+          "orbit": {
+            "yaw": 59.9236298947025,
+            "pitch": 0,
+            "zoom": 1
+          },
+          "profileReframed": true
+        }
+      },
+      "expectedMoodSequence": [
+        "neutral",
+        "happy",
+        "sad",
+        "surprised"
+      ],
+      "productionSha256": "14557cbadacf0c7d45b59212e984715d338ed30a0e57476b427a6b38de4879ae",
+      "blenderAudit": {
+        "sculptedBobVertices": 1980,
+        "layeredLocks": 14,
+        "hemFibers": 10,
+        "earWisps": 6,
+        "extraTriangles": 976
+      }
+    },
+    "marko": {
+      "frames": {
+        "front": {
+          "mood": "neutral",
+          "active": {
+            "callBrowKnit": {
+              "weight": 0.07,
+              "declared": 0.07,
+              "meshes": 3,
+              "influences": [
+                0.07,
+                0.07,
+                0.07
+              ]
+            },
+            "callBrowLift": {
+              "weight": 0.04,
+              "declared": 0.04,
+              "meshes": 2,
+              "influences": [
+                0.04,
+                0.04
+              ]
+            },
+            "callHalfSmile": {
+              "weight": 0.08411947655769395,
+              "declared": 0.06,
+              "meshes": 1,
+              "influences": [
+                0.08411947655769395
+              ]
+            },
+            "callSquint": {
+              "weight": 0.0874736406235108,
+              "declared": 0.08,
+              "meshes": 2,
+              "influences": [
+                0.0874736406235108,
+                0.0874736406235108
+              ]
+            }
+          },
+          "devicePixelRatio": 3,
+          "adaptive": 0.28,
+          "backing": [
+            1170,
+            2532
+          ],
+          "orbit": {
+            "yaw": 0,
+            "pitch": 0,
+            "zoom": 1
+          },
+          "profileReframed": false
+        },
+        "mood-neutral": {
+          "mood": "neutral",
+          "active": {
+            "callBrowKnit": {
+              "weight": 0.07,
+              "declared": 0.07,
+              "meshes": 3,
+              "influences": [
+                0.07,
+                0.07,
+                0.07
+              ]
+            },
+            "callBrowLift": {
+              "weight": 0.04,
+              "declared": 0.04,
+              "meshes": 2,
+              "influences": [
+                0.04,
+                0.04
+              ]
+            },
+            "callHalfSmile": {
+              "weight": 0.06,
+              "declared": 0.06,
+              "meshes": 1,
+              "influences": [
+                0.06
+              ]
+            },
+            "callSquint": {
+              "weight": 0.08,
+              "declared": 0.08,
+              "meshes": 2,
+              "influences": [
+                0.08,
+                0.08
+              ]
+            }
+          },
+          "devicePixelRatio": 3,
+          "adaptive": 0.24,
+          "backing": [
+            1170,
+            2532
+          ],
+          "orbit": {
+            "yaw": 0,
+            "pitch": 0,
+            "zoom": 1
+          },
+          "profileReframed": false
+        },
+        "mood-happy": {
+          "mood": "happy",
+          "active": {
+            "callBrowKnit": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            },
+            "callBrowLift": {
+              "weight": 0.12,
+              "declared": 0.12,
+              "meshes": 2,
+              "influences": [
+                0.12,
+                0.12
+              ]
+            },
+            "callHalfSmile": {
+              "weight": 0.7454200770362043,
+              "declared": 0.77,
+              "meshes": 1,
+              "influences": [
+                0.7454200770362043
+              ]
+            },
+            "callSquint": {
+              "weight": 0.2923836858422042,
+              "declared": 0.3,
+              "meshes": 2,
+              "influences": [
+                0.2923836858422042,
+                0.2923836858422042
+              ]
+            }
+          },
+          "devicePixelRatio": 3,
+          "adaptive": 0.2,
+          "backing": [
+            1170,
+            2532
+          ],
+          "orbit": {
+            "yaw": 0,
+            "pitch": 0,
+            "zoom": 1
+          },
+          "profileReframed": false
+        },
+        "mood-sad": {
+          "mood": "sad",
+          "active": {
+            "callBrowKnit": {
+              "weight": 0.59,
+              "declared": 0.59,
+              "meshes": 3,
+              "influences": [
+                0.59,
+                0.59,
+                0.59
+              ]
+            },
+            "callBrowLift": {
+              "weight": 0.03,
+              "declared": 0.03,
+              "meshes": 2,
+              "influences": [
+                0.03,
+                0.03
+              ]
+            },
+            "callHalfSmile": {
+              "weight": 0.0216157165035464,
+              "declared": 0,
+              "meshes": 1,
+              "influences": [
+                0.0216157165035464
+              ]
+            },
+            "callSquint": {
+              "weight": 0.35,
+              "declared": 0.35,
+              "meshes": 2,
+              "influences": [
+                0.35,
+                0.35
+              ]
+            }
+          },
+          "devicePixelRatio": 3,
+          "adaptive": 0.14,
+          "backing": [
+            1170,
+            2532
+          ],
+          "orbit": {
+            "yaw": 0,
+            "pitch": 0,
+            "zoom": 1
+          },
+          "profileReframed": false
+        },
+        "mood-surprised": {
+          "mood": "surprised",
+          "active": {
+            "callBrowKnit": {
+              "weight": 0.006484681718321856,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0.006484681718321856,
+                0.006484681718321856,
+                0.006484681718321856
+              ]
+            },
+            "callBrowLift": {
+              "weight": 0.9299982027734357,
+              "declared": 0.94,
+              "meshes": 2,
+              "influences": [
+                0.9299982027734357,
+                0.9299982027734357
+              ]
+            },
+            "callHalfSmile": {
+              "weight": 0.027133696514194228,
+              "declared": 0.05,
+              "meshes": 1,
+              "influences": [
+                0.027133696514194228
+              ]
+            },
+            "callSquint": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 2,
+              "influences": [
+                0,
+                0
+              ]
+            }
+          },
+          "devicePixelRatio": 3,
+          "adaptive": 0.14,
+          "backing": [
+            1170,
+            2532
+          ],
+          "orbit": {
+            "yaw": 0,
+            "pitch": 0,
+            "zoom": 1
+          },
+          "profileReframed": false
+        },
+        "profile": {
+          "mood": "happy",
+          "active": {
+            "callBrowKnit": {
+              "weight": 0.03842321145873019,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0.03842321145873019,
+                0.03842321145873019,
+                0.03842321145873019
+              ]
+            },
+            "callBrowLift": {
+              "weight": 0,
+              "declared": 0.12,
+              "meshes": 2,
+              "influences": [
+                0,
+                0
+              ]
+            },
+            "callHalfSmile": {
+              "weight": 0.38027885520430793,
+              "declared": 0.77,
+              "meshes": 1,
+              "influences": [
+                0.38027885520430793
+              ]
+            },
+            "callSquint": {
+              "weight": 0.17924133541541934,
+              "declared": 0.3,
+              "meshes": 2,
+              "influences": [
+                0.17924133541541934,
+                0.17924133541541934
+              ]
+            }
+          },
+          "devicePixelRatio": 3,
+          "adaptive": 0.14,
+          "backing": [
+            1170,
+            2532
+          ],
+          "orbit": {
+            "yaw": 59.93584115011118,
+            "pitch": 0,
+            "zoom": 1
+          },
+          "profileReframed": true
+        }
+      },
+      "expectedMoodSequence": [
+        "neutral",
+        "happy",
+        "sad",
+        "surprised"
+      ],
+      "productionSha256": "357031dab38abc29203d9c398ad08271e4ef6e57c873e8566919680e92432ecc",
+      "blenderAudit": {
+        "diffuseFollicleTexels": 5717,
+        "portraitPoreTexels": 8446,
+        "maximumStrokeMix": 0.5094,
+        "asymmetryMm": {
+          "Skin_M_sport": 1.207,
+          "Male_Brows": 1.218,
+          "Male_Lashes": 0.986,
+          "Male_Teeth": 0.998,
+          "Tongue": 0.801
+        },
+        "removedOldBeardDecal": true
+      }
+    }
+  },
+  "captures": [
+    "marko-front.jpg",
+    "marko-mood-happy.jpg",
+    "marko-mood-neutral.jpg",
+    "marko-mood-sad.jpg",
+    "marko-mood-surprised.jpg",
+    "marko-profile.jpg",
+    "mira-front.jpg",
+    "mira-mood-happy.jpg",
+    "mira-mood-neutral.jpg",
+    "mira-mood-sad.jpg",
+    "mira-mood-surprised.jpg",
+    "mira-profile.jpg"
+  ],
+  "gameRuntimeBase": "313ee860237c6d19a148c64e756d96d2ecce528d",
+  "verifiedMergeBase": "b5fc7ab6cfa91ecbbe4378ea6327b7b38ca2723f"
+}

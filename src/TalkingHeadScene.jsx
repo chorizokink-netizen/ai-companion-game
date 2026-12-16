@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
+import {callMood,installCallMoods} from './call-moods.js';
 import {Color,MeshLambertMaterial,SRGBColorSpace,TextureLoader,Vector3} from 'three';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
@@ -7,7 +8,6 @@ import {readStartupAsset} from './startup-assets.js';
 import {portraitSource} from './startup-portrait.js';
 import './talking-head.css';
 
-const moods={happy:'happy',warm:'happy',thoughtful:'neutral',concerned:'sad'};
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
 const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:60,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:1.12,lightDirectIntensity:2.05,lightDirectColor:0xffeee0,
  avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
@@ -56,7 +56,9 @@ function sceneBridge(head,node,pronunciation){
    browserEnd(){pronunciation.current=null;for(const name of shapes)head.setValue('viseme_'+name,null);head.resetLips()},
    setState(phase,emotion){
      head.lookAtCamera(1800);
-     head.setMood(moods[emotion]??'neutral');
+     const mood=callMood(emotion);
+     if(head.moodName!==mood)head.setMood(mood);
+     node.dataset.headMood=mood;
      if(phase==='thinking'){head.setValue('browInnerUp',.36,180);head.setValue('headRotateZ',-.10,220)}
      else{head.setValue('browInnerUp',null,180);head.setValue('headRotateZ',null,220)}
      if(phase==='listening'){
@@ -102,6 +104,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
              for(const name of shapes)head.setValue('viseme_'+name,(name===from?(1-mix)*.62:0)+(name===to?mix*.62:0),24);
            }
          }});
+       installCallMoods(head);
        head.lipsync.uk=new LipsyncUk();
        // Upstream's eye callbacks rely on these state slots even on rigs that
        // use bones (rather than shapes) to aim the eyes.
