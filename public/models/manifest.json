@@ -185,7 +185,7 @@
       },
       "maxActiveTriangles": 25475,
       "runtimeHairCardTriangles": {
-        "crop": 3552,
+        "crop": 3488,
         "sweep": 3650,
         "bob": 3650,
         "tied": 3650
@@ -200,7 +200,7 @@
         "crop": {
           "mesh": "Hair_M_Crop",
           "colorSlots": [
-            "Hair_V8_Pigment"
+            "Hair_V18_Crop_Pigment"
           ]
         },
         "sweep": {
@@ -456,24 +456,24 @@
       "sha256": "7709b2962c8618885e9af5c7a997778bb5402d36d9107a4f1100ba271631cb8c"
     },
     "man.glb": {
-      "bytes": 1797988,
-      "sha256": "c467a136efe3b0b9020233ec7515fddb4a16c99a25ffb8b05e80766fddb2457b"
+      "bytes": 1831588,
+      "sha256": "6df335dc06fd94d53a2e8a3f7370806a0d04ce42a7a304342c127a6c24bd8faa"
     },
     "outfit-man-formal.glb": {
-      "bytes": 550940,
-      "sha256": "645f17bc2006233fe427bf5a4a33e4cd832f122d0642e86686ec3d642275bb7f"
+      "bytes": 550932,
+      "sha256": "fbdc61f0c3ddf99987776ad9d1d99a2cbe4c2fc4583bc54366e3ec632b638c49"
     },
     "outfit-man-home.glb": {
-      "bytes": 520564,
-      "sha256": "49db22399616b264c21edf3f205e6208cd431343d3abf91516b58f41d1efe504"
+      "bytes": 520556,
+      "sha256": "3b50fe291c07672d1845705fd951b89c0d71c6fd312fd61f961aeae39a5c7187"
     },
     "outfit-man-sport.glb": {
-      "bytes": 510712,
-      "sha256": "f7f303ac1580d0ec29b43fed2c43881b0f2fd3b63dda7275bc1dc905143fe3d4"
+      "bytes": 510704,
+      "sha256": "2d7efd8bb401840495ebba8f06974fc07c51e517b7115953e6d5925d9241f8f0"
     },
     "outfit-man-sweater.glb": {
-      "bytes": 501264,
-      "sha256": "264307afc2697b03a2be35c43fbe871d3a5a8d00f37ad92ec5ff80eaad4a078b"
+      "bytes": 501256,
+      "sha256": "238769d8c4bc762583b8515dd4254d48102edfe823ce2e134912451fd6a13c62"
     },
     "outfit-woman-formal.glb": {
       "bytes": 473976,
@@ -512,8 +512,8 @@
       "sha256": "b4435daed33100b440b932f7ee51ec12402af9f408ce54a1cc67988a904a77df"
     },
     "outfit-man-hoodie.glb": {
-      "bytes": 516496,
-      "sha256": "4432c1c6a2b8b359d41cb497d30e0905b433251dafe017889d78eefd9e696557"
+      "bytes": 516488,
+      "sha256": "d7dcb3fbc4d5bf19f2df20a44e3643e66ac5be3cdba24f8cb7c96fe7f30e52dd"
     },
     "activities/cook.glb": {
       "bytes": 103892,
@@ -556,8 +556,8 @@
       "sha256": "ccd80f562d3804e886673c7a14810f71ed7aa62080c3f28f521112f0f75e9a68"
     },
     "activities/life-v12.glb": {
-      "bytes": 657660,
-      "sha256": "fb4ef134f091fd14a27a98eaa2a3eeddf25a760896e7a453ca6ccc1087b40d50"
+      "bytes": 657628,
+      "sha256": "282284d4b273c79c9650cfbe2db4e79c81dd2da2e9f47e0dee0e8b207b06c324"
     },
     "activities/movie-woman-v13.glb": {
       "bytes": 140572,
@@ -576,8 +576,8 @@
       "sha256": "d700a7fc6f43d1782e1fd361e3b9461dfc497c6fc236eb9aa48da6205bdb486d"
     },
     "customization-v15.glb": {
-      "bytes": 229512,
-      "sha256": "5e94cd11d7698a6126810fb7b8d4364dd138e46f2bc10ec9a020e6d8e53493de"
+      "bytes": 229532,
+      "sha256": "803395bd92236d55cbaca3f6053c1cc9f6a4817e5f011987a6223f270738f30a"
     },
     "styles/scandinavian.glb": {
       "bytes": 168620,

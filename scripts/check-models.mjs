@@ -67,7 +67,8 @@ for(const [file,declared] of Object.entries(manifest.files)){
 
 
 // A Blender groom is packed as four alternate meshes below the head. All
-// styles use the same baked alpha/normal atlas; only one becomes visible.
+// styles share their baked alpha/normal atlas except the separately baked
+// V18 male crop; only one becomes visible.
 const metrics=JSON.parse(await readFile(new URL('../assets-src/avatar-metrics.json',import.meta.url),'utf8'));
 for(const [sex,key] of [['woman','F'],['man','M']]){
   const spec=manifest.characters[sex], model=parsed[spec.file];
@@ -100,6 +101,7 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
   }
   const cold=shared+manifest.files[spec.outfits[spec.default.outfit].file].bytes;
   const counts=[], materials=new Set();
+  const cropMaterials=new Set();
   for(const [style,declared] of Object.entries(spec.runtimeHairCardTriangles)){
     const definition=spec.hairStyles[style];
     const object=mount.children.map(i=>model.nodes[i]).find(n=>n.name===definition.mesh);
@@ -109,15 +111,17 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
     let triangles=0;
     for(const primitive of model.meshes[object.mesh].primitives){
       const mat=model.materials[primitive.material];
-      if(!Number.isInteger(primitive.attributes.COLOR_0)||mat.alphaMode!=='MASK'||mat.alphaCutoff!==.62||!mat.normalTexture||!Number.isInteger(mat.pbrMetallicRoughness?.baseColorTexture?.index))
+      if(!definition.colorSlots.includes(mat.name)||!Number.isInteger(primitive.attributes.COLOR_0)||mat.alphaMode!=='MASK'||mat.alphaCutoff!==.62||!mat.normalTexture||!Number.isInteger(mat.pbrMetallicRoughness?.baseColorTexture?.index))
         throw Error(sex+' '+style+': alpha/normal atlas not bound');
       triangles+=model.accessors[primitive.indices].count/3;
-      materials.add(primitive.material);
+      (sex==='man'&&style==='crop'&&mat.name==='Hair_V18_Crop_Pigment'
+        ?cropMaterials:materials).add(primitive.material);
     }
     if(triangles!==declared)throw Error(sex+' '+style+': stale hair triangle budget');
     counts.push(triangles);
   }
-  if(materials.size!==1)throw Error(sex+': grooms should share one material');
+  const hasDedicatedCrop=sex==='man'&&spec.hairStyles.crop.colorSlots.includes('Hair_V18_Crop_Pigment');
+  if(materials.size!==1||cropMaterials.size!==(hasDedicatedCrop?1:0))throw Error(sex+': unexpected groom material layout');
   const proxy=model.nodes.find(n=>n.name==='Male_Beard_V6');
   const beard=proxy?model.meshes[proxy.mesh].primitives.reduce((t,p)=>t+model.accessors[p.indices].count/3,0):0;
   if(beard!==(spec.beardProxyTriangles??0))throw Error(sex+': stubble proxy geometry budget stale');

@@ -36,7 +36,7 @@ const white=new Color('white')
 const breathAxis=new Vector3(1,0,0)
 const asset=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 
-function skinFinish(mat,male,ageDetail,beardRoot){
+function skinFinish(mat,male,ageDetail){
   mat.roughness=male?.71:.66
   mat.roughnessMap=null
   mat.metalness=0
@@ -44,14 +44,12 @@ function skinFinish(mat,male,ageDetail,beardRoot){
   if('specularIntensity' in mat)mat.specularIntensity=.18
   mat.onBeforeCompile=shader=>{
     shader.uniforms.avatarAgeDetail=ageDetail
-    shader.uniforms.avatarBeardRoot=beardRoot
     shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vSkinRest;')
       .replace('#include <begin_vertex>','#include <begin_vertex>\nvSkinRest = position;')
     shader.fragmentShader=shader.fragmentShader
       .replace('#include <common>',`#include <common>
         varying vec3 vSkinRest;
         uniform float avatarAgeDetail;
-        uniform float avatarBeardRoot;
         float creaseLine(float delta,float spread){
           return 1.0-smoothstep(.15,1.30,abs(delta)/spread);
         }
@@ -87,16 +85,6 @@ function skinFinish(mat,male,ageDetail,beardRoot){
                       *(1.0-smoothstep(.020,.036,abs(p.x)))*smoothstep(.087,.117,p.z);
       float pigment=clamp(.65*(skinTexel.r/max(skinTexel.g,.035)-1.04),.2,.9);
       diffuseColor.rgb*=mix(vec3(1.),vec3(.79,.55,.57),lipRegion*(${male?'.26':'.41'}+.31*pigment));
-      ${male?`
-      // The beard root tint belongs under the existing Blender fiber shell.
-      // Keep cheek/brow skin even and taper before the vermilion and neck.
-      float chinArea=smoothstep(1.488,1.525,p.y)*(1.-smoothstep(1.552,1.567,p.y));
-      float sideArea=smoothstep(.021,.043,abs(p.x))*smoothstep(1.510,1.536,p.y)
-                     *(1.-smoothstep(1.577,1.602,p.y));
-      float frontMask=smoothstep(.054,.101,p.z);
-      float rootZone=max(chinArea,sideArea*.78)*frontMask;
-      diffuseColor.rgb*=mix(vec3(1.),vec3(.955,.958,.964),rootZone*avatarBeardRoot);
-      `:''}
       // Add slight self-shadow exactly on the Blender age-key paths,
       // not a separate face texture or an added mask over the whole cheek.
       if(avatarAgeDetail>.001){
@@ -162,7 +150,7 @@ function skinFinish(mat,male,ageDetail,beardRoot){
                      * vec3(0.094,0.042,0.026) * (0.14+grazing*grazing+skinBlush*0.25) * (1.0-sock);
       #include <opaque_fragment>`)
   }
-  mat.customProgramCacheKey=()=> 'skin-peach-diffusion-v17-'+(male?'man':'woman')
+  mat.customProgramCacheKey=()=> 'skin-peach-diffusion-'+(male?'v18-man':'v17-woman')
 }
 
 function homeFabricFinish(mat){
@@ -251,11 +239,11 @@ function stubbleFinish(source){
   mat.onBeforeCompile=shader=>{
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       float mask=diffuseColor.a;
-      diffuseColor.rgb=vec3(.027,.022,.020)*(.86+.21*mask);
-      diffuseColor.a=min(.58,1.22*mask);
+      diffuseColor.rgb=vec3(.035,.031,.028);
+      diffuseColor.a=min(.40,1.05*mask);
     `)
   }
-  mat.customProgramCacheKey=()=> 'matte-stubble-v17'
+  mat.customProgramCacheKey=()=> 'matte-stubble-v18'
   return mat
 }
 
@@ -266,7 +254,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique){
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
   const ownedMaterials=[],ownedGeometry=[],tints={skin:[],hair:[],clothes:[]}
-  const gaze={value:new Vector2()}, ageDetail={value:0}, beardRoot={value:male?1:0}
+  const gaze={value:new Vector2()}, ageDetail={value:0}
   const fitPhysique=(o,outfit)=>{
     const fitted=applyPhysiqueGeometry(o.geometry,physique,male,outfit)
     if(fitted!==o.geometry){o.geometry=fitted;ownedGeometry.push(fitted)}
@@ -350,7 +338,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique){
       if(!slot)return m
       const copy=m.clone()
       ownedMaterials.push(copy);tints[slot].push(copy)
-      if(slot==='skin')skinFinish(copy,male,ageDetail,beardRoot)
+      if(slot==='skin')skinFinish(copy,male,ageDetail)
       if(slot==='clothes'){
         if(outfitSpec.fittedSkinMesh.endsWith('_home'))homeFabricFinish(copy)
         else dyeFinish(copy)
@@ -368,7 +356,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique){
   if(chest)chestBase.copy(chest.quaternion)
   scene.userData.companionFace=face.state
   const actor={scene,bones,tints,ownedMaterials,ownedGeometry,skeletons,lod:new Map(),
-    mixer:new AnimationMixer(scene),face,bindings,gaze,ageDetail,beardRoot,chest,chestBase,offset}
+    mixer:new AnimationMixer(scene),face,bindings,gaze,ageDetail,chest,chestBase,offset}
   actor.heightRig=createAvatarHeight(actor)
   return actor
 }
@@ -474,7 +462,6 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     const a=avatar||{}
     const tint=(hex,neutral,mix)=>new Color(hex||neutral).lerp(white,mix)
     const hasStubble=male&&a.beard!=='shaved'
-    actor.beardRoot.value=hasStubble?1:0
     const fiber=actor.scene.getObjectByName('Male_Beard_V6')
     if(fiber)fiber.visible=hasStubble
     for(const m of actor.tints.skin)m.color.set(skinTone(a.skin))
@@ -572,7 +559,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   }
   useFrame(({camera,gl},dt)=>{
     if(Number.isFinite(phase)&&!reviewEmotion&&!reviewGesture){
-      if(import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1')auditAppearance(gl.domElement,0)
+      if(import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1')auditAppearance(gl.domElement,0)
       return
     }
     const step=Math.min(dt,.06)
@@ -643,8 +630,8 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     }
     actor.gaze.value.set(motion.gazeX*sceneGaze+(cueLook.x+towardCamera)*blink,
       motion.gazeY*sceneGaze+cueLook.y*blink)
-    if(import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
-      if(import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')auditAppearance(gl.domElement,motion.blinkLeft)
+    if(import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
+      if(import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')auditAppearance(gl.domElement,motion.blinkLeft)
       if(emotionTarget&&emotionControl.current){
         gl.domElement.dataset.lifeEmotion=emotionTarget+':'+weights[emotionTarget]?.toFixed(2)
         gl.domElement.dataset.lifeGaze=actor.gaze.value.toArray().map(n=>n.toFixed(3)).join(',')

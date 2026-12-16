@@ -154,3 +154,23 @@ documented in [ACTIVITIES-V10.md](ACTIVITIES-V10.md) and dedicated under CC0 1.0
 
 [Activities v11](ACTIVITIES-V11.md) documents the new Blender tea assets
 and pose refinements, dedicated under CC0 1.0.
+
+## v18 male crop
+
+The separate male crop guides, tapered cards and baked alpha/normal atlases
+in `public/models/man.glb` are original Blender-authored CC0 1.0 additions.
+The guides fit the previously listed CC0 MakeHuman male head in
+`assets-src/characters/humanoid.blend`. No new third-party file was added.
+
+## Male head v18: original MakeHuman morph assets (CC0 1.0 Universal)
+
+The Blender donor reconstruction uses the [same pinned MakeHuman core revision](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482)
+and the [official CC0 asset license](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.ASSETS.md).
+Each bundled head, cheek, chin, nose, mouth and ear morph is listed individually
+by upstream path and SHA-256 in
+[characters/makehuman-v18/source-lock.json](characters/makehuman-v18/source-lock.json).
+[Replay instructions](characters/MALE-HEAD-V18.md) describe the Blender donor
+registration and preserved rig, palette and motion channels.
+
+[Short directional stubble v18](STUBBLE-V18.md) documents the original Blender
+stroke and shadow atlas (CC0 1.0; no third-party texture).

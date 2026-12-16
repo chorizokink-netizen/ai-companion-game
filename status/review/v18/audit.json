@@ -1,0 +1,252 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium / iPhone 13 profile",
+  "faces": {
+    "file": "faces-man.jpg",
+    "presets": [
+      {
+        "preset": 1,
+        "age": 35,
+        "keys": {
+          "identity": 0,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": 0
+        }
+      },
+      {
+        "preset": 2,
+        "age": 25,
+        "keys": {
+          "identity": 1,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": -1
+        }
+      },
+      {
+        "preset": 3,
+        "age": 31,
+        "keys": {
+          "identity": 2,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": -0.4
+        }
+      },
+      {
+        "preset": 4,
+        "age": 39,
+        "keys": {
+          "identity": 3,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": 0.4
+        }
+      },
+      {
+        "preset": 5,
+        "age": 45,
+        "keys": {
+          "identity": 4,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": 1
+        }
+      }
+    ],
+    "load": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "customization-v15.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "outfit-man-formal.glb": 550932,
+        "man.glb": 1359128,
+        "customization-v15.glb": 229532
+      },
+      "errors": []
+    }
+  },
+  "beard": {
+    "file": "stubble-close.jpg",
+    "loading": [
+      {
+        "files": [
+          "room.glb",
+          "man.glb",
+          "outfit-man-formal.glb",
+          "customization-v15.glb"
+        ],
+        "bytes": {
+          "room.glb": 3928716,
+          "outfit-man-formal.glb": 550932,
+          "man.glb": 1359128,
+          "customization-v15.glb": 229532
+        },
+        "errors": []
+      }
+    ]
+  },
+  "profile": {
+    "file": "male-profile.jpg",
+    "loading": [
+      {
+        "files": [
+          "room.glb",
+          "man.glb",
+          "outfit-man-formal.glb",
+          "customization-v15.glb"
+        ],
+        "bytes": {
+          "room.glb": 3928716,
+          "outfit-man-formal.glb": 550932,
+          "man.glb": 1359128,
+          "customization-v15.glb": 229532
+        },
+        "errors": []
+      },
+      {
+        "files": [
+          "room.glb",
+          "man.glb",
+          "outfit-man-formal.glb",
+          "customization-v15.glb"
+        ],
+        "bytes": {
+          "room.glb": 3928716,
+          "man.glb": 1359128,
+          "outfit-man-formal.glb": 550932,
+          "customization-v15.glb": 229532
+        },
+        "errors": []
+      }
+    ]
+  },
+  "comparison": {
+    "file": "man-v17-v18.jpg",
+    "reference": "faces-v17 @ da95d1655c5725c2c3fd58fe67c3a2660286c4e2",
+    "loads": [
+      {
+        "version": 17,
+        "beard": "shaved",
+        "loading": {
+          "files": [
+            "room.glb",
+            "man.glb",
+            "outfit-man-formal.glb",
+            "customization-v15.glb"
+          ],
+          "bytes": {
+            "room.glb": 3928716,
+            "outfit-man-formal.glb": 550940,
+            "man.glb": 1447460,
+            "customization-v15.glb": 229512
+          },
+          "errors": []
+        }
+      },
+      {
+        "version": 18,
+        "beard": "shaved",
+        "loading": {
+          "files": [
+            "room.glb",
+            "man.glb",
+            "outfit-man-formal.glb",
+            "customization-v15.glb"
+          ],
+          "bytes": {
+            "room.glb": 3928716,
+            "man.glb": 1359128,
+            "outfit-man-formal.glb": 550932,
+            "customization-v15.glb": 229532
+          },
+          "errors": []
+        }
+      },
+      {
+        "version": 17,
+        "beard": "stubble",
+        "loading": {
+          "files": [
+            "room.glb",
+            "man.glb",
+            "outfit-man-formal.glb",
+            "customization-v15.glb"
+          ],
+          "bytes": {
+            "room.glb": 3928716,
+            "outfit-man-formal.glb": 550940,
+            "man.glb": 1447460,
+            "customization-v15.glb": 229512
+          },
+          "errors": []
+        }
+      },
+      {
+        "version": 18,
+        "beard": "stubble",
+        "loading": {
+          "files": [
+            "room.glb",
+            "man.glb",
+            "outfit-man-formal.glb",
+            "customization-v15.glb"
+          ],
+          "bytes": {
+            "room.glb": 3928716,
+            "man.glb": 1359128,
+            "outfit-man-formal.glb": 550932,
+            "customization-v15.glb": 229532
+          },
+          "errors": []
+        }
+      }
+    ]
+  },
+  "live": {
+    "loading": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "customization-v15.glb",
+        "life-v12.glb",
+        "scandinavian.glb",
+        "plant.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "man.glb": 1359128,
+        "outfit-man-formal.glb": 550932,
+        "customization-v15.glb": 229532,
+        "life-v12.glb": 657628,
+        "scandinavian.glb": 168620,
+        "plant.glb": 107456
+      },
+      "errors": []
+    }
+  }
+}
