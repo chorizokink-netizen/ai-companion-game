@@ -8,6 +8,22 @@ export async function compactTalkingHead(path){
  const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder,'meshopt.encoder':MeshoptEncoder});
  const doc=await io.read(path);
  const root=doc.getRoot();
+ // The source ships the full expression set on all face pieces. Drop
+ // only targets whose deltas are all zero on every primitive in the mesh.
+ // This keeps the original cast and lip shapes, but avoids many empty
+ // morph-texture layers and vertex-shader iterations in mobile WebKit.
+ for(const mesh of root.listMeshes()){
+  const names=mesh.getExtras().targetNames;
+  const primitives=mesh.listPrimitives();
+  if(!names?.length||!primitives.length)continue;
+  const targets=primitives.map(p=>p.listTargets());
+  const weights=mesh.getWeights();
+  const live=names.map((_,i)=>targets.some(ts=>ts[i]?.listSemantics().some(
+   key=>ts[i].getAttribute(key).getArray().some(value=>value!==0))));
+  primitives.forEach((p,k)=>targets[k].forEach((t,i)=>{if(!live[i])p.removeTarget(t)}));
+  mesh.setExtras({...mesh.getExtras(),targetNames:names.filter((_,i)=>live[i])});
+  if(weights.length)mesh.setWeights(weights.filter((_,i)=>live[i]));
+ }
  await doc.transform(weld());
  for(const node of root.listNodes()){
   const skin=node.getSkin(),mesh=node.getMesh();
@@ -16,7 +32,7 @@ export async function compactTalkingHead(path){
   for(const p of mesh.listPrimitives()){
    const name=mesh.getName();
    // Keep the facial silhouette while reducing secondary geometry.
-   const ratio=/teeth|tongue|gland/i.test(name)?.35:/brows|lashes|ponytail|casualsuit/i.test(name)?.47:.66;
+   const ratio=/teeth|tongue|gland/i.test(name)?.32:/brows|lashes|ponytail|casualsuit|outfit|crewneck|beard|hair|underlay/i.test(name)?.43:/_Body/i.test(name)?.53:.66;
    simplifyPrimitive(p,{simplifier:MeshoptSimplifier,ratio,error:.004,lockBorder:false});
    const ids=p.getAttribute('JOINTS_0')?.getArray(),weights=p.getAttribute('WEIGHTS_0')?.getArray();
    if(ids&&weights)for(let i=0;i<ids.length;i++)if(weights[i]>0)used.add(ids[i]);

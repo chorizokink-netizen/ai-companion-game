@@ -82,7 +82,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    const waveBeats=[];
    const node=mount.current;
    let rendered=0,lastShape,shortStart=0,shortFrames=0,tier=0,good=0,firstDraw=false;
-   const dprs=[.72,.62,.54,.47,.40,.34,.29,.25,.21];
+   const dprs=[.72,.62,.54,.47,.40,.34,.29,.25,.21,.18];
    async function load(){
      try{
        // Await bytes before allocating WebGL; a dismissed call cannot leak a renderer.
@@ -111,7 +111,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        head.camera.fov=17;head.camera.updateProjectionMatrix();
        await head.showAvatar({url,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
          // The portrait uses diffuse lighting only. Skip per-fragment PBR,
-         // derivatives, and reflection lookups on these temporary textures.
+         // derivatives, and reflection lookups on the call textures.
          const materials=new Map();
          scene.traverse(mesh=>{
            const orig=mesh.material;
