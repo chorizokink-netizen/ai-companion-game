@@ -6,12 +6,12 @@ import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
 import {Euler,MeshLambertMaterial,Quaternion,Vector3} from 'three';
 import {createPortraitRender,portraitBudget} from './portrait-render.js';
 import {lightPortraitMaterial} from './portrait-light.js';
+import {createCallWardrobe} from './call-wardrobe.js';
 import {callBackdrop,callRoomLighting} from './call-backdrop.js';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
 import {portraitSource} from './call-poster.js';
-import {createCallOutfitStage} from './call-outfit.js';
 import {callHairRestInverse,createCallHairStage} from './call-hair.js';
 import './talking-head.css';
 
@@ -258,19 +258,20 @@ function callAsset(sex){
  return load;
 }
 
-export default function TalkingHeadScene({avatar,call,t=(s)=>s,outfit=null,onOutfitStatus,hairstyle=null,onHairStatus}){
+export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,onHairStatus}){
  const mount=useRef(null),bridge=useRef(null),latest=useRef(call);latest.current=call;
- const browserSpeech=useRef(null),outfitRig=useRef(null),outfitStage=useRef(null);
+ const browserSpeech=useRef(null),wardrobe=useRef(null);
  const hairRig=useRef(null),hairStage=useRef(null);
  const [hairId,setHairId]=useState(null);
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
+ const [shownTop,setShownTop]=useState('tee');
  const gender=avatar?.gender==='male'?'male':'female';
  const [roomHour]=useState(()=>new Date().getHours());
  const [roomDiagnostics]=useState(()=>import.meta.env.MODE==='review'&&window.__portraitProfileSettings?.hideRoom===true);
  const backdrop=callBackdrop(gender,roomHour);
  const roomLight=callRoomLighting(backdrop.id,__CALL_BACKGROUND_LIGHTING__);
  useEffect(()=>{
-   let active=true,head,fxaa;
+   let active=true,head,fxaa,closet;
    const node=mount.current;
    let rendered=0,lastShape,firstDraw=false,lastPose=0,lastDrawPose=-1;
    let metricStart,metricFrames=0,metricCpu=0,normalLayers=0,hairMeshes=0;
@@ -313,6 +314,13 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,outfit=null,onOut
        if(!active)return;
        if(error)throw error;
        const restInverse=callHairRestInverse(gltf.scene);
+       const makePortraitMaterial=(original,clip=false)=>{
+         const material=new MeshLambertMaterial({name:original.name,map:original.map,color:original.color,
+           alphaMap:original.alphaMap,alphaTest:clip?Math.max(.36,original.alphaTest):original.alphaTest,
+           transparent:clip?false:original.transparent,opacity:original.opacity,side:original.side,
+           forceSinglePass:true,depthWrite:clip?true:original.depthWrite,vertexColors:original.vertexColors});
+         return settings.vertexLight===false?material:lightPortraitMaterial(material,head.lightAmbient,head.lightDirect,roomLight.rim);
+       };
        await head.showAvatar({url,gltf,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
          // The portrait uses diffuse lighting only. Skip per-fragment PBR,
          // derivatives, and reflection lookups on the call textures.
@@ -325,12 +333,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,outfit=null,onOut
            const hair=orig.transparent&&/hair|fringe|locks|tips|franja|bob/i.test(orig.name+' '+mesh.name);
            if(hair){hairMeshes++;if(settings.hideHair)mesh.visible=false;}
            const clip=hair&&settings.hairBlend!==true;
-           if(!materials.has(orig)){
-             const material=new MeshLambertMaterial({name:orig.name,map:orig.map,color:orig.color,
-               alphaMap:orig.alphaMap,alphaTest:clip?Math.max(.36,orig.alphaTest):orig.alphaTest,transparent:clip?false:orig.transparent,
-               opacity:orig.opacity,side:orig.side,forceSinglePass:true,depthWrite:clip?true:orig.depthWrite,vertexColors:orig.vertexColors});
-             materials.set(orig,settings.vertexLight===false?material:lightPortraitMaterial(material,head.lightAmbient,head.lightDirect,roomLight.rim));
-           }
+           if(!materials.has(orig))materials.set(orig,makePortraitMaterial(orig,clip));
            mesh.material=materials.get(orig);
          });
          for(const material of materials.keys())material.dispose();
@@ -479,7 +482,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,outfit=null,onOut
            latest.current?.onGreetingDraw?.();
          }
        };
-       outfitRig.current=head;
        const api=sceneBridge(head,node,browserSpeech);bridge.current=api;
        latest.current?.onHead?.(api);
        head.cameraClock=null;
@@ -496,6 +498,11 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,outfit=null,onOut
          head.gestureTemplates['tykho-wave-'+index]={...pose,'RightHand.rotation':{...pose['RightHand.rotation'],z:pose['RightHand.rotation'].z+angle}};
        head.gestureTemplates['tykho-shrug']={...shoulderLift(head),'Head.rotation':{x:.014,y:0,z:-.038}};
        head.gestureTemplates['tykho-nod']={'Head.rotation':{x:.22,y:0,z:0}};
+       closet=createCallWardrobe({armature:head.armature,gender,portraitMaterial:makePortraitMaterial,
+         onChange:key=>{if(active){setShownTop(key);latest.current?.onTopChange?.(key)}},
+         onError:key=>{if(active)latest.current?.onTopError?.(key)}});
+       wardrobe.current=closet;
+       void closet.select(latest.current?.top);
        api.setState(latest.current?.phase,latest.current?.reaction,waveOn);
        head.lookAtCamera(1700);
      }catch(error){
@@ -509,20 +516,14 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,outfit=null,onOut
      active=false;bridge.current?.stop();
      latest.current?.onHead?.(null);bridge.current=null;
      document.removeEventListener('visibilitychange',visibility);
-     outfitStage.current?.dispose();outfitStage.current=null;outfitRig.current=null;
+     closet?.dispose();wardrobe.current=null;
      hairStage.current?.dispose();hairStage.current=null;hairRig.current=null;
      fxaa?.dispose();
      try{head?.dispose()}catch{}
    };
  },[gender,roomHour]);
+ useEffect(()=>{void wardrobe.current?.select(call?.top)},[call?.top]);
  useEffect(()=>{bridge.current?.setState(call?.phase,call?.reaction,call?.greeting)},[call?.phase,call?.reaction,call?.greeting]);
- useEffect(()=>{
-   if(!ready||!outfitRig.current||(!outfit&&!outfitStage.current))return;
-   const {scene,armature}=outfitRig.current;
-   outfitStage.current??=createCallOutfitStage({scene,armature,load:path=>
-     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL(path,document.baseURI).href)});
-   void outfitStage.current.set(outfit,onOutfitStatus);
- },[outfit,onOutfitStatus,ready]);
  useEffect(()=>{
    if(!ready||!hairRig.current||(!hairstyle&&!hairStage.current))return;
    hairStage.current??=createCallHairStage({...hairRig.current,load:async(path,signal)=>{
@@ -537,7 +538,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,outfit=null,onOut
      setHairId(result.id);onHairStatus?.(result);
    });
  },[hairstyle,onHairStatus,ready]);
- return <div className="companion-canvas talking-head" data-call-hair={hairId??'default'} style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
+ return <div className="companion-canvas talking-head" data-call-hair={hairId??'default'} data-call-top={shownTop} style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
    {!roomDiagnostics&&<img key={backdrop.regular} className="talking-head-room" alt="" aria-hidden="true"
      src={backdropPath(backdrop.regular)}
      srcSet={backdropPath(backdrop.regular)+' 390w, '+backdropPath(backdrop.large)+' 1170w'}

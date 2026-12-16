@@ -36,7 +36,7 @@ try{
  await surface.tap({position:{x:195,y:405}});
  await expect(switchButton).toHaveAccessibleName('Перемкнути співрозмовника: Марко');
  await page.getByRole('button',{name:'Одяг',exact:true}).tap();
- await expect(page.getByText('Поки є лише стандартний одяг.',{exact:true})).toBeVisible();
+ await expect(page.locator('[data-call-top-option]')).toHaveCount(3);
  await capture('01-menu');
  assert.equal(await ready.locator('canvas').count(),1);
  // Hold the real model response briefly so the genuine loading poster is reproducible.
@@ -65,7 +65,7 @@ try{
  await expect(call).toHaveAttribute('data-call-companion','female');
  await expect(ready.locator('canvas')).toBeVisible({timeout:45000});
  assert.deepEqual(errors,[]);
- Object.assign(evidence,{lastCompanionSurvivesReload:true,reverseSwitch:true,realPosterFade:true,wardrobeDefaultOnly:true,pageErrors:errors});
+ Object.assign(evidence,{lastCompanionSurvivesReload:true,reverseSwitch:true,realPosterFade:true,wardrobeHasThreeOptions:true,pageErrors:errors});
  await writeFile(resolve(output,'capture.json'),JSON.stringify(evidence,null,2)+'\n');
  console.log(JSON.stringify(evidence));
 }finally{await browser.close();}

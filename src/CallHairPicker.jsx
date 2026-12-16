@@ -6,18 +6,20 @@ const copy={
  pl:['Fryzura','Domyślna','Ładowanie fryzury…','Nie udało się wczytać fryzury. Poprzednia pozostała.'],
  en:['Hairstyle','Default','Loading hairstyle…','Could not load the hairstyle. The previous one is still on.'],
 };
-export function CallHairPicker({gender,language,selection,status,onChange,onFocus,onBlur}){
+export const hairPickerCopy=language=>copy[language]??copy.uk;
+export function CallHairPicker({gender,language,selection,status,onChange}){
  const options=callHairstyles[gender]??[];
  if(!options.length)return null;
- const [label,defaultLabel,loading,failed]=copy[language]??copy.uk;
- return <div className="call-hair-picker">
-  <label><span>{label}</span>
-   <select value={(status.status==='error'?status.id:selection?.id)??''} onFocus={onFocus} onBlur={onBlur}
-    onChange={event=>onChange(options.find(option=>option.id===event.target.value)??null)}>
-    <option value="">{defaultLabel}</option>
-    {options.map(option=><option key={option.id} value={option.id}>{option.labels[language]??option.labels.uk}</option>)}
-   </select>
-  </label>
+ const [,defaultLabel,loading,failed]=hairPickerCopy(language);
+ const selected=(status.status==='error'?status.id:selection?.id)??'default';
+ const cast=gender==='male'?'marko':'mira';
+ return <>
+  {[null,...options].map(option=>{
+   const id=option?.id??'default',label=option?.labels[language]??option?.labels.uk??defaultLabel;
+   return <button type="button" className="call-wardrobe-option" key={id} aria-pressed={selected===id} data-call-hair-option={id} onClick={()=>onChange(option)}>
+    <img src={`${import.meta.env.BASE_URL}avatars/wardrobe/${cast}-hair-${id}.webp`} alt=""/><span>{label}</span>
+   </button>;
+  })}
   {status.status!=='ready'&&<p role="status">{status.status==='loading'?loading:failed}</p>}
- </div>;
+ </>;
 }

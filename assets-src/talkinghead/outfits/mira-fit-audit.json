@@ -1,0 +1,32 @@
+{
+  "Mira_Top_Sweater:rest": {
+    "samples": 426,
+    "outwardCovered": 426,
+    "medianClearanceMm": 17.158351334929463
+  },
+  "Mira_Top_Plaid:rest": {
+    "samples": 426,
+    "outwardCovered": 426,
+    "medianClearanceMm": 12.688879351317883
+  },
+  "Mira_Top_Sweater:wave": {
+    "samples": 426,
+    "outwardCovered": 414,
+    "medianClearanceMm": 16.712800095975396
+  },
+  "Mira_Top_Plaid:wave": {
+    "samples": 426,
+    "outwardCovered": 418,
+    "medianClearanceMm": 12.251538652181626
+  },
+  "Mira_Top_Sweater:shrug": {
+    "samples": 426,
+    "outwardCovered": 426,
+    "medianClearanceMm": 17.069014216959474
+  },
+  "Mira_Top_Plaid:shrug": {
+    "samples": 426,
+    "outwardCovered": 426,
+    "medianClearanceMm": 12.698577213287354
+  }
+}

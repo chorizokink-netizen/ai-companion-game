@@ -13,3 +13,18 @@ export const callHairstyles=Object.freeze({
    groom('brushed-back','marko-hair-brushed-back',markoLayers,'Зачесане назад','Zaczesane do tyłu','Brushed back')
  ])
 });
+
+export function callHairstyle(gender,id) {
+ return callHairstyles[gender]?.find(option=>option.id===id)??null;
+}
+export function savedHair(gender){
+ try{return callHairstyle(gender,localStorage.getItem('tykho:call-hair:'+gender))?.id??null}
+ catch{return null}
+}
+export function saveHair(gender,id){
+ try{
+   const slot='tykho:call-hair:'+gender;
+   if(callHairstyle(gender,id))localStorage.setItem(slot,id);
+   else localStorage.removeItem(slot);
+ }catch{}
+}

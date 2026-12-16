@@ -199,16 +199,25 @@ try{
      }
      return visual;
    }
-   const picker=page.getByRole('combobox',{name:'Зачіска',exact:true});
+   const hairTab=page.getByRole('button',{name:'Зачіска',exact:true});
+   const picker=key=>page.locator(`[data-call-hair-option="${key}"]`);
+   async function selectHair(key){
+     const choice=picker(key);
+     if(!await choice.isVisible()){
+       if(!await hairTab.isVisible())await page.getByRole('button',{name:'Керування дзвінком',exact:true}).press('Enter');
+       await hairTab.tap();
+     }
+     await choice.tap();
+   }
    const menu=page.getByRole('button',{name:'Керування дзвінком',exact:true});
-   if(!await picker.isVisible())await menu.press('Enter');
+   if(!await hairTab.isVisible())await menu.press('Enter');
    let ii=0;
    for(const option of callHairstyles[gender]){
      console.log(cast,option.id);
      await page.evaluate(()=>window.__hairReview.head.stop());
-     await picker.selectOption(option.id);
+     await selectHair(option.id);
      try{await expect(surface).toHaveAttribute('data-call-hair',option.id,{timeout:22000});}
-     catch(error){console.log({requested,errors,value:await picker.count()?await picker.inputValue():null,notices:await page.locator('[role=status]').allTextContents(),groups:await page.evaluate(()=>window.__hairReview.head.objectHead.children.map(x=>x.name))});throw error;}
+     catch(error){console.log({requested,errors,value:await picker(option.id).count()?await picker(option.id).getAttribute('aria-pressed'):null,notices:await page.locator('[role=status]').allTextContents(),groups:await page.evaluate(()=>window.__hairReview.head.objectHead.children.map(x=>x.name))});throw error;}
      const frames={};
      if(tops)await page.evaluate(top=>window.__hairReview.dress(top),gender==='female'?'sweater':'turtleneck');
      for(const [pose,yaw,save] of [['front',0,true],['three-quarter',-46,true],['wave',0,true],['left-limit',-60,false],['right-limit',60,false]]){
@@ -226,13 +235,13 @@ try{
        // Restore the default top for the next comparison.
        if(tops)await page.evaluate(()=>window.__hairReview.dress('tee').catch(()=>{}));
        await state(null,0);
-       if(!await picker.isVisible())await menu.press('Enter');
+       if(!await hairTab.isVisible())await menu.press('Enter');
      }
    }
    await state(null,0);
    await page.evaluate(()=>window.__hairReview.head.stop());
-   if(!await picker.isVisible())await menu.press('Enter');
-   await picker.selectOption('');
+   if(!await hairTab.isVisible())await menu.press('Enter');
+   await selectHair('default');
    await expect(surface).toHaveAttribute('data-call-hair','default');
    assert(await originalCanvas.evaluate(el=>el.isConnected));
    assert.equal(await page.evaluate(()=>window.__hairReview.head.armature.uuid),original);

@@ -1,0 +1,38 @@
+[
+  {
+    "file": "avatars/mira-top-sweater.glb",
+    "bytes": 273920,
+    "triangles": 7906,
+    "vertices": 4386,
+    "joints": 67,
+    "maxBindMatrixDelta": 0,
+    "sha256": "605f51727ea6d79f83b109f83aebaf2798bbd0bc9bec9c79fcd61ff6221690cd"
+  },
+  {
+    "file": "avatars/mira-top-plaid.glb",
+    "bytes": 351528,
+    "triangles": 8978,
+    "vertices": 6149,
+    "joints": 67,
+    "maxBindMatrixDelta": 0,
+    "sha256": "82339655cb03017899d5dd0ea9e9d7db5a98dad58d37dd345c646c8627219322"
+  },
+  {
+    "file": "avatars/marko-top-hoodie.glb",
+    "bytes": 204356,
+    "triangles": 11392,
+    "vertices": 6333,
+    "joints": 67,
+    "maxBindMatrixDelta": 2.5419427485129376e-7,
+    "sha256": "0ba298fda031ad0335088640833f192654a36842a1dc5927fb1d719508585fd4"
+  },
+  {
+    "file": "avatars/marko-top-turtleneck.glb",
+    "bytes": 173420,
+    "triangles": 10032,
+    "vertices": 5422,
+    "joints": 67,
+    "maxBindMatrixDelta": 2.5419427485129376e-7,
+    "sha256": "46d6fa194e870fde420b87f98f55853d0901c3ae93b6876241c976973aa89e5f"
+  }
+]

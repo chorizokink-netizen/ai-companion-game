@@ -10,6 +10,7 @@ import {makeBootPosters} from './scripts/boot-posters.mjs';
 import {compactTalkingHead} from './scripts/compact-talkinghead.mjs';
 import {callHairstyles} from './src/call-hair-catalog.js';
 import {callBackdrop} from './src/call-backdrop.js';
+import {callTops as availableCallTops} from './src/call-top-options.js';
 
 
 import {manifestPath as manifestUrl} from './src/model-manifest.js';
@@ -71,6 +72,15 @@ function offlineRelease() {
           modelHashes[callBackdrops[file]=file+'?v='+sha.slice(0,12)]=sha;
         }
       }
+      // Separate top meshes take no startup bytes: only the selected outfit
+      // is fetched, using the same immutable URL/cache as the other GLBs.
+      const callTops={};
+      for(const file of Object.values(availableCallTops).flatMap(Object.values).filter(Boolean)){
+        const bytes=await readFile(resolve(out,file));
+        if(bytes.length>400_000||bytes.readUInt32LE(0)!==0x46546c67)throw Error('Invalid call top: '+file);
+        const sha=digest(bytes);
+        modelHashes[callTops[file]=file+'?v='+sha.slice(0,12)]=sha;
+      }
       const callModels={};
       for(const sex of ['female','male']){
         const file='avatars/'+(sex==='male'?'marko':'mira')+'.glb', path=resolve(out,file);
@@ -102,7 +112,7 @@ function offlineRelease() {
       const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops,callHair})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops,callTops,callHair})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);
