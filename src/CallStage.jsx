@@ -1,0 +1,147 @@
+import React,{Component,Suspense,use,useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
+import {Canvas,useFrame,useThree} from '@react-three/fiber'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+import Avatar from './Avatar.jsx'
+import {heightScale} from './avatarCustomization.js'
+import {getManifest} from './Room.jsx'
+import {loadMaleAgeMap} from './maleAgeFinish.js'
+import {MobileFrameBudget,pixelTiers} from './MobileFrameBudget.jsx'
+import {visemeNames} from './ai/visemes.js'
+import SceneLoading from './SceneLoading.jsx'
+
+const scenes={
+  day:{bg:'#526965',mist:'#869387',screen:'#e9f9ff',screenPower:1.55,key:'#fff0db',keyPower:1.58,keyAt:[-.9,2.1,1.15],rim:'#d8ebff',rimPower:.47,hemisphere:.83},
+  evening:{bg:'#4a3831',mist:'#7b5d46',screen:'#e3eeff',screenPower:1.56,key:'#ffd3a0',keyPower:1.30,keyAt:[-.80,1.89,.8],rim:'#f7c997',rimPower:.56,hemisphere:.65},
+  night:{bg:'#202b40',mist:'#3c4d6c',screen:'#bacfff',screenPower:1.92,key:'#ffd0a1',keyPower:.46,keyAt:[-.80,1.92,.8],rim:'#8199e0',rimPower:.55,hemisphere:.41},
+}
+const labels={
+  uk:{name:'Освітлення дзвінка',day:'День біля вікна',evening:'Вечір з лампою',night:'Ніч з екраном'},
+  pl:{name:'Oświetlenie rozmowy',day:'Dzień przy oknie',evening:'Wieczór z lampą',night:'Noc przy ekranie'},
+  en:{name:'Call lighting',day:'Window daylight',evening:'Evening lamp',night:'Night screen'},
+}
+export const safeCallLight=value=>Object.hasOwn(scenes,value)?value:'evening'
+export function CallLightPicker({value,lang,onChange}){
+  const copy=labels[lang]??labels.uk
+  return <select className="call-light-picker" aria-label={copy.name} title={copy.name} value={value}
+    onChange={event=>onChange(safeCallLight(event.target.value))}>
+    {Object.keys(scenes).map(k=><option key={k} value={k}>{copy[k]}</option>)}
+  </select>
+}
+
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+const callBundles=new Map()
+function readCallBundle(manifest,male){
+  const spec=manifest.call??{}
+  const unpack=file=>{
+    const f=manifest.files[file]
+    return file&&f?import.meta.env.BASE_URL+'models/'+file+'?v='+f.sha256.slice(0,12):null
+  }
+  const key=unpack(spec.faceAtlas?.[male?'man':'woman'])
+  const motion=unpack(spec.motion),visemes=unpack(spec.visemes)
+  const expressions=unpack(spec.expressions)
+  const id=[key,motion,visemes,expressions,male].join('|')
+  if(!callBundles.has(id))callBundles.set(id,Promise.all([
+    key?loadMaleAgeMap(key).catch(()=>null):null,
+    motion?loader.loadAsync(motion).catch(()=>null):null,
+    visemes?loader.loadAsync(visemes).catch(()=>null):null,
+    expressions?loader.loadAsync(expressions).catch(()=>null):null,
+  ]))
+  return callBundles.get(id)
+}
+function Camera({rise,mouth}){
+  const {camera,size}=useThree()
+  useLayoutEffect(()=>{
+    // Half a metre from the face: camera at eye level, look down only far
+    // enough to leave shoulders and a little headroom in the video tile.
+    if(mouth){
+      camera.position.set(.007,1.572+rise,.487)
+      camera.lookAt(0,1.557+rise,.098)
+      camera.fov=27
+    }else{
+      camera.position.set(.020,1.655+rise,.725)
+      camera.lookAt(-.002,1.545+rise,.04)
+      camera.fov=41+Math.max(0,.68-size.width/Math.max(1,size.height))*11
+    }
+    camera.updateProjectionMatrix()
+    camera.updateMatrixWorld()
+  },[camera,rise,mouth,size.width,size.height])
+  return null
+}
+function Lights({light,rise}){
+  return <>
+    <hemisphereLight args={['#fff1e0','#676373',light.hemisphere]}/>
+    <directionalLight position={[.24,1.94+rise,2.24]} color={light.screen} intensity={light.screenPower}/>
+    <directionalLight position={[light.keyAt[0],light.keyAt[1]+rise,light.keyAt[2]]} color={light.key} intensity={light.keyPower}/>
+  </>
+}
+function CallAvatar({avatar,speaking,speechCue,onReady,review}){
+  const manifest=use(getManifest())
+  const [detail,motions,visemes,emotion]=use(readCallBundle(manifest,avatar?.gender==='male'))
+  // The fitted sports knit has a closed collar for the eye-level video
+  // crop. Keep the saved room wardrobe, user tint, build and hairstyle.
+  const callAvatar={...avatar,outfit:manifest.call?.portraitOutfit??avatar.outfit}
+  return <Avatar avatar={callAvatar} call={true} callTexture={detail} callMotions={motions} callVisemes={visemes}
+    station="call" clip="idle" manifest={manifest} speaking={speaking} speechCue={speechCue}
+    pack={emotion} reviewEmotion={review?.emotion} callReview={review} onReady={onReady} greeting/>
+}
+function FrameAudit({ready}){
+  const sample=useRef({elapsed:0,frames:0})
+  useFrame(({gl},dt)=>{
+    if(!ready||dt>1)return
+    const a=sample.current
+    a.elapsed+=dt
+    a.frames++
+    if(a.elapsed>1.0){
+      gl.domElement.dataset.callFps=(a.frames/a.elapsed).toFixed(1)
+      a.elapsed=0;a.frames=0
+    }
+  })
+  return null
+}
+class CallBoundary extends Component{
+  state={failed:false}
+  static getDerivedStateFromError(){return {failed:true}}
+  render(){return this.state.failed?this.props.fallback:this.props.children}
+}
+const reviewQuery=import.meta.env.VITE_V24_REVIEW==='1'?new URLSearchParams(location.search):null
+export default function CallStage({avatar,speaking=false,speechCue,light='evening',t}){
+  const [ready,setReady]=useState(false)
+  const [baseTier]=useState(()=>globalThis.matchMedia?.('(max-height: 740px)')?.matches?3:1)
+  const [tier,setTier]=useState(pixelTiers[baseTier])
+  const rise=1.57*(heightScale(avatar?.height)-1)
+  const selected=safeCallLight(reviewQuery?.get('call-light')||light)
+  const lighting=scenes[selected]
+  const [review,setReview]=useState(()=>{
+    if(!reviewQuery)return null
+    const name=reviewQuery.get('mouth')
+    return {mouth:visemeNames.includes(name)?name:null,phase:reviewQuery.has('call-phase')?Number(reviewQuery.get('call-phase')):undefined,
+      emotion:reviewQuery.get('call-emotion'),detail:reviewQuery.get('call-detail'),talking:reviewQuery.get('call-speaking')==='1'}
+  })
+  useEffect(()=>{
+    if(import.meta.env.VITE_V24_REVIEW!=='1')return
+    const receive=({detail:d})=>setReview({mouth:visemeNames.includes(d?.mouth)?d.mouth:null,
+      phase:Number.isFinite(d?.phase)?d.phase:undefined,emotion:d?.emotion??null,
+      detail:d?.detail==='mouth'?'mouth':null,talking:d?.talking===true})
+    window.addEventListener('tykho:call-review',receive)
+    return()=>window.removeEventListener('tykho:call-review',receive)
+  },[])
+  const notify=useCallback(()=>setReady(true),[])
+  const options=useMemo(()=>({alpha:true,antialias:false,powerPreference:'high-performance'}),[])
+  const fallback=<div className="scene-unavailable" role="status">{t('3D недоступне. Чат і налаштування залишаються доступними.')}</div>
+  const talking=speaking||review?.talking
+  return <div className="companion-canvas call-canvas" data-call-light={selected} data-scene-ready={ready?'true':'false'}
+    style={{'--call-bg':lighting.bg,'--call-mist':lighting.mist}} role="img" aria-label={t('Тривимірний персонаж')}>
+    <CallBoundary fallback={fallback}>
+      <Canvas camera={{near:.07,far:12}} dpr={[.60,tier]} gl={options} fallback={fallback}>
+        <Camera rise={rise} mouth={Boolean(review?.mouth&&review.detail==='mouth')}/>
+        <Lights light={lighting} rise={rise}/>
+        <MobileFrameBudget enabled={true} ready={ready} onTier={setTier} startingTier={baseTier}/>
+        {import.meta.env.VITE_V24_REVIEW==='1'&&<FrameAudit ready={ready}/>}
+        <Suspense fallback={null}><CallAvatar avatar={avatar} speaking={talking} speechCue={speechCue} onReady={notify} review={review}/></Suspense>
+      </Canvas>
+      <SceneLoading ready={ready} t={t}/>
+      {ready&&<span className="call-activity" aria-hidden="true">{t(talking?'Говорить':'Слухає')}</span>}
+    </CallBoundary>
+  </div>
+}

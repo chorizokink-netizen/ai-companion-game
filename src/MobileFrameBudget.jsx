@@ -4,8 +4,8 @@ import { useRef } from 'react';
 // Native-scale pixels are preferred; reserve sub-native resolution for sustained
 // strain. The canvas keeps multisample antialiasing and the baked room shadows.
 export const pixelTiers=[1.25,1.12,1,.90,.80,.72,.68,.64,.60];
-export function MobileFrameBudget({enabled, ready, onTier}) {
-  const sample=useRef({elapsed:0,frames:0,slow:0,quick:0,tier:0});
+export function MobileFrameBudget({enabled, ready, onTier, startingTier=0}) {
+  const sample=useRef({elapsed:0,frames:0,slow:0,quick:0,tier:startingTier});
   useFrame((_,delta)=>{
     const s=sample.current;
     if(!enabled||!ready||document.visibilityState==='hidden'||delta<=0||delta>1){

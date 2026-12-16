@@ -217,3 +217,12 @@ Male face geometry still uses the licensed v20 MPFB2 base and official CC0
 stock targets. The adult jaw, fuller brow cards and age normal and silver
 details are Blender-authored CC0 derivatives. No additional image sources are
 redistributed. [Adult face replay](characters/ADULT-MALE-V22.md).
+
+## v24 Call portrait (CC0 1.0)
+
+The [v24 2K call face maps](characters/CALL-FACE-V24.md) and
+[call motion](CALL-MOTION-V24.md) are original Blender-authored CC0
+assets. The [viseme pack](characters/VISEMES-V24.md) uses the already
+licensed MPFB2 stock speech positions and authored Blender retargeting
+on the existing CC0 head meshes. The sports knit and hair retain
+their licenses above.

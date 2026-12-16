@@ -15,7 +15,10 @@ import {loadMaleAgeMap,maleAgeUniforms,stockAgeBeard,stockAgeHair,stockAgeSkin} 
 import ActivitySet from './ActivitySet.jsx'
 import {useLifeJourney} from './useLifeJourney.js'
 import {createEmotionBlend,emotionLook,gestureFor} from './lifeConversation.js'
-import {attachEmotionMorphs} from './emotionMorphAssets.js'
+import {attachEmotionMorphs,attachFaceMorphLayer} from './emotionMorphAssets.js'
+import {callFiberFinish,callSkinFinish,upperBodyGeometry} from './callAppearance.js'
+import {createVisemeClock,visemeNames} from './ai/visemes.js'
+import {readSpeechVisemes} from './ai/voice.js'
 import {attachCustomizationMorphs} from './customizationMorphAssets.js'
 import {createAvatarHeight} from './avatarHeight.js'
 import {physiqueFullness,skinTone,usesAppearanceCarrier} from './avatarCustomization.js'
@@ -38,11 +41,12 @@ const white=new Color('white')
 const breathAxis=new Vector3(1,0,0)
 const asset=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 
-function skinFinish(mat,male,ageDetail,stockAge){
+function skinFinish(mat,male,ageDetail,stockAge,callAtlas){
   mat.roughness=male?.71:.66
   mat.roughnessMap=null
   mat.metalness=0
   mat.envMapIntensity=.19
+  if(callAtlas)mat.defines={...mat.defines,CALL_SURFACE:1}
   if('specularIntensity' in mat)mat.specularIntensity=.18
   mat.onBeforeCompile=shader=>{
     shader.uniforms.avatarAgeDetail=ageDetail
@@ -113,8 +117,9 @@ function skinFinish(mat,male,ageDetail,stockAge){
                      *smoothstep(.017,.023,ux)*(1.0-smoothstep(.042,.054,ux))*smoothstep(.091,.127,p.z);
         diffuseColor.rgb*=1.0-avatarAgeDetail*min(.29,${male?'.16':'.20'}*fold+.15*crow+.10*trough);
       }
+      /* CALL_SKIN_COLOR */
       float sock = 1.0-smoothstep(0.113,0.115,p.y);
-      #ifdef AVATAR_DISTANT
+      #if defined(AVATAR_DISTANT) || defined(CALL_SURFACE)
       float pore = 0.0;
       #else
       float pore = skinPore(p)*(1.0-sock);
@@ -143,6 +148,7 @@ function skinFinish(mat,male,ageDetail,stockAge){
       float nose = (1.0-smoothstep(0.01,0.037,abs(p.x))) *
                    smoothstep(1.54,1.58,p.y)*(1.0-smoothstep(1.61,1.64,p.y))*smoothstep(0.07,0.10,p.z);
       roughnessFactor = clamp(roughnessFactor-0.05*nose+0.05*skinBlush+0.024*pore,0.60,0.79);
+      /* CALL_SKIN_ROUGH */
       `)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
       #ifndef AVATAR_DISTANT
@@ -152,6 +158,7 @@ function skinFinish(mat,male,ageDetail,stockAge){
       float det=dot(dpdx,rx);
       vec2 dh=vec2(dFdx(pore),dFdy(pore))*(-0.00006);
       /* V21_AGE_SURFACE */
+      /* CALL_SKIN_DEPTH */
       vec3 gradient=rx*dh.x+ry*dh.y;
       normal=normalize(normal-sign(det)*gradient/max(abs(det),1e-10));
       #endif
@@ -162,8 +169,9 @@ function skinFinish(mat,male,ageDetail,stockAge){
                      * vec3(0.094,0.042,0.026) * (0.14+grazing*grazing+skinBlush*0.25) * (1.0-sock);
       #include <opaque_fragment>`)
     stockAgeSkin(shader,stockAge)
+    if(callAtlas)callSkinFinish(shader,callAtlas)
   }
-  mat.customProgramCacheKey=()=> 'skin-peach-diffusion-'+(male?'v21-man':'v17-woman')
+  mat.customProgramCacheKey=()=> 'skin-peach-diffusion-'+(male?'v21-man':'v17-woman')+(callAtlas?'-call-v24':'')
 }
 
 function homeFabricFinish(mat){
@@ -266,10 +274,11 @@ function stubbleFinish(source,stockAge){
 
 function pick(table,value,fallback){return Object.hasOwn(table,value)?table[value]:table[fallback]}
 
-function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique){
+function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique,callTexture,call=false){
   const scene=cloneRig(character.scene)
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
+  const callAtlas=callTexture?{value:callTexture}:null
   const ownedMaterials=[],ownedGeometry=[],tints={skin:[],hair:[],clothes:[]}
   const gaze={value:new Vector2()}, ageDetail={value:0}, stockAge=male?maleAgeUniforms():null
   const fitPhysique=(o,outfit)=>{
@@ -333,6 +342,13 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique){
   const fitted=outfit.scene.getObjectByName(outfitSpec.fittedSkinMesh)
   replaceFittedSkin(body,fitted,spec.facialMorphsByMesh[spec.bodyMesh])
   fitPhysique(body)
+  if(call){
+    scene.traverse(o=>{
+      if(!o.isSkinnedMesh)return
+      const upper=upperBodyGeometry(o.geometry)
+      if(upper!==o.geometry){o.geometry=upper;ownedGeometry.push(upper)}
+    })
+  }
   const slots={skin:new Set(spec.skinColorSlots),clothes:new Set(outfitSpec.colorSlots)}
   scene.traverse(o=>{
     if(!o.isMesh)return
@@ -341,6 +357,10 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique){
     if(o.isSkinnedMesh)o.frustumCulled=false
     const base=Array.isArray(o.material)?o.material:[o.material]
     const adjusted=base.map(m=>{
+      if(callAtlas&&/(Brows|Lashes)$/.test(o.name)){
+        const detail=callFiberFinish(m,callAtlas,o.name.endsWith('Brows'),!male)
+        ownedMaterials.push(detail);return detail
+      }
       if(m.name==='Beard_V6'){
         const detail=stubbleFinish(m,stockAge)
         ownedMaterials.push(detail)
@@ -355,7 +375,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique){
       if(!slot)return m
       const copy=m.clone()
       ownedMaterials.push(copy);tints[slot].push(copy)
-      if(slot==='skin')skinFinish(copy,male,ageDetail,stockAge)
+      if(slot==='skin')skinFinish(copy,male,ageDetail,stockAge,callAtlas)
       if(slot==='clothes'){
         if(outfitSpec.fittedSkinMesh.endsWith('_home'))homeFabricFinish(copy)
         else dyeFinish(copy)
@@ -427,11 +447,11 @@ export function preloadAvatar(manifest,avatar){
   return readAvatarFiles(avatarAssets(manifest,avatar).files)
 }
 
-export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,journey,travelling=false,pack,speechCue,reviewEmotion,reviewGesture,reviewFaceStill=false,teaScenery=false,faceEditor=false,petClip,seatedPet=false,petStill=false,petReplay=0,petClock}){
+export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,journey,travelling=false,pack,speechCue,reviewEmotion,reviewGesture,reviewFaceStill=false,teaScenery=false,faceEditor=false,petClip,seatedPet=false,petStill=false,petReplay=0,petClock,call=false,callTexture,callMotions,callVisemes,callReview}){
   const {male,spec,style,outfitSpec,files}=avatarAssets(manifest,avatar)
   const [base,outfit,groom]=use(readAvatarFiles(files))
-  const physique=avatar?.physique
-  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom,physique),[base,outfit,groom,spec,style,outfitSpec,male,physique])
+  const physique=call?undefined:avatar?.physique
+  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom,physique,callTexture,call),[base,outfit,groom,spec,style,outfitSpec,male,physique,callTexture,call])
   const file=manifest.customization?.faceFile
   const needsFace=faceEditor||usesAppearanceCarrier(avatar)
   const [custom,setCustom]=useState(null)
@@ -494,10 +514,23 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   const placement=useRef(null)
   const life=useLifeJourney({group:placement,actor,pack,male,journey,reducedMotion,active})
   const emotionControl=useRef(null), customControl=useRef(null), currentFace=useRef(null), blend=useMemo(createEmotionBlend,[actor])
-  const gesture=useRef(null)
+  const gesture=useRef(null),visemeLayer=useRef(null)
+  const silentClock=useMemo(()=>{
+    const clock=createVisemeClock(speechCue?.text??'',speechCue?.lang)
+    if(speaking)clock.start()
+    return clock
+  },[speechCue,speaking])
+  const mouthWeights=useMemo(()=>Object.fromEntries(visemeNames.map(k=>[k,0])),[])
+  const mouthNames=useMemo(()=>Object.fromEntries(visemeNames.map(k=>[k,'Viseme_'+k])),[])
+  useEffect(()=>{
+    if(!call||!callVisemes)return
+    const layer=attachFaceMorphLayer(actor.scene,callVisemes.scene,male,'FaceVisemes',mouthNames)
+    visemeLayer.current=layer
+    return ()=>{visemeLayer.current=null;layer.dispose()}
+  },[actor,call,callVisemes,male,mouthNames])
   const clipBank=useMemo(()=>new Map(),[actor,pack])
   const gazeTmp=useMemo(()=>({world:new Vector3(),from:new Vector3(),front:new Vector3(),up:new Vector3(),rotation:new Quaternion(),cross:new Vector3()}),[])
-  currentFace.current={...avatar.face,fullness:physiqueFullness(physique)}
+  currentFace.current={...avatar.face,fullness:physiqueFullness(avatar.physique)}
   // Initialize overlays on the original fitted mesh, after the distant LOD
   // has been restored. Unwind in reverse order when changing outfit or rig.
   useEffect(()=>{
@@ -547,7 +580,8 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     const held=actor.holdTravelPose
     const name=manifest.animations.includes(wanted)?wanted:'idle'
     const assetClip=base.animations.find(c=>c.name===name)
-    const source=petClip||activityMotion||(name==='drink_tea'?makeSeatedTea(base.animations):name==='watch_movie'?makeMovieWatch(assetClip):assetClip)
+    const callPose=callMotions?.animations.find(a=>a.name===(speaking?'call_speak':'call_listen'))
+    const source=callPose||petClip||activityMotion||(name==='drink_tea'?makeSeatedTea(base.animations):name==='watch_movie'?makeMovieWatch(assetClip):assetClip)
     if(!source)return
     actor.heightRig.restore()
     restoreFaceBindings(actor.bindings)
@@ -564,6 +598,13 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
         actor.mixer.update(0)
       }
       if(Number.isFinite(phase)){next.time=MathUtils.clamp(phase,0,.999)*source.duration;actor.mixer.update(0)}
+      if(callPose){
+        next.paused=Number.isFinite(callReview?.phase)
+        if(next.paused){
+          next.time=MathUtils.clamp(callReview.phase,0,.999)*source.duration
+          actor.mixer.update(0)
+        }
+      }
       customControl.current?.restore()
       sampleFaceBindings(actor.bindings)
       if(actor.chest)actor.chestBase.copy(actor.chest.quaternion)
@@ -578,14 +619,15 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     if(oldAction)next.crossFadeFrom(oldAction,.22,false)
     else if(sameActor&&previous.next!==next)previous.next.stop()
     if(Number.isFinite(phase))next.time=MathUtils.clamp(phase,0,.999)*source.duration
-    next.paused=Boolean(seatedPet&&petStill)
+    if(callPose&&Number.isFinite(callReview?.phase))next.time=MathUtils.clamp(callReview.phase,0,.999)*source.duration
+    next.paused=Boolean(seatedPet&&petStill||callPose&&Number.isFinite(callReview?.phase))
     active.current={actor,next,oldAction,station,fadeLeft:.22,petReplay}
     actor.mixer.update(.001)
     customControl.current?.restore()
     sampleFaceBindings(actor.bindings)
     if(actor.chest)actor.chestBase.copy(actor.chest.quaternion)
     actor.heightRig.apply(avatar.height,{station,moving:false})
-  },[actor,base,wanted,manifest,phase,station,activityMotion,travelling,journey?.settled,petClip,seatedPet,petStill,petReplay,avatar.height])
+  },[actor,base,wanted,manifest,phase,station,activityMotion,travelling,journey?.settled,petClip,seatedPet,petStill,petReplay,avatar.height,call,callMotions,callReview,speaking])
   useEffect(()=>{onReady?.()},[actor,onReady])
   const auditAppearance=(node,blink)=>{
     node.dataset.customFace=customControl.current?'active':needsFace?'loading':'default'
@@ -621,7 +663,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     restoreFaceBindings(actor.bindings)
     if(actor.chest)actor.chest.quaternion.copy(actor.chestBase)
     const moving=life.frame(step,gl)
-    if(!moving&&pack&&!reducedMotion.current){
+    if(!call&&!moving&&pack&&!reducedMotion.current){
       const id=reviewGesture?'review':speaking?speechCue?.id:null
       const nextName=reviewGesture??gestureFor(speechCue?.emotion,speechCue?.id,['room','preview'].includes(station))
       if(id!=null&&gesture.current?.id!==id){
@@ -665,17 +707,32 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     const motion=actor.face.step(dt,readSpeechLevel(),reducedMotion.current)
     const emotionTarget=reviewEmotion??(speaking&&!moving?speechCue?.emotion:null)
     const weights=blend.step(emotionControl.current?emotionTarget:null,step)
-    emotionControl.current?.set(weights)
+    if(call&&speaking&&visemeLayer.current){
+      emotionControl.current?.set({...weights,joy:weights.joy*.54,shySmile:weights.shySmile*.64,surprise:weights.surprise*.37,sadness:weights.sadness*.65})
+    }else emotionControl.current?.set(weights)
     // The Blender surprise key opens the jaw on its own. Leave room for
     // animated syllables, without stacking two full-open shapes.
     const jaw=1-.48*weights.surprise
-    if(reviewEmotion||reviewFaceStill){
+    if(reviewEmotion||reviewFaceStill||callReview?.mouth){
       motion.blinkLeft=motion.blinkRight=0
     }
     if(reviewEmotion)motion.smile=0 // Isolate the stock expression from the entrance greeting.
     const originalOpen=motion.open
     motion.open*=jaw
-    applyFaceMotion(actor.bindings,motion,speaking,wanted==='talk',greeting)
+    let mouth
+    if(call&&visemeLayer.current){
+      const forced=callReview?.mouth
+      mouth=forced?{from:forced,to:forced,mix:1}:speaking?(readSpeechVisemes()??silentClock.read()):null
+      for(const id of visemeNames)mouthWeights[id]=0
+      if(mouth){
+        mouthWeights[mouth.from]+=1-mouth.mix
+        mouthWeights[mouth.to]+=mouth.mix
+      }else mouthWeights.Rest=1
+      visemeLayer.current.set(mouthWeights)
+      motion.open=motion.wide=motion.round=0
+      motion.smile=forced?0:speaking?.02:Math.max(.073,motion.smile*.25)
+    }
+    applyFaceMotion(actor.bindings,motion,speaking||Boolean(call&&visemeLayer.current),wanted==='talk',greeting)
     motion.open=originalOpen
     const cueLook=emotionLook(weights)
     const blink=1-Math.max(motion.blinkLeft,motion.blinkRight)
@@ -702,6 +759,17 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
         gl.domElement.dataset.lifeGaze=actor.gaze.value.toArray().map(n=>n.toFixed(3)).join(',')
       }
       if(g?.action.isScheduled())gl.domElement.dataset.lifeGesture=g.name+':'+g.action.time.toFixed(3)
+    }
+    if(call&&import.meta.env.VITE_V24_REVIEW==='1'){
+      const d=gl.domElement.dataset
+      d.callViseme=mouth?.to??'Rest'
+      d.callVisemes=visemeLayer.current?.mapped.Body>0?'active':'loading'
+      d.callMouthWeights=visemeNames.map(k=>mouthWeights[k].toFixed(3)).join(',')
+      d.callSpeaking=String(speaking)
+      d.callMotion=active.current?.next?.getClip().name??''
+      d.callMotionTime=(active.current?.next?.time??0).toFixed(3)
+      d.callTriangles=String(gl.info.render.triangles)
+      d.callBlink=motion.blinkLeft.toFixed(3)
     }
     if(actor.chest){
       actor.chestBase.copy(actor.chest.quaternion)

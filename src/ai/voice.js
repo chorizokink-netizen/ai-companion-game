@@ -1,5 +1,6 @@
 import {speechTag} from './companion.js';
 import {nativePlugin} from './platform.js';
+import {createVisemeClock,estimateVisemes,normalizeVisemeTimings,sampleVisemes} from './visemes.js';
 import {idleSpeech, pcmSpeechLevel, primeVoiceContext, pronunciationEstimate, voiceContext} from './speech-level.js';
 
 const remove=handle=>Promise.resolve(handle?.remove()).catch(()=>{});
@@ -64,12 +65,13 @@ function speakNative(plugin,line,lang,{onStart,onEnd,onError}){
   const handles=[];
   let active=true;
   const envelope=pronunciationEstimate(line);
+  const mouth=createVisemeClock(line,lang);
   const cancel=()=>{
     if(!active)return;
-    active=false;envelope.stop();handles.splice(0).forEach(remove);
+    active=false;envelope.stop();mouth.stop();handles.splice(0).forEach(remove);
     if(playback?.requestId===requestId)playback=null;
   };
-  playback={requestId,cancel,plugin,read:envelope.read};
+  playback={requestId,cancel,plugin,read:envelope.read,readVisemes:mouth.read};
   const finish=(error)=>{
     if(!active)return;
     cancel();
@@ -85,7 +87,7 @@ function speakNative(plugin,line,lang,{onStart,onEnd,onError}){
   (async()=>{
     try{
       await Promise.all([
-        add('speechStart',()=>{envelope.start();onStart?.()}),
+        add('speechStart',()=>{envelope.start();mouth.start();onStart?.()}),
         add('speechEnd',()=>finish()),
         add('speechError',data=>finish(data?.error||'speech-error'))
       ]);
@@ -115,6 +117,8 @@ export function unlockSpeech(){
     engine.speak(unlock);
   }catch{}
 }
+export function readSpeechVisemes(){return playback?.readVisemes?.()??null}
+
 export function readSpeechLevel(){
   return playback?.read?.() ?? idleSpeech;
 }
@@ -124,10 +128,11 @@ function speakBrowser(line,lang,{onStart,onEnd,onError}){
   const engine=host?.speechSynthesis;
   if(!engine||!host.SpeechSynthesisUtterance)return false;
   const envelope=pronunciationEstimate(line);
+  const mouth=createVisemeClock(line,lang);
   let utterance;
-  const task={read:envelope.read,cancel(){
+  const task={read:envelope.read,readVisemes:mouth.read,cancel(){
     if(playback===task)playback=null;
-    envelope.stop();
+    envelope.stop();mouth.stop();
     if(utterance)utterance.onstart=utterance.onend=utterance.onerror=utterance.onboundary=null;
   }};
   try{
@@ -138,8 +143,8 @@ function speakBrowser(line,lang,{onStart,onEnd,onError}){
     utterance.rate=.9;
     const voice=engine.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));
     if(voice)utterance.voice=voice;
-    utterance.onstart=()=>{if(playback===task){envelope.start();onStart?.()}};
-    utterance.onboundary=e=>{if(playback===task&&e.name!=='sentence')envelope.boundary(e.charIndex)};
+    utterance.onstart=()=>{if(playback===task){envelope.start();mouth.start();onStart?.()}};
+    utterance.onboundary=e=>{if(playback===task&&e.name!=='sentence'){envelope.boundary(e.charIndex);mouth.boundary(e.charIndex)}};
     utterance.onend=()=>{if(playback===task){task.cancel();onEnd?.()}};
     utterance.onerror=e=>{
       if(playback!==task)return;
@@ -153,14 +158,17 @@ function speakBrowser(line,lang,{onStart,onEnd,onError}){
   }catch{task.cancel();return false}
 }
 
-function speakWave(wave, fallback, {onStart,onEnd,onError}){
+function speakWave(wave, fallback, {onStart,onEnd,onError,text,lang,visemes}){
   let ctx;
   try{ctx=voiceContext()}catch{return false}
   if(!ctx)return false;
-  let source,analyser,started=false,timer;
+  let source,analyser,started=false,timer,startTime=0,rate=1;
+  const timed=normalizeVisemeTimings(visemes),estimated=estimateVisemes(text,lang);
+  const shapes=timed??estimated.spans;
   const state={source:'pcm',level:0};
   const samples=new Float32Array(512);
   const task={
+    readVisemes(){return started?sampleVisemes(shapes,(ctx.currentTime-startTime)*1000*rate):null},
     read(){
       if(!started||ctx.state!=='running')return idleSpeech;
       analyser.getFloatTimeDomainData(samples);
@@ -203,7 +211,9 @@ function speakWave(wave, fallback, {onStart,onEnd,onError}){
       source.connect(analyser);
       analyser.connect(ctx.destination);
       source.onended=()=>{if(playback===task){task.cancel();onEnd?.()}};
-      source.start();
+      rate=timed?1:estimated.duration/Math.max(1,buffer.duration*1000);
+      startTime=ctx.currentTime;
+      source.start(startTime);
       started=true;
       onStart?.();
     }catch{
@@ -215,7 +225,7 @@ function speakWave(wave, fallback, {onStart,onEnd,onError}){
   return true;
 }
 
-export function speakLine(line,lang,{onStart,onEnd,onError,wave}={}){
+export function speakLine(line,lang,{onStart,onEnd,onError,wave,visemes}={}){
   const handlers={onStart,onEnd,onError};
   const plugin=nativePlugin('CompanionSpeech');
   const previous=playback;
@@ -223,7 +233,7 @@ export function speakLine(line,lang,{onStart,onEnd,onError,wave}={}){
   if(previous?.plugin?.stopSpeaking)call(()=>previous.plugin.stopSpeaking()).catch(()=>{});
   if(previous&&!previous.plugin)globalThis.window?.speechSynthesis?.cancel();
   const fallback=()=>plugin?.speak?speakNative(plugin,line,lang,handlers):speakBrowser(line,lang,handlers);
-  return wave&&speakWave(wave,fallback,handlers)||fallback();
+  return wave&&speakWave(wave,fallback,{...handlers,text:line,lang,visemes})||fallback();
 }
 export function startRecognition(lang,{onText,onStart,onEnd,onError}){
   const plugin=nativePlugin('CompanionSpeech');
