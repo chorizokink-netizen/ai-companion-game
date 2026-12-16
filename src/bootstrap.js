@@ -4,9 +4,9 @@ import {registerPwa} from './pwa.js';
 import {uiLanguage} from './ui/preferences.js';
 
 const copy={
-  uk:['Як на пристрої','Мова інтерфейсу','ПЕРЕД ТИМ ЯК УВІЙТИ','Тихий вечір починається тут.','Затишна кімната і віртуальний компаньйон. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.','Мені є 18','Мені немає 18','Гру можна відкрити, лише якщо тобі є 18 років.','Завантажуємо 3D-сцену','Оновлено','Не вдалося завантажити гру. Онови сторінку.'],
-  pl:['Jak na urządzeniu','Język interfejsu','ZANIM WEJDZIESZ','Spokojny wieczór zaczyna się tutaj.','Przytulny pokój i wirtualny towarzysz. Demo dla dorosłych, bez scen seksualnych. Nie zastępuje kontaktu z ludźmi ani profesjonalnej pomocy.','Mam co najmniej 18 lat','Nie mam 18 lat','Gra jest dostępna tylko dla osób pełnoletnich.','Wczytujemy scenę 3D','Zaktualizowano','Nie udało się wczytać gry. Odśwież stronę.'],
-  en:['Follow device','Interface language','BEFORE YOU ENTER','A quiet evening starts here.','A cosy room and a virtual companion. A demo for adults, with no sexual scenes. It does not replace human connection or professional help.','I’m 18 or older','I’m under 18','You must be 18 or older to play.','Loading the 3D scene','Updated','Could not load the game. Reload the page.']
+  uk:['Як на пристрої','Мова інтерфейсу','ПЕРЕД ТИМ ЯК УВІЙТИ','Тихий вечір починається тут.','Відеорозмова з віртуальним компаньйоном. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.','Мені є 18','Мені немає 18','Гру можна відкрити, лише якщо тобі є 18 років.','Завантажуємо 3D-сцену','Оновлено','Не вдалося завантажити гру. Онови сторінку.'],
+  pl:['Jak na urządzeniu','Język interfejsu','ZANIM WEJDZIESZ','Spokojny wieczór zaczyna się tutaj.','Rozmowa wideo z wirtualnym towarzyszem. Demo dla dorosłych, bez scen seksualnych. Nie zastępuje kontaktu z ludźmi ani profesjonalnej pomocy.','Mam co najmniej 18 lat','Nie mam 18 lat','Gra jest dostępna tylko dla osób pełnoletnich.','Wczytujemy scenę 3D','Zaktualizowano','Nie udało się wczytać gry. Odśwież stronę.'],
+  en:['Follow device','Interface language','BEFORE YOU ENTER','A quiet evening starts here.','A video call with a virtual companion. A demo for adults, with no sexual scenes. It does not replace human connection or professional help.','I’m 18 or older','I’m under 18','You must be 18 or older to play.','Loading the 3D scene','Updated','Could not load the game. Reload the page.']
 };
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('tykho:'+k))??f}catch{return f}};
 const write=(k,v)=>{try{localStorage.setItem('tykho:'+k,JSON.stringify(v))}catch{}};
@@ -30,7 +30,8 @@ async function start(){
   const c=renderCopy();
   $('entry-gate').hidden=true;
   $('entry-splash').hidden=false;
-  const saved=read('avatar',null);
+  const previous=read('avatar',null);
+  const saved=previous?{gender:previous.gender==='male'?'male':'female',hair:previous.gender==='male'?'crop':'bob',outfit:'sport'}:null;
   const portrait=portraitSource(saved);if(portrait)$('entry-portrait').src=portrait;
   preloadSelection(saved);
   stopPwa();

@@ -148,3 +148,27 @@ The simulated sweater and long-sleeve shells derive from the listed CC0 `male_ca
 The v9 forehead coverage atlas and card shaping, separated hand sculpt, and
 standing/seated motion updates are original Blender-authored CC0 additions to
 the previously listed assets.
+## v24 Call portrait (CC0 1.0)
+
+The [v24 2K call face maps](characters/CALL-FACE-V24.md) and
+[call motion](CALL-MOTION-V24.md) are original Blender-authored CC0
+assets. The [viseme pack](characters/VISEMES-V24.md) uses the already
+licensed MPFB2 stock speech positions and authored Blender retargeting
+on the existing CC0 head meshes. The sports knit and hair retain
+their licenses above.
+
+## v25 Call surface (CC0 1.0)
+
+`call-surface-man-v25.json`, `call-surface-woman-v25.json` and
+`call-brow-fibres-v25.png` are original Blender-authored CC0 derivatives of
+the existing CC0 call actor, sports knit and MakeHuman/MPFB2 face. No new
+third-party images or generated artwork. The 2K v24 detail maps stay intact.
+
+Replay from the repository root with the locked Node dependencies:
+
+```sh
+node assets-src/call-surface-v25.mjs /tmp/call-v25-input.json
+blender -b --factory-startup --threads 3 --python-exit-code 1 \
+  --python assets-src/characters/call_surface_v25.py -- /tmp/call-v25-input.json public/models
+python assets-src/manifest-call-v25.py
+```

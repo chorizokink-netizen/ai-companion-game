@@ -42,6 +42,8 @@ const portraitCamera = {eye:[.062,1.654,2.823],focus:[-.158,1.618,2.06],fov:30}
 // Keep the lens directly in front of the avatar's eyes; frame the head and
 // shoulders a little below that line rather than looking down from above.
 const callCamera = {eye:[-.16,1.65,3.06],focus:[-.16,1.56,2.01],fov:35}
+// A brief wider opening shot keeps the raised palm in the portrait viewport.
+const greetingCamera = {eye:[-.34,1.70,4.16],focus:[-.34,1.44,2.01],fov:42}
 const teaSeat = [2.20,.008,-1.17]
 const teaYaw = -.16
 
@@ -59,6 +61,49 @@ function Frame({settings,revision}) {
     camera.updateMatrixWorld()
     revision.current.key++
   },[settings,size.width,size.height,camera,revision])
+  return null
+}
+
+function CallFrame({greeting}) {
+  const {size,camera}=useThree()
+  const framing=useRef(null)
+  const target=greeting?greetingCamera:callCamera
+  const aspect=size.width/Math.max(1,size.height)
+  const lens=target.fov+Math.max(0,.61-aspect)*16
+  useLayoutEffect(()=>{
+    if(!framing.current){
+      framing.current={look:new Vector3(...target.focus),goal:new Vector3(...target.focus)}
+      camera.position.set(...target.eye)
+      camera.lookAt(...target.focus)
+      camera.fov=lens
+      camera.updateProjectionMatrix()
+    }
+    else framing.current.goal.set(...target.focus)
+  },[camera,target,lens])
+  useFrame((_,dt)=>{
+    const current=framing.current
+    if(!current)return
+    const [x,y,z]=target.eye
+    if(Math.abs(camera.position.x-x)+Math.abs(camera.position.y-y)+Math.abs(camera.position.z-z)+Math.abs(camera.fov-lens)<.001)return
+    const t=1-Math.exp(-Math.min(dt,.08)*7)
+    camera.position.x+=(x-camera.position.x)*t
+    camera.position.y+=(y-camera.position.y)*t
+    camera.position.z+=(z-camera.position.z)*t
+    current.look.lerp(current.goal,t)
+    camera.lookAt(current.look)
+    camera.fov+=(lens-camera.fov)*t
+    camera.updateProjectionMatrix()
+  })
+  return null
+}
+
+// Review builds count actual renderer submissions. A positive frame priority
+// replaces, rather than adds to, R3F's own automatic render for this canvas.
+function CallReviewFrames({ready}) {
+  useFrame(({gl,scene,camera})=>{
+    gl.render(scene,camera)
+    if(ready&&gl.info.render.calls>0)gl.domElement.__callRenderedFrames=(gl.domElement.__callRenderedFrames??0)+1
+  },1)
   return null
 }
 
@@ -313,7 +358,13 @@ function CallTint(){
         }`}/>
   </mesh>
 }
-function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail,fastLighting,firstPass,call}){
+function BlurredCallRoom(){
+  const manifest=use(getManifest())
+  const image=useTexture(modelUrl(manifest,manifest.call.background))
+  useLayoutEffect(()=>{image.colorSpace=SRGBColorSpace;image.needsUpdate=true},[image])
+  return <primitive object={image} attach="background"/>
+}
+function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail,fastLighting,firstPass,call,leanCall}){
   const scene=activities[activity]??activities.room
   const anchor=manifest.room.anchors[scene.anchor]
   const male=avatar?.gender==='male'||avatar?.gender==='man'
@@ -324,9 +375,9 @@ function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail,fast
   if(!preview&&activity==='tea')yaw=teaYaw
   if(call)yaw=0
   // In the close-up the audio envelope, not the fixed talk animation, owns the mouth.
-  const clip=call?'idle':preview||activity==='room'?(speaking?'talk':'idle'):scene.clip
+  const clip=call?(call.greeting?'wave':'idle'):preview||activity==='room'?(speaking?'talk':'idle'):scene.clip
   return <group position={pos} rotation={[0,yaw,0]}>
-    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={call?'call':preview?'preview':activity} call={call} greeting={greeting} lowDetail={lowDetail} fastLighting={fastLighting} firstPass={firstPass}/>
+    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={call?'call':preview?'preview':activity} call={call} greeting={greeting} lowDetail={lowDetail} fastLighting={fastLighting} firstPass={firstPass} leanCall={leanCall}/>
   </group>
 }
 function Ready({notify}) {
@@ -370,7 +421,7 @@ function Backdrop({manifest,activity,revision,onLoaded}){
     <LivingBackdrop/>
   </>
 }
-function Scene({avatar,activity,speaking,preview,world,roomAllowed,onFirstFrame,onLoaded,revision,contactShade,lowDetail,fastLighting,firstPass,call}){
+function Scene({avatar,activity,speaking,preview,world,roomAllowed,onFirstFrame,onLoaded,revision,contactShade,lowDetail,fastLighting,firstPass,call,leanCall}){
   const manifest=use(getManifest())
   return <>
     {!world&&!call&&<Platform simple={firstPass}/>}
@@ -380,7 +431,7 @@ function Scene({avatar,activity,speaking,preview,world,roomAllowed,onFirstFrame,
     {world&&!preview&&!call&&activity==='movie'&&<MovieScreen/>}
     {world&&!call&&contactShade&&['room','cook','paint'].includes(activity)&&
       <ContactShade anchor={manifest.room.anchors[activities[activity].anchor].position}/>}
-    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={!world} greeting={!call&&activity==='room'&&world} lowDetail={world&&lowDetail} call={call} fastLighting={fastLighting} firstPass={firstPass}/>
+    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={!world} greeting={call?Boolean(call.greeting):activity==='room'&&world} lowDetail={(world||call)&&lowDetail} call={call} fastLighting={fastLighting} firstPass={firstPass} leanCall={leanCall}/>
     <Ready notify={onFirstFrame}/>
     <CapturePortrait avatar={avatar} enabled={!call&&!world&&!fastLighting}/>
   </>
@@ -437,7 +488,7 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
     a=requestAnimationFrame(()=>{b=requestAnimationFrame(()=>setRoomAllowed(true))})
     return ()=>{cancelAnimationFrame(a);cancelAnimationFrame(b)}
   },[avatarReady,preview,portrait,inCall])
-  const wantsRoom=inCall||!preview||portrait, world=wantsRoom&&roomLoaded
+  const wantsRoom=!inCall&&(!preview||portrait), world=wantsRoom&&roomLoaded
   const ready=avatarReady&&(!wantsRoom||world)
   useLayoutEffect(()=>{
     revision.current.ready=ready
@@ -451,28 +502,30 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
   // The actual selected avatar is drawn before the portrait fades; normal
   // resolution, lighting and soft hair edges return after that first draw.
   const touchWeb=touch&&!globalThis.Capacitor?.isNativePlatform?.()
-  const firstPass=touchWeb&&!fullLighting
+  const firstPass=(inCall||touchWeb)&&!fullLighting
   // The head and shoulders fill this frame; DPR alone cannot keep full PBR
   // shading above budget on slower WebKit devices. Keep the existing lightweight
   // avatar shader as a second quality lever without changing the model or morphs.
-  const fastLighting=(!world&&touch&&!fullLighting)||(world&&mobileRoom&&pixelRatio<=(inCall?.80:.68))
+  const fastLighting=firstPass||(!world&&touch&&!fullLighting)||(mobileRoom&&((inCall&&pixelRatio<=.80)||(world&&pixelRatio<=.68)))
   const settings=inCall?callCamera:world?(preview?portraitCamera:(activities[activity]??activities.room)):previewCamera
   return <div className="companion-canvas" data-call-scene={inCall?'true':undefined} data-portrait-light={preview&&portrait?'room':undefined} data-avatar-ready={avatarReady?'true':'false'} data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden',position:'relative'}} role={preview?'group':'img'}
     aria-label={preview||inCall?t('Тривимірний персонаж'):activityLabel||t('3D-кімната')}>
     <SceneBoundary fallback={<Fallback t={t}/>}>
-      <Canvas key={inCall?'call':mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[pixelTiers.at(-1),firstPass?.68:preview&&!inCall?pixelTiers[0]:pixelRatio]} shadows={false}
+      <Canvas key={inCall?'call':mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[inCall?callPixelTiers.at(-1):pixelTiers.at(-1),firstPass?(inCall?.50:.68):preview&&!inCall?pixelTiers[0]:pixelRatio]} shadows={false}
         style={{width:'100%',height:'100%',touchAction:'auto'}}
-        gl={{alpha:false,antialias:!mobileRoom&&!touchWeb,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
-        {inCall&&<CallTint/>}
+        gl={{alpha:false,antialias:!inCall&&!mobileRoom&&!touchWeb,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
+        {inCall&&!firstPass&&<CallTint/>}
         <color attach="background" args={[inCall?'#514740':!world?'#36564e':'#625950']}/>
+        {inCall&&<Suspense fallback={null}><BlurredCallRoom/></Suspense>}
         <MobileFrameBudget call={inCall} enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
-        <Frame settings={settings} revision={revision}/><Lights preview={!world||inCall} movie={world&&!preview&&!inCall&&activity==='movie'}/>
+        {inCall?<CallFrame greeting={Boolean(call.greeting)}/>:<Frame settings={settings} revision={revision}/>}<Lights preview={!world||inCall} movie={world&&!preview&&!inCall&&activity==='movie'}/>
         <Suspense fallback={null}>
-          <Scene call={call} avatar={avatar} activity={activity} speaking={inCall?call.phase==='speaking':speaking} preview={preview} world={world} roomAllowed={roomAllowed&&wantsRoom} onFirstFrame={onFirstFrame} onLoaded={onLoaded} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80} firstPass={firstPass} fastLighting={fastLighting}/>
+          <Scene call={call} avatar={avatar} activity={activity} speaking={inCall?call.phase==='speaking':speaking} preview={preview} world={world} roomAllowed={roomAllowed&&wantsRoom} onFirstFrame={onFirstFrame} onLoaded={onLoaded} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80} firstPass={firstPass} fastLighting={fastLighting} leanCall={inCall&&mobileRoom&&pixelRatio<=.54}/>
         </Suspense>
         {world&&(!preview||inCall)&&<StaticRoomPass revision={revision} focusDistance={inCall?.94:0}/>}
+        {inCall&&import.meta.env.MODE==='review'&&<CallReviewFrames ready={ready}/>}
       </Canvas>
-      <SceneLoading ready={avatarReady} image={portraitSource(avatar)} t={t}/>
+      {inCall?(avatarReady?null:<img className="scene-startup-portrait call-portrait" src={portraitSource(avatar)} alt=""/>):<SceneLoading ready={avatarReady} image={portraitSource(avatar)} t={t}/>}
     </SceneBoundary>
     {preview&&!inCall&&ready&&<button type="button" className="ic stage-home" aria-label={t('Великий план обличчя')}
       aria-pressed={portrait} title={t('Великий план обличчя')} onClick={()=>setPortrait(show=>!show)}>

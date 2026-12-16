@@ -33,7 +33,9 @@ const dimensions=(bytes)=>{
 };
 const checkImage=(label,bytes)=>{
   const size=dimensions(bytes);
-  if(size.some(n=>n<1||n>manifest.textureMaxDimension))throw new Error(label+': '+size.join(' x '));
+  const atlas=Object.values(manifest.call?.faceAtlas??{}).includes(label)
+  const max=atlas?manifest.call.faceResolution:manifest.textureMaxDimension
+  if(size.some(n=>n<1||n>max)||atlas&&!size.every(n=>n===max))throw new Error(label+': '+size.join(' x '));
 };
 // Frozen WebKit-v8 byte budget: one actor + selected outfit + room.
 const baselineV8={
@@ -56,7 +58,7 @@ for(const [file,declared] of Object.entries(manifest.files)){
     const position=gltf.accessors[primitive.attributes.POSITION];
     const index=gltf.accessors[primitive.indices];
     const compressed=a=>gltf.bufferViews[a?.bufferView]?.extensions?.[manifest.meshCompression];
-    if(!compressed(position)||!compressed(index))throw new Error(file+': uncompressed mesh '+mesh.name);
+    if(!compressed(position)||(primitive.mode!==0&&!compressed(index)))throw new Error(file+': uncompressed mesh '+mesh.name);
   }
   for(const image of gltf.images??[]){
     const view=gltf.bufferViews[image.bufferView],offset=jsonEnd+8+(view.byteOffset??0);
@@ -117,7 +119,7 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
     if(triangles!==declared)throw Error(sex+' '+style+': stale hair triangle budget');
     counts.push(triangles);
   }
-  if(materials.size!==1)throw Error(sex+': grooms should share one material');
+  if(materials.size<1||materials.size>(sex==='man'?2:1))throw Error(sex+': unexpected groom material count');
   const proxy=model.nodes.find(n=>n.name==='Male_Beard_V6');
   const beard=proxy?model.meshes[proxy.mesh].primitives.reduce((t,p)=>t+model.accessors[p.indices].count/3,0):0;
   if(beard!==(spec.beardProxyTriangles??0))throw Error(sex+': stubble proxy geometry budget stale');
@@ -128,4 +130,24 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
     Math.max(...Object.values(spec.outfits).map(({file})=>manifest.files[file].bytes));
   if(bytes>9_400_000)throw Error(sex+': avatar, room and props exceed 9.4 MB');
   console.log(sex+': '+total+' active triangles, '+cold+' cold GLB bytes, '+bytes+' with all activities available');
+}
+
+if(manifest.call){
+  const c=manifest.call, p=parsed[c.visemes], motion=parsed[c.motion], expression=parsed[c.expressions]
+  const labels=['A','E','I','O','U','MBP','FV','Rest'].map(x=>'Viseme_'+x)
+  for(const name of ['FaceVisemesWomanBody','FaceVisemesManBody']){
+    const node=p.nodes.find(n=>n.name===name)
+    const keys=p.meshes[node?.mesh]?.extras?.targetNames
+    if(!keys||labels.some(k=>!keys.includes(k)))throw Error('Missing call mouth shape '+name)
+  }
+  if(motion.animations?.map(a=>a.name).sort().join()!=='call_listen,call_speak'||
+    !expression.nodes.some(n=>n.name==='FaceExpressionsManBody')||
+    !expression.nodes.some(n=>n.name==='FaceExpressionsWomanBody'))throw Error('Incomplete portable call assets')
+  for(const [sex,spec] of Object.entries(manifest.characters)){
+    const paths=[spec.file,spec.outfits[c.portraitOutfit].file,c.faceAtlas[sex],c.surface[sex],c.motion,c.visemes,c.expressions,
+      spec.hairStyles[spec.default.hair].file,sex==='man'?c.browFibres:null].filter(Boolean)
+    const size=[...new Set(paths)].reduce((bytes,f)=>bytes+manifest.files[f].bytes,0)
+    if(size>c.headByteCap)throw Error(sex+' portrait payload exceeds '+c.headByteCap)
+    console.log(sex+': '+size+' B call portrait model and face assets')
+  }
 }
