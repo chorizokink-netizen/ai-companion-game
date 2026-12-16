@@ -105,7 +105,7 @@ function talkingHeadRendererOptions(){
       .replace('const dracoLoader = new DRACOLoader();', "const { DRACOLoader } = await import('three/addons/loaders/DRACOLoader.js'); const dracoLoader = new DRACOLoader();")
       .replace(target,"new THREE.WebGLRenderer({ antialias: this.opt.modelAntialias !== false, alpha: this.opt.modelAlpha !== false, powerPreference: 'high-performance' })")
       .replace('await loader.loadAsync( avatar.url, onprogress )',
-        "await (avatar.buffer ? loader.parseAsync(avatar.buffer, new URL('.', new URL(avatar.url, document.baseURI)).href) : loader.loadAsync(avatar.url, onprogress))")
+        "avatar.gltf ?? await loader.loadAsync(avatar.url, onprogress)")
       .replace(environment,block=>"if (this.opt.modelEnvironment !== false) { "+block+" pmremGenerator.dispose(); }"),map:null};
   }};
 }

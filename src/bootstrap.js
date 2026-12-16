@@ -36,7 +36,7 @@ async function start(){
   preloadSelection(saved);
   stopPwa();
   // Start evaluating the engine in parallel with React for returning callers.
-  if(saved)void import('./TalkingHeadScene.jsx').catch(()=>{});
+  if(saved)void import('./TalkingHeadScene.jsx').then(scene=>scene.warmCallAvatar(saved.gender),()=>{});
   try{const entry=await import('./main.jsx');performance.mark('tykho:main-ready');entry.mountGame()}
   catch{const status=$('entry-loading');status.dataset.failed='';status.textContent=c[10]}
 }

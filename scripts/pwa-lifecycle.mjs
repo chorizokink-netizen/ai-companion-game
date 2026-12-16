@@ -40,6 +40,7 @@ try {
   if(process.env.PWA_DEBUG){tab.on('pageerror',console.error);tab.on('console',m=>console.log('PWA browser',m.text()));}
   await tab.goto(url);
   await tab.getByRole('button',{name:'Мені є 18',exact:true}).click();
+  await tab.locator('button[data-persona="female"]').click();
   await tab.locator('.companion-canvas[data-avatar-ready="true"] canvas').waitFor();
   await tab.waitForFunction(() => !!navigator.serviceWorker.controller, {timeout:30000});
   const first = await tab.evaluate(() => new Promise(resolve=>{
@@ -51,15 +52,20 @@ try {
   await tab.waitForFunction(id=>localStorage.getItem('tykho:pwa-release')===id,first);
   assert.equal(await tab.locator('[data-update-notice]').count(),0);
   const avatar={...initialAvatar,gender:'male',hair:'sweep',outfit:'hoodie'};
-  const optionalOutfit = await tab.evaluate(async()=>{
-    const m=await fetch('models/manifest.json?v=11').then(r=>r.json());
-    const file=m.characters.man.outfits.hoodie.file;
-    const url='models/'+file+'?v='+m.files[file].sha256.slice(0,12);
-    const response=await fetch(url);
-    if(!response.ok)throw Error('Optional outfit unavailable before update');
-    const size=(await response.arrayBuffer()).byteLength;
-    return {url,size};
+  const install = await tab.evaluate(async()=>{
+    const manifest=await fetch('manifest.webmanifest').then(r=>r.json());
+    const plan=JSON.parse(document.getElementById('boot-plan').textContent);
+    return {name:manifest.name,display:manifest.display,color:manifest.theme_color,
+      appleName:document.querySelector('meta[name=apple-mobile-web-app-title]').content,
+      appleBar:document.querySelector('meta[name=apple-mobile-web-app-status-bar-style]').content,
+      icons:manifest.icons.map(icon=>icon.sizes),models:Object.values(plan.callModels)};
   });
+  assert.equal(install.name,'Тихо вдома');
+  assert.equal(install.appleName,install.name);
+  assert.equal(install.display,'standalone');
+  assert.equal(install.color,'#191c18');
+  assert.equal(install.appleBar,'black-translucent');
+  assert.deepEqual(install.icons,['192x192','512x512']);
   await tab.evaluate(avatar => {
     window.gameInProgress=true;
     localStorage.setItem('tykho:age','true');
@@ -95,22 +101,13 @@ try {
     assert.equal(await notice.isVisible(),true);
     await tab.screenshot({path:process.env.PWA_SCREENSHOT,type:'jpeg',quality:92,animations:'disabled'});
   }
-  const results = await tab.evaluate(async () => {
-    const manifest = await fetch('models/manifest.json?v=11').then(r=>r.json());
-    const files=[manifest.room.file,manifest.room.lightmap.file,manifest.room.windowView.file,
-      manifest.interactionProps.file,manifest.characters.woman.file,
-      manifest.characters.woman.outfits[manifest.characters.woman.default.outfit].file,
-      manifest.characters.man.file,manifest.characters.man.outfits.hoodie.file,manifest.characters.man.hairStyles.sweep.file];
-    return Promise.all(files.map(async file => {
-      const response = await fetch('models/'+file+'?v='+manifest.files[file].sha256.slice(0,12));
-      return response.ok && (await response.arrayBuffer()).byteLength === manifest.files[file].bytes;
+  const results = await tab.evaluate(async models => {
+    return Promise.all([...models,'models/call-background.webp'].map(async file => {
+      const response=await fetch(file);
+      return response.ok && (await response.arrayBuffer()).byteLength>0;
     }));
-  });
-  assert.ok(results.every(Boolean), 'room, props, and default avatar are available offline');
-  assert.equal(await tab.evaluate(async ({url})=>{
-    const response=await fetch(url);
-    return response.ok ? (await response.arrayBuffer()).byteLength : -1;
-  },optionalOutfit),optionalOutfit.size,'reused version-matched optional outfit stays offline');
+  },install.models);
+  assert.ok(results.every(Boolean), 'both cast models and the backdrop are available offline');
   await tab.reload();
   await tab.waitForFunction(() => !!navigator.serviceWorker.controller);
   await tab.waitForTimeout(500);

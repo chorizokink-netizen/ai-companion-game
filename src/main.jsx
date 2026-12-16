@@ -60,7 +60,7 @@ function App(){
        </button>})}
      </div>
    </main>:<VideoCall avatar={selected(gender,lang)} Room={Room} language={lang} region={prefs.region} t={t} onUnderage={deny}/>}
-   {notice&&<p className="entry-toast call-release" role="status">{t('Оновлено')}</p>}
+   {notice&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
  </>;
 }
 export function mountGame(){createRoot(document.getElementById('root')).render(<App/>);}

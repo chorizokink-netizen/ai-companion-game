@@ -1,5 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
 import {Euler,MeshLambertMaterial,Quaternion,Vector3} from 'three';
 import {createPortraitRender,portraitBudget} from './portrait-render.js';
@@ -226,6 +228,27 @@ function assetPath(sex){
  catch{return 'avatars/'+(sex==='male'?'marko':'mira')+'.glb'}
 }
 
+// The shell can start parsing while React loads, not after its first render.
+const startupParses=new Map();
+export function warmCallAvatar(sex){
+ const key=sex==='male'?'male':'female';
+ if(startupParses.has(key))return;
+ const url=assetPath(key);
+ const pending=readStartupAsset(url).then(bytes=>{
+   performance.mark('tykho:avatar-bytes-ready');
+   return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+     .parseAsync(bytes,new URL('.',new URL(url,document.baseURI)).href);
+ });
+ startupParses.set(key,pending);
+ void pending.catch(()=>{if(startupParses.get(key)===pending)startupParses.delete(key)});
+}
+function callAsset(sex){
+ warmCallAvatar(sex);
+ const load=startupParses.get(sex);
+ startupParses.delete(sex);
+ return load;
+}
+
 export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
  const mount=useRef(null),bridge=useRef(null),latest=useRef(call);latest.current=call;
  const browserSpeech=useRef(null);
@@ -245,9 +268,9 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    async function load(){
      try{
        const url=assetPath(gender);
-       // Start transport immediately, and construct the WebGL renderer while
-       // the bytes arrive. The loader parses those very bytes, not a blob URL.
-       const pending=readStartupAsset(url).then(bytes=>({bytes}),error=>({error}));
+       // WebGL setup and GLB parsing can overlap. Wrap rejection now so an
+       // early device failure cannot leave an unhandled parsing rejection.
+       const pending=callAsset(gender).then(gltf=>({gltf}),error=>({error}));
        const audioCtx=voiceContext();
        if(!audioCtx)throw Error('Web Audio unavailable');
        head=new TalkingHead(node,{...defaults,...narrow,audioCtx,modelRoot:'Armature',
@@ -271,11 +294,10 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          'eyeLookInLeft','eyeLookOutLeft','eyeLookInRight','eyeLookOutRight','browInnerUp'])
          if(!head.mtCustoms.includes(key))head.mtCustoms.push(key);
        head.camera.fov=17;head.camera.updateProjectionMatrix();
-       const {bytes,error}=await pending;
+       const {gltf,error}=await pending;
        if(!active)return;
        if(error)throw error;
-       performance.mark('tykho:avatar-bytes-ready');
-       await head.showAvatar({url,buffer:bytes,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
+       await head.showAvatar({url,gltf,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
          // The portrait uses diffuse lighting only. Skip per-fragment PBR,
          // derivatives, and reflection lookups on the call textures.
          const materials=new Map();
