@@ -49,7 +49,7 @@ export function useLifeJourney({group,actor,pack,male,journey,reducedMotion,acti
     }
     const state=trip.current
     if(!state){
-      if((import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1')&&!completed.current)gl.domElement.dataset.journey='arrived'
+      if((import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1')&&!completed.current)gl.domElement.dataset.journey='arrived'
       return !!completed.current
     }
     const step=state.steps[state.index]
@@ -120,7 +120,7 @@ export function useLifeJourney({group,actor,pack,male,journey,reducedMotion,acti
       stale.current=[]
     }
     camera.current={x:group.current.position.x,z:group.current.position.z,kind:step.kind,to:state.to}
-    if((import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1')){
+    if((import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1')){
       const params=new URLSearchParams(location.search)
       const mark=Number(params.get('walkmark'))
       const walkIndex=state.steps.slice(0,state.index+1).filter(s=>s.kind==='walk').length

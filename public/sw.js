@@ -4,8 +4,9 @@ const root = new URL('./', self.location.href);
 const prefix = 'tykho-release:' + root.pathname + ':';
 const cacheName = prefix + release.id;
 const avatarKey = new URL('.pwa-saved-avatar', root).href;
+const designKey = new URL('.pwa-room-design', root).href;
 const migrationKey = new URL('.pwa-legacy-migrated', root).href;
-const manifestUrl = new URL('models/manifest.json?v=15', root).href;
+const manifestUrl = new URL('models/manifest.json?v=16', root).href;
 const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'privacy.html'];
 const absolute = file => new URL(file, root).href;
 const modelHash = url => {
@@ -34,6 +35,12 @@ function avatarModels(avatar){
   const outfit=Object.hasOwn(c.outfits,avatar.outfit)?c.outfits[avatar.outfit]:c.outfits[c.default.outfit];
   return [c.base,hair,outfit,avatar.customFace===true?release.customFace:undefined].filter(Boolean);
 }
+function designModels(design){
+  if(!design)return [];
+  const styles=release.roomStyles??{}, decor=release.roomDecor??{};
+  return [Object.hasOwn(styles,design.style)?styles[design.style]:undefined,
+    ...(Array.isArray(design.decor)?design.decor.filter(id=>Object.hasOwn(decor,id)).map(id=>decor[id]):[])].filter(Boolean);
+}
 async function cacheModels(cache,prior,paths){
   await Promise.all([...new Set(paths)].map(async path=>{
     const url=absolute(path),hash=release.modelHashes[path];
@@ -49,10 +56,13 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
   try {
     const prior = older(await caches.keys());
-    let avatar;
+    let avatar, design;
     for(const key of prior){
-      const response=await (await caches.open(key)).match(avatarKey);
-      if(response){avatar=await response.json();break}
+      const priorCache=await caches.open(key);
+      const [savedAvatar,savedDesign]=await Promise.all([priorCache.match(avatarKey),priorCache.match(designKey)]);
+      if(!avatar&&savedAvatar)avatar=await savedAvatar.json();
+      if(!design&&savedDesign)design=await savedDesign.json();
+      if(avatar&&design)break
     }
     const [page, manifest] = await Promise.all([
       checked(absolute('index.html'), release.shellHash),
@@ -68,8 +78,9 @@ self.addEventListener('install', event => event.waitUntil((async () => {
       cache.put(root.href, page),
       cache.put(manifestUrl, manifest),
       ...shell.map(async url => cache.put(url, await checked(url))),
-      cacheModels(cache,prior,[...release.minimalModels,...avatarModels(avatar)]),
-      ...(avatar?[cache.put(avatarKey,new Response(JSON.stringify(avatar)))]:[])
+      cacheModels(cache,prior,[...release.minimalModels,...avatarModels(avatar),...designModels(design)]),
+      ...(avatar?[cache.put(avatarKey,new Response(JSON.stringify(avatar)))]:[]),
+      ...(design?[cache.put(designKey,new Response(JSON.stringify(design)))]:[])
     ]);
     // Do not skipWaiting: a live session keeps its current release.
   } catch (error) {
@@ -100,6 +111,14 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
 })()));
 
 self.addEventListener('message', event => {
+  if(event.data?.type==='TYKHO_ROOM_DESIGN'){
+    const design=event.data.roomDesign;
+    // The renderer requests only those packs the user actually chooses;
+    // the worker just remembers which selected packs to retain on updates.
+    event.waitUntil(caches.open(cacheName).then(cache=>design?
+      cache.put(designKey,new Response(JSON.stringify(design))):cache.delete(designKey)).catch(()=>{}));
+    return;
+  }
   if(event.data?.type==='TYKHO_AVATAR'){
     const avatar=event.data.avatar;
     event.waitUntil((async()=>{

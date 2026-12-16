@@ -8,6 +8,9 @@ import Avatar,{preloadAvatar} from './Avatar.jsx'
 import SceneLoading from './SceneLoading.jsx'
 import {StaticRoomPass,roomLayer} from './StaticRoomPass.jsx'
 import {batchRoomFurniture} from './room-batches.js'
+import {useRoomDesignAssets} from './roomDesignAssets.js'
+import {mapRoomStyleRole,applyRoomStyle,roomBackdrops} from './room-style-materials.js'
+import {roomLighting} from './roomDesign.js'
 import {heightScale} from './avatarCustomization.js'
 import {MobileFrameBudget,pixelTiers} from './MobileFrameBudget.jsx'
 import {loadLifePack} from './lifePack.js'
@@ -16,7 +19,7 @@ import {CinemaScenery,preloadActivity,TeaScenery} from './ActivitySet.jsx'
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
 function getManifest(){
-  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=15`).then(r=>{
+  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=16`).then(r=>{
     if(!r.ok)throw Error('Could not load 3D asset manifest')
     return r.json()
   })
@@ -43,7 +46,7 @@ const portraitCamera = {eye:[.062,1.654,2.823],focus:[-.158,1.618,2.06],fov:30}
 const teaSeat = [2.20,.008,-1.17]
 const teaYaw = -.16
 const cookStation = [2.14,.008,-1.998]
-const reviewV10=(import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')?new URLSearchParams(location.search):null
+const reviewV10=(import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')?new URLSearchParams(location.search):null
 const handCamera={eye:[1.65,1.44,-2.14],focus:[2.24,1.14,-2.425],fov:34}
 const hairCamera={eye:[.009,1.754,2.52],focus:[-.157,1.688,2.07],fov:30}
 
@@ -54,6 +57,8 @@ const nominalPortraitFront={eye:[-.16,1.65,2.825],focus:[-.16,1.62,2.02],fov:29}
 const nominalPortraitThreeQuarter={eye:[.24,1.65,2.79],focus:[-.16,1.62,2.02],fov:29}
 const clothesCloseCamera={eye:[.63,1.15,2.38],focus:[0,1.06,0],fov:32}
 const openHandCamera={eye:[.36,1.54,3.77],focus:[-.19,1.34,2.04],fov:38}
+const windowDesignCamera={eye:[-.25,1.53,.22],focus:[3.34,1.36,-.46],fov:53}
+const decorCamera={eye:[2.45,1.66,1.52],focus:[-2.58,1.01,.57],fov:69}
 const travelEye=new Vector3(),travelFocus=new Vector3(),travelLook=new Vector3(),tripEye=new Vector3()
 function Frame({settings,revision,travel}) {
   const {size,camera}=useThree()
@@ -106,23 +111,24 @@ function Frame({settings,revision,travel}) {
   return null
 }
 
-const moveableFurniture=new Set(['Television','MediaConsole','BoardGame','GameTable','TeaChair','TeaCup'])
-function RoomModel({manifest,activity,revision,hasTea}) {
+const moveableFurniture=new Set(['Television','MediaConsole','BoardGame','GameTable','TeaChair','TeaCup','FloorLamp'])
+function RoomModel({manifest,activity,revision,hasTea,theme,hasLamp}) {
   const gltf=useGLTF(modelUrl(manifest,manifest.room.file),false,true)
   const lm=useTexture(modelUrl(manifest,manifest.room.lightmap.file))
   const {camera,size}=useThree()
-  const {scene,materials,geometry}=useMemo(()=>{
+  const {scene,materials,geometry,styled}=useMemo(()=>{
     lm.colorSpace=SRGBColorSpace;lm.channel=manifest.room.lightmap.threeTextureChannel
     lm.flipY=manifest.room.lightmap.flipY;lm.minFilter=LinearFilter;lm.generateMipmaps=false;lm.needsUpdate=true
-    const scene=gltf.scene.clone(true), clones=new Map(), matte=new Map()
-    const localLight=source=>{
-      const key=source.name
+    const scene=gltf.scene.clone(true), clones=new Map(), matte=new Map(), styled=[]
+    const localLight=(source,role)=>{
+      const key=source.uuid+'|'+(role??'')
       if(!matte.has(key)){
-        const original=gltf.materials[key]??source
+        const original=gltf.materials[source.name]??source
         const lit=original.clone()
         lit.lightMap=null
         lit.roughness=Math.max(lit.roughness,.70)
         matte.set(key,lit)
+        if(role)styled.push({role,target:lit,original})
       }
       return matte.get(key)
     }
@@ -130,9 +136,10 @@ function RoomModel({manifest,activity,revision,hasTea}) {
     scene.traverse(m=>{
       if(!m.isMesh)return
       const apply=source=>{
-        const isCurtain=source.name==='Oat bouclé'&&(m.name.startsWith('Window')||m.parent?.name==='Window')
-        if(isCurtain)return localLight(source)
-        if(!clones.has(source)){
+        const role=mapRoomStyleRole(m,source)
+        if(role==='Style_Curtain')return localLight(source,role)
+        const key=source.uuid+'|'+(role??'')
+        if(!clones.has(key)){
           const mat=source.clone()
           mat.lightMap=lm
           mat.lightMapIntensity=1.22
@@ -151,10 +158,11 @@ function RoomModel({manifest,activity,revision,hasTea}) {
               #include <lights_fragment_maps>
             `)
           }
-          clones.set(source,mat)
+          clones.set(key,mat)
+          if(role)styled.push({role,target:mat,original:source})
           originalRoomMaterial.set(mat,source)
         }
-        return clones.get(source)
+        return clones.get(key)
       }
       m.material=Array.isArray(m.material)?m.material.map(apply):apply(m.material)
     })
@@ -190,14 +198,18 @@ function RoomModel({manifest,activity,revision,hasTea}) {
     repeat('Kettle','TeaKettle',[1.74,.881,-2.79],[2.88,.742,-.66],-.63,.69)
     const geometry=batchRoomFurniture(scene,moveableFurniture)
     scene.traverse(o=>{if(o.isMesh)o.layers.set(roomLayer)})
-    return {scene,geometry,materials:[...clones.values(),...matte.values()]}
+    return {scene,geometry,styled,materials:[...clones.values(),...matte.values()]}
   },[gltf.scene,lm])
   useEffect(()=>()=>{materials.forEach(m=>m.dispose());geometry.forEach(g=>g.dispose())},[materials,geometry])
   useLayoutEffect(()=>{
     // Put the TV and its cabinet on the same transform; their baked geometry
     // uses room-space coordinates. Keep the standing console on the floor.
     const movie=activity==='movie'
-    for(const material of materials)if(material.lightMap)material.lightMapIntensity=movie ? .88 : 1.22
+    const light=roomLighting[theme?.id]
+    for(const target of styled)applyRoomStyle(target.target,theme?.swatches[target.role]??target.original)
+    for(const material of materials)if(material.lightMap)material.lightMapIntensity=movie ? .88 : light?.bake??1.22
+    const oldLamp=scene.getObjectByName('FloorLamp')
+    if(oldLamp)oldLamp.visible=!hasLamp
     const delta=movieScreen.clone().setY(tvHome.y)
     for(const name of ['Television','MediaConsole']){
       const piece=scene.getObjectByName(name)
@@ -219,35 +231,60 @@ function RoomModel({manifest,activity,revision,hasTea}) {
     const cupOnTable=scene.getObjectByName('TeaCup')
     if(cupOnTable)cupOnTable.visible=!(activity==='tea'&&manifest.activities?.tea)
     revision.current.key++
-  },[scene,materials,activity,revision,manifest,hasTea])
+  },[scene,materials,styled,activity,revision,manifest,hasTea,theme,hasLamp])
   return <primitive object={scene} dispose={null}/>
 }
 
-function LivingBackdrop(){
+function LivingBackdrop({theme,hasArt}){
+  const colors=roomBackdrops[theme?.id]??{}
+
   const setLayer=node=>node?.traverse(o=>{if(o.isMesh)o.layers.set(roomLayer)})
   return <group ref={setLayer} position={[-3.52,1.4,.15]} rotation={[0,Math.PI/2,0]}>
     <mesh>
       <planeGeometry args={[6.02,2.8]}/>
-      <meshStandardMaterial color="#aca294" roughness={.96}/>
+      <meshStandardMaterial color={colors.wall??"#aca294"} roughness={.96}/>
     </mesh>
     <mesh position={[0,-1.333,.014]}>
       <boxGeometry args={[6.02,.134,.05]}/>
-      <meshStandardMaterial color="#9d7751" roughness={.9}/>
+      <meshStandardMaterial color={colors.trim??"#9d7751"} roughness={.9}/>
     </mesh>
+    {!hasArt&&<>
     <mesh position={[-.90,.43,.018]}>
       <boxGeometry args={[1.10,.57,.035]}/>
-      <meshStandardMaterial color="#584039" roughness={.75}/>
+      <meshStandardMaterial color={colors.frame??"#584039"} roughness={.75}/>
     </mesh>
     <mesh position={[-.90,.43,.039]}>
       <planeGeometry args={[1.04,.51]}/>
-      <meshStandardMaterial color="#cabba1" roughness={.96}/>
+      <meshStandardMaterial color={colors.canvas??"#cabba1"} roughness={.96}/>
     </mesh>
     <mesh position={[-.90,.43,.041]}>
       <planeGeometry args={[.70,.32]}/>
-      <meshStandardMaterial color="#819395" roughness={.92}/>
+      <meshStandardMaterial color={colors.art??"#819395"} roughness={.92}/>
     </mesh>
+    </>}
   </group>
 }
+function RoomDesignObjects({decor,theme,revision,movie}){
+  const mounted=useMemo(()=>decor.map(({id,node,spec})=>({id,spec,object:node.clone(true)})),[decor])
+  const greenery=useMemo(()=>theme?.greenery?.clone(true),[theme])
+  useLayoutEffect(()=>{
+    // Decor lives in the same static depth layer as the furniture, so it
+    // correctly occludes the avatar and remains cheap on mobile.
+    for(const {object} of mounted)object.traverse(o=>{if(o.isMesh)o.layers.set(roomLayer)})
+    greenery?.traverse(o=>{if(o.isMesh)o.layers.set(roomLayer)})
+    revision.current.key++
+    return ()=>{revision.current.key++}
+  },[mounted,greenery,revision])
+  return <>
+    {greenery&&<primitive object={greenery} dispose={null}/>}
+    {mounted.map(({id,spec,object})=><group key={id} position={spec.position} rotation-y={spec.yaw}>
+      <primitive object={object} dispose={null}/>
+      {id==='lamp'&&<pointLight ref={node=>node?.layers.enable(roomLayer)} position={[0,1.45,0]}
+        color="#ffdfb4" distance={2.2} intensity={movie?1.6:4.7} decay={2}/>}
+    </group>)}
+  </>
+}
+
 // Original fictional film frame, drawn in the screen shader so it needs no
 // video download and remains readable at phone size.
 const filmVertex="varying vec2 vUV; void main(){vUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}"
@@ -370,7 +407,7 @@ function Pose({manifest,avatar,activity,speaking,speechCue,preview,greeting,lowD
     station={preview?'preview':activity} phase={phase} greeting={greeting} lowDetail={lowDetail}
     journey={journey?{...journey,anchors}:undefined} travelling={travelling} pack={pack} teaScenery={hasTea} faceEditor={faceEditor}
     reviewEmotion={reviewV10?.get('emotion')} reviewGesture={reviewV10?.get('gesture')}
-    reviewFaceStill={(import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')&&['sheet','slider','physique-front','physique-side'].includes(reviewV10?.get('custom'))}/>
+    reviewFaceStill={(import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')&&['sheet','slider','physique-front','physique-side'].includes(reviewV10?.get('custom'))}/>
 }
 function Ready({notify}) {
   const frames=useRef(0)
@@ -391,8 +428,9 @@ function EveningWindow({manifest,revision}) {
   </mesh>
 }
 function Scene({avatar,activity,speaking,speechCue,preview,portrait,onReady,revision,contactShade,lowDetail,conversation,faceEditor,
-  travel,onVisual}){
+  travel,onVisual,design,designEditing,onDesignStatus,designRetry}){
   const manifest=use(getManifest())
+  const {theme,decor,working,error}=useRoomDesignAssets(manifest,design,designRetry,onDesignStatus)
   const legacy=preview||reviewV10?.has('phase')
   const [settled,setSettled]=useState(activity)
   const [travelling,setTravel]=useState(false)
@@ -401,7 +439,7 @@ function Scene({avatar,activity,speaking,speechCue,preview,portrait,onReady,revi
   const [wantsCinema,setWantsCinema]=useState(false)
   const requested=activities[activity]?activity:'room'
   const shown=legacy?requested:settled
-  const visual=travelling?'room':shown
+  const visual=travelling||designEditing?'room':shown
   const male=avatar?.gender==='male'||avatar?.gender==='man'
   useEffect(()=>{
     // Optional stage files stay demand-loaded. This is just an early start
@@ -418,26 +456,31 @@ function Scene({avatar,activity,speaking,speechCue,preview,portrait,onReady,revi
     loadLifePack(manifest).then(value=>{if(current)setPack(value)}).catch(()=>{if(current)setFailed(true)})
     return ()=>{current=false}
   },[preview,manifest,requested,settled,speaking,conversation,pack,failed])
-  useLayoutEffect(()=>{onVisual(visual,travelling)},[onVisual,visual,travelling])
+  const decorated=decor.map(item=>item.id).join(',')
+  useLayoutEffect(()=>{onVisual(visual,travelling,theme?.id,decorated,working,error)},[onVisual,visual,travelling,theme,decorated,working,error])
+  useLayoutEffect(()=>{revision.current.key++},[theme,revision,designEditing])
+  const hasLamp=decor.some(item=>item.id==='lamp')
+  const hasArt=decor.some(item=>item.id==='art')
   const onArrival=(to)=>{setSettled(to);setTravel(false);travel.current=null}
   const teaReady=React.useCallback(()=>setHasTea(true),[])
   const journey=legacy?undefined:{requested,settled,onArrival,camera:travel,onTravel:setTravel,failed}
   return <>
-    {preview&&!portrait?<Platform/>:<RoomModel manifest={manifest} activity={preview?'room':visual} revision={revision} hasTea={hasTea}/>}
+    {preview&&!portrait?<Platform/>:<RoomModel manifest={manifest} activity={preview?'room':visual} revision={revision} hasTea={hasTea} theme={theme} hasLamp={hasLamp}/>}
     {(!preview||portrait)&&manifest.room.windowView&&<Suspense fallback={null}><EveningWindow manifest={manifest} revision={revision}/></Suspense>}
-    {(!preview||portrait)&&<LivingBackdrop/>}
+    {(!preview||portrait)&&<LivingBackdrop theme={theme} hasArt={hasArt}/>}
+    {(!preview||portrait)&&<RoomDesignObjects decor={decor} theme={theme} revision={revision} movie={visual==='movie'}/>}
     {!preview&&visual==='movie'&&<MovieScreen/>}
-    {wantsCinema&&manifest.activities?.movie?.scenery?.length>0&&<SceneBoundary fallback={null}><Suspense fallback={null}><CinemaScenery manifest={manifest} male={male}/></Suspense></SceneBoundary>}
-    {wantsTea&&<SceneBoundary fallback={null}><Suspense fallback={null}><TeaScenery manifest={manifest} onReady={teaReady}/></Suspense></SceneBoundary>}
+    {wantsCinema&&manifest.activities?.movie?.scenery?.length>0&&<SceneBoundary fallback={null}><Suspense fallback={null}><CinemaScenery manifest={manifest} male={male} style={theme?.swatches}/></Suspense></SceneBoundary>}
+    {wantsTea&&<SceneBoundary fallback={null}><Suspense fallback={null}><TeaScenery manifest={manifest} onReady={teaReady} style={theme?.swatches}/></Suspense></SceneBoundary>}
     {contactShade&&!travelling&&['room','cook','paint'].includes(shown)&&
       <ContactShade anchor={manifest.room.anchors[activities[shown].anchor].position}/>}
-    <Pose manifest={manifest} avatar={avatar} activity={shown} speaking={speaking} speechCue={speechCue}
+    <group visible={!designEditing}><Pose manifest={manifest} avatar={avatar} activity={shown} speaking={speaking} speechCue={speechCue}
       preview={preview&&!portrait} greeting={shown==='room'&&(!preview||portrait)} lowDetail={lowDetail}
-      journey={journey} travelling={travelling} pack={pack} hasTea={hasTea} faceEditor={faceEditor}/>
+      journey={journey} travelling={travelling} pack={pack} hasTea={hasTea} faceEditor={faceEditor}/></group>
     <Ready notify={onReady}/>
   </>
 }
-function Lights({movie,preview,portrait}) {
+function Lights({movie,preview,portrait,style}) {
   const tvLight=useRef(null)
   const lightLayer=node=>node?.layers.enable(roomLayer)
   useFrame(({clock})=>{
@@ -446,16 +489,17 @@ function Lights({movie,preview,portrait}) {
     tvLight.current.intensity=25+2.6*Math.sin(t*.72)+1.2*Math.sin(t*1.77)
   })
   if(portrait)return <>
-    <hemisphereLight ref={lightLayer} args={['#f5efe7','#666f6d',1.18]}/>
-    <directionalLight ref={lightLayer} position={[-2.30,3.66,4.60]} color='#fff2e4' intensity={1.42}/>
+    <hemisphereLight ref={lightLayer} args={['#f2f4f6','#72777f',1.22]}/>
+    <directionalLight ref={lightLayer} position={[-2.30,3.66,4.60]} color='#f6f7fb' intensity={1.45}/>
     <directionalLight ref={lightLayer} position={[2.60,2.15,3.20]} color='#e5edf7' intensity={.44}/>
-    <directionalLight ref={lightLayer} position={[.92,2.46,-1.58]} color='#dbc1a7' intensity={.32}/>
+    <directionalLight ref={lightLayer} position={[.92,2.46,-1.58]} color='#e5d9d4' intensity={.32}/>
   </>
+  const theme=roomLighting[style]
   return <>
-    <hemisphereLight ref={lightLayer} args={[movie?'#b4d2ec':'#fff2e0',movie?'#625467':'#89715d',movie?1.40:1.70]}/>
-    <directionalLight ref={lightLayer} position={movie?[-3,5,4]:[-2.8,4.0,5.5]} color={movie?'#e4e9ff':'#fff4e8'} intensity={movie?1.48:1.98}/>
+    <hemisphereLight ref={lightLayer} args={[movie?'#b4d2ec':theme?.hemi??'#f1eee9',movie?'#625467':theme?.ground??'#82756c',movie?1.40:theme?.ambient??1.70]}/>
+    <directionalLight ref={lightLayer} position={movie?[-3,5,4]:[-2.8,4.0,5.5]} color={movie?'#e4e9ff':theme?.key??'#fff7f2'} intensity={movie?1.48:theme?.direct??1.98}/>
     {movie&&<pointLight ref={node=>{tvLight.current=node;lightLayer(node)}} position={[movieScreen.x-.19,movieScreen.y+.04,movieScreen.z]} color='#b6d2fb' intensity={25} distance={7} decay={2}/>}
-    <directionalLight ref={lightLayer} position={movie||preview?[3,2,-3]:[3,2.4,1.8]} color={movie||preview?'#b6d6ef':'#d7e5ef'} intensity={preview?1.35:movie?.85:.78}/>
+    <directionalLight ref={lightLayer} position={movie||preview?[3,2,-3]:[3,2.4,1.8]} color={movie||preview?'#b6d6ef':theme?.fill??'#d7e5ef'} intensity={preview?1.35:movie?.85:theme?.secondary??.78}/>
   </>
 }
 function Platform(){
@@ -473,22 +517,22 @@ function Fallback({t}) {
   return <div className="scene-unavailable" role="status">{t('3D недоступне. Чат і налаштування залишаються доступними.')}</div>
 }
 
-export default function Room({avatar,activity='room',speaking=false,speechCue,conversation=false,preview=false,faceEditor=false,t=(key)=>key,activityLabel}){
+export default function Room({avatar,activity='room',speaking=false,speechCue,conversation=false,preview=false,faceEditor=false,t=(key)=>key,activityLabel,design,designAngle='living',designEditing=false,onDesignStatus,designRetry}){
   useLayoutEffect(()=>{
     // Start the GLB decode before the editor's canvas initializes. Only the
     // selected model files are passed to the same cache used by the renderer.
     if(preview)void getManifest().then(manifest=>preloadAvatar(manifest,avatar)).catch(()=>{})
   },[preview,avatar?.gender,avatar?.hair,avatar?.outfit])
   const travel=useRef(null)
-  const [sceneView,setSceneView]=useState({id:activity,moving:false})
-  const onVisual=React.useCallback((id,moving)=>setSceneView(old=>old.id===id&&old.moving===moving?old:{id,moving}),[])
+  const [sceneView,setSceneView]=useState({id:activity,moving:false,theme:undefined,decorated:'',working:false,error:false})
+  const onVisual=React.useCallback((id,moving,theme,decorated,working,error)=>setSceneView(old=>old.id===id&&old.moving===moving&&old.theme===theme&&old.decorated===decorated&&old.working===working&&old.error===error?old:{id,moving,theme,decorated,working,error}),[])
   const [ready,setReady]=useState(false)
   const revision=useRef({key:0,ready:false})
   const notify=React.useCallback(value=>{revision.current.ready=value;revision.current.key++;setReady(value)},[])
   const [pixelRatio,setPixelRatio]=useState(pixelTiers[0])
   const [manualPortrait,setPortrait]=useState(false)
   const portrait=manualPortrait||faceEditor
-  const reviewCustom=(import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')?reviewV10?.get('custom'):null
+  const reviewCustom=(import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')?reviewV10?.get('custom'):null
   const raisedPortrait=useMemo(()=>{
     const rise=1.57*(heightScale(avatar?.height)-1)
     const view=reviewCustom==='slider'?nominalPortraitFront:faceEditor?nominalPortraitThreeQuarter:portraitCamera
@@ -511,12 +555,13 @@ export default function Room({avatar,activity='room',speaking=false,speechCue,co
     const eye=base.eye.map((v,i)=>anchor[i]+(v-anchor[i])*.51)
     return {eye,focus:anchor,fov:36}
   },[conversation,sceneView])
-  const settings=preview?(portrait?(detail==='hair'?hairCamera:raisedPortrait):
+  const gallery=!preview&&(designEditing||reviewCustom==='gallery'||reviewCustom==='decor')
+  const settings=gallery?(designAngle==='window'?windowDesignCamera:decorCamera):preview?(portrait?(detail==='hair'?hairCamera:raisedPortrait):
     reviewCustom==='clothes'?clothesCloseCamera:reviewCustom==='physique-side'?physiqueSideCamera:
     ['physique','physique-front'].includes(reviewCustom)?physiqueCamera:previewCamera):
     (reviewV10?.has('emotion')||reviewCustom==='portrait'?raisedPortrait:reviewV10?.has('gesture')?(reviewV10.get('gesture')==='Chat_HandGesture'?openHandCamera:gestureCamera):
       detail==='hand'&&activity==='cook'?handCamera:talkFrame??(activities[sceneView.id]??activities.room))
-  return <div className="companion-canvas" data-portrait-light={preview&&portrait?'room':undefined} data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden',position:'relative'}} role={preview?'group':'img'}
+  return <div className="companion-canvas" data-portrait-light={preview&&portrait?'room':undefined} data-scene-ready={ready?'true':'false'} data-room-style={sceneView.theme??'base'} data-room-decor={sceneView.decorated} data-room-assets={sceneView.error?'error':sceneView.working?'loading':'ready'} style={{width:'100%',height:'100%',overflow:'hidden',position:'relative'}} role={preview?'group':'img'}
     aria-label={preview?t('Тривимірний персонаж'):activityLabel||t('3D-кімната')}>
     <SceneBoundary fallback={<Fallback t={t}/>}>
       <Canvas key={mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[pixelTiers.at(-1),preview?pixelTiers[0]:pixelRatio]} shadows={false}
@@ -524,9 +569,9 @@ export default function Room({avatar,activity='room',speaking=false,speechCue,co
         gl={{alpha:false,antialias:!mobileRoom,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
         <color attach="background" args={[preview&&!portrait?'#36564e':'#625950']}/>
         <MobileFrameBudget enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
-        <Frame settings={settings} revision={revision} travel={travel}/><Lights preview={preview&&!portrait} portrait={portrait} movie={!preview&&sceneView.id==='movie'}/>
+        <Frame settings={settings} revision={revision} travel={gallery?null:travel}/><Lights preview={preview&&!portrait} portrait={portrait} movie={!preview&&sceneView.id==='movie'} style={sceneView.theme}/>
         <Suspense fallback={null}>
-          <Scene avatar={avatar} activity={activity} speaking={speaking} speechCue={speechCue} conversation={conversation} travel={travel} onVisual={onVisual} preview={preview} portrait={preview&&portrait} faceEditor={faceEditor} onReady={notify} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80}/>
+          <Scene avatar={avatar} activity={activity} speaking={speaking} speechCue={speechCue} conversation={conversation} travel={travel} onVisual={onVisual} design={design} designEditing={gallery} designRetry={designRetry} onDesignStatus={onDesignStatus} preview={preview} portrait={preview&&portrait} faceEditor={faceEditor} onReady={notify} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80}/>
         </Suspense>
         {!preview&&<StaticRoomPass revision={revision}/>}
       </Canvas>

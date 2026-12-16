@@ -5,6 +5,9 @@ export function saveOfflineAvatar(avatar){
   const selection=avatar?{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit,customFace:usesAppearanceCarrier(avatar)}:null;
   navigator.serviceWorker?.controller?.postMessage({type:'TYKHO_AVATAR',avatar:selection});
 }
+export function saveOfflineRoomDesign(roomDesign){
+  navigator.serviceWorker?.controller?.postMessage({type:'TYKHO_ROOM_DESIGN',roomDesign});
+}
 const lastReleaseKey = 'tykho:pwa-release';
 export function registerPwa(onUpdated) {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator) || window.Capacitor?.isNativePlatform?.()) return () => {};
@@ -31,7 +34,10 @@ export function registerPwa(onUpdated) {
   }
   const controllerChanged=()=>{
     detect();
-    try{saveOfflineAvatar(JSON.parse(localStorage.getItem('tykho:avatar')))}catch{}
+    try{
+      saveOfflineAvatar(JSON.parse(localStorage.getItem('tykho:avatar')));
+      saveOfflineRoomDesign(JSON.parse(localStorage.getItem('tykho:roomDesign')));
+    }catch{}
   };
   sw.addEventListener('controllerchange',controllerChanged);
   controllerChanged();

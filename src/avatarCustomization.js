@@ -1,7 +1,12 @@
 export const facialFields=['eyeShape','nose','lips','jaw','brows','age']
 export const physiques=['lean','standard','full']
 export const heightLimits={min:166,max:184,default:175}
-export const skinTones=['#f2cdb8','#edbe9f','#d69e78','#bd8366','#9a614a','#663c32']
+const previousSkin=['#f2cdb8','#edbe9f','#d69e78','#bd8366','#9a614a','#663c32']
+export const skinTones=['#e8c9bc','#dcb1a3','#c7947d','#ae7f6d','#906456','#5d3d39']
+export const skinTone=value=>{
+  const previous=previousSkin.indexOf(value)
+  return previous>=0?skinTones[previous]:skinTones.includes(value)?value:skinTones[3]
+}
 export const presetLabels=['Збалансовані риси','М’які риси','Кутові риси','Вузьке обличчя','Зрілі риси']
 const identity=(index,age)=>Object.freeze({identity:index,eyeShape:0,nose:0,lips:0,jaw:0,brows:0,age})
 const common=[identity(0,0),identity(1,-1),identity(2,-.3),identity(3,.4),identity(4,1)]
@@ -16,7 +21,7 @@ export function normalizeAppearance(value={}){
   return {face:normalizeFace(value.face),
     physique:physiques.includes(value.physique)?value.physique:'standard',
     height:Math.round(range(number(value.height,heightLimits.default),heightLimits.min,heightLimits.max)),
-    skin:skinTones.includes(value.skin)?value.skin:'#bd8366'}
+    skin:skinTone(value.skin),beard:value.beard==='shaved'?'shaved':'stubble'}
 }
 export const usesFaceMorphs=face=>number(face?.identity,0)!==0||facialFields.some(key=>Math.abs(number(face?.[key],0))>1e-4)
 export const physiqueFullness=id=>id==='full'?.83:id==='lean'?-.40:0

@@ -3,7 +3,7 @@ import {ArrowRight} from 'lucide-react'
 import {apparentAge,facePresets,facialFields,matchingFacePreset,presetLabels} from '../avatarCustomization.js'
 
 const labels={eyeShape:'Форма очей',nose:'Ніс',lips:'Губи',jaw:'Щелепа',brows:'Брови',age:'Вік'}
-export default function FaceEditor({avatar,onFace,next,t}){
+export default function FaceEditor({avatar,onFace,onBeard,next,t}){
   const values=avatar.face??{}
   const presets=facePresets(avatar.gender)
   const selected=matchingFacePreset(avatar.gender,values)
@@ -18,6 +18,13 @@ export default function FaceEditor({avatar,onFace,next,t}){
         </button>)}
       </div>
     </fieldset>
+    {avatar.gender==='male'&&<fieldset className="face-presets beard-presets">
+      <legend>{t('Волосся на обличчі')}</legend>
+      <div role="group" aria-label={t('Волосся на обличчі')}>
+        {[['stubble','Легка щетина'],['shaved','Чисто виголений']].map(([id,label])=><button type="button" key={id}
+          aria-pressed={(avatar.beard??'stubble')===id} className={(avatar.beard??'stubble')===id?'on':''} onClick={()=>onBeard(id)}>{t(label)}</button>)}
+      </div>
+    </fieldset>}
     <div className="morph-controls">
       {facialFields.map(field=>{
         const isAge=field==='age'

@@ -11,9 +11,10 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 
-const feather=process.argv.includes('--feathered-hairline');
+const dryFemale=process.argv.includes('--dry-female-v16');
+const feather=dryFemale||process.argv.includes('--feathered-hairline');
 const softHairline=feather||process.argv.includes('--soft-hairline');
-const [input,grooms,output,faceStage]=process.argv.slice(2).filter(p=>p!=='--soft-hairline'&&p!=='--feathered-hairline').map(p=>resolve(p));
+const [input,grooms,output,faceStage]=process.argv.slice(2).filter(p=>p!=='--soft-hairline'&&p!=='--feathered-hairline'&&p!=='--dry-female-v16').map(p=>resolve(p));
 if(!output||input===output)throw Error('Use distinct input, groom, and output directories.');
 await mkdir(output,{recursive:true});
 await Promise.all([MeshoptEncoder.ready,MeshoptDecoder.ready]);
@@ -33,7 +34,7 @@ async function model(faceFile){
 }
 const groomMetrics=JSON.parse(await readFile(resolve(grooms,'groom-metrics.json')));
 const metrics=JSON.parse(await readFile(new URL('avatar-metrics.json',import.meta.url)));
-for(const [sex,key] of [['woman','F'],['man','M']]){
+for(const [sex,key] of dryFemale?[['woman','F']]:[['woman','F'],['man','M']]){
   const spec=manifest.characters[sex], file=spec.file;
   const [actor]=await model(file);
   const d=await io.readBinary(actor), root=d.getRoot();
@@ -73,7 +74,7 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
   if(spec.maxRuntimeActiveTriangles>30000)throw Error(sex+' triangle budget exceeded');
 
   await d.transform(prune({keepAttributes:true,keepSolidTextures:true}),dedup(),
-    textureCompress({encoder:sharp,targetFormat:'webp',quality:softHairline ? 80 : 86,pattern:/^Groom_Alpha$/,formats:/png/}),
+    textureCompress({encoder:sharp,targetFormat:'webp',quality:dryFemale ? 76 : softHairline ? 80 : 86,pattern:/^Groom_Alpha$/,formats:/png/}),
     textureCompress({encoder:sharp,targetFormat:'webp',lossless:true,resize:[229,382],pattern:/^Groom_Normal$/,formats:/png/}),
     reorder({encoder:MeshoptEncoder,target:'size'}));
   const [buf,...oldBuffers]=root.listBuffers();
@@ -93,7 +94,7 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
     }
     const before=[file,outfit.file,'room.glb'].reduce((t,f)=>t+limits[f],0);
     const after=[file,outfit.file,'room.glb'].reduce((t,f)=>t+manifest.files[f].bytes,0);
-    const budget=before+(feather?32*1024:0);
+    const budget=before+(dryFemale?0:feather?32*1024:0);
     if(after>budget)throw Error(outfit.file+' exceeds input budget: '+after+' > '+budget);
   }
   const cold=[file,spec.outfits[spec.default.outfit].file,'room.glb'].reduce((t,f)=>t+manifest.files[f].bytes,0);

@@ -456,8 +456,8 @@
       "sha256": "7709b2962c8618885e9af5c7a997778bb5402d36d9107a4f1100ba271631cb8c"
     },
     "man.glb": {
-      "bytes": 1819532,
-      "sha256": "ddef686262ddf57129ed09f598ceb62ff461684a4f7269838878f361ae016398"
+      "bytes": 1803092,
+      "sha256": "c101c5fede96c6ca85d3d25bf574c7e2067ba63be157d7435b40ea5961c5bb1d"
     },
     "outfit-man-formal.glb": {
       "bytes": 550884,
@@ -504,8 +504,8 @@
       "sha256": "b67ee20cadbc041fccb0540f731671acd3b9c01920ce7e223e741414154205cf"
     },
     "woman.glb": {
-      "bytes": 1824212,
-      "sha256": "11ed0ee79301c2bf34620d4f752ed91da51743791469ec70ebf4e96cb812248c"
+      "bytes": 1801968,
+      "sha256": "15d703c1708235d1c545085984e9638c4c6b6a1abda855ba96685765a085be7b"
     },
     "outfit-woman-hoodie.glb": {
       "bytes": 515748,
@@ -578,6 +578,38 @@
     "customization-v15.glb": {
       "bytes": 228264,
       "sha256": "3f8939387159e899a47726f1f9d8c6062d04888bd95b9bd079d11461aad677a3"
+    },
+    "styles/scandinavian.glb": {
+      "bytes": 168620,
+      "sha256": "1e29199ade07855a5cbec88cd20f1b035fd3db8f1a401ea6cc2d328663441741"
+    },
+    "styles/modern.glb": {
+      "bytes": 132036,
+      "sha256": "65283fbb0c58eeb174c1162f8425cd61f8a17cb5fc8322bab0cf53b3fa67d1be"
+    },
+    "styles/plants.glb": {
+      "bytes": 175756,
+      "sha256": "e94e5cff8b834b033782a2150ed431a4d8ccf6636136a71441411e416a6cd2b7"
+    },
+    "decor/plant.glb": {
+      "bytes": 107456,
+      "sha256": "24e9dc7fcd4dc2f1ae9bd43c5a03f2202a0187f3f1282efda046ce25c01f49fc"
+    },
+    "decor/lamp.glb": {
+      "bytes": 54236,
+      "sha256": "ef0f622b760aac9fb7e45942568fb95e4b4ef7f6ceca0acb163a1daeae5acc07"
+    },
+    "decor/bookshelf.glb": {
+      "bytes": 108076,
+      "sha256": "771600e76ed3673f43cd9cd8f173df2ff58e3dc9f14edb871e9f9ccfa239f4c0"
+    },
+    "decor/art.glb": {
+      "bytes": 32760,
+      "sha256": "048fe6507fe07ad4588673abd8a9c2f6ed66b9c9b0dfdc3b54196134aa6b97ae"
+    },
+    "decor/cat-bed.glb": {
+      "bytes": 144360,
+      "sha256": "22d7a7ca7343e4231c1ec9cd691c9af9e00b3df02a565cdfed091db98a306c89"
     }
   },
   "activities": {
@@ -693,5 +725,64 @@
       4
     ],
     "physiqueFaceLink": true
+  },
+  "roomDesign": {
+    "styles": {
+      "scandinavian": "styles/scandinavian.glb",
+      "modern": "styles/modern.glb",
+      "plants": "styles/plants.glb"
+    },
+    "decor": {
+      "plant": {
+        "file": "decor/plant.glb",
+        "node": "DecorPlant",
+        "position": [
+          -3.11,
+          0.008,
+          -1.65
+        ],
+        "yaw": 0
+      },
+      "lamp": {
+        "file": "decor/lamp.glb",
+        "node": "DecorLamp",
+        "position": [
+          -2.99,
+          0.008,
+          2.49
+        ],
+        "yaw": 0
+      },
+      "bookshelf": {
+        "file": "decor/bookshelf.glb",
+        "node": "DecorBookshelf",
+        "position": [
+          -3.48,
+          1.53,
+          0.08
+        ],
+        "yaw": 1.5707963267948966
+      },
+      "art": {
+        "file": "decor/art.glb",
+        "node": "DecorArt",
+        "position": [
+          -3.48,
+          1.8,
+          1.47
+        ],
+        "yaw": 1.5707963267948966
+      },
+      "cat-bed": {
+        "file": "decor/cat-bed.glb",
+        "node": "DecorCatBed",
+        "position": [
+          -1.75,
+          0.008,
+          1.93
+        ],
+        "yaw": 0
+      }
+    }
   }
 }

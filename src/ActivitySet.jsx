@@ -1,3 +1,4 @@
+import {applyRoomStyle,mapRoomStyleRole} from './room-style-materials.js'
 import {fitPhysiqueProp} from './avatar-physique.js'
 import {useEffect,useLayoutEffect,useMemo} from 'react'
 import {useFrame,useLoader} from '@react-three/fiber'
@@ -32,25 +33,52 @@ export function preloadActivity(manifest,station,male){
   if(spec)useLoader.preload(GLTFLoader,[modelUrl(manifest,(male&&spec.maleFile)||spec.file),modelUrl(manifest,(male&&spec.maleMotion)||spec.motion)],decoder)
 }
 
+function themedScenery(root){
+  if(!root)return null
+  const object=root.clone(true), parts=[]
+  object.traverse(mesh=>{
+    if(!mesh.isMesh)return
+    const copy=source=>{
+      const role=mapRoomStyleRole(mesh,source)
+      if(!role)return source
+      const target=source.clone()
+      parts.push({role,target,source})
+      return target
+    }
+    mesh.material=Array.isArray(mesh.material)?mesh.material.map(copy):copy(mesh.material)
+  })
+  return {object,parts}
+}
+function fitRoomScenery(parts,style){
+  for(const entry of parts)if(entry)for(const {role,target,source} of entry.parts)
+    applyRoomStyle(target,style?.[role]??source)
+}
+function releaseScenery(parts){
+  for(const entry of parts)if(entry)for(const {target} of entry.parts)target.dispose()
+}
+
 // Keep the armchair stationary while the actor walks up to it, and thereafter.
 // The cup/steam remain activity animations, not part of this shared scenery.
-export function TeaScenery({manifest,onReady}){
+export function TeaScenery({manifest,onReady,style}){
   const spec=manifest.activities.tea
   const [gltf]=useLoader(GLTFLoader,[modelUrl(manifest,spec.file),modelUrl(manifest,spec.motion)],decoder)
-  const chair=useMemo(()=>gltf.scene.getObjectByName('TeaArmchair')?.clone(true),[gltf])
-  useLayoutEffect(()=>{if(chair)onReady?.()},[chair,onReady])
-  return chair?<group position={spec.pose.world} rotation-y={spec.pose.yaw}><primitive object={chair} dispose={null}/></group>:null
+  const chair=useMemo(()=>themedScenery(gltf.scene.getObjectByName('TeaArmchair')),[gltf])
+  useLayoutEffect(()=>{fitRoomScenery([chair],style);if(chair)onReady?.()},[chair,onReady,style])
+  useEffect(()=>()=>releaseScenery([chair]),[chair])
+  return chair?<group position={spec.pose.world} rotation-y={spec.pose.yaw}><primitive object={chair.object} dispose={null}/></group>:null
 }
 
 // The cinema cushion is part of the room once the first cinema set loads.
 // Mount it at the measured sofa anchor before the actor starts to sit.
-export function CinemaScenery({manifest,male}){
+export function CinemaScenery({manifest,male,style}){
   const spec=manifest.activities.movie
   const files=[modelUrl(manifest,(male&&spec.maleFile)||spec.file),modelUrl(manifest,(male&&spec.maleMotion)||spec.motion)]
   const [gltf]=useLoader(GLTFLoader,files,decoder)
-  const furniture=useMemo(()=>spec.scenery.map(name=>gltf.scene.getObjectByName(name)?.clone(true)).filter(Boolean),[gltf,spec])
+  const furniture=useMemo(()=>spec.scenery.map(name=>themedScenery(gltf.scene.getObjectByName(name))).filter(Boolean),[gltf,spec])
+  useLayoutEffect(()=>fitRoomScenery(furniture,style),[furniture,style])
+  useEffect(()=>()=>releaseScenery(furniture),[furniture])
   return <group position={spec.pose.world} rotation-y={spec.pose.yaw}>
-    {furniture.map(node=><primitive key={node.name} object={node} dispose={null}/>)}
+    {furniture.map(({object})=><primitive key={object.name} object={object} dispose={null}/>)}
   </group>
 }
 
@@ -108,7 +136,7 @@ export default function ActivitySet({actor,manifest,station,setMotion,male,physi
   },[actor,set])
   useFrame(({gl},dt)=>{
     const active=actor.mixer.existingAction(set.clip)
-    if((import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')&&active?.isRunning()){
+    if((import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')&&active?.isRunning()){
       gl.domElement.dataset.activityMotion=station
       gl.domElement.dataset.activityTime=active.time.toFixed(3)
     }

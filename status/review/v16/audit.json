@@ -1,0 +1,267 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium / iPhone 13 profile",
+  "faceSheet": {
+    "file": "faces-woman.jpg",
+    "presets": [
+      {
+        "preset": 1,
+        "age": 35,
+        "keys": {
+          "identity": 0,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": 0
+        }
+      },
+      {
+        "preset": 2,
+        "age": 25,
+        "keys": {
+          "identity": 1,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": -1
+        }
+      },
+      {
+        "preset": 3,
+        "age": 32,
+        "keys": {
+          "identity": 2,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": -0.3
+        }
+      },
+      {
+        "preset": 4,
+        "age": 39,
+        "keys": {
+          "identity": 3,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": 0.4
+        }
+      },
+      {
+        "preset": 5,
+        "age": 45,
+        "keys": {
+          "identity": 4,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": 1
+        }
+      }
+    ],
+    "load": {
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-formal.glb",
+        "woman-groom-tied.glb",
+        "customization-v15.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "woman.glb": 1358032,
+        "outfit-woman-formal.glb": 473976,
+        "woman-groom-tied.glb": 275344,
+        "customization-v15.glb": 228264
+      },
+      "errors": []
+    }
+  },
+  "beard": {
+    "states": [
+      {
+        "id": "stubble",
+        "file": "stubble-close.jpg"
+      },
+      {
+        "id": "shaved",
+        "file": "clean-shaven.jpg"
+      }
+    ],
+    "load": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "customization-v15.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "outfit-man-formal.glb": 550884,
+        "man.glb": 1452564,
+        "customization-v15.glb": 228264
+      },
+      "errors": []
+    }
+  },
+  "roomDesign": {
+    "styles": [
+      {
+        "file": "room-scandinavian.jpg",
+        "load": {
+          "files": [
+            "room.glb",
+            "woman.glb",
+            "outfit-woman-formal.glb",
+            "woman-groom-tied.glb",
+            "scandinavian.glb"
+          ],
+          "bytes": {
+            "room.glb": 3928716,
+            "woman-groom-tied.glb": 275344,
+            "outfit-woman-formal.glb": 473976,
+            "woman.glb": 1358032,
+            "scandinavian.glb": 168620
+          },
+          "errors": []
+        }
+      },
+      {
+        "file": "room-modern.jpg",
+        "load": {
+          "files": [
+            "room.glb",
+            "woman.glb",
+            "outfit-woman-formal.glb",
+            "woman-groom-tied.glb",
+            "modern.glb"
+          ],
+          "bytes": {
+            "room.glb": 3928716,
+            "outfit-woman-formal.glb": 473976,
+            "woman-groom-tied.glb": 275344,
+            "woman.glb": 1358032,
+            "modern.glb": 132036
+          },
+          "errors": []
+        }
+      },
+      {
+        "file": "room-plants.jpg",
+        "load": {
+          "files": [
+            "room.glb",
+            "woman.glb",
+            "outfit-woman-formal.glb",
+            "woman-groom-tied.glb",
+            "plants.glb"
+          ],
+          "bytes": {
+            "room.glb": 3928716,
+            "outfit-woman-formal.glb": 473976,
+            "woman-groom-tied.glb": 275344,
+            "woman.glb": 1358032,
+            "plants.glb": 175756
+          },
+          "errors": []
+        }
+      }
+    ],
+    "decor": {
+      "file": "room-all-decor.jpg",
+      "load": {
+        "files": [
+          "room.glb",
+          "woman.glb",
+          "outfit-woman-formal.glb",
+          "woman-groom-tied.glb",
+          "plants.glb",
+          "plant.glb",
+          "lamp.glb",
+          "bookshelf.glb",
+          "art.glb",
+          "cat-bed.glb"
+        ],
+        "bytes": {
+          "room.glb": 3928716,
+          "woman-groom-tied.glb": 275344,
+          "outfit-woman-formal.glb": 473976,
+          "woman.glb": 1358032,
+          "plants.glb": 175756,
+          "plant.glb": 107456,
+          "lamp.glb": 54236,
+          "bookshelf.glb": 108076,
+          "art.glb": 32760,
+          "cat-bed.glb": 144360
+        },
+        "errors": []
+      }
+    }
+  },
+  "live": {
+    "persisted": {
+      "style": null,
+      "decor": [
+        "art"
+      ]
+    },
+    "load": {
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-formal.glb",
+        "woman-groom-tied.glb",
+        "scandinavian.glb",
+        "modern.glb",
+        "plant.glb",
+        "art.glb",
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-formal.glb",
+        "woman-groom-tied.glb",
+        "modern.glb",
+        "art.glb",
+        "movie-woman-v13.glb",
+        "movie-motion-v13.glb",
+        "life-v12.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "woman-groom-tied.glb": 275344,
+        "outfit-woman-formal.glb": 473976,
+        "woman.glb": 1358032,
+        "scandinavian.glb": 168620,
+        "modern.glb": 132036,
+        "plant.glb": 107456,
+        "art.glb": 32760,
+        "movie-woman-v13.glb": 140572,
+        "movie-motion-v13.glb": 65068,
+        "life-v12.glb": 621480
+      },
+      "errors": []
+    }
+  },
+  "checks": {
+    "nodeTests": 152,
+    "modelChecks": "passed",
+    "productionBuild": "passed",
+    "pwaLifecycleWithRoomSelection": "passed",
+    "minimumDecorRouteClearanceM": 0.834,
+    "allSevenImagesReviewed": true
+  },
+  "roomCameraProof": "Room styles: identical living and window view cameras. All-decor view is actual runtime shot after toggling each of the five items."
+}

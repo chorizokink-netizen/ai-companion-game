@@ -3,10 +3,12 @@ import {normalizeMemory,updateProfile,forgetLocal} from './ai/memory.js';
 import {isNameQuestion,isProfileKind} from '../shared/profile-facts.mjs';
 import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Check,ChevronRight,Clapperboard,CookingPot,Dices,Heart,House,MessageCircle,Mic,Palette,CupSoda,Settings2,Sparkles,Volume2,VolumeX,X} from 'lucide-react';
+import {ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Check,ChevronRight,Clapperboard,CookingPot,Dices,Heart,House,Armchair,MessageCircle,Mic,Palette,CupSoda,Settings2,Sparkles,Volume2,VolumeX,X} from 'lucide-react';
 import Room from './Room.jsx';
 import {createAmbience} from './ambience.js';
-import {registerPwa,saveOfflineAvatar} from './pwa.js';
+import {registerPwa,saveOfflineAvatar,saveOfflineRoomDesign} from './pwa.js';
+import {normalizeRoomDesign,toggleRoomDecor} from './roomDesign.js';
+import RoomDesign from './ui/RoomDesign.jsx';
 import {initialAvatar} from './content.js';
 import {heightLimits,normalizeAppearance,physiques,skinTones} from './avatarCustomization.js';
 import FaceEditor from './ui/FaceEditor.jsx';
@@ -92,6 +94,10 @@ function App(){
  },[ui,prefs.fontSize,prefs.contrast]);
  const [ageDenied,setAgeDenied]=useState(()=>stored('ageDenied',false)===true),[accepted,setAccepted]=useState(()=>stored('age',false)===true&&stored('ageDenied',false)!==true),[avatar,setAvatar]=useState(()=>normalizeAvatar(stored('avatar',null))),[draft,setDraft]=useState(()=>normalizeAvatar(stored('avatar',null))||normalizeAvatar({...initialAvatar,name:suggestedName('female',ui)}));
  useEffect(()=>{if(accepted)saveOfflineAvatar(avatar)},[accepted,avatar]);
+ const [roomDesign,setRoomDesign]=useState(()=>normalizeRoomDesign(stored('roomDesign',null)));
+ const [roomAngle,setRoomAngle]=useState('living');
+ const [roomAssetStatus,setRoomAssetStatus]=useState({pending:false,error:false}),[roomRetry,setRoomRetry]=useState(0);
+ useEffect(()=>{if(accepted){put('roomDesign',roomDesign);saveOfflineRoomDesign(roomDesign)}},[accepted,roomDesign]);
  const [view,setView]=useState(()=>stored('avatar',null)?'room':'create'),[activity,setActivity]=useState('room'),[acted,setActed]=useState(null),[panel,setPanel]=useState(null),[step,setStep]=useState(0);
  const [journal,setJournal]=useState(()=>journalEntries(stored('journal',[])));
  const [memory,setMemory]=useState(()=>normalizeMemory(stored('memory',defaultMemory()))),[messages,setMessages]=useState(()=>stored('messages',[]).filter(m=>typeof m?.text==='string'&&!m.private&&!m.crisis&&!safetyFor(m.text,m.lang||language(m.text)))),[draftText,setDraftText]=useState(''),[sending,setSending]=useState(false);
@@ -356,15 +362,15 @@ function App(){
  if(!accepted)return <main className="app gate">{notice}<header className="top"><div className="brand"><Mark/><span>{t('тихо вдома')}<small>{t('ІНТЕРАКТИВНА 3D-КІМНАТА')}</small></span></div></header><div className="gate-art" aria-hidden="true"><i/><b/><span>☾</span></div><div className="gate-body"><LanguagePicker value={prefs.language} change={v=>updatePrefs('language',v)} t={t}/><div className="eyebrow"><span className="tag">18+</span> {t('ПЕРЕД ТИМ ЯК УВІЙТИ')}</div><h1>{t('Тихий вечір починається тут.')}</h1><p>{t('Затишна кімната і віртуальний компаньйон. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.')}</p><button className="primary" disabled={ageDenied} onClick={()=>{put('age',true);setAccepted(true)}}>{t('Мені є 18')} <ArrowRight size={19}/></button><button className="plain" onClick={()=>setModeNote('Гру можна відкрити, лише якщо тобі є 18 років.')}>{t('Мені немає 18')}</button>{(modeNote||ageDenied)&&<p role="status">{t(modeNote||'Гру можна відкрити, лише якщо тобі є 18 років.')}</p>}</div></main>;
  const make=view==='create';
  const persona=personaFor(who.gender,ui);
- return <main className={'app '+(make?'creator':'home')+(panel?' has-panel':'')+(panel==='chat'?' in-conversation':'')} onClickCapture={primeRoomAudio}>
+ return <main className={'app '+(make?'creator':'home')+(panel?' has-panel':'')+(panel==='chat'?' in-conversation':'')+(panel==='room-design'?' room-design-open':'')} onClickCapture={primeRoomAudio}>
   {notice}
   <div className="app-content" inert={!!panel}>
   <header className="top"><div className="brand"><Mark/><span>{t('тихо вдома')}<small>{make?t('НАЛАШТУВАННЯ ПЕРСОНАЖА'):t('КОМПАНЬЙОН · 3D-ДЕМО')}</small></span></div>
     {!make?<button className="ic ghost" aria-label={t('Налаштування')} onClick={e=>openPanel('settings',e)}><Settings2 size={20}/></button>:avatar?<button className="ic ghost" aria-label={t('Назад до кімнати')} onClick={()=>setView('room')}><X size={20}/></button>:<span className="tag dim">18+</span>}
   </header>
   {make&&<section className="create-heading"><span className="eyebrow"><span className="dot"/> {t('ПЕРШЕ ЗНАЙОМСТВО')}</span><h1>{t('Твій компаньйон')}</h1></section>}
-  <section className={'stage '+(make?'stage-preview':'stage-room')} aria-label={make?t('3D-перегляд персонажа'):t('3D-кімната')}><Room avatar={who} activity={make?'room':activity} speaking={speaking} speechCue={speechCue} conversation={panel==='chat'} preview={make} faceEditor={make&&step===1} t={t} activityLabel={a?.title}/>
-    {make?<div className="stage-label"><span className="live-dot"/> {t('ПЕРЕГЛЯД У 3D')}</div>:<><div className="stage-label"><span className="live-dot"/>{a?a.sub.toLocaleUpperCase(ui):t('КІМНАТА · ВЕЧІР')}</div>{a?<button className="stage-home ic" onClick={()=>setActivity('room')} aria-label={t('Повернутися до кімнати')}><ArrowLeft size={17}/></button>:null}</>}
+  <section className={'stage '+(make?'stage-preview':'stage-room')} aria-label={make?t('3D-перегляд персонажа'):t('3D-кімната')}><Room avatar={who} activity={make?'room':activity} speaking={speaking} speechCue={speechCue} conversation={panel==='chat'} preview={make} faceEditor={make&&step===1} t={t} activityLabel={a?.title} design={roomDesign} designAngle={roomAngle} designEditing={panel==='room-design'} onDesignStatus={setRoomAssetStatus} designRetry={roomRetry}/>
+    {make?<div className="stage-label"><span className="live-dot"/> {t('ПЕРЕГЛЯД У 3D')}</div>:<><div className="stage-label"><span className="live-dot"/>{a?a.sub.toLocaleUpperCase(ui):t('КІМНАТА · ВЕЧІР')}</div>{a?<button className="stage-home ic" onClick={()=>setActivity('room')} aria-label={t('Повернутися до кімнати')}><ArrowLeft size={17}/></button>:<button className="stage-home ic design-open" type="button" onClick={e=>openPanel('room-design',e)} aria-label={t('Оформити кімнату')} title={t('Оформити кімнату')}><Armchair size={18}/></button>}</>}
   </section>
   {make?<section className="create-controls" aria-label={t('Зовнішність персонажа')}>
     <div className="tabs avatar-tabs" role="group" aria-label={t('Зовнішність персонажа')}>
@@ -375,7 +381,7 @@ function App(){
       <Choices label={t('Статура')} values={physiques} names={physiqueNames.map(t)} active={draft.physique} choose={v=>edit('physique',v)}/>
       <label className="avatar-slider height-slider"><span>{t('Зріст')}</span><output>{t('{height} см',{height:draft.height})}</output><input type="range" min={heightLimits.min} max={heightLimits.max} step={1} value={draft.height} aria-label={t('Зріст')} aria-valuetext={t('{height} см',{height:draft.height})} onChange={e=>edit('height',Number(e.target.value))}/></label>
       <div className="custom-first-actions"><button type="button" className="plain" onClick={()=>setStep(1)}>{t('Налаштувати обличчя')}</button><button className="primary" type="button" onClick={()=>setStep(2)}>{t('Обрати стиль')} <ArrowRight size={18}/></button></div>
-    </>:step===1?<FaceEditor avatar={draft} t={t} onFace={v=>edit('face',v)} next={()=>setStep(2)}/>:<>
+    </>:step===1?<FaceEditor avatar={draft} t={t} onFace={v=>edit('face',v)} onBeard={v=>edit('beard',v)} next={()=>setStep(2)}/>:<>
       <div className="style-rows"><Choices label={t('Зачіска')} values={hairOptions} names={(draft.gender==='male'?maleHairLabels:hairLabels).map(t)} active={draft.hair} choose={v=>edit('hair',v)}/><Swatches label={t('Волосся')} values={colors.hairColor} names={hairNames.map(t)} active={draft.hairColor} choose={v=>edit('hairColor',v)}/><Choices garment label={t('Вбрання')} values={outfitOptions} names={outfitLabels.map(t)} compactNames={outfitCompactLabels.map(t)} active={draft.outfit} choose={v=>edit('outfit',v)}/><Swatches label={t('Колір одягу')} values={colors.clothes} names={clothesNames.map(t)} active={draft.clothes} choose={v=>edit('clothes',v)}/></div>
       <button className="primary" onClick={saveAvatar}>{t('Увійти до кімнати')} <ArrowRight size={18}/></button></>}
   </section>:<>
@@ -390,7 +396,9 @@ function App(){
   {panel&&!make&&<div className="veil" aria-hidden="true" onClick={closePanel}/>}
   {panel==='tutorial'&&!make&&<Tutorial index={tutorialStep} step={setTutorialStep} finish={finishTutorial} t={t} dialog={dialog}/>}
   {panel&&panel!=='tutorial'&&!make&&<section ref={dialog} className={'sheet '+panel} role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-    <div className="sheet-handle" aria-hidden="true"/><div className="sheet-head"><div className="sheet-heading"><span className="eyebrow"><span className="dot"/> {panel==='activities'?t('П’ЯТЬ СПІЛЬНИХ ЗАНЯТЬ'):panel==='settings'?t('ТВІЙ ПРОСТІР'):serverMode==='live'?t('СЕРВЕР ПІДКЛЮЧЕНО'):t('ДЕМО · ГОТОВІ ВІДПОВІДІ')}</span><h2 tabIndex={-1} data-dialog-focus id="sheet-title">{panel==='chat'?who.name:panel==='activities'?t('Що зробимо разом?'):t('Налаштування')}</h2></div><button className="ic ghost" aria-label={t('Закрити')} onClick={closePanel}><X size={20}/></button></div>
+    <div className="sheet-handle" aria-hidden="true"/><div className="sheet-head"><div className="sheet-heading"><span className="eyebrow"><span className="dot"/> {panel==='activities'?t('П’ЯТЬ СПІЛЬНИХ ЗАНЯТЬ'):panel==='settings'?t('ТВІЙ ПРОСТІР'):panel==='room-design'?t('ТВІЙ ПРОСТІР'):serverMode==='live'?t('СЕРВЕР ПІДКЛЮЧЕНО'):t('ДЕМО · ГОТОВІ ВІДПОВІДІ')}</span><h2 tabIndex={-1} data-dialog-focus id="sheet-title">{panel==='chat'?who.name:panel==='activities'?t('Що зробимо разом?'):panel==='room-design'?t('Оформити кімнату'):t('Налаштування')}</h2></div><button className="ic ghost" aria-label={t('Закрити')} onClick={closePanel}><X size={20}/></button></div>
+    {panel==='room-design'&&<RoomDesign value={roomDesign} status={roomAssetStatus} angle={roomAngle} onAngle={setRoomAngle} onStyle={style=>setRoomDesign(d=>normalizeRoomDesign({...d,style}))}
+      onDecor={id=>setRoomDesign(d=>toggleRoomDecor(d,id))} onRetry={()=>setRoomRetry(x=>x+1)} t={t}/>}
     {panel==='activities'&&<div className="activity-list">{activities.map((x,i)=>{const Icon=icons[i];return <button key={x.id} onClick={()=>chooseActivity(x)}><span className={'act-icon act-'+x.id}><Icon size={20}/></span><span className="act-text"><strong>{x.title}</strong><small>{x.desc}</small></span><ChevronRight size={16}/></button>})}</div>}
     {panel==='chat'&&<><div ref={chatLog} className="chat-log" role="log" aria-live="polite">
        <div className="chat-meta">{t('СЬОГОДНІ · ТИХО ВДОМА')}</div>
@@ -416,7 +424,7 @@ function App(){
       <label>{t('Мова мікрофона')}<select name="voiceLanguage" defaultValue={voiceLanguage}><option value="auto">{t('Авто · мова розмови')}</option><option value="uk">{t('Українська')}</option><option value="pl">Polski</option><option value="en">English</option></select></label>
       <p className="settings-note">{t('Якщо сервер недоступний, гра відповідає локально. Підключений сервер отримує повідомлення і зберігає короткі факти; локальні демо-нотатки на сервер не надсилаються. Поточні дані профілю можуть лишатися на пристрої для демо-режиму.')} {isAndroidApp()?t('Для голосового введення застосунок користується службою розпізнавання Android, якщо вона доступна.'):t('Голосове введення залежить від браузера й може використовувати його сервіс розпізнавання.')}</p>
       <button type="submit" className="primary" disabled={sending||memoryBusy}>{t('Зберегти')} <Check size={18}/></button>
-      <div className="settings-actions"><button type="button" className="plain" onClick={()=>{setDraft(who);setStep(0);setView('create');closePanel()}}>{t('Змінити персонажа')}</button></div>
+      <div className="settings-actions"><button type="button" className="plain" onClick={()=>{setDraft(who);setStep(0);setView('create');closePanel()}}>{t('Змінити персонажа')}</button><button type="button" className="plain" onClick={e=>openPanel('room-design',e)}>{t('Оформити кімнату')}</button></div>
       <button type="button" className="plain" onClick={()=>{tutorialReturn.current=true;setTutorialStep(0);setPanel('tutorial')}}>{t('Переглянути навчання')}</button>
       <details className="activity-journal persona-bio">
         <summary>{t('Про компаньйона')}</summary>

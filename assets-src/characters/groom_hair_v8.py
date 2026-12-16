@@ -23,7 +23,8 @@ TW=72
 TH=160
 W=TW*4
 H=TH*3
-V10_HAIRLINE='--feathered-hairline' in sys.argv
+DRY_FEMALE='--dry-female-v16' in sys.argv
+V10_HAIRLINE=DRY_FEMALE or '--feathered-hairline' in sys.argv
 SOFT_HAIRLINE=V10_HAIRLINE or '--soft-hairline' in sys.argv
 OUT=Path(sys.argv[sys.argv.index('--')+1]);OUT.mkdir(parents=True,exist_ok=True)
 def mix(a,b,t):return a+(b-a)*t
@@ -84,13 +85,23 @@ def atlas():
                 # Spread short, uneven filament endings across several texture
                 # samples before they reach the depth-writing core threshold.
                 tip=tip*(.40+.60*np.clip((1.-V)/(.037+.083*ripple),0.,1.))
-        floor_alpha=(.985,.76,.35)[L]*edge*tip
-        alpha=np.maximum((1.-np.exp(-density*(6.4,4.7,2.4)[L]))*edge*tip,floor_alpha)
+        # Extra low-frequency coverage gives dry interior volume; outer
+        # edge/tip alpha stays feathered and each native card remains visible.
+        floor_alpha=((.993,.86,.46) if DRY_FEMALE else (.985,.76,.35))[L]*edge*tip
+        gain=((6.7,5.25,2.7) if DRY_FEMALE else (6.4,4.7,2.4))[L]
+        alpha=np.maximum((1.-np.exp(-density*gain))*edge*tip,floor_alpha)
         dry=np.clip(value/(density+.001),.32,.68)
-        waves=.047*np.sin(9*U+.64*np.sin(V*7+j))+.034*np.cos(24*U+j)
-        br=np.clip((.27+.55*dry+waves)*(1+.11*V)-.075*np.exp(-V*9),.24,.79)
+        if DRY_FEMALE:
+            # Cotton-matte fiber sheen is encoded in the directional
+            # diffuse texture, not the specular lobe: braid groups remain
+            # readable even in chestnut room light and at phone size.
+            wave=.074*np.sin(19*U+.82*np.sin(V*6+j))+.031*np.cos(36*U+.53*np.sin(V*7+j*2))
+            br=np.clip((.414+.43*dry+wave)*(1+.070*V)-.057*np.exp(-V*9),.40,.79)
+        else:
+            waves=.047*np.sin(9*U+.64*np.sin(V*7+j))+.034*np.cos(24*U+j)
+            br=np.clip((.27+.55*dry+waves)*(1+.11*V)-.075*np.exp(-V*9),.24,.79)
         pix[q]=np.stack((br,br,br,alpha),axis=-1)
-        dy,dx=np.gradient(height*.31)
+        dy,dx=np.gradient(height*(.21 if DRY_FEMALE else .31))
         z=np.sqrt(np.maximum(.001,1.-dx*dx-dy*dy))
         nor[q]=np.stack((.5-dx*.5,.5-dy*.5,.5+z*.5,np.ones_like(z)),axis=-1)
     def save(name,data,linear):
@@ -265,6 +276,7 @@ def groom(name, cfg, scalp, mat):
             end=endline(a)-(.012 if L==2 else .005 if L==1 else 0)+R.uniform(-.008,.005)
         if L==2 and kind in ('crop','tied','brush','sweep'):end-=.043
         width=(.242,.190,.158)[L]*R.uniform(.88,1.17)
+        if DRY_FEMALE and kind=='tied':width*=1.11 if L<2 else 1.04
         if male and kind=='crop':loftScale=.37
         else:loftScale=1
         # Root pattern is staggered, not co-located at a single comb.
@@ -310,6 +322,7 @@ def groom(name, cfg, scalp, mat):
             if kind=='crop':lift*=.57
             if kind=='sweep':lift=min(.0115,lift)
             if kind=='bob':lift*=.72
+            if DRY_FEMALE and kind=='tied':lift+=.0023*ga(v-.53,.30)
             return shell(b,min(z,2.613) if long else z,lift)
         pigment=(.70,.83,.94)[L]+(.048+.025*L)*m.sin(a*(6 if kind!='crop' else 13)+part)+.015*m.sin(19*a+.3)+.024*(2*weight-1)
         # Only the chin-length hem uses shortened UVs. Forehead strands
@@ -379,13 +392,18 @@ def groom(name, cfg, scalp, mat):
         for j in range(c):
           a=j*T/c; bend=R.uniform(.88,1.13); span=R.uniform(.27,.49)
           group=1+(j%5);tilt=R.uniform(-.026,.018);fall=R.uniform(.87,1.13)
+          if DRY_FEMALE:
+            # Wider, overlapping locks fill the core of the same low tie.
+            # Keep fine layers at the ends; do not make a solid tail shell.
+            span*=1.16 if L<2 else 1.08
+            tilt*=.69
           def tied(u,v,a=a,bend=bend,span=span,L=L,group=group,tilt=tilt,fall=fall):
             q=a+(u-.5)*span+v*.54
-            radius=(.012+.025*m.sin(P*v)**.9)*(1-v*.77)+.002*L
+            radius=((.014+.027*m.sin(P*v)**.9)*(1-v*.60) if DRY_FEMALE else (.012+.025*m.sin(P*v)**.9)*(1-v*.77))+.002*L
             return world(.006+.014*v*v+radius*m.sin(q)+tilt*v*v,
                          1.670-(.173*bend)*v+radius*m.cos(q)*.37,
                          -.057-.069*m.sin(v*(1.85+.082*group))-(.020*fall*v)+radius*m.cos(q))
-          add(L,4*L+j%4,tied,8,.67+.25*R.random())
+          add(L,4*L+j%4,tied,8,(.77 if DRY_FEMALE else .67)+(.15 if DRY_FEMALE else .25)*R.random())
       for j in range(18):
         a=T*j/18
         def tie(u,v,a=a):
@@ -420,7 +438,7 @@ cardColl=bpy.data.collections.new('Hair v8 • mobile cards');sc.collection.chil
 strandColl=bpy.data.collections.new('Hair v8 • Blender strand grooms');sc.collection.children.link(strandColl)
 mat=atlas()
 objects={};meta={}
-for gender in 'fm':
+for gender in ('f' if DRY_FEMALE else 'fm'):
     head,scalp=sampler(gender=='m')
     for name,cfg in styles.items():
         if cfg[0]!=gender:continue
@@ -431,5 +449,5 @@ for gender in 'fm':
     bpy.ops.export_scene.gltf(filepath=str(OUT/('groom-'+gender+'.glb')),export_format='GLB',use_selection=True,
                              export_animations=False,export_extras=True,export_yup=True,export_vertex_color='ACTIVE')
 strandColl.hide_render=True;strandColl.hide_viewport=True
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/('strand-grooms-v10.blend' if V10_HAIRLINE else 'strand-grooms-v9.blend' if SOFT_HAIRLINE else 'strand-grooms-v8.blend')),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT/('strand-grooms-v16.blend' if DRY_FEMALE else 'strand-grooms-v10.blend' if V10_HAIRLINE else 'strand-grooms-v9.blend' if SOFT_HAIRLINE else 'strand-grooms-v8.blend')),compress=True)
 (OUT/'groom-metrics.json').write_text(json.dumps(meta,indent=2)+'\n')

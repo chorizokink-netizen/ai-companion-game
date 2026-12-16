@@ -158,7 +158,7 @@ for(const [station,spec] of Object.entries(manifest.activities??{})){
 }
 
 if(manifest.life){
-  if(manifest.activities?.movie?.scenery&&Object.entries(manifest.files).reduce((sum,[name,f])=>sum+(name===manifest.customization?.faceFile?0:f.bytes),0)>18_277_718)throw Error('v13: declared model payload exceeds v12');
+  if(manifest.activities?.movie?.scenery&&Object.entries(manifest.files).reduce((sum,[name,f])=>sum+(name===manifest.customization?.faceFile||/^(styles|decor)\//.test(name)?0:f.bytes),0)>18_277_718)throw Error('v13: declared model payload exceeds v12');
   const file=manifest.life.file, pack=parsed[file]
   const clips=['walk_v12','pivot_left_v12','pivot_right_v12','sit_movie_v12','sit_movie_man_v12',
     'sit_game_v12','sit_game_man_v12','sit_tea_v12','Chat_Nod','Chat_HeadTilt','Chat_HandGesture','Chat_LookCamera']
@@ -189,4 +189,23 @@ if(manifest.customization){
       mesh.primitives[0]?.targets?.length!==labels.length)throw Error('v15: face carrier incomplete for '+gender)
   }
   console.log(c.faceFile+': '+manifest.files[c.faceFile].bytes+' bytes on customization, six sliders plus identity, age folds and physique keys')
+}
+
+if(manifest.roomDesign){
+  const {styles,decor}=manifest.roomDesign
+  if(Object.keys(styles).length!==3||Object.keys(decor).length!==5)throw Error('v16: incorrect number of optional room sets')
+  const styleRoles=['Style_Wall','Style_Floor0','Style_Sofa','Style_Curtain']
+  for(const [id,file] of Object.entries(styles)){
+    const style=parsed[file]
+    const names=new Set(style?.materials?.map(m=>m.name))
+    if(!file.startsWith('styles/')||manifest.files[file].bytes>200_000||
+       !style?.nodes?.some(n=>n.name==='StyleSwatches')||!styleRoles.every(r=>names.has(r)))
+      throw Error('v16: missing/oversize room style '+id)
+    console.log(id+': '+manifest.files[file].bytes+' bytes on style selection')
+  }
+  for(const [id,spec] of Object.entries(decor)){
+    if(!spec.file.startsWith('decor/')||manifest.files[spec.file].bytes>160_000||
+       !parsed[spec.file]?.nodes?.some(n=>n.name===spec.node)||spec.position.length!==3||!spec.position.every(Number.isFinite))
+      throw Error('v16: invalid decor '+id)
+  }
 }

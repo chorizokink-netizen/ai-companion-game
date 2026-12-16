@@ -104,3 +104,29 @@ html[data-web-keyboard] .settings-form { min-height:0; }
 .face-presets button span{font-variant-numeric:tabular-nums;color:#efc89f;margin-right:4px}
 .morph-controls{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
 @media (max-width:355px){.swatch-field .swatches button{width:31px}}
+
+.room-design-open .stage-room{height:clamp(175px,calc(100dvh - 416px),520px)}
+.room-design-open .veil{background:linear-gradient(to bottom,#0a100b0b 0%,#0a100b02 43%,#0a100b90 68%)}
+.sheet.room-design{max-height:min(65dvh,410px)}
+.room-design .sheet-head{padding-bottom:7px}
+.design-controls{overflow:auto;min-height:0;padding:2px 0 7px;overscroll-behavior:contain}
+.design-field{min-inline-size:0;margin:0 0 9px;padding:0;border:0}
+.design-field legend{color:#f3e7cd;font-size:12px;font-weight:700;margin-bottom:6px;padding:0}
+.room-style-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.room-style-options button{background:#161f19;color:#ece9d4;text-align:left;border:1px solid #e8dcca30;border-radius:8px;min-height:73px;padding:6px;min-width:0}
+.room-style-options button.on,.room-decor-options button.on{background:#3c4b38;border-color:#e1c393}
+.room-style-options strong,.room-style-options small{display:block;line-height:1.16}
+.room-style-options strong{font-size:11px;margin:5px 0 3px}
+.room-style-options small{font-size:9px;color:#d4c7b1}
+.room-style-colors{display:flex;height:10px;border-radius:3px;overflow:hidden}
+.room-style-colors i{flex:1}
+.restore-room{font-size:11px;min-height:30px}
+.room-decor-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.room-decor-options button{display:flex;align-items:center;text-align:left;gap:6px;border:1px solid #e8dcca30;border-radius:8px;min-height:36px;color:#eee5ce;background:#18231a;padding:5px 7px;font-size:10px}
+.room-decor-options button span{flex:1}
+.room-decor-options svg{flex:none;color:#e5c494}
+.design-status{font-size:11px;color:#edc89e}
+.settings-actions{flex-wrap:wrap}
+.room-angle-options{display:flex;gap:6px;margin:0 0 7px}
+.room-angle-options button{background:#161f19;color:#e5ddc8;padding:5px 9px;border:1px solid #e8dcca30;border-radius:20px;min-height:29px;font-size:10px}
+.room-angle-options button.on{background:#3c4b38;border-color:#e1c393}
