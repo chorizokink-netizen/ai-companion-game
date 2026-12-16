@@ -1,0 +1,131 @@
+{
+  "engine": "webkit",
+  "viewport": [
+    390,
+    844
+  ],
+  "physicalIPhoneVerified": false,
+  "aa": "msaa",
+  "proof": [
+    {
+      "file": "mira-front.png",
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "dpr": 3,
+      "ratio": 1.5,
+      "antialias": true,
+      "backing": [
+        585,
+        1266
+      ]
+    },
+    {
+      "file": "mira-left.png",
+      "orbit": {
+        "yaw": -41.456124736587874,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "dpr": 3,
+      "ratio": 1.5,
+      "antialias": true,
+      "backing": [
+        585,
+        1266
+      ]
+    },
+    {
+      "file": "mira-right.png",
+      "orbit": {
+        "yaw": 41.53326341065532,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "dpr": 3,
+      "ratio": 1.5,
+      "antialias": true,
+      "backing": [
+        585,
+        1266
+      ]
+    },
+    {
+      "file": "mira-close.png",
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 0.7816008754298531
+      },
+      "dpr": 3,
+      "ratio": 1.5,
+      "antialias": true,
+      "backing": [
+        585,
+        1266
+      ]
+    },
+    {
+      "file": "marko-front.png",
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "dpr": 3,
+      "ratio": 1.5,
+      "antialias": true,
+      "backing": [
+        585,
+        1266
+      ]
+    },
+    {
+      "file": "marko-left.png",
+      "orbit": {
+        "yaw": -41.456124736587874,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "dpr": 3,
+      "ratio": 1.5,
+      "antialias": true,
+      "backing": [
+        585,
+        1266
+      ]
+    },
+    {
+      "file": "marko-right.png",
+      "orbit": {
+        "yaw": 41.53326341065532,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "dpr": 3,
+      "ratio": 1.5,
+      "antialias": true,
+      "backing": [
+        585,
+        1266
+      ]
+    },
+    {
+      "file": "marko-close.png",
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 0.7805980596616635
+      },
+      "dpr": 3,
+      "ratio": 1.5,
+      "antialias": true,
+      "backing": [
+        585,
+        1266
+      ]
+    }
+  ]
+}
