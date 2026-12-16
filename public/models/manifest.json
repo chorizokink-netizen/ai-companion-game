@@ -652,6 +652,18 @@
     "activities/call-expressions-v24.glb": {
       "bytes": 452340,
       "sha256": "331883d180515965734a996db61da10967b9d6bf0f4133af442181e839c4baa4"
+    },
+    "call-surface-man-v25.json": {
+      "bytes": 56969,
+      "sha256": "ad47007033c52ad441610ab79ed58bb8ff02acfd4baf9c4ba0f29fbe8f7eba22"
+    },
+    "call-surface-woman-v25.json": {
+      "bytes": 35702,
+      "sha256": "48ba4c74cee76406240924b9cd95158ca25df5d14585c3932ef7f3e4a99c50c5"
+    },
+    "call-brow-fibres-v25.png": {
+      "bytes": 87562,
+      "sha256": "dbb4ea8297257537b5e5ade022e8773adf401389b80f605e19999a17c5312af6"
     }
   },
   "activities": {
@@ -861,6 +873,11 @@
     "motion": "activities/call-motion-v24.glb",
     "visemes": "activities/visemes-v24.glb",
     "expressions": "activities/call-expressions-v24.glb",
-    "headByteCap": 4000000
+    "headByteCap": 4000000,
+    "surface": {
+      "man": "call-surface-man-v25.json",
+      "woman": "call-surface-woman-v25.json"
+    },
+    "browFibres": "call-brow-fibres-v25.png"
   }
 }

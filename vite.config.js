@@ -64,7 +64,9 @@ function offlineRelease() {
         maleAgeTexture:m.customization?.maleAgeTexture?modelUrl(m.customization.maleAgeTexture):null,
         pet:m.pet?.file?modelUrl(m.pet.file):null,
         call:m.call?{portraitOutfit:m.call.portraitOutfit,shared:[m.call.motion,m.call.visemes,m.call.expressions].map(modelUrl),
-          details:Object.fromEntries(Object.entries(m.call.faceAtlas).map(([k,f])=>[k,modelUrl(f)]))}:null,
+          details:Object.fromEntries(Object.entries(m.call.faceAtlas).map(([k,f])=>[k,modelUrl(f)])),
+          surfaces:Object.fromEntries(Object.entries(m.call.surface??{}).map(([k,f])=>[k,modelUrl(f)])),
+          browFibres:m.call.browFibres?modelUrl(m.call.browFibres):null}:null,
         roomStyles:Object.fromEntries(Object.entries(m.roomDesign?.styles??{}).map(([id,file])=>[id,modelUrl(file)])),
         roomDecor:Object.fromEntries(Object.entries(m.roomDesign?.decor??{}).map(([id,spec])=>[id,modelUrl(spec.file)]))
       };
