@@ -1,0 +1,104 @@
+[
+  {
+    "cast": "mira",
+    "bytes": 1799356,
+    "sha256": "ecb01fcce30181bccaec6ae321a20f43ce78de209e00761e7c62ce556d957d8e",
+    "handLengthMm": {
+      "Left": 129.7,
+      "Right": 129.7
+    },
+    "dentalSurpriseVerticalMm": [
+      -9.7,
+      0.8
+    ],
+    "skin": {
+      "roughness": 0.5899999737739563,
+      "metalness": 0,
+      "normalScale": 0.41999998688697815,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hairAlpha": [
+      {
+        "mode": "BLEND",
+        "cutoff": null
+      }
+    ],
+    "articulation": {
+      "aApertureMm": 28.77,
+      "oApertureMm": 14.15,
+      "ppApertureMm": -0.15,
+      "oProtrusionMm": 12.5,
+      "oCornerContractionMm": 8.07
+    },
+    "mixamoBoneCount": 67,
+    "referenceWorldBasisMaxDegrees": 0.001985981742543926,
+    "morphCounts": {
+      "arkit": 52,
+      "oculus": 15,
+      "callExpression": 4
+    },
+    "callMorphPeakMm": {
+      "callJoyV7": 17,
+      "callSadV7": 10.3,
+      "callSurpriseV7": 10.3,
+      "callThoughtV7": 9.4
+    }
+  },
+  {
+    "cast": "marko",
+    "bytes": 1629104,
+    "sha256": "2f191112c32a42ffbdd902b53a95522763eac42b220afa0308c8fbce59e99ea2",
+    "handLengthMm": {
+      "Left": 146.6,
+      "Right": 147
+    },
+    "dentalSurpriseVerticalMm": [
+      -8.2,
+      2.3
+    ],
+    "skin": {
+      "roughness": 0.6349999904632568,
+      "metalness": 0,
+      "normalScale": 0.3700000047683716,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hairAlpha": [
+      {
+        "mode": "MASK",
+        "cutoff": 0.5
+      },
+      {
+        "mode": "BLEND",
+        "cutoff": null
+      }
+    ],
+    "articulation": {
+      "aApertureMm": 29.63,
+      "oApertureMm": 14.11,
+      "ppApertureMm": -0.2,
+      "oProtrusionMm": 12.36,
+      "oCornerContractionMm": 10.36
+    },
+    "mixamoBoneCount": 67,
+    "referenceWorldBasisMaxDegrees": 0.001985981742543926,
+    "morphCounts": {
+      "arkit": 52,
+      "oculus": 15,
+      "callExpression": 4
+    },
+    "callMorphPeakMm": {
+      "callJoyV7": 16.3,
+      "callSadV7": 10,
+      "callSurpriseV7": 10.4,
+      "callThoughtV7": 9.5
+    }
+  }
+]

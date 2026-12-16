@@ -112,6 +112,24 @@ for(const cast of ['mira','marko']){
     colorsOfTeeth.add(Math.round(1000*palette[i]))
   }
   assert.ok(gingiva>35&&colorsOfTeeth.size>20,'flat or missing oral detail')
+  const nail=nodes.get(cast==='mira'?'Mira_Bare_Nail_Plates':'Marko_Bare_Nail_Plates')
+  assert.ok(nail?.getSkin()&&nail.getMesh().listPrimitives()[0].getAttribute('COLOR_0'))
+  assert.ok(nail.getMesh().listPrimitives()[0].getIndices().getCount()>=600,'ten shaped nail plates required')
+  const handLengthMm={}
+  for(const side of ['Left','Right']){
+    const wrist=nodes.get(side+'Hand').getWorldMatrix(),tip=nodes.get(side+'HandMiddle4').getWorldMatrix()
+    const length=1000*Math.hypot(wrist[12]-tip[12],wrist[13]-tip[13],wrist[14]-tip[14])
+    assert.ok(length>120&&length<155,'palm-to-fingertip proportion')
+    handLengthMm[side]=Math.round(length*10)/10
+    for(const finger of ['Thumb','Index','Middle','Ring','Pinky'])
+     assert.ok(nail.getSkin().listJoints().some(bone=>bone.getName()===side+'Hand'+finger+'3'))
+  }
+  if(cast==='mira'){
+    const cheek=meshes.find(n=>/opaque.*lock|inner.*lock|cheek.*lock/i.test(n.getName()))
+    assert.ok(cheek?.getSkin(),'missing seated inner cheek locks')
+    assert.ok(cheek.getMesh().listPrimitives().some(p=>p.getMaterial().getAlphaMode()==='OPAQUE'),
+        'inner lock must write depth instead of translucent skin bleed-through')
+  }
   const skinMaterial=skin.getMesh().listPrimitives()[0].getMaterial();
   assert.ok(skinMaterial.getBaseColorTexture(),'missing sRGB base-color atlas')
   assert.ok(skinMaterial.getRoughnessFactor()>=.5&&skinMaterial.getRoughnessFactor()<=.65)
@@ -127,6 +145,7 @@ for(const cast of ['mira','marko']){
   if(cast==='mira')assert.ok(nodes.get('Mira_Scalp_Lining')?.getSkin(),'missing fitted crown lining')
   assert.ok(meshes.some(n=>n.getName().startsWith('Outfit_')&&n.getSkin()))
   audit.push({cast,bytes:payload.length,sha256:createHash('sha256').update(payload).digest('hex'),
+    handLengthMm,
     dentalSurpriseVerticalMm:[Math.round(Math.min(...verticalMoves)*10000)/10,Math.round(Math.max(...verticalMoves)*10000)/10],
     skin:{roughness:skinMaterial.getRoughnessFactor(),metalness:skinMaterial.getMetallicFactor(),normalScale:skinMaterial.getNormalScale(),emissive:skinMaterial.getEmissiveFactor()},
     hairAlpha:groom.map(m=>({mode:m.getAlphaMode(),cutoff:m.getAlphaMode()==='MASK'?m.getAlphaCutoff():null})),
