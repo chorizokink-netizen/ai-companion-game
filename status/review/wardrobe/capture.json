@@ -1,0 +1,41 @@
+{
+  "browser": "WebKit",
+  "viewport": [
+    390,
+    844
+  ],
+  "devicePixelRatio": 3,
+  "cast": {
+    "mira": {
+      "options": [
+        "tee",
+        "sweater",
+        "plaid"
+      ],
+      "previewCount": 3,
+      "menuTop": 583.984375,
+      "hideObservedMs": 2955,
+      "sameCanvas": true,
+      "sameBaseFetchCount": true,
+      "independentlySaved": "plaid"
+    },
+    "marko": {
+      "options": [
+        "tee",
+        "hoodie",
+        "turtleneck"
+      ],
+      "previewCount": 3,
+      "menuTop": 583.984375,
+      "hideObservedMs": 3985,
+      "sameCanvas": true,
+      "sameBaseFetchCount": true,
+      "independentlySaved": "turtleneck"
+    }
+  },
+  "hairReadinessPlaceholder": true,
+  "threeSecondAutoHide": true,
+  "restoredMarkoAfterReload": true,
+  "restoredMiraAfterSwitch": true,
+  "pageErrors": []
+}

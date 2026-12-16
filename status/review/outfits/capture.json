@@ -1,0 +1,322 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "devicePixelRatio": 3,
+  "room": "day",
+  "casts": {
+    "mira": {
+      "armature": "10c51427-48d7-4ab9-be25-24214f8801b0",
+      "room": "mira-day-v3@3x.webp",
+      "options": {
+        "tee": {
+          "front": {
+            "rise": -0.2307520123923541,
+            "palmNdc": [
+              -1.629060353878338,
+              -1.9117972889494836,
+              0.9171404492900451
+            ],
+            "meshes": 0,
+            "liveJoints": 0,
+            "armature": "10c51427-48d7-4ab9-be25-24214f8801b0",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "wave": {
+            "rise": 0.24234768923495453,
+            "palmNdc": [
+              -0.9142495024756054,
+              0.26427318568392055,
+              0.9108546468671613
+            ],
+            "meshes": 0,
+            "liveJoints": 0,
+            "armature": "10c51427-48d7-4ab9-be25-24214f8801b0",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "shrug": null
+        },
+        "sweater": {
+          "front": {
+            "rise": -0.1472249235097718,
+            "palmNdc": [
+              -1.7992608193090662,
+              -1.7326355612585203,
+              0.9090910979752158
+            ],
+            "meshes": 2,
+            "liveJoints": 134,
+            "armature": "10c51427-48d7-4ab9-be25-24214f8801b0",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "wave": {
+            "rise": 0.23810813743079873,
+            "palmNdc": [
+              -0.8819154500377697,
+              0.28192710840294033,
+              0.9118457841765796
+            ],
+            "meshes": 2,
+            "liveJoints": 134,
+            "armature": "10c51427-48d7-4ab9-be25-24214f8801b0",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "shrug": {
+            "rise": -0.21621163350199257,
+            "palmNdc": [
+              -2.344974053172512,
+              -1.7283350883675206,
+              0.9171615348104256
+            ],
+            "meshes": 2,
+            "liveJoints": 134,
+            "armature": "10c51427-48d7-4ab9-be25-24214f8801b0",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          }
+        },
+        "plaid": {
+          "front": {
+            "rise": -0.2253913659552268,
+            "palmNdc": [
+              -1.9646838250390406,
+              -1.8385721741616288,
+              0.9170529364423843
+            ],
+            "meshes": 4,
+            "liveJoints": 268,
+            "armature": "10c51427-48d7-4ab9-be25-24214f8801b0",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "wave": {
+            "rise": 0.24406051107094529,
+            "palmNdc": [
+              -0.8397281180098028,
+              0.2554671469681281,
+              0.9105230910773169
+            ],
+            "meshes": 4,
+            "liveJoints": 268,
+            "armature": "10c51427-48d7-4ab9-be25-24214f8801b0",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "shrug": {
+            "rise": -0.2166387601042279,
+            "palmNdc": [
+              -2.333564838226353,
+              -1.7346678967043407,
+              0.9170186376673519
+            ],
+            "meshes": 4,
+            "liveJoints": 268,
+            "armature": "10c51427-48d7-4ab9-be25-24214f8801b0",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          }
+        }
+      },
+      "restoredTeeOnSameRig": true,
+      "requests": [
+        "/avatars/mira.glb",
+        "/avatars/mira.glb",
+        "/avatars/mira-top-sweater.glb",
+        "/avatars/mira-top-plaid.glb"
+      ],
+      "baseSha256": "be3b2c26f5f25d6263e7af31d25028cbfda5e94dfbd149c9b186565a5bc9afaf"
+    },
+    "marko": {
+      "armature": "b69bdc12-c0f8-4e1b-b7b3-b29224cd4f1b",
+      "room": "marko-day@3x.webp",
+      "options": {
+        "tee": {
+          "front": {
+            "rise": -0.23840810016397962,
+            "palmNdc": [
+              -1.5332452331104138,
+              -2.0303966189737936,
+              0.9165116651715386
+            ],
+            "meshes": 0,
+            "liveJoints": 0,
+            "armature": "b69bdc12-c0f8-4e1b-b7b3-b29224cd4f1b",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "wave": {
+            "rise": 0.18528085843041597,
+            "palmNdc": [
+              -0.461915213429522,
+              -0.26059526951674916,
+              0.8999352291650142
+            ],
+            "meshes": 0,
+            "liveJoints": 0,
+            "armature": "b69bdc12-c0f8-4e1b-b7b3-b29224cd4f1b",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "shrug": null
+        },
+        "hoodie": {
+          "front": {
+            "rise": -0.23730843387605827,
+            "palmNdc": [
+              -1.5535893396236191,
+              -2.0228855265171606,
+              0.9166024988221628
+            ],
+            "meshes": 5,
+            "liveJoints": 335,
+            "armature": "b69bdc12-c0f8-4e1b-b7b3-b29224cd4f1b",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "wave": {
+            "rise": 0.24238426450456907,
+            "palmNdc": [
+              -0.6282247908582302,
+              0.24023596791861054,
+              0.9078859571005564
+            ],
+            "meshes": 5,
+            "liveJoints": 335,
+            "armature": "b69bdc12-c0f8-4e1b-b7b3-b29224cd4f1b",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "shrug": {
+            "rise": -0.22068543142796915,
+            "palmNdc": [
+              -2.3702937251633514,
+              -1.8233964800884161,
+              0.9163242233494577
+            ],
+            "meshes": 5,
+            "liveJoints": 335,
+            "armature": "b69bdc12-c0f8-4e1b-b7b3-b29224cd4f1b",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          }
+        },
+        "turtleneck": {
+          "front": {
+            "rise": -0.22068543142796915,
+            "palmNdc": [
+              -2.3702937251633514,
+              -1.8233964800884161,
+              0.9163242233494577
+            ],
+            "meshes": 3,
+            "liveJoints": 201,
+            "armature": "b69bdc12-c0f8-4e1b-b7b3-b29224cd4f1b",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "wave": {
+            "rise": 0.24265925873741567,
+            "palmNdc": [
+              -0.6663245939285366,
+              0.21277411108661343,
+              0.9069338740820135
+            ],
+            "meshes": 3,
+            "liveJoints": 201,
+            "armature": "b69bdc12-c0f8-4e1b-b7b3-b29224cd4f1b",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "shrug": {
+            "rise": -0.21935009463956545,
+            "palmNdc": [
+              -2.3899222035646486,
+              -1.8101859479258418,
+              0.9166368459160859
+            ],
+            "meshes": 3,
+            "liveJoints": 201,
+            "armature": "b69bdc12-c0f8-4e1b-b7b3-b29224cd4f1b",
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          }
+        }
+      },
+      "restoredTeeOnSameRig": true,
+      "requests": [
+        "/avatars/marko.glb",
+        "/avatars/marko.glb",
+        "/avatars/marko-top-hoodie.glb",
+        "/avatars/marko-top-turtleneck.glb"
+      ],
+      "baseSha256": "e1683d01aad4bf58c50425ce49321c7cda03af6c0d9c218c26fd318912b5212e"
+    }
+  },
+  "productionSelectionSmoke": [
+    {
+      "file": "avatars/mira-top-plaid.glb",
+      "bytes": 351528,
+      "sha256": "82339655cb03017899d5dd0ea9e9d7db5a98dad58d37dd345c646c8627219322",
+      "swappedAndRestoredOnOriginalCanvas": true
+    },
+    {
+      "file": "avatars/marko-top-turtleneck.glb",
+      "bytes": 173420,
+      "sha256": "46d6fa194e870fde420b87f98f55853d0901c3ae93b6876241c976973aa89e5f",
+      "swappedAndRestoredOnOriginalCanvas": true
+    }
+  ]
+}

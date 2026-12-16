@@ -1,7 +1,12 @@
-# Call wardrobe: separate tops
+# Call wardrobe
+The call keeps the avatar GLB, canvas, animation and call session active when
+swapping tops. In the touch controls, open «Одяг» to see three real previews:
+the original tee plus each avatar’s two separate skinned Blender tops. A
+successful choice is stored per character in browser storage. The new meshes
+bind to the existing armature; the original tee is restored on demand.
+See [asset authoring and rig fit](../assets-src/talkinghead/outfits/README.md)
+and [mobile wardrobe proof](../status/review/wardrobe/).
 
-The call's touch controls include **Одяг**. Until an approved separate top GLB is checked in, the menu shows the default-only state; nothing extra is downloaded. Register shipped options per character in `src/call-outfit-catalog.js` as `{id,path,labels:{uk,pl,en},replaces:[...]}`, where the relative path is under `public/` and `replaces` names only the existing **top** meshes in the corresponding base GLB. Do not list a combined top-and-trousers mesh; split the base garment first if necessary. Include separately modeled collars only if their originals should disappear as well.
-
-Export a GLB containing the top meshes only (no body, face, unrelated meshes, environment, animation clips, or morph targets), skinned to the same named joints, inverse bind matrices, world bind pose, and units as the corresponding production character. Embed materials and textures; meshopt is supported. Preserve visible skin underneath and check fit in frontal, turned and greeting-wave poses before adding the entry.
-
-The loader binds the top to the existing animated bones, and hides only the registered default meshes after the replacement is validated. It keeps the old clothing on a bad fetch or incompatible rig; choosing the standard top restores default visibility. The avatar, camera, voice session and canvas are not recreated. Put fixtures under test sources, not in the live catalog.
+The adjacent «Зачіска» pane currently shows only the existing style; do not
+register choices until the separate hairstyle assets and rig verification
+arrive. The same lower panel, preview treatment and timeout apply to that pane.
