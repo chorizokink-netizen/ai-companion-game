@@ -1,0 +1,95 @@
+{
+  "build": {
+    "runtimeCommit": "1e3e47e7288eed7e0296718e120c6d0c8f6460fc",
+    "builtModelManifestSha256": "500afef39ce8b375937c89432cdd2620f9787803ad6fb2d48c0800d00d29f8de"
+  },
+  "browser": "Playwright WebKit 26.0",
+  "phone": "iPhone 13 profile, no physical iPhone test for this build",
+  "coldConditions": "Independent empty browser contexts, HTTP cache disabled, service worker blocked; counts all GLB traffic through first room scene. Saved-avatar flow preseeds only age, language and avatar selection; first-visit flow (when included) uses the normal age gate and editor.",
+  "results": [
+    {
+      "gender": "woman",
+      "flow": "saved",
+      "readyMs": 10275,
+      "coldGLBBytes": 6380996,
+      "maxBytes": 6602840,
+      "withinBudget": true,
+      "deltaFromV7": -221844,
+      "resources": [
+        {
+          "file": "room.glb",
+          "bytes": 3928716,
+          "status": 200
+        },
+        {
+          "file": "outfit-woman-home.glb",
+          "bytes": 597616,
+          "status": 200
+        },
+        {
+          "file": "woman.glb",
+          "bytes": 1854664,
+          "status": 200
+        }
+      ],
+      "recoveredAborts": [],
+      "errors": []
+    },
+    {
+      "gender": "man",
+      "flow": "saved",
+      "readyMs": 11414,
+      "coldGLBBytes": 6341464,
+      "maxBytes": 6560412,
+      "withinBudget": true,
+      "deltaFromV7": -218948,
+      "resources": [
+        {
+          "file": "room.glb",
+          "bytes": 3928716,
+          "status": 200
+        },
+        {
+          "file": "outfit-man-home.glb",
+          "bytes": 558084,
+          "status": 200
+        },
+        {
+          "file": "man.glb",
+          "bytes": 1854664,
+          "status": 200
+        }
+      ],
+      "recoveredAborts": [],
+      "errors": []
+    },
+    {
+      "gender": "woman",
+      "flow": "first visit",
+      "readyMs": 7231,
+      "coldGLBBytes": 6380996,
+      "maxBytes": 6602840,
+      "withinBudget": true,
+      "deltaFromV7": -221844,
+      "resources": [
+        {
+          "file": "room.glb",
+          "bytes": 3928716,
+          "status": 200
+        },
+        {
+          "file": "outfit-woman-home.glb",
+          "bytes": 597616,
+          "status": 200
+        },
+        {
+          "file": "woman.glb",
+          "bytes": 1854664,
+          "status": 200
+        }
+      ],
+      "recoveredAborts": [],
+      "errors": []
+    }
+  ]
+}

@@ -9,6 +9,7 @@ test('actual bilateral blink cadence remains 3–6 seconds without relying on fi
   let closed=false
   for(let i=1;i<=1800;i++){
     const m=motion.step(1/60,null)
+    assert.equal(m.blinkLeft,m.blinkRight)
     const both=m.blinkLeft>.83&&m.blinkRight>.83
     if(both&&!closed)closures.push(i/60)
     closed=both
@@ -25,7 +26,7 @@ test('greeting is short and gentle, and measured energy opens and closes the mou
   for(let i=0;i<36;i++)motion.step(1/60,null)
   assert.ok(motion.state.smile>.43&&motion.state.smile<.53)
   for(let i=0;i<12;i++)motion.step(1/60,{source:'pcm',level:.8})
-  assert.ok(motion.state.open>.5)
+  assert.ok(motion.state.open>.37&&motion.state.open<=.49)
   assert.equal(motion.state.source,'pcm')
   assert.ok(motion.state.wide>0&&motion.state.round>0)
   for(let i=0;i<125;i++)motion.step(1/60,null)
@@ -42,7 +43,7 @@ test('reduced motion dampens eye motion and breath without removing blinking or 
     assert.equal(m.gazeX,0)
     assert.equal(m.gazeY,0)
   }
-  assert.ok(blink&&motion.state.open>.25)
+  assert.ok(blink&&motion.state.open>.22)
 })
 
 test('blink affects lashes; mouth and smile sync with beard and teeth; authored tea pose can restore',()=>{
@@ -82,4 +83,17 @@ test('fitted wardrobe skin retains semantic GLTF aliases after Three rebuilds nu
   assert.notEqual(body.morphTargetDictionary,fitted.morphTargetDictionary)
   const bindings=collectFaceBindings({traverse:visit=>visit(body)})
   assert.equal(bindings[0][1].length,6)
+})
+
+
+test('low frame rate never skips the fully closed bilateral weight',()=>{
+  const motion=createFaceMotion(()=>.29)
+  let full=0, prior=0
+  for(let i=0;i<110;i++){
+    const state=motion.step(.23,null)
+    assert.equal(state.blinkLeft,state.blinkRight)
+    if(state.blinkLeft===1){assert.notEqual(prior,1);full++}
+    prior=state.blinkLeft
+  }
+  assert.ok(full>=5)
 })

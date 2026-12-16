@@ -51,6 +51,8 @@ transferred. The source rig, pose clips, scene, and room GLBs stay unchanged.
 
 ## v7 groom update
 
+Run this subsection from the original `hair-v7` branch.
+
 Use the verified model set and v6 instructions on branch `hair-v6` for the
 original v6 groom. For v7, rebuild only the hair over the verified v6 GLBs:
 
@@ -67,3 +69,26 @@ than an opaque scalp. Its atlas contains neutral value detail and opacity,
 not hair pigment. The renderer takes pigment directly from the color slot.
 The packing pass enforces each original v6 character GLB's byte ceiling and
 does not touch outfits, the room, or the prop model.
+
+## v8: jaw-length bob and fitted facial poses
+
+Use the original `hair-v7` branch to reproduce the v7-specific groom. In v8,
+the Blender cards add a staggered root layer over the crown and temple seams;
+the bob is draped against a level jaw-length trim plane rather than left with
+long feather cards below the hem. All eight styles keep the v7 pigment slots.
+
+```sh
+blender -b assets-src/characters/humanoid.blend --factory-startup \
+  --python-exit-code 1 --python assets-src/characters/groom_hair_v8.py -- /tmp/grooms-v8
+blender -b /tmp/grooms-v8/strand-grooms-v8.blend --factory-startup \
+  --python-exit-code 1 --python assets-src/characters/review_grooms_v8.py -- /tmp/views-v8
+node assets-src/characters/face-v8-io.mjs extract /path/to/v7/public/models /tmp/face-accessors-v8
+blender -b -t 4 --factory-startup --python-exit-code 1 \
+  --python assets-src/characters/face_v8.py -- /tmp/face-accessors-v8
+node assets-src/characters/face-v8-io.mjs inject /path/to/v7/public/models /tmp/face-accessors-v8 /tmp/face-v8-models
+node assets-src/pack-hair-v8.mjs /path/to/v7/public/models /tmp/grooms-v8 /tmp/packed-v8 /tmp/face-v8-models
+```
+
+The optional last directory contains the outputs of the v8 Blender face
+pipeline. The mobile pack validates each actor/outfit/room combination
+against the exact v7 byte totals before accepting it.
