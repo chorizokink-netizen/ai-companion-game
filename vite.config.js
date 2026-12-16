@@ -27,6 +27,7 @@ function offlineRelease() {
       const source=html.toString();
       const bootstrap=source.match(/<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/);
       if(!bootstrap)throw Error('Startup entry bundle missing');
+      if(/<link\b[^>]*rel="modulepreload"/i.test(source))throw Error('The consent shell must not preload a JavaScript chunk before age confirmation');
       const bundle=await readFile(resolve(out,bootstrap[1]),'utf8');
       const dir=posix.dirname(bootstrap[1]);
       const code=bundle.replace(/(["'])\.\/([A-Za-z0-9_-]+\.(?:js|css))\1/g,(_,quote,file)=>quote+dir+'/'+file+quote);
@@ -61,7 +62,7 @@ function offlineRelease() {
         callModels[sex]=file+'?v='+sha.slice(0,12);
         modelHashes[callModels[sex]]=sha;
       }
-      const minimalModels = [callModels.female];
+      const minimalModels = Object.values(callModels);
       const avatars=Object.fromEntries(Object.entries(m.characters).map(([id,spec])=>[id,{
         base:modelUrl(spec.file),
         hair:Object.fromEntries(Object.entries(spec.hairStyles).filter(([,h])=>h.file).map(([key,h])=>[key,modelUrl(h.file)])),
@@ -71,10 +72,12 @@ function offlineRelease() {
       const buildAssets = (await readdir(resolve(out, 'assets'), {recursive:true,withFileTypes:true}))
         .filter(entry => entry.isFile())
         .map(entry => (entry.parentPath ?? entry.path).slice(out.length + 1).replaceAll('\\','/') + '/' + entry.name);
-      const modules=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.js$/.test(path));
+      const cachedAssets=buildAssets.filter(path=>!/^assets\/draco_/.test(path));
+      const modules=buildAssets.filter(path=>/^assets\/(index|main|TalkingHeadScene|avatar-engine|speech-level)-.*\.js$/.test(path));
+      const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,avatars,manifestUrl,callModels})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);
@@ -82,7 +85,7 @@ function offlineRelease() {
         id: digest(Buffer.concat([html, manifest, Buffer.from(worker)])).slice(0,20),
         shellHash: digest(html),
         manifestHash: digest(manifest), manifestUrl,
-        minimalModels, modelHashes, buildAssets, avatars, callModels
+        minimalModels, modelHashes, buildAssets:cachedAssets, avatars, callModels
       };
       await writeFile(workerPath, worker.replace('/* RELEASE */ null', JSON.stringify(release)));
     }
@@ -95,9 +98,13 @@ function talkingHeadRendererOptions(){
   const environment=/const pmremGenerator = new THREE\.PMREMGenerator\( this\.renderer \);[\s\S]*?this\.scene\.environment = pmremGenerator\.fromScene\( new RoomEnvironment\(\) \)\.texture;/;
   return {name:'talkinghead-renderer-options',enforce:'pre',transform(code,id){
     if(!id.replaceAll('\\','/').includes('/@met4citizen/talkinghead/modules/talkinghead.mjs'))return;
-    if(!code.includes(target)||!environment.test(code))throw Error('TalkingHead renderer options need review after dependency upgrade');
+    if(!code.includes(target)||!environment.test(code)||!code.includes('await loader.loadAsync( avatar.url, onprogress )'))throw Error('TalkingHead renderer options need review after dependency upgrade');
     return {code:code.replace(target,"new THREE.WebGLRenderer({ antialias: this.opt.modelAntialias !== false, alpha: this.opt.modelAlpha !== false, powerPreference: 'high-performance' })")
+      .replace('await loader.loadAsync( avatar.url, onprogress )',
+        "avatar.gltf ?? await loader.loadAsync(avatar.url, onprogress)")
       .replace(environment,block=>"if (this.opt.modelEnvironment !== false) { "+block+" pmremGenerator.dispose(); }"),map:null};
   }};
 }
-export default defineConfig({base:'./',plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100}});
+export default defineConfig({base:'./',plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100,rollupOptions:{output:{manualChunks(id){
+  if(/\/node_modules\/(three|@met4citizen\/talkinghead)\//.test(id))return 'avatar-engine';
+}}}}});
