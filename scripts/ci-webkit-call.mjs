@@ -279,12 +279,18 @@ try{
        requestAnimationFrame(frame);
      });
      return {fps:+(1000*frames.count/frames.elapsed).toFixed(2),rafFps:+(1000*frames.ticks/frames.elapsed).toFixed(2),
-       dpr:frames.widths.map(width=>+(width/el.clientWidth).toFixed(2))};
+       dpr:frames.widths.map(width=>+(width/el.clientWidth).toFixed(2)),
+       deviceDpr:devicePixelRatio,
+       antialias:el.getContext('webgl2')?.getContextAttributes()?.antialias===true,
+       fxaa:el.__callFXAA, backing:[el.width,el.height]};
    });
    await expect(menu).toHaveCount(0);
    await writeFile(artifacts+'/fps-iphone-'+label+'.json',JSON.stringify({profile,avatar,...sample,physicalIPhoneVerified:false},null,2)+'\n');
    console.log(JSON.stringify({profile,avatar,...sample,streamedTurns:turns.length,noErrors:!errors.length}));
    expect(sample.fps,profile+' '+avatar+' visible call draws per second').toBeGreaterThanOrEqual(30);
+   expect(sample.deviceDpr,profile+' Retina device profile').toBeGreaterThanOrEqual(2);
+   expect(Math.min(...sample.dpr),profile+' '+avatar+' minimum avatar backing DPR').toBeGreaterThanOrEqual(1.49);
+   if(!sample.antialias)expect(sample.fxaa,profile+' '+avatar+' full-resolution FXAA target').toEqual(sample.backing);
    await showMenu();
    await b('Увімкнути камеру').tap();
    await expect(page.locator('.video-call-self video')).toBeVisible();
