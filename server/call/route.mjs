@@ -7,6 +7,12 @@ import { configuredProvider, streamReply, streamSentences } from './providers.mj
 const MAX_SENTENCES = 3;
 const BROWSER = {engine:'browser',audio:null,durationMs:null,visemes:[],timing:'none'};
 const localeTags = {uk:'uk-UA',pl:'pl-PL',en:'en-GB'};
+const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const echoCandidates = (lines, language) => {
+  const segmenter = new Intl.Segmenter(localeTags[language],{granularity:'sentence'});
+  return new Set(lines.flatMap(line=>Array.from(segmenter.segment(line),({segment})=>normalize(segment)))
+    .filter(line=>line.split(' ').length>=3));
+};
 
 export async function serveCall({req,res,input,message,language,facts,fresh,blocked,crisis,config,voice,fetcher}) {
   const stop = new AbortController();
@@ -70,6 +76,7 @@ export async function serveCall({req,res,input,message,language,facts,fresh,bloc
         const timer = delay > 0 ? setTimeout(()=>first.abort(),delay) : undefined;
         const upstreamSignal = AbortSignal.any([signal,first.signal]);
         const seen = new Set();
+        const echoes = echoCandidates([message,...ctx.messages.filter(x=>x.role==='assistant').slice(-2).map(x=>x.content)],language);
         let questions = 0;
         try {
           const deltas = streamReply({messages:ctx.messages,locale:language,signal:upstreamSignal,env,fetchImpl:fetcher});
@@ -77,8 +84,8 @@ export async function serveCall({req,res,input,message,language,facts,fresh,bloc
             const text = sentence.replace(/[*_`#]/gu,'').replace(/\s+/gu,' ').trim();
             upstreamSignal.throwIfAborted();
             if (language === 'uk' && !/[а-яіїєґ]/iu.test(text)) continue;
-            const comparable = text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-            if (!comparable || seen.has(comparable) || (text.includes('?') && questions)) continue;
+            const comparable = normalize(text);
+            if (!comparable || seen.has(comparable) || echoes.has(comparable) || (text.includes('?') && questions)) continue;
             if (isSexual(text) || reinforcingDependency(text) || isCrisis(text) ||
                 /https?:\/\/|(?:\d[ -]?){3}/u.test(text)) {
               clearTimeout(timer);

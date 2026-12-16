@@ -183,3 +183,11 @@ test('slow first Ollama sentence cancels upstream and cleanly speaks a local fal
   assert.equal(finish(f).fallback,'latency');
   assert.equal(finish(f).mode,'demo');
 });
+
+test('never voices exact user echoes or recent repeated assistant sentences',async t=>{
+  const {post}=await start(t,{env:{CALL_PROVIDER:'ollama'},fetcher:async ()=>{
+    return new Response(delta('Я щойно повернувся додому. Схоже, це було непросто. Хочеш видихнути й трохи перепочити?')+delta('',true));
+  }});
+  const f=await all(post(input('Я щойно повернувся додому.',{history:[{role:'assistant',content:'Схоже, це було непросто.'}]})));
+  assert.equal(reply(f),'Хочеш видихнути й трохи перепочити?');
+});
