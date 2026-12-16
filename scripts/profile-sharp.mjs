@@ -9,15 +9,16 @@ const server=process.env.PROFILE_URL?null:spawn(process.execPath,['scripts/revie
 });
 const output=process.env.PROFILE_OUT||'status/perf-sharp.json';
 const cases={
- original:{split:false,sync:true,ratio:1.5,fixed:true,morphNormals:true,hairBlend:true},
- noFXAA:{split:false,sync:true,ratio:1.5,fixed:true,morphNormals:true,hairBlend:true,aa:false},
- noRoom:{split:false,sync:true,ratio:1.5,fixed:true,morphNormals:true,hairBlend:true,hideRoom:true},
- noMorph:{split:false,sync:true,ratio:1.5,fixed:true,morphNormals:false,morphPositions:false,hairBlend:true},
- hairClip:{split:false,sync:true,ratio:1.5,fixed:true,morphNormals:true},
- hairOff:{split:false,sync:true,ratio:1.5,fixed:true,morphNormals:true,hairBlend:true,hideHair:true},
+ original:{split:false,sync:true,ratio:1.5,fixed:true,vertexLight:false,morphNormals:true,hairBlend:true},
+ noFXAA:{split:false,sync:true,ratio:1.5,fixed:true,vertexLight:false,morphNormals:true,hairBlend:true,aa:false},
+ noRoom:{split:false,sync:true,ratio:1.5,fixed:true,vertexLight:false,morphNormals:true,hairBlend:true,hideRoom:true},
+ noMorph:{split:false,sync:true,ratio:1.5,fixed:true,vertexLight:false,morphNormals:false,morphPositions:false,hairBlend:true},
+ hairClip:{split:false,sync:true,ratio:1.5,fixed:true,vertexLight:false,morphNormals:true},
+ hairOff:{split:false,sync:true,ratio:1.5,fixed:true,vertexLight:false,morphNormals:true,hairBlend:true,hideHair:true},
  bands15:{ratio:1.5,sync:true,fixed:true},
  bands125:{ratio:1.25,sync:true,fixed:true},
  splitLive:{},
+
 };
 const subset=(process.env.PROFILE_CASES??Object.keys(cases).join(',')).split(',');
 const profiles=(process.env.PROFILE_DEVICES||'iPhone 13').split(',');
@@ -62,6 +63,9 @@ try{
        timings:el.__portraitReadProfile?.()??null,devicePixelRatio:window.devicePixelRatio};
    },settings.sync?2400:6000);
    report.push({device,cast,name,settings,...sample});console.log(JSON.stringify(report.at(-1)));
+   await writeFile(output,JSON.stringify({engine:'Playwright WebKit (Linux software)',physicalIPhoneVerified:false,report},null,2)+'\n');
+  }catch(error){
+   report.push({device,cast,name,error:String(error)});
    await writeFile(output,JSON.stringify({engine:'Playwright WebKit (Linux software)',physicalIPhoneVerified:false,report},null,2)+'\n');
   }finally{await page.close()}
  }

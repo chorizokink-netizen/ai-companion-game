@@ -3,6 +3,7 @@ import {TalkingHead} from '@met4citizen/talkinghead';
 import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
 import {MeshLambertMaterial,Vector3} from 'three';
 import {createPortraitRender,portraitBudget} from './portrait-render.js';
+import {lightPortraitMaterial} from './portrait-light.js';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
@@ -176,20 +177,34 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
              normalLayers+=mesh.geometry.morphAttributes.normal.length;
              if(settings.morphNormals!==true)delete mesh.geometry.morphAttributes.normal;
            }
-           if(settings.morphPositions===false)delete mesh.geometry.morphAttributes.position;
            const hair=orig.transparent&&/hair|fringe|locks|tips|franja|bob/i.test(orig.name+' '+mesh.name);
            const clip=hair&&settings.hairBlend!==true;
            if(hair){hairMeshes++;if(settings.hideHair)mesh.visible=false}
            if(!materials.has(orig)){
-             materials.set(orig,new MeshLambertMaterial({name:orig.name,map:orig.map,color:orig.color,
+             const material=new MeshLambertMaterial({name:orig.name,map:orig.map,color:orig.color,
                alphaMap:orig.alphaMap,alphaTest:clip?Math.max(.36,orig.alphaTest):orig.alphaTest,transparent:clip?false:orig.transparent,
-               opacity:orig.opacity,side:orig.side,forceSinglePass:true,depthWrite:clip?true:orig.depthWrite,vertexColors:orig.vertexColors}));
+               opacity:orig.opacity,side:orig.side,forceSinglePass:true,depthWrite:clip?true:orig.depthWrite,vertexColors:orig.vertexColors});
+             materials.set(orig,settings.vertexLight===false?material:lightPortraitMaterial(material,head.lightAmbient,head.lightDirect));
            }
            mesh.material=materials.get(orig);
          });
          for(const material of materials.keys())material.dispose();
        });
        if(!active){head.dispose();return}
+       // Only the diagnostic no-morph control removes position deltas,
+       // after the library has built its dictionary and animation slots.
+       if(settings.morphPositions===false)
+         head.armature.traverse(mesh=>{if(mesh.isMesh)delete mesh.geometry.morphAttributes.position});
+       const morphCpu=[];
+       if(settings.sync){
+         const update=head.updateMorphTargets.bind(head);
+         head.updateMorphTargets=(...args)=>{
+           const began=performance.now();
+           const value=update(...args);
+           if(morphCpu.length<420)morphCpu.push(performance.now()-began);
+           return value;
+         };
+       }
        head.scene.background=null;
        head.renderer.setClearAlpha(0);
        head.renderer.toneMappingExposure=1.38;
@@ -258,7 +273,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          if(firstDraw&&backingRatio>=1.5&&settings.fixed!==true&&budget.frame(now)){
            head.renderer.setPixelRatio(budget.ratio);
          }
-         if(!fxaa.draw(draw))return;
+         if(!fxaa.draw(draw,head.scene))return;
          const canvas=head.renderer.domElement;
          canvas.__callRenderedFrames=++rendered;
          if(waveOn&&!waved&&leftHand&&leftElbow){
@@ -282,6 +297,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            canvas.__portraitBands=fxaa.bands;
            if(settings.sync)canvas.__portraitReadProfile=()=>({
              ...fxaa.profile,normalLayers,hairMeshes,shadowEnabled:head.renderer.shadowMap.enabled,
+             morphCpuMedian:morphCpu.length?morphCpu.slice().sort((a,b)=>a-b)[Math.floor(morphCpu.length/2)]:null,
              gpu:head.renderer.getContext().getParameter(head.renderer.getContext().RENDERER),
            });
            canvas.__callBlink=Math.max(head.getValue('eyeBlinkLeft')??0,head.getValue('eyeBlinkRight')??0);

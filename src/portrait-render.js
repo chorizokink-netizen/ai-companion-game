@@ -8,7 +8,7 @@ export const FOCUS=.63;
 // frustum; the cut is horizontal so a full-width swipe never leaves focus.
 export function portraitBands(width,height,ratio,split=true) {
  const y=split?Math.floor(height*FOCUS):height;
- return {y,upper:[Math.round(width*ratio),Math.round(y*ratio)],
+ return {y,upper:[Math.ceil(width*ratio),Math.ceil(y*ratio)],
    lower:[width,Math.max(1,height-y)],lowerFrac:(height-y)/height};
 }
 
@@ -95,7 +95,7 @@ export function createPortraitRender(renderer,camera,options={}){
   if(samples[key].length<420)samples[key].push(performance.now()-t);
  }
  return {
-  draw(draw){
+  draw(draw,avatarScene){
    const t=performance.now();
    renderer.getSize(size);
    const cssWidth=size.x,cssHeight=size.y,deviceRatio=renderer.getPixelRatio();
@@ -114,8 +114,9 @@ export function createPortraitRender(renderer,camera,options={}){
    if(split){
     camera.setViewOffset(width,height,0,config.y,width,height-config.y);
     renderer.setRenderTarget(lower);
-    step('body',draw);
-    camera.clearViewOffset();
+    const auto=avatarScene.matrixWorldAutoUpdate;
+    avatarScene.matrixWorldAutoUpdate=false;
+    try{step('body',draw)}finally{avatarScene.matrixWorldAutoUpdate=auto;camera.clearViewOffset()}
    }
    renderer.setRenderTarget(null);
    step('composite',()=>renderer.render(scene,ortho));
