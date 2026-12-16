@@ -10,12 +10,13 @@ await mkdir(artifacts,{recursive:true});
 const server=process.env.CALL_URL?null:spawn(process.execPath,['scripts/review-server.mjs'],{
  env:{...process.env,REVIEW_PORT:'4175',REVIEW_DIST:process.env.CALL_DIST||'dist-call'},stdio:'inherit',
 });
-const wav=Buffer.alloc(44+12000*2);
+const frameCount=24000;
+const wav=Buffer.alloc(44+frameCount*2);
 wav.write('RIFF',0);wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);
 wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);
 wav.writeUInt32LE(8000,24);wav.writeUInt32LE(16000,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);
-wav.write('data',36);wav.writeUInt32LE(24000,40);
-for(let i=0;i<12000;i++)wav.writeInt16LE(Math.round(Math.sin(i/8000*440*2*Math.PI)*1800),44+i*2);
+wav.write('data',36);wav.writeUInt32LE(frameCount*2,40);
+for(let i=0;i<frameCount;i++)wav.writeInt16LE(Math.round(Math.sin(i/8000*440*2*Math.PI)*1800),44+i*2);
 const wav64=wav.toString('base64');
 const endpoint='https://call.example.test';
 const replyText=['Привіт! Як пройшов твій день?','Приємно познайомитися, Олено!','Дякую, що поділилася цією історією.'];
@@ -46,7 +47,7 @@ try{
      turns.push(body);
      const payload=[{type:'start',version:1,language:'uk',crisis:false},
        {type:'sentence',seq:0,text:replyText[callIndex]},
-       {type:'audio',seq:0,engine:'fixture',audio:{mimeType:'audio/wav',base64:wav64},visemes:[{atMs:0,id:'A'},{atMs:730,id:'MBP'},{atMs:1350,id:'SIL'}]},
+       {type:'audio',seq:0,engine:'fixture',audio:{mimeType:'audio/wav',base64:wav64},visemes:[{atMs:0,id:'A'},{atMs:980,id:'MBP'},{atMs:2550,id:'SIL'}]},
        {type:'done',sentences:1,mode:'live'}].map(value=>JSON.stringify(value)).join('\n')+'\n';
      return route.fulfill({status:200,headers,contentType:'application/x-ndjson',body:payload});
    });
