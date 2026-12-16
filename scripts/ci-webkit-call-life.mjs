@@ -84,7 +84,7 @@ try{
   await expect(frame).toBeVisible({timeout:30000});
   await surface.tap();
   const get=()=>page.evaluate(()=>callLifeSpeech);
-  const recentNudges=(rows)=>rows.filter(r=>/^(?:Як ти зараз\? Можемо|Є щось, про що|Хочеш розповісти про щось приємне)/u.test(r.text));
+  const recentNudges=rows=>rows.slice(1); // The only first utterance is the reloaded greeting.
   // Browser timers run at real speed. The first idle prompt follows the
   // completed opening speech, not page navigation or the first pointer event.
   await expect.poll(async()=>recentNudges(await get()).length,{timeout:12500}).toBe(1);

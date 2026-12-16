@@ -88,3 +88,5 @@ html[data-web-keyboard] .video-call-header{display:none}
 .call-wardrobe-option[aria-pressed=true] img{border-color:#ffdf9a;box-shadow:0 0 0 2px #ffdf9a49}
 .call-wardrobe-option[aria-pressed=true] span{color:#ffdf9a}
 .call-wardrobe p{flex-basis:100%;margin:1px 5px;color:#edebdf;font-size:12px}
+
+.local-dialog-caption{position:absolute;z-index:2;inset:auto 12px max(114px,calc(env(safe-area-inset-bottom) + 108px));margin-inline:auto;width:fit-content;max-width:min(calc(100% - 24px),388px);pointer-events:none}
