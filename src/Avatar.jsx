@@ -1,5 +1,5 @@
 import React, {Suspense, useEffect, useLayoutEffect, useMemo, useRef} from 'react'
-import {useFrame, useLoader} from '@react-three/fiber'
+import {useFrame, useLoader, useThree} from '@react-three/fiber'
 import {AnimationMixer, Color, MathUtils, Quaternion, Skeleton, Vector2, Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
@@ -171,7 +171,7 @@ function dyeFinish(mat){
 
 function pick(table,value,fallback){return Object.hasOwn(table,value)?table[value]:table[fallback]}
 
-function buildActor(character,outfit,spec,style,outfitSpec,male){
+function buildActor(character,outfit,spec,style,outfitSpec,male,multisample){
   const scene=cloneRig(character.scene)
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
@@ -207,13 +207,13 @@ function buildActor(character,outfit,spec,style,outfitSpec,male){
   bind(outfit.scene.getObjectByName(outfitSpec.mesh),'clothes')
   const hairMount=scene.getObjectByName(spec.runtimeHair)
   const activeHair=pick(spec.hairStyles,style,spec.default.hair).mesh
-  const hair=hairMount.getObjectByName(activeHair)
   // Only one baked style enters the scene graph and shadow pass. Do not
   // create a hair mesh, texture or image request when switching styles.
   for(const node of [...hairMount.children]){
     if(node.name!==activeHair){node.removeFromParent();continue}
     const mat=node.material.clone()
-    mat.alphaToCoverage=true
+    // The mobile canvas has no dynamic MSAA. Use actual alpha cutouts there.
+    mat.alphaToCoverage=multisample
     node.material=mat
     node.frustumCulled=false
     hairFinish(mat)
@@ -255,7 +255,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male){
   const chest=bones.get('Chest'), chestBase=new Quaternion(), offset=new Quaternion()
   if(chest)chestBase.copy(chest.quaternion)
   scene.userData.companionFace=face.state
-  return {scene,bones,tints,ownedMaterials,ownedGeometry,skeletons,hair,lod:new Map(),
+  return {scene,bones,tints,ownedMaterials,ownedGeometry,skeletons,lod:new Map(),
     mixer:new AnimationMixer(scene),face,bindings,gaze,chest,chestBase,offset}
 }
 
@@ -277,15 +277,12 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   const style=aliasHair[avatar?.hair]||avatar?.hair||spec.default.hair
   const outfitSpec=pick(spec.outfits,aliasOutfit[avatar?.outfit]||avatar?.outfit,spec.default.outfit)
   const [base,outfit]=useLoader(GLTFLoader,[spec.file,outfitSpec.file].map(f=>asset(manifest,f)),setupLoader)
-  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male),[base,outfit,spec,style,outfitSpec,male])
+  const multisample=useThree(({gl})=>gl.getContext().getContextAttributes()?.antialias??false)
+  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,multisample),[base,outfit,spec,style,outfitSpec,male,multisample])
   useEffect(()=>()=>{actor.mixer.stopAllAction();actor.mixer.uncacheRoot(actor.scene);actor.ownedMaterials.forEach(m=>m.dispose());actor.ownedGeometry.forEach(g=>g.dispose());actor.skeletons.forEach(skeleton=>skeleton.dispose())},[actor])
   useEffect(()=>{
     if(!lowDetail)return
     let cancelled=false
-    const hair=actor.hair.material
-    const anisotropy=hair.anisotropy
-    hair.anisotropy=0
-    hair.needsUpdate=true
     const subtleDetail=[...actor.tints.skin,...actor.tints.clothes.filter(m=>m.customProgramCacheKey()==='home-cotton-v4')]
     const setDistant=value=>{
       for(const m of subtleDetail){
@@ -312,8 +309,6 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     }).catch(()=>{}) // Full geometry remains available when the optional WASM module cannot load.
     return ()=>{
       cancelled=true
-      hair.anisotropy=anisotropy
-      hair.needsUpdate=true
       setDistant(false)
       for(const [mesh,entry] of actor.lod)mesh.geometry=entry.full
     }

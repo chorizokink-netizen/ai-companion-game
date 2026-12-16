@@ -74,7 +74,7 @@
     },
     {
       "file": "face-voiced-response.jpg",
-      "sha256": "1be1533f65e6c261a4102827c900519d90999eb1b6ac524371b9781e21535ba1",
+      "sha256": "0cb58dcdddcd0bbfb836cfeaa8480b390b0152c04c6192c19c23c5526057e110",
       "gender": "woman",
       "gesture": "Actual response audio streamed through Web Audio and native facial driver",
       "voice": {
@@ -87,30 +87,30 @@
       "values": {
         "Blink_Left": 0,
         "Blink_Right": 0,
-        "Mouth_Open": 0.3317719025451389,
-        "Mouth_Wide": 0.13934419906895834,
-        "Mouth_Round": 0.0315183307417882,
-        "Smile": 0.37489466127369997
+        "Mouth_Open": 0.3349766217914091,
+        "Mouth_Wide": 0.05694602570453955,
+        "Mouth_Round": 0.1390152980434348,
+        "Smile": 0.3738794062164816
       },
       "actual": {
         "blinkLeft": 0,
         "blinkRight": 0,
         "gazeX": 0,
         "gazeY": 0,
-        "breath": 0.4697510949265399,
-        "smile": 0.37489466127369997,
-        "open": 0.3317719025451389,
-        "wide": 0.13934419906895834,
-        "round": 0.0315183307417882,
+        "breath": 0.5983319077962276,
+        "smile": 0.3738794062164816,
+        "open": 0.3349766217914091,
+        "wide": 0.05694602570453955,
+        "round": 0.1390152980434348,
         "source": "pcm",
-        "level": 0.3475891025708865
+        "level": 0.46438198181971563
       },
-      "morphStrength": 0.3317719025451389,
-      "observedMs": 1100,
-      "audioRms": 0.06630943461648361,
-      "voicePcmRms": 0.06338406145191432,
-      "audioReads": 2,
-      "peakAudioRms": 0.07338531887577644
+      "morphStrength": 0.3349766217914091,
+      "observedMs": 684,
+      "audioRms": 0.08522988105479393,
+      "voicePcmRms": 0.0864809628662074,
+      "audioReads": 3,
+      "peakAudioRms": 0.08522988105479393
     }
   ],
   "recoveredAborts": [
@@ -125,8 +125,8 @@
     },
     "conversational": {
       "actualSource": "pcm",
-      "pcmRms": 0.06338406145191432,
-      "mouthOpen": 0.3317719025451389
+      "pcmRms": 0.0864809628662074,
+      "mouthOpen": 0.3349766217914091
     },
     "sameSpeech": true,
     "interpretation": "Same local spoken PCM fixture at two strengths, played through the actual Web Audio path. Mouth opening is lower for quieter source. No voice asset is shipped."
@@ -142,5 +142,6 @@
       "mouthOpen": 0.39323695220525084
     },
     "explanation": "Selected conversational still uses the visibly rendered outfit, as does a clean independent repeat of the same quiet PCM run."
-  }
+  },
+  "voiceRoomBuild": "05c0086 (mobile alpha cutouts from merged v6 preserved); ten multisampled editor captures unaffected"
 }
