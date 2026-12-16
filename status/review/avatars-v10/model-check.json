@@ -1,0 +1,104 @@
+[
+  {
+    "cast": "mira",
+    "bytes": 1969316,
+    "sha256": "cc211bbe539c79daad9a2ea08f349929fa6ce8988a7f4b4ea79fa931c323f282",
+    "handLengthMm": {
+      "Left": 129.7,
+      "Right": 129.7
+    },
+    "dentalSurpriseVerticalMm": [
+      -9.7,
+      0.8
+    ],
+    "skin": {
+      "roughness": 0.5899999737739563,
+      "metalness": 0,
+      "normalScale": 0.41999998688697815,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hairAlpha": [
+      {
+        "mode": "BLEND",
+        "cutoff": null
+      }
+    ],
+    "articulation": {
+      "aApertureMm": 28.77,
+      "oApertureMm": 14.15,
+      "ppApertureMm": -0.15,
+      "oProtrusionMm": 12.5,
+      "oCornerContractionMm": 8.07
+    },
+    "mixamoBoneCount": 67,
+    "referenceWorldBasisMaxDegrees": null,
+    "morphCounts": {
+      "arkit": 52,
+      "oculus": 15,
+      "callExpression": 4
+    },
+    "callMorphPeakMm": {
+      "callJoyV7": 17,
+      "callSadV7": 10.3,
+      "callSurpriseV7": 10.3,
+      "callThoughtV7": 9.4
+    }
+  },
+  {
+    "cast": "marko",
+    "bytes": 1821820,
+    "sha256": "9ff28103d5036b9a402f4e893f1aab4ea85977e0113af8377ae7377f06398c80",
+    "handLengthMm": {
+      "Left": 146.6,
+      "Right": 147
+    },
+    "dentalSurpriseVerticalMm": [
+      -8.2,
+      2.3
+    ],
+    "skin": {
+      "roughness": 0.6349999904632568,
+      "metalness": 0,
+      "normalScale": 0.3700000047683716,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hairAlpha": [
+      {
+        "mode": "MASK",
+        "cutoff": 0.5
+      },
+      {
+        "mode": "BLEND",
+        "cutoff": null
+      }
+    ],
+    "articulation": {
+      "aApertureMm": 29.63,
+      "oApertureMm": 14.11,
+      "ppApertureMm": -0.2,
+      "oProtrusionMm": 12.36,
+      "oCornerContractionMm": 10.36
+    },
+    "mixamoBoneCount": 67,
+    "referenceWorldBasisMaxDegrees": null,
+    "morphCounts": {
+      "arkit": 52,
+      "oculus": 15,
+      "callExpression": 4
+    },
+    "callMorphPeakMm": {
+      "callJoyV7": 16.3,
+      "callSadV7": 10,
+      "callSurpriseV7": 10.4,
+      "callThoughtV7": 9.5
+    }
+  }
+]

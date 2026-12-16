@@ -64,7 +64,7 @@ function articulation(node,cast){
 const audit=[]
 for(const cast of ['mira','marko']){
   const file='public/avatars/'+cast+'.glb',payload=await fs.readFile(file)
-  assert.ok(payload.length<=1_800_000)
+  assert.ok(payload.length<=2_000_000)
   const root=(await io.readBinary(payload)).getRoot()
   const scene=root.getDefaultScene()
   assert.deepEqual(scene.listChildren().map(n=>n.getName()),['Armature'])

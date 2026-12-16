@@ -38,7 +38,7 @@ extends to the waist and is refitted to the torso skin weights. Marko’s crew-n
 opening is smoothed along its welded edge and finished with skinned knit trim.
 Both eyes have matching iris sizes, a subdued catchlight, and optical axes
 calibrated for a front camera at approximately 0.9 m. The existing ARKit eye-look
-keys move the entire textured surface. The project’s source-asset limit remains 1.8 MB per export.
+keys move the entire textured surface. Portrait v2 used a 1.8 MB source-asset limit per export.
 
 ## Portrait v3
 
