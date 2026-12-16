@@ -1,0 +1,355 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium / iPhone 13 profile",
+  "results": [
+    {
+      "file": "movie-woman",
+      "gender": "female",
+      "id": "movie",
+      "params": {
+        "phase": 0.18
+      },
+      "frame": {
+        "engine": "three.js r179",
+        "activityMotion": "movie",
+        "activityTime": "1.045"
+      },
+      "transfers": {
+        "room.glb": 3928716,
+        "outfit-woman-home.glb": 520200,
+        "woman.glb": 1380432,
+        "movie-motion-v12.glb": 65248,
+        "movie-v12.glb": 161112,
+        "life-v12.glb": 691824
+      },
+      "errors": []
+    },
+    {
+      "file": "movie-man",
+      "gender": "male",
+      "id": "movie",
+      "params": {
+        "phase": 0.45
+      },
+      "frame": {
+        "engine": "three.js r179",
+        "activityMotion": "movie",
+        "activityTime": "2.611"
+      },
+      "transfers": {
+        "room.glb": 3928716,
+        "outfit-man-sweater.glb": 501228,
+        "man.glb": 1469004,
+        "movie-v12.glb": 161112,
+        "movie-motion-man-v12.glb": 65052,
+        "life-v12.glb": 691824
+      },
+      "errors": []
+    },
+    {
+      "file": "walk-01-departure",
+      "gender": "female",
+      "id": "cook",
+      "params": {
+        "walkmark": 1
+      },
+      "frame": {
+        "engine": "three.js r179",
+        "journey": "walk",
+        "journeyTo": "cook",
+        "journeyProgress": "0.581",
+        "walkX": "0.061",
+        "walkZ": "1.807",
+        "walkYaw": "2.315",
+        "walkClock": "0.341",
+        "walkLeg": "1",
+        "journeyStill": "true"
+      },
+      "transfers": {
+        "room.glb": 3928716,
+        "outfit-woman-home.glb": 520200,
+        "woman.glb": 1380432,
+        "cook.glb": 103892,
+        "cook-motion.glb": 188272,
+        "life-v12.glb": 691824
+      },
+      "errors": []
+    },
+    {
+      "file": "walk-02-across-room",
+      "gender": "female",
+      "id": "cook",
+      "params": {
+        "walkmark": 3
+      },
+      "frame": {
+        "engine": "three.js r179",
+        "journey": "walk",
+        "journeyTo": "cook",
+        "journeyProgress": "0.446",
+        "walkX": "0.588",
+        "walkZ": "-0.067",
+        "walkYaw": "1.648",
+        "walkClock": "0.396",
+        "walkLeg": "3",
+        "journeyStill": "true"
+      },
+      "transfers": {
+        "room.glb": 3928716,
+        "woman.glb": 1380432,
+        "outfit-woman-home.glb": 520200,
+        "cook.glb": 103892,
+        "cook-motion.glb": 188272,
+        "life-v12.glb": 691824
+      },
+      "errors": []
+    },
+    {
+      "file": "walk-03-kitchen-approach",
+      "gender": "male",
+      "id": "cook",
+      "params": {
+        "walkmark": 4
+      },
+      "frame": {
+        "engine": "three.js r179",
+        "journey": "walk",
+        "journeyTo": "cook",
+        "journeyProgress": "0.501",
+        "walkX": "1.020",
+        "walkZ": "-1.021",
+        "walkYaw": "3.142",
+        "walkClock": "1.047",
+        "walkLeg": "4",
+        "journeyStill": "true"
+      },
+      "transfers": {
+        "room.glb": 3928716,
+        "outfit-man-sweater.glb": 501228,
+        "man.glb": 1469004,
+        "cook.glb": 103892,
+        "cook-motion-man.glb": 188272,
+        "life-v12.glb": 691824
+      },
+      "errors": []
+    },
+    {
+      "file": "emotion-01-joy",
+      "gender": "female",
+      "params": {
+        "emotion": "joy"
+      },
+      "frame": {
+        "engine": "three.js r179",
+        "journey": "arrived",
+        "lifeEmotion": "joy:0.85"
+      },
+      "transfers": {
+        "room.glb": 3928716,
+        "outfit-woman-home.glb": 520200,
+        "woman.glb": 1380432,
+        "life-v12.glb": 691824
+      },
+      "errors": []
+    },
+    {
+      "file": "emotion-02-thought",
+      "gender": "male",
+      "params": {
+        "emotion": "thought"
+      },
+      "frame": {
+        "engine": "three.js r179",
+        "journey": "arrived",
+        "lifeEmotion": "thought:0.86"
+      },
+      "transfers": {
+        "room.glb": 3928716,
+        "man.glb": 1469004,
+        "outfit-man-sweater.glb": 501228,
+        "life-v12.glb": 691824
+      },
+      "errors": []
+    },
+    {
+      "file": "emotion-03-sadness",
+      "gender": "female",
+      "params": {
+        "emotion": "sadness"
+      },
+      "frame": {
+        "engine": "three.js r179",
+        "journey": "arrived",
+        "lifeEmotion": "sadness:0.82"
+      },
+      "transfers": {
+        "room.glb": 3928716,
+        "outfit-woman-home.glb": 520200,
+        "woman.glb": 1380432,
+        "life-v12.glb": 691824
+      },
+      "errors": []
+    },
+    {
+      "file": "emotion-04-surprise",
+      "gender": "male",
+      "params": {
+        "emotion": "surprise"
+      },
+      "frame": {
+        "engine": "three.js r179",
+        "journey": "arrived",
+        "lifeEmotion": "surprise:0.84"
+      },
+      "transfers": {
+        "room.glb": 3928716,
+        "man.glb": 1469004,
+        "outfit-man-sweater.glb": 501228,
+        "life-v12.glb": 691824
+      },
+      "errors": []
+    },
+    {
+      "file": "emotion-05-shy-smile",
+      "gender": "female",
+      "params": {
+        "emotion": "shySmile"
+      },
+      "frame": {
+        "engine": "three.js r179",
+        "journey": "arrived",
+        "lifeEmotion": "shySmile:0.90"
+      },
+      "transfers": {
+        "room.glb": 3928716,
+        "woman.glb": 1380432,
+        "outfit-woman-home.glb": 520200,
+        "life-v12.glb": 691824
+      },
+      "errors": []
+    },
+    {
+      "file": "gesture-01-nod",
+      "gender": "male",
+      "params": {
+        "gesture": "Chat_Nod"
+      },
+      "frame": {
+        "engine": "three.js r179",
+        "journey": "arrived",
+        "lifeGesture": "Chat_Nod:0.420"
+      },
+      "transfers": {
+        "room.glb": 3928716,
+        "outfit-man-sweater.glb": 501228,
+        "man.glb": 1469004,
+        "life-v12.glb": 691780
+      },
+      "errors": []
+    },
+    {
+      "file": "gesture-02-open-hand",
+      "gender": "female",
+      "params": {
+        "gesture": "Chat_HandGesture"
+      },
+      "frame": {
+        "engine": "three.js r179",
+        "journey": "arrived",
+        "lifeGesture": "Chat_HandGesture:1.040"
+      },
+      "transfers": {
+        "room.glb": 3928716,
+        "woman.glb": 1380432,
+        "outfit-woman-home.glb": 520200,
+        "life-v12.glb": 691780
+      },
+      "errors": []
+    }
+  ],
+  "assetRevision": {
+    "sharedLifeBytes": 691780,
+    "note": "Final pass rebaked only the open-hand gesture. Cinema and facial carriers are unchanged across capture passes."
+  },
+  "live": {
+    "observed": [
+      {
+        "id": "cook",
+        "startWalk": [
+          "0.222",
+          "1.514"
+        ],
+        "loaded": [
+          "cook.glb",
+          "cook-motion.glb"
+        ]
+      },
+      {
+        "id": "movie",
+        "startWalk": [
+          "1.556",
+          "-1.968"
+        ],
+        "loaded": [
+          "movie-v12.glb",
+          "movie-motion-v12.glb"
+        ]
+      },
+      {
+        "id": "game",
+        "startWalk": [
+          "-1.871",
+          "0.840"
+        ],
+        "loaded": [
+          "game.glb",
+          "game-motion.glb"
+        ]
+      },
+      {
+        "id": "tea",
+        "startWalk": [
+          "-1.623",
+          "-1.362"
+        ],
+        "loaded": [
+          "tea.glb",
+          "tea-motion.glb"
+        ]
+      },
+      {
+        "id": "cook",
+        "startWalk": [
+          "2.520",
+          "-1.665"
+        ],
+        "loaded": []
+      }
+    ],
+    "transfers": {
+      "room.glb": 3928716,
+      "woman.glb": 1380432,
+      "outfit-woman-home.glb": 520200,
+      "cook.glb": 103892,
+      "life-v12.glb": 691824,
+      "cook-motion.glb": 188272,
+      "movie-motion-v12.glb": 65248,
+      "movie-v12.glb": 161112,
+      "game-motion.glb": 171032,
+      "game.glb": 91596,
+      "tea.glb": 88216,
+      "tea-motion.glb": 90720
+    },
+    "errors": []
+  },
+  "checks": {
+    "nodeTests": 138,
+    "modelManifest": "passed",
+    "productionBuild": "passed",
+    "pwaLifecycle": "passed",
+    "renderedImagesVisuallyReviewed": 12
+  }
+}

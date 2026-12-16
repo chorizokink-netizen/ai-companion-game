@@ -1,3 +1,4 @@
+import {conversationEmotion} from './lifeConversation.js';
 import {normalizeMemory,updateProfile,forgetLocal} from './ai/memory.js';
 import {isNameQuestion,isProfileKind} from '../shared/profile-facts.mjs';
 import React,{useEffect,useRef,useState} from 'react';
@@ -95,6 +96,7 @@ function App(){
  const [config,setConfig]=useState(()=>({...stored('server',{url:'',voice:false}),token:''})),[serverMode,setServerMode]=useState('demo'),[modeNote,setModeNote]=useState('');
  const [remoteFacts,setRemoteFacts]=useState([]),[remoteStatus,setRemoteStatus]=useState(''),[memoryBusy,setMemoryBusy]=useState(false),[memoryRevision,setMemoryRevision]=useState(0);
  const [voiceLanguage,setVoiceLanguage]=useState(()=>stored('voiceLanguage','auto')),[lastLanguage,setLastLanguage]=useState(()=>stored('lastLanguage',null));
+ const [speechCue,setSpeechCue]=useState(null);
  const [speaking,setSpeaking]=useState(false),[listening,setListening]=useState(false),[voiceNote,setVoiceNote]=useState('');
  useEffect(()=>{
    if(view!=='create'||avatar)return;
@@ -214,8 +216,9 @@ function App(){
    if(tutorialReturn.current){setPanel('settings');tutorialReturn.current=null}
    else{setPanel(null);requestAnimationFrame(()=>document.querySelector('.home-body h1')?.focus({preventScroll:true}))}
  }
- function animate(line,force=false,lang=language(line,lastLanguage||ui),wave){
+ function animate(line,force=false,lang=language(line,lastLanguage||ui),wave,prompt,blocked){
    const version=++speechVersion.current;
+   setSpeechCue({id:version,emotion:conversationEmotion(line,prompt,blocked)});
    const finish=()=>{if(version!==speechVersion.current)return;clearTimeout(speakTimer.current);setSpeaking(false)};
    clearTimeout(speakTimer.current);setSpeaking(true);
    speakTimer.current=setTimeout(finish,Math.min(4500,Math.max(1000,line.length*35)));
@@ -285,7 +288,7 @@ function App(){
      put('messages',transcript.filter(m=>!m.private&&!m.crisis));
      if(received&&!blocked)liveHistory.current=[...liveHistory.current,{role:'user',content:text},{role:'assistant',content:reply}].slice(-8);
      if(blocked==='underage'){put('age',false);put('ageDenied',true);setAgeDenied(true);setAccepted(false);setModeNote('Гру можна відкрити, лише якщо тобі є 18 років.');return}
-     animate(reply,false,resultLanguage,wave);
+     animate(reply,false,resultLanguage,wave,text,!!blocked);
    }finally{requesting.current=false;setSending(false)}
  }
  function abortRecording(){
@@ -351,14 +354,14 @@ function App(){
  if(!accepted)return <main className="app gate">{notice}<header className="top"><div className="brand"><Mark/><span>{t('тихо вдома')}<small>{t('ІНТЕРАКТИВНА 3D-КІМНАТА')}</small></span></div></header><div className="gate-art" aria-hidden="true"><i/><b/><span>☾</span></div><div className="gate-body"><LanguagePicker value={prefs.language} change={v=>updatePrefs('language',v)} t={t}/><div className="eyebrow"><span className="tag">18+</span> {t('ПЕРЕД ТИМ ЯК УВІЙТИ')}</div><h1>{t('Тихий вечір починається тут.')}</h1><p>{t('Затишна кімната і віртуальний компаньйон. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.')}</p><button className="primary" disabled={ageDenied} onClick={()=>{put('age',true);setAccepted(true)}}>{t('Мені є 18')} <ArrowRight size={19}/></button><button className="plain" onClick={()=>setModeNote('Гру можна відкрити, лише якщо тобі є 18 років.')}>{t('Мені немає 18')}</button>{(modeNote||ageDenied)&&<p role="status">{t(modeNote||'Гру можна відкрити, лише якщо тобі є 18 років.')}</p>}</div></main>;
  const make=view==='create';
  const persona=personaFor(who.gender,ui);
- return <main className={'app '+(make?'creator':'home')+(panel?' has-panel':'')} onClickCapture={primeRoomAudio}>
+ return <main className={'app '+(make?'creator':'home')+(panel?' has-panel':'')+(panel==='chat'?' in-conversation':'')} onClickCapture={primeRoomAudio}>
   {notice}
   <div className="app-content" inert={!!panel}>
   <header className="top"><div className="brand"><Mark/><span>{t('тихо вдома')}<small>{make?t('НАЛАШТУВАННЯ ПЕРСОНАЖА'):t('КОМПАНЬЙОН · 3D-ДЕМО')}</small></span></div>
     {!make?<button className="ic ghost" aria-label={t('Налаштування')} onClick={e=>openPanel('settings',e)}><Settings2 size={20}/></button>:avatar?<button className="ic ghost" aria-label={t('Назад до кімнати')} onClick={()=>setView('room')}><X size={20}/></button>:<span className="tag dim">18+</span>}
   </header>
   {make&&<section className="create-heading"><span className="eyebrow"><span className="dot"/> {t('ПЕРШЕ ЗНАЙОМСТВО')}</span><h1>{t('Твій компаньйон')}</h1></section>}
-  <section className={'stage '+(make?'stage-preview':'stage-room')} aria-label={make?t('3D-перегляд персонажа'):t('3D-кімната')}><Room avatar={who} activity={make?'room':activity} speaking={speaking} preview={make} t={t} activityLabel={a?.title}/>
+  <section className={'stage '+(make?'stage-preview':'stage-room')} aria-label={make?t('3D-перегляд персонажа'):t('3D-кімната')}><Room avatar={who} activity={make?'room':activity} speaking={speaking} speechCue={speechCue} conversation={panel==='chat'} preview={make} t={t} activityLabel={a?.title}/>
     {make?<div className="stage-label"><span className="live-dot"/> {t('ПЕРЕГЛЯД У 3D')}</div>:<><div className="stage-label"><span className="live-dot"/>{a?a.sub.toLocaleUpperCase(ui):t('КІМНАТА · ВЕЧІР')}</div>{a?<button className="stage-home ic" onClick={()=>setActivity('room')} aria-label={t('Повернутися до кімнати')}><ArrowLeft size={17}/></button>:null}</>}
   </section>
   {make?<section className="create-controls" aria-label={t('Зовнішність персонажа')}>

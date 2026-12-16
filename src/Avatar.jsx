@@ -1,6 +1,6 @@
 import React, {Component, Suspense, use, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react'
 import {useFrame, useLoader} from '@react-three/fiber'
-import {AnimationMixer, Color, Mesh, MathUtils, Quaternion, Skeleton, Vector2, Vector3} from 'three'
+import {AnimationMixer, AnimationUtils, LoopOnce, Color, Mesh, MathUtils, Quaternion, Skeleton, Vector2, Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js'
@@ -12,6 +12,10 @@ import {applyFaceMotion, collectFaceBindings, createFaceMotion, replaceFittedSki
 import {readSpeechLevel} from './ai/voice.js'
 import {adultGeometry} from './male-profile.js'
 import ActivitySet from './ActivitySet.jsx'
+import {useLifeJourney} from './useLifeJourney.js'
+import {createEmotionBlend,gestureFor} from './lifeConversation.js'
+import {attachEmotionMorphs} from './emotionMorphAssets.js'
+import TravelContacts from './TravelContacts.jsx'
 
 const loadLod=()=>import('./avatar-lod.js')
 class OptionalActivity extends Component{
@@ -331,13 +335,13 @@ export function preloadAvatar(manifest,avatar){
   return readAvatarFiles(avatarAssets(manifest,avatar).files)
 }
 
-export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false}){
+export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,journey,travelling=false,pack,speechCue,reviewEmotion,reviewGesture,teaScenery=false}){
   const {male,spec,style,outfitSpec,files}=avatarAssets(manifest,avatar)
   const [base,outfit,groom]=use(readAvatarFiles(files))
   const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom),[base,outfit,groom,spec,style,outfitSpec,male])
   useEffect(()=>()=>{actor.mixer.stopAllAction();actor.mixer.uncacheRoot(actor.scene);actor.ownedMaterials.forEach(m=>m.dispose());actor.ownedGeometry.forEach(g=>g.dispose());actor.skeletons.forEach(skeleton=>skeleton.dispose())},[actor])
   useEffect(()=>{
-    if(!lowDetail)return
+    if(!lowDetail||pack)return
     let cancelled=false
     const subtleDetail=[...actor.tints.skin,...actor.tints.clothes.filter(m=>m.customProgramCacheKey()==='home-cotton-v4')]
     const setDistant=value=>{
@@ -368,7 +372,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
       setDistant(false)
       for(const [mesh,entry] of actor.lod)mesh.geometry=entry.full
     }
-  },[actor,lowDetail])
+  },[actor,lowDetail,pack])
   useEffect(()=>{
     const a=avatar||{}
     const tint=(hex,neutral,mix)=>new Color(hex||neutral).lerp(white,mix)
@@ -381,9 +385,25 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     for(const m of actor.tints.hair)m.color.set(a.hairColor||'#422921')
     for(const m of actor.tints.clothes)m.color.copy(tint(a.clothes,'#b16d53',.08))
   },[actor,avatar?.skin,avatar?.hairColor,avatar?.clothes])
-  const wanted=clip||(preview?'idle':actionClips[activity]||(speaking?'talk':'idle'))
+  // A full forearm gesture is calibrated over neutral idle. Don't compound
+  // it with the talk loop's own arm lift; the lips still follow speech.
+  const neutralArms=clip==='talk'&&speechCue&&gestureFor(speechCue.emotion,speechCue.id,true)==='Chat_HandGesture'
+  const wanted=(neutralArms?'idle':clip)||(preview?'idle':actionClips[activity]||(speaking?'talk':'idle'))
   const active=useRef(null), reducedMotion=useRef(false)
   const [motion,setMotion]=useState(null)
+  const placement=useRef(null)
+  const life=useLifeJourney({group:placement,actor,pack,male,journey,reducedMotion,active})
+  const emotionControl=useRef(null), blend=useMemo(createEmotionBlend,[actor])
+  const gesture=useRef(null)
+  const clipBank=useMemo(()=>new Map(),[actor,pack])
+  const gazeTmp=useMemo(()=>({world:new Vector3(),from:new Vector3(),front:new Vector3(),up:new Vector3(),rotation:new Quaternion(),cross:new Vector3()}),[])
+  // Let the low-detail effect restore the full fitted geometry first.
+  useEffect(()=>{
+    if(!pack||!placement.current)return
+    const handle=attachEmotionMorphs(actor.scene,pack.scene,male)
+    emotionControl.current=handle
+    return ()=>{emotionControl.current=null;handle.dispose()}
+  },[actor,pack,male])
   const activitySpec=manifest.activities?.[station]
   const activityMotion=motion?.name==='activity_'+station&&activitySpec?motion:null
   useEffect(()=>{
@@ -395,6 +415,9 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   },[])
   useLayoutEffect(()=>{if(greeting)actor.face.greet()},[actor,greeting])
   useLayoutEffect(()=>{
+    if(travelling)return
+    if(actor.holdTravelPose&&manifest.activities?.[station]&&!activityMotion)return
+    const held=actor.holdTravelPose
     const name=manifest.animations.includes(wanted)?wanted:'idle'
     const assetClip=base.animations.find(c=>c.name===name)
     const source=activityMotion||(name==='drink_tea'?makeSeatedTea(base.animations):name==='watch_movie'?makeMovieWatch(assetClip):assetClip)
@@ -403,6 +426,8 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     if(actor.chest)actor.chest.quaternion.copy(actor.chestBase)
     const next=actor.mixer.clipAction(source)
     const previous=active.current
+    if(held)life.clear()
+    if(placement.current&&journey){placement.current.position.set(...position);placement.current.rotation.y=yaw}
     if(previous?.next===next&&previous.station===station){
       if(Number.isFinite(phase)){next.time=MathUtils.clamp(phase,0,.999)*source.duration;actor.mixer.update(0)}
       sampleFaceBindings(actor.bindings)
@@ -411,7 +436,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     }
     next.reset().setEffectiveWeight(1).setEffectiveTimeScale(1).play()
     const sameActor=previous?.actor===actor
-    // Locations change instantly. Never blend a sitting pose into a different station.
+    // The travel tracks already finish in the opening pose of the seated activity.
     previous?.oldAction?.stop()
     const oldAction=sameActor&&previous.station===station&&!activityMotion&&!Number.isFinite(phase)?previous.next:null
     if(oldAction)next.crossFadeFrom(oldAction,.22,false)
@@ -421,30 +446,78 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     actor.mixer.update(.001)
     sampleFaceBindings(actor.bindings)
     if(actor.chest)actor.chestBase.copy(actor.chest.quaternion)
-  },[actor,base,wanted,manifest,phase,station,activityMotion])
+  },[actor,base,wanted,manifest,phase,station,activityMotion,travelling,journey?.settled])
   useEffect(()=>{onReady?.()},[actor,onReady])
-  useFrame((_,dt)=>{
-    if(Number.isFinite(phase))return
+  useFrame(({camera,gl},dt)=>{
+    if(Number.isFinite(phase)&&!reviewEmotion&&!reviewGesture)return
     const step=Math.min(dt,.06)
     restoreFaceBindings(actor.bindings)
     if(actor.chest)actor.chest.quaternion.copy(actor.chestBase)
+    const moving=life.frame(step,gl)
+    if(!moving&&pack&&!reducedMotion.current){
+      const id=reviewGesture?'review':speaking?speechCue?.id:null
+      const nextName=reviewGesture??gestureFor(speechCue?.emotion,speechCue?.id,['room','preview'].includes(station))
+      if(id!=null&&gesture.current?.id!==id){
+        const previous=gesture.current?.action
+        if(previous)previous.stop()
+        let gc=clipBank.get(nextName)
+        if(!gc){
+          const source=pack.animations.find(c=>c.name===nextName)
+          if(source){gc=AnimationUtils.makeClipAdditive(source.clone(),0);clipBank.set(nextName,gc)}
+        }
+        if(gc){
+          const action=actor.mixer.clipAction(gc)
+          action.reset().setLoop(LoopOnce,1).setEffectiveWeight(1).play()
+          if(reviewGesture){action.setEffectiveTimeScale(0);action.time=nextName==='Chat_Nod'?.42:1.04}
+          else action.fadeIn(.35)
+          gesture.current={id,name:nextName,action,left:gc.duration}
+        }
+      }
+    }
+    const g=gesture.current
+    if(g&&!reviewGesture){
+      g.left-=step
+      if(moving||(!speaking&&!reviewGesture)||g.left<=.35){
+        if(!g.fading){g.action.fadeOut(.35);g.fading=.35}
+        g.fading-=step
+        if(g.fading<=0)g.action.stop()
+      }
+    }
     actor.mixer.update(step)
     sampleFaceBindings(actor.bindings)
     const motion=actor.face.step(dt,readSpeechLevel(),reducedMotion.current)
     applyFaceMotion(actor.bindings,motion,speaking,wanted==='talk',greeting)
-    actor.gaze.value.set(motion.gazeX,motion.gazeY)
+    const emotionTarget=reviewEmotion??(speaking&&!moving?speechCue?.emotion:null)
+    if(emotionControl.current){
+      emotionControl.current.set(blend.step(emotionTarget,step))
+      if(import.meta.env.VITE_V12_REVIEW==='1'&&emotionTarget)gl.domElement.dataset.lifeEmotion=emotionTarget+':'+blend.weights[emotionTarget]?.toFixed(2)
+    }
+    const look=g?.name==='Chat_LookCamera'&&g.action.isRunning()&&!moving
+    if(look){
+      // A glance toward the actual camera, clamped to an anatomically modest
+      // angle; seated companions don't twist through the side of the chair.
+      const head=actor.bones.get('Head')
+      head.getWorldPosition(gazeTmp.from)
+      head.getWorldQuaternion(gazeTmp.rotation)
+      gazeTmp.front.set(0,0,1).applyQuaternion(gazeTmp.rotation)
+      gazeTmp.up.set(0,1,0).applyQuaternion(gazeTmp.rotation)
+      gazeTmp.world.copy(camera.position).sub(gazeTmp.from).normalize()
+      const yaw=Math.atan2(gazeTmp.cross.crossVectors(gazeTmp.front,gazeTmp.world).dot(gazeTmp.up),gazeTmp.front.dot(gazeTmp.world))
+      actor.gaze.value.set(motion.gazeX+MathUtils.clamp(yaw,-.45,.45)*.15,motion.gazeY)
+    }else actor.gaze.value.set(motion.gazeX,motion.gazeY)
+    if(import.meta.env.VITE_V12_REVIEW==='1'&&g?.action.isScheduled())gl.domElement.dataset.lifeGesture=g.name+':'+g.action.time.toFixed(3)
     if(actor.chest){
       actor.chestBase.copy(actor.chest.quaternion)
-      if(wanted==='idle')actor.chest.quaternion.multiply(actor.offset.setFromAxisAngle(breathAxis,-.008*motion.breath))
+      if(wanted==='idle'&&!moving)actor.chest.quaternion.multiply(actor.offset.setFromAxisAngle(breathAxis,-.008*motion.breath))
     }
     const a=active.current
     if(a?.oldAction&&(a.fadeLeft-=step)<=0){a.oldAction.stop();a.oldAction=null}
   },-1)
-  const propName=!activitySpec&&manifest.interactionProps?.meshesByClip[wanted]
-  return <group position={position} rotation-y={yaw}>
+  const propName=!travelling&&!activitySpec&&manifest.interactionProps?.meshesByClip[wanted]
+  return <><group ref={placement} position={position} rotation-y={yaw}>
     <primitive object={actor.scene} dispose={null}/>
-    {activitySpec&&<OptionalActivity key={station}><Suspense fallback={null}><ActivitySet actor={actor} manifest={manifest} station={station} setMotion={setMotion} male={male}/></Suspense></OptionalActivity>}
+    {activitySpec&&!travelling&&<OptionalActivity key={station}><Suspense fallback={null}><ActivitySet actor={actor} manifest={manifest} station={station} setMotion={setMotion} male={male} teaScenery={teaScenery}/></Suspense></OptionalActivity>}
     {propName&&<Suspense fallback={null}><HeldProp manifest={manifest} name={propName} bone={actor.bones.get(manifest.interactionProps.gripBone)}/></Suspense>}
-  </group>
+  </group>{travelling&&<TravelContacts actor={actor}/>}</>
 }
 export default AnimatedAvatar

@@ -71,7 +71,7 @@ export function StaticRoomPass({revision}) {
     }
   },[pass,world,canvas])
   useFrame(({gl,scene,camera})=>{
-    if(!revision.current.ready){gl.render(scene,camera);return}
+    if(!revision.current.ready||revision.current.dynamic){gl.render(scene,camera);return}
     const {size,target}=pass
     if(pass.supported===undefined){
       const ctx=gl.getContext()

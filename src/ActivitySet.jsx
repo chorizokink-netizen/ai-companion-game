@@ -26,16 +26,31 @@ function groundContacts(group,actor,station){
 const decoder=loader=>loader.setMeshoptDecoder(MeshoptDecoder)
 const modelUrl=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${manifest.files[file].sha256.slice(0,12)}`
 
+export function preloadActivity(manifest,station,male){
+  const spec=manifest.activities[station]
+  if(spec)useLoader.preload(GLTFLoader,[modelUrl(manifest,spec.file),modelUrl(manifest,(male&&spec.maleMotion)||spec.motion)],decoder)
+}
+
+// Keep the armchair stationary while the actor walks up to it, and thereafter.
+// The cup/steam remain activity animations, not part of this shared scenery.
+export function TeaScenery({manifest,onReady}){
+  const spec=manifest.activities.tea
+  const [gltf]=useLoader(GLTFLoader,[modelUrl(manifest,spec.file),modelUrl(manifest,spec.motion)],decoder)
+  const chair=useMemo(()=>gltf.scene.getObjectByName('TeaArmchair')?.clone(true),[gltf])
+  useLayoutEffect(()=>{if(chair)onReady?.()},[chair,onReady])
+  return chair?<group position={spec.pose.world} rotation-y={spec.pose.yaw}><primitive object={chair} dispose={null}/></group>:null
+}
+
 // This boundary is mounted only at the selected station. Never preload the
 // optional scenes for the landing page, creator, room or other activities.
-export default function ActivitySet({actor,manifest,station,setMotion,male}){
+export default function ActivitySet({actor,manifest,station,setMotion,male,teaScenery=false}){
   const spec=manifest.activities[station]
   const motionFile=(male&&spec.maleMotion)||spec.motion
   const [props,motion]=useLoader(GLTFLoader,[modelUrl(manifest,spec.file),modelUrl(manifest,motionFile)],decoder)
   const set=useMemo(()=>{
     const group=new Group()
     const tracks=motion.animations[0]
-    for(const id of [...Object.keys(spec.fixed),...(spec.local??[]),...spec.attached]){
+    for(const id of [...Object.keys(spec.fixed),...(teaScenery&&station==='tea'?[]:spec.local??[]),...spec.attached]){
       const source=props.scene.getObjectByName(id)
       if(!source)throw Error('Missing activity object: '+id)
       group.add(source.clone(true))
@@ -47,7 +62,7 @@ export default function ActivitySet({actor,manifest,station,setMotion,male}){
     }))
     const steam=props.animations.find(c=>c.name===(spec.ambientClip??'CookSteam'))
     return {group,clip,steam,mixer:steam?new AnimationMixer(group):null,contacts:groundContacts(group,actor,station)}
-  },[actor,props,motion,spec,station])
+  },[actor,props,motion,spec,station,teaScenery])
   useLayoutEffect(()=>{
     // Local geometry/prop tracks share the same mixer clock as the avatar.
     // Stationary room props instead keep their actual world contact points.
@@ -80,7 +95,7 @@ export default function ActivitySet({actor,manifest,station,setMotion,male}){
   },[actor,set])
   useFrame(({gl},dt)=>{
     const active=actor.mixer.existingAction(set.clip)
-    if((import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')&&active?.isRunning()){
+    if((import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')&&active?.isRunning()){
       gl.domElement.dataset.activityMotion=station
       gl.domElement.dataset.activityTime=active.time.toFixed(3)
     }

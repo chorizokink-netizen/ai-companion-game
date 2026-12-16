@@ -79,3 +79,8 @@ html[data-web-keyboard] .settings-form { min-height:0; }
 .station-dissolve{position:absolute;inset:0;pointer-events:none;background:#242821;animation:station-dissolve 240ms ease-out both}
 @keyframes station-dissolve{from{opacity:.68}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){.station-dissolve{display:none}}
+
+/* The companion stays visible above the chat sheet, rather than behind the
+   scrim and the text. Keep the existing dialog/focus and keyboard behavior. */
+.in-conversation .stage-room{height:clamp(128px,calc(36dvh - 83px),274px)}
+.in-conversation .veil{background:linear-gradient(to bottom,#0a100b18 0%,#0a100b05 30%,#0a100bae 55%)}

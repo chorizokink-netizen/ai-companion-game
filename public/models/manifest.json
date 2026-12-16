@@ -558,6 +558,22 @@
     "activities/game-motion-man.glb": {
       "bytes": 171032,
       "sha256": "ccd80f562d3804e886673c7a14810f71ed7aa62080c3f28f521112f0f75e9a68"
+    },
+    "activities/movie-v12.glb": {
+      "bytes": 161112,
+      "sha256": "e158eb301075fad327994fe93446e5abe4caed8d403e60d0b1cd93d4363b03c5"
+    },
+    "activities/movie-motion-v12.glb": {
+      "bytes": 65248,
+      "sha256": "be9856d03bc465ad109f03ce45560195a2404450b88949ed5fa89be4c80be38d"
+    },
+    "activities/movie-motion-man-v12.glb": {
+      "bytes": 65052,
+      "sha256": "4711b1d94be8a5f293195885280a10d05486ae9c18ac2490c16d930375ccf060"
+    },
+    "activities/life-v12.glb": {
+      "bytes": 691780,
+      "sha256": "e0e4123af42facb02182a46f437281382c5a4e4c0f8c91a42c3d1759a9fc36c8"
     }
   },
   "activities": {
@@ -588,17 +604,17 @@
         "MovieBowl",
         "MovieBlanket"
       ],
-      "file": "activities/movie.glb",
-      "motion": "activities/movie-motion.glb",
+      "file": "activities/movie-v12.glb",
+      "motion": "activities/movie-motion-v12.glb",
       "pose": {
         "world": [
-          -2.6,
+          -2.65,
           0.008,
           0.84
         ],
         "yaw": 1.5707963267948966
       },
-      "maleMotion": "activities/movie-motion-man.glb"
+      "maleMotion": "activities/movie-motion-man-v12.glb"
     },
     "game": {
       "fixed": {
@@ -636,5 +652,10 @@
       ],
       "ambientClip": "TeaSteam"
     }
+  },
+  "life": {
+    "file": "activities/life-v12.glb",
+    "walkMetersPerSecond": 0.88,
+    "emotionFadeSeconds": 0.4
   }
 }

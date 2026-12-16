@@ -56,7 +56,7 @@ for(const [file,declared] of Object.entries(manifest.files)){
     const position=gltf.accessors[primitive.attributes.POSITION];
     const index=gltf.accessors[primitive.indices];
     const compressed=a=>gltf.bufferViews[a?.bufferView]?.extensions?.[manifest.meshCompression];
-    if(!compressed(position)||!compressed(index))throw new Error(file+': uncompressed mesh '+mesh.name);
+    if(!compressed(position)||(primitive.mode!==0&&!compressed(index)))throw new Error(file+': uncompressed mesh '+mesh.name);
   }
   for(const image of gltf.images??[]){
     const view=gltf.bufferViews[image.bufferView],offset=jsonEnd+8+(view.byteOffset??0);
@@ -148,4 +148,21 @@ for(const [station,spec] of Object.entries(manifest.activities??{})){
   const bytes=manifest.files[spec.file].bytes+Math.max(...files.slice(1).map(f=>manifest.files[f].bytes))
   if(bytes>750_000)throw Error(station+': activity over mobile budget')
   console.log(station+': '+bytes+' bytes on selection')
+}
+
+if(manifest.life){
+  const file=manifest.life.file, pack=parsed[file]
+  const clips=['walk_v12','pivot_left_v12','pivot_right_v12','sit_movie_v12','sit_movie_man_v12',
+    'sit_game_v12','sit_game_man_v12','sit_tea_v12','Chat_Nod','Chat_HeadTilt','Chat_HandGesture','Chat_LookCamera']
+  for(const side of ['left','right'])for(const n of [15,30,45,60,75])clips.push('pivot_'+side+'_'+n+'_v12')
+  if(manifest.files[file].bytes>1_000_000||pack.animations?.length!==clips.length||
+    !clips.every(name=>pack.animations.some(clip=>clip.name===name)))
+    throw Error('v12: shared animation pack size/clip contract')
+  for(const name of ['FaceExpressionsWomanBody','FaceExpressionsManBody']){
+    const node=pack.nodes.find(n=>n.name===name)
+    const mesh=pack.meshes[node?.mesh]
+    if(mesh?.primitives[0]?.targets?.length!==5||mesh.extras?.targetNames?.join('|')!=='Joy|Thought|Sadness|Surprise|ShySmile')
+      throw Error('v12: invalid expression carrier '+name)
+  }
+  console.log(file+': '+manifest.files[file].bytes+' bytes, 22 clips and five face keys per avatar')
 }

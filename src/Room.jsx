@@ -7,13 +7,15 @@ import {ScanFace} from 'lucide-react'
 import Avatar,{preloadAvatar} from './Avatar.jsx'
 import SceneLoading from './SceneLoading.jsx'
 import {StaticRoomPass,roomLayer} from './StaticRoomPass.jsx'
-import {batchRoomFurniture,buildRoomVisibility} from './room-batches.js'
+import {batchRoomFurniture} from './room-batches.js'
 import {MobileFrameBudget,pixelTiers} from './MobileFrameBudget.jsx'
+import {loadLifePack} from './lifePack.js'
+import {preloadActivity,TeaScenery} from './ActivitySet.jsx'
 
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
 function getManifest(){
-  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=9`).then(r=>{
+  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=12`).then(r=>{
     if(!r.ok)throw Error('Could not load 3D asset manifest')
     return r.json()
   })
@@ -27,7 +29,7 @@ const movieScreen = new Vector3(-.83,1.018,-.75)
 const movieScreenTurn = .85
 const activities = {
   room:  {anchor:'Anchor_Spawn', clip:'idle',        eye:[ .47,1.55,5.04], focus:[ .00,.89,1.96], fov:40},
-  movie: {anchor:'Anchor_MovieSeat', clip:'watch_movie',eye:[-.35,1.29,3.04], focus:[-1.76,.91,.42], fov:65},
+  movie: {anchor:'Anchor_MovieSeat', clip:'watch_movie',eye:[-.56,1.24,3.34], focus:[-2.04,.84,.61], fov:59},
   cook:  {anchor:'Anchor_Cook', clip:'cook',         eye:[-.42,1.54,-2.66], focus:[2.15,.92,-2.13], fov:43},
   paint: {anchor:'Anchor_Paint', clip:'paint',       eye:[-1.67,1.56,2.62], focus:[1.35,.90,1.81], fov:42},
   game:  {anchor:'Anchor_BoardGame', clip:'board_game',eye:[.37,1.26,-1.92], focus:[-1.87,.74,-1.46], fov:43},
@@ -40,12 +42,16 @@ const portraitCamera = {eye:[.062,1.654,2.823],focus:[-.158,1.618,2.06],fov:30}
 const teaSeat = [2.20,.008,-1.17]
 const teaYaw = -.16
 const cookStation = [2.14,.008,-1.998]
-const reviewV10=(import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')?new URLSearchParams(location.search):null
+const reviewV10=(import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')?new URLSearchParams(location.search):null
 const handCamera={eye:[1.65,1.44,-2.14],focus:[2.24,1.14,-2.425],fov:34}
 const hairCamera={eye:[.009,1.754,2.52],focus:[-.157,1.688,2.07],fov:30}
 
-function Frame({settings,revision}) {
+const gestureCamera={eye:[.18,1.50,3.44],focus:[-.15,1.37,2.01],fov:36}
+const openHandCamera={eye:[.36,1.54,3.77],focus:[-.19,1.34,2.04],fov:38}
+const travelEye=new Vector3(),travelFocus=new Vector3(),travelLook=new Vector3(),tripEye=new Vector3()
+function Frame({settings,revision,travel}) {
   const {size,camera}=useThree()
+  const follow=useRef(false)
   useLayoutEffect(()=>{
     const {focus,eye,fov}=settings
     camera.position.set(...eye)
@@ -58,15 +64,48 @@ function Frame({settings,revision}) {
     camera.updateMatrixWorld()
     revision.current.key++
   },[settings,size.width,size.height,camera,revision])
+  useFrame((_,dt)=>{
+    const point=travel?.current
+    const lensPad=Math.max(0,.61-size.width/Math.max(1,size.height))*16
+    if(point){
+      // Ship a stable camera in direction of travel, away from the back wall.
+      // Keep the whole body (and the floor under it) in the portrait frame.
+      // Look around the easel and the coffee table instead of clipping the
+      // foreground furniture or hiding the planted feet behind it.
+      const offset=point.x<-.8?.18:point.x>1.54?.14:-.42
+      const eyeZ=point.z>.31?point.z+2.66:Math.min(1.71,point.z+2.94)
+      travelEye.set(Math.min(3.28,point.x+offset),1.89,eyeZ)
+      travelFocus.set(point.x,.85,point.z)
+      const alpha=1-Math.exp(-Math.min(dt,.07)*7.5)
+      if(!follow.current){
+        travelLook.copy(travelFocus);tripEye.copy(travelEye)
+        follow.current=true
+      }else{
+        travelLook.lerp(travelFocus,alpha);tripEye.lerp(travelEye,alpha)
+      }
+      camera.position.copy(tripEye)
+      camera.fov=Math.max(37,Math.min(60,106/Math.max(1.5,tripEye.distanceTo(travelLook))))+lensPad
+      camera.lookAt(travelLook)
+      camera.updateProjectionMatrix();camera.updateMatrixWorld()
+      revision.current.dynamic=true
+    }else if(follow.current){
+      follow.current=false
+      camera.position.set(...settings.eye);camera.lookAt(...settings.focus)
+      camera.fov=settings.fov+lensPad
+      camera.updateProjectionMatrix();camera.updateMatrixWorld()
+      revision.current.dynamic=false
+      revision.current.key++
+    }
+  },-.5)
   return null
 }
 
 const moveableFurniture=new Set(['Television','MediaConsole','BoardGame','GameTable','TeaChair','TeaCup'])
-function RoomModel({manifest,activity,revision}) {
+function RoomModel({manifest,activity,revision,hasTea}) {
   const gltf=useGLTF(modelUrl(manifest,manifest.room.file),false,true)
   const lm=useTexture(modelUrl(manifest,manifest.room.lightmap.file))
   const {camera,size}=useThree()
-  const {scene,materials,geometry,updateVisibility}=useMemo(()=>{
+  const {scene,materials,geometry}=useMemo(()=>{
     lm.colorSpace=SRGBColorSpace;lm.channel=manifest.room.lightmap.threeTextureChannel
     lm.flipY=manifest.room.lightmap.flipY;lm.minFilter=LinearFilter;lm.generateMipmaps=false;lm.needsUpdate=true
     const scene=gltf.scene.clone(true), clones=new Map(), matte=new Map()
@@ -145,7 +184,7 @@ function RoomModel({manifest,activity,revision}) {
     repeat('Kettle','TeaKettle',[1.74,.881,-2.79],[2.88,.742,-.66],-.63,.69)
     const geometry=batchRoomFurniture(scene,moveableFurniture)
     scene.traverse(o=>{if(o.isMesh)o.layers.set(roomLayer)})
-    return {scene,geometry,updateVisibility:buildRoomVisibility(scene),materials:[...clones.values(),...matte.values()]}
+    return {scene,geometry,materials:[...clones.values(),...matte.values()]}
   },[gltf.scene,lm])
   useEffect(()=>()=>{materials.forEach(m=>m.dispose());geometry.forEach(g=>g.dispose())},[materials,geometry])
   useLayoutEffect(()=>{
@@ -167,24 +206,17 @@ function RoomModel({manifest,activity,revision}) {
       const advance=activity==='game'&&manifest.activities?.game?(manifest.activities.game.tableAdvance??0):-.17
       gameTable.position.z=center*(1-gameTable.scale.z)+advance
     }
-    updateVisibility(camera)
-    if(activity==='game'&&manifest.activities?.game){
-      const oldBoard=scene.getObjectByName('BoardGame')
-      if(oldBoard)oldBoard.visible=false
-    }
-    if(activity==='tea'&&manifest.activities?.tea){
-      const legacySeat=scene.getObjectByName('TeaChair')
-      if(legacySeat)legacySeat.visible=false
-      const cupOnTable=scene.getObjectByName('TeaCup')
-      if(cupOnTable)cupOnTable.visible=false
-    }
+    const oldBoard=scene.getObjectByName('BoardGame')
+    if(oldBoard)oldBoard.visible=!(activity==='game'&&manifest.activities?.game)
+    const legacySeat=scene.getObjectByName('TeaChair')
+    if(legacySeat)legacySeat.visible=!(hasTea||activity==='tea'&&manifest.activities?.tea)
+    const cupOnTable=scene.getObjectByName('TeaCup')
+    if(cupOnTable)cupOnTable.visible=!(activity==='tea'&&manifest.activities?.tea)
     revision.current.key++
-  },[scene,materials,activity,updateVisibility,camera,size.width,size.height,revision,manifest])
+  },[scene,materials,activity,revision,manifest,hasTea])
   return <primitive object={scene} dispose={null}/>
 }
 
-// Each animation is in-place at its station; changing activities relocates the
-// avatar directly, rather than playing a straight-line path through furniture.
 function LivingBackdrop(){
   const setLayer=node=>node?.traverse(o=>{if(o.isMesh)o.layers.set(roomLayer)})
   return <group ref={setLayer} position={[-3.52,1.4,.15]} rotation={[0,Math.PI/2,0]}>
@@ -310,22 +342,28 @@ function ContactShade({anchor}) {
       fragmentShader="varying vec2 coord; void main(){vec2 p=coord*2.0-1.0;float fade=1.0-smoothstep(0.06,1.0,dot(p,p));gl_FragColor=vec4(0.12,0.09,0.07,0.15*fade*fade);}"/>
   </mesh>
 }
-function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail}){
-  const scene=activities[activity]??activities.room
-  const anchor=manifest.room.anchors[scene.anchor]
+function anchorsFor(manifest,male){
+  return Object.fromEntries(Object.entries(activities).map(([id,setting])=>{
+    const anchor=manifest.room.anchors[setting.anchor]
+    const pose=manifest.activities?.[id]?.pose
+    const pos=pose?.world??(id==='tea'?teaSeat:id==='cook'&&manifest.activities?.cook?cookStation:
+      id==='movie'?[movieSeat[0],movieSeat[1]+(male?.019:0),movieSeat[2]]:anchor.position)
+    const yaw=pose?.yaw??(id==='room'?.10:id==='movie'?Math.atan2(movieScreen.x-pos[0],movieScreen.z-pos[2]):
+      id==='tea'?teaYaw:anchor.yawYRadians)
+    return [id,{x:pos[0],y:pos[1],z:pos[2],yaw}]
+  }))
+}
+function Pose({manifest,avatar,activity,speaking,speechCue,preview,greeting,lowDetail,journey,travelling,pack,hasTea}){
   const male=avatar?.gender==='male'||avatar?.gender==='man'
-  const stagePose=!preview?manifest.activities?.[activity]?.pose:null
-  const pos=preview?[0,0,0]:stagePose?.world??(activity==='tea'?teaSeat:activity==='cook'&&manifest.activities?.cook?cookStation:activity==='movie'?[movieSeat[0],movieSeat[1]+(male ? .019 : 0),movieSeat[2]]:[...anchor.position])
-  let yaw=preview?.12:anchor.yawYRadians
-  if(!preview&&activity==='room')yaw=.10
-  if(!preview&&activity==='movie')yaw=Math.atan2(movieScreen.x-pos[0],movieScreen.z-pos[2])
-  if(!preview&&activity==='tea')yaw=teaYaw
-  if(stagePose)yaw=stagePose.yaw
-  const clip=preview||activity==='room'?(speaking?'talk':'idle'):scene.clip
+  const anchors=useMemo(()=>anchorsFor(manifest,male),[manifest,male])
+  const p=anchors[activity]??anchors.room
+  const clip=preview||activity==='room'?(speaking?'talk':'idle'):activities[activity]?.clip
   const phase=reviewV10?.has('phase')?Number(reviewV10.get('phase')):undefined
-  return <group position={pos} rotation={[0,yaw,0]}>
-    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={preview?'preview':activity} phase={phase} greeting={greeting} lowDetail={lowDetail}/>
-  </group>
+  return <Avatar avatar={avatar} clip={clip} speaking={speaking} speechCue={speechCue} manifest={manifest}
+    position={preview?[0,0,0]:[p.x,p.y,p.z]} yaw={preview?.12:p.yaw}
+    station={preview?'preview':activity} phase={phase} greeting={greeting} lowDetail={lowDetail}
+    journey={journey?{...journey,anchors}:undefined} travelling={travelling} pack={pack} teaScenery={hasTea}
+    reviewEmotion={reviewV10?.get('emotion')} reviewGesture={reviewV10?.get('gesture')}/>
 }
 function Ready({notify}) {
   const frames=useRef(0)
@@ -345,16 +383,47 @@ function EveningWindow({manifest,revision}) {
     <meshBasicMaterial map={texture} toneMapped={false}/>
   </mesh>
 }
-function Scene({avatar,activity,speaking,preview,portrait,onReady,revision,contactShade,lowDetail}){
+function Scene({avatar,activity,speaking,speechCue,preview,portrait,onReady,revision,contactShade,lowDetail,conversation,
+  travel,onVisual}){
   const manifest=use(getManifest())
+  const legacy=preview||reviewV10?.has('phase')
+  const [settled,setSettled]=useState(activity)
+  const [travelling,setTravel]=useState(false)
+  const [pack,setPack]=useState(null), [failed,setFailed]=useState(false)
+  const [wantsTea,setWantsTea]=useState(false),[hasTea,setHasTea]=useState(false)
+  const requested=activities[activity]?activity:'room'
+  const shown=legacy?requested:settled
+  const visual=travelling?'room':shown
+  const male=avatar?.gender==='male'||avatar?.gender==='man'
+  useEffect(()=>{
+    // Optional stage files stay demand-loaded. This is just an early start
+    // while feet are still walking, not a preload of any unselected stage.
+    if(!legacy&&manifest.activities?.[requested]){
+      preloadActivity(manifest,requested,male)
+      if(requested==='tea')setWantsTea(true)
+    }
+  },[legacy,manifest,requested,male])
+  useEffect(()=>{
+    if(preview||pack||failed||(!speaking&&!conversation&&requested===settled&&!reviewV10?.has('emotion')&&!reviewV10?.has('gesture')))return
+    let current=true
+    loadLifePack(manifest).then(value=>{if(current)setPack(value)}).catch(()=>{if(current)setFailed(true)})
+    return ()=>{current=false}
+  },[preview,manifest,requested,settled,speaking,conversation,pack,failed])
+  useLayoutEffect(()=>{onVisual(visual,travelling)},[onVisual,visual,travelling])
+  const onArrival=(to)=>{setSettled(to);setTravel(false);travel.current=null}
+  const teaReady=React.useCallback(()=>setHasTea(true),[])
+  const journey=legacy?undefined:{requested,settled,onArrival,camera:travel,onTravel:setTravel,failed}
   return <>
-    {preview&&!portrait?<Platform/>:<RoomModel manifest={manifest} activity={preview?'room':activity} revision={revision}/>}
+    {preview&&!portrait?<Platform/>:<RoomModel manifest={manifest} activity={preview?'room':visual} revision={revision} hasTea={hasTea}/>}
     {(!preview||portrait)&&manifest.room.windowView&&<Suspense fallback={null}><EveningWindow manifest={manifest} revision={revision}/></Suspense>}
     {(!preview||portrait)&&<LivingBackdrop/>}
-    {!preview&&activity==='movie'&&<MovieScreen/>}
-    {contactShade&&['room','cook','paint'].includes(activity)&&
-      <ContactShade anchor={manifest.room.anchors[activities[activity].anchor].position}/>}
-    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={preview&&!portrait} greeting={activity==='room'&&(!preview||portrait)} lowDetail={lowDetail}/>
+    {!preview&&visual==='movie'&&<MovieScreen/>}
+    {wantsTea&&<SceneBoundary fallback={null}><Suspense fallback={null}><TeaScenery manifest={manifest} onReady={teaReady}/></Suspense></SceneBoundary>}
+    {contactShade&&!travelling&&['room','cook','paint'].includes(shown)&&
+      <ContactShade anchor={manifest.room.anchors[activities[shown].anchor].position}/>}
+    <Pose manifest={manifest} avatar={avatar} activity={shown} speaking={speaking} speechCue={speechCue}
+      preview={preview&&!portrait} greeting={shown==='room'&&(!preview||portrait)} lowDetail={lowDetail}
+      journey={journey} travelling={travelling} pack={pack} hasTea={hasTea}/>
     <Ready notify={onReady}/>
   </>
 }
@@ -388,12 +457,15 @@ function Fallback({t}) {
   return <div className="scene-unavailable" role="status">{t('3D недоступне. Чат і налаштування залишаються доступними.')}</div>
 }
 
-export default function Room({avatar,activity='room',speaking=false,preview=false,t=(key)=>key,activityLabel}){
+export default function Room({avatar,activity='room',speaking=false,speechCue,conversation=false,preview=false,t=(key)=>key,activityLabel}){
   useLayoutEffect(()=>{
     // Start the GLB decode before the editor's canvas initializes. Only the
     // selected model files are passed to the same cache used by the renderer.
     if(preview)void getManifest().then(manifest=>preloadAvatar(manifest,avatar)).catch(()=>{})
   },[preview,avatar?.gender,avatar?.hair,avatar?.outfit])
+  const travel=useRef(null)
+  const [sceneView,setSceneView]=useState({id:activity,moving:false})
+  const onVisual=React.useCallback((id,moving)=>setSceneView(old=>old.id===id&&old.moving===moving?old:{id,moving}),[])
   const [ready,setReady]=useState(false)
   const revision=useRef({key:0,ready:false})
   const notify=React.useCallback(value=>{revision.current.ready=value;revision.current.key++;setReady(value)},[])
@@ -404,8 +476,20 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
   // The static layer retains MSAA, but a second multisample pass for moving
   // objects costs too much on mobile WebKit. Keep the editor and desktop intact.
   const detail=reviewV10?.get('detail')
+  const talkFrame=useMemo(()=>{
+    if(!conversation||sceneView.moving)return null
+    if(sceneView.id==='room')return gestureCamera
+    const base=activities[sceneView.id]
+    const anchor={
+      movie:[-2.50,1.14,.84],cook:[2.13,1.58,-1.98],game:[-1.87,1.20,-1.09],
+      tea:[2.23,1.19,-1.23],paint:[1.22,1.56,1.59],
+    }[sceneView.id]
+    const eye=base.eye.map((v,i)=>anchor[i]+(v-anchor[i])*.51)
+    return {eye,focus:anchor,fov:36}
+  },[conversation,sceneView])
   const settings=preview?(portrait?(detail==='hair'?hairCamera:portraitCamera):previewCamera):
-    (detail==='hand'&&activity==='cook'?handCamera:(activities[activity]??activities.room))
+    (reviewV10?.has('emotion')?portraitCamera:reviewV10?.has('gesture')?(reviewV10.get('gesture')==='Chat_HandGesture'?openHandCamera:gestureCamera):
+      detail==='hand'&&activity==='cook'?handCamera:talkFrame??(activities[sceneView.id]??activities.room))
   return <div className="companion-canvas" data-portrait-light={preview&&portrait?'room':undefined} data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden',position:'relative'}} role={preview?'group':'img'}
     aria-label={preview?t('Тривимірний персонаж'):activityLabel||t('3D-кімната')}>
     <SceneBoundary fallback={<Fallback t={t}/>}>
@@ -414,13 +498,13 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
         gl={{alpha:false,antialias:!mobileRoom,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
         <color attach="background" args={[preview&&!portrait?'#36564e':'#625950']}/>
         <MobileFrameBudget enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
-        <Frame settings={settings} revision={revision}/><Lights preview={preview&&!portrait} movie={!preview&&activity==='movie'}/>
+        <Frame settings={settings} revision={revision} travel={travel}/><Lights preview={preview&&!portrait} movie={!preview&&sceneView.id==='movie'}/>
         <Suspense fallback={null}>
-          <Scene avatar={avatar} activity={activity} speaking={speaking} preview={preview} portrait={preview&&portrait} onReady={notify} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80}/>
+          <Scene avatar={avatar} activity={activity} speaking={speaking} speechCue={speechCue} conversation={conversation} travel={travel} onVisual={onVisual} preview={preview} portrait={preview&&portrait} onReady={notify} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80}/>
         </Suspense>
         {!preview&&<StaticRoomPass revision={revision}/>}
       </Canvas>
-      {!preview&&ready&&<span key={activity} className="station-dissolve" aria-hidden="true"/>}
+      {!preview&&ready&&<span key={sceneView.id+sceneView.moving} className="station-dissolve" aria-hidden="true"/>}
       <SceneLoading ready={ready} t={t}/>
     </SceneBoundary>
     {preview&&ready&&<button type="button" className="ic stage-home" aria-label={t('Великий план обличчя')}
