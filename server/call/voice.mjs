@@ -156,7 +156,7 @@ export function createCallVoice({ env = process.env, fetchImpl = globalThis.fetc
     close() { closed = true; piper?.close(); },
     async synthesize({ text, language = 'uk', companion, signal, localOnly = false }) {
       if (closed || signal?.aborted || typeof text !== 'string' || !text.trim() || text.length > 800) return browser();
-      const marko = companion === 'mark' || companion === 'marko' || companion?.gender === 'male' || companion?.type === 'male'
+      const marko = ['male', 'mark', 'marko'].includes(companion) || companion?.gender === 'male' || companion?.type === 'male'
         || ['mark', 'marko', 'male', 'man'].includes(companion?.id);
       try {
         if (mode === 'cloud' && !localOnly && env.CALL_CLOUD_TTS_API_KEY) {

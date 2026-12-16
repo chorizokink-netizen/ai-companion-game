@@ -46,3 +46,6 @@ GitHub Pages запускає гру без сервера в сценарном
 - `DELETE /api/memory/:id`: видалити факт; `DELETE /api/memory`: очистити факти цього ключа.
 
 Тести: `cd server && npm test`. Вони перевіряють реальні HTTP-маршрути, окремі бази SQLite та перезапуск, але не використовують справжніх ключів і не звертаються до платних API.
+
+## Video call brain
+See [call brain integration](../docs/call-brain.md) and [audio/visemes](../docs/visemes.md).

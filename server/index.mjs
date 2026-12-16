@@ -5,6 +5,10 @@ import { activityOf,clean,compose,demoReply,isRepeatedReply } from './character.
 import { createMemory,extractFacts,memoryOwner } from './memory.mjs';
 import { isNameQuestion,isProfileKind } from '../shared/profile-facts.mjs';
 import { blockedReply,isCrisis,isSexual,isUnderage,languageOf } from './policy.mjs';
+import { configuredProvider } from './call/providers.mjs';
+import { createCallVoice } from './call/voice.mjs';
+import { callFacts, callCrisis } from './call/conversation.mjs';
+import { serveCall } from './call/route.mjs';
 import {crisisMessage} from '../shared/crisis.mjs';
 
 const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -29,14 +33,19 @@ const isLocalOrigin = (origin) => {
 };
 
 export function configFromEnv(env = process.env) {
-  const provider = env.PROVIDER || 'ollama';
+  let provider = env.PROVIDER || 'ollama';
   if (!['ollama','openai','claude','gemini','demo'].includes(provider)) throw new Error('Unsupported PROVIDER');
+  const apiKey = {openai:env.OPENAI_API_KEY,claude:env.ANTHROPIC_API_KEY,gemini:env.GEMINI_API_KEY}[provider]?.trim();
+  if (!['ollama','demo'].includes(provider) && !apiKey) provider = 'demo';
   const model = clean(env.MODEL, 120) || (provider === 'ollama' ? 'qwen2.5:3b' : provider === 'demo' ? 'demo' : '');
   if (!model || !/^[\w.:-]+(?:\/[\w.:-]+)*$/.test(model)) throw new Error('Set a valid MODEL');
-  const apiKey = { openai: env.OPENAI_API_KEY, claude: env.ANTHROPIC_API_KEY, gemini: env.GEMINI_API_KEY }[provider];
   const token = env.ACCESS_TOKEN?.trim() || '';
   if (token && !/^[0-9a-f]{64}$/i.test(token)) throw new Error('ACCESS_TOKEN must be 64 hexadecimal characters');
-  if (!['ollama','demo'].includes(provider) && (!apiKey || !token)) throw new Error('Set the provider key and ACCESS_TOKEN before enabling a cloud provider');
+  const callProvider = configuredProvider(env);
+  const cloudTts = env.CALL_TTS === 'cloud' && env.CALL_CLOUD_TTS_API_KEY?.trim();
+  if ((!['ollama','demo'].includes(provider) || !['ollama','demo'].includes(callProvider) || cloudTts) && !token) {
+    throw new Error('Set ACCESS_TOKEN before enabling a cloud provider');
+  }
   const ollama = new URL(env.OLLAMA_URL || 'http://127.0.0.1:11434');
   if (!['http:', 'https:'].includes(ollama.protocol) || !LOOPBACK.has(ollama.hostname) || ollama.username || ollama.password || ollama.pathname !== '/' || ollama.search || ollama.hash) {
     throw new Error('OLLAMA_URL must be a loopback origin');
@@ -44,6 +53,7 @@ export function configFromEnv(env = process.env) {
   const origins = new Set((env.ALLOWED_ORIGINS ?? 'http://localhost:5173,http://127.0.0.1:5173').split(',').map(s => s.trim()).filter(Boolean).map(exactOrigin));
   return {
     provider, model, apiKey, token, origins, ollama: ollama.origin, host: '127.0.0.1',
+    callEnv:{...env, OLLAMA_URL:ollama.origin},
     port: integer(env.PORT, 8787, 1, 65535),
     timeout: integer(env.PROVIDER_TIMEOUT_MS, 20000, 1000, 90000),
     perMinute: integer(env.MAX_REQUESTS_PER_MINUTE, 12, 1, 120),
@@ -119,7 +129,12 @@ async function readJson(req) {
   } catch { throw invalid(400); }
 }
 
-export function createApp(config, fetcher = fetch) {
+function appWarmup(voice) {
+  Promise.resolve().then(() => voice.warmup?.()).catch(() => {});
+}
+
+export function createApp(config, fetcher = fetch, {voice = createCallVoice({env:config.callEnv,fetchImpl:fetcher})} = {}) {
+  appWarmup(voice);
   let starts = [], inflight = 0;
   const memory = createMemory(config.memoryPath);
   const knownMinors = new Set();
@@ -134,7 +149,8 @@ export function createApp(config, fetcher = fetch) {
     };
     if (origin && !config.origins.has(origin)) return send(403, {error:'ORIGIN_NOT_ALLOWED'});
     const memoryMatch = /^\/api\/memory(?:\/([1-9]\d{0,14}))?$/.exec(req.url);
-    if (!memoryMatch && req.url !== '/api/chat' && req.url !== '/api/health') return send(404, {error:'NOT_FOUND'});
+    const call = req.url === '/api/call/turn';
+    if (!call && !memoryMatch && req.url !== '/api/chat' && req.url !== '/api/health') return send(404, {error:'NOT_FOUND'});
     if (req.method === 'OPTIONS') return send(204, undefined, {
       'access-control-allow-methods':'GET, POST, DELETE, OPTIONS', 'access-control-allow-headers':'Content-Type, Authorization, X-Memory-Key',
       'access-control-max-age':'600'
@@ -161,13 +177,45 @@ export function createApp(config, fetcher = fetch) {
         return send(405,{error:'METHOD_NOT_ALLOWED'});
       } catch { return send(503,{error:'MEMORY_UNAVAILABLE'}); }
     }
-    if (req.method !== 'POST' || req.url !== '/api/chat') return send(405, {error:'METHOD_NOT_ALLOWED'});
+    if (req.method !== 'POST' || (!call && req.url !== '/api/chat')) return send(405, {error:'METHOD_NOT_ALLOWED'});
     if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] ?? '')) return send(415, {error:'JSON_REQUIRED'});
     try {
       const input = await readJson(req);
       const message = clean(input.message, 1200);
       if (!message) return send(400, {error:'MESSAGE_REQUIRED'});
       const language = languageOf(message,input.language);
+      if (call) {
+        const crisis = callCrisis(message);
+        const minor = !crisis && (isUnderage(message) || (owner && knownMinors.has(owner)));
+        if (minor && owner && knownMinors.size < 10000) knownMinors.add(owner);
+        if (!crisis && !minor && input.adultConfirmed !== true) return send(403,{error:'ADULT_CONFIRMATION_REQUIRED'});
+        const blocked = minor ? 'underage' : (!crisis && isSexual(message) ? 'sexual' : undefined);
+        const now = Date.now();
+        starts = starts.filter(t => t > now - 60_000);
+        // Keep crisis contacts immediately available even when both TTS slots are busy.
+        const busy = inflight >= 2 || starts.length >= config.perMinute;
+        if (busy && !crisis) return send(429,{error:'TRY_AGAIN_LATER'},{'retry-after':'60'});
+        if (!busy) { starts.push(now); inflight++; }
+        try {
+          const fresh = crisis || blocked || !owner ? [] : callFacts(message);
+          if (fresh.length) {
+            memory.add(owner,fresh);
+            for (const pending of pendingWrites.get(owner) ?? []) {
+              for (const fact of fresh) if (pending.profile.has(fact.kind)) pending.superseded.add(fact.kind);
+            }
+          }
+          const facts = crisis || blocked || !owner ? [] : (() => {
+            const stored = memory.list(owner).filter(f=>['name','event','mood'].includes(f.kind));
+            return [
+              ...stored.filter(f=>f.kind === 'name'),
+              ...stored.filter(f=>f.kind === 'mood' && Date.now()-f.updatedAt <= 7*86400000),
+              ...stored.filter(f=>f.kind === 'event').slice(0,4)
+            ];
+          })();
+          const callVoice = busy ? {synthesize: async () => ({engine:'browser',audio:null,durationMs:null,visemes:[],timing:'none'})} : voice;
+          return await serveCall({req,res,input,message,language,facts,fresh,blocked,crisis,config,voice:callVoice,fetcher});
+        } finally { if (!busy) inflight--; }
+      }
       const mode = config.provider === 'demo' ? 'demo' : 'live';
       if (isCrisis(message)) return send(200, {reply:crisisMessage(language,input.crisisRegion),mode,language,crisis:true});
       if (isUnderage(message) || (owner && knownMinors.has(owner))) {
@@ -230,7 +278,7 @@ export function createApp(config, fetcher = fetch) {
       return send(code, {error:code === 413 ? 'BODY_TOO_LARGE' : code === 400 ? 'INVALID_JSON' : 'PROVIDER_UNAVAILABLE'});
     }
   });
-  app.once('close', () => memory.close());
+  app.once('close', () => { memory.close(); voice.close?.(); });
   return app;
 }
 

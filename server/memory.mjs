@@ -64,7 +64,7 @@ export function createMemory(path = ':memory:') {
       db.exec('BEGIN');
       try {
         for (const f of facts) {
-          const fingerprint = isProfileKind(f.kind) ? '@current' : normalize(f.text);
+          const fingerprint = (isProfileKind(f.kind) || f.kind === 'mood') ? '@current' : normalize(f.text);
           insert.run(owner,f.kind,f.text,fingerprint,Date.now());
         }
         prune.run(owner,owner);
