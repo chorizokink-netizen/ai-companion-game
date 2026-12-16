@@ -157,7 +157,7 @@ try{
 
    await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-hand-visible').length>0,undefined,{timeout:10000});
    await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.length)).toBeGreaterThan(0);
-   if(screenshots)await delay(2100);
+   if(screenshots)await page.waitForFunction(()=>document.querySelector('[data-call-scene] canvas')?.__callHeadFramed,undefined,{timeout:15000});
    await shot('clean');
    await surface.tap();
    await expect(b('Увімкнути камеру')).toHaveAttribute('aria-pressed','false');
@@ -242,6 +242,10 @@ try{
    await expect.poll(async()=>(await readOrbit()).yaw).toBeGreaterThan(48);
    await expect(menu).toHaveCount(0);
    await shot('right');
+   if(screenshots){
+     await page.touchscreen.tap(155,190);await page.touchscreen.tap(155,190);
+     await expect.poll(async()=>(await readOrbit()).yaw).toBeCloseTo(0,0);
+   }
    await surface.evaluate(async(el)=>{
      const emit=(type,id,x)=>el.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerType:'touch',pointerId:id,clientX:x,clientY:185}));
      emit('pointerdown',1,130);emit('pointerdown',2,185);

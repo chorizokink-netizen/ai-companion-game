@@ -72,6 +72,9 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    const item=browserSpeech.current;
    if(item?.clock)next?.serverStart(item);
    else if(item?.at)next?.browserStart(item.text,item.lang,item.at);
+ }
+ function onGreetingDraw(){
+   const next=head.current;
    if(next&&!audioAllowed.current){
      next.browserStart(greeting[language],language);
      clearTimeout(silentTimer.current);
@@ -369,7 +372,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  function typed(e){e.preventDefault();const text=input.trim().slice(0,800);if(!text)return;activateAudio();void sendRef.current(text);setInput('');setTyping(false);showControls()}
  const phase=voice.speaking||streamTalking?'speaking':(voice.listening||voice.microphone)?'listening':'idle';
  const emotion=caption?.emotion||'neutral';
- const pose=useMemo(()=>({phase:waiting&&!streamTalking?'thinking':phase,emotion,greeting:wave,visemeRef,orbit,onHead,onWaveComplete:()=>setWave(false)}),[phase,emotion,wave,waiting,streamTalking]);
+ const pose=useMemo(()=>({phase:waiting&&!streamTalking?'thinking':phase,emotion,greeting:wave,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,emotion,wave,waiting,streamTalking]);
  const connectionText={unset:copy[4],offline:copy[5],'server-demo':copy[6],checking:copy[7],online:copy[3]}[connection];
  const fallback=<img className="scene-startup-portrait call-portrait" src={portrait} alt=""/>;
  const controlsLabel={uk:'Керування дзвінком',pl:'Sterowanie połączeniem',en:'Call controls'}[language]??'Call controls';
@@ -390,7 +393,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
      <p>{caption.text}</p>{caption.crisis&&crisisResources(caption.lang,caption.crisisRegion).map(link=><a key={link.href} href={link.href}>{link.number} {link.label}</a>)}</div>}
     {controls&&<div className="video-call-bottom clean-call-menu" id="clean-call-controls">
       {(cameraError||voice.recognition==='text-only')&&<p className="video-call-note" role="status">{cameraError?t('Камера недоступна. Дзвінок продовжується без відео з твого боку.'):t('Мікрофон недоступний. Можна написати повідомлення.')}</p>}
-      {language==='uk'&&speechFallback&&(!voice.microphone||voice.recognition==='server-listening')&&<p className="sr-call" role="status">{(speechNotice[language]??speechNotice.uk)[voice.microphone?1:0]}</p>}
+      {language==='uk'&&speechFallback&&(!voice.microphone||voice.recognition==='server-listening')&&<p className="video-call-note" role="status">{(speechNotice[language]??speechNotice.uk)[voice.microphone?1:0]}</p>}
       {typing&&<form className="video-call-form" onSubmit={typed}>
        <input autoFocus aria-label={t('Повідомлення під час дзвінка')} placeholder={t('Або напиши повідомлення…')} maxLength={800} value={input} onChange={e=>{setInput(e.target.value);showControls()}}/>
        <button type="submit" disabled={!input.trim()} aria-label={t('Надіслати повідомлення')}><Send size={18}/></button>

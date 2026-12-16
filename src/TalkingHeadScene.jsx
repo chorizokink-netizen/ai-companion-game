@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
-import {Color,MeshLambertMaterial,SRGBColorSpace,TextureLoader} from 'three';
+import {Color,MeshLambertMaterial,SRGBColorSpace,TextureLoader,Vector3} from 'three';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
@@ -132,6 +132,9 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          background=texture;texture.colorSpace=SRGBColorSpace;head.scene.background=texture;
        }).catch(()=>{});
        const draw=head.render.bind(head);
+       const eyeCenter=head.objectLeftEye.getWorldPosition(new Vector3())
+         .lerp(head.objectRightEye.getWorldPosition(new Vector3()),.5);
+       const headView={...narrow,cameraX:-eyeCenter.x/(Math.tan(head.camera.fov*Math.PI/360)*(2+narrow.cameraDistance))};
        const leftHand=head.armature.getObjectByName('LeftHand');
        const leftElbow=head.armature.getObjectByName('LeftForeArm');
        const handPos=leftHand?.position.clone(),elbowPos=leftElbow?.position.clone();
@@ -147,7 +150,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            const beat=Math.min(wristAngles.length-1,Math.floor(waveAge/230));
            if(beat!==waveBeat){waveBeat=beat;head.playGesture('tykho-wave-'+beat,0,false,beat===0?145:105)}
            if(waveAge>=1700){
-             waveOn=false;head.stopGesture(220);head.setView('head',narrow);latest.current?.onWaveComplete?.();
+             waveOn=false;head.stopGesture(220);head.setView('head',headView);latest.current?.onWaveComplete?.();
            }
          }
          waveLast=now;
@@ -169,6 +172,8 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            const radius=head.cameraEnd.distanceTo(base)*view.zoom*(waveOn?.58:1);
            const y=view.yaw*radians, p=view.pitch*radians;
            head.controls.target.copy(base);
+           head.controls.target.x=eyeCenter.x;
+           head.controls.target.z=eyeCenter.z-.08;
            // If the user swipes during the wave, pivot at the face, not the chest.
            if(waveOn)head.controls.target.y=head.avatarHeight*.8+.06;
            head.camera.position.copy(head.controls.target);
@@ -199,11 +204,14 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            for(const name of shapes){const strength=head.getValue('viseme_'+name)??0;if(strength>open){viseme=name;open=strength}}
            canvas.__callMouthProbe={rigReady:true,source:open>.08?'viseme':'idle',viseme,open};
            canvas.__callOrbit=view&&{...view};
+           canvas.__callHeadFramed=!waveOn&&head.cameraClock>=1000;
+
          }
          if(!firstDraw){
            firstDraw=true;
            performance.mark('tykho:avatar-first-frame');performance.mark('tykho:wave-first-frame');
            setReady(true);
+           latest.current?.onGreetingDraw?.();
          }
        };
        const api=sceneBridge(head,node,browserSpeech);bridge.current=api;
