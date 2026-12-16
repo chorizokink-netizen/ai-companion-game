@@ -4,6 +4,8 @@ import {writeFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 
 const url=process.env.REVIEW_URL||'http://127.0.0.1:4173/ai-companion-game/';
+const profile=process.env.REVIEW_FPS_DEVICE||'iPhone 13';
+if(!devices[profile])throw Error('Unknown Playwright device: '+profile);
 const warmupMs=Number(process.env.REVIEW_FPS_WARMUP_MS||5000);
 if(!Number.isFinite(warmupMs)||warmupMs<2000)throw Error('Use at least a 2000 ms warm-up');
 // Build first; install Playwright WebKit with npx playwright install webkit.
@@ -32,7 +34,7 @@ try{
  browser=await webkit.launch({
   ...(process.env.WEBKIT_BIN?{executablePath:process.env.WEBKIT_BIN}:{}),
  });
- const page=await browser.newPage({...devices['iPhone 13'],locale:'uk-UA',viewport:{width:390,height:844},serviceWorkers:'block'});
+ const page=await browser.newPage({...devices[profile],locale:'uk-UA',...(process.env.REVIEW_FPS_VIEWPORT==='browser'?{}:{viewport:{width:390,height:844}}),serviceWorkers:'block'});
  const errors=[];
 
  page.on('pageerror',error=>errors.push(String(error)));
@@ -135,7 +137,7 @@ try{
  }
  const result={
   source:url,
-  browser:`Playwright WebKit ${browser.version()}, iPhone 13 viewport emulation`,
+  browser:`Playwright WebKit ${browser.version()}, ${profile} viewport emulation`,
   host:`${process.platform} ${process.arch}`,
   renderingEnvironment:{
     forcedMesaSoftware:process.env.LIBGL_ALWAYS_SOFTWARE==='1',

@@ -1,5 +1,5 @@
 import React, {Suspense, useEffect, useLayoutEffect, useMemo, useRef} from 'react'
-import {useFrame, useLoader} from '@react-three/fiber'
+import {useFrame, useLoader, useThree} from '@react-three/fiber'
 import {AnimationMixer, Color, MathUtils, Skeleton} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
@@ -9,6 +9,8 @@ import {makeSeatedTea} from './tea-pose.js'
 import {makeMovieWatch} from './movie-pose.js'
 import {finishEyeMaterial} from './EyeFinish.js'
 import {adultGeometry} from './male-profile.js'
+
+const loadLod=()=>import('./avatar-lod.js')
 
 const setupLoader=loader=>loader.setMeshoptDecoder(MeshoptDecoder)
 const aliasHair={wave:'sweep',bun:'tied',long:'bob'}
@@ -48,7 +50,11 @@ function skinFinish(mat){
       .replace('#include <color_fragment>',`#include <color_fragment>
       vec3 p = vSkinRest;
       float sock = 1.0-smoothstep(0.113,0.115,p.y);
+      #ifdef AVATAR_DISTANT
+      float pore = 0.0;
+      #else
       float pore = skinPore(p)*(1.0-sock);
+      #endif
       vec3 cheekD = (vec3(abs(p.x),p.y,p.z)-vec3(0.047,1.581,0.087))
                   / vec3(0.026,0.024,0.051);
       float cheeks = exp(-1.35*dot(cheekD,cheekD)) * smoothstep(0.016,0.057,p.z);
@@ -57,9 +63,13 @@ function skinFinish(mat){
       float skinBlush = max(cheeks*0.52,hands*0.33);
       diffuseColor.rgb *= mix(vec3(1.0),vec3(1.11,0.86,0.87),skinBlush)*(1.0-0.043*pore);
       // Socks follow the fitted skin and its toe deformers, avoiding slide or gaps.
+      #ifdef AVATAR_DISTANT
+      float rib = 0.92, weave = 0.97;
+      #else
       float rib = 0.92+0.08*sin((abs(p.x)*1.30+p.z)*730.0);
-      float cuff = smoothstep(0.098,0.100,p.y);
       float weave = 0.97+0.03*cos(p.y*870.0)*cos(p.z*760.0);
+      #endif
+      float cuff = smoothstep(0.098,0.100,p.y);
       vec3 oatmeal = mix(vec3(0.43,0.34,0.25),vec3(0.52,0.43,0.34),cuff);
       diffuseColor.rgb = mix(diffuseColor.rgb, oatmeal*mix(weave,rib,cuff),sock);
       `)
@@ -69,6 +79,7 @@ function skinFinish(mat){
       roughnessFactor = clamp(roughnessFactor-0.07*nose+0.04*skinBlush+0.024*pore,0.50,0.70);
       `)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      #ifndef AVATAR_DISTANT
       // Surface-gradient bump in view space, attached to rest positions through skinning.
       vec3 dpdx=dFdx(-vViewPosition), dpdy=dFdy(-vViewPosition);
       vec3 rx=cross(dpdy,normal), ry=cross(normal,dpdx);
@@ -76,6 +87,7 @@ function skinFinish(mat){
       vec2 dh=vec2(dFdx(pore),dFdy(pore))*(-0.00006);
       vec3 gradient=rx*dh.x+ry*dh.y;
       normal=normalize(normal-sign(det)*gradient/max(abs(det),1e-10));
+      #endif
       `)
       .replace('#include <opaque_fragment>',`float grazing = 1.0-max(0.0,dot(normal,normalize(vViewPosition)));
       // Approximate shallow red diffusion from the received light, not emission.
@@ -100,12 +112,14 @@ function homeFabricFinish(mat){
           float seam=dot(clothTexel.rgb,vec3(0.2126,0.7152,0.0722));
           diffuseColor*=vec4(vec3(0.43+0.30*sqrt(clamp(1.4*seam,0.0,1.0))),clothTexel.a);
         #endif
+        #ifndef AVATAR_DISTANT
         vec3 q = vClothRest*vec3(318.0,300.0,367.0);
         float blend = 1.0-smoothstep(0.26,0.87,length(fwidth(q)));
         float yarn = 0.0;
         if(blend>0.0) yarn = blend*cos(q.y*6.28318)*cos((q.x+q.z+sin(q.y*6.28318)*0.15)*6.28318);
         float slub = sin(q.y*0.53+sin(q.x*0.23+q.z*0.5)*1.5);
         diffuseColor.rgb *= 1.0 + yarn*0.043 + slub*0.026;
+        #endif
       `)
   }
   mat.customProgramCacheKey=()=> 'home-cotton-v4'
@@ -131,13 +145,25 @@ function dyeFinish(mat,slot){
 
 function pick(table,value,fallback){return Object.hasOwn(table,value)?table[value]:table[fallback]}
 
-function buildActor(character,outfit,spec,style,outfitSpec,male){
+function buildActor(character,outfit,spec,style,outfitSpec,male,multisample){
   const scene=cloneRig(character.scene)
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
   const ownedMaterials=[],ownedGeometry=[],tints={skin:[],hair:[],clothes:[]}
   const defaultOutfit=scene.getObjectByName(spec.outfits[spec.default.outfit].mesh)
   defaultOutfit?.removeFromParent()
+  const skeletons=new Set()
+  const shareSkeleton=(joints,inverses)=>{
+    for(const existing of skeletons){
+      if(existing.bones.length===joints.length&&joints.every((bone,i)=>bone===existing.bones[i]&&inverses[i].equals(existing.boneInverses[i])))return existing
+    }
+    const skeleton=new Skeleton(joints,inverses)
+    skeletons.add(skeleton)
+    return skeleton
+  }
+  scene.traverse(o=>{
+    if(o.isSkinnedMesh)o.skeleton=shareSkeleton(o.skeleton.bones,o.skeleton.boneInverses)
+  })
   const bind=(source,type)=>{
     const target=source.clone(true)
     target.traverse(o=>{
@@ -145,7 +171,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male){
       const rig=o.skeleton
       const joints=rig.bones.map(b=>bones.get(b.name))
       if(joints.some(b=>!b))throw Error('Missing matching avatar joint for '+o.name)
-      o.bind(new Skeleton(joints,rig.boneInverses),o.bindMatrix)
+      o.bind(shareSkeleton(joints,rig.boneInverses),o.bindMatrix)
       if(male&&type==='clothes'){o.geometry=adultGeometry(o.geometry);ownedGeometry.push(o.geometry)}
     })
     body.parent.add(target)
@@ -159,7 +185,8 @@ function buildActor(character,outfit,spec,style,outfitSpec,male){
   for(const node of [...hairMount.children]){
     if(node.name!==activeHair){node.removeFromParent();continue}
     const mat=node.material.clone()
-    mat.alphaToCoverage=true
+    // The mobile canvas has no dynamic MSAA. Use actual alpha cutouts there.
+    mat.alphaToCoverage=multisample
     node.material=mat
     node.frustumCulled=false
     dyeFinish(mat,'hair')
@@ -198,7 +225,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male){
     })
     o.material=Array.isArray(o.material)?adjusted:adjusted[0]
   })
-  return {scene,bones,tints,ownedMaterials,ownedGeometry,mixer:new AnimationMixer(scene)}
+  return {scene,bones,tints,ownedMaterials,ownedGeometry,skeletons,lod:new Map(),mixer:new AnimationMixer(scene)}
 }
 
 function HeldProp({manifest,name,bone}){
@@ -213,14 +240,48 @@ function HeldProp({manifest,name,bone}){
   return null
 }
 
-export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,onReady}){
+export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,onReady,lowDetail=false}){
   const male=avatar?.gender==='male'||avatar?.gender==='man'
   const spec=manifest.characters[male?'man':'woman']
   const style=aliasHair[avatar?.hair]||avatar?.hair||spec.default.hair
   const outfitSpec=pick(spec.outfits,aliasOutfit[avatar?.outfit]||avatar?.outfit,spec.default.outfit)
   const [base,outfit]=useLoader(GLTFLoader,[spec.file,outfitSpec.file].map(f=>asset(manifest,f)),setupLoader)
-  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male),[base,outfit,spec,style,outfitSpec,male])
-  useEffect(()=>()=>{actor.mixer.stopAllAction();actor.mixer.uncacheRoot(actor.scene);actor.ownedMaterials.forEach(m=>m.dispose());actor.ownedGeometry.forEach(g=>g.dispose());actor.scene.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.dispose()})},[actor])
+  const multisample=useThree(({gl})=>gl.getContext().getContextAttributes()?.antialias??false)
+  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,multisample),[base,outfit,spec,style,outfitSpec,male,multisample])
+  useEffect(()=>()=>{actor.mixer.stopAllAction();actor.mixer.uncacheRoot(actor.scene);actor.ownedMaterials.forEach(m=>m.dispose());actor.ownedGeometry.forEach(g=>g.dispose());actor.skeletons.forEach(skeleton=>skeleton.dispose())},[actor])
+  useEffect(()=>{
+    if(!lowDetail)return
+    let cancelled=false
+    const subtleDetail=[...actor.tints.skin,...actor.tints.clothes.filter(m=>m.customProgramCacheKey()==='home-cotton-v4')]
+    const setDistant=value=>{
+      for(const m of subtleDetail){
+        if(value)m.defines={...m.defines,AVATAR_DISTANT:1}
+        else delete m.defines.AVATAR_DISTANT
+        m.needsUpdate=true
+      }
+    }
+    setDistant(true)
+    loadLod().then(async({avatarLodReady,makeAvatarLod})=>{
+      await avatarLodReady
+      if(cancelled)return
+      actor.scene.traverse(o=>{
+        if(!o.isSkinnedMesh)return
+        let entry=actor.lod.get(o)
+        if(!entry){
+          const reduced=makeAvatarLod(o.geometry)
+          entry={full:o.geometry,reduced}
+          actor.lod.set(o,entry)
+          if(reduced)actor.ownedGeometry.push(reduced)
+        }
+        if(entry.reduced)o.geometry=entry.reduced
+      })
+    }).catch(()=>{}) // Full geometry remains available when the optional WASM module cannot load.
+    return ()=>{
+      cancelled=true
+      setDistant(false)
+      for(const [mesh,entry] of actor.lod)mesh.geometry=entry.full
+    }
+  },[actor,lowDetail])
   useEffect(()=>{
     const a=avatar||{}
     const tint=(hex,neutral,mix)=>new Color(hex||neutral).lerp(white,mix)

@@ -12,6 +12,9 @@ import {endpoint,serverRequest} from './ai/server.js';
 import {speakLine,startRecognition,stopSpeech,unlockSpeech} from './ai/voice.js';
 import {backDestination,isAndroidApp,isTextEditor,listenForAndroidBack,nativePlugin,trackAppViewport} from './ai/platform.js';
 import MemorySettings from './ai/MemorySettings.jsx';
+import ActivityJournal from './ui/ActivityJournal.jsx';
+import {journalEntries,recordActivity} from './ui/journal.js';
+import {personaFor} from '../shared/persona.mjs';
 import ReminderSettings from './ai/ReminderSettings.jsx';
 import './style.css';
 import './ui/a11y.css';
@@ -35,7 +38,7 @@ function normalizeAvatar(raw){
 const skinNames=['Світла','Тепла','Мідна','Темна'],hairNames=['Каштанове','Темне','Мідне','Золотисте'],clothesNames=['Теракота','Шавлія','Синій','Медовий'];
 function Mark(){return <span className="mark" aria-hidden="true"><span/><i/></span>}
 const deviceLocales=()=>navigator.languages?.length?navigator.languages:[navigator.language];
-const autoNames={uk:['Міра','Лев'],pl:['Mira','Lew'],en:['Mira','Lev']};
+const autoNames=Object.fromEntries(['uk','pl','en'].map(lang=>[lang,['female','male'].map(gender=>personaFor(gender,lang).name)]));
 const suggestedName=(gender,lang)=>autoNames[lang][gender==='male'?1:0];
 const tutorial=[
  [MessageCircle,'Поговори з компаньйоном','Відкрий «Чат» і напиши повідомлення. Можеш також натиснути мікрофон, продиктувати текст, перевірити його й надіслати.'],
@@ -84,6 +87,7 @@ function App(){
  },[ui,prefs.fontSize,prefs.contrast]);
  const [ageDenied,setAgeDenied]=useState(()=>stored('ageDenied',false)===true),[accepted,setAccepted]=useState(()=>stored('age',false)===true&&stored('ageDenied',false)!==true),[avatar,setAvatar]=useState(()=>normalizeAvatar(stored('avatar',null))),[draft,setDraft]=useState(()=>normalizeAvatar(stored('avatar',null))||{...initialAvatar,name:suggestedName('female',ui)});
  const [view,setView]=useState(()=>stored('avatar',null)?'room':'create'),[activity,setActivity]=useState('room'),[acted,setActed]=useState(null),[panel,setPanel]=useState(null),[step,setStep]=useState(0);
+ const [journal,setJournal]=useState(()=>journalEntries(stored('journal',[])));
  const [memory,setMemory]=useState(()=>normalizeMemory(stored('memory',defaultMemory()))),[messages,setMessages]=useState(()=>stored('messages',[]).filter(m=>typeof m?.text==='string'&&!m.private&&!m.crisis&&!safetyFor(m.text,m.lang||language(m.text)))),[draftText,setDraftText]=useState(''),[sending,setSending]=useState(false);
  const [config,setConfig]=useState(()=>({...stored('server',{url:'',voice:false}),token:''})),[serverMode,setServerMode]=useState('demo'),[modeNote,setModeNote]=useState('');
  const [remoteFacts,setRemoteFacts]=useState([]),[remoteStatus,setRemoteStatus]=useState(''),[memoryBusy,setMemoryBusy]=useState(false),[memoryRevision,setMemoryRevision]=useState(0);
@@ -134,7 +138,7 @@ function App(){
    function esc(e){if(e.key==='Escape'&&backState.current.panel){e.preventDefault();closePanel()}}
    function tab(e){
      if(e.key!=='Tab'||!dialog.current)return;
-     const controls=[...dialog.current.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled])')];
+     const controls=[...dialog.current.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),summary')];
      if(!controls.length)return;
      const at=controls.indexOf(document.activeElement);
      if((e.shiftKey&&at<=0)||(!e.shiftKey&&at===controls.length-1)){
@@ -181,6 +185,7 @@ function App(){
  },[panel,config.url,config.token,memoryRevision]);
  useEffect(()=>{
    function changed(e){
+     if(e.key==='tykho:journal'||e.key===null)setJournal(journalEntries(stored('journal',[])));
      if(e.key!=='tykho:memoryRevision')return;
      liveHistory.current=[];setMessages([]);setMemory(stored('memory',defaultMemory()));setMemoryRevision(x=>x+1);
    }
@@ -191,6 +196,11 @@ function App(){
  useEffect(()=>()=>{clearTimeout(speakTimer.current);recognitionVersion.current++;rec.current?.abort();stopSpeech()},[]);
  function edit(k,v){setDraft(d=>({...d,[k]:v}))}
  function chooseGender(g){setDraft(d=>({...d,gender:g,name:!d.name||Object.values(autoNames).flat().includes(d.name)?suggestedName(g,ui):d.name}))}
+ function completeActivity(item){
+   const entries=recordActivity(stored('journal',[]),item.id);
+   put('journal',entries);setJournal(entries);setActed(item.id);animate(item.answer,false,ui);
+ }
+ function clearJournal(){put('journal',[]);setJournal([])}
  function saveAvatar(){
    const next={...draft,name:draft.name.trim()||t('Мій компаньйон')};
    put('avatar',next);setAvatar(next);setView('room');setActivity('room');
@@ -237,11 +247,12 @@ function App(){
    setLastLanguage(lang);put('lastLanguage',lang);
    const user={role:'user',text,lang};
    const first=[...messages,user].slice(-36);setMessages(first);
+   const previousReply=messages.findLast(m=>m.role==='assistant'&&!m.private)?.text||'';
    const localSafety=safetyFor(text,lang,region);
    let reply=localSafety?.reply, resultLanguage=lang, blocked=localSafety?.type, received=false;
    try{
      // A name corrected while offline outranks the server’s older copy until re-confirmed there.
-     if(!reply&&memory.pending?.includes('name')&&isNameQuestion(text))reply=demoReply(text,memory,activity,phase,0,lang).reply;
+     if(!reply&&memory.pending?.includes('name')&&isNameQuestion(text))reply=demoReply(text,memory,activity,phase,0,lang,previousReply,region,who.gender).reply;
      if(!reply&&config.url){
        try{
          const data=await serverRequest(config,'/api/chat',{method:'POST',timeout:45000,body:{
@@ -261,7 +272,7 @@ function App(){
        }catch{setServerMode('demo')}
      }
      if(!reply){
-       const demo=demoReply(text,memory,activity,phase,Math.floor(messages.length/2),lang);
+       const demo=demoReply(text,memory,activity,phase,Math.floor(messages.length/2),lang,previousReply,region,who.gender);
        reply=demo.reply;setMemory(demo.memory);put('memory',demo.memory);
      }
      const assistant={role:'assistant',text:reply,lang:resultLanguage,crisis:blocked==='crisis',crisisRegion:blocked==='crisis'?region:undefined,private:!!blocked};
@@ -335,6 +346,7 @@ function App(){
  }
  if(!accepted)return <main className="app gate">{notice}<header className="top"><div className="brand"><Mark/><span>{t('тихо вдома')}<small>{t('ІНТЕРАКТИВНА 3D-КІМНАТА')}</small></span></div></header><div className="gate-art" aria-hidden="true"><i/><b/><span>☾</span></div><div className="gate-body"><LanguagePicker value={prefs.language} change={v=>updatePrefs('language',v)} t={t}/><div className="eyebrow"><span className="tag">18+</span> {t('ПЕРЕД ТИМ ЯК УВІЙТИ')}</div><h1>{t('Тихий вечір починається тут.')}</h1><p>{t('Затишна кімната і віртуальний компаньйон. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.')}</p><button className="primary" disabled={ageDenied} onClick={()=>{put('age',true);setAccepted(true)}}>{t('Мені є 18')} <ArrowRight size={19}/></button><button className="plain" onClick={()=>setModeNote('Гру можна відкрити, лише якщо тобі є 18 років.')}>{t('Мені немає 18')}</button>{(modeNote||ageDenied)&&<p role="status">{t(modeNote||'Гру можна відкрити, лише якщо тобі є 18 років.')}</p>}</div></main>;
  const make=view==='create';
+ const persona=personaFor(who.gender,ui);
  return <main className={'app '+(make?'creator':'home')+(panel?' has-panel':'')} onClickCapture={primeRoomAudio}>
   {notice}
   <div className="app-content" inert={!!panel}>
@@ -355,7 +367,7 @@ function App(){
    <section className="home-body">
      <div className="room-title"><div><div className="eyebrow"><span className="dot"/> {a?t('РАЗОМ')+' · '+a.n+'/05':t('ХВИЛИНА ДЛЯ СЕБЕ')}</div><h1 tabIndex={-1}>{a?a.title:t('{name} вдома',{name:who.name})}</h1></div><button className="ic ghost" data-sound-toggle aria-pressed={config.voice} aria-label={nativeSound?t(config.voice?'Вимкнути озвучку':'Увімкнути озвучку'):t(config.voice?'Вимкнути звук':'Увімкнути звук')} onClick={()=>{const next={...config,voice:!config.voice};roomAudio(next.voice);setConfig(next);put('server',{url:next.url,voice:next.voice});if(!next.voice)stopSpeech();else animate(a?.say||t('Привіт! Добре, що ти тут.'),true,ui)}}>{config.voice?<Volume2 size={20}/>:<VolumeX size={20}/>}</button></div>
      <p className="room-copy">{a?<><span className="quote">“</span>{acted===a.id?a.answer:a.say}</>:t('Тут можна поговорити, провести вечір разом або просто відпочити.')}</p>
-     {a&&acted!==a.id?<button className="primary" onClick={()=>{setActed(a.id);animate(a.answer,false,ui)}}><span><Sparkles size={18}/> {a.cta}</span><ArrowRight size={19}/></button>:<button className="primary" onClick={e=>openPanel('chat',e)}><span><MessageCircle size={18}/> {t('Поговорити')}</span><ArrowUp size={19}/></button>}
+     {a&&acted!==a.id?<button className="primary" onClick={()=>completeActivity(a)}><span><Sparkles size={18}/> {a.cta}</span><ArrowRight size={19}/></button>:<button className="primary" onClick={e=>openPanel('chat',e)}><span><MessageCircle size={18}/> {t('Поговорити')}</span><ArrowUp size={19}/></button>}
    </section>
    <nav className="dock" aria-label={t('Навігація гри')}><button aria-current={!panel&&!a?'page':undefined} className={!panel&&!a?'on':''} onClick={()=>{setActivity('room');setPanel(null)}}><House/><span>{t('Дім')}</span></button><button className={panel==='activities'||a?'on':''} onClick={e=>openPanel('activities',e)}><Sparkles/><span>{t('Разом')}</span></button><button className={panel==='chat'?'on':''} onClick={e=>openPanel('chat',e)}><MessageCircle/><span>{t('Чат')}</span></button></nav>
   </>}
@@ -391,6 +403,16 @@ function App(){
       <button type="submit" className="primary" disabled={sending||memoryBusy}>{t('Зберегти')} <Check size={18}/></button>
       <div className="settings-actions"><button type="button" className="plain" onClick={()=>{setDraft(who);setStep(0);setView('create');closePanel()}}>{t('Змінити персонажа')}</button></div>
       <button type="button" className="plain" onClick={()=>{tutorialReturn.current=true;setTutorialStep(0);setPanel('tutorial')}}>{t('Переглянути навчання')}</button>
+      <details className="activity-journal persona-bio">
+        <summary>{t('Про компаньйона')}</summary>
+        <p className="settings-note">{persona.bio}</p>
+        <dl className="persona-details">
+          <dt>{t('Захоплення')}</dt><dd>{Array.isArray(persona.interests)?persona.interests.join(', '):persona.interests}</dd>
+          <dt>{t('Улюблений фільм')}</dt><dd>{persona.film}</dd>
+          <dt>{t('Улюблена страва')}</dt><dd>{persona.meal}</dd>
+        </dl>
+      </details>
+      <ActivityJournal entries={journal} activities={activities} onClear={clearJournal} t={t} lang={ui}/>
       <ReminderSettings t={t}/>
       <MemorySettings t={t} memory={memory} remoteFacts={remoteFacts} remoteStatus={t(remoteStatus)} onRemove={removeFact} onClear={resetMemory} busy={memoryBusy||sending}/>
       <a className="settings-note" href="./privacy.html">{t('Політика конфіденційності')}</a>

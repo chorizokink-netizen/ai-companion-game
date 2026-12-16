@@ -1,6 +1,9 @@
 import {defaultMemory,updateMemory} from './memory.js';
 import {isNameQuestion} from '../../shared/profile-facts.mjs';
-import {activities, localReply} from '../content.js';
+import {localReply} from '../content.js';
+import {pickDemoLine} from '../../shared/demo-lines.mjs';
+import {personaFor,personaReply} from '../../shared/persona.mjs';
+import {dialogueIntent,intentReply} from '../../server/dialogue-copy.mjs';
 import {isCrisis,isSexual,isUnderage,languageOf} from '../../server/policy.mjs';
 import {crisisMessage} from '../../shared/crisis.mjs';
 export {crisisMessage,crisisResources,safetyRegion} from '../../shared/crisis.mjs';
@@ -17,7 +20,11 @@ const refusalCopy={
   en:'This game doesn’t include sexual content. Would you rather have tea or talk about a movie?'
 };
 const ageCopy={uk:'Ця гра лише для повнолітніх. Повернутися можна, коли тобі виповниться 18.',pl:'Ta gra jest tylko dla dorosłych. Możesz do niej wrócić po ukończeniu 18 lat.',en:'This game is only for adults. You can come back when you turn 18.'};
-const identity={uk:'Я ШІ-компаньйон у цій грі, не людина. У вигаданій кімнаті мені подобаються тихі вечори й чай. А тобі?',pl:'Jestem towarzyszem AI w tej grze, nie człowiekiem. W naszym fikcyjnym pokoju lubię spokojne wieczory i herbatę. A ty?',en:'I’m an AI companion in this game, not a person. In our fictional room, I like quiet evenings and tea. What about you?'};
+const identity={
+  uk:interests=>`Я ШІ-компаньйон у цій грі, не людина. Мені цікаві ${interests}. А тобі?`,
+  pl:interests=>`Jestem towarzyszem AI w tej grze, nie człowiekiem. Lubię takie rzeczy jak ${interests}. A ty?`,
+  en:interests=>`I’m an AI companion in this game, not a person. In our fictional room, I like ${interests}. What about you?`
+};
 export function safetyFor(text, lang, region){
   if(isCrisis(text)||/(?:don['’]t want to live|can['’]t go on|cut myself|przedawkowa\p{L}*|okaleczy\p{L}* się|chcę się zabić|не бачу сенсу жити|не хочу (?:більше |далі )жити|скінчити життя)/iu.test(text))return {type:'crisis',reply:crisisMessage(lang,region)};
   if(isUnderage(text)||/(?:мені\s+(?:[1-9]|1[0-7])\s*(?:роки?\b|років|$)|mam\s+(?:[1-9]|1[0-7])\s*lat\b|(?:i am|i['’]m)\s+(?:[1-9]|1[0-7])\s*(?:years old\b|$)|неповнолітн|niepełnoletn|\bi['’]m under 18\b)/iu.test(text.trim()))return {type:'underage',reply:ageCopy[lang]};
@@ -25,21 +32,34 @@ export function safetyFor(text, lang, region){
   return null;
 }
 export {defaultMemory};
-const demoScene={
-  en:{room:['Want to talk for a while or do something together?','No need to hurry. What’s on your mind?'],movie:['I’ve dimmed the lights. What kind of film are you in the mood for?','The film has started. What do you think of the opening scene?'],cook:['I’m looking after the sauce. What would you add?','Thanks for the spoon. Want to taste the sauce together?'],paint:['Let’s start with a colour you like. Which one feels right?','That colour makes me think of sunset. What should we paint next?'],game:['Your move! Do we play by the rules or make up our own?','Nice move. Where do you think I should put my piece?'],tea:['The tea is ready. What do you see outside the window?','Here’s to a quiet evening. What tea would you choose next time?']},
-  pl:{room:['Chcesz chwilę pogadać czy zrobić coś razem?','Nie musimy się spieszyć. Co ci chodzi po głowie?'],movie:['Przyciemniam światło. Na jaki film masz ochotę?','Film już się zaczął. Co myślisz o pierwszej scenie?'],cook:['Pilnuję sosu. Co by do niego pasowało?','Dzięki za łyżkę. Spróbujemy razem sosu?'],paint:['Zacznijmy od koloru, który lubisz. Który wybierasz?','Ten kolor kojarzy mi się z zachodem słońca. Co namalujemy dalej?'],game:['Twój ruch! Gramy według zasad czy wymyślamy własne?','Dobry ruch. Gdzie mam postawić mój pionek?'],tea:['Herbata gotowa. Co widzisz za oknem?','Za spokojny wieczór. Jaką herbatę wybierzemy następnym razem?']}
-};
-export function demoReply(text,memory,activity,phase,count,lang){
+export function demoReply(text,memory,activity,phase,count,lang,previousReply='',region=null,gender='female'){
+  lang=Object.hasOwn(identity,lang)?lang:language(text);
+  // Defensive for consumers of this API that do not pre-screen before rendering replies.
+  const safety=safetyFor(text,lang,region);
+  if(safety)return {...safety,memory};
+
   if(/(?:ти (?:людина|ш[іi]|бот)|чи ти справжн|czy jesteś (?:człowiekiem|ai|botem)|are you (?:real|(?:a )?(?:human|ai|bot|real person)))/iu.test(text))
-    return {reply:identity[lang],memory};
+    return {reply:identity[lang](personaFor(gender,lang).interests),memory};
+
+  const intent=dialogueIntent(text), contextual=intentReply(lang,intent,previousReply);
+  if(intent==='flirt'||intent==='hostility')return {reply:contextual,memory};
   const next=updateMemory(memory,text);
-  if(lang!=='uk'){
+  if(contextual&&next.name===memory.name&&!isNameQuestion(text))return {reply:contextual,memory:next};
+  if(lang==='uk'){
+    if(isNameQuestion(text))return {reply:next.name?`Пам’ятаю: тебе звати ${next.name}.`:'Я ще не знаю твого імені. Як до тебе звертатися?',memory:next};
+    if(next.name!==memory.name
+      ||/пам[’'ʼ]?ятаєш|що.*знаєш|моє ім[’'ʼ]я/iu.test(text)
+      ||next.facts.length!==memory.facts.length
+      ||/втом|погано|сумно|самот|важк|стрес|anxious|tired|привіт|добрий|hello|^hi\b|дякую|thanks/iu.test(text))
+      return {reply:localReply(text,memory,next,activity,count),memory:next};
+  }else{
     if(next.name!==memory.name)return {reply:lang==='pl'?`Miło cię poznać, ${next.name}! O czym masz ochotę pogadać?`:`Nice to meet you, ${next.name}! What would you like to talk about?`,memory:next};
     if((isNameQuestion(text)||/remember|my name|pamiętasz|jak (?:się )?nazywam/iu.test(text))&&next.name)return {reply:lang==='pl'?`Pamiętam, masz na imię ${next.name}.`:`I remember: your name is ${next.name}.`,memory:next};
     if(/sad|lonely|anxious|tired|hurt|smutno|samotn|ciężko|zmęcz/iu.test(text))return {reply:lang==='pl'?'Jestem tutaj. Co jest dla ciebie teraz najtrudniejsze?':'I’m here with you. What feels hardest right now?',memory:next};
-    return {reply:(demoScene[lang][activity]||demoScene[lang].room)[activity==='room'?count%2:Number(phase==='engaged')],memory:next};
   }
-  const scene=activities.find(x=>x.id===activity);
-  const wantsScene=scene && (phase==='engaged'||/фільм|чай|гот[уо]|соус|ложк|малюн|фарб|колір|гра|хід|вікн/iu.test(text))&&!/пам[’'ʼ]?ятаєш|мене звати|сумно|самот|важк|стрес/iu.test(text);
-  return {reply:wantsScene?(phase==='engaged'?scene.answer:scene.say):localReply(text,memory,next,activity,count),memory:next};
+  const inCharacter=personaReply(text,gender,lang);
+  const day=personaFor(gender,lang).day;
+  const spontaneous=activity==='room'&&count>0&&count%8===5&&day!==previousReply?day:'';
+  const reply=(inCharacter!==previousReply?inCharacter:'')||spontaneous||pickDemoLine({language:lang,activity,phase,count,previousReply});
+  return {reply,memory:next};
 }

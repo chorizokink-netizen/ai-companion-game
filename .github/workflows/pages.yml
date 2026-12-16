@@ -1,21 +1,22 @@
-name: Deploy demo to GitHub Pages
+name: Verify game and publish Pages
 
 on:
+  pull_request:
   push:
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: github-pages
-  cancel-in-progress: false
+  group: verify-game-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+  checks:
+    name: Build, tests and WebKit iPhone 13
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -28,18 +29,35 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Build static demo
+      - name: Run client, shared and server tests
+        run: node --test
+      - name: Build production website
         run: npm run build
-      - name: Check entrypoint
-        run: test -s dist/index.html
+      - name: Install WebKit
+        run: npx playwright install --with-deps webkit
+      - name: Test production website in WebKit
+        run: node scripts/ci-webkit-smoke.mjs
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GALLIUM_DRIVER: llvmpipe
+          LP_NUM_THREADS: '4'
+      - name: Upload iPhone screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: webkit-iphone13-smoke
+          path: artifacts/iphone13-smoke.png
+          if-no-files-found: warn
       - name: Prepare Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
         with:
           path: ./dist
 
   deploy:
-    needs: build
-    runs-on: ubuntu-latest
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.checks.result == 'success'
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
       pages: write

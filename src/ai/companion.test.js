@@ -55,3 +55,21 @@ test('demo companion honestly identifies as AI in all supported languages',()=>{
     assert.match(response.reply,/AI|ШІ/);
   }
 });
+
+test('offline demo responds to flirt and hostility with clear, varied boundaries in each language',()=>{
+  const texts={uk:['Пофліртуй зі мною','Образь мене',/дружн/u,/обзиват/u],pl:['Poflirtuj ze mną','Obraź mnie',/przyjazny/u,/wyzywać/u],en:['Flirt with me','Insult me',/friendly/u,/insults/u]};
+  for(const [lang,[flirt,insult,friend,reject]] of Object.entries(texts)){
+    const memory=defaultMemory();
+    const first=demoReply(flirt,memory,'room','intro',0,lang);
+    assert.match(first.reply,friend);
+    assert.notEqual(demoReply(flirt,memory,'room','intro',1,lang,first.reply).reply,first.reply);
+    assert.match(demoReply(insult,memory,'room','intro',0,lang).reply,reject);
+    assert.deepEqual(first.memory,memory);
+  }
+});
+test('a spontaneous day detail stays fictional and does not change player memory',()=>{
+  const memory=defaultMemory();
+  const day=demoReply('Tell me something',memory,'room','intro',5,'en','',null,'male');
+  assert.match(day.reply,/fictional room/i);
+  assert.deepEqual(day.memory,memory);
+});
