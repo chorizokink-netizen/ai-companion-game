@@ -9,7 +9,7 @@ const url=process.env.REVIEW_URL||'http://127.0.0.1:4189/ai-companion-game/';
 const out=process.env.REVIEW_OUT||'status/review/sharp';
 const engine=process.env.REVIEW_ENGINE==='chromium'?'chromium':'webkit';
 const server=process.env.REVIEW_URL?null:spawn(process.execPath,['scripts/review-server.mjs'],{
- env:{...process.env,REVIEW_PORT:'4189',REVIEW_DIST:'dist-call'},stdio:'inherit',
+ env:{...process.env,REVIEW_PORT:'4189',REVIEW_DIST:process.env.REVIEW_DIST||'dist-call'},stdio:'inherit',
 });
 let browser;
 const proof=[];
@@ -42,6 +42,7 @@ try{
    });
    const capture=async(tag)=>{
      await expect(page.locator('#clean-call-controls')).toHaveCount(0);
+     await expect.poll(()=>canvas.evaluate(el=>el.__callBlink)).toBeLessThan(.08);
      const s=await state();
      assert.equal(s.dpr,3);
      assert.ok(s.ratio>=1.5,'Face backing pixel ratio is below 1.5');

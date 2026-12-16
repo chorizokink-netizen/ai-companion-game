@@ -130,6 +130,8 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        if(!active){head.dispose();return}
        head.scene.background=null;
        head.renderer.setClearAlpha(0);
+       // Lift skin mids in the existing ACES curve without tinting the room layer.
+       head.renderer.toneMappingExposure=1.38;
        const draw=head.render.bind(head);
        const eyeCenter=head.objectLeftEye.getWorldPosition(new Vector3())
          .lerp(head.objectRightEye.getWorldPosition(new Vector3()),.5);
@@ -203,6 +205,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            for(const name of shapes){const strength=head.getValue('viseme_'+name)??0;if(strength>open){viseme=name;open=strength}}
            canvas.__callMouthProbe={rigReady:true,source:open>.08?'viseme':'idle',viseme,open};
            canvas.__callOrbit=view&&{...view};
+           canvas.__callBlink=Math.max(head.getValue('eyeBlinkLeft')??0,head.getValue('eyeBlinkRight')??0);
            canvas.__callHeadFramed=!waveOn&&head.cameraClock>=1000;
 
          }
