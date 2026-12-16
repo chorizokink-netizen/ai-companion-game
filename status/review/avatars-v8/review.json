@@ -1,0 +1,835 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "devicePixelRatio": 3,
+  "renderedBacking": [
+    1170,
+    2532
+  ],
+  "deliveredDimensions": [
+    390,
+    844
+  ],
+  "source": "Production GLBs in the running Vite game",
+  "avatars": {
+    "mira": {
+      "frames": {
+        "front": {
+          "mood": "neutral",
+          "active": {
+            "callJoyV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 2,
+              "influences": [
+                0,
+                0
+              ]
+            },
+            "callSadV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            },
+            "callSurpriseV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 4,
+              "influences": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "callThoughtV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "dental": 0,
+          "devicePixelRatio": 3,
+          "adaptive": 0.2,
+          "backing": [
+            1170,
+            2532
+          ],
+          "eyes": {
+            "down": 0.22560352364212977,
+            "up": 0,
+            "left": 0,
+            "right": 0.15214343628617188
+          },
+          "jaw": 0,
+          "framing": {
+            "before": [
+              -0.3442356932132014,
+              0.03578656375408935,
+              0.9604683095049998,
+              0.7264043084715749
+            ],
+            "after": [
+              -0.6518612637224859,
+              -0.10455420538782664,
+              0.6518612644099472,
+              0.5845542053878799
+            ],
+            "vertices": 8887
+          }
+        },
+        "mood-happy": {
+          "mood": "happy",
+          "active": {
+            "callJoyV7": {
+              "weight": 0.9386002768618773,
+              "declared": 0.96,
+              "meshes": 2,
+              "influences": [
+                0.9386002768618773,
+                0.9386002768618773
+              ]
+            },
+            "callSadV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            },
+            "callSurpriseV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 4,
+              "influences": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "callThoughtV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "dental": 0,
+          "devicePixelRatio": 3,
+          "adaptive": 0.17,
+          "backing": [
+            1170,
+            2532
+          ],
+          "eyes": {
+            "down": 0.04,
+            "up": 0,
+            "left": 0.34002260843447063,
+            "right": 0
+          },
+          "jaw": 0.13,
+          "framing": {
+            "before": [
+              -0.34189457001065454,
+              0.017902156174250245,
+              0.9592911746127839,
+              0.706398519777081
+            ],
+            "after": [
+              -0.6500997995781276,
+              -0.10384615608383656,
+              0.6500998021587177,
+              0.5838461560839538
+            ],
+            "vertices": 8887
+          }
+        },
+        "mood-sad": {
+          "mood": "sad",
+          "active": {
+            "callJoyV7": {
+              "weight": 0.02299977147771685,
+              "declared": 0,
+              "meshes": 2,
+              "influences": [
+                0.02299977147771685,
+                0.02299977147771685
+              ]
+            },
+            "callSadV7": {
+              "weight": 0.95,
+              "declared": 0.95,
+              "meshes": 3,
+              "influences": [
+                0.95,
+                0.95,
+                0.95
+              ]
+            },
+            "callSurpriseV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 4,
+              "influences": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "callThoughtV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "dental": 0,
+          "devicePixelRatio": 3,
+          "adaptive": 0.14,
+          "backing": [
+            1170,
+            2532
+          ],
+          "eyes": {
+            "down": 0.28,
+            "up": 0,
+            "left": 0,
+            "right": 0
+          },
+          "jaw": 0,
+          "framing": {
+            "before": [
+              -0.32901523979035224,
+              0.0067694421828214555,
+              0.9797541520534798,
+              0.6995877555671962
+            ],
+            "after": [
+              -0.6535126052931717,
+              -0.10648972302474141,
+              0.6535126088236345,
+              0.5864897230528329
+            ],
+            "vertices": 8887
+          }
+        },
+        "mood-surprised": {
+          "mood": "surprised",
+          "active": {
+            "callJoyV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 2,
+              "influences": [
+                0,
+                0
+              ]
+            },
+            "callSadV7": {
+              "weight": 0.022048752603940642,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0.022048752603940642,
+                0.022048752603940642,
+                0.022048752603940642
+              ]
+            },
+            "callSurpriseV7": {
+              "weight": 0.9474870631307132,
+              "declared": 0.97,
+              "meshes": 4,
+              "influences": [
+                0.9474870631307132,
+                0.9474870631307132,
+                0.9474870631307132,
+                0.9474870631307132
+              ]
+            },
+            "callThoughtV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "dental": 0.9474870631307132,
+          "devicePixelRatio": 3,
+          "adaptive": 0.14,
+          "backing": [
+            1170,
+            2532
+          ],
+          "eyes": {
+            "down": 0.006498579714845662,
+            "up": 0,
+            "left": 0,
+            "right": 0
+          },
+          "jaw": 0.3614125910910968,
+          "framing": {
+            "before": [
+              -0.34149077921310056,
+              0.00675240975068077,
+              0.9655265668285182,
+              0.7002428653276456
+            ],
+            "after": [
+              -0.6541653471938746,
+              -0.10690047733800066,
+              0.6541653481672972,
+              0.5869004773600881
+            ],
+            "vertices": 8887
+          }
+        },
+        "mood-thoughtful": {
+          "mood": "thinking",
+          "active": {
+            "callJoyV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 2,
+              "influences": [
+                0,
+                0
+              ]
+            },
+            "callSadV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            },
+            "callSurpriseV7": {
+              "weight": 0.021396403774613864,
+              "declared": 0,
+              "meshes": 4,
+              "influences": [
+                0.021396403774613864,
+                0.021396403774613864,
+                0.021396403774613864,
+                0.021396403774613864
+              ]
+            },
+            "callThoughtV7": {
+              "weight": 0.95,
+              "declared": 0.95,
+              "meshes": 3,
+              "influences": [
+                0.95,
+                0.95,
+                0.95
+              ]
+            }
+          },
+          "dental": 0.021396403774613864,
+          "devicePixelRatio": 3,
+          "adaptive": 0.14,
+          "backing": [
+            1170,
+            2532
+          ],
+          "eyes": {
+            "down": 0,
+            "up": 0.36,
+            "left": 0.44,
+            "right": 0
+          },
+          "jaw": 0.009583910774653329,
+          "framing": {
+            "before": [
+              -0.3019048645904319,
+              0.008741294104872392,
+              1.0119324470076851,
+              0.6987675188156152
+            ],
+            "after": [
+              -0.6559919056802204,
+              -0.10499732619519832,
+              0.6559919067307811,
+              0.5849973262353069
+            ],
+            "vertices": 8887
+          }
+        }
+      },
+      "expectedMoodSequence": [
+        "happy",
+        "sad",
+        "surprised",
+        "thoughtful"
+      ],
+      "productionSha256": "bdd1b4940d559e4d4519a434b4fffdbdcfe30c098c3de9be8135dfe8316072ee",
+      "blenderAudit": {
+        "dental": {
+          "upperAndLowerCrowns": [
+            10,
+            10
+          ],
+          "surpriseDentalTarget": "callSurpriseV7",
+          "maximumCrownRestOffsetMm": 0.69,
+          "lowerRowSurpriseSeatMm": 2.9,
+          "rigidDentalJawOpen": true,
+          "maximumMouthAdjustmentMm": 3.764
+        },
+        "miraCheek": {
+          "cheekCardCoverage": {
+            "Hair_F_Bob": {
+              "alphaSamplesFeathered": 853,
+              "signedFaceOverlapVertices": 104
+            },
+            "Mira_V6_Layered_Locks": {
+              "alphaSamplesFeathered": 300,
+              "signedFaceOverlapVertices": 3
+            }
+          },
+          "geometryAndPigmentUntouched": true
+        }
+      }
+    },
+    "marko": {
+      "frames": {
+        "front": {
+          "mood": "neutral",
+          "active": {
+            "callJoyV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 2,
+              "influences": [
+                0,
+                0
+              ]
+            },
+            "callSadV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            },
+            "callSurpriseV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 4,
+              "influences": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "callThoughtV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "dental": 0,
+          "devicePixelRatio": 3,
+          "adaptive": 0.39,
+          "backing": [
+            1170,
+            2532
+          ],
+          "eyes": {
+            "down": 0.1426961220826343,
+            "up": 0,
+            "left": 0.050219904822120236,
+            "right": 0
+          },
+          "jaw": 0,
+          "framing": {
+            "before": [
+              -0.17726661462340043,
+              0.26472042059092527,
+              0.8233019436991885,
+              0.717654044540181
+            ],
+            "after": [
+              -0.49924264112565664,
+              0.019974286850617827,
+              0.499242641163119,
+              0.4600257134995695
+            ],
+            "vertices": 4746
+          }
+        },
+        "mood-happy": {
+          "mood": "happy",
+          "active": {
+            "callJoyV7": {
+              "weight": 0.9388579640349873,
+              "declared": 0.96,
+              "meshes": 2,
+              "influences": [
+                0.9388579640349873,
+                0.9388579640349873
+              ]
+            },
+            "callSadV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            },
+            "callSurpriseV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 4,
+              "influences": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "callThoughtV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "dental": 0,
+          "devicePixelRatio": 3,
+          "adaptive": 0.33,
+          "backing": [
+            1170,
+            2532
+          ],
+          "eyes": {
+            "down": 0.04,
+            "up": 0,
+            "left": 0.2543078953576633,
+            "right": 0
+          },
+          "jaw": 0.13,
+          "framing": {
+            "before": [
+              -0.18836320887042837,
+              0.25408149812038017,
+              0.8085921149055961,
+              0.7008039266803585
+            ],
+            "after": [
+              -0.49746220056685564,
+              0.022164115729514364,
+              0.49746220060422874,
+              0.4578358857186357
+            ],
+            "vertices": 4746
+          }
+        },
+        "mood-sad": {
+          "mood": "sad",
+          "active": {
+            "callJoyV7": {
+              "weight": 0.023641514951721204,
+              "declared": 0,
+              "meshes": 2,
+              "influences": [
+                0.023641514951721204,
+                0.023641514951721204
+              ]
+            },
+            "callSadV7": {
+              "weight": 0.95,
+              "declared": 0.95,
+              "meshes": 3,
+              "influences": [
+                0.95,
+                0.95,
+                0.95
+              ]
+            },
+            "callSurpriseV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 4,
+              "influences": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "callThoughtV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "dental": 0,
+          "devicePixelRatio": 3,
+          "adaptive": 0.28,
+          "backing": [
+            1170,
+            2532
+          ],
+          "eyes": {
+            "down": 0.28,
+            "up": 0,
+            "left": 0,
+            "right": 0
+          },
+          "jaw": 0,
+          "framing": {
+            "before": [
+              -0.18954896415394992,
+              0.2500867032281018,
+              0.8044174386780755,
+              0.7027384205186651
+            ],
+            "after": [
+              -0.4958941095082741,
+              0.019448473924762972,
+              0.4958941095668385,
+              0.46055152636802393
+            ],
+            "vertices": 4746
+          }
+        },
+        "mood-surprised": {
+          "mood": "surprised",
+          "active": {
+            "callJoyV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 2,
+              "influences": [
+                0,
+                0
+              ]
+            },
+            "callSadV7": {
+              "weight": 0.021244150923204738,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0.021244150923204738,
+                0.021244150923204738,
+                0.021244150923204738
+              ]
+            },
+            "callSurpriseV7": {
+              "weight": 0.9483086037942015,
+              "declared": 0.97,
+              "meshes": 4,
+              "influences": [
+                0.9483086037942015,
+                0.9483086037942015,
+                0.9483086037942015,
+                0.9483086037942015
+              ]
+            },
+            "callThoughtV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "dental": 0.9483086037942015,
+          "devicePixelRatio": 3,
+          "adaptive": 0.2,
+          "backing": [
+            1170,
+            2532
+          ],
+          "eyes": {
+            "down": 0.006261433956312976,
+            "up": 0,
+            "left": 0,
+            "right": 0
+          },
+          "jaw": 0.36172596227201503,
+          "framing": {
+            "before": [
+              -0.2276435467205941,
+              0.26671077027597606,
+              0.7759983314636231,
+              0.6945949052712764
+            ],
+            "after": [
+              -0.5042856577592751,
+              0.031262511085685084,
+              0.5042856577603197,
+              0.44873749184567446
+            ],
+            "vertices": 4746
+          }
+        },
+        "mood-thoughtful": {
+          "mood": "thinking",
+          "active": {
+            "callJoyV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 2,
+              "influences": [
+                0,
+                0
+              ]
+            },
+            "callSadV7": {
+              "weight": 0,
+              "declared": 0,
+              "meshes": 3,
+              "influences": [
+                0,
+                0,
+                0
+              ]
+            },
+            "callSurpriseV7": {
+              "weight": 0.024538481635252095,
+              "declared": 0,
+              "meshes": 4,
+              "influences": [
+                0.024538481635252095,
+                0.024538481635252095,
+                0.024538481635252095,
+                0.024538481635252095
+              ]
+            },
+            "callThoughtV7": {
+              "weight": 0.95,
+              "declared": 0.95,
+              "meshes": 3,
+              "influences": [
+                0.95,
+                0.95,
+                0.95
+              ]
+            }
+          },
+          "dental": 0.024538481635252095,
+          "devicePixelRatio": 3,
+          "adaptive": 0.17,
+          "backing": [
+            1170,
+            2532
+          ],
+          "eyes": {
+            "down": 0,
+            "up": 0.36,
+            "left": 0.44,
+            "right": 0
+          },
+          "jaw": 0.01075253782112797,
+          "framing": {
+            "before": [
+              -0.22779794543690948,
+              0.25768996454572973,
+              0.7706019343179088,
+              0.6989628873121612
+            ],
+            "after": [
+              -0.5015159746248579,
+              0.024029079442773982,
+              0.5015159746261019,
+              0.45597092240708736
+            ],
+            "vertices": 4746
+          }
+        }
+      },
+      "expectedMoodSequence": [
+        "happy",
+        "sad",
+        "surprised",
+        "thoughtful"
+      ],
+      "productionSha256": "19e88dd9fede5d22ce7a7182dbe1f54031040178e963724a4f84365b559b7109",
+      "blenderAudit": {
+        "dental": {
+          "upperAndLowerCrowns": [
+            10,
+            10
+          ],
+          "surpriseDentalTarget": "callSurpriseV7",
+          "maximumCrownRestOffsetMm": 0.69,
+          "lowerRowSurpriseSeatMm": 1.4,
+          "rigidDentalJawOpen": true,
+          "maximumMouthAdjustmentMm": 3.604
+        }
+      }
+    }
+  },
+  "captures": [
+    "marko-front.jpg",
+    "marko-mood-happy.jpg",
+    "marko-mood-sad.jpg",
+    "marko-mood-surprised.jpg",
+    "marko-mood-thoughtful.jpg",
+    "mira-front.jpg",
+    "mira-mood-happy.jpg",
+    "mira-mood-sad.jpg",
+    "mira-mood-surprised.jpg",
+    "mira-mood-thoughtful.jpg"
+  ],
+  "gameRuntimeBase": "2f88bb4dc984d5e4323a4dfe5cc471d7288b1d9c",
+  "visualCheck": "Ten game stills inspected: full centered head, clean cheek-side bob coverage, short enamel bands and rounded mouth in surprise.",
+  "verifiedMergeBase": "853bda954c89965acd1f333f29367663298947ed",
+  "productionPreviewFixture": "Both final GLB hashes loaded in the local production preview and followed typed, server-driven happy, surprised, sad and thinking events."
+}
