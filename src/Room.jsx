@@ -313,6 +313,12 @@ function CallTint(){
         }`}/>
   </mesh>
 }
+function BlurredCallRoom(){
+  const manifest=use(getManifest())
+  const image=useTexture(modelUrl(manifest,manifest.call.background))
+  useLayoutEffect(()=>{image.colorSpace=SRGBColorSpace;image.needsUpdate=true},[image])
+  return <primitive object={image} attach="background"/>
+}
 function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail,fastLighting,firstPass,call}){
   const scene=activities[activity]??activities.room
   const anchor=manifest.room.anchors[scene.anchor]
@@ -437,7 +443,7 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
     a=requestAnimationFrame(()=>{b=requestAnimationFrame(()=>setRoomAllowed(true))})
     return ()=>{cancelAnimationFrame(a);cancelAnimationFrame(b)}
   },[avatarReady,preview,portrait,inCall])
-  const wantsRoom=inCall||!preview||portrait, world=wantsRoom&&roomLoaded
+  const wantsRoom=!inCall&&(!preview||portrait), world=wantsRoom&&roomLoaded
   const ready=avatarReady&&(!wantsRoom||world)
   useLayoutEffect(()=>{
     revision.current.ready=ready
@@ -455,16 +461,17 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
   // The head and shoulders fill this frame; DPR alone cannot keep full PBR
   // shading above budget on slower WebKit devices. Keep the existing lightweight
   // avatar shader as a second quality lever without changing the model or morphs.
-  const fastLighting=firstPass||(!world&&touch&&!fullLighting)||(world&&mobileRoom&&pixelRatio<=(inCall?.80:.68))
+  const fastLighting=firstPass||(!world&&touch&&!fullLighting)||(mobileRoom&&((inCall&&pixelRatio<=.80)||(world&&pixelRatio<=.68)))
   const settings=inCall?callCamera:world?(preview?portraitCamera:(activities[activity]??activities.room)):previewCamera
   return <div className="companion-canvas" data-call-scene={inCall?'true':undefined} data-portrait-light={preview&&portrait?'room':undefined} data-avatar-ready={avatarReady?'true':'false'} data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden',position:'relative'}} role={preview?'group':'img'}
     aria-label={preview||inCall?t('Тривимірний персонаж'):activityLabel||t('3D-кімната')}>
     <SceneBoundary fallback={<Fallback t={t}/>}>
-      <Canvas key={inCall?'call':mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[pixelTiers.at(-1),firstPass?(inCall?.50:.68):preview&&!inCall?pixelTiers[0]:pixelRatio]} shadows={false}
+      <Canvas key={inCall?'call':mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[inCall?callPixelTiers.at(-1):pixelTiers.at(-1),firstPass?(inCall?.50:.68):preview&&!inCall?pixelTiers[0]:pixelRatio]} shadows={false}
         style={{width:'100%',height:'100%',touchAction:'auto'}}
         gl={{alpha:false,antialias:!inCall&&!mobileRoom&&!touchWeb,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
         {inCall&&!firstPass&&<CallTint/>}
         <color attach="background" args={[inCall?'#514740':!world?'#36564e':'#625950']}/>
+        {inCall&&!firstPass&&<Suspense fallback={null}><BlurredCallRoom/></Suspense>}
         <MobileFrameBudget call={inCall} enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
         <Frame settings={settings} revision={revision}/><Lights preview={!world||inCall} movie={world&&!preview&&!inCall&&activity==='movie'}/>
         <Suspense fallback={null}>

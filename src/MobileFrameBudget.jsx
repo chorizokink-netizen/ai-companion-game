@@ -6,7 +6,7 @@ import { useRef } from 'react';
 export const pixelTiers=[1.25,1.12,1,.90,.80,.72,.68,.64,.60,.54,.50];
 // A close-up has a different ceiling and must not spend two adaptation
 // windows stepping between equivalent DPRs. Adapt earlier to keep headroom.
-export const callPixelTiers=[1,.90,.80,.72,.68,.64,.60,.54,.50];
+export const callPixelTiers=[1,.90,.80,.72,.68,.64,.60,.54,.50,.46,.42,.38];
 export function MobileFrameBudget({enabled, ready, onTier, call=false}) {
   const tiers=call?callPixelTiers:pixelTiers;
   const sample=useRef({elapsed:0,frames:0,slow:0,quick:0,tier:0});

@@ -560,6 +560,10 @@
     "activities/call-expressions-v24.glb": {
       "bytes": 452340,
       "sha256": "331883d180515965734a996db61da10967b9d6bf0f4133af442181e839c4baa4"
+    },
+    "call-background.webp": {
+      "bytes": 2196,
+      "sha256": "3e14437dff8acf388136ef52a31179066599e104afdd2e6b0d8d2d50af656dc3"
     }
   },
   "call": {
@@ -577,6 +581,7 @@
       "man": "call-surface-man-v25.json",
       "woman": "call-surface-woman-v25.json"
     },
-    "browFibres": "call-brow-fibres-v25.png"
+    "browFibres": "call-brow-fibres-v25.png",
+    "background": "call-background.webp"
   }
 }
