@@ -1,33 +1,56 @@
-import {savedTop} from './call-top-options.js';
-import {savedHair} from './call-hair-catalog.js';
+import {callBackdrop} from './call-backdrop.js';
+import {callHairstyle,callHairstyles,savedHair} from './call-hair-catalog.js';
+import {callTops,savedTop,validTop} from './call-top-options.js';
 
-// The same approved cast image is used by the inline shell and React.
-let posters;
+const castFor=gender=>gender==='male'?'marko':'mira';
+const genderFor=avatar=>avatar?.gender==='male'?'male':'female';
+let embedded,versions;
+
+// Keep the existing inline cast portrait for daylight and offline fallback.
+// The wardrobe assets are authored against the default evening rooms only.
 export function portraitSource(avatar){
-  const gender=avatar?.gender==='male'?'male':'female';
-  if(!posters){
-    try{posters=JSON.parse(document.getElementById('boot-posters').textContent)}catch{}
+  const gender=genderFor(avatar);
+  if(!embedded){
+    try{embedded=JSON.parse(document.getElementById('boot-posters').textContent)}catch{}
   }
-  return posters?.[gender]??new URL('avatars/'+(gender==='male'?'marko':'mira')+'-poster.webp',document.baseURI).href;
+  return embedded?.[gender]??new URL('avatars/'+castFor(gender)+'-poster.webp',document.baseURI).href;
 }
 
-let wardrobePosters;
-export function callPortrait(avatar, top, hair) {
-  const gender=avatar?.gender==='male'?'male':'female';
-  if(!wardrobePosters){
-    try{wardrobePosters=JSON.parse(document.getElementById('boot-plan').textContent).wardrobePosters??{}}catch{}
+export function callPosterPath(gender,top,hair,hour=19){
+  if(callBackdrop(gender,hour).variant!=='evening')return null;
+  const outfit=validTop(gender,top);
+  const style=callHairstyle(gender,hair)?.id??'default';
+  return 'posters/'+castFor(gender)+'-'+outfit+'-'+style+'.webp';
+}
+
+export const callPosterFiles=Object.keys(callTops).flatMap(gender=>
+  Object.keys(callTops[gender]).flatMap(outfit=>
+    [null,...callHairstyles[gender].map(hair=>hair.id)].map(hair=>callPosterPath(gender,outfit,hair))));
+
+export function wardrobePortrait(avatar,top,hair,hour=new Date().getHours()){
+  const gender=genderFor(avatar);
+  const path=callPosterPath(gender,top,hair,hour);
+  if(!path)return portraitSource(avatar);
+  if(!versions){
+    try{versions=JSON.parse(document.getElementById('boot-plan').textContent).callPosters}catch{}
   }
+  return new URL(versions?.[path]??path,document.baseURI).href;
+}
+
+export function savedWardrobePortrait(avatar){
+  if(!avatar)return portraitSource(avatar);
+  const gender=genderFor(avatar);
+  return wardrobePortrait(avatar,savedTop(gender),savedHair(gender));
+}
+
+export function fallbackPortrait(img,avatar){
+  const fallback=portraitSource(avatar);
+  if(img.src!==fallback)img.src=fallback;
+}
+
+// An embedded still remains visible even if the exact outfit image is
+// waiting on a cold network request.
+export function posterBackdrop(src,avatar){
   const base=portraitSource(avatar);
-  const key=[gender,top??savedTop(gender),hair??savedHair(gender)??'default'].join(':');
-  const file=avatar&&wardrobePosters?.[key];
-  return {kind:file?'wardrobe':'base',base,src:file?new URL(file,document.baseURI).href:base};
-}
-
-export function restoreBasePoster(event) {
-  const img=event.currentTarget;
-  const base=img.dataset.basePoster;
-  if(base&&img.src!==base){
-    img.dataset.posterKind='base';
-    img.src=base;
-  }
+  return src===base?{}:{'data-poster-kind':'wardrobe',style:{backgroundImage:'url("'+base+'")'}};
 }

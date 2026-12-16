@@ -1,0 +1,291 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3,
+  "bytesPerPosterMax": 60000,
+  "time": "2026-12-16T19:00:00Z",
+  "captures": {
+    "mira": {
+      "gender": "female",
+      "images": {
+        "mira-tee-default.webp": {
+          "bytes": 32688,
+          "quality": 95,
+          "sha256": "55ee081e9b416393a330d3d16260b9a61c290f0cfadf55e74e00de238f6811d7",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/mira-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/mira.glb?v=be3b2c26f5f2"
+        },
+        "mira-tee-low-ponytail.webp": {
+          "bytes": 30844,
+          "quality": 95,
+          "sha256": "623087b916454558895d9750ce825e186cff5f9858493ecf3ba3229b75077f04",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/mira-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/mira.glb?v=be3b2c26f5f2"
+        },
+        "mira-tee-shoulder-waves.webp": {
+          "bytes": 32786,
+          "quality": 95,
+          "sha256": "add7abfeefcbb5d8252d227b5f1d77743338cda32aa5a0c12c77c291318aacb5",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/mira-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/mira.glb?v=be3b2c26f5f2"
+        },
+        "mira-sweater-default.webp": {
+          "bytes": 28128,
+          "quality": 95,
+          "sha256": "8749b80b745e555659c1e56b26a374c2dc94e416fdd0c8d1f295cebc7317cd29",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/mira-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/mira.glb?v=be3b2c26f5f2"
+        },
+        "mira-sweater-low-ponytail.webp": {
+          "bytes": 27440,
+          "quality": 95,
+          "sha256": "c3afb22641735cf7343f69d242d9cf9269ba1bb969d64d245225beb89472b646",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/mira-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/mira.glb?v=be3b2c26f5f2"
+        },
+        "mira-sweater-shoulder-waves.webp": {
+          "bytes": 28158,
+          "quality": 95,
+          "sha256": "5c60bd1af8779bd627fea0b18841486d295485d60ff23eba277d77eae6a9736b",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/mira-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/mira.glb?v=be3b2c26f5f2"
+        },
+        "mira-plaid-default.webp": {
+          "bytes": 48802,
+          "quality": 95,
+          "sha256": "29a88bc516b71618fbe8de8a30e71599f9b663fe85d2ab48be0d0a718389090f",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/mira-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/mira.glb?v=be3b2c26f5f2"
+        },
+        "mira-plaid-low-ponytail.webp": {
+          "bytes": 48122,
+          "quality": 95,
+          "sha256": "bc3b6df5d971c6a1189023b5bd7e144de8bfc4461dc90314e553aa56c8232137",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/mira-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/mira.glb?v=be3b2c26f5f2"
+        },
+        "mira-plaid-shoulder-waves.webp": {
+          "bytes": 49754,
+          "quality": 95,
+          "sha256": "b56c49186b4c7aa188b2c602becd8490c66782d17eddce25bf76b8e5a2ec4091",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/mira-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/mira.glb?v=be3b2c26f5f2"
+        }
+      }
+    },
+    "marko": {
+      "gender": "male",
+      "images": {
+        "marko-tee-default.webp": {
+          "bytes": 20966,
+          "quality": 95,
+          "sha256": "246bbd46b3439863cb612c9f0cd95bf0f3fe6bfe248258bccb0b55f37e0dc330",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/marko-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/marko.glb?v=e1683d01aad4"
+        },
+        "marko-tee-side-sweep.webp": {
+          "bytes": 20890,
+          "quality": 95,
+          "sha256": "64053e426d3d8ee5676a7fe203ad5a2a6eedb8aaff0e846f54269c288f10344e",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/marko-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/marko.glb?v=e1683d01aad4"
+        },
+        "marko-tee-brushed-back.webp": {
+          "bytes": 20742,
+          "quality": 95,
+          "sha256": "75a048ae30f50b82c8c111723e47383183fc360846a38d7c307ebb955dc00ec0",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/marko-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/marko.glb?v=e1683d01aad4"
+        },
+        "marko-hoodie-default.webp": {
+          "bytes": 24434,
+          "quality": 95,
+          "sha256": "9043171c1ae625fd38eb65cc98311d0d15af18f3ef2e54045cd3434965d7ebd4",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/marko-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/marko.glb?v=e1683d01aad4"
+        },
+        "marko-hoodie-side-sweep.webp": {
+          "bytes": 25316,
+          "quality": 95,
+          "sha256": "1b98dd7c48aaf0f851d6f85687089a49b0ecfca34cab7d1dcd72dd278c9d8c45",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/marko-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/marko.glb?v=e1683d01aad4"
+        },
+        "marko-hoodie-brushed-back.webp": {
+          "bytes": 25174,
+          "quality": 95,
+          "sha256": "30a76b85487048ccc2fd13f6401f5a947215a1f0450717ed6ab7ee471f2a93ad",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/marko-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/marko.glb?v=e1683d01aad4"
+        },
+        "marko-turtleneck-default.webp": {
+          "bytes": 20786,
+          "quality": 95,
+          "sha256": "0005bc9aec1f21f9b2e9bd016735226f0ddd57b8a9689c4cd6ba402ff4e22d86",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/marko-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/marko.glb?v=e1683d01aad4"
+        },
+        "marko-turtleneck-side-sweep.webp": {
+          "bytes": 21930,
+          "quality": 95,
+          "sha256": "f54b8df6dd0774fe60344783928a1d9dda346843af667a5294dec685ea7d2a34",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/marko-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/marko.glb?v=e1683d01aad4"
+        },
+        "marko-turtleneck-brushed-back.webp": {
+          "bytes": 21732,
+          "quality": 95,
+          "sha256": "37ad076c7233fa59aeca29a677720487aa7e7e0eedf1f71001f62243cc33869b",
+          "first": {
+            "frames": 1,
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "room": "/ai-companion-game/backgrounds/marko-evening-v3@3x.webp",
+          "model": "/ai-companion-game/avatars/marko.glb?v=e1683d01aad4"
+        }
+      }
+    }
+  }
+}

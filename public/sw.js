@@ -6,9 +6,10 @@ const cacheName = prefix + release.id;
 const avatarKey = new URL('.pwa-saved-avatar', root).href;
 const migrationKey = new URL('.pwa-legacy-migrated', root).href;
 const manifestUrl = new URL(release.manifestUrl, root).href;
-const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'privacy.html', 'models/call-background.webp'];
+const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'privacy.html', 'models/call-background.webp'];
 const absolute = file => new URL(file, root).href;
 const scripts = new Set(release.buildAssets.filter(path => path.endsWith('.js')));
+const posters = new Set(Object.values(release.callPosters??{}));
 const backgrounds = new Set(paths.filter(path => path.endsWith('.webp')));
 const modelHash = url => {
   const key=url.href.slice(root.href.length);
@@ -128,9 +129,10 @@ self.addEventListener('fetch', event => {
   }
   // Serve other cached pages (like privacy.html) as themselves, never the game.
   // Other origin paths and game/server API traffic are never cached.
-  const model = isModel(url), background = backgrounds.has(path);
+  const model = isModel(url), background = backgrounds.has(path), poster = posters.has(path+url.search);
+  const splash = !url.search && /^splash\/iphone-(?:13|se|se-1)\.png$/.test(path);
   const script = !url.search && scripts.has(path);
-  if (url.href !== manifestUrl && !model && !script && !path.startsWith('assets/') && !paths.includes(path)) return;
+  if (url.href !== manifestUrl && !model && !poster && !splash && !script && !path.startsWith('assets/') && !paths.includes(path)) return;
   const cached = caches.open(cacheName).then(async cache => ({cache, hit:await cache.match(event.request)}));
   if (script) {
     // Only this release's hashed modules may revalidate. Stale JS serves
@@ -146,12 +148,12 @@ self.addEventListener('fetch', event => {
     event.respondWith(cached.then(({hit}) => hit || refresh));
     return;
   }
-  // Posters are inline WebP in the cache-first HTML. Model and background
-  // hits stay entirely offline; only a miss goes to the origin.
+  // The cast fallback is inline. Cache a selected wardrobe poster or iOS
+  // launch image only after its first request, never prefetch the gallery.
   const lookup = cached.then(async ({cache,hit}) => {
     if (hit) return {response:hit};
     const response = await fetch(event.request);
-    if ((model || background) && response.ok) {
+    if ((model || background || poster || splash) && response.ok) {
       // Hand back the response without waiting on the disk write.
       return {response, write:cache.put(event.request,response.clone()).catch(()=>{})};
     }

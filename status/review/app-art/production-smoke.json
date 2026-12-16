@@ -1,0 +1,66 @@
+[
+  {
+    "engine": "Chromium",
+    "startup": [
+      {
+        "screen": [
+          390,
+          844,
+          3
+        ],
+        "image": "iphone-13.png"
+      },
+      {
+        "screen": [
+          375,
+          667,
+          2
+        ],
+        "image": "iphone-se.png"
+      },
+      {
+        "screen": [
+          320,
+          568,
+          2
+        ],
+        "image": "iphone-se-1.png"
+      }
+    ],
+    "selectedPosterOnly": true,
+    "firstFrameHeldUntilSavedLook": true,
+    "pageErrors": []
+  },
+  {
+    "engine": "WebKit",
+    "startup": [
+      {
+        "screen": [
+          390,
+          844,
+          3
+        ],
+        "image": "iphone-13.png"
+      },
+      {
+        "screen": [
+          375,
+          667,
+          2
+        ],
+        "image": "iphone-se.png"
+      },
+      {
+        "screen": [
+          320,
+          568,
+          2
+        ],
+        "image": "iphone-se-1.png"
+      }
+    ],
+    "selectedPosterOnly": true,
+    "firstFrameHeldUntilSavedLook": true,
+    "pageErrors": []
+  }
+]

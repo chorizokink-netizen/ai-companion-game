@@ -14,12 +14,14 @@ const patterns = {
   nod: /(?:^|[\s,.])(?:так|саме так|згоден|згодна|розумію|слухаю|дякую|yes|exactly|thanks|rozumiem|dziękuję)(?![\p{L}])/iu,
   shrug: /(?:не знаю|не впевнен|не певн|not sure|don.t know|nie wiem)/iu,
 };
+const humor=/(?:😂|🤣|(?<![\p{L}])(?:ха(?:[ -]?ха)+|хе[ -]?хе|ахаха|смішно|розсмішив|розсмішила|кумедно|анекдот|hahaha|haha|lol|that.s funny|made me laugh|śmieszne|rozśmieszy)(?![\p{L}]))/iu;
 const reactionMoods=['sad','surprised','happy','thinking'];
 export function callReaction(message='',reply='',{opening=false,blocked=false,crisis=false}={}) {
   if(crisis) return {mood:'sad',gesture:null};
   if(blocked) return {mood:'neutral',gesture:null};
   if(opening) return {mood:'happy',gesture:null}; // The framing sequence owns the first wave.
   if(patterns.wave.test(message.trim()))return {mood:'neutral',gesture:'wave'};
+  if(humor.test(message)||humor.test(reply))return {mood:'happy',gesture:null,humor:true};
   const mood=reactionMoods.find(k=>patterns[k].test(message))
     ??reactionMoods.find(k=>patterns[k].test(reply))??'neutral';
   const gesture=mood==='sad'||mood==='happy'?'nod'
@@ -29,7 +31,7 @@ export function callReaction(message='',reply='',{opening=false,blocked=false,cr
 }
 export function readReaction(data,fallback) {
   return moods.includes(data?.mood)
-    ? {mood:data.mood,gesture:gestures.includes(data.gesture)?data.gesture:null}
+    ? {mood:data.mood,gesture:gestures.includes(data.gesture)?data.gesture:null,...(fallback?.humor&&data.mood!=='sad'?{humor:true}:{})}
     : fallback;
 }
 
