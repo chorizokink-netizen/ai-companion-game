@@ -5,7 +5,7 @@ export function saveOfflineAvatar(avatar){
   navigator.serviceWorker?.controller?.postMessage({type:'TYKHO_AVATAR',avatar:selection});
 }
 const lastReleaseKey = 'tykho:pwa-release';
-export function registerPwa(onUpdated) {
+export function registerPwa(onUpdated,{observeOnly=false}={}) {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator) || window.Capacitor?.isNativePlatform?.()) return () => {};
   const sw = navigator.serviceWorker;
   let alive = true;
@@ -36,25 +36,22 @@ export function registerPwa(onUpdated) {
   controllerChanged();
   const register=()=>sw.register('./sw.js', {updateViaCache:'none'})
     .then(registration=>registration.update()).catch(()=>{});
-  let firstFrame, delay;
-  if(sw.controller)void register();
-  else {
+  let firstFrame;
+  if(sw.controller&&!observeOnly)void register();
+  else if(!observeOnly) {
     // Don't download the full offline room while the first avatar is loading.
     const start=()=>{
       firstFrame?.disconnect();
-      clearTimeout(delay);
       if(alive)void register();
     };
     firstFrame=new MutationObserver(()=>{
-      if(document.querySelector('.companion-canvas[data-scene-ready="true"]'))start();
+      if(document.querySelector('.companion-canvas[data-avatar-ready="true"]'))start();
     });
-    firstFrame.observe(document,{subtree:true,attributes:true,attributeFilter:['data-scene-ready']});
-    delay=setTimeout(start,5000); // Also prepare offline from the age screen.
-    if(document.querySelector('.companion-canvas[data-scene-ready="true"]'))start();
+    firstFrame.observe(document,{subtree:true,attributes:true,attributeFilter:['data-avatar-ready']});
+    if(document.querySelector('.companion-canvas[data-avatar-ready="true"]'))start();
   }
   return () => {
     alive = false;
-    clearTimeout(delay);
     firstFrame?.disconnect();
     sw.removeEventListener('controllerchange',controllerChanged);
   };

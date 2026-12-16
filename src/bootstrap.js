@@ -48,9 +48,9 @@ if(!window[booted]){
   $('entry-yes').addEventListener('click',()=>{write('age',true);void start()});
   $('entry-no').addEventListener('click',()=>{$('entry-denied').hidden=false});
   if(read('age',false)===true&&!read('ageDenied',false))void start();
-  else stopPwa=registerPwa(()=>{
+  else if(navigator.serviceWorker?.controller)stopPwa=registerPwa(()=>{
     const msg=$('entry-update');if(!msg)return;
     msg.textContent=renderCopy()[9];msg.hidden=false;msg.setAttribute('data-update-notice','');
     setTimeout(()=>{msg.hidden=true;msg.removeAttribute('data-update-notice')},3500);
-  });
+  },{observeOnly:true});
 }

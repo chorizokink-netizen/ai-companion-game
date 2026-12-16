@@ -2,7 +2,7 @@ import {webkit,devices,expect} from '@playwright/test';
 const browser=await webkit.launch();
 const url=process.env.REVIEW_URL||'http://127.0.0.1:4173/ai-companion-game/';
 try{
- const fresh=await browser.newPage({...devices['iPhone SE'],locale:'uk-UA',serviceWorkers:'block'});
+ const fresh=await browser.newPage({...devices['iPhone SE'],locale:'uk-UA'});
  const early=[];
  fresh.on('request',req=>early.push(new URL(req.url()).pathname));
  await fresh.goto(url);
@@ -24,7 +24,7 @@ try{
  expect(bytes).toBeLessThanOrEqual(60000);
  await expect(fresh.locator('[data-avatar-ready=true] canvas')).toBeVisible({timeout:20000});
  await fresh.close();
- const saved=await browser.newPage({...devices['iPhone SE'],locale:'uk-UA',serviceWorkers:'block'});
+ const saved=await browser.newPage({...devices['iPhone SE'],locale:'uk-UA'});
  await saved.addInitScript(()=>{
   localStorage.setItem('tykho:age','true');
   localStorage.setItem('tykho:avatar',JSON.stringify({name:'Олег',gender:'male',hair:'sweep',outfit:'sweater'}));
