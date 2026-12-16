@@ -319,7 +319,7 @@ function BlurredCallRoom(){
   useLayoutEffect(()=>{image.colorSpace=SRGBColorSpace;image.needsUpdate=true},[image])
   return <primitive object={image} attach="background"/>
 }
-function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail,fastLighting,firstPass,call}){
+function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail,fastLighting,firstPass,call,leanCall}){
   const scene=activities[activity]??activities.room
   const anchor=manifest.room.anchors[scene.anchor]
   const male=avatar?.gender==='male'||avatar?.gender==='man'
@@ -332,7 +332,7 @@ function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail,fast
   // In the close-up the audio envelope, not the fixed talk animation, owns the mouth.
   const clip=call?(call.greeting?'wave':'idle'):preview||activity==='room'?(speaking?'talk':'idle'):scene.clip
   return <group position={pos} rotation={[0,yaw,0]}>
-    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={call?'call':preview?'preview':activity} call={call} greeting={greeting} lowDetail={lowDetail} fastLighting={fastLighting} firstPass={firstPass}/>
+    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={call?'call':preview?'preview':activity} call={call} greeting={greeting} lowDetail={lowDetail} fastLighting={fastLighting} firstPass={firstPass} leanCall={leanCall}/>
   </group>
 }
 function Ready({notify}) {
@@ -376,7 +376,7 @@ function Backdrop({manifest,activity,revision,onLoaded}){
     <LivingBackdrop/>
   </>
 }
-function Scene({avatar,activity,speaking,preview,world,roomAllowed,onFirstFrame,onLoaded,revision,contactShade,lowDetail,fastLighting,firstPass,call}){
+function Scene({avatar,activity,speaking,preview,world,roomAllowed,onFirstFrame,onLoaded,revision,contactShade,lowDetail,fastLighting,firstPass,call,leanCall}){
   const manifest=use(getManifest())
   return <>
     {!world&&!call&&<Platform simple={firstPass}/>}
@@ -386,7 +386,7 @@ function Scene({avatar,activity,speaking,preview,world,roomAllowed,onFirstFrame,
     {world&&!preview&&!call&&activity==='movie'&&<MovieScreen/>}
     {world&&!call&&contactShade&&['room','cook','paint'].includes(activity)&&
       <ContactShade anchor={manifest.room.anchors[activities[activity].anchor].position}/>}
-    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={!world} greeting={call?Boolean(call.greeting):activity==='room'&&world} lowDetail={(world||call)&&lowDetail} call={call} fastLighting={fastLighting} firstPass={firstPass}/>
+    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={!world} greeting={call?Boolean(call.greeting):activity==='room'&&world} lowDetail={(world||call)&&lowDetail} call={call} fastLighting={fastLighting} firstPass={firstPass} leanCall={leanCall}/>
     <Ready notify={onFirstFrame}/>
     <CapturePortrait avatar={avatar} enabled={!call&&!world&&!fastLighting}/>
   </>
@@ -475,7 +475,7 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
         <MobileFrameBudget call={inCall} enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
         <Frame settings={settings} revision={revision}/><Lights preview={!world||inCall} movie={world&&!preview&&!inCall&&activity==='movie'}/>
         <Suspense fallback={null}>
-          <Scene call={call} avatar={avatar} activity={activity} speaking={inCall?call.phase==='speaking':speaking} preview={preview} world={world} roomAllowed={roomAllowed&&wantsRoom} onFirstFrame={onFirstFrame} onLoaded={onLoaded} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80} firstPass={firstPass} fastLighting={fastLighting}/>
+          <Scene call={call} avatar={avatar} activity={activity} speaking={inCall?call.phase==='speaking':speaking} preview={preview} world={world} roomAllowed={roomAllowed&&wantsRoom} onFirstFrame={onFirstFrame} onLoaded={onLoaded} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80} firstPass={firstPass} fastLighting={fastLighting} leanCall={inCall&&mobileRoom&&pixelRatio<=.54}/>
         </Suspense>
         {world&&(!preview||inCall)&&<StaticRoomPass revision={revision} focusDistance={inCall?.94:0}/>}
       </Canvas>

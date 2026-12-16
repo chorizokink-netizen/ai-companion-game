@@ -1,5 +1,6 @@
 import {spawn} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
+import {availableParallelism} from 'node:os';
 import {setTimeout as delay} from 'node:timers/promises';
 import {devices,expect,webkit} from '@playwright/test';
 
@@ -27,7 +28,12 @@ try{
    if(i>=50||server.exitCode!==null)throw Error('Call review preview unavailable');
    await delay(150);
  }
- browser=await webkit.launch();
+ const browserEnv={...process.env};
+ if(browserEnv.LIBGL_ALWAYS_SOFTWARE==='1'){
+   // Keep software raster workers from starving the WebKit compositor.
+   browserEnv.LP_NUM_THREADS=String(Math.min(4,Math.max(1,Math.floor(availableParallelism()/2))));
+ }
+ browser=await webkit.launch({env:browserEnv});
  for(const profile of profiles){
    const page=await browser.newPage({...devices[profile],locale:'uk-UA',serviceWorkers:'block'});
    const errors=[],turns=[],audioStarts=[];
@@ -164,9 +170,7 @@ try{
    expect(new Set(turns.map(body=>body.callId)).size).toBe(1);
    expect(turns[2].history).toHaveLength(2);
    expect(await page.evaluate(()=>callTest.localSpoken.length)).toBe(1);
-   await b('Увімкнути камеру').tap();
-   await expect(page.locator('.video-call-self video')).toBeVisible();
-   expect(await page.evaluate(()=>callTest.camera[0].audio)).toBe(false);
+   await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:6000});
    const sample=await canvas.evaluate(async el=>{
      await new Promise(resolve=>setTimeout(resolve,2000));
      const state=window.callTest;state.canvas=el;const start=performance.now();
@@ -189,6 +193,9 @@ try{
    await writeFile(artifacts+'/fps-iphone-'+label+'.json',JSON.stringify({profile,...sample,physicalIPhoneVerified:false},null,2)+'\n');
    console.log(JSON.stringify({profile,...sample,streamedTurns:turns.length,noErrors:!errors.length}));
    expect(sample.fps,profile+' visible call draws per second').toBeGreaterThanOrEqual(30);
+   await b('Увімкнути камеру').tap();
+   await expect(page.locator('.video-call-self video')).toBeVisible();
+   expect(await page.evaluate(()=>callTest.camera[0].audio)).toBe(false);
    await b('Завершити дзвінок').tap();
    await expect(page.getByRole('heading',{name:'Дзвінок завершено'})).toBeVisible();
    await expect(b('Подзвонити знову')).toBeVisible();

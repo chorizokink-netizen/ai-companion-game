@@ -187,7 +187,7 @@ function dyeFinish(mat){
 
 function pick(table,value,fallback){return Object.hasOwn(table,value)?table[value]:table[fallback]}
 
-function buildActor(character,outfit,spec,style,outfitSpec,male,groom,fastLighting,firstPass,inCall,portrait){
+function buildActor(character,outfit,spec,style,outfitSpec,male,groom,fastLighting,firstPass,inCall,portrait,leanCall){
   const scene=cloneRig(character.scene)
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
@@ -239,12 +239,14 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,fastLighti
     // Keep an opaque depth-writing core for interleaved cards, then blend
     // the partial coverage separately, even on iPhones without MSAA.
     mat.alphaToCoverage=false
-    mat.alphaTest=firstPass?.35:.62
+    mat.alphaTest=firstPass?.35:leanCall?.47:.62
     node.material=mat
     node.frustumCulled=false
     if(!firstPass)hairFinish(mat,false,fastLighting)
     ownedMaterials.push(mat);tints.hair.push(mat)
-    if(firstPass)continue
+    // At the last-resort mobile tier keep the core hair cards, model and
+    // animation, but omit the extra transparent hair passes.
+    if(firstPass||leanCall)continue
     const edge=mat.clone()
     edge.transparent=true
     edge.depthWrite=false
@@ -304,11 +306,11 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,fastLighti
     if(tints.hair.includes(o.material))return
     const base=Array.isArray(o.material)?o.material:[o.material]
     const adjusted=base.map(m=>{
-      if(atlas&&/(Brows|Lashes)$/.test(o.name)){
+      if(atlas&&!leanCall&&/(Brows|Lashes)$/.test(o.name)){
         const detail=callFiberFinish(m,atlas,o.name.endsWith('Brows'),!male,portrait.brow)
         ownedMaterials.push(detail);return detail
       }
-      if((!fastLighting||inCall&&!firstPass)&&m.name===(male?'Eyes_Male':'Eyes_Female')){
+      if(!leanCall&&(!fastLighting||inCall&&!firstPass)&&m.name===(male?'Eyes_Male':'Eyes_Female')){
         const detail=finishEyeMaterial(m,male,gaze,eyePivots(o.geometry))
         ownedMaterials.push(detail)
         return detail
@@ -409,7 +411,7 @@ function readPortrait(manifest,male){
   return portraits.get(key)
 }
 
-export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,fastLighting=false,firstPass=false,call}){
+export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,fastLighting=false,firstPass=false,call,leanCall=false}){
   const {male,spec,style,outfitSpec,files}=avatarAssets(manifest,avatar)
   const [base,outfit,groom]=use(readAvatarFiles(files))
   const inCall=Boolean(call)
@@ -420,7 +422,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     readPortrait(manifest,male).then(value=>{if(!cancelled)setDetail(value)}).catch(()=>{})
     return()=>{cancelled=true}
   },[manifest,male,inCall,firstPass])
-  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom,fastLighting,firstPass,inCall,detail),[base,outfit,groom,spec,style,outfitSpec,male,fastLighting,firstPass,inCall,detail])
+  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom,fastLighting,firstPass,inCall,detail,leanCall),[base,outfit,groom,spec,style,outfitSpec,male,fastLighting,firstPass,inCall,detail,leanCall])
   const mouthWeights=useMemo(()=>Object.fromEntries(visemeNames.map(k=>[k,0])),[])
   useEffect(()=>()=>{actor.mixer.stopAllAction();actor.mixer.uncacheRoot(actor.scene);actor.viseme?.dispose();actor.emotion?.dispose();actor.ownedMaterials.forEach(m=>m.dispose());actor.ownedGeometry.forEach(g=>g.dispose());actor.skeletons.forEach(skeleton=>skeleton.dispose())},[actor])
   useEffect(()=>{
