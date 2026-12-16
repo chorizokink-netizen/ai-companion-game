@@ -86,6 +86,7 @@ export function createCallTranscriber({env = process.env,fetchImpl = fetch,execI
       form.append('language','uk');form.append('response_format','json');
       // Each uploaded turn belongs to one isolated capture, not the last caller's audio.
       form.append('no_context','true');
+      form.append('beam_size','1');form.append('best_of','1');
       form.append('temperature','0');form.append('temperature_inc','0');
       const response=await fetchImpl(endpoint,{method:'POST',body:form,signal:bounded,redirect:'error'});
       if (!response.ok || !response.body) {
@@ -100,7 +101,7 @@ export function createCallTranscriber({env = process.env,fetchImpl = fetch,execI
     try {
       const input=join(dir,'utterance.wav'), output=join(dir,'transcript');
       await writeFile(input,wav,{mode:0o600,signal:bounded});
-      await execImpl(executable,['-m',model,'-f',input,'-l','uk','-t',String(threads),'-nt','-nf','-otxt','-of',output],{
+      await execImpl(executable,['-m',model,'-f',input,'-l','uk','-t',String(threads),'-nt','-nf','-bs','1','-bo','1','-otxt','-of',output],{
         cwd:dir,signal:bounded,windowsHide:true,maxBuffer:64*1024,
       });
       const result=await readFile(output+'.txt',{encoding:'utf8',signal:bounded});

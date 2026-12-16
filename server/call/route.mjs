@@ -37,7 +37,7 @@ const leadLines=[
 ];
 const contextualLine=message=>leadLines.find(([re])=>re.test(message))?.[1];
 
-export async function serveCall({req,res,input,message,language,facts,fresh,memoryCue,blocked,crisis,config,voice,fetcher,turnStarted=performance.now()}) {
+export async function serveCall({req,res,input,message,language,facts,fresh,memoryCue,blocked,crisis,config,voice,fetcher,turnStarted=performance.now(),qa}) {
   const stop = new AbortController();
   const signal = stop.signal;
   const closed = () => stop.abort();
@@ -98,6 +98,7 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
       const ctx = callContext(input,message,language,facts,fresh,memoryCue);
       const env = config.callEnv;
       if (ctx.deterministic) {
+        qa?.({step:'prompt',provider:'deterministic',included:[]});
         mode = 'local';
         await emitLocal(ctx.deterministic);
       } else {
@@ -125,6 +126,7 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
         const cloudStarted = performance.now();
         for (const provider of providers) {
           if (provider === 'demo') {
+            qa?.({step:'prompt',provider,included:[]});
             if(!leadCount)await emitLocal(ctx.local());
             else {const [part]=new Intl.Segmenter(localeTags[language],{granularity:'sentence'}).segment(ctx.local());if(part?.segment?.trim())await sendSentence(part.segment.trim());}
             break;
@@ -138,7 +140,9 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
           const timer = delay > 0 ? setTimeout(()=>first.abort(),delay) : undefined;
           const upstreamSignal = AbortSignal.any([signal,first.signal,attempt.signal]);
           try {
-            const deltas = streamReply({provider,messages:cloud ? ctx.messages : ctx.localMessages,locale:language,signal:upstreamSignal,env,fetchImpl:fetcher});
+            const messages=cloud ? ctx.messages : ctx.localMessages;
+            if(qa){const prompt=messages[0]?.content??'';qa({step:'prompt',provider,included:facts.filter(f=>prompt.includes(JSON.stringify(f.text))).map(({kind,text})=>({kind,text}))});}
+            const deltas = streamReply({provider,messages,locale:language,signal:upstreamSignal,env,fetchImpl:fetcher});
             async function* timedDeltas(){
               for await(const delta of deltas){
                 firstDeltaMs??=Math.round(performance.now()-turnStarted);

@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath,pathToFileURL } from 'node:url';
 import { activityOf,clean,compose,demoReply,isRepeatedReply } from './character.mjs';
+import { createHmac,randomBytes } from 'node:crypto';
 import { createMemory,extractFacts,memoryOwner } from './memory.mjs';
 import { isNameQuestion,isProfileKind } from '../shared/profile-facts.mjs';
 import { blockedReply,isCrisis,isSexual,isUnderage,languageOf } from './policy.mjs';
@@ -150,6 +151,9 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
     void warmCallModel(config.callEnv,fetcher).catch(()=>{}).finally(()=>{warming=false});
   };
   const memory = createMemory(config.memoryPath);
+  // Raw transcripts and facts are only for explicit synthetic, local QA.
+  const qaSalt=config.memoryPath===':memory:'&&config.callEnv.CALL_MEMORY_QA==='1'&&config.token ? randomBytes(32) : null;
+  const qaTag=value=>value ? createHmac('sha256',qaSalt).update(value).digest('hex').slice(0,12) : null;
   const knownMinors = new Set();
   const pendingWrites = new Map();
   const sessions = callSessions();
@@ -243,6 +247,9 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
         const canRemember=Boolean(!crisis&&!blocked&&owner);
         const active=canRemember&&input.callId?sessions.active(owner,input.callId):null;
         const remember=canRemember&&!input.opening&&(!input.callId||(active&&!active.ended));
+        const qa=qaSalt&&localDirect&&LOOPBACK.has(req.socket.remoteAddress)&&trace&&!blocked&&!crisis
+          ? event=>trace({stage:'memory-qa',owner:qaTag(owner),call:qaTag(input.callId),...event}) : undefined;
+        qa?.({step:'transcript',text:message,language,opening:input.opening===true,active:!!active&&!active.ended,willStore:!!remember});
         const job=remember?{cancelled:false,profile:new Set(),superseded:new Set()}:null;
         if(job){
           if(!pendingWrites.has(owner))pendingWrites.set(owner,new Set());
@@ -254,24 +261,30 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
           const memoryCue=active&&!active.ended&&!active.greeted?recentCallCue(message,stored,language):undefined;
           if(active&&!active.ended)active.greeted=true;
           const facts=selectCallFacts([],stored,message);
+          qa?.({step:'lookup',found:facts.map(({kind,text})=>({kind,text}))});
           trace?.({stage:'lookup',atMs:searchStart-turnStarted,durationMs:performance.now()-searchStart,serverTime:performance.timeOrigin+searchStart});
           const callVoice=busy?{synthesize:async()=>({engine:'browser',audio:null,durationMs:null,visemes:[],timing:'none'})}:voice;
-          return await serveCall({req,res,input,message,language,facts,fresh:[],memoryCue,blocked,crisis,config,voice:callVoice,fetcher,turnStarted});
+          return await serveCall({req,res,input,message,language,facts,fresh:[],memoryCue,blocked,crisis,config,voice:callVoice,fetcher,turnStarted,qa});
         } finally {
           if(!busy)inflight--;
+          if(!job)qa?.({step:'write',saved:[],skipped:true});
           if(job)setImmediate(()=>{
             const start=performance.now();
             try {
-              if(job.cancelled||knownMinors.has(owner))return;
+              if(job.cancelled||knownMinors.has(owner)){qa?.({step:'write',saved:[],skipped:true});return;}
               const fresh=[...callFacts(message),...utteranceFacts(message,language)].map(f=>({...f,updatedAt:now}));
               trace?.({stage:'extract',atMs:start-turnStarted,durationMs:performance.now()-start});
+              if(fresh.length)memory.add(owner,fresh);
+              if(qa){
+                const after=memory.list(owner);
+                qa({step:'write',saved:fresh.filter(f=>after.some(x=>x.kind===f.kind&&x.text===f.text&&x.updatedAt===f.updatedAt)).map(({kind,text})=>({kind,text}))});
+              }
               if(!fresh.length)return;
-              memory.add(owner,fresh);
               if(active&&!active.ended)sessions.add(active,fresh);
               for(const pending of pendingWrites.get(owner)??[]){
                 for(const fact of fresh)if(pending.profile.has(fact.kind))pending.superseded.add(fact.kind);
               }
-            } catch { trace?.({stage:'write-failed'}); }
+            } catch { trace?.({stage:'write-failed'}); qa?.({step:'write',saved:[],error:true}); }
             finally {
               const writes=pendingWrites.get(owner);
               writes?.delete(job);

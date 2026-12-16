@@ -1,4 +1,4 @@
-import {factData,recallCallValue} from './facts.mjs';
+import {factData,recallCallValue,missingCallValue} from './facts.mjs';
 import {CALL_CONTEXT_MESSAGES} from '../../shared/call-history.mjs';
 import { personaReply } from '../../shared/persona.mjs';
 import { dialogueIntent } from '../dialogue-copy.mjs';
@@ -69,6 +69,7 @@ export function callContext(input, message, language, facts, fresh, memoryCue) {
   let deterministic;
   if (needsBoundary(message)) deterministic = boundary[language];
   else if ((deterministic=recallCallValue(message,facts,language))) { /* answer from a verified stored value */ }
+  else if ((deterministic=missingCallValue(message,facts,language))) { /* ask rather than invent a missing fact */ }
   else if (isNameQuestion(message) || identityQuestion.test(message)) deterministic = baseline();
   else if (moodQuestion.test(message)) {
     const text = moodCopy[language][known('mood')];

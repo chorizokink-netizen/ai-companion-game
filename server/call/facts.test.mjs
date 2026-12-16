@@ -49,3 +49,28 @@ test('letter noise in a recognized interview does not erase the stated day',()=>
  assert.deepEqual(utteranceFacts('Чи буде співбасіда?','uk'),[]);
  assert.doesNotMatch(utteranceFacts('Мене співбасіда!', 'uk').map(f=>f.text).join(' '),/завтра/iu);
 });
+
+test('known interview vowel confusions preserve an explicitly recognized day',()=>{
+ const facts=utteranceFacts('Мене завтра співбисида!','uk');
+ assert.deepEqual(facts,[{kind:'call_interview',text:'завтра співбесіда'}]);
+ assert.match(recallCallValue('Коли мене співбесіда?',facts,'uk'),/завтра/u);
+ assert.deepEqual(utteranceFacts('Мене співбисида!','uk'),[]);
+});
+test('dessert dictation commas are accepted only with self-attribution',()=>{
+ assert.deepEqual(utteranceFacts('Мій улюблений десерт, лимонний пиріг.','uk'),[{kind:'call_dessert',text:'лимонний пиріг'}]);
+ assert.deepEqual(utteranceFacts('Її улюблений десерт, лимонний пиріг.','uk'),[]);
+});
+
+test('split Whisper interview words are normalized without inventing a day',()=>{
+ const facts=utteranceFacts('Мене завтра спів би сіда, автра спів би сіда.','uk');
+ assert.deepEqual(facts,[{kind:'call_interview',text:'завтра співбесіда'}]);
+ assert.match(recallCallValue('А гадай, коли в мене спів Басіда, Оле спів Басіда.',facts,'uk'),/завтра/iu);
+ assert.deepEqual(utteranceFacts('У мене спів би сіда.','uk'),[{kind:'call_interview',text:'У мене співбесіда'}]);
+});
+
+test('split recall cue looks up a saved value and never guesses a missing one',()=>{
+ const facts=utteranceFacts('Мене завтра спів би сіда, автра спів би сіда.','uk');
+ const question='А гадай, полив мене співбисіда, оли співбисіда.';
+ assert.match(recallCallValue(question,facts,'uk'),/завтра/iu);
+ assert.equal(recallCallValue(question,[],'uk'),undefined);
+});

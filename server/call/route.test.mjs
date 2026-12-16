@@ -435,3 +435,28 @@ test('fact extraction waits for response completion and a delete cancels the que
    assert.deepEqual((await (await memory(key)).json()).facts,[]);
  }finally{release()}
 });
+
+test('voice turns and text chat look up the same opt-in owner, not the call ID',async t=>{
+ const {root,post}=await start(t);
+ const headers={'X-Memory-Key':key};
+ const chat=(message,owner=key)=>fetch(root+'/api/chat',{
+   method:'POST',headers:{'Content-Type':'application/json','X-Memory-Key':owner},body:JSON.stringify(input(message))
+ }).then(r=>r.json());
+ await chat('Мене звати Олена.');
+ let turn=await all(post(input('Як мене звати?',{callId:'a'.repeat(32)}),headers));
+ assert.match(reply(turn),/Олена/iu);
+ await all(post(input('Мене звати Марко.',{callId:'a'.repeat(32)}),headers));
+ assert.match((await chat('Як мене звати?')).reply,/Марко/iu);
+ turn=await all(post(input('Як мене звати?',{callId:'b'.repeat(32)}),headers));
+ assert.match(reply(turn),/Марко/iu);
+ assert.doesNotMatch((await chat('Як мене звати?',other)).reply,/Марко/iu);
+});
+
+test('unrecognized recall value prompts clarification without sending it to the model',async t=>{
+ let upstream=0;
+ const {post}=await start(t,{env:{CALL_PROVIDER:'ollama'},fetcher:async()=>{upstream++;throw Error('unexpected upstream')}});
+ const f=await all(post(input('І понятаєш як звати мою кишку, звати мою чишку?',{callId:'e'.repeat(32)}),{'X-Memory-Key':key}));
+ assert.equal(upstream,0);
+ assert.equal(finish(f).mode,'local');
+ assert.match(reply(f),/Не пам’ятаю імені/u);
+});
