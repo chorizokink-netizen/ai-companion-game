@@ -207,7 +207,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    if(!wave||screen!=='active'||!picture.current)return;
    let timer;
    const ready=()=>{
-     if(!timer&&picture.current?.querySelector('[data-avatar-ready="true"]'))timer=setTimeout(()=>setWave(false),3400);
+     if(!timer&&picture.current?.querySelector('[data-avatar-ready="true"]'))timer=setTimeout(()=>setWave(false),6200);
    };
    const observer=new MutationObserver(ready);
    observer.observe(picture.current,{subtree:true,attributes:true,childList:true,attributeFilter:['data-avatar-ready']});
@@ -267,7 +267,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const phase=voice.speaking||streamTalking?'speaking':(voice.listening||voice.microphone)?'listening':'idle';
  const status=waiting&&!streamTalking?t('Готує відповідь…'):phase==='speaking'?t('Говорить'):phase==='listening'?t('Слухає'):t('На зв’язку');
  const emotion=caption?.emotion||'neutral';
- const pose=useMemo(()=>({phase,emotion,greeting:wave,visemeRef}),[phase,emotion,wave]);
+ const pose=useMemo(()=>({phase,emotion,greeting:wave,visemeRef,onWaveComplete:()=>setWave(false)}),[phase,emotion,wave]);
  const connectionText={unset:copy[4],offline:copy[5],'server-demo':copy[6],checking:copy[7],online:copy[3]}[connection];
  const fallback=<img className="scene-startup-portrait call-portrait" src={portrait} alt=""/>;
  const closeSettings=()=>{setSettings(false);requestAnimationFrame(()=>settingsButton.current?.focus({preventScroll:true}))};

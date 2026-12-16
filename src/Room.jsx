@@ -42,6 +42,8 @@ const portraitCamera = {eye:[.062,1.654,2.823],focus:[-.158,1.618,2.06],fov:30}
 // Keep the lens directly in front of the avatar's eyes; frame the head and
 // shoulders a little below that line rather than looking down from above.
 const callCamera = {eye:[-.16,1.65,3.06],focus:[-.16,1.56,2.01],fov:35}
+// A brief wider opening shot keeps the raised palm in the portrait viewport.
+const greetingCamera = {eye:[-.34,1.70,4.16],focus:[-.34,1.44,2.01],fov:42}
 const teaSeat = [2.20,.008,-1.17]
 const teaYaw = -.16
 
@@ -59,6 +61,49 @@ function Frame({settings,revision}) {
     camera.updateMatrixWorld()
     revision.current.key++
   },[settings,size.width,size.height,camera,revision])
+  return null
+}
+
+function CallFrame({greeting}) {
+  const {size,camera}=useThree()
+  const framing=useRef(null)
+  const target=greeting?greetingCamera:callCamera
+  const aspect=size.width/Math.max(1,size.height)
+  const lens=target.fov+Math.max(0,.61-aspect)*16
+  useLayoutEffect(()=>{
+    if(!framing.current){
+      framing.current={look:new Vector3(...target.focus),goal:new Vector3(...target.focus)}
+      camera.position.set(...target.eye)
+      camera.lookAt(...target.focus)
+      camera.fov=lens
+      camera.updateProjectionMatrix()
+    }
+    else framing.current.goal.set(...target.focus)
+  },[camera,target,lens])
+  useFrame((_,dt)=>{
+    const current=framing.current
+    if(!current)return
+    const [x,y,z]=target.eye
+    if(Math.abs(camera.position.x-x)+Math.abs(camera.position.y-y)+Math.abs(camera.position.z-z)+Math.abs(camera.fov-lens)<.001)return
+    const t=1-Math.exp(-Math.min(dt,.08)*7)
+    camera.position.x+=(x-camera.position.x)*t
+    camera.position.y+=(y-camera.position.y)*t
+    camera.position.z+=(z-camera.position.z)*t
+    current.look.lerp(current.goal,t)
+    camera.lookAt(current.look)
+    camera.fov+=(lens-camera.fov)*t
+    camera.updateProjectionMatrix()
+  })
+  return null
+}
+
+// Review builds count actual renderer submissions. A positive frame priority
+// replaces, rather than adds to, R3F's own automatic render for this canvas.
+function CallReviewFrames({ready}) {
+  useFrame(({gl,scene,camera})=>{
+    gl.render(scene,camera)
+    if(ready&&gl.info.render.calls>0)gl.domElement.__callRenderedFrames=(gl.domElement.__callRenderedFrames??0)+1
+  },1)
   return null
 }
 
@@ -471,15 +516,16 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
         gl={{alpha:false,antialias:!inCall&&!mobileRoom&&!touchWeb,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
         {inCall&&!firstPass&&<CallTint/>}
         <color attach="background" args={[inCall?'#514740':!world?'#36564e':'#625950']}/>
-        {inCall&&!firstPass&&<Suspense fallback={null}><BlurredCallRoom/></Suspense>}
+        {inCall&&<Suspense fallback={null}><BlurredCallRoom/></Suspense>}
         <MobileFrameBudget call={inCall} enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
-        <Frame settings={settings} revision={revision}/><Lights preview={!world||inCall} movie={world&&!preview&&!inCall&&activity==='movie'}/>
+        {inCall?<CallFrame greeting={Boolean(call.greeting)}/>:<Frame settings={settings} revision={revision}/>}<Lights preview={!world||inCall} movie={world&&!preview&&!inCall&&activity==='movie'}/>
         <Suspense fallback={null}>
           <Scene call={call} avatar={avatar} activity={activity} speaking={inCall?call.phase==='speaking':speaking} preview={preview} world={world} roomAllowed={roomAllowed&&wantsRoom} onFirstFrame={onFirstFrame} onLoaded={onLoaded} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80} firstPass={firstPass} fastLighting={fastLighting} leanCall={inCall&&mobileRoom&&pixelRatio<=.54}/>
         </Suspense>
         {world&&(!preview||inCall)&&<StaticRoomPass revision={revision} focusDistance={inCall?.94:0}/>}
+        {inCall&&import.meta.env.MODE==='review'&&<CallReviewFrames ready={ready}/>}
       </Canvas>
-      <SceneLoading ready={avatarReady} image={portraitSource(avatar)} t={t}/>
+      {inCall?(avatarReady?null:<img className="scene-startup-portrait call-portrait" src={portraitSource(avatar)} alt=""/>):<SceneLoading ready={avatarReady} image={portraitSource(avatar)} t={t}/>}
     </SceneBoundary>
     {preview&&!inCall&&ready&&<button type="button" className="ic stage-home" aria-label={t('Великий план обличчя')}
       aria-pressed={portrait} title={t('Великий план обличчя')} onClick={()=>setPortrait(show=>!show)}>

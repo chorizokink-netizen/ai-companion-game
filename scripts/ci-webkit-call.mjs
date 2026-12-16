@@ -93,16 +93,6 @@ try{
        stream.getVideoTracks=()=>[];
        return stream;
      }}});
-     const fb=new WeakMap();
-     for(const kind of ['WebGLRenderingContext','WebGL2RenderingContext']){
-       const proto=window[kind]?.prototype;if(!proto)continue;
-       const bind=proto.bindFramebuffer;
-       proto.bindFramebuffer=function(target,value){if(target===this.FRAMEBUFFER||target===this.DRAW_FRAMEBUFFER)fb.set(this,value);return bind.call(this,target,value)};
-       for(const name of ['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']){
-         const draw=proto[name];if(!draw)continue;
-         proto[name]=function(...args){if(state.canvas===this.canvas&&!fb.get(this))state.drawn=true;return draw.apply(this,args)};
-       }
-     }
    });
    const b=name=>page.getByRole('button',{name,exact:true});
    const active=page.locator('main[data-call-screen=active]');
@@ -124,11 +114,11 @@ try{
    const canvas=page.locator('.companion-canvas[data-call-scene=true][data-scene-ready=true] canvas');
    await expect(canvas).toBeVisible({timeout:45000});
 
-   await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-first-frame').length>0);
+   await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-hand-visible').length>0);
    const entered=await page.evaluate(()=>{
      const at=name=>performance.getEntriesByName(name)[0]?.startTime;
      const pick=at('test:avatar-pick');
-     return {waveMs:Math.round(at('tykho:wave-first-frame')-pick),speechFixtureMs:Math.round(at('fixture:first-speech')-pick)};
+     return {waveMs:Math.round(at('tykho:wave-first-frame')-pick),visibleHandMs:Math.round(at('tykho:wave-hand-visible')-pick),speechFixtureMs:Math.round(at('fixture:first-speech')-pick)};
    });
    expect(entered.waveMs).toBeGreaterThan(0);
    expect(entered.speechFixtureMs).toBeGreaterThan(0);
@@ -173,19 +163,17 @@ try{
    await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:6000});
    const sample=await canvas.evaluate(async el=>{
      await new Promise(resolve=>setTimeout(resolve,2000));
-     const state=window.callTest;state.canvas=el;const start=performance.now();
+     const start=performance.now(), first=el.__callRenderedFrames;
      const frames=await new Promise(resolve=>{
-       let count=0,ticks=0;
+       let ticks=0;
        const widths=new Set([el.width]);
        function frame(time){
          ticks++;widths.add(el.width);
-         if(state.drawn){count++;state.drawn=false}
-         if(time-start>=6000)resolve({count,ticks,elapsed:time-start,widths:[...widths]});
+         if(time-start>=6000)resolve({count:el.__callRenderedFrames-first,ticks,elapsed:time-start,widths:[...widths]});
          else requestAnimationFrame(frame);
        }
        requestAnimationFrame(frame);
      });
-     state.canvas=null;
      return {fps:+(1000*frames.count/frames.elapsed).toFixed(2),rafFps:+(1000*frames.ticks/frames.elapsed).toFixed(2),
        dpr:frames.widths.map(width=>+(width/el.clientWidth).toFixed(2))};
    });
@@ -209,8 +197,8 @@ try{
    await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toHaveCount(0);
    await expect(b('Подзвонити знову')).toHaveCount(0);
    await expect(canvas).toBeVisible({timeout:20000});
-   await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-first-frame').length>0);
-   const returnWaveMs=await page.evaluate(()=>Math.round(performance.getEntriesByName('tykho:wave-first-frame')[0].startTime));
+   await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-hand-visible').length>0);
+   const returnWaveMs=await page.evaluate(()=>Math.round(performance.getEntriesByName('tykho:wave-hand-visible')[0].startTime));
    console.log(JSON.stringify({profile,...entered,returnWaveMs,audio:'HTTPS WAV fixture; local speech stub'}));
    await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:6000});
    await expect(active).toHaveAttribute('data-call-connection','server-demo');

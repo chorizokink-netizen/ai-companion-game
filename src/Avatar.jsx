@@ -25,6 +25,7 @@ const actionClips={movie:'watch_movie',cook:'cook',paint:'paint',game:'board_gam
 const white=new Color('white')
 const breathAxis=new Vector3(1,0,0)
 const callTiltAxis=new Vector3(0,0,1)
+const callHandSample=new Vector3()
 const asset=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 
 function skinFinish(mat,atlas){
@@ -503,13 +504,17 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     if(oldAction)next.crossFadeFrom(oldAction,.22,false)
     else if(sameActor&&previous.next!==next)previous.next.stop()
     if(Number.isFinite(phase))next.time=MathUtils.clamp(phase,0,.999)*source.duration
+    else if(inCall&&name==='wave'){
+      next.time=!sameActor&&previous?.next.getClip()===source?previous.next.time:.47
+      next.setEffectiveTimeScale(1.25)
+    }
     active.current={actor,next,oldAction,station,fadeLeft:.22}
     actor.mixer.update(.001)
     sampleFaceBindings(actor.bindings)
     if(actor.chest)actor.chestBase.copy(actor.chest.quaternion)
   },[actor,base,wanted,manifest,phase,station,inCall,detail])
   useEffect(()=>{onReady?.()},[actor,onReady])
-  useFrame(({gl},dt)=>{
+  useFrame(({gl,camera},dt)=>{
     if(Number.isFinite(phase))return
     if(call?.greeting&&wanted==='wave'&&active.current?.actor===actor&&!gl.domElement.__callWaveQueued){
       gl.domElement.__callWaveQueued=true
@@ -517,12 +522,28 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
         if(gl.domElement.isConnected)performance.mark('tykho:wave-first-frame')
       })
     }
-    const step=Math.min(dt,.06)
+    const step=Math.min(dt,call?.greeting ? .15 : .06)
     restoreFaceBindings(actor.bindings)
     if(actor.chest)actor.chest.quaternion.copy(actor.chestBase)
     if(call&&actor.head)actor.head.quaternion.copy(actor.headBase)
     actor.mixer.update(step)
     sampleFaceBindings(actor.bindings)
+    if(call?.greeting&&wanted==='wave'&&!gl.domElement.__callHandDrawn&&(active.current?.next.time??0)>.92){
+      const hand=actor.bones.get('R_Hand')
+      if(hand){
+        hand.getWorldPosition(callHandSample).project(camera)
+        if(Math.abs(callHandSample.x)<.90&&callHandSample.y>-.25&&callHandSample.y<.85){
+          gl.domElement.__callHandDrawn=true
+          requestAnimationFrame(()=>{
+            if(gl.domElement.isConnected)performance.mark('tykho:wave-hand-visible')
+          })
+        }
+      }
+    }
+    if(call?.greeting&&wanted==='wave'&&(active.current?.next.time??0)>3.06&&!gl.domElement.__callWaveEnded){
+      gl.domElement.__callWaveEnded=true
+      requestAnimationFrame(()=>{if(gl.domElement.isConnected)call.onWaveComplete?.()})
+    }
     const motion=actor.face.step(dt,readSpeechLevel(),reducedMotion.current,call)
     const timed=call?.visemeRef?.current
     const map=id=>id==='SIL'?'Rest':visemeNames.includes(id)?id:'Rest'
