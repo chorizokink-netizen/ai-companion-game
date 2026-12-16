@@ -92,3 +92,31 @@ test('hang-up persists only opted-in calls through a separate authenticated requ
     return Response.json({remembered:2});
   }}),{remembered:2});
 });
+
+test('filler playback is independent of sequence and never repeats the last clip', async ()=>{
+  const heard=[];
+  const fill={type:'filler',engine:'piper',id:0,text:'Хм…',audio:{mimeType:'audio/wav',base64:'AAAA'}};
+  const result=await runCallTurn(config,{...body,filler:true,lastFiller:0},{
+    fetchImpl:async()=>response(encode(start,fill,sent(0,'А ось відповідь.'),audio(0),done(1))),
+    speak:(text,_lang,hooks)=>{heard.push(text);hooks.onStart();hooks.onEnd();return true;},
+  });
+  assert.deepEqual(heard,['А ось відповідь.']);
+  assert.deepEqual(result,done(1));
+});
+
+test('the first answer preempts a playing filler without aborting the turn', {timeout:3000}, async ()=>{
+  let upstream, stops=0;
+  const heard=[], started=Promise.withResolvers();
+  const fill={type:'filler',engine:'piper',id:0,text:'Хм…',audio:{mimeType:'audio/wav',base64:'AAAA'}};
+  const turn=runCallTurn(config,{...body,filler:true},{
+    fetchImpl:async()=>response(new ReadableStream({start(c){upstream=c;c.enqueue(encode(start,fill))}})),
+    stop:()=>stops++,
+    speak:(text,_lang,hooks)=>{heard.push(text);hooks.onStart();if(text===fill.text)started.resolve(hooks);else hooks.onEnd();return true;},
+  });
+  const fillerAudio=await started.promise;
+  upstream.enqueue(encode(sent(0,'А ось відповідь.'),audio(0),done(1)));upstream.close();
+  assert.deepEqual(await turn,done(1));
+  assert.deepEqual(heard,['Хм…','А ось відповідь.']);
+  assert.equal(stops,1);
+  assert(fillerAudio.signal.aborted);
+});

@@ -224,7 +224,8 @@ export async function warmCallModel(env, fetchImpl = fetch) {
     method:'POST',headers:{'content-type':'application/json'},redirect:'error',
     body:JSON.stringify({...data,stream:false}),signal:AbortSignal.timeout(90_000)
   });
-  await res.body?.cancel();
+  if (!res.ok) { await res.body?.cancel(); throw Error('Model preload failed'); }
+  await res.json();
 }
 
 export const MAX_SENTENCE_LENGTH = 240;
@@ -261,25 +262,38 @@ function forcedCut(buffer) {
 }
 
 /** Bounded buffers, preserving decimals/initials and silently spaced sentence boundaries. */
-export async function* streamSentences(chunks, locale = 'uk') {
+export async function* streamSentences(chunks, locale = 'uk', { firstWords = 0 } = {}) {
   // Supported locales share Latin/Cyrillic punctuation; locale remains part of the call contract.
   void locale;
   const source = chunks[Symbol.asyncIterator]?.() || chunks[Symbol.iterator]();
   let pending;
   let buffer = '';
   let finished = false;
+  let first = firstWords;
+  // Wait for the next separator so a token split cannot cut a word in half.
+  const earlyBoundary = () => {
+    if (!first) return 0;
+    const words = [...buffer.matchAll(/\S+(?=\s)/gu)];
+    const natural = words.slice(7, first).find(w=>/[,;:—]$/.test(w[0]));
+    const end = natural ?? words[first - 1];
+    return end ? end.index + end[0].length : 0;
+  };
+  const boundary = (complete = false) => {
+    const sentence=firstSentence(buffer, complete), early=earlyBoundary();
+    return sentence && early ? Math.min(sentence, early) : sentence || early;
+  };
   try {
     for (;;) {
       let cut;
-      while ((cut = firstSentence(buffer)) || buffer.length > MAX_SENTENCE_LENGTH) {
+      while ((cut = boundary()) || buffer.length > MAX_SENTENCE_LENGTH) {
         if (!cut || cut > MAX_SENTENCE_LENGTH) cut = forcedCut(buffer);
         const sentence = buffer.slice(0, cut).trim();
         buffer = buffer.slice(cut).trimStart();
-        if (sentence) yield sentence;
+        if (sentence) { first = 0; yield sentence; }
       }
       pending ??= Promise.resolve().then(() => source.next());
       let timer;
-      const waitCut = firstSentence(buffer, true);
+      const waitCut = boundary(true);
       let result;
       try {
         result = waitCut ? await Promise.race([
@@ -291,7 +305,7 @@ export async function* streamSentences(chunks, locale = 'uk') {
       if (!result) {
         const sentence = buffer.slice(0, waitCut).trim();
         buffer = buffer.slice(waitCut).trimStart();
-        if (sentence) yield sentence;
+        if (sentence) { first = 0; yield sentence; }
         continue;
       }
       pending = undefined;

@@ -49,6 +49,7 @@ try{
      const request=route.request(),path=new URL(request.url()).pathname;
      const headers={'access-control-allow-origin':new URL(site).origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'Content-Type, Authorization'};
      if(request.method()==='OPTIONS')return route.fulfill({status:204,headers});
+     if(path==='/api/call/warm'){expect(request.method()).toBe('POST');return route.fulfill({status:202,headers,json:{ok:true}})}
      if(path==='/api/health')return route.fulfill({status:200,headers,json:{ok:true,mode:returning?'demo':'live',speechFallback:serverMic}});
      if(path==='/api/call/transcribe'){
        expect(serverMic).toBe(true);
@@ -208,7 +209,7 @@ try{
    if(serverMic){
      expect(clips).toBe(0);
      await page.waitForFunction(()=>typeof callTest.emitPCM==='function');
-     await page.evaluate(()=>callTest.emitPCM(4,9));
+     await page.evaluate(()=>callTest.emitPCM(4,30));
      await expect.poll(()=>clips).toBe(1);
    }else await page.evaluate(()=>{
      const r=[{transcript:'Розповім тобі історію.'}];r.isFinal=true;

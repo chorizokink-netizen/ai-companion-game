@@ -34,6 +34,14 @@ export async function finishCall(config,callId,{fetchImpl=fetch}={}) {
   return res.json();
 }
 
+/** Fire-and-forget on call entry: no transcript or memory key. */
+export async function warmCall(config,{fetchImpl=fetch}={}) {
+  const response=await fetchImpl(endpoint(config.url,'/api/call/warm'),{
+    method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(3000),
+    headers:config.token?{Authorization:'Bearer '+config.token}:{},
+  });
+  await response.body?.cancel();
+}
 export async function* callEvents(config,body,{signal,fetchImpl=fetch}={}) {
   const requestSignal = signal ? AbortSignal.any([signal,AbortSignal.timeout(CALL_TIMEOUT)]) : AbortSignal.timeout(CALL_TIMEOUT);
   const response = await fetchImpl(endpoint(config.url,'/api/call/turn'), {
@@ -101,10 +109,13 @@ export async function runCallTurn(config,body,{
   const active = signal ? AbortSignal.any([signal,internal.signal]) : internal.signal;
   const sentences = new Map();
   let language='uk', nextText=0, nextAudio=0, started=false, result;
-  let queue=Promise.resolve();
+  let queue=Promise.resolve(), gotFiller=false, answerQueued=false, cancelFiller;
   let playbackError;
   const play=(text,event)=>new Promise(resolve=>{
     if (active.aborted) { resolve(); return; }
+    const isFiller=event.type==='filler';
+    const fillerStop=isFiller?new AbortController():null;
+    const playbackSignal=isFiller?AbortSignal.any([active,fillerStop.signal]):active;
     const wave=replyWave(event.audio);
     const visemes=Array.isArray(event.visemes) ? event.visemes : [];
     let frame,timer;
@@ -112,6 +123,7 @@ export async function runCallTurn(config,body,{
     const finish=()=>{
       if (ended) return;
       ended=true;
+      if (isFiller) cancelFiller=undefined;
       clearTimeout(timer);
       active.removeEventListener('abort',cancel);
       if (frame!==undefined) caf?.(frame);
@@ -128,10 +140,11 @@ export async function runCallTurn(config,body,{
       frame=raf?.(()=>tick(audioTime));
     };
     active.addEventListener('abort',cancel,{once:true});
+    if (isFiller) cancelFiller=()=>{fillerStop.abort();cancel()};
     timer=setTimeout(cancel,35_000);
     try {
       if (!speak(text,language,{
-        wave,signal:active,visemeCues:visemes,talkingHead:event.talkingHead,onStart:()=>onSpeaking(true,event.seq),onEnd:finish,
+        wave,signal:playbackSignal,visemeCues:visemes,talkingHead:event.talkingHead,onStart:()=>onSpeaking(true,event.seq,text,isFiller?event.id:undefined),onEnd:finish,
         onAudioClock:audioTime=>tick(audioTime)
       })) finish();
     } catch { finish(); }
@@ -148,7 +161,15 @@ export async function runCallTurn(config,body,{
         if (event.seq!==nextText++ || typeof event.text!=='string') throw new Error('Invalid sentence order');
         sentences.set(event.seq,event.text);
       }
+      if (event.type==='filler' && !gotFiller && !answerQueued && body.filler===true &&
+          [0,1].includes(event.id) && event.id!==body.lastFiller && event.engine==='piper' && event.audio?.base64 &&
+          typeof event.text==='string' && event.text.length<=32) {
+        gotFiller=true;
+        queue=queue.then(()=>answerQueued?undefined:play(event.text,event)).catch(error=>{playbackError=error;internal.abort();});
+      }
       if (event.type==='audio') {
+        answerQueued=true;
+        cancelFiller?.();
         if (event.seq!==nextAudio++ || !sentences.has(event.seq)) throw new Error('Invalid audio order');
         const text=sentences.get(event.seq);
         sentences.delete(event.seq);

@@ -189,3 +189,14 @@ test('OpenAI Luna uses its non-reasoning stream and a pinned cloud CALL_MODEL do
     }
   }));
 });
+
+test('first phrase can yield on a clause or at 12 complete words before the answer finishes',async()=>{
+  async function* chunks(){
+    yield 'Я бачу як уважно ти вивчав цю історію,';
+    yield ' і розумію чому. Чим вона завершується?';
+  }
+  assert.deepEqual(await collect(streamSentences(chunks(),'uk',{firstWords:12})),
+    ['Я бачу як уважно ти вивчав цю історію,','і розумію чому.','Чим вона завершується?']);
+  assert.deepEqual(await collect(streamSentences(['1 2 3 4 5 6 7 8 9 10 11 до','бре і тепер.'],'uk',{firstWords:12})),
+    ['1 2 3 4 5 6 7 8 9 10 11 добре','і тепер.']);
+});

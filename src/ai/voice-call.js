@@ -96,7 +96,7 @@ export function createVoiceCall({
         interruptInternal();
         onInterrupt();
       },
-      onAudio(wave){
+      onAudio(wave,timing){
         if(serverMic!==run)return;
         run.turn?.abort();
         const turn=new AbortController();
@@ -105,7 +105,7 @@ export function createVoiceCall({
         const signal=AbortSignal.any([turn.signal,run.abort.signal]);
         void Promise.resolve().then(()=>transcribe(wave,{signal})).then(text=>{
           if(serverMic===run&&!signal.aborted&&text&&(!echo||!resemblesCallEcho(text,echo))){
-            onUtterance(text);
+            onUtterance(text,timing);
           }
         }).catch(()=>{if(serverMic===run&&!signal.aborted)textOnly('service-unavailable')});
       },
