@@ -1,0 +1,103 @@
+{
+  "poseSource": "DPR-3 live call",
+  "outfitSource": "PR #62 c9aaa3c",
+  "poseCount": 16,
+  "results": {
+    "marko-brushed-back-fit-hoodie-shrug": {
+      "testedHairMeshes": 1,
+      "testedTopMeshes": 5,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "marko-brushed-back-fit-hoodie-wave": {
+      "testedHairMeshes": 1,
+      "testedTopMeshes": 5,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "marko-brushed-back-fit-turtleneck-shrug": {
+      "testedHairMeshes": 1,
+      "testedTopMeshes": 3,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "marko-brushed-back-fit-turtleneck-wave": {
+      "testedHairMeshes": 1,
+      "testedTopMeshes": 3,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "marko-side-sweep-fit-hoodie-shrug": {
+      "testedHairMeshes": 1,
+      "testedTopMeshes": 5,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "marko-side-sweep-fit-hoodie-wave": {
+      "testedHairMeshes": 1,
+      "testedTopMeshes": 5,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "marko-side-sweep-fit-turtleneck-shrug": {
+      "testedHairMeshes": 1,
+      "testedTopMeshes": 3,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "marko-side-sweep-fit-turtleneck-wave": {
+      "testedHairMeshes": 1,
+      "testedTopMeshes": 3,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "mira-low-ponytail-fit-plaid-shrug": {
+      "testedHairMeshes": 2,
+      "testedTopMeshes": 4,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "mira-low-ponytail-fit-plaid-wave": {
+      "testedHairMeshes": 2,
+      "testedTopMeshes": 4,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "mira-low-ponytail-fit-sweater-shrug": {
+      "testedHairMeshes": 2,
+      "testedTopMeshes": 2,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "mira-low-ponytail-fit-sweater-wave": {
+      "testedHairMeshes": 2,
+      "testedTopMeshes": 2,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "mira-shoulder-waves-fit-plaid-shrug": {
+      "testedHairMeshes": 1,
+      "testedTopMeshes": 4,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "mira-shoulder-waves-fit-plaid-wave": {
+      "testedHairMeshes": 1,
+      "testedTopMeshes": 4,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "mira-shoulder-waves-fit-sweater-shrug": {
+      "testedHairMeshes": 1,
+      "testedTopMeshes": 2,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    },
+    "mira-shoulder-waves-fit-sweater-wave": {
+      "testedHairMeshes": 1,
+      "testedTopMeshes": 2,
+      "testedBodyMeshes": 2,
+      "crossings": []
+    }
+  }
+}

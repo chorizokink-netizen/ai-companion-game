@@ -12,12 +12,17 @@
         "sweater",
         "plaid"
       ],
-      "previewCount": 3,
+      "grooms": [
+        "default",
+        "low-ponytail",
+        "shoulder-waves"
+      ],
       "menuTop": 583.984375,
-      "hideObservedMs": 2955,
+      "hideObservedMs": 2907,
       "sameCanvas": true,
       "sameBaseFetchCount": true,
-      "independentlySaved": "plaid"
+      "independentlySaved": "plaid",
+      "savedHair": "low-ponytail"
     },
     "marko": {
       "options": [
@@ -25,15 +30,20 @@
         "hoodie",
         "turtleneck"
       ],
-      "previewCount": 3,
+      "grooms": [
+        "default",
+        "side-sweep",
+        "brushed-back"
+      ],
       "menuTop": 583.984375,
-      "hideObservedMs": 3985,
+      "hideObservedMs": 2893,
       "sameCanvas": true,
       "sameBaseFetchCount": true,
-      "independentlySaved": "turtleneck"
+      "independentlySaved": "turtleneck",
+      "savedHair": "side-sweep"
     }
   },
-  "hairReadinessPlaceholder": true,
+  "simultaneousGarmentsAndHairstyles": true,
   "threeSecondAutoHide": true,
   "restoredMarkoAfterReload": true,
   "restoredMiraAfterSwitch": true,

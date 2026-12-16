@@ -7,6 +7,7 @@ bind to the existing armature; the original tee is restored on demand.
 See [asset authoring and rig fit](../assets-src/talkinghead/outfits/README.md)
 and [mobile wardrobe proof](../status/review/wardrobe/).
 
-The adjacent «Зачіска» pane currently shows only the existing style; do not
-register choices until the separate hairstyle assets and rig verification
-arrive. The same lower panel, preview treatment and timeout apply to that pane.
+«Зачіска» in the same three-second lower panel offers the original style and
+two new live-swappable styles per character, also remembered individually.
+New grooms attach to the existing head bone. Neither action resets the other.
+See [hair authoring and fit](../assets-src/talkinghead/hair/README.md).

@@ -8,6 +8,7 @@ import {posix,resolve} from 'node:path';
 import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
 import {makeBootPosters} from './scripts/boot-posters.mjs';
 import {compactTalkingHead} from './scripts/compact-talkinghead.mjs';
+import {callHairstyles} from './src/call-hair-catalog.js';
 import {callBackdrop} from './src/call-backdrop.js';
 import {callTops as availableCallTops} from './src/call-top-options.js';
 
@@ -88,6 +89,14 @@ function offlineRelease() {
         callModels[sex]=file+'?v='+sha.slice(0,12);
         modelHashes[callModels[sex]]=sha;
       }
+      // Separate hairstyles are cacheable on demand and never preloaded.
+      const callHair={};
+      for(const {path} of Object.values(callHairstyles).flat()){
+        const bytes=await readFile(resolve(out,path));
+        if(bytes.length>400_000||bytes.readUInt32LE(0)!==0x46546c67)throw Error('Invalid call hairstyle: '+path);
+        const sha=digest(bytes);
+        modelHashes[callHair[path]=path+'?v='+sha.slice(0,12)]=sha;
+      }
       const minimalModels = Object.values(callModels);
       const avatars=Object.fromEntries(Object.entries(m.characters).map(([id,spec])=>[id,{
         base:modelUrl(spec.file),
@@ -103,7 +112,7 @@ function offlineRelease() {
       const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops,callTops})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops,callTops,callHair})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);

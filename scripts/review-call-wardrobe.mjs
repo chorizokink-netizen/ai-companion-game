@@ -5,6 +5,7 @@ import {resolve} from 'node:path';
 import {chromium,webkit,devices,expect} from '@playwright/test';
 import sharp from 'sharp';
 import {callTops} from '../src/call-top-options.js';
+import {callHairstyles} from '../src/call-hair-catalog.js';
 
 const url=process.env.REVIEW_URL||'http://127.0.0.1:4212/';
 const output=resolve(process.env.REVIEW_OUTPUT||'status/review/wardrobe');
@@ -31,6 +32,7 @@ try{
  const scene=page.locator('[data-avatar-ready="true"]');
  const canvas=scene.locator('canvas');
  const choice=key=>page.locator(`[data-call-top-option="${key}"]`);
+ const groom=key=>page.locator(`[data-call-hair-option="${key}"]`);
  const open=()=>surface.tap({position:{x:195,y:395}});
  const close=()=>surface.tap({position:{x:195,y:395}});
  const capture=async name=>{
@@ -54,6 +56,15 @@ try{
    await choice(key).tap();
    await expect(choice(key)).toHaveAttribute('aria-pressed','true');
    await expect(scene).toHaveAttribute('data-call-top',key,{timeout:16000});
+ }
+ async function pickHair(key){
+   if(!await groom(key).isVisible()){
+    if(!await hair.isVisible())await open();
+    await hair.tap();
+   }
+   await groom(key).tap();
+   await expect(groom(key)).toHaveAttribute('aria-pressed','true');
+   await expect(scene).toHaveAttribute('data-call-hair',key,{timeout:16000});
  }
  async function switchCompanion(){
    if(!await menu.isVisible())await open();
@@ -81,9 +92,11 @@ try{
      assert.ok(await node.evaluate(img=>img.decode().then(()=>img.naturalWidth>0)));
    if(cast==='mira')await capture('01-menu');
    await hair.tap();
-   await expect(page.getByText('Поточна зачіска',{exact:true})).toBeVisible();
-   await expect(page.getByText('Нові зачіски ще готуються.',{exact:true})).toBeVisible();
-   if(cast==='mira')await capture('02-hairstyle');
+   await expect(page.locator('[data-call-hair-option]')).toHaveCount(3);
+   for(const node of await page.locator('[data-call-hair-option] img').all())
+     assert.ok(await node.evaluate(img=>img.decode().then(()=>img.naturalWidth>0)));
+   assert.equal(requested.filter(path=>path.includes('/'+cast+'-hair-')).length,0,'starting style must not fetch extra hair GLBs');
+   await capture(cast==='mira'?'02-hairstyle':'03-marko-hairstyle');
    const shownAt=Date.now();
    await expect(menu).toHaveCount(0,{timeout:8500});
    const hideObserved=Date.now()-shownAt;
@@ -99,23 +112,39 @@ try{
    }
    await pick(tee);
    await pick(two);
-   assert.equal(await canvas.evaluate((current,initial)=>current===initial,origin),true,'outfit swapped without replacing canvas');
+   const grooms=callHairstyles[gender].map(option=>option.id);
+   for(const key of [...grooms,'default',grooms[0]]){
+     await pickHair(key);
+     await expect(scene).toHaveAttribute('data-call-top',two);
+   }
+   await pick(tee);
+   await expect(scene).toHaveAttribute('data-call-hair',grooms[0]);
+   await pick(two);
+   await expect(scene).toHaveAttribute('data-call-hair',grooms[0]);
+   if(await menu.isVisible())await close();
+   await expect(menu).toHaveCount(0);
+   await page.waitForTimeout(140);
+   await capture(cast+'-hair-and-outfit');
+   assert.equal(await canvas.evaluate((current,initial)=>current===initial,origin),true,'hair and top swapped without replacing canvas');
    assert.equal(base(),baseRequests,'outfit swaps must not re-download the base avatar');
    assert.equal(requested.filter(path=>path.includes('/'+cast+'-top-')).length,2,'each added garment must only fetch once per call');
    assert.equal(await page.evaluate(sex=>localStorage.getItem('tykho:call-top:'+sex),gender),two);
+   assert.equal(await page.evaluate(sex=>localStorage.getItem('tykho:call-hair:'+sex),gender),grooms[0]);
    await origin.dispose();
-   evidence.cast[cast]={options,previewCount:3,menuTop:bounds.y,hideObservedMs:hideObserved,sameCanvas:true,sameBaseFetchCount:true,independentlySaved:two};
+   evidence.cast[cast]={options,grooms:['default',...grooms],menuTop:bounds.y,hideObservedMs:hideObserved,sameCanvas:true,sameBaseFetchCount:true,independentlySaved:two,savedHair:grooms[0]};
    console.log(cast,evidence.cast[cast]);
    if(cast==='mira')await switchCompanion();
  }
  await page.reload();
  await stage('male');
  await expect(scene).toHaveAttribute('data-call-top','turtleneck',{timeout:16000});
+ await expect(scene).toHaveAttribute('data-call-hair','side-sweep',{timeout:16000});
  await switchCompanion();
  await stage('female');
  await expect(scene).toHaveAttribute('data-call-top','plaid',{timeout:16000});
+ await expect(scene).toHaveAttribute('data-call-hair','low-ponytail',{timeout:16000});
  assert.deepEqual(errors,[]);
- Object.assign(evidence,{hairReadinessPlaceholder:true,threeSecondAutoHide:true,restoredMarkoAfterReload:true,restoredMiraAfterSwitch:true,pageErrors:errors});
+ Object.assign(evidence,{simultaneousGarmentsAndHairstyles:true,threeSecondAutoHide:true,restoredMarkoAfterReload:true,restoredMiraAfterSwitch:true,pageErrors:errors});
  if(screenshots)await writeFile(resolve(output,'capture.json'),JSON.stringify(evidence,null,2)+'\n');
  console.log(JSON.stringify(evidence));
 }finally{await browser.close();}
