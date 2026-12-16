@@ -131,7 +131,7 @@ export async function runCallTurn(config,body,{
     timer=setTimeout(cancel,35_000);
     try {
       if (!speak(text,language,{
-        wave,signal:active,visemeCues:visemes,onStart:()=>onSpeaking(true,event.seq),onEnd:finish,
+        wave,signal:active,talkingHead:event.talkingHead,onStart:()=>onSpeaking(true,event.seq),onEnd:finish,
         onAudioClock:audioTime=>tick(audioTime)
       })) finish();
     } catch { finish(); }

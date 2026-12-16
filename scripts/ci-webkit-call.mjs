@@ -38,6 +38,8 @@ try{
  for(const profile of profiles)for(const avatar of avatars){
    const page=await browser.newPage({...devices[profile],locale:'uk-UA',serviceWorkers:'block'});
    const errors=[],turns=[],audioStarts=[];
+   const serverMic=process.env.CALL_SERVER_MIC==='1'||(profile==='iPhone SE'&&avatar!=='Міра');
+   let clips=0;
    let returning=false;
    page.on('pageerror',error=>errors.push(String(error)));
    page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
@@ -45,7 +47,17 @@ try{
      const request=route.request(),path=new URL(request.url()).pathname;
      const headers={'access-control-allow-origin':new URL(site).origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'Content-Type, Authorization'};
      if(request.method()==='OPTIONS')return route.fulfill({status:204,headers});
-     if(path==='/api/health')return route.fulfill({status:200,headers,json:{ok:true,mode:returning?'demo':'live'}});
+     if(path==='/api/health')return route.fulfill({status:200,headers,json:{ok:true,mode:returning?'demo':'live',speechFallback:serverMic}});
+     if(path==='/api/call/transcribe'){
+       expect(serverMic).toBe(true);
+       expect(request.headers()['content-type']).toBe('audio/wav');
+       const wave=request.postDataBuffer();
+       expect(wave.toString('ascii',0,4)).toBe('RIFF');
+       expect(wave.readUInt16LE(22)).toBe(1);
+       expect(wave.readUInt32LE(24)).toBe(16000);
+       clips++;
+       return route.fulfill({status:200,headers,json:{transcript:'Розповім тобі історію.'}});
+     }
      expect(path).toBe('/api/call/turn');
      const body=request.postDataJSON();
      expect(body.adultConfirmed).toBe(true);
@@ -55,12 +67,12 @@ try{
      turns.push(body);
      const payload=[{type:'start',version:1,language:'uk',crisis:false},
        {type:'sentence',seq:0,text:replyText[callIndex]},
-       {type:'audio',seq:0,engine:'fixture',audio:{mimeType:'audio/wav',base64:wav64},visemes:[{atMs:0,id:'A'},{atMs:980,id:'MBP'},{atMs:2550,id:'SIL'}]},
+       {type:'audio',seq:0,engine:'fixture',audio:{mimeType:'audio/wav',base64:wav64},talkingHead:{visemes:['viseme_aa', 'viseme_PP', 'viseme_sil'],vtimes:[0, 980, 2550],vdurations:[980, 1570, 450]}},
        {type:'done',sentences:1,mode:returning?'local':'live'}].map(value=>JSON.stringify(value)).join('\n')+'\n';
      return route.fulfill({status:200,headers,contentType:'application/x-ndjson',body:payload});
    });
    await page.exposeFunction('recordCallStart',()=>audioStarts.push(Date.now()));
-   await page.addInitScript(()=>{
+   await page.addInitScript(({serverMic})=>{
      const state=window.callTest={camera:[],tracksStopped:0,recognizer:null,localSpoken:[],mouthFrames:[]};
      function recordMouth(){
        const probe=document.querySelector('[data-call-scene=true] canvas')?.__callMouthProbe;
@@ -79,22 +91,44 @@ try{
          job=setTimeout(()=>{if(spoken!==utterance)return;utterance.onend?.();spoken=null},650);
        },
      }});
-     Object.defineProperty(window,'SpeechRecognition',{configurable:true,value:class {
+     const Recognition=class {
        start(){state.recognizer=this;setTimeout(()=>this.onstart?.(),0)}
        abort(){this.onend?.()}
-     }});
+     };
+     for(const name of ['webkitSpeechRecognition','SpeechRecognition'])
+       Object.defineProperty(window,name,{configurable:true,value:serverMic?undefined:Recognition});
+     if(serverMic){
+       const NativeWorklet=window.AudioWorkletNode;
+       window.AudioWorkletNode=class extends NativeWorklet{
+         constructor(ctx,name,options){
+           super(ctx,name,options);
+           if(name!=='call-pcm')return;
+           state.emitPCM=(loud,quiet)=>{
+             const emit=(level)=>this.port.onmessage?.({data:new Float32Array(options.processorOptions.size).fill(level).buffer});
+             for(let i=0;i<loud;i++)emit(.08);
+             for(let i=0;i<quiet;i++)emit(0);
+           };
+         }
+       };
+     }
      const startAudio=window.AudioBufferSourceNode?.prototype?.start;
      if(startAudio)AudioBufferSourceNode.prototype.start=function(...args){
        void window.recordCallStart();
        return startAudio.apply(this,args);
      };
      Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:{async getUserMedia(constraints){
+       if(serverMic&&constraints.audio){
+         const ctx=new AudioContext(), stream=ctx.createMediaStreamDestination().stream;
+         const track=stream.getAudioTracks()[0], stop=track.stop.bind(track);
+         track.stop=()=>{stop();void ctx.close()};
+         return stream;
+       }
        state.camera.push(constraints);const stream=new MediaStream();
        Object.defineProperty(stream,'getTracks',{value:()=>[{stop(){state.tracksStopped++}}]});
        stream.getVideoTracks=()=>[];
        return stream;
      }}});
-   });
+   },{serverMic});
    const b=name=>page.getByRole('button',{name,exact:true});
    const active=page.locator('main[data-call-screen=active]');
    const caption=page.locator('.video-call-caption');
@@ -152,7 +186,12 @@ try{
    await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:5000});
    await b('Увімкнути мікрофон').tap();
    await expect(active).toHaveAttribute('data-call-phase','listening');
-   await page.evaluate(()=>{
+   if(serverMic){
+     expect(clips).toBe(0);
+     await page.waitForFunction(()=>typeof callTest.emitPCM==='function');
+     await page.evaluate(()=>callTest.emitPCM(4,9));
+     await expect.poll(()=>clips).toBe(1);
+   }else await page.evaluate(()=>{
      const r=[{transcript:'Розповім тобі історію.'}];r.isFinal=true;
      callTest.recognizer.onresult({resultIndex:0,results:[r]});
    });
@@ -162,7 +201,7 @@ try{
    expect(turns[2].history).toHaveLength(2);
    expect(await page.evaluate(()=>callTest.localSpoken.length)).toBe(1);
    await expect(active).toHaveAttribute('data-call-phase','speaking');
-   await page.evaluate(()=>callTest.recognizer.onspeechstart());
+   await page.evaluate(serverMic=>serverMic?callTest.emitPCM(2,0):callTest.recognizer.onspeechstart(),serverMic);
    await expect(active).toHaveAttribute('data-call-phase','listening',{timeout:2200});
    const sample=await canvas.evaluate(async el=>{
      await new Promise(resolve=>setTimeout(resolve,2000));
@@ -202,7 +241,7 @@ try{
    await expect(canvas).toBeVisible({timeout:20000});
    await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-hand-visible').length>0,undefined,{timeout:10000});
    const returnWaveMs=await page.evaluate(()=>Math.round(performance.getEntriesByName('tykho:wave-hand-visible')[0].startTime));
-   console.log(JSON.stringify({profile,avatar,...entered,returnWaveMs,audio:'HTTPS WAV fixture; local speech stub'}));
+   console.log(JSON.stringify({profile,avatar,...entered,returnWaveMs,audio:'HTTPS WAV fixture; local speech stub',recognition:serverMic?'WAV fallback fixture':'WebKit SpeechRecognition fixture'}));
    await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:6000});
    await expect(active).toHaveAttribute('data-call-connection','server-demo');
    expect(turns).toHaveLength(4);

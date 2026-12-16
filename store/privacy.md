@@ -1,12 +1,12 @@
 # Політика конфіденційності «Тихо вдома»
 
-Дата набрання чинності: 15 грудня 2026 року. Ця політика описує застосунок «Тихо вдома» (com.lppl.tyhovdoma) і його вебверсію. Гра призначена лише для осіб від 18 років.
+Дата набрання чинності: 16 грудня 2026 року. Ця політика описує застосунок «Тихо вдома» (com.lppl.tyhovdoma) і його вебверсію. Гра призначена лише для осіб від 18 років.
 
 ## Поточна вебверсія на GitHub Pages
 
 Вебверсія працює як відеодзвінок. Вона зберігає на пристрої підтвердження віку, вибір персонажа, налаштування, адресу сервера та статичні файли для офлайн-відкриття. Текст поточної розмови лишається в оперативній пам’яті до завершення дзвінка. Вебверсія не читає стару історію для відповідей і не вмикає серверну пам’ять автоматично; дані попередньої версії можуть лишатися у сховищі сайту, доки ти їх не видалиш.
 
-Без під’єднаного сервера повідомлення не надсилаються на сервер гри. Якщо ти під’єднуєш свій сервер, він отримує розпізнаний або введений текст, короткий контекст дзвінка, мову, вибір вигаданого персонажа, підтвердження віку й ідентифікатор дзвінка; токен, якщо його введено, не зберігається після перезавантаження. Камера й мікрофон спочатку вимкнені. Зображення з камери не передається з пристрою, а розпізнавання голосу може використовувати системну або браузерну мережеву службу.
+Без під’єднаного сервера повідомлення не надсилаються на сервер гри. Якщо ти під’єднуєш свій сервер, він отримує розпізнаний або введений текст, короткий контекст дзвінка, мову, вибір вигаданого персонажа, підтвердження віку й ідентифікатор дзвінка; токен, якщо його введено, не зберігається після перезавантаження. Камера й мікрофон спочатку вимкнені. Зображення з камери не передається з пристрою, а розпізнавання голосу може використовувати системну або браузерну мережеву службу. Якщо ця служба недоступна, після ввімкнення мікрофона короткі уривки українського мовлення можуть передаватися на під’єднаний сервер, якщо на ньому налаштовано резервне розпізнавання whisper.cpp.
 
 ## Нативний застосунок і попередні вебверсії
 
@@ -26,7 +26,7 @@
 
 У демо-режимі без під’єднаного сервера повідомлення не надсилаються на сервер гри. Якщо ти під’єднуєш сумісний сервер, він отримує введене повідомлення, короткий контекст чат-сеансу й заняття, відомості про вигаданого компаньйона та випадковий ідентифікатор для доступу до твоєї пам’яті. Для під’єднання може знадобитися токен. Надсилай його лише довіреному серверу. Сервер гри зберігає короткі факти в базі SQLite, а не повну історію чату; записи пов’язані з хешем випадкового ідентифікатора. Кризові повідомлення гра не записує в пам’ять.
 
-Якщо на власному сервері ввімкнено хмарного провайдера ШІ або тунель, ці сервіси можуть обробляти дані, потрібні для встановлення з’єднання чи відповіді. На них поширюються їхні правила. Голосові функції необов’язкові: після дозволу мова обробляється системною службою розпізнавання чи озвучення; залежно від пристрою вона може використовувати мережу. Гра не зберігає аудіозаписів і не надсилає їх на сервер гри. Вебверсія розміщена на GitHub Pages; хостинг може обробляти стандартні мережеві дані, наприклад IP-адресу.
+Якщо на власному сервері ввімкнено хмарного провайдера ШІ або тунель, ці сервіси можуть обробляти дані, потрібні для встановлення з’єднання чи відповіді. На них поширюються їхні правила. Голосові функції необов’язкові: після дозволу мова обробляється системною службою розпізнавання чи озвучення; залежно від пристрою вона може використовувати мережу. Під’єднаний сервер використовує отримані голосові уривки лише для розпізнавання й не зберігає їх після обробки. Без під’єднаного сервера гра не надсилає йому аудіо. Вебверсія розміщена на GitHub Pages; хостинг може обробляти стандартні мережеві дані, наприклад IP-адресу.
 
 ## Строк зберігання та видалення
 
@@ -38,9 +38,9 @@
 
 The current GitHub Pages release is a video call. It does not save the conversation after hang-up or enable server memory by default. If you connect a server, it receives the messages and brief call context; the token is not kept after reload. The chat, reminders, journal and saved facts described below apply to earlier or native releases where these features exist.
 
-The video call leaves the camera and microphone off initially. The optional camera preview stays on your device and is never recorded or uploaded. Recognized speech is treated like other chat messages.
+The video call leaves the camera and microphone off initially. The optional camera preview stays on your device and is never recorded or uploaded. Recognized speech is treated like other chat messages. If device speech recognition is unavailable, then after you enable the microphone, short Ukrainian speech clips may be sent to a connected server configured for whisper.cpp transcription. The server discards the clips after processing.
 
-The app is for adults 18+. Your device stores settings, recent chat history, short remembered facts and optional local reminder settings. Demo chat without a connected server does not send messages to a game server. If you connect your own server, chat and contextual data are sent there; the server stores short facts in SQLite rather than full chat history. Optional AI services, tunnels and device speech providers may process data under their own policies. The app does not record or upload audio to its own game server, sell personal data or use it for advertising.
+The app is for adults 18+. Your device stores settings, recent chat history, short remembered facts and optional local reminder settings. Demo chat without a connected server does not send messages to a game server. If you connect your own server, chat and contextual data are sent there; the server stores short facts in SQLite rather than full chat history. Optional AI services, tunnels and device speech providers may process data under their own policies. The app does not send audio to a game server unless the connected server's transcription fallback is used. It does not sell personal data or use it for advertising.
 
 The shared activity journal stores only dates and completed activity types on this device. It is not sent to the server and can be cleared separately from chat and memory.
 
@@ -50,9 +50,9 @@ Use Settings to delete individual facts or clear memory and recent chat history.
 
 Aktualna wersja na GitHub Pages to rozmowa wideo. Nie zapisuje rozmowy po zakończeniu ani domyślnie nie uruchamia pamięci serwera. Podłączony serwer otrzymuje wiadomości i krótki kontekst rozmowy; token nie jest zachowywany po odświeżeniu. Czat, przypomnienia, dziennik i zapisane fakty opisane niżej dotyczą wcześniejszych lub natywnych wersji, w których te funkcje są dostępne.
 
-Kamera i mikrofon są początkowo wyłączone. Podgląd kamery pozostaje na Twoim urządzeniu i nie jest nagrywany ani przesyłany. Rozpoznana mowa jest przetwarzana jak pozostałe wiadomości czatu.
+Kamera i mikrofon są początkowo wyłączone. Podgląd kamery pozostaje na Twoim urządzeniu i nie jest nagrywany ani przesyłany. Rozpoznana mowa jest przetwarzana jak pozostałe wiadomości czatu. Gdy rozpoznawanie na urządzeniu jest niedostępne, po włączeniu mikrofonu krótkie fragmenty mowy ukraińskiej mogą trafić na podłączony serwer skonfigurowany do transkrypcji whisper.cpp. Serwer usuwa je po przetworzeniu.
 
-Gra jest przeznaczona dla osób 18+. Urządzenie zapisuje ustawienia, ostatnią historię rozmów, krótkie fakty i opcjonalne ustawienia przypomnień. Działający bez połączenia tryb demonstracyjny nie przesyła wiadomości do serwera gry. Po podłączeniu własnego serwera otrzyma on wiadomości i kontekst rozmowy, a krótkie fakty zapisze w SQLite zamiast pełnej historii. Opcjonalne usługi AI, tunele i systemowe usługi głosowe mają własne zasady przetwarzania danych. Gra nie wysyła nagrań audio na własny serwer, nie sprzedaje danych i nie używa ich do celów reklamowych.
+Gra jest przeznaczona dla osób 18+. Urządzenie zapisuje ustawienia, ostatnią historię rozmów, krótkie fakty i opcjonalne ustawienia przypomnień. Działający bez połączenia tryb demonstracyjny nie przesyła wiadomości do serwera gry. Po podłączeniu własnego serwera otrzyma on wiadomości i kontekst rozmowy, a krótkie fakty zapisze w SQLite zamiast pełnej historii. Opcjonalne usługi AI, tunele i systemowe usługi głosowe mają własne zasady przetwarzania danych. Gra wysyła dźwięk na podłączony serwer wyłącznie w trybie zapasowej transkrypcji. Nie sprzedaje danych ani nie używa ich do celów reklamowych.
 
 Dziennik wspólnych zajęć zapisuje na tym urządzeniu wyłącznie daty i rodzaje ukończonych zajęć. Nie jest wysyłany na serwer i można go wyczyścić niezależnie od czatu i pamięci.
 

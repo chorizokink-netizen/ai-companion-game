@@ -39,7 +39,7 @@ try{
     {type:'start',version:1,language:'uk',crisis:false},
     {type:'sentence',seq:0,text:opening?'Привіт! Як пройшов твій день?':'Розкажи ще. Мені цікаво, що ти помітив.'},
     {type:'audio',seq:0,engine:'fixture',audio:{mimeType:'audio/wav',base64:wave.toString('base64')},
-    visemes:[{atMs:0,id:'A'},{atMs:750,id:'E'},{atMs:1250,id:'I'},{atMs:1800,id:'MBP'},{atMs:2400,id:'O'}]},
+    talkingHead:{visemes:['viseme_aa', 'viseme_E', 'viseme_I', 'viseme_PP', 'viseme_O'],vtimes:[0, 750, 1250, 1800, 2400],vdurations:[750, 500, 550, 600, 300]}},
     {type:'done',sentences:1,mode:'live'}
    ].map(line=>JSON.stringify(line)).join('\n')+'\n';
    return route.fulfill({status:200,headers,contentType:'application/x-ndjson',body:payload});

@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
 import {Color,MeshLambertMaterial,SRGBColorSpace,TextureLoader} from 'three';
 import {voiceContext} from './ai/speech-level.js';
-import {oculus,oculusAudio,browserMouth,LipsyncUk} from './ai/lipsync-uk.mjs';
+import {browserMouth,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
 import {portraitSource} from './startup-portrait.js';
 import './talking-head.css';
@@ -13,7 +13,7 @@ const hair=[
  {bone:'Ponytail2',type:'mix2',stiffness:150,damping:4,limits:[null,null,[null,.01],null]},
  {bone:'Ponytail3',type:'mix2',stiffness:200,damping:4,limits:[null,null,[null,.01],null]},
 ];
-const shapes=[...new Set(Object.values(oculus))].filter(x=>x!=='sil');
+const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
 const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:.65,lightDirectIntensity:1.5,lightDirectColor:0xffeee0,
  avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
  avatarIdleHeadMove:.22,avatarSpeakingHeadMove:.33,lipsyncLang:'uk',lipsyncModules:[]};
@@ -40,8 +40,14 @@ function sceneBridge(head,node,pronunciation){
        if(ctx.state!=='running')throw Error('gestural audio permission required');
        const buffer=await ctx.decodeAudioData(opts.wave.slice(0));
        if(id!==serial||opts.signal?.aborted)return;
-       const timing=oculusAudio(opts.visemeCues,buffer.duration*1000,text,lang);
-       head.speakAudio({audio:buffer,words:[],...timing},{isRaw:true,lipsyncLang:'uk'});
+       const timing=opts.talkingHead;
+       // The server owns phonetic mapping and timing. Upstream adds "viseme_".
+       const count=timing?.visemes?.length??0;
+       const tracks=count&&timing.vtimes?.length===count&&timing.vdurations?.length===count
+         &&timing.visemes.every(value=>typeof value==='string'&&value.startsWith('viseme_'))
+         ? {visemes:timing.visemes.map(value=>value.slice(7)),vtimes:timing.vtimes,vdurations:timing.vdurations}
+         : {};
+       head.speakAudio({audio:buffer,words:[],...tracks},{isRaw:true,lipsyncLang:'uk'});
        opts.onStart?.();
        const started=performance.now();
        while(id===serial&&(head.isSpeaking||head.isAudioPlaying||performance.now()-started<120)){
