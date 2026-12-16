@@ -384,3 +384,25 @@ test('direct recall uses opt-in facts from an earlier call, not another owner',a
  assert.match(reply(found),/лимонний пиріг/u);
  assert.doesNotMatch(reply(await all(post(ask,{'X-Memory-Key':other}))),/лимонний пиріг/u);
 });
+
+test('an unfamiliar plan is in model context after the original message ages out',async t=>{
+ const seen=[];
+ const {post}=await start(t,{env:{CALL_PROVIDER:'ollama'},fetcher:async(_url, init)=>{
+   seen.push(JSON.parse(init.body).messages);
+   return new Response(delta('Розкажи мені трохи більше про це.',true));
+ }});
+ const callId='e'.repeat(32),headers={'X-Memory-Key':key};
+ const fact='Завтра я піду на репетицію хору.';
+ const history=[{role:'user',content:fact},{role:'assistant',content:'Маркер давньої відповіді.'}];
+ await all(post(input(fact,{callId}),headers));
+ for(let i=0;i<5;i++){
+   const line='Міркую про різні речі, номер '+i+'.';
+   await all(post(input(line,{callId,history}),headers));
+   history.push({role:'user',content:line},{role:'assistant',content:'Я уважно тебе слухаю.'});
+ }
+ await all(post(input('Що я планую на завтра?',{callId,history}),headers));
+ const last=seen.at(-1);
+ assert.ok(last.some(x=>x.role==='system'&&/репетицію хору/u.test(x.content)));
+ assert.ok(last.every(x=>x.content!=='Маркер давньої відповіді.'));
+ assert.equal(last.filter(x=>x.role!=='system').length,9);
+});

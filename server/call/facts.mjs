@@ -17,7 +17,13 @@ export function utteranceFacts(message,language){
  if(language!=='uk')return [];
  const output=[];
  for(const sentence of message.split(/(?<=[.!?])\s+/u)){
-   if(sentence.includes('?') || recall.test(sentence) || /(?:^|\s)не\s/iu.test(sentence))continue;
+   if(sentence.includes('?') || recall.test(sentence))continue;
+   if(/(?:^|\s)не\s/iu.test(sentence)){
+     // Accept only an explicit replacement, not a bare denial.
+     const bikeCorrection=/(?:мій|мого)\s+велосипед\p{L}*\s+(?:тепер\s+)?не\s+([\p{L}’-]{3,30}),?\s+а\s+([\p{L}’-]{3,30})(?=[.!;,]|$)/iu.exec(sentence);
+     if(bikeCorrection&&color.test(bikeCorrection[1])&&color.test(bikeCorrection[2]))output.push({kind:'call_bike',text:bikeCorrection[2]});
+     continue;
+   }
    for(const [name,extract] of slots){
      const m=extract.exec(sentence);
      const text=m?.[1]?.trim().replace(/^(?:який|якого|як|що)\b/iu,'');

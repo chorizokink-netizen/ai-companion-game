@@ -23,3 +23,13 @@ test('persists a dated structured slot, ranks it against unrelated facts, and re
    assert.deepEqual(db.list('one'),[]);
  }finally{db.close()}
 });
+
+test('an explicit color correction replaces a stored slot; a denial alone does not write another value',()=>{
+ const db=createMemory();try{
+   db.add('one',utteranceFacts('Мій велосипед синій.','uk').map(x=>({...x,updatedAt:10})));
+   db.add('one',utteranceFacts('Тепер мій велосипед не синій, а зелений.','uk').map(x=>({...x,updatedAt:20})));
+   assert.deepEqual(utteranceFacts('Мій велосипед не червоний.','uk'),[]);
+   const ask='Нагадай, якого кольору мій велосипед?';
+   assert.equal(recallCallValue(ask,selectCallFacts([],db.list('one'),ask),'uk'),'Ти казав, що твій велосипед зелений.');
+ }finally{db.close()}
+});
