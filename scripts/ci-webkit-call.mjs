@@ -83,7 +83,7 @@ try{
    await b('Надіслати повідомлення').tap();
    await expect(page.locator('.video-call-caption')).toContainText('Олена');
    await expect(page.locator('main')).toHaveAttribute('data-call-phase','speaking',{timeout:2000});
-   if(verifyMouth)await page.waitForFunction(()=>{const probe=document.querySelector('[data-call-mouth-source]')?.dataset;return probe?.callMouthSource!=='idle'&&Number(probe?.callMouthOpen)>.04},{},{timeout:2000});
+   if(verifyMouth)await page.waitForFunction(()=>{const probe=document.querySelector('.companion-canvas[data-call-scene=true] canvas')?.__callMouthProbe;return probe&&probe.source!=='idle'&&probe.open>.04},{},{timeout:2000});
    const latency=await page.evaluate(()=>({ms:Math.round(callTest.started-callTest.submitted),lang:callTest.lang}));
    expect(latency.lang).toBe('uk-UA');
    expect(latency.ms).toBeGreaterThanOrEqual(0);
@@ -109,19 +109,20 @@ try{
      await new Promise(resolve=>setTimeout(resolve,2000));
      const state=window.callTest;state.canvas=el;const start=performance.now();
      const frames=await new Promise(resolve=>{
-       let count=0;
+       let count=0,ticks=0;
        const backingWidths=new Set([el.width]);
        function frame(time){
-         backingWidths.add(el.width);
+         ticks++;backingWidths.add(el.width);
          if(state.drawn){count++;state.drawn=false}
-         if(time-start>=5500)resolve({count,elapsed:time-start,backingWidths:[...backingWidths]});
+         if(time-start>=5500)resolve({count,ticks,elapsed:time-start,backingWidths:[...backingWidths]});
          else requestAnimationFrame(frame);
        }
        requestAnimationFrame(frame);
      });
      state.canvas=null;
      return {fps:+(1000*frames.count/frames.elapsed).toFixed(2),
-       floatTargets:el.getContext('webgl2')?.getSupportedExtensions().includes('EXT_color_buffer_float'),
+       rafFps:+(1000*frames.ticks/frames.elapsed).toFixed(2),
+       floatTargets:el.getContext('webgl2')?.getSupportedExtensions()?.includes('EXT_color_buffer_float'),
        dpr:frames.backingWidths.map(width=>+(width/el.clientWidth).toFixed(2))};
    });
    const {fps}=performanceSample;

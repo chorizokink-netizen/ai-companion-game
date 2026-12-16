@@ -295,6 +295,24 @@ function ContactShade({anchor}) {
       fragmentShader="varying vec2 coord; void main(){vec2 p=coord*2.0-1.0;float fade=1.0-smoothstep(0.06,1.0,dot(p,p));gl_FragColor=vec4(0.12,0.09,0.07,0.15*fade*fade);}"/>
   </mesh>
 }
+// Paint the call's readability tint at the scene's adaptive resolution. A
+// full-viewport translucent DOM layer over WebGL can force WebKit's compositor
+// to blend the entire phone screen at device resolution on every animation tick.
+function CallTint(){
+  return <mesh frustumCulled={false} renderOrder={10000}>
+    <planeGeometry args={[2,2]}/>
+    <shaderMaterial transparent depthTest={false} depthWrite={false} toneMapped={false}
+      vertexShader="varying float y;void main(){y=1.0-uv.y;gl_Position=vec4(position.xy,0.0,1.0);}"
+      fragmentShader={`
+        varying float y;
+        void main(){
+          float top=mix(.86,.274,clamp(y/.23,0.0,1.0));
+          top*=1.0-clamp((y-.23)/.19,0.0,1.0);
+          float bottom=.50*clamp((y-.42)/.20,0.0,1.0)+.47*clamp((y-.62)/.38,0.0,1.0);
+          gl_FragColor=vec4(.047,.079,.075,top+bottom);
+        }`}/>
+  </mesh>
+}
 function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail,fastLighting,firstPass,call}){
   const scene=activities[activity]??activities.room
   const anchor=manifest.room.anchors[scene.anchor]
@@ -445,6 +463,7 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
       <Canvas key={inCall?'call':mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[pixelTiers.at(-1),firstPass?.68:preview&&!inCall?pixelTiers[0]:pixelRatio]} shadows={false}
         style={{width:'100%',height:'100%',touchAction:'auto'}}
         gl={{alpha:false,antialias:!mobileRoom&&!touchWeb,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
+        {inCall&&<CallTint/>}
         <color attach="background" args={[inCall?'#514740':!world?'#36564e':'#625950']}/>
         <MobileFrameBudget call={inCall} enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
         <Frame settings={settings} revision={revision}/><Lights preview={!world||inCall} movie={world&&!preview&&!inCall&&activity==='movie'}/>

@@ -1,4 +1,4 @@
-import React,{Suspense,useEffect,useRef,useState} from 'react';
+import React,{Suspense,memo,useEffect,useMemo,useRef,useState} from 'react';
 import {Mic,MicOff,Phone,PhoneOff,Send,Video,VideoOff,X} from 'lucide-react';
 import {createVoiceCall} from './ai/voice-call.js';
 import {unlockSpeech} from './ai/voice.js';
@@ -8,6 +8,8 @@ import './video-call.css';
 
 const initialState={active:false,microphone:false,listening:false,speaking:false,recognition:'idle',error:null};
 const timerText=seconds=>[Math.floor(seconds/60),seconds%60].map(value=>String(value).padStart(2,'0')).join(':');
+// Clock ticks, typing and local camera controls should not update the 3D scene.
+const CallScene=memo(({Room,...props})=><Room {...props}/>);
 function responseEmotion({text,crisis}){
  if(crisis||/сумн|боляч|шкода|нелегко|важко|тривог|sad|sorry|przykro|smutn/iu.test(text))return 'concerned';
  if(/раді|радий|чудов|вітаю|здорово|супер|congrat|great|świetn|gratul/iu.test(text))return 'happy';
@@ -103,9 +105,11 @@ export function VideoCall({incoming=false,avatar,Room,t,onReply,onClose}){
  const phase=voice.speaking?'speaking':(voice.listening||voice.microphone)?'listening':'idle';
  const status=waiting?t('Готує відповідь…'):phase==='speaking'?t('Говорить'):phase==='listening'?t('Слухає'):t('На зв’язку');
  const portrait=portraitSource(avatar);
+ const emotion=caption?.emotion||'neutral';
+ const pose=useMemo(()=>({phase,emotion}),[phase,emotion]);
  return <main className={`video-call video-call--${screen}`} data-call-screen={screen} data-call-phase={phase} aria-label={t('Відеодзвінок')}>
    <div className="video-call-picture">
-    {screen==='active'?<Suspense fallback={<img src={portrait} alt=""/>}><Room avatar={avatar} call={{phase,emotion:caption?.emotion||'neutral'}} t={t}/></Suspense>:<img src={portrait} alt=""/>}
+    {screen==='active'?<Suspense fallback={<img src={portrait} alt=""/>}><CallScene Room={Room} avatar={avatar} call={pose} t={t}/></Suspense>:<img src={portrait} alt=""/>}
    </div>
    {screen==='active'?<>
     <header className="video-call-header"><div className="video-call-kicker"><span/> {t('ВІДЕОДЗВІНОК')}</div><h1 ref={title} tabIndex={-1}>{name}</h1><p><time aria-label={t('Тривалість дзвінка')}>{timerText(seconds)}</time><span aria-hidden="true"> · </span><span role="status">{status}</span></p></header>

@@ -447,12 +447,14 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     }
     if(import.meta.env.MODE==='review'&&call){
       // Probe the applied GLTF influences, not a UI speaking state or a mock CSS transform.
-      const probe=gl.domElement.dataset
+      // Keep diagnostic samples off the DOM so the review build does not
+      // invalidate style or compositing on each animation tick.
+      const probe=gl.domElement.__callMouthProbe ??= {open:0,source:'idle'}
       let peak=0
       for(const [weights,keys] of actor.bindings)for(const [index,channel] of keys)
         if(channel==='open')peak=Math.max(peak,weights[index])
-      probe.callMouthOpen=peak.toFixed(4)
-      probe.callMouthSource=motion.source
+      probe.open=peak
+      probe.source=motion.source
     }
     if(actor.chest){
       actor.chestBase.copy(actor.chest.quaternion)
