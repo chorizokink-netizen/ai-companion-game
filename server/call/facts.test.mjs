@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createMemory} from '../memory.mjs';
-import {recallCallValue,selectCallFacts,utteranceFacts} from './facts.mjs';
+import {factLemma,trigramSimilarity,missingCallValue,recallCallValue,selectCallFacts,utteranceFacts} from './facts.mjs';
 
 test('persists a dated structured slot, ranks it against unrelated facts, and recalls the latest value',()=>{
  const db=createMemory();try{
@@ -44,7 +44,7 @@ test('fuzzy Ukrainian recall resolves a close spelling only if a value was store
 
 test('letter noise in a recognized interview does not erase the stated day',()=>{
  const facts=utteranceFacts('Мене завтра співбасіда!','uk');
- assert.deepEqual(facts,[{kind:'call_interview',text:'завтра співбесіда'}]);
+ assert.deepEqual(facts,[{kind:'call_interview',text:'завтра співбесіда',original:'завтра співбасіда'}]);
  assert.match(recallCallValue('А радає, коли в мене співбесіда, олиспівбесіда.',facts,'uk'),/завтра/iu);
  assert.deepEqual(utteranceFacts('Чи буде співбасіда?','uk'),[]);
  assert.doesNotMatch(utteranceFacts('Мене співбасіда!', 'uk').map(f=>f.text).join(' '),/завтра/iu);
@@ -52,7 +52,7 @@ test('letter noise in a recognized interview does not erase the stated day',()=>
 
 test('known interview vowel confusions preserve an explicitly recognized day',()=>{
  const facts=utteranceFacts('Мене завтра співбисида!','uk');
- assert.deepEqual(facts,[{kind:'call_interview',text:'завтра співбесіда'}]);
+ assert.deepEqual(facts,[{kind:'call_interview',text:'завтра співбесіда',original:'завтра співбисида'}]);
  assert.match(recallCallValue('Коли мене співбесіда?',facts,'uk'),/завтра/u);
  assert.deepEqual(utteranceFacts('Мене співбисида!','uk'),[]);
 });
@@ -63,9 +63,9 @@ test('dessert dictation commas are accepted only with self-attribution',()=>{
 
 test('split Whisper interview words are normalized without inventing a day',()=>{
  const facts=utteranceFacts('Мене завтра спів би сіда, автра спів би сіда.','uk');
- assert.deepEqual(facts,[{kind:'call_interview',text:'завтра співбесіда'}]);
+ assert.deepEqual(facts,[{kind:'call_interview',text:'завтра співбесіда',original:'завтра спів би сіда'}]);
  assert.match(recallCallValue('А гадай, коли в мене спів Басіда, Оле спів Басіда.',facts,'uk'),/завтра/iu);
- assert.deepEqual(utteranceFacts('У мене спів би сіда.','uk'),[{kind:'call_interview',text:'У мене співбесіда'}]);
+ assert.deepEqual(utteranceFacts('У мене спів би сіда.','uk'),[{kind:'call_interview',text:'У мене співбесіда',original:'У мене спів би сіда'}]);
 });
 
 test('split recall cue looks up a saved value and never guesses a missing one',()=>{
@@ -73,4 +73,40 @@ test('split recall cue looks up a saved value and never guesses a missing one',(
  const question='А гадай, полив мене співбисіда, оли співбисіда.';
  assert.match(recallCallValue(question,facts,'uk'),/завтра/iu);
  assert.equal(recallCallValue(question,[],'uk'),undefined);
+});
+
+test('interview inflections and deletion share a lemma; SQLite retains the original bounded fact',()=>{
+ const db=createMemory();
+ try {
+  assert.equal(factLemma('співбесіда'),factLemma('співбесіди'));
+  assert.equal(factLemma('співбесда'),'співбесіда');
+  const input='У мене завтра співбесда. Окрема репліка.';
+  db.add('voice',utteranceFacts(input,'uk'));
+  const [stored]=db.callFacts('voice');
+  assert.equal(stored.original,'У мене завтра співбесда');
+  assert.match(stored.lemma,/співбесіда/u);
+  assert.equal(db.list('voice')[0].original,undefined);
+  assert.match(recallCallValue('Нагадай дату співбесіди?',selectCallFacts([],db.callFacts('voice'),'Про співбесду'),'uk'),/завтра/u);
+ } finally { db.close(); }
+});
+
+test('trigram similarity ranks similar words but not a different topic',()=>{
+ assert.ok(trigramSimilarity('велосипед','велосепед')>=.55);
+ assert.ok(trigramSimilarity('співбесіда','співбесда')>=.65);
+ assert.ok(trigramSimilarity('співбесіда','десерт')<.3);
+ const facts=[{kind:'plan',text:'купити абонемент',updatedAt:2},{kind:'event',text:'зустріч з архітектором',updatedAt:1}];
+ assert.equal(selectCallFacts([],facts,'Як там з архїтектором?')[0].kind,'event');
+});
+
+test('noisy possessive questions do not invite guessed names or desserts',()=>{
+ assert.match(missingCallValue('Піпанетаж як з ватимую кишку?',[],'uk'),/Нагадаєш/u);
+ assert.match(missingCallValue('А родай, якими улюблений десерт, кей десерт.',[],'uk'),/Нагадаєш/u);
+ assert.equal(missingCallValue('Який твій улюблений десерт?',[],'uk'),undefined);
+});
+
+test('specific dessert cue beats a fuzzy generic pet word',()=>{
+ const query='А гадай, який мій улюблений десерт, ки десерт?';
+ const pet={kind:'call_pet',text:'Луна'};
+ assert.equal(recallCallValue(query,[pet],'uk'),undefined);
+ assert.match(missingCallValue(query,[pet],'uk'),/десерт/u);
 });

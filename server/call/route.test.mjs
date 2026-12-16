@@ -460,3 +460,14 @@ test('unrecognized recall value prompts clarification without sending it to the 
  assert.equal(finish(f).mode,'local');
  assert.match(reply(f),/Не пам’ятаю імені/u);
 });
+
+test('adds a verified memory detail when the local model replies with a generic question',async t=>{
+ const {post}=await start(t,{env:{CALL_PROVIDER:'ollama'},fetcher:async()=>new Response(JSON.stringify({message:{content:'Що саме тебе хвилює?'},done:true})+'\n')});
+ const profile='c'.repeat(64);
+ for await(const _ of events(await post(input('У мене післязавтра співбесіда.',{remember:true}),{'x-memory-key':profile}))) {}
+ await new Promise(resolve=>setTimeout(resolve,30));
+ const rows=[];
+ for await(const e of events(await post(input('Хвилююсь перед співбесідою.',{remember:true}),{'x-memory-key':profile}))) rows.push(e);
+ assert.ok(rows.some(x=>x.type==='sentence'&&/післязавтра/u.test(x.text)));
+ assert.equal(rows.filter(x=>x.type==='sentence').length,2);
+});

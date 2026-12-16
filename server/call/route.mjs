@@ -1,3 +1,4 @@
+import {memoryNeedsDetail} from './facts.mjs';
 import { callReaction } from '../../shared/call-life.mjs';
 import { once } from 'node:events';
 import { crisisMessage, crisisResources } from '../../shared/crisis.mjs';
@@ -103,7 +104,7 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
         await emitLocal(ctx.deterministic);
       } else {
         const providers = configuredProviders(env);
-        const lead=input.contextualLead===true&&language==='uk'&&input.opening!==true&&providers[0]!=='demo'?contextualLine(message):undefined;
+        const lead=!ctx.focus&&input.contextualLead===true&&language==='uk'&&input.opening!==true&&providers[0]!=='demo'?contextualLine(message):undefined;
         if (input.filler === true && !lead && language === 'uk' && providers[0] !== 'demo') {
           const elapsed=Number.isFinite(input.elapsedSinceSpeechMs)?Math.max(0,Math.min(1200,input.elapsedSinceSpeechMs)):0;
           fillerTimer=setTimeout(()=>{
@@ -119,6 +120,14 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
         const echoes = echoCandidates([message,...ctx.messages.filter(x=>x.role==='assistant').slice(-3).map(x=>x.content)],language);
         let questions = 0, priorText='';
         if(lead&&!echoes.has(normalize(lead))){seen.add(normalize(lead));await sendSentence(lead,true);}
+        const memoryLine=ctx.focus&&!echoes.has(normalize(ctx.focus.text))&&memoryNeedsDetail(ctx.focus,'',message)
+          ? ('Ти згадував: «'+ctx.focus.text.replace(/[«»]/gu,'').replace(/[.!?;]+$/u,'')+'».') : undefined;
+        let grounded=false;
+        const sayMemory=async()=>{
+          grounded=true;
+          qa?.({step:'grounded',provider:'local-memory',included:[ctx.focus]});
+          await sendSentence(memoryLine);
+        };
         const leadCount=count;
         let maxChunks=MAX_SENTENCES;
         // The cloud chain shares one first-sentence clock. Failures before any
@@ -127,7 +136,8 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
         for (const provider of providers) {
           if (provider === 'demo') {
             qa?.({step:'prompt',provider,included:[]});
-            if(!leadCount)await emitLocal(ctx.local());
+            if(!leadCount&&memoryLine&&!grounded){mode='local';await sayMemory();}
+            else if(!leadCount)await emitLocal(ctx.local());
             else {const [part]=new Intl.Segmenter(localeTags[language],{granularity:'sentence'}).segment(ctx.local());if(part?.segment?.trim())await sendSentence(part.segment.trim());}
             break;
           }
@@ -173,6 +183,7 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
               if (text.includes('?')) questions++;
               mode = 'live';
               clearTimeout(timer);
+              if (count===leadCount && memoryLine&&!grounded&&memoryNeedsDetail(ctx.focus,text,message))await sayMemory();
               if (count===leadCount && !/[.!?…][”»'"]*$/u.test(text)) maxChunks++;
               await sendSentence(text);
               priorText=text;

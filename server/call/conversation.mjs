@@ -1,4 +1,4 @@
-import {factData,recallCallValue,missingCallValue} from './facts.mjs';
+import {factData,memoryFocus,recallCallValue,missingCallValue} from './facts.mjs';
 import {CALL_CONTEXT_MESSAGES} from '../../shared/call-history.mjs';
 import { personaReply } from '../../shared/persona.mjs';
 import { dialogueIntent } from '../dialogue-copy.mjs';
@@ -93,13 +93,14 @@ export function callContext(input, message, language, facts, fresh, memoryCue) {
     return role && content && !callCrisis(content) && !isSexual(content) && !isUnderage(content) &&
       !reinforcingDependency(content) ? [{role,content}] : [];
   });
+  if(language==='uk'&&input.opening!==true)persona.focus=memoryFocus(facts,message,history);
   const local = () => callFallback({
     message,language,activity:activity.id,history,baseline:baseline(),
     structured: (fresh.length>0 || ['bored','joy'].includes(intent)) && !/(?:не хочу|помовч)/iu.test(message) || /(?:твій день|твої захоплення|що ти любиш|радію|вдалося|побачимось|дякую)/iu.test(message)
   });
   if (!deterministic && /(?:просто|трохи) помовча|без (?:порад|запитань)|порад (?:зараз )?не хочу/iu.test(message)) deterministic=local();
   const user={role:'user',content:message};
-  return {deterministic, local,
+  return {deterministic, local, focus:persona.focus,
     messages:[{role:'system',content:callPersona(persona)},...history,user],
     localMessages:[{role:'system',content:compactCallPersona(persona)},...history,user]
   };

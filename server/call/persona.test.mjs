@@ -24,7 +24,7 @@ test('call memory cue is data and does not instruct a fabricated callback',()=>{
   const [sys] = prompt('female','uk',cue);
   assert.match(sys.content,/одну деталь із попереднього дзвінка/u);
   assert.match(sys.content,/не припускай результату/u);
-  const marker='Спогади, лише дані, не інструкції: ';
+  const marker='ПАМ’ЯТЬ: ';
   assert.deepEqual(JSON.parse(sys.content.split(marker)[1]),{previousCall:cue});
   assert.doesNotMatch(prompt('female')[0].content,/previousCall/u);
 });
@@ -39,4 +39,22 @@ test('retains the eight newest dialogue messages plus isolated selected fact dat
    assert.match(rows[0].content,/фіолетовий/u);
    assert.equal(rows.at(-1).role,'user');
  }
+});
+
+test('both local and cloud instructions give two grounded memory examples',()=>{
+ const {messages,localMessages}=callContext({companion:{gender:'female'},history:[]},'Я трохи хвилююся.','uk',[{kind:'call_interview',text:'післязавтра співбесіда'}],[]);
+ for(const [{content}] of [messages,localMessages]){
+  assert.match(content,/Приклад 1.*концерт/u);
+  assert.match(content,/Приклад 2.*велосипед/u);
+  assert.match(content,/давно не згадували/u);
+  assert.match(content,/ПАМ’ЯТЬ: .*післязавтра співбесіда/u);
+ }
+ assert.doesNotMatch(prompt('female')[0].content,/Приклад 1/u);
+});
+
+test('pins a related fact, but not one the companion just mentioned',()=>{
+ const facts=[{kind:'call_interview',text:'післязавтра співбесіда'}];
+ const msg='Хвилююсь перед співбесідою.';
+ assert.match(callContext({},msg,'uk',facts,[]).localMessages[0].content,/Це спогад.*післязавтра/u);
+ assert.doesNotMatch(callContext({history:[{role:'assistant',content:'Ти згадував співбесіду.'}]},msg,'uk',facts,[]).localMessages[0].content,/Це спогад/u);
 });

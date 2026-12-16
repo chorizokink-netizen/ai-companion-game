@@ -257,7 +257,7 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
         }
         try {
           const searchStart=performance.now();
-          const stored=canRemember?memory.list(owner):[];
+          const stored=canRemember?memory.callFacts(owner):[];
           const memoryCue=active&&!active.ended&&!active.greeted?recentCallCue(message,stored,language):undefined;
           if(active&&!active.ended)active.greeted=true;
           const facts=selectCallFacts([],stored,message);
