@@ -8,6 +8,8 @@ import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
 import {makeBootPosters} from './scripts/boot-posters.mjs';
 
 
+import {manifestPath as manifestUrl} from './src/model-manifest.js';
+
 function offlineRelease() {
   let out,root;
   return {
@@ -65,14 +67,14 @@ function offlineRelease() {
       const modules=buildAssets.filter(path=>/^assets\/(main|Room)-.*\.js$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,avatars})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,avatars,manifestUrl})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);
       const release = {
         id: digest(Buffer.concat([html, manifest, Buffer.from(worker)])).slice(0,20),
         shellHash: digest(html),
-        manifestHash: digest(manifest),
+        manifestHash: digest(manifest), manifestUrl,
         minimalModels, modelHashes, buildAssets, avatars
       };
       await writeFile(workerPath, worker.replace('/* RELEASE */ null', JSON.stringify(release)));

@@ -1,0 +1,566 @@
+{
+  "baseline": "3253d6c optimized v8",
+  "buildManifest": "99f962dc2d5ea8c55886166c3851fc17e98fbe5e8417b17766f05896aef515b6",
+  "defaultGLB": {
+    "woman": {
+      "v8": 5954248,
+      "v9": 5828080
+    },
+    "man": {
+      "v8": 6005436,
+      "v9": 5919624
+    }
+  },
+  "variants": [
+    {
+      "gender": "woman",
+      "hair": "crop",
+      "outfit": "home",
+      "bytes": 6080936,
+      "optimizedV8Bytes": 6284560,
+      "deltaBytes": -203624,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-home.glb",
+        "woman-groom-crop.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "sweep",
+      "outfit": "home",
+      "bytes": 6076968,
+      "optimizedV8Bytes": 6278768,
+      "deltaBytes": -201800,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-home.glb",
+        "woman-groom-sweep.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "bob",
+      "outfit": "home",
+      "bytes": 5828080,
+      "optimizedV8Bytes": 5954248,
+      "deltaBytes": -126168,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-home.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "tied",
+      "outfit": "home",
+      "bytes": 6119540,
+      "optimizedV8Bytes": 6341548,
+      "deltaBytes": -222008,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-home.glb",
+        "woman-groom-tied.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "crop",
+      "outfit": "sweater",
+      "bytes": 6061216,
+      "optimizedV8Bytes": 6168580,
+      "deltaBytes": -107364,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-sweater.glb",
+        "woman-groom-crop.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "sweep",
+      "outfit": "sweater",
+      "bytes": 6057248,
+      "optimizedV8Bytes": 6162788,
+      "deltaBytes": -105540,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-sweater.glb",
+        "woman-groom-sweep.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "bob",
+      "outfit": "sweater",
+      "bytes": 5808360,
+      "optimizedV8Bytes": 5838268,
+      "deltaBytes": -29908,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-sweater.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "tied",
+      "outfit": "sweater",
+      "bytes": 6099820,
+      "optimizedV8Bytes": 6225568,
+      "deltaBytes": -125748,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-sweater.glb",
+        "woman-groom-tied.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "crop",
+      "outfit": "formal",
+      "bytes": 6034736,
+      "optimizedV8Bytes": 6160940,
+      "deltaBytes": -126204,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-formal.glb",
+        "woman-groom-crop.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "sweep",
+      "outfit": "formal",
+      "bytes": 6030768,
+      "optimizedV8Bytes": 6155148,
+      "deltaBytes": -124380,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-formal.glb",
+        "woman-groom-sweep.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "bob",
+      "outfit": "formal",
+      "bytes": 5781880,
+      "optimizedV8Bytes": 5830628,
+      "deltaBytes": -48748,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-formal.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "tied",
+      "outfit": "formal",
+      "bytes": 6073340,
+      "optimizedV8Bytes": 6217928,
+      "deltaBytes": -144588,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-formal.glb",
+        "woman-groom-tied.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "crop",
+      "outfit": "sport",
+      "bytes": 5997720,
+      "optimizedV8Bytes": 6123928,
+      "deltaBytes": -126208,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-sport.glb",
+        "woman-groom-crop.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "sweep",
+      "outfit": "sport",
+      "bytes": 5993752,
+      "optimizedV8Bytes": 6118136,
+      "deltaBytes": -124384,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-sport.glb",
+        "woman-groom-sweep.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "bob",
+      "outfit": "sport",
+      "bytes": 5744864,
+      "optimizedV8Bytes": 5793616,
+      "deltaBytes": -48752,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-sport.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "tied",
+      "outfit": "sport",
+      "bytes": 6036324,
+      "optimizedV8Bytes": 6180916,
+      "deltaBytes": -144592,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-sport.glb",
+        "woman-groom-tied.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "crop",
+      "outfit": "hoodie",
+      "bytes": 6076480,
+      "optimizedV8Bytes": 6284560,
+      "deltaBytes": -208080,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-hoodie.glb",
+        "woman-groom-crop.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "sweep",
+      "outfit": "hoodie",
+      "bytes": 6072512,
+      "optimizedV8Bytes": 6278768,
+      "deltaBytes": -206256,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-hoodie.glb",
+        "woman-groom-sweep.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "bob",
+      "outfit": "hoodie",
+      "bytes": 5823624,
+      "optimizedV8Bytes": 5954248,
+      "deltaBytes": -130624,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-hoodie.glb"
+      ]
+    },
+    {
+      "gender": "woman",
+      "hair": "tied",
+      "outfit": "hoodie",
+      "bytes": 6115084,
+      "optimizedV8Bytes": 6341548,
+      "deltaBytes": -226464,
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-hoodie.glb",
+        "woman-groom-tied.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "crop",
+      "outfit": "home",
+      "bytes": 5919624,
+      "optimizedV8Bytes": 6005436,
+      "deltaBytes": -85812,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-home.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "sweep",
+      "outfit": "home",
+      "bytes": 6172412,
+      "optimizedV8Bytes": 6335020,
+      "deltaBytes": -162608,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-home.glb",
+        "man-groom-sweep.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "bob",
+      "outfit": "home",
+      "bytes": 6172188,
+      "optimizedV8Bytes": 6335016,
+      "deltaBytes": -162828,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-home.glb",
+        "man-groom-bob.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "tied",
+      "outfit": "home",
+      "bytes": 6172200,
+      "optimizedV8Bytes": 6335020,
+      "deltaBytes": -162820,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-home.glb",
+        "man-groom-tied.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "crop",
+      "outfit": "sweater",
+      "bytes": 5900324,
+      "optimizedV8Bytes": 5929308,
+      "deltaBytes": -28984,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-sweater.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "sweep",
+      "outfit": "sweater",
+      "bytes": 6153112,
+      "optimizedV8Bytes": 6258892,
+      "deltaBytes": -105780,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-sweater.glb",
+        "man-groom-sweep.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "bob",
+      "outfit": "sweater",
+      "bytes": 6152888,
+      "optimizedV8Bytes": 6258888,
+      "deltaBytes": -106000,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-sweater.glb",
+        "man-groom-bob.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "tied",
+      "outfit": "sweater",
+      "bytes": 6152900,
+      "optimizedV8Bytes": 6258892,
+      "deltaBytes": -105992,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-sweater.glb",
+        "man-groom-tied.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "crop",
+      "outfit": "formal",
+      "bytes": 5949944,
+      "optimizedV8Bytes": 5998300,
+      "deltaBytes": -48356,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "sweep",
+      "outfit": "formal",
+      "bytes": 6202732,
+      "optimizedV8Bytes": 6327884,
+      "deltaBytes": -125152,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "man-groom-sweep.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "bob",
+      "outfit": "formal",
+      "bytes": 6202508,
+      "optimizedV8Bytes": 6327880,
+      "deltaBytes": -125372,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "man-groom-bob.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "tied",
+      "outfit": "formal",
+      "bytes": 6202520,
+      "optimizedV8Bytes": 6327884,
+      "deltaBytes": -125364,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "man-groom-tied.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "crop",
+      "outfit": "sport",
+      "bytes": 5909732,
+      "optimizedV8Bytes": 5958088,
+      "deltaBytes": -48356,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-sport.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "sweep",
+      "outfit": "sport",
+      "bytes": 6162520,
+      "optimizedV8Bytes": 6287672,
+      "deltaBytes": -125152,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-sport.glb",
+        "man-groom-sweep.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "bob",
+      "outfit": "sport",
+      "bytes": 6162296,
+      "optimizedV8Bytes": 6287668,
+      "deltaBytes": -125372,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-sport.glb",
+        "man-groom-bob.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "tied",
+      "outfit": "sport",
+      "bytes": 6162308,
+      "optimizedV8Bytes": 6287672,
+      "deltaBytes": -125364,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-sport.glb",
+        "man-groom-tied.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "crop",
+      "outfit": "hoodie",
+      "bytes": 5915556,
+      "optimizedV8Bytes": 6005436,
+      "deltaBytes": -89880,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-hoodie.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "sweep",
+      "outfit": "hoodie",
+      "bytes": 6168344,
+      "optimizedV8Bytes": 6335020,
+      "deltaBytes": -166676,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-hoodie.glb",
+        "man-groom-sweep.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "bob",
+      "outfit": "hoodie",
+      "bytes": 6168120,
+      "optimizedV8Bytes": 6335016,
+      "deltaBytes": -166896,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-hoodie.glb",
+        "man-groom-bob.glb"
+      ]
+    },
+    {
+      "gender": "man",
+      "hair": "tied",
+      "outfit": "hoodie",
+      "bytes": 6168132,
+      "optimizedV8Bytes": 6335020,
+      "deltaBytes": -166888,
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-hoodie.glb",
+        "man-groom-tied.glb"
+      ]
+    }
+  ]
+}

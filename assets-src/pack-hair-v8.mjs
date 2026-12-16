@@ -11,7 +11,8 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 
-const [input,grooms,output,faceStage]=process.argv.slice(2).map(p=>resolve(p));
+const softHairline=process.argv.includes('--soft-hairline');
+const [input,grooms,output,faceStage]=process.argv.slice(2).filter(p=>p!=='--soft-hairline').map(p=>resolve(p));
 if(!output||input===output)throw Error('Use distinct input, groom, and output directories.');
 await mkdir(output,{recursive:true});
 await Promise.all([MeshoptEncoder.ready,MeshoptDecoder.ready]);
@@ -46,7 +47,7 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
   const nodes=all.map(([,style])=>source.getRoot().listNodes().find(n=>n.getName()===style.mesh));
   if(nodes.some(n=>!n?.getMesh()))throw Error('Blender source missing a style');
   const copies=copyToDocument(d,source,nodes);
-  spec.runtimeHair='Hair_V8_RestSpace';
+  spec.runtimeHair=softHairline?'Hair_V9_RestSpace':'Hair_V8_RestSpace';
   const mount=d.createNode(spec.runtimeHair)
     .setMatrix(new Matrix4().fromArray(head.getWorldMatrix()).invert().toArray());
   head.addChild(mount);
@@ -56,7 +57,7 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
     spec.runtimeHairCardTriangles[style]=m.triangles;
     s.colorSlots=['Hair_V8_Pigment'];
     for(const p of n.getMesh().listPrimitives())p.getMaterial()
-      .setAlphaMode('MASK').setAlphaCutoff(.35).setDoubleSided(true).setRoughnessFactor(.91)
+      .setAlphaMode('MASK').setAlphaCutoff(softHairline ? .62 : .35).setDoubleSided(true).setRoughnessFactor(.91)
       .setBaseColorFactor([...new Color('#422921').toArray(),1]);
   }
   const triCount=n=>n.getMesh()?.listPrimitives().reduce((sum,p)=>sum+(p.getIndices()?.getCount()??0)/3,0)??0;
@@ -71,7 +72,7 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
   if(spec.maxRuntimeActiveTriangles>30000)throw Error(sex+' triangle budget exceeded');
 
   await d.transform(prune({keepAttributes:true,keepSolidTextures:true}),dedup(),
-    textureCompress({encoder:sharp,targetFormat:'webp',quality:86,pattern:/^Groom_Alpha$/,formats:/png/}),
+    textureCompress({encoder:sharp,targetFormat:'webp',quality:softHairline ? 80 : 86,pattern:/^Groom_Alpha$/,formats:/png/}),
     textureCompress({encoder:sharp,targetFormat:'webp',lossless:true,resize:[229,382],pattern:/^Groom_Normal$/,formats:/png/}),
     reorder({encoder:MeshoptEncoder,target:'size'}));
   const [buf,...oldBuffers]=root.listBuffers();
@@ -91,7 +92,7 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
     }
     const before=[file,outfit.file,'room.glb'].reduce((t,f)=>t+limits[f],0);
     const after=[file,outfit.file,'room.glb'].reduce((t,f)=>t+manifest.files[f].bytes,0);
-    if(after>before)throw Error(outfit.file+' exceeds v7: '+after+' > '+before);
+    if(after>before)throw Error(outfit.file+' exceeds input budget: '+after+' > '+before);
   }
   const cold=[file,spec.outfits[spec.default.outfit].file,'room.glb'].reduce((t,f)=>t+manifest.files[f].bytes,0);
   console.log(sex,`GLB ${data.length} (was ${limits[file]}); cold models: ${cold} bytes`);

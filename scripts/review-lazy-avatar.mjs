@@ -23,8 +23,18 @@ try{
  await button('Светр').tap();
  await expect.poll(()=>requests.includes('outfit-woman-sweater.glb')).toBe(true);
  await ready();
+ await button('Худі').tap();
+ await expect.poll(()=>requests.includes('outfit-woman-hoodie.glb')).toBe(true);
+ await ready();
  expect(requests.filter(f=>f==='woman.glb')).toHaveLength(1);
- expect([...new Set(requests)].sort()).toEqual(['outfit-woman-home.glb','outfit-woman-sweater.glb','woman-groom-crop.glb','woman.glb']);
+ expect([...new Set(requests)].sort()).toEqual(['outfit-woman-home.glb','outfit-woman-hoodie.glb','outfit-woman-sweater.glb','woman-groom-crop.glb','woman.glb']);
+ await button('Увійти до кімнати').tap();
+ const skip=button('Пропустити');
+ if(await skip.isVisible())await skip.tap();
+ await ready();
+ await page.reload();
+ await ready();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('tykho:avatar')).outfit)).toBe('hoodie');
  expect(errors).toEqual([]);
- console.log('Only the chosen groom/outfit fetched; body reused.');
+ console.log('Only selected assets fetched; body reused; hoodie selection survives reload.');
 }finally{await browser.close()}

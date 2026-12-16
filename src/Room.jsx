@@ -11,13 +11,14 @@ import {StaticRoomPass,roomLayer} from './StaticRoomPass.jsx'
 import {batchRoomFurniture,buildRoomVisibility} from './room-batches.js'
 import {MobileFrameBudget,pixelTiers} from './MobileFrameBudget.jsx'
 
+import {manifestPath} from './model-manifest.js'
+import {readStartupAsset} from './startup-assets.js'
+
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
 function getManifest(){
-  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=8`).then(r=>{
-    if(!r.ok)throw Error('Could not load 3D asset manifest')
-    return r.json()
-  })
+  return manifestPromise ??= readStartupAsset(`${import.meta.env.BASE_URL}${manifestPath}`).then(bytes=>JSON.parse(new TextDecoder().decode(bytes)))
+    .catch(error=>{manifestPromise=undefined;throw error})
 }
 // The portrait cinema blocking keeps the seated actor and the same television
 // in a single shot. The seat is centered between the cushion seams, with the
@@ -291,7 +292,7 @@ function ContactShade({anchor}) {
       fragmentShader="varying vec2 coord; void main(){vec2 p=coord*2.0-1.0;float fade=1.0-smoothstep(0.06,1.0,dot(p,p));gl_FragColor=vec4(0.12,0.09,0.07,0.15*fade*fade);}"/>
   </mesh>
 }
-function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail,fastLighting}){
+function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail,fastLighting,firstPass}){
   const scene=activities[activity]??activities.room
   const anchor=manifest.room.anchors[scene.anchor]
   const male=avatar?.gender==='male'||avatar?.gender==='man'
@@ -302,7 +303,7 @@ function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail,fast
   if(!preview&&activity==='tea')yaw=teaYaw
   const clip=preview||activity==='room'?(speaking?'talk':'idle'):scene.clip
   return <group position={pos} rotation={[0,yaw,0]}>
-    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={preview?'preview':activity} greeting={greeting} lowDetail={lowDetail} fastLighting={fastLighting}/>
+    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={preview?'preview':activity} greeting={greeting} lowDetail={lowDetail} fastLighting={fastLighting} firstPass={firstPass}/>
   </group>
 }
 function Ready({notify}) {
@@ -346,17 +347,17 @@ function Backdrop({manifest,activity,revision,onLoaded}){
     <LivingBackdrop/>
   </>
 }
-function Scene({avatar,activity,speaking,preview,world,roomAllowed,onFirstFrame,onLoaded,revision,contactShade,lowDetail,fastLighting}){
+function Scene({avatar,activity,speaking,preview,world,roomAllowed,onFirstFrame,onLoaded,revision,contactShade,lowDetail,fastLighting,firstPass}){
   const manifest=use(getManifest())
   return <>
-    {!world&&<Platform/>}
+    {!world&&<Platform simple={firstPass}/>}
     {roomAllowed&&<Suspense fallback={null}>
       <Backdrop manifest={manifest} activity={preview?'room':activity} revision={revision} onLoaded={onLoaded}/>
     </Suspense>}
     {world&&!preview&&activity==='movie'&&<MovieScreen/>}
     {world&&contactShade&&['room','cook','paint'].includes(activity)&&
       <ContactShade anchor={manifest.room.anchors[activities[activity].anchor].position}/>}
-    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={!world} greeting={activity==='room'&&world} lowDetail={world&&lowDetail} fastLighting={fastLighting}/>
+    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={!world} greeting={activity==='room'&&world} lowDetail={world&&lowDetail} fastLighting={fastLighting} firstPass={firstPass}/>
     <Ready notify={onFirstFrame}/>
     <CapturePortrait avatar={avatar} enabled={!world&&!fastLighting}/>
   </>
@@ -370,10 +371,10 @@ function Lights({movie,preview}) {
     <directionalLight ref={lightLayer} position={movie||preview?[3,2,-3]:[3,2.4,1.8]} color={movie||preview?'#b6d6ef':'#d7e5ef'} intensity={preview?1.35:movie?.85:.78}/>
   </>
 }
-function Platform(){
+function Platform({simple}){
   return <mesh position={[0,-.055,0]}>
     <cylinderGeometry args={[.53,.61,.105,48]}/>
-    <meshStandardMaterial color='#6b8f82' roughness={.95}/>
+    {simple?<meshBasicMaterial color='#6b8f82'/>:<meshStandardMaterial color='#6b8f82' roughness={.95}/>}
   </mesh>
 }
 class SceneBoundary extends Component {
@@ -419,18 +420,23 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
   const mobileRoom=touch&&!preview&&!globalThis.Capacitor?.isNativePlatform?.()
   // The static layer retains MSAA, but a second multisample pass for moving
   // objects costs too much on mobile WebKit. Keep the editor and desktop intact.
+  // Keep the first render small and free of costly lighting shader variants.
+  // The actual selected avatar is drawn before the portrait fades; normal
+  // resolution, lighting and soft hair edges return after that first draw.
+  const touchWeb=touch&&!globalThis.Capacitor?.isNativePlatform?.()
+  const firstPass=touchWeb&&!fullLighting
   const settings=world?(preview?portraitCamera:(activities[activity]??activities.room)):previewCamera
   return <div className="companion-canvas" data-portrait-light={preview&&portrait?'room':undefined} data-avatar-ready={avatarReady?'true':'false'} data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden',position:'relative'}} role={preview?'group':'img'}
     aria-label={preview?t('Тривимірний персонаж'):activityLabel||t('3D-кімната')}>
     <SceneBoundary fallback={<Fallback t={t}/>}>
-      <Canvas key={mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[pixelTiers.at(-1),preview?pixelTiers[0]:pixelRatio]} shadows={false}
+      <Canvas key={mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[pixelTiers.at(-1),firstPass?.68:preview?pixelTiers[0]:pixelRatio]} shadows={false}
         style={{width:'100%',height:'100%',touchAction:'auto'}}
-        gl={{alpha:false,antialias:!mobileRoom,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
+        gl={{alpha:false,antialias:!mobileRoom&&!touchWeb,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
         <color attach="background" args={[!world?'#36564e':'#625950']}/>
         <MobileFrameBudget enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
         <Frame settings={settings} revision={revision}/><Lights preview={!world} movie={world&&!preview&&activity==='movie'}/>
         <Suspense fallback={null}>
-          <Scene avatar={avatar} activity={activity} speaking={speaking} preview={preview} world={world} roomAllowed={roomAllowed&&wantsRoom} onFirstFrame={onFirstFrame} onLoaded={onLoaded} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80} fastLighting={(!world&&touch&&!fullLighting)||(world&&mobileRoom&&pixelRatio<=.68)}/>
+          <Scene avatar={avatar} activity={activity} speaking={speaking} preview={preview} world={world} roomAllowed={roomAllowed&&wantsRoom} onFirstFrame={onFirstFrame} onLoaded={onLoaded} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80} firstPass={firstPass} fastLighting={(!world&&touch&&!fullLighting)||(world&&mobileRoom&&pixelRatio<=.68)}/>
         </Suspense>
         {world&&!preview&&<StaticRoomPass revision={revision}/>}
       </Canvas>
