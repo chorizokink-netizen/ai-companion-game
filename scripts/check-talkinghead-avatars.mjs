@@ -102,9 +102,23 @@ for(const cast of ['mira','marko']){
     colorsOfTeeth.add(Math.round(1000*palette[i]))
   }
   assert.ok(gingiva>35&&colorsOfTeeth.size>20,'flat or missing oral detail')
-  if(cast==='mira')assert.ok(skin.getMesh().listPrimitives()[0].getMaterial().getNormalTexture(),'missing pore normal')
+  const skinMaterial=skin.getMesh().listPrimitives()[0].getMaterial();
+  assert.ok(skinMaterial.getBaseColorTexture(),'missing sRGB base-color atlas')
+  assert.ok(skinMaterial.getRoughnessFactor()>=.5&&skinMaterial.getRoughnessFactor()<=.65)
+  assert.equal(skinMaterial.getMetallicFactor(),0)
+  assert.deepEqual(skinMaterial.getEmissiveFactor(),[0,0,0])
+  assert.equal(skinMaterial.getEmissiveTexture(),null)
+  assert.ok(skinMaterial.getNormalTexture()&&skinMaterial.getNormalScale()<=1,'missing or amplified skin normal')
+  const groom=meshes.find(n=>n.getName().startsWith('Hair_')).getMesh().listPrimitives().map(p=>p.getMaterial())
+  assert.ok(groom.some(m=>m.getAlphaMode()==='BLEND'&&m.getBaseColorTexture()))
+  for(const m of groom.filter(x=>x.getAlphaMode()==='MASK'))assert.equal(m.getAlphaCutoff(),.5)
+  const neck=nodes.get(cast==='mira'?'Mira_Neckline_Seam':'Marko_Crewneck_Binding')
+  assert.ok(neck?.getSkin()&&neck.getMesh().listPrimitives()[0].getAttribute('WEIGHTS_0'),'missing skinned neckline')
+  if(cast==='mira')assert.ok(nodes.get('Mira_Scalp_Lining')?.getSkin(),'missing fitted crown lining')
   assert.ok(meshes.some(n=>n.getName().startsWith('Outfit_')&&n.getSkin()))
   audit.push({cast,bytes:payload.length,sha256:createHash('sha256').update(payload).digest('hex'),
+    skin:{roughness:skinMaterial.getRoughnessFactor(),metalness:skinMaterial.getMetallicFactor(),normalScale:skinMaterial.getNormalScale(),emissive:skinMaterial.getEmissiveFactor()},
+    hairAlpha:groom.map(m=>({mode:m.getAlphaMode(),cutoff:m.getAlphaMode()==='MASK'?m.getAlphaCutoff():null})),
     articulation:articulation(skin,cast),mixamoBoneCount:bones.length,referenceWorldBasisMaxDegrees:angle,morphCounts:{arkit:weights.length,oculus:visemes.length}})
 }
 console.log(JSON.stringify(audit,null,2))
