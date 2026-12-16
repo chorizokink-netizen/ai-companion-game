@@ -292,7 +292,9 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        const raisedElbow=head.armature.getObjectByName('RightForeArm');
        const palm=head.armature.getObjectByName('RightHandMiddle1');
        const handPos=raisedHand?.position.clone(),elbowPos=raisedElbow?.position.clone();
-       const shoulders=import.meta.env.MODE==='review'?['LeftArm','RightArm'].map(name=>head.armature.getObjectByName(name)):null;
+       // The dedicated motion review needs bone projections; the FPS probe does not.
+       const motionReview=import.meta.env.MODE==='review'&&window.__callMotionReview===true;
+       const shoulders=motionReview?['LeftArm','RightArm'].map(name=>head.armature.getObjectByName(name)):null;
        const probePoint=new Vector3();
        let blinkCount=0,wasBlinking=false;
        let waved=false,waveOn=true,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
@@ -361,18 +363,20 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            canvas.__callMouthProbe={rigReady:true,source:open>.08?'viseme':'idle',viseme,open};
            canvas.__callOrbit=view&&{...view};
            canvas.__callHeadFramed=!waveOn&&head.cameraClock>=1000;
-           const hand=raisedHand?.getWorldPosition(handPos).project(head.camera);
-           const isBlinking=(head.getValue('eyeBlinkLeft')??0)>.55;
-           if(isBlinking&&!wasBlinking)blinkCount++;
-           wasBlinking=isBlinking;
-           canvas.__callExpression={browInnerUp:head.getValue('browInnerUp')??0,view:head.viewName,
-             radius:head.camera.position.distanceTo(head.controls.target),hand:hand&&[hand.x,hand.y],
-             headX:head.getValue('headRotateX')??0,headZ:head.getValue('headRotateZ')??0,
-             blinkCount,gazeOverride:head.getFixedValue('eyesRotateY'),...bridge.current?.expression(),
-             shoulders:shoulders?.map(bone=>bone?.getWorldPosition(probePoint).project(head.camera).y),
-             gaze:(head.getValue('eyeLookOutLeft')??0)-(head.getValue('eyeLookInLeft')??0)};
-
-
+           const expression={browInnerUp:head.getValue('browInnerUp')??0,view:head.viewName};
+           if(motionReview){
+             const hand=raisedHand?.getWorldPosition(handPos).project(head.camera);
+             const isBlinking=(head.getValue('eyeBlinkLeft')??0)>.55;
+             if(isBlinking&&!wasBlinking)blinkCount++;
+             wasBlinking=isBlinking;
+             Object.assign(expression,{
+               radius:head.camera.position.distanceTo(head.controls.target),hand:hand&&[hand.x,hand.y],
+               headX:head.getValue('headRotateX')??0,headZ:head.getValue('headRotateZ')??0,
+               blinkCount,gazeOverride:head.getFixedValue('eyesRotateY'),...bridge.current?.expression(),
+               shoulders:shoulders?.map(bone=>bone?.getWorldPosition(probePoint).project(head.camera).y),
+               gaze:(head.getValue('eyeLookOutLeft')??0)-(head.getValue('eyeLookInLeft')??0)});
+           }
+           canvas.__callExpression=expression;
          }
          if(!firstDraw){
            firstDraw=true;
