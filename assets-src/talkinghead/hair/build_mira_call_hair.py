@@ -6,7 +6,7 @@ The resulting unskinned replacement uses the avatar's bind coordinates, exactly 
 import bpy
 import sys
 import random
-from math import sin,cos,pi,radians,sqrt
+from math import sin,cos,pi,radians,sqrt,acos,atan2
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from pathlib import Path
@@ -39,7 +39,7 @@ def face(idx,mat=0):
 def bound(angle,style):
     # The pony exposes the ear and draws its sideburn back into the nape.
     deg=abs((angle+pi)%(2*pi)-pi)*180/pi
-    limits=[(0,59),(20,60),(36,64),(55,68),(70,73),(84,77),(100,87),(118,111),(140,140),(160,147),(180,149)]
+    limits=[(0,68.3),(14,68.2),(32,66.1),(43,66.15),(56,70.2),(70,77.4),(82,80.8),(94,84.8),(106,94),(118,111),(140,140),(160,147),(180,149)]
     if style=='shoulder-waves':
         limits=[(0,60),(20,60),(36,65),(55,72),(70,86),(85,98),(115,114),(135,137),(155,144),(180,146)]
     slopes=[]
@@ -52,6 +52,9 @@ def bound(angle,style):
         if deg<=xx:
             d=xx-x;v=(deg-x)/d;v2=v*v;v3=v2*v
             pitch=(2*v3-3*v2+1)*y+(v3-2*v2+v)*d*slopes[i]+(-2*v3+3*v2)*yy+(v3-v2)*d*slopes[i+1]
+            if style=='low-ponytail':
+                # Low asymmetric widow sweep, then a soft temple recession.
+                return radians(pitch+1.6*sin(angle+.18)*max(0.,cos(angle)) + .8*sin(3*angle+.6)*max(0.,cos(angle))**2)
             return radians(pitch + 2.8*sin(angle)*max(0.,cos(angle)) + .58*sin(3*angle+.48)*max(0.,cos(angle))**2)
     return radians(limits[-1][1])
 def scalp(t,a,style):
@@ -64,10 +67,87 @@ def scalp(t,a,style):
     # Corrugation follows fiber direction, not horizontal rows; feather the
     # root's actual shell into the surface, then veil it with tapered fibers.
     volume=(.005+.005*sin(pi*t*.8))*(.26+.74*smooth(min(1.,(1-t)*9)))
-    volume+=.00070*sin(47*a+.96*t)*max(0.,sin(pi*t))**.80
+    if style=='low-ponytail':
+        edge=max(0.,sin(pi*t))**.66
+        # The front is not a lifted helmet lip: the closed roots hug the
+        # forehead, with a little asymmetrical brushed volume behind them.
+        bias=.5+.5*sin(2.6*a+.8)
+        volume=(.0028+.0037*edge+.0026*bias*max(0.,direction.z))*lerp(.30,1.,smooth(min(1.,(1-t)*12)))
+        x=(pt.x-.011*sin((pt.y+.085)*14.4))
+        volume+=.0007*sin(2300*x+2.1*sin(17*x))*edge
+    else:
+        volume+=.00070*sin(47*a+.96*t)*max(0.,sin(pi*t))**.80
     return pt+direction*volume
+def swept_strokes():
+    # Project hand-groomed front-to-nape arcs onto the opaque fitted shell.
+    # These are actual tapered slim ribbons, with seams oriented along the
+    # brushing direction instead of the radial tessellation of the scalp.
+    def to_shell(d):
+        h=Vector((d.x/.078,d.y/.102,d.z/.105)).normalized()
+        theta=acos(max(-1.,min(1.,h.z)));heading=atan2(h.x,-h.y)
+        aa=heading
+        for _ in range(4):
+            t=min(1.,theta/bound(aa,'low-ponytail'))
+            mapped=aa+.20*sin(pi*t)*(1+.24*cos(aa))-.11*(1-t)*sin(aa)
+            aa+=heading-mapped
+        t=min(.999,theta/bound(aa,'low-ponytail'))
+        return scalp(t,aa,'low-ponytail')
+    for j in range(101):
+        angle=lerp(-1.43,1.43,(j+rng.uniform(.15,.83))/101)
+        p0=scalp(.986,angle,'low-ponytail')-P
+        spin=atan2(p0.z,-p0.y)
+        radius=sqrt(p0.z*p0.z+p0.y*p0.y)
+        sgn=(1 if p0.x>=0 else -1)
+        width=rng.uniform(.00021,.00065);gain=rng.uniform(.89,1.55)
+        start=rng.uniform(.005,.074);end=rng.uniform(.78,.992)
+        old=None
+        for i in range(26):
+            u=i/25;t=lerp(start,end,u)
+            roll=spin + (2.76-spin)*t
+            x=p0.x*(1-.38*t*t)+.014*sin(pi*t)*(.75+.25*cos(2*angle))+.010*t*t*t
+            y=-radius*cos(roll)
+            z=radius*sin(roll)
+            span=width*(.12+.88*sin(pi*u)**.58)
+            row=[]
+            for w in (-1,0,1):
+                p=to_shell(Vector((x+w*span,y,z)))
+                p+=(p-P).normalized()*(.00065+.00046*(w==0))*sin(pi*u)**.41
+                row.append(add(p,gain*(1.12 if w==0 else .86),.040))
+            if old:
+                for k in range(2):face((old[k],row[k],row[k+1],old[k+1]))
+            old=row
+    # Wider softly raised groupings break up the orbital silhouette.
+    # Shape follows the same back-combed routing as fine individual fibers.
+    for j in range(13):
+        angle=lerp(-1.35,1.35,(j+.23)/13)
+        p0=scalp(.986,angle,'low-ponytail')-P
+        spin=atan2(p0.z,-p0.y)
+        radius=sqrt(p0.z*p0.z+p0.y*p0.y)
+        width=.0023+.0012*max(0.,cos(2*angle+.4))
+        start=.016+.040*max(0.,sin(5*angle+.9))
+        end=.71+.11*max(0.,cos(3*angle+.7))
+        old=None
+        for i in range(29):
+            u=i/28;t=lerp(start,end,u)
+            roll=spin + (2.76-spin)*t
+            x=p0.x*(1-.38*t*t)+.014*sin(pi*t)*(.75+.25*cos(2*angle))+.010*t*t*t
+            y=-radius*cos(roll)
+            z=radius*sin(roll)
+            weight=sin(pi*u)**.5
+            span=width*(.08+.92*weight)
+            row=[]
+            for w in (-1,-.60,-.28,0,.28,.60,1):
+                p=to_shell(Vector((x+w*span,y,z)))
+                lobe=max(0.,1-w*w)
+                height=(.00023+.00134*lobe)*weight
+                p+=(p-P).normalized()*height
+                pigment=1.02+.31*lobe+.09*sin(w*19+j)*weight
+                row.append(add(p,pigment,.035))
+            if old:
+                for k in range(6):face((old[k],row[k],row[k+1],old[k+1]))
+            old=row
 def cap(style):
-    n=116;rows=22
+    n,rows=(152,28) if style=='low-ponytail' else (116,22)
     top=add(scalp(0,0,style),1.02)
     rings=[]
     for i in range(1,rows+1):
@@ -77,7 +157,13 @@ def cap(style):
             angle=2*pi*j/n
             pigment=1+.22*sin(32*angle+1.4*t)+.13*sin(65*angle-1.6*t)+.11*sin(13*angle+1.3*t)
             pigment*=1-.28*smooth(max(0.,(t-.84)/.16))
-            row.append(add(scalp(t,angle,style),pigment,.025*cos(11*angle)))
+            p=scalp(t,angle,style)
+            if style=='low-ponytail':
+                x=p.x-.014*sin(pi*min(1.,max(0.,(p.y+.15)/.20)))
+                q=x*(1+.35*max(0.,p.y*.65))-.004*cos(6*x+19*p.y)
+                pigment=1.04+.16*sin(850*q+cos(110*q))+ .085*sin(2130*q+.30*sin(25*p.y))+.11*sin(360*q)
+                pigment*=1-.16*smooth(max(0.,(t-.91)/.09))
+            row.append(add(p,pigment,.025*cos(11*angle)))
         rings.append(row)
     for j in range(n):face((top,rings[0][j],rings[0][(j+1)%n]))
     for cur,nxt in zip(rings,rings[1:]):
@@ -85,6 +171,9 @@ def cap(style):
             k=(j+1)%n;face((cur[j],nxt[j],nxt[k],cur[k]))
     # Individually tapered, tiny dry surface strands. The solid scalp still
     # writes depth behind them, so no transparent fringe can show a halo.
+    if style=='low-ponytail':
+        swept_strokes()
+        return
     for j in range(72):
         angle=2*pi*(j+rng.uniform(-.28,.28))/72
         begin=rng.uniform(.09,.48);end=rng.uniform(.91,.993);width=rng.uniform(.0028,.0068)
@@ -126,7 +215,38 @@ def lock(points,widths,depths,seed,sections=24,sides=8,pigment=1.0,mat=0,axis='f
         else:face(tuple(reversed(r)),mat)
         row=r
     face(tuple(row),mat)
+def temple_wisps():
+    # Discreet warm baby hairs, flowing back before the ear; a small
+    # handful trace the temple instead of producing another solid sideburn.
+    for sign in (-1,1):
+        for j in range(3):
+            a=sign*(.68+j*.14)
+            start=scalp(.897,a-sign*.064,'low-ponytail')
+            edge=scalp(.989,a,'low-ponytail')
+            guess=[edge+Vector((sign*.0017,-.0025,-.004)),
+                  edge+Vector((sign*.0031,-.0025,-.011-.0013*j)),
+                  edge+Vector((sign*.0059,.0019,-.016-.0015*j))]
+            strand=[start,edge]
+            for k,v in enumerate(guess):
+                loc,normal,_,_=tree.find_nearest(v)
+                if normal.dot(v-P)<0:normal=-normal
+                strand.append(loc+normal*(.0011-.00023*k))
+            w=.00108-.00020*j
+            lock(strand,[w*.49,w,w*.69,w*.36,.000083],
+                [w*.41,w*.55,w*.55,w*.29,.000066],j,16,6,.83+.14*j)
+        for j in range(13):
+            a=sign*lerp(.66,1.39,(j+.18)/13)
+            root=scalp(.939,a,'low-ponytail')
+            skin_edge=scalp(.998,a+sign*.022,'low-ponytail')
+            length=lerp(.0025,.011,max(0.,sin(pi*j/13)))*rng.uniform(.8,1.17)
+            p2=scalp(1.013,a+sign*.049,'low-ponytail')+Vector((sign*.0001,-.00068,-length*.48))
+            p3=p2+Vector((sign*.0009,.0021,-length*.46))
+            width=rng.uniform(.00014,.00038)
+            lock([root,skin_edge,p2,p3],[width*.64,width,width*.48,.000042],
+                [width*.42,width*.73,width*.31,.000036],j,11,5,rng.uniform(.73,1.17))
 def hairline(style):
+    if style=='low-ponytail':
+        temple_wisps()
     # Fine, solid baby hairs rooted below the visible shell transition;
     # no broad alpha plane in between the cheek and the actual hair.
     for j in range(52):
@@ -263,7 +383,13 @@ if pre:
     scene.view_settings.view_transform='AgX';scene.render.image_settings.file_format='JPEG'
     cam=bpy.data.cameras.new('Call');cam.lens=58
     o=bpy.data.objects.new('Call',cam);scene.collection.objects.link(o);scene.camera=o
-for style in ('low-ponytail','shoulder-waves'):
+styles=('low-ponytail',) if '--pony-only' in a else ('low-ponytail','shoulder-waves')
+for style in styles:
+    if style=='shoulder-waves':
+        # Preserve the accepted waves exactly: their original branch build
+        # started after 966 deterministic RNG draws from the former pony.
+        rng.seed(3107)
+        for _ in range(966):rng.random()
     ob=make(style)
     if pre:
         for deg in (0,40,-60,60):

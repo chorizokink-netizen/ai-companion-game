@@ -2,7 +2,7 @@
   "mira": {
     "versionedSelectedRequests": [
       "/avatars/mira.glb?v=be3b2c26f5f2",
-      "/avatars/mira-hair-low-ponytail.glb?v=fb101f2e0675",
+      "/avatars/mira-hair-low-ponytail.glb?v=6e11f4295783",
       "/avatars/mira-hair-shoulder-waves.glb?v=e10971f61b7c"
     ],
     "defaultRestored": true,
@@ -12,8 +12,8 @@
   "marko": {
     "versionedSelectedRequests": [
       "/avatars/marko.glb?v=e1683d01aad4",
-      "/avatars/marko-hair-side-sweep.glb?v=132fc9dd5c7f",
-      "/avatars/marko-hair-brushed-back.glb?v=a39a01951140"
+      "/avatars/marko-hair-side-sweep.glb?v=246aa87555ba",
+      "/avatars/marko-hair-brushed-back.glb?v=5c63bac46aa4"
     ],
     "defaultRestored": true,
     "canvasUnchanged": true,

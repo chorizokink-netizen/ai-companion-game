@@ -10,14 +10,14 @@
   ],
   "cast": {
     "mira": {
-      "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+      "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
       "room": "http://127.0.0.1:4180/backgrounds/mira-evening-v3@3x.webp",
       "options": {
         "low-ponytail": {
           "front": {
-            "rise": -0.22814984973788022,
+            "rise": -0.23398945316461628,
             "yaw": 0,
-            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
             "orbit": {
               "yaw": 0,
               "pitch": 0,
@@ -30,9 +30,9 @@
             "dpr": 3
           },
           "three-quarter": {
-            "rise": -0.22906490140198654,
+            "rise": -0.23328038433865328,
             "yaw": -46,
-            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
             "orbit": {
               "yaw": -46,
               "pitch": 0,
@@ -45,9 +45,9 @@
             "dpr": 3
           },
           "wave": {
-            "rise": 0.22008091092261073,
+            "rise": 0.23593815584056088,
             "yaw": 0,
-            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
             "orbit": {
               "yaw": 0,
               "pitch": 0,
@@ -60,9 +60,9 @@
             "dpr": 3
           },
           "left-limit": {
-            "rise": -0.2299447784087646,
+            "rise": -0.23265103260581832,
             "yaw": -60,
-            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
             "orbit": {
               "yaw": -60,
               "pitch": 0,
@@ -75,9 +75,9 @@
             "dpr": 3
           },
           "right-limit": {
-            "rise": -0.23035434016624712,
+            "rise": -0.23231448234287055,
             "yaw": 60,
-            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
             "orbit": {
               "yaw": 60,
               "pitch": 0,
@@ -91,9 +91,9 @@
           },
           "sweater": {
             "wave": {
-              "rise": 0.23072367588915577,
+              "rise": 0.191258819515999,
               "yaw": 0,
-              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+              "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
               "orbit": {
                 "yaw": 0,
                 "pitch": 0,
@@ -106,9 +106,9 @@
               "dpr": 3
             },
             "shrug": {
-              "rise": -0.21587057049894698,
+              "rise": -0.21711296543571112,
               "yaw": 0,
-              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+              "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
               "orbit": {
                 "yaw": 0,
                 "pitch": 0,
@@ -123,9 +123,9 @@
           },
           "plaid": {
             "wave": {
-              "rise": 0.23186223324302713,
+              "rise": 0.23041155527721058,
               "yaw": 0,
-              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+              "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
               "orbit": {
                 "yaw": 0,
                 "pitch": 0,
@@ -138,9 +138,9 @@
               "dpr": 3
             },
             "shrug": {
-              "rise": -0.21638028691912892,
+              "rise": -0.21681323657702967,
               "yaw": 0,
-              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+              "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
               "orbit": {
                 "yaw": 0,
                 "pitch": 0,
@@ -156,9 +156,9 @@
         },
         "shoulder-waves": {
           "front": {
-            "rise": -0.23117771200205672,
+            "rise": -0.23125655692325298,
             "yaw": 0,
-            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
             "orbit": {
               "yaw": 0,
               "pitch": 0,
@@ -171,9 +171,9 @@
             "dpr": 3
           },
           "three-quarter": {
-            "rise": -0.231193257088544,
+            "rise": -0.23127000246413,
             "yaw": -46,
-            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
             "orbit": {
               "yaw": -46,
               "pitch": 0,
@@ -186,9 +186,9 @@
             "dpr": 3
           },
           "wave": {
-            "rise": 0.23338711902674603,
+            "rise": 0.2215545246844517,
             "yaw": 0,
-            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
             "orbit": {
               "yaw": 0,
               "pitch": 0,
@@ -201,9 +201,9 @@
             "dpr": 3
           },
           "left-limit": {
-            "rise": -0.2312142078884516,
+            "rise": -0.23148614863572514,
             "yaw": -60,
-            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
             "orbit": {
               "yaw": -60,
               "pitch": 0,
@@ -216,9 +216,9 @@
             "dpr": 3
           },
           "right-limit": {
-            "rise": -0.23126295638321515,
+            "rise": -0.2314902150659548,
             "yaw": 60,
-            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
             "orbit": {
               "yaw": 60,
               "pitch": 0,
@@ -232,41 +232,9 @@
           },
           "sweater": {
             "wave": {
-              "rise": 0.24288726634857083,
+              "rise": 0.20203118231829142,
               "yaw": 0,
-              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
-              "orbit": {
-                "yaw": 0,
-                "pitch": 0,
-                "zoom": 1
-              },
-              "backing": [
-                1170,
-                2532
-              ],
-              "dpr": 3
-            },
-            "shrug": {
-              "rise": -0.21669699344826276,
-              "yaw": 0,
-              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
-              "orbit": {
-                "yaw": 0,
-                "pitch": 0,
-                "zoom": 1
-              },
-              "backing": [
-                1170,
-                2532
-              ],
-              "dpr": 3
-            }
-          },
-          "plaid": {
-            "wave": {
-              "rise": 0.22594574467667572,
-              "yaw": 0,
-              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+              "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
               "orbit": {
                 "yaw": 0,
                 "pitch": 0,
@@ -281,7 +249,39 @@
             "shrug": {
               "rise": -0.21669942284810562,
               "yaw": 0,
-              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+              "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            }
+          },
+          "plaid": {
+            "wave": {
+              "rise": 0.24522275701085894,
+              "yaw": 0,
+              "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            },
+            "shrug": {
+              "rise": -0.21669942284810562,
+              "yaw": 0,
+              "armature": "ac55f579-f19e-4886-ad83-2b09ce87bb68",
               "orbit": {
                 "yaw": 0,
                 "pitch": 0,
@@ -308,14 +308,14 @@
       "errors": []
     },
     "marko": {
-      "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+      "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
       "room": "http://127.0.0.1:4180/backgrounds/marko-evening-v3@3x.webp",
       "options": {
         "side-sweep": {
           "front": {
-            "rise": -0.23383440416143486,
+            "rise": -0.23692129915199178,
             "yaw": 0,
-            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
             "orbit": {
               "yaw": 0,
               "pitch": 0,
@@ -328,9 +328,9 @@
             "dpr": 3
           },
           "three-quarter": {
-            "rise": -0.2333075654863177,
+            "rise": -0.23554671035293662,
             "yaw": -46,
-            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
             "orbit": {
               "yaw": -46,
               "pitch": 0,
@@ -343,9 +343,9 @@
             "dpr": 3
           },
           "wave": {
-            "rise": 0.24242774269911505,
+            "rise": 0.23714003039899656,
             "yaw": 0,
-            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
             "orbit": {
               "yaw": 0,
               "pitch": 0,
@@ -358,9 +358,9 @@
             "dpr": 3
           },
           "left-limit": {
-            "rise": -0.23276741687193447,
+            "rise": -0.23424609070506253,
             "yaw": -60,
-            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
             "orbit": {
               "yaw": -60,
               "pitch": 0,
@@ -373,9 +373,9 @@
             "dpr": 3
           },
           "right-limit": {
-            "rise": -0.23237090912068714,
+            "rise": -0.23350873207758938,
             "yaw": 60,
-            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
             "orbit": {
               "yaw": 60,
               "pitch": 0,
@@ -389,9 +389,9 @@
           },
           "hoodie": {
             "wave": {
-              "rise": 0.2417545306365363,
+              "rise": 0.19614304253017778,
               "yaw": 0,
-              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
               "orbit": {
                 "yaw": 0,
                 "pitch": 0,
@@ -404,9 +404,9 @@
               "dpr": 3
             },
             "shrug": {
-              "rise": -0.21725471400556629,
+              "rise": -0.21785810704963948,
               "yaw": 0,
-              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
               "orbit": {
                 "yaw": 0,
                 "pitch": 0,
@@ -421,9 +421,9 @@
           },
           "turtleneck": {
             "wave": {
-              "rise": 0.18440343490082234,
+              "rise": 0.1022415052072072,
               "yaw": 0,
-              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
               "orbit": {
                 "yaw": 0,
                 "pitch": 0,
@@ -436,9 +436,9 @@
               "dpr": 3
             },
             "shrug": {
-              "rise": -0.2166612869118314,
+              "rise": -0.21719624159284256,
               "yaw": 0,
-              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
               "orbit": {
                 "yaw": 0,
                 "pitch": 0,
@@ -454,9 +454,9 @@
         },
         "brushed-back": {
           "front": {
-            "rise": -0.23125575676475785,
+            "rise": -0.2317071865295951,
             "yaw": 0,
-            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
             "orbit": {
               "yaw": 0,
               "pitch": 0,
@@ -469,9 +469,9 @@
             "dpr": 3
           },
           "three-quarter": {
-            "rise": -0.23125592009625606,
+            "rise": -0.23157801053207594,
             "yaw": -46,
-            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
             "orbit": {
               "yaw": -46,
               "pitch": 0,
@@ -484,9 +484,9 @@
             "dpr": 3
           },
           "wave": {
-            "rise": 0.24139428077940162,
+            "rise": 0.23201258435298344,
             "yaw": 0,
-            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
             "orbit": {
               "yaw": 0,
               "pitch": 0,
@@ -499,9 +499,9 @@
             "dpr": 3
           },
           "left-limit": {
-            "rise": -0.2313310568144834,
+            "rise": -0.23127210574357937,
             "yaw": -60,
-            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
             "orbit": {
               "yaw": -60,
               "pitch": 0,
@@ -514,9 +514,9 @@
             "dpr": 3
           },
           "right-limit": {
-            "rise": -0.2314719918858401,
+            "rise": -0.23141018618913223,
             "yaw": 60,
-            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
             "orbit": {
               "yaw": 60,
               "pitch": 0,
@@ -530,9 +530,9 @@
           },
           "hoodie": {
             "wave": {
-              "rise": 0.24398478985634564,
+              "rise": 0.15072486493179915,
               "yaw": 0,
-              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
               "orbit": {
                 "yaw": 0,
                 "pitch": 0,
@@ -547,7 +547,7 @@
             "shrug": {
               "rise": -0.21669870012616688,
               "yaw": 0,
-              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
               "orbit": {
                 "yaw": 0,
                 "pitch": 0,
@@ -562,9 +562,9 @@
           },
           "turtleneck": {
             "wave": {
-              "rise": 0.23154045751653962,
+              "rise": 0.1537069187932909,
               "yaw": 0,
-              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
               "orbit": {
                 "yaw": 0,
                 "pitch": 0,
@@ -579,7 +579,7 @@
             "shrug": {
               "rise": -0.21669870012616688,
               "yaw": 0,
-              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "armature": "fc34bf11-8261-46e9-84d6-1c9aed7ca105",
               "orbit": {
                 "yaw": 0,
                 "pitch": 0,
