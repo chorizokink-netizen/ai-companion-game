@@ -1,15 +1,14 @@
 import React, {Suspense, useEffect, useLayoutEffect, useMemo, useRef} from 'react'
-import {useFrame, useLoader} from '@react-three/fiber'
+import {useFrame, useLoader, useThree} from '@react-three/fiber'
 import {AnimationMixer, Color, MathUtils, Skeleton} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js'
 
-import {makeHairCards} from './HairCards.js'
 import {makeSeatedTea} from './tea-pose.js'
 import {makeMovieWatch} from './movie-pose.js'
 import {finishEyeMaterial} from './EyeFinish.js'
-import {adultGeometry, fullerMaleBrows, stubbleColor, stubbleFunctions} from './male-profile.js'
+import {adultGeometry} from './male-profile.js'
 
 const loadLod=()=>import('./avatar-lod.js')
 
@@ -20,7 +19,7 @@ const actionClips={movie:'watch_movie',cook:'cook',paint:'paint',game:'board_gam
 const white=new Color('white')
 const asset=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 
-function skinFinish(mat,male){
+function skinFinish(mat){
   mat.roughness=.61
   mat.roughnessMap=null
   mat.metalness=0
@@ -47,7 +46,6 @@ function skinFinish(mat,male){
           return (1.0-smoothstep(0.04,0.36,length(f))) * (0.50+seed*0.50)
             * (1.0-smoothstep(0.24,0.93,footprint));
         }
-        ${male?stubbleFunctions:''}
       `)
       .replace('#include <color_fragment>',`#include <color_fragment>
       vec3 p = vSkinRest;
@@ -64,7 +62,6 @@ function skinFinish(mat,male){
                     smoothstep(0.91,1.0,p.y) * (1.0-smoothstep(1.18,1.24,p.y));
       float skinBlush = max(cheeks*0.52,hands*0.33);
       diffuseColor.rgb *= mix(vec3(1.0),vec3(1.11,0.86,0.87),skinBlush)*(1.0-0.043*pore);
-      ${male?stubbleColor:''}
       // Socks follow the fitted skin and its toe deformers, avoiding slide or gaps.
       #ifdef AVATAR_DISTANT
       float rib = 0.92, weave = 0.97;
@@ -98,7 +95,7 @@ function skinFinish(mat,male){
                      * vec3(0.18,0.060,0.029) * (grazing*grazing+skinBlush*0.25) * (1.0-sock);
       #include <opaque_fragment>`)
   }
-  mat.customProgramCacheKey=()=>male?'skin-pores-stubble-m-v5':'skin-pores-diffusion-f-v4'
+  mat.customProgramCacheKey=()=> 'skin-pores-diffusion-v6'
 }
 
 function homeFabricFinish(mat){
@@ -137,7 +134,7 @@ function dyeFinish(mat,slot){
         vec4 dyedTexel = texture2D(map, vMapUv);
         float thread = dot(dyedTexel.rgb, vec3(0.2126,0.7152,0.0722));
         ${slot==='hair'
-          ? 'float shade = 0.43 + 0.63 * pow(clamp(2.6 * thread, 0.0, 1.0), 0.47);'
+          ? 'float shade = 0.38 + 1.04 * pow(clamp(3.0 * thread, 0.0, 1.0), 0.57);'
           : 'float shade = 0.30 + 0.80 * sqrt(clamp(1.7 * thread, 0.0, 1.0));'}
         diffuseColor *= vec4(vec3(shade), dyedTexel.a);
       #endif
@@ -148,14 +145,12 @@ function dyeFinish(mat,slot){
 
 function pick(table,value,fallback){return Object.hasOwn(table,value)?table[value]:table[fallback]}
 
-function buildActor(character,outfit,spec,style,outfitSpec,male){
+function buildActor(character,outfit,spec,style,outfitSpec,male,multisample){
   const scene=cloneRig(character.scene)
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
   const ownedMaterials=[],ownedGeometry=[],tints={skin:[],hair:[],clothes:[]}
-  const defaultHair=scene.getObjectByName(spec.hairStyles[spec.default.hair].mesh)
   const defaultOutfit=scene.getObjectByName(spec.outfits[spec.default.outfit].mesh)
-  defaultHair?.removeFromParent()
   defaultOutfit?.removeFromParent()
   const skeletons=new Set()
   const shareSkeleton=(joints,inverses)=>{
@@ -177,28 +172,33 @@ function buildActor(character,outfit,spec,style,outfitSpec,male){
       const joints=rig.bones.map(b=>bones.get(b.name))
       if(joints.some(b=>!b))throw Error('Missing matching avatar joint for '+o.name)
       o.bind(shareSkeleton(joints,rig.boneInverses),o.bindMatrix)
-      if(male&&type==='clothes'){o.geometry=adultGeometry(o.geometry,false);ownedGeometry.push(o.geometry)}
+      if(male&&type==='clothes'){o.geometry=adultGeometry(o.geometry);ownedGeometry.push(o.geometry)}
     })
     body.parent.add(target)
     return target
   }
   bind(outfit.scene.getObjectByName(outfitSpec.mesh),'clothes')
-  const {hair,depth}=makeHairCards(scene,bones.get('Head'),style,male)
-  dyeFinish(hair.material,'hair')
-  ownedMaterials.push(hair.material,depth);ownedGeometry.push(hair.geometry);tints.hair.push(hair.material)
-  const fitted=outfit.scene.getObjectByName(outfitSpec.fittedSkinMesh)
-  body.geometry=male?adultGeometry(fitted.geometry,true):fitted.geometry
-  if(male)ownedGeometry.push(body.geometry)
-  body.updateMorphTargets()
-  const brow=male&&scene.getObjectByName('Male_Brows')
-  if(brow?.isSkinnedMesh){
-    const detail=fullerMaleBrows(brow)
-    ownedGeometry.push(detail.geometry);ownedMaterials.push(detail.material)
+  const hairMount=scene.getObjectByName(spec.runtimeHair)
+  const activeHair=pick(spec.hairStyles,style,spec.default.hair).mesh
+  // Only one baked style enters the scene graph and shadow pass. Do not
+  // create a hair mesh, texture or image request when switching styles.
+  for(const node of [...hairMount.children]){
+    if(node.name!==activeHair){node.removeFromParent();continue}
+    const mat=node.material.clone()
+    // The mobile canvas has no dynamic MSAA. Use actual alpha cutouts there.
+    mat.alphaToCoverage=multisample
+    node.material=mat
+    node.frustumCulled=false
+    dyeFinish(mat,'hair')
+    ownedMaterials.push(mat);tints.hair.push(mat)
   }
+  const fitted=outfit.scene.getObjectByName(outfitSpec.fittedSkinMesh)
+  body.geometry=fitted.geometry
+  body.updateMorphTargets()
   const slots={skin:new Set(spec.skinColorSlots),clothes:new Set(outfitSpec.colorSlots)}
   scene.traverse(o=>{
     if(!o.isMesh)return
-    o.castShadow=true
+    o.castShadow=o.name!=='Male_Beard_V6'&&!o.name.startsWith('Hair_')
     o.receiveShadow=false
     if(o.isSkinnedMesh)o.frustumCulled=false
     const base=Array.isArray(o.material)?o.material:[o.material]
@@ -212,7 +212,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male){
       if(!slot)return m
       const copy=m.clone()
       ownedMaterials.push(copy);tints[slot].push(copy)
-      if(slot==='skin')skinFinish(copy,male)
+      if(slot==='skin')skinFinish(copy)
       if(slot==='clothes'){
         if(outfitSpec.fittedSkinMesh.endsWith('_home'))homeFabricFinish(copy)
         else dyeFinish(copy,'clothes')
@@ -225,7 +225,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male){
     })
     o.material=Array.isArray(o.material)?adjusted:adjusted[0]
   })
-  return {scene,bones,tints,ownedMaterials,ownedGeometry,skeletons,hair,lod:new Map(),mixer:new AnimationMixer(scene)}
+  return {scene,bones,tints,ownedMaterials,ownedGeometry,skeletons,lod:new Map(),mixer:new AnimationMixer(scene)}
 }
 
 function HeldProp({manifest,name,bone}){
@@ -246,15 +246,12 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   const style=aliasHair[avatar?.hair]||avatar?.hair||spec.default.hair
   const outfitSpec=pick(spec.outfits,aliasOutfit[avatar?.outfit]||avatar?.outfit,spec.default.outfit)
   const [base,outfit]=useLoader(GLTFLoader,[spec.file,outfitSpec.file].map(f=>asset(manifest,f)),setupLoader)
-  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male),[base,outfit,spec,style,outfitSpec,male])
+  const multisample=useThree(({gl})=>gl.getContext().getContextAttributes()?.antialias??false)
+  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,multisample),[base,outfit,spec,style,outfitSpec,male,multisample])
   useEffect(()=>()=>{actor.mixer.stopAllAction();actor.mixer.uncacheRoot(actor.scene);actor.ownedMaterials.forEach(m=>m.dispose());actor.ownedGeometry.forEach(g=>g.dispose());actor.skeletons.forEach(skeleton=>skeleton.dispose())},[actor])
   useEffect(()=>{
     if(!lowDetail)return
     let cancelled=false
-    const hair=actor.hair.material
-    const anisotropy=hair.anisotropy
-    hair.anisotropy=0
-    hair.needsUpdate=true
     const subtleDetail=[...actor.tints.skin,...actor.tints.clothes.filter(m=>m.customProgramCacheKey()==='home-cotton-v4')]
     const setDistant=value=>{
       for(const m of subtleDetail){
@@ -281,8 +278,6 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     }).catch(()=>{}) // Full geometry remains available when the optional WASM module cannot load.
     return ()=>{
       cancelled=true
-      hair.anisotropy=anisotropy
-      hair.needsUpdate=true
       setDistant(false)
       for(const [mesh,entry] of actor.lod)mesh.geometry=entry.full
     }
@@ -296,7 +291,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     tone.g=MathUtils.lerp(tone.g,tone.r,.18)
     tone.b=MathUtils.lerp(tone.b,tone.r,.24)
     for(const m of actor.tints.skin)m.color.copy(tone)
-    for(const m of actor.tints.hair)m.color.copy(tint(a.hairColor,'#422921',.04))
+    for(const m of actor.tints.hair)m.color.copy(tint(a.hairColor,'#422921',.067))
     for(const m of actor.tints.clothes)m.color.copy(tint(a.clothes,'#b16d53',.08))
   },[actor,avatar?.skin,avatar?.hairColor,avatar?.clothes])
   const wanted=clip||(preview?'idle':actionClips[activity]||(speaking?'talk':'idle'))

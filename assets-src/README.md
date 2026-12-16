@@ -18,3 +18,31 @@ The runtime files are in `public/models`; `manifest.json` is the integration con
 Rebuild the manifest with `python3 assets-src/build_manifest.py`, validate with `node assets-src/inspect-glbs.mjs public/models/*.glb`, and exercise the Three.js loader and shared bind rig with `node assets-src/smoke-three.mjs public/models`.
 
 For the game-side integration, version the manifest URL and dependent asset requests across releases so a service worker cannot mix an older manifest with newer GLBs. Keep the existing procedural fallback when offline or on an unsupported runtime. No game code was changed by this asset branch.
+
+## v6 character rebuild
+
+The [face pipeline](characters/FACE-V6.md) starts from the original rigged
+avatar and fitted-skin GLBs, using MakeHuman age targets and a Blender sculpt.
+Its output is the input model directory in the following commands. Copy
+`public/models/manifest.json` from the original model set into that intermediate
+directory. Non-avatar assets referenced by that manifest are not regenerated.
+
+From the repo root, using Blender 4.3 and Node.js 24:
+
+```sh
+npm install --prefix assets-src
+blender -b assets-src/characters/humanoid.blend --factory-startup \
+  --python-exit-code 1 --python assets-src/characters/groom_hair_v6.py -- /tmp/grooms
+blender -b /tmp/grooms/strand-grooms-v6.blend --factory-startup \
+  --python-exit-code 1 --python assets-src/characters/review_grooms_v6.py -- /tmp/views
+node assets-src/pack-hair-v6.mjs /tmp/face-built /tmp/grooms /tmp/packed-v6
+```
+
+The generated Blender scene retains all source `Curves` and their card meshes.
+The model exports use three layers of staggered tapered strand groups per
+hairstyle, with a shared baked alpha, normal, and per-lock tint. The mobile
+pack embeds all four styles beneath the existing head joint so switching does
+not fetch a hair pack. Only the chosen style enters the live scene; the legacy
+separate MakeHuman hair packs remain unchanged. The fitted outfit model
+supplies geometry only for exposed skin, so its duplicate skin texture is not
+transferred. The source rig, pose clips, scene, and room GLBs stay unchanged.
