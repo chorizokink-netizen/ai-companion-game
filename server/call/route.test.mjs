@@ -166,3 +166,20 @@ test('disconnecting a browser cancels model stream and TTS', {timeout:3000}, asy
   assert.ok(ttsStarted);
   await res.body.cancel().catch(()=>{});
 });
+
+test('slow first Ollama sentence cancels upstream and cleanly speaks a local fallback', {timeout:3000}, async t=>{
+  let aborted=false;
+  const {post}=await start(t,{env:{CALL_PROVIDER:'ollama',CALL_FIRST_SENTENCE_MS:'100'},fetcher:async (_,req)=>{
+    const bytes=new TextEncoder().encode(delta('Незавершена'));
+    return new Response(new ReadableStream({start(c){
+      c.enqueue(bytes);
+      req.signal.addEventListener('abort',()=>{aborted=true;c.error(req.signal.reason);},{once:true});
+    }}));
+  }});
+  const f=await all(post(input('У мене поганий день.')));
+  assert.equal(aborted,true);
+  assert.match(reply(f),/важкий день/iu);
+  assert.doesNotMatch(reply(f),/Незавершена/iu);
+  assert.equal(finish(f).fallback,'latency');
+  assert.equal(finish(f).mode,'demo');
+});

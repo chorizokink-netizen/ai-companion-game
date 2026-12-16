@@ -55,7 +55,7 @@ try {
     });
     if (!res.ok) throw new Error('HTTP '+res.status);
     const decoder=new TextDecoder();
-    let buffer='', firstSentenceMs, firstAudioReadyMs, engine, timing, mode, firstText, leadingQuietMs;
+    let buffer='', firstSentenceMs, firstAudioReadyMs, engine, timing, mode, fallback, firstText, leadingQuietMs;
     for await (const bytes of res.body) {
       buffer+=decoder.decode(bytes,{stream:true});
       let nl;
@@ -76,16 +76,16 @@ try {
           leadingQuietMs=audibleOffset(wav);
         }
         if (event.type==='error') throw new Error(event.code);
-        if (event.type==='done') mode=event.mode;
+        if (event.type==='done') {mode=event.mode;fallback=event.fallback;}
       }
     }
     if (!mode || mode==='local' || !firstAudioReadyMs) throw new Error('Incomplete benchmark turn');
-    output.push({run,gender,mode,engine,timing,firstSentenceMs,firstAudioReadyMs,leadingQuietMs,onsetProxyMs:firstAudioReadyMs+leadingQuietMs,firstText});
+    output.push({run,gender,mode,fallback,engine,timing,firstSentenceMs,firstAudioReadyMs,leadingQuietMs,onsetProxyMs:firstAudioReadyMs+leadingQuietMs,firstText});
   }
   const warm=output.filter(x=>x.run==='warm').map(x=>x.onsetProxyMs);
   console.log(JSON.stringify({os:platform()+' '+release(),arch:arch(),cpu:cpus()[0]?.model,threads:availableParallelism(),
     ramGiB:+(totalmem()/2**30).toFixed(1),node:process.version,provider:env.CALL_PROVIDER||env.PROVIDER||'demo',
-    model:env.CALL_MODEL||env.MODEL||null,setupMs,output,warm:{p50:percentile(warm,.5),p95:percentile(warm,.95),max:Math.max(...warm)}},null,2));
+    model:env.CALL_MODEL||env.MODEL||null,firstSentenceBudgetMs:config.callFirstSentenceMs,setupMs,output,warm:{p50:percentile(warm,.5),p95:percentile(warm,.95),max:Math.max(...warm)}},null,2));
 } finally {
   app.closeAllConnections();
   await new Promise(resolve=>app.close(resolve));

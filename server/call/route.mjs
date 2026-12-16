@@ -27,6 +27,7 @@ export async function serveCall({req,res,input,message,language,facts,fresh,bloc
   let count = 0;
   let mode = 'demo';
   let interrupted = false;
+  let fallback;
   let queue = Promise.resolve();
   let queueError;
   const companion = input.companion?.gender === 'male' ? 'male' : 'female';
@@ -62,32 +63,46 @@ export async function serveCall({req,res,input,message,language,facts,fresh,bloc
       } else if (configuredProvider(env) === 'demo') {
         await emitLocal(ctx.local());
       } else {
+        // CPU-only Ollama can stall well past the conversational budget.
+        // Fall back before speaking any model text; do not splice replies.
+        const first = new AbortController();
+        const delay = config.callFirstSentenceMs;
+        const timer = delay > 0 ? setTimeout(()=>first.abort(),delay) : undefined;
+        const upstreamSignal = AbortSignal.any([signal,first.signal]);
         const seen = new Set();
         let questions = 0;
         try {
-          const deltas = streamReply({messages:ctx.messages,locale:language,signal,env,fetchImpl:fetcher});
+          const deltas = streamReply({messages:ctx.messages,locale:language,signal:upstreamSignal,env,fetchImpl:fetcher});
           for await (const sentence of streamSentences(deltas,language)) {
             const text = sentence.replace(/[*_`#]/gu,'').replace(/\s+/gu,' ').trim();
+            upstreamSignal.throwIfAborted();
+            if (language === 'uk' && !/[а-яіїєґ]/iu.test(text)) continue;
             const comparable = text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
             if (!comparable || seen.has(comparable) || (text.includes('?') && questions)) continue;
             if (isSexual(text) || reinforcingDependency(text) || isCrisis(text) ||
                 /https?:\/\/|(?:\d[ -]?){3}/u.test(text)) {
+              clearTimeout(timer);
               if (count < MAX_SENTENCES) await sendSentence(healthyBoundary(language).split(/(?<=\.)\s/u)[0]);
               break;
             }
             seen.add(comparable);
             if (text.includes('?')) questions++;
             mode = 'live';
+            clearTimeout(timer);
             await sendSentence(text);
             if (count >= MAX_SENTENCES) break;
           }
         } catch { signal.throwIfAborted(); interrupted = count>0; }
-        if (!count) await emitLocal(ctx.local());
+        finally { clearTimeout(timer); }
+        if (!count) {
+          fallback = first.signal.aborted ? 'latency' : 'provider';
+          await emitLocal(ctx.local());
+        }
       }
     }
     await queue;
     if (queueError) throw queueError;
-    await emit(interrupted ? {type:'error',code:'CALL_INTERRUPTED'} : {type:'done',mode,sentences:count});
+    await emit(interrupted ? {type:'error',code:'CALL_INTERRUPTED'} : {type:'done',mode,sentences:count,...(fallback ? {fallback} : {})});
   } catch {
     if (!signal.aborted) {
       try { await emit({type:'error',code:'CALL_INTERRUPTED'}); } catch { /* disconnected */ }

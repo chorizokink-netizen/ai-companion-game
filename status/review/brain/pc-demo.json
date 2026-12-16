@@ -1,0 +1,114 @@
+{
+  "os": "win32 10.0.19045",
+  "arch": "x64",
+  "cpu": "AMD Ryzen 5 4600H with Radeon Graphics         ",
+  "threads": 12,
+  "ramGiB": 15.4,
+  "node": "v24.20.0",
+  "provider": "demo",
+  "model": null,
+  "setupMs": 1675,
+  "output": [
+    {
+      "run": "cold-if-applicable",
+      "gender": "female",
+      "mode": "demo",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 53,
+      "firstAudioReadyMs": 121,
+      "leadingQuietMs": 30,
+      "onsetProxyMs": 151,
+      "firstText": "Добре, що ти тут."
+    },
+    {
+      "run": "warm",
+      "gender": "male",
+      "mode": "demo",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 14,
+      "firstAudioReadyMs": 120,
+      "leadingQuietMs": 40,
+      "onsetProxyMs": 160,
+      "firstText": "Звучить як важкий день."
+    },
+    {
+      "run": "warm",
+      "gender": "female",
+      "mode": "demo",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 7,
+      "firstAudioReadyMs": 93,
+      "leadingQuietMs": 20,
+      "onsetProxyMs": 113,
+      "firstText": "О, це приємна новина!"
+    },
+    {
+      "run": "warm",
+      "gender": "male",
+      "mode": "demo",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 6,
+      "firstAudioReadyMs": 151,
+      "leadingQuietMs": 30,
+      "onsetProxyMs": 181,
+      "firstText": "Хочеш щось просте для зміни настрою?"
+    },
+    {
+      "run": "warm",
+      "gender": "female",
+      "mode": "demo",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 6,
+      "firstAudioReadyMs": 92,
+      "leadingQuietMs": 30,
+      "onsetProxyMs": 122,
+      "firstText": "О, це приємна новина!"
+    },
+    {
+      "run": "warm",
+      "gender": "male",
+      "mode": "demo",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 15,
+      "firstAudioReadyMs": 96,
+      "leadingQuietMs": 30,
+      "onsetProxyMs": 126,
+      "firstText": "Добре, що ти тут."
+    },
+    {
+      "run": "warm",
+      "gender": "female",
+      "mode": "demo",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 17,
+      "firstAudioReadyMs": 75,
+      "leadingQuietMs": 40,
+      "onsetProxyMs": 115,
+      "firstText": "Добре, що ти тут."
+    },
+    {
+      "run": "warm",
+      "gender": "male",
+      "mode": "demo",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 12,
+      "firstAudioReadyMs": 126,
+      "leadingQuietMs": 40,
+      "onsetProxyMs": 166,
+      "firstText": "Добре, що ти тут."
+    }
+  ],
+  "warm": {
+    "p50": 126,
+    "p95": 181,
+    "max": 181
+  }
+}

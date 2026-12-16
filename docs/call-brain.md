@@ -37,7 +37,7 @@ Use `start.resources` (structured labels, numbers and tel links) immediately for
 | `start` | `version:1`, `language`, `crisis`, optional `resources`, optional `blocked` (`sexual` / `underage`) |
 | `sentence` | `seq`, `text` |
 | `audio` | `seq` and the [voice payload](./visemes.md), including `engine`, `audio`, `visemes`, `durationMs`, `timing` |
-| `done` | `mode` (`live`, `demo`, `local`), `sentences` |
+| `done` | `mode` (`live`, `demo`, `local`), `sentences`, optional `fallback` (`latency` or `provider`) |
 | `error` | `code` (after headers); disconnects can also truncate a stream |
 
 The SDK uses browser speech synthesis when on-device Ukrainian audio isn't available or Web Audio
@@ -54,6 +54,7 @@ Run `npm start --prefix server` from the repository root with `server/.env`; sta
 `server/.env.example`. `CALL_PROVIDER=demo` is deterministic and keyless; use `ollama`,
 `claude`, `gemini` or `openai` to enable the matching adapter.
 The existing provider settings are inherited when a call-specific override is not present.
+Ollama defaults to a 1,250 ms first-sentence deadline. If no complete valid sentence is ready, the turn switches wholly to the local demo reply (no mixed replies). `CALL_FIRST_SENTENCE_MS=0` disables the deadline for diagnosis; warm the model and prefer an instructed multilingual chat model instead of a coder model.
 Cloud provider/TTS applies only when explicitly configured by the operator, and requires a private
 access token. Explain that opting into a cloud backend sends current conversation context
 (including selected facts) and that cloud TTS receives only text to speak. For a crisis, deterministic

@@ -1,0 +1,114 @@
+{
+  "os": "win32 10.0.19045",
+  "arch": "x64",
+  "cpu": "AMD Ryzen 5 4600H with Radeon Graphics         ",
+  "threads": 12,
+  "ramGiB": 15.4,
+  "node": "v24.20.0",
+  "provider": "ollama",
+  "model": "qwen2.5-coder:3b",
+  "setupMs": 1513,
+  "output": [
+    {
+      "run": "cold-if-applicable",
+      "gender": "female",
+      "mode": "live",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 766,
+      "firstAudioReadyMs": 871,
+      "leadingQuietMs": 40,
+      "onsetProxyMs": 911,
+      "firstText": "Привіт!"
+    },
+    {
+      "run": "warm",
+      "gender": "male",
+      "mode": "live",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 2376,
+      "firstAudioReadyMs": 2779,
+      "leadingQuietMs": 30,
+      "onsetProxyMs": 2809,
+      "firstText": "Звичайно, я можу поділитися свою інтуїцією."
+    },
+    {
+      "run": "warm",
+      "gender": "female",
+      "mode": "live",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 2004,
+      "firstAudioReadyMs": 2303,
+      "leadingQuietMs": 30,
+      "onsetProxyMs": 2333,
+      "firstText": "Говорючи з тобою, звісно, я радий для тебе."
+    },
+    {
+      "run": "warm",
+      "gender": "male",
+      "mode": "live",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 3090,
+      "firstAudioReadyMs": 3373,
+      "leadingQuietMs": 40,
+      "onsetProxyMs": 3413,
+      "firstText": "Можемо поспішити і розмовити про ваші навчальні та юридичні питання."
+    },
+    {
+      "run": "warm",
+      "gender": "female",
+      "mode": "live",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 1110,
+      "firstAudioReadyMs": 1216,
+      "leadingQuietMs": 30,
+      "onsetProxyMs": 1246,
+      "firstText": "Отже, я розумію."
+    },
+    {
+      "run": "warm",
+      "gender": "male",
+      "mode": "live",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 1313,
+      "firstAudioReadyMs": 1384,
+      "leadingQuietMs": 0,
+      "onsetProxyMs": 1384,
+      "firstText": "Що ти додому?"
+    },
+    {
+      "run": "warm",
+      "gender": "female",
+      "mode": "live",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 1394,
+      "firstAudioReadyMs": 1563,
+      "leadingQuietMs": 20,
+      "onsetProxyMs": 1583,
+      "firstText": "Чудово, Міра."
+    },
+    {
+      "run": "warm",
+      "gender": "male",
+      "mode": "live",
+      "engine": "piper",
+      "timing": "aligned",
+      "firstSentenceMs": 2544,
+      "firstAudioReadyMs": 2872,
+      "leadingQuietMs": 70,
+      "onsetProxyMs": 2942,
+      "firstText": "Хорошо, якщо це вибачення."
+    }
+  ],
+  "warm": {
+    "p50": 2333,
+    "p95": 3413,
+    "max": 3413
+  }
+}

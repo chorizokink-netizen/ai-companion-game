@@ -162,14 +162,24 @@ export function createCallVoice({ env = process.env, fetchImpl = globalThis.fetc
         if (mode === 'cloud' && !localOnly && env.CALL_CLOUD_TTS_API_KEY) {
           const deadline = AbortSignal.timeout(2200);
           const response = await fetchImpl('https://api.openai.com/v1/audio/speech', {
-            method: 'POST', signal: signal ? AbortSignal.any([signal, deadline]) : deadline,
+            method: 'POST', redirect:'error', signal: signal ? AbortSignal.any([signal, deadline]) : deadline,
             headers: { authorization: `Bearer ${env.CALL_CLOUD_TTS_API_KEY}`, 'content-type': 'application/json' },
             body: JSON.stringify({
               model: env.CALL_CLOUD_TTS_MODEL || 'gpt-4o-mini-tts', input: text, response_format: 'wav',
               voice: (marko ? env.CALL_CLOUD_MARKO_VOICE : env.CALL_CLOUD_MIRA_VOICE) || (marko ? 'onyx' : 'nova'),
             }),
           });
-          if (response.ok) return payload('cloud', text, Buffer.from(await response.arrayBuffer()).toString('base64'));
+          if (response.ok && response.body) {
+            const chunks = [];
+            let size = 0;
+            for await (const chunk of response.body) {
+              size += chunk.length;
+              if (size > 1_850_000) throw new Error('Voice audio too large');
+              chunks.push(chunk);
+            }
+            return payload('cloud', text, Buffer.concat(chunks).toString('base64'));
+          }
+          await response.body?.cancel();
         }
         if ((mode === 'piper' || localOnly) && /^uk(?:[-_]|$)/i.test(language)) {
           const local = getPiper();

@@ -54,6 +54,7 @@ export function configFromEnv(env = process.env) {
   return {
     provider, model, apiKey, token, origins, ollama: ollama.origin, host: '127.0.0.1',
     callEnv:{...env, OLLAMA_URL:ollama.origin},
+    callFirstSentenceMs:integer(env.CALL_FIRST_SENTENCE_MS,callProvider==='ollama'?1250:0,0,10000),
     port: integer(env.PORT, 8787, 1, 65535),
     timeout: integer(env.PROVIDER_TIMEOUT_MS, 20000, 1000, 90000),
     perMinute: integer(env.MAX_REQUESTS_PER_MINUTE, 12, 1, 120),
