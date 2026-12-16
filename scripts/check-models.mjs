@@ -35,6 +35,11 @@ const checkImage=(label,bytes)=>{
   const size=dimensions(bytes);
   if(size.some(n=>n<1||n>manifest.textureMaxDimension))throw new Error(label+': '+size.join(' x '));
 };
+// Frozen WebKit-v8 byte budget: one actor + selected outfit + room.
+const baselineV8={
+  woman:{home:6_380_996,sweater:6_265_016,formal:6_257_376,sport:6_220_364},
+  man:{home:6_341_464,sweater:6_265_336,formal:6_334_328,sport:6_294_116},
+};
 const parsed={};
 for(const [file,declared] of Object.entries(manifest.files)){
   const bytes=await readFile(new URL(file,root));
@@ -70,10 +75,30 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
   const head=model.nodes.find(n=>n.name==='Head');
   const mount=head?.children.map(i=>model.nodes[i]).find(n=>n.name===spec.runtimeHair);
   if(!mount||mount.children.length!==4)throw Error(sex+': expected four standalone grooms on head joint');
-  const hardCap=sex==='woman'?6_602_840:6_560_412;
-  const cold=[spec.file,spec.outfits[spec.default.outfit].file,'room.glb']
-    .reduce((n,f)=>n+manifest.files[f].bytes,0);
-  if(cold>hardCap)throw Error(sex+': cold-start GLBs exceeded verified v7: '+cold);
+  const budget=baselineV8[sex], shared=manifest.files[spec.file].bytes+manifest.files[manifest.room.file].bytes;
+  for(const outfit of ['home','sweater','hoodie','formal','sport']){
+    const entry=spec.outfits[outfit], model=entry&&parsed[entry.file];
+    if(!model)throw Error(sex+': missing '+outfit);
+    const cold=shared+manifest.files[entry.file].bytes;
+    // Hoodie is new; it must fit the largest prior outfit allowance.
+    const cap=budget[outfit]??Math.max(...Object.values(budget));
+    if(cold>cap)throw Error(sex+' '+outfit+': v8 cold GLB cap '+cap+' exceeded by '+(cold-cap));
+    if(!model.nodes?.some(n=>n.name===entry.mesh)||!model.nodes?.some(n=>n.name===entry.fittedSkinMesh))
+      throw Error(sex+' '+outfit+': outfit or fitted skin is missing');
+    const materialNames=new Set(model.materials?.map(m=>m.name));
+    if(!entry.colorSlots?.length||!entry.colorSlots.every(name=>materialNames.has(name)))
+      throw Error(sex+' '+outfit+': dye target is missing');
+    if(['home','sweater','hoodie'].includes(outfit)){
+      const garment=model.meshes[model.nodes.find(n=>n.name===entry.mesh).mesh];
+      const folded=garment.primitives.some(p=>{
+        const mat=model.materials[p.material];
+        return entry.colorSlots.includes(mat?.name)&&mat.name.startsWith('Clothing_Lounge_')&&
+          Number.isInteger(mat.normalTexture?.index);
+      });
+      if(!folded)throw Error(sex+' '+outfit+': missing colorable cloth with baked normals');
+    }
+  }
+  const cold=shared+manifest.files[spec.outfits[spec.default.outfit].file].bytes;
   const counts=[], materials=new Set();
   for(const [style,declared] of Object.entries(spec.runtimeHairCardTriangles)){
     const definition=spec.hairStyles[style];
@@ -84,7 +109,7 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
     let triangles=0;
     for(const primitive of model.meshes[object.mesh].primitives){
       const mat=model.materials[primitive.material];
-      if(!Number.isInteger(primitive.attributes.COLOR_0)||mat.alphaMode!=='MASK'||!mat.normalTexture||!Number.isInteger(mat.pbrMetallicRoughness?.baseColorTexture?.index))
+      if(!Number.isInteger(primitive.attributes.COLOR_0)||mat.alphaMode!=='MASK'||mat.alphaCutoff!==.62||!mat.normalTexture||!Number.isInteger(mat.pbrMetallicRoughness?.baseColorTexture?.index))
         throw Error(sex+' '+style+': alpha/normal atlas not bound');
       triangles+=model.accessors[primitive.indices].count/3;
       materials.add(primitive.material);
@@ -98,6 +123,7 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
   if(beard!==(spec.beardProxyTriangles??0))throw Error(sex+': stubble proxy geometry budget stale');
   const total=geometry.accessories+Math.max(...Object.values(geometry.outfits))+Math.max(...counts)+beard;
   if(total!==spec.maxRuntimeActiveTriangles||total>30_000)throw Error(sex+': invalid runtime triangles '+total);
+  if(total+Math.max(...counts)>30_000)throw Error(sex+': core and soft-edge pass exceed the mobile avatar draw budget');
   const bytes=[spec.file,'room.glb','interaction-props.glb'].reduce((t,f)=>t+manifest.files[f].bytes,0)+
     Math.max(...Object.values(spec.outfits).map(({file})=>manifest.files[file].bytes));
   if(bytes>9_400_000)throw Error(sex+': avatar, room and props exceed 9.4 MB');

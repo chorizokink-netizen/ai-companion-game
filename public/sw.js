@@ -5,7 +5,7 @@ const prefix = 'tykho-release:' + root.pathname + ':';
 const cacheName = prefix + release.id;
 const avatarKey = new URL('.pwa-saved-avatar', root).href;
 const migrationKey = new URL('.pwa-legacy-migrated', root).href;
-const manifestUrl = new URL('models/manifest.json?v=8', root).href;
+const manifestUrl = new URL(release.manifestUrl, root).href;
 const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'privacy.html'];
 const absolute = file => new URL(file, root).href;
 const modelHash = url => {

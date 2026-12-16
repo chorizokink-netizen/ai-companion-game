@@ -35,7 +35,7 @@ try{
  const heading=page.getByRole('button',{name:'01 · Персонаж'});
  const button=name=>page.getByRole('button',{name,exact:true});
  const hair=['Коротка','Набік','Каре','Зібрана'];
- const outfit=['Домашнє','Светр','Класичне','Спортивне'];
+ const outfit=['Футболка з лонгслівом','Светр','Класичне','Спортивне'];
  const skin=['Світла','Тепла','Мідна','Темна'];
  const hairColor=['Каштанове','Темне','Мідне','Золотисте'];
  const clothes=['Теракота','Шавлія','Синій','Медовий'];
@@ -55,7 +55,7 @@ try{
  }
  await button('01 · Персонаж').click();
  await pick('Жінка');await pick('Колір шкіри: '+skin[1]);await button('Обрати стиль').click();
- await pick('Каре');await pick('Домашнє');await pick('Волосся: Каштанове');await pick('Колір одягу: Шавлія');
+ await pick('Каре');await pick('Футболка з лонгслівом');await pick('Волосся: Каштанове');await pick('Колір одягу: Шавлія');
  await expect(button('Увійти до кімнати')).toBeInViewport();
  await button('Увійти до кімнати').click();
  await shot('02-room',page.getByRole('heading',{name:'Міра вдома'}));

@@ -1,0 +1,68 @@
+{
+  "method": "Cast front-to-back rays through the shipped Sofa triangle mesh at each actual game pose ankle, toe and five points along the shin; count odd surface crossings before each test point. Couch back/pillows are part of the tested mesh. Camera is not used as a collision proxy.",
+  "reports": [
+    {
+      "gender": "man",
+      "runtimePoseSamples": 85,
+      "manifestSha256": "99f962dc2d5ea8c55886166c3851fc17e98fbe5e8417b17766f05896aef515b6",
+      "tests": {
+        "left": {
+          "ankles": 85,
+          "ankleInside": 0,
+          "shinTestPoints": 425,
+          "shinInside": 0,
+          "toes": 85,
+          "toeInside": 0,
+          "minAnkleFrontageMargin": 0.1902080111578055,
+          "minShinMargin": 0.051870409624708014,
+          "firstInsideAnkle": null,
+          "firstInsideShin": null
+        },
+        "right": {
+          "ankles": 85,
+          "ankleInside": 0,
+          "shinTestPoints": 425,
+          "shinInside": 0,
+          "toes": 85,
+          "toeInside": 0,
+          "minAnkleFrontageMargin": 0.15921450646588742,
+          "minShinMargin": 0.05867335183402389,
+          "firstInsideAnkle": null,
+          "firstInsideShin": null
+        }
+      }
+    },
+    {
+      "gender": "woman",
+      "runtimePoseSamples": 60,
+      "manifestSha256": "99f962dc2d5ea8c55886166c3851fc17e98fbe5e8417b17766f05896aef515b6",
+      "tests": {
+        "left": {
+          "ankles": 60,
+          "ankleInside": 0,
+          "shinTestPoints": 300,
+          "shinInside": 0,
+          "toes": 60,
+          "toeInside": 0,
+          "minAnkleFrontageMargin": 0.23489980801417043,
+          "minShinMargin": 0.046791068842627404,
+          "firstInsideAnkle": null,
+          "firstInsideShin": null
+        },
+        "right": {
+          "ankles": 60,
+          "ankleInside": 0,
+          "shinTestPoints": 300,
+          "shinInside": 0,
+          "toes": 60,
+          "toeInside": 0,
+          "minAnkleFrontageMargin": 0.20390807991385618,
+          "minShinMargin": 0.04742831811516668,
+          "firstInsideAnkle": null,
+          "firstInsideShin": null
+        }
+      }
+    }
+  ],
+  "pass": true
+}

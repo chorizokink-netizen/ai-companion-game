@@ -50,10 +50,10 @@ try {
   assert.match(first,/^[0-9a-f]{20}$/);
   await tab.waitForFunction(id=>localStorage.getItem('tykho:pwa-release')===id,first);
   assert.equal(await tab.locator('[data-update-notice]').count(),0);
-  const avatar={...initialAvatar,gender:'male',hair:'sweep',outfit:'sweater'};
+  const avatar={...initialAvatar,gender:'male',hair:'sweep',outfit:'hoodie'};
   const optionalOutfit = await tab.evaluate(async()=>{
-    const m=await fetch('models/manifest.json?v=8').then(r=>r.json());
-    const file=m.characters.man.outfits.sweater.file;
+    const m=await fetch('models/manifest.json?v=9').then(r=>r.json());
+    const file=m.characters.man.outfits.hoodie.file;
     const url='models/'+file+'?v='+m.files[file].sha256.slice(0,12);
     const response=await fetch(url);
     if(!response.ok)throw Error('Optional outfit unavailable before update');
@@ -96,11 +96,11 @@ try {
     await tab.screenshot({path:process.env.PWA_SCREENSHOT,type:'jpeg',quality:92,animations:'disabled'});
   }
   const results = await tab.evaluate(async () => {
-    const manifest = await fetch('models/manifest.json?v=8').then(r=>r.json());
+    const manifest = await fetch('models/manifest.json?v=9').then(r=>r.json());
     const files=[manifest.room.file,manifest.room.lightmap.file,manifest.room.windowView.file,
       manifest.interactionProps.file,manifest.characters.woman.file,
       manifest.characters.woman.outfits[manifest.characters.woman.default.outfit].file,
-      manifest.characters.man.file,manifest.characters.man.outfits.sweater.file,manifest.characters.man.hairStyles.sweep.file];
+      manifest.characters.man.file,manifest.characters.man.outfits.hoodie.file,manifest.characters.man.hairStyles.sweep.file];
     return Promise.all(files.map(async file => {
       const response = await fetch('models/'+file+'?v='+manifest.files[file].sha256.slice(0,12));
       return response.ok && (await response.arrayBuffer()).byteLength === manifest.files[file].bytes;
