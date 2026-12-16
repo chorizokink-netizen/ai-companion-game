@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
+import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
 import {Color,MeshLambertMaterial,SRGBColorSpace,TextureLoader,Vector3} from 'three';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
@@ -7,10 +8,6 @@ import {readStartupAsset} from './startup-assets.js';
 import {portraitSource} from './startup-portrait.js';
 import './talking-head.css';
 
-const expressiveMoods={
-  surprised:{browInnerUp:.71,browOuterUpLeft:.56,browOuterUpRight:.56,eyeWideLeft:.49,eyeWideRight:.49,mouthFunnel:.19},
-  thinking:{browInnerUp:.29,browDownRight:.22,eyesLookUp:.21,mouthPressLeft:.12},
-};
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
 const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:60,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:1.12,lightDirectIntensity:2.05,lightDirectColor:0xffeee0,
  avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
@@ -18,6 +15,15 @@ const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:60,modelAnti
 const narrow={cameraDistance:.33,cameraX:0,cameraY:.84};
 const greeting={cameraDistance:.86,cameraX:-.27,cameraY:.55};
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+// TalkingHead's realtime morph channel is exact and already supports priority
+// and blend limits. These clocks interpolate their own cues; a second 24 ms
+// render-dependent smoothing pass can erase the mouth movement on slow frames.
+function setClockMouth(head,name,value){
+ const morph=head.mtAvatar['viseme_'+name];
+ if(morph){morph.realtime=value;morph.needsUpdate=true}
+}
+const clearClockMouth=head=>{for(const name of shapes)setClockMouth(head,name,null)};
 
 function sceneBridge(head,node,pronunciation,frameGesture){
  let current=null,serial=0,lastMood,lastPhase,played=null;
@@ -46,7 +52,7 @@ function sceneBridge(head,node,pronunciation,frameGesture){
  }
  const stop=()=>{
    ++serial;current=null;pronunciation.current=null;stopGesture();
-   for(const name of shapes)head.setValue('viseme_'+name,null);
+   clearClockMouth(head);
    head.stopSpeaking();
  };
  const audio=(text,lang,opts)=>{
@@ -76,15 +82,29 @@ function sceneBridge(head,node,pronunciation,frameGesture){
  };
  return {
    audio,stop,
+   silentGreeting(text,lang){
+     const clock=browserMouth(text,lang);
+     // No sound begins before a gesture. Pace this visual-only greeting by
+     // drawable frames so shader compilation can't skip the whole utterance.
+     let elapsed=0,previous;
+     clock.start(0);
+     pronunciation.current={sample(now){
+       if(previous!==undefined)elapsed+=Math.min(50,Math.max(0,now-previous));
+       previous=now;
+       if(elapsed>=1850){pronunciation.current=null;clearClockMouth(head);return {from:'sil',to:'sil',mix:1}}
+       return clock.sample(elapsed);
+     }};
+     head.lookAtCamera(1400);
+   },
    browserStart(text,lang,at=performance.now()){const clock=browserMouth(text,lang);clock.start(at);pronunciation.current=clock;head.lookAtCamera(1400)},
    serverStart(item){pronunciation.current=serverMouth(item.track,item.cues,item.clock,item.durationMs,item.text,item.lang);head.lookAtCamera(1400)},
    browserBoundary(index){pronunciation.current?.boundary?.(index,performance.now())},
-   browserEnd(){pronunciation.current=null;for(const name of shapes)head.setValue('viseme_'+name,null);head.resetLips()},
+   browserEnd(){pronunciation.current=null;clearClockMouth(head);head.resetLips()},
    setState(phase,reaction,greetingActive){
-     const mood=phase==='thinking'?'thinking':reaction?.mood??'neutral';
+     const mood=phase==='thinking'?'thinking':callMood(reaction?.mood);
      if(mood!==lastMood||phase!==lastPhase){
        head.lookAtCamera(1800);
-       if(mood!==lastMood)head.setMood(mood);
+       applyCallMood(head,phase,mood);
        head.setValue('headRotateZ',mood==='thinking'?-.105:null,220);
        lastMood=mood;lastPhase=phase;
        node.dataset.headPhase=phase;
@@ -125,22 +145,18 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            const clock=browserSpeech.current;
            if(!clock){lastShape=null;return;}
            const {from,to,mix}=clock.sample(performance.now());
+           if(browserSpeech.current!==clock){lastShape=null;return;}
            const key=from+' '+to+' '+Math.round(mix*8);
            if(key!==lastShape){lastShape=key;
-             for(const name of shapes)head.setValue('viseme_'+name,(name===from?(1-mix)*.62:0)+(name===to?mix*.62:0),24);
+             for(const name of shapes)setClockMouth(head,name,(name===from?(1-mix)*.62:0)+(name===to?mix*.62:0));
            }
          }});
        head.lipsync.uk=new LipsyncUk();
-       head.animMoods.happy={...head.animMoods.happy,baseline:{...head.animMoods.happy.baseline,mouthSmile:.40,cheekSquintLeft:.16,cheekSquintRight:.16}};
-       for(const [name,baseline] of Object.entries(expressiveMoods)){
-         const neutral=head.animMoods.neutral;
-         head.animMoods[name]={...neutral,baseline:{...neutral.baseline,...baseline},
-           anims:neutral.anims.filter(a=>a.name!=='misc')};
-       }
+       installCallMoods(head);
        // Upstream's eye callbacks rely on these state slots even on rigs that
        // use bones (rather than shapes) to aim the eyes.
        for(const key of [...head.mtRandomized,'eyeBlinkLeft','eyeBlinkRight','browDownLeft','browDownRight','eyesLookDown','eyesLookUp','eyesClosed',
-         'eyeLookInLeft','eyeLookOutLeft','eyeLookInRight','eyeLookOutRight','browInnerUp',...Object.values(expressiveMoods).flatMap(Object.keys)])
+         'eyeLookInLeft','eyeLookOutLeft','eyeLookInRight','eyeLookOutRight','browInnerUp'])
          if(!head.mtCustoms.includes(key))head.mtCustoms.push(key);
        head.camera.fov=17;head.camera.updateProjectionMatrix();
        await head.showAvatar({url,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
