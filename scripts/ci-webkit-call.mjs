@@ -32,7 +32,7 @@ try{
  const browserEnv={...process.env};
  if(browserEnv.LIBGL_ALWAYS_SOFTWARE==='1'){
    // Keep software raster workers from starving the WebKit compositor.
-   browserEnv.LP_NUM_THREADS=String(Math.min(4,Math.max(1,Math.floor(availableParallelism()/2))));
+   browserEnv.LP_NUM_THREADS=String(Math.min(4,Math.max(1,availableParallelism())));
  }
  browser=await webkit.launch({env:browserEnv});
  for(const profile of profiles)for(const avatar of avatars){
