@@ -1,0 +1,22 @@
+{
+  "avatars/mira-hair-low-ponytail.glb": {
+    "bytes": 152896,
+    "triangles": 29526,
+    "sha256": "fb101f2e0675dd670f42a3d0a667b3cf1df4e43c9d44a27730275521629d1309"
+  },
+  "avatars/mira-hair-shoulder-waves.glb": {
+    "bytes": 251820,
+    "triangles": 49420,
+    "sha256": "e10971f61b7c7cdd26e5a4d2b38d01d1f3743ac82e916948ff0fc3cc30c05537"
+  },
+  "avatars/marko-hair-side-sweep.glb": {
+    "bytes": 133236,
+    "triangles": 22728,
+    "sha256": "132fc9dd5c7fc63a8aa4d71241b6718d1bc4fbe6546bc5e4381be67d69a6c647"
+  },
+  "avatars/marko-hair-brushed-back.glb": {
+    "bytes": 150036,
+    "triangles": 25240,
+    "sha256": "a39a01951140acccd46290984a562fea467624afa7ddeb5bf588436c73fa90df"
+  }
+}

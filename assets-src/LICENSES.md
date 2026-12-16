@@ -186,3 +186,16 @@ python assets-src/manifest-call-v25.py
   The TalkingHead MIT demo is loaded separately for testing. The
   non-project reference avatar is not redistributed, and no mesh or
   texture from it is present in these exports.
+
+## Call hairstyle variants (CC0 1.0)
+
+Original Blender geometry and vertex colors, fitted to the already licensed
+project TalkingHead casts without importing or redistributing another asset.
+All four standalone variants are released under CC0 1.0:
+
+- `public/avatars/mira-hair-low-ponytail.glb`
+- `public/avatars/mira-hair-shoulder-waves.glb`
+- `public/avatars/marko-hair-side-sweep.glb`
+- `public/avatars/marko-hair-brushed-back.glb`
+
+See [the call hair source guide](talkinghead/hair/README.md).

@@ -74,3 +74,8 @@ html[data-web-keyboard] .video-call-header{display:none}
 .call-wardrobe{padding:7px;border:1px solid #e4dcc24a;border-radius:13px;background:#1a2825f5}
 .call-wardrobe p{flex-basis:100%;margin:4px 8px;color:#edebdf;font-size:13px}
 .call-wardrobe button[aria-pressed=true]{background:#e2edde;color:#14251e}
+.call-hair-picker{display:grid;justify-items:center;gap:4px;margin:0 auto 10px}
+.call-hair-picker label{display:flex;align-items:center;gap:8px;font:650 13px/1.2 system-ui}
+.call-hair-picker select{min-height:44px;max-width:65vw;padding:0 10px;border:1px solid #e4dcc24a;border-radius:12px;background:#1a2825;color:#f9f8f2;font:inherit}
+.call-hair-picker select:focus-visible{outline:2px solid #ffdc93;outline-offset:3px}
+.call-hair-picker p{margin:0;color:#edebdf;font-size:13px;text-align:center}

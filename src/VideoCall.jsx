@@ -1,5 +1,5 @@
 import {CALL_CONTEXT_MESSAGES} from '../shared/call-history.mjs';
-import React,{Component,Suspense,memo,useEffect,useMemo,useRef,useState} from 'react';
+import React,{Component,Suspense,memo,useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {flushSync} from 'react-dom';
 import {MessageCircle,Mic,MicOff,Phone,PhoneOff,Send,Settings2,Shirt,UserRoundCog,Video,VideoOff,X} from 'lucide-react';
 import {createVoiceCall} from './ai/voice-call.js';
@@ -14,6 +14,7 @@ import {callOutfits} from './call-outfit-catalog.js';
 import {personaFor} from '../shared/persona.mjs';
 import {browserCallFact,callReaction,nextSilencePrompt,readReaction,recallCallFact,requestsQuiet} from '../shared/call-life.mjs';
 import {serverRequest} from './ai/server.js';
+import {CallHairPicker} from './CallHairPicker.jsx';
 import './video-call.css';
 
 const initialState={active:false,microphone:false,listening:false,speaking:false,recognition:'idle',error:null};
@@ -60,6 +61,9 @@ const castCopy={
 };
 
 export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=noop,onSwitchAvatar}){
+ const [hairStyle,setHairStyle]=useState(null),[hairStatus,setHairStatus]=useState({id:null,status:'ready'});
+ const choice=hairStyle?.gender===avatar.gender?hairStyle.option:null;
+ const currentHairStatus=hairStatus.gender===avatar.gender?hairStatus:{id:null,status:'ready'};
  const copy=localCopy[language]??localCopy.uk, safety=safetyRegion(region,navigator.languages);
  const memoryCopy=memoryLabels[language]??memoryLabels.uk;
  const [screen,setScreen]=useState('active'),[started,setStarted]=useState(Date.now);
@@ -68,6 +72,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const [wardrobe,setWardrobe]=useState(false),[outfit,setOutfit]=useState(null);
  const [outfitStatus,setOutfitStatus]=useState({id:null,status:'ready'});
  const cast=castCopy[language]??castCopy.uk;
+ const onHairStatus=useCallback(result=>setHairStatus({...result,gender:avatar.gender}),[avatar.gender]);
  const otherGender=avatar.gender==='male'?'female':'male';
  const otherName=personaFor(otherGender,language).name;
  const targetName=language==='uk'?(otherGender==='male'?'Марка':'Міру'):otherName;
@@ -183,7 +188,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  function switchCompanion(){
    if(!onSwitchAvatar)return;
    stopCall();
-   closeControls();setCaption(null);setOutfit(null);setOutfitStatus({id:null,status:'ready'});
+   closeControls();setCaption(null);setHairStyle(null);setOutfit(null);setOutfitStatus({id:null,status:'ready'});
    onSwitchAvatar(otherGender);
    requestAnimationFrame(()=>surface.current?.focus({preventScroll:true}));
  }
@@ -522,7 +527,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const closeSettings=()=>{setSettings(false);requestAnimationFrame(()=>settingsButton.current?.focus({preventScroll:true}))};
  return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} aria-label={t('Відеодзвінок')}>
    <div className="video-call-picture" ref={picture}>
-    {screen==='active'?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} outfit={outfit} onOutfitStatus={setOutfitStatus}/></Suspense></SceneGuard>:fallback}
+    {screen==='active'?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} outfit={outfit} onOutfitStatus={setOutfitStatus} hairstyle={choice} onHairStatus={onHairStatus}/></Suspense></SceneGuard>:fallback}
     {screen==='active'&&<button ref={surface} type="button" className="video-call-surface" aria-label={controlsLabel}
      aria-expanded={controls} aria-controls={controls?'clean-call-controls':undefined}
      onPointerDown={surfaceDown} onPointerMove={surfaceMove} onPointerUp={e=>surfaceEnd(e)}
@@ -543,6 +548,9 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
         <Shirt size={17} aria-hidden="true"/><span>{cast[2]}</span>
        </button>
       </div>
+      <CallHairPicker gender={avatar.gender} language={language} selection={choice} status={currentHairStatus}
+       onChange={option=>{setHairStyle({gender:avatar.gender,option});setHairStatus({gender:avatar.gender,id:currentHairStatus.id,status:'loading'});}}
+       onFocus={()=>clearTimeout(menuTimer.current)} onBlur={showControls}/>
       {wardrobe&&<div className="call-wardrobe" id="call-wardrobe" role="group" aria-label={cast[2]}>
        {outfits.length===0?<p>{cast[3]}</p>:<>
         <button type="button" aria-pressed={outfitStatus.id===null} onClick={()=>setOutfit(null)}>{cast[4]}</button>

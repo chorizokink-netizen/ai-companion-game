@@ -1,0 +1,609 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "devicePixelRatio": 3,
+  "renderBacking": [
+    1170,
+    2532
+  ],
+  "cast": {
+    "mira": {
+      "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+      "room": "http://127.0.0.1:4180/backgrounds/mira-evening-v3@3x.webp",
+      "options": {
+        "low-ponytail": {
+          "front": {
+            "rise": -0.22814984973788022,
+            "yaw": 0,
+            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "orbit": {
+              "yaw": 0,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "three-quarter": {
+            "rise": -0.22906490140198654,
+            "yaw": -46,
+            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "orbit": {
+              "yaw": -46,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "wave": {
+            "rise": 0.22008091092261073,
+            "yaw": 0,
+            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "orbit": {
+              "yaw": 0,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "left-limit": {
+            "rise": -0.2299447784087646,
+            "yaw": -60,
+            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "orbit": {
+              "yaw": -60,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "right-limit": {
+            "rise": -0.23035434016624712,
+            "yaw": 60,
+            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "orbit": {
+              "yaw": 60,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "sweater": {
+            "wave": {
+              "rise": 0.23072367588915577,
+              "yaw": 0,
+              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            },
+            "shrug": {
+              "rise": -0.21587057049894698,
+              "yaw": 0,
+              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            }
+          },
+          "plaid": {
+            "wave": {
+              "rise": 0.23186223324302713,
+              "yaw": 0,
+              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            },
+            "shrug": {
+              "rise": -0.21638028691912892,
+              "yaw": 0,
+              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            }
+          }
+        },
+        "shoulder-waves": {
+          "front": {
+            "rise": -0.23117771200205672,
+            "yaw": 0,
+            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "orbit": {
+              "yaw": 0,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "three-quarter": {
+            "rise": -0.231193257088544,
+            "yaw": -46,
+            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "orbit": {
+              "yaw": -46,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "wave": {
+            "rise": 0.23338711902674603,
+            "yaw": 0,
+            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "orbit": {
+              "yaw": 0,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "left-limit": {
+            "rise": -0.2312142078884516,
+            "yaw": -60,
+            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "orbit": {
+              "yaw": -60,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "right-limit": {
+            "rise": -0.23126295638321515,
+            "yaw": 60,
+            "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+            "orbit": {
+              "yaw": 60,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "sweater": {
+            "wave": {
+              "rise": 0.24288726634857083,
+              "yaw": 0,
+              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            },
+            "shrug": {
+              "rise": -0.21669699344826276,
+              "yaw": 0,
+              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            }
+          },
+          "plaid": {
+            "wave": {
+              "rise": 0.22594574467667572,
+              "yaw": 0,
+              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            },
+            "shrug": {
+              "rise": -0.21669942284810562,
+              "yaw": 0,
+              "armature": "cbf00051-288b-4e18-b00a-a511ac5582df",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            }
+          }
+        }
+      },
+      "requests": [
+        "/avatars/mira.glb",
+        "/avatars/mira.glb",
+        "/avatars/mira-hair-low-ponytail.glb",
+        "/avatars/mira-top-sweater.glb",
+        "/avatars/mira-top-plaid.glb",
+        "/avatars/mira-hair-shoulder-waves.glb"
+      ],
+      "restoredDefault": true,
+      "errors": []
+    },
+    "marko": {
+      "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+      "room": "http://127.0.0.1:4180/backgrounds/marko-evening-v3@3x.webp",
+      "options": {
+        "side-sweep": {
+          "front": {
+            "rise": -0.23383440416143486,
+            "yaw": 0,
+            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "orbit": {
+              "yaw": 0,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "three-quarter": {
+            "rise": -0.2333075654863177,
+            "yaw": -46,
+            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "orbit": {
+              "yaw": -46,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "wave": {
+            "rise": 0.24242774269911505,
+            "yaw": 0,
+            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "orbit": {
+              "yaw": 0,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "left-limit": {
+            "rise": -0.23276741687193447,
+            "yaw": -60,
+            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "orbit": {
+              "yaw": -60,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "right-limit": {
+            "rise": -0.23237090912068714,
+            "yaw": 60,
+            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "orbit": {
+              "yaw": 60,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "hoodie": {
+            "wave": {
+              "rise": 0.2417545306365363,
+              "yaw": 0,
+              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            },
+            "shrug": {
+              "rise": -0.21725471400556629,
+              "yaw": 0,
+              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            }
+          },
+          "turtleneck": {
+            "wave": {
+              "rise": 0.18440343490082234,
+              "yaw": 0,
+              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            },
+            "shrug": {
+              "rise": -0.2166612869118314,
+              "yaw": 0,
+              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            }
+          }
+        },
+        "brushed-back": {
+          "front": {
+            "rise": -0.23125575676475785,
+            "yaw": 0,
+            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "orbit": {
+              "yaw": 0,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "three-quarter": {
+            "rise": -0.23125592009625606,
+            "yaw": -46,
+            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "orbit": {
+              "yaw": -46,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "wave": {
+            "rise": 0.24139428077940162,
+            "yaw": 0,
+            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "orbit": {
+              "yaw": 0,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "left-limit": {
+            "rise": -0.2313310568144834,
+            "yaw": -60,
+            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "orbit": {
+              "yaw": -60,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "right-limit": {
+            "rise": -0.2314719918858401,
+            "yaw": 60,
+            "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+            "orbit": {
+              "yaw": 60,
+              "pitch": 0,
+              "zoom": 1
+            },
+            "backing": [
+              1170,
+              2532
+            ],
+            "dpr": 3
+          },
+          "hoodie": {
+            "wave": {
+              "rise": 0.24398478985634564,
+              "yaw": 0,
+              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            },
+            "shrug": {
+              "rise": -0.21669870012616688,
+              "yaw": 0,
+              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            }
+          },
+          "turtleneck": {
+            "wave": {
+              "rise": 0.23154045751653962,
+              "yaw": 0,
+              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            },
+            "shrug": {
+              "rise": -0.21669870012616688,
+              "yaw": 0,
+              "armature": "b8477e0d-2e6a-407d-8a9f-c3959ef7b227",
+              "orbit": {
+                "yaw": 0,
+                "pitch": 0,
+                "zoom": 1
+              },
+              "backing": [
+                1170,
+                2532
+              ],
+              "dpr": 3
+            }
+          }
+        }
+      },
+      "requests": [
+        "/avatars/marko.glb",
+        "/avatars/marko.glb",
+        "/avatars/marko-hair-side-sweep.glb",
+        "/avatars/marko-top-turtleneck.glb",
+        "/avatars/marko-top-hoodie.glb",
+        "/avatars/marko-hair-brushed-back.glb"
+      ],
+      "restoredDefault": true,
+      "errors": []
+    }
+  }
+}

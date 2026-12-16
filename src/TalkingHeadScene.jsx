@@ -12,6 +12,7 @@ import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.m
 import {readStartupAsset} from './startup-assets.js';
 import {portraitSource} from './call-poster.js';
 import {createCallOutfitStage} from './call-outfit.js';
+import {callHairRestInverse,createCallHairStage} from './call-hair.js';
 import './talking-head.css';
 
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
@@ -257,9 +258,11 @@ function callAsset(sex){
  return load;
 }
 
-export default function TalkingHeadScene({avatar,call,t=(s)=>s,outfit=null,onOutfitStatus}){
+export default function TalkingHeadScene({avatar,call,t=(s)=>s,outfit=null,onOutfitStatus,hairstyle=null,onHairStatus}){
  const mount=useRef(null),bridge=useRef(null),latest=useRef(call);latest.current=call;
  const browserSpeech=useRef(null),outfitRig=useRef(null),outfitStage=useRef(null);
+ const hairRig=useRef(null),hairStage=useRef(null);
+ const [hairId,setHairId]=useState(null);
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const gender=avatar?.gender==='male'?'male':'female';
  const [roomHour]=useState(()=>new Date().getHours());
@@ -309,6 +312,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,outfit=null,onOut
        const {gltf,error}=await pending;
        if(!active)return;
        if(error)throw error;
+       const restInverse=callHairRestInverse(gltf.scene);
        await head.showAvatar({url,gltf,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
          // The portrait uses diffuse lighting only. Skip per-fragment PBR,
          // derivatives, and reflection lookups on the call textures.
@@ -332,6 +336,16 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,outfit=null,onOut
          for(const material of materials.keys())material.dispose();
        });
        if(!active){head.dispose();return}
+       hairRig.current={
+         head:head.objectHead,armature:head.armature,inverseRest:restInverse,
+         portraitMaterial:orig=>{
+           const clip=orig.transparent;
+           const material=new MeshLambertMaterial({name:orig.name,map:orig.map,color:orig.color,alphaMap:orig.alphaMap,
+             alphaTest:clip?Math.max(.36,orig.alphaTest):orig.alphaTest,transparent:false,
+             opacity:orig.opacity,side:orig.side,forceSinglePass:true,depthWrite:true,vertexColors:orig.vertexColors});
+           return settings.vertexLight===false?material:lightPortraitMaterial(material,head.lightAmbient,head.lightDirect,roomLight.rim);
+         }
+       };
        performance.mark('tykho:avatar-model-ready');
        if(settings.morphPositions===false)
          head.armature.traverse(mesh=>{if(mesh.isMesh)delete mesh.geometry.morphAttributes.position});
@@ -496,6 +510,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,outfit=null,onOut
      latest.current?.onHead?.(null);bridge.current=null;
      document.removeEventListener('visibilitychange',visibility);
      outfitStage.current?.dispose();outfitStage.current=null;outfitRig.current=null;
+     hairStage.current?.dispose();hairStage.current=null;hairRig.current=null;
      fxaa?.dispose();
      try{head?.dispose()}catch{}
    };
@@ -508,7 +523,21 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,outfit=null,onOut
      new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL(path,document.baseURI).href)});
    void outfitStage.current.set(outfit,onOutfitStatus);
  },[outfit,onOutfitStatus,ready]);
- return <div className="companion-canvas talking-head" style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
+ useEffect(()=>{
+   if(!ready||!hairRig.current||(!hairstyle&&!hairStage.current))return;
+   hairStage.current??=createCallHairStage({...hairRig.current,load:async(path,signal)=>{
+     let file=path;
+     try{file=JSON.parse(document.getElementById('boot-plan').textContent).callHair?.[path]??path}catch{}
+     const url=new URL(file,document.baseURI);
+     const response=await fetch(url,{signal,priority:'low'});
+     if(!response.ok)throw Error('Hairstyle download failed');
+     return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await response.arrayBuffer(),new URL('.',url).href);
+   }});
+   void hairStage.current.set(hairstyle,result=>{
+     setHairId(result.id);onHairStatus?.(result);
+   });
+ },[hairstyle,onHairStatus,ready]);
+ return <div className="companion-canvas talking-head" data-call-hair={hairId??'default'} style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
    {!roomDiagnostics&&<img key={backdrop.regular} className="talking-head-room" alt="" aria-hidden="true"
      src={backdropPath(backdrop.regular)}
      srcSet={backdropPath(backdrop.regular)+' 390w, '+backdropPath(backdrop.large)+' 1170w'}
