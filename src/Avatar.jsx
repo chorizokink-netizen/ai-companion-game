@@ -509,6 +509,12 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   useEffect(()=>{onReady?.()},[actor,onReady])
   useFrame(({gl},dt)=>{
     if(Number.isFinite(phase))return
+    if(call?.greeting&&wanted==='wave'&&active.current?.actor===actor&&!gl.domElement.__callWaveQueued){
+      gl.domElement.__callWaveQueued=true
+      requestAnimationFrame(()=> {
+        if(gl.domElement.isConnected)performance.mark('tykho:wave-first-frame')
+      })
+    }
     const step=Math.min(dt,.06)
     restoreFaceBindings(actor.bindings)
     if(actor.chest)actor.chest.quaternion.copy(actor.chestBase)
@@ -547,6 +553,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
       for(const [weights,keys] of actor.bindings)for(const [index,channel] of keys)
         if(channel==='open')peak=Math.max(peak,weights[index])
       probe.open=peak
+      probe.rigReady=Boolean(actor.viseme?.mapped.Body)
       probe.source=actual?'viseme':motion.source
       probe.viseme=actual?.to??null
       if(actual)probe.open=mouthWeights.A*.65+mouthWeights.E*.35+mouthWeights.I*.22+mouthWeights.O*.48+mouthWeights.U*.32

@@ -386,7 +386,7 @@ function Scene({avatar,activity,speaking,preview,world,roomAllowed,onFirstFrame,
     {world&&!preview&&!call&&activity==='movie'&&<MovieScreen/>}
     {world&&!call&&contactShade&&['room','cook','paint'].includes(activity)&&
       <ContactShade anchor={manifest.room.anchors[activities[activity].anchor].position}/>}
-    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={!world} greeting={call?Boolean(call.greeting):activity==='room'&&world} lowDetail={world&&lowDetail} call={call} fastLighting={fastLighting} firstPass={firstPass}/>
+    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={!world} greeting={call?Boolean(call.greeting):activity==='room'&&world} lowDetail={(world||call)&&lowDetail} call={call} fastLighting={fastLighting} firstPass={firstPass}/>
     <Ready notify={onFirstFrame}/>
     <CapturePortrait avatar={avatar} enabled={!call&&!world&&!fastLighting}/>
   </>

@@ -42,16 +42,23 @@ try{
      expect(body.adultConfirmed).toBe(true);
      expect(body.callId).toMatch(/^[a-f0-9]{32}$/);
      expect(request.headers()['x-memory-key']).toBeUndefined();
-     const index=turns.push(body)-1;
+     const callIndex=turns.filter(turn=>turn.callId===body.callId).length;
+     turns.push(body);
      const payload=[{type:'start',version:1,language:'uk',crisis:false},
-       {type:'sentence',seq:0,text:replyText[index]},
+       {type:'sentence',seq:0,text:replyText[callIndex]},
        {type:'audio',seq:0,engine:'fixture',audio:{mimeType:'audio/wav',base64:wav64},visemes:[{atMs:0,id:'A'},{atMs:730,id:'MBP'},{atMs:1350,id:'SIL'}]},
        {type:'done',sentences:1,mode:'live'}].map(value=>JSON.stringify(value)).join('\n')+'\n';
      return route.fulfill({status:200,headers,contentType:'application/x-ndjson',body:payload});
    });
    await page.exposeFunction('recordCallStart',()=>audioStarts.push(Date.now()));
    await page.addInitScript(()=>{
-     const state=window.callTest={camera:[],tracksStopped:0,recognizer:null,localSpoken:[]};
+     const state=window.callTest={camera:[],tracksStopped:0,recognizer:null,localSpoken:[],mouthFrames:[]};
+     function recordMouth(){
+       const probe=document.querySelector('[data-call-scene=true] canvas')?.__callMouthProbe;
+       if(probe?.source==='viseme')state.mouthFrames.push({viseme:probe.viseme,open:probe.open});
+       requestAnimationFrame(recordMouth);
+     }
+     requestAnimationFrame(recordMouth);
      Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class {constructor(text){this.text=text}}});
      let job,spoken;
      Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
@@ -59,7 +66,7 @@ try{
        cancel(){clearTimeout(job);spoken=null},
        speak(utterance){spoken=utterance;if(utterance.volume===0)return;
          state.localSpoken.push(utterance.text);
-         setTimeout(()=>{if(spoken===utterance)utterance.onstart?.()},16);
+         setTimeout(()=>{if(spoken===utterance){performance.mark('fixture:first-speech');utterance.onstart?.()}},16);
          job=setTimeout(()=>{if(spoken!==utterance)return;utterance.onend?.();spoken=null},650);
        },
      }});
@@ -95,6 +102,7 @@ try{
    await page.goto(site);
    await b('Мені є 18').tap();
    await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
+   await page.evaluate(()=>document.addEventListener('click',()=>performance.mark('test:avatar-pick'),{once:true,capture:true}));
    await b(profile==='iPhone SE'?'Марк':'Міра').tap();
    await expect(active).toBeVisible({timeout:3000});
    await expect(active.locator('time')).toHaveText('00:00');
@@ -107,6 +115,15 @@ try{
    expect(await page.evaluate(()=>callTest.camera.length)).toBe(0);
    const canvas=page.locator('.companion-canvas[data-call-scene=true][data-scene-ready=true] canvas');
    await expect(canvas).toBeVisible({timeout:45000});
+
+   await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-first-frame').length>0);
+   const entered=await page.evaluate(()=>{
+     const at=name=>performance.getEntriesByName(name)[0]?.startTime;
+     const pick=at('test:avatar-pick');
+     return {waveMs:Math.round(at('tykho:wave-first-frame')-pick),speechFixtureMs:Math.round(at('fixture:first-speech')-pick)};
+   });
+   expect(entered.waveMs).toBeGreaterThan(0);
+   expect(entered.speechFixtureMs).toBeGreaterThan(0);
 
    await b('Налаштування').tap();
    const dialog=page.getByRole('dialog',{name:'Налаштування'});
@@ -123,17 +140,17 @@ try{
    await expect(active).toHaveAttribute('data-call-connection','online');
    await expect.poll(()=>audioStarts.length).toBeGreaterThanOrEqual(1);
    await expect(canvas).toBeVisible({timeout:45000});
+   await page.waitForFunction(()=>document.querySelector('[data-call-scene=true] canvas')?.__callMouthProbe?.rigReady,undefined,{timeout:20000});
+   await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:5000});
+   await page.evaluate(()=>{callTest.mouthFrames=[]});
    const field=page.getByRole('textbox',{name:'Повідомлення під час дзвінка'});
    await field.fill('Мене звати Олена.');
    await b('Надіслати повідомлення').tap();
    await expect(caption).toContainText(replyText[1]);
    await expect.poll(()=>audioStarts.length).toBeGreaterThanOrEqual(2);
-   await page.waitForFunction(()=>{
-     const probe=document.querySelector('[data-call-scene=true] canvas')?.__callMouthProbe;
-     return probe?.source==='viseme'&&probe?.viseme==='A'&&probe.open>.035;
-   },undefined,{timeout:4000});
-   await page.waitForFunction(()=>document.querySelector('[data-call-scene=true] canvas')?.__callMouthProbe?.viseme==='MBP',undefined,{timeout:4000});
-   await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:4000});
+   await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.some(frame=>frame.viseme==='A'&&frame.open>.035))).toBe(true);
+   await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.some(frame=>frame.viseme==='MBP'))).toBe(true);
+   await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:5000});
    await b('Увімкнути мікрофон').tap();
    await expect(active).toHaveAttribute('data-call-phase','listening');
    await page.evaluate(()=>{
@@ -174,6 +191,19 @@ try{
    await expect(page.getByRole('heading',{name:'Дзвінок завершено'})).toBeVisible();
    await expect(b('Подзвонити знову')).toBeVisible();
    expect(await page.evaluate(()=>callTest.tracksStopped)).toBe(1);
+   expect(errors).toEqual([]);
+   await page.reload();
+   await expect(active).toBeVisible({timeout:3000});
+   await expect(caption).toContainText(replyText[0]);
+   await expect(active).toHaveAttribute('data-call-connection','online');
+   await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toHaveCount(0);
+   await expect(b('Подзвонити знову')).toHaveCount(0);
+   await expect(canvas).toBeVisible({timeout:20000});
+   await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-first-frame').length>0);
+   const returnWaveMs=await page.evaluate(()=>Math.round(performance.getEntriesByName('tykho:wave-first-frame')[0].startTime));
+   console.log(JSON.stringify({profile,...entered,returnWaveMs,audio:'HTTPS WAV fixture; local speech stub'}));
+   expect(turns).toHaveLength(4);
+   expect(turns[3].callId).not.toBe(turns[0].callId);
    expect(errors).toEqual([]);
    await page.close();
  }
