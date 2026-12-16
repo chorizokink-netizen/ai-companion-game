@@ -16,11 +16,20 @@ const narrow={cameraDistance:.33,cameraX:0,cameraY:.84};
 const greeting={cameraDistance:.86,cameraX:-.27,cameraY:.55};
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
+// TalkingHead's realtime morph channel is exact and already supports priority
+// and blend limits. These clocks interpolate their own cues; a second 24 ms
+// render-dependent smoothing pass can erase the mouth movement on slow frames.
+function setClockMouth(head,name,value){
+ const morph=head.mtAvatar['viseme_'+name];
+ if(morph){morph.realtime=value;morph.needsUpdate=true}
+}
+const clearClockMouth=head=>{for(const name of shapes)setClockMouth(head,name,null)};
+
 function sceneBridge(head,node,pronunciation){
  let current=null,serial=0;
  const stop=()=>{
    ++serial;current=null;pronunciation.current=null;
-   for(const name of shapes)head.setValue('viseme_'+name,null);
+   clearClockMouth(head);
    head.stopSpeaking();
  };
  const audio=(text,lang,opts)=>{
@@ -59,7 +68,7 @@ function sceneBridge(head,node,pronunciation){
      pronunciation.current={sample(now){
        if(previous!==undefined)elapsed+=Math.min(50,Math.max(0,now-previous));
        previous=now;
-       if(elapsed>=1850){pronunciation.current=null;return {from:'sil',to:'sil',mix:1}}
+       if(elapsed>=1850){pronunciation.current=null;clearClockMouth(head);return {from:'sil',to:'sil',mix:1}}
        return clock.sample(elapsed);
      }};
      head.lookAtCamera(1400);
@@ -67,7 +76,7 @@ function sceneBridge(head,node,pronunciation){
    browserStart(text,lang,at=performance.now()){const clock=browserMouth(text,lang);clock.start(at);pronunciation.current=clock;head.lookAtCamera(1400)},
    serverStart(item){pronunciation.current=serverMouth(item.track,item.cues,item.clock,item.durationMs,item.text,item.lang);head.lookAtCamera(1400)},
    browserBoundary(index){pronunciation.current?.boundary?.(index,performance.now())},
-   browserEnd(){pronunciation.current=null;for(const name of shapes)head.setValue('viseme_'+name,null);head.resetLips()},
+   browserEnd(){pronunciation.current=null;clearClockMouth(head);head.resetLips()},
    setState(phase,emotion){
      head.lookAtCamera(1800);
      head.setMood(moods[emotion]??'neutral');
@@ -113,9 +122,10 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            const clock=browserSpeech.current;
            if(!clock){lastShape=null;return;}
            const {from,to,mix}=clock.sample(performance.now());
+           if(browserSpeech.current!==clock){lastShape=null;return;}
            const key=from+' '+to+' '+Math.round(mix*8);
            if(key!==lastShape){lastShape=key;
-             for(const name of shapes)head.setValue('viseme_'+name,(name===from?(1-mix)*.62:0)+(name===to?mix*.62:0),24);
+             for(const name of shapes)setClockMouth(head,name,(name===from?(1-mix)*.62:0)+(name===to?mix*.62:0));
            }
          }});
        head.lipsync.uk=new LipsyncUk();
