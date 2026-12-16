@@ -6,10 +6,9 @@ import sharp from 'sharp'
 
 const url=process.env.REVIEW_URL||'http://127.0.0.1:4174/index.html'
 const out=process.env.REVIEW_OUT||'status/review/talkinghead-avatars'
-const browser=await chromium.launch({args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']})
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']})
 const vw=390,vh=844
 const audit=[]
-const delay=ms=>new Promise(r=>setTimeout(r,ms))
 try{
   await fs.mkdir(out,{recursive:true})
   for(const name of ['mira','marko'].filter(n=>!process.env.CAST||n===process.env.CAST)){
@@ -30,7 +29,12 @@ try{
       // Tile isolation only; this is still the upstream index.html and renderer.
       document.body.appendChild(node)
       Object.assign(node.style,{position:'fixed',inset:'0',width:w+'px',height:h+'px',zIndex:'999999',background:'#3b3534'})
-      head.renderer.setPixelRatio(1);head.renderer.setSize(w,h)
+      head.renderer.setPixelRatio(1)
+      // Keep software WebGL responsive during timed consonants. Readbacks
+      // still render the identical live state at the full requested size.
+      const rw=Math.round(w/3),rh=Math.round(h/3)
+      head.renderer.setSize(rw,rh,false)
+      Object.assign(head.renderer.domElement.style,{width:w+'px',height:h+'px'})
       head.camera.aspect=w/h
       head.scene.background=new THREE.Color('#514643')
       head.scene.environmentIntensity=.68
@@ -39,14 +43,59 @@ try{
       head.setLighting({lightAmbientIntensity:.82,lightDirectIntensity:1.65,lightDirectColor:0xffecdf})
       head.opt.avatarIdleEyeContact=1;head.opt.avatarSpeakingEyeContact=1
       head.opt.avatarIdleHeadMove=.08;head.opt.avatarSpeakingHeadMove=.08
+      const lock=['bodyRotateX','bodyRotateY','bodyRotateZ','headRotateX','headRotateY','headRotateZ','eyesRotateX','eyesRotateY']
+      // Use the stock frontal portrait pose, independent of the last gaze test.
+      window.frontPortrait=async()=>{
+        await head.playPose('straight',null,45)
+        const straight=head.poseTemplates.straight
+        const torso=['Hips','Spine','Spine1','Spine2','Neck','Head']
+        const props={...straight.props,...Object.fromEntries(torso.map(k=>[k+'.rotation',{x:0,y:0,z:0}]))}
+        head.setPoseFromTemplate({...straight,props},400)
+        for(const k of lock)head.setFixedValue(k,0)
+      }
+      window.freePortrait=()=>{ for(const k of lock)head.setFixedValue(k,null) }
+      const ocular=head.morphs.find(n=>n.name.includes('_Eyes')&&n.isSkinnedMesh)
+      const idx=ocular.skeleton.bones.findIndex(b=>b===head.objectHead)
+      if(idx<0)throw Error('Missing Head in ocular skin')
+      const headBind=ocular.skeleton.boneInverses[idx].clone().invert()
+      const bindInverse=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(headBind)).invert()
+      const headDelta=()=>head.objectHead.getWorldQuaternion(new THREE.Quaternion()).multiply(bindInverse)
+      window.portraitAim=()=>{
+        head.scene.updateMatrixWorld(true)
+        const o=head.morphs.find(n=>n.name.includes('_Eyes')&&n.isSkinnedMesh)
+        const p=o.geometry.getAttribute('position'),uv=o.geometry.getAttribute('uv')
+        const pose=headDelta()
+        const forward=new THREE.Vector3(0,0,1).applyQuaternion(pose)
+        const yaw=Math.atan2(forward.x,forward.z)*180/Math.PI
+        const camera=head.camera.getWorldPosition(new THREE.Vector3())
+        const eyes=[head.objectLeftEye,head.objectRightEye].map((bone,j)=>{
+          let chosen=-1,max=-Infinity
+          for(let i=0;i<p.count;i++){
+            if(p.getX(i)*(j===0?1:-1)<=0)continue
+            if(Math.hypot(uv.getX(i)-.5,uv.getY(i)-.5)>.025)continue
+            if(p.getZ(i)>max){max=p.getZ(i);chosen=i}
+          }
+          if(chosen<0)throw Error('Missing calibrated pupil')
+          const tip=o.localToWorld(o.getVertexPosition(chosen,new THREE.Vector3()))
+          const pivot=bone.getWorldPosition(new THREE.Vector3())
+          const direction=tip.sub(pivot).normalize()
+          const local=direction.clone().applyQuaternion(pose.clone().invert())
+          return {error:direction.angleTo(camera.clone().sub(pivot))*180/Math.PI,x:local.x,y:local.y}
+        })
+        return {yaw,eyes}
+      }
+      await window.frontPortrait()
       window.reframeTalkingHead=(gesture=false)=>{
         const eyes=head.objectLeftEye.getWorldPosition(new THREE.Vector3())
           .add(head.objectRightEye.getWorldPosition(new THREE.Vector3())).multiplyScalar(.5)
-        const target=eyes.clone().add(new THREE.Vector3(gesture?.125:0,gesture?-.111:-.090,-.010))
+        const target=eyes.clone().add(new THREE.Vector3(gesture?.132:0,gesture?-.165:-.090,-.010))
         head.cameraClock=null
-        head.camera.fov=gesture?51:38;head.camera.updateProjectionMatrix()
+        head.camera.fov=gesture?55:38;head.camera.updateProjectionMatrix()
         head.controls.target.copy(target)
-        head.camera.position.copy(eyes).add(new THREE.Vector3(gesture?.108:.006,.015,gesture?1.22:.87))
+        const q=headDelta()
+        const view=new THREE.Vector3(0,0,.90).applyQuaternion(q)
+        view.y+=.012
+        head.camera.position.copy(eyes).add(gesture?new THREE.Vector3(.139,.015,1.22):view)
         head.camera.lookAt(target)
         head.controls.update()
       }
@@ -55,15 +104,30 @@ try{
       window.captureTalkingHead=(gesture=false)=>{
         // Render synchronously at the exact live morph/pose weights.
         window.reframeTalkingHead(gesture)
-        head.renderer.render(head.scene,head.camera)
-        return head.renderer.domElement.toDataURL('image/png').split(',')[1]
+        head.renderer.setSize(w,h,false)
+        try{
+          head.renderer.render(head.scene,head.camera)
+          return head.renderer.domElement.toDataURL('image/png').split(',')[1]
+        }finally{head.renderer.setSize(rw,rh,false)}
       }
       window.weight=k=>Math.max(0,...(head.mtAvatar[k]?.ms??[]).map((a,i)=>a[head.mtAvatar[k].is[i]]))
-      window.audioTest=async()=>{
-        const [audio,timing]=await Promise.all([
+      window.audioTest=async(only=null)=>{
+        const [wave,timing]=await Promise.all([
           fetch('/fixture/english-test.wav').then(r=>r.arrayBuffer()).then(b=>head.audioCtx.decodeAudioData(b)),
           fetch('/fixture/english-test.json').then(r=>r.json())
         ])
+        let audio=wave
+        const reviewRate=only ? .65 : 1
+        if(only){
+          // Slow the identical local waveform and its timing together when
+          // unattended software rendering misses a brief phoneme window.
+          const context=new OfflineAudioContext(wave.numberOfChannels,Math.ceil(wave.length/reviewRate),wave.sampleRate)
+          const src=context.createBufferSource()
+          src.buffer=wave;src.playbackRate.value=reviewRate;src.connect(context.destination);src.start()
+          audio=await context.startRendering()
+          timing.wtimes=timing.wtimes.map(t=>Math.round(t/reviewRate))
+          timing.wdurations=timing.wdurations.map(t=>Math.round(t/reviewRate))
+        }
         await head.audioCtx.resume()
         if(head.audioCtx.state!=='running')throw Error('Audio context did not start')
         const preprocessing=timing.words.map(w=>head.lipsyncWordsToVisemes(head.lipsyncPreProcessText(w,'en'),'en'))
@@ -91,8 +155,8 @@ try{
               maximum[tag]=Math.max(maximum[tag],strength)
               // Only one readback per pose so capture never consumes the
               // next short consonant's rendering window.
-              if(strength>.24&&!snapshots[tag]){
-                snapshots[tag]={data:window.captureTalkingHead(),weight:strength}
+              if(strength>.24&&!snapshots[tag]&&(!only||only===tag)){
+                snapshots[tag]={data:window.captureTalkingHead(),weight:strength,reviewRate}
               }
             }
             requestAnimationFrame(frame)
@@ -117,15 +181,27 @@ try{
     }
     await page.evaluate(()=>window.head.setFixedValue('mouthSmile',.23,250))
     await page.waitForTimeout(500)
+    const aim=await page.evaluate(()=>{window.reframeTalkingHead();return window.portraitAim()})
+    assert.ok(Math.abs(aim.yaw)<7&&aim.eyes.every(e=>e.error<5),name+' frontal camera alignment: '+JSON.stringify(aim))
     frames.hello=await page.evaluate(()=>window.captureTalkingHead())
+    if(process.env.PREVIEW_ONLY==='1'){
+      await sharp(Buffer.from(frames.hello,'base64')).jpeg({quality:91}).toFile(path.join(out,name+'-hello.jpg'))
+      await page.evaluate(()=>window.head.playGesture('handup',3,false,450))
+      await page.waitForTimeout(1000)
+      const gesture=await page.evaluate(()=>window.captureTalkingHead(true))
+      await sharp(Buffer.from(gesture,'base64')).jpeg({quality:91}).toFile(path.join(out,name+'-gesture.jpg'))
+      await ctx.close()
+      continue
+    }
     await page.evaluate(()=>window.head.setFixedValue('mouthSmile',null,220))
     // One click primes the real upstream AudioContext; all voice audio is a
     // local classic-Flite fixture with audible word timings, not an external API.
     await page.mouse.click(10,10)
     const speech=await page.evaluate(()=>window.audioTest())
-    if(['a','o','m'].some(k=>!speech.snapshots[k])){
-      const retry=await page.evaluate(()=>window.audioTest())
-      for(const [k,v] of Object.entries(retry.snapshots))if(!speech.snapshots[k])speech.snapshots[k]=v
+    for(const k of ['a','o','m'])if(!speech.snapshots[k]){
+      const retry=await page.evaluate(pose=>window.audioTest(pose),k)
+      if(retry.snapshots[k])speech.snapshots[k]=retry.snapshots[k]
+      speech.maximum[k]=Math.max(speech.maximum[k],retry.maximum[k])
     }
     for(const [i,expected] of ['aa','O','PP'].entries())
       assert.ok(speech.preprocessing[i].visemes.includes(expected),speech.timing.words[i]+' did not resolve to '+expected)
@@ -138,6 +214,8 @@ try{
       const wait=ms=>new Promise(r=>setTimeout(r,ms))
       let gazeTravel=0, headAimTravel=0
       const gaze=()=>window.weight('eyeLookOutLeft')-window.weight('eyeLookInLeft')
+      window.freePortrait()
+      await wait(180)
       const start=gaze()
       const headAtStart=h.objectHead.getWorldQuaternion(h.objectHead.quaternion.clone())
       h.lookAt(.90*innerWidth,.51*innerHeight,1900)
@@ -150,17 +228,27 @@ try{
       if(!pupilLayer)throw Error('Eyes do not have a gaze morph')
       // The upstream lookAt routine deliberately randomizes the head/eye
       // split. Separately prove the bound pupil morph really applies.
+      await window.frontPortrait()
+      await wait(2150)
+      window.reframeTalkingHead()
+      const centre=window.portraitAim()
       h.setFixedValue('eyesRotateY',-.48,180)
-      await wait(520)
+      await wait(620)
       const pupilWeight=window.weight('eyeLookInLeft')
-      h.setFixedValue('eyesRotateY',null,180)
-
-
-      h.lookAtCamera(12000)
+      const left=window.portraitAim()
+      h.setFixedValue('eyesRotateY',.48,180)
+      await wait(620)
+      const right=window.portraitAim()
+      const linkedEyeSweep=centre.eyes.map((e,i)=>({
+        left:left.eyes[i].x-e.x,right:right.eyes[i].x-e.x
+      }))
+      h.setFixedValue('eyesRotateY',0,180)
       h.setMood('happy')
       h.setFixedValue('mouthSmile',.55,320)
-      await wait(1700)
+      await wait(700)
+      for(let j=0;j<20&&Math.max(window.weight('eyeBlinkLeft'),window.weight('eyeBlinkRight'))>.22;j++)await wait(36)
       const smile=window.captureTalkingHead()
+      const smileAim=window.portraitAim()
       const v=h.weight??window.weight
       const smileWeight=v('mouthSmile')+v('mouthSmileLeft')+v('mouthSmileRight')
       h.setFixedValue('mouthSmile',null,220)
@@ -180,7 +268,7 @@ try{
         if(blink>.5)break
         await wait(38)
       }
-      return {gazeTravel,headAimTravel,pupilWeight,blink,smileWeight,forearm,newForearm,handTravel:before.distanceTo(after),smile,gesture}
+      return {gazeTravel,headAimTravel,pupilWeight,linkedEyeSweep,blink,smileWeight,smileAim,forearm,newForearm,handTravel:before.distanceTo(after),smile,gesture}
     })
     frames.smile=motion.smile;frames.gesture=motion.gesture
     for(const [pose,bytes] of Object.entries(frames)){
@@ -192,11 +280,13 @@ try{
     const {smile,gesture,...measured}=motion
     const visemes=Object.fromEntries(Object.entries(speech.snapshots).map(([k,v])=>[k,v.weight]))
     assert.ok((motion.gazeTravel>.04||motion.headAimTravel>.06)&&motion.pupilWeight>.22,name+' gaze did not respond: '+JSON.stringify(measured))
+    assert.ok(motion.linkedEyeSweep.every(e=>e.left<-.06&&e.right>.06),name+' conjugate gaze did not sweep: '+JSON.stringify(measured))
+    assert.ok(Math.abs(motion.smileAim.yaw)<7&&motion.smileAim.eyes.every(e=>e.error<5),name+' smile not frontal: '+JSON.stringify(motion.smileAim))
     assert.ok(motion.blink>.35,name+' blink not detected: '+motion.blink)
     assert.ok(motion.smileWeight>.12,name+' smile inactive: '+motion.smileWeight)
     assert.ok(motion.handTravel>.04&&Math.abs(motion.forearm-motion.newForearm)<.035,name+' hand movement not connected: '+JSON.stringify(measured))
     assert.deepEqual(errors,[])
-    audit.push({name,visemes,timing:speech.timing,cues:speech.cues,englishMapping:speech.preprocessing,...measured})
+    audit.push({name,aim,visemePlaybackRates:Object.fromEntries(Object.entries(speech.snapshots).map(([k,v])=>[k,v.reviewRate])),visemes,timing:speech.timing,cues:speech.cues,englishMapping:speech.preprocessing,...measured})
     await fs.writeFile(path.join(out,'review.json'),JSON.stringify({engine:'TalkingHead e3facf9551020fa19fdbc9d6abb92f223498abb6, upstream index.html',viewport:[vw,vh],audit},null,2)+'\n')
     console.log(name,visemes,measured)
     await ctx.close()

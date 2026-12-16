@@ -29,7 +29,7 @@ const delta=(node,name)=>{
 const audit=[]
 for(const cast of ['mira','marko']){
   const file='public/avatars/'+cast+'.glb',payload=await fs.readFile(file)
-  assert.ok(payload.length<=5_000_000)
+  assert.ok(payload.length<=1_800_000)
   const root=(await io.readBinary(payload)).getRoot()
   const scene=root.getDefaultScene()
   assert.deepEqual(scene.listChildren().map(n=>n.getName()),['Armature'])
@@ -50,6 +50,9 @@ for(const cast of ['mira','marko']){
   }
   for(const n of ['eyeBlinkLeft','eyeBlinkRight','mouthSmileLeft','mouthSmileRight'])assert.ok(delta(skin,n)>.005)
   for(const n of weights.filter(n=>n.startsWith('eyeLook')))assert.ok(delta(eyes,n)>.001)
+  assert.ok(eyes.getMesh().listPrimitives()[0].getMaterial().getBaseColorTexture(),'missing iris atlas')
+  const tailoring=nodes.get(cast==='mira'?'Mira_Bob_Root_Underlay':'Marko_Crewneck_Binding')
+  assert.ok(tailoring?.getSkin()&&tailoring.getMesh().listPrimitives()[0].getAttribute('COLOR_0'),'missing skinned portrait detail')
   assert.ok(delta(tongue,'tongueOut')>.02)
   assert.ok(skin.getMesh().listPrimitives()[0].getMaterial().getBaseColorTexture(),'missing game skin atlas')
   assert.ok(meshes.find(n=>n.getName().startsWith('Hair_')).getMesh().listPrimitives()[0].getMaterial().getBaseColorTexture(),'missing hair atlas')

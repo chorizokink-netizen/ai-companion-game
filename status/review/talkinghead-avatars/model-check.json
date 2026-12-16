@@ -1,8 +1,8 @@
 [
   {
     "cast": "mira",
-    "bytes": 1471464,
-    "sha256": "eaf006739e8b5b31150155e11f3bd7e7b896f87ac2183277ecce3ae621e8778d",
+    "bytes": 1656592,
+    "sha256": "8787de5f0ef54876261e3fe48331a1523de96c95234d45c1e653502a546ebff4",
     "mixamoBoneCount": 67,
     "referenceWorldBasisMaxDegrees": 0.0016708636009441084,
     "morphCounts": {
@@ -12,8 +12,8 @@
   },
   {
     "cast": "marko",
-    "bytes": 1747796,
-    "sha256": "3a0a362ce1d874ac668e2da21fccfd4bd204468483b2cf145f92465864f14e9a",
+    "bytes": 1777660,
+    "sha256": "551d7e1b65c4e69e4060860a2d3fe7e97939cf15d83fbb9ba578e4f3584d2327",
     "mixamoBoneCount": 67,
     "referenceWorldBasisMaxDegrees": 0.0016708636009441084,
     "morphCounts": {

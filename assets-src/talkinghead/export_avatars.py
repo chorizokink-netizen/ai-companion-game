@@ -16,8 +16,10 @@ from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 
 HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
 sys.path.insert(0,str(HERE.parent/'characters'))
 from reconstruct_male_head_v18 import uv_data, bary
+from portrait_v2 import BodySurface, bind_collar, eyes_v2, fill_bob_roots, lengthen_mira, reveal_eyelids
 W=Path(sys.argv[sys.argv.index('--')+1])
 CAST=sys.argv[sys.argv.index('--')+2]
 OUT=Path(sys.argv[sys.argv.index('--')+3])
@@ -396,6 +398,34 @@ def main():
     prior={ob.name:bake_mesh(ob) for ob in keep}
     full=meshes[FACE+'_Body'];bake_mesh(full)
     sleeves=fit_sleeves(outfit,full)
+    surface=BodySurface(body)
+    portrait={}
+    extras=[]
+    if CAST=='woman':
+        portrait.update(lengthen_mira(outfit,surface))
+        roots=fill_bob_roots(surface)
+        extras.append((roots,'head'))
+        portrait['hairRootVertices']=len(roots.data.vertices)
+    else:
+        binding,count=bind_collar(outfit,surface)
+        extras.append((binding,'skin'))
+        portrait['collarLoopVertices']=count
+    old_eyes=eyes
+    eyes=eyes_v2(eyes,HANDLE,OUT)
+    keep=[eyes if o==old_eyes else o for o in keep]
+    keep.extend(o for o,_ in extras)
+    lid_lifts={}
+    if CAST=='man':
+        for ob in [body,*[o for o in layers if 'Lashes' in o.name]]:
+            per=prior[ob.name]
+            keys=['Blink_Left','Blink_Right']
+            if all(k in per for k in keys):
+                ds0=[swizzle(per[k]) for k in keys]
+                rise=reveal_eyelids(ob,ds0)
+                active=np.argmin(np.stack([d[:,1] for d in ds0]),axis=0)
+                for i,k in enumerate(keys):per[k][:,2]-=rise*(active==i)
+                lid_lifts[ob.name]=float(np.max(rise))
+        portrait['upperLidLiftM']=lid_lifts
     # Keep the existing dentition and enamel, but seat it just behind
     # the lip edge so an open vowel shows the oral cavity, not a white bar.
     for v in teeth.data.vertices:v.co.y+=.004
@@ -404,7 +434,7 @@ def main():
     tint_materialless.inputs['Base Color'].default_value=(.68,.61,.50,1.)
     arm,mapping=bind_system(ref_data,src,eyes)
     remove([o for o in base_objects+ward_objects if o not in keep])
-    for ob in keep:rebind(ob,arm,mapping,'eyes' if ob==eyes else 'head' if ob in (hair,teeth) else 'skin')
+    for ob in keep:rebind(ob,arm,mapping,'eyes' if ob==eyes else 'head' if ob in (hair,teeth) else dict(extras).get(ob,'skin'))
     names,targets,licensed=read_targets()
     raw,groups,uv,tri=donor()
     p,ds,scale,off,matched=transfer_body(body,raw,uv,tri,targets)
@@ -414,7 +444,7 @@ def main():
             ds[names.index(name)]=swizzle(prior[body.name][old])
     # Facial controls with no affected exterior vertices (e.g. tongueOut)
     # remain present, and move the separately skinned appropriate surface.
-    metrics={'avatar':HANDLE,'names':names,'matchedFaceVertices':matched,'sleeveWeightsRefitted':sleeves,'sourceChecksums':licensed,'objects':{}}
+    metrics={'avatar':HANDLE,'names':names,'matchedFaceVertices':matched,'sleeveWeightsRefitted':sleeves,'sourceChecksums':licensed,'portraitV2':portrait,'objects':{}}
     metrics['objects'][body.name]=apply_shapes(body,names,ds)
     metrics['objects'][eyes.name]=ocular_shapes(eyes)
     for ob in layers:

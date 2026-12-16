@@ -25,7 +25,7 @@ if (mode==='prepare'){
   await io.write(output,d)
 }else if(mode==='pack'){
   const d=await io.read(source),r=d.getRoot()
-  await d.transform(prune({keepAttributes:true}),dedup(),textureCompress({encoder:sharp,targetFormat:'webp',quality:90,resize:[1024,1024]}))
+  await d.transform(prune({keepAttributes:true}),dedup(),textureCompress({encoder:sharp,targetFormat:'webp',quality:88,resize:[1024,1024]}))
   d.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE})
   const bytes=await io.writeBinary(d)
   if(bytes.length>5_000_000)throw Error('5 MB cap exceeded: '+bytes.length)

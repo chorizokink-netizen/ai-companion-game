@@ -30,6 +30,16 @@ game avatar is replaced by this branch.
   interchanges and compresses the exported assets (Meshopt/WebP).
   No generative imagery or model assets are used.
 
+## Portrait v2
+
+The v17 bob keeps its original silhouette; a fitted opaque root underlayer and
+short tapered strands close the opening above Mira’s forehead. Her original tee
+extends to the waist and is refitted to the torso skin weights. Marko’s crew-neck
+opening is smoothed along its welded edge and finished with skinned knit trim.
+Both eyes have matching iris sizes, a subdued catchlight, and optical axes
+calibrated for a front camera at approximately 0.9 m. The existing ARKit eye-look
+keys move the entire textured surface. The check enforces 1.8 MB per export.
+
 ## Reproduce
 
 From the repository root, with the regular npm dependencies installed:
@@ -48,8 +58,10 @@ for bundle in faceunits01 visemes02; do
 done
 curl -fsSL "https://raw.githubusercontent.com/met4citizen/TalkingHead/$TH/avatars/brunette-t.glb" -o "$WORK/input/brunette-t.glb"
 curl -fsSL "$REPO/$V17/public/models/woman.glb" -o "$WORK/input/v17-woman.glb"
+# Read the archived revision via Git: raw CDN may not expose stacked refs.
+git cat-file -e "$V20^{commit}" 2>/dev/null || git fetch --depth 1 origin man-v20
 for f in man.glb outfit-man-sport.glb; do
-  curl -fsSL "$REPO/$V20/public/models/$f" -o "$WORK/input/v20-$f"
+  git show "$V20:public/models/$f" > "$WORK/input/v20-$f"
 done
 node assets-src/talkinghead/transport.mjs prepare "$WORK/input/v17-woman.glb" "$WORK/woman.glb"
 node assets-src/talkinghead/transport.mjs prepare public/models/outfit-woman-sport.glb "$WORK/woman-outfit.glb"
@@ -83,4 +95,7 @@ The harness checks the engine’s English word mapping, then uses its public
 `speakAudio` interface with timed visemes for the offline waveform; screenshots
 A/O/M capture live mouth weights during playback, not a manually set pose.
 The same page checks blinks, gaze, smile and the built-in raised-hand
-gesture. Only the screenshot harness changes camera framing.
+gesture. The portrait harness uses the engine’s frontal pose, measures pupil
+aim against the lens, checks both eyes move together under the same gaze
+command, and checks frontal head yaw on the smile frame. Only the screenshot
+harness changes camera framing and controls the review poses.
