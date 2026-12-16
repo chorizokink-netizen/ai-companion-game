@@ -11,7 +11,7 @@ import {callBackdrop,callRoomLighting} from './call-backdrop.js';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
-import {portraitSource} from './call-poster.js';
+import {callPortrait,restoreBasePoster} from './call-poster.js';
 import {callHairRestInverse,createCallHairStage} from './call-hair.js';
 import './talking-head.css';
 
@@ -265,6 +265,23 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
  const [hairId,setHairId]=useState(null);
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const [shownTop,setShownTop]=useState('tee');
+ const [poster]=useState(()=>callPortrait(avatar,call?.top,hairstyle?.id??'default'));
+ const [revealed,setRevealed]=useState(false);
+ const [revealDeadline,setRevealDeadline]=useState(false);
+ useEffect(()=>{
+   if(!ready||revealed)return;
+   const limit=setTimeout(()=>setRevealDeadline(true),2000);
+   return()=>clearTimeout(limit);
+ },[ready,revealed]);
+ useEffect(()=>{
+   if(!ready||revealed)return;
+   const matched=shownTop===(call?.top??'tee')&&hairId===(hairstyle?.id??null);
+   if(!matched&&!revealDeadline)return;
+   // Paint the fully dressed avatar before fading out its still.
+   let second;
+   const first=requestAnimationFrame(()=>{second=requestAnimationFrame(()=>setRevealed(true))});
+   return()=>{cancelAnimationFrame(first);if(second)cancelAnimationFrame(second)};
+ },[ready,revealed,shownTop,hairId,call?.top,hairstyle?.id,revealDeadline]);
  const gender=avatar?.gender==='male'?'male':'female';
  const [roomHour]=useState(()=>new Date().getHours());
  const [roomDiagnostics]=useState(()=>import.meta.env.MODE==='review'&&window.__portraitProfileSettings?.hideRoom===true);
@@ -548,6 +565,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        img.style.visibility='hidden';
      }}/>}
    <div className="talking-head-canvas" ref={mount}/>
-   <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={portraitSource(avatar)} alt=""/>
+   <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!revealed||failed} data-poster-kind={poster.kind} data-base-poster={poster.base} style={poster.kind==='wardrobe'?{backgroundImage:'url("'+poster.base+'")'}:undefined} src={poster.src} onError={restoreBasePoster} alt=""/>
  </div>;
 }

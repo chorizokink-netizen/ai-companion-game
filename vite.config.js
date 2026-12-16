@@ -97,6 +97,27 @@ function offlineRelease() {
         const sha=digest(bytes);
         modelHashes[callHair[path]=path+'?v='+sha.slice(0,12)]=sha;
       }
+      // Only authored combinations are advertised; every other mix uses the base portrait.
+      const wardrobePosters={};
+      const folder='avatars/wardrobe/start/';
+      const items=await readdir(resolve(out,folder)).catch(error=>{
+        if(error.code==='ENOENT')return [];
+        throw error;
+      });
+      for(const name of items){
+        const match=/^(mira|marko)-([a-z]+)-([a-z-]+)\.webp$/.exec(name);
+        if(!match)continue;
+        const [,cast,top,style]=match, gender=cast==='mira'?'female':'male';
+        if(!Object.hasOwn(availableCallTops[gender],top)||!callHairstyles[gender].some(h=>h.id===style))
+          throw Error('Invalid wardrobe poster combination: '+name);
+        const file=folder+name,bytes=await readFile(resolve(out,file));
+        const meta=await sharp(bytes).metadata();
+        if(meta.format!=='webp'||meta.width!==390||meta.height!==844||bytes.length>100_000)
+          throw Error('Invalid wardrobe poster format: '+name);
+        const sha=digest(bytes),url=file+'?v='+sha.slice(0,12);
+        modelHashes[url]=sha;
+        wardrobePosters[[gender,top,style].join(':')]=url;
+      }
       const minimalModels = Object.values(callModels);
       const avatars=Object.fromEntries(Object.entries(m.characters).map(([id,spec])=>[id,{
         base:modelUrl(spec.file),
@@ -112,7 +133,7 @@ function offlineRelease() {
       const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops,callTops,callHair})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops,callTops,callHair,wardrobePosters})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);
