@@ -2,7 +2,7 @@
   "mira": {
     "versionedSelectedRequests": [
       "/avatars/mira.glb?v=be3b2c26f5f2",
-      "/avatars/mira-hair-low-ponytail.glb?v=6e11f4295783",
+      "/avatars/mira-hair-low-ponytail.glb?v=95ed4e453b7b",
       "/avatars/mira-hair-shoulder-waves.glb?v=e10971f61b7c"
     ],
     "defaultRestored": true,
@@ -17,6 +17,17 @@
     ],
     "defaultRestored": true,
     "canvasUnchanged": true,
+    "errors": []
+  },
+  "miraPonytailFollowup": {
+    "versionedSelectedRequests": [
+      "/avatars/mira.glb?v=be3b2c26f5f2",
+      "/avatars/mira-hair-low-ponytail.glb?v=95ed4e453b7b",
+      "/avatars/mira-top-sweater.glb?v=605f51727ea6"
+    ],
+    "defaultRestored": true,
+    "canvasUnchanged": true,
+    "wardrobeUnaffected": true,
     "errors": []
   }
 }

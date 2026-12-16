@@ -37,9 +37,10 @@ def add(p,value,cast=0):
 def face(idx,mat=0):
     faces.append(idx);mat_ids.append(mat)
 def bound(angle,style):
-    # The pony exposes the ear and draws its sideburn back into the nape.
+    # Keep the accepted front sweep; cover the sides up to the upper helix
+    # instead of leaving a clippered band above it. The ear itself stays clear.
     deg=abs((angle+pi)%(2*pi)-pi)*180/pi
-    limits=[(0,68.3),(14,68.2),(32,66.1),(43,66.15),(56,70.2),(70,77.4),(82,80.8),(94,84.8),(106,94),(118,111),(140,140),(160,147),(180,149)]
+    limits=[(0,68.3),(14,68.2),(32,66.1),(43,67.1),(56,74.9),(70,85.4),(82,91.7),(94,97.3),(104,97.7),(112,101.4),(122,115.5),(140,140),(160,147),(180,149)]
     if style=='shoulder-waves':
         limits=[(0,60),(20,60),(36,65),(55,72),(70,86),(85,98),(115,114),(135,137),(155,144),(180,146)]
     slopes=[]
