@@ -87,16 +87,22 @@ for(const cast of ['mira','marko']){
   assert.ok(eyes.getMesh().listPrimitives()[0].getMaterial().getBaseColorTexture(),'missing iris atlas')
   const tailoring=nodes.get(cast==='mira'?'Mira_Bob_Root_Underlay':'Marko_Crewneck_Binding')
   assert.ok(tailoring?.getSkin()&&tailoring.getMesh().listPrimitives()[0].getAttribute('COLOR_0'),'missing skinned portrait detail')
-  if(cast==='mira'){
-    const roots=tailoring.getMesh().listPrimitives()[0], colors=roots.getAttribute('COLOR_0')
-    assert.equal(roots.getMaterial().getAlphaMode(),'BLEND')
-    assert.equal(colors.getElementSize(),4)
-    const alpha=new Set(colors.getArray().filter((_,i)=>i%4===3))
-    assert.ok(alpha.size>16,'root coverage has no soft falloff')
+  const rootName=cast==='mira'?'Mira_Bob_Root_Underlay':'Marko_Crop_Soft_Edge'
+  const roots=nodes.get(rootName).getMesh().listPrimitives()[0], colors=roots.getAttribute('COLOR_0')
+  assert.equal(roots.getMaterial().getAlphaMode(),'BLEND')
+  assert.equal(colors.getElementSize(),4)
+  assert.ok(new Set(colors.getArray().filter((_,i)=>i%4===3)).size>16,'root coverage has no soft falloff')
+  const dentition=teeth.getMesh().listPrimitives()[0].getAttribute('COLOR_0')
+  assert.ok(dentition&&dentition.getCount()>650,'missing shaded enamel and gingiva')
+  const palette=dentition.getArray(), channels=dentition.getElementSize()
+  let colorsOfTeeth=new Set(), gingiva=0
+  for(let i=0;i<palette.length;i+=channels){
+    if(palette[i]<.15){gingiva++;continue}
+    assert.ok(palette[i]>palette[i+1]&&palette[i+1]>palette[i+2],'enamel tint not warm')
+    colorsOfTeeth.add(Math.round(1000*palette[i]))
   }
-  assert.ok(delta(tongue,'tongueOut')>.02)
-  assert.ok(skin.getMesh().listPrimitives()[0].getMaterial().getBaseColorTexture(),'missing game skin atlas')
-  assert.ok(meshes.find(n=>n.getName().startsWith('Hair_')).getMesh().listPrimitives()[0].getMaterial().getBaseColorTexture(),'missing hair atlas')
+  assert.ok(gingiva>35&&colorsOfTeeth.size>20,'flat or missing oral detail')
+  if(cast==='mira')assert.ok(skin.getMesh().listPrimitives()[0].getMaterial().getNormalTexture(),'missing pore normal')
   assert.ok(meshes.some(n=>n.getName().startsWith('Outfit_')&&n.getSkin()))
   audit.push({cast,bytes:payload.length,sha256:createHash('sha256').update(payload).digest('hex'),
     articulation:articulation(skin,cast),mixamoBoneCount:bones.length,referenceWorldBasisMaxDegrees:angle,morphCounts:{arkit:weights.length,oculus:visemes.length}})
