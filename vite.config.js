@@ -2,11 +2,13 @@ import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
 import sharp from 'sharp';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {readFile, readdir, writeFile} from 'node:fs/promises';
 import {posix,resolve} from 'node:path';
 import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
 import {makeBootPosters} from './scripts/boot-posters.mjs';
 import {compactTalkingHead} from './scripts/compact-talkinghead.mjs';
+import {callBackdrop} from './src/call-backdrop.js';
 
 
 import {manifestPath as manifestUrl} from './src/model-manifest.js';
@@ -54,6 +56,20 @@ function offlineRelease() {
       await writeFile(manifestPath, manifest);
       const modelUrl = file => 'models/' + file + '?v=' + (m.files[file]?.sha256?.slice(0,12) ?? m.schemaVersion);
       const modelHashes = Object.fromEntries(Object.entries(m.files).map(([file, info])=>[modelUrl(file),info.sha256]));
+      // Hash room stills for on-demand PWA caching, but never prefetch them
+      // at install or add them to the consent path.
+      const callBackdrops={};
+      for(const sex of ['female','male'])for(const hour of [12,19]){
+        const {regular,large}=callBackdrop(sex,hour);
+        for(const [file,width,height] of [[regular,390,844],[large,1170,2532]]){
+          const bytes=await readFile(resolve(out,file));
+          const info=await sharp(bytes).metadata();
+          if(bytes.length>250_000||info.format!=='webp'||info.width!==width||info.height!==height)
+            throw Error('Invalid call backdrop: '+file);
+          const sha=digest(bytes);
+          modelHashes[callBackdrops[file]=file+'?v='+sha.slice(0,12)]=sha;
+        }
+      }
       const callModels={};
       for(const sex of ['female','male']){
         const file='avatars/'+(sex==='male'?'marko':'mira')+'.glb', path=resolve(out,file);
@@ -77,7 +93,7 @@ function offlineRelease() {
       const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);
@@ -105,6 +121,8 @@ function talkingHeadRendererOptions(){
       .replace(environment,block=>"if (this.opt.modelEnvironment !== false) { "+block+" pmremGenerator.dispose(); }"),map:null};
   }};
 }
-export default defineConfig({base:'./',plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100,rollupOptions:{output:{manualChunks(id){
+// The public JSON is authoritative; embed it to avoid a call-start request.
+const roomLighting=JSON.parse(readFileSync(new URL('./public/backgrounds/lighting.json',import.meta.url),'utf8'));
+export default defineConfig({base:'./',define:{__CALL_BACKGROUND_LIGHTING__:JSON.stringify(roomLighting)},plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100,rollupOptions:{output:{manualChunks(id){
   if(/\/node_modules\/(three|@met4citizen\/talkinghead)\//.test(id))return 'avatar-engine';
 }}}}});

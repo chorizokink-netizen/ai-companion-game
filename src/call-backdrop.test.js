@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {callBackdrop,callRoomLighting} from './call-backdrop.js';
+import profiles from '../public/backgrounds/lighting.json' with {type:'json'};
+
+test('calls select their own room and one local-time lighting preset',()=>{
+ for(const [gender,cast] of [['female','mira'],['male','marko']]){
+  for(const [h,variant] of [[6,'evening'],[7,'day'],[17,'day'],[18,'evening'],[23,'evening']]){
+   const x=callBackdrop(gender,h);
+   assert.equal(x.variant,variant);
+   const version=x.id==='marko-day'?'':'-v3';
+   assert.equal(x.regular,`backgrounds/${cast}-${variant}${version}.webp`);
+   assert.equal(x.large,`backgrounds/${cast}-${variant}${version}@3x.webp`);
+   const light=callRoomLighting(x.id,profiles);
+   assert.equal(Math.sign(light.rim.direction[0]),cast==='marko'&&variant==='day'?1:-1);
+   assert(light.rim.direction[2]<0);
+   assert(light.lighting.lightDirectIntensity>0);
+  }
+ }
+});
+
+test('all four room profiles define a real light rig, with independent Marko fill',()=>{
+ assert.deepEqual(Object.keys(profiles).sort(),['marko-day','marko-evening','mira-day','mira-evening']);
+ for(const {fallback,exposure,fill,front,rim} of Object.values(profiles)){
+   assert.match(fallback,/^#[a-f0-9]{6}$/i);
+   assert(exposure>1&&exposure<2);
+   for(const light of [fill,front,rim]){
+     assert.match(light.color,/^#[a-f0-9]{6}$/i);
+     assert(light.intensity>0&&light.intensity<3);
+   }
+   for(const {direction} of [front,rim]){
+     assert.equal(direction.length,3);
+     assert(direction.every(Number.isFinite));
+     assert(Math.hypot(...direction)>.9);
+   }
+ }
+ assert(profiles['marko-day'].fill.intensity>profiles['mira-day'].fill.intensity);
+ assert(profiles['marko-day'].front.intensity>profiles['mira-day'].front.intensity);
+});
