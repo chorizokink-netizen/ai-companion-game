@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {journeyPlan,seatOffset,standingPose,turnDelta,WALK_SPEED} from './lifeJourney.js'
-import {conversationEmotion,createEmotionBlend,gestureFor} from './lifeConversation.js'
+import {conversationEmotion,createEmotionBlend,emotionLook,gestureFor} from './lifeConversation.js'
 
 const anchors={
   room:{x:-.16,y:.008,z:2.01,yaw:.10}, cook:{x:2.14,y:.008,z:-1.998,yaw:Math.PI},
-  movie:{x:-2.65,y:.008,z:.84,yaw:Math.PI/2},game:{x:-1.87,y:.008,z:-1.064,yaw:Math.PI},
+  movie:{x:-2.47,y:.008,z:.84,yaw:Math.PI/2},game:{x:-1.87,y:.008,z:-1.064,yaw:Math.PI},
   tea:{x:2.15,y:.008,z:-1.23,yaw:Math.PI/2},paint:{x:1.22,y:.008,z:1.59,yaw:0},
 }
 test('selected destinations stage their rise, planted gait, shortest turns and sit in order',()=>{
@@ -47,13 +47,17 @@ test('conversation reacts with five tones and blends continuously in 400ms',()=>
   assert.equal(conversationEmotion('Ого!', '',true),'thought')
   const blend=createEmotionBlend()
   assert.equal(blend.step('joy',0).joy,0)
-  assert.equal(blend.step('joy',.20).joy,.425)
-  assert.equal(blend.step('joy',.20).joy,.85)
-  assert.equal(blend.step('thought',.20).joy,.425)
-  assert.equal(blend.weights.thought,.43)
+  assert.equal(blend.step('joy',.20).joy,.465)
+  assert.equal(blend.step('joy',.20).joy,.93)
+  assert.equal(blend.step('thought',.20).joy,.465)
+  assert.equal(blend.weights.thought,.465)
   assert.equal(blend.step('thought',.20).joy,0)
-  assert.equal(blend.weights.thought,.86)
+  assert.equal(blend.weights.thought,.93)
   assert.equal(blend.step(null,.4).thought,0)
+  const thinking=emotionLook(blend.step('thought',.4))
+  assert.ok(thinking.x>.19&&thinking.y<.03)
+  const shy=emotionLook(blend.step('shySmile',.4))
+  assert.ok(shy.y>.14&&shy.x<.05)
   assert.equal(gestureFor('surprise',2,true),'Chat_HandGesture')
   assert.equal(gestureFor('surprise',2,false),'Chat_LookCamera')
 })

@@ -1,6 +1,6 @@
 const TAU=Math.PI*2
 export const WALK_SPEED=.88
-export const seatOffset={movie:.70,game:.30,tea:.37}
+export const seatOffset={movie:.520,game:.30,tea:.37}
 const common=[.24,-.04]
 // Center-line paths surveyed against the Blender room geometry. Turn points
 // are outside the chair arms, sofa/coffee-table gap and kitchen peninsula.

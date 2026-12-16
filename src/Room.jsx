@@ -10,12 +10,12 @@ import {StaticRoomPass,roomLayer} from './StaticRoomPass.jsx'
 import {batchRoomFurniture} from './room-batches.js'
 import {MobileFrameBudget,pixelTiers} from './MobileFrameBudget.jsx'
 import {loadLifePack} from './lifePack.js'
-import {preloadActivity,TeaScenery} from './ActivitySet.jsx'
+import {CinemaScenery,preloadActivity,TeaScenery} from './ActivitySet.jsx'
 
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
 function getManifest(){
-  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=12`).then(r=>{
+  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=13`).then(r=>{
     if(!r.ok)throw Error('Could not load 3D asset manifest')
     return r.json()
   })
@@ -29,7 +29,7 @@ const movieScreen = new Vector3(-.83,1.018,-.75)
 const movieScreenTurn = .85
 const activities = {
   room:  {anchor:'Anchor_Spawn', clip:'idle',        eye:[ .47,1.55,5.04], focus:[ .00,.89,1.96], fov:40},
-  movie: {anchor:'Anchor_MovieSeat', clip:'watch_movie',eye:[-.56,1.24,3.34], focus:[-2.04,.84,.61], fov:59},
+  movie: {anchor:'Anchor_MovieSeat', clip:'watch_movie',eye:[-1.10,1.20,3.21], focus:[-2.02,.81,.61], fov:56},
   cook:  {anchor:'Anchor_Cook', clip:'cook',         eye:[-.42,1.54,-2.66], focus:[2.15,.92,-2.13], fov:43},
   paint: {anchor:'Anchor_Paint', clip:'paint',       eye:[-1.67,1.56,2.62], focus:[1.35,.90,1.81], fov:42},
   game:  {anchor:'Anchor_BoardGame', clip:'board_game',eye:[.37,1.26,-1.92], focus:[-1.87,.74,-1.46], fov:43},
@@ -42,7 +42,7 @@ const portraitCamera = {eye:[.062,1.654,2.823],focus:[-.158,1.618,2.06],fov:30}
 const teaSeat = [2.20,.008,-1.17]
 const teaYaw = -.16
 const cookStation = [2.14,.008,-1.998]
-const reviewV10=(import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')?new URLSearchParams(location.search):null
+const reviewV10=(import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')?new URLSearchParams(location.search):null
 const handCamera={eye:[1.65,1.44,-2.14],focus:[2.24,1.14,-2.425],fov:34}
 const hairCamera={eye:[.009,1.754,2.52],focus:[-.157,1.688,2.07],fov:30}
 
@@ -391,6 +391,7 @@ function Scene({avatar,activity,speaking,speechCue,preview,portrait,onReady,revi
   const [travelling,setTravel]=useState(false)
   const [pack,setPack]=useState(null), [failed,setFailed]=useState(false)
   const [wantsTea,setWantsTea]=useState(false),[hasTea,setHasTea]=useState(false)
+  const [wantsCinema,setWantsCinema]=useState(false)
   const requested=activities[activity]?activity:'room'
   const shown=legacy?requested:settled
   const visual=travelling?'room':shown
@@ -402,6 +403,7 @@ function Scene({avatar,activity,speaking,speechCue,preview,portrait,onReady,revi
       preloadActivity(manifest,requested,male)
       if(requested==='tea')setWantsTea(true)
     }
+    if(requested==='movie')setWantsCinema(true)
   },[legacy,manifest,requested,male])
   useEffect(()=>{
     if(preview||pack||failed||(!speaking&&!conversation&&requested===settled&&!reviewV10?.has('emotion')&&!reviewV10?.has('gesture')))return
@@ -418,6 +420,7 @@ function Scene({avatar,activity,speaking,speechCue,preview,portrait,onReady,revi
     {(!preview||portrait)&&manifest.room.windowView&&<Suspense fallback={null}><EveningWindow manifest={manifest} revision={revision}/></Suspense>}
     {(!preview||portrait)&&<LivingBackdrop/>}
     {!preview&&visual==='movie'&&<MovieScreen/>}
+    {wantsCinema&&manifest.activities?.movie?.scenery?.length>0&&<SceneBoundary fallback={null}><Suspense fallback={null}><CinemaScenery manifest={manifest} male={male}/></Suspense></SceneBoundary>}
     {wantsTea&&<SceneBoundary fallback={null}><Suspense fallback={null}><TeaScenery manifest={manifest} onReady={teaReady}/></Suspense></SceneBoundary>}
     {contactShade&&!travelling&&['room','cook','paint'].includes(shown)&&
       <ContactShade anchor={manifest.room.anchors[activities[shown].anchor].position}/>}

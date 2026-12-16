@@ -523,10 +523,6 @@
       "bytes": 188272,
       "sha256": "e2026cfad5a6276c773c101bebd4c93befd0da0b006bfc590108ba4405608540"
     },
-    "activities/movie.glb": {
-      "bytes": 161028,
-      "sha256": "155fca7796f18457822793ac20ea2adc2eacefbbb0572369b45cc445125649c6"
-    },
     "activities/movie-motion.glb": {
       "bytes": 65084,
       "sha256": "55f59b905861030b29cc1214d42ee21b08ed06ec01ea2728ae64c2430b9195ec"
@@ -559,21 +555,25 @@
       "bytes": 171032,
       "sha256": "ccd80f562d3804e886673c7a14810f71ed7aa62080c3f28f521112f0f75e9a68"
     },
-    "activities/movie-v12.glb": {
-      "bytes": 161112,
-      "sha256": "e158eb301075fad327994fe93446e5abe4caed8d403e60d0b1cd93d4363b03c5"
-    },
-    "activities/movie-motion-v12.glb": {
-      "bytes": 65248,
-      "sha256": "be9856d03bc465ad109f03ce45560195a2404450b88949ed5fa89be4c80be38d"
-    },
-    "activities/movie-motion-man-v12.glb": {
-      "bytes": 65052,
-      "sha256": "4711b1d94be8a5f293195885280a10d05486ae9c18ac2490c16d930375ccf060"
-    },
     "activities/life-v12.glb": {
-      "bytes": 691780,
-      "sha256": "e0e4123af42facb02182a46f437281382c5a4e4c0f8c91a42c3d1759a9fc36c8"
+      "bytes": 621480,
+      "sha256": "fbe563cc36e881710e7c4b009dc0b54666e0d315ba58691c0010ad0c5128960b"
+    },
+    "activities/movie-woman-v13.glb": {
+      "bytes": 140572,
+      "sha256": "f1bef5d0682de08f81d16bb4af4a52c7001e0be8cda193d8dd793904ae97564e"
+    },
+    "activities/movie-man-v13.glb": {
+      "bytes": 140656,
+      "sha256": "791ea9d1840f02c22f0e5e68824012d34f673ae3d46cc1966219550f82716afe"
+    },
+    "activities/movie-motion-v13.glb": {
+      "bytes": 65068,
+      "sha256": "2120f0284e981ba939715284a7cca516d241fbd6151be47bd57aafde9d228cc6"
+    },
+    "activities/movie-motion-man-v13.glb": {
+      "bytes": 65100,
+      "sha256": "d700a7fc6f43d1782e1fd361e3b9461dfc497c6fc236eb9aa48da6205bdb486d"
     }
   },
   "activities": {
@@ -604,17 +604,21 @@
         "MovieBowl",
         "MovieBlanket"
       ],
-      "file": "activities/movie-v12.glb",
-      "motion": "activities/movie-motion-v12.glb",
+      "file": "activities/movie-woman-v13.glb",
+      "motion": "activities/movie-motion-v13.glb",
       "pose": {
         "world": [
-          -2.65,
+          -2.47,
           0.008,
           0.84
         ],
         "yaw": 1.5707963267948966
       },
-      "maleMotion": "activities/movie-motion-man-v12.glb"
+      "maleMotion": "activities/movie-motion-man-v13.glb",
+      "maleFile": "activities/movie-man-v13.glb",
+      "scenery": [
+        "CinemaBackrest"
+      ]
     },
     "game": {
       "fixed": {

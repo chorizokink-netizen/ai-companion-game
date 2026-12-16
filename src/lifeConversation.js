@@ -2,7 +2,7 @@ import {dialogueIntent} from '../server/dialogue-copy.mjs'
 import {smoothStep} from './lifeJourney.js'
 
 export const emotions=['joy','thought','sadness','surprise','shySmile']
-const strength={joy:.85,thought:.86,sadness:.82,surprise:.84,shySmile:.90}
+const strength={joy:.93,thought:.93,sadness:.95,surprise:.91,shySmile:.93}
 export function conversationEmotion(reply='',prompt='',blocked=false){
   if(blocked)return 'thought'
   const intent=dialogueIntent(prompt)
@@ -25,6 +25,13 @@ export function createEmotionBlend(){
     return weights
   }}
 }
+// Keep these in the same 400ms blend as the corresponding facial keys.
+export function emotionLook(weights){
+  const thought=weights.thought, shy=weights.shySmile
+  return {x:.218*thought+.038*shy,y:.020*thought+.164*shy,
+    attention:Math.min(1,thought+shy)}
+}
+
 export const gestureFor=(emotion,serial,standing)=>{
   if(emotion==='surprise')return standing?'Chat_HandGesture':'Chat_LookCamera'
   if(emotion==='thought'||emotion==='sadness')return 'Chat_HeadTilt'

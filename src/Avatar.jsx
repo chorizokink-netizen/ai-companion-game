@@ -13,7 +13,7 @@ import {readSpeechLevel} from './ai/voice.js'
 import {adultGeometry} from './male-profile.js'
 import ActivitySet from './ActivitySet.jsx'
 import {useLifeJourney} from './useLifeJourney.js'
-import {createEmotionBlend,gestureFor} from './lifeConversation.js'
+import {createEmotionBlend,emotionLook,gestureFor} from './lifeConversation.js'
 import {attachEmotionMorphs} from './emotionMorphAssets.js'
 import TravelContacts from './TravelContacts.jsx'
 
@@ -486,16 +486,26 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     actor.mixer.update(step)
     sampleFaceBindings(actor.bindings)
     const motion=actor.face.step(dt,readSpeechLevel(),reducedMotion.current)
-    applyFaceMotion(actor.bindings,motion,speaking,wanted==='talk',greeting)
     const emotionTarget=reviewEmotion??(speaking&&!moving?speechCue?.emotion:null)
-    if(emotionControl.current){
-      emotionControl.current.set(blend.step(emotionTarget,step))
-      if(import.meta.env.VITE_V12_REVIEW==='1'&&emotionTarget)gl.domElement.dataset.lifeEmotion=emotionTarget+':'+blend.weights[emotionTarget]?.toFixed(2)
+    const weights=blend.step(emotionControl.current?emotionTarget:null,step)
+    emotionControl.current?.set(weights)
+    // The Blender surprise key opens the jaw on its own. Leave room for
+    // animated syllables, without stacking two full-open shapes.
+    const jaw=1-.48*weights.surprise
+    if(reviewEmotion){
+      motion.blinkLeft=motion.blinkRight=0
     }
-    const look=g?.name==='Chat_LookCamera'&&g.action.isRunning()&&!moving
-    if(look){
-      // A glance toward the actual camera, clamped to an anatomically modest
-      // angle; seated companions don't twist through the side of the chair.
+    const originalOpen=motion.open
+    motion.open*=jaw
+    applyFaceMotion(actor.bindings,motion,speaking,wanted==='talk',greeting)
+    motion.open=originalOpen
+    const cueLook=emotionLook(weights)
+    const blink=1-Math.max(motion.blinkLeft,motion.blinkRight)
+    const sceneGaze=reviewEmotion?0:1-.74*cueLook.attention
+    let towardCamera=0
+    if(g?.name==='Chat_LookCamera'&&g.action.isRunning()&&!moving){
+      // Emotive side/down glances take precedence over a momentary glance
+      // at camera, while neutral/casual eye contact still behaves as before.
       const head=actor.bones.get('Head')
       head.getWorldPosition(gazeTmp.from)
       head.getWorldQuaternion(gazeTmp.rotation)
@@ -503,9 +513,17 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
       gazeTmp.up.set(0,1,0).applyQuaternion(gazeTmp.rotation)
       gazeTmp.world.copy(camera.position).sub(gazeTmp.from).normalize()
       const yaw=Math.atan2(gazeTmp.cross.crossVectors(gazeTmp.front,gazeTmp.world).dot(gazeTmp.up),gazeTmp.front.dot(gazeTmp.world))
-      actor.gaze.value.set(motion.gazeX+MathUtils.clamp(yaw,-.45,.45)*.15,motion.gazeY)
-    }else actor.gaze.value.set(motion.gazeX,motion.gazeY)
-    if(import.meta.env.VITE_V12_REVIEW==='1'&&g?.action.isScheduled())gl.domElement.dataset.lifeGesture=g.name+':'+g.action.time.toFixed(3)
+      towardCamera=MathUtils.clamp(yaw,-.45,.45)*.15*(1-cueLook.attention)
+    }
+    actor.gaze.value.set(motion.gazeX*sceneGaze+(cueLook.x+towardCamera)*blink,
+      motion.gazeY*sceneGaze+cueLook.y*blink)
+    if(import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
+      if(emotionTarget&&emotionControl.current){
+        gl.domElement.dataset.lifeEmotion=emotionTarget+':'+weights[emotionTarget]?.toFixed(2)
+        gl.domElement.dataset.lifeGaze=actor.gaze.value.toArray().map(n=>n.toFixed(3)).join(',')
+      }
+      if(g?.action.isScheduled())gl.domElement.dataset.lifeGesture=g.name+':'+g.action.time.toFixed(3)
+    }
     if(actor.chest){
       actor.chestBase.copy(actor.chest.quaternion)
       if(wanted==='idle'&&!moving)actor.chest.quaternion.multiply(actor.offset.setFromAxisAngle(breathAxis,-.008*motion.breath))

@@ -131,31 +131,39 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
 }
 
 for(const [station,spec] of Object.entries(manifest.activities??{})){
-  const props=parsed[spec.file]
-  const files=[spec.file,spec.motion,spec.maleMotion].filter(Boolean)
-  const nameOf=channel=>channel.target.node
+  const propsFiles=[spec.file,spec.maleFile].filter(Boolean)
+  const motionFiles=[spec.motion,spec.maleMotion].filter(Boolean)
   const mustMove=spec.attached.filter(n=>n!=='MovieBlanket')
-  if(!props||!files.every(f=>f.startsWith('activities/'+station)))throw Error(station+': assets not isolated')
-  for(const name of [...spec.attached,...(spec.local??[]),...Object.keys(spec.fixed)])
-    if(!props.nodes.some(n=>n.name===name))throw Error(station+': missing prop '+name)
-  if(spec.ambientClip&&!props.animations?.some(a=>a.name===spec.ambientClip))throw Error(station+': missing ambient track')
-  for(const file of files.slice(1)){
+  if(![...propsFiles,...motionFiles].every(f=>f.startsWith('activities/'+station)))
+    throw Error(station+': assets not isolated')
+  for(const file of propsFiles){
+    const checked=parsed[file]
+    for(const name of [...spec.attached,...(spec.local??[]),...(spec.scenery??[]),...Object.keys(spec.fixed)])
+      if(!checked?.nodes.some(n=>n.name===name))throw Error(file+': missing prop '+name)
+    if(spec.ambientClip&&!checked.animations?.some(a=>a.name===spec.ambientClip))throw Error(file+': missing ambient track')
+  }
+  for(const file of motionFiles){
     const motion=parsed[file], anim=motion?.animations?.[0]
-    const targets=new Set(anim?.channels.map(channel=>motion.nodes[nameOf(channel)].name))
+    const targets=new Set(anim?.channels.map(channel=>motion.nodes[channel.target.node].name))
     if(motion?.meshes?.length||!['R_Hand','L_Hand',...mustMove].every(n=>targets.has(n)))
       throw Error(file+': expected standalone body and prop tracks')
   }
-  const bytes=manifest.files[spec.file].bytes+Math.max(...files.slice(1).map(f=>manifest.files[f].bytes))
+  const bytesFor=(props,motion)=>manifest.files[props].bytes+manifest.files[motion].bytes
+  const byAvatar=[bytesFor(spec.file,spec.motion),bytesFor(spec.maleFile??spec.file,spec.maleMotion??spec.motion)]
+  const bytes=Math.max(...byAvatar)
   if(bytes>750_000)throw Error(station+': activity over mobile budget')
+  if(station==='movie'&&spec.scenery&&(byAvatar[0]>226360||byAvatar[1]>226164))
+    throw Error('movie: v12 per-avatar mobile budget exceeded: '+byAvatar.join('/'))
   console.log(station+': '+bytes+' bytes on selection')
 }
 
 if(manifest.life){
+  if(manifest.activities?.movie?.scenery&&Object.values(manifest.files).reduce((sum,f)=>sum+f.bytes,0)>18_277_718)throw Error('v13: declared model payload exceeds v12');
   const file=manifest.life.file, pack=parsed[file]
   const clips=['walk_v12','pivot_left_v12','pivot_right_v12','sit_movie_v12','sit_movie_man_v12',
     'sit_game_v12','sit_game_man_v12','sit_tea_v12','Chat_Nod','Chat_HeadTilt','Chat_HandGesture','Chat_LookCamera']
   for(const side of ['left','right'])for(const n of [15,30,45,60,75])clips.push('pivot_'+side+'_'+n+'_v12')
-  if(manifest.files[file].bytes>1_000_000||pack.animations?.length!==clips.length||
+  if(manifest.files[file].bytes>691780||pack.animations?.length!==clips.length||
     !clips.every(name=>pack.animations.some(clip=>clip.name===name)))
     throw Error('v12: shared animation pack size/clip contract')
   for(const name of ['FaceExpressionsWomanBody','FaceExpressionsManBody']){

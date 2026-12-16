@@ -28,7 +28,7 @@ const modelUrl=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${m
 
 export function preloadActivity(manifest,station,male){
   const spec=manifest.activities[station]
-  if(spec)useLoader.preload(GLTFLoader,[modelUrl(manifest,spec.file),modelUrl(manifest,(male&&spec.maleMotion)||spec.motion)],decoder)
+  if(spec)useLoader.preload(GLTFLoader,[modelUrl(manifest,(male&&spec.maleFile)||spec.file),modelUrl(manifest,(male&&spec.maleMotion)||spec.motion)],decoder)
 }
 
 // Keep the armchair stationary while the actor walks up to it, and thereafter.
@@ -41,12 +41,24 @@ export function TeaScenery({manifest,onReady}){
   return chair?<group position={spec.pose.world} rotation-y={spec.pose.yaw}><primitive object={chair} dispose={null}/></group>:null
 }
 
+// The cinema cushion is part of the room once the first cinema set loads.
+// Mount it at the measured sofa anchor before the actor starts to sit.
+export function CinemaScenery({manifest,male}){
+  const spec=manifest.activities.movie
+  const files=[modelUrl(manifest,(male&&spec.maleFile)||spec.file),modelUrl(manifest,(male&&spec.maleMotion)||spec.motion)]
+  const [gltf]=useLoader(GLTFLoader,files,decoder)
+  const furniture=useMemo(()=>spec.scenery.map(name=>gltf.scene.getObjectByName(name)?.clone(true)).filter(Boolean),[gltf,spec])
+  return <group position={spec.pose.world} rotation-y={spec.pose.yaw}>
+    {furniture.map(node=><primitive key={node.name} object={node} dispose={null}/>)}
+  </group>
+}
+
 // This boundary is mounted only at the selected station. Never preload the
 // optional scenes for the landing page, creator, room or other activities.
 export default function ActivitySet({actor,manifest,station,setMotion,male,teaScenery=false}){
   const spec=manifest.activities[station]
   const motionFile=(male&&spec.maleMotion)||spec.motion
-  const [props,motion]=useLoader(GLTFLoader,[modelUrl(manifest,spec.file),modelUrl(manifest,motionFile)],decoder)
+  const [props,motion]=useLoader(GLTFLoader,[modelUrl(manifest,(male&&spec.maleFile)||spec.file),modelUrl(manifest,motionFile)],decoder)
   const set=useMemo(()=>{
     const group=new Group()
     const tracks=motion.animations[0]
@@ -95,7 +107,7 @@ export default function ActivitySet({actor,manifest,station,setMotion,male,teaSc
   },[actor,set])
   useFrame(({gl},dt)=>{
     const active=actor.mixer.existingAction(set.clip)
-    if((import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')&&active?.isRunning()){
+    if((import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')&&active?.isRunning()){
       gl.domElement.dataset.activityMotion=station
       gl.domElement.dataset.activityTime=active.time.toFixed(3)
     }

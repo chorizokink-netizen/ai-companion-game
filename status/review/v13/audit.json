@@ -1,0 +1,357 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium / iPhone 13 profile",
+  "photos": [
+    {
+      "file": "movie-woman.jpg",
+      "frame": {
+        "engine": "three.js r179",
+        "activityMotion": "movie",
+        "activityTime": "1.393"
+      },
+      "loading": {
+        "files": [
+          "/ai-companion-game/models/room.glb",
+          "/ai-companion-game/models/woman.glb",
+          "/ai-companion-game/models/outfit-woman-home.glb",
+          "/ai-companion-game/models/activities/movie-woman-v13.glb",
+          "/ai-companion-game/models/activities/movie-motion-v13.glb",
+          "/ai-companion-game/models/activities/life-v12.glb"
+        ],
+        "bytes": {
+          "room.glb": 3928716,
+          "woman.glb": 1380432,
+          "outfit-woman-home.glb": 520200,
+          "movie-motion-v13.glb": 65068,
+          "movie-woman-v13.glb": 140572,
+          "life-v12.glb": 621480
+        },
+        "errors": []
+      }
+    },
+    {
+      "file": "movie-man.jpg",
+      "frame": {
+        "engine": "three.js r179",
+        "activityMotion": "movie",
+        "activityTime": "1.683"
+      },
+      "loading": {
+        "files": [
+          "/ai-companion-game/models/room.glb",
+          "/ai-companion-game/models/man.glb",
+          "/ai-companion-game/models/outfit-man-sweater.glb",
+          "/ai-companion-game/models/activities/movie-man-v13.glb",
+          "/ai-companion-game/models/activities/movie-motion-man-v13.glb",
+          "/ai-companion-game/models/activities/life-v12.glb"
+        ],
+        "bytes": {
+          "room.glb": 3928716,
+          "outfit-man-sweater.glb": 501228,
+          "man.glb": 1469004,
+          "movie-man-v13.glb": 140656,
+          "movie-motion-man-v13.glb": 65100,
+          "life-v12.glb": 621480
+        },
+        "errors": []
+      }
+    }
+  ],
+  "faceSheets": [
+    {
+      "file": "emotions-woman.jpg",
+      "metrics": [
+        {
+          "emotion": "joy",
+          "frame": {
+            "engine": "three.js r179",
+            "journey": "arrived",
+            "lifeEmotion": "joy:0.93",
+            "lifeGaze": "0.000,0.000"
+          },
+          "loading": {
+            "files": [
+              "/ai-companion-game/models/room.glb",
+              "/ai-companion-game/models/woman.glb",
+              "/ai-companion-game/models/outfit-woman-home.glb",
+              "/ai-companion-game/models/activities/life-v12.glb"
+            ],
+            "bytes": {
+              "room.glb": 3928716,
+              "outfit-woman-home.glb": 520200,
+              "woman.glb": 1380432,
+              "life-v12.glb": 621480
+            },
+            "errors": []
+          }
+        },
+        {
+          "emotion": "sadness",
+          "frame": {
+            "engine": "three.js r179",
+            "journey": "arrived",
+            "lifeEmotion": "sadness:0.95",
+            "lifeGaze": "0.000,0.000"
+          },
+          "loading": {
+            "files": [
+              "/ai-companion-game/models/room.glb",
+              "/ai-companion-game/models/woman.glb",
+              "/ai-companion-game/models/outfit-woman-home.glb",
+              "/ai-companion-game/models/activities/life-v12.glb"
+            ],
+            "bytes": {
+              "room.glb": 3928716,
+              "outfit-woman-home.glb": 520200,
+              "woman.glb": 1380432,
+              "life-v12.glb": 621480
+            },
+            "errors": []
+          }
+        },
+        {
+          "emotion": "surprise",
+          "frame": {
+            "engine": "three.js r179",
+            "journey": "arrived",
+            "lifeEmotion": "surprise:0.91",
+            "lifeGaze": "0.000,0.000"
+          },
+          "loading": {
+            "files": [
+              "/ai-companion-game/models/room.glb",
+              "/ai-companion-game/models/woman.glb",
+              "/ai-companion-game/models/outfit-woman-home.glb",
+              "/ai-companion-game/models/activities/life-v12.glb"
+            ],
+            "bytes": {
+              "room.glb": 3928716,
+              "outfit-woman-home.glb": 520200,
+              "woman.glb": 1380432,
+              "life-v12.glb": 621480
+            },
+            "errors": []
+          }
+        },
+        {
+          "emotion": "thought",
+          "frame": {
+            "engine": "three.js r179",
+            "journey": "arrived",
+            "lifeEmotion": "thought:0.93",
+            "lifeGaze": "0.203,0.019"
+          },
+          "loading": {
+            "files": [
+              "/ai-companion-game/models/room.glb",
+              "/ai-companion-game/models/woman.glb",
+              "/ai-companion-game/models/outfit-woman-home.glb",
+              "/ai-companion-game/models/activities/life-v12.glb"
+            ],
+            "bytes": {
+              "room.glb": 3928716,
+              "outfit-woman-home.glb": 520200,
+              "woman.glb": 1380432,
+              "life-v12.glb": 621480
+            },
+            "errors": []
+          }
+        },
+        {
+          "emotion": "shySmile",
+          "frame": {
+            "engine": "three.js r179",
+            "journey": "arrived",
+            "lifeEmotion": "shySmile:0.93",
+            "lifeGaze": "0.035,0.153"
+          },
+          "loading": {
+            "files": [
+              "/ai-companion-game/models/room.glb",
+              "/ai-companion-game/models/woman.glb",
+              "/ai-companion-game/models/outfit-woman-home.glb",
+              "/ai-companion-game/models/activities/life-v12.glb"
+            ],
+            "bytes": {
+              "room.glb": 3928716,
+              "outfit-woman-home.glb": 520200,
+              "woman.glb": 1380432,
+              "life-v12.glb": 621480
+            },
+            "errors": []
+          }
+        }
+      ]
+    },
+    {
+      "file": "emotions-man.jpg",
+      "metrics": [
+        {
+          "emotion": "joy",
+          "frame": {
+            "engine": "three.js r179",
+            "journey": "arrived",
+            "lifeEmotion": "joy:0.93",
+            "lifeGaze": "0.000,0.000"
+          },
+          "loading": {
+            "files": [
+              "/ai-companion-game/models/room.glb",
+              "/ai-companion-game/models/man.glb",
+              "/ai-companion-game/models/outfit-man-sweater.glb",
+              "/ai-companion-game/models/activities/life-v12.glb"
+            ],
+            "bytes": {
+              "room.glb": 3928716,
+              "man.glb": 1469004,
+              "outfit-man-sweater.glb": 501228,
+              "life-v12.glb": 621480
+            },
+            "errors": []
+          }
+        },
+        {
+          "emotion": "sadness",
+          "frame": {
+            "engine": "three.js r179",
+            "journey": "arrived",
+            "lifeEmotion": "sadness:0.95",
+            "lifeGaze": "0.000,0.000"
+          },
+          "loading": {
+            "files": [
+              "/ai-companion-game/models/room.glb",
+              "/ai-companion-game/models/man.glb",
+              "/ai-companion-game/models/outfit-man-sweater.glb",
+              "/ai-companion-game/models/activities/life-v12.glb"
+            ],
+            "bytes": {
+              "room.glb": 3928716,
+              "outfit-man-sweater.glb": 501228,
+              "man.glb": 1469004,
+              "life-v12.glb": 621480
+            },
+            "errors": []
+          }
+        },
+        {
+          "emotion": "surprise",
+          "frame": {
+            "engine": "three.js r179",
+            "journey": "arrived",
+            "lifeEmotion": "surprise:0.91",
+            "lifeGaze": "0.000,0.000"
+          },
+          "loading": {
+            "files": [
+              "/ai-companion-game/models/room.glb",
+              "/ai-companion-game/models/man.glb",
+              "/ai-companion-game/models/outfit-man-sweater.glb",
+              "/ai-companion-game/models/activities/life-v12.glb"
+            ],
+            "bytes": {
+              "room.glb": 3928716,
+              "outfit-man-sweater.glb": 501228,
+              "man.glb": 1469004,
+              "life-v12.glb": 621480
+            },
+            "errors": []
+          }
+        },
+        {
+          "emotion": "thought",
+          "frame": {
+            "engine": "three.js r179",
+            "journey": "arrived",
+            "lifeEmotion": "thought:0.90",
+            "lifeGaze": "0.196,0.018"
+          },
+          "loading": {
+            "files": [
+              "/ai-companion-game/models/room.glb",
+              "/ai-companion-game/models/man.glb",
+              "/ai-companion-game/models/outfit-man-sweater.glb",
+              "/ai-companion-game/models/activities/life-v12.glb"
+            ],
+            "bytes": {
+              "room.glb": 3928716,
+              "man.glb": 1469004,
+              "outfit-man-sweater.glb": 501228,
+              "life-v12.glb": 621480
+            },
+            "errors": []
+          }
+        },
+        {
+          "emotion": "shySmile",
+          "frame": {
+            "engine": "three.js r179",
+            "journey": "arrived",
+            "lifeEmotion": "shySmile:0.93",
+            "lifeGaze": "0.035,0.153"
+          },
+          "loading": {
+            "files": [
+              "/ai-companion-game/models/room.glb",
+              "/ai-companion-game/models/man.glb",
+              "/ai-companion-game/models/outfit-man-sweater.glb",
+              "/ai-companion-game/models/activities/life-v12.glb"
+            ],
+            "bytes": {
+              "room.glb": 3928716,
+              "outfit-man-sweater.glb": 501228,
+              "man.glb": 1469004,
+              "life-v12.glb": 621480
+            },
+            "errors": []
+          }
+        }
+      ]
+    }
+  ],
+  "live": {
+    "files": [
+      "/ai-companion-game/models/room.glb",
+      "/ai-companion-game/models/woman.glb",
+      "/ai-companion-game/models/outfit-woman-home.glb",
+      "/ai-companion-game/models/activities/movie-woman-v13.glb",
+      "/ai-companion-game/models/activities/movie-motion-v13.glb",
+      "/ai-companion-game/models/activities/life-v12.glb"
+    ],
+    "bytes": {
+      "room.glb": 3928716,
+      "outfit-woman-home.glb": 520200,
+      "woman.glb": 1380432,
+      "movie-motion-v13.glb": 65068,
+      "movie-woman-v13.glb": 140088,
+      "life-v12.glb": 621480
+    },
+    "errors": [],
+    "notes": "Live walk/sit/rise and a chat cue passed before final cinema upholstery-only shading refinement; the final variant fetches were subsequently checked in both cinema photo sessions."
+  },
+  "profile": {
+    "file": "movie-blender-profile.jpg",
+    "render": "Blender orthographic / near arm cutaway",
+    "cushionDepthMm": 690,
+    "pelvisWorldX": -2.47,
+    "targetHipAngleDeg": 105
+  },
+  "checks": {
+    "nodeTests": 138,
+    "productionBuild": "passed",
+    "modelValidation": "passed",
+    "pwaLifecycle": "passed",
+    "allFiveImagesReviewed": true
+  },
+  "weight": {
+    "allModelBytesV12": 18277718,
+    "allModelBytesV13": 18166374,
+    "sharedBytesV12": 691780,
+    "sharedBytesV13": 621480,
+    "cinemaWomanBytesV13": 205640,
+    "cinemaManBytesV13": 205756
+  }
+}
