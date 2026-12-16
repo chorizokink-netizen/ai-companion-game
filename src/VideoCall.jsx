@@ -2,6 +2,8 @@ import {CALL_CONTEXT_MESSAGES} from '../shared/call-history.mjs';
 import React,{Component,Suspense,memo,useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {flushSync} from 'react-dom';
 import {MessageCircle,Mic,MicOff,Phone,PhoneOff,Scissors,Send,Settings2,Shirt,UserRoundCog,Video,VideoOff,X} from 'lucide-react';
+import {dialogueIntent} from '../server/dialogue-copy.mjs';
+import {createLocalDialogue,localNameSlot} from './ai/local-dialog.js';
 import {createVoiceCall} from './ai/voice-call.js';
 import {transcribeCallWav} from './ai/call-stt.js';
 import {newCallId,finishCall,runCallTurn,unlockCallVoice,warmCall} from './ai/call-brain.js';
@@ -109,9 +111,9 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const callConfig=useRef(config);callConfig.current=config;
  current.current={t,language,safety,onUnderage};
  const portrait=portraitSource(avatar);
- function captionFor(text,lang,{crisis=false,crisisRegion=safety,reaction,continued=false}={}){
+ function captionFor(text,lang,{crisis=false,crisisRegion=safety,reaction,continued=false,visible=false}={}){
    const appearance=continued?captionRef.current?.reaction:null;
-   const value={text,lang,crisis,crisisRegion,reaction:appearance??{...(reaction??callReaction('',text,{crisis})),id:++reactionId.current}};
+   const value={text,lang,crisis,crisisRegion,visible,reaction:appearance??{...(reaction??callReaction('',text,{crisis})),id:++reactionId.current}};
    captionRef.current=value;setCaption(value);
  }
  function markActivity(c=call.current){if(c)c.lastActivity=performance.now()}
@@ -339,12 +341,26 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
        }finally{clearTimeout(deadline)}
      }
      if(!valid())return;
-     const remembered=opening&&callConfig.current.browserMemory?recallCallFact(c.browserFact,lang):'';
-     const reply=opening?(remembered||greeting[lang]):demoReply(phrase,c.memory,'room','intro',c.turn++,lang,c.previous??'',safety,avatar.gender);
-     if(!opening){c.memory=reply.memory;rememberLocal(c,phrase)}
-     const line=opening?reply:reply.reply;
+     const sensitive=!opening&&(['flirt','hostility'].includes(dialogueIntent(phrase))||
+       /(?:ти (?:людина|ш[іi]|бот)|чи ти справжн|ніхто крім тебе|(?:тільки|лише) ти мене розумієш|ти єдина людина)/iu.test(phrase));
+     let line,reaction;
+     if(lang==='uk'&&!sensitive){
+       c.localActive=true;
+       const resolved=opening?c.localDialogue.greeting(c.browserFact):c.localDialogue.reply(phrase);
+       ({text:line,reaction}=resolved);
+       if(opening)reaction=callReaction('',line,{opening:true});
+       if(!opening)rememberLocal(c,phrase);
+     }else{
+       c.localActive=false;
+       const remembered=opening&&callConfig.current.browserMemory?recallCallFact(c.browserFact,lang):'';
+       const boundary=/ніхто крім тебе|(?:тільки|лише) ти мене розумієш|ти єдина людина/iu.test(phrase);
+       const reply=opening?(remembered||greeting[lang]):demoReply(phrase,c.memory,'room','intro',c.turn++,lang,c.previous??'',safety,avatar.gender);
+       if(!opening){c.memory=reply.memory;if(!sensitive)rememberLocal(c,phrase)}
+       line=opening?reply:(boundary?'Я можу вислухати, але не заміню близьких. Є хтось, кому ти можеш сьогодні написати?':reply.reply);
+       reaction=callReaction(phrase,line,{opening});
+     }
      c.previous=line;
-     captionFor(line,lang,{reaction:callReaction(phrase,line,{opening})});
+     captionFor(line,lang,{reaction,visible:timing?.source==='text'});
      if(opening&&!head.current){
        const deadline=performance.now()+1550;
        while(!head.current&&valid()&&performance.now()<deadline)
@@ -384,6 +400,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    stopCall();
    const target={...callConfig.current};
    call.current={id:newCallId(),config:target,history:[],memory:defaultMemory(),turn:0,checkedUrl:'',offlineUrl:'',
+     localDialogue:createLocalDialogue(avatar.gender,window.localStorage,target.browserMemory),localActive:false,
      browserFact:target.browserMemory?loadLocalFact():null,lastActivity:performance.now(),lastPrompt:-Infinity,promptCount:0,quiet:false,humanSpeaking:false};
    controller.current?.accept({microphone:false});
    closeControls();setDiagnostics(false);cornerTap.current={at:-Infinity,count:0};cornerPointer.current=null;orbit.current=createCallOrbit();
@@ -457,17 +474,18 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    if(screen!=='active')return;
    const timer=setInterval(()=>{
      const c=call.current, state=controller.current?.getState();
-     if(!c||!state?.active||!head.current||!audioAllowed.current||document.hidden||typing||state.speaking||
+     if(!c||!state?.active||(!c.localActive&&!head.current)||!audioAllowed.current||document.hidden||typing||settings||state.speaking||
         c.humanSpeaking||request.current||queued.current)return;
      const now=performance.now(), lang=c.lang||language;
      const line=nextSilencePrompt(c,now,lang);
      if(!line)return;
      c.lastPrompt=now;c.promptCount++;
-     captionFor(line,lang,{reaction:{mood:'neutral',gesture:'nod'}});
-     speakLocal(line,lang);
+     const prompt=c.localActive&&lang==='uk'?c.localDialogue.idle():{text:line,reaction:{mood:'neutral',gesture:'nod'}};
+     captionFor(prompt.text,lang,{reaction:prompt.reaction});
+     speakLocal(prompt.text,lang);
    },250);
    return ()=>clearInterval(timer);
- },[screen,typing,language]);
+ },[screen,typing,settings,language]);
  useEffect(()=>{
    if(camera==='on'&&video.current&&stream.current){video.current.srcObject=stream.current;void video.current.play().catch(()=>{});}
  },[camera]);
@@ -485,7 +503,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    try{
      if(url)localStorage.setItem(serverMemorySlot(url),updated.remember?'on':'off');
      localStorage.setItem(localPreference,updated.browserMemory?'on':'off');
-     if(!updated.browserMemory)localStorage.removeItem(localFactSlot);
+     if(!updated.browserMemory){localStorage.removeItem(localFactSlot);localStorage.removeItem(localNameSlot);}
    }catch{}
    setMemoryStatus(null);
    check.current?.abort();
@@ -498,7 +516,8 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    const c=call.current;
    if(c){
      if(c.config.url!==updated.url||c.config.token!==updated.token||c.config.remember!==updated.remember){c.id=newCallId();c.history=[];c.memory=defaultMemory()}
-     c.config=updated;c.checkedUrl='';c.offlineUrl='';c.browserFact=updated.browserMemory?loadLocalFact():null;
+     if(c.config.browserMemory!==updated.browserMemory)c.localDialogue=createLocalDialogue(avatar.gender,window.localStorage,updated.browserMemory);
+     c.localActive=false;c.config=updated;c.checkedUrl='';c.offlineUrl='';c.browserFact=updated.browserMemory?loadLocalFact():null;
    }
    setConfig(updated);callConfig.current=updated;saveUrl(url);
    if(!url)return;
@@ -522,7 +541,8 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
        await serverRequest(target,'/api/memory',{method:'DELETE'});
      }else{
        localStorage.removeItem(localFactSlot);
-       if(call.current)call.current.browserFact=null;
+       localStorage.removeItem(localNameSlot);
+       if(call.current){call.current.browserFact=null;call.current.localDialogue.clear();}
      }
      setMemoryStatus(memoryCopy[4]);
    }catch{setMemoryStatus(memoryCopy[5])}
@@ -539,7 +559,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
      for(const track of media.getVideoTracks())track.addEventListener('ended',()=>{if(version.current===id){stopCamera();setCamera('off')}},{once:true});
    }catch{if(id===version.current){setCamera('off');setCameraError(true)}}
  }
- function typed(e){e.preventDefault();const text=input.trim().slice(0,800);if(!text)return;activateAudio();void sendRef.current(text);setInput('');setTyping(false);showControls()}
+ function typed(e){e.preventDefault();const text=input.trim().slice(0,800);if(!text)return;activateAudio();void sendRef.current(text,false,{source:'text'});setInput('');setTyping(false);showControls()}
  const phase=voice.speaking||streamTalking?'speaking':(voice.listening||voice.microphone)?'listening':'idle';
  const reaction=caption?.reaction;
  const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,top,onTopChange,onTopError,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,waiting,streamTalking,top,topSex]);
@@ -563,7 +583,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    {screen==='active'?<>
     {diagnostics&&<CallDiagnostics picture={picture}/>}
     {camera==='on'&&<div className="video-call-self"><video ref={video} muted autoPlay playsInline aria-label={t('Локальне зображення твоєї камери')}/></div>}
-    {caption&&<div className={caption.crisis?'video-call-crisis':'video-call-caption sr-call'} aria-live={caption.crisis?'assertive':'polite'} lang={caption.lang}>
+    {caption&&<div className={caption.crisis?'video-call-crisis':caption.visible?'video-call-caption local-dialog-caption':'video-call-caption sr-call'} aria-live={caption.crisis?'assertive':'polite'} lang={caption.lang}>
      <p>{caption.text}</p>{caption.crisis&&crisisResources(caption.lang,caption.crisisRegion).map(link=><a key={link.href} href={link.href}>{link.number} {link.label}</a>)}</div>}
     {controls&&<div className="video-call-bottom clean-call-menu" id="clean-call-controls" onKeyDown={e=>{if(e.key==='Escape'){closeControls();surface.current?.focus({preventScroll:true});}else if(!typing)showControls();}}>
       <div className="call-appearance-actions">
