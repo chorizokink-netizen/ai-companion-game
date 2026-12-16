@@ -125,3 +125,18 @@ test('call emotion and reduced-motion behavior are distinct from the speech enve
   assert.ok(motion.state.smile<.04&&motion.state.open<.01)
   assert.ok(motion.state.tilt>.03)
 })
+
+test('Piper visemes are sampled from the audio clock without React updates; SIL resets mouth',()=>{
+  let viseme='O'
+  const motion=createFaceMotion(()=>.5), call={phase:'speaking',readViseme:()=>viseme}
+  for(let i=0;i<15;i++)motion.step(1/60,{source:'pcm',level:.8},false,call)
+  assert.ok(motion.state.round>motion.state.wide*4)
+  viseme='I'
+  for(let i=0;i<15;i++)motion.step(1/60,{source:'pcm',level:.8},false,call)
+  assert.ok(motion.state.wide>motion.state.round*8)
+  viseme='SIL'
+  for(let i=0;i<35;i++)motion.step(1/60,{source:'pcm',level:.8},false,call)
+  assert.ok(motion.state.open<.01)
+  for(let i=0;i<15;i++)motion.step(1/60,{source:'tts',level:.8},false,call)
+  assert.ok(motion.state.open>.33)
+})

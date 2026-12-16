@@ -93,8 +93,8 @@ export function visemeAt(cues,elapsedMs) {
  * for done. Abort the current turn before starting another, or on hang-up.
  */
 export async function runCallTurn(config,body,{
-  signal,fetchImpl,onEvent=()=>{},onViseme=()=>{},onSpeaking=()=>{},
-  speak=speakLine,stop=stopSpeech,raf=globalThis.requestAnimationFrame,
+  signal,fetchImpl,onEvent=()=>{},onViseme,onAudioTimeline=()=>{},onSpeaking=()=>{},
+  speak=speakLine,stop=stopSpeech,onPlaybackFallback=()=>{},raf=globalThis.requestAnimationFrame,
   caf=globalThis.cancelAnimationFrame
 }={}) {
   const internal = new AbortController();
@@ -115,7 +115,8 @@ export async function runCallTurn(config,body,{
       clearTimeout(timer);
       active.removeEventListener('abort',cancel);
       if (frame!==undefined) caf?.(frame);
-      onViseme(SIL);
+      onAudioTimeline(null);
+      onViseme?.(SIL);
       onSpeaking(false,event.seq);
       resolve();
     };
@@ -131,8 +132,14 @@ export async function runCallTurn(config,body,{
     timer=setTimeout(cancel,35_000);
     try {
       if (!speak(text,language,{
-        wave,onStart:()=>onSpeaking(true,event.seq),onEnd:finish,
-        onAudioClock:audioTime=>tick(audioTime)
+        wave,onStart:()=>onSpeaking(true,event.seq),onEnd:finish,onError:finish,
+        onFallback:()=>onPlaybackFallback(event.seq),
+        onAudioClock:audioTime=>{
+          if(visemes.length){
+            onAudioTimeline(()=>visemeAt(visemes,audioTime()*1000));
+            if(onViseme)tick(audioTime);
+          }
+        }
       })) finish();
     } catch { finish(); }
   });

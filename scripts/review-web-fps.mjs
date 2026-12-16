@@ -12,14 +12,7 @@ if(!Number.isFinite(warmupMs)||warmupMs<2000)throw Error('Use at least a 2000 ms
 const sampleMs=Number(process.env.REVIEW_FPS_SAMPLE_MS||9000);
 if(!Number.isFinite(sampleMs)||sampleMs<5000)throw Error('Use at least a 5000 ms FPS sample');
 let server,browser;
-const stages=[
-  ['room','Міра вдома'],
-  ['movie','Вечір кіно'],
-  ['cook','Готуємо разом'],
-  ['paint','Час малювати'],
-  ['game','Настільна гра'],
-  ['tea','Чай біля вікна'],
-];
+const stages=['room','call'];
 const live=await (async()=>{
  if(process.env.REVIEW_URL)return true;
  server=spawn(process.execPath,['scripts/review-server.mjs'],{stdio:['ignore','ignore','inherit']});
@@ -72,13 +65,14 @@ try{
  await button('Увійти до кімнати').click();
  if(await button('Пропустити').isVisible())await button('Пропустити').click();
  const scenes=[];
- for(const [id,title] of stages){
-  if(id!=='room'){
-    await button('Разом').click();
-    await page.getByRole('button',{name:new RegExp(title)}).click();
+ for(const id of stages){
+  if(id==='call'){
+    await button('Подзвонити Мірі').tap();
+    await page.locator('main[data-call-screen="active"] .companion-canvas[data-call-scene="true"][data-scene-ready="true"] canvas').waitFor({state:'visible',timeout:45000});
+  }else{
+    await page.getByRole('heading',{name:'Міра вдома',exact:true}).waitFor();
+    await page.locator('.companion-canvas[data-scene-ready="true"] canvas').waitFor({state:'visible',timeout:45000});
   }
-  await page.getByRole('heading',{name:title,exact:true}).waitFor();
-  await page.locator('.companion-canvas[data-scene-ready="true"] canvas').waitFor({state:'visible',timeout:45000});
   const result=await page.evaluate(async({sampleMs,warmupMs})=>{
     const canvas=document.querySelector('.companion-canvas[data-scene-ready="true"] canvas');
     const perf=window.__reviewFrames;
@@ -133,7 +127,6 @@ try{
   if(errors.length)throw Error(errors.join('\n'));
   scenes.push({id,...result});
   console.log(id,JSON.stringify(result));
-  if(id!=='room')await button('Повернутися до кімнати').click();
  }
  const result={
   source:url,

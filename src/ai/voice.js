@@ -217,14 +217,17 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock}){
   return true;
 }
 
-export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,wave}={}){
+export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onFallback,wave}={}){
   const handlers={onStart,onEnd,onError,onAudioClock};
   const plugin=nativePlugin('CompanionSpeech');
   const previous=playback;
   previous?.cancel();
   if(previous?.plugin?.stopSpeaking)call(()=>previous.plugin.stopSpeaking()).catch(()=>{});
   if(previous&&!previous.plugin)globalThis.window?.speechSynthesis?.cancel();
-  const fallback=()=>plugin?.speak?speakNative(plugin,line,lang,handlers):speakBrowser(line,lang,handlers);
+  const fallback=()=>{
+    if(wave)onFallback?.();
+    return plugin?.speak?speakNative(plugin,line,lang,handlers):speakBrowser(line,lang,handlers);
+  };
   return wave&&speakWave(wave,fallback,handlers)||fallback();
 }
 export function startRecognition(lang,{onText,onStart,onEnd,onError}){

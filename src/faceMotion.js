@@ -6,6 +6,13 @@ const smooth = (a, b, x) => {
 const blend = (from, to, elapsed, speed) => from + (to - from) * (1 - Math.exp(-elapsed / speed))
 const pulse = (t, up, hold, down) => smooth(0, up, t) * (1 - smooth(hold, down, t))
 
+// [jaw multiplier, width ratio, rounding ratio]. Server timings shape the
+// existing blendshapes; analysed PCM still controls the amount of movement.
+const visemeMouth = new Map([
+  ['SIL',[0,0,0]], ['A',[1,.16,.08]], ['E',[.74,.47,.03]], ['I',[.64,.52,.025]],
+  ['O',[.93,.085,.48]], ['U',[.68,.04,.62]], ['MBP',[.09,.18,.04]], ['FV',[.24,.32,.055]]
+])
+
 /** Ambient micro-motions layered over the authored skeleton. All angles are radians. */
 export function createFaceMotion(random = Math.random) {
   const state = {
@@ -49,11 +56,12 @@ export function createFaceMotion(random = Math.random) {
     state.source = source
     lastSource = source
     // Attack follows the waveform; the slightly slower release prevents chatter.
-    const expected = level > .009 ? Math.pow(level, .80) * .49 : 0
+    const shape = source==='pcm' && call?.readViseme ? visemeMouth.get(call.readViseme()) : null
+    const expected = level > .009 ? Math.pow(level, .80) * .49 * (shape?.[0] ?? 1) : 0
     state.open = blend(state.open, expected, dt, expected > state.open ? .039 : .093)
     const vowel = Math.sin((t - speakingAt) * 13.4 + Math.sin((t - speakingAt) * 7.3) * .91)
-    state.wide = state.open * (.15 + .22 * smooth(-.75, .8, vowel))
-    state.round = state.open * (.080 + .26 * smooth(-.8, .68, -vowel))
+    state.wide = state.open * (shape?.[1] ?? (.15 + .22 * smooth(-.75, .8, vowel)))
+    state.round = state.open * (shape?.[2] ?? (.080 + .26 * smooth(-.8, .68, -vowel)))
     const phase=call?.phase
     if(phase!==callPhase){callPhase=phase;callPhaseStarted=t}
     const phaseAge=t-callPhaseStarted
