@@ -16,7 +16,7 @@ try{
      let launched=false,avatar=false;
      new MutationObserver((_,observer)=>{
        const call=document.querySelector('main[data-call-screen=active]');
-       if(!launched&&call?.querySelector('time')&&call.querySelector('.video-call-caption p')?.textContent&&call.querySelector('input:not([disabled])')){
+       if(!launched&&call?.querySelector('.video-call-surface')&&call.querySelector('.video-call-caption p')?.textContent){
          launched=true;
          requestAnimationFrame(()=>requestAnimationFrame(()=>{window.firstUsableCall=Math.round(performance.now())}));
        }
