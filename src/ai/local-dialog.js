@@ -45,8 +45,12 @@ export function createLocalDialogue(gender,storage,enabled=true){
    clear(){name='';detail=null;asking=false;lastTopic=null;try{storage?.removeItem(localNameSlot)}catch{}},
    greeting(storedFact){
      asking=!name;
-     if(!name)return respond(cast==='mira'?'Привіт! Як до тебе звертатися?':'Привіт! Я Марко, а тебе як звати?','happy','wave');
      const remembered=storedFact?.kind!=='name'?recallCallFact(storedFact,'uk'):'';
+     if(!name){
+       const intro=remembered?remembered.replace(/\. [^.?!]+\?$/u,'. Як до тебе звертатися?'):
+         cast==='mira'?'Привіт! Як до тебе звертатися?':'Привіт! Я Марко, а тебе як звати?';
+       return respond(intro,'happy','wave');
+     }
      return respond(remembered?remembered.replace(/^Привіт!/u,'Привіт, '+name+'!'):(cast==='mira'?'Привіт, '+name+'! Як тобі сьогодні?':'Привіт, '+name+'! Ну що, як твій день?'),'happy','wave');
    },
    idle(){
@@ -79,11 +83,18 @@ export function createLocalDialogue(gender,storage,enabled=true){
      if(enabled&&fact&&fact.kind!=='name')detail=fact;
      const human=callReaction(input);
      if(!topic){
+       if(human.gesture==='wave'){
+         const goodbye=/^(?:бувай|до зустрічі|побачимось)/iu.test(input.trim());
+         return respond(choose(goodbye?'bye':'hello',goodbye?
+           (cast==='mira'?['До зустрічі! Бережи себе.','Бувай! Побачимось, коли захочеш.']:['Бувай! Гарного тобі вечора.','До зустрічі! Договоримо наступного разу.']):
+           (cast==='mira'?['Привіт! Як ти сьогодні?','Привіт! З чого хочеш почати?']:['Привіт! Ну що, як справи?','О, привіт! Що нового?'])),'neutral','wave');
+       }
        if(human.humor)return respond(choose('unknown',copy.unknown),'happy','nod',true);
        return respond(choose('unknown',copy.unknown),human.mood==='neutral'?'thoughtful':human.mood,human.gesture??'nod');
      }
      lastTopic=topic;
-     return respond(choose(topic.id,topic[cast]),topic.mood,topic.gesture,human.humor||topic.id==='humor');
+     const mood=human.mood!=='neutral'?human.mood:topic.id==='gratitude'?'neutral':topic.mood;
+     return respond(choose(topic.id,topic[cast]),mood,human.gesture??topic.gesture,human.humor||topic.id==='humor');
    }
  };
 }
