@@ -11,9 +11,8 @@ from mathutils.bvhtree import BVHTree
 from pathlib import Path
 from array import array
 
-ARGS=sys.argv[sys.argv.index('--')+1:]
-DEST=Path(ARGS[4]);DEST.mkdir(parents=True,exist_ok=True)
-PRE='--preview' in ARGS; FPS=24
+DEST=None
+FPS=24
 C=Matrix.Rotation(pi/2,4,'X')
 I=Matrix.Identity(4)
 Q=Quaternion((1,0,0,0))
@@ -365,66 +364,70 @@ def preview(r,cup,clip,t,s,cam,label_angle):
 
 durations={'tuck-hair':5.2,'listen-cheek':6.1,'sip-cup':6.4}
 TIMES={'tuck-hair':1.94,'listen-cheek':2.60,'sip-cup':2.73}
-RESULTS={}
-for idx,tag in enumerate(('mira','marko')):
-    r=Rig(ARGS[idx],ARGS[idx+2],tag)
-    # Cache the Blender pose-bone local bases after adapting from actual live
-    # glTF/Three neutral. Subsequent samples never mutate the bind matrices.
-    r.restore()
-    r.saved_basis={n:b.matrix_basis.copy() for n,b in r.pb.items()}
-    def reset(r=r):
-        for n,b in r.pb.items():b.matrix_basis=r.saved_basis[n]
-        bpy.context.view_layer.update()
-    r.restore=reset
-    cup=cup_mesh()
-    if idx==0:
-        bpy.ops.object.select_all(action='DESELECT');cup.select_set(True);bpy.context.view_layer.objects.active=cup
-        bpy.ops.export_scene.gltf(filepath=str(DEST/'idle-cup.glb'),export_format='GLB',use_selection=True,
-            export_animations=False,export_texcoords=False)
-    if PRE:s,cam=studio(r)
-    RESULTS[tag]={}
-    takes=[(name,name,duration) for name,duration in durations.items()]
-    if tag=='mira':takes.append(('tuck-hair','tuck-hair-shoulder-waves',durations['tuck-hair']))
-    for clip,filename,duration in takes:
-        if tag=='mira':
-            r.tuck_extra=(V((-.028,-.012,-.008)) if filename.endswith('shoulder-waves')
-                          else V((-.014,-.004,0.)))
-            r.cheek_extra=V((.031,-.044,.008));r.cheek_dir=V((-.49,-.30,.84))
-        data={name:[] for name in CHANNELS}; times=[duration*i/round(duration*FPS) for i in range(round(duration*FPS)+1)]
-        errors=[];notes={};fitaudit={};r.rig.animation_data_clear()
+if __name__=='__main__':
+    ARGS=sys.argv[sys.argv.index('--')+1:]
+    DEST=Path(ARGS[4]);DEST.mkdir(parents=True,exist_ok=True)
+    PRE='--preview' in ARGS
+    RESULTS={}
+    for idx,tag in enumerate(('mira','marko')):
+        r=Rig(ARGS[idx],ARGS[idx+2],tag)
+        # Cache the Blender pose-bone local bases after adapting from actual live
+        # glTF/Three neutral. Subsequent samples never mutate the bind matrices.
+        r.restore()
+        r.saved_basis={n:b.matrix_basis.copy() for n,b in r.pb.items()}
+        def reset(r=r):
+            for n,b in r.pb.items():b.matrix_basis=r.saved_basis[n]
+            bpy.context.view_layer.update()
+        r.restore=reset
+        cup=cup_mesh()
+        if idx==0:
+            bpy.ops.object.select_all(action='DESELECT');cup.select_set(True);bpy.context.view_layer.objects.active=cup
+            bpy.ops.export_scene.gltf(filepath=str(DEST/'idle-cup.glb'),export_format='GLB',use_selection=True,
+                export_animations=False,export_texcoords=False)
+        if PRE:s,cam=studio(r)
+        RESULTS[tag]={}
+        takes=[(name,name,duration) for name,duration in durations.items()]
+        if tag=='mira':takes.append(('tuck-hair','tuck-hair-shoulder-waves',durations['tuck-hair']))
+        for clip,filename,duration in takes:
+            if tag=='mira':
+                r.tuck_extra=(V((-.028,-.012,-.008)) if filename.endswith('shoulder-waves')
+                              else V((-.014,-.004,0.)))
+                r.cheek_extra=V((.031,-.044,.008));r.cheek_dir=V((-.49,-.30,.84))
+            data={name:[] for name in CHANNELS}; times=[duration*i/round(duration*FPS) for i in range(round(duration*FPS)+1)]
+            errors=[];notes={};fitaudit={};r.rig.animation_data_clear()
+            if '--blends' in ARGS:
+                action=bpy.data.actions.new(clip);action.use_fake_user=True
+                r.rig.animation_data_create().action=action
+            for frame,t in enumerate(times):
+                err,report,held=make_contact_pose(r,clip,t)
+                if report:notes[round(t,3)]=report
+                errors.append(err)
+                if '--fit' in ARGS and frame%max(1,FPS//8)==0:
+                    fitaudit[round(t,3)]=audit(r,cup,held,clip)
+                for name in CHANNELS:
+                    q=r.native_quat(name).normalized()
+                    if len(data[name]) and q.dot(fromq(data[name][-1]))<0:q.negate()
+                    data[name].append(qxy(q))
+                    if '--blends' in ARGS:
+                        bone=r.pb[name];basis_now=bone.matrix_basis.copy()
+                        bone.rotation_mode='QUATERNION';bone.matrix_basis=basis_now
+                        bone.keyframe_insert(data_path='rotation_quaternion',frame=frame+1,group=name)
+                if clip=='sip-cup' and abs(t-2.70)<.023 and held and held[2]>.99:
+                    origin,cq,_=held
+                    bind=r.native('RightHand').inverted()@C.inverted()@Matrix.LocRotScale(origin,cq,V((1,1,1)))@C
+                    RESULTS[tag]['cupSocket']={'parent':'RightHand','position':list(bind.translation),'quaternion':qxy(matrix_q(bind))}
+            data={n:q for n,q in data.items() if any(abs(fromq(k).dot(fromq(q[0])))<.999998 for k in q[1:])}
+            file=DEST/f'{tag}-idle-{filename}.glb';pack_clip(file,clip,data,times)
+            RESULTS[tag][filename]={'duration':duration,'bytes':file.stat().st_size,'tracks':list(data),'maxWristResidualM':max(errors)}
+            if fitaudit:RESULTS[tag][filename]['fitSamples']=fitaudit
+            if notes:
+                gaze=min(notes,key=lambda t:abs(t-TIMES[clip]))
+                RESULTS[tag][filename]['contactSample']=notes[gaze]
+            if PRE:
+                r.rig.animation_data_clear()
+                for a,l in ((0,'front'),(-.46,'angle')):
+                    preview(r,cup,clip,TIMES[clip],s,cam,(a,filename+'-'+l))
         if '--blends' in ARGS:
-            action=bpy.data.actions.new(clip);action.use_fake_user=True
-            r.rig.animation_data_create().action=action
-        for frame,t in enumerate(times):
-            err,report,held=make_contact_pose(r,clip,t)
-            if report:notes[round(t,3)]=report
-            errors.append(err)
-            if '--fit' in ARGS and frame%max(1,FPS//8)==0:
-                fitaudit[round(t,3)]=audit(r,cup,held,clip)
-            for name in CHANNELS:
-                q=r.native_quat(name).normalized()
-                if len(data[name]) and q.dot(fromq(data[name][-1]))<0:q.negate()
-                data[name].append(qxy(q))
-                if '--blends' in ARGS:
-                    bone=r.pb[name];basis_now=bone.matrix_basis.copy()
-                    bone.rotation_mode='QUATERNION';bone.matrix_basis=basis_now
-                    bone.keyframe_insert(data_path='rotation_quaternion',frame=frame+1,group=name)
-            if clip=='sip-cup' and abs(t-2.70)<.023 and held and held[2]>.99:
-                origin,cq,_=held
-                bind=r.native('RightHand').inverted()@C.inverted()@Matrix.LocRotScale(origin,cq,V((1,1,1)))@C
-                RESULTS[tag]['cupSocket']={'parent':'RightHand','position':list(bind.translation),'quaternion':qxy(matrix_q(bind))}
-        data={n:q for n,q in data.items() if any(abs(fromq(k).dot(fromq(q[0])))<.999998 for k in q[1:])}
-        file=DEST/f'{tag}-idle-{filename}.glb';pack_clip(file,clip,data,times)
-        RESULTS[tag][filename]={'duration':duration,'bytes':file.stat().st_size,'tracks':list(data),'maxWristResidualM':max(errors)}
-        if fitaudit:RESULTS[tag][filename]['fitSamples']=fitaudit
-        if notes:
-            gaze=min(notes,key=lambda t:abs(t-TIMES[clip]))
-            RESULTS[tag][filename]['contactSample']=notes[gaze]
-        if PRE:
-            r.rig.animation_data_clear()
-            for a,l in ((0,'front'),(-.46,'angle')):
-                preview(r,cup,clip,TIMES[clip],s,cam,(a,filename+'-'+l))
-    if '--blends' in ARGS:
-        r.rig.animation_data_clear();r.restore()
-        bpy.ops.wm.save_as_mainfile(filepath=str(DEST/(tag+'-contact-poses.blend')))
-(DEST/'contact-authoring.json').write_text(json.dumps(RESULTS,indent=2)+'\n')
+            r.rig.animation_data_clear();r.restore()
+            bpy.ops.wm.save_as_mainfile(filepath=str(DEST/(tag+'-contact-poses.blend')))
+    (DEST/'contact-authoring.json').write_text(json.dumps(RESULTS,indent=2)+'\n')

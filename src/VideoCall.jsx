@@ -349,7 +349,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
        const resolved=opening?c.localDialogue.greeting(c.browserFact):c.localDialogue.reply(phrase);
        ({text:line,reaction}=resolved);
        if(opening)reaction=callReaction('',line,{opening:true});
-       if(!opening)rememberLocal(c,phrase);
+       if(!opening){setWave(false);rememberLocal(c,phrase);}
      }else{
        c.localActive=false;
        const remembered=opening&&callConfig.current.browserMemory?recallCallFact(c.browserFact,lang):'';

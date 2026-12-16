@@ -67,6 +67,9 @@ try{
     assert.ok(reply?.length>8);
     await expect.poll(()=>page.evaluate(()=>window.demoSpoken.at(-1))).toBe(reply);
     if(mode==='текст')await expect(caption).toBeVisible();
+    const face=page.locator('[data-head-mood]');
+    await expect(face).toHaveAttribute('data-head-mood',/^(neutral|happy|sad|surprised|thinking)$/);
+    await expect(face).toHaveAttribute('data-head-gesture',/^(nod|wave|shrug)$/);
     await expect(page.locator('main[data-call-screen=active]')).not.toHaveAttribute('data-call-phase','speaking');
     rows.push(reply);
    }
@@ -95,7 +98,7 @@ console.log('# Локальний діалог: WebKit\n\n'+
  'Три розмови по 15 вхідних реплік, кожна проведена двічі: через текстове поле та через заглушку \x60webkitSpeechRecognition\x60. '+
  'Разом 90 відповідей; тексти обох режимів збіглися. Профіль iPhone 13, 390×844. '+
  'Розпізнавання з реального мікрофона та системний синтез голосу не перевірялися.\n\n'+
- 'Перевірено: активний 3D-кадр, відповіді в браузерному синтезі (заглушка), видимі субтитри для тексту, ім’я після перезавантаження, згадка факту, нова репліка в паузі, відсутність запитів до API й помилок сторінки.\n\n'+
+ 'Перевірено: активний 3D-кадр, відповіді в браузерному синтезі (заглушка), видимі субтитри для тексту, настрій і жест 3D-аватара для кожної відповіді, ім’я після перезавантаження, згадка факту, нова репліка в паузі, відсутність запитів до API й помилок сторінки.\n\n'+
  'Відтворення: \x60npm run build\x60; \x60REVIEW_PORT=4189 node scripts/review-server.mjs\x60; \x60node scripts/review-local-dialog.mjs\x60.\n');
 for(const row of reports){
  console.log('\n## '+row.label+' · '+row.avatar+'\n\n| № | Вхідна репліка | Відповідь (текст і голос) |\n|--:|---|---|');
