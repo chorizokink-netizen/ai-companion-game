@@ -1,0 +1,69 @@
+{
+  "url": "http://127.0.0.1:4173/ai-companion-game/",
+  "profile": "Playwright WebKit / iPhone SE",
+  "results": [
+    {
+      "ms": 4467,
+      "models": [
+        "woman.glb",
+        "outfit-woman-home.glb"
+      ],
+      "resources": [
+        {
+          "file": "manifest.json?v=8",
+          "end": 1728
+        },
+        {
+          "file": "woman.glb?v=c665e46f01d2",
+          "end": 1743
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 1744
+        }
+      ]
+    },
+    {
+      "ms": 4848,
+      "models": [
+        "woman.glb",
+        "outfit-woman-home.glb"
+      ],
+      "resources": [
+        {
+          "file": "manifest.json?v=8",
+          "end": 1808
+        },
+        {
+          "file": "woman.glb?v=c665e46f01d2",
+          "end": 1836
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 1837
+        }
+      ]
+    },
+    {
+      "ms": 4924,
+      "models": [
+        "woman.glb",
+        "outfit-woman-home.glb"
+      ],
+      "resources": [
+        {
+          "file": "manifest.json?v=8",
+          "end": 1898
+        },
+        {
+          "file": "woman.glb?v=c665e46f01d2",
+          "end": 1946
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 1949
+        }
+      ]
+    }
+  ]
+}
