@@ -3,6 +3,7 @@ const release = /* RELEASE */ null;
 const root = new URL('./', self.location.href);
 const prefix = 'tykho-release:' + root.pathname + ':';
 const cacheName = prefix + release.id;
+const avatarKey = new URL('.pwa-saved-avatar', root).href;
 const migrationKey = new URL('.pwa-legacy-migrated', root).href;
 const manifestUrl = new URL('models/manifest.json?v=8', root).href;
 const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'privacy.html'];
@@ -26,6 +27,20 @@ async function previousModel(keys, request, hash) {
     if (response?.ok && await digest(response) === hash) return response;
   }
 }
+function avatarModels(avatar){
+  if(!avatar)return [];
+  const c=release.avatars[avatar.gender==='male'?'man':'woman'];
+  const hair=Object.hasOwn(c.hair,avatar.hair)?c.hair[avatar.hair]:undefined;
+  const outfit=Object.hasOwn(c.outfits,avatar.outfit)?c.outfits[avatar.outfit]:c.outfits[c.default.outfit];
+  return [c.base,hair,outfit].filter(Boolean);
+}
+async function cacheModels(cache,prior,paths){
+  await Promise.all([...new Set(paths)].map(async path=>{
+    const url=absolute(path),hash=release.modelHashes[path];
+    if(!hash)throw Error('Missing model checksum');
+    if(!await cache.match(url))await cache.put(url,await previousModel(prior,url,hash)||await checked(url,hash));
+  }));
+}
 function older(keys) {
   return keys.filter(key => key !== cacheName && (key.startsWith(prefix) || key.startsWith('tykho-shell-')));
 }
@@ -34,6 +49,11 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
   try {
     const prior = older(await caches.keys());
+    let avatar;
+    for(const key of prior){
+      const response=await (await caches.open(key)).match(avatarKey);
+      if(response){avatar=await response.json();break}
+    }
     const [page, manifest] = await Promise.all([
       checked(absolute('index.html'), release.shellHash),
       checked(manifestUrl, release.manifestHash)
@@ -48,11 +68,8 @@ self.addEventListener('install', event => event.waitUntil((async () => {
       cache.put(root.href, page),
       cache.put(manifestUrl, manifest),
       ...shell.map(async url => cache.put(url, await checked(url))),
-      ...release.minimalModels.map(async path => {
-        const url = absolute(path), hash = release.modelHashes[path];
-        if (!hash) throw Error('Missing model checksum');
-        return cache.put(url, await previousModel(prior, url, hash) || await checked(url, hash));
-      })
+      cacheModels(cache,prior,[...release.minimalModels,...avatarModels(avatar)]),
+      ...(avatar?[cache.put(avatarKey,new Response(JSON.stringify(avatar)))]:[])
     ]);
     // Do not skipWaiting: a live session keeps its current release.
   } catch (error) {
@@ -83,6 +100,17 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
 })()));
 
 self.addEventListener('message', event => {
+  if(event.data?.type==='TYKHO_AVATAR'){
+    const avatar=event.data.avatar;
+    event.waitUntil((async()=>{
+      const cache=await caches.open(cacheName);
+      if(!avatar){await cache.delete(avatarKey);return}
+      // Data stays in this origin's Cache Storage, not on the server.
+      await cache.put(avatarKey,new Response(JSON.stringify(avatar)));
+      await cacheModels(cache,[],avatarModels(avatar));
+    })().catch(()=>{}));
+    return;
+  }
   if (event.data !== 'TYKHO_RELEASE' || !event.ports[0]) return;
   event.waitUntil(caches.open(cacheName).then(cache => cache.match(migrationKey)).then(legacy =>
     event.ports[0].postMessage({id:release.id, migrated:Boolean(legacy)})));

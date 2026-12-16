@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {extname, join} from 'node:path';
 import assert from 'node:assert/strict';
 import {build} from 'vite';
-import {chromium,devices} from '@playwright/test';
+import {chromium,webkit,devices} from '@playwright/test';
 import {initialAvatar} from '../src/content.js';
 
 const temp = await mkdtemp(join(tmpdir(), 'tykho-pwa-'));
@@ -19,9 +19,10 @@ try {
       transform(code,id){if(id.replaceAll('\\','/').endsWith('/src/main.jsx'))return code+`\nwindow.testReleaseBundle=${i};\n`;}
     }]});
   }
-  let live = dirs[0];
+  let live = dirs[0],networkAvailable=true;
   const prefix='/ai-companion-game/';
   server = createServer(async (req,res) => {
+    if(!networkAvailable){res.destroy();return}
     const url = new URL(req.url,'http://127.0.0.1');
     const file = url.pathname.startsWith(prefix) ? url.pathname.slice(prefix.length) || 'index.html' : null;
     if (!file || file.includes('..')) return res.writeHead(404).end();
@@ -32,7 +33,7 @@ try {
   });
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
   const url = 'http://127.0.0.1:'+server.address().port+prefix;
-  browser = await chromium.launch({executablePath:process.env.CHROMIUM_BIN||undefined,args:['--no-sandbox','--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+  browser = process.env.PWA_BROWSER==='webkit'?await webkit.launch():await chromium.launch({executablePath:process.env.CHROMIUM_BIN||undefined,args:['--no-sandbox','--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
   const context = await browser.newContext({...devices['iPhone 13'],locale:'uk-UA',viewport:{width:390,height:844},deviceScaleFactor:1});
   let tab = await context.newPage();
   await tab.goto(url);
@@ -45,6 +46,7 @@ try {
   assert.match(first,/^[0-9a-f]{20}$/);
   await tab.waitForFunction(id=>localStorage.getItem('tykho:pwa-release')===id,first);
   assert.equal(await tab.locator('[data-update-notice]').count(),0);
+  const avatar={...initialAvatar,gender:'male',hair:'sweep',outfit:'sweater'};
   const optionalOutfit = await tab.evaluate(async()=>{
     const m=await fetch('models/manifest.json?v=8').then(r=>r.json());
     const file=m.characters.man.outfits.sweater.file;
@@ -58,7 +60,14 @@ try {
     window.gameInProgress=true;
     localStorage.setItem('tykho:age','true');
     localStorage.setItem('tykho:avatar',JSON.stringify(avatar));
-  },initialAvatar);
+    navigator.serviceWorker.controller.postMessage({type:'TYKHO_AVATAR',avatar:{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit}});
+  },avatar);
+  await tab.waitForFunction(async()=>{
+    for(const key of await caches.keys()){
+      if(key.startsWith('tykho-release:')&&await (await caches.open(key)).match('/ai-companion-game/.pwa-saved-avatar'))return true;
+    }
+    return false;
+  });
   live = dirs[1];
   await tab.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update().then(()=>true));
   await tab.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration())?.waiting);
@@ -68,7 +77,8 @@ try {
   // Simulate closing the game and reopening offline after staging.
   await tab.close();
   await new Promise(resolve=>setTimeout(resolve,3000));
-  await context.setOffline(true);
+  if (process.env.PWA_BROWSER==='webkit') networkAvailable=false;
+  else await context.setOffline(true);
   tab = await context.newPage();
   await tab.goto(url);
   assert.equal(await tab.locator('meta[name=test-release]').getAttribute('content'),'1');
@@ -85,7 +95,8 @@ try {
     const manifest = await fetch('models/manifest.json?v=8').then(r=>r.json());
     const files=[manifest.room.file,manifest.room.lightmap.file,manifest.room.windowView.file,
       manifest.interactionProps.file,manifest.characters.woman.file,
-      manifest.characters.woman.outfits[manifest.characters.woman.default.outfit].file];
+      manifest.characters.woman.outfits[manifest.characters.woman.default.outfit].file,
+      manifest.characters.man.file,manifest.characters.man.outfits.sweater.file,manifest.characters.man.hairStyles.sweep.file];
     return Promise.all(files.map(async file => {
       const response = await fetch('models/'+file+'?v='+manifest.files[file].sha256.slice(0,12));
       return response.ok && (await response.arrayBuffer()).byteLength === manifest.files[file].bytes;
