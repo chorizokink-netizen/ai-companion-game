@@ -94,7 +94,7 @@ export function visemeAt(cues,elapsedMs) {
  */
 export async function runCallTurn(config,body,{
   signal,fetchImpl,onEvent=()=>{},onViseme=()=>{},onSpeaking=()=>{},
-  speak=speakLine,stop=stopSpeech,raf=globalThis.requestAnimationFrame,
+  speak=speakLine,stop=stopSpeech,onPlaybackFallback=()=>{},raf=globalThis.requestAnimationFrame,
   caf=globalThis.cancelAnimationFrame
 }={}) {
   const internal = new AbortController();
@@ -131,7 +131,8 @@ export async function runCallTurn(config,body,{
     timer=setTimeout(cancel,35_000);
     try {
       if (!speak(text,language,{
-        wave,onStart:()=>onSpeaking(true,event.seq),onEnd:finish,
+        wave,onStart:()=>onSpeaking(true,event.seq),onEnd:finish,onError:finish,
+        onFallback:()=>onPlaybackFallback(event.seq),
         onAudioClock:audioTime=>tick(audioTime)
       })) finish();
     } catch { finish(); }

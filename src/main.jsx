@@ -12,6 +12,7 @@ import {registerPwa,saveOfflineAvatar} from './pwa.js';
 import {initialAvatar} from './content.js';
 import {crisisMessage,defaultMemory,demoReply,crisisResources,language,safetyFor,safetyRegion} from './ai/companion.js';
 import {endpoint,serverRequest} from './ai/server.js';
+import {forgetCallPairing,readCallPairing,watchCallHealth} from './ai/live-call.js';
 import {speakLine,startRecognition,stopSpeech,unlockSpeech} from './ai/voice.js';
 import {replyWave} from './ai/speech-level.js';
 import {backDestination,isAndroidApp,isTextEditor,listenForAndroidBack,nativePlugin,trackAppViewport} from './ai/platform.js';
@@ -46,9 +47,9 @@ const deviceLocales=()=>navigator.languages?.length?navigator.languages:[navigat
 const autoNames=Object.fromEntries(['uk','pl','en'].map(lang=>[lang,['female','male'].map(gender=>personaFor(gender,lang).name)]));
 const suggestedName=(gender,lang)=>autoNames[lang][gender==='male'?1:0];
 const tutorial=[
- [MessageCircle,'Поговори з компаньйоном','Відкрий «Чат» і напиши повідомлення. Можеш також натиснути мікрофон, продиктувати текст, перевірити його й надіслати.'],
- [Sparkles,'Обери заняття','Натисни «Разом» і вибери кіно, готування, малювання, настільну гру або чай. Щоб повернутися, натисни «Дім».'],
- [Settings2,'Керуй пам’яттю','У налаштуваннях відкрий розділ «Що пам’ятає компаньйон». Можна видалити окремий факт або очистити всю пам’ять та історію.']
+ [Video,'Поговори з компаньйоном','Почни відеодзвінок, а потім увімкни мікрофон або введи повідомлення в самому дзвінку.'],
+ [Settings2,'Підключи ПК','Відкрий посилання з QR-коду на ПК, щоб отримувати відповіді з домашнього сервера. Без нього працює демодзвінок.'],
+ [Settings2,'Керуй пам’яттю','Цей дзвінок не зберігає розмову. Старі локальні дані можна видалити в налаштуваннях.']
 ];
 function LanguagePicker({value,change,t}){
  return <label className="locale-picker">{t('Мова інтерфейсу')}<select value={value} onChange={e=>change(e.target.value)}>
@@ -95,12 +96,35 @@ function App(){
  const [view,setView]=useState(()=>stored('avatar',null)?'room':'create'),[activity,setActivity]=useState('room'),[acted,setActed]=useState(null),[panel,setPanel]=useState(null),[step,setStep]=useState(0);
  const [journal,setJournal]=useState(()=>journalEntries(stored('journal',[])));
  const [memory,setMemory]=useState(()=>normalizeMemory(stored('memory',defaultMemory()))),[messages,setMessages]=useState(()=>stored('messages',[]).filter(m=>typeof m?.text==='string'&&!m.private&&!m.crisis&&!safetyFor(m.text,m.lang||language(m.text)))),[draftText,setDraftText]=useState(''),[sending,setSending]=useState(false);
- const [config,setConfig]=useState(()=>({...stored('server',{url:'',voice:false}),token:''})),[serverMode,setServerMode]=useState('demo'),[modeNote,setModeNote]=useState('');
+ const [config,setConfig]=useState(()=>({...stored('server',{url:'',voice:false}),url:'',token:'',voice:false})),[serverMode,setServerMode]=useState('demo'),[modeNote,setModeNote]=useState('');
  const [remoteFacts,setRemoteFacts]=useState([]),[remoteStatus,setRemoteStatus]=useState(''),[memoryBusy,setMemoryBusy]=useState(false),[memoryRevision,setMemoryRevision]=useState(0);
  const [voiceLanguage,setVoiceLanguage]=useState(()=>stored('voiceLanguage','auto')),[lastLanguage,setLastLanguage]=useState(()=>stored('lastLanguage',null));
  const [speaking,setSpeaking]=useState(false),[listening,setListening]=useState(false),[voiceNote,setVoiceNote]=useState('');
  const [call,setCall]=useState(null), [eveningCalls,setEveningCalls]=useState(()=>stored('eveningCalls',false)),[inviteStatus,setInviteStatus]=useState('');
  const pendingInvite=useRef(new URL(location.href).searchParams.has('incoming-call'));
+ const [privateCall,setPrivateCall]=useState(readCallPairing);
+ const [connection,setConnection]=useState('checking'),[healthAttempt,setHealthAttempt]=useState(0);
+ const pairing=privateCall.config;
+ function retryConnection(){setConnection('checking');setHealthAttempt(i=>i+1)}
+ function unpair(){forgetCallPairing();setPrivateCall({config:null,invalid:false});setCall(null)}
+ useEffect(()=>{
+   function receiveLink(){
+     if(!location.hash.includes('callServer=')&&!location.hash.includes('callToken='))return;
+     setCall(null);setPrivateCall(readCallPairing());retryConnection();
+   }
+   window.addEventListener('hashchange',receiveLink);
+   return()=>window.removeEventListener('hashchange',receiveLink);
+ },[]);
+ useEffect(()=>{
+   if(!accepted||!pairing)return;
+   setConnection('checking');
+   const health=watchCallHealth(pairing,{onState:setConnection});
+   const reconnect=()=>{if(document.visibilityState==='visible')retryConnection()};
+   window.addEventListener('online',reconnect);
+   document.addEventListener('visibilitychange',reconnect);
+   return()=>{health.stop();window.removeEventListener('online',reconnect);document.removeEventListener('visibilitychange',reconnect)};
+ },[accepted,pairing,healthAttempt]);
+ const pairStatus=pairing?connection==='online'?'Сервер дзвінків підключено.':connection==='invalid'?'Відкрий нове посилання з ПК.':'Відновлюємо з’єднання з ПК…':privateCall.invalid?'Відкрий нове посилання з ПК.':'Демодзвінок · без сервера';
  async function toggleEveningCalls(){
    const enabled=!eveningCalls;
    setEveningCalls(enabled);put('eveningCalls',enabled);
@@ -390,13 +414,13 @@ function App(){
    finally{setMemoryBusy(false)}
  }
  if(!accepted)return <main className="app gate">{notice}<header className="top"><div className="brand"><Mark/><span>{t('тихо вдома')}<small>{t('ІНТЕРАКТИВНА 3D-КІМНАТА')}</small></span></div></header><div className="gate-art" aria-hidden="true"><i/><b/><span>☾</span></div><div className="gate-body"><LanguagePicker value={prefs.language} change={v=>updatePrefs('language',v)} t={t}/><div className="eyebrow"><span className="tag">18+</span> {t('ПЕРЕД ТИМ ЯК УВІЙТИ')}</div><h1>{t('Тихий вечір починається тут.')}</h1><p>{t('Затишна кімната і віртуальний компаньйон. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.')}</p><button className="primary" disabled={ageDenied} onClick={()=>{put('age',true);setAccepted(true)}}>{t('Мені є 18')} <ArrowRight size={19}/></button><button className="plain" onClick={()=>setModeNote('Гру можна відкрити, лише якщо тобі є 18 років.')}>{t('Мені немає 18')}</button>{(modeNote||ageDenied)&&<p role="status">{t(modeNote||'Гру можна відкрити, лише якщо тобі є 18 років.')}</p>}</div></main>;
- if(call) return <Suspense fallback={<main style={{position:'fixed',inset:0,background:'#1a2220'}}><img className="scene-startup-portrait" src={portraitSource(who)} alt=""/></main>}><VideoCall incoming={call==='incoming'} avatar={who} Room={Room} t={t} onReply={sendMessage} onClose={()=>{setCall(null);requestAnimationFrame(()=>document.querySelector('.video-call-entry')?.focus({preventScroll:true}))}}/></Suspense>;
+ if(call) return <Suspense fallback={<main style={{position:'fixed',inset:0,background:'#1a2220'}}><img className="scene-startup-portrait" src={portraitSource(who)} alt=""/></main>}><VideoCall incoming={call==='incoming'} avatar={who} Room={Room} t={t} locale={ui} micLanguage={voiceLanguage==='auto'?ui:voiceLanguage} region={region||'other'} pairing={pairing} connection={connection} onConnectionLost={retryConnection} onRestricted={()=>{put('age',false);put('ageDenied',true);setAgeDenied(true);setAccepted(false);setCall(null)}} onClose={()=>{setCall(null);requestAnimationFrame(()=>document.querySelector('.video-call-entry')?.focus({preventScroll:true}))}}/></Suspense>;
  const make=view==='create';
  const persona=personaFor(who.gender,ui);
  return <main className={'app '+(make?'creator':'home')+(panel?' has-panel':'')} onClickCapture={primeRoomAudio}>
   {notice}
   <div className="app-content" inert={!!panel}>
-  <header className="top"><div className="brand"><Mark/><span>{t('тихо вдома')}<small>{make?t('НАЛАШТУВАННЯ ПЕРСОНАЖА'):t('КОМПАНЬЙОН · 3D-ДЕМО')}</small></span></div>
+  <header className="top"><div className="brand"><Mark/><span>{t('тихо вдома')}<small>{make?t('НАЛАШТУВАННЯ ПЕРСОНАЖА'):t('ВІДЕОДЗВІНОК')}</small></span></div>
     {!make?<button className="ic ghost" aria-label={t('Налаштування')} onClick={e=>openPanel('settings',e)}><Settings2 size={20}/></button>:avatar?<button className="ic ghost" aria-label={t('Назад до кімнати')} onClick={()=>setView('room')}><X size={20}/></button>:<span className="tag dim">18+</span>}
   </header>
   {make&&<section className="create-heading"><span className="eyebrow"><span className="dot"/> {t('ПЕРШЕ ЗНАЙОМСТВО')}</span><h1>{t('Твій компаньйон')}</h1></section>}
@@ -413,25 +437,16 @@ function App(){
       <button className="primary" onClick={saveAvatar}>{t('Увійти до кімнати')} <ArrowRight size={18}/></button></>}
   </section>:<>
    <section className="home-body">
-     <div className="room-title"><div><div className="eyebrow"><span className="dot"/> {a?t('РАЗОМ')+' · '+a.n+'/05':t('ХВИЛИНА ДЛЯ СЕБЕ')}</div><h1 tabIndex={-1}>{a?a.title:t('{name} вдома',{name:who.name})}</h1></div><button className="ic ghost" data-sound-toggle aria-pressed={config.voice} aria-label={nativeSound?t(config.voice?'Вимкнути озвучку':'Увімкнути озвучку'):t(config.voice?'Вимкнути звук':'Увімкнути звук')} onClick={()=>{const next={...config,voice:!config.voice};roomAudio(next.voice);setConfig(next);put('server',{url:next.url,voice:next.voice});if(!next.voice)stopSpeech();else animate(a?.say||t('Привіт! Добре, що ти тут.'),true,ui)}}>{config.voice?<Volume2 size={20}/>:<VolumeX size={20}/>}</button></div>
-     {!a&&<button type="button" className="primary video-call-entry" onClick={()=>openCall('outgoing')}><Video size={20}/> {who.name==='Міра'?t('Подзвонити Мірі'):t('Подзвонити: {name}',{name:who.name})}</button>}
-     <p className="room-copy">{a?<><span className="quote">“</span>{acted===a.id?a.answer:a.say}</>:t('Тут можна поговорити, провести вечір разом або просто відпочити.')}</p>
-     {a&&acted!==a.id?<button className="primary" onClick={()=>completeActivity(a)}><span><Sparkles size={18}/> {a.cta}</span><ArrowRight size={19}/></button>:<button className="primary" onClick={e=>openPanel('chat',e)}><span><MessageCircle size={18}/> {t('Поговорити')}</span><ArrowUp size={19}/></button>}
+     <div className="room-title"><div><div className="eyebrow"><span className="dot"/> {t('ХВИЛИНА ДЛЯ СЕБЕ')}</div><h1 tabIndex={-1}>{t('{name} вдома',{name:who.name})}</h1></div></div>
+     <button type="button" className="primary video-call-entry" onClick={()=>openCall('outgoing')}><Video size={20}/> {who.name==='Міра'?t('Подзвонити Мірі'):t('Подзвонити: {name}',{name:who.name})}</button>
+     <p className="room-copy" role="status">{t(pairStatus)}</p>
    </section>
-   <nav className="dock" aria-label={t('Навігація гри')}><button aria-current={!panel&&!a?'page':undefined} className={!panel&&!a?'on':''} onClick={()=>{setActivity('room');setPanel(null)}}><House/><span>{t('Дім')}</span></button><button className={panel==='activities'||a?'on':''} onClick={e=>openPanel('activities',e)}><Sparkles/><span>{t('Разом')}</span></button><button className={panel==='chat'?'on':''} onClick={e=>openPanel('chat',e)}><MessageCircle/><span>{t('Чат')}</span></button></nav>
   </>}
   </div>
   {panel&&!make&&<div className="veil" aria-hidden="true" onClick={closePanel}/>}
   {panel==='tutorial'&&!make&&<Tutorial index={tutorialStep} step={setTutorialStep} finish={finishTutorial} t={t} dialog={dialog}/>}
   {panel&&panel!=='tutorial'&&!make&&<section ref={dialog} className={'sheet '+panel} role="dialog" aria-modal="true" aria-labelledby="sheet-title">
     <div className="sheet-handle" aria-hidden="true"/><div className="sheet-head"><div className="sheet-heading"><span className="eyebrow"><span className="dot"/> {panel==='activities'?t('П’ЯТЬ СПІЛЬНИХ ЗАНЯТЬ'):panel==='settings'?t('ТВІЙ ПРОСТІР'):serverMode==='live'?t('СЕРВЕР ПІДКЛЮЧЕНО'):t('ДЕМО · ГОТОВІ ВІДПОВІДІ')}</span><h2 tabIndex={-1} data-dialog-focus id="sheet-title">{panel==='chat'?who.name:panel==='activities'?t('Що зробимо разом?'):t('Налаштування')}</h2></div><button className="ic ghost" aria-label={t('Закрити')} onClick={closePanel}><X size={20}/></button></div>
-    {panel==='activities'&&<div className="activity-list">{activities.map((x,i)=>{const Icon=icons[i];return <button key={x.id} onClick={()=>chooseActivity(x)}><span className={'act-icon act-'+x.id}><Icon size={20}/></span><span className="act-text"><strong>{x.title}</strong><small>{x.desc}</small></span><ChevronRight size={16}/></button>})}</div>}
-    {panel==='chat'&&<><div ref={chatLog} className="chat-log" role="log" aria-live="polite">
-       <div className="chat-meta">{t('СЬОГОДНІ · ТИХО ВДОМА')}</div>
-       {(!messages.length? [{role:'assistant',lang:ui,text:a?.say||t('Привіт! Добре, що ти тут. Як минув твій день?')}]:messages).map((m,i)=><div key={i} className={'message-row '+m.role}><div className={'bubble '+(m.crisis?'alert':'')}><div lang={m.lang}>{m.text}</div>{m.crisis&&<div className="help-links" lang={m.lang}>{crisisResources(m.lang,m.crisisRegion).map(link=><a key={link.href} href={link.href}><strong>{link.number}</strong> {link.label}</a>)}</div>}{m.role==='assistant'&&!m.crisis&&<button className="speak" aria-label={t('Озвучити відповідь')} onClick={()=>animate(m.text,true,m.lang)}><Volume2 size={14}/></button>}</div></div>)}
-       {sending&&<div className="message-row assistant"><div className="bubble">{t('Думаю…')}</div></div>}</div>
-       {voiceNote&&<div className="voice-note" role="status">{t(voiceNote)}</div>}
-       <form className="composer" onSubmit={send}><button type="button" className={'ic ghost '+(listening?'recording':'')} aria-label={listening?t('Зупинити запис'):t('Голосове введення')} aria-pressed={listening} onClick={listen}><Mic size={19}/></button><input aria-label={t('Повідомлення')} placeholder={t('Напиши щось…')} enterKeyHint="send" maxLength={800} value={draftText} onChange={e=>setDraftText(e.target.value)}/><button type="submit" className="ic send" aria-label={t('Надіслати')} disabled={!draftText.trim()||sending||memoryBusy}><ArrowUp size={20}/></button></form></>}
     {panel==='settings'&&<form className="settings-form" onSubmit={saveSettings}>
       <fieldset className="appearance"><legend>{t('Вигляд і доступність')}</legend>
         <LanguagePicker value={prefs.language} change={v=>updatePrefs('language',v)} t={t}/>
@@ -444,11 +459,10 @@ function App(){
         <option value="auto">{t('Авто · регіон пристрою')}</option><option value="PL">{t('Польща')}</option><option value="UA">{t('Україна')}</option><option value="GB">{t('Велика Британія')}</option><option value="other">{t('Інша країна')}</option>
       </select></label>
       <p id="region-note" className="settings-note">{t('Вибери країну, у якій ти зараз перебуваєш. Мова інтерфейсу її не змінює.')}</p>
-      <label>{t('Адреса сервера')}<input name="url" type="url" inputMode="url" autoCapitalize="none" placeholder="https://…trycloudflare.com" defaultValue={config.url}/></label>
-      <label>{t('Токен доступу')}<input type="password" name="token" autoComplete="off" placeholder={t('Із .env твого сервера')} defaultValue={config.token}/></label>
-      <label className="checkbox"><input type="checkbox" name="voice" defaultChecked={config.voice}/> {t(nativeSound?'Автоматично озвучувати відповіді':'Озвучувати відповіді та звуки оточення')}</label>
+      <p className="settings-note" role="status">{t(pairStatus)}</p>
+      {pairing&&<button type="button" className="plain" onClick={unpair}>{t('Від’єднати ПК')}</button>}
+      <p className="settings-note">{t('Для приватного дзвінка відкрий посилання з QR-коду на ПК. Під час дзвінка на ПК надходить текст, а не відео з камери. Розмова не зберігається. Голосове введення може використовувати службу браузера.')}</p>
       <label>{t('Мова мікрофона')}<select name="voiceLanguage" defaultValue={voiceLanguage}><option value="auto">{t('Авто · мова розмови')}</option><option value="uk">{t('Українська')}</option><option value="pl">Polski</option><option value="en">English</option></select></label>
-      <p className="settings-note">{t('Якщо сервер недоступний, гра відповідає локально. Підключений сервер отримує повідомлення і зберігає короткі факти; локальні демо-нотатки на сервер не надсилаються. Поточні дані профілю можуть лишатися на пристрої для демо-режиму.')} {isAndroidApp()?t('Для голосового введення застосунок користується службою розпізнавання Android, якщо вона доступна.'):t('Голосове введення залежить від браузера й може використовувати його сервіс розпізнавання.')}</p>
       <button type="submit" className="primary" disabled={sending||memoryBusy}>{t('Зберегти')} <Check size={18}/></button>
       <div className="settings-actions"><button type="button" className="plain" onClick={()=>{setDraft(who);setStep(0);setView('create');closePanel()}}>{t('Змінити персонажа')}</button></div>
       <button type="button" className="plain" onClick={()=>{tutorialReturn.current=true;setTutorialStep(0);setPanel('tutorial')}}>{t('Переглянути навчання')}</button>
@@ -461,7 +475,6 @@ function App(){
           <dt>{t('Улюблена страва')}</dt><dd>{persona.meal}</dd>
         </dl>
       </details>
-      <ActivityJournal entries={journal} activities={activities} onClear={clearJournal} t={t} lang={ui}/>
       <div className="video-call-invite-settings"><button type="button" className="plain" aria-pressed={eveningCalls} onClick={toggleEveningCalls}>{t('Вечірній відеодзвінок')}</button>{inviteStatus&&<p role="status">{t(inviteStatus)}</p>}</div><ReminderSettings t={t}/>
       <MemorySettings t={t} memory={memory} remoteFacts={remoteFacts} remoteStatus={t(remoteStatus)} onRemove={removeFact} onClear={resetMemory} busy={memoryBusy||sending}/>
       <a className="settings-note" href="./privacy.html">{t('Політика конфіденційності')}</a>

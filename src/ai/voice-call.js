@@ -42,7 +42,7 @@ export function resemblesCallEcho(transcript,spoken){
  * sending, and should ignore awaited replies after end(). No recording begins
  * before accept({microphone:true}) or setMicrophone(true) from a user gesture. */
 export function createVoiceCall({
-  lang='uk',host=globalThis.window,onState=()=>{},onUtterance=()=>{},
+  lang='uk',host=globalThis.window,onState=()=>{},onUtterance=()=>{},onBargeIn=()=>{},
   clock=browserClock,audio=synthesis,
 }={}){
   let state=initial, session=null, retry=null, output=null, lastOutput=null;
@@ -120,7 +120,7 @@ export function createVoiceCall({
       if(session!==run)return;
       run.echo=echoAtSpeechStart();
       // Stop on detected speech without waiting for a final transcription.
-      interruptInternal();
+      if(interruptInternal())onBargeIn();
     };
     r.onresult=event=>{
       if(session!==run)return;
@@ -184,7 +184,7 @@ export function createVoiceCall({
       update({microphone:false,listening:false,recognition:'idle',error:null});
       return true;
     },
-    speak(line,{lang:replyLanguage=lang,wave}={}){
+    speak(line,{lang:replyLanguage=lang,wave,onStart,onEnd,onError,onAudioClock,onFallback}={}){
       if(!state.active||typeof line!=='string'||!line.trim())return false;
       interruptInternal();
       const token={text:line,started:false,timer:null};
@@ -195,9 +195,11 @@ export function createVoiceCall({
         clock.clearTimeout(token.timer);
         if(token.started)lastOutput={text:line,until:clock.now()+echoWindow};
         update(error?{speaking:false,error}:{speaking:false});
+        if(error)onError?.(error);
+        onEnd?.();
       };
       token.timer=clock.setTimeout(()=>{
-        if(output===token){interruptInternal();update({error:'speech-unavailable'})}
+        if(output===token){try{audio.stop()}catch{}finish('speech-unavailable')}
       },speechTimeout);
       try{
         const supported=audio.speak(line,replyLanguage,{
@@ -206,9 +208,10 @@ export function createVoiceCall({
             if(output!==token)return;
             token.started=true;
             update({speaking:true});
+            onStart?.();
           },
           onEnd:()=>finish(),
-          onError:()=>finish('speech-unavailable'),
+          onError:()=>finish('speech-unavailable'),onAudioClock,onFallback,
         });
         if(!supported)finish('speech-unavailable');
         return !!supported;

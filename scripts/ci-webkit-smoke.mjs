@@ -45,20 +45,19 @@ try {
   if (await button('Пропустити').isVisible()) await button('Пропустити').tap();
   await expect(page.getByRole('heading', { name: 'Міра вдома', exact: true })).toBeVisible();
   await expect(page.locator('.companion-canvas[data-scene-ready=true] canvas')).toBeVisible({ timeout: 45_000 });
-  await button('Чат').tap();
-  await page.getByRole('textbox', { name: 'Повідомлення' }).fill('Привіт! Мене звати Олена.');
-  await button('Надіслати').tap();
-  await expect(page.locator('.message-row.assistant .bubble').last()).toContainText('Олена');
-  await button('Закрити').tap();
-  await button('Разом').tap();
-  await page.getByRole('button', { name: /Вечір кіно/ }).tap();
-  await expect(page.getByRole('heading', { name: 'Вечір кіно', exact: true })).toBeVisible();
-  await expect(page.locator('.companion-canvas[data-scene-ready=true] canvas')).toBeVisible({ timeout: 45_000 });
-  const movie = await import('../src/content.js').then(({ activities }) => activities.find(x => x.id === 'movie'));
-  await button(movie.cta).tap();
-  await expect(page.locator('.room-copy')).toContainText(movie.answer);
+  await expect(button('Чат')).toHaveCount(0);
+  await expect(button('Разом')).toHaveCount(0);
+  await button('Подзвонити Мірі').tap();
+  const call=page.locator('main[data-call-screen=active]');
+  await expect(call).toHaveAttribute('data-call-server','demo');
+  await page.getByRole('textbox',{name:'Повідомлення під час дзвінка'}).fill('Привіт! Мене звати Олена.');
+  await button('Надіслати повідомлення').tap();
+  await expect(page.locator('.video-call-caption')).toContainText('Олена');
+  await button('Завершити дзвінок').tap();
+  await expect(page.getByRole('heading',{name:'Дзвінок завершено'})).toBeVisible();
+  expect(await page.evaluate(()=>localStorage.getItem('tykho:messages'))).toBeNull();
   expect(errors).toEqual([]);
-  console.log(`${profile}: ${loadMs} ms; age gate, avatar, room, chat and cinema passed; no console errors`);
+  console.log(`${profile}: ${loadMs} ms; age gate, avatar and video call passed; no console errors`);
 } finally {
   try {
     if (page) {
