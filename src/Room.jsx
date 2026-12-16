@@ -13,7 +13,7 @@ import {MobileFrameBudget,pixelTiers} from './MobileFrameBudget.jsx'
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
 function getManifest(){
-  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=6`).then(r=>{
+  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=7`).then(r=>{
     if(!r.ok)throw Error('Could not load 3D asset manifest')
     return r.json()
   })
@@ -290,7 +290,7 @@ function ContactShade({anchor}) {
       fragmentShader="varying vec2 coord; void main(){vec2 p=coord*2.0-1.0;float fade=1.0-smoothstep(0.06,1.0,dot(p,p));gl_FragColor=vec4(0.12,0.09,0.07,0.15*fade*fade);}"/>
   </mesh>
 }
-function Pose({manifest,avatar,activity,speaking,preview,lowDetail}){
+function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail}){
   const scene=activities[activity]??activities.room
   const anchor=manifest.room.anchors[scene.anchor]
   const male=avatar?.gender==='male'||avatar?.gender==='man'
@@ -301,7 +301,7 @@ function Pose({manifest,avatar,activity,speaking,preview,lowDetail}){
   if(!preview&&activity==='tea')yaw=teaYaw
   const clip=preview||activity==='room'?(speaking?'talk':'idle'):scene.clip
   return <group position={pos} rotation={[0,yaw,0]}>
-    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={preview?'preview':activity} lowDetail={lowDetail}/>
+    <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={preview?'preview':activity} greeting={greeting} lowDetail={lowDetail}/>
   </group>
 }
 function Ready({notify}) {
@@ -331,7 +331,7 @@ function Scene({avatar,activity,speaking,preview,portrait,onReady,revision,conta
     {!preview&&activity==='movie'&&<MovieScreen/>}
     {contactShade&&['room','cook','paint'].includes(activity)&&
       <ContactShade anchor={manifest.room.anchors[activities[activity].anchor].position}/>}
-    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={preview&&!portrait} lowDetail={lowDetail}/>
+    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={preview&&!portrait} greeting={activity==='room'&&(!preview||portrait)} lowDetail={lowDetail}/>
     <Ready notify={onReady}/>
   </>
 }

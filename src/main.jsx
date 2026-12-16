@@ -10,6 +10,7 @@ import {initialAvatar} from './content.js';
 import {crisisMessage,defaultMemory,demoReply,crisisResources,language,safetyFor,safetyRegion} from './ai/companion.js';
 import {endpoint,serverRequest} from './ai/server.js';
 import {speakLine,startRecognition,stopSpeech,unlockSpeech} from './ai/voice.js';
+import {replyWave} from './ai/speech-level.js';
 import {backDestination,isAndroidApp,isTextEditor,listenForAndroidBack,nativePlugin,trackAppViewport} from './ai/platform.js';
 import MemorySettings from './ai/MemorySettings.jsx';
 import ActivityJournal from './ui/ActivityJournal.jsx';
@@ -211,13 +212,13 @@ function App(){
    if(tutorialReturn.current){setPanel('settings');tutorialReturn.current=null}
    else{setPanel(null);requestAnimationFrame(()=>document.querySelector('.home-body h1')?.focus({preventScroll:true}))}
  }
- function animate(line,force=false,lang=language(line,lastLanguage||ui)){
+ function animate(line,force=false,lang=language(line,lastLanguage||ui),wave){
    const version=++speechVersion.current;
    const finish=()=>{if(version!==speechVersion.current)return;clearTimeout(speakTimer.current);setSpeaking(false)};
    clearTimeout(speakTimer.current);setSpeaking(true);
    speakTimer.current=setTimeout(finish,Math.min(4500,Math.max(1000,line.length*35)));
    if(!(config.voice||force))return;
-   const supported=speakLine(line,lang,{onStart:()=>{if(version!==speechVersion.current)return;clearTimeout(speakTimer.current);setSpeaking(true);speakTimer.current=setTimeout(finish,20000)},onEnd:finish,onError:()=>{if(version===speechVersion.current&&backState.current.panel==='chat')setVoiceNote('Не вдалося озвучити відповідь. Перевір голоси й гучність на пристрої.')}});
+   const supported=speakLine(line,lang,{wave,onStart:()=>{if(version!==speechVersion.current)return;clearTimeout(speakTimer.current);setSpeaking(true);speakTimer.current=setTimeout(finish,26000)},onEnd:finish,onError:()=>{if(version===speechVersion.current&&backState.current.panel==='chat')setVoiceNote('Не вдалося озвучити відповідь. Перевір голоси й гучність на пристрої.')}});
    if(!supported&&force)setVoiceNote('Озвучення недоступне на цьому пристрої.');
  }
  function chooseActivity(item){setActed(null);setActivity(item.id);setPanel(null);animate(item.say,false,ui);requestAnimationFrame(()=>document.querySelector('.home-body h1')?.focus({preventScroll:true}))}
@@ -249,7 +250,7 @@ function App(){
    const first=[...messages,user].slice(-36);setMessages(first);
    const previousReply=messages.findLast(m=>m.role==='assistant'&&!m.private)?.text||'';
    const localSafety=safetyFor(text,lang,region);
-   let reply=localSafety?.reply, resultLanguage=lang, blocked=localSafety?.type, received=false;
+   let reply=localSafety?.reply, resultLanguage=lang, blocked=localSafety?.type, received=false, wave;
    try{
      // A name corrected while offline outranks the server’s older copy until re-confirmed there.
      if(!reply&&memory.pending?.includes('name')&&isNameQuestion(text))reply=demoReply(text,memory,activity,phase,0,lang,previousReply,region,who.gender).reply;
@@ -268,6 +269,7 @@ function App(){
            setMemory(next);put('memory',next);
          }
          reply=blocked==='crisis'?crisisMessage(resultLanguage,region):data.reply.slice(0,1600);
+         if(!blocked&&config.voice)wave=replyWave(data.audio);
          setServerMode(data.mode==='demo'?'demo':'live');
        }catch{setServerMode('demo')}
      }
@@ -281,7 +283,7 @@ function App(){
      put('messages',transcript.filter(m=>!m.private&&!m.crisis));
      if(received&&!blocked)liveHistory.current=[...liveHistory.current,{role:'user',content:text},{role:'assistant',content:reply}].slice(-8);
      if(blocked==='underage'){put('age',false);put('ageDenied',true);setAgeDenied(true);setAccepted(false);setModeNote('Гру можна відкрити, лише якщо тобі є 18 років.');return}
-     animate(reply,false,resultLanguage);
+     animate(reply,false,resultLanguage,wave);
    }finally{requesting.current=false;setSending(false)}
  }
  function abortRecording(){

@@ -1,6 +1,6 @@
 """Blender-only front/profile/rear contact frames of native v6 card grooms.
-blender -b /tmp/companion-grooms/strand-grooms-v6.blend --factory-startup \
-  --python assets-src/characters/review_grooms_v6.py -- /tmp/groom-inspection
+blender -b /tmp/companion-grooms/strand-grooms-v7.blend --factory-startup \
+  --python assets-src/characters/review_grooms_v7.py -- /tmp/groom-inspection
 """
 import bpy
 import math
@@ -12,7 +12,7 @@ sc=bpy.context.scene
 for ob in list(sc.objects):
     if ob.type in ('CAMERA','LIGHT'):bpy.data.objects.remove(ob,do_unlink=True)
 bpy.ops.object.camera_add()
-cam=bpy.context.object;sc.camera=cam;cam.data.type='ORTHO';cam.data.ortho_scale=.525
+cam=bpy.context.object;sc.camera=cam;cam.data.type='ORTHO';cam.data.ortho_scale=.56
 def area(name,loc,at,energy,size,color):
     bpy.ops.object.light_add(type='AREA',location=loc)
     ob=bpy.context.object;ob.name=name;ob.data.energy=energy;ob.data.size=size;ob.data.color=color
@@ -30,7 +30,7 @@ sc.view_settings.view_transform='AgX'
 cards=[o for o in sc.objects if o.name.startswith(('Hair_F_','Hair_M_')) and o.type=='MESH']
 sc.render.threads_mode='FIXED';sc.render.threads=4
 # Preview the default brunette game tint on the authored white-label atlas.
-hairmat=bpy.data.materials['Hair_V6_DryStrands']
+hairmat=bpy.data.materials['Hair_V7_Pigment']
 n=hairmat.node_tree.nodes;l=hairmat.node_tree.links;dst=n.get('Principled BSDF').inputs['Base Color']
 tex=dst.links[0].from_socket
 shade=n.new('ShaderNodeMixRGB');shade.blend_type='MULTIPLY';shade.inputs[0].default_value=1

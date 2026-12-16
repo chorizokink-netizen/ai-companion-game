@@ -70,17 +70,21 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
   const head=model.nodes.find(n=>n.name==='Head');
   const mount=head?.children.map(i=>model.nodes[i]).find(n=>n.name===spec.runtimeHair);
   if(!mount||mount.children.length!==4)throw Error(sex+': expected four standalone grooms on head joint');
+  const hardCap=sex==='woman'?6_627_660:6_564_476;
+  const cold=[spec.file,spec.outfits[spec.default.outfit].file,'room.glb']
+    .reduce((n,f)=>n+manifest.files[f].bytes,0);
+  if(cold>hardCap)throw Error(sex+': cold-start GLBs exceeded verified v6: '+cold);
   const counts=[], materials=new Set();
   for(const [style,declared] of Object.entries(spec.runtimeHairCardTriangles)){
     const definition=spec.hairStyles[style];
     const object=mount.children.map(i=>model.nodes[i]).find(n=>n.name===definition.mesh);
     if(!object)throw Error(sex+' '+style+': missing groom '+definition.mesh);
     const groom=object.extras?.groomMetrics;
-    if(groom?.layers?.length!==3||groom.cards<200||groom.strands<5000)throw Error(sex+' '+style+': missing groom metadata');
+    if(groom?.layers?.length!==3||groom.cards<230||groom.layers[0]<110||groom.strands<5000)throw Error(sex+' '+style+': missing groom metadata');
     let triangles=0;
     for(const primitive of model.meshes[object.mesh].primitives){
       const mat=model.materials[primitive.material];
-      if(mat.alphaMode!=='MASK'||!mat.normalTexture||!Number.isInteger(mat.pbrMetallicRoughness?.baseColorTexture?.index))
+      if(!Number.isInteger(primitive.attributes.COLOR_0)||mat.alphaMode!=='MASK'||!mat.normalTexture||!Number.isInteger(mat.pbrMetallicRoughness?.baseColorTexture?.index))
         throw Error(sex+' '+style+': alpha/normal atlas not bound');
       triangles+=model.accessors[primitive.indices].count/3;
       materials.add(primitive.material);
@@ -97,5 +101,5 @@ for(const [sex,key] of [['woman','F'],['man','M']]){
   const bytes=[spec.file,'room.glb','interaction-props.glb'].reduce((t,f)=>t+manifest.files[f].bytes,0)+
     Math.max(...Object.values(spec.outfits).map(({file})=>manifest.files[file].bytes));
   if(bytes>9_400_000)throw Error(sex+': avatar, room and props exceed 9.4 MB');
-  console.log(sex+': '+total+' active triangles, max '+bytes+' bytes with all activities available');
+  console.log(sex+': '+total+' active triangles, '+cold+' cold GLB bytes, '+bytes+' with all activities available');
 }

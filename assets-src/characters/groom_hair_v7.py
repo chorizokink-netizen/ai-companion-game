@@ -2,7 +2,7 @@
 
 From repo root:
   blender -b assets-src/characters/humanoid.blend --factory-startup \
-    --python assets-src/characters/groom_hair_v6.py -- /tmp/companion-grooms
+    --python assets-src/characters/groom_hair_v7.py -- /tmp/companion-grooms
 The .blend retains the actual 3D strand grooms in excluded QA collections.
 The GLBs contain only the matching cards: colored alpha, tangent-space normal,
 and no opaque scalp or silhouette mesh. Generated atlases are original CC0.
@@ -19,8 +19,8 @@ import sys, json
 P=m.pi
 T=m.tau
 N=10
-TW=96
-TH=208
+TW=80
+TH=176
 W=TW*4
 H=TH*3
 OUT=Path(sys.argv[sys.argv.index('--')+1]);OUT.mkdir(parents=True,exist_ok=True)
@@ -39,7 +39,7 @@ def world(x,y,z):return Vector((x,-z,y))
 templates={}
 def template(j):
     R=Random(6619+j*41); layer=j//4
-    return [(R.uniform(.020,.980),R.uniform(.82,1.055) if layer<2 else R.uniform(.50,1.03),
+    return [(R.uniform(.020,.980),R.uniform(.82,1.055) if layer<2 else R.uniform(.66,1.05),
              R.uniform(.0028,.0066)*(1 if layer<2 else .82),R.uniform(-.075,.075),
              R.uniform(.33,.75),R.uniform(0,T)) for _ in range((74,63,39)[layer])]
 def swatch(f,v,layer):
@@ -57,16 +57,21 @@ def atlas():
         for f in fs:
             X,end,w,shade=swatch(f,V,L)
             taper=1.0-np.clip((V-(end-.10))/.10,0.,1.)
-            a=np.exp(-((U-X)/(w*(.57+.43*taper)+.0018))**2)*taper
+            a=np.exp(-((U-X)/(w*(.72+.28*taper)+.0018))**2)*taper
             density+=a;value+=a*shade
             height=np.maximum(height,a*shade)
         edge=np.clip(np.minimum(U,1-U)/(.17 if L!=2 else .30),0.,1.)
         tail=np.clip((1-V)/(.15 if L!=2 else .24),0.,1.)
-        alpha=(1.-np.exp(-density*(4.8,3.8,1.9)[L]))*edge*tail
+        alpha=(1.-np.exp(-density*(6.1,4.4,2.1)[L]))*edge*tail
+        if L==0:
+            # Close-frequency fiber roots represented as continuous
+            # coverage within each overlapping root card, not a cap mesh.
+            root_silk=.96*edge*tail*np.clip((.995-V)/.20,0.,1.)
+            alpha=np.maximum(alpha,root_silk)
         dry=np.clip(value/(density+.001),.32,.68)
         waves=.062*np.sin(9*U+.64*np.sin(V*7+j))+.041*np.cos(24*U+j)
         br=np.clip((.27+.55*dry+waves)*(1+.11*V)-.075*np.exp(-V*9),.24,.79)
-        pix[q]=np.stack((br,br*.92,br*.84,alpha),axis=-1)
+        pix[q]=np.stack((br,br,br,alpha),axis=-1)
         dy,dx=np.gradient(height*.31)
         z=np.sqrt(np.maximum(.001,1.-dx*dx-dy*dy))
         nor[q]=np.stack((.5-dx*.5,.5-dy*.5,.5+z*.5,np.ones_like(z)),axis=-1)
@@ -77,15 +82,15 @@ def atlas():
         im.filepath_raw=str(OUT/(name+'.png'));im.file_format='PNG';im.save();im.pack()
         return im
     albedo=save('Groom_Alpha',pix,False); normal=save('Groom_Normal',nor,True)
-    material=bpy.data.materials.new('Hair_V6_DryStrands')
+    material=bpy.data.materials.new('Hair_V7_Pigment')
     material.diffuse_color=(.17,.102,.069,1)
     material.use_nodes=True;material.use_backface_culling=False
     n=material.node_tree.nodes;l=material.node_tree.links;p=n.get('Principled BSDF')
-    p.inputs['Roughness'].default_value=.84
-    p.inputs['Specular IOR Level'].default_value=.23
+    p.inputs['Roughness'].default_value=.91
+    p.inputs['Specular IOR Level'].default_value=.09
     t=n.new('ShaderNodeTexImage');t.image=albedo
     bump=n.new('ShaderNodeTexImage');bump.image=normal
-    norm=n.new('ShaderNodeNormalMap');norm.inputs['Strength'].default_value=.34
+    norm=n.new('ShaderNodeNormalMap');norm.inputs['Strength'].default_value=.21
     v=n.new('ShaderNodeVertexColor');v.layer_name='LockTint'
     shade=n.new('ShaderNodeMixRGB');shade.blend_type='MULTIPLY';shade.inputs[0].default_value=1
     l.new(t.outputs['Color'],shade.inputs[1]);l.new(v.outputs['Color'],shade.inputs[2])
@@ -127,8 +132,8 @@ def sampler(male):
 
 styles={
  'Hair_F_Crop':('f',.99,.16,.012,.17,-.55,'pixie',.66),
- 'Hair_F_Sweep':('f',.96,.28,.020,.24,-.56,'sweep',1.18),
- 'Hair_F_Bob':('f',.98,.11,.015,.22,-.38,'bob',.52),
+ 'Hair_F_Sweep':('f',.96,.15,.008,.24,-.42,'sweep',.93),
+ 'Hair_F_Bob':('f',.99,.00,.007,.18,-.09,'bob',.29),
  'Hair_F_Tied':('f',.93,.00,.005,.20,.11,'tied',-.43),
  'Hair_M_Crop':('m',1.075,.00,.0015,.09,-.09,'crop',.34),
  'Hair_M_Sweep':('m',1.025,.08,.019,.13,-.54,'part',1.06),
@@ -146,14 +151,13 @@ def groom(name, cfg, scalp, mat):
         end=front+(.49 if male else .58)*side+(.39+nape)*rear
         end-=.07*ga(s-1.42,.24)
         if long:
-            end+=.62*sm(.38,1.38,s)-.18*rear
-            # A broken, side-swept fringe and cheekbone-length graduation.
-            end+=.20*ga(angle(a+.54),.44)-.16*ga(angle(a-.34),.41)
-            end+=.13*sm(.72,1.5,s)*m.sin(a+.16)+.054*m.sin(8*a+.4)
+            # Balanced chin-length bob: center part, swept temple pieces,
+            # then a nearly horizontal jaw-skimming perimeter.
+            return 1.015+1.655*sm(.24,1.04,s)+.012*m.sin(4*a)
         if male:end-=.037*ga(s-.46,.18)
         if kind=='pixie':
             end+=.13*ga(angle(a+.42),.30)-.075*ga(angle(a-.34),.28)+.040*m.sin(11*a+.34)*ga(s,.93)
-        if kind=='sweep':end+=.118*ga(angle(a+.6),.32)-.098*ga(angle(a-.39),.28)
+        if kind=='sweep':end+=.060*ga(angle(a+.6),.32)-.075*ga(angle(a-.39),.28)
         if kind=='tied':
             end+=.15*sm(1.47,2.38,s)+.08*ga(s-1.83,.24)-.041*ga(s-1.36,.16)
         if kind=='texture':end+=.049*m.sin(12*a-.6)*ga(s,.87)
@@ -166,9 +170,12 @@ def groom(name, cfg, scalp, mat):
         q=scalp(a,1.52,lift)
         # Match the scalp tangent into the hanging length, then turn the
         # lower edge gently inward. No shared bend line across the side.
-        q.x+=m.sin(a)*(.027*e-.011*sm(.41,.89,e))
-        q.y+=-.018*m.cos(a)*e+.012*e
-        q.z-=e*(.110+.014*m.sin(a+.6))
+        # A continuous bob drapes outside the auricle; avoid a stray ear
+        # poking through a sheet without bulking out the hem.
+        ear=.016*ga(abs(angle(a))-1.55,.29)*ga(t-1.72,.31)
+        q.x+=m.sin(a)*(.018*e-.017*sm(.57,1.16,e)+ear)
+        q.y+=-.034*m.cos(a)*e-.006*e
+        q.z-=e*.117
         return scalp(a,t,lift).lerp(q,sm(.0,.30,e))
     def add(L,tile,path,rows=N,pigment=.83):
         layer_counts[L]+=1
@@ -178,9 +185,8 @@ def groom(name, cfg, scalp, mat):
         for v in np.linspace(0,1,rows+1):
             for u in (0.,1.):
                 vertices.append(path(u,float(v)))
-                warmth=.94+.055*pigment
-                t=min(1.,pigment*(.83+.23*sm(.03,.63,v)-.025*(1-u)))
-                tint.extend((t,t*warmth,t*warmth**1.25,1.))
+                t=min(1.,pigment*(.88+.16*sm(.03,.63,v)-.017*(1-u)))
+                tint.extend((t,t,t,1.))
                 uvs.append(((tile%4*TW+.6+u*(TW-1.2))/W,(tile//4*TH+.6+v*(TH-1.2))/H))
         for i in range(rows):
             k=b+i*2
@@ -193,7 +199,7 @@ def groom(name, cfg, scalp, mat):
                 v=end*k/rows;u,*_=swatch(f,v,L)
                 p=path(float(u),v)
                 groom_positions.extend(p)
-    for L,count in enumerate((67,72,81)):
+    for L,count in enumerate((76,68,64)):
       for j in range(count):
         raw=(j+(L*.37)+R.uniform(-.22,.22))*T/count
         tile=4*L+j%4
@@ -203,13 +209,13 @@ def groom(name, cfg, scalp, mat):
         start=R.uniform(.000,.024) if L==0 else R.uniform(.048,.29) if L==1 else R.uniform(.26,.64)
         end=endline(a)+R.uniform(-.035,.035)+(0.009 if L==0 else R.uniform(.024,.121))
         if L==2 and kind=='texture':end+=R.uniform(-.012,.11)*f
-        if long:end+=(.012+.033*L)*m.sin(a*7+phase)+.035*sm(.52,1.32,abs(angle(a)))*m.sin(16*a-L)
-        if L==2 and kind in ('crop','tied','brush'):end-=.031
-        width=(.235,.162,.109)[L]*R.uniform(.86,1.22)
+        if long:end=endline(a)+R.uniform(-.041,.033)+(.006+.009*L)*m.sin(a*6+.4)
+        if L==2 and kind in ('crop','tied','brush','sweep'):end-=.043
+        width=(.235,.172,.143)[L]*R.uniform(.86,1.22)
         if male and kind=='crop':loftScale=.37
         else:loftScale=1
         # Root pattern is staggered, not co-located at a single comb.
-        # Crown crown volume peaks off the geometric pole. Front is swept
+        # Crown volume peaks off the geometric pole. Front is swept
         # differently from the sides/rear, with coherent groups plus variation.
         def path(u,v,a=a,f=f,side=side,rear=rear,phase=phase,weight=weight,start=start,end=end,width=width,L=L):
             d=(u-.5)*width*(1.15-.32*v+.23*m.sin(P*v))
@@ -222,7 +228,7 @@ def groom(name, cfg, scalp, mat):
             turn=flow*m.sin(a-part)*(m.sin(P*v)**1.11)*(.34+.22*f)+flow*.29*f*m.sin(P*v)*(.81+.19*weight)
             if kind=='brush':turn=.24*m.sin(a+.33)*m.sin(P*travel)-.17*f*m.sin(P*travel)+.085*f*m.sin(2*P*travel)
             if kind=='texture':turn+=.155*m.sin(a*4+phase)*m.sin(P*v)
-            if kind=='bob':turn+=.25*f*m.sin(P*v)*(.64+.36*m.cos(a+.44))+.078*m.sin(a*3+phase)*sm(.37,.95,v)
+            if kind=='bob':turn+=.13*f*m.sin(P*v)*(.64+.36*m.cos(a+.44))
             b=a-turn+d+.045*(.5+L)*m.sin(v*8.3+phase)*m.sin(P*v)
             rise=loft*(.49+.51*f)*ga(v-.53,.32)
             if kind=='brush':rise+=.014*ga(travel-.60,.22)*f*ga(angle(a+.34),1.2)
@@ -231,22 +237,35 @@ def groom(name, cfg, scalp, mat):
             cut=sm(.70,1,travel)
             spill=(.0013+.004*(L/2))*m.sin(v*6.2+phase)*cut
             lock=(.003+.0025*L)*(1+(.71*m.sin(a*7+.7)+.21*m.sin(17*a+L)))*ga(travel-.65,.32)
-            if kind in ('pixie','sweep','part','brush','texture'):
+            if kind in ('pixie','part','brush','texture'):
                 lock+=.013*(.6+.4*m.cos(a+part))*ga(travel-.52,.25)*f*max(0,m.cos(a*4+.55))
-            if kind=='tied':lock*=.48
+            if kind in ('tied','sweep','bob'):lock*=.43
             lift=(.0021,.0042,.0061)[L]+rise*loftScale+lumps+spill+lock+.0010*m.sin(P*u)*m.sin(P*v)
             # Preserve the hairline root contact and grow hair outward.
             lift*=.62+.38*sm(.0,.30,v)
             if kind=='crop':lift*=.57
+            if kind=='sweep':lift=min(.0115,lift)
+            if kind=='bob':lift*=.72
             return shell(b,z,lift)
-        pigment=(.56,.74,.92)[L]+(.088+.042*L)*m.sin(a*(6 if kind!='crop' else 13)+part)+.035*m.sin(19*a+.3)+.038*(2*weight-1)
-        add(L,tile,path,8 if L==0 else N,max(.42,min(.99,pigment)))
+        pigment=(.70,.83,.94)[L]+(.048+.025*L)*m.sin(a*(6 if kind!='crop' else 13)+part)+.015*m.sin(19*a+.3)+.024*(2*weight-1)
+        add(L,tile,path,8 if L==0 else 8,max(.55,min(.99,pigment)))
+    # Short, overlapping crown root cards cross the primary radial seams.
+    # This second undercoat remains close to the head and cannot make spikes.
+    for j in range(38):
+        a=T*(j+.45)/38
+        w=.39+.060*m.sin(j*.72)
+        def crown(u,v,a=a,w=w):
+            t=.002+(.70+.04*m.cos(a*4))*v
+            b=a+(u-.5)*w+.078*m.sin(P*v)*m.sin(a+.4)
+            lift=.0028+.0018*m.sin(P*v)
+            return scalp(b,t,lift)
+        add(0,j%4,crown,5,.73+.042*m.sin(j*.86))
     # Face framing feathers with visible length separation, combed in the
     # reverse direction for brushed back, avoiding a cut-out straight edge.
-    if kind not in ('crop','tied'):
-      for j in range(21 if not male else 15):
-        a=R.uniform(-1.26,1.28);r=R.uniform(.06,.17);w=R.uniform(.024,.077)
-        end=endline(a)+R.uniform(.048,.17)
+    if kind not in ('crop','tied','bob','sweep'):
+      for j in range(12 if not male else 10):
+        a=R.uniform(-1.26,1.28);r=R.uniform(.06,.17);w=R.uniform(.033,.081)
+        end=endline(a)+R.uniform(.019,.084)
         if kind=='brush':end=endline(a)+R.uniform(-.075,.006)
         def fringePath(u,v,a=a,r=r,w=w,end=end):
             t=end-r*(1-v)-.12*(1-v)
@@ -295,12 +314,12 @@ def groom(name, cfg, scalp, mat):
     ob=bpy.data.objects.new(name,mesh);cardColl.objects.link(ob)
     ob.data.materials.append(mat)
     ob['groom_curves']=len(counts);ob['cards_by_layer']=layer_counts
-    ob['source']='Companion Hair v6 Blender groom (CC0)'
+    ob['source']='Companion Hair v7 Blender groom (CC0)'
     return ob, {'strands':len(counts),'cards':sum(layer_counts),'triangles':len(faces)*2,'layers':layer_counts}
 
 sc=bpy.context.scene
-cardColl=bpy.data.collections.new('Hair v6 • mobile cards');sc.collection.children.link(cardColl)
-strandColl=bpy.data.collections.new('Hair v6 • Blender strand grooms');sc.collection.children.link(strandColl)
+cardColl=bpy.data.collections.new('Hair v7 • mobile cards');sc.collection.children.link(cardColl)
+strandColl=bpy.data.collections.new('Hair v7 • Blender strand grooms');sc.collection.children.link(strandColl)
 mat=atlas()
 objects={};meta={}
 for gender in 'fm':
@@ -314,5 +333,5 @@ for gender in 'fm':
     bpy.ops.export_scene.gltf(filepath=str(OUT/('groom-'+gender+'.glb')),export_format='GLB',use_selection=True,
                              export_animations=False,export_extras=True,export_yup=True,export_vertex_color='ACTIVE')
 strandColl.hide_render=True;strandColl.hide_viewport=True
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'strand-grooms-v6.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'strand-grooms-v7.blend'),compress=True)
 (OUT/'groom-metrics.json').write_text(json.dumps(meta,indent=2)+'\n')

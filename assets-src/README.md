@@ -21,6 +21,8 @@ For the game-side integration, version the manifest URL and dependent asset requ
 
 ## v6 character rebuild
 
+Run this subsection from the original `hair-v6` branch.
+
 The [face pipeline](characters/FACE-V6.md) starts from the original rigged
 avatar and fitted-skin GLBs, using MakeHuman age targets and a Blender sculpt.
 Its output is the input model directory in the following commands. Copy
@@ -46,3 +48,22 @@ not fetch a hair pack. Only the chosen style enters the live scene; the legacy
 separate MakeHuman hair packs remain unchanged. The fitted outfit model
 supplies geometry only for exposed skin, so its duplicate skin texture is not
 transferred. The source rig, pose clips, scene, and room GLBs stay unchanged.
+
+## v7 groom update
+
+Use the verified model set and v6 instructions on branch `hair-v6` for the
+original v6 groom. For v7, rebuild only the hair over the verified v6 GLBs:
+
+```sh
+blender -b assets-src/characters/humanoid.blend --factory-startup \
+  --python-exit-code 1 --python assets-src/characters/groom_hair_v7.py -- /tmp/grooms-v7
+blender -b /tmp/grooms-v7/strand-grooms-v7.blend --factory-startup \
+  --python-exit-code 1 --python assets-src/characters/review_grooms_v7.py -- /tmp/views-v7
+node assets-src/pack-hair-v7.mjs /path/to/v6/public/models /tmp/grooms-v7 /tmp/packed-v7
+```
+
+The new Blender groom uses staggered, short root cards on the crown rather
+than an opaque scalp. Its atlas contains neutral value detail and opacity,
+not hair pigment. The renderer takes pigment directly from the color slot.
+The packing pass enforces each original v6 character GLB's byte ceiling and
+does not touch outfits, the room, or the prop model.

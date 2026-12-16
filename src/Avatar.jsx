@@ -1,13 +1,15 @@
 import React, {Suspense, useEffect, useLayoutEffect, useMemo, useRef} from 'react'
 import {useFrame, useLoader, useThree} from '@react-three/fiber'
-import {AnimationMixer, Color, MathUtils, Skeleton} from 'three'
+import {AnimationMixer, Color, MathUtils, Quaternion, Skeleton, Vector2, Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js'
 
 import {makeSeatedTea} from './tea-pose.js'
 import {makeMovieWatch} from './movie-pose.js'
-import {finishEyeMaterial} from './EyeFinish.js'
+import {eyePivots, finishEyeMaterial} from './EyeFinish.js'
+import {applyFaceMotion, collectFaceBindings, createFaceMotion, replaceFittedSkin, restoreFaceBindings, sampleFaceBindings} from './faceMotion.js'
+import {readSpeechLevel} from './ai/voice.js'
 import {adultGeometry} from './male-profile.js'
 
 const loadLod=()=>import('./avatar-lod.js')
@@ -17,6 +19,7 @@ const aliasHair={wave:'sweep',bun:'tied',long:'bob'}
 const aliasOutfit={knit:'sweater',shirt:'formal',hoodie:'sport',overalls:'home'}
 const actionClips={movie:'watch_movie',cook:'cook',paint:'paint',game:'board_game',tea:'drink_tea'}
 const white=new Color('white')
+const breathAxis=new Vector3(1,0,0)
 const asset=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 
 function skinFinish(mat){
@@ -125,22 +128,45 @@ function homeFabricFinish(mat){
   mat.customProgramCacheKey=()=> 'home-cotton-v4'
 }
 
-// Preserve texture contrast and cutout alpha, but replace the baked hue so
-// light selections are visible even on originally dark MakeHuman atlases.
-function dyeFinish(mat,slot){
+// The Blender groom's atlas and vertex tint are achromatic. Keep the
+// selected sRGB dye as the albedo; don't lift dark swatches toward white.
+function hairFinish(mat){
+  mat.roughness=.91
+  mat.metalness=0
+  mat.envMapIntensity=.22
+  if('specularIntensity' in mat)mat.specularIntensity=.23
+  if(mat.normalScale)mat.normalScale.multiplyScalar(.80)
+  mat.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader
+      .replace('#include <map_fragment>',`
+        #ifdef USE_MAP
+          vec4 strand = texture2D(map, vMapUv);
+          float fiber = 0.62 + 0.68 * sqrt(clamp(strand.r, 0.0, 1.0));
+          float brightDye = smoothstep(0.24, 0.62, max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)));
+          diffuseColor *= vec4(vec3(fiber * mix(1.0, 0.76, brightDye)), strand.a);
+        #endif
+      `)
+      .replace('#include <lights_fragment_end>',`
+        #include <lights_fragment_end>
+        reflectedLight.directSpecular *= .28;
+        reflectedLight.indirectSpecular *= .22;
+      `)
+  }
+  mat.customProgramCacheKey=()=> 'hair-pigment-v7'
+}
+
+function dyeFinish(mat){
   mat.onBeforeCompile=shader=>{
     shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
       #ifdef USE_MAP
         vec4 dyedTexel = texture2D(map, vMapUv);
         float thread = dot(dyedTexel.rgb, vec3(0.2126,0.7152,0.0722));
-        ${slot==='hair'
-          ? 'float shade = 0.38 + 1.04 * pow(clamp(3.0 * thread, 0.0, 1.0), 0.57);'
-          : 'float shade = 0.30 + 0.80 * sqrt(clamp(1.7 * thread, 0.0, 1.0));'}
+        float shade = 0.30 + 0.80 * sqrt(clamp(1.7 * thread, 0.0, 1.0));
         diffuseColor *= vec4(vec3(shade), dyedTexel.a);
       #endif
     `)
   }
-  mat.customProgramCacheKey=()=>slot+'-dye-v2'
+  mat.customProgramCacheKey=()=> 'clothes-dye-v2'
 }
 
 function pick(table,value,fallback){return Object.hasOwn(table,value)?table[value]:table[fallback]}
@@ -150,6 +176,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,multisample){
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
   const ownedMaterials=[],ownedGeometry=[],tints={skin:[],hair:[],clothes:[]}
+  const gaze={value:new Vector2()}
   const defaultOutfit=scene.getObjectByName(spec.outfits[spec.default.outfit].mesh)
   defaultOutfit?.removeFromParent()
   const skeletons=new Set()
@@ -189,12 +216,11 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,multisample){
     mat.alphaToCoverage=multisample
     node.material=mat
     node.frustumCulled=false
-    dyeFinish(mat,'hair')
+    hairFinish(mat)
     ownedMaterials.push(mat);tints.hair.push(mat)
   }
   const fitted=outfit.scene.getObjectByName(outfitSpec.fittedSkinMesh)
-  body.geometry=fitted.geometry
-  body.updateMorphTargets()
+  replaceFittedSkin(body,fitted,spec.facialMorphsByMesh[spec.bodyMesh])
   const slots={skin:new Set(spec.skinColorSlots),clothes:new Set(outfitSpec.colorSlots)}
   scene.traverse(o=>{
     if(!o.isMesh)return
@@ -204,7 +230,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,multisample){
     const base=Array.isArray(o.material)?o.material:[o.material]
     const adjusted=base.map(m=>{
       if(m.name===(male?'Eyes_Male':'Eyes_Female')){
-        const detail=finishEyeMaterial(m,male)
+        const detail=finishEyeMaterial(m,male,gaze,eyePivots(o.geometry))
         ownedMaterials.push(detail)
         return detail
       }
@@ -215,7 +241,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,multisample){
       if(slot==='skin')skinFinish(copy)
       if(slot==='clothes'){
         if(outfitSpec.fittedSkinMesh.endsWith('_home'))homeFabricFinish(copy)
-        else dyeFinish(copy,'clothes')
+        else dyeFinish(copy)
         copy.roughness=Math.max(copy.roughness,.89)
         copy.roughnessMap=null
         if('specularIntensity' in copy)copy.specularIntensity=.45
@@ -225,7 +251,12 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,multisample){
     })
     o.material=Array.isArray(o.material)?adjusted:adjusted[0]
   })
-  return {scene,bones,tints,ownedMaterials,ownedGeometry,skeletons,lod:new Map(),mixer:new AnimationMixer(scene)}
+  const face=createFaceMotion(), bindings=collectFaceBindings(scene)
+  const chest=bones.get('Chest'), chestBase=new Quaternion(), offset=new Quaternion()
+  if(chest)chestBase.copy(chest.quaternion)
+  scene.userData.companionFace=face.state
+  return {scene,bones,tints,ownedMaterials,ownedGeometry,skeletons,lod:new Map(),
+    mixer:new AnimationMixer(scene),face,bindings,gaze,chest,chestBase,offset}
 }
 
 function HeldProp({manifest,name,bone}){
@@ -240,7 +271,7 @@ function HeldProp({manifest,name,bone}){
   return null
 }
 
-export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,onReady,lowDetail=false}){
+export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false}){
   const male=avatar?.gender==='male'||avatar?.gender==='man'
   const spec=manifest.characters[male?'man':'woman']
   const style=aliasHair[avatar?.hair]||avatar?.hair||spec.default.hair
@@ -291,20 +322,32 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     tone.g=MathUtils.lerp(tone.g,tone.r,.18)
     tone.b=MathUtils.lerp(tone.b,tone.r,.24)
     for(const m of actor.tints.skin)m.color.copy(tone)
-    for(const m of actor.tints.hair)m.color.copy(tint(a.hairColor,'#422921',.067))
+    for(const m of actor.tints.hair)m.color.set(a.hairColor||'#422921')
     for(const m of actor.tints.clothes)m.color.copy(tint(a.clothes,'#b16d53',.08))
   },[actor,avatar?.skin,avatar?.hairColor,avatar?.clothes])
   const wanted=clip||(preview?'idle':actionClips[activity]||(speaking?'talk':'idle'))
-  const active=useRef(null)
+  const active=useRef(null), reducedMotion=useRef(false)
+  useEffect(()=>{
+    const preference=window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update=()=>{reducedMotion.current=preference.matches}
+    update()
+    preference.addEventListener?.('change',update)
+    return()=>preference.removeEventListener?.('change',update)
+  },[])
+  useLayoutEffect(()=>{if(greeting)actor.face.greet()},[actor,greeting])
   useLayoutEffect(()=>{
     const name=manifest.animations.includes(wanted)?wanted:'idle'
     const assetClip=base.animations.find(c=>c.name===name)
     const source=name==='drink_tea'?makeSeatedTea(base.animations):name==='watch_movie'?makeMovieWatch(assetClip):assetClip
     if(!source)return
+    restoreFaceBindings(actor.bindings)
+    if(actor.chest)actor.chest.quaternion.copy(actor.chestBase)
     const next=actor.mixer.clipAction(source)
     const previous=active.current
     if(previous?.next===next&&previous.station===station){
       if(Number.isFinite(phase)){next.time=MathUtils.clamp(phase,0,.999)*source.duration;actor.mixer.update(0)}
+      sampleFaceBindings(actor.bindings)
+      if(actor.chest)actor.chestBase.copy(actor.chest.quaternion)
       return
     }
     next.reset().setEffectiveWeight(1).setEffectiveTimeScale(1).play()
@@ -317,12 +360,24 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     if(Number.isFinite(phase))next.time=MathUtils.clamp(phase,0,.999)*source.duration
     active.current={actor,next,oldAction,station,fadeLeft:.22}
     actor.mixer.update(.001)
+    sampleFaceBindings(actor.bindings)
+    if(actor.chest)actor.chestBase.copy(actor.chest.quaternion)
   },[actor,base,wanted,manifest,phase,station])
   useEffect(()=>{onReady?.()},[actor,onReady])
   useFrame((_,dt)=>{
     if(Number.isFinite(phase))return
     const step=Math.min(dt,.06)
+    restoreFaceBindings(actor.bindings)
+    if(actor.chest)actor.chest.quaternion.copy(actor.chestBase)
     actor.mixer.update(step)
+    sampleFaceBindings(actor.bindings)
+    const motion=actor.face.step(dt,readSpeechLevel(),reducedMotion.current)
+    applyFaceMotion(actor.bindings,motion,speaking,wanted==='talk',greeting)
+    actor.gaze.value.set(motion.gazeX,motion.gazeY)
+    if(actor.chest){
+      actor.chestBase.copy(actor.chest.quaternion)
+      if(wanted==='idle')actor.chest.quaternion.multiply(actor.offset.setFromAxisAngle(breathAxis,-.008*motion.breath))
+    }
     const a=active.current
     if(a?.oldAction&&(a.fadeLeft-=step)<=0){a.oldAction.stop();a.oldAction=null}
   })

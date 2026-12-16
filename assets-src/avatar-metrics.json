@@ -15,12 +15,12 @@
     },
     "maxActive": 24868,
     "runtimeHair": {
-      "crop": 4426,
-      "sweep": 4426,
-      "bob": 4426,
-      "tied": 5608
+      "crop": 3876,
+      "sweep": 3708,
+      "bob": 3708,
+      "tied": 5184
     },
-    "maxRuntimeActive": 26240
+    "maxRuntimeActive": 25816
   },
   "M": {
     "accessories": 1692,
@@ -38,11 +38,11 @@
     },
     "maxActive": 25475,
     "runtimeHair": {
-      "crop": 4132,
-      "sweep": 4342,
-      "bob": 4342,
-      "tied": 4342
+      "crop": 3708,
+      "sweep": 3848,
+      "bob": 3848,
+      "tied": 3848
     },
-    "maxRuntimeActive": 27072
+    "maxRuntimeActive": 26578
   }
 }

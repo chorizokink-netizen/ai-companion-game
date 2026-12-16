@@ -1,0 +1,147 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium 140.0.7339.186 · iPhone 13 viewport emulation",
+  "portraitLighting": "Actual in-room renderer. Styles/colors are selected with game controls; blink/greeting/voiced response use actual production animation events. Browser QA only observes mesh morphs and freezes at real frames; the voice frame uses the same portrait lens over the normal room camera and an actual spoken PCM response from a local test endpoint. No runtime source was modified.",
+  "shots": [
+    {
+      "file": "face-smile-greeting.jpg",
+      "sha256": "13f0eb625cb9d44b107350aa16ab8832493d0658a72aeb2e195fd0d4c0ed47a4",
+      "gender": "woman",
+      "gesture": "Greeting smile from the application portrait entry transition",
+      "values": {
+        "Blink_Left": 0,
+        "Blink_Right": 0,
+        "Mouth_Open": 0,
+        "Mouth_Wide": 0,
+        "Mouth_Round": 0,
+        "Smile": 0.48
+      },
+      "actual": {
+        "blinkLeft": 0,
+        "blinkRight": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "breath": 0.37094943788652734,
+        "smile": 0.48,
+        "open": 0,
+        "wide": 0,
+        "round": 0,
+        "source": "idle",
+        "level": 0
+      },
+      "morphStrength": 0.48,
+      "observedMs": 643,
+      "audioRms": 0,
+      "voicePcmRms": 0,
+      "audioReads": 0,
+      "peakAudioRms": 0
+    },
+    {
+      "file": "face-blink.jpg",
+      "sha256": "ee04fb166e3be5cc6d4d0091627dc70e1a89077f558abb403066357328be12c4",
+      "gender": "woman",
+      "gesture": "Scheduled natural blink",
+      "values": {
+        "Blink_Left": 1,
+        "Blink_Right": 1,
+        "Mouth_Open": 0,
+        "Mouth_Wide": 0,
+        "Mouth_Round": 0,
+        "Smile": 0
+      },
+      "actual": {
+        "blinkLeft": 1,
+        "blinkRight": 1,
+        "gazeX": -0.02005965504678859,
+        "gazeY": -0.017321168172578692,
+        "breath": 0.5754467495491913,
+        "smile": 0,
+        "open": 0,
+        "wide": 0,
+        "round": 0,
+        "source": "idle",
+        "level": 0
+      },
+      "morphStrength": 1,
+      "observedMs": 2154,
+      "audioRms": 0,
+      "voicePcmRms": 0,
+      "audioReads": 0,
+      "peakAudioRms": 0
+    },
+    {
+      "file": "face-voiced-response.jpg",
+      "sha256": "0cb58dcdddcd0bbfb836cfeaa8480b390b0152c04c6192c19c23c5526057e110",
+      "gender": "woman",
+      "gesture": "Actual response audio streamed through Web Audio and native facial driver",
+      "voice": {
+        "health": 1,
+        "chat": 1,
+        "sentAudio": 1,
+        "fixtureBytes": 105998,
+        "fixtureSha256": "09a431f8e378279e07b511b03a4834ef99d49ee54861cb936187b8e8524d892e"
+      },
+      "values": {
+        "Blink_Left": 0,
+        "Blink_Right": 0,
+        "Mouth_Open": 0.3349766217914091,
+        "Mouth_Wide": 0.05694602570453955,
+        "Mouth_Round": 0.1390152980434348,
+        "Smile": 0.3738794062164816
+      },
+      "actual": {
+        "blinkLeft": 0,
+        "blinkRight": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "breath": 0.5983319077962276,
+        "smile": 0.3738794062164816,
+        "open": 0.3349766217914091,
+        "wide": 0.05694602570453955,
+        "round": 0.1390152980434348,
+        "source": "pcm",
+        "level": 0.46438198181971563
+      },
+      "morphStrength": 0.3349766217914091,
+      "observedMs": 684,
+      "audioRms": 0.08522988105479393,
+      "voicePcmRms": 0.0864809628662074,
+      "audioReads": 3,
+      "peakAudioRms": 0.08522988105479393
+    }
+  ],
+  "recoveredAborts": [
+    "/ai-companion-game/models/outfit-woman-home.glb"
+  ],
+  "errors": [],
+  "voiceAmplitudeComparison": {
+    "louder": {
+      "actualSource": "pcm",
+      "pcmRms": 0.22087259001997875,
+      "mouthOpen": 0.6261258930985567
+    },
+    "conversational": {
+      "actualSource": "pcm",
+      "pcmRms": 0.0864809628662074,
+      "mouthOpen": 0.3349766217914091
+    },
+    "sameSpeech": true,
+    "interpretation": "Same local spoken PCM fixture at two strengths, played through the actual Web Audio path. Mouth opening is lower for quieter source. No voice asset is shipped."
+  },
+  "selectedVoiceCaptureNotes": {
+    "browserEvents": [
+      "Unrecovered request cancellation: http://127.0.0.1:35039/ai-companion-game/models/outfit-woman-home.glb?v=8514a69dd921"
+    ],
+    "independentRepeat": {
+      "errors": [],
+      "recoveredAborts": [],
+      "pcmRms": 0.08476778368075305,
+      "mouthOpen": 0.39323695220525084
+    },
+    "explanation": "Selected conversational still uses the visibly rendered outfit, as does a clean independent repeat of the same quiet PCM run."
+  },
+  "voiceRoomBuild": "05c0086 (mobile alpha cutouts from merged v6 preserved); ten multisampled editor captures unaffected"
+}

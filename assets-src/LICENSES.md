@@ -134,3 +134,6 @@ The JSON manifests/locks and the Python, JavaScript and Markdown build and integ
   `caucasian-female-old.target`. Exact release commit, source path, and SHA-256
   appear in [the face build notes](characters/FACE-V6.md). These upstream
   files are build inputs, not redistributed separately.
+
+The v7-specific crown cards, revised Blender grooms and their neutral baked
+maps are original CC0 1.0 additions. No additional third-party assets are used.
