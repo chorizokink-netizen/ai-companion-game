@@ -1,8 +1,8 @@
-import {usesFaceMorphs} from './avatarCustomization.js'
+import {usesAppearanceCarrier} from './avatarCustomization.js'
 // An active game is never reloaded. A staged update becomes active when
 // the last client using the previous release has been closed.
 export function saveOfflineAvatar(avatar){
-  const selection=avatar?{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit,customFace:usesFaceMorphs(avatar.face)}:null;
+  const selection=avatar?{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit,customFace:usesAppearanceCarrier(avatar)}:null;
   navigator.serviceWorker?.controller?.postMessage({type:'TYKHO_AVATAR',avatar:selection});
 }
 const lastReleaseKey = 'tykho:pwa-release';

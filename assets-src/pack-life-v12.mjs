@@ -14,7 +14,7 @@ const floats=async p=>{
   const data=await fs.readFile(p)
   return new Float32Array(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength))
 }
-const parts=['Body','Brows','Lashes','Teeth','Beard_V6']
+const parts=['Body','Brows','Lashes','Teeth','Beard_V6','Eyes']
 
 async function extract(){
   for(const [sex,prefix] of [['woman','Female'],['man','Male']]){

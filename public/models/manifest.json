@@ -575,9 +575,9 @@
       "bytes": 65100,
       "sha256": "d700a7fc6f43d1782e1fd361e3b9461dfc497c6fc236eb9aa48da6205bdb486d"
     },
-    "customization-v14.glb": {
-      "bytes": 198100,
-      "sha256": "4c79aed998617fe920f4a7c78b8f072074ab113bde647ca16b43c54be00ab3e2"
+    "customization-v15.glb": {
+      "bytes": 228264,
+      "sha256": "3f8939387159e899a47726f1f9d8c6062d04888bd95b9bd079d11461aad677a3"
     }
   },
   "activities": {
@@ -667,7 +667,7 @@
     "emotionFadeSeconds": 0.4
   },
   "customization": {
-    "faceFile": "customization-v14.glb",
+    "faceFile": "customization-v15.glb",
     "heightCm": [
       166,
       184
@@ -684,6 +684,14 @@
       "jaw",
       "brows",
       "age"
-    ]
+    ],
+    "identities": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "physiqueFaceLink": true
   }
 }

@@ -1,3 +1,4 @@
+import {fitPhysiqueProp} from './avatar-physique.js'
 import {useEffect,useLayoutEffect,useMemo} from 'react'
 import {useFrame,useLoader} from '@react-three/fiber'
 import {AnimationClip,AnimationMixer,Group,Mesh,PlaneGeometry,Quaternion,ShaderMaterial,Vector3} from 'three'
@@ -55,7 +56,7 @@ export function CinemaScenery({manifest,male}){
 
 // This boundary is mounted only at the selected station. Never preload the
 // optional scenes for the landing page, creator, room or other activities.
-export default function ActivitySet({actor,manifest,station,setMotion,male,teaScenery=false}){
+export default function ActivitySet({actor,manifest,station,setMotion,male,physique,teaScenery=false}){
   const spec=manifest.activities[station]
   const motionFile=(male&&spec.maleMotion)||spec.motion
   const [props,motion]=useLoader(GLTFLoader,[modelUrl(manifest,(male&&spec.maleFile)||spec.file),modelUrl(manifest,motionFile)],decoder)
@@ -65,7 +66,7 @@ export default function ActivitySet({actor,manifest,station,setMotion,male,teaSc
     for(const id of [...Object.keys(spec.fixed),...(teaScenery&&station==='tea'?[]:spec.local??[]),...spec.attached]){
       const source=props.scene.getObjectByName(id)
       if(!source)throw Error('Missing activity object: '+id)
-      group.add(source.clone(true))
+      group.add(fitPhysiqueProp(source.clone(true),physique,male))
     }
     const clip=new AnimationClip('activity_'+station,tracks.duration,tracks.tracks.filter(t=>{
       const [target,property]=t.name.split('.')
@@ -74,7 +75,7 @@ export default function ActivitySet({actor,manifest,station,setMotion,male,teaSc
     }))
     const steam=props.animations.find(c=>c.name===(spec.ambientClip??'CookSteam'))
     return {group,clip,steam,mixer:steam?new AnimationMixer(group):null,contacts:groundContacts(group,actor,station)}
-  },[actor,props,motion,spec,station,teaScenery])
+  },[actor,props,motion,spec,station,teaScenery,physique,male])
   useLayoutEffect(()=>{
     // Local geometry/prop tracks share the same mixer clock as the avatar.
     // Stationary room props instead keep their actual world contact points.
@@ -107,7 +108,7 @@ export default function ActivitySet({actor,manifest,station,setMotion,male,teaSc
   },[actor,set])
   useFrame(({gl},dt)=>{
     const active=actor.mixer.existingAction(set.clip)
-    if((import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')&&active?.isRunning()){
+    if((import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')&&active?.isRunning()){
       gl.domElement.dataset.activityMotion=station
       gl.domElement.dataset.activityTime=active.time.toFixed(3)
     }

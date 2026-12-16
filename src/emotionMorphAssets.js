@@ -3,7 +3,7 @@ import {Float32BufferAttribute} from 'three'
 export const EMOTION_MORPHS=Object.freeze({
   joy:'Joy', thought:'Thought', sadness:'Sadness', surprise:'Surprise', shySmile:'ShySmile'
 })
-const parts=['Body','Brows','Lashes','Teeth','Beard']
+const parts=['Body','Brows','Lashes','Teeth','Beard','Eyes']
 const layersByMesh=new WeakMap()
 const cell=100000
 const key=(x,y,z)=>`${x}:${y}:${z}`

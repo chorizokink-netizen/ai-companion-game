@@ -1,0 +1,431 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium / iPhone 13 profile",
+  "faceSheets": [
+    {
+      "file": "faces-woman.jpg",
+      "presets": [
+        {
+          "preset": 1,
+          "age": 35,
+          "keys": {
+            "identity": 0,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": 0
+          }
+        },
+        {
+          "preset": 2,
+          "age": 25,
+          "keys": {
+            "identity": 1,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": -1
+          }
+        },
+        {
+          "preset": 3,
+          "age": 32,
+          "keys": {
+            "identity": 2,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": -0.3
+          }
+        },
+        {
+          "preset": 4,
+          "age": 39,
+          "keys": {
+            "identity": 3,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": 0.4
+          }
+        },
+        {
+          "preset": 5,
+          "age": 45,
+          "keys": {
+            "identity": 4,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": 1
+          }
+        }
+      ],
+      "load": {
+        "files": [
+          "room.glb",
+          "woman.glb",
+          "outfit-woman-formal.glb",
+          "woman-groom-tied.glb",
+          "customization-v15.glb"
+        ],
+        "bytes": {
+          "room.glb": 3928716,
+          "woman.glb": 1380432,
+          "woman-groom-tied.glb": 297332,
+          "outfit-woman-formal.glb": 473976,
+          "customization-v15.glb": 228264
+        },
+        "errors": []
+      }
+    },
+    {
+      "file": "faces-man.jpg",
+      "presets": [
+        {
+          "preset": 1,
+          "age": 35,
+          "keys": {
+            "identity": 0,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": 0
+          }
+        },
+        {
+          "preset": 2,
+          "age": 25,
+          "keys": {
+            "identity": 1,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": -1
+          }
+        },
+        {
+          "preset": 3,
+          "age": 31,
+          "keys": {
+            "identity": 2,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": -0.4
+          }
+        },
+        {
+          "preset": 4,
+          "age": 39,
+          "keys": {
+            "identity": 3,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": 0.4
+          }
+        },
+        {
+          "preset": 5,
+          "age": 45,
+          "keys": {
+            "identity": 4,
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": 1
+          }
+        }
+      ],
+      "load": {
+        "files": [
+          "room.glb",
+          "man.glb",
+          "outfit-man-formal.glb",
+          "customization-v15.glb"
+        ],
+        "bytes": {
+          "room.glb": 3928716,
+          "man.glb": 1469004,
+          "outfit-man-formal.glb": 550884,
+          "customization-v15.glb": 228264
+        },
+        "errors": []
+      }
+    }
+  ],
+  "physiques": [
+    {
+      "file": "physiques-woman.jpg",
+      "metrics": [
+        {
+          "orientation": "front",
+          "loading": {
+            "files": [
+              "room.glb",
+              "woman.glb",
+              "outfit-woman-formal.glb",
+              "woman-groom-tied.glb",
+              "customization-v15.glb"
+            ],
+            "bytes": {
+              "room.glb": 3928716,
+              "woman.glb": 1380432,
+              "outfit-woman-formal.glb": 473976,
+              "woman-groom-tied.glb": 297332,
+              "customization-v15.glb": 228264
+            },
+            "errors": []
+          }
+        },
+        {
+          "orientation": "side",
+          "loading": {
+            "files": [
+              "room.glb",
+              "woman.glb",
+              "outfit-woman-formal.glb",
+              "woman-groom-tied.glb",
+              "customization-v15.glb"
+            ],
+            "bytes": {
+              "room.glb": 3928716,
+              "woman-groom-tied.glb": 297332,
+              "outfit-woman-formal.glb": 473976,
+              "woman.glb": 1380432,
+              "customization-v15.glb": 228264
+            },
+            "errors": []
+          }
+        }
+      ]
+    },
+    {
+      "file": "physiques-man.jpg",
+      "metrics": [
+        {
+          "orientation": "front",
+          "loading": {
+            "files": [
+              "room.glb",
+              "man.glb",
+              "outfit-man-formal.glb",
+              "customization-v15.glb"
+            ],
+            "bytes": {
+              "room.glb": 3928716,
+              "man.glb": 1469004,
+              "outfit-man-formal.glb": 550884,
+              "customization-v15.glb": 228264
+            },
+            "errors": []
+          }
+        },
+        {
+          "orientation": "side",
+          "loading": {
+            "files": [
+              "room.glb",
+              "man.glb",
+              "outfit-man-formal.glb",
+              "customization-v15.glb"
+            ],
+            "bytes": {
+              "room.glb": 3928716,
+              "outfit-man-formal.glb": 550884,
+              "man.glb": 1469004,
+              "customization-v15.glb": 228264
+            },
+            "errors": []
+          }
+        }
+      ]
+    }
+  ],
+  "sliders": {
+    "rows": [
+      {
+        "slider": "eyeShape",
+        "min": -100,
+        "max": 100,
+        "imageMeanAbsoluteRgbDifference": 19.33
+      },
+      {
+        "slider": "nose",
+        "min": -100,
+        "max": 100,
+        "imageMeanAbsoluteRgbDifference": 16.65
+      },
+      {
+        "slider": "lips",
+        "min": -100,
+        "max": 100,
+        "imageMeanAbsoluteRgbDifference": 12.75
+      },
+      {
+        "slider": "jaw",
+        "min": -100,
+        "max": 100,
+        "imageMeanAbsoluteRgbDifference": 18.41
+      },
+      {
+        "slider": "brows",
+        "min": -100,
+        "max": 100,
+        "imageMeanAbsoluteRgbDifference": 6.2
+      },
+      {
+        "slider": "age",
+        "min": 25,
+        "max": 45,
+        "imageMeanAbsoluteRgbDifference": 16.61
+      }
+    ],
+    "loading": {
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-formal.glb",
+        "woman-groom-tied.glb",
+        "customization-v15.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "woman-groom-tied.glb": 297332,
+        "outfit-woman-formal.glb": 473976,
+        "woman.glb": 1380432,
+        "customization-v15.glb": 228264
+      },
+      "errors": []
+    }
+  },
+  "live": {
+    "saved": {
+      "gender": "male",
+      "name": "Марко",
+      "skin": "#bd8366",
+      "hair": "crop",
+      "hairColor": "#27201d",
+      "outfit": "formal",
+      "clothes": "#6c8477",
+      "face": {
+        "eyeShape": 0,
+        "nose": -0.56,
+        "lips": 0,
+        "jaw": 0,
+        "brows": 0,
+        "age": 1,
+        "identity": 4
+      },
+      "physique": "full",
+      "height": 175
+    },
+    "loading": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "customization-v15.glb",
+        "life-v12.glb",
+        "movie-man-v13.glb",
+        "movie-motion-man-v13.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "outfit-man-formal.glb": 550884,
+        "man.glb": 1469004,
+        "customization-v15.glb": 228264,
+        "life-v12.glb": 621480,
+        "movie-man-v13.glb": 140656,
+        "movie-motion-man-v13.glb": 65100
+      },
+      "errors": []
+    }
+  },
+  "blenderWaistWidthCm": {
+    "outfit-man-formal": {
+      "lean": 27.5,
+      "standard": 34.3,
+      "full": 42.9
+    },
+    "outfit-man-home": {
+      "lean": 28.2,
+      "standard": 36.0,
+      "full": 46.4
+    },
+    "outfit-man-hoodie": {
+      "lean": 28.2,
+      "standard": 35.3,
+      "full": 45.5
+    },
+    "outfit-man-sport": {
+      "lean": 27.8,
+      "standard": 34.6,
+      "full": 43.5
+    },
+    "outfit-man-sweater": {
+      "lean": 28.2,
+      "standard": 35.0,
+      "full": 44.9
+    },
+    "outfit-woman-formal": {
+      "lean": 28.4,
+      "standard": 36.3,
+      "full": 46.1
+    },
+    "outfit-woman-home": {
+      "lean": 30.2,
+      "standard": 38.6,
+      "full": 49.4
+    },
+    "outfit-woman-hoodie": {
+      "lean": 30.1,
+      "standard": 38.3,
+      "full": 48.8
+    },
+    "outfit-woman-sport": {
+      "lean": 27.1,
+      "standard": 34.5,
+      "full": 43.8
+    },
+    "outfit-woman-sweater": {
+      "lean": 30.1,
+      "standard": 38.4,
+      "full": 48.7
+    }
+  },
+  "minFullVsLeanPercent": 56.0,
+  "checks": {
+    "nodeTests": 148,
+    "modelValidation": "passed",
+    "productionBuild": "passed",
+    "pwaLifecycle": "passed",
+    "heightAndProps": "passed",
+    "allFiveImagesReviewed": true,
+    "fittingNote": "Visible fit checked in Blender and phone reviews. The local fuller male cinema throw adjustment preserves v13 seat and bowl anchors."
+  }
+}

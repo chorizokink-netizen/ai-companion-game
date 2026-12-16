@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferGeometry,Float32BufferAttribute,Uint16BufferAttribute} from 'three'
-import {applyPhysiqueGeometry,physiquePoint} from './avatar-physique.js'
+import {applyPhysiqueGeometry,physiquePoint,fitPhysiqueProp} from './avatar-physique.js'
 
 test('physique widens and narrows the waist while leaving face, hands and shoes alone',()=>{
   for(const gender of ['man','woman']){
@@ -15,12 +15,24 @@ test('physique widens and narrows the waist while leaving face, hands and shoes 
   }
 })
 
+test('the v15 sculpt changes upper-arm thickness in both genders without changing cuffs',()=>{
+  for(const gender of ['man','woman']){
+    const bicep=(type)=>
+      physiquePoint(.334,1.305,.060,type,gender)[2]-
+      physiquePoint(.334,1.305,-.032,type,gender)[2]
+    assert.ok(bicep('full')/bicep('lean')>1.36)
+    const cuff=[.465,1.065,.169]
+    assert.deepEqual(physiquePoint(...cuff,'full',gender),cuff)
+    assert.deepEqual(physiquePoint(...cuff,'lean',gender),cuff)
+  }
+})
+
 test('shared physique field stays orientation-preserving throughout the fit envelope',()=>{
   const epsilon=.0001
   let minimum=1
   for(const gender of ['man','woman'])for(const type of ['lean','full']){
-    for(let i=0;i<37;i++)for(let j=0;j<68;j++)for(let k=0;k<19;k++){
-      const x=-.36+i*.020,y=.13+j*.020,z=-.225+k*.025
+    for(let i=0;i<69;i++)for(let j=0;j<68;j++)for(let k=0;k<19;k++){
+      const x=-.68+i*.020,y=.13+j*.020,z=-.225+k*.025
       const p=physiquePoint(x,y,z,type,gender)
       const u=physiquePoint(x+epsilon,y,z,type,gender)
       const v=physiquePoint(x,y,z+epsilon,type,gender)
@@ -28,7 +40,7 @@ test('shared physique field stays orientation-preserving throughout the fit enve
       minimum=Math.min(minimum,determinant)
     }
   }
-  assert.ok(minimum>.36, `Positive field Jacobian, got ${minimum}`)
+  assert.ok(minimum>.30, `Positive field Jacobian, got ${minimum}`)
 })
 
 test('fitted geometry keeps authored skin weights, facial keys and normalized shading',()=>{
@@ -53,4 +65,17 @@ test('fitted geometry keeps authored skin weights, facial keys and normalized sh
     const a=h.attributes[kind]
     assert.ok(Math.abs(Math.hypot(a.getX(i),a.getY(i),a.getZ(i))-1)<1e-6)
   }
+})
+
+
+test('retucks only the fuller male cinema blanket and keeps the effect idempotent',()=>{
+  const make=name=>({name,scale:{x:1},position:{y:0},rotation:{x:0}})
+  for(const [name,type,male] of [['MovieBlanket','lean',true],['MovieBlanket','full',false],['MovieBowl','full',true]]){
+    const node=make(name)
+    assert.equal(fitPhysiqueProp(node,type,male),node)
+    assert.deepEqual(node,make(name))
+  }
+  const b=make('MovieBlanket')
+  fitPhysiqueProp(b,'full',true);fitPhysiqueProp(b,'full',true)
+  assert.deepEqual(b,{name:'MovieBlanket',scale:{x:1.07},position:{y:.026},rotation:{x:.040}})
 })

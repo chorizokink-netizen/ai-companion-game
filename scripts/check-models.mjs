@@ -181,11 +181,12 @@ if(manifest.customization){
     JSON.stringify(c.heightCm)!=='[166,184]'||c.physiques.length!==3)
     throw Error('v14: customization pack or bounds invalid')
   const labels=['CustomEyeShape','CustomNose','CustomLips','CustomJaw','CustomBrows','CustomAge']
+  if(c.identities)labels.push('CustomAgeLines','PhysiqueFaceFull','Identity1','Identity2','Identity3','Identity4')
   for(const gender of ['Woman','Man']){
     const carrier=pack.nodes.find(n=>n.name==='FaceCustomization'+gender+'Body')
     const mesh=pack.meshes[carrier?.mesh]
     if(mesh?.extras?.targetNames?.join('|')!==labels.join('|')||
-      mesh.primitives[0]?.targets?.length!==6)throw Error('v14: face carrier incomplete for '+gender)
+      mesh.primitives[0]?.targets?.length!==labels.length)throw Error('v15: face carrier incomplete for '+gender)
   }
-  console.log(c.faceFile+': '+manifest.files[c.faceFile].bytes+' bytes on customization, six signed keys per avatar')
+  console.log(c.faceFile+': '+manifest.files[c.faceFile].bytes+' bytes on customization, six sliders plus identity, age folds and physique keys')
 }

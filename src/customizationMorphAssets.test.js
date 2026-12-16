@@ -66,3 +66,32 @@ test('signed face customization and emotion morphs coexist and can unload in eit
     assert.deepEqual(body.morphTargetDictionary,{Mouth_Open:0})
   }
 })
+
+test('identity presets are exclusive and age creases appear only above the neutral age',()=>{
+  const {body,actor,live}=buildFixture()
+  const labels=[...Object.values(CUSTOM_FACE_MORPHS),'CustomAgeLines','PhysiqueFaceFull',
+    'Identity1','Identity2','Identity3','Identity4']
+  const g=new BufferGeometry()
+  g.setAttribute('position',attr([1,0,0,0,0,0]))
+  g.morphAttributes.position=labels.map(name=>attr([1,1,1,2,2,2],name))
+  const p=new Points(g)
+  p.name='FaceCustomizationWomanBody'
+  const style=attachCustomizationMorphs(actor,new Group().add(p))
+  style.set({identity:4,age:-.8,fullness:.65,jaw:-.31})
+  const at=key=>live[body.morphTargetDictionary[key]]
+  assert.equal(at('Identity4'),1)
+  assert.equal(at('Identity1'),0)
+  assert.equal(at('CustomAge'),-.8)
+  assert.equal(at('CustomAgeLines'),0)
+  assert.equal(at('PhysiqueFaceFull'),.65)
+  assert.equal(at('CustomJaw'),-.31)
+  style.set({identity:1,age:.8,fullness:-.4,nose:-1})
+  assert.equal(at('CustomNose'),-.70)
+  assert.equal(at('Identity1'),1)
+  assert.equal(at('Identity4'),0)
+  assert.equal(at('CustomAgeLines'),.8)
+  assert.equal(at('PhysiqueFaceFull'),-.4)
+  style.set({identity:55})
+  assert.equal(at('Identity1'),0)
+  style.dispose()
+})
