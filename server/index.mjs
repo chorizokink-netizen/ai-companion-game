@@ -10,6 +10,7 @@ import { createCallVoice } from './call/voice.mjs';
 import { callFacts, callCrisis } from './call/conversation.mjs';
 import { callSessions, recentCallCue, validCallId } from './call/session.mjs';
 import { serveCall } from './call/route.mjs';
+import { callTranscriptionRoute, createCallTranscriber } from './call/transcription.mjs';
 import {crisisMessage} from '../shared/crisis.mjs';
 
 const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -136,7 +137,8 @@ function appWarmup(voice) {
   Promise.resolve().then(() => voice.warmup?.()).catch(() => {});
 }
 
-export function createApp(config, fetcher = fetch, {voice = createCallVoice({env:config.callEnv,fetchImpl:fetcher})} = {}) {
+export function createApp(config, fetcher = fetch, {voice = createCallVoice({env:config.callEnv,fetchImpl:fetcher}), transcribe=createCallTranscriber({env:config.callEnv,fetchImpl:fetcher})} = {}) {
+  const serveTranscription=callTranscriptionRoute(transcribe,config.perMinute);
   appWarmup(voice);
   let starts = [], inflight = 0;
   const memory = createMemory(config.memoryPath);
@@ -156,7 +158,8 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
     const memoryMatch = /^\/api\/memory(?:\/([1-9]\d{0,14}))?$/.exec(req.url);
     const call = req.url === '/api/call/turn';
     const endCall = req.url === '/api/call/end';
-    if (!call && !endCall && !memoryMatch && req.url !== '/api/chat' && req.url !== '/api/health') return send(404, {error:'NOT_FOUND'});
+    const transcribing = req.url === '/api/call/transcribe';
+    if (!call && !endCall && !transcribing && !memoryMatch && req.url !== '/api/chat' && req.url !== '/api/health') return send(404, {error:'NOT_FOUND'});
     if (req.method === 'OPTIONS') return send(204, undefined, {
       'access-control-allow-methods':'GET, POST, DELETE, OPTIONS', 'access-control-allow-headers':'Content-Type, Authorization, X-Memory-Key',
       'access-control-max-age':'600'
@@ -169,8 +172,9 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
     if ((config.token && !equalToken(req.headers.authorization, config.token)) || (!config.token && !localDirect)) {
       return send(401, {error:'ACCESS_TOKEN_REQUIRED'});
     }
+    if (transcribing) return serveTranscription(req,res,send);
     const owner = memoryOwner(req.headers['x-memory-key']);
-    if (req.method === 'GET' && req.url === '/api/health') return send(200, {ok:true,mode:config.provider === 'demo' ? 'demo' : 'live'});
+    if (req.method === 'GET' && req.url === '/api/health') return send(200, {ok:true,mode:config.provider === 'demo' ? 'demo' : 'live',speechFallback:Boolean(transcribe)});
     if (memoryMatch) {
       if (!owner) return send(401, {error:'MEMORY_KEY_REQUIRED'});
       try {

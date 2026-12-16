@@ -73,3 +73,25 @@ test('browser recognition starts synchronously on the user event stack',()=>{
   assert.ok(started);
   assert.equal(r.lang,'uk-UA');
 });
+
+test('WAV queue finishes once if Web Audio never emits ended',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  let speaker,stops=0,ended=0;
+  const prev=globalThis.window;
+  t.after(()=>{stopSpeech();globalThis.window=prev});
+  globalThis.window={AudioContext:class{
+    state='running';currentTime=1;destination={};
+    async decodeAudioData(){return {duration:3}}
+    createAnalyser(){return {connect(){},disconnect(){}}}
+    createBufferSource(){return speaker={connect(){},disconnect(){},start(){},stop(){stops++}}}
+  }};
+  let started;
+  const ready=new Promise(resolve=>started=resolve);
+  assert.equal(speakLine('Привіт','uk',{wave:new ArrayBuffer(16),onStart:started,onEnd:()=>ended++}),true);
+  await ready;
+  const lateEnded=speaker.onended;
+  t.mock.timers.tick(4249);assert.equal(ended,0);
+  t.mock.timers.tick(1);assert.equal(ended,1);
+  assert.equal(stops,1);
+  lateEnded();assert.equal(ended,1);
+});

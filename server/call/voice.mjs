@@ -16,6 +16,49 @@ const idFor = value => {
   return 'SIL';
 };
 
+
+// Wire names are avatar morph keys. TalkingHead strips no prefix itself;
+// callers pass the corresponding short IDs to speakAudio (it prefixes them).
+const legacyOculus = {A:'aa',E:'E',I:'I',O:'O',U:'U',MBP:'PP',FV:'FF',SIL:'sil'};
+function oculusId(phone) {
+  const clean=String(phone??'').normalize('NFD').toLowerCase()
+    .replace(/[\p{M}ːˑˈˌʲʷ]/gu,'');
+  if (['tʃ','dʒ','tɕ','dʑ','ʃ','ʒ','ɕ','ʑ','ч','ш','щ','ж'].includes(clean)) return 'CH';
+  if (['ts','dz','s','z','ц','с','з'].includes(clean)) return 'SS';
+  if (['t','d','л','l','ɫ','ʎ','т','д'].includes(clean)) return 'DD';
+  if (['k','g','ɡ','x','ɣ','ɦ','h','q','к','х','ґ','г'].includes(clean)) return 'kk';
+  if (['n','ɲ','ŋ','н'].includes(clean)) return 'nn';
+  if (['r','ɾ','ɹ','р'].includes(clean)) return 'RR';
+  if (['θ','ð'].includes(clean)) return 'TH';
+  if (clean==='ʋ') return 'FF';
+  if (['j','й','ɪ','ɨ'].includes(clean)) return 'I';
+  if (['ə','ɐ','ɑ','æ','ʌ'].includes(clean)) return 'aa';
+  if (['ɛ','ɘ','ɜ'].includes(clean)) return 'E';
+  if (['ɔ','ɒ'].includes(clean)) return 'O';
+  if (['ʊ','ʉ','w'].includes(clean)) return 'U';
+  return legacyOculus[idFor(clean)]??'sil';
+}
+
+/** The visual timeline covers the entire sentence WAV, including leading and
+ * trailing silence. Its start and duration arrays are integer milliseconds. */
+export function talkingHeadTimeline(points,durationMs) {
+  const poses=[];
+  for(const {atMs,id} of points){
+    const t=Math.max(0,Math.min(durationMs,Math.round(atMs)));
+    if(t>=durationMs)continue;
+    const prev=poses.at(-1);
+    if(prev&&t<prev.t)continue;
+    if(prev?.t===t)poses.pop();
+    if(poses.at(-1)?.id!==id)poses.push({t,id});
+  }
+  if(!poses.length||poses[0].t>0)poses.unshift({t:0,id:'sil'});
+  return {
+    visemes:poses.map(p=>'viseme_'+p.id),
+    vtimes:poses.map(p=>p.t),
+    vdurations:poses.map((p,i)=>(poses[i+1]?.t??durationMs)-p.t),
+  };
+}
+
 function compact(points, durationMs) {
   const result = [];
   for (const point of [{ atMs: 0, id: 'SIL' }, ...points, { atMs: durationMs, id: 'SIL' }]) {
@@ -67,6 +110,11 @@ function payload(engine, text, base64, alignment, sampleRate) {
         atMs: Math.round(sample * 1000 / sampleRate), id: idFor(symbol),
       })), durationMs)
       : estimateVisemes(text, durationMs),
+    talkingHead: talkingHeadTimeline(aligned
+      ? alignment.filter(([,sample])=>Number.isFinite(sample)&&sample>=0).map(([phone,sample])=>({
+          atMs:sample*1000/sampleRate,id:oculusId(phone),
+        }))
+      : estimateVisemes(text,durationMs).map(({atMs,id})=>({atMs,id:legacyOculus[id]})),durationMs),
     timing: aligned ? 'aligned' : 'estimated',
   };
 }

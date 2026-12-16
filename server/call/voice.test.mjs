@@ -87,3 +87,55 @@ test('real Piper provides two different voices with cue timing from waveform sam
   }
   assert.notEqual(female.audio.base64, male.audio.base64);
 });
+
+function inspectWavDuration(base64) {
+  const b=Buffer.from(base64,'base64');
+  let sampleRate, bytesPerFrame, dataLength;
+  for(let offset=12;offset+8<=b.length;){
+    const tag=b.toString('ascii',offset,offset+4), size=b.readUInt32LE(offset+4);
+    if(tag==='fmt '){sampleRate=b.readUInt32LE(offset+12);bytesPerFrame=b.readUInt16LE(offset+20);}
+    if(tag==='data'){dataLength=size;break;}
+    offset+=8+size+(size%2);
+  }
+  assert(sampleRate&&bytesPerFrame&&dataLength);
+  return dataLength/bytesPerFrame*1000/sampleRate;
+}
+const utterances=[
+ 'Привіт, як минув день?',
+ 'Мамо, принеси мені води.',
+ 'Я люблю цей тихий вечір.',
+ 'Завтра побачимось біля моря.',
+ 'Дякую, я трохи хвилювалася.',
+];
+function assertTimeline({visemes,vtimes,vdurations},expectedMs) {
+  assert(visemes.length>3);
+  assert.equal(visemes.length,vtimes.length);
+  assert.equal(visemes.length,vdurations.length);
+  assert.equal(vtimes[0],0);
+  assert(visemes.every(name=>/^viseme_(?:sil|PP|FF|TH|DD|kk|CH|SS|nn|RR|aa|E|I|O|U)$/.test(name)));
+  assert(visemes.some(name=>name!=='viseme_sil'));
+  for(let i=0;i<visemes.length;i++){
+    assert(Number.isInteger(vtimes[i])&&Number.isInteger(vdurations[i])&&vdurations[i]>0);
+    if(i)assert.equal(vtimes[i],vtimes[i-1]+vdurations[i-1]);
+  }
+  const elapsed=vtimes.at(-1)+vdurations.at(-1);
+  assert(Math.abs(elapsed-expectedMs)<=80,'Viseme track differs from WAV by '+(elapsed-expectedMs)+' ms');
+}
+test('five Ukrainian phrases from both real Piper speakers match the WAV sample clock within 80 ms', {
+  skip:!process.env.PIPER_MODEL,
+}, async t=>{
+  const voice=createCallVoice({env:{...process.env,CALL_TTS:'piper'}});
+  t.after(()=>voice.close());assert.equal(await voice.warmup(),true);
+  for(const text of utterances){
+    const pair=[];
+    for(const gender of ['female','male']){
+      const response=await voice.synthesize({text,language:'uk',companion:{gender}});
+      const name=gender+': '+text;
+      assert.equal(response.engine,'piper',name);
+      assert.equal(response.timing,'aligned',name);
+      assertTimeline(response.talkingHead,inspectWavDuration(response.audio.base64));
+      pair.push(response.audio.base64);
+    }
+    assert.notEqual(...pair);
+  }
+});

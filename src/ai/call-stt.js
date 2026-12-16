@@ -1,0 +1,95 @@
+import {endpoint} from './server.js';
+
+const RATE=16000, BLOCK_MS=20, PRE=6, END=9, MAX=600, MIN_VOICED=3;
+export function callWav(frames,sourceRate){
+  const count=frames.reduce((n,f)=>n+f.length,0);
+  const samples=new Float32Array(count);
+  for(let i=0,at=0;i<frames.length;at+=frames[i++].length)samples.set(frames[i],at);
+  const length=Math.floor(count*RATE/sourceRate), wave=new ArrayBuffer(44+length*2), view=new DataView(wave);
+  const tag=(at,value)=>{for(let i=0;i<value.length;i++)view.setUint8(at+i,value.charCodeAt(i));};
+  tag(0,'RIFF');view.setUint32(4,wave.byteLength-8,true);tag(8,'WAVE');tag(12,'fmt ');
+  view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
+  view.setUint32(24,RATE,true);view.setUint32(28,RATE*2,true);
+  view.setUint16(32,2,true);view.setUint16(34,16,true);tag(36,'data');view.setUint32(40,length*2,true);
+  for(let i=0;i<length;i++){
+    const position=i*sourceRate/RATE, first=Math.floor(position), last=Math.min(count-1,Math.ceil((i+1)*sourceRate/RATE)-1);
+    let sum=0;
+    for(let j=first;j<=last;j++)sum+=samples[j];
+    const value=Math.min(1,Math.max(-1,sum/(last-first+1)));
+    view.setInt16(44+2*i,Math.round(value*(value<0?32768:32767)),true);
+  }
+  return wave;
+}
+
+export function callVoiceGate({onStart,onEnd,isPlaying=()=>false}){
+  let noise=.002, lead=[], speech=null, attack=0, release=0, voiced=0;
+  return {push(frame){
+    let energy=0;for(let i=0;i<frame.length;i++)energy+=frame[i]*frame[i];
+    const level=Math.sqrt(energy/frame.length);
+    const loud=level>Math.max(isPlaying()?.022:.012,noise*(isPlaying()?4.5:3.2));
+    if(!speech){
+      if(!loud&&!isPlaying())noise=Math.min(.025,noise*.96+level*.04);
+      lead.push(frame);if(lead.length>PRE)lead.shift();
+      attack=loud?attack+1:0;
+      if(attack>=2){speech=lead;lead=[];release=0;voiced=attack;onStart();}
+      return;
+    }
+    speech.push(frame);if(loud)voiced++;release=loud?0:release+1;
+    if(release>=END||speech.length>=MAX){
+      const ended=speech, audible=voiced>=MIN_VOICED;
+      speech=null;lead=[];attack=0;release=0;voiced=0;
+      // Two loud frames stop playback immediately; a little more evidence is
+      // needed before shipping an utterance, so an isolated click sends no WAV.
+      if(audible)onEnd(ended);
+    }
+  }};
+}
+
+export async function transcribeCallWav(config,wave,{signal,fetchImpl=fetch}={}){
+  const deadline=AbortSignal.timeout(18000);
+  const response=await fetchImpl(endpoint(config.url,'/api/call/transcribe'),{
+    method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
+    signal:signal?AbortSignal.any([signal,deadline]):deadline,
+    headers:{'Content-Type':'audio/wav',...(config.token?{Authorization:'Bearer '+config.token}:{})},
+    body:wave,
+  });
+  if(!response.ok){await response.body?.cancel();throw Error('Transcription unavailable')}
+  const data=await response.json();
+  if(typeof data.transcript!=='string')throw Error('Invalid transcription');
+  return data.transcript.trim().slice(0,800);
+}
+
+export async function openCallMic(host,{signal,onStart,onAudio,isPlaying}){
+  const AudioContext=host?.AudioContext||host?.webkitAudioContext;
+  const WorkletNode=host?.AudioWorkletNode;
+  if(!AudioContext||!WorkletNode||!host.navigator?.mediaDevices?.getUserMedia)throw Error('Microphone capture unavailable');
+  const ctx=new AudioContext();
+  let stream,source,node,quiet,closed=false;
+  const cleanup=()=>{
+    if(closed)return;
+    closed=true;signal.removeEventListener('abort',cleanup);
+    if(node){node.port.onmessage=null;node.disconnect()}
+    source?.disconnect();quiet?.disconnect();
+    stream?.getTracks().forEach(track=>track.stop());
+    void ctx.close().catch(()=>{});
+  };
+  signal.addEventListener('abort',cleanup,{once:true});
+  try{
+    signal.throwIfAborted();
+    if(!ctx.audioWorklet)throw Error('Microphone capture unavailable');
+    // Initiate permission and resume from the unmute gesture, before the first await.
+    const input=host.navigator.mediaDevices.getUserMedia({video:false,audio:{
+      channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true,
+    }}).then(value=>{if(closed)value.getTracks().forEach(track=>track.stop());else stream=value;return value});
+    await Promise.all([input,ctx.resume(),ctx.audioWorklet.addModule(new URL('call-pcm-worklet.js',host.document.baseURI))]);
+    signal.throwIfAborted();
+    source=ctx.createMediaStreamSource(stream);
+    node=new WorkletNode(ctx,'call-pcm',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],
+      processorOptions:{size:Math.round(ctx.sampleRate*BLOCK_MS/1000)}});
+    const gate=callVoiceGate({onStart,onEnd:frames=>onAudio(callWav(frames,ctx.sampleRate)),isPlaying});
+    node.port.onmessage=event=>{if(!closed)gate.push(new Float32Array(event.data))};
+    quiet=ctx.createGain();quiet.gain.value=0;
+    source.connect(node).connect(quiet).connect(ctx.destination);
+    return cleanup;
+  }catch(error){cleanup();throw error}
+}

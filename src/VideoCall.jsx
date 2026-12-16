@@ -1,6 +1,7 @@
 import React,{Component,Suspense,memo,useEffect,useMemo,useRef,useState} from 'react';
 import {Mic,MicOff,Phone,PhoneOff,Send,Settings2,Video,VideoOff,Volume2,X} from 'lucide-react';
 import {createVoiceCall} from './ai/voice-call.js';
+import {transcribeCallWav} from './ai/call-stt.js';
 import {newCallId,finishCall,runCallTurn,unlockCallVoice} from './ai/call-brain.js';
 import {speakLine,stopSpeech} from './ai/voice.js';
 import {crisisResources,defaultMemory,demoReply,language as messageLanguage,safetyFor,safetyRegion} from './ai/companion.js';
@@ -34,6 +35,11 @@ function responseEmotion({text,crisis}){
  return 'warm';
 }
 const noop=()=>{};
+const speechNotice={
+ uk:['Якщо розпізнавання Safari недоступне, після ввімкнення мікрофона короткі уривки голосу йдуть на твій сервер для розпізнавання.','Розпізнавання голосу на твоєму сервері'],
+ pl:['Gdy rozpoznawanie Safari jest niedostępne, po włączeniu mikrofonu krótkie fragmenty głosu trafiają na Twój serwer w celu rozpoznania.','Rozpoznawanie mowy na Twoim serwerze'],
+ en:['If Safari speech recognition is unavailable, enabling your mic sends short speech clips to your server for transcription.','Speech recognition on your server'],
+};
 
 export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=noop}){
  const copy=localCopy[language]??localCopy.uk, safety=safetyRegion(region,navigator.languages);
@@ -44,6 +50,8 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const [settings,setSettings]=useState(false),[formStatus,setFormStatus]=useState(null);
  const [config,setConfig]=useState(()=>({url:readUrl(),token:'',remember:false}));
  const [connection,setConnection]=useState(()=>config.url?'checking':'unset');
+ const [speechFallback,setSpeechFallback]=useState(false);
+ const speechReady=useRef(null);
  const [streamTalking,setStreamTalking]=useState(false),[wave,setWave]=useState(true),[needsSound,setNeedsSound]=useState(false);
  const video=useRef(null),stream=useRef(null),version=useRef(0),generation=useRef(0),mounted=useRef(false);
  const current=useRef(null),controller=useRef(null),title=useRef(null),request=useRef(null),queued=useRef(null);
@@ -59,7 +67,8 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  function onHead(next){
    head.current=next;
    const item=browserSpeech.current;
-   if(next&&item?.at)next.browserStart(item.text,item.lang,item.at);
+   if(item?.clock)next?.serverStart(item);
+   else if(item?.at)next?.browserStart(item.text,item.lang,item.at);
  }
  function speakLocal(text,lang){
    // The existing controller owns speech recognition and echo suppression.
@@ -68,32 +77,33 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
      setNeedsSound(true);
  }
  function speakFromServer(text,lang,opts){
-   const fallback=()=>{
+   const playWithoutHead=(wave)=>{
      if(opts.signal?.aborted)return;
-     const spoken=speakLine(text,lang,{...opts,wave:undefined,
-       onStart(){browserSpeech.current={text,lang,at:performance.now()};head.current?.browserStart(text,lang);opts.onStart?.()},
-       onBoundary(index){head.current?.browserBoundary(index)},
-       onEnd(){browserSpeech.current=null;head.current?.browserEnd();opts.onEnd?.()},
+     // Playing the real server WAV need not wait for the renderer to finish loading.
+     const item={text,lang,at:null};
+     const spoken=speakLine(text,lang,{...opts,wave,
+       onStart(){
+         item.at=performance.now();browserSpeech.current=item;
+         head.current?.browserStart(text,lang,item.at);
+         opts.onStart?.();
+       },
+       onAudioClock(clock,durationMs){
+         Object.assign(item,{clock,durationMs,track:opts.talkingHead,cues:opts.visemeCues});
+         head.current?.serverStart(item);
+         opts.onAudioClock?.(clock);
+       },
+       onBoundary(index){if(!item.clock)head.current?.browserBoundary(index)},
+       onEnd(){
+         if(browserSpeech.current===item)browserSpeech.current=null;
+         try{head.current?.browserEnd()}finally{opts.onEnd?.()}
+       },
        onError(){setNeedsSound(true)}
      });
      if(!spoken){setNeedsSound(true);opts.onEnd?.()}
    };
-   const submit=()=>{
-     if(opts.signal?.aborted)return;
-     if(!head.current?.audio(text,lang,{...opts,onError:fallback})){
-       // No WAV or a renderer which could not initialize: retain captions and
-       // use the built-in voice without making the same audio play twice.
-       fallback();
-     }
-   };
-   if(opts.wave&&!head.current){
-     (async()=>{
-       const deadline=performance.now()+1150;
-       while(!head.current&&!opts.signal?.aborted&&performance.now()<deadline)
-         await new Promise(resolve=>setTimeout(resolve,42));
-       submit();
-     })();
-   }else submit();
+   if(opts.signal?.aborted)return false;
+   if(!head.current?.audio(text,lang,{...opts,onError:()=>playWithoutHead(opts.wave)}))
+     playWithoutHead(opts.wave);
    return true;
  }
  function replaySound(){
@@ -133,13 +143,13 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
          if(c.checkedUrl!==target.url){
            const checked=await checkCallServer(target,{signal:networkSignal});
            if(!valid())return;
-           c.checkedUrl=target.url;setConnection(checked.mode==='demo'?'server-demo':'online');
+           c.checkedUrl=target.url;storeSpeechCapability(target,checked);setConnection(checked.mode==='demo'?'server-demo':'online');
          }
          const result=await runCallTurn(target,{
            message:opening?hello[lang]:phrase,language:lang,adultConfirmed:true,crisisRegion:safety||'other',
            companion:{gender:avatar.gender},history:c.history.slice(-8),callId:c.id,
          },{
-           signal:networkSignal,speak:speakFromServer,stop:()=>{head.current?.stop();stopSpeech()},
+           signal:networkSignal,speak:speakFromServer,stop:()=>{browserSpeech.current=null;head.current?.stop();stopSpeech()},
            onEvent(event){
              if(!valid())return;
              if(event.type==='start'){
@@ -172,6 +182,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
        }catch{
          if(!valid())return;
          c.offlineUrl=target.url;c.checkedUrl='';
+         speechReady.current=null;setSpeechFallback(false);
          setConnection('offline');
          if(sentences.length)return; // Never splice two answers together.
        }finally{clearTimeout(deadline)}
@@ -206,6 +217,11 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    const c=call.current;call.current=null;
    if(c?.id&&c.config.url)void finishCall(c.config,c.id).catch(()=>{});
  }
+ function storeSpeechCapability(target,health){
+   if(callConfig.current.url!==target.url||callConfig.current.token!==target.token)return;
+   speechReady.current=health.speechFallback===true?target:null;
+   setSpeechFallback(!!speechReady.current);
+ }
  function startCall(){
    stopCall();
    const target={...callConfig.current};
@@ -228,6 +244,12 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
        const item=browserSpeech.current;
        if(item&&state.speaking&&!item.at){item.at=performance.now();head.current?.browserStart(item.text,item.lang,item.at)}
        else if(item?.at&&!state.speaking&&!request.current){browserSpeech.current=null;head.current?.browserEnd()}
+     },
+     canTranscribe:()=>!!speechReady.current?.url,
+     transcribe:(wav,{signal})=>{
+       const target=speechReady.current;
+       if(!target)throw Error('Transcription unavailable');
+       return transcribeCallWav(target,wav,{signal});
      },
      onUtterance:text=>void sendRef.current(text),
      onInterrupt:()=>{head.current?.stop();request.current?.abort()}
@@ -282,7 +304,8 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    setFormStatus(url?copy[7]:copy[4]);
    setConnection(url?'checking':'unset');
    // Abort old-origin speech before changing identity; never reuse old transcript.
-   queued.current=null;request.current?.abort();controller.current?.interrupt();
+   queued.current=null;request.current?.abort();controller.current?.interrupt();controller.current?.setMicrophone(false);
+   speechReady.current=null;setSpeechFallback(false);
    const c=call.current;
    if(c){
      if(c.config.url!==updated.url||c.config.token!==updated.token){c.id=newCallId();c.history=[];c.memory=defaultMemory()}
@@ -294,6 +317,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
      const result=await checkCallServer(updated,{signal:testing.signal});
      if(!mounted.current||testing.signal.aborted)return;
      if(c&&c===call.current)c.checkedUrl=url;
+     storeSpeechCapability(updated,result);
      setConnection(result.mode==='demo'?'server-demo':'online');setFormStatus(result.mode==='demo'?copy[6]:copy[11]);
    }catch{
      if(!mounted.current||testing.signal.aborted)return;
@@ -334,6 +358,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
       {connection!=='online'&&<p className="video-call-mode" role="status">{connectionText}</p>}
       {(needsSound||voice.error==='speech-unavailable')&&<button type="button" className="video-call-sound" onClick={replaySound}><Volume2 size={15}/>{copy[10]}</button>}
       {(cameraError||voice.recognition==='text-only')&&<p className="video-call-note" role="status">{cameraError?t('Камера недоступна. Дзвінок продовжується без відео з твого боку.'):t('Мікрофон недоступний. Можна написати повідомлення.')}</p>}
+      {language==='uk'&&speechFallback&&(!voice.microphone||voice.recognition==='server-listening')&&<p className="video-call-note" role="status">{(speechNotice[language]??speechNotice.uk)[voice.microphone?1:0]}</p>}
       <form className="video-call-form" onSubmit={typed}>
        <input aria-label={t('Повідомлення під час дзвінка')} placeholder={t('Або напиши повідомлення…')} maxLength={800} value={input} onChange={e=>setInput(e.target.value)}/>
        <button type="submit" disabled={!input.trim()} aria-label={t('Надіслати повідомлення')}><Send size={18}/></button>
@@ -356,7 +381,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
       <header><h2 id="call-settings-title">{t('Налаштування')}</h2><button type="button" aria-label={t('Закрити')} onClick={closeSettings}><X size={20}/></button></header>
       <label>{copy[0]}<input name="url" type="url" placeholder="https://…" autoComplete="url" defaultValue={config.url} maxLength={500}/></label>
       <label>{copy[1]}<input name="token" type="password" autoComplete="off" defaultValue={config.token} maxLength={512}/></label>
-      <p>{copy[12]}</p><button className="primary" type="submit">{copy[2]}</button>
+      <p>{copy[12]} {(speechNotice[language]??speechNotice.uk)[0]}</p><button className="primary" type="submit">{copy[2]}</button>
       <p role="status">{formStatus??connectionText}</p>
      </form>
    </dialog>

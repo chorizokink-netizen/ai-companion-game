@@ -1,4 +1,5 @@
 import {speechTag} from './companion.js';
+import {openCallMic} from './call-stt.js';
 import {speakLine,stopSpeech,unlockSpeech} from './voice.js';
 
 const echoWindow=1600, startTimeout=15000, speechTimeout=30000, maxReconnects=4;
@@ -43,9 +44,9 @@ export function resemblesCallEcho(transcript,spoken){
  * before accept({microphone:true}) or setMicrophone(true) from a user gesture. */
 export function createVoiceCall({
   lang='uk',host=globalThis.window,onState=()=>{},onUtterance=()=>{},onInterrupt=()=>{},
-  clock=browserClock,audio=synthesis,
+  clock=browserClock,audio=synthesis,canTranscribe=()=>false,transcribe,openMic=openCallMic,
 }={}){
-  let state=initial, session=null, retry=null, output=null, external=null, lastOutput=null;
+  let state=initial, session=null, serverMic=null, retry=null, output=null, external=null, lastOutput=null;
   let disruptions=0;
 
   function update(patch){
@@ -64,10 +65,53 @@ export function createVoiceCall({
     r.onstart=r.onaudiostart=r.onaudioend=r.onspeechstart=r.onresult=r.onerror=r.onend=null;
     if(abort)try{r.abort()}catch{}
   }
-  function fallback(error){
+  function stopServerMic(){
+    serverMic?.abort.abort();
+    serverMic=null;
+  }
+  function textOnly(error){
+    stopServerMic();
     stopRetry();
     if(session)detach(session,true);
     update({microphone:false,listening:false,recognition:'text-only',error});
+  }
+  function fallback(error){
+    if(lang!=='uk'||!transcribe||!canTranscribe()||!state.active||!state.microphone
+        ||['not-allowed','aborted'].includes(error)){
+      textOnly(error);return;
+    }
+    if(serverMic)return;
+    stopRetry();
+    if(session)detach(session,true);
+    const run={abort:new AbortController(),turn:null,echo:null};
+    serverMic=run;
+    update({listening:false,recognition:'starting',error:null});
+    void openMic(host,{
+      signal:run.abort.signal,
+      isPlaying:()=>!!external||!!output?.started,
+      onStart(){
+        if(serverMic!==run)return;
+        run.echo=echoAtSpeechStart();
+        run.turn?.abort();
+        interruptInternal();
+        onInterrupt();
+      },
+      onAudio(wave){
+        if(serverMic!==run)return;
+        run.turn?.abort();
+        const turn=new AbortController();
+        const echo=run.echo;
+        run.turn=turn;
+        const signal=AbortSignal.any([turn.signal,run.abort.signal]);
+        void Promise.resolve().then(()=>transcribe(wave,{signal})).then(text=>{
+          if(serverMic===run&&!signal.aborted&&text&&(!echo||!resemblesCallEcho(text,echo))){
+            onUtterance(text);
+          }
+        }).catch(()=>{if(serverMic===run&&!signal.aborted)textOnly('service-unavailable')});
+      },
+    }).then(()=>{
+      if(serverMic===run)update({listening:true,recognition:'server-listening',error:null});
+    }).catch(()=>{if(serverMic===run)textOnly(error)});
   }
   function interruptInternal(publish=true){
     if(!output)return false;
@@ -101,8 +145,8 @@ export function createVoiceCall({
     update({listening:true,recognition:'listening',error:null});
   }
   function openRecognizer(){
-    const Recognition=host?.SpeechRecognition||host?.webkitSpeechRecognition;
-    if(!Recognition){fallback('unsupported');return false}
+    const Recognition=host?.webkitSpeechRecognition||host?.SpeechRecognition;
+    if(!Recognition){fallback('unsupported');return !!serverMic}
     let r;
     try{r=new Recognition()}catch{fallback('audio-capture');return false}
     const run={recognizer:r,seen:new Set(),echo:null,timer:null};
@@ -120,8 +164,8 @@ export function createVoiceCall({
       if(session!==run)return;
       run.echo=echoAtSpeechStart();
       // Stop on detected speech without waiting for a final transcription.
-      const stoppedLocal=interruptInternal();
-      if(stoppedLocal||external)onInterrupt();
+      interruptInternal();
+      onInterrupt();
     };
     r.onresult=event=>{
       if(session!==run)return;
@@ -183,6 +227,7 @@ export function createVoiceCall({
       }
       stopRetry();
       if(session)detach(session,true);
+      stopServerMic();
       update({microphone:false,listening:false,recognition:'idle',error:null});
       return true;
     },
@@ -222,6 +267,7 @@ export function createVoiceCall({
     end(){
       stopRetry();
       if(session)detach(session,true);
+      stopServerMic();
       interruptInternal(false);
       external=null;lastOutput=null;
       update(initial);

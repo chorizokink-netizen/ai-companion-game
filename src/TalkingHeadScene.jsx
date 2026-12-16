@@ -2,13 +2,13 @@ import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
 import {Color,MeshLambertMaterial,SRGBColorSpace,TextureLoader} from 'three';
 import {voiceContext} from './ai/speech-level.js';
-import {oculus,oculusAudio,browserMouth,LipsyncUk} from './ai/lipsync-uk.mjs';
+import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
 import {portraitSource} from './startup-portrait.js';
 import './talking-head.css';
 
 const moods={happy:'happy',warm:'happy',thoughtful:'neutral',concerned:'sad'};
-const shapes=[...new Set(Object.values(oculus))].filter(x=>x!=='sil');
+const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
 const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:1.12,lightDirectIntensity:2.05,lightDirectColor:0xffeee0,
  avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
  avatarIdleHeadMove:.22,avatarSpeakingHeadMove:.33,lipsyncLang:'uk',lipsyncModules:[]};
@@ -35,12 +35,12 @@ function sceneBridge(head,node,pronunciation){
        if(ctx.state!=='running')throw Error('gestural audio permission required');
        const buffer=await ctx.decodeAudioData(opts.wave.slice(0));
        if(id!==serial||opts.signal?.aborted)return;
-       const timing=oculusAudio(opts.visemeCues,buffer.duration*1000,text,lang);
-       head.speakAudio({audio:buffer,words:[],...timing},{isRaw:true,lipsyncLang:'uk'});
+       const tracks=serverTiming(opts.talkingHead,opts.visemeCues,buffer.duration*1000,text,lang);
+       head.speakAudio({audio:buffer,words:[],...tracks},{isRaw:true,lipsyncLang:'uk'});
        opts.onStart?.();
        const started=performance.now();
        while(id===serial&&(head.isSpeaking||head.isAudioPlaying||performance.now()-started<120)){
-         if(performance.now()-started>buffer.duration*1000+1800)break;
+         if(performance.now()-started>buffer.duration*1000+1250){head.stopSpeaking();break;}
          await sleep(45);
        }
        if(id===serial){current=null;opts.onEnd?.()}
@@ -51,7 +51,8 @@ function sceneBridge(head,node,pronunciation){
  return {
    audio,stop,
    browserStart(text,lang,at=performance.now()){const clock=browserMouth(text,lang);clock.start(at);pronunciation.current=clock;head.lookAtCamera(1400)},
-   browserBoundary(index){pronunciation.current?.boundary(index,performance.now())},
+   serverStart(item){pronunciation.current=serverMouth(item.track,item.cues,item.clock,item.durationMs,item.text,item.lang);head.lookAtCamera(1400)},
+   browserBoundary(index){pronunciation.current?.boundary?.(index,performance.now())},
    browserEnd(){pronunciation.current=null;for(const name of shapes)head.setValue('viseme_'+name,null);head.resetLips()},
    setState(phase,emotion){
      head.lookAtCamera(1800);

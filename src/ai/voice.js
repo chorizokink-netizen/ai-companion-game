@@ -202,12 +202,16 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock}){
       source.buffer=buffer;
       source.connect(analyser);
       analyser.connect(ctx.destination);
-      source.onended=()=>{if(playback===task){task.cancel();onEnd?.()}};
+      const finish=()=>{if(playback===task){task.cancel();onEnd?.()}};
+      source.onended=finish;
       const audioStart=ctx.currentTime;
       source.start(audioStart);
       started=true;
+      // WebKit can lose the ended event when its audio device is throttled or
+      // suspended, e.g. in a restored call. Don't wedge the streaming queue.
+      timer=setTimeout(finish,buffer.duration*1000+1250);
       onStart?.();
-      onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart));
+      onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart),buffer.duration*1000);
     }catch{
       if(playback!==task)return;
       task.cancel();
