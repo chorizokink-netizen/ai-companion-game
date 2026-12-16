@@ -5,11 +5,15 @@ try{
  const fresh=await browser.newPage({...devices['iPhone SE'],locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});
  await fresh.addInitScript(()=>{Date.prototype.getHours=()=>19});
  const early=[];
- // Even a slow exact-wardrobe image must leave an embedded still visible.
+ // Hold only the first exact-wardrobe image; release it before reload.
+ let releasePoster,continuePoster,posterStarted=false;
+ const posterHeld=new Promise(resolve=>{releasePoster=resolve});
+ const posterResumed=new Promise(resolve=>{continuePoster=resolve});
  await fresh.route(/\/posters\/.*\.webp/,async route=>{
-  await new Promise(resolve=>setTimeout(resolve,2200));
-  await route.continue();
- });
+  posterStarted=true;
+  await posterHeld;
+  try{await route.continue()}finally{continuePoster()}
+ },{times:1});
  fresh.on('request',req=>early.push(new URL(req.url()).pathname));
  await fresh.goto(url);
  const b=name=>fresh.getByRole('button',{name,exact:true});
@@ -23,15 +27,16 @@ try{
  await expect(fresh.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
  await b('Марко').tap();
  await expect(fresh.locator('.call-portrait')).toBeVisible();
+ await expect.poll(()=>posterStarted).toBe(true);
  const bytes=await fresh.locator('.call-portrait').evaluate(image=>{
   const shown=image.src.startsWith('data:')?image.src:getComputedStyle(image).backgroundImage;
   const raw=shown.match(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/)?.[1];
   return raw?atob(raw).length:0;
  });
  expect(bytes).toBeGreaterThan(0);expect(bytes).toBeLessThanOrEqual(60000);
+ releasePoster();await posterResumed;
  await expect(fresh.locator('[data-avatar-ready=true] canvas')).toBeVisible({timeout:20000});
  await fresh.unroute('**/assets/TalkingHeadScene-*.js');
- await fresh.unroute(/\/posters\/.*\.webp/);
  await fresh.reload();
  await expect(fresh.locator('main[data-call-screen=active] .video-call-surface')).toBeVisible();
  await expect(fresh.locator('main[data-call-screen=character]')).toHaveCount(0);
