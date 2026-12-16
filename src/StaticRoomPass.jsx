@@ -1,13 +1,13 @@
 import {useLayoutEffect, useMemo} from 'react'
 import {useFrame,useThree} from '@react-three/fiber'
 import {ACESFilmicToneMapping, AlwaysDepth, DepthTexture, HalfFloatType, Mesh, OrthographicCamera, PlaneGeometry, Scene,
-  NearestFilter, ShaderMaterial, SRGBColorSpace, UnsignedIntType, Vector2, WebGLRenderTarget} from 'three'
+  LinearFilter, NearestFilter, ShaderMaterial, SRGBColorSpace, UnsignedIntType, Vector2, WebGLRenderTarget} from 'three'
 
 export const roomLayer=1
 
 // Camera and furniture are still at each station. Keep their color AND depth
 // between frames, so moving hands and props remain correctly behind furniture.
-export function StaticRoomPass({revision}) {
+export function StaticRoomPass({revision,focusDistance=0}) {
   const world=useThree(state=>state.scene)
   const canvas=useThree(state=>state.gl.domElement)
   const pass=useMemo(()=>{
@@ -15,7 +15,8 @@ export function StaticRoomPass({revision}) {
       type:HalfFloatType,
       depthTexture:new DepthTexture(1,1,UnsignedIntType)
     })
-    const display=new WebGLRenderTarget(1,1,{depthBuffer:false,minFilter:NearestFilter,magFilter:NearestFilter})
+    const displayFilter=focusDistance?LinearFilter:NearestFilter
+    const display=new WebGLRenderTarget(1,1,{depthBuffer:false,minFilter:displayFilter,magFilter:displayFilter})
     const geometry=new PlaneGeometry(2,2)
     const camera=new OrthographicCamera()
     const quad=(uniforms,fragmentShader,depth=true)=>{
@@ -34,13 +35,34 @@ export function StaticRoomPass({revision}) {
     }
     const bake=quad({
       roomColor:{value:target.texture},roomDepth:{value:target.depthTexture},
+      texel:{value:new Vector2(1,1)}, lens:{value:new Vector2(.08,30)},
     },`
       varying vec2 vUV;
       uniform sampler2D roomColor,roomDepth;
+      uniform vec2 texel,lens;
+      #include <packing>
       #include <tonemapping_pars_fragment>
       void main(){
         vec4 color=texture2D(roomColor,vUV);
-        if(texture2D(roomDepth,vUV).r<1.0)color.rgb=ACESFilmicToneMapping(color.rgb);
+        float depth=texture2D(roomDepth,vUV).r;
+        ${focusDistance?`
+          // A depth-aware focus pass over the cached room. The avatar is
+          // composited afterward, so the lens never smears face or hair.
+          float distanceToLens=-perspectiveDepthToViewZ(depth,lens.x,lens.y);
+          float unfocused=smoothstep(.35,2.8,abs(distanceToLens-${focusDistance.toFixed(3)}));
+          vec2 offset=texel*mix(.5,4.0,unfocused);
+          vec3 blurred=color.rgb*4.0;
+          blurred+=texture2D(roomColor,vUV+vec2(offset.x,0.)).rgb*2.0;
+          blurred+=texture2D(roomColor,vUV-vec2(offset.x,0.)).rgb*2.0;
+          blurred+=texture2D(roomColor,vUV+vec2(0.,offset.y)).rgb*2.0;
+          blurred+=texture2D(roomColor,vUV-vec2(0.,offset.y)).rgb*2.0;
+          blurred+=texture2D(roomColor,vUV+offset).rgb;
+          blurred+=texture2D(roomColor,vUV-offset).rgb;
+          blurred+=texture2D(roomColor,vUV+vec2(offset.x,-offset.y)).rgb;
+          blurred+=texture2D(roomColor,vUV+vec2(-offset.x,offset.y)).rgb;
+          color.rgb=blurred/16.0;
+        `:''}
+        if(depth<1.0)color.rgb=ACESFilmicToneMapping(color.rgb);
         gl_FragColor=sRGBTransferOETF(color);
       }
     `,false)
@@ -58,7 +80,7 @@ export function StaticRoomPass({revision}) {
     composite.mesh.visible=false
     composite.mesh.renderOrder=-Infinity
     return {bake,composite,geometry,target,display,camera,size:new Vector2(),revision:-1}
-  },[])
+  },[focusDistance])
   useLayoutEffect(()=>{
     world.add(pass.composite.mesh)
     const reset=()=>{pass.revision=-1;pass.supported=undefined}
@@ -78,17 +100,19 @@ export function StaticRoomPass({revision}) {
       pass.supported=gl.extensions.has('EXT_color_buffer_float')
       if(pass.supported){
         const samples=ctx.getInternalformatParameter(ctx.RENDERBUFFER,ctx.RGBA16F,ctx.SAMPLES)
-        target.samples=Math.min(4,samples?.[0]??0)
+        target.samples=focusDistance?0:Math.min(4,samples?.[0]??0)
       }
     }
     if(!pass.supported||gl.toneMapping!==ACESFilmicToneMapping||gl.outputColorSpace!==SRGBColorSpace){gl.render(scene,camera);return}
     gl.getDrawingBufferSize(size)
+    const scale=focusDistance?.5:1
+    const w=Math.max(1,Math.round(size.x*scale)), h=Math.max(1,Math.round(size.y*scale))
     const background=scene.background
     const autoClear=gl.autoClear
     const layers=camera.layers.mask
     try {
-      if(pass.revision!==revision.current.key || target.width!==size.x || target.height!==size.y) {
-        target.setSize(size.x,size.y)
+      if(pass.revision!==revision.current.key || target.width!==w || target.height!==h) {
+        target.setSize(w,h)
         camera.layers.set(roomLayer)
         // The production Canvas is opaque. Keep the intermediate linear and apply
         // the display transfer and exposure exactly once in the composite.
@@ -104,7 +128,9 @@ export function StaticRoomPass({revision}) {
         }
         gl.render(scene,camera)
         // Tone-map the room once, not once per animation frame.
-        pass.display.setSize(size.x,size.y)
+        pass.display.setSize(w,h)
+        pass.bake.material.uniforms.texel.value.set(1/w,1/h)
+        pass.bake.material.uniforms.lens.value.set(camera.near,camera.far)
         pass.bake.material.uniforms.toneMappingExposure={value:gl.toneMappingExposure}
         gl.setRenderTarget(pass.display)
         gl.render(pass.bake.scene,pass.camera)

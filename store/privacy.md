@@ -10,6 +10,8 @@
 
 Щоденник спільних занять зберігає на цьому пристрої дату та вид завершеного заняття, без текстів чату. Він не синхронізується із сервером. У меню «Налаштування → Що ми робили разом» його можна очистити окремо від історії та пам’яті.
 
+У відеодзвінку камера й мікрофон вимкнені спочатку. Якщо ти ввімкнеш камеру, її зображення видно лише в твоєму локальному віконці: гра не записує його, не зберігає і нікуди не надсилає. Текст, розпізнаний через мікрофон, обробляється як звичайне повідомлення чату. Дозволи камери, мікрофона та сповіщень можна відкликати в налаштуваннях браузера або системи.
+
 ## Що надсилається на сервер
 
 У демо-режимі без під’єднаного сервера повідомлення не надсилаються на сервер гри. Якщо ти під’єднуєш сумісний сервер, він отримує введене повідомлення, короткий контекст чат-сеансу й заняття, відомості про вигаданого компаньйона та випадковий ідентифікатор для доступу до твоєї пам’яті. Для під’єднання може знадобитися токен. Надсилай його лише довіреному серверу. Сервер гри зберігає короткі факти в базі SQLite, а не повну історію чату; записи пов’язані з хешем випадкового ідентифікатора. Кризові повідомлення гра не записує в пам’ять.
@@ -24,6 +26,8 @@
 
 ## English summary
 
+The video call leaves the camera and microphone off initially. The optional camera preview stays on your device and is never recorded or uploaded. Recognized speech is treated like other chat messages.
+
 The app is for adults 18+. Your device stores settings, recent chat history, short remembered facts and optional local reminder settings. Demo chat without a connected server does not send messages to a game server. If you connect your own server, chat and contextual data are sent there; the server stores short facts in SQLite rather than full chat history. Optional AI services, tunnels and device speech providers may process data under their own policies. The app does not record or upload audio to its own game server, sell personal data or use it for advertising.
 
 The shared activity journal stores only dates and completed activity types on this device. It is not sent to the server and can be cleared separately from chat and memory.
@@ -31,6 +35,8 @@ The shared activity journal stores only dates and completed activity types on th
 Use Settings to delete individual facts or clear memory and recent chat history. Server deletion requires a reachable server and may require its token; uninstalling the app does not delete server data or backups. Questions: [project maintainers](https://github.com/chorizokink-netizen/ai-companion-game/issues). Do not share private information in public issues.
 
 ## Podsumowanie po polsku
+
+Kamera i mikrofon są początkowo wyłączone. Podgląd kamery pozostaje na Twoim urządzeniu i nie jest nagrywany ani przesyłany. Rozpoznana mowa jest przetwarzana jak pozostałe wiadomości czatu.
 
 Gra jest przeznaczona dla osób 18+. Urządzenie zapisuje ustawienia, ostatnią historię rozmów, krótkie fakty i opcjonalne ustawienia przypomnień. Działający bez połączenia tryb demonstracyjny nie przesyła wiadomości do serwera gry. Po podłączeniu własnego serwera otrzyma on wiadomości i kontekst rozmowy, a krótkie fakty zapisze w SQLite zamiast pełnej historii. Opcjonalne usługi AI, tunele i systemowe usługi głosowe mają własne zasady przetwarzania danych. Gra nie wysyła nagrań audio na własny serwer, nie sprzedaje danych i nie używa ich do celów reklamowych.
 

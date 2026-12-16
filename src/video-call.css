@@ -1,0 +1,34 @@
+.video-call{box-sizing:border-box;position:fixed;inset:0;isolation:isolate;overflow:hidden;height:var(--web-viewport-height,100dvh);min-height:290px;color:#fbf4e7;background:#1a2220;font:inherit}
+.video-call-picture,.video-call-picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.video-call-picture::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,#0b1413dc 0%,#10181746 23%,transparent 42%,#0b141380 62%,#091211f7 100%)}
+.video-call--incoming .video-call-picture>img,.video-call--ended .video-call-picture>img{filter:blur(25px) brightness(.51);transform:scale(1.14)}
+.video-call-header,.video-call-bottom{position:absolute;z-index:2;left:50%;width:min(100%,520px);box-sizing:border-box;transform:translateX(-50%);padding-inline:20px;text-align:center}
+.video-call-header{top:0;padding-top:max(24px,env(safe-area-inset-top));pointer-events:none;text-shadow:0 2px 6px #101714}
+.video-call-header h1{margin:8px 0 2px;font:580 clamp(31px,9vw,54px)/1.07 Georgia,serif;letter-spacing:-.03em}
+.video-call-header p{margin:7px 0;color:#e4e6d9;font-size:13px;font-variant-numeric:tabular-nums}
+.video-call-kicker{display:flex;align-items:center;justify-content:center;gap:6px;color:#e4dbbe;font-size:10px;font-weight:700;letter-spacing:.16em}
+.video-call-kicker span{width:7px;height:7px;border-radius:50%;background:#a5d19b;box-shadow:0 0 12px #9dc78d}
+.video-call-bottom{bottom:0;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.video-call-controls{display:flex;justify-content:center;column-gap:clamp(12px,4vw,25px)}
+.video-call-control{display:flex;flex-direction:column;align-items:center;gap:5px;width:min(94px,30%);color:inherit;background:transparent;border:0;font:650 10px/1.2 system-ui;cursor:pointer}
+.video-call-control-icon{display:grid;place-items:center;width:53px;height:53px;border:1px solid #e4dcc24a;border-radius:50%;background:#2c3535;color:#fff}
+.video-call-control[aria-pressed=true] .video-call-control-icon{background:#e2edde;color:#14251e}
+.video-call-control.red .video-call-control-icon{background:#ca393e;border-color:#ef7174}
+.video-call-control.green .video-call-control-icon{background:#18754b;border-color:#8fba8a}
+.video-call-control:focus-visible,.video-call-form button:focus-visible,.video-call-form input:focus-visible{outline:2px solid #ffdc93;outline-offset:3px}
+.video-call-form{display:flex;gap:4px;align-items:center;margin:0 auto 13px;background:#1b2926ed;border:1px solid #d5dac84a;border-radius:22px;padding:3px 4px 3px 13px;max-width:388px}
+.video-call-form input{flex:1;min-width:0;background:transparent;color:inherit;border:0;font-size:16px;outline:none}
+.video-call-form input::placeholder{color:#c6cbbd}.video-call-form button{display:grid;place-items:center;width:41px;height:41px;border-radius:50%;background:#30483e;color:#fff;border:0}.video-call-form button:disabled{opacity:.55}
+.video-call-caption{margin:0 auto 9px;padding:7px 12px;max-width:388px;max-height:24vh;overflow:auto;background:#182724ed;color:#fdf4e7;border:1px solid #e4e4cc29;border-radius:14px;box-shadow:0 2px 10px #131c1b33;font-size:14px;line-height:1.45;text-align:left}
+.video-call-caption p{margin:0}.video-call-caption a{display:block;color:#f8dfaa}.video-call-note{font-size:12px;padding:5px;background:#1e2b27e9;border-radius:6px}
+.video-call-self{position:absolute;z-index:1;right:max(15px,env(safe-area-inset-right));top:max(135px,calc(env(safe-area-inset-top) + 115px));width:clamp(70px,22vw,140px);aspect-ratio:3/4;border-radius:11px;overflow:hidden;background:#182421;border:1px solid #d8d2b37d;box-shadow:0 3px 10px #17211a83}
+.video-call-self video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.video-call-self span{position:absolute;bottom:4px;left:6px;font-size:8px;color:#fff;text-shadow:0 1px 3px #000}
+.video-call-entry{width:100%;margin-block:0 10px;justify-content:center;gap:8px;min-height:52px}
+.video-call-invite-settings{margin-inline:0;color:#dfcaaa;font-size:.81rem}
+html[data-web-keyboard] .video-call-header{display:none}
+@media (max-height:440px){.video-call-header{padding-top:8px}.video-call-header h1{font-size:26px}.video-call-control-icon{width:45px;height:45px}.video-call-form{margin-bottom:5px}.video-call-bottom{padding-bottom:8px}.video-call-self{top:70px;width:63px}}
+
+.video-call-header h1[tabindex="-1"]:focus-visible{outline:none}
+.video-call-identity{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);width:clamp(98px,29vw,140px);aspect-ratio:1;border:1px solid #ddcfb985;border-radius:50%;box-shadow:0 12px 40px #10171492;z-index:1}
+.video-call-identity img{width:100%;height:100%;object-fit:cover;object-position:50% 37%;border-radius:50%}
+.video-call-identity span{position:absolute;bottom:-4px;right:-2px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#49292b;color:#ffcfc4;border:1px solid #e8ad9b}

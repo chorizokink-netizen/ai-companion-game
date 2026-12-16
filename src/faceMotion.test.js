@@ -97,3 +97,31 @@ test('low frame rate never skips the fully closed bilateral weight',()=>{
   }
   assert.ok(full>=5)
 })
+
+
+test('call mode holds eye contact and nods while listening without talking',()=>{
+  const call=createFaceMotion(()=>.29), room=createFaceMotion(()=>.29)
+  let nod=0, callGaze=0, roomGaze=0
+  for(let i=0;i<180;i++){
+    const a=call.step(1/60,null,false,{phase:'listening',emotion:'warm'})
+    const b=room.step(1/60,null)
+    nod=Math.max(nod,a.nod)
+    callGaze=Math.max(callGaze,Math.abs(a.gazeX))
+    roomGaze=Math.max(roomGaze,Math.abs(b.gazeX))
+    assert.equal(a.open,0)
+  }
+  assert.ok(nod>.05&&nod<.09)
+  assert.ok(callGaze>0&&callGaze<roomGaze*.26)
+  assert.ok(call.state.smile>.26)
+})
+
+test('call emotion and reduced-motion behavior are distinct from the speech envelope',()=>{
+  const motion=createFaceMotion(()=>.5)
+  for(let i=0;i<30;i++)motion.step(1/60,{source:'tts',level:.75},true,{phase:'speaking',emotion:'happy'})
+  assert.ok(motion.state.smile>.24&&motion.state.open>.35)
+  assert.equal(motion.state.nod,0)
+  assert.equal(motion.state.tilt,0)
+  for(let i=0;i<90;i++)motion.step(1/60,null,false,{phase:'listening',emotion:'concerned'})
+  assert.ok(motion.state.smile<.04&&motion.state.open<.01)
+  assert.ok(motion.state.tilt>.03)
+})
