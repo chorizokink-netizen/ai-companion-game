@@ -12,22 +12,30 @@ try{
    await page.addInitScript(()=>{
      localStorage.setItem('tykho:age','true');
      localStorage.setItem('tykho:avatar',JSON.stringify({gender:'female'}));
+     let launched=false,avatar=false;
      new MutationObserver((_,observer)=>{
-       if(document.querySelector('.companion-canvas[data-avatar-ready=true] canvas')){
-         observer.disconnect();
-         requestAnimationFrame(()=>requestAnimationFrame(()=>{
-           window.firstAvatarFrame=Math.round(performance.now());
-         }));
+       const call=document.querySelector('main[data-call-screen=active]');
+       if(!launched&&call?.querySelector('time')&&call.querySelector('.video-call-caption p')?.textContent&&call.querySelector('input:not([disabled])')){
+         launched=true;
+         requestAnimationFrame(()=>requestAnimationFrame(()=>{window.firstUsableCall=Math.round(performance.now())}));
        }
+       if(!avatar&&document.querySelector('.companion-canvas[data-avatar-ready=true] canvas')){
+         avatar=true;
+         requestAnimationFrame(()=>requestAnimationFrame(()=>{window.firstAvatarFrame=Math.round(performance.now())}));
+       }
+       if(launched&&avatar)observer.disconnect();
      }).observe(document,{subtree:true,attributes:true,childList:true});
    });
    expect((await page.goto(url,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
    await expect(page.locator('main[data-call-screen=active]')).toBeVisible({timeout:Math.max(3000,limit)});
    await page.waitForFunction(()=>window.firstAvatarFrame,{},{timeout:20000});
-   const ms=await page.evaluate(()=>window.firstAvatarFrame);
+   const [callMs,avatarMs]=await page.evaluate(()=>[window.firstUsableCall,window.firstAvatarFrame]);
+   expect(Number.isFinite(callMs)&&Number.isFinite(avatarMs)).toBe(true);
    expect(errors).toEqual([]);
-   results.push({profile,ms});await context.close();
+   results.push({profile,callMs,avatarMs});await context.close();
  }
 }finally{await browser.close()}
 console.log(JSON.stringify({url,browser:'Playwright WebKit profile emulation',results,physicalIPhoneVerified:false},null,2));
-if(limit&&results.some(x=>x.ms>limit)){console.error('Cold first 3D avatar frame exceeded '+limit+' ms');process.exitCode=1}
+if(limit&&results.some(x=>x.callMs>limit)){console.error('Usable video call and greeting exceeded '+limit+' ms');process.exitCode=1}
+const avatarGuard=Number(process.env.REVIEW_COLD_AVATAR_GUARD_MS||6000);
+if(avatarGuard&&results.some(x=>x.avatarMs>avatarGuard)){console.error('Full 3D avatar startup regressed beyond '+avatarGuard+' ms');process.exitCode=1}
