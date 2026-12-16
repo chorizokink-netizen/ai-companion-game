@@ -273,6 +273,8 @@ try{
    await expect.poll(async()=>(await readOrbit()).zoom).toBeCloseTo(1,1);
    await expect(menu).toHaveCount(0);
    if(screenshots){await page.close();continue}
+   const nativeMSAA=await canvas.evaluate(el=>el.getContext("webgl2").getContextAttributes().antialias);
+   expect(nativeMSAA).toBe(true);
    const sample=await canvas.evaluate(async el=>{
      const surface=document.querySelector('.video-call-surface');
      const emit=(type,x)=>surface.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerType:'touch',pointerId:3,clientX:x,clientY:180}));
@@ -295,6 +297,7 @@ try{
    await expect(menu).toHaveCount(0);
    await writeFile(artifacts+'/fps-iphone-'+label+'.json',JSON.stringify({profile,avatar,...sample,physicalIPhoneVerified:false},null,2)+'\n');
    console.log(JSON.stringify({profile,avatar,...sample,streamedTurns:turns.length,noErrors:!errors.length}));
+   expect(Math.min(...sample.dpr)).toBeGreaterThanOrEqual(1.5);
    expect(sample.fps,profile+' '+avatar+' visible call draws per second').toBeGreaterThanOrEqual(30);
    await showMenu();
    await b('Увімкнути камеру').tap();

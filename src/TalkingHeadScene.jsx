@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
-import {Color,MeshLambertMaterial,SRGBColorSpace,TextureLoader,Vector3} from 'three';
+import {MeshLambertMaterial,Vector3} from 'three';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
@@ -12,12 +12,21 @@ const expressiveMoods={
   thinking:{browInnerUp:.29,browDownRight:.22,eyesLookUp:.21,mouthPressLeft:.12},
 };
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
-const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:60,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:1.12,lightDirectIntensity:2.05,lightDirectColor:0xffeee0,
+const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:true,modelAlpha:true,modelEnvironment:false,lightAmbientIntensity:1.40,lightDirectIntensity:1.82,lightDirectColor:0xfff8f2,lightDirectPhi:.82,lightDirectTheta:.28,
  avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
  avatarIdleHeadMove:.22,avatarSpeakingHeadMove:.33,lipsyncLang:'uk',lipsyncModules:[]};
 const narrow={cameraDistance:.33,cameraX:0,cameraY:.84};
 const greeting={cameraDistance:.86,cameraX:-.27,cameraY:.55};
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+// TalkingHead's realtime morph channel is exact and already supports priority
+// and blend limits. These clocks interpolate their own cues; a second 24 ms
+// render-dependent smoothing pass can erase the mouth movement on slow frames.
+function setClockMouth(head,name,value){
+ const morph=head.mtAvatar['viseme_'+name];
+ if(morph){morph.realtime=value;morph.needsUpdate=true}
+}
+const clearClockMouth=head=>{for(const name of shapes)setClockMouth(head,name,null)};
 
 function sceneBridge(head,node,pronunciation,frameGesture){
  let current=null,serial=0,lastMood,lastPhase,played=null;
@@ -46,7 +55,7 @@ function sceneBridge(head,node,pronunciation,frameGesture){
  }
  const stop=()=>{
    ++serial;current=null;pronunciation.current=null;stopGesture();
-   for(const name of shapes)head.setValue('viseme_'+name,null);
+   clearClockMouth(head);
    head.stopSpeaking();
  };
  const audio=(text,lang,opts)=>{
@@ -76,10 +85,24 @@ function sceneBridge(head,node,pronunciation,frameGesture){
  };
  return {
    audio,stop,
+   silentGreeting(text,lang){
+     const clock=browserMouth(text,lang);
+     // No sound begins before a gesture. Pace this visual-only greeting by
+     // drawable frames so shader compilation can't skip the whole utterance.
+     let elapsed=0,previous;
+     clock.start(0);
+     pronunciation.current={sample(now){
+       if(previous!==undefined)elapsed+=Math.min(50,Math.max(0,now-previous));
+       previous=now;
+       if(elapsed>=1850){pronunciation.current=null;clearClockMouth(head);return {from:'sil',to:'sil',mix:1}}
+       return clock.sample(elapsed);
+     }};
+     head.lookAtCamera(1400);
+   },
    browserStart(text,lang,at=performance.now()){const clock=browserMouth(text,lang);clock.start(at);pronunciation.current=clock;head.lookAtCamera(1400)},
    serverStart(item){pronunciation.current=serverMouth(item.track,item.cues,item.clock,item.durationMs,item.text,item.lang);head.lookAtCamera(1400)},
    browserBoundary(index){pronunciation.current?.boundary?.(index,performance.now())},
-   browserEnd(){pronunciation.current=null;for(const name of shapes)head.setValue('viseme_'+name,null);head.resetLips()},
+   browserEnd(){pronunciation.current=null;clearClockMouth(head);head.resetLips()},
    setState(phase,reaction,greetingActive){
      const mood=phase==='thinking'?'thinking':reaction?.mood??'neutral';
      if(mood!==lastMood||phase!==lastPhase){
@@ -107,10 +130,11 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const gender=avatar?.gender==='male'?'male':'female';
  useEffect(()=>{
-   let active=true,head,url,background;
+   let active=true,head,url;
    const node=mount.current;
-   let rendered=0,lastShape,shortStart=0,shortFrames=0,tier=0,good=0,firstDraw=false;
-   const dprs=[.65,.55,.47,.39,.33,.28,.24,.20,.17,.14];
+   let rendered=0,lastShape,firstDraw=false;
+   // Keep the avatar at a fixed Retina density. The preblurred room is CSS.
+   const backingRatio=Math.min(1.5,Math.max(1,window.devicePixelRatio||1));
    async function load(){
      try{
        // Await bytes before allocating WebGL; a dismissed call cannot leak a renderer.
@@ -120,14 +144,15 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        const audioCtx=voiceContext();
        if(!audioCtx)throw Error('Web Audio unavailable');
        head=new TalkingHead(node,{...defaults,...narrow,audioCtx,modelRoot:'Armature',
-         modelPixelRatio:dprs[0]/devicePixelRatio,
+         modelPixelRatio:backingRatio/(window.devicePixelRatio||1),
          update(){
            const clock=browserSpeech.current;
            if(!clock){lastShape=null;return;}
            const {from,to,mix}=clock.sample(performance.now());
+           if(browserSpeech.current!==clock){lastShape=null;return;}
            const key=from+' '+to+' '+Math.round(mix*8);
            if(key!==lastShape){lastShape=key;
-             for(const name of shapes)head.setValue('viseme_'+name,(name===from?(1-mix)*.62:0)+(name===to?mix*.62:0),24);
+             for(const name of shapes)setClockMouth(head,name,(name===from?(1-mix)*.62:0)+(name===to?mix*.62:0));
            }
          }});
        head.lipsync.uk=new LipsyncUk();
@@ -160,15 +185,15 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          for(const material of materials.keys())material.dispose();
        });
        if(!active){head.dispose();return}
-       head.scene.background=new Color('#43504a');
-       void new TextureLoader().loadAsync(new URL('models/call-background.webp',document.baseURI).href).then(texture=>{
-         if(!active){texture.dispose();return}
-         background=texture;texture.colorSpace=SRGBColorSpace;head.scene.background=texture;
-       }).catch(()=>{});
+       head.scene.background=null;
+       head.renderer.setClearAlpha(0);
+       head.renderer.toneMappingExposure=1.38;
        const draw=head.render.bind(head);
-       const eyeCenter=head.objectLeftEye.getWorldPosition(new Vector3())
-         .lerp(head.objectRightEye.getWorldPosition(new Vector3()),.5);
-       const headView={...narrow,cameraX:-eyeCenter.x/(Math.tan(head.camera.fov*Math.PI/360)*(2+narrow.cameraDistance))};
+       const eyeCenter=new Vector3(),rightEye=new Vector3();
+       const readEyeCenter=()=>head.objectLeftEye.getWorldPosition(eyeCenter)
+         .lerp(head.objectRightEye.getWorldPosition(rightEye),.5);
+       const headView=()=>({...narrow,cameraX:-readEyeCenter().x/(Math.tan(head.camera.fov*Math.PI/360)*(2+narrow.cameraDistance))});
+       let faceX=readEyeCenter().x;
        const leftHand=head.armature.getObjectByName('LeftHand');
        const leftElbow=head.armature.getObjectByName('LeftForeArm');
        const handPos=leftHand?.position.clone(),elbowPos=leftElbow?.position.clone();
@@ -184,21 +209,20 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            const beat=Math.min(wristAngles.length-1,Math.floor(waveAge/230));
            if(beat!==waveBeat){waveBeat=beat;head.playGesture('tykho-wave-'+beat,0,false,beat===0?145:105)}
            if(waveAge>=1700){
-             waveOn=false;head.stopGesture(220);head.setView('head',headView);latest.current?.onWaveComplete?.();
+             waveOn=false;head.stopGesture(220);head.setView('head',headView());latest.current?.onWaveComplete?.();
            }
          }
          waveLast=now;
-         if(!shortStart)shortStart=now;
-         shortFrames++;
-         if(now-shortStart>520){
-           const fps=1000*shortFrames/(now-shortStart);shortStart=now;shortFrames=0;
-           if(fps<37&&tier<dprs.length-1){head.renderer.setPixelRatio(dprs[++tier]);good=0}
-           else if(fps>51&&tier>0&&++good>=24){head.renderer.setPixelRatio(dprs[--tier]);good=0}
-           else if(fps<48)good=0;
-         }
          const orbit=latest.current?.orbit?.current;
          const view=orbit?.tick(lastOrbit?now-lastOrbit:16);
+         const sinceOrbit=lastOrbit?now-lastOrbit:16;
          lastOrbit=now;
+         if(orbit?.engaged||(!waveOn&&head.viewName==='head')){
+           // Idle poses move the rig root after the initial bind pose. Keep its
+           // eyes in frame without changing the existing swipe gestures.
+           const live=readEyeCenter();
+           faceX+=(live.x-faceX)*(1-Math.exp(-Math.min(sinceOrbit,80)/95));
+         }
          if(orbit?.engaged&&view){
            // Rotate in true 3D around the established face framing target.
            head.cameraClock=1000;
@@ -206,7 +230,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            const radius=head.cameraEnd.distanceTo(base)*view.zoom*(waveOn?.58:1);
            const y=view.yaw*radians, p=view.pitch*radians;
            head.controls.target.copy(base);
-           head.controls.target.x=eyeCenter.x;
+           head.controls.target.x=faceX;
            head.controls.target.z=eyeCenter.z-.08;
            // If the user swipes during the wave, pivot at the face, not the chest.
            if(waveOn)head.controls.target.y=head.avatarHeight*.8+.06;
@@ -216,8 +240,11 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            head.camera.position.z+=radius*Math.cos(p)*Math.cos(y);
            head.camera.lookAt(head.controls.target);
            if(now-lastGaze>115&&(Math.abs(view.yaw-gazeYaw)>1||Math.abs(view.pitch-gazePitch)>1)){head.lookAtCamera(200);lastGaze=now;gazeYaw=view.yaw;gazePitch=view.pitch}
+         }else if(!waveOn&&head.viewName==='head'&&head.cameraClock>=1000){
+           head.camera.position.x+=faceX-head.controls.target.x;
+           head.controls.target.x=faceX;
+           head.camera.lookAt(head.controls.target);
          }
-         // Changing the backing size clears WebGL. Always do it before the draw.
          draw();
          const canvas=head.renderer.domElement;
          canvas.__callRenderedFrames=++rendered;
@@ -238,6 +265,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            for(const name of shapes){const strength=head.getValue('viseme_'+name)??0;if(strength>open){viseme=name;open=strength}}
            canvas.__callMouthProbe={rigReady:true,source:open>.08?'viseme':'idle',viseme,open};
            canvas.__callOrbit=view&&{...view};
+           canvas.__callBlink=Math.max(head.getValue('eyeBlinkLeft')??0,head.getValue('eyeBlinkRight')??0);
            canvas.__callHeadFramed=!waveOn&&head.cameraClock>=1000;
            canvas.__callExpression={browInnerUp:head.getValue('browInnerUp')??0,view:head.viewName};
 
@@ -254,7 +282,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          if(kind&&latest.current?.orbit?.current?.engaged)return false;
          if(kind==='wave')head.setView('upper',{cameraDistance:1.03,cameraX:-.17,cameraY:.68});
          else if(kind==='shrug')head.setView('upper',{cameraDistance:1.09,cameraX:.12,cameraY:.63});
-         else head.setView('head',headView);
+         else head.setView('head',headView());
          return true;
        });bridge.current=api;
        latest.current?.onHead?.(api);
@@ -282,7 +310,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    return()=>{
      active=false;bridge.current?.stop();
      latest.current?.onHead?.(null);bridge.current=null;
-     background?.dispose();
      try{head?.dispose()}catch{}
    };
  },[gender]);
