@@ -81,10 +81,19 @@ function skinFinish(mat,male,ageDetail){
       diffuseColor.rgb=diffuse*(.952+.138*skinGrain)*mix(vec3(1.),localHue,.18);
       // Preserve localized vermilion instead of painting the lips skin-colored.
       float mouthY=${male?'1.5609':'1.5700'};
-      float lipRegion=(1.0-smoothstep(.004,${male?'.0108':'.014'},abs(p.y-mouthY+.001)))
+      ${male?`
+      // The opaque male skin atlas carries Blender's inverse vermilion mask
+      // in alpha without changing any RGB texels. It follows the original UV
+      // loops rather than tinting a horizontal band over the whole mouth.
+      float vermilion=1.0-diffuseColor.a;
+      diffuseColor.rgb*=mix(vec3(1.),vec3(.97,.49,.59),.87*vermilion);
+      diffuseColor.a=1.0;
+      `:`
+      float lipRegion=(1.0-smoothstep(.004,.014,abs(p.y-mouthY+.001)))
                       *(1.0-smoothstep(.020,.036,abs(p.x)))*smoothstep(.087,.117,p.z);
       float pigment=clamp(.65*(skinTexel.r/max(skinTexel.g,.035)-1.04),.2,.9);
-      diffuseColor.rgb*=mix(vec3(1.),vec3(.79,.55,.57),lipRegion*(${male?'.26':'.41'}+.31*pigment));
+      diffuseColor.rgb*=mix(vec3(1.),vec3(.79,.55,.57),lipRegion*(.41+.31*pigment));
+      `}
       // Add slight self-shadow exactly on the Blender age-key paths,
       // not a separate face texture or an added mask over the whole cheek.
       if(avatarAgeDetail>.001){
@@ -150,7 +159,7 @@ function skinFinish(mat,male,ageDetail){
                      * vec3(0.094,0.042,0.026) * (0.14+grazing*grazing+skinBlush*0.25) * (1.0-sock);
       #include <opaque_fragment>`)
   }
-  mat.customProgramCacheKey=()=> 'skin-peach-diffusion-'+(male?'v18-man':'v17-woman')
+  mat.customProgramCacheKey=()=> 'skin-peach-diffusion-'+(male?'v19-man':'v17-woman')
 }
 
 function homeFabricFinish(mat){
@@ -528,6 +537,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     if(placement.current&&journey){placement.current.position.set(...position);placement.current.rotation.y=yaw}
     if(previous?.next===next&&previous.station===station){
       if(Number.isFinite(phase)){next.time=MathUtils.clamp(phase,0,.999)*source.duration;actor.mixer.update(0)}
+      customControl.current?.restore()
       sampleFaceBindings(actor.bindings)
       if(actor.chest)actor.chestBase.copy(actor.chest.quaternion)
       actor.heightRig.apply(avatar.height,{station,moving:false})
@@ -543,6 +553,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     if(Number.isFinite(phase))next.time=MathUtils.clamp(phase,0,.999)*source.duration
     active.current={actor,next,oldAction,station,fadeLeft:.22}
     actor.mixer.update(.001)
+    customControl.current?.restore()
     sampleFaceBindings(actor.bindings)
     if(actor.chest)actor.chestBase.copy(actor.chest.quaternion)
     actor.heightRig.apply(avatar.height,{station,moving:false})
@@ -556,10 +567,19 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     node.dataset.blink=blink.toFixed(3)
     node.dataset.faceIdentity=String(currentFace.current.identity??0)
     node.dataset.avatarHeight=String(avatar.height??175)
+    if(import.meta.env.VITE_V19_REVIEW==='1'){
+      node.dataset.lipSlider=String(currentFace.current.lips??0)
+      const body=actor.scene.getObjectByName(spec.bodyMesh)
+      const influence=key=>body?.morphTargetInfluences?.[body?.morphTargetDictionary?.[key]]??0
+      node.dataset.mouthShapes=['Mouth_Open','Mouth_Wide','Mouth_Round','Smile']
+        .map(key=>influence(key).toFixed(4)).join(',')
+      node.dataset.customWeights=['CustomAge','CustomAgeLines','Identity1','Identity2','Identity3','Identity4']
+        .map(key=>influence(key).toFixed(3)).join(',')
+    }
   }
   useFrame(({camera,gl},dt)=>{
     if(Number.isFinite(phase)&&!reviewEmotion&&!reviewGesture){
-      if(import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1')auditAppearance(gl.domElement,0)
+      if(import.meta.env.VITE_V19_REVIEW==='1'||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1')auditAppearance(gl.domElement,0)
       return
     }
     const step=Math.min(dt,.06)
@@ -597,6 +617,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
       }
     }
     actor.mixer.update(step)
+    customControl.current?.restore()
     sampleFaceBindings(actor.bindings)
     const motion=actor.face.step(dt,readSpeechLevel(),reducedMotion.current)
     const emotionTarget=reviewEmotion??(speaking&&!moving?speechCue?.emotion:null)
@@ -630,8 +651,8 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     }
     actor.gaze.value.set(motion.gazeX*sceneGaze+(cueLook.x+towardCamera)*blink,
       motion.gazeY*sceneGaze+cueLook.y*blink)
-    if(import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
-      if(import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')auditAppearance(gl.domElement,motion.blinkLeft)
+    if(import.meta.env.VITE_V19_REVIEW==='1'||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
+      if(import.meta.env.VITE_V19_REVIEW==='1'||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')auditAppearance(gl.domElement,motion.blinkLeft)
       if(emotionTarget&&emotionControl.current){
         gl.domElement.dataset.lifeEmotion=emotionTarget+':'+weights[emotionTarget]?.toFixed(2)
         gl.domElement.dataset.lifeGaze=actor.gaze.value.toArray().map(n=>n.toFixed(3)).join(',')

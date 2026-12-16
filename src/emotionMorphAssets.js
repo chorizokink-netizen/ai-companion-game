@@ -115,6 +115,12 @@ export function attachFaceMorphLayer(actorScene,sharedScene,male,carrierName,nam
       for(const {state,rows} of bindings)for(const row of rows)
         state.weights[row.index]=row.value=Math.min(1,Math.max(min,Number(values?.[row.id])||0))
     },
+    restore(){
+      // Whole-array GLTF weight tracks can write beyond their original key
+      // count once a sparse layer is appended. Restore only that layer.
+      for(const {state,rows} of bindings)for(const row of rows)
+        state.weights[row.index]=row.value
+    },
     dispose(){
       for(const {mesh,state} of bindings.splice(0)){
         state.layers.delete(token)

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {BufferGeometry,Float32BufferAttribute,Group,Mesh,Points} from 'three'
+import {AnimationClip,AnimationMixer,BufferGeometry,Float32BufferAttribute,Group,Mesh,NumberKeyframeTrack,Points} from 'three'
 import {attachEmotionMorphs} from './emotionMorphAssets.js'
 import {attachCustomizationMorphs,CUSTOM_FACE_MORPHS} from './customizationMorphAssets.js'
 
@@ -93,5 +93,28 @@ test('identity presets are exclusive and age creases appear only above the neutr
   assert.equal(at('PhysiqueFaceFull'),-.4)
   style.set({identity:55})
   assert.equal(at('Identity1'),0)
+  style.dispose()
+})
+
+test('restores signed customization after a GLTF whole-array animation samples the appended slots',()=>{
+  const {body,actor,live,customize}=buildFixture()
+  const mixer=new AnimationMixer(actor)
+  const track=new NumberKeyframeTrack('Female_Body.morphTargetInfluences',[0,1],[.12,.73])
+  mixer.clipAction(new AnimationClip('idle',1,[track])).play()
+  mixer.update(.10)
+  const style=attachCustomizationMorphs(actor,customize)
+  style.set({jaw:-.65,age:.8,nose:.45})
+  const customAge=body.morphTargetDictionary.CustomAge
+  assert.equal(live[customAge],.8)
+  for(const sample of [.23,.13,.29]){
+    mixer.update(sample)
+    assert.notEqual(live[customAge],.8,'Three wrote into an appended slot')
+    const animated=live[0]
+    style.restore()
+    assert.equal(live[0],animated,'restore must not change authored speech or blink')
+    assert.equal(live[customAge],.8)
+    assert.equal(live[body.morphTargetDictionary.CustomJaw],-.65)
+    assert.equal(live[body.morphTargetDictionary.CustomNose],.45)
+  }
   style.dispose()
 })

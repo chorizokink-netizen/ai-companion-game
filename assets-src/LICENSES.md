@@ -174,3 +174,17 @@ registration and preserved rig, palette and motion channels.
 
 [Short directional stubble v18](STUBBLE-V18.md) documents the original Blender
 stroke and shadow atlas (CC0 1.0; no third-party texture).
+
+## V19 neutral head control (CC0 1.0; review only)
+
+The pristine control pictured in `status/review/v19/mpfb2-v19-neutral.jpg` uses
+[MPFB2 v2.0.15's unmodified hm08 base geometry](https://github.com/makehumancommunity/mpfb2/blob/f4f4f1ffa8203585730a7ce433b66738777ba168/src/mpfb/data/3dobjs/base.obj),
+licensed under [CC0 1.0](https://github.com/makehumancommunity/mpfb2/blob/f4f4f1ffa8203585730a7ce433b66738777ba168/LICENSE.md).
+[Provenance and Blender replay](characters/HEAD-CONTROL-V19.md). The original
+OBJ and the MPFB2 add-on code are not shipped.
+
+## v19 male rest face and lips
+
+The revised mouth and nose, authored morphs, and vermilion UV mask are
+original Blender work on the existing licensed mesh and are dedicated
+under CC0 1.0.
