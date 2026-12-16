@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
-import {MeshLambertMaterial,Vector3} from 'three';
+import {HalfFloatType,MeshLambertMaterial,NoBlending,OrthographicCamera,Scene,ShaderMaterial,Mesh,PlaneGeometry,Vector2,Vector3,WebGLRenderTarget} from 'three';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
@@ -9,7 +9,7 @@ import './talking-head.css';
 
 const moods={happy:'happy',warm:'happy',thoughtful:'neutral',concerned:'sad'};
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
-const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:true,modelAlpha:true,modelEnvironment:false,lightAmbientIntensity:1.40,lightDirectIntensity:1.82,lightDirectColor:0xfff8f2,lightDirectPhi:.82,lightDirectTheta:.28,
+const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:false,modelAlpha:true,modelEnvironment:false,lightAmbientIntensity:1.40,lightDirectIntensity:1.82,lightDirectColor:0xfff8f2,lightDirectPhi:.82,lightDirectTheta:.28,
  avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
  avatarIdleHeadMove:.22,avatarSpeakingHeadMove:.33,lipsyncLang:'uk',lipsyncModules:[]};
 const narrow={cameraDistance:.33,cameraX:0,cameraY:.84};
@@ -24,6 +24,61 @@ function setClockMouth(head,name,value){
  if(morph){morph.realtime=value;morph.needsUpdate=true}
 }
 const clearClockMouth=head=>{for(const name of shapes)setClockMouth(head,name,null)};
+
+function makeFXAA(renderer){
+ const target=new WebGLRenderTarget(1,1,{type:HalfFloatType,generateMipmaps:false});
+ const pixel=new Vector2(1,1), size=new Vector2();
+ const material=new ShaderMaterial({
+   uniforms:{picture:{value:target.texture},pixel:{value:pixel}},
+   depthTest:false,depthWrite:false,blending:NoBlending,
+   vertexShader:`
+    varying vec2 uv0;
+    void main(){uv0=uv;gl_Position=vec4(position.xy,0.,1.);}
+   `,
+   fragmentShader:`
+    varying vec2 uv0;
+    uniform sampler2D picture;
+    uniform vec2 pixel;
+    float luma(vec4 c){return dot(c.rgb,vec3(.299,.587,.114))+.20*c.a;}
+    void main(){
+      vec4 c=texture2D(picture,uv0);
+      // Fully transparent room pixels are CSS; only filter avatar coverage.
+      if(c.a<=.0001){gl_FragColor=vec4(0.);return;}
+      float nw=luma(texture2D(picture,uv0+vec2(-1.,1.)*pixel));
+      float ne=luma(texture2D(picture,uv0+pixel));
+      float sw=luma(texture2D(picture,uv0-pixel));
+      float se=luma(texture2D(picture,uv0+vec2(1.,-1.)*pixel));
+      float m=luma(c),lo=min(m,min(min(nw,ne),min(sw,se))),hi=max(m,max(max(nw,ne),max(sw,se)));
+      if(hi-lo>max(.04,hi*.11)){
+        vec2 dir=vec2(-((nw+ne)-(sw+se)),(nw+sw)-(ne+se));
+        float reduce=max((nw+ne+sw+se)*.03125,.0078);
+        dir=clamp(dir/(min(abs(dir.x),abs(dir.y))+reduce),vec2(-4.),vec2(4.))*pixel;
+        vec4 a=.5*(texture2D(picture,uv0-dir/6.)+texture2D(picture,uv0+dir/6.));
+        vec4 b=.5*a+.25*(texture2D(picture,uv0-dir*.5)+texture2D(picture,uv0+dir*.5));
+        c=luma(b)<lo||luma(b)>hi?a:b;
+      }
+      gl_FragColor=vec4(c.rgb/max(c.a,.0001),c.a);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      gl_FragColor.rgb*=gl_FragColor.a;
+    }
+   `,
+ });
+ const scene=new Scene(), camera=new OrthographicCamera(-1,1,1,-1,0,1), plane=new PlaneGeometry(2,2);
+ const quad=new Mesh(plane,material);quad.frustumCulled=false;scene.add(quad);
+ return {
+   draw(base){
+     renderer.getDrawingBufferSize(size);
+     if(target.width!==size.x||target.height!==size.y){
+       target.setSize(size.x,size.y);pixel.set(1/size.x,1/size.y);
+     }
+     renderer.setRenderTarget(target);base();renderer.setRenderTarget(null);
+     renderer.render(scene,camera);
+   },
+   get size(){return [target.width,target.height]},
+   dispose(){target.dispose();material.dispose();plane.dispose()},
+ };
+}
 
 function sceneBridge(head,node,pronunciation){
  let current=null,serial=0;
@@ -102,7 +157,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const gender=avatar?.gender==='male'?'male':'female';
  useEffect(()=>{
-   let active=true,head,url;
+   let active=true,head,url,fxaa;
    const node=mount.current;
    let rendered=0,lastShape,shortStart=0,shortFrames=0,tier=0,good=0,firstDraw=false;
    // Preserve Retina detail on the entire character, including while orbiting.
@@ -157,6 +212,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        // Lift skin mids in the existing ACES curve without tinting the room layer.
        head.renderer.toneMappingExposure=1.38;
        const draw=head.render.bind(head);
+       fxaa=makeFXAA(head.renderer);
        const eyeCenter=head.objectLeftEye.getWorldPosition(new Vector3())
          .lerp(head.objectRightEye.getWorldPosition(new Vector3()),.5);
        const headView={...narrow,cameraX:-eyeCenter.x/(Math.tan(head.camera.fov*Math.PI/360)*(2+narrow.cameraDistance))};
@@ -209,7 +265,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            if(now-lastGaze>115&&(Math.abs(view.yaw-gazeYaw)>1||Math.abs(view.pitch-gazePitch)>1)){head.lookAtCamera(200);lastGaze=now;gazeYaw=view.yaw;gazePitch=view.pitch}
          }
          // Changing the backing size clears WebGL. Always do it before the draw.
-         draw();
+         fxaa.draw(draw);
          const canvas=head.renderer.domElement;
          canvas.__callRenderedFrames=++rendered;
          if(waveOn&&!waved&&leftHand&&leftElbow){
@@ -229,6 +285,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            for(const name of shapes){const strength=head.getValue('viseme_'+name)??0;if(strength>open){viseme=name;open=strength}}
            canvas.__callMouthProbe={rigReady:true,source:open>.08?'viseme':'idle',viseme,open};
            canvas.__callOrbit=view&&{...view};
+           canvas.__callFXAA=fxaa.size;
            canvas.__callBlink=Math.max(head.getValue('eyeBlinkLeft')??0,head.getValue('eyeBlinkRight')??0);
            canvas.__callHeadFramed=!waveOn&&head.cameraClock>=1000;
 
@@ -265,6 +322,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    return()=>{
      active=false;bridge.current?.stop();
      latest.current?.onHead?.(null);bridge.current=null;
+     fxaa?.dispose();
      try{head?.dispose()}catch{}
    };
  },[gender]);

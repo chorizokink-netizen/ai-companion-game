@@ -5,6 +5,7 @@
     844
   ],
   "physicalIPhoneVerified": false,
+  "aa": "fxaa",
   "proof": [
     {
       "file": "mira-front.png",
@@ -15,7 +16,11 @@
       },
       "dpr": 3,
       "ratio": 1.5,
-      "antialias": true,
+      "antialias": false,
+      "fxaa": [
+        585,
+        1266
+      ],
       "backing": [
         585,
         1266
@@ -24,13 +29,17 @@
     {
       "file": "mira-left.png",
       "orbit": {
-        "yaw": -41.456124736587874,
+        "yaw": -41.71053661573202,
         "pitch": 0,
         "zoom": 1
       },
       "dpr": 3,
       "ratio": 1.5,
-      "antialias": true,
+      "antialias": false,
+      "fxaa": [
+        585,
+        1266
+      ],
       "backing": [
         585,
         1266
@@ -39,13 +48,17 @@
     {
       "file": "mira-right.png",
       "orbit": {
-        "yaw": 40.13539544632423,
+        "yaw": 41.62751541699271,
         "pitch": 0,
         "zoom": 1
       },
       "dpr": 3,
       "ratio": 1.5,
-      "antialias": true,
+      "antialias": false,
+      "fxaa": [
+        585,
+        1266
+      ],
       "backing": [
         585,
         1266
@@ -54,13 +67,17 @@
     {
       "file": "mira-close.png",
       "orbit": {
-        "yaw": 0.00217907417664733,
+        "yaw": 0,
         "pitch": 0,
-        "zoom": 0.7816008754298531
+        "zoom": 0.78
       },
       "dpr": 3,
       "ratio": 1.5,
-      "antialias": true,
+      "antialias": false,
+      "fxaa": [
+        585,
+        1266
+      ],
       "backing": [
         585,
         1266
@@ -75,7 +92,11 @@
       },
       "dpr": 3,
       "ratio": 1.5,
-      "antialias": true,
+      "antialias": false,
+      "fxaa": [
+        585,
+        1266
+      ],
       "backing": [
         585,
         1266
@@ -84,13 +105,17 @@
     {
       "file": "marko-left.png",
       "orbit": {
-        "yaw": -41.6447173971145,
+        "yaw": -41.76,
         "pitch": 0,
         "zoom": 1
       },
       "dpr": 3,
       "ratio": 1.5,
-      "antialias": true,
+      "antialias": false,
+      "fxaa": [
+        585,
+        1266
+      ],
       "backing": [
         585,
         1266
@@ -99,13 +124,17 @@
     {
       "file": "marko-right.png",
       "orbit": {
-        "yaw": 41.152562863514284,
+        "yaw": 41.416037131614075,
         "pitch": 0,
         "zoom": 1
       },
       "dpr": 3,
       "ratio": 1.5,
-      "antialias": true,
+      "antialias": false,
+      "fxaa": [
+        585,
+        1266
+      ],
       "backing": [
         585,
         1266
@@ -116,11 +145,15 @@
       "orbit": {
         "yaw": 0,
         "pitch": 0,
-        "zoom": 0.78
+        "zoom": 0.7808389507937881
       },
       "dpr": 3,
       "ratio": 1.5,
-      "antialias": true,
+      "antialias": false,
+      "fxaa": [
+        585,
+        1266
+      ],
       "backing": [
         585,
         1266
