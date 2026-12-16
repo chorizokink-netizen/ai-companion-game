@@ -18,7 +18,8 @@ async function start(t,{env={},fetcher,tts=voice}={}) {
   app.listen(0,'127.0.0.1');
   await once(app,'listening');
   const root='http://127.0.0.1:'+app.address().port;
-  const close=()=>new Promise(resolve=>{ app.closeAllConnections(); app.close(resolve); });
+  let closing;
+  const close=()=>closing ??= new Promise(resolve=>{ app.close(resolve); app.closeAllConnections(); });
   t.after(close);
   const post=(body,headers={},signal)=>fetch(root+'/api/call/turn',{
     method:'POST',signal,headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)
@@ -111,9 +112,13 @@ test('country selection is independent of speech language; crises skip model, cl
 
 test('SQLite call memories are opt-in, survive restart, not shared across keys and deletable',async t=>{
   const dir=await mkdtemp(join(tmpdir(),'brain-memory-'));
-  t.after(async()=>rm(dir,{recursive:true,force:true}));
+  let server;
+  t.after(async()=>{
+    await server?.close();
+    await rm(dir,{recursive:true,force:true});
+  });
   const env={MEMORY_DB:join(dir,'call.db')};
-  let server=await start(t,{env});
+  server=await start(t,{env});
   await all(server.post(input('Мене звати Ліна. Завтра я складаю іспит. Мені сумно.'),{'X-Memory-Key':key}));
   await all(server.post(input('Я щаслива.'),{'X-Memory-Key':key}));
   await all(server.post(input('Мене звати Олена.')));
@@ -234,9 +239,13 @@ test('slow cloud first sentence aborts, and Ollama can still generate its own fu
 
 test('call ID buffers opt-in summary until hang-up, preserves it across restart, recalls once and supports deletion',async t=>{
   const dir=await mkdtemp(join(tmpdir(),'brain-summary-'));
-  t.after(async()=>rm(dir,{recursive:true,force:true}));
+  let server;
+  t.after(async()=>{
+    await server?.close();
+    await rm(dir,{recursive:true,force:true});
+  });
   const env={MEMORY_DB:join(dir,'call.db')};
-  let server=await start(t,{env});
+  server=await start(t,{env});
   const callId='a'.repeat(32), next='b'.repeat(32), headers={'X-Memory-Key':key};
   await all(server.post(input('Мене звати Ліна. Мені тривожно. У мене завтра співбесіда.',{callId}),headers));
   await all(server.post(input('Планую піти в кіно.',{callId}),headers));
