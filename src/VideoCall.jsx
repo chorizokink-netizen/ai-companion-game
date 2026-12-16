@@ -46,7 +46,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const [screen,setScreen]=useState('active'),[started,setStarted]=useState(Date.now);
  const [voice,setVoice]=useState(initialState);
  const [controls,setControls]=useState(false),[typing,setTyping]=useState(false);
- const menuTimer=useRef(null),audioAllowed=useRef(false),silentTimer=useRef(null);
+ const menuTimer=useRef(null),audioAllowed=useRef(false);
  const orbit=useRef(null); if(!orbit.current)orbit.current=createCallOrbit();
  const [camera,setCamera]=useState('off'),[cameraError,setCameraError]=useState(false);
  const [input,setInput]=useState(''),[caption,setCaption]=useState(null),[waiting,setWaiting]=useState(false);
@@ -75,11 +75,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  }
  function onGreetingDraw(){
    const next=head.current;
-   if(next&&!audioAllowed.current){
-     next.browserStart(greeting[language],language);
-     clearTimeout(silentTimer.current);
-     silentTimer.current=setTimeout(()=>{if(!audioAllowed.current&&head.current===next)next.browserEnd()},1850);
-   }
+   if(next&&!audioAllowed.current)next.silentGreeting(greeting[language],language);
  }
  function speakLocal(text,lang){
    // The existing controller owns speech recognition and echo suppression.
@@ -120,7 +116,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  }
  function activateAudio(){
    if(audioAllowed.current)return;
-   audioAllowed.current=true;unlockCallVoice();clearTimeout(silentTimer.current);head.current?.browserEnd();
+   audioAllowed.current=true;unlockCallVoice();head.current?.browserEnd();
    const item=captionRef.current;
    if(!item?.crisis&&!request.current){
      speakLocal(item?.text??greeting[language],item?.lang??language);
@@ -252,7 +248,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    if(video.current)video.current.srcObject=null;
  }
  function stopCall(){
-   clearTimeout(silentTimer.current);clearTimeout(menuTimer.current);
+   clearTimeout(menuTimer.current);
    ++generation.current;queued.current=null;request.current?.abort();request.current=null;
    visemeRef.current=null;captionRef.current=null;browserSpeech.current=null;head.current?.stop();stopSpeech();controller.current?.end();stopCamera();
    const c=call.current;call.current=null;

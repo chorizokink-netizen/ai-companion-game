@@ -50,6 +50,20 @@ function sceneBridge(head,node,pronunciation){
  };
  return {
    audio,stop,
+   silentGreeting(text,lang){
+     const clock=browserMouth(text,lang);
+     // No sound begins before a gesture. Pace this visual-only greeting by
+     // drawable frames so shader compilation can't skip the whole utterance.
+     let elapsed=0,previous;
+     clock.start(0);
+     pronunciation.current={sample(now){
+       if(previous!==undefined)elapsed+=Math.min(50,Math.max(0,now-previous));
+       previous=now;
+       if(elapsed>=1850){pronunciation.current=null;return {from:'sil',to:'sil',mix:1}}
+       return clock.sample(elapsed);
+     }};
+     head.lookAtCamera(1400);
+   },
    browserStart(text,lang,at=performance.now()){const clock=browserMouth(text,lang);clock.start(at);pronunciation.current=clock;head.lookAtCamera(1400)},
    serverStart(item){pronunciation.current=serverMouth(item.track,item.cues,item.clock,item.durationMs,item.text,item.lang);head.lookAtCamera(1400)},
    browserBoundary(index){pronunciation.current?.boundary?.(index,performance.now())},
