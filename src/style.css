@@ -84,3 +84,23 @@ html[data-web-keyboard] .settings-form { min-height:0; }
    scrim and the text. Keep the existing dialog/focus and keyboard behavior. */
 .in-conversation .stage-room{height:clamp(128px,calc(36dvh - 83px),274px)}
 .in-conversation .veil{background:linear-gradient(to bottom,#0a100b18 0%,#0a100b05 30%,#0a100bae 55%)}
+
+.avatar-tabs{justify-content:space-between;gap:6px}
+.avatar-tabs button{min-height:44px}
+.swatch-field .swatches{gap:3px}
+.swatch-field .swatches button{width:37px}
+.avatar-slider{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;color:#e4dcc7;font-size:12px;font-weight:650}
+.avatar-slider output{min-width:36px;text-align:right;font-variant-numeric:tabular-nums;color:#f0c49f}
+.avatar-slider input[type=range]{grid-column:1/-1;width:100%;margin:0;min-height:32px;accent-color:#e6ad83;touch-action:pan-y}
+.height-slider{padding-top:2px}
+.custom-first-actions{display:grid;gap:3px;margin-top:3px}
+.custom-first-actions .primary{margin-top:0}
+.custom-first-actions .plain{min-height:42px}
+.face-presets{border:0;margin:0 0 10px;padding:0;min-inline-size:0}
+.face-presets legend{color:#e4dcc7;font-size:12px;font-weight:700;margin-bottom:6px}
+.face-presets div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.face-presets button{min-height:39px;border:1px solid #ffffff25;border-radius:7px;background:#ffffff07;text-align:left;color:#e4dcc7;font-size:11px;padding:4px 7px}
+.face-presets button.on{background:#3e4938;border-color:#85967b66;color:#fff4db}
+.face-presets button span{font-variant-numeric:tabular-nums;color:#efc89f;margin-right:4px}
+.morph-controls{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+@media (max-width:355px){.swatch-field .swatches button{width:31px}}

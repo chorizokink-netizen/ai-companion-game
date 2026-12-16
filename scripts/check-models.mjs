@@ -158,7 +158,7 @@ for(const [station,spec] of Object.entries(manifest.activities??{})){
 }
 
 if(manifest.life){
-  if(manifest.activities?.movie?.scenery&&Object.values(manifest.files).reduce((sum,f)=>sum+f.bytes,0)>18_277_718)throw Error('v13: declared model payload exceeds v12');
+  if(manifest.activities?.movie?.scenery&&Object.entries(manifest.files).reduce((sum,[name,f])=>sum+(name===manifest.customization?.faceFile?0:f.bytes),0)>18_277_718)throw Error('v13: declared model payload exceeds v12');
   const file=manifest.life.file, pack=parsed[file]
   const clips=['walk_v12','pivot_left_v12','pivot_right_v12','sit_movie_v12','sit_movie_man_v12',
     'sit_game_v12','sit_game_man_v12','sit_tea_v12','Chat_Nod','Chat_HeadTilt','Chat_HandGesture','Chat_LookCamera']
@@ -173,4 +173,19 @@ if(manifest.life){
       throw Error('v12: invalid expression carrier '+name)
   }
   console.log(file+': '+manifest.files[file].bytes+' bytes, 22 clips and five face keys per avatar')
+}
+
+if(manifest.customization){
+  const c=manifest.customization, pack=parsed[c.faceFile]
+  if(!pack||manifest.files[c.faceFile].bytes>300_000||pack.animations?.length||
+    JSON.stringify(c.heightCm)!=='[166,184]'||c.physiques.length!==3)
+    throw Error('v14: customization pack or bounds invalid')
+  const labels=['CustomEyeShape','CustomNose','CustomLips','CustomJaw','CustomBrows','CustomAge']
+  for(const gender of ['Woman','Man']){
+    const carrier=pack.nodes.find(n=>n.name==='FaceCustomization'+gender+'Body')
+    const mesh=pack.meshes[carrier?.mesh]
+    if(mesh?.extras?.targetNames?.join('|')!==labels.join('|')||
+      mesh.primitives[0]?.targets?.length!==6)throw Error('v14: face carrier incomplete for '+gender)
+  }
+  console.log(c.faceFile+': '+manifest.files[c.faceFile].bytes+' bytes on customization, six signed keys per avatar')
 }

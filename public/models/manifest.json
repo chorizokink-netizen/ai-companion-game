@@ -574,6 +574,10 @@
     "activities/movie-motion-man-v13.glb": {
       "bytes": 65100,
       "sha256": "d700a7fc6f43d1782e1fd361e3b9461dfc497c6fc236eb9aa48da6205bdb486d"
+    },
+    "customization-v14.glb": {
+      "bytes": 198100,
+      "sha256": "4c79aed998617fe920f4a7c78b8f072074ab113bde647ca16b43c54be00ab3e2"
     }
   },
   "activities": {
@@ -661,5 +665,25 @@
     "file": "activities/life-v12.glb",
     "walkMetersPerSecond": 0.88,
     "emotionFadeSeconds": 0.4
+  },
+  "customization": {
+    "faceFile": "customization-v14.glb",
+    "heightCm": [
+      166,
+      184
+    ],
+    "physiques": [
+      "lean",
+      "standard",
+      "full"
+    ],
+    "channels": [
+      "eyeShape",
+      "nose",
+      "lips",
+      "jaw",
+      "brows",
+      "age"
+    ]
   }
 }

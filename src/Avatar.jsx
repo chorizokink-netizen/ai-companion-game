@@ -15,6 +15,10 @@ import ActivitySet from './ActivitySet.jsx'
 import {useLifeJourney} from './useLifeJourney.js'
 import {createEmotionBlend,emotionLook,gestureFor} from './lifeConversation.js'
 import {attachEmotionMorphs} from './emotionMorphAssets.js'
+import {attachCustomizationMorphs} from './customizationMorphAssets.js'
+import {createAvatarHeight} from './avatarHeight.js'
+import {usesFaceMorphs} from './avatarCustomization.js'
+import {applyPhysiqueGeometry} from './avatar-physique.js'
 import TravelContacts from './TravelContacts.jsx'
 
 const loadLod=()=>import('./avatar-lod.js')
@@ -32,7 +36,7 @@ const white=new Color('white')
 const breathAxis=new Vector3(1,0,0)
 const asset=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 
-function skinFinish(mat){
+function skinFinish(mat,male){
   mat.roughness=.61
   mat.roughnessMap=null
   mat.metalness=0
@@ -62,6 +66,17 @@ function skinFinish(mat){
       `)
       .replace('#include <color_fragment>',`#include <color_fragment>
       vec3 p = vSkinRest;
+      // Preserve the artist-authored map's fine variation without its baked
+      // chroma or broad contrast fighting the player's chosen complexion.
+      vec3 skinTexel = clamp(diffuseColor.rgb / max(diffuse, vec3(0.012)), 0.0, 1.0);
+      float skinGrain = dot(skinTexel, vec3(0.2126,0.7152,0.0722));
+      diffuseColor.rgb = diffuse * (0.957+0.091*skinGrain);
+      // Preserve localized vermilion instead of painting the lips skin-colored.
+      float mouthY=${male?'1.5609':'1.5700'};
+      float lipRegion=(1.0-smoothstep(.005,.014,abs(p.y-mouthY+.001)))
+                      *(1.0-smoothstep(.020,.036,abs(p.x)))*smoothstep(.087,.117,p.z);
+      float pigment=clamp(.65*(skinTexel.r/max(skinTexel.g,.035)-1.04),.2,.9);
+      diffuseColor.rgb*=mix(vec3(1.),vec3(.92,.56,.52),lipRegion*(.38+.39*pigment));
       float sock = 1.0-smoothstep(0.113,0.115,p.y);
       #ifdef AVATAR_DISTANT
       float pore = 0.0;
@@ -73,8 +88,8 @@ function skinFinish(mat){
       float cheeks = exp(-1.35*dot(cheekD,cheekD)) * smoothstep(0.016,0.057,p.z);
       float hands = smoothstep(0.425,0.535,abs(p.x)) *
                     smoothstep(0.91,1.0,p.y) * (1.0-smoothstep(1.18,1.24,p.y));
-      float skinBlush = max(cheeks*0.52,hands*0.33);
-      diffuseColor.rgb *= mix(vec3(1.0),vec3(1.11,0.86,0.87),skinBlush)*(1.0-0.043*pore);
+      float skinBlush = max(cheeks*0.20,hands*0.11);
+      diffuseColor.rgb *= mix(vec3(1.0),vec3(1.10,0.91,0.89),skinBlush)*(1.0-0.043*pore);
       // Socks follow the fitted skin and its toe deformers, avoiding slide or gaps.
       #ifdef AVATAR_DISTANT
       float rib = 0.92, weave = 0.97;
@@ -105,10 +120,10 @@ function skinFinish(mat){
       .replace('#include <opaque_fragment>',`float grazing = 1.0-max(0.0,dot(normal,normalize(vViewPosition)));
       // Approximate shallow red diffusion from the received light, not emission.
       outgoingLight += (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse)
-                     * vec3(0.18,0.060,0.029) * (grazing*grazing+skinBlush*0.25) * (1.0-sock);
+                     * vec3(0.106,0.040,0.021) * (0.14+grazing*grazing+skinBlush*0.25) * (1.0-sock);
       #include <opaque_fragment>`)
   }
-  mat.customProgramCacheKey=()=> 'skin-pores-diffusion-v6'
+  mat.customProgramCacheKey=()=> 'skin-even-diffusion-v14-'+(male?'man':'woman')
 }
 
 function homeFabricFinish(mat){
@@ -187,12 +202,16 @@ function dyeFinish(mat){
 
 function pick(table,value,fallback){return Object.hasOwn(table,value)?table[value]:table[fallback]}
 
-function buildActor(character,outfit,spec,style,outfitSpec,male,groom){
+function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique){
   const scene=cloneRig(character.scene)
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
   const ownedMaterials=[],ownedGeometry=[],tints={skin:[],hair:[],clothes:[]}
   const gaze={value:new Vector2()}
+  const fitPhysique=o=>{
+    const fitted=applyPhysiqueGeometry(o.geometry,physique,male)
+    if(fitted!==o.geometry){o.geometry=fitted;ownedGeometry.push(fitted)}
+  }
   const defaultOutfit=scene.getObjectByName(spec.outfits[spec.default.outfit].mesh)
   defaultOutfit?.removeFromParent()
   const skeletons=new Set()
@@ -216,6 +235,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom){
       if(joints.some(b=>!b))throw Error('Missing matching avatar joint for '+o.name)
       o.bind(shareSkeleton(joints,rig.boneInverses),o.bindMatrix)
       if(male&&type==='clothes'){o.geometry=adultGeometry(o.geometry);ownedGeometry.push(o.geometry)}
+      if(type==='clothes')fitPhysique(o)
     })
     body.parent.add(target)
     return target
@@ -248,6 +268,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom){
   }
   const fitted=outfit.scene.getObjectByName(outfitSpec.fittedSkinMesh)
   replaceFittedSkin(body,fitted,spec.facialMorphsByMesh[spec.bodyMesh])
+  fitPhysique(body)
   const slots={skin:new Set(spec.skinColorSlots),clothes:new Set(outfitSpec.colorSlots)}
   scene.traverse(o=>{
     if(!o.isMesh)return
@@ -265,7 +286,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom){
       if(!slot)return m
       const copy=m.clone()
       ownedMaterials.push(copy);tints[slot].push(copy)
-      if(slot==='skin')skinFinish(copy)
+      if(slot==='skin')skinFinish(copy,male)
       if(slot==='clothes'){
         if(outfitSpec.fittedSkinMesh.endsWith('_home'))homeFabricFinish(copy)
         else dyeFinish(copy)
@@ -282,8 +303,10 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom){
   const chest=bones.get('Chest'), chestBase=new Quaternion(), offset=new Quaternion()
   if(chest)chestBase.copy(chest.quaternion)
   scene.userData.companionFace=face.state
-  return {scene,bones,tints,ownedMaterials,ownedGeometry,skeletons,lod:new Map(),
+  const actor={scene,bones,tints,ownedMaterials,ownedGeometry,skeletons,lod:new Map(),
     mixer:new AnimationMixer(scene),face,bindings,gaze,chest,chestBase,offset}
+  actor.heightRig=createAvatarHeight(actor)
+  return actor
 }
 
 function HeldProp({manifest,name,bone}){
@@ -335,13 +358,23 @@ export function preloadAvatar(manifest,avatar){
   return readAvatarFiles(avatarAssets(manifest,avatar).files)
 }
 
-export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,journey,travelling=false,pack,speechCue,reviewEmotion,reviewGesture,teaScenery=false}){
+export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,journey,travelling=false,pack,speechCue,reviewEmotion,reviewGesture,reviewFaceStill=false,teaScenery=false,faceEditor=false}){
   const {male,spec,style,outfitSpec,files}=avatarAssets(manifest,avatar)
   const [base,outfit,groom]=use(readAvatarFiles(files))
-  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom),[base,outfit,groom,spec,style,outfitSpec,male])
+  const physique=avatar?.physique
+  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom,physique),[base,outfit,groom,spec,style,outfitSpec,male,physique])
+  const file=manifest.customization?.faceFile
+  const needsFace=faceEditor||usesFaceMorphs(avatar.face)
+  const [custom,setCustom]=useState(null)
+  useEffect(()=>{
+    if(custom||!file||!needsFace)return
+    let current=true
+    readAvatarFiles([asset(manifest,file)]).then(([gltf])=>{if(current)setCustom(gltf)}).catch(()=>{})
+    return ()=>{current=false}
+  },[custom,file,manifest,needsFace])
   useEffect(()=>()=>{actor.mixer.stopAllAction();actor.mixer.uncacheRoot(actor.scene);actor.ownedMaterials.forEach(m=>m.dispose());actor.ownedGeometry.forEach(g=>g.dispose());actor.skeletons.forEach(skeleton=>skeleton.dispose())},[actor])
   useEffect(()=>{
-    if(!lowDetail||pack)return
+    if(!lowDetail||pack||custom)return
     let cancelled=false
     const subtleDetail=[...actor.tints.skin,...actor.tints.clothes.filter(m=>m.customProgramCacheKey()==='home-cotton-v4')]
     const setDistant=value=>{
@@ -372,16 +405,11 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
       setDistant(false)
       for(const [mesh,entry] of actor.lod)mesh.geometry=entry.full
     }
-  },[actor,lowDetail,pack])
+  },[actor,lowDetail,pack,custom])
   useEffect(()=>{
     const a=avatar||{}
     const tint=(hex,neutral,mix)=>new Color(hex||neutral).lerp(white,mix)
-    const tone=tint(a.skin,'#edbe9f',.50)
-    // The MakeHuman albedo is already warm. Reduce the saturation of the
-    // tint, without compressing the brightness range of the skin swatches.
-    tone.g=MathUtils.lerp(tone.g,tone.r,.18)
-    tone.b=MathUtils.lerp(tone.b,tone.r,.24)
-    for(const m of actor.tints.skin)m.color.copy(tone)
+    for(const m of actor.tints.skin)m.color.set(a.skin||'#bd8366')
     for(const m of actor.tints.hair)m.color.set(a.hairColor||'#422921')
     for(const m of actor.tints.clothes)m.color.copy(tint(a.clothes,'#b16d53',.08))
   },[actor,avatar?.skin,avatar?.hairColor,avatar?.clothes])
@@ -393,17 +421,28 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   const [motion,setMotion]=useState(null)
   const placement=useRef(null)
   const life=useLifeJourney({group:placement,actor,pack,male,journey,reducedMotion,active})
-  const emotionControl=useRef(null), blend=useMemo(createEmotionBlend,[actor])
+  const emotionControl=useRef(null), customControl=useRef(null), currentFace=useRef(avatar.face), blend=useMemo(createEmotionBlend,[actor])
   const gesture=useRef(null)
   const clipBank=useMemo(()=>new Map(),[actor,pack])
   const gazeTmp=useMemo(()=>({world:new Vector3(),from:new Vector3(),front:new Vector3(),up:new Vector3(),rotation:new Quaternion(),cross:new Vector3()}),[])
-  // Let the low-detail effect restore the full fitted geometry first.
+  currentFace.current=avatar.face
+  // Initialize overlays on the original fitted mesh, after the distant LOD
+  // has been restored. Unwind in reverse order when changing outfit or rig.
   useEffect(()=>{
-    if(!pack||!placement.current)return
-    const handle=attachEmotionMorphs(actor.scene,pack.scene,male)
-    emotionControl.current=handle
-    return ()=>{emotionControl.current=null;handle.dispose()}
-  },[actor,pack,male])
+    if(!placement.current)return
+    const base=custom?attachCustomizationMorphs(actor.scene,custom.scene,male):null
+    const expression=pack?attachEmotionMorphs(actor.scene,pack.scene,male):null
+    customControl.current=base
+    emotionControl.current=expression
+    base?.set(currentFace.current)
+    return ()=>{
+      customControl.current=null
+      emotionControl.current=null
+      expression?.dispose()
+      base?.dispose()
+    }
+  },[actor,custom,pack,male])
+  useEffect(()=>{customControl.current?.set(avatar.face)},[actor,avatar.face])
   const activitySpec=manifest.activities?.[station]
   const activityMotion=motion?.name==='activity_'+station&&activitySpec?motion:null
   useEffect(()=>{
@@ -422,6 +461,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     const assetClip=base.animations.find(c=>c.name===name)
     const source=activityMotion||(name==='drink_tea'?makeSeatedTea(base.animations):name==='watch_movie'?makeMovieWatch(assetClip):assetClip)
     if(!source)return
+    actor.heightRig.restore()
     restoreFaceBindings(actor.bindings)
     if(actor.chest)actor.chest.quaternion.copy(actor.chestBase)
     const next=actor.mixer.clipAction(source)
@@ -432,6 +472,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
       if(Number.isFinite(phase)){next.time=MathUtils.clamp(phase,0,.999)*source.duration;actor.mixer.update(0)}
       sampleFaceBindings(actor.bindings)
       if(actor.chest)actor.chestBase.copy(actor.chest.quaternion)
+      actor.heightRig.apply(avatar.height,{station,moving:false})
       return
     }
     next.reset().setEffectiveWeight(1).setEffectiveTimeScale(1).play()
@@ -446,11 +487,13 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     actor.mixer.update(.001)
     sampleFaceBindings(actor.bindings)
     if(actor.chest)actor.chestBase.copy(actor.chest.quaternion)
-  },[actor,base,wanted,manifest,phase,station,activityMotion,travelling,journey?.settled])
+    actor.heightRig.apply(avatar.height,{station,moving:false})
+  },[actor,base,wanted,manifest,phase,station,activityMotion,travelling,journey?.settled,avatar.height])
   useEffect(()=>{onReady?.()},[actor,onReady])
   useFrame(({camera,gl},dt)=>{
     if(Number.isFinite(phase)&&!reviewEmotion&&!reviewGesture)return
     const step=Math.min(dt,.06)
+    actor.heightRig.restore()
     restoreFaceBindings(actor.bindings)
     if(actor.chest)actor.chest.quaternion.copy(actor.chestBase)
     const moving=life.frame(step,gl)
@@ -492,7 +535,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     // The Blender surprise key opens the jaw on its own. Leave room for
     // animated syllables, without stacking two full-open shapes.
     const jaw=1-.48*weights.surprise
-    if(reviewEmotion){
+    if(reviewEmotion||reviewFaceStill){
       motion.blinkLeft=motion.blinkRight=0
     }
     const originalOpen=motion.open
@@ -517,7 +560,13 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     }
     actor.gaze.value.set(motion.gazeX*sceneGaze+(cueLook.x+towardCamera)*blink,
       motion.gazeY*sceneGaze+cueLook.y*blink)
-    if(import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
+    if(import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
+      if(import.meta.env.VITE_V14_REVIEW==='1'){
+        gl.domElement.dataset.customFace=customControl.current?'active':needsFace?'loading':'default'
+        gl.domElement.dataset.physique=physique??'standard'
+        gl.domElement.dataset.skinTone=avatar.skin??'#bd8366'
+        gl.domElement.dataset.blink=motion.blinkLeft.toFixed(3)
+      }
       if(emotionTarget&&emotionControl.current){
         gl.domElement.dataset.lifeEmotion=emotionTarget+':'+weights[emotionTarget]?.toFixed(2)
         gl.domElement.dataset.lifeGaze=actor.gaze.value.toArray().map(n=>n.toFixed(3)).join(',')
@@ -528,6 +577,10 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
       actor.chestBase.copy(actor.chest.quaternion)
       if(wanted==='idle'&&!moving)actor.chest.quaternion.multiply(actor.offset.setFromAxisAngle(breathAxis,-.008*motion.breath))
     }
+    const transfer=journey?.camera.current
+    const heightStation=moving&&transfer?.kind==='sit'?transfer.to:station
+    actor.heightRig.apply(avatar.height,{station:heightStation,moving})
+    if(import.meta.env.VITE_V14_REVIEW==='1')gl.domElement.dataset.avatarHeight=String(avatar.height??175)
     const a=active.current
     if(a?.oldAction&&(a.fadeLeft-=step)<=0){a.oldAction.stop();a.oldAction=null}
   },-1)

@@ -40,7 +40,7 @@ function offlineRelease() {
       const modelUrl = file => 'models/' + file + '?v=' + (m.files[file]?.sha256?.slice(0,12) ?? m.schemaVersion);
       const modelHashes = Object.fromEntries(Object.entries(m.files).map(([file, info])=>[modelUrl(file),info.sha256]));
       const defaultCharacter = m.characters.woman;
-      const preload=['models/manifest.json?v=13',modelUrl(defaultCharacter.file),
+      const preload=['models/manifest.json?v=14',modelUrl(defaultCharacter.file),
         modelUrl(defaultCharacter.outfits[defaultCharacter.default.outfit].file)];
       html=Buffer.from(html.toString().replace('</head>',startupPreloads(preload)+'</head>'));
       await writeFile(htmlPath,html);
@@ -59,7 +59,8 @@ function offlineRelease() {
         id: digest(Buffer.concat([html, manifest, Buffer.from(worker)])).slice(0,20),
         shellHash: digest(html),
         manifestHash: digest(manifest),
-        minimalModels, modelHashes, buildAssets, avatars
+        minimalModels, modelHashes, buildAssets, avatars,
+        customFace:m.customization?.faceFile?modelUrl(m.customization.faceFile):null
       };
       await writeFile(workerPath, worker.replace('/* RELEASE */ null', JSON.stringify(release)));
     }

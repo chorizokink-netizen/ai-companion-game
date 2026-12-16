@@ -5,7 +5,7 @@ const prefix = 'tykho-release:' + root.pathname + ':';
 const cacheName = prefix + release.id;
 const avatarKey = new URL('.pwa-saved-avatar', root).href;
 const migrationKey = new URL('.pwa-legacy-migrated', root).href;
-const manifestUrl = new URL('models/manifest.json?v=13', root).href;
+const manifestUrl = new URL('models/manifest.json?v=14', root).href;
 const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'privacy.html'];
 const absolute = file => new URL(file, root).href;
 const modelHash = url => {
@@ -32,7 +32,7 @@ function avatarModels(avatar){
   const c=release.avatars[avatar.gender==='male'?'man':'woman'];
   const hair=Object.hasOwn(c.hair,avatar.hair)?c.hair[avatar.hair]:undefined;
   const outfit=Object.hasOwn(c.outfits,avatar.outfit)?c.outfits[avatar.outfit]:c.outfits[c.default.outfit];
-  return [c.base,hair,outfit].filter(Boolean);
+  return [c.base,hair,outfit,avatar.customFace===true?release.customFace:undefined].filter(Boolean);
 }
 async function cacheModels(cache,prior,paths){
   await Promise.all([...new Set(paths)].map(async path=>{

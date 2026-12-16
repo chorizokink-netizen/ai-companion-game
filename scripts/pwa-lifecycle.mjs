@@ -46,9 +46,9 @@ try {
   assert.match(first,/^[0-9a-f]{20}$/);
   await tab.waitForFunction(id=>localStorage.getItem('tykho:pwa-release')===id,first);
   assert.equal(await tab.locator('[data-update-notice]').count(),0);
-  const avatar={...initialAvatar,gender:'male',hair:'sweep',outfit:'hoodie'};
+  const avatar={...initialAvatar,gender:'male',hair:'sweep',outfit:'hoodie',face:{nose:.55,age:.4},physique:'full',height:181};
   const optionalOutfit = await tab.evaluate(async()=>{
-    const m=await fetch('models/manifest.json?v=13').then(r=>r.json());
+    const m=await fetch('models/manifest.json?v=14').then(r=>r.json());
     const file=m.characters.man.outfits.hoodie.file;
     const url='models/'+file+'?v='+m.files[file].sha256.slice(0,12);
     const response=await fetch(url);
@@ -60,7 +60,7 @@ try {
     window.gameInProgress=true;
     localStorage.setItem('tykho:age','true');
     localStorage.setItem('tykho:avatar',JSON.stringify(avatar));
-    navigator.serviceWorker.controller.postMessage({type:'TYKHO_AVATAR',avatar:{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit}});
+    navigator.serviceWorker.controller.postMessage({type:'TYKHO_AVATAR',avatar:{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit,customFace:true}});
   },avatar);
   await tab.waitForFunction(async()=>{
     for(const key of await caches.keys()){
@@ -92,11 +92,11 @@ try {
     await tab.screenshot({path:process.env.PWA_SCREENSHOT,type:'jpeg',quality:92,animations:'disabled'});
   }
   const results = await tab.evaluate(async () => {
-    const manifest = await fetch('models/manifest.json?v=13').then(r=>r.json());
+    const manifest = await fetch('models/manifest.json?v=14').then(r=>r.json());
     const files=[manifest.room.file,manifest.room.lightmap.file,manifest.room.windowView.file,
       manifest.interactionProps.file,manifest.characters.woman.file,
       manifest.characters.woman.outfits[manifest.characters.woman.default.outfit].file,
-      manifest.characters.man.file,manifest.characters.man.outfits.hoodie.file,manifest.characters.man.hairStyles.sweep.file];
+      manifest.characters.man.file,manifest.characters.man.outfits.hoodie.file,manifest.characters.man.hairStyles.sweep.file,manifest.customization.faceFile];
     return Promise.all(files.map(async file => {
       const response = await fetch('models/'+file+'?v='+manifest.files[file].sha256.slice(0,12));
       return response.ok && (await response.arrayBuffer()).byteLength === manifest.files[file].bytes;

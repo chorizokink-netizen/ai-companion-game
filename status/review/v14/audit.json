@@ -1,0 +1,274 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium / iPhone 13 profile",
+  "faceSheets": [
+    {
+      "file": "faces-woman.jpg",
+      "presets": [
+        {
+          "preset": 1,
+          "age": 35,
+          "keys": {
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": 0
+          }
+        },
+        {
+          "preset": 2,
+          "age": 25,
+          "keys": {
+            "eyeShape": 0.62,
+            "nose": -0.69,
+            "lips": 0.75,
+            "jaw": -0.64,
+            "brows": -0.42,
+            "age": -1
+          }
+        },
+        {
+          "preset": 3,
+          "age": 32,
+          "keys": {
+            "eyeShape": -0.31,
+            "nose": 0.48,
+            "lips": 0.34,
+            "jaw": 0.72,
+            "brows": 0.68,
+            "age": -0.3
+          }
+        },
+        {
+          "preset": 4,
+          "age": 39,
+          "keys": {
+            "eyeShape": 0.34,
+            "nose": -0.24,
+            "lips": -0.63,
+            "jaw": -0.42,
+            "brows": 0.51,
+            "age": 0.4
+          }
+        },
+        {
+          "preset": 5,
+          "age": 45,
+          "keys": {
+            "eyeShape": -0.55,
+            "nose": 0.29,
+            "lips": -0.2,
+            "jaw": 0.42,
+            "brows": -0.31,
+            "age": 1
+          }
+        }
+      ],
+      "load": {
+        "files": [
+          "room.glb",
+          "woman.glb",
+          "outfit-woman-home.glb",
+          "customization-v14.glb"
+        ],
+        "bytes": {
+          "room.glb": 3928716,
+          "outfit-woman-home.glb": 520200,
+          "woman.glb": 1380432,
+          "customization-v14.glb": 198100
+        },
+        "errors": []
+      }
+    },
+    {
+      "file": "faces-man.jpg",
+      "presets": [
+        {
+          "preset": 1,
+          "age": 35,
+          "keys": {
+            "eyeShape": 0,
+            "nose": 0,
+            "lips": 0,
+            "jaw": 0,
+            "brows": 0,
+            "age": 0
+          }
+        },
+        {
+          "preset": 2,
+          "age": 25,
+          "keys": {
+            "eyeShape": 0.48,
+            "nose": -0.41,
+            "lips": 0.63,
+            "jaw": -0.6,
+            "brows": -0.43,
+            "age": -1
+          }
+        },
+        {
+          "preset": 3,
+          "age": 31,
+          "keys": {
+            "eyeShape": -0.4,
+            "nose": 0.63,
+            "lips": -0.45,
+            "jaw": 0.82,
+            "brows": 0.63,
+            "age": -0.4
+          }
+        },
+        {
+          "preset": 4,
+          "age": 39,
+          "keys": {
+            "eyeShape": 0.49,
+            "nose": -0.53,
+            "lips": 0.2,
+            "jaw": -0.61,
+            "brows": 0.54,
+            "age": 0.4
+          }
+        },
+        {
+          "preset": 5,
+          "age": 45,
+          "keys": {
+            "eyeShape": -0.64,
+            "nose": 0.52,
+            "lips": -0.3,
+            "jaw": 0.42,
+            "brows": -0.45,
+            "age": 1
+          }
+        }
+      ],
+      "load": {
+        "files": [
+          "room.glb",
+          "man.glb",
+          "outfit-man-sweater.glb",
+          "customization-v14.glb"
+        ],
+        "bytes": {
+          "room.glb": 3928716,
+          "outfit-man-sweater.glb": 501228,
+          "man.glb": 1469004,
+          "customization-v14.glb": 198100
+        },
+        "errors": []
+      }
+    }
+  ],
+  "skin": {
+    "files": [
+      "room.glb",
+      "woman.glb",
+      "outfit-woman-home.glb"
+    ],
+    "bytes": {
+      "room.glb": 3928716,
+      "woman.glb": 1380432,
+      "outfit-woman-home.glb": 520200
+    },
+    "errors": []
+  },
+  "physiques": {
+    "body": {
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-home.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "woman.glb": 1380432,
+        "outfit-woman-home.glb": 520200
+      },
+      "errors": []
+    },
+    "close": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-sweater.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "outfit-man-sweater.glb": 501228,
+        "man.glb": 1469004
+      },
+      "errors": []
+    }
+  },
+  "live": {
+    "persisted": {
+      "gender": "male",
+      "name": "Марко",
+      "skin": "#bd8366",
+      "hair": "crop",
+      "hairColor": "#27201d",
+      "outfit": "sweater",
+      "clothes": "#6c8477",
+      "face": {
+        "eyeShape": 0.18,
+        "nose": -0.52,
+        "lips": 0.35,
+        "jaw": 0.51,
+        "brows": -0.3,
+        "age": 0.8
+      },
+      "physique": "full",
+      "height": 184
+    },
+    "load": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-sweater.glb",
+        "customization-v14.glb",
+        "life-v12.glb",
+        "movie-man-v13.glb",
+        "movie-motion-man-v13.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "man.glb": 1469004,
+        "outfit-man-sweater.glb": 501228,
+        "customization-v14.glb": 198100,
+        "life-v12.glb": 621480,
+        "movie-man-v13.glb": 140656,
+        "movie-motion-man-v13.glb": 65100
+      },
+      "errors": []
+    }
+  },
+  "reviewedFiles": [
+    "faces-man.jpg",
+    "faces-woman.jpg",
+    "fuller-outfit.jpg",
+    "physiques.jpg",
+    "skin-tones.jpg"
+  ],
+  "checks": {
+    "nodeTests": 145,
+    "modelValidation": "passed",
+    "productionBuild": "passed",
+    "pwaLifecycleWithCustomFace": "passed",
+    "avatarHeightContact": "passed",
+    "blenderWardrobeCombinations": 10,
+    "newRestPoseIntersections": 0
+  },
+  "startupBytes": {
+    "defaultAddedModelBytes": 0,
+    "faceCarrierOnDemand": 198100,
+    "rawEntryJsAndCssGrowth": 15213,
+    "worstCombinedGrowth": 213313
+  }
+}

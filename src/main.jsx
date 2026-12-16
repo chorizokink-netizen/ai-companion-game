@@ -8,6 +8,8 @@ import Room from './Room.jsx';
 import {createAmbience} from './ambience.js';
 import {registerPwa,saveOfflineAvatar} from './pwa.js';
 import {initialAvatar} from './content.js';
+import {heightLimits,normalizeAppearance,physiques,skinTones} from './avatarCustomization.js';
+import FaceEditor from './ui/FaceEditor.jsx';
 import {crisisMessage,defaultMemory,demoReply,crisisResources,language,safetyFor,safetyRegion} from './ai/companion.js';
 import {endpoint,serverRequest} from './ai/server.js';
 import {speakLine,startRecognition,stopSpeech,unlockSpeech} from './ai/voice.js';
@@ -27,7 +29,7 @@ import {defaultPreferences, fontSizes, languages, preferences, uiLanguage} from 
 const icons=[Clapperboard,CookingPot,Palette,Dices,CupSoda];
 const stored=(k,f)=>{try{return JSON.parse(localStorage.getItem('tykho:'+k))??f}catch{return f}};
 const put=(k,v)=>{try{localStorage.setItem('tykho:'+k,JSON.stringify(v))}catch{}};
-const colors={skin:['#edbe9f','#bd8366','#9a614a','#663c32'],hairColor:['#422921','#211d21','#ad6c4a','#d2a775'],clothes:['#b16d53','#8d9474','#596786','#cfad7a']};
+const colors={skin:skinTones,hairColor:['#422921','#211d21','#ad6c4a','#d2a775'],clothes:['#b16d53','#8d9474','#596786','#cfad7a']};
 const hairOptions=['crop','sweep','bob','tied'], outfitOptions=['home','sweater','hoodie','formal','sport'];
 const hairLabels=['Коротка','Набік','Каре','Зібрана'], maleHairLabels=['Кроп','Проділ','Текстурна','Зачіс назад'], outfitLabels=['Футболка з лонгслівом','Светр','Худі','Класичне','Спортивне'];
 const outfitCompactLabels=['Шари','Светр','Худі','Класика','Спорт'];
@@ -36,9 +38,9 @@ function normalizeAvatar(raw){
  const next={...initialAvatar,...raw};
  const hair={wave:'sweep',bun:'tied',long:'bob'}[next.hair]??next.hair;
  const outfit={knit:'sweater',shirt:'formal',overalls:'home'}[next.outfit]??next.outfit;
- return {...next,gender:next.gender==='male'?'male':'female',hair:hairOptions.includes(hair)?hair:initialAvatar.hair,outfit:outfitOptions.includes(outfit)?outfit:initialAvatar.outfit};
+ return {...next,...normalizeAppearance(next),gender:next.gender==='male'?'male':'female',hair:hairOptions.includes(hair)?hair:initialAvatar.hair,outfit:outfitOptions.includes(outfit)?outfit:initialAvatar.outfit};
 }
-const skinNames=['Світла','Тепла','Мідна','Темна'],hairNames=['Каштанове','Темне','Мідне','Золотисте'],clothesNames=['Теракота','Шавлія','Синій','Медовий'];
+const skinNames=['Дуже світла','Світла','Золотиста','Тепла','Мідна','Темна'],physiqueNames=['Худа','Середня','Повніша'],hairNames=['Каштанове','Темне','Мідне','Золотисте'],clothesNames=['Теракота','Шавлія','Синій','Медовий'];
 function Mark(){return <span className="mark" aria-hidden="true"><span/><i/></span>}
 const deviceLocales=()=>navigator.languages?.length?navigator.languages:[navigator.language];
 const autoNames=Object.fromEntries(['uk','pl','en'].map(lang=>[lang,['female','male'].map(gender=>personaFor(gender,lang).name)]));
@@ -88,7 +90,7 @@ function App(){
    document.documentElement.dataset.contrast=String(prefs.contrast);
    document.title=translate(ui,'тихо вдома');
  },[ui,prefs.fontSize,prefs.contrast]);
- const [ageDenied,setAgeDenied]=useState(()=>stored('ageDenied',false)===true),[accepted,setAccepted]=useState(()=>stored('age',false)===true&&stored('ageDenied',false)!==true),[avatar,setAvatar]=useState(()=>normalizeAvatar(stored('avatar',null))),[draft,setDraft]=useState(()=>normalizeAvatar(stored('avatar',null))||{...initialAvatar,name:suggestedName('female',ui)});
+ const [ageDenied,setAgeDenied]=useState(()=>stored('ageDenied',false)===true),[accepted,setAccepted]=useState(()=>stored('age',false)===true&&stored('ageDenied',false)!==true),[avatar,setAvatar]=useState(()=>normalizeAvatar(stored('avatar',null))),[draft,setDraft]=useState(()=>normalizeAvatar(stored('avatar',null))||normalizeAvatar({...initialAvatar,name:suggestedName('female',ui)}));
  useEffect(()=>{if(accepted)saveOfflineAvatar(avatar)},[accepted,avatar]);
  const [view,setView]=useState(()=>stored('avatar',null)?'room':'create'),[activity,setActivity]=useState('room'),[acted,setActed]=useState(null),[panel,setPanel]=useState(null),[step,setStep]=useState(0);
  const [journal,setJournal]=useState(()=>journalEntries(stored('journal',[])));
@@ -200,14 +202,14 @@ function App(){
  useEffect(()=>{if(panel!=='chat'&&rec.current)abortRecording()},[panel]);
  useEffect(()=>()=>{clearTimeout(speakTimer.current);recognitionVersion.current++;rec.current?.abort();stopSpeech()},[]);
  function edit(k,v){setDraft(d=>({...d,[k]:v}))}
- function chooseGender(g){setDraft(d=>({...d,gender:g,name:!d.name||Object.values(autoNames).flat().includes(d.name)?suggestedName(g,ui):d.name}))}
+ function chooseGender(g){setDraft(d=>({...d,gender:g,face:d.gender===g?d.face:normalizeAppearance().face,name:!d.name||Object.values(autoNames).flat().includes(d.name)?suggestedName(g,ui):d.name}))}
  function completeActivity(item){
    const entries=recordActivity(stored('journal',[]),item.id);
    put('journal',entries);setJournal(entries);setActed(item.id);animate(item.answer,false,ui);
  }
  function clearJournal(){put('journal',[]);setJournal([])}
  function saveAvatar(){
-   const next={...draft,name:draft.name.trim()||t('Мій компаньйон')};
+   const next=normalizeAvatar({...draft,name:draft.name.trim()||t('Мій компаньйон')});
    put('avatar',next);setAvatar(next);setView('room');setActivity('room');
    if(!stored('tutorialSeen',false)){tutorialReturn.current=null;setTutorialStep(0);setPanel('tutorial');}
  }
@@ -361,13 +363,19 @@ function App(){
     {!make?<button className="ic ghost" aria-label={t('Налаштування')} onClick={e=>openPanel('settings',e)}><Settings2 size={20}/></button>:avatar?<button className="ic ghost" aria-label={t('Назад до кімнати')} onClick={()=>setView('room')}><X size={20}/></button>:<span className="tag dim">18+</span>}
   </header>
   {make&&<section className="create-heading"><span className="eyebrow"><span className="dot"/> {t('ПЕРШЕ ЗНАЙОМСТВО')}</span><h1>{t('Твій компаньйон')}</h1></section>}
-  <section className={'stage '+(make?'stage-preview':'stage-room')} aria-label={make?t('3D-перегляд персонажа'):t('3D-кімната')}><Room avatar={who} activity={make?'room':activity} speaking={speaking} speechCue={speechCue} conversation={panel==='chat'} preview={make} t={t} activityLabel={a?.title}/>
+  <section className={'stage '+(make?'stage-preview':'stage-room')} aria-label={make?t('3D-перегляд персонажа'):t('3D-кімната')}><Room avatar={who} activity={make?'room':activity} speaking={speaking} speechCue={speechCue} conversation={panel==='chat'} preview={make} faceEditor={make&&step===1} t={t} activityLabel={a?.title}/>
     {make?<div className="stage-label"><span className="live-dot"/> {t('ПЕРЕГЛЯД У 3D')}</div>:<><div className="stage-label"><span className="live-dot"/>{a?a.sub.toLocaleUpperCase(ui):t('КІМНАТА · ВЕЧІР')}</div>{a?<button className="stage-home ic" onClick={()=>setActivity('room')} aria-label={t('Повернутися до кімнати')}><ArrowLeft size={17}/></button>:null}</>}
   </section>
   {make?<section className="create-controls" aria-label={t('Зовнішність персонажа')}>
-    <div className="tabs"><button className={step===0?'on':''} aria-pressed={step===0} onClick={()=>setStep(0)}>{t('01 · Персонаж')}</button><button className={step===1?'on':''} aria-pressed={step===1} onClick={()=>setStep(1)}>{t('02 · Стиль')}</button></div>
+    <div className="tabs avatar-tabs" role="group" aria-label={t('Зовнішність персонажа')}>
+      {['01 · Персонаж','02 · Обличчя','03 · Стиль'].map((tab,i)=><button type="button" key={tab} className={step===i?'on':''} aria-pressed={step===i} onClick={()=>setStep(i)}>{t(tab)}</button>)}
+    </div>
     {step===0?<><div className="duo"><label>{t('Ім’я')}<input value={draft.name} onChange={e=>edit('name',e.target.value.slice(0,24))} placeholder={t('Ім’я персонажа')}/></label><div><span className="small-label">{t('Персонаж')}</span><div className="seg"><button className={draft.gender==='female'?'on':''} aria-pressed={draft.gender==='female'} onClick={()=>chooseGender('female')}>{t('Жінка')}</button><button className={draft.gender==='male'?'on':''} aria-pressed={draft.gender==='male'} onClick={()=>chooseGender('male')}>{t('Чоловік')}</button></div></div></div>
-      <Swatches label={t('Колір шкіри')} values={colors.skin} names={skinNames.map(t)} active={draft.skin} choose={v=>edit('skin',v)}/><button className="primary" onClick={()=>setStep(1)}>{t('Обрати стиль')} <ArrowRight size={18}/></button></>:<>
+      <Swatches label={t('Колір шкіри')} values={colors.skin} names={skinNames.map(t)} active={draft.skin} choose={v=>edit('skin',v)}/>
+      <Choices label={t('Статура')} values={physiques} names={physiqueNames.map(t)} active={draft.physique} choose={v=>edit('physique',v)}/>
+      <label className="avatar-slider height-slider"><span>{t('Зріст')}</span><output>{t('{height} см',{height:draft.height})}</output><input type="range" min={heightLimits.min} max={heightLimits.max} step={1} value={draft.height} aria-label={t('Зріст')} aria-valuetext={t('{height} см',{height:draft.height})} onChange={e=>edit('height',Number(e.target.value))}/></label>
+      <div className="custom-first-actions"><button type="button" className="plain" onClick={()=>setStep(1)}>{t('Налаштувати обличчя')}</button><button className="primary" type="button" onClick={()=>setStep(2)}>{t('Обрати стиль')} <ArrowRight size={18}/></button></div>
+    </>:step===1?<FaceEditor avatar={draft} t={t} onFace={v=>edit('face',v)} next={()=>setStep(2)}/>:<>
       <div className="style-rows"><Choices label={t('Зачіска')} values={hairOptions} names={(draft.gender==='male'?maleHairLabels:hairLabels).map(t)} active={draft.hair} choose={v=>edit('hair',v)}/><Swatches label={t('Волосся')} values={colors.hairColor} names={hairNames.map(t)} active={draft.hairColor} choose={v=>edit('hairColor',v)}/><Choices garment label={t('Вбрання')} values={outfitOptions} names={outfitLabels.map(t)} compactNames={outfitCompactLabels.map(t)} active={draft.outfit} choose={v=>edit('outfit',v)}/><Swatches label={t('Колір одягу')} values={colors.clothes} names={clothesNames.map(t)} active={draft.clothes} choose={v=>edit('clothes',v)}/></div>
       <button className="primary" onClick={saveAvatar}>{t('Увійти до кімнати')} <ArrowRight size={18}/></button></>}
   </section>:<>

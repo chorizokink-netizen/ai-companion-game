@@ -1,0 +1,68 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {BufferGeometry,Float32BufferAttribute,Group,Mesh,Points} from 'three'
+import {attachEmotionMorphs} from './emotionMorphAssets.js'
+import {attachCustomizationMorphs,CUSTOM_FACE_MORPHS} from './customizationMorphAssets.js'
+
+const attr=(values,name='')=>Object.assign(new Float32BufferAttribute(values,3),{name})
+
+function buildFixture(){
+  const geometry=new BufferGeometry()
+  geometry.setAttribute('position',attr([2,0,0,0,0,0,1,0,0]))
+  geometry.setAttribute('normal',attr([0,1,0,0,1,0,0,1,0]))
+  geometry.morphAttributes.position=[attr([0,0,0,0,.01,0,0,0,0],'Mouth_Open')]
+  geometry.morphTargetsRelative=true
+  const body=new Mesh(geometry)
+  body.name='Female_Body'
+  body.morphTargetInfluences[0]=.31
+  const normal=attr([0,.1,0,0,.2,0])
+  function pack(id,keys){
+    const g=new BufferGeometry()
+    g.setAttribute('position',attr([1,0,0,0,0,0]))
+    g.morphAttributes.position=keys.map(name=>attr([1,1,1,2,2,2],name))
+    g.morphAttributes.normal=keys.map(()=>normal)
+    const p=new Points(g)
+    p.name=id
+    return new Group().add(p)
+  }
+  return {geometry,body,actor:new Group().add(body),live:body.morphTargetInfluences,
+    customize:pack('FaceCustomizationWomanBody',Object.values(CUSTOM_FACE_MORPHS)),
+    express:pack('FaceExpressionsWomanBody',['Joy'])}
+}
+
+test('signed face customization and emotion morphs coexist and can unload in either order',()=>{
+  for(const order of ['expressions-first','customization-first']){
+    const {geometry,body,actor,live,customize,express}=buildFixture()
+    let style,emotion
+    if(order==='expressions-first'){
+      emotion=attachEmotionMorphs(actor,express)
+      emotion.set({joy:.76})
+      style=attachCustomizationMorphs(actor,customize)
+    }else{
+      style=attachCustomizationMorphs(actor,customize)
+      emotion=attachEmotionMorphs(actor,express)
+      emotion.set({joy:.76})
+    }
+    style.set({jaw:-.83,nose:1.75,age:-2})
+    assert.equal(body.morphTargetInfluences,live)
+    assert.equal(live.length,8)
+    assert.equal(live[0],.31)
+    assert.equal(live[body.morphTargetDictionary.CustomJaw],-.83)
+    assert.equal(live[body.morphTargetDictionary.CustomNose],1)
+    assert.equal(live[body.morphTargetDictionary.CustomAge],-1)
+    assert.equal(live[body.morphTargetDictionary.Joy],.76)
+    assert.deepEqual([...body.geometry.morphAttributes.position[body.morphTargetDictionary.CustomJaw].array],[0,0,0,2,2,2,1,1,1])
+    if(order==='expressions-first'){
+      emotion.dispose()
+      assert.equal(live[body.morphTargetDictionary.CustomJaw],-.83)
+      style.dispose()
+    }else{
+      style.dispose()
+      assert.equal(live[body.morphTargetDictionary.Joy],.76)
+      emotion.dispose()
+    }
+    assert.equal(body.geometry,geometry)
+    assert.deepEqual(live,[.31])
+    assert.deepEqual(body.morphTargetDictionary,{Mouth_Open:0})
+  }
+})

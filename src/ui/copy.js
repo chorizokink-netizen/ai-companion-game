@@ -3,6 +3,23 @@ import {settingsCopy} from './settings-copy.js';
 
 // Ukrainian is the source locale. UI copy is separate from user content and chat language.
 const rows = [
+ ['02 · Обличчя','02 · Twarz','02 · Face'],
+ ['03 · Стиль','03 · Styl','03 · Style'],
+ ['Налаштувати обличчя','Dostosuj twarz','Customize face'],
+ ['Готові обличчя','Gotowe twarze','Face presets'],
+ ['Збалансовані риси','Zrównoważone rysy','Balanced features'],
+ ['М’які риси','Łagodne rysy','Soft features'],
+ ['Виразні риси','Wyraziste rysy','Defined features'],
+ ['Тонкі риси','Delikatne rysy','Fine features'],
+ ['Зрілі риси','Dojrzałe rysy','Mature features'],
+ ['Форма очей','Kształt oczu','Eye shape'],
+ ['Ніс','Nos','Nose'],['Губи','Usta','Lips'],['Щелепа','Szczęka','Jaw'],['Брови','Brwi','Brows'],['Вік','Wiek','Age'],
+ ['{age} р.','{age} lat','{age} yrs'],
+ ['Статура','Budowa ciała','Build'],
+ ['Худа','Szczupła','Lean'],['Середня','Średnia','Medium'],['Повніша','Pełniejsza','Fuller'],
+ ['Зріст','Wzrost','Height'],['{height} см','{height} cm','{height} cm'],
+ ['Дуже світла','Bardzo jasna','Very fair'],['Золотиста','Złocista','Golden'],
+
  ['Що ми робили разом','Co robiliśmy razem','What we did together'],
  ['Лише на цьому пристрої: дата та назва завершеного заняття.','Tylko na tym urządzeniu: data i nazwa ukończonego zajęcia.','Only on this device: the date and name of each completed activity.'],
  ['Завершених занять ще немає.','Nie ma jeszcze ukończonych zajęć.','No completed activities yet.'],
