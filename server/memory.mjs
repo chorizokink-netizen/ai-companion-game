@@ -52,7 +52,7 @@ export function createMemory(path = ':memory:') {
   const list = db.prepare('SELECT id,kind,text,updatedAt FROM facts WHERE owner=? ORDER BY updatedAt DESC,id DESC LIMIT 100');
   const currentName = db.prepare("SELECT text FROM facts WHERE owner=? AND kind='name'");
   const insert = db.prepare(`INSERT INTO facts(owner,kind,text,fingerprint,updatedAt) VALUES(?,?,?,?,?)
-     ON CONFLICT(owner,kind,fingerprint) DO UPDATE SET text=excluded.text,updatedAt=excluded.updatedAt`);
+     ON CONFLICT(owner,kind,fingerprint) DO UPDATE SET text=excluded.text,updatedAt=excluded.updatedAt WHERE excluded.updatedAt >= facts.updatedAt`);
   const remove = db.prepare('DELETE FROM facts WHERE owner=? AND id=?');
   const clear = db.prepare('DELETE FROM facts WHERE owner=?');
   const prune = db.prepare('DELETE FROM facts WHERE owner=? AND id NOT IN (SELECT id FROM facts WHERE owner=? ORDER BY updatedAt DESC,id DESC LIMIT 100)');
@@ -64,8 +64,8 @@ export function createMemory(path = ':memory:') {
       db.exec('BEGIN');
       try {
         for (const f of facts) {
-          const fingerprint = isProfileKind(f.kind) ? '@current' : normalize(f.text);
-          insert.run(owner,f.kind,f.text,fingerprint,Date.now());
+          const fingerprint = (isProfileKind(f.kind) || f.kind === 'mood') ? '@current' : normalize(f.text);
+          insert.run(owner,f.kind,f.text,fingerprint,f.updatedAt ?? Date.now());
         }
         prune.run(owner,owner);
         db.exec('COMMIT');

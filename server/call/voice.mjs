@@ -1,0 +1,201 @@
+import { spawn } from 'node:child_process';
+import { createInterface } from 'node:readline';
+import { fileURLToPath } from 'node:url';
+
+const workerPath = fileURLToPath(new URL('./voice_worker.py', import.meta.url));
+const browser = () => ({ engine: 'browser', audio: null, durationMs: null, visemes: [], timing: 'none' });
+const idFor = value => {
+  const symbol = value?.toLowerCase().normalize('NFC') || '';
+  if (/[ааяɑɐæ]/u.test(symbol) || symbol === 'a') return 'A';
+  if (/[еєɛəɜ]/u.test(symbol) || symbol === 'e') return 'E';
+  if (/[иіїɪɨ]/u.test(symbol) || /^[iy]$/u.test(symbol)) return 'I';
+  if (/[оɔ]/u.test(symbol) || symbol === 'o') return 'O';
+  if (/[уюʊ]/u.test(symbol) || symbol === 'u') return 'U';
+  if (/[мбп]/u.test(symbol) || /^[mbp]$/u.test(symbol)) return 'MBP';
+  if (/[фвʋ]/u.test(symbol) || /^[fv]$/u.test(symbol)) return 'FV';
+  return 'SIL';
+};
+
+function compact(points, durationMs) {
+  const result = [];
+  for (const point of [{ atMs: 0, id: 'SIL' }, ...points, { atMs: durationMs, id: 'SIL' }]) {
+    const last = result.at(-1);
+    if (point.atMs > durationMs || (last && last.atMs > point.atMs)) continue;
+    if (last?.atMs === point.atMs) result.pop();
+    if (result.at(-1)?.id !== point.id || point.atMs === durationMs) result.push(point);
+  }
+  return result;
+}
+
+export function estimateVisemes(text, durationMs) {
+  const symbols = [...text.normalize('NFC')].filter(s => !/\p{M}/u.test(s));
+  const weight = s => /\s/u.test(s) ? 0.3 : /[,.!?;:—]/u.test(s) ? 1.1 : 1;
+  const total = symbols.reduce((sum, s) => sum + weight(s), 0);
+  let progress = 0;
+  return compact(symbols.map(symbol => {
+    const atMs = Math.round(progress * durationMs / total);
+    progress += weight(symbol);
+    return { atMs, id: idFor(symbol) };
+  }), durationMs);
+}
+
+function wavDuration(wav) {
+  if (wav.length < 44 || wav.toString('ascii', 0, 4) !== 'RIFF' || wav.toString('ascii', 8, 12) !== 'WAVE') {
+    throw new Error('Unsupported voice audio');
+  }
+  let rate = 0;
+  for (let offset = 12; offset + 8 <= wav.length;) {
+    const name = wav.toString('ascii', offset, offset + 4);
+    const length = wav.readUInt32LE(offset + 4);
+    if (name === 'fmt ' && length >= 16 && offset + 24 <= wav.length) rate = wav.readUInt32LE(offset + 16);
+    if (name === 'data' && rate) {
+      const ms = Math.round(1000 * Math.min(length, wav.length - offset - 8) / rate);
+      if (ms > 0) return ms;
+    }
+    offset += 8 + length + (length % 2);
+  }
+  throw new Error('No voice audio');
+}
+
+function payload(engine, text, base64, alignment, sampleRate) {
+  const durationMs = wavDuration(Buffer.from(base64, 'base64'));
+  const aligned = Array.isArray(alignment) && alignment.length > 0 && sampleRate > 0;
+  return {
+    engine, audio: { mimeType: 'audio/wav', base64 }, durationMs,
+    visemes: aligned
+      ? compact(alignment.map(([symbol, sample]) => ({
+        atMs: Math.round(sample * 1000 / sampleRate), id: idFor(symbol),
+      })), durationMs)
+      : estimateVisemes(text, durationMs),
+    timing: aligned ? 'aligned' : 'estimated',
+  };
+}
+
+function worker({ env }) {
+  const python = env.PIPER_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+  const childEnv = Object.fromEntries(
+    Object.entries(process.env).filter(([key]) => /^(?:PATH|PATHEXT|SYSTEMROOT|WINDIR|COMSPEC|TEMP|TMP|HOME|USERPROFILE|LOCALAPPDATA|LD_LIBRARY_PATH)$/i.test(key))
+  );
+  const child = spawn(python, ['-u', workerPath, env.PIPER_MODEL], {
+    stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true, env: childEnv,
+  });
+  const reader = createInterface({ input: child.stdout });
+  const pending = new Map();
+  let resolveReady;
+  let active = true;
+  let loaded = false;
+  let sequence = 0;
+  const ready = new Promise(resolve => { resolveReady = resolve; });
+  const initTimer = setTimeout(() => terminate(), 25_000);
+  initTimer.unref();
+  function terminate() {
+    if (!active) return;
+    active = false;
+    clearTimeout(initTimer);
+    resolveReady(false);
+    reader.close();
+    child.stdin.destroy();
+    child.kill();
+    for (const resolve of pending.values()) resolve(null);
+    pending.clear();
+  }
+  child.on('error', terminate);
+  child.stdin.on('error', terminate);
+  child.on('exit', terminate);
+  reader.on('line', line => {
+    let output;
+    try { output = JSON.parse(line); } catch { return terminate(); }
+    if (output.ready) {
+      loaded = true;
+      clearTimeout(initTimer);
+      resolveReady(true);
+    } else {
+      pending.get(output.id)?.(output.error ? null : output);
+    }
+  });
+  return {
+    ready, close: terminate,
+    get active() { return active; },
+    get usable() { return active && loaded; },
+    run(text, speaker, signal) {
+      if (!active || signal.aborted || pending.size >= 4) return Promise.resolve(null);
+      return new Promise(resolve => {
+        const id = ++sequence;
+        const abort = () => { resolve(null); };
+        const timeout = setTimeout(terminate, 3500);
+        timeout.unref();
+        function complete(output) {
+          clearTimeout(timeout);
+          pending.delete(id);
+          signal.removeEventListener('abort', abort);
+          resolve(output);
+        }
+        pending.set(id, complete);
+        signal.addEventListener('abort', abort, { once: true });
+        child.stdin.write(JSON.stringify({ id, text, speaker }) + '\n');
+      });
+    },
+  };
+}
+
+export function createCallVoice({ env = process.env, fetchImpl = globalThis.fetch } = {}) {
+  const mode = env.CALL_TTS || 'piper';
+  let piper;
+  let closed = false;
+  let restartAfter = 0;
+  function getPiper() {
+    if (closed || !['piper', 'cloud'].includes(mode) || !env.PIPER_MODEL) return null;
+    if (!piper?.active && Date.now() >= restartAfter) {
+      piper = worker({ env });
+      restartAfter = Date.now() + 5000;
+    }
+    return piper;
+  }
+  return {
+    warmup() { return getPiper()?.ready ?? Promise.resolve(false); },
+    close() { closed = true; piper?.close(); },
+    async synthesize({ text, language = 'uk', companion, signal, localOnly = false }) {
+      if (closed || signal?.aborted || typeof text !== 'string' || !text.trim() || text.length > 800) return browser();
+      const marko = ['male', 'mark', 'marko'].includes(companion) || companion?.gender === 'male' || companion?.type === 'male'
+        || ['mark', 'marko', 'male', 'man'].includes(companion?.id);
+      try {
+        if (mode === 'cloud' && !localOnly && env.CALL_CLOUD_TTS_API_KEY) {
+          const deadline = AbortSignal.timeout(2200);
+          const response = await fetchImpl('https://api.openai.com/v1/audio/speech', {
+            method: 'POST', redirect:'error', signal: signal ? AbortSignal.any([signal, deadline]) : deadline,
+            headers: { authorization: `Bearer ${env.CALL_CLOUD_TTS_API_KEY}`, 'content-type': 'application/json' },
+            body: JSON.stringify({
+              model: env.CALL_CLOUD_TTS_MODEL || 'gpt-4o-mini-tts', input: text, response_format: 'wav',
+              voice: (marko ? env.CALL_CLOUD_MARKO_VOICE : env.CALL_CLOUD_MIRA_VOICE) || (marko ? 'onyx' : 'nova'),
+            }),
+          });
+          if (response.ok && response.body) {
+            const chunks = [];
+            let size = 0;
+            for await (const chunk of response.body) {
+              size += chunk.length;
+              if (size > 1_850_000) throw new Error('Voice audio too large');
+              chunks.push(chunk);
+            }
+            return payload('cloud', text, Buffer.concat(chunks).toString('base64'));
+          }
+          await response.body?.cancel();
+        }
+        if ((mode === 'piper' || localOnly) && /^uk(?:[-_]|$)/i.test(language)) {
+          const local = getPiper();
+          // Do not block the first turn on a cold model. Browser speech handles
+          // this sentence while warmup finishes for the next turn.
+          if (local?.usable) {
+            const speaker = Number((marko ? env.PIPER_MARKO_SPEAKER : env.PIPER_MIRA_SPEAKER) ?? (marko ? 1 : 0));
+            const deadline = AbortSignal.timeout(1350);
+            const output = await local.run(text, speaker, signal ? AbortSignal.any([signal, deadline]) : deadline);
+            if (output) return payload('piper', text, output.base64, output.alignment, output.sampleRate);
+          }
+        }
+      } catch {
+        // A missing model, keys or service must not interrupt captions/the turn.
+      }
+      return browser();
+    },
+  };
+}

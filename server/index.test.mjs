@@ -18,7 +18,7 @@ const endpoints = {ollama:'http://127.0.0.1:11434/api/chat', openai:'https://api
 
 async function run(t, provider = 'ollama', opts = {}, fake = null) {
   const calls = [];
-  const cfg = configFromEnv({PROVIDER:provider,MODEL:'test-model',ALLOWED_ORIGINS:'http://localhost:5173,'+published,ACCESS_TOKEN:token,
+  const cfg = configFromEnv({CALL_PROVIDER:'demo',PROVIDER:provider,MODEL:'test-model',ALLOWED_ORIGINS:'http://localhost:5173,'+published,ACCESS_TOKEN:token,
     OPENAI_API_KEY:'mock-openai', ANTHROPIC_API_KEY:'mock-claude', GEMINI_API_KEY:'mock-gemini',MEMORY_DB:':memory:', ...opts});
   const app = createApp(cfg, async (url, req) => {
     calls.push([url, req.headers, JSON.parse(req.body)]);

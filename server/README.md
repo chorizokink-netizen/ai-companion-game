@@ -1,5 +1,7 @@
 # Сервер компаньйона
 
+Для нового відеодзвінка: [ключі й моделі](../docs/keys.md) та [протокол дзвінка](../docs/call-brain.md).
+
 GitHub Pages запускає гру без сервера в сценарному режимі. Локальний Node.js API не потрібен, доки не хочеш під’єднати власну модель.
 
 ## Ollama на ПК
@@ -46,3 +48,6 @@ GitHub Pages запускає гру без сервера в сценарном
 - `DELETE /api/memory/:id`: видалити факт; `DELETE /api/memory`: очистити факти цього ключа.
 
 Тести: `cd server && npm test`. Вони перевіряють реальні HTTP-маршрути, окремі бази SQLite та перезапуск, але не використовують справжніх ключів і не звертаються до платних API.
+
+## Video call brain
+See [call brain integration](../docs/call-brain.md) and [audio/visemes](../docs/visemes.md).

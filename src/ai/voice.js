@@ -153,7 +153,7 @@ function speakBrowser(line,lang,{onStart,onEnd,onError}){
   }catch{task.cancel();return false}
 }
 
-function speakWave(wave, fallback, {onStart,onEnd,onError}){
+function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock}){
   let ctx;
   try{ctx=voiceContext()}catch{return false}
   if(!ctx)return false;
@@ -203,9 +203,11 @@ function speakWave(wave, fallback, {onStart,onEnd,onError}){
       source.connect(analyser);
       analyser.connect(ctx.destination);
       source.onended=()=>{if(playback===task){task.cancel();onEnd?.()}};
-      source.start();
+      const audioStart=ctx.currentTime;
+      source.start(audioStart);
       started=true;
       onStart?.();
+      onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart));
     }catch{
       if(playback!==task)return;
       task.cancel();
@@ -215,8 +217,8 @@ function speakWave(wave, fallback, {onStart,onEnd,onError}){
   return true;
 }
 
-export function speakLine(line,lang,{onStart,onEnd,onError,wave}={}){
-  const handlers={onStart,onEnd,onError};
+export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,wave}={}){
+  const handlers={onStart,onEnd,onError,onAudioClock};
   const plugin=nativePlugin('CompanionSpeech');
   const previous=playback;
   previous?.cancel();

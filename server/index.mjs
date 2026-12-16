@@ -5,6 +5,11 @@ import { activityOf,clean,compose,demoReply,isRepeatedReply } from './character.
 import { createMemory,extractFacts,memoryOwner } from './memory.mjs';
 import { isNameQuestion,isProfileKind } from '../shared/profile-facts.mjs';
 import { blockedReply,isCrisis,isSexual,isUnderage,languageOf } from './policy.mjs';
+import { configuredProviders, warmCallModel } from './call/providers.mjs';
+import { createCallVoice } from './call/voice.mjs';
+import { callFacts, callCrisis } from './call/conversation.mjs';
+import { callSessions, recentCallCue, validCallId } from './call/session.mjs';
+import { serveCall } from './call/route.mjs';
 import {crisisMessage} from '../shared/crisis.mjs';
 
 const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -29,14 +34,19 @@ const isLocalOrigin = (origin) => {
 };
 
 export function configFromEnv(env = process.env) {
-  const provider = env.PROVIDER || 'ollama';
+  let provider = env.PROVIDER || 'ollama';
   if (!['ollama','openai','claude','gemini','demo'].includes(provider)) throw new Error('Unsupported PROVIDER');
+  const apiKey = {openai:env.OPENAI_API_KEY,claude:env.ANTHROPIC_API_KEY,gemini:env.GEMINI_API_KEY}[provider]?.trim();
+  if (!['ollama','demo'].includes(provider) && !apiKey) provider = 'demo';
   const model = clean(env.MODEL, 120) || (provider === 'ollama' ? 'qwen2.5:3b' : provider === 'demo' ? 'demo' : '');
   if (!model || !/^[\w.:-]+(?:\/[\w.:-]+)*$/.test(model)) throw new Error('Set a valid MODEL');
-  const apiKey = { openai: env.OPENAI_API_KEY, claude: env.ANTHROPIC_API_KEY, gemini: env.GEMINI_API_KEY }[provider];
   const token = env.ACCESS_TOKEN?.trim() || '';
   if (token && !/^[0-9a-f]{64}$/i.test(token)) throw new Error('ACCESS_TOKEN must be 64 hexadecimal characters');
-  if (!['ollama','demo'].includes(provider) && (!apiKey || !token)) throw new Error('Set the provider key and ACCESS_TOKEN before enabling a cloud provider');
+  const callsUseCloud = configuredProviders(env).some(p=>!['ollama','demo'].includes(p));
+  const cloudTts = env.CALL_TTS === 'cloud' && env.CALL_CLOUD_TTS_API_KEY?.trim();
+  if ((!['ollama','demo'].includes(provider) || callsUseCloud || cloudTts) && !token) {
+    throw new Error('Set ACCESS_TOKEN before enabling a cloud provider');
+  }
   const ollama = new URL(env.OLLAMA_URL || 'http://127.0.0.1:11434');
   if (!['http:', 'https:'].includes(ollama.protocol) || !LOOPBACK.has(ollama.hostname) || ollama.username || ollama.password || ollama.pathname !== '/' || ollama.search || ollama.hash) {
     throw new Error('OLLAMA_URL must be a loopback origin');
@@ -44,6 +54,9 @@ export function configFromEnv(env = process.env) {
   const origins = new Set((env.ALLOWED_ORIGINS ?? 'http://localhost:5173,http://127.0.0.1:5173').split(',').map(s => s.trim()).filter(Boolean).map(exactOrigin));
   return {
     provider, model, apiKey, token, origins, ollama: ollama.origin, host: '127.0.0.1',
+    callEnv:{...env, OLLAMA_URL:ollama.origin},
+    callCloudFirstSentenceMs:integer(env.CALL_CLOUD_FIRST_SENTENCE_MS,1200,100,1200),
+    callFirstSentenceMs:integer(env.CALL_FIRST_SENTENCE_MS,4500,0,15000),
     port: integer(env.PORT, 8787, 1, 65535),
     timeout: integer(env.PROVIDER_TIMEOUT_MS, 20000, 1000, 90000),
     perMinute: integer(env.MAX_REQUESTS_PER_MINUTE, 12, 1, 120),
@@ -119,11 +132,18 @@ async function readJson(req) {
   } catch { throw invalid(400); }
 }
 
-export function createApp(config, fetcher = fetch) {
+function appWarmup(voice) {
+  Promise.resolve().then(() => voice.warmup?.()).catch(() => {});
+}
+
+export function createApp(config, fetcher = fetch, {voice = createCallVoice({env:config.callEnv,fetchImpl:fetcher})} = {}) {
+  appWarmup(voice);
   let starts = [], inflight = 0;
   const memory = createMemory(config.memoryPath);
   const knownMinors = new Set();
   const pendingWrites = new Map();
+  const sessions = callSessions();
+  const sweepSessions = setInterval(sessions.sweep,60_000).unref();
   const app = createServer({ headersTimeout:8000, requestTimeout:12000, maxHeaderSize:8192 }, async (req, res) => {
     const origin = req.headers.origin;
     const send = (status, data, extra = {}) => {
@@ -134,7 +154,9 @@ export function createApp(config, fetcher = fetch) {
     };
     if (origin && !config.origins.has(origin)) return send(403, {error:'ORIGIN_NOT_ALLOWED'});
     const memoryMatch = /^\/api\/memory(?:\/([1-9]\d{0,14}))?$/.exec(req.url);
-    if (!memoryMatch && req.url !== '/api/chat' && req.url !== '/api/health') return send(404, {error:'NOT_FOUND'});
+    const call = req.url === '/api/call/turn';
+    const endCall = req.url === '/api/call/end';
+    if (!call && !endCall && !memoryMatch && req.url !== '/api/chat' && req.url !== '/api/health') return send(404, {error:'NOT_FOUND'});
     if (req.method === 'OPTIONS') return send(204, undefined, {
       'access-control-allow-methods':'GET, POST, DELETE, OPTIONS', 'access-control-allow-headers':'Content-Type, Authorization, X-Memory-Key',
       'access-control-max-age':'600'
@@ -155,19 +177,75 @@ export function createApp(config, fetcher = fetch) {
         if (req.method === 'GET' && !memoryMatch[1]) return send(200, {facts:memory.list(owner)});
         if (req.method === 'DELETE') {
           const deleted = memoryMatch[1] ? memory.remove(owner,Number(memoryMatch[1])) : memory.clear(owner);
+          sessions.discard(owner);
           for (const pending of pendingWrites.get(owner) ?? []) pending.cancelled = true;
           return send(200,{deleted});
         }
         return send(405,{error:'METHOD_NOT_ALLOWED'});
       } catch { return send(503,{error:'MEMORY_UNAVAILABLE'}); }
     }
-    if (req.method !== 'POST' || req.url !== '/api/chat') return send(405, {error:'METHOD_NOT_ALLOWED'});
+    if (req.method !== 'POST' || (!call && !endCall && req.url !== '/api/chat')) return send(405, {error:'METHOD_NOT_ALLOWED'});
     if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] ?? '')) return send(415, {error:'JSON_REQUIRED'});
     try {
       const input = await readJson(req);
+      if (endCall) {
+        if (!owner) return send(401,{error:'MEMORY_KEY_REQUIRED'});
+        if (!validCallId(input.callId)) return send(400,{error:'INVALID_CALL_ID'});
+        const summary=sessions.finish(owner,input.callId,facts=>memory.add(owner,facts));
+        if (summary.length) {
+          for (const pending of pendingWrites.get(owner) ?? []) {
+            for (const fact of summary) if (pending.profile.has(fact.kind)) pending.superseded.add(fact.kind);
+          }
+        }
+        return send(200,{remembered:summary.length});
+      }
+      if (call && input.callId !== undefined && !validCallId(input.callId)) return send(400,{error:'INVALID_CALL_ID'});
       const message = clean(input.message, 1200);
       if (!message) return send(400, {error:'MESSAGE_REQUIRED'});
       const language = languageOf(message,input.language);
+      if (call) {
+        const crisis = callCrisis(message);
+        const minor = !crisis && (isUnderage(message) || (owner && knownMinors.has(owner)));
+        if (minor && owner) {
+          sessions.discard(owner);
+          if (knownMinors.size < 10000) knownMinors.add(owner);
+        }
+        if (!crisis && !minor && input.adultConfirmed !== true) return send(403,{error:'ADULT_CONFIRMATION_REQUIRED'});
+        const blocked = minor ? 'underage' : (!crisis && isSexual(message) ? 'sexual' : undefined);
+        const now = Date.now();
+        starts = starts.filter(t => t > now - 60_000);
+        // Keep crisis contacts immediately available even when both TTS slots are busy.
+        const busy = inflight >= 2 || starts.length >= config.perMinute;
+        if (busy && !crisis) return send(429,{error:'TRY_AGAIN_LATER'},{'retry-after':'60'});
+        if (!busy) { starts.push(now); inflight++; }
+        try {
+          const canRemember = !crisis && !blocked && owner;
+          const fresh = !crisis && !blocked ? callFacts(message) : [];
+          const active = canRemember && input.callId ? sessions.active(owner,input.callId) : null;
+          const stored = canRemember ? memory.list(owner).filter(f=>['name','event','plan','mood'].includes(f.kind)) : [];
+          const memoryCue = active && !active.ended && !active.greeted ? recentCallCue(message,stored,language) : undefined;
+          if (active && !active.ended) {
+            active.greeted=true;
+            sessions.add(active,fresh);
+          } else if (canRemember && fresh.length && !input.callId) {
+            // v1 clients without call IDs still retain opt-in turn-level memory.
+            memory.add(owner,fresh);
+            for (const pending of pendingWrites.get(owner) ?? []) {
+              for (const fact of fresh) if (pending.profile.has(fact.kind)) pending.superseded.add(fact.kind);
+            }
+          }
+          // Fresh names/moods take priority for recall before the call ends.
+          const current = active?.facts.slice().reverse() ?? fresh.slice().reverse();
+          const all = [...current,...stored];
+          const facts = [
+            ...all.filter(f=>f.kind==='name').slice(0,1),
+            ...all.filter(f=>f.kind==='mood' && Date.now()-(f.updatedAt ?? Date.now()) <= 7*86400000).slice(0,1),
+            ...all.filter(f=>f.kind==='event' || f.kind==='plan').slice(0,4)
+          ];
+          const callVoice = busy ? {synthesize: async () => ({engine:'browser',audio:null,durationMs:null,visemes:[],timing:'none'})} : voice;
+          return await serveCall({req,res,input,message,language,facts,fresh,memoryCue,blocked,crisis,config,voice:callVoice,fetcher});
+        } finally { if (!busy) inflight--; }
+      }
       const mode = config.provider === 'demo' ? 'demo' : 'live';
       if (isCrisis(message)) return send(200, {reply:crisisMessage(language,input.crisisRegion),mode,language,crisis:true});
       if (isUnderage(message) || (owner && knownMinors.has(owner))) {
@@ -230,7 +308,7 @@ export function createApp(config, fetcher = fetch) {
       return send(code, {error:code === 413 ? 'BODY_TOO_LARGE' : code === 400 ? 'INVALID_JSON' : 'PROVIDER_UNAVAILABLE'});
     }
   });
-  app.once('close', () => memory.close());
+  app.once('close', () => { clearInterval(sweepSessions); memory.close(); voice.close?.(); });
   return app;
 }
 
@@ -239,7 +317,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const config = configFromEnv();
     const app = createApp(config);
     app.on('error', () => { console.error('Cannot open server port'); process.exitCode = 1; });
-    app.listen(config.port, config.host, () => console.log('Companion API: http://' + config.host + ':' + config.port));
+    app.listen(config.port, config.host, () => {
+      console.log('Companion API: http://' + config.host + ':' + config.port);
+      void warmCallModel(config.callEnv).catch(() => {});
+    });
   } catch (e) {
     console.error(e.message);
     process.exitCode = 1;
