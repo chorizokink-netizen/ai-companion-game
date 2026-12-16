@@ -1,3 +1,4 @@
+import {factData,recallCallValue} from './facts.mjs';
 import {CALL_CONTEXT_MESSAGES} from '../../shared/call-history.mjs';
 import { personaReply } from '../../shared/persona.mjs';
 import { dialogueIntent } from '../dialogue-copy.mjs';
@@ -67,6 +68,7 @@ export function callContext(input, message, language, facts, fresh, memoryCue) {
   const intent=dialogueIntent(message);
   let deterministic;
   if (needsBoundary(message)) deterministic = boundary[language];
+  else if ((deterministic=recallCallValue(message,facts,language))) { /* answer from a verified stored value */ }
   else if (isNameQuestion(message) || identityQuestion.test(message)) deterministic = baseline();
   else if (moodQuestion.test(message)) {
     const text = moodCopy[language][known('mood')];
@@ -81,7 +83,7 @@ export function callContext(input, message, language, facts, fresh, memoryCue) {
   const cue=memoryCue ? {kind:memoryCue.kind,text:memoryCue.kind==='mood' ? moodCopy[language][memoryCue.text] : memoryCue.text} : undefined;
   const persona={
     gender:input.companion?.gender,language,scene:activity.id==='room'?'':activity.scene,memoryCue:cue,
-    facts:facts.filter(f=>f.kind==='name')
+    facts:factData(facts)
   };
   const history=(Array.isArray(input.history) ? input.history : []).slice(-CALL_CONTEXT_MESSAGES).flatMap(turn=>{
     const role=turn?.role==='user' ? 'user' : ['assistant','companion','bot'].includes(turn?.role) ? 'assistant' : null;

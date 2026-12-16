@@ -237,7 +237,7 @@ test('slow cloud first sentence aborts, and Ollama can still generate its own fu
   assert.equal(finish(f).mode,'live');
 });
 
-test('call ID buffers opt-in summary until hang-up, preserves it across restart, recalls once and supports deletion',async t=>{
+test('call ID stores opt-in facts during the call, preserves it across restart, recalls once and supports deletion',async t=>{
   const dir=await mkdtemp(join(tmpdir(),'brain-summary-'));
   let server;
   t.after(async()=>{
@@ -250,15 +250,15 @@ test('call ID buffers opt-in summary until hang-up, preserves it across restart,
   await all(server.post(input('Мене звати Ліна. Мені тривожно. У мене завтра співбесіда.',{callId}),headers));
   await all(server.post(input('Планую піти в кіно.',{callId}),headers));
   await all(server.post(input('Мене звати Марко.',{callId})));
-  assert.deepEqual(await (await server.memory(key)).json(),{facts:[]});
+  assert.equal((await (await server.memory(key)).json()).facts.length,5);
   assert.equal((await server.end(callId)).status,401);
   assert.deepEqual(await (await server.end(callId,other)).json(),{remembered:0});
-  assert.deepEqual(await (await server.end(callId,key)).json(),{remembered:4});
+  assert.deepEqual(await (await server.end(callId,key)).json(),{remembered:5});
   assert.deepEqual(await (await server.end(callId,key)).json(),{remembered:0});
   await server.close();
   server=await start(t,{env});
   const {facts}=await (await server.memory(key)).json();
-  assert.deepEqual(facts.map(f=>f.kind).sort(),['event','mood','name','plan']);
+  assert.deepEqual(facts.map(f=>f.kind).sort(),['call_interview','event','mood','name','plan']);
   const cue=reply(await all(server.post(input('Привіт!',{callId:next}),headers)));
   assert.match(cue,/співбесіда/u);
   assert.doesNotMatch(reply(await all(server.post(input('Привіт!',{callId:next}),headers))),/співбесіда/u);

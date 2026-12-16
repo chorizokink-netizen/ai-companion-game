@@ -16,6 +16,27 @@ const echoCandidates = (lines, language) => {
     .filter(line=>line.split(' ').length>=3));
 };
 
+
+const leadLines=[
+ [/сп[іи]вб[еі]с|інтерв/iu,'Ти зараз думаєш про співбесіду.'],
+ [/звільнен|робот|проєкт/iu,'Здається, це важлива для тебе справа.'],
+ [/кіш|киц|кот|собак|вихован/iu,'Цікаво послухати про твого улюбленця.'],
+ [/велос|кол[іиоь]+р/iu,'Здається, ти говориш про свій велосипед.'],
+ [/десерт|пиріг|солодк/iu,'Ти говориш про щось смачне.'],
+ [/сумно|засмут|розчар|важко|тривож/iu,'Схоже, зараз тобі непросто з цим.'],
+ [/пощаст|вигра|зраді|ура[!,]|нарешті/iu,'Схоже, це було приємним сюрпризом.'],
+ [/планую|завтра|прогулян|піти/iu,'Ти вже трохи обміркував цей план.'],
+ [/чай|какао/iu,'Чай і какао дають різний настрій.'],
+ [/спав|виспав|відпоч/iu,'Добре, що є час перепочити.'],
+ [/зір|зорі|неб[оа]/iu,'Ти говориш про нічне небо.'],
+ [/радіо|музик|слухати/iu,'Цікаво, що ти зараз слухаєш.'],
+ [/фотогра|акварел|малюва/iu,'Звучить як нагода спробувати щось творче.'],
+ [/книжк|чита/iu,'Вибір книжки теж залежить від настрою.'],
+ [/картопл|снідан|приготув/iu,'Здається, ти обираєш, що приготувати.'],
+ [/друга|подруг|зустрі/iu,'Ти говориш про важливу для тебе зустріч.'],
+];
+const contextualLine=message=>leadLines.find(([re])=>re.test(message))?.[1];
+
 export async function serveCall({req,res,input,message,language,facts,fresh,memoryCue,blocked,crisis,config,voice,fetcher}) {
   const stop = new AbortController();
   const signal = stop.signal;
@@ -41,11 +62,11 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
   let queue = Promise.resolve();
   let queueError;
   const companion = input.companion?.gender === 'male' ? 'male' : 'female';
-  const sendSentence = async text => {
+  const sendSentence = async (text,lead=false) => {
     const seq = count++;
     const acceptedMs=Math.round(performance.now()-turnStarted);
     reaction ??= callReaction(message,text,{opening:input.opening===true,blocked,crisis});
-    await emit({type:'sentence',seq,text,mood:reaction.mood,...(seq===0 && reaction.gesture ? {gesture:reaction.gesture} : {})});
+    await emit({type:'sentence',seq,text,...(lead?{contextualLead:true}:{}),mood:reaction.mood,...(seq===0 && reaction.gesture ? {gesture:reaction.gesture} : {})});
     queue = queue.then(async () => {
       signal.throwIfAborted();
       const piperStart=performance.now();
@@ -58,7 +79,7 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
         await fillerWrite;
       }
       const timing=input.measureLatency===true?{latency:{acceptedMs,firstDeltaMs,synthesisMs:Math.round(performance.now()-piperStart)}}:{};
-      await emit({...audio,type:'audio',seq,...timing});
+      await emit({...audio,type:'audio',seq,...(lead?{contextualLead:true}:{}),...timing});
     }).catch(err => { queueError = err; stop.abort(); });
   };
   const emitLocal = async text => {
@@ -81,7 +102,8 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
         await emitLocal(ctx.deterministic);
       } else {
         const providers = configuredProviders(env);
-        if (input.filler === true && language === 'uk' && providers[0] !== 'demo') {
+        const lead=input.contextualLead===true&&language==='uk'&&input.opening!==true&&providers[0]!=='demo'?contextualLine(message):undefined;
+        if (input.filler === true && !lead && language === 'uk' && providers[0] !== 'demo') {
           const elapsed=Number.isFinite(input.elapsedSinceSpeechMs)?Math.max(0,Math.min(1200,input.elapsedSinceSpeechMs)):0;
           fillerTimer=setTimeout(()=>{
             if (answerReady || signal.aborted) return;
@@ -95,13 +117,16 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
         const seen = new Set();
         const echoes = echoCandidates([message,...ctx.messages.filter(x=>x.role==='assistant').slice(-3).map(x=>x.content)],language);
         let questions = 0, priorText='';
+        if(lead&&!echoes.has(normalize(lead))){seen.add(normalize(lead));await sendSentence(lead,true);}
+        const leadCount=count;
         let maxChunks=MAX_SENTENCES;
         // The cloud chain shares one first-sentence clock. Failures before any
         // spoken text may fall through. Never splice two answers together.
         const cloudStarted = performance.now();
         for (const provider of providers) {
           if (provider === 'demo') {
-            await emitLocal(ctx.local());
+            if(!leadCount)await emitLocal(ctx.local());
+            else {const [part]=new Intl.Segmenter(localeTags[language],{granularity:'sentence'}).segment(ctx.local());if(part?.segment?.trim())await sendSentence(part.segment.trim());}
             break;
           }
           const first = new AbortController();
@@ -120,11 +145,11 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
                 yield delta;
               }
             }
-            if (!count) firstDeltaMs=undefined;
-            for await (const sentence of streamSentences(timedDeltas(),language,{firstWords:12})) {
+            if (count===leadCount) firstDeltaMs=undefined;
+            for await (const sentence of streamSentences(timedDeltas(),language,{firstWords:input.contextualLead===true?8:12})) {
               const text = sentence.replace(/[*_`#]/gu,'').replace(/\s+/gu,' ').trim();
               upstreamSignal.throwIfAborted();
-              if (cloud && count===0 && performance.now()-cloudStarted >= config.callCloudFirstSentenceMs) {
+              if (cloud && count===leadCount && performance.now()-cloudStarted >= config.callCloudFirstSentenceMs) {
                 first.abort();
                 upstreamSignal.throwIfAborted();
               }
@@ -144,14 +169,14 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
               if (text.includes('?')) questions++;
               mode = 'live';
               clearTimeout(timer);
-              if (!count && !/[.!?…][”»'"]*$/u.test(text)) maxChunks++;
+              if (count===leadCount && !/[.!?…][”»'"]*$/u.test(text)) maxChunks++;
               await sendSentence(text);
               priorText=text;
               if (count >= maxChunks) break;
             }
-          } catch { signal.throwIfAborted(); interrupted = count>0; }
+          } catch { signal.throwIfAborted(); interrupted = count>leadCount; }
           finally { clearTimeout(timer); attempt.abort(); }
-          if (count) break;
+          if (count>leadCount) break;
           fallback = first.signal.aborted ? 'latency' : 'provider';
         }
       }

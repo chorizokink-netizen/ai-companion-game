@@ -1,3 +1,4 @@
+import {isCallValueSlot} from './call/facts.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
@@ -64,7 +65,7 @@ export function createMemory(path = ':memory:') {
       db.exec('BEGIN');
       try {
         for (const f of facts) {
-          const fingerprint = (isProfileKind(f.kind) || f.kind === 'mood') ? '@current' : normalize(f.text);
+          const fingerprint = (isProfileKind(f.kind) || isCallValueSlot(f.kind) || f.kind === 'mood') ? '@current' : normalize(f.text);
           insert.run(owner,f.kind,f.text,fingerprint,f.updatedAt ?? Date.now());
         }
         prune.run(owner,owner);

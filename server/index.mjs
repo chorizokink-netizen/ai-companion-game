@@ -1,3 +1,4 @@
+import {selectCallFacts,utteranceFacts} from './call/facts.mjs';
 import { createServer } from 'node:http';
 import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath,pathToFileURL } from 'node:url';
@@ -238,28 +239,23 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
         if (!busy) { starts.push(now); inflight++; }
         try {
           const canRemember = !crisis && !blocked && owner;
-          const fresh = !crisis && !blocked ? callFacts(message) : [];
+          const fresh = !crisis && !blocked && !input.opening ? [...callFacts(message),...utteranceFacts(message,language)] : [];
           const active = canRemember && input.callId ? sessions.active(owner,input.callId) : null;
-          const stored = canRemember ? memory.list(owner).filter(f=>['name','event','plan','mood','interest'].includes(f.kind)) : [];
+          const stored = canRemember ? memory.list(owner) : [];
           const memoryCue = active && !active.ended && !active.greeted ? recentCallCue(message,stored,language) : undefined;
           if (active && !active.ended) {
             active.greeted=true;
             sessions.add(active,fresh);
-          } else if (canRemember && fresh.length && !input.callId) {
-            // v1 clients without call IDs still retain opt-in turn-level memory.
+          }
+          if (canRemember && fresh.length && (!input.callId || (active && !active.ended))) {
+            // Persist only opt-in structured facts, never even a short transcript.
             memory.add(owner,fresh);
             for (const pending of pendingWrites.get(owner) ?? []) {
               for (const fact of fresh) if (pending.profile.has(fact.kind)) pending.superseded.add(fact.kind);
             }
           }
-          // Fresh names/moods take priority for recall before the call ends.
-          const current = active?.facts.slice().reverse() ?? fresh.slice().reverse();
-          const all = [...current,...stored];
-          const facts = [
-            ...all.filter(f=>f.kind==='name').slice(0,1),
-            ...all.filter(f=>f.kind==='mood' && Date.now()-(f.updatedAt ?? Date.now()) <= 7*86400000).slice(0,1),
-            ...all.filter(f=>f.kind==='event' || f.kind==='plan').slice(0,4)
-          ];
+          const current = active?.facts.slice().reverse() ?? [];
+          const facts = selectCallFacts(current,stored,message);
           const callVoice = busy ? {synthesize: async () => ({engine:'browser',audio:null,durationMs:null,visemes:[],timing:'none'})} : voice;
           return await serveCall({req,res,input,message,language,facts,fresh,memoryCue,blocked,crisis,config,voice:callVoice,fetcher});
         } finally { if (!busy) inflight--; }

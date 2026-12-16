@@ -29,13 +29,14 @@ test('call memory cue is data and does not instruct a fabricated callback',()=>{
   assert.doesNotMatch(prompt('female')[0].content,/previousCall/u);
 });
 
-test('model can see a detail after six newer exchanges without retaining unbounded history',()=>{
-  const past=Array.from({length:18},(_,i)=>({role:i%2?'assistant':'user',content:'Спостереження '+i}));
-  past[4]={role:'user',content:'Мій велосипед фіолетовий.'};
-  const {messages,localMessages}=callContext({companion:{gender:'female'},history:past},'Якого кольору мій велосипед?','uk',[],[]);
-  for(const rows of [messages,localMessages]){
-    assert.equal(rows.length,16);
-    assert.equal(rows[1].content,'Мій велосипед фіолетовий.');
-    assert.equal(rows.at(-1).role,'user');
-  }
+
+test('retains the eight newest dialogue messages plus isolated selected fact data',()=>{
+ const history=Array.from({length:18},(_,i)=>({role:i%2?'assistant':'user',content:'Спостереження '+i}));
+ const {messages,localMessages}=callContext({companion:{gender:'female'},history},'Розкажи щось.','uk',[{kind:'call_bike',text:'фіолетовий'}],[]);
+ for(const rows of [messages,localMessages]){
+   assert.equal(rows.length,10);
+   assert.equal(rows[1].content,'Спостереження 10');
+   assert.match(rows[0].content,/фіолетовий/u);
+   assert.equal(rows.at(-1).role,'user');
+ }
 });

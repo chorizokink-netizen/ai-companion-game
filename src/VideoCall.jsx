@@ -236,7 +236,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
          const result=await runCallTurn(target,{
            message:opening?hello[lang]:phrase,opening,language:lang,adultConfirmed:true,crisisRegion:safety||'other',
            companion:{gender:avatar.gender},history:c.history.slice(-CALL_CONTEXT_MESSAGES),callId:c.id,
-           ...(!opening?{filler:true,lastFiller:c.lastFiller,elapsedSinceSpeechMs:Math.round(performance.now()-speechEndedAt)}:{}),
+           ...(!opening?{filler:true,contextualLead:true,lastFiller:c.lastFiller,elapsedSinceSpeechMs:Math.round(performance.now()-speechEndedAt)}:{}),
          },{
            signal:networkSignal,speak:speakFromServer,stop:()=>{browserSpeech.current=null;head.current?.stop();stopSpeech()},
            onEvent(event){
