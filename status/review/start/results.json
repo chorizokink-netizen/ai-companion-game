@@ -1,5 +1,5 @@
 {
-  "url": "http://127.0.0.1:4190/",
+  "url": "http://127.0.0.1:4173/ai-companion-game/",
   "engine": "Chromium 140 mobile profiles, CDP CPU ×4, warm with network disabled; no physical iPhone",
   "results": [
     {
@@ -7,14 +7,14 @@
       "gender": "female",
       "cold": {
         "ms": {
-          "boot-start": 179,
-          "poster-paint": 432,
-          "avatar-bytes-ready": 482,
-          "main-ready": 720,
-          "avatar-model-ready": 1243,
-          "avatar-first-frame": 1975,
-          "wave-first-frame": 1975,
-          "wave-hand-visible": 2088
+          "boot-start": 111,
+          "poster-paint": 240,
+          "avatar-bytes-ready": 280,
+          "main-ready": 464,
+          "avatar-model-ready": 1123,
+          "avatar-first-frame": 1803,
+          "wave-first-frame": 1803,
+          "wave-hand-visible": 1907
         },
         "errors": [],
         "responses": [
@@ -32,24 +32,24 @@
       },
       "warm": {
         "ms": {
-          "boot-start": 128,
-          "poster-paint": 156,
-          "avatar-bytes-ready": 245,
-          "main-ready": 469,
-          "avatar-model-ready": 898,
-          "avatar-first-frame": 1651,
-          "wave-first-frame": 1652,
-          "wave-hand-visible": 1750
+          "boot-start": 43,
+          "poster-paint": 100,
+          "avatar-bytes-ready": 206,
+          "main-ready": 366,
+          "avatar-model-ready": 988,
+          "avatar-first-frame": 1885,
+          "wave-first-frame": 1885,
+          "wave-hand-visible": 1982
         },
         "errors": [],
         "responses": [
           {
-            "path": "mira.glb",
+            "path": "call-background.webp",
             "sw": true,
             "status": 200
           },
           {
-            "path": "call-background.webp",
+            "path": "mira.glb",
             "sw": true,
             "status": 200
           }
@@ -61,14 +61,14 @@
       "gender": "male",
       "cold": {
         "ms": {
-          "boot-start": 118,
-          "poster-paint": 168,
-          "avatar-bytes-ready": 220,
-          "main-ready": 457,
-          "avatar-model-ready": 843,
-          "avatar-first-frame": 1408,
-          "wave-first-frame": 1408,
-          "wave-hand-visible": 1527
+          "boot-start": 115,
+          "poster-paint": 172,
+          "avatar-bytes-ready": 273,
+          "main-ready": 477,
+          "avatar-model-ready": 1006,
+          "avatar-first-frame": 1723,
+          "wave-first-frame": 1723,
+          "wave-hand-visible": 1844
         },
         "errors": [],
         "responses": [
@@ -86,14 +86,14 @@
       },
       "warm": {
         "ms": {
-          "boot-start": 122,
-          "poster-paint": 160,
-          "avatar-bytes-ready": 235,
-          "main-ready": 434,
-          "avatar-model-ready": 868,
-          "avatar-first-frame": 1561,
-          "wave-first-frame": 1561,
-          "wave-hand-visible": 1665
+          "boot-start": 49,
+          "poster-paint": 104,
+          "avatar-bytes-ready": 223,
+          "main-ready": 414,
+          "avatar-model-ready": 1233,
+          "avatar-first-frame": 2186,
+          "wave-first-frame": 2186,
+          "wave-hand-visible": 2287
         },
         "errors": [],
         "responses": [
@@ -115,14 +115,14 @@
       "gender": "female",
       "cold": {
         "ms": {
-          "boot-start": 122,
-          "poster-paint": 168,
-          "avatar-bytes-ready": 227,
-          "main-ready": 448,
-          "avatar-model-ready": 841,
-          "avatar-first-frame": 1566,
-          "wave-first-frame": 1566,
-          "wave-hand-visible": 1669
+          "boot-start": 111,
+          "poster-paint": 200,
+          "avatar-bytes-ready": 316,
+          "main-ready": 486,
+          "avatar-model-ready": 974,
+          "avatar-first-frame": 1784,
+          "wave-first-frame": 1784,
+          "wave-hand-visible": 1888
         },
         "errors": [],
         "responses": [
@@ -140,13 +140,14 @@
       },
       "warm": {
         "ms": {
-          "boot-start": 80,
-          "poster-paint": 180,
-          "avatar-bytes-ready": 255,
-          "main-ready": 461,
-          "avatar-model-ready": 851,
-          "avatar-first-frame": 1586,
-          "wave-first-frame": 1586
+          "boot-start": 66,
+          "poster-paint": 132,
+          "avatar-bytes-ready": 246,
+          "main-ready": 382,
+          "avatar-model-ready": 949,
+          "avatar-first-frame": 1887,
+          "wave-first-frame": 1887,
+          "wave-hand-visible": 1997
         },
         "errors": [],
         "responses": [
@@ -168,14 +169,14 @@
       "gender": "male",
       "cold": {
         "ms": {
-          "boot-start": 172,
-          "poster-paint": 220,
-          "avatar-bytes-ready": 272,
-          "main-ready": 467,
-          "avatar-model-ready": 877,
-          "avatar-first-frame": 1542,
-          "wave-first-frame": 1542,
-          "wave-hand-visible": 1653
+          "boot-start": 109,
+          "poster-paint": 168,
+          "avatar-bytes-ready": 262,
+          "main-ready": 422,
+          "avatar-model-ready": 988,
+          "avatar-first-frame": 2317,
+          "wave-first-frame": 2317,
+          "wave-hand-visible": 2451
         },
         "errors": [],
         "responses": [
@@ -193,14 +194,14 @@
       },
       "warm": {
         "ms": {
-          "boot-start": 128,
-          "poster-paint": 168,
-          "avatar-bytes-ready": 238,
-          "main-ready": 432,
-          "avatar-model-ready": 897,
-          "avatar-first-frame": 1851,
-          "wave-first-frame": 1852,
-          "wave-hand-visible": 1972
+          "boot-start": 60,
+          "poster-paint": 156,
+          "avatar-bytes-ready": 268,
+          "main-ready": 484,
+          "avatar-model-ready": 1231,
+          "avatar-first-frame": 2812,
+          "wave-first-frame": 2812,
+          "wave-hand-visible": 2966
         },
         "errors": [],
         "responses": [

@@ -27,6 +27,7 @@ function offlineRelease() {
       const source=html.toString();
       const bootstrap=source.match(/<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/);
       if(!bootstrap)throw Error('Startup entry bundle missing');
+      if(/<link\b[^>]*rel="modulepreload"/i.test(source))throw Error('The consent shell must not preload a JavaScript chunk before age confirmation');
       const bundle=await readFile(resolve(out,bootstrap[1]),'utf8');
       const dir=posix.dirname(bootstrap[1]);
       const code=bundle.replace(/(["'])\.\/([A-Za-z0-9_-]+\.(?:js|css))\1/g,(_,quote,file)=>quote+dir+'/'+file+quote);
@@ -93,23 +94,17 @@ function offlineRelease() {
 // Add renderer switches at build time without forking TalkingHead's
 // animation, cameras, audio, or viseme implementation.
 function talkingHeadRendererOptions(){
-  const fbx="import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';";
-  const draco="import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';";
   const target='new THREE.WebGLRenderer({ antialias: true, alpha: true })';
   const environment=/const pmremGenerator = new THREE\.PMREMGenerator\( this\.renderer \);[\s\S]*?this\.scene\.environment = pmremGenerator\.fromScene\( new RoomEnvironment\(\) \)\.texture;/;
   return {name:'talkinghead-renderer-options',enforce:'pre',transform(code,id){
     if(!id.replaceAll('\\','/').includes('/@met4citizen/talkinghead/modules/talkinghead.mjs'))return;
-    if(!code.includes(target)||!code.includes(fbx)||!code.includes(draco)||!environment.test(code)||!code.includes('await loader.loadAsync( avatar.url, onprogress )'))throw Error('TalkingHead renderer options need review after dependency upgrade');
-    return {code:code.replace(fbx,'').replace(draco,'')
-      .replaceAll('const loader = new FBXLoader();', "const { FBXLoader } = await import('three/addons/loaders/FBXLoader.js'); const loader = new FBXLoader();")
-      .replace('const dracoLoader = new DRACOLoader();', "const { DRACOLoader } = await import('three/addons/loaders/DRACOLoader.js'); const dracoLoader = new DRACOLoader();")
-      .replace(target,"new THREE.WebGLRenderer({ antialias: this.opt.modelAntialias !== false, alpha: this.opt.modelAlpha !== false, powerPreference: 'high-performance' })")
+    if(!code.includes(target)||!environment.test(code)||!code.includes('await loader.loadAsync( avatar.url, onprogress )'))throw Error('TalkingHead renderer options need review after dependency upgrade');
+    return {code:code.replace(target,"new THREE.WebGLRenderer({ antialias: this.opt.modelAntialias !== false, alpha: this.opt.modelAlpha !== false, powerPreference: 'high-performance' })")
       .replace('await loader.loadAsync( avatar.url, onprogress )',
         "avatar.gltf ?? await loader.loadAsync(avatar.url, onprogress)")
       .replace(environment,block=>"if (this.opt.modelEnvironment !== false) { "+block+" pmremGenerator.dispose(); }"),map:null};
   }};
 }
 export default defineConfig({base:'./',plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100,rollupOptions:{output:{manualChunks(id){
-  if(/\/(FBXLoader|DRACOLoader)\.js$/.test(id))return;
   if(/\/node_modules\/(three|@met4citizen\/talkinghead)\//.test(id))return 'avatar-engine';
 }}}}});

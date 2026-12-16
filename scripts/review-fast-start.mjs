@@ -95,4 +95,4 @@ try{
 const run={url,engine:'Chromium 140 mobile profiles, CDP CPU ×4, warm with network disabled; no physical iPhone',results};
 await writeFile(folder+'/results.json',JSON.stringify(run,null,2)+'\n');
 console.log(JSON.stringify(run,null,2));
-if(results.some(r=>r.cold.errors.length||r.warm.errors.length||r.cold.ms['avatar-first-frame']>3000||r.warm.ms['avatar-first-frame']>1500))process.exitCode=1;
+if(results.some(r=>r.cold.errors.length||r.warm.errors.length||!Number.isFinite(r.cold.ms['avatar-first-frame'])||!Number.isFinite(r.warm.ms['avatar-first-frame'])||r.cold.ms['avatar-first-frame']>3000||r.warm.ms['avatar-first-frame']>1500))process.exitCode=1;

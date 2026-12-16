@@ -5,5 +5,5 @@ export function portraitSource(avatar){
   if(!posters){
     try{posters=JSON.parse(document.getElementById('boot-posters').textContent)}catch{}
   }
-  return posters?.[gender]??new URL('status/review/avatars-v10/'+(gender==='male'?'marko':'mira')+'-front.jpg',document.baseURI).href;
+  return posters?.[gender]??new URL('avatars/'+(gender==='male'?'marko':'mira')+'-poster.webp',document.baseURI).href;
 }
