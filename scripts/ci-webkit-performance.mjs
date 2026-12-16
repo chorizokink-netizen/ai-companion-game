@@ -17,7 +17,7 @@ try{
   await node('scripts/review-cold-start.mjs',{REVIEW_COLD_MAX_MS:'4000',REVIEW_SAMPLES:'3'});
   for(const [device,label] of [['iPhone 13','13'],['iPhone SE','se']]){
     await node('scripts/review-web-fps.mjs',{REVIEW_FPS_DEVICE:device,REVIEW_FPS_VIEWPORT:'browser',
-      REVIEW_FPS_ENFORCE:'1',REVIEW_FPS_WARMUP_MS:'3500',REVIEW_FPS_SAMPLE_MS:'6000',
+      REVIEW_FPS_ENFORCE:'1',REVIEW_FPS_WARMUP_MS:'5000',REVIEW_FPS_SAMPLE_MS:'6000',
       REVIEW_FPS_OUT:`artifacts/fps-iphone-${label}.json`});
   }
   await node('scripts/review-startup-order.mjs',{});

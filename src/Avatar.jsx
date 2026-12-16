@@ -130,7 +130,7 @@ function homeFabricFinish(mat){
 
 // The Blender groom's atlas and vertex tint are achromatic. Keep the
 // selected sRGB dye as the albedo; don't lift dark swatches toward white.
-function hairFinish(mat){
+function hairFinish(mat,fast=false){
   mat.roughness=.91
   mat.metalness=0
   mat.envMapIntensity=.22
@@ -146,13 +146,13 @@ function hairFinish(mat){
           diffuseColor *= vec4(vec3(fiber * mix(1.0, 0.76, brightDye)), strand.a);
         #endif
       `)
-      .replace('#include <lights_fragment_end>',`
+    if(!fast)shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>',`
         #include <lights_fragment_end>
         reflectedLight.directSpecular *= .28;
         reflectedLight.indirectSpecular *= .22;
       `)
   }
-  mat.customProgramCacheKey=()=> 'hair-pigment-v7'
+  mat.customProgramCacheKey=()=>fast?'hair-pigment-lambert':'hair-pigment-v7'
 }
 
 function dyeFinish(mat){
@@ -220,7 +220,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,multisample,groo
     mat.alphaToCoverage=multisample
     node.material=mat
     node.frustumCulled=false
-    if(!fastLighting)hairFinish(mat)
+    hairFinish(mat,fastLighting)
     ownedMaterials.push(mat);tints.hair.push(mat)
   }
   const fitted=outfit.scene.getObjectByName(outfitSpec.fittedSkinMesh)
@@ -243,6 +243,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,multisample,groo
       const copy=surface(m)
       ownedMaterials.push(copy);if(slot)tints[slot].push(copy)
       if(slot==='skin'&&!fastLighting)skinFinish(copy)
+      if(slot==='clothes'&&fastLighting)dyeFinish(copy)
       if(slot==='clothes'&&!fastLighting){
         if(outfitSpec.fittedSkinMesh.endsWith('_home'))homeFabricFinish(copy)
         else dyeFinish(copy)

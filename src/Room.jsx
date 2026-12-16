@@ -356,7 +356,7 @@ function Scene({avatar,activity,speaking,preview,world,roomAllowed,onFirstFrame,
     {world&&!preview&&activity==='movie'&&<MovieScreen/>}
     {world&&contactShade&&['room','cook','paint'].includes(activity)&&
       <ContactShade anchor={manifest.room.anchors[activities[activity].anchor].position}/>}
-    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={!world} greeting={activity==='room'&&world} lowDetail={world&&lowDetail} fastLighting={!world&&fastLighting}/>
+    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={!world} greeting={activity==='room'&&world} lowDetail={world&&lowDetail} fastLighting={fastLighting}/>
     <Ready notify={onFirstFrame}/>
     <CapturePortrait avatar={avatar} enabled={!world&&!fastLighting}/>
   </>
@@ -430,7 +430,7 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
         <MobileFrameBudget enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
         <Frame settings={settings} revision={revision}/><Lights preview={!world} movie={world&&!preview&&activity==='movie'}/>
         <Suspense fallback={null}>
-          <Scene avatar={avatar} activity={activity} speaking={speaking} preview={preview} world={world} roomAllowed={roomAllowed&&wantsRoom} onFirstFrame={onFirstFrame} onLoaded={onLoaded} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80} fastLighting={touch&&!fullLighting}/>
+          <Scene avatar={avatar} activity={activity} speaking={speaking} preview={preview} world={world} roomAllowed={roomAllowed&&wantsRoom} onFirstFrame={onFirstFrame} onLoaded={onLoaded} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80} fastLighting={(!world&&touch&&!fullLighting)||(world&&mobileRoom&&pixelRatio<=.68)}/>
         </Suspense>
         {world&&!preview&&<StaticRoomPass revision={revision}/>}
       </Canvas>
