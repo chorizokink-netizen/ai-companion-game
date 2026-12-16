@@ -12,6 +12,7 @@ for(let i=0;i<frames;i++)wave.writeInt16LE(Math.round(Math.sin(i/rate*2*Math.PI*
 await mkdir(out,{recursive:true});
 const browser=await webkit.launch();
 try{
+ for(const [cast, name] of [['mira','Міра'],['marko','Марко']]){
  const page=await browser.newPage({...devices['iPhone 13'],viewport:{width:390,height:844},deviceScaleFactor:1,locale:'uk-UA',serviceWorkers:'block'});
  const errors=[];
  page.on('pageerror',err=>errors.push(err.stack||String(err)));
@@ -47,9 +48,9 @@ try{
  const button=name=>page.getByRole('button',{name,exact:true});
  const active=page.locator('main[data-call-screen=active]');
  const canvas=page.locator('[data-avatar-ready=true] canvas');
- const snap=name=>page.screenshot({path:out+'/'+name+'.png',scale:'css'});
+ const snap=name=>page.screenshot({path:out+'/'+cast+'-'+name+'.png',scale:'css'});
  await page.goto(url);
- await button('Мені є 18').tap();await button('Міра').tap();
+ await button('Мені є 18').tap();await button(name).tap();
  await expect(canvas).toBeVisible({timeout:15000});
  await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-hand-visible').length>0,undefined,{timeout:10000});
  await snap('01-greeting');
@@ -73,5 +74,7 @@ try{
  await page.waitForTimeout(300);
  await snap('03-speaking');
  expect(errors).toEqual([]);
- console.log('Four 390 × 844 call screenshots saved.');
+ await page.close();
+ }
+ console.log('Eight 390 × 844 call screenshots saved.');
 }finally{await browser.close()}

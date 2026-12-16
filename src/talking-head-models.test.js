@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 
 for(const gender of ['female','male'])test(gender+' call GLB has the rig and mouth shapes needed by TalkingHead',async()=>{
- const file=await readFile(new URL('../public/talkinghead/'+gender+'.glb',import.meta.url));
+ const file=await readFile(new URL('../public/avatars/'+(gender==='male'?'marko':'mira')+'.glb',import.meta.url));
  assert.equal(file.readUInt32LE(0),0x46546c67);
- assert(file.length<1_100_000,'mobile avatar byte budget');
+ assert(file.length<1_800_000,'source avatar byte budget');
  const length=file.readUInt32LE(12);
  const json=JSON.parse(file.subarray(20,20+length).toString('utf8'));
  const bones=new Set(json.nodes.map(n=>n.name));

@@ -55,7 +55,7 @@ function offlineRelease() {
       const modelHashes = Object.fromEntries(Object.entries(m.files).map(([file, info])=>[modelUrl(file),info.sha256]));
       const callModels={};
       for(const sex of ['female','male']){
-        const file='talkinghead/'+sex+'.glb', path=resolve(out,file);
+        const file='avatars/'+(sex==='male'?'marko':'mira')+'.glb', path=resolve(out,file);
         await compactTalkingHead(path);
         const sha=digest(await readFile(path));
         callModels[sex]=file+'?v='+sha.slice(0,12);

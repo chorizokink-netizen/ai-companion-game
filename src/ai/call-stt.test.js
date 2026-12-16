@@ -9,6 +9,7 @@ test('voice detection triggers barge-in before upload, waits nine quiet 20ms fra
  for(let i=0;i<6;i++)gate.push(silence);
  gate.push(speech);assert.equal(pumping.length,0);
  gate.push(speech);assert.deepEqual(pumping,['start']);
+ gate.push(speech);
  for(let i=0;i<8;i++)gate.push(silence);
  assert.deepEqual(pumping,['start']);
  gate.push(silence);
@@ -18,6 +19,10 @@ test('voice detection triggers barge-in before upload, waits nine quiet 20ms fra
  assert.equal(v.getUint16(34,true),16);
  assert.equal(v.getUint32(40,true),file.byteLength-44);
  assert(v.getInt16(44+4*320*2,true)>2000);
+ gate.push(speech);gate.push(speech);
+ for(let i=0;i<9;i++)gate.push(silence);
+ assert.equal(pumping.length,3);
+ assert.equal(pumping.at(-1),'start');
 });
 
 test('server fallback starts only on unmute, interrupts playback before transcription, cancels and drops stale text',async()=>{

@@ -1,6 +1,6 @@
 import {endpoint} from './server.js';
 
-const RATE=16000, BLOCK_MS=20, PRE=6, END=9, MAX=600;
+const RATE=16000, BLOCK_MS=20, PRE=6, END=9, MAX=600, MIN_VOICED=3;
 export function callWav(frames,sourceRate){
   const count=frames.reduce((n,f)=>n+f.length,0);
   const samples=new Float32Array(count);
@@ -22,7 +22,7 @@ export function callWav(frames,sourceRate){
 }
 
 export function callVoiceGate({onStart,onEnd,isPlaying=()=>false}){
-  let noise=.002, lead=[], speech=null, attack=0, release=0;
+  let noise=.002, lead=[], speech=null, attack=0, release=0, voiced=0;
   return {push(frame){
     let energy=0;for(let i=0;i<frame.length;i++)energy+=frame[i]*frame[i];
     const level=Math.sqrt(energy/frame.length);
@@ -31,15 +31,16 @@ export function callVoiceGate({onStart,onEnd,isPlaying=()=>false}){
       if(!loud&&!isPlaying())noise=Math.min(.025,noise*.96+level*.04);
       lead.push(frame);if(lead.length>PRE)lead.shift();
       attack=loud?attack+1:0;
-      if(attack>=2){speech=lead;lead=[];release=0;onStart();}
+      if(attack>=2){speech=lead;lead=[];release=0;voiced=attack;onStart();}
       return;
     }
-    speech.push(frame);release=loud?0:release+1;
+    speech.push(frame);if(loud)voiced++;release=loud?0:release+1;
     if(release>=END||speech.length>=MAX){
-      const ended=speech;
-      speech=null;lead=[];attack=0;release=0;
-      // Preserve the tail in the WAV, while avoiding a new utterance for background silence.
-      onEnd(ended);
+      const ended=speech, audible=voiced>=MIN_VOICED;
+      speech=null;lead=[];attack=0;release=0;voiced=0;
+      // Two loud frames stop playback immediately; a little more evidence is
+      // needed before shipping an utterance, so an isolated click sends no WAV.
+      if(audible)onEnd(ended);
     }
   }};
 }

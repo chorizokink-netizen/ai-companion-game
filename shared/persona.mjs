@@ -5,7 +5,7 @@ const profiles = {
     en:{name:'Mira',bio:'Mira likes watercolours, quiet films and black tea.',interests:'watercolours and black tea',film:'My Neighbor Totoro',meal:'mushroom risotto',day:'In my fictional room, the rain softened everything beyond the window today, so I tried painting it in watercolours.'}
   },
   male: {
-    uk:{name:'Марк',bio:'Марк любить старі саундтреки й настільні ігри.',interests:'старі саундтреки й настільні ігри',film:'Незрівнянний містер Фокс',meal:'деруни',day:'У моїй вигаданій кімнаті сьогодні я перебрав старі саундтреки й згадав, як добре вони пасують до настільних ігор.'},
+    uk:{name:'Марко',bio:'Марко любить старі саундтреки й настільні ігри.',interests:'старі саундтреки й настільні ігри',film:'Незрівнянний містер Фокс',meal:'деруни',day:'У моїй вигаданій кімнаті сьогодні я перебрав старі саундтреки й згадав, як добре вони пасують до настільних ігор.'},
     pl:{name:'Mark',bio:'Mark lubi stare ścieżki dźwiękowe i gry planszowe.',interests:'stare ścieżki dźwiękowe i gry planszowe',film:'Fantastyczny pan Lis',meal:'placki ziemniaczane',day:'W moim fikcyjnym pokoju przeglądałem dziś stare ścieżki dźwiękowe. Niektóre świetnie pasują do gier planszowych.'},
     en:{name:'Mark',bio:'Mark likes old soundtracks and board games.',interests:'old soundtracks and board games',film:'Fantastic Mr. Fox',meal:'potato pancakes',day:'In my fictional room, I went through some old soundtracks today and found a few that would make good background music for a board game.'}
   }

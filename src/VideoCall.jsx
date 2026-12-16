@@ -67,7 +67,8 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  function onHead(next){
    head.current=next;
    const item=browserSpeech.current;
-   if(next&&item?.at)next.browserStart(item.text,item.lang,item.at);
+   if(item?.clock)next?.serverStart(item);
+   else if(item?.at)next?.browserStart(item.text,item.lang,item.at);
  }
  function speakLocal(text,lang){
    // The existing controller owns speech recognition and echo suppression.
@@ -79,13 +80,23 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    const playWithoutHead=(wave)=>{
      if(opts.signal?.aborted)return;
      // Playing the real server WAV need not wait for the renderer to finish loading.
+     const item={text,lang,at:null};
      const spoken=speakLine(text,lang,{...opts,wave,
        onStart(){
-         if(!wave){browserSpeech.current={text,lang,at:performance.now()};head.current?.browserStart(text,lang)}
+         item.at=performance.now();browserSpeech.current=item;
+         head.current?.browserStart(text,lang,item.at);
          opts.onStart?.();
        },
-       onBoundary(index){if(!wave)head.current?.browserBoundary(index)},
-       onEnd(){browserSpeech.current=null;head.current?.browserEnd();opts.onEnd?.()},
+       onAudioClock(clock,durationMs){
+         Object.assign(item,{clock,durationMs,track:opts.talkingHead,cues:opts.visemeCues});
+         head.current?.serverStart(item);
+         opts.onAudioClock?.(clock);
+       },
+       onBoundary(index){if(!item.clock)head.current?.browserBoundary(index)},
+       onEnd(){
+         if(browserSpeech.current===item)browserSpeech.current=null;
+         try{head.current?.browserEnd()}finally{opts.onEnd?.()}
+       },
        onError(){setNeedsSound(true)}
      });
      if(!spoken){setNeedsSound(true);opts.onEnd?.()}
@@ -138,7 +149,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
            message:opening?hello[lang]:phrase,language:lang,adultConfirmed:true,crisisRegion:safety||'other',
            companion:{gender:avatar.gender},history:c.history.slice(-8),callId:c.id,
          },{
-           signal:networkSignal,speak:speakFromServer,stop:()=>{head.current?.stop();stopSpeech()},
+           signal:networkSignal,speak:speakFromServer,stop:()=>{browserSpeech.current=null;head.current?.stop();stopSpeech()},
            onEvent(event){
              if(!valid())return;
              if(event.type==='start'){

@@ -5,7 +5,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {devices,expect,webkit} from '@playwright/test';
 
 const profiles=process.env.CALL_DEVICE?[process.env.CALL_DEVICE]:['iPhone 13','iPhone SE'];
-const avatars=process.env.CALL_AVATAR?[process.env.CALL_AVATAR]:['Міра','Марк'];
+const avatars=process.env.CALL_AVATAR?[process.env.CALL_AVATAR]:['Міра','Марко'];
 const site=process.env.CALL_URL||'http://127.0.0.1:4175/ai-companion-game/';
 const artifacts=process.env.CALL_ARTIFACTS||'artifacts';
 await mkdir(artifacts,{recursive:true});
@@ -219,7 +219,7 @@ try{
      return {fps:+(1000*frames.count/frames.elapsed).toFixed(2),rafFps:+(1000*frames.ticks/frames.elapsed).toFixed(2),
        dpr:frames.widths.map(width=>+(width/el.clientWidth).toFixed(2))};
    });
-   const label=(profile==='iPhone SE'?'se':'13')+'-'+(avatar==='Марк'?'mark':'mira');
+   const label=(profile==='iPhone SE'?'se':'13')+'-'+(avatar==='Марко'?'mark':'mira');
    await writeFile(artifacts+'/fps-iphone-'+label+'.json',JSON.stringify({profile,avatar,...sample,physicalIPhoneVerified:false},null,2)+'\n');
    console.log(JSON.stringify({profile,avatar,...sample,streamedTurns:turns.length,noErrors:!errors.length}));
    expect(sample.fps,profile+' '+avatar+' visible call draws per second').toBeGreaterThanOrEqual(30);
