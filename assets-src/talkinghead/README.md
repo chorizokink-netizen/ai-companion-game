@@ -55,6 +55,21 @@ weights under movement. Mira's bob uses a feathered root underlayer with
 fractional vertex coverage; the masked fringe is tucked behind that transition. The close-up framing excludes the
 hands, but the wider gesture shot still shows the working hand.
 
+## Portrait v4
+
+The original bob and crop remain intact behind the forehead. Their old
+masked tips are recessed behind a thin, fitted alpha transition; Mira has
+individually sculpted swept locks and both models have short tapered fibers
+on the scalp. Marko's shorter edge uses a smaller mesh to preserve the
+1.8 MB budget.
+
+Both mouths retain the v3 motion and use twenty distinct crown shells,
+individual warm enamel shades, darker gingival bands, and a darker matte
+tongue. Mira's cheek blush, soft sub-cheekbone shading, and subtle pore
+pattern are baked in Blender into the existing albedo UVs; the complementary
+tangent normal also gives the pores relief in PBR viewers. The albedo detail
+does not depend on a particular viewer's lighting or normal-map support.
+
 ## Reproduce
 
 From the repository root, with the regular npm dependencies installed:

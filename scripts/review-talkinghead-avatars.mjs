@@ -224,7 +224,7 @@ try{
       h.setFixedValue('mouthSmile',0)
       for(const [tag,name] of Object.entries({a:'viseme_aa',o:'viseme_O',m:'viseme_PP'})){
         for(const n of names)h.setFixedValue(n,n===name ? .92 : 0)
-        for(let j=0;j<60;j++){
+        for(let j=0;j<145;j++){
           const others=Math.max(...names.filter(n=>n!==name).map(n=>window.weight(n)))
           if(window.weight(name)>.89&&others<.022)break
           await wait(45)
