@@ -153,6 +153,7 @@ export function createCallVoice({ env = process.env, fetchImpl = globalThis.fetc
   }
   return {
     warmup() { return getPiper()?.ready ?? Promise.resolve(false); },
+    get piperReady() { return piper?.usable === true; },
     close() { closed = true; piper?.close(); },
     async synthesize({ text, language = 'uk', companion, signal, localOnly = false }) {
       if (closed || signal?.aborted || typeof text !== 'string' || !text.trim() || text.length > 800) return browser();

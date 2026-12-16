@@ -10,6 +10,7 @@ import { createCallVoice } from './call/voice.mjs';
 import { callFacts, callCrisis } from './call/conversation.mjs';
 import { callSessions, recentCallCue, validCallId } from './call/session.mjs';
 import { serveCall } from './call/route.mjs';
+import { PAGES_ORIGIN, authorizedTunnel, callTunnelMethod, installTunnelSocket, tunnelPreflight, validTunnelToken } from './call/tunnel.mjs';
 import {crisisMessage} from '../shared/crisis.mjs';
 
 const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -42,25 +43,29 @@ export function configFromEnv(env = process.env) {
   if (!model || !/^[\w.:-]+(?:\/[\w.:-]+)*$/.test(model)) throw new Error('Set a valid MODEL');
   const token = env.ACCESS_TOKEN?.trim() || '';
   if (token && !/^[0-9a-f]{64}$/i.test(token)) throw new Error('ACCESS_TOKEN must be 64 hexadecimal characters');
+  const tunnelToken = env.CALL_TUNNEL_TOKEN;
+  if (tunnelToken !== undefined && !validTunnelToken(tunnelToken)) {
+    throw new Error('CALL_TUNNEL_TOKEN needs at least 43 base64url characters from a secure generator');
+  }
   const callsUseCloud = configuredProviders(env).some(p=>!['ollama','demo'].includes(p));
   const cloudTts = env.CALL_TTS === 'cloud' && env.CALL_CLOUD_TTS_API_KEY?.trim();
-  if ((!['ollama','demo'].includes(provider) || callsUseCloud || cloudTts) && !token) {
+  if ((!['ollama','demo'].includes(provider) || callsUseCloud || cloudTts) && !token && !tunnelToken) {
     throw new Error('Set ACCESS_TOKEN before enabling a cloud provider');
   }
   const ollama = new URL(env.OLLAMA_URL || 'http://127.0.0.1:11434');
   if (!['http:', 'https:'].includes(ollama.protocol) || !LOOPBACK.has(ollama.hostname) || ollama.username || ollama.password || ollama.pathname !== '/' || ollama.search || ollama.hash) {
     throw new Error('OLLAMA_URL must be a loopback origin');
   }
-  const origins = new Set((env.ALLOWED_ORIGINS ?? 'http://localhost:5173,http://127.0.0.1:5173').split(',').map(s => s.trim()).filter(Boolean).map(exactOrigin));
+  const origins = tunnelToken ? new Set([PAGES_ORIGIN]) : new Set((env.ALLOWED_ORIGINS ?? 'http://localhost:5173,http://127.0.0.1:5173').split(',').map(s => s.trim()).filter(Boolean).map(exactOrigin));
   return {
-    provider, model, apiKey, token, origins, ollama: ollama.origin, host: '127.0.0.1',
+    provider, model, apiKey, token, tunnelToken, origins, ollama: ollama.origin, host: '127.0.0.1',
     callEnv:{...env, OLLAMA_URL:ollama.origin},
     callCloudFirstSentenceMs:integer(env.CALL_CLOUD_FIRST_SENTENCE_MS,1200,100,1200),
     callFirstSentenceMs:integer(env.CALL_FIRST_SENTENCE_MS,4500,0,15000),
     port: integer(env.PORT, 8787, 1, 65535),
     timeout: integer(env.PROVIDER_TIMEOUT_MS, 20000, 1000, 90000),
     perMinute: integer(env.MAX_REQUESTS_PER_MINUTE, 12, 1, 120),
-    memoryPath: env.MEMORY_DB || fileURLToPath(new URL('./data/memory.db', import.meta.url))
+    memoryPath: tunnelToken ? ':memory:' : (env.MEMORY_DB || fileURLToPath(new URL('./data/memory.db', import.meta.url)))
   };
 }
 
@@ -153,6 +158,21 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
       res.end(data === undefined ? undefined : JSON.stringify(data));
     };
     if (origin && !config.origins.has(origin)) return send(403, {error:'ORIGIN_NOT_ALLOWED'});
+    if (config.tunnelToken) {
+      const method = callTunnelMethod(req.url);
+      if (!method) return send(404,{error:'NOT_FOUND'});
+      if (req.method === 'OPTIONS') {
+        const cors = tunnelPreflight(req,method);
+        return cors ? send(204,undefined,cors) : send(403,{error:'PREFLIGHT_NOT_ALLOWED'});
+      }
+      if (!authorizedTunnel(req.headers.authorization,config.tunnelToken)) return send(401,{error:'PAIRING_REQUIRED'});
+      if (req.method !== method) return send(405,{error:'METHOD_NOT_ALLOWED'},{allow:method});
+      if (req.url === '/api/call/health') {
+        return send(200,{ok:true,transport:'websocket',piperReady:voice.piperReady === true});
+      }
+      // A paired public call never associates requests with the private database.
+      if (req.url === '/api/call/end') return send(200,{remembered:0});
+    }
     const memoryMatch = /^\/api\/memory(?:\/([1-9]\d{0,14}))?$/.exec(req.url);
     const call = req.url === '/api/call/turn';
     const endCall = req.url === '/api/call/end';
@@ -166,10 +186,10 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
     const proxied = ['forwarded','x-forwarded-for','x-forwarded-host','x-forwarded-proto','cf-connecting-ip','cf-ray','via']
       .some(header => req.headers[header] !== undefined);
     const localDirect = localHost && !proxied && (!origin || isLocalOrigin(origin));
-    if ((config.token && !equalToken(req.headers.authorization, config.token)) || (!config.token && !localDirect)) {
+    if (!config.tunnelToken && ((config.token && !equalToken(req.headers.authorization, config.token)) || (!config.token && !localDirect))) {
       return send(401, {error:'ACCESS_TOKEN_REQUIRED'});
     }
-    const owner = memoryOwner(req.headers['x-memory-key']);
+    const owner = config.tunnelToken ? null : memoryOwner(req.headers['x-memory-key']);
     if (req.method === 'GET' && req.url === '/api/health') return send(200, {ok:true,mode:config.provider === 'demo' ? 'demo' : 'live'});
     if (memoryMatch) {
       if (!owner) return send(401, {error:'MEMORY_KEY_REQUIRED'});
@@ -308,6 +328,7 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
       return send(code, {error:code === 413 ? 'BODY_TOO_LARGE' : code === 400 ? 'INVALID_JSON' : 'PROVIDER_UNAVAILABLE'});
     }
   });
+  if (config.tunnelToken) installTunnelSocket(app,{token:config.tunnelToken,maxBodyBytes:MAX_BODY_BYTES});
   app.once('close', () => { clearInterval(sweepSessions); memory.close(); voice.close?.(); });
   return app;
 }
