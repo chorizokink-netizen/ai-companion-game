@@ -1,0 +1,102 @@
+const clamp = (x, min = 0, max = 1) => Math.min(max, Math.max(min, x))
+const smooth = (a, b, x) => {
+  const t = clamp((x - a) / (b - a))
+  return t * t * (3 - 2 * t)
+}
+const blend = (from, to, elapsed, speed) => from + (to - from) * (1 - Math.exp(-elapsed / speed))
+const pulse = (t, up, hold, down) => smooth(0, up, t) * (1 - smooth(hold, down, t))
+
+/** Ambient micro-motions layered over the authored skeleton. All angles are radians. */
+export function createFaceMotion(random = Math.random) {
+  const state = {
+    blinkLeft: 0, blinkRight: 0, gazeX: 0, gazeY: 0, breath: 0,
+    smile: 0, open: 0, wide: 0, round: 0, source: 'idle', level: 0,
+  }
+  let t = 0, nextBlink = 3 + random() * 3, blinkAt = -1
+  let nextGaze = 0.8 + random() * 1.4, lookX = 0, lookY = 0
+  let greetingAt = -10, speakingAt = 0, lastSource = 'idle'
+  function step(elapsed, speech, reduced = false) {
+    const dt = clamp(Number(elapsed) || 0, 0, .25)
+    t += dt
+    if (t >= nextBlink) {
+      blinkAt = nextBlink
+      nextBlink += 3 + random() * 3
+    }
+    state.blinkLeft = pulse(t - blinkAt, .074, .146, .268)
+    state.blinkRight = pulse(t - blinkAt - .009, .074, .146, .268)
+    if (t >= nextGaze) {
+      lookX = (.5 - random()) * .089
+      lookY = (.55 - random()) * .059
+      nextGaze = t + .92 + random() * 2.45
+    }
+    state.gazeX = blend(state.gazeX, reduced ? 0 : lookX, dt, .085)
+    state.gazeY = blend(state.gazeY, reduced ? 0 : lookY, dt, .093)
+    state.breath = reduced ? 0 : .5 - .5 * Math.cos(Math.PI * 2 * t / 4.65)
+    const source = speech?.source ?? 'idle'
+    const level = clamp(Number(speech?.level) || 0)
+    if (source !== 'idle' && lastSource === 'idle') speakingAt = t
+    state.level = level
+    state.source = source
+    lastSource = source
+    // Attack follows the waveform; the slightly slower release prevents chatter.
+    const expected = level > .009 ? Math.pow(level, .74) * .70 : 0
+    state.open = blend(state.open, expected, dt, expected > state.open ? .039 : .093)
+    const vowel = Math.sin((t - speakingAt) * 13.4 + Math.sin((t - speakingAt) * 7.3) * .91)
+    state.wide = state.open * (.17 + .25 * smooth(-.75, .8, vowel))
+    state.round = state.open * (.095 + .32 * smooth(-.8, .68, -vowel))
+    state.smile = .48 * pulse(t - greetingAt, .41, 1.32, 2.14) * (1 - .66 * state.open)
+    return state
+  }
+  return {state, step, greet(){greetingAt = t}}
+}
+
+const channels = {
+  Blink_Left: 'blinkLeft', Blink_Right: 'blinkRight',
+  Mouth_Open: 'open', Mouth_Wide: 'wide', Mouth_Round: 'round', Smile: 'smile',
+}
+/** Three's updateMorphTargets() rebuilds aliases from unnamed accessors.
+ * Keep the semantic aliases GLTFLoader gathered from extras.targetNames. */
+export function replaceFittedSkin(body, fitted, expected = []) {
+  const aliases = fitted.morphTargetDictionary
+  const authored = body.morphTargetDictionary
+  body.geometry = fitted.geometry
+  body.updateMorphTargets()
+  const n = body.morphTargetInfluences?.length ?? 0
+  if (expected.length !== n || !n) return
+  const usable = dictionary => expected.every(name =>
+    Number.isInteger(dictionary?.[name]) && dictionary[name] >= 0 && dictionary[name] < n)
+  body.morphTargetDictionary = usable(aliases) ? {...aliases} : usable(authored) ? {...authored}
+    : Object.fromEntries(expected.map((name, i) => [name, i]))
+}
+
+export function collectFaceBindings(scene) {
+  const bindings = []
+  scene.traverse(mesh => {
+    if (!mesh.morphTargetDictionary || !mesh.morphTargetInfluences) return
+    const keys = Object.entries(channels)
+      .filter(([name]) => Number.isInteger(mesh.morphTargetDictionary[name]))
+      .map(([name, value]) => [mesh.morphTargetDictionary[name], value])
+    if (keys.length) bindings.push([mesh.morphTargetInfluences, keys, keys.map(([i]) => mesh.morphTargetInfluences[i])])
+  })
+  return bindings
+}
+
+export function restoreFaceBindings(bindings) {
+  for (const [weights, keys, base] of bindings)
+    for (let i=0;i<keys.length;i++) weights[keys[i][0]] = base[i]
+}
+
+export function sampleFaceBindings(bindings) {
+  for (const [weights, keys, base] of bindings)
+    for (let i=0;i<keys.length;i++) base[i] = weights[keys[i][0]]
+}
+
+export function applyFaceMotion(bindings, frame, speaking, talkClip, greet) {
+  const speechOwnsMouth = speaking || talkClip || frame.source !== 'idle' || frame.open > .009
+  for (const [weights, keys] of bindings) for (const [index, channel] of keys) {
+    if (channel === 'blinkLeft' || channel === 'blinkRight') weights[index] = frame[channel]
+    else if (channel === 'smile') {
+      if (greet || speechOwnsMouth) weights[index] = frame.smile
+    } else if (speechOwnsMouth) weights[index] = frame[channel]
+  }
+}

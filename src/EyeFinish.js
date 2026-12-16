@@ -1,8 +1,25 @@
+import {Vector3} from 'three'
+
+/** One shared skinned mesh contains both eyeballs. Its fitted geometry gives
+ * the two actual socket pivots; tiny rotations retain the lid fit. */
+export function eyePivots(geometry) {
+  const pos=geometry.getAttribute('position')
+  const min=[new Vector3(Infinity,Infinity,Infinity),new Vector3(Infinity,Infinity,Infinity)]
+  const max=[new Vector3(-Infinity,-Infinity,-Infinity),new Vector3(-Infinity,-Infinity,-Infinity)]
+  const point=new Vector3()
+  for(let i=0;i<pos.count;i++){
+    point.fromBufferAttribute(pos,i)
+    const side=point.x<0?0:1
+    min[side].min(point);max[side].max(point)
+  }
+  return min.map((v,i)=>v.add(max[i]).multiplyScalar(.5))
+}
+
 /**
  * MakeHuman's CC0 eye atlas already has radial iris fibers and capillaries.
  * Keep that detail and the original skinned eyes; adjust only their optical finish.
  */
-export function finishEyeMaterial(source,male) {
+export function finishEyeMaterial(source,male,gaze,pivots) {
   const mat=source.clone()
   mat.roughness=.47
   mat.metalness=0
@@ -10,8 +27,30 @@ export function finishEyeMaterial(source,male) {
   mat.envMapIntensity=.36
   mat.clearcoat=.32
   mat.clearcoatRoughness=.19
-  mat.customProgramCacheKey=()=> 'companion-eye-finish-v5-'+(male?'umber':'sage')
+  mat.customProgramCacheKey=()=> 'companion-eye-finish-v7-'+(male?'umber':'sage')+(gaze?'-gaze':'')
   mat.onBeforeCompile=shader=>{
+    if(gaze&&pivots?.every(p=>Number.isFinite(p.x))){
+      shader.uniforms.companionGaze=gaze
+      shader.uniforms.companionEyeLeft={value:pivots[0]}
+      shader.uniforms.companionEyeRight={value:pivots[1]}
+      shader.vertexShader=shader.vertexShader
+        .replace('#include <common>',`#include <common>
+          uniform vec2 companionGaze;
+          uniform vec3 companionEyeLeft, companionEyeRight;
+          vec3 eyeTurn(vec3 p) {
+            vec2 s=sin(companionGaze),c=cos(companionGaze);
+            vec3 q=vec3(c.x*p.x + s.x*p.z, p.y, c.x*p.z - s.x*p.x);
+            return vec3(q.x,c.y*q.y - s.y*q.z,c.y*q.z + s.y*q.y);
+          }`)
+        .replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
+          objectNormal=eyeTurn(objectNormal);
+          #ifdef USE_TANGENT
+            objectTangent=eyeTurn(objectTangent);
+          #endif`)
+        .replace('#include <begin_vertex>',`#include <begin_vertex>
+          vec3 eyeSocket=position.x<0. ? companionEyeLeft : companionEyeRight;
+          transformed=eyeSocket+eyeTurn(position-eyeSocket);`)
+    }
     shader.fragmentShader=shader.fragmentShader
       .replace('#include <map_fragment>',`
         float ocularIris = 0.0;

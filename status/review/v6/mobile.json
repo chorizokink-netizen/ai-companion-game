@@ -1,0 +1,88 @@
+{
+  "browser": "Playwright WebKit 26.0",
+  "phone": "iPhone 13 profile, no physical iPhone test for this build",
+  "coldConditions": "Independent empty browser contexts, HTTP cache disabled, service worker blocked; counts all GLB traffic through first room scene. Saved-avatar flow preseeds only age, language and avatar selection; first-visit flow (when included) uses the normal age gate and editor.",
+  "results": [
+    {
+      "gender": "woman",
+      "flow": "saved",
+      "readyMs": 11515,
+      "coldGLBBytes": 6627660,
+      "maxBytes": 9420000,
+      "withinBudget": true,
+      "resources": [
+        {
+          "file": "room.glb",
+          "bytes": 3928716,
+          "status": 200
+        },
+        {
+          "file": "outfit-woman-home.glb",
+          "bytes": 600472,
+          "status": 200
+        },
+        {
+          "file": "woman.glb",
+          "bytes": 2098472,
+          "status": 200
+        }
+      ],
+      "recoveredAborts": [],
+      "errors": []
+    },
+    {
+      "gender": "man",
+      "flow": "saved",
+      "readyMs": 13286,
+      "coldGLBBytes": 6564476,
+      "maxBytes": 9420000,
+      "withinBudget": true,
+      "resources": [
+        {
+          "file": "room.glb",
+          "bytes": 3928716,
+          "status": 200
+        },
+        {
+          "file": "outfit-man-home.glb",
+          "bytes": 559988,
+          "status": 200
+        },
+        {
+          "file": "man.glb",
+          "bytes": 2075772,
+          "status": 200
+        }
+      ],
+      "recoveredAborts": [],
+      "errors": []
+    },
+    {
+      "gender": "woman",
+      "flow": "first visit",
+      "readyMs": 13047,
+      "coldGLBBytes": 6627660,
+      "maxBytes": 9420000,
+      "withinBudget": true,
+      "resources": [
+        {
+          "file": "woman.glb",
+          "bytes": 2098472,
+          "status": 200
+        },
+        {
+          "file": "outfit-woman-home.glb",
+          "bytes": 600472,
+          "status": 200
+        },
+        {
+          "file": "room.glb",
+          "bytes": 3928716,
+          "status": 200
+        }
+      ],
+      "recoveredAborts": [],
+      "errors": []
+    }
+  ]
+}

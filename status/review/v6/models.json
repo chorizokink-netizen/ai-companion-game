@@ -1,0 +1,270 @@
+{
+  "parser": "App-compatible Three.js GLTFLoader + EXT_meshopt decoder; real texture decode with sharp",
+  "imagesChecked": 44,
+  "maxTexture": 1024,
+  "lightmapped": 136,
+  "characters": [
+    {
+      "sex": "woman",
+      "clips": {
+        "idle": {
+          "duration": 4.800000190734863,
+          "tracks": 159,
+          "faceTracks": 3
+        },
+        "talk": {
+          "duration": 4.199999809265137,
+          "tracks": 159,
+          "faceTracks": 3
+        },
+        "walk": {
+          "duration": 1.2999999523162842,
+          "tracks": 159,
+          "faceTracks": 3
+        },
+        "sit_sofa": {
+          "duration": 5,
+          "tracks": 159,
+          "faceTracks": 3
+        },
+        "watch_movie": {
+          "duration": 5.800000190734863,
+          "tracks": 159,
+          "faceTracks": 3
+        },
+        "cook": {
+          "duration": 4.800000190734863,
+          "tracks": 159,
+          "faceTracks": 3
+        },
+        "paint": {
+          "duration": 5.400000095367432,
+          "tracks": 159,
+          "faceTracks": 3
+        },
+        "board_game": {
+          "duration": 5.599999904632568,
+          "tracks": 159,
+          "faceTracks": 3
+        },
+        "drink_tea": {
+          "duration": 5.699999809265137,
+          "tracks": 159,
+          "faceTracks": 3
+        },
+        "wave": {
+          "duration": 3.4000000953674316,
+          "tracks": 159,
+          "faceTracks": 3
+        }
+      },
+      "styles": {
+        "crop": {
+          "mesh": "Hair_F_Crop",
+          "triangles": 4426,
+          "meshes": 1,
+          "maskMaterials": 1,
+          "normalMaterials": 1
+        },
+        "sweep": {
+          "mesh": "Hair_F_Sweep",
+          "triangles": 4426,
+          "meshes": 1,
+          "maskMaterials": 1,
+          "normalMaterials": 1
+        },
+        "bob": {
+          "mesh": "Hair_F_Bob",
+          "triangles": 4426,
+          "meshes": 1,
+          "maskMaterials": 1,
+          "normalMaterials": 1
+        },
+        "tied": {
+          "mesh": "Hair_F_Tied",
+          "triangles": 5608,
+          "meshes": 1,
+          "maskMaterials": 1,
+          "normalMaterials": 1
+        }
+      },
+      "outfits": {
+        "home": {
+          "triangles": 18939,
+          "morphNames": [
+            "Blink_Left",
+            "Blink_Right",
+            "Mouth_Open",
+            "Mouth_Wide",
+            "Mouth_Round",
+            "Smile"
+          ]
+        },
+        "sweater": {
+          "triangles": 16061,
+          "morphNames": [
+            "Blink_Left",
+            "Blink_Right",
+            "Mouth_Open",
+            "Mouth_Wide",
+            "Mouth_Round",
+            "Smile"
+          ]
+        },
+        "formal": {
+          "triangles": 16343,
+          "morphNames": [
+            "Blink_Left",
+            "Blink_Right",
+            "Mouth_Open",
+            "Mouth_Wide",
+            "Mouth_Round",
+            "Smile"
+          ]
+        },
+        "sport": {
+          "triangles": 16435,
+          "morphNames": [
+            "Blink_Left",
+            "Blink_Right",
+            "Mouth_Open",
+            "Mouth_Wide",
+            "Mouth_Round",
+            "Smile"
+          ]
+        }
+      }
+    },
+    {
+      "sex": "man",
+      "clips": {
+        "idle": {
+          "duration": 4.800000190734863,
+          "tracks": 160,
+          "faceTracks": 4
+        },
+        "talk": {
+          "duration": 4.199999809265137,
+          "tracks": 160,
+          "faceTracks": 4
+        },
+        "walk": {
+          "duration": 1.2999999523162842,
+          "tracks": 160,
+          "faceTracks": 4
+        },
+        "sit_sofa": {
+          "duration": 5,
+          "tracks": 160,
+          "faceTracks": 4
+        },
+        "watch_movie": {
+          "duration": 5.800000190734863,
+          "tracks": 160,
+          "faceTracks": 4
+        },
+        "cook": {
+          "duration": 4.800000190734863,
+          "tracks": 160,
+          "faceTracks": 4
+        },
+        "paint": {
+          "duration": 5.400000095367432,
+          "tracks": 160,
+          "faceTracks": 4
+        },
+        "board_game": {
+          "duration": 5.599999904632568,
+          "tracks": 160,
+          "faceTracks": 4
+        },
+        "drink_tea": {
+          "duration": 5.699999809265137,
+          "tracks": 160,
+          "faceTracks": 4
+        },
+        "wave": {
+          "duration": 3.4000000953674316,
+          "tracks": 160,
+          "faceTracks": 4
+        }
+      },
+      "styles": {
+        "crop": {
+          "mesh": "Hair_M_Crop",
+          "triangles": 4132,
+          "meshes": 1,
+          "maskMaterials": 1,
+          "normalMaterials": 1
+        },
+        "sweep": {
+          "mesh": "Hair_M_Sweep",
+          "triangles": 4342,
+          "meshes": 1,
+          "maskMaterials": 1,
+          "normalMaterials": 1
+        },
+        "bob": {
+          "mesh": "Hair_M_Bob",
+          "triangles": 4342,
+          "meshes": 1,
+          "maskMaterials": 1,
+          "normalMaterials": 1
+        },
+        "tied": {
+          "mesh": "Hair_M_Tied",
+          "triangles": 4342,
+          "meshes": 1,
+          "maskMaterials": 1,
+          "normalMaterials": 1
+        }
+      },
+      "outfits": {
+        "home": {
+          "triangles": 19547,
+          "morphNames": [
+            "Blink_Left",
+            "Blink_Right",
+            "Mouth_Open",
+            "Mouth_Wide",
+            "Mouth_Round",
+            "Smile"
+          ]
+        },
+        "sweater": {
+          "triangles": 16204,
+          "morphNames": [
+            "Blink_Left",
+            "Blink_Right",
+            "Mouth_Open",
+            "Mouth_Wide",
+            "Mouth_Round",
+            "Smile"
+          ]
+        },
+        "formal": {
+          "triangles": 15960,
+          "morphNames": [
+            "Blink_Left",
+            "Blink_Right",
+            "Mouth_Open",
+            "Mouth_Wide",
+            "Mouth_Round",
+            "Smile"
+          ]
+        },
+        "sport": {
+          "triangles": 19123,
+          "morphNames": [
+            "Blink_Left",
+            "Blink_Right",
+            "Mouth_Open",
+            "Mouth_Wide",
+            "Mouth_Round",
+            "Smile"
+          ]
+        }
+      }
+    }
+  ]
+}

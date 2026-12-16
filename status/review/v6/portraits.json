@@ -1,0 +1,82 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium 140.0.7339.186 · iPhone 13 viewport emulation",
+  "portraitLighting": "Actual in-room portrait renderer. Captures used an isolated browser hook for exactly 90° model rotation on profiles; no runtime source was modified.",
+  "shots": [
+    {
+      "file": "woman-crop.jpg",
+      "sha256": "d0879fd390e863c0a658f18b669db35582037833b4885280787bfb52db3277d8",
+      "gender": "woman",
+      "style": "crop",
+      "view": "game portrait"
+    },
+    {
+      "file": "woman-sweep.jpg",
+      "sha256": "e2c4aede2687a245113c995d9cf2c7f39915a0ecf76fdc865e960cfea2a895cf",
+      "gender": "woman",
+      "style": "sweep",
+      "view": "game portrait"
+    },
+    {
+      "file": "woman-bob.jpg",
+      "sha256": "8936e4ee086d9070c5d23ec6055e4acdd222b5e7cf3e46d0fb6e4473efee7e19",
+      "gender": "woman",
+      "style": "bob",
+      "view": "game portrait"
+    },
+    {
+      "file": "woman-tied.jpg",
+      "sha256": "8ce1278d9ec00be6d259fefa9a15f37e19c00a1699c2815f00dcad97f1725573",
+      "gender": "woman",
+      "style": "tied",
+      "view": "game portrait"
+    },
+    {
+      "file": "woman-profile.jpg",
+      "sha256": "8c2b11ada9889217d767453f219955767239ff2f845d20021055203b5b8b6841",
+      "gender": "woman",
+      "style": "tied",
+      "view": "90° actor turn in the game portrait"
+    },
+    {
+      "file": "man-crop.jpg",
+      "sha256": "8ba7b259505ed948a42768addb40e6d48047c5eca8b2cc05e959fab4594affd4",
+      "gender": "man",
+      "style": "crop",
+      "view": "game portrait"
+    },
+    {
+      "file": "man-side-part.jpg",
+      "sha256": "ddbec9f2fd875cc38570dc08c8a3ee48b105aab8d5523bdd27e055e15f79dcb7",
+      "gender": "man",
+      "style": "sweep",
+      "view": "game portrait"
+    },
+    {
+      "file": "man-textured.jpg",
+      "sha256": "23e959a13385d442fbc0f4e1c6b98bf79b1176c1a9f7711c7ec7497b05cae123",
+      "gender": "man",
+      "style": "bob",
+      "view": "game portrait"
+    },
+    {
+      "file": "man-brushed-back.jpg",
+      "sha256": "6e4dd6aff5db2ce372e66f8db4f7f7c47df527b3527991c58f8a655057d32a58",
+      "gender": "man",
+      "style": "tied",
+      "view": "game portrait"
+    },
+    {
+      "file": "man-profile.jpg",
+      "sha256": "11c6340d6122c0dbee8b7ce9cd177f69bd3a59a3e7c64f5d462f44e0b5449548",
+      "gender": "man",
+      "style": "tied",
+      "view": "90° actor turn in the game portrait"
+    }
+  ],
+  "recoveredAborts": [],
+  "errors": []
+}

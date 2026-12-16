@@ -35,6 +35,7 @@ const checkImage=(label,bytes)=>{
   const size=dimensions(bytes);
   if(size.some(n=>n<1||n>manifest.textureMaxDimension))throw new Error(label+': '+size.join(' x '));
 };
+const parsed={};
 for(const [file,declared] of Object.entries(manifest.files)){
   const bytes=await readFile(new URL(file,root));
   if(bytes.length!==declared.bytes||createHash('sha256').update(bytes).digest('hex')!==declared.sha256)
@@ -44,7 +45,7 @@ for(const [file,declared] of Object.entries(manifest.files)){
   if(!file.endsWith('.glb'))continue;
   if(bytes.toString('ascii',0,4)!=='glTF')throw new Error(file+': invalid GLB header');
   const jsonEnd=20+bytes.readUInt32LE(12);
-  const gltf=JSON.parse(bytes.toString('utf8',20,jsonEnd));
+  const gltf=parsed[file]=JSON.parse(bytes.toString('utf8',20,jsonEnd));
   if(!gltf.extensionsUsed?.includes(manifest.meshCompression))throw new Error(file+': no mesh compression');
   for(const mesh of gltf.meshes??[])for(const primitive of mesh.primitives){
     const position=gltf.accessors[primitive.attributes.POSITION];
@@ -59,26 +60,46 @@ for(const [file,declared] of Object.entries(manifest.files)){
   console.log(file+': geometry and textures verified');
 }
 
-// Runtime hair cards replace (they do not layer on top of) the exported hair.
-const {Group}=await import('three');
-const {makeHairCards}=await import('../src/HairCards.js');
+
+// A Blender groom is packed as four alternate meshes below the head. All
+// styles use the same baked alpha/normal atlas; only one becomes visible.
 const metrics=JSON.parse(await readFile(new URL('../assets-src/avatar-metrics.json',import.meta.url),'utf8'));
 for(const [sex,key] of [['woman','F'],['man','M']]){
-  const budget=manifest.characters[sex];
+  const spec=manifest.characters[sex], model=parsed[spec.file];
   const geometry=metrics[key];
-  const counts=[];
-  for(const [style,declared] of Object.entries(budget.runtimeHairCardTriangles)){
-    const scene=new Group(),head=new Group();
-    scene.add(head);
-    const {hair,depth}=makeHairCards(scene,head,style,sex==='man');
-    const triangles=hair.geometry.index.count/3;
-    if(triangles!==declared)throw Error(sex+' '+style+': stale runtime hair budget');
-    const atlas=hair.material.map.image;
-    if(Math.max(atlas.width,atlas.height)>manifest.textureMaxDimension)throw Error('Hair atlas exceeds budget');
+  const head=model.nodes.find(n=>n.name==='Head');
+  const mount=head?.children.map(i=>model.nodes[i]).find(n=>n.name===spec.runtimeHair);
+  if(!mount||mount.children.length!==4)throw Error(sex+': expected four standalone grooms on head joint');
+  const hardCap=sex==='woman'?6_627_660:6_564_476;
+  const cold=[spec.file,spec.outfits[spec.default.outfit].file,'room.glb']
+    .reduce((n,f)=>n+manifest.files[f].bytes,0);
+  if(cold>hardCap)throw Error(sex+': cold-start GLBs exceeded verified v6: '+cold);
+  const counts=[], materials=new Set();
+  for(const [style,declared] of Object.entries(spec.runtimeHairCardTriangles)){
+    const definition=spec.hairStyles[style];
+    const object=mount.children.map(i=>model.nodes[i]).find(n=>n.name===definition.mesh);
+    if(!object)throw Error(sex+' '+style+': missing groom '+definition.mesh);
+    const groom=object.extras?.groomMetrics;
+    if(groom?.layers?.length!==3||groom.cards<230||groom.layers[0]<110||groom.strands<5000)throw Error(sex+' '+style+': missing groom metadata');
+    let triangles=0;
+    for(const primitive of model.meshes[object.mesh].primitives){
+      const mat=model.materials[primitive.material];
+      if(!Number.isInteger(primitive.attributes.COLOR_0)||mat.alphaMode!=='MASK'||!mat.normalTexture||!Number.isInteger(mat.pbrMetallicRoughness?.baseColorTexture?.index))
+        throw Error(sex+' '+style+': alpha/normal atlas not bound');
+      triangles+=model.accessors[primitive.indices].count/3;
+      materials.add(primitive.material);
+    }
+    if(triangles!==declared)throw Error(sex+' '+style+': stale hair triangle budget');
     counts.push(triangles);
-    hair.geometry.dispose();hair.material.dispose();depth.dispose();
   }
-  const total=geometry.accessories+Math.max(...Object.values(geometry.outfits))+Math.max(...counts);
-  if(total!==budget.maxRuntimeActiveTriangles||total>30_000)throw Error(sex+': invalid runtime triangle budget '+total);
-  console.log(sex+': runtime model ≤ '+total+' triangles');
+  if(materials.size!==1)throw Error(sex+': grooms should share one material');
+  const proxy=model.nodes.find(n=>n.name==='Male_Beard_V6');
+  const beard=proxy?model.meshes[proxy.mesh].primitives.reduce((t,p)=>t+model.accessors[p.indices].count/3,0):0;
+  if(beard!==(spec.beardProxyTriangles??0))throw Error(sex+': stubble proxy geometry budget stale');
+  const total=geometry.accessories+Math.max(...Object.values(geometry.outfits))+Math.max(...counts)+beard;
+  if(total!==spec.maxRuntimeActiveTriangles||total>30_000)throw Error(sex+': invalid runtime triangles '+total);
+  const bytes=[spec.file,'room.glb','interaction-props.glb'].reduce((t,f)=>t+manifest.files[f].bytes,0)+
+    Math.max(...Object.values(spec.outfits).map(({file})=>manifest.files[file].bytes));
+  if(bytes>9_400_000)throw Error(sex+': avatar, room and props exceed 9.4 MB');
+  console.log(sex+': '+total+' active triangles, '+cold+' cold GLB bytes, '+bytes+' with all activities available');
 }

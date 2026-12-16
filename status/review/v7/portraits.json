@@ -1,0 +1,187 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium 140.0.7339.186 · iPhone 13 viewport emulation",
+  "version": "37a605f",
+  "shots": [
+    {
+      "file": "woman-crop-copper.jpg",
+      "sha256": "674700e0b57f597021f89e99e0ee0b46df11f4cb51179b630da0aa7e3adb02ee",
+      "gender": "woman",
+      "style": "crop",
+      "color": "Мідне",
+      "materials": [
+        {
+          "name": "Hair_V7_Pigment",
+          "color": [
+            0.4178850708380236,
+            0.1499597898006365,
+            0.06847816983662762
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "view": "game portrait"
+    },
+    {
+      "file": "woman-sweep-dark.jpg",
+      "sha256": "9e206d78ca8cd62297a3482c3c76a871aa6c7d3ef3c503acd8b04c5059d9b92e",
+      "gender": "woman",
+      "style": "sweep",
+      "color": "Темне",
+      "materials": [
+        {
+          "name": "Hair_V7_Pigment",
+          "color": [
+            0.015208514418949472,
+            0.012286488353353374,
+            0.015208514418949472
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "view": "game portrait"
+    },
+    {
+      "file": "woman-bob-chestnut.jpg",
+      "sha256": "6e270126fe6e1ae98710a28fc126e96e2e54933533d56630e65f9fe38ada91f8",
+      "gender": "woman",
+      "style": "bob",
+      "color": "Каштанове",
+      "materials": [
+        {
+          "name": "Hair_V7_Pigment",
+          "color": [
+            0.054480276435339814,
+            0.02217388478862708,
+            0.015208514418949472
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "view": "game portrait"
+    },
+    {
+      "file": "woman-tied-golden.jpg",
+      "sha256": "23c01d40209f7666d9e34e7ec951718c0337e5722b3643a0468941b5324fa556",
+      "gender": "woman",
+      "style": "tied",
+      "color": "Золотисте",
+      "materials": [
+        {
+          "name": "Hair_V7_Pigment",
+          "color": [
+            0.6444796819634361,
+            0.38642943377667954,
+            0.17788841597328695
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "view": "game portrait, 30° turn to show the ponytail"
+    },
+    {
+      "file": "man-crop-dark.jpg",
+      "sha256": "9560f2ad58a663d9c73b53c74d1c5b37d499f4da64e1b8ff97e02851f60732e5",
+      "gender": "man",
+      "style": "crop",
+      "color": "Темне",
+      "materials": [
+        {
+          "name": "Hair_V7_Pigment",
+          "color": [
+            0.015208514418949472,
+            0.012286488353353374,
+            0.015208514418949472
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "renderedFrames": 5,
+      "view": "game portrait",
+      "crownMedian": {
+        "luma": 12.9226,
+        "redMinusGreen": 4,
+        "greenMinusBlue": -1
+      }
+    },
+    {
+      "file": "man-side-part-golden.jpg",
+      "sha256": "31bb5058bb86d7e7ecd48fb6cec90125995d1e86feea76e16701228cc9268809",
+      "gender": "man",
+      "style": "sweep",
+      "color": "Золотисте",
+      "materials": [
+        {
+          "name": "Hair_V7_Pigment",
+          "color": [
+            0.6444796819634361,
+            0.38642943377667954,
+            0.17788841597328695
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "view": "game portrait"
+    },
+    {
+      "file": "man-textured-copper.jpg",
+      "sha256": "6e3d822b7043f91be2f9dc8a94f17061a7407803dde750644f2b25510fbef393",
+      "gender": "man",
+      "style": "bob",
+      "color": "Мідне",
+      "materials": [
+        {
+          "name": "Hair_V7_Pigment",
+          "color": [
+            0.4178850708380236,
+            0.1499597898006365,
+            0.06847816983662762
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "view": "game portrait"
+    },
+    {
+      "file": "man-brushed-back-chestnut.jpg",
+      "sha256": "3e531a4cdd4bb85118b0a9ff9d57a61d209eda71ce0b3f1ac6f635144c825b1d",
+      "gender": "man",
+      "style": "tied",
+      "color": "Каштанове",
+      "materials": [
+        {
+          "name": "Hair_V7_Pigment",
+          "color": [
+            0.054480276435339814,
+            0.02217388478862708,
+            0.015208514418949472
+          ],
+          "alphaTest": 0.35,
+          "map": true,
+          "normal": true
+        }
+      ],
+      "view": "game portrait"
+    }
+  ],
+  "note": "Eight exact game portraits, all four swatches per gender. The male dark crop replacement was verified after five actual renderer frames and checked against screen pixels; a separate copper crop repeat confirmed the selected woman crop hue.",
+  "errors": [],
+  "recoveredAborts": []
+}
