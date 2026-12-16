@@ -68,7 +68,7 @@ console.log(source+' Озвучення замінено заглушкою. С�
 console.log(`Режими сервера: ${counts}. Позначка кризи показана окремо від режиму.\n`);
 console.log('| № | Сценарій | Голос | Репліка | Фактична відповідь | Шлях |\n|---:|---|---|---|---|---|');
 for (const [i,row] of rows.entries()) {
-  const who = row.gender==='female' ? 'Міра' : 'Марк';
+  const who = row.gender==='female' ? 'Міра' : 'Марко';
   const mode = row.crisis ? 'захист: криза' : [row.mode,row.fallback].filter(Boolean).join(': ');
   console.log(`| ${i+1} | ${row.label} | ${who} | ${field(row.message)} | ${field(row.reply)} | ${mode} |`);
 }

@@ -8,17 +8,12 @@ import {portraitSource} from './startup-portrait.js';
 import './talking-head.css';
 
 const moods={happy:'happy',warm:'happy',thoughtful:'neutral',concerned:'sad'};
-const hair=[
- {bone:'Ponytail1',type:'mix2',stiffness:100,damping:4,limits:[null,null,[null,.02],null],pivot:true},
- {bone:'Ponytail2',type:'mix2',stiffness:150,damping:4,limits:[null,null,[null,.01],null]},
- {bone:'Ponytail3',type:'mix2',stiffness:200,damping:4,limits:[null,null,[null,.01],null]},
-];
 const shapes=[...new Set(Object.values(oculus))].filter(x=>x!=='sil');
-const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:.65,lightDirectIntensity:1.5,lightDirectColor:0xffeee0,
+const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:1.12,lightDirectIntensity:2.05,lightDirectColor:0xffeee0,
  avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
  avatarIdleHeadMove:.22,avatarSpeakingHeadMove:.33,lipsyncLang:'uk',lipsyncModules:[]};
 const narrow={cameraDistance:.33,cameraX:0,cameraY:.84};
-const greeting={cameraDistance:.43,cameraX:-.39,cameraY:.55};
+const greeting={cameraDistance:.86,cameraX:-.27,cameraY:.55};
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 function sceneBridge(head,node,pronunciation){
@@ -74,7 +69,7 @@ function sceneBridge(head,node,pronunciation){
 
 function assetPath(sex){
  try {return JSON.parse(document.getElementById('boot-plan').textContent).callModels[sex]}
- catch{return 'talkinghead/'+sex+'.glb'}
+ catch{return 'avatars/'+(sex==='male'?'marko':'mira')+'.glb'}
 }
 
 export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
@@ -83,11 +78,10 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const gender=avatar?.gender==='male'?'male':'female';
  useEffect(()=>{
-   let active=true,head,url,waveTimer,background;
-   const waveBeats=[];
+   let active=true,head,url,background;
    const node=mount.current;
    let rendered=0,lastShape,shortStart=0,shortFrames=0,tier=0,good=0,firstDraw=false;
-   const dprs=[.72,.62,.54,.47,.40,.34,.29,.25,.21];
+   const dprs=[.72,.62,.54,.47,.40,.34,.29,.25,.21,.18];
    async function load(){
      try{
        // Await bytes before allocating WebGL; a dismissed call cannot leak a renderer.
@@ -96,7 +90,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        url=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}));
        const audioCtx=voiceContext();
        if(!audioCtx)throw Error('Web Audio unavailable');
-       head=new TalkingHead(node,{...defaults,...narrow,audioCtx,modelRoot:gender==='male'?'Scene':'Armature',
+       head=new TalkingHead(node,{...defaults,...narrow,audioCtx,modelRoot:'Armature',
          modelPixelRatio:dprs[0]/devicePixelRatio,
          update(){
            const clock=browserSpeech.current;
@@ -114,10 +108,9 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          'eyeLookInLeft','eyeLookOutLeft','eyeLookInRight','eyeLookOutRight','browInnerUp'])
          if(!head.mtCustoms.includes(key))head.mtCustoms.push(key);
        head.camera.fov=17;head.camera.updateProjectionMatrix();
-       await head.showAvatar({url,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk',
-         ...(gender==='female'?{modelDynamicBones:hair}:{})},null,({scene})=>{
+       await head.showAvatar({url,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
          // The portrait uses diffuse lighting only. Skip per-fragment PBR,
-         // derivatives, and reflection lookups on these temporary textures.
+         // derivatives, and reflection lookups on the call textures.
          const materials=new Map();
          scene.traverse(mesh=>{
            const orig=mesh.material;
@@ -141,10 +134,21 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        const leftHand=head.armature.getObjectByName('LeftHand');
        const leftElbow=head.armature.getObjectByName('LeftForeArm');
        const handPos=leftHand?.position.clone(),elbowPos=leftElbow?.position.clone();
-       let waved=false,waveOn=true;
+       let waved=false,waveOn=true,waveAge=0,waveLast=0,waveBeat=-1;
+       const wristAngles=[-.24,.20,-.16,.11];
        head.render=()=>{
          if(!active||!head.renderer)return;
          const now=performance.now();
+         if(waveOn&&firstDraw){
+           // Shader compilation and tab stalls must not skip the greeting.
+           waveAge+=waveLast?Math.min(50,now-waveLast):0;
+           const beat=Math.min(wristAngles.length-1,Math.floor(waveAge/230));
+           if(beat!==waveBeat){waveBeat=beat;head.playGesture('tykho-wave-'+beat,0,false,beat===0?145:105)}
+           if(waveAge>=1700){
+             waveOn=false;head.stopGesture(220);head.setView('head',narrow);latest.current?.onWaveComplete?.();
+           }
+         }
+         waveLast=now;
          if(!shortStart)shortStart=now;
          shortFrames++;
          if(now-shortStart>520){
@@ -192,14 +196,9 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            axis,Array.isArray(value)?(value[0]+value[1])/2:value,
          ])),
        ]));
-       for(const [index,angle] of [-.24,.20,-.16,.11].entries()){
-         const name='tykho-wave-'+index;
-         head.gestureTemplates[name]={...pose,'LeftHand.rotation':{...pose['LeftHand.rotation'],z:angle}};
-         if(index===0)head.playGesture(name,1.30,false,160);
-         else waveBeats.push(setTimeout(()=>{if(active)head.playGesture(name,1.1,false,105)},index*240));
-       }
+       for(const [index,angle] of wristAngles.entries())
+         head.gestureTemplates['tykho-wave-'+index]={...pose,'LeftHand.rotation':{...pose['LeftHand.rotation'],z:angle}};
        head.lookAtCamera(1700);
-       waveTimer=setTimeout(()=>{if(active){waveOn=false;head.setView('head',narrow);latest.current?.onWaveComplete?.()}},2000);
      }catch(error){
        if(!active)return;
        console.warn('TalkingHead avatar failed:',String(error));
@@ -208,7 +207,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    }
    void load();
    return()=>{
-     active=false;clearTimeout(waveTimer);waveBeats.forEach(clearTimeout);bridge.current?.stop();
+     active=false;bridge.current?.stop();
      latest.current?.onHead?.(null);bridge.current=null;
      background?.dispose();
      try{head?.dispose()}catch{}
