@@ -1,0 +1,140 @@
+{
+  "browser": "Playwright WebKit",
+  "viewport": [
+    375,
+    667
+  ],
+  "scenes": [
+    {
+      "kind": "woman",
+      "bytes": 3009286,
+      "files": {
+        "call-motion-v24.glb": 60824,
+        "visemes-v24.glb": 133176,
+        "call-surface-woman-v25.json": 35702,
+        "call-face-woman-v24.webp": 509288,
+        "call-expressions-v24.glb": 452340,
+        "outfit-woman-sport.glb": 436952,
+        "woman.glb": 1381004
+      },
+      "frames": [],
+      "samples": [
+        {
+          "fps": 52.5,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 17635
+        },
+        {
+          "fps": 38.2,
+          "dpr": 0.68,
+          "msaa": 0,
+          "triangles": 17635
+        },
+        {
+          "fps": 31.1,
+          "dpr": 0.68,
+          "msaa": 0,
+          "triangles": 17635
+        },
+        {
+          "fps": 43.1,
+          "dpr": 0.6,
+          "msaa": 0,
+          "triangles": 17635
+        },
+        {
+          "fps": 48.7,
+          "dpr": 0.6,
+          "msaa": 0,
+          "triangles": 17635
+        },
+        {
+          "fps": 45.5,
+          "dpr": 0.6,
+          "msaa": 0,
+          "triangles": 17635
+        },
+        {
+          "fps": 49.7,
+          "dpr": 0.6,
+          "msaa": 0,
+          "triangles": 17635
+        },
+        {
+          "fps": 42.3,
+          "dpr": 0.6,
+          "msaa": 0,
+          "triangles": 17635
+        }
+      ],
+      "errors": []
+    },
+    {
+      "kind": "man",
+      "bytes": 3143997,
+      "files": {
+        "call-motion-v24.glb": 60824,
+        "visemes-v24.glb": 133176,
+        "call-brow-fibres-v25.png": 87562,
+        "call-expressions-v24.glb": 452340,
+        "call-face-man-v24.webp": 527086,
+        "call-surface-man-v25.json": 56969,
+        "outfit-man-sport.glb": 487612,
+        "man.glb": 1338428
+      },
+      "frames": [],
+      "samples": [
+        {
+          "fps": 61.3,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 19496
+        },
+        {
+          "fps": 54.1,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 19496
+        },
+        {
+          "fps": 60.8,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 19496
+        },
+        {
+          "fps": 58.9,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 19496
+        },
+        {
+          "fps": 54.5,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 19496
+        },
+        {
+          "fps": 58.7,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 19496
+        },
+        {
+          "fps": 61.2,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 19496
+        },
+        {
+          "fps": 60.8,
+          "dpr": 0.72,
+          "msaa": 0,
+          "triangles": 19496
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

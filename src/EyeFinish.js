@@ -19,15 +19,15 @@ export function eyePivots(geometry) {
  * MakeHuman's CC0 eye atlas already has radial iris fibers and capillaries.
  * Keep that detail and the original skinned eyes; adjust only their optical finish.
  */
-export function finishEyeMaterial(source,male,gaze,pivots) {
+export function finishEyeMaterial(source,male,gaze,pivots,call=false) {
   const mat=source.clone()
-  mat.roughness=.47
+  mat.roughness=call?.56:.47
   mat.metalness=0
-  mat.specularIntensity=.36
+  mat.specularIntensity=call?.24:.36
   mat.envMapIntensity=.36
-  mat.clearcoat=.32
+  mat.clearcoat=call?.20:.32
   mat.clearcoatRoughness=.19
-  mat.customProgramCacheKey=()=> 'companion-eye-finish-v7-'+(male?'umber':'sage')+(gaze?'-gaze':'')
+  mat.customProgramCacheKey=()=> 'companion-eye-finish-v7-'+(male?'umber':'sage')+(gaze?'-gaze':'')+(call?'-call-v25':'')
   mat.onBeforeCompile=shader=>{
     if(gaze&&pivots?.every(p=>Number.isFinite(p.x))){
       shader.uniforms.companionGaze=gaze
@@ -61,10 +61,10 @@ export function finishEyeMaterial(source,male,gaze,pivots) {
           vec2 ocularDelta = vMapUv - ocularCenter;
           float ocularRadius = length(ocularDelta);
           vec2 ocularUv = ocularCenter + ocularDelta*
-            (1.0 + .17*(1.0-smoothstep(.103,.234,ocularRadius)));
+            (1.0 + ${call&&male?'.085':'.17'}*(1.0-smoothstep(.103,.234,ocularRadius)));
           vec4 ocularTexel = texture2D(map,ocularUv);
           float ocularAA = clamp(fwidth(ocularRadius)*.4,.002,.013);
-          ocularIris = 1.0-smoothstep(.103-ocularAA,.109+ocularAA,ocularRadius);
+          ocularIris = 1.0-smoothstep(${call&&male?'.108':'.103'}-ocularAA,${call&&male?'.116':'.109'}+ocularAA,ocularRadius);
 
           // Restrained iris chroma leaves the iris texture's radial variation intact.
           float ocularLuma = dot(ocularTexel.rgb, vec3(.2126,.7152,.0722));
@@ -75,16 +75,16 @@ export function finishEyeMaterial(source,male,gaze,pivots) {
 
           // Warm capillaries are in the source map; accent red locally, not the
           // whole eye white. Diffuse capillary tint stays outside the limbus.
-          vec3 ocularSclera = ocularTexel.rgb*vec3(1.09,1.10,1.12);
+          vec3 ocularSclera = ocularTexel.rgb*${call?'vec3(1.00,1.01,1.03)':'vec3(1.09,1.10,1.12)'};
           float ocularVein = smoothstep(.032,.086,ocularTexel.r-ocularTexel.g);
           ocularSclera *= mix(vec3(1.0),vec3(1.03,.86,.86),ocularVein*.77);
-          ocularShade = .63 + .37*smoothstep(-.123,.042,ocularDelta.y - .16*abs(ocularDelta.x));
+          ocularShade = ${call?'.72 + .28':'.63 + .37'}*smoothstep(-.123,.042,ocularDelta.y - .16*abs(ocularDelta.x));
           diffuseColor *= vec4(mix(ocularSclera,ocularPigment,ocularIris)*ocularShade,ocularTexel.a);
         #endif
       `)
       .replace('#include <roughnessmap_fragment>',`
         #include <roughnessmap_fragment>
-        roughnessFactor = mix(roughnessFactor,.30,ocularIris);
+        roughnessFactor = mix(roughnessFactor,${call?'.36':'.30'},ocularIris);
       `)
       .replace('#include <lights_physical_fragment>',`
         #include <lights_physical_fragment>
@@ -106,7 +106,7 @@ export function finishEyeMaterial(source,male,gaze,pivots) {
             (vec2(-.031,${male?'-.020':'-.037'}) + vec2(ocularView.x,-ocularView.y)*.038);
           float ocularWindowEdge = length(ocularWindow/vec2(.014,.010));
           float ocularArea = 1.0-smoothstep(.22,1.35,ocularWindowEdge);
-          float ocularWet = max(.26*ocularCatchlight,.32*ocularArea);
+          float ocularWet = max(${call?'.16*ocularCatchlight,.30*ocularArea':'.26*ocularCatchlight,.32*ocularArea'});
           outgoingLight += vec3(1.0,.95,.86)*ocularWet*ocularIris*ocularShade;
         #endif
         #include <opaque_fragment>

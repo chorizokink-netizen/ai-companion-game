@@ -1,6 +1,6 @@
 import React, {Component, Suspense, use, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react'
 import {useFrame, useLoader} from '@react-three/fiber'
-import {AnimationMixer, AnimationUtils, LoopOnce, Color, Mesh, MathUtils, Quaternion, Skeleton, Vector2, Vector3} from 'three'
+import {AnimationMixer, AnimationUtils, BufferGeometry, Float32BufferAttribute, LoopOnce, Color, DoubleSide, Mesh, MeshBasicMaterial, MathUtils, Quaternion, Skeleton, Vector2, Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js'
@@ -16,7 +16,7 @@ import ActivitySet from './ActivitySet.jsx'
 import {useLifeJourney} from './useLifeJourney.js'
 import {createEmotionBlend,emotionLook,gestureFor} from './lifeConversation.js'
 import {attachEmotionMorphs,attachFaceMorphLayer} from './emotionMorphAssets.js'
-import {callFiberFinish,callSkinFinish,upperBodyGeometry} from './callAppearance.js'
+import {applyCallSurface,callFiberFinish,callSkinFinish,upperBodyGeometry} from './callAppearance.js'
 import {createVisemeClock,visemeNames} from './ai/visemes.js'
 import {readSpeechVisemes} from './ai/voice.js'
 import {attachCustomizationMorphs} from './customizationMorphAssets.js'
@@ -42,12 +42,12 @@ const breathAxis=new Vector3(1,0,0)
 const asset=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 
 function skinFinish(mat,male,ageDetail,stockAge,callAtlas){
-  mat.roughness=male?.71:.66
+  mat.roughness=callAtlas?.76:male?.71:.66
   mat.roughnessMap=null
   mat.metalness=0
   mat.envMapIntensity=.19
   if(callAtlas)mat.defines={...mat.defines,CALL_SURFACE:1}
-  if('specularIntensity' in mat)mat.specularIntensity=.18
+  if('specularIntensity' in mat)mat.specularIntensity=callAtlas?.13:.18
   mat.onBeforeCompile=shader=>{
     shader.uniforms.avatarAgeDetail=ageDetail
     shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vSkinRest;')
@@ -171,7 +171,7 @@ function skinFinish(mat,male,ageDetail,stockAge,callAtlas){
     stockAgeSkin(shader,stockAge)
     if(callAtlas)callSkinFinish(shader,callAtlas)
   }
-  mat.customProgramCacheKey=()=> 'skin-peach-diffusion-'+(male?'v21-man':'v17-woman')+(callAtlas?'-call-v24':'')
+  mat.customProgramCacheKey=()=> 'skin-peach-diffusion-'+(male?'v21-man':'v17-woman')+(callAtlas?'-call-v25':'')
 }
 
 function homeFabricFinish(mat){
@@ -203,7 +203,7 @@ function homeFabricFinish(mat){
 
 // The Blender groom's atlas and vertex tint are achromatic. Keep the
 // selected sRGB dye as the albedo; don't lift dark swatches toward white.
-function hairFinish(mat,edge=false,stockAge=null){
+function hairFinish(mat,edge=false,stockAge=null,call=false,msaa=false){
   mat.roughness=.91
   mat.metalness=0
   mat.envMapIntensity=.22
@@ -217,14 +217,15 @@ function hairFinish(mat,edge=false,stockAge=null){
           float fiber = 0.62 + 0.68 * sqrt(clamp(strand.r, 0.0, 1.0));
           float brightDye = smoothstep(0.24, 0.62, max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)));
           diffuseColor *= vec4(vec3(fiber * mix(1.0, 0.76, brightDye)), strand.a);
+          ${call?'diffuseColor.a=pow(diffuseColor.a,.88);':''}
           /* V21_AGE_HAIR */
         #endif
       `)
       .replace('#include <alphatest_fragment>',edge?`
         // Core coverage was written into depth by the opaque pass. Only
         // draw the soft rim here and leave depth unchanged for other rims.
-        if (diffuseColor.a <= 0.016 || diffuseColor.a >= 0.62) discard;
-        diffuseColor.a = smoothstep(0.016, 0.62, diffuseColor.a);
+        if (diffuseColor.a <= 0.009 || diffuseColor.a >= 0.62) discard;
+        diffuseColor.a = ${call?'smoothstep(.004, .565, diffuseColor.a)':'smoothstep(.009, .62, diffuseColor.a)'};
       `:`#include <alphatest_fragment>`)
       .replace('#include <lights_fragment_end>',`
         #include <lights_fragment_end>
@@ -233,7 +234,7 @@ function hairFinish(mat,edge=false,stockAge=null){
       `)
     stockAgeHair(shader,stockAge)
   }
-  mat.customProgramCacheKey=()=> (edge?'hair-pigment-v9-edge':'hair-pigment-v9-core')+(stockAge?'-v21-age':'')
+  mat.customProgramCacheKey=()=> (edge?'hair-pigment-v9-edge':'hair-pigment-v9-core')+(stockAge?'-v21-age':'')+(call?(msaa?'-call-msaa':'-call-feather'):'')
 }
 
 function dyeFinish(mat){
@@ -274,7 +275,7 @@ function stubbleFinish(source,stockAge){
 
 function pick(table,value,fallback){return Object.hasOwn(table,value)?table[value]:table[fallback]}
 
-function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique,callTexture,call=false){
+function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique,callTexture,call=false,callSurface,callBrow){
   const scene=cloneRig(character.scene)
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
@@ -307,6 +308,11 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique,c
       const joints=rig.bones.map(b=>bones.get(b.name))
       if(joints.some(b=>!b))throw Error('Missing matching avatar joint for '+o.name)
       o.bind(shareSkeleton(joints,rig.boneInverses),o.bindMatrix)
+      if(call&&type==='clothes'){
+        const key=male?'Outfit_M_sport:1':'Outfit_F_sport'
+        const edited=applyCallSurface(o.geometry,callSurface?.[key])
+        if(edited!==o.geometry){o.geometry=edited;ownedGeometry.push(edited)}
+      }
       if(male&&type==='clothes'){o.geometry=adultGeometry(o.geometry);ownedGeometry.push(o.geometry)}
       if(type==='clothes')fitPhysique(o,outfitSpec.mesh)
     })
@@ -325,19 +331,52 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique,c
     // the partial coverage separately, even on iPhones without MSAA.
     mat.alphaToCoverage=false
     mat.alphaTest=.62
-    const edge=mat.clone()
-    edge.transparent=true
-    edge.depthWrite=false
-    edge.alphaTest=0
-    edge.forceSinglePass=true
-    const feather=new Mesh(node.geometry,edge)
-    feather.name=node.name+'_Feather'
-    feather.frustumCulled=false
-    node.add(feather)
+    // Depth-writing interior plus the continuous transparent hair rim.
+    {
+      const edge=mat.clone()
+      edge.transparent=true
+      edge.depthWrite=false
+      edge.alphaTest=0
+      edge.forceSinglePass=true
+      const feather=new Mesh(node.geometry,edge)
+      feather.name=node.name+'_Feather'
+      feather.frustumCulled=false
+      node.add(feather)
+      hairFinish(edge,true,stockAge,call,false)
+      ownedMaterials.push(edge);tints.hair.push(edge)
+    }
     node.material=mat
     node.frustumCulled=false
-    hairFinish(mat,false,stockAge);hairFinish(edge,true,stockAge)
-    ownedMaterials.push(mat,edge);tints.hair.push(mat,edge)
+    hairFinish(mat,false,stockAge,call)
+    ownedMaterials.push(mat);tints.hair.push(mat)
+    const fringe=callSurface?.groom
+    if(call&&fringe?.style===style&&fringe.indices?.length){
+      const shape=new BufferGeometry()
+      shape.setAttribute('position',new Float32BufferAttribute(fringe.positions.map(v=>v/1e5),3))
+      shape.setAttribute('uv',new Float32BufferAttribute(fringe.uv.map(v=>v/100),2))
+      shape.setIndex(fringe.indices)
+      const pigment=new MeshBasicMaterial({transparent:true,side:DoubleSide,depthWrite:false,forceSinglePass:true})
+      pigment.onBeforeCompile=shader=>{
+        shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 fringeUV;')
+          .replace('#include <begin_vertex>','#include <begin_vertex>\nfringeUV=uv;')
+        shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 fringeUV;')
+          .replace('#include <color_fragment>',`#include <color_fragment>
+            float side=abs(fringeUV.x-.5)*2.;
+            float edge=clamp(fwidth(side)*.67,.09,.46);
+            diffuseColor.a*=.62*(1.-smoothstep(.51-edge,.79+edge,side))
+              *smoothstep(.02,.19,fringeUV.y)*(1.-smoothstep(.56,1.,fringeUV.y));
+            diffuseColor.rgb*=.71+.20*(1.-fringeUV.y);
+          `)
+      }
+      pigment.customProgramCacheKey=()=> 'fine-fringe-v25'
+      const wisps=new Mesh(shape,pigment)
+      wisps.name=node.name+'_FineFringe'
+      wisps.frustumCulled=false
+      node.add(wisps)
+      ownedGeometry.push(shape);ownedMaterials.push(pigment);tints.hair.push(pigment)
+    }
+
+
   }
   const fitted=outfit.scene.getObjectByName(outfitSpec.fittedSkinMesh)
   replaceFittedSkin(body,fitted,spec.facialMorphsByMesh[spec.bodyMesh])
@@ -345,6 +384,9 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique,c
   if(call){
     scene.traverse(o=>{
       if(!o.isSkinnedMesh)return
+      const key=o===body?(male?'Skin_M_sport':'Skin_F_sport'):o.name
+      const edited=applyCallSurface(o.geometry,callSurface?.[key],o.morphTargetDictionary)
+      if(edited!==o.geometry){o.geometry=edited;ownedGeometry.push(edited)}
       const upper=upperBodyGeometry(o.geometry)
       if(upper!==o.geometry){o.geometry=upper;ownedGeometry.push(upper)}
     })
@@ -358,16 +400,17 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique,c
     const base=Array.isArray(o.material)?o.material:[o.material]
     const adjusted=base.map(m=>{
       if(callAtlas&&/(Brows|Lashes)$/.test(o.name)){
-        const detail=callFiberFinish(m,callAtlas,o.name.endsWith('Brows'),!male)
+        const detail=callFiberFinish(m,callAtlas,o.name.endsWith('Brows'),!male,callBrow)
         ownedMaterials.push(detail);return detail
       }
       if(m.name==='Beard_V6'){
         const detail=stubbleFinish(m,stockAge)
+        if(call)detail.forceSinglePass=true
         ownedMaterials.push(detail)
         return detail
       }
       if(m.name===(male?'Eyes_Male':'Eyes_Female')){
-        const detail=finishEyeMaterial(m,male,gaze,eyePivots(o.geometry))
+        const detail=finishEyeMaterial(m,male,gaze,eyePivots(o.geometry),call)
         ownedMaterials.push(detail)
         return detail
       }
@@ -447,11 +490,11 @@ export function preloadAvatar(manifest,avatar){
   return readAvatarFiles(avatarAssets(manifest,avatar).files)
 }
 
-export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,journey,travelling=false,pack,speechCue,reviewEmotion,reviewGesture,reviewFaceStill=false,teaScenery=false,faceEditor=false,petClip,seatedPet=false,petStill=false,petReplay=0,petClock,call=false,callTexture,callMotions,callVisemes,callReview}){
+export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,journey,travelling=false,pack,speechCue,reviewEmotion,reviewGesture,reviewFaceStill=false,teaScenery=false,faceEditor=false,petClip,seatedPet=false,petStill=false,petReplay=0,petClock,call=false,callTexture,callMotions,callVisemes,callReview,callSurface,callBrow}){
   const {male,spec,style,outfitSpec,files}=avatarAssets(manifest,avatar)
   const [base,outfit,groom]=use(readAvatarFiles(files))
   const physique=call?undefined:avatar?.physique
-  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom,physique,callTexture,call),[base,outfit,groom,spec,style,outfitSpec,male,physique,callTexture,call])
+  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom,physique,callTexture,call,callSurface,callBrow),[base,outfit,groom,spec,style,outfitSpec,male,physique,callTexture,call,callSurface,callBrow])
   const file=manifest.customization?.faceFile
   const needsFace=faceEditor||usesAppearanceCarrier(avatar)
   const [custom,setCustom]=useState(null)
@@ -751,7 +794,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
       towardCamera=MathUtils.clamp(yaw,-.45,.45)*.15*(1-cueLook.attention)
     }
     actor.gaze.value.set(motion.gazeX*sceneGaze+(cueLook.x+towardCamera)*blink,
-      motion.gazeY*sceneGaze+cueLook.y*blink)
+      motion.gazeY*sceneGaze+(cueLook.y-(call&&male?.052:0))*blink)
     if((latestReview||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
       if((latestReview||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')auditAppearance(gl.domElement,motion.blinkLeft)
       if(emotionTarget&&emotionControl.current){

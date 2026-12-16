@@ -164,7 +164,7 @@ for(const [station,spec] of Object.entries(manifest.activities??{})){
   console.log(station+': '+bytes+' bytes on selection')
 }
 
-const callFiles=manifest.call?[...Object.values(manifest.call.faceAtlas),manifest.call.motion,manifest.call.visemes,manifest.call.expressions]:[]
+const callFiles=manifest.call?[...Object.values(manifest.call.faceAtlas),...Object.values(manifest.call.surface??{}),manifest.call.browFibres,manifest.call.motion,manifest.call.visemes,manifest.call.expressions]:[]
 if(manifest.life){
   if(manifest.activities?.movie?.scenery&&Object.entries(manifest.files).reduce((sum,[name,f])=>sum+([manifest.customization?.faceFile,manifest.customization?.maleAgeTexture,manifest.pet?.file,...callFiles].includes(name)||/^(styles|decor)\//.test(name)?0:f.bytes),0)>18_277_718)throw Error('v13: declared model payload exceeds v12');
   const file=manifest.life.file, pack=parsed[file]
@@ -269,7 +269,8 @@ if(manifest.call){
       return [...new Set(paths)].reduce((n,f)=>n+manifest.files[f].bytes,0)
     }))
     const peak=Math.max(...base)
-    if(peak>c.headByteCap)throw Error(sex+' call '+peak+' exceeds '+c.headByteCap)
-    console.log(sex+': '+peak+' B maximum call GLB/texture payload, including clothing, hair and face settings')
+    const closeup=peak+(manifest.files[c.surface?.[sex]]?.bytes??0)+(sex==='man'?(manifest.files[c.browFibres]?.bytes??0):0)
+    if(closeup>c.headByteCap)throw Error(sex+' call '+closeup+' exceeds '+c.headByteCap)
+    console.log(sex+': '+closeup+' B maximum call GLB/texture payload, including clothing, hair and face settings')
   }
 }

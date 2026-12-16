@@ -1,0 +1,119 @@
+{
+  "browser": "Playwright Chromium",
+  "viewport": [
+    390,
+    844
+  ],
+  "scenes": [
+    {
+      "kind": "woman",
+      "bytes": 3009286,
+      "files": {
+        "call-surface-woman-v25.json": 35702,
+        "call-motion-v24.glb": 60824,
+        "call-face-woman-v24.webp": 509288,
+        "visemes-v24.glb": 133176,
+        "call-expressions-v24.glb": 452340,
+        "outfit-woman-sport.glb": 436952,
+        "woman.glb": 1381004
+      },
+      "frames": [
+        {
+          "name": "woman-day.jpg",
+          "viseme": "Rest",
+          "motion": "call_listen"
+        },
+        {
+          "name": "woman-evening.jpg",
+          "viseme": "Rest",
+          "motion": "call_listen"
+        },
+        {
+          "name": "woman-night.jpg",
+          "viseme": "Rest",
+          "motion": "call_listen"
+        },
+        {
+          "name": "woman-hair.jpg",
+          "viseme": "Rest",
+          "motion": "call_listen"
+        },
+        {
+          "name": "woman-eyes.jpg",
+          "viseme": "Rest",
+          "motion": "call_listen"
+        },
+        {
+          "name": "woman-neck.jpg",
+          "viseme": "Rest",
+          "motion": "call_listen"
+        }
+      ],
+      "samples": [],
+      "errors": []
+    },
+    {
+      "kind": "man",
+      "bytes": 3143997,
+      "files": {
+        "call-motion-v24.glb": 60824,
+        "call-brow-fibres-v25.png": 87562,
+        "call-face-man-v24.webp": 527086,
+        "visemes-v24.glb": 133176,
+        "call-expressions-v24.glb": 452340,
+        "call-surface-man-v25.json": 56969,
+        "outfit-man-sport.glb": 487612,
+        "man.glb": 1338428
+      },
+      "frames": [
+        {
+          "name": "man-day.jpg",
+          "viseme": "Rest",
+          "motion": "call_listen"
+        },
+        {
+          "name": "man-evening.jpg",
+          "viseme": "Rest",
+          "motion": "call_listen"
+        },
+        {
+          "name": "man-night.jpg",
+          "viseme": "Rest",
+          "motion": "call_listen"
+        },
+        {
+          "name": "man-hair.jpg",
+          "viseme": "Rest",
+          "motion": "call_listen"
+        },
+        {
+          "name": "man-eyes.jpg",
+          "viseme": "Rest",
+          "motion": "call_listen"
+        },
+        {
+          "name": "man-neck.jpg",
+          "viseme": "Rest",
+          "motion": "call_listen"
+        },
+        {
+          "name": "speak-1.jpg",
+          "viseme": "A",
+          "motion": "call_speak"
+        },
+        {
+          "name": "speak-2.jpg",
+          "viseme": "E",
+          "motion": "call_speak"
+        },
+        {
+          "name": "speak-3.jpg",
+          "viseme": "O",
+          "motion": "call_speak"
+        }
+      ],
+      "samples": [],
+      "errors": []
+    }
+  ]
+}

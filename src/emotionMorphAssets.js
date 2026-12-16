@@ -85,7 +85,7 @@ export function attachFaceMorphLayer(actorScene,sharedScene,male,carrierName,nam
     const base=state?.base??mesh.geometry
     const vertex=base.getAttribute('position')
     const carrier=from.geometry
-    const mapping=locate(carrier,vertex)
+    const mapping=locate(carrier,base.getAttribute('callRestPosition')??vertex)
     if(!mapping.length)continue
     const rows=[]
     for(const [id,shape] of Object.entries(names)){
@@ -93,6 +93,10 @@ export function attachFaceMorphLayer(actorScene,sharedScene,male,carrierName,nam
       if(sourceIndex<0)continue
       const position=scatter(carrier.morphAttributes.position[sourceIndex],mapping,vertex.count)
       const normal=scatter(carrier.morphAttributes.normal?.[sourceIndex],mapping,vertex.count)
+      const cover=carrierName==='FaceVisemes'&&part==='Body'&&/^(A|E|I|O|U)$/.test(id)
+        ?base.getAttribute('callLipCover'):null
+      if(cover)for(const [to] of mapping)
+        position.setY(to,position.getY(to)+cover.getX(to))
       position.name=normal.name=shape
       rows.push({id,shape,position,normal,index:0,value:0})
     }

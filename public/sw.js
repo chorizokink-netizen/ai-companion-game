@@ -35,7 +35,7 @@ function avatarModels(avatar){
   const c=release.avatars[sex];
   const hair=Object.hasOwn(c.hair,avatar.hair)?c.hair[avatar.hair]:undefined;
   const outfit=Object.hasOwn(c.outfits,avatar.outfit)?c.outfits[avatar.outfit]:c.outfits[c.default.outfit];
-  return [c.base,hair,outfit,c.outfits[release.call?.portraitOutfit],release.call?.details[sex],...(release.call?.shared??[]),avatar.customFace===true?release.customFace:undefined,avatar.mature===true?release.maleAgeTexture:undefined].filter(Boolean);
+  return [c.base,hair,outfit,c.outfits[release.call?.portraitOutfit],release.call?.details?.[sex],release.call?.surfaces?.[sex],sex==='man'?release.call?.browFibres:undefined,...(release.call?.shared??[]),avatar.customFace===true?release.customFace:undefined,avatar.mature===true?release.maleAgeTexture:undefined].filter(Boolean);
 }
 const knownPet=coat=>['ginger','gray','black-white'].includes(coat);
 function petModels(coat){
