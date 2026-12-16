@@ -7,7 +7,7 @@ const avatarKey = new URL('.pwa-saved-avatar', root).href;
 const designKey = new URL('.pwa-room-design', root).href;
 const petKey = new URL('.pwa-room-pet', root).href;
 const migrationKey = new URL('.pwa-legacy-migrated', root).href;
-const manifestUrl = new URL('models/manifest.json?v=23', root).href;
+const manifestUrl = new URL('models/manifest.json?v=24', root).href;
 const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'privacy.html'];
 const absolute = file => new URL(file, root).href;
 const modelHash = url => {
@@ -31,10 +31,11 @@ async function previousModel(keys, request, hash) {
 }
 function avatarModels(avatar){
   if(!avatar)return [];
-  const c=release.avatars[avatar.gender==='male'?'man':'woman'];
+  const sex=avatar.gender==='male'?'man':'woman';
+  const c=release.avatars[sex];
   const hair=Object.hasOwn(c.hair,avatar.hair)?c.hair[avatar.hair]:undefined;
   const outfit=Object.hasOwn(c.outfits,avatar.outfit)?c.outfits[avatar.outfit]:c.outfits[c.default.outfit];
-  return [c.base,hair,outfit,avatar.customFace===true?release.customFace:undefined,avatar.mature===true?release.maleAgeTexture:undefined].filter(Boolean);
+  return [c.base,hair,outfit,c.outfits[release.call?.portraitOutfit],release.call?.details[sex],...(release.call?.shared??[]),avatar.customFace===true?release.customFace:undefined,avatar.mature===true?release.maleAgeTexture:undefined].filter(Boolean);
 }
 const knownPet=coat=>['ginger','gray','black-white'].includes(coat);
 function petModels(coat){

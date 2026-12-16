@@ -632,6 +632,26 @@
     "male-age-v22.webp": {
       "bytes": 25712,
       "sha256": "94389aee8d40311d157b1ec012d05a0b351879f509d838b691606297372e3068"
+    },
+    "call-face-woman-v24.webp": {
+      "bytes": 509288,
+      "sha256": "42ea4281159d53e577eea83f0842f4f864895aca1017d2d09a429e2ed7bd7b65"
+    },
+    "call-face-man-v24.webp": {
+      "bytes": 527086,
+      "sha256": "dcb0c2853ea3997821647deca38a4c28a795f99c2e45ee176b442cab31134217"
+    },
+    "activities/call-motion-v24.glb": {
+      "bytes": 60824,
+      "sha256": "141bbfff4eba3834531be844e59f39d6c1136e143b9c8a7624874ec3b121a0c8"
+    },
+    "activities/visemes-v24.glb": {
+      "bytes": 133176,
+      "sha256": "3965df41e3f6d3c863057dbd661e4194f01805760096a124790a6f88491a93d9"
+    },
+    "activities/call-expressions-v24.glb": {
+      "bytes": 452340,
+      "sha256": "331883d180515965734a996db61da10967b9d6bf0f4133af442181e839c4baa4"
     }
   },
   "activities": {
@@ -830,5 +850,17 @@
       "pet_cat_man"
     ],
     "ballNode": "Cat_Ball"
+  },
+  "call": {
+    "faceAtlas": {
+      "woman": "call-face-woman-v24.webp",
+      "man": "call-face-man-v24.webp"
+    },
+    "faceResolution": 2048,
+    "portraitOutfit": "sport",
+    "motion": "activities/call-motion-v24.glb",
+    "visemes": "activities/visemes-v24.glb",
+    "expressions": "activities/call-expressions-v24.glb",
+    "headByteCap": 4000000
   }
 }

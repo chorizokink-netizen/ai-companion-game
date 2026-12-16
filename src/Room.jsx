@@ -22,8 +22,8 @@ const latestReview=import.meta.env.VITE_V23_REVIEW==='1'||import.meta.env.VITE_V
 
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
-function getManifest(){
-  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=23`).then(r=>{
+export function getManifest(){
+  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=24`).then(r=>{
     if(!r.ok)throw Error('Could not load 3D asset manifest')
     return r.json()
   })

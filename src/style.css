@@ -132,3 +132,21 @@ html[data-web-keyboard] .settings-form { min-height:0; }
 .room-angle-options button.on{background:#3c4b38;border-color:#e1c393}
 
 .pet-note{margin:8px 0;color:#d0ccba;font-size:12px;line-height:1.45}.pet-controls .room-decor-options{grid-template-columns:repeat(2,minmax(0,1fr))}.pet-controls .room-decor-options button{min-height:44px}.pet-controls .room-style-options button{min-height:66px}.pet-controls fieldset:last-child{margin-bottom:4px}
+
+/* V24 dedicated call view. The camera remains head-and-shoulders while the
+   composer opens; the transcript is the scrollable part, not the video. */
+.call-active .stage-call{height:clamp(265px,calc(100dvh - 268px - env(safe-area-inset-top,0px)),580px);background:#40372d}
+.call-canvas{width:100%;height:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 42% 34%,var(--call-mist) 0%,var(--call-bg) 77%)}
+.call-light-control{position:absolute;z-index:2;right:9px;top:10px}
+.call-light-picker{appearance:auto;max-width:155px;height:34px;padding:0 6px;border-radius:8px;
+  color:#faf0df;background:#151a20de;border:1px solid #eddfca38;font-weight:650;font-size:11px;line-height:1.1;font-family:inherit;cursor:pointer}
+.call-active.in-conversation .stage-call{height:clamp(245px,calc(71dvh - 73px),555px)}
+.call-active.in-conversation .sheet.chat{height:clamp(214px,30dvh,315px);min-height:0}
+.call-active.in-conversation .veil{background:linear-gradient(transparent 62%,#11171977 91%,#111719a4)}
+.chat-call-tools{margin:-5px 0 7px;display:flex;justify-content:flex-end}
+.chat-call-tools .call-light-picker{height:25px}
+@media(max-height:700px){.call-active.in-conversation .stage-call{height:clamp(190px,calc(68dvh - 61px),415px)}}
+.call-active .home-body{min-height:119px;padding-block:10px}
+.call-active .home-body .room-copy{display:none}
+.call-active .room-title{margin-bottom:10px}
+.call-activity{position:absolute;left:11px;bottom:10px;padding:5px 8px;border-radius:6px;color:#faf0df;background:#151a20b8;font-size:10px;font-weight:650;pointer-events:none}

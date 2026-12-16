@@ -33,7 +33,10 @@ const dimensions=(bytes)=>{
 };
 const checkImage=(label,bytes)=>{
   const size=dimensions(bytes);
-  if(size.some(n=>n<1||n>manifest.textureMaxDimension))throw new Error(label+': '+size.join(' x '));
+  const isCallAtlas=Object.values(manifest.call?.faceAtlas??{}).includes(label)
+  const max=isCallAtlas?manifest.call.faceResolution:manifest.textureMaxDimension
+  if(size.some(n=>n<1||n>max)||isCallAtlas&&!size.every(n=>n===2048))
+    throw new Error(label+': '+size.join(' x '));
 };
 // Frozen WebKit-v8 byte budget: one actor + selected outfit + room.
 const baselineV8={
@@ -161,8 +164,9 @@ for(const [station,spec] of Object.entries(manifest.activities??{})){
   console.log(station+': '+bytes+' bytes on selection')
 }
 
+const callFiles=manifest.call?[...Object.values(manifest.call.faceAtlas),manifest.call.motion,manifest.call.visemes,manifest.call.expressions]:[]
 if(manifest.life){
-  if(manifest.activities?.movie?.scenery&&Object.entries(manifest.files).reduce((sum,[name,f])=>sum+([manifest.customization?.faceFile,manifest.customization?.maleAgeTexture,manifest.pet?.file].includes(name)||/^(styles|decor)\//.test(name)?0:f.bytes),0)>18_277_718)throw Error('v13: declared model payload exceeds v12');
+  if(manifest.activities?.movie?.scenery&&Object.entries(manifest.files).reduce((sum,[name,f])=>sum+([manifest.customization?.faceFile,manifest.customization?.maleAgeTexture,manifest.pet?.file,...callFiles].includes(name)||/^(styles|decor)\//.test(name)?0:f.bytes),0)>18_277_718)throw Error('v13: declared model payload exceeds v12');
   const file=manifest.life.file, pack=parsed[file]
   const clips=['walk_v12','pivot_left_v12','pivot_right_v12','sit_movie_v12','sit_movie_man_v12',
     'sit_game_v12','sit_game_man_v12','sit_tea_v12','Chat_Nod','Chat_HeadTilt','Chat_HandGesture','Chat_LookCamera']
@@ -243,4 +247,29 @@ if(manifest.pet){
   if(!pack.animations.find(a=>a.name==='cat_play').channels.some(c=>c.target.node===ball&&c.target.path==='translation'))
     throw Error('Cat ball does not move')
   console.log(pet.file+': '+size+' bytes and '+triangles+' triangles including the toy')
+}
+
+if(manifest.call){
+  const c=manifest.call
+  const p=parsed[c.visemes], motion=parsed[c.motion], expression=parsed[c.expressions]
+  const labels=['A','E','I','O','U','MBP','FV','Rest'].map(x=>'Viseme_'+x)
+  for(const name of ['FaceVisemesWomanBody','FaceVisemesManBody']){
+    const node=p.nodes.find(n=>n.name===name)
+    const keys=p.meshes[node?.mesh]?.extras?.targetNames
+    if(!keys||labels.some(k=>!keys.includes(k)))throw Error('Missing call mouth shape '+name)
+  }
+  if(motion.animations?.map(a=>a.name).sort().join()!=='call_listen,call_speak'||
+    expression.animations?.length||!expression.nodes.some(n=>n.name==='FaceExpressionsManBody')||
+    !expression.nodes.some(n=>n.name==='FaceExpressionsWomanBody'))throw Error('Incomplete portable call assets')
+  for(const [sex,spec] of Object.entries(manifest.characters)){
+    const persistent=[spec.file,c.faceAtlas[sex],c.motion,c.visemes,c.expressions,manifest.customization.faceFile,
+      sex==='man'?manifest.customization.maleAgeTexture:undefined].filter(Boolean)
+    const base=Object.values(spec.outfits).flatMap(outfit=>Object.values(spec.hairStyles).map(hair=>{
+      const paths=[...persistent,outfit.file,hair.file].filter(Boolean)
+      return [...new Set(paths)].reduce((n,f)=>n+manifest.files[f].bytes,0)
+    }))
+    const peak=Math.max(...base)
+    if(peak>c.headByteCap)throw Error(sex+' call '+peak+' exceeds '+c.headByteCap)
+    console.log(sex+': '+peak+' B maximum call GLB/texture payload, including clothing, hair and face settings')
+  }
 }
