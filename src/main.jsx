@@ -5,7 +5,7 @@ import {createRoot} from 'react-dom/client';
 import {ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Check,ChevronRight,Clapperboard,CookingPot,Dices,Heart,House,MessageCircle,Mic,Palette,CupSoda,Settings2,Sparkles,Volume2,VolumeX,X} from 'lucide-react';
 import Room from './Room.jsx';
 import {createAmbience} from './ambience.js';
-import {registerPwa} from './pwa.js';
+import {registerPwa,saveOfflineAvatar} from './pwa.js';
 import {initialAvatar} from './content.js';
 import {crisisMessage,defaultMemory,demoReply,crisisResources,language,safetyFor,safetyRegion} from './ai/companion.js';
 import {endpoint,serverRequest} from './ai/server.js';
@@ -87,6 +87,7 @@ function App(){
    document.title=translate(ui,'тихо вдома');
  },[ui,prefs.fontSize,prefs.contrast]);
  const [ageDenied,setAgeDenied]=useState(()=>stored('ageDenied',false)===true),[accepted,setAccepted]=useState(()=>stored('age',false)===true&&stored('ageDenied',false)!==true),[avatar,setAvatar]=useState(()=>normalizeAvatar(stored('avatar',null))),[draft,setDraft]=useState(()=>normalizeAvatar(stored('avatar',null))||{...initialAvatar,name:suggestedName('female',ui)});
+ useEffect(()=>{if(accepted)saveOfflineAvatar(avatar)},[accepted,avatar]);
  const [view,setView]=useState(()=>stored('avatar',null)?'room':'create'),[activity,setActivity]=useState('room'),[acted,setActed]=useState(null),[panel,setPanel]=useState(null),[step,setStep]=useState(0);
  const [journal,setJournal]=useState(()=>journalEntries(stored('journal',[])));
  const [memory,setMemory]=useState(()=>normalizeMemory(stored('memory',defaultMemory()))),[messages,setMessages]=useState(()=>stored('messages',[]).filter(m=>typeof m?.text==='string'&&!m.private&&!m.crisis&&!safetyFor(m.text,m.lang||language(m.text)))),[draftText,setDraftText]=useState(''),[sending,setSending]=useState(false);

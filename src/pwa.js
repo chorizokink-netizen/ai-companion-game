@@ -1,5 +1,9 @@
 // An active game is never reloaded. A staged update becomes active when
 // the last client using the previous release has been closed.
+export function saveOfflineAvatar(avatar){
+  const selection=avatar?{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit}:null;
+  navigator.serviceWorker?.controller?.postMessage({type:'TYKHO_AVATAR',avatar:selection});
+}
 const lastReleaseKey = 'tykho:pwa-release';
 export function registerPwa(onUpdated) {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator) || window.Capacitor?.isNativePlatform?.()) return () => {};
@@ -24,11 +28,34 @@ export function registerPwa(onUpdated) {
       setTimeout(() => channel.port1.close(), 1500);
     } catch { /* Some browsers disallow service-worker access. */ }
   }
-  sw.addEventListener('controllerchange', detect);
-  detect();
-  sw.register('./sw.js', {updateViaCache:'none'}).then(registration => registration.update()).catch(() => {});
+  const controllerChanged=()=>{
+    detect();
+    try{saveOfflineAvatar(JSON.parse(localStorage.getItem('tykho:avatar')))}catch{}
+  };
+  sw.addEventListener('controllerchange',controllerChanged);
+  controllerChanged();
+  const register=()=>sw.register('./sw.js', {updateViaCache:'none'})
+    .then(registration=>registration.update()).catch(()=>{});
+  let firstFrame, delay;
+  if(sw.controller)void register();
+  else {
+    // Don't download the full offline room while the first avatar is loading.
+    const start=()=>{
+      firstFrame?.disconnect();
+      clearTimeout(delay);
+      if(alive)void register();
+    };
+    firstFrame=new MutationObserver(()=>{
+      if(document.querySelector('.companion-canvas[data-scene-ready="true"]'))start();
+    });
+    firstFrame.observe(document,{subtree:true,attributes:true,attributeFilter:['data-scene-ready']});
+    delay=setTimeout(start,5000); // Also prepare offline from the age screen.
+    if(document.querySelector('.companion-canvas[data-scene-ready="true"]'))start();
+  }
   return () => {
     alive = false;
-    sw.removeEventListener('controllerchange', detect);
+    clearTimeout(delay);
+    firstFrame?.disconnect();
+    sw.removeEventListener('controllerchange',controllerChanged);
   };
 }

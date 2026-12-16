@@ -4,7 +4,7 @@ import {useGLTF, useTexture} from '@react-three/drei'
 import {LinearFilter, Mesh, OrthographicCamera, PlaneGeometry, Scene as ThreeScene,
   ShaderMaterial, SRGBColorSpace, Vector3, WebGLRenderTarget} from 'three'
 import {ScanFace} from 'lucide-react'
-import Avatar from './Avatar.jsx'
+import Avatar,{preloadAvatar} from './Avatar.jsx'
 import SceneLoading from './SceneLoading.jsx'
 import {StaticRoomPass,roomLayer} from './StaticRoomPass.jsx'
 import {batchRoomFurniture,buildRoomVisibility} from './room-batches.js'
@@ -360,6 +360,11 @@ function Fallback({t}) {
 }
 
 export default function Room({avatar,activity='room',speaking=false,preview=false,t=(key)=>key,activityLabel}){
+  useLayoutEffect(()=>{
+    // Start the GLB decode before the editor's canvas initializes. Only the
+    // selected model files are passed to the same cache used by the renderer.
+    if(preview)void getManifest().then(manifest=>preloadAvatar(manifest,avatar)).catch(()=>{})
+  },[preview,avatar?.gender,avatar?.hair,avatar?.outfit])
   const [ready,setReady]=useState(false)
   const revision=useRef({key:0,ready:false})
   const notify=React.useCallback(value=>{revision.current.ready=value;revision.current.key++;setReady(value)},[])

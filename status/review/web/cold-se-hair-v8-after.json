@@ -1,0 +1,105 @@
+{
+  "url": "http://127.0.0.1:4173/ai-companion-game/",
+  "profile": "Playwright WebKit / iPhone SE",
+  "results": [
+    {
+      "ms": 4136,
+      "models": [
+        "woman.glb",
+        "outfit-woman-home.glb"
+      ],
+      "resources": [
+        {
+          "file": "manifest.json?v=8",
+          "end": 28
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 30
+        },
+        {
+          "file": "woman.glb?v=6cd98e2eabf9",
+          "end": 31
+        },
+        {
+          "file": "manifest.json?v=8",
+          "end": 257
+        },
+        {
+          "file": "woman.glb?v=6cd98e2eabf9",
+          "end": 709
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 703
+        }
+      ]
+    },
+    {
+      "ms": 4028,
+      "models": [
+        "woman.glb",
+        "outfit-woman-home.glb"
+      ],
+      "resources": [
+        {
+          "file": "manifest.json?v=8",
+          "end": 20
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 22
+        },
+        {
+          "file": "woman.glb?v=6cd98e2eabf9",
+          "end": 23
+        },
+        {
+          "file": "manifest.json?v=8",
+          "end": 246
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 658
+        },
+        {
+          "file": "woman.glb?v=6cd98e2eabf9",
+          "end": 659
+        }
+      ]
+    },
+    {
+      "ms": 4434,
+      "models": [
+        "woman.glb",
+        "outfit-woman-home.glb"
+      ],
+      "resources": [
+        {
+          "file": "manifest.json?v=8",
+          "end": 68
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 70
+        },
+        {
+          "file": "woman.glb?v=6cd98e2eabf9",
+          "end": 72
+        },
+        {
+          "file": "manifest.json?v=8",
+          "end": 326
+        },
+        {
+          "file": "outfit-woman-home.glb?v=a76a483d9c7e",
+          "end": 759
+        },
+        {
+          "file": "woman.glb?v=6cd98e2eabf9",
+          "end": 763
+        }
+      ]
+    }
+  ]
+}

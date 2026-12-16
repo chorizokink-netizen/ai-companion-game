@@ -1,0 +1,177 @@
+{
+  "source": "https://chorizokink-netizen.github.io/ai-companion-game/?review=f995b142e88c98305728e1817668b193a26319bb",
+  "browser": "Playwright WebKit 26.0, iPhone SE viewport emulation",
+  "host": "linux x64",
+  "renderingEnvironment": {
+    "forcedMesaSoftware": true,
+    "mesaGalliumDriver": "llvmpipe",
+    "mesaThreadLimit": "8",
+    "linuxDriDevicePresent": false,
+    "reportedRendererCanBeMasked": true
+  },
+  "methodology": "Foreground scene. Wall-clock rate of requestAnimationFrame ticks containing at least one WebGL draw to the canvas. Measures WebGL submissions, not presentation timestamps or iPhone hardware.",
+  "warmupMs": 5000,
+  "sampleMs": 9000,
+  "targetFps": 30,
+  "allScenesAtTarget": true,
+  "allThreeSecondWindowsAtTarget": true,
+  "physicalIPhoneVerified": false,
+  "scenes": [
+    {
+      "id": "room",
+      "submittedFrameTicks": 539,
+      "rawScreenDrawCalls": 6468,
+      "durationMs": 9003,
+      "framesPerSecond": 59.87,
+      "min3SecondFps": 59,
+      "p95FrameMs": 18,
+      "over33msIntervals": 3,
+      "backingSize": [
+        367,
+        327
+      ],
+      "cssSize": [
+        294,
+        262
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "devicePixelRatio": 2,
+      "reportedRenderer": "Apple GPU",
+      "antialias": false,
+      "webglVersion": "WebGL 2.0"
+    },
+    {
+      "id": "movie",
+      "submittedFrameTicks": 544,
+      "rawScreenDrawCalls": 6528,
+      "durationMs": 9007,
+      "framesPerSecond": 60.4,
+      "min3SecondFps": 60,
+      "p95FrameMs": 21,
+      "over33msIntervals": 3,
+      "backingSize": [
+        367,
+        327
+      ],
+      "cssSize": [
+        294,
+        262
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "devicePixelRatio": 2,
+      "reportedRenderer": "Apple GPU",
+      "antialias": false,
+      "webglVersion": "WebGL 2.0"
+    },
+    {
+      "id": "cook",
+      "submittedFrameTicks": 499,
+      "rawScreenDrawCalls": 7485,
+      "durationMs": 9021,
+      "framesPerSecond": 55.32,
+      "min3SecondFps": 49.67,
+      "p95FrameMs": 27,
+      "over33msIntervals": 8,
+      "backingSize": [
+        367,
+        327
+      ],
+      "cssSize": [
+        294,
+        262
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "devicePixelRatio": 2,
+      "reportedRenderer": "Apple GPU",
+      "antialias": false,
+      "webglVersion": "WebGL 2.0"
+    },
+    {
+      "id": "paint",
+      "submittedFrameTicks": 519,
+      "rawScreenDrawCalls": 8304,
+      "durationMs": 9013,
+      "framesPerSecond": 57.58,
+      "min3SecondFps": 53.33,
+      "p95FrameMs": 20,
+      "over33msIntervals": 8,
+      "backingSize": [
+        367,
+        327
+      ],
+      "cssSize": [
+        294,
+        262
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "devicePixelRatio": 2,
+      "reportedRenderer": "Apple GPU",
+      "antialias": false,
+      "webglVersion": "WebGL 2.0"
+    },
+    {
+      "id": "game",
+      "submittedFrameTicks": 520,
+      "rawScreenDrawCalls": 6240,
+      "durationMs": 9001,
+      "framesPerSecond": 57.77,
+      "min3SecondFps": 54.67,
+      "p95FrameMs": 26,
+      "over33msIntervals": 18,
+      "backingSize": [
+        367,
+        327
+      ],
+      "cssSize": [
+        294,
+        262
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "devicePixelRatio": 2,
+      "reportedRenderer": "Apple GPU",
+      "antialias": false,
+      "webglVersion": "WebGL 2.0"
+    },
+    {
+      "id": "tea",
+      "submittedFrameTicks": 551,
+      "rawScreenDrawCalls": 8816,
+      "durationMs": 9016,
+      "framesPerSecond": 61.11,
+      "min3SecondFps": 60.33,
+      "p95FrameMs": 20,
+      "over33msIntervals": 1,
+      "backingSize": [
+        367,
+        327
+      ],
+      "cssSize": [
+        294,
+        262
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "devicePixelRatio": 2,
+      "reportedRenderer": "Apple GPU",
+      "antialias": false,
+      "webglVersion": "WebGL 2.0"
+    }
+  ]
+}

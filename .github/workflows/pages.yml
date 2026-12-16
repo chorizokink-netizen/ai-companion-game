@@ -34,7 +34,13 @@ jobs:
       - name: Build production website
         run: npm run build
       - name: Install WebKit
-        run: npx playwright install --with-deps webkit
+        run: |
+          # The hosted runner's unrelated Microsoft APT feed occasionally
+          # returns 403. WebKit's native dependencies come from Ubuntu.
+          for f in /etc/apt/sources.list.d/microsoft-prod.{list,sources}; do
+            if [[ -f "$f" ]]; then sudo mv "$f" "$RUNNER_TEMP/$(basename "$f")"; fi
+          done
+          npx playwright install --with-deps webkit
       - name: Test production website in WebKit
         run: node scripts/ci-webkit-smoke.mjs
         env:

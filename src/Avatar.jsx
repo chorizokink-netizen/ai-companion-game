@@ -1,4 +1,4 @@
-import React, {Suspense, useEffect, useLayoutEffect, useMemo, useRef} from 'react'
+import React, {Suspense, use, useEffect, useLayoutEffect, useMemo, useRef} from 'react'
 import {useFrame, useLoader, useThree} from '@react-three/fiber'
 import {AnimationMixer, Color, MathUtils, Quaternion, Skeleton, Vector2, Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -171,7 +171,7 @@ function dyeFinish(mat){
 
 function pick(table,value,fallback){return Object.hasOwn(table,value)?table[value]:table[fallback]}
 
-function buildActor(character,outfit,spec,style,outfitSpec,male,multisample){
+function buildActor(character,outfit,spec,style,outfitSpec,male,multisample,groom){
   const scene=cloneRig(character.scene)
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
@@ -207,8 +207,8 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,multisample){
   bind(outfit.scene.getObjectByName(outfitSpec.mesh),'clothes')
   const hairMount=scene.getObjectByName(spec.runtimeHair)
   const activeHair=pick(spec.hairStyles,style,spec.default.hair).mesh
-  // Only one baked style enters the scene graph and shadow pass. Do not
-  // create a hair mesh, texture or image request when switching styles.
+  if(groom)hairMount.add(groom.scene.getObjectByName(activeHair).clone(true))
+  // Only the chosen style enters the scene graph and shadow pass.
   for(const node of [...hairMount.children]){
     if(node.name!==activeHair){node.removeFromParent();continue}
     const mat=node.material.clone()
@@ -271,14 +271,48 @@ function HeldProp({manifest,name,bone}){
   return null
 }
 
-export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false}){
+function avatarAssets(manifest,avatar){
   const male=avatar?.gender==='male'||avatar?.gender==='man'
   const spec=manifest.characters[male?'man':'woman']
   const style=aliasHair[avatar?.hair]||avatar?.hair||spec.default.hair
   const outfitSpec=pick(spec.outfits,aliasOutfit[avatar?.outfit]||avatar?.outfit,spec.default.outfit)
-  const [base,outfit]=useLoader(GLTFLoader,[spec.file,outfitSpec.file].map(f=>asset(manifest,f)),setupLoader)
+  const hairFile=pick(spec.hairStyles,style,spec.default.hair).file
+  const files=hairFile?[spec.file,outfitSpec.file,hairFile]:[spec.file,outfitSpec.file]
+  return {male,spec,style,outfitSpec,files:files.map(f=>asset(manifest,f))}
+}
+// Cache each parsed file, not each selection tuple. Swapping the groom does
+// not re-fetch or re-decode the body and wardrobe already in use.
+const avatarLoader=setupLoader(new GLTFLoader())
+const parsedFiles=new Map(), selections=new Map()
+function readAvatarFiles(files){
+  const key=files.join('\n')
+  let pending=selections.get(key)
+  if(!pending){
+    pending=Promise.all(files.map(file=>{
+      if(!parsedFiles.has(file)){
+        parsedFiles.set(file,avatarLoader.loadAsync(file).catch(error=>{
+          parsedFiles.delete(file)
+          throw error
+        }))
+      }
+      return parsedFiles.get(file)
+    })).catch(error=>{
+      selections.delete(key)
+      throw error
+    })
+    selections.set(key,pending)
+  }
+  return pending
+}
+export function preloadAvatar(manifest,avatar){
+  return readAvatarFiles(avatarAssets(manifest,avatar).files)
+}
+
+export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false}){
+  const {male,spec,style,outfitSpec,files}=avatarAssets(manifest,avatar)
+  const [base,outfit,groom]=use(readAvatarFiles(files))
   const multisample=useThree(({gl})=>gl.getContext().getContextAttributes()?.antialias??false)
-  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,multisample),[base,outfit,spec,style,outfitSpec,male,multisample])
+  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,multisample,groom),[base,outfit,groom,spec,style,outfitSpec,male,multisample])
   useEffect(()=>()=>{actor.mixer.stopAllAction();actor.mixer.uncacheRoot(actor.scene);actor.ownedMaterials.forEach(m=>m.dispose());actor.ownedGeometry.forEach(g=>g.dispose());actor.skeletons.forEach(skeleton=>skeleton.dispose())},[actor])
   useEffect(()=>{
     if(!lowDetail)return

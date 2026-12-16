@@ -4,6 +4,8 @@ import sharp from 'sharp';
 import {createHash} from 'node:crypto';
 import {readFile, readdir, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
+import {startupPreloads} from './scripts/startup-preloads.mjs';
 
 function offlineRelease() {
   let out;
@@ -13,7 +15,8 @@ function offlineRelease() {
     configResolved(config) { out = resolve(config.root, config.build.outDir); },
     async closeBundle() {
       const digest = data => createHash('sha256').update(data).digest('hex');
-      const html = await readFile(resolve(out, 'index.html'));
+      const htmlPath=resolve(out,'index.html');
+      let html=await readFile(htmlPath);
       const workerPath = resolve(out, 'sw.js');
       const worker = await readFile(workerPath, 'utf8');
       const manifestPath = resolve(out, 'models/manifest.json');
@@ -31,13 +34,24 @@ function offlineRelease() {
           m.room.lightmap.file = file;
         }
       }
+      await splitRuntimeGrooms(resolve(out,'models'),m,digest);
       const manifest = Buffer.from(JSON.stringify(m, null, 2) + '\n');
       await writeFile(manifestPath, manifest);
       const modelUrl = file => 'models/' + file + '?v=' + (m.files[file]?.sha256?.slice(0,12) ?? m.schemaVersion);
       const modelHashes = Object.fromEntries(Object.entries(m.files).map(([file, info])=>[modelUrl(file),info.sha256]));
       const defaultCharacter = m.characters.woman;
+      const preload=['models/manifest.json?v=8',modelUrl(defaultCharacter.file),
+        modelUrl(defaultCharacter.outfits[defaultCharacter.default.outfit].file)];
+      html=Buffer.from(html.toString().replace('</head>',startupPreloads(preload)+'</head>'));
+      await writeFile(htmlPath,html);
       const minimalModels = [m.room.file, m.room.lightmap.file, m.room.windowView?.file, m.interactionProps.file,
         defaultCharacter.file, defaultCharacter.outfits[defaultCharacter.default.outfit].file].filter(Boolean).map(modelUrl);
+      const avatars=Object.fromEntries(Object.entries(m.characters).map(([id,spec])=>[id,{
+        base:modelUrl(spec.file),
+        hair:Object.fromEntries(Object.entries(spec.hairStyles).filter(([,h])=>h.file).map(([key,h])=>[key,modelUrl(h.file)])),
+        outfits:Object.fromEntries(Object.entries(spec.outfits).map(([key,o])=>[key,modelUrl(o.file)])),
+        default:spec.default
+      }]));
       const buildAssets = (await readdir(resolve(out, 'assets'), {recursive:true,withFileTypes:true}))
         .filter(entry => entry.isFile())
         .map(entry => (entry.parentPath ?? entry.path).slice(out.length + 1).replaceAll('\\','/') + '/' + entry.name);
@@ -45,7 +59,7 @@ function offlineRelease() {
         id: digest(Buffer.concat([html, manifest, Buffer.from(worker)])).slice(0,20),
         shellHash: digest(html),
         manifestHash: digest(manifest),
-        minimalModels, modelHashes, buildAssets
+        minimalModels, modelHashes, buildAssets, avatars
       };
       await writeFile(workerPath, worker.replace('/* RELEASE */ null', JSON.stringify(release)));
     }
