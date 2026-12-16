@@ -248,3 +248,17 @@ python assets-src/manifest-call-v25.py
 - `public/models/activities/call-motion-v26.glb`: original animation authored in Blender from the existing CC0 rig; no imported motion.
 - `public/models/call-room-v26.webp`: original render of the existing CC0 `room.blend`, with lens defocus and warm practical light.
 - `public/models/call-grain-v26.webp`: original deterministic Blender sensor-grain tile.
+
+## TalkingHead cast exports
+
+- `public/avatars/mira.glb`: project Mira (v17 bob and original CC0
+  game textures, fitted sports outfit), with Blender retarget and CC0
+  MakeHuman/MPFB functional units.
+- `public/avatars/marko.glb`: project Marko (MPFB2 v20 neutral and CC0
+  game skin, groom, beard, and outfit), same function units and Blender
+  retarget.
+- The MPFB2 `base.obj` and official `faceunits01` / `visemes02`
+  packs are the pinned CC0 inputs documented in [the replay guide](talkinghead/README.md).
+  The TalkingHead MIT demo is loaded separately for testing. The
+  non-project reference avatar is not redistributed, and no mesh or
+  texture from it is present in these exports.

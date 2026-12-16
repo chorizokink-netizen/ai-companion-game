@@ -1,0 +1,24 @@
+[
+  {
+    "cast": "mira",
+    "bytes": 1471464,
+    "sha256": "eaf006739e8b5b31150155e11f3bd7e7b896f87ac2183277ecce3ae621e8778d",
+    "mixamoBoneCount": 67,
+    "referenceWorldBasisMaxDegrees": 0.0016708636009441084,
+    "morphCounts": {
+      "arkit": 52,
+      "oculus": 15
+    }
+  },
+  {
+    "cast": "marko",
+    "bytes": 1747796,
+    "sha256": "3a0a362ce1d874ac668e2da21fccfd4bd204468483b2cf145f92465864f14e9a",
+    "mixamoBoneCount": 67,
+    "referenceWorldBasisMaxDegrees": 0.0016708636009441084,
+    "morphCounts": {
+      "arkit": 52,
+      "oculus": 15
+    }
+  }
+]
