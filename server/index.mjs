@@ -240,7 +240,7 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
           const canRemember = !crisis && !blocked && owner;
           const fresh = !crisis && !blocked ? callFacts(message) : [];
           const active = canRemember && input.callId ? sessions.active(owner,input.callId) : null;
-          const stored = canRemember ? memory.list(owner).filter(f=>['name','event','plan','mood'].includes(f.kind)) : [];
+          const stored = canRemember ? memory.list(owner).filter(f=>['name','event','plan','mood','interest'].includes(f.kind)) : [];
           const memoryCue = active && !active.ended && !active.greeted ? recentCallCue(message,stored,language) : undefined;
           if (active && !active.ended) {
             active.greeted=true;

@@ -1,3 +1,4 @@
+import { callReaction } from '../../shared/call-life.mjs';
 import { once } from 'node:events';
 import { crisisMessage, crisisResources } from '../../shared/crisis.mjs';
 import { blockedReply, isCrisis, isSexual } from '../policy.mjs';
@@ -33,7 +34,7 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
   };
   const turnStarted=performance.now();
   let fillerTimer, fillerWrite=Promise.resolve(), answerReady=false;
-  let count = 0, firstDeltaMs;
+  let count = 0, firstDeltaMs, reaction;
   let mode = 'demo';
   let interrupted = false;
   let fallback;
@@ -43,7 +44,8 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
   const sendSentence = async text => {
     const seq = count++;
     const acceptedMs=Math.round(performance.now()-turnStarted);
-    await emit({type:'sentence',seq,text});
+    reaction ??= callReaction(message,text,{opening:input.opening===true,blocked,crisis});
+    await emit({type:'sentence',seq,text,mood:reaction.mood,...(seq===0 && reaction.gesture ? {gesture:reaction.gesture} : {})});
     queue = queue.then(async () => {
       signal.throwIfAborted();
       const piperStart=performance.now();

@@ -4,7 +4,7 @@
 
 ## Поточна вебверсія на GitHub Pages
 
-Вебверсія працює як відеодзвінок. Вона зберігає на пристрої підтвердження віку, вибір персонажа, налаштування, адресу сервера та статичні файли для офлайн-відкриття. Текст поточної розмови лишається в оперативній пам’яті до завершення дзвінка. Вебверсія не читає стару історію для відповідей і не вмикає серверну пам’ять автоматично; дані попередньої версії можуть лишатися у сховищі сайту, доки ти їх не видалиш.
+Вебверсія працює як відеодзвінок. Вона зберігає на пристрої підтвердження віку, вибір персонажа, налаштування, адресу сервера та статичні файли для офлайн-відкриття. Текст поточної розмови лишається в оперативній пам’яті до завершення дзвінка. Без сервера браузер може зберегти одну коротку згадку, наприклад план або вподобання, і пригадати її протягом семи днів. Кризові повідомлення не записуються. Серверна пам’ять вимкнена, доки ти її не ввімкнеш; після завершення дзвінка сервер зберігає короткі факти в SQLite, а не стенограму. Після завершення дзвінка в налаштуваннях можна вимкнути браузерну пам’ять або стерти факти у браузері чи на під’єднаному сервері. Дані попередньої версії можуть лишатися у сховищі сайту, доки ти їх не видалиш.
 
 Без під’єднаного сервера повідомлення не надсилаються на сервер гри. Якщо ти під’єднуєш свій сервер, він отримує розпізнаний або введений текст, короткий контекст дзвінка, мову, вибір вигаданого персонажа, підтвердження віку й ідентифікатор дзвінка; токен, якщо його введено, не зберігається після перезавантаження. Камера й мікрофон спочатку вимкнені. Зображення з камери не передається з пристрою, а розпізнавання голосу може використовувати системну або браузерну мережеву службу. Якщо ця служба недоступна, після ввімкнення мікрофона короткі уривки українського мовлення можуть передаватися на під’єднаний сервер, якщо на ньому налаштовано резервне розпізнавання whisper.cpp.
 
@@ -36,7 +36,7 @@
 
 ## English summary
 
-The current GitHub Pages release is a video call. It does not save the conversation after hang-up or enable server memory by default. If you connect a server, it receives the messages and brief call context; the token is not kept after reload. The chat, reminders, journal and saved facts described below apply to earlier or native releases where these features exist.
+The current GitHub Pages release is a video call. It does not keep a transcript after hang-up. Offline it may keep one short detail locally and recall it for seven days. Server memory is opt-in and stores short facts in SQLite. You can turn off browser memory or clear browser and server facts in Settings after hanging up. If you connect a server, it receives the messages and brief call context; the token is not kept after reload. The chat, reminders, journal and saved facts described below apply to earlier or native releases where these features exist.
 
 The video call leaves the camera and microphone off initially. The optional camera preview stays on your device and is never recorded or uploaded. Recognized speech is treated like other chat messages. If device speech recognition is unavailable, then after you enable the microphone, short Ukrainian speech clips may be sent to a connected server configured for whisper.cpp transcription. The server discards the clips after processing.
 
@@ -48,7 +48,7 @@ Use Settings to delete individual facts or clear memory and recent chat history.
 
 ## Podsumowanie po polsku
 
-Aktualna wersja na GitHub Pages to rozmowa wideo. Nie zapisuje rozmowy po zakończeniu ani domyślnie nie uruchamia pamięci serwera. Podłączony serwer otrzymuje wiadomości i krótki kontekst rozmowy; token nie jest zachowywany po odświeżeniu. Czat, przypomnienia, dziennik i zapisane fakty opisane niżej dotyczą wcześniejszych lub natywnych wersji, w których te funkcje są dostępne.
+Aktualna wersja na GitHub Pages to rozmowa wideo. Nie zapisuje transkrypcji po zakończeniu. W trybie offline może zapisać jedną krótką wzmiankę lokalnie i przypomnieć ją przez siedem dni. Pamięć serwera wymaga włączenia i zapisuje krótkie fakty w SQLite. Po zakończeniu rozmowy w ustawieniach można wyłączyć pamięć przeglądarki lub usunąć zapisane fakty. Podłączony serwer otrzymuje wiadomości i krótki kontekst rozmowy; token nie jest zachowywany po odświeżeniu. Czat, przypomnienia, dziennik i zapisane fakty opisane niżej dotyczą wcześniejszych lub natywnych wersji, w których te funkcje są dostępne.
 
 Kamera i mikrofon są początkowo wyłączone. Podgląd kamery pozostaje na Twoim urządzeniu i nie jest nagrywany ani przesyłany. Rozpoznana mowa jest przetwarzana jak pozostałe wiadomości czatu. Gdy rozpoznawanie na urządzeniu jest niedostępne, po włączeniu mikrofonu krótkie fragmenty mowy ukraińskiej mogą trafić na podłączony serwer skonfigurowany do transkrypcji whisper.cpp. Serwer usuwa je po przetworzeniu.
 

@@ -7,7 +7,10 @@ import {readStartupAsset} from './startup-assets.js';
 import {portraitSource} from './startup-portrait.js';
 import './talking-head.css';
 
-const moods={happy:'happy',warm:'happy',thoughtful:'neutral',concerned:'sad'};
+const expressiveMoods={
+  surprised:{browInnerUp:.71,browOuterUpLeft:.56,browOuterUpRight:.56,eyeWideLeft:.49,eyeWideRight:.49,mouthFunnel:.19},
+  thinking:{browInnerUp:.29,browDownRight:.22,eyesLookUp:.21,mouthPressLeft:.12},
+};
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
 const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:60,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:1.12,lightDirectIntensity:2.05,lightDirectColor:0xffeee0,
  avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
@@ -16,10 +19,33 @@ const narrow={cameraDistance:.33,cameraX:0,cameraY:.84};
 const greeting={cameraDistance:.86,cameraX:-.27,cameraY:.55};
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
-function sceneBridge(head,node,pronunciation){
- let current=null,serial=0;
+function sceneBridge(head,node,pronunciation,frameGesture){
+ let current=null,serial=0,lastMood,lastPhase,played=null;
+ let beats=[],framed=false;
+ const restoreView=()=>{if(framed){framed=false;frameGesture(null)}};
+ const stopGesture=()=>{
+   for(const timer of beats)clearTimeout(timer);
+   beats=[];
+   if(played!==null)head.stopGesture(190);
+   restoreView();
+ };
+ function gesture(kind,id){
+   if(!kind||played===id)return;
+   stopGesture();played=id;
+   node.dataset.headGesture=kind;
+   if(kind==='wave'||kind==='shrug')framed=frameGesture(kind);
+   if(kind==='wave'){
+     head.playGesture('tykho-wave-0',0,false,150);
+     [1,2,3,2,3].forEach((beat,index)=>beats.push(setTimeout(()=>head.playGesture('tykho-wave-'+beat,0,false,120),230*(index+1))));
+     beats.push(setTimeout(()=>{head.stopGesture(210);restoreView()},1490));
+   }else if(kind==='shrug'){
+     head.playGesture('shrug',1.0,false,205);
+     beats.push(setTimeout(restoreView,1050));
+   }
+   else if(kind==='nod')head.playGesture('tykho-nod',.31,false,160);
+ }
  const stop=()=>{
-   ++serial;current=null;pronunciation.current=null;
+   ++serial;current=null;pronunciation.current=null;stopGesture();
    for(const name of shapes)head.setValue('viseme_'+name,null);
    head.stopSpeaking();
  };
@@ -54,16 +80,18 @@ function sceneBridge(head,node,pronunciation){
    serverStart(item){pronunciation.current=serverMouth(item.track,item.cues,item.clock,item.durationMs,item.text,item.lang);head.lookAtCamera(1400)},
    browserBoundary(index){pronunciation.current?.boundary?.(index,performance.now())},
    browserEnd(){pronunciation.current=null;for(const name of shapes)head.setValue('viseme_'+name,null);head.resetLips()},
-   setState(phase,emotion){
-     head.lookAtCamera(1800);
-     head.setMood(moods[emotion]??'neutral');
-     if(phase==='thinking'){head.setValue('browInnerUp',.36,180);head.setValue('headRotateZ',-.10,220)}
-     else{head.setValue('browInnerUp',null,180);head.setValue('headRotateZ',null,220)}
-     if(phase==='listening'){
-       head.setValue('headRotateX',.12,180);
-       setTimeout(()=>{if(node.isConnected)head.setValue('headRotateX',null,250)},300);
+   setState(phase,reaction,greetingActive){
+     const mood=phase==='thinking'?'thinking':reaction?.mood??'neutral';
+     if(mood!==lastMood||phase!==lastPhase){
+       head.lookAtCamera(1800);
+       if(mood!==lastMood)head.setMood(mood);
+       head.setValue('headRotateZ',mood==='thinking'?-.105:null,220);
+       lastMood=mood;lastPhase=phase;
+       node.dataset.headPhase=phase;
+       node.dataset.headMood=mood;
      }
-     node.dataset.headPhase=phase;
+     if(!greetingActive&&reaction?.gesture)gesture(reaction.gesture,reaction.id);
+     else delete node.dataset.headGesture;
    }
  };
 }
@@ -103,10 +131,16 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            }
          }});
        head.lipsync.uk=new LipsyncUk();
+       head.animMoods.happy={...head.animMoods.happy,baseline:{...head.animMoods.happy.baseline,mouthSmile:.40,cheekSquintLeft:.16,cheekSquintRight:.16}};
+       for(const [name,baseline] of Object.entries(expressiveMoods)){
+         const neutral=head.animMoods.neutral;
+         head.animMoods[name]={...neutral,baseline:{...neutral.baseline,...baseline},
+           anims:neutral.anims.filter(a=>a.name!=='misc')};
+       }
        // Upstream's eye callbacks rely on these state slots even on rigs that
        // use bones (rather than shapes) to aim the eyes.
        for(const key of [...head.mtRandomized,'eyeBlinkLeft','eyeBlinkRight','browDownLeft','browDownRight','eyesLookDown','eyesLookUp','eyesClosed',
-         'eyeLookInLeft','eyeLookOutLeft','eyeLookInRight','eyeLookOutRight','browInnerUp'])
+         'eyeLookInLeft','eyeLookOutLeft','eyeLookInRight','eyeLookOutRight','browInnerUp',...Object.values(expressiveMoods).flatMap(Object.keys)])
          if(!head.mtCustoms.includes(key))head.mtCustoms.push(key);
        head.camera.fov=17;head.camera.updateProjectionMatrix();
        await head.showAvatar({url,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
@@ -205,6 +239,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            canvas.__callMouthProbe={rigReady:true,source:open>.08?'viseme':'idle',viseme,open};
            canvas.__callOrbit=view&&{...view};
            canvas.__callHeadFramed=!waveOn&&head.cameraClock>=1000;
+           canvas.__callExpression={browInnerUp:head.getValue('browInnerUp')??0,view:head.viewName};
 
          }
          if(!firstDraw){
@@ -214,9 +249,15 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            latest.current?.onGreetingDraw?.();
          }
        };
-       const api=sceneBridge(head,node,browserSpeech);bridge.current=api;
+       const api=sceneBridge(head,node,browserSpeech,kind=>{
+         if(waveOn)return false;
+         if(kind&&latest.current?.orbit?.current?.engaged)return false;
+         if(kind==='wave')head.setView('upper',{cameraDistance:1.03,cameraX:-.17,cameraY:.68});
+         else if(kind==='shrug')head.setView('upper',{cameraDistance:1.09,cameraX:.12,cameraY:.63});
+         else head.setView('head',headView);
+         return true;
+       });bridge.current=api;
        latest.current?.onHead?.(api);
-       api.setState(latest.current?.phase,latest.current?.emotion);
        head.cameraClock=null;
        head.setView('upper',greeting);
        // Use the built-in raised-hand pose and a small two-beat wrist wave.
@@ -228,6 +269,8 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        ]));
        for(const [index,angle] of wristAngles.entries())
          head.gestureTemplates['tykho-wave-'+index]={...pose,'LeftHand.rotation':{...pose['LeftHand.rotation'],z:angle}};
+       head.gestureTemplates['tykho-nod']={'Head.rotation':{x:.22,y:0,z:0}};
+       api.setState(latest.current?.phase,latest.current?.reaction,waveOn);
        head.lookAtCamera(1700);
      }catch(error){
        if(!active)return;
@@ -243,7 +286,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
      try{head?.dispose()}catch{}
    };
  },[gender]);
- useEffect(()=>{bridge.current?.setState(call?.phase,call?.emotion)},[call?.phase,call?.emotion]);
+ useEffect(()=>{bridge.current?.setState(call?.phase,call?.reaction,call?.greeting)},[call?.phase,call?.reaction,call?.greeting]);
  return <div className="companion-canvas talking-head" style={{backgroundImage:'url("'+new URL('models/call-background.webp',document.baseURI).href+'")'}} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
    <div className="talking-head-canvas" ref={mount}/>
    {(!ready||failed)&&<img className="scene-startup-portrait call-portrait" src={portraitSource(avatar)} alt=""/>}

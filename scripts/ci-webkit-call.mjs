@@ -41,13 +41,14 @@ try{
    const page=await browser.newPage({...devices[profile],...(screenshots?{viewport:{width:390,height:844}}:{}),locale:'uk-UA',serviceWorkers:'block'});
    const errors=[],turns=[],audioStarts=[];
    const serverMic=process.env.CALL_SERVER_MIC==='1'||(profile==='iPhone SE'&&avatar!=='Міра');
-   let clips=0;
+   const remember=profile==='iPhone SE'&&avatar==='Марко';
+   let clips=0,endedCalls=0;
    let returning=false;
    page.on('pageerror',error=>errors.push(String(error)));
    page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
    await page.route(endpoint+'/**',async route=>{
      const request=route.request(),path=new URL(request.url()).pathname;
-     const headers={'access-control-allow-origin':new URL(site).origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'Content-Type, Authorization'};
+     const headers={'access-control-allow-origin':new URL(site).origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'Content-Type, Authorization, X-Memory-Key'};
      if(request.method()==='OPTIONS')return route.fulfill({status:204,headers});
      if(path==='/api/call/warm'){expect(request.method()).toBe('POST');return route.fulfill({status:202,headers,json:{ok:true}})}
      if(path==='/api/health')return route.fulfill({status:200,headers,json:{ok:true,mode:returning?'demo':'live',speechFallback:serverMic}});
@@ -61,15 +62,23 @@ try{
        clips++;
        return route.fulfill({status:200,headers,json:{transcript:'Розповім тобі історію.'}});
      }
+     if(path==='/api/call/end'){
+       expect(remember).toBe(true);
+       expect(request.headers()['x-memory-key']).toMatch(/^[a-f0-9]{64}$/u);
+       expect(request.postDataJSON().callId).toBe(turns[0].callId);
+       endedCalls++;
+       return route.fulfill({status:200,headers,json:{remembered:1}});
+     }
      expect(path).toBe('/api/call/turn');
      const body=request.postDataJSON();
      expect(body.adultConfirmed).toBe(true);
      expect(body.callId).toMatch(/^[a-f0-9]{32}$/);
-     expect(request.headers()['x-memory-key']).toBeUndefined();
+     if(remember)expect(request.headers()['x-memory-key']).toMatch(/^[a-f0-9]{64}$/u);
+     else expect(request.headers()['x-memory-key']).toBeUndefined();
      const callIndex=turns.filter(turn=>turn.callId===body.callId).length;
      turns.push(body);
      const payload=[{type:'start',version:1,language:'uk',crisis:false},
-       {type:'sentence',seq:0,text:replyText[callIndex]},
+       {type:'sentence',seq:0,text:replyText[callIndex],mood:callIndex===1?'surprised':'neutral',...(callIndex===1?{gesture:'nod'}:{})},
        {type:'audio',seq:0,engine:'fixture',audio:{mimeType:'audio/wav',base64:wav64},talkingHead:{visemes:['viseme_aa', 'viseme_PP', 'viseme_sil'],vtimes:[0, 980, 2550],vdurations:[980, 1570, 450]}},
        {type:'done',sentences:1,mode:returning?'local':'live'}].map(value=>JSON.stringify(value)).join('\n')+'\n';
      return route.fulfill({status:200,headers,contentType:'application/x-ndjson',body:payload});
@@ -180,6 +189,7 @@ try{
    const dialog=page.getByRole('dialog',{name:'Налаштування'});
    await expect(dialog).toBeVisible();
    await dialog.getByLabel('Адреса сервера').fill(endpoint);
+   if(remember)await page.getByRole('checkbox',{name:'Запам’ятовувати на підключеному сервері'}).check();
    await b('Перевірити й зберегти').tap();
    await expect(dialog.getByRole('status')).toContainText('Сервер підключений');
    await b('Закрити').tap();
@@ -199,6 +209,7 @@ try{
    await field.fill('Мене звати Олена.');
    await b('Надіслати повідомлення').tap();
    await expect(caption).toContainText(replyText[1]);
+   await expect(page.locator('[data-head-mood]')).toHaveAttribute('data-head-mood','surprised');
    await expect.poll(()=>audioStarts.length).toBeGreaterThanOrEqual(2);
    await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.some(frame=>frame.viseme==='aa'&&frame.open>.035))).toBe(true);
    await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.some(frame=>frame.viseme==='PP'))).toBe(true);
@@ -295,6 +306,7 @@ try{
    expect(await page.evaluate(()=>callTest.tracksStopped)).toBe(1);
    expect(errors).toEqual([]);
    returning=true;
+   if(remember)await expect.poll(()=>endedCalls).toBe(1);
    await page.reload();
    await expect(active).toBeVisible({timeout:3000});
    await expect(caption).toContainText(replyText[0]);
@@ -313,3 +325,6 @@ try{
    await page.close();
  }
 }finally{await browser?.close();server?.kill()}
+
+// The full CI pass also exercises an actual offline call and idle clock.
+if(!screenshots&&!process.env.CALL_DEVICE&&!process.env.CALL_AVATAR)await import('./ci-webkit-call-life.mjs');
