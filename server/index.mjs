@@ -237,28 +237,48 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
         const busy = inflight >= 2 || starts.length >= config.perMinute;
         if (busy && !crisis) return send(429,{error:'TRY_AGAIN_LATER'},{'retry-after':'60'});
         if (!busy) { starts.push(now); inflight++; }
+        const turnStarted=performance.now();
+        const trace=input.measureLatency===true&&typeof input.traceId==='string'&&/^[a-f0-9]{16}$/u.test(input.traceId)&&config.callEnv.CALL_TRACE==='1'
+          ? data=>console.error('CALL_TRACE '+JSON.stringify({id:input.traceId,...data})) : undefined;
+        const canRemember=Boolean(!crisis&&!blocked&&owner);
+        const active=canRemember&&input.callId?sessions.active(owner,input.callId):null;
+        const remember=canRemember&&!input.opening&&(!input.callId||(active&&!active.ended));
+        const job=remember?{cancelled:false,profile:new Set(),superseded:new Set()}:null;
+        if(job){
+          if(!pendingWrites.has(owner))pendingWrites.set(owner,new Set());
+          pendingWrites.get(owner).add(job);
+        }
         try {
-          const canRemember = !crisis && !blocked && owner;
-          const fresh = !crisis && !blocked && !input.opening ? [...callFacts(message),...utteranceFacts(message,language)] : [];
-          const active = canRemember && input.callId ? sessions.active(owner,input.callId) : null;
-          const stored = canRemember ? memory.list(owner) : [];
-          const memoryCue = active && !active.ended && !active.greeted ? recentCallCue(message,stored,language) : undefined;
-          if (active && !active.ended) {
-            active.greeted=true;
-            sessions.add(active,fresh);
-          }
-          if (canRemember && fresh.length && (!input.callId || (active && !active.ended))) {
-            // Persist only opt-in structured facts, never even a short transcript.
-            memory.add(owner,fresh);
-            for (const pending of pendingWrites.get(owner) ?? []) {
-              for (const fact of fresh) if (pending.profile.has(fact.kind)) pending.superseded.add(fact.kind);
+          const searchStart=performance.now();
+          const stored=canRemember?memory.list(owner):[];
+          const memoryCue=active&&!active.ended&&!active.greeted?recentCallCue(message,stored,language):undefined;
+          if(active&&!active.ended)active.greeted=true;
+          const facts=selectCallFacts([],stored,message);
+          trace?.({stage:'lookup',atMs:searchStart-turnStarted,durationMs:performance.now()-searchStart,serverTime:performance.timeOrigin+searchStart});
+          const callVoice=busy?{synthesize:async()=>({engine:'browser',audio:null,durationMs:null,visemes:[],timing:'none'})}:voice;
+          return await serveCall({req,res,input,message,language,facts,fresh:[],memoryCue,blocked,crisis,config,voice:callVoice,fetcher,turnStarted});
+        } finally {
+          if(!busy)inflight--;
+          if(job)setImmediate(()=>{
+            const start=performance.now();
+            try {
+              if(job.cancelled||knownMinors.has(owner))return;
+              const fresh=[...callFacts(message),...utteranceFacts(message,language)].map(f=>({...f,updatedAt:now}));
+              trace?.({stage:'extract',atMs:start-turnStarted,durationMs:performance.now()-start});
+              if(!fresh.length)return;
+              memory.add(owner,fresh);
+              if(active&&!active.ended)sessions.add(active,fresh);
+              for(const pending of pendingWrites.get(owner)??[]){
+                for(const fact of fresh)if(pending.profile.has(fact.kind))pending.superseded.add(fact.kind);
+              }
+            } catch { trace?.({stage:'write-failed'}); }
+            finally {
+              const writes=pendingWrites.get(owner);
+              writes?.delete(job);
+              if(!writes?.size)pendingWrites.delete(owner);
             }
-          }
-          const current = active?.facts.slice().reverse() ?? [];
-          const facts = selectCallFacts(current,stored,message);
-          const callVoice = busy ? {synthesize: async () => ({engine:'browser',audio:null,durationMs:null,visemes:[],timing:'none'})} : voice;
-          return await serveCall({req,res,input,message,language,facts,fresh,memoryCue,blocked,crisis,config,voice:callVoice,fetcher});
-        } finally { if (!busy) inflight--; }
+          }).unref();
+        }
       }
       const mode = config.provider === 'demo' ? 'demo' : 'live';
       if (isCrisis(message)) return send(200, {reply:crisisMessage(language,input.crisisRegion),mode,language,crisis:true});

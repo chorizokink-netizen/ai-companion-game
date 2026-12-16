@@ -25,8 +25,13 @@ export function utteranceFacts(message,language){
      continue;
    }
    for(const [name,extract] of slots){
-     const m=extract.exec(sentence);
-     const text=m?.[1]?.trim().replace(/^(?:який|якого|як|що)\b/iu,'');
+     // Repair only the noun naming the type of fact; never guess a value
+     // such as a pet's name or a date that was absent from the transcript.
+     const repaired=name==='interview'?sentence.replace(/[\p{L}]{7,}/gu,w=>
+       /сп[іи]вб/iu.test(w)&&stems(w).some(a=>closeStem(a,'співбесід'))?'співбесіда':w):sentence;
+     const m=extract.exec(repaired);
+     const shortInterview=name==='interview'?/(?:^|\s)(?:в\s+|у\s+)?мене\s+(завтра|сьогодні|післязавтра)\s+співбесіда(?=[.!;,\s]|$)/iu.exec(repaired):undefined;
+     const text=(m?.[1]??(shortInterview&&shortInterview[1]+' співбесіда'))?.trim().replace(/^(?:який|якого|як|що)\b/iu,'');
      if(safe(text)&&(name!=='bike'||color.test(text)))output.push({kind:'call_'+name,text});
    }
    const worry=/(?:мене турбує|я хвилююся (?:через|за)|мені тривожно через)\s+([^!.?;]{3,80})/iu.exec(sentence)?.[1]?.trim();
@@ -35,7 +40,23 @@ export function utteranceFacts(message,language){
  return output.slice(-4);
 }
 
-const tokenize=text=>norm(text).match(/[\p{L}’'-]{4,}/gu)?.map(w=>w.slice(0,5))??[];
+
+const stems=text=>norm(text).replace(/[\u2019\u02bc']/gu,'').match(/[\p{L}]{4,}/gu)?.map(w=>w.replace(/(?:ування|ювання|ського|ському|ення|ання|ого|ому|ами|ями|ові|еві|ою|ею|[аеєиіїоуяюь])$/u,''))??[];
+const closeStem=(a,b)=>{
+ if(a===b)return true;
+ if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false;
+ for(let i=0;i<Math.min(a.length,b.length);i++){
+   if(a[i]===b[i])continue;
+   if(a.length>b.length)return a.slice(i+1)===b.slice(i);
+   if(a.length<b.length)return a.slice(i)===b.slice(i+1);
+   return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+ }
+ return true;
+};
+const topicWords=Object.fromEntries(Object.entries({pet:'кішка кицька кішку кошеня котик собака песик улюбленець',bike:'велосипед ровер',dessert:'десерт солодощі',interview:'співбесіда інтерв’ю'}).map(([k,v])=>[k,stems(v)]));
+const topicMatch=(name,pattern,message,words)=>pattern.test(message)||words.some(a=>topicWords[name].some(b=>closeStem(a,b)));
+const asksRecall=message=>recall.test(message)||/коли\s+(?:в|у)\s+мене\s+сп[іи]вб[еаи]с[іи]д/iu.test(message)||(/[?]/u.test(message)&&(norm(message).replace(/[’ʼ']/gu,'').match(/[\p{L}]{4,}/gu)??[]).some(a=>['нагадай','памятаєш','згадай','який','коли','звати','звуть','називається'].some(b=>closeStem(a,b))));
+
 const label={call_pet:'ім’я улюбленця',call_bike:'колір велосипеда',call_dessert:'улюблений десерт',call_interview:'співбесіда',call_concern:'що турбує',name:'ім’я',plan:'план',event:'подія',interest:'інтерес',mood:'настрій'};
 export function selectCallFacts(current,stored,message){
  const unique=new Map();
@@ -44,19 +65,20 @@ export function selectCallFacts(current,stored,message){
   const key=isCallValueSlot(f.kind)||f.kind==='name'||f.kind==='mood'?f.kind:f.kind+':'+norm(f.text);
   if(!unique.has(key)||((f.updatedAt??0)>(unique.get(key).updatedAt??0)))unique.set(key,f);
  }
- const words=new Set(tokenize(message));
+ const words=stems(message).slice(0,48);
  return [...unique.values()].map((f,i)=>{
-   const topic=slots.find(([name])=>'call_'+name===f.kind)?.[2];
-   const score=(topic?.test(message)?15:0)+tokenize(f.text).filter(x=>words.has(x)).length*5+(f.kind==='name'?1:0);
+   const slot=slots.find(([name])=>'call_'+name===f.kind);
+   const score=(slot&&topicMatch(slot[0],slot[2],message,words)?15:0)+stems(f.text).filter(x=>words.some(w=>closeStem(x,w))).length*5+(f.kind==='name'?1:0);
    return {f,score,i};
  }).sort((a,b)=>b.score-a.score||(b.f.updatedAt??0)-(a.f.updatedAt??0)||a.i-b.i).slice(0,5).map(x=>x.f);
 }
 export const factData=facts=>facts.slice(0,5).map(f=>({kind:label[f.kind]??f.kind,text:f.text}));
 
 export function recallCallValue(message,facts,language){
- if(language!=='uk'||!recall.test(message))return;
+ const words=stems(message);
+ if(language!=='uk'||!asksRecall(message))return;
  for(const [name,,topic,reply] of slots){
    const f=facts.find(x=>x.kind==='call_'+name&&safe(x.text));
-   if(topic.test(message) && (name!=='bike'||/кол|барв|кольору/iu.test(message)) && f)return reply(f.text);
+   if(topicMatch(name,topic,message,words) && (name!=='bike'||/кол|барв|кольору/iu.test(message)) && f)return reply(f.text);
  }
 }

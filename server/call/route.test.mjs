@@ -406,3 +406,32 @@ test('an unfamiliar plan is in model context after the original message ages out
  assert.ok(last.every(x=>x.content!=='Маркер давньої відповіді.'));
  assert.equal(last.filter(x=>x.role!=='system').length,9);
 });
+
+test('fact extraction waits for response completion and a delete cancels the queued write', {timeout:3000}, async t=>{
+ let release, arrived;
+ let gate, entered;
+ const pause=()=>{gate=new Promise(r=>{release=r});entered=new Promise(r=>{arrived=r})};
+ pause();
+ const {post,memory}=await start(t,{env:{CALL_PROVIDER:'ollama'},fetcher:async()=>{
+   const wait=gate;arrived();
+   await wait;
+   return new Response(delta('Розкажи мені трохи більше про це.',true));
+ }});
+ const headers={'X-Memory-Key':key};
+ try{
+   const first=all(post(input('Мою кішку звати Луна.',{callId:'a'.repeat(32)}),headers));
+   await entered;
+   assert.deepEqual((await (await memory(key)).json()).facts,[]);
+   release();
+   await first;
+   const facts=(await (await memory(key)).json()).facts;
+   assert.ok(facts.some(f=>f.kind==='call_pet'&&f.text==='Луна'));
+   pause();
+   const second=all(post(input('Мою кішку звати Мура.',{callId:'b'.repeat(32)}),headers));
+   await entered;
+   assert.equal((await (await memory(key,'DELETE')).json()).deleted,1);
+   release();
+   await second;
+   assert.deepEqual((await (await memory(key)).json()).facts,[]);
+ }finally{release()}
+});

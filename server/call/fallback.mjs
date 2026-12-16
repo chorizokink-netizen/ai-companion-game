@@ -44,6 +44,7 @@ const themeOf = text => /(?:не хочу|не можу) (?:говорити|р�
 export function callFallback({message,language,activity,history,baseline,structured}) {
   if (language!=='uk' || activity!=='room' || structured) return baseline;
   const theme=themeOf(message);
+  if (theme==='hard'&&/(?:поганий|важкий) день/iu.test(message)) return lines.hard[0];
   const variants=lines[theme];
   const recent=new Set(history.filter(x=>x.role==='assistant').map(x=>norm(x.content)));
   const index=next.get(theme) ?? 0;

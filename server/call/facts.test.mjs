@@ -33,3 +33,19 @@ test('an explicit color correction replaces a stored slot; a denial alone does n
    assert.equal(recallCallValue(ask,selectCallFacts([],db.list('one'),ask),'uk'),'Ти казав, що твій велосипед зелений.');
  }finally{db.close()}
 });
+
+test('fuzzy Ukrainian recall resolves a close spelling only if a value was stored',()=>{
+ const facts=[{kind:'call_pet',text:'Луна'},{kind:'call_dessert',text:'вишневий пиріг'}];
+ assert.equal(recallCallValue('Нагада, як звати мою кишку?',facts,'uk'),'Ти казав, що твого улюбленця звати Луна.');
+ assert.equal(recallCallValue('Нагада, що за десрт?',facts,'uk'),'Ти називав улюбленим десертом вишневий пиріг.');
+ assert.equal(recallCallValue('Нагада, як звати мою кишку?',[],'uk'),undefined);
+ assert.equal(recallCallValue('Я лікар і оглядаю кишку.',facts,'uk'),undefined);
+});
+
+test('letter noise in a recognized interview does not erase the stated day',()=>{
+ const facts=utteranceFacts('Мене завтра співбасіда!','uk');
+ assert.deepEqual(facts,[{kind:'call_interview',text:'завтра співбесіда'}]);
+ assert.match(recallCallValue('А радає, коли в мене співбесіда, олиспівбесіда.',facts,'uk'),/завтра/iu);
+ assert.deepEqual(utteranceFacts('Чи буде співбасіда?','uk'),[]);
+ assert.doesNotMatch(utteranceFacts('Мене співбасіда!', 'uk').map(f=>f.text).join(' '),/завтра/iu);
+});

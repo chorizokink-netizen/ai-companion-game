@@ -37,7 +37,7 @@ const leadLines=[
 ];
 const contextualLine=message=>leadLines.find(([re])=>re.test(message))?.[1];
 
-export async function serveCall({req,res,input,message,language,facts,fresh,memoryCue,blocked,crisis,config,voice,fetcher}) {
+export async function serveCall({req,res,input,message,language,facts,fresh,memoryCue,blocked,crisis,config,voice,fetcher,turnStarted=performance.now()}) {
   const stop = new AbortController();
   const signal = stop.signal;
   const closed = () => stop.abort();
@@ -53,7 +53,6 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
     signal.throwIfAborted();
     if (!res.write(JSON.stringify(item)+'\n')) await once(res,'drain',{signal});
   };
-  const turnStarted=performance.now();
   let fillerTimer, fillerWrite=Promise.resolve(), answerReady=false;
   let count = 0, firstDeltaMs, reaction;
   let mode = 'demo';
@@ -64,7 +63,8 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
   const companion = input.companion?.gender === 'male' ? 'male' : 'female';
   const sendSentence = async (text,lead=false) => {
     const seq = count++;
-    const acceptedMs=Math.round(performance.now()-turnStarted);
+    const acceptedMs=performance.now()-turnStarted;
+    const tokenMs=lead?undefined:firstDeltaMs;
     reaction ??= callReaction(message,text,{opening:input.opening===true,blocked,crisis});
     await emit({type:'sentence',seq,text,...(lead?{contextualLead:true}:{}),mood:reaction.mood,...(seq===0 && reaction.gesture ? {gesture:reaction.gesture} : {})});
     queue = queue.then(async () => {
@@ -78,7 +78,7 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
         clearTimeout(fillerTimer);
         await fillerWrite;
       }
-      const timing=input.measureLatency===true?{latency:{acceptedMs,firstDeltaMs,synthesisMs:Math.round(performance.now()-piperStart)}}:{};
+      const timing=input.measureLatency===true?{latency:{acceptedMs,firstDeltaMs:tokenMs,piperStartMs:piperStart-turnStarted,synthesisMs:performance.now()-piperStart,readyMs:performance.now()-turnStarted,serverOriginMs:performance.timeOrigin+turnStarted}}:{};
       await emit({...audio,type:'audio',seq,...(lead?{contextualLead:true}:{}),...timing});
     }).catch(err => { queueError = err; stop.abort(); });
   };
