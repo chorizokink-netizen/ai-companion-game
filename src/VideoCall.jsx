@@ -8,6 +8,7 @@ import {crisisResources,defaultMemory,demoReply,language as messageLanguage,safe
 import {checkCallServer,normaliseCallUrl} from './ai/call-settings.js';
 import {portraitSource} from './startup-portrait.js';
 import {createCallOrbit} from './call-orbit.js';
+import {responseEmotion} from './call-moods.js';
 import './video-call.css';
 
 const initialState={active:false,microphone:false,listening:false,speaking:false,recognition:'idle',error:null};
@@ -28,11 +29,6 @@ function saveUrl(url){try{localStorage.setItem('tykho:call-server',JSON.stringif
 function readUrl(){
  try{return normaliseCallUrl(JSON.parse(localStorage.getItem('tykho:call-server'))??JSON.parse(localStorage.getItem('tykho:server'))?.url??'')}
  catch{return ''}
-}
-function responseEmotion({text,crisis}){
- if(crisis||/сумн|боляч|шкода|нелегко|важко|тривог|sad|sorry|przykro|smutn/iu.test(text))return 'concerned';
- if(/раді|радий|чудов|вітаю|здорово|супер|congrat|great|świetn|gratul/iu.test(text))return 'happy';
- return 'warm';
 }
 const noop=()=>{};
 const speechNotice={
