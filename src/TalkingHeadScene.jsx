@@ -6,6 +6,7 @@ import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
 import {Euler,MeshLambertMaterial,Quaternion,Vector3} from 'three';
 import {createPortraitRender,portraitBudget} from './portrait-render.js';
 import {lightPortraitMaterial} from './portrait-light.js';
+import {createCallWardrobe} from './call-wardrobe.js';
 import {callBackdrop,callRoomLighting} from './call-backdrop.js';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
@@ -258,15 +259,16 @@ function callAsset(sex){
 
 export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
  const mount=useRef(null),bridge=useRef(null),latest=useRef(call);latest.current=call;
- const browserSpeech=useRef(null);
+ const browserSpeech=useRef(null),wardrobe=useRef(null);
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
+ const [shownTop,setShownTop]=useState('tee');
  const gender=avatar?.gender==='male'?'male':'female';
  const [roomHour]=useState(()=>new Date().getHours());
  const [roomDiagnostics]=useState(()=>import.meta.env.MODE==='review'&&window.__portraitProfileSettings?.hideRoom===true);
  const backdrop=callBackdrop(gender,roomHour);
  const roomLight=callRoomLighting(backdrop.id,__CALL_BACKGROUND_LIGHTING__);
  useEffect(()=>{
-   let active=true,head,fxaa;
+   let active=true,head,fxaa,closet;
    const node=mount.current;
    let rendered=0,lastShape,firstDraw=false,lastPose=0,lastDrawPose=-1;
    let metricStart,metricFrames=0,metricCpu=0,normalLayers=0,hairMeshes=0;
@@ -308,6 +310,13 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        const {gltf,error}=await pending;
        if(!active)return;
        if(error)throw error;
+       const makePortraitMaterial=(original,clip=false)=>{
+         const material=new MeshLambertMaterial({name:original.name,map:original.map,color:original.color,
+           alphaMap:original.alphaMap,alphaTest:clip?Math.max(.36,original.alphaTest):original.alphaTest,
+           transparent:clip?false:original.transparent,opacity:original.opacity,side:original.side,
+           forceSinglePass:true,depthWrite:clip?true:original.depthWrite,vertexColors:original.vertexColors});
+         return settings.vertexLight===false?material:lightPortraitMaterial(material,head.lightAmbient,head.lightDirect,roomLight.rim);
+       };
        await head.showAvatar({url,gltf,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
          // The portrait uses diffuse lighting only. Skip per-fragment PBR,
          // derivatives, and reflection lookups on the call textures.
@@ -320,12 +329,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            const hair=orig.transparent&&/hair|fringe|locks|tips|franja|bob/i.test(orig.name+' '+mesh.name);
            if(hair){hairMeshes++;if(settings.hideHair)mesh.visible=false;}
            const clip=hair&&settings.hairBlend!==true;
-           if(!materials.has(orig)){
-             const material=new MeshLambertMaterial({name:orig.name,map:orig.map,color:orig.color,
-               alphaMap:orig.alphaMap,alphaTest:clip?Math.max(.36,orig.alphaTest):orig.alphaTest,transparent:clip?false:orig.transparent,
-               opacity:orig.opacity,side:orig.side,forceSinglePass:true,depthWrite:clip?true:orig.depthWrite,vertexColors:orig.vertexColors});
-             materials.set(orig,settings.vertexLight===false?material:lightPortraitMaterial(material,head.lightAmbient,head.lightDirect,roomLight.rim));
-           }
+           if(!materials.has(orig))materials.set(orig,makePortraitMaterial(orig,clip));
            mesh.material=materials.get(orig);
          });
          for(const material of materials.keys())material.dispose();
@@ -480,6 +484,11 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          head.gestureTemplates['tykho-wave-'+index]={...pose,'RightHand.rotation':{...pose['RightHand.rotation'],z:pose['RightHand.rotation'].z+angle}};
        head.gestureTemplates['tykho-shrug']={...shoulderLift(head),'Head.rotation':{x:.014,y:0,z:-.038}};
        head.gestureTemplates['tykho-nod']={'Head.rotation':{x:.22,y:0,z:0}};
+       closet=createCallWardrobe({armature:head.armature,gender,portraitMaterial:makePortraitMaterial,
+         onChange:key=>{if(active)setShownTop(key)},
+         onError:key=>{if(active)latest.current?.onTopError?.(key)}});
+       wardrobe.current=closet;
+       void closet.select(latest.current?.top);
        api.setState(latest.current?.phase,latest.current?.reaction,waveOn);
        head.lookAtCamera(1700);
      }catch(error){
@@ -493,12 +502,14 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
      active=false;bridge.current?.stop();
      latest.current?.onHead?.(null);bridge.current=null;
      document.removeEventListener('visibilitychange',visibility);
+     closet?.dispose();wardrobe.current=null;
      fxaa?.dispose();
      try{head?.dispose()}catch{}
    };
  },[gender,roomHour]);
+ useEffect(()=>{void wardrobe.current?.select(call?.top)},[call?.top]);
  useEffect(()=>{bridge.current?.setState(call?.phase,call?.reaction,call?.greeting)},[call?.phase,call?.reaction,call?.greeting]);
- return <div className="companion-canvas talking-head" style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
+ return <div className="companion-canvas talking-head" style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-call-top={shownTop} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
    {!roomDiagnostics&&<img key={backdrop.regular} className="talking-head-room" alt="" aria-hidden="true"
      src={backdropPath(backdrop.regular)}
      srcSet={backdropPath(backdrop.regular)+' 390w, '+backdropPath(backdrop.large)+' 1170w'}

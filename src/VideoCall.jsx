@@ -8,6 +8,7 @@ import {newCallId,finishCall,runCallTurn,unlockCallVoice,warmCall} from './ai/ca
 import {speakLine,stopSpeech} from './ai/voice.js';
 import {crisisResources,defaultMemory,demoReply,language as messageLanguage,safetyFor,safetyRegion} from './ai/companion.js';
 import {checkCallServer,normaliseCallUrl} from './ai/call-settings.js';
+import {callTops,savedTop,saveTop,topGender,topLabels,validTop} from './call-top-options.js';
 import {portraitSource} from './call-poster.js';
 import {createCallOrbit} from './call-orbit.js';
 import {browserCallFact,callReaction,nextSilencePrompt,readReaction,recallCallFact,requestsQuiet} from '../shared/call-life.mjs';
@@ -70,6 +71,9 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const [speechFallback,setSpeechFallback]=useState(false);
  const speechReady=useRef(null);
  const [streamTalking,setStreamTalking]=useState(false),[wave,setWave]=useState(true);
+ const topSex=topGender(avatar?.gender),outfitCopy=topLabels(language);
+ const [top,setTop]=useState(()=>savedTop(topSex)),[topError,setTopError]=useState(false);
+ const onTopError=key=>{setTop(validTop(topSex,key));saveTop(topSex,key);setTopError(true);};
  const video=useRef(null),stream=useRef(null),version=useRef(0),generation=useRef(0),mounted=useRef(false);
  const current=useRef(null),controller=useRef(null),title=useRef(null),request=useRef(null),queued=useRef(null);
  const call=useRef(null),visemeRef=useRef(null),captionRef=useRef(null),picture=useRef(null),check=useRef(null),dialog=useRef(null),settingsButton=useRef(null);
@@ -477,7 +481,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  function typed(e){e.preventDefault();const text=input.trim().slice(0,800);if(!text)return;activateAudio();void sendRef.current(text);setInput('');setTyping(false);showControls()}
  const phase=voice.speaking||streamTalking?'speaking':(voice.listening||voice.microphone)?'listening':'idle';
  const reaction=caption?.reaction;
- const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,waiting,streamTalking]);
+ const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,top,onTopError,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,waiting,streamTalking,top,topSex]);
  const connectionText={unset:copy[4],offline:copy[5],'server-demo':copy[6],checking:copy[7],online:copy[3]}[connection];
  const fallback=<img className="scene-startup-portrait call-portrait" src={portrait} alt=""/>;
  const controlsLabel={uk:'Керування дзвінком',pl:'Sterowanie połączeniem',en:'Call controls'}[language]??'Call controls';
@@ -504,6 +508,17 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
        <input autoFocus aria-label={t('Повідомлення під час дзвінка')} placeholder={t('Або напиши повідомлення…')} maxLength={800} value={input} onChange={e=>{setInput(e.target.value);markActivity();showControls()}}/>
        <button type="submit" disabled={!input.trim()} aria-label={t('Надіслати повідомлення')}><Send size={18}/></button>
       </form>}
+      <label className="call-top-picker">
+       <span>{outfitCopy.title}</span>
+       <select value={top} onFocus={()=>clearTimeout(menuTimer.current)} onBlur={showControls}
+        onChange={event=>{
+          const selection=validTop(topSex,event.target.value);
+          markActivity();setTopError(false);setTop(selection);saveTop(topSex,selection);
+        }}>
+        {Object.keys(callTops[topSex]).map(key=><option key={key} value={key}>{outfitCopy[key]}</option>)}
+       </select>
+      </label>
+      {topError&&<p className="video-call-note" role="status">{outfitCopy.error}</p>}
       <div className="video-call-controls">
        <CallButton label={t(voice.microphone?'Вимкнути мікрофон':'Увімкнути мікрофон')} pressed={voice.microphone} action={()=>{activateAudio();showControls();controller.current?.setMicrophone(!voice.microphone)}} icon={voice.microphone?Mic:MicOff}/>
        <CallButton label={t(camera==='off'?'Увімкнути камеру':'Вимкнути камеру')} pressed={camera==='on'} action={()=>{showControls();void toggleCamera()}} icon={camera==='on'?Video:VideoOff}/>
