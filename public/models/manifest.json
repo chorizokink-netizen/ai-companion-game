@@ -590,8 +590,8 @@
       "sha256": "d700a7fc6f43d1782e1fd361e3b9461dfc497c6fc236eb9aa48da6205bdb486d"
     },
     "customization-v15.glb": {
-      "bytes": 270120,
-      "sha256": "dddd6d27b23926f00107d4858a4ec844cdf69c25e37a96430ce8fcbef373d7d8"
+      "bytes": 272764,
+      "sha256": "b57e22fcb577bc8c53259cd029107289e7aeb08b7d597bfca6568aaf84e3889b"
     },
     "styles/scandinavian.glb": {
       "bytes": 168620,
@@ -624,6 +624,14 @@
     "decor/cat-bed.glb": {
       "bytes": 144360,
       "sha256": "22d7a7ca7343e4231c1ec9cd691c9af9e00b3df02a565cdfed091db98a306c89"
+    },
+    "pets/cat-v21.glb": {
+      "bytes": 379592,
+      "sha256": "8e264831b9aed392243124470ace64cf7a3b0a28eaa729e4a5aa013a8ccc7189"
+    },
+    "male-age-v21.webp": {
+      "bytes": 22336,
+      "sha256": "f768c134e1fa298a4395d48b7960687c0223a4ab7cc77a0fc142176506b0f134"
     }
   },
   "activities": {
@@ -739,7 +747,8 @@
       4
     ],
     "physiqueFaceLink": true,
-    "maleStockEndpoints": true
+    "maleStockEndpoints": true,
+    "maleAgeTexture": "male-age-v21.webp"
   },
   "roomDesign": {
     "styles": {
@@ -799,5 +808,26 @@
         "yaw": 0
       }
     }
+  },
+  "pet": {
+    "file": "pets/cat-v21.glb",
+    "coats": [
+      "ginger",
+      "gray",
+      "black-white"
+    ],
+    "trianglesIncludingToy": 2890,
+    "walkSpeedMetersPerSecond": 0.44,
+    "animations": [
+      "cat_sleep",
+      "cat_walk_in_place",
+      "cat_sofa_sit",
+      "cat_purr",
+      "cat_rub",
+      "cat_play",
+      "pet_cat_woman",
+      "pet_cat_man"
+    ],
+    "ballNode": "Cat_Ball"
   }
 }

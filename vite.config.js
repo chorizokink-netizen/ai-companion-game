@@ -40,7 +40,7 @@ function offlineRelease() {
       const modelUrl = file => 'models/' + file + '?v=' + (m.files[file]?.sha256?.slice(0,12) ?? m.schemaVersion);
       const modelHashes = Object.fromEntries(Object.entries(m.files).map(([file, info])=>[modelUrl(file),info.sha256]));
       const defaultCharacter = m.characters.woman;
-      const preload=['models/manifest.json?v=20',modelUrl(defaultCharacter.file),
+      const preload=['models/manifest.json?v=21',modelUrl(defaultCharacter.file),
         modelUrl(defaultCharacter.outfits[defaultCharacter.default.outfit].file)];
       html=Buffer.from(html.toString().replace('</head>',startupPreloads(preload)+'</head>'));
       await writeFile(htmlPath,html);
@@ -61,6 +61,8 @@ function offlineRelease() {
         manifestHash: digest(manifest),
         minimalModels, modelHashes, buildAssets, avatars,
         customFace:m.customization?.faceFile?modelUrl(m.customization.faceFile):null,
+        maleAgeTexture:m.customization?.maleAgeTexture?modelUrl(m.customization.maleAgeTexture):null,
+        pet:m.pet?.file?modelUrl(m.pet.file):null,
         roomStyles:Object.fromEntries(Object.entries(m.roomDesign?.styles??{}).map(([id,file])=>[id,modelUrl(file)])),
         roomDecor:Object.fromEntries(Object.entries(m.roomDesign?.decor??{}).map(([id,spec])=>[id,modelUrl(spec.file)]))
       };

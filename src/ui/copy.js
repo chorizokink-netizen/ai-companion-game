@@ -3,6 +3,17 @@ import {settingsCopy} from './settings-copy.js';
 
 // Ukrainian is the source locale. UI copy is separate from user content and chat language.
 const rows = [
+ ['Кіт','Kot','Cat'], ['Домашній улюбленець','Zwierzaczek','Pet companion'],
+ ['Забарвлення кота','Umaszczenie kota','Cat coat'],
+ ['Рудий','Rudy','Ginger'], ['Сірий таббі','Szary pręgowany','Gray tabby'], ['Чорно-білий','Czarno-biały','Black and white'],
+ ['Кіт завантажиться лише після вибору забарвлення.','Kot załaduje się dopiero po wyborze umaszczenia.','The cat loads only once you choose a coat.'],
+ ['Без кота','Bez kota','No cat'], ['Побути з котом','Spędź czas z kotem','Spend time with the cat'],
+ ['Спить на лежанці','Śpi na legowisku','Sleeps in its bed'], ['Гуляє кімнатою','Chodzi po pokoju','Walks around the room'],
+ ['Сідає на дивані','Siada na kanapie','Sits on the sofa'], ['Муркоче','Mruczy','Purrs'],
+ ['Треться об ногу','Ociera się o nogę','Rubs against a leg'], ['Грається з м’ячиком','Bawi się piłeczką','Plays with a ball'],
+ ['Погладити кота','Pogłaszcz kota','Pet the cat'],
+ ['Не вдалося завантажити кота.','Nie udało się załadować kota.','Could not load the cat.'],
+ ['Завантажуємо кота…','Ładowanie kota…','Loading the cat…'],
  ['Оформити кімнату','Urządź pokój','Design the room'],
  ['Стиль кімнати','Styl pokoju','Room style'],
  ['Огляд кімнати','Widok pokoju','Room view'],

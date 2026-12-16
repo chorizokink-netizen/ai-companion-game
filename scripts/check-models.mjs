@@ -162,7 +162,7 @@ for(const [station,spec] of Object.entries(manifest.activities??{})){
 }
 
 if(manifest.life){
-  if(manifest.activities?.movie?.scenery&&Object.entries(manifest.files).reduce((sum,[name,f])=>sum+(name===manifest.customization?.faceFile||/^(styles|decor)\//.test(name)?0:f.bytes),0)>18_277_718)throw Error('v13: declared model payload exceeds v12');
+  if(manifest.activities?.movie?.scenery&&Object.entries(manifest.files).reduce((sum,[name,f])=>sum+([manifest.customization?.faceFile,manifest.customization?.maleAgeTexture,manifest.pet?.file].includes(name)||/^(styles|decor)\//.test(name)?0:f.bytes),0)>18_277_718)throw Error('v13: declared model payload exceeds v12');
   const file=manifest.life.file, pack=parsed[file]
   const clips=['walk_v12','pivot_left_v12','pivot_right_v12','sit_movie_v12','sit_movie_man_v12',
     'sit_game_v12','sit_game_man_v12','sit_tea_v12','Chat_Nod','Chat_HeadTilt','Chat_HandGesture','Chat_LookCamera']
@@ -216,4 +216,20 @@ if(manifest.roomDesign){
        !parsed[spec.file]?.nodes?.some(n=>n.name===spec.node)||spec.position.length!==3||!spec.position.every(Number.isFinite))
       throw Error('v16: invalid decor '+id)
   }
+}
+
+if(manifest.pet){
+  const pet=manifest.pet, pack=parsed[pet.file], size=manifest.files[pet.file]?.bytes
+  if(!pack||!size||size>400000||!pack.nodes.some(n=>n.name===pet.ballNode))throw Error('Missing/oversized cat pack')
+  const triangles=pack.meshes.flatMap(m=>m.primitives).reduce((t,p)=>t+pack.accessors[p.indices].count/3,0)
+  if(triangles!==pet.trianglesIncludingToy||triangles>3000)throw Error('Cat triangle budget '+triangles)
+  if(!pack.materials.some(m=>m.name==='Cat_Fur_V21'&&m.pbrMetallicRoughness?.baseColorTexture))
+    throw Error('Cat has no packed coat atlas')
+  const names=new Set(pack.animations.map(a=>a.name))
+  const expected=['cat_sleep','cat_walk_in_place','cat_sofa_sit','cat_purr','cat_rub','cat_play','pet_cat_woman','pet_cat_man']
+  if(expected.some(n=>!names.has(n)))throw Error('Cat pack is missing activity clips')
+  const ball=pack.nodes.findIndex(n=>n.name===pet.ballNode)
+  if(!pack.animations.find(a=>a.name==='cat_play').channels.some(c=>c.target.node===ball&&c.target.path==='translation'))
+    throw Error('Cat ball does not move')
+  console.log(pet.file+': '+size+' bytes and '+triangles+' triangles including the toy')
 }

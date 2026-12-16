@@ -19,11 +19,12 @@ try {
       transform(code,id){if(id.replaceAll('\\','/').endsWith('/src/main.jsx'))return code+`\nwindow.testReleaseBundle=${i};\n`;}
     }]});
   }
-  let live = dirs[0],networkAvailable=true;
+  let live = dirs[0],networkAvailable=true,catRequests=0;
   const prefix='/ai-companion-game/';
   server = createServer(async (req,res) => {
     if(!networkAvailable){res.destroy();return}
     const url = new URL(req.url,'http://127.0.0.1');
+    if(url.pathname.endsWith('/pets/cat-v21.glb'))catRequests++;
     const file = url.pathname.startsWith(prefix) ? url.pathname.slice(prefix.length) || 'index.html' : null;
     if (!file || file.includes('..')) return res.writeHead(404).end();
     try {
@@ -46,9 +47,10 @@ try {
   assert.match(first,/^[0-9a-f]{20}$/);
   await tab.waitForFunction(id=>localStorage.getItem('tykho:pwa-release')===id,first);
   assert.equal(await tab.locator('[data-update-notice]').count(),0);
+  assert.equal(catRequests,0,'new installs do not request the optional cat');
   const avatar={...initialAvatar,gender:'male',hair:'sweep',outfit:'hoodie',face:{nose:.55,age:.4},physique:'full',height:181};
   const optionalOutfit = await tab.evaluate(async()=>{
-    const m=await fetch('models/manifest.json?v=20').then(r=>r.json());
+    const m=await fetch('models/manifest.json?v=21').then(r=>r.json());
     const file=m.characters.man.outfits.hoodie.file;
     const url='models/'+file+'?v='+m.files[file].sha256.slice(0,12);
     const response=await fetch(url);
@@ -60,7 +62,7 @@ try {
     window.gameInProgress=true;
     localStorage.setItem('tykho:age','true');
     localStorage.setItem('tykho:avatar',JSON.stringify(avatar));
-    navigator.serviceWorker.controller.postMessage({type:'TYKHO_AVATAR',avatar:{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit,customFace:true}});
+    navigator.serviceWorker.controller.postMessage({type:'TYKHO_AVATAR',avatar:{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit,customFace:true,mature:true}});
   },avatar);
   await tab.waitForFunction(async()=>{
     for(const key of await caches.keys()){
@@ -78,6 +80,16 @@ try {
       await (await caches.open(key)).match('/ai-companion-game/.pwa-room-design'))return true;
     return false;
   });
+  await tab.evaluate(()=>{
+    localStorage.setItem('tykho:pet',JSON.stringify('ginger'));
+    navigator.serviceWorker.controller.postMessage({type:'TYKHO_PET',coat:'ginger'});
+  });
+  await tab.waitForFunction(async()=>{
+    for(const key of await caches.keys())if(key.startsWith('tykho-release:')&&
+      (await (await caches.open(key)).match('/ai-companion-game/.pwa-room-pet')))return true;
+    return false;
+  });
+  assert.equal(catRequests,0,'saving a coat does not eagerly request an asset');
   live = dirs[1];
   await tab.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update().then(()=>true));
   await tab.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration())?.waiting);
@@ -97,16 +109,18 @@ try {
   await notice.waitFor();
   assert.match(await notice.textContent(), /Оновлено/);
   await tab.locator('.companion-canvas[data-scene-ready="true"] canvas').waitFor({timeout:30000});
+  await tab.locator('canvas[data-pet-coat="ginger"]').waitFor({timeout:30000});
+  assert.ok(catRequests>0,'selected cat pack staged only after opt-in');
   if (process.env.PWA_SCREENSHOT) {
     assert.equal(await notice.isVisible(),true);
     await tab.screenshot({path:process.env.PWA_SCREENSHOT,type:'jpeg',quality:92,animations:'disabled'});
   }
   const results = await tab.evaluate(async () => {
-    const manifest = await fetch('models/manifest.json?v=20').then(r=>r.json());
+    const manifest = await fetch('models/manifest.json?v=21').then(r=>r.json());
     const files=[manifest.room.file,manifest.room.lightmap.file,manifest.room.windowView.file,
       manifest.interactionProps.file,manifest.characters.woman.file,
       manifest.characters.woman.outfits[manifest.characters.woman.default.outfit].file,
-      manifest.characters.man.file,manifest.characters.man.outfits.hoodie.file,manifest.characters.man.hairStyles.sweep.file,manifest.customization.faceFile,manifest.roomDesign.styles.modern,manifest.roomDesign.decor.art.file];
+      manifest.characters.man.file,manifest.characters.man.outfits.hoodie.file,manifest.characters.man.hairStyles.sweep.file,manifest.customization.faceFile,manifest.customization.maleAgeTexture,manifest.pet.file,manifest.roomDesign.decor['cat-bed'].file,manifest.roomDesign.styles.modern,manifest.roomDesign.decor.art.file];
     return Promise.all(files.map(async file => {
       const response = await fetch('models/'+file+'?v='+manifest.files[file].sha256.slice(0,12));
       return response.ok && (await response.arrayBuffer()).byteLength === manifest.files[file].bytes;
@@ -124,7 +138,7 @@ try {
   const privacy=await context.newPage();
   await privacy.goto(url+'privacy.html');
   assert.match(await privacy.title(),/Політика конфіденційності/);
-  console.log('PWA: atomic staged release, active game kept, reopen offline and scene assets OK.');
+  console.log('PWA: atomic staged release, active game kept, chosen cat and scene assets OK offline.');
 } finally {
   await browser?.close();
   await new Promise(resolve=>server ? server.close(resolve) : resolve());

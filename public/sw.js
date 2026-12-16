@@ -5,8 +5,9 @@ const prefix = 'tykho-release:' + root.pathname + ':';
 const cacheName = prefix + release.id;
 const avatarKey = new URL('.pwa-saved-avatar', root).href;
 const designKey = new URL('.pwa-room-design', root).href;
+const petKey = new URL('.pwa-room-pet', root).href;
 const migrationKey = new URL('.pwa-legacy-migrated', root).href;
-const manifestUrl = new URL('models/manifest.json?v=20', root).href;
+const manifestUrl = new URL('models/manifest.json?v=21', root).href;
 const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'privacy.html'];
 const absolute = file => new URL(file, root).href;
 const modelHash = url => {
@@ -33,7 +34,11 @@ function avatarModels(avatar){
   const c=release.avatars[avatar.gender==='male'?'man':'woman'];
   const hair=Object.hasOwn(c.hair,avatar.hair)?c.hair[avatar.hair]:undefined;
   const outfit=Object.hasOwn(c.outfits,avatar.outfit)?c.outfits[avatar.outfit]:c.outfits[c.default.outfit];
-  return [c.base,hair,outfit,avatar.customFace===true?release.customFace:undefined].filter(Boolean);
+  return [c.base,hair,outfit,avatar.customFace===true?release.customFace:undefined,avatar.mature===true?release.maleAgeTexture:undefined].filter(Boolean);
+}
+const knownPet=coat=>['ginger','gray','black-white'].includes(coat);
+function petModels(coat){
+  return knownPet(coat)?[release.pet,release.roomDecor?.['cat-bed']].filter(Boolean):[];
 }
 function designModels(design){
   if(!design)return [];
@@ -56,13 +61,14 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
   try {
     const prior = older(await caches.keys());
-    let avatar, design;
+    let avatar, design, coat;
     for(const key of prior){
       const priorCache=await caches.open(key);
-      const [savedAvatar,savedDesign]=await Promise.all([priorCache.match(avatarKey),priorCache.match(designKey)]);
+      const [savedAvatar,savedDesign,savedPet]=await Promise.all([priorCache.match(avatarKey),priorCache.match(designKey),priorCache.match(petKey)]);
       if(!avatar&&savedAvatar)avatar=await savedAvatar.json();
       if(!design&&savedDesign)design=await savedDesign.json();
-      if(avatar&&design)break
+      if(coat===undefined&&savedPet)coat=await savedPet.json();
+      if(avatar&&design&&coat!==undefined)break
     }
     const [page, manifest] = await Promise.all([
       checked(absolute('index.html'), release.shellHash),
@@ -78,9 +84,10 @@ self.addEventListener('install', event => event.waitUntil((async () => {
       cache.put(root.href, page),
       cache.put(manifestUrl, manifest),
       ...shell.map(async url => cache.put(url, await checked(url))),
-      cacheModels(cache,prior,[...release.minimalModels,...avatarModels(avatar),...designModels(design)]),
+      cacheModels(cache,prior,[...release.minimalModels,...avatarModels(avatar),...designModels(design),...petModels(coat)]),
       ...(avatar?[cache.put(avatarKey,new Response(JSON.stringify(avatar)))]:[]),
-      ...(design?[cache.put(designKey,new Response(JSON.stringify(design)))]:[])
+      ...(design?[cache.put(designKey,new Response(JSON.stringify(design)))]:[]),
+      ...(coat!==undefined?[cache.put(petKey,new Response(JSON.stringify(knownPet(coat)?coat:null)))]:[])
     ]);
     // Do not skipWaiting: a live session keeps its current release.
   } catch (error) {
@@ -111,6 +118,13 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
 })()));
 
 self.addEventListener('message', event => {
+  if(event.data?.type==='TYKHO_PET'){
+    const coat=event.data.coat;
+    // The game, not registration, fetches the cat upon opt-in.
+    event.waitUntil(caches.open(cacheName).then(cache=>
+      cache.put(petKey,new Response(JSON.stringify(knownPet(coat)?coat:null)))).catch(()=>{}));
+    return;
+  }
   if(event.data?.type==='TYKHO_ROOM_DESIGN'){
     const design=event.data.roomDesign;
     // The renderer requests only those packs the user actually chooses;

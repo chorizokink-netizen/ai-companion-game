@@ -11,6 +11,7 @@ import {eyePivots, finishEyeMaterial} from './EyeFinish.js'
 import {applyFaceMotion, collectFaceBindings, createFaceMotion, replaceFittedSkin, restoreFaceBindings, sampleFaceBindings} from './faceMotion.js'
 import {readSpeechLevel} from './ai/voice.js'
 import {adultGeometry} from './male-profile.js'
+import {loadMaleAgeMap,maleAgeUniforms,stockAgeBeard,stockAgeHair,stockAgeSkin} from './maleAgeFinish.js'
 import ActivitySet from './ActivitySet.jsx'
 import {useLifeJourney} from './useLifeJourney.js'
 import {createEmotionBlend,emotionLook,gestureFor} from './lifeConversation.js'
@@ -36,7 +37,7 @@ const white=new Color('white')
 const breathAxis=new Vector3(1,0,0)
 const asset=(manifest,file)=>`${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 
-function skinFinish(mat,male,ageDetail){
+function skinFinish(mat,male,ageDetail,stockAge){
   mat.roughness=male?.71:.66
   mat.roughnessMap=null
   mat.metalness=0
@@ -149,6 +150,7 @@ function skinFinish(mat,male,ageDetail){
       vec3 rx=cross(dpdy,normal), ry=cross(normal,dpdx);
       float det=dot(dpdx,rx);
       vec2 dh=vec2(dFdx(pore),dFdy(pore))*(-0.00006);
+      /* V21_AGE_SURFACE */
       vec3 gradient=rx*dh.x+ry*dh.y;
       normal=normalize(normal-sign(det)*gradient/max(abs(det),1e-10));
       #endif
@@ -158,8 +160,9 @@ function skinFinish(mat,male,ageDetail){
       outgoingLight += (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse)
                      * vec3(0.094,0.042,0.026) * (0.14+grazing*grazing+skinBlush*0.25) * (1.0-sock);
       #include <opaque_fragment>`)
+    stockAgeSkin(shader,stockAge)
   }
-  mat.customProgramCacheKey=()=> 'skin-peach-diffusion-'+(male?'v19-man':'v17-woman')
+  mat.customProgramCacheKey=()=> 'skin-peach-diffusion-'+(male?'v21-man':'v17-woman')
 }
 
 function homeFabricFinish(mat){
@@ -191,7 +194,7 @@ function homeFabricFinish(mat){
 
 // The Blender groom's atlas and vertex tint are achromatic. Keep the
 // selected sRGB dye as the albedo; don't lift dark swatches toward white.
-function hairFinish(mat,edge=false){
+function hairFinish(mat,edge=false,stockAge=null){
   mat.roughness=.91
   mat.metalness=0
   mat.envMapIntensity=.22
@@ -205,6 +208,7 @@ function hairFinish(mat,edge=false){
           float fiber = 0.62 + 0.68 * sqrt(clamp(strand.r, 0.0, 1.0));
           float brightDye = smoothstep(0.24, 0.62, max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)));
           diffuseColor *= vec4(vec3(fiber * mix(1.0, 0.76, brightDye)), strand.a);
+          /* V21_AGE_HAIR */
         #endif
       `)
       .replace('#include <alphatest_fragment>',edge?`
@@ -218,8 +222,9 @@ function hairFinish(mat,edge=false){
         reflectedLight.directSpecular *= .28;
         reflectedLight.indirectSpecular *= .22;
       `)
+    stockAgeHair(shader,stockAge)
   }
-  mat.customProgramCacheKey=()=> edge?'hair-pigment-v9-edge':'hair-pigment-v9-core'
+  mat.customProgramCacheKey=()=> (edge?'hair-pigment-v9-edge':'hair-pigment-v9-core')+(stockAge?'-v21-age':'')
 }
 
 function dyeFinish(mat){
@@ -238,7 +243,7 @@ function dyeFinish(mat){
 
 // Keep the Blender atlas alpha and the skinned beard cage, but don't
 // let its transparent micro-fibers produce a glossy highlight on the chin.
-function stubbleFinish(source){
+function stubbleFinish(source,stockAge){
   const mat=source.clone()
   mat.roughness=1
   mat.metalness=0
@@ -249,10 +254,12 @@ function stubbleFinish(source){
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       float mask=diffuseColor.a;
       diffuseColor.rgb=vec3(.035,.031,.028);
+      /* V21_AGE_BEARD */
       diffuseColor.a=min(.40,1.05*mask);
     `)
+    stockAgeBeard(shader,stockAge)
   }
-  mat.customProgramCacheKey=()=> 'matte-stubble-v18'
+  mat.customProgramCacheKey=()=> stockAge?'matte-stubble-v21-age':'matte-stubble-v18'
   return mat
 }
 
@@ -263,7 +270,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique){
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
   const ownedMaterials=[],ownedGeometry=[],tints={skin:[],hair:[],clothes:[]}
-  const gaze={value:new Vector2()}, ageDetail={value:0}
+  const gaze={value:new Vector2()}, ageDetail={value:0}, stockAge=male?maleAgeUniforms():null
   const fitPhysique=(o,outfit)=>{
     const fitted=applyPhysiqueGeometry(o.geometry,physique,male,outfit)
     if(fitted!==o.geometry){o.geometry=fitted;ownedGeometry.push(fitted)}
@@ -319,7 +326,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique){
     node.add(feather)
     node.material=mat
     node.frustumCulled=false
-    hairFinish(mat);hairFinish(edge,true)
+    hairFinish(mat,false,stockAge);hairFinish(edge,true,stockAge)
     ownedMaterials.push(mat,edge);tints.hair.push(mat,edge)
   }
   const fitted=outfit.scene.getObjectByName(outfitSpec.fittedSkinMesh)
@@ -334,7 +341,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique){
     const base=Array.isArray(o.material)?o.material:[o.material]
     const adjusted=base.map(m=>{
       if(m.name==='Beard_V6'){
-        const detail=stubbleFinish(m)
+        const detail=stubbleFinish(m,stockAge)
         ownedMaterials.push(detail)
         return detail
       }
@@ -347,7 +354,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique){
       if(!slot)return m
       const copy=m.clone()
       ownedMaterials.push(copy);tints[slot].push(copy)
-      if(slot==='skin')skinFinish(copy,male,ageDetail)
+      if(slot==='skin')skinFinish(copy,male,ageDetail,stockAge)
       if(slot==='clothes'){
         if(outfitSpec.fittedSkinMesh.endsWith('_home'))homeFabricFinish(copy)
         else dyeFinish(copy)
@@ -365,7 +372,7 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,groom,physique){
   if(chest)chestBase.copy(chest.quaternion)
   scene.userData.companionFace=face.state
   const actor={scene,bones,tints,ownedMaterials,ownedGeometry,skeletons,lod:new Map(),
-    mixer:new AnimationMixer(scene),face,bindings,gaze,ageDetail,chest,chestBase,offset}
+    mixer:new AnimationMixer(scene),face,bindings,gaze,ageDetail,stockAge,chest,chestBase,offset}
   actor.heightRig=createAvatarHeight(actor)
   return actor
 }
@@ -419,7 +426,7 @@ export function preloadAvatar(manifest,avatar){
   return readAvatarFiles(avatarAssets(manifest,avatar).files)
 }
 
-export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,journey,travelling=false,pack,speechCue,reviewEmotion,reviewGesture,reviewFaceStill=false,teaScenery=false,faceEditor=false}){
+export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false,journey,travelling=false,pack,speechCue,reviewEmotion,reviewGesture,reviewFaceStill=false,teaScenery=false,faceEditor=false,petClip,seatedPet=false,petStill=false,petReplay=0}){
   const {male,spec,style,outfitSpec,files}=avatarAssets(manifest,avatar)
   const [base,outfit,groom]=use(readAvatarFiles(files))
   const physique=avatar?.physique
@@ -510,7 +517,20 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     customControl.current?.set(currentFace.current)
     actor.ageDetail.value=male?0:Math.max(0,Number(avatar.face?.age)||0)
   },[actor,avatar.face,physique,male])
-  const activitySpec=manifest.activities?.[station]
+  // The age-only atlas is not requested for the default male or any female.
+  const positiveMaleAge=male?Math.max(0,Math.min(1,Number(avatar.face?.age)||0)):0
+  useEffect(()=>{
+    const age=actor.stockAge, file=manifest.customization?.maleAgeTexture
+    if(!age)return
+    if(!file||positiveMaleAge<=0){age.amount.value=0;return}
+    if(age.atlas.value){age.amount.value=positiveMaleAge;return}
+    let current=true
+    loadMaleAgeMap(asset(manifest,file)).then(texture=>{
+      if(current){age.atlas.value=texture;age.amount.value=positiveMaleAge}
+    }).catch(()=>{})
+    return()=>{current=false}
+  },[actor,positiveMaleAge,manifest])
+  const activitySpec=seatedPet?null:manifest.activities?.[station]
   const activityMotion=motion?.name==='activity_'+station&&activitySpec?motion:null
   useEffect(()=>{
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -526,7 +546,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     const held=actor.holdTravelPose
     const name=manifest.animations.includes(wanted)?wanted:'idle'
     const assetClip=base.animations.find(c=>c.name===name)
-    const source=activityMotion||(name==='drink_tea'?makeSeatedTea(base.animations):name==='watch_movie'?makeMovieWatch(assetClip):assetClip)
+    const source=petClip||activityMotion||(name==='drink_tea'?makeSeatedTea(base.animations):name==='watch_movie'?makeMovieWatch(assetClip):assetClip)
     if(!source)return
     actor.heightRig.restore()
     restoreFaceBindings(actor.bindings)
@@ -534,8 +554,14 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     const next=actor.mixer.clipAction(source)
     const previous=active.current
     if(held)life.clear()
-    if(placement.current&&journey){placement.current.position.set(...position);placement.current.rotation.y=yaw}
+    if(placement.current&&(journey||seatedPet)){placement.current.position.set(...position);placement.current.rotation.y=yaw}
     if(previous?.next===next&&previous.station===station){
+      if(seatedPet){
+        if(petStill||next.paused||previous.petReplay!==petReplay)next.time=0
+        previous.petReplay=petReplay
+        next.paused=petStill
+        actor.mixer.update(0)
+      }
       if(Number.isFinite(phase)){next.time=MathUtils.clamp(phase,0,.999)*source.duration;actor.mixer.update(0)}
       customControl.current?.restore()
       sampleFaceBindings(actor.bindings)
@@ -551,13 +577,14 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     if(oldAction)next.crossFadeFrom(oldAction,.22,false)
     else if(sameActor&&previous.next!==next)previous.next.stop()
     if(Number.isFinite(phase))next.time=MathUtils.clamp(phase,0,.999)*source.duration
-    active.current={actor,next,oldAction,station,fadeLeft:.22}
+    next.paused=Boolean(seatedPet&&petStill)
+    active.current={actor,next,oldAction,station,fadeLeft:.22,petReplay}
     actor.mixer.update(.001)
     customControl.current?.restore()
     sampleFaceBindings(actor.bindings)
     if(actor.chest)actor.chestBase.copy(actor.chest.quaternion)
     actor.heightRig.apply(avatar.height,{station,moving:false})
-  },[actor,base,wanted,manifest,phase,station,activityMotion,travelling,journey?.settled,avatar.height])
+  },[actor,base,wanted,manifest,phase,station,activityMotion,travelling,journey?.settled,petClip,seatedPet,petStill,petReplay,avatar.height])
   useEffect(()=>{onReady?.()},[actor,onReady])
   const auditAppearance=(node,blink)=>{
     node.dataset.customFace=customControl.current?'active':needsFace?'loading':'default'
@@ -567,7 +594,12 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     node.dataset.blink=blink.toFixed(3)
     node.dataset.faceIdentity=String(currentFace.current.identity??0)
     node.dataset.avatarHeight=String(avatar.height??175)
-    if((import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')){
+    if(import.meta.env.VITE_V21_REVIEW==='1'){
+      node.dataset.petActor=seatedPet?(petStill?'seated':'petting'):'none'
+      node.dataset.petActorClip=seatedPet?(petClip?.name??'missing'):'none'
+      node.dataset.maleAgeAmount=(actor.stockAge?.amount.value??0).toFixed(3)
+    }
+    if((import.meta.env.VITE_V21_REVIEW==='1'||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')){
       node.dataset.lipSlider=String(currentFace.current.lips??0)
       const body=actor.scene.getObjectByName(spec.bodyMesh)
       const influence=key=>body?.morphTargetInfluences?.[body?.morphTargetDictionary?.[key]]??0
@@ -580,7 +612,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   }
   useFrame(({camera,gl},dt)=>{
     if(Number.isFinite(phase)&&!reviewEmotion&&!reviewGesture){
-      if((import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1')auditAppearance(gl.domElement,0)
+      if((import.meta.env.VITE_V21_REVIEW==='1'||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1')auditAppearance(gl.domElement,0)
       return
     }
     const step=Math.min(dt,.06)
@@ -653,8 +685,8 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     }
     actor.gaze.value.set(motion.gazeX*sceneGaze+(cueLook.x+towardCamera)*blink,
       motion.gazeY*sceneGaze+cueLook.y*blink)
-    if((import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
-      if((import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')auditAppearance(gl.domElement,motion.blinkLeft)
+    if((import.meta.env.VITE_V21_REVIEW==='1'||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
+      if((import.meta.env.VITE_V21_REVIEW==='1'||import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')auditAppearance(gl.domElement,motion.blinkLeft)
       if(emotionTarget&&emotionControl.current){
         gl.domElement.dataset.lifeEmotion=emotionTarget+':'+weights[emotionTarget]?.toFixed(2)
         gl.domElement.dataset.lifeGaze=actor.gaze.value.toArray().map(n=>n.toFixed(3)).join(',')
@@ -671,7 +703,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     const a=active.current
     if(a?.oldAction&&(a.fadeLeft-=step)<=0){a.oldAction.stop();a.oldAction=null}
   },-1)
-  const propName=!travelling&&!activitySpec&&manifest.interactionProps?.meshesByClip[wanted]
+  const propName=!seatedPet&&!travelling&&!activitySpec&&manifest.interactionProps?.meshesByClip[wanted]
   return <><group ref={placement} position={position} rotation-y={yaw}>
     <primitive object={actor.scene} dispose={null}/>
     {activitySpec&&!travelling&&<OptionalActivity key={station}><Suspense fallback={null}><ActivitySet actor={actor} manifest={manifest} station={station} setMotion={setMotion} male={male} physique={physique} teaScenery={teaScenery}/></Suspense></OptionalActivity>}

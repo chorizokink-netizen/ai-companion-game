@@ -2,11 +2,14 @@ import {usesAppearanceCarrier} from './avatarCustomization.js'
 // An active game is never reloaded. A staged update becomes active when
 // the last client using the previous release has been closed.
 export function saveOfflineAvatar(avatar){
-  const selection=avatar?{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit,customFace:usesAppearanceCarrier(avatar)}:null;
+  const selection=avatar?{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit,customFace:usesAppearanceCarrier(avatar),mature:avatar.gender==='male'&&(avatar.face?.age??0)>0}:null;
   navigator.serviceWorker?.controller?.postMessage({type:'TYKHO_AVATAR',avatar:selection});
 }
 export function saveOfflineRoomDesign(roomDesign){
   navigator.serviceWorker?.controller?.postMessage({type:'TYKHO_ROOM_DESIGN',roomDesign});
+}
+export function saveOfflinePet(coat){
+  navigator.serviceWorker?.controller?.postMessage({type:'TYKHO_PET',coat})
 }
 const lastReleaseKey = 'tykho:pwa-release';
 export function registerPwa(onUpdated) {
@@ -37,6 +40,7 @@ export function registerPwa(onUpdated) {
     try{
       saveOfflineAvatar(JSON.parse(localStorage.getItem('tykho:avatar')));
       saveOfflineRoomDesign(JSON.parse(localStorage.getItem('tykho:roomDesign')));
+      saveOfflinePet(JSON.parse(localStorage.getItem('tykho:pet')));
     }catch{}
   };
   sw.addEventListener('controllerchange',controllerChanged);

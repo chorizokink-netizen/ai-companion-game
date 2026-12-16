@@ -3,12 +3,14 @@ import {normalizeMemory,updateProfile,forgetLocal} from './ai/memory.js';
 import {isNameQuestion,isProfileKind} from '../shared/profile-facts.mjs';
 import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Check,ChevronRight,Clapperboard,CookingPot,Dices,Heart,House,Armchair,MessageCircle,Mic,Palette,CupSoda,Settings2,Sparkles,Volume2,VolumeX,X} from 'lucide-react';
+import {ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Check,ChevronRight,Clapperboard,CookingPot,Dices,Heart,House,Armchair,PawPrint,MessageCircle,Mic,Palette,CupSoda,Settings2,Sparkles,Volume2,VolumeX,X} from 'lucide-react';
 import Room from './Room.jsx';
 import {createAmbience} from './ambience.js';
-import {registerPwa,saveOfflineAvatar,saveOfflineRoomDesign} from './pwa.js';
+import {registerPwa,saveOfflineAvatar,saveOfflineRoomDesign,saveOfflinePet} from './pwa.js';
 import {normalizeRoomDesign,toggleRoomDecor} from './roomDesign.js';
 import RoomDesign from './ui/RoomDesign.jsx';
+import PetPanel from './ui/PetPanel.jsx';
+import {normalizePet,petActions} from './pet.js';
 import {initialAvatar} from './content.js';
 import {heightLimits,normalizeAppearance,physiques,skinTones} from './avatarCustomization.js';
 import FaceEditor from './ui/FaceEditor.jsx';
@@ -98,6 +100,9 @@ function App(){
  const [roomAngle,setRoomAngle]=useState('living');
  const [roomAssetStatus,setRoomAssetStatus]=useState({pending:false,error:false}),[roomRetry,setRoomRetry]=useState(0);
  useEffect(()=>{if(accepted){put('roomDesign',roomDesign);saveOfflineRoomDesign(roomDesign)}},[accepted,roomDesign]);
+ const [pet,setPet]=useState(()=>normalizePet(stored('pet',null)));
+ const [petMode,setPetMode]=useState('ambient'),[petStatus,setPetStatus]=useState('idle'),[petRetry,setPetRetry]=useState(0),[petReplay,setPetReplay]=useState(0);
+ useEffect(()=>{if(accepted){put('pet',pet);saveOfflinePet(pet)}},[accepted,pet]);
  const [view,setView]=useState(()=>stored('avatar',null)?'room':'create'),[activity,setActivity]=useState('room'),[acted,setActed]=useState(null),[panel,setPanel]=useState(null),[step,setStep]=useState(0);
  const [journal,setJournal]=useState(()=>journalEntries(stored('journal',[])));
  const [memory,setMemory]=useState(()=>normalizeMemory(stored('memory',defaultMemory()))),[messages,setMessages]=useState(()=>stored('messages',[]).filter(m=>typeof m?.text==='string'&&!m.private&&!m.crisis&&!safetyFor(m.text,m.lang||language(m.text)))),[draftText,setDraftText]=useState(''),[sending,setSending]=useState(false);
@@ -234,7 +239,16 @@ function App(){
    const supported=speakLine(line,lang,{wave,onStart:()=>{if(version!==speechVersion.current)return;clearTimeout(speakTimer.current);setSpeaking(true);speakTimer.current=setTimeout(finish,26000)},onEnd:finish,onError:()=>{if(version===speechVersion.current&&backState.current.panel==='chat')setVoiceNote('Не вдалося озвучити відповідь. Перевір голоси й гучність на пристрої.')}});
    if(!supported&&force)setVoiceNote('Озвучення недоступне на цьому пристрої.');
  }
- function chooseActivity(item){setActed(null);setActivity(item.id);setPanel(null);animate(item.say,false,ui);requestAnimationFrame(()=>document.querySelector('.home-body h1')?.focus({preventScroll:true}))}
+ function chooseActivity(item){setPetMode('ambient');setActed(null);setActivity(item.id);setPanel(null);animate(item.say,false,ui);requestAnimationFrame(()=>document.querySelector('.home-body h1')?.focus({preventScroll:true}))}
+ function choosePetCoat(coat){
+   const next=normalizePet(coat);setPet(next);setPetReplay(n=>n+1)
+   setPetMode(next?'walk':'ambient')
+   if(next){setActivity('room');setActed(null);closePanel()}
+ }
+ function choosePetAction(mode){
+   if(!pet||!petActions.some(a=>a.id===mode))return
+   setActivity('room');setActed(null);setPetMode(mode);setPetReplay(n=>n+1);closePanel()
+ }
  function openPanel(id,e){lastFocus.current=e?.currentTarget||null;setPanel(id)}
  function closePanel(){
    if(backState.current.panel==='tutorial'){backState.current.finishTutorial();return}
@@ -369,8 +383,8 @@ function App(){
     {!make?<button className="ic ghost" aria-label={t('Налаштування')} onClick={e=>openPanel('settings',e)}><Settings2 size={20}/></button>:avatar?<button className="ic ghost" aria-label={t('Назад до кімнати')} onClick={()=>setView('room')}><X size={20}/></button>:<span className="tag dim">18+</span>}
   </header>
   {make&&<section className="create-heading"><span className="eyebrow"><span className="dot"/> {t('ПЕРШЕ ЗНАЙОМСТВО')}</span><h1>{t('Твій компаньйон')}</h1></section>}
-  <section className={'stage '+(make?'stage-preview':'stage-room')} aria-label={make?t('3D-перегляд персонажа'):t('3D-кімната')}><Room avatar={who} activity={make?'room':activity} speaking={speaking} speechCue={speechCue} conversation={panel==='chat'} preview={make} faceEditor={make&&step===1} t={t} activityLabel={a?.title} design={roomDesign} designAngle={roomAngle} designEditing={panel==='room-design'} onDesignStatus={setRoomAssetStatus} designRetry={roomRetry}/>
-    {make?<div className="stage-label"><span className="live-dot"/> {t('ПЕРЕГЛЯД У 3D')}</div>:<><div className="stage-label"><span className="live-dot"/>{a?a.sub.toLocaleUpperCase(ui):t('КІМНАТА · ВЕЧІР')}</div>{a?<button className="stage-home ic" onClick={()=>setActivity('room')} aria-label={t('Повернутися до кімнати')}><ArrowLeft size={17}/></button>:<button className="stage-home ic design-open" type="button" onClick={e=>openPanel('room-design',e)} aria-label={t('Оформити кімнату')} title={t('Оформити кімнату')}><Armchair size={18}/></button>}</>}
+  <section className={'stage '+(make?'stage-preview':'stage-room')} aria-label={make?t('3D-перегляд персонажа'):t('3D-кімната')}><Room avatar={who} activity={make?'room':activity} speaking={speaking} speechCue={speechCue} conversation={panel==='chat'} preview={make} faceEditor={make&&step===1} t={t} activityLabel={a?.title} design={roomDesign} designAngle={roomAngle} designEditing={panel==='room-design'} onDesignStatus={setRoomAssetStatus} designRetry={roomRetry} pet={make?null:pet} petMode={petMode} petRetry={petRetry} petReplay={petReplay} onPetStatus={setPetStatus}/>
+    {make?<div className="stage-label"><span className="live-dot"/> {t('ПЕРЕГЛЯД У 3D')}</div>:<><div className="stage-label"><span className="live-dot"/>{a?a.sub.toLocaleUpperCase(ui):pet&&petMode!=='ambient'?t(petActions.find(x=>x.id===petMode)?.name??'Кіт').toLocaleUpperCase(ui):t('КІМНАТА · ВЕЧІР')}</div>{a?<button className="stage-home ic" onClick={()=>setActivity('room')} aria-label={t('Повернутися до кімнати')}><ArrowLeft size={17}/></button>:<button className="stage-home ic design-open" type="button" onClick={e=>openPanel('room-design',e)} aria-label={t('Оформити кімнату')} title={t('Оформити кімнату')}><Armchair size={18}/></button>}</>}
   </section>
   {make?<section className="create-controls" aria-label={t('Зовнішність персонажа')}>
     <div className="tabs avatar-tabs" role="group" aria-label={t('Зовнішність персонажа')}>
@@ -388,17 +402,21 @@ function App(){
    <section className="home-body">
      <div className="room-title"><div><div className="eyebrow"><span className="dot"/> {a?t('РАЗОМ')+' · '+a.n+'/05':t('ХВИЛИНА ДЛЯ СЕБЕ')}</div><h1 tabIndex={-1}>{a?a.title:t('{name} вдома',{name:who.name})}</h1></div><button className="ic ghost" data-sound-toggle aria-pressed={config.voice} aria-label={nativeSound?t(config.voice?'Вимкнути озвучку':'Увімкнути озвучку'):t(config.voice?'Вимкнути звук':'Увімкнути звук')} onClick={()=>{const next={...config,voice:!config.voice};roomAudio(next.voice);setConfig(next);put('server',{url:next.url,voice:next.voice});if(!next.voice)stopSpeech();else animate(a?.say||t('Привіт! Добре, що ти тут.'),true,ui)}}>{config.voice?<Volume2 size={20}/>:<VolumeX size={20}/>}</button></div>
      <p className="room-copy">{a?<><span className="quote">“</span>{acted===a.id?a.answer:a.say}</>:t('Тут можна поговорити, провести вечір разом або просто відпочити.')}</p>
+     {pet&&petMode!=='ambient'&&petStatus==='loading'&&<p className="pet-note" role="status">{t('Завантажуємо кота…')}</p>}
+     {pet&&petStatus==='error'&&<button type="button" className="plain" onClick={e=>openPanel('pet',e)}>{t('Не вдалося завантажити кота.')}</button>}
      {a&&acted!==a.id?<button className="primary" onClick={()=>completeActivity(a)}><span><Sparkles size={18}/> {a.cta}</span><ArrowRight size={19}/></button>:<button className="primary" onClick={e=>openPanel('chat',e)}><span><MessageCircle size={18}/> {t('Поговорити')}</span><ArrowUp size={19}/></button>}
    </section>
-   <nav className="dock" aria-label={t('Навігація гри')}><button aria-current={!panel&&!a?'page':undefined} className={!panel&&!a?'on':''} onClick={()=>{setActivity('room');setPanel(null)}}><House/><span>{t('Дім')}</span></button><button className={panel==='activities'||a?'on':''} onClick={e=>openPanel('activities',e)}><Sparkles/><span>{t('Разом')}</span></button><button className={panel==='chat'?'on':''} onClick={e=>openPanel('chat',e)}><MessageCircle/><span>{t('Чат')}</span></button></nav>
+   <nav className="dock" aria-label={t('Навігація гри')}><button aria-current={!panel&&!a?'page':undefined} className={!panel&&!a?'on':''} onClick={()=>{setPetMode('ambient');setActivity('room');setPanel(null)}}><House/><span>{t('Дім')}</span></button><button className={panel==='activities'||a?'on':''} onClick={e=>openPanel('activities',e)}><Sparkles/><span>{t('Разом')}</span></button><button className={panel==='pet'?'on':''} onClick={e=>openPanel('pet',e)}><PawPrint/><span>{t('Кіт')}</span></button><button className={panel==='chat'?'on':''} onClick={e=>openPanel('chat',e)}><MessageCircle/><span>{t('Чат')}</span></button></nav>
   </>}
   </div>
   {panel&&!make&&<div className="veil" aria-hidden="true" onClick={closePanel}/>}
   {panel==='tutorial'&&!make&&<Tutorial index={tutorialStep} step={setTutorialStep} finish={finishTutorial} t={t} dialog={dialog}/>}
   {panel&&panel!=='tutorial'&&!make&&<section ref={dialog} className={'sheet '+panel} role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-    <div className="sheet-handle" aria-hidden="true"/><div className="sheet-head"><div className="sheet-heading"><span className="eyebrow"><span className="dot"/> {panel==='activities'?t('П’ЯТЬ СПІЛЬНИХ ЗАНЯТЬ'):panel==='settings'?t('ТВІЙ ПРОСТІР'):panel==='room-design'?t('ТВІЙ ПРОСТІР'):serverMode==='live'?t('СЕРВЕР ПІДКЛЮЧЕНО'):t('ДЕМО · ГОТОВІ ВІДПОВІДІ')}</span><h2 tabIndex={-1} data-dialog-focus id="sheet-title">{panel==='chat'?who.name:panel==='activities'?t('Що зробимо разом?'):panel==='room-design'?t('Оформити кімнату'):t('Налаштування')}</h2></div><button className="ic ghost" aria-label={t('Закрити')} onClick={closePanel}><X size={20}/></button></div>
+    <div className="sheet-handle" aria-hidden="true"/><div className="sheet-head"><div className="sheet-heading"><span className="eyebrow"><span className="dot"/> {panel==='activities'?t('П’ЯТЬ СПІЛЬНИХ ЗАНЯТЬ'):panel==='settings'?t('ТВІЙ ПРОСТІР'):panel==='room-design'||panel==='pet'?t('ТВІЙ ПРОСТІР'):serverMode==='live'?t('СЕРВЕР ПІДКЛЮЧЕНО'):t('ДЕМО · ГОТОВІ ВІДПОВІДІ')}</span><h2 tabIndex={-1} data-dialog-focus id="sheet-title">{panel==='chat'?who.name:panel==='activities'?t('Що зробимо разом?'):panel==='room-design'?t('Оформити кімнату'):panel==='pet'?t('Домашній улюбленець'):t('Налаштування')}</h2></div><button className="ic ghost" aria-label={t('Закрити')} onClick={closePanel}><X size={20}/></button></div>
     {panel==='room-design'&&<RoomDesign value={roomDesign} status={roomAssetStatus} angle={roomAngle} onAngle={setRoomAngle} onStyle={style=>setRoomDesign(d=>normalizeRoomDesign({...d,style}))}
       onDecor={id=>setRoomDesign(d=>toggleRoomDecor(d,id))} onRetry={()=>setRoomRetry(x=>x+1)} t={t}/>}
+    {panel==='pet'&&<PetPanel coat={pet} mode={petMode} status={petStatus} onCoat={choosePetCoat}
+      onAction={choosePetAction} onRetry={()=>setPetRetry(x=>x+1)} t={t}/>}
     {panel==='activities'&&<div className="activity-list">{activities.map((x,i)=>{const Icon=icons[i];return <button key={x.id} onClick={()=>chooseActivity(x)}><span className={'act-icon act-'+x.id}><Icon size={20}/></span><span className="act-text"><strong>{x.title}</strong><small>{x.desc}</small></span><ChevronRight size={16}/></button>})}</div>}
     {panel==='chat'&&<><div ref={chatLog} className="chat-log" role="log" aria-live="polite">
        <div className="chat-meta">{t('СЬОГОДНІ · ТИХО ВДОМА')}</div>

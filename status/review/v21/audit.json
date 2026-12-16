@@ -1,0 +1,328 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium / iPhone 13 profile",
+  "faces": {
+    "file": "faces-man.jpg",
+    "presets": [
+      {
+        "preset": 1,
+        "age": 35,
+        "keys": {
+          "identity": 0,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": 0
+        },
+        "sample": {
+          "blink": "0.000",
+          "mouth": "0.0000,0.0000,0.0000,0.0000",
+          "weights": "0.000,0.000,0.000,0.000,0.000,0.000"
+        }
+      },
+      {
+        "preset": 2,
+        "age": 25,
+        "keys": {
+          "identity": 1,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": -1
+        },
+        "sample": {
+          "blink": "0.000",
+          "mouth": "0.0000,0.0000,0.0000,0.0000",
+          "weights": "-1.000,0.000,1.000,0.000,0.000,0.000"
+        }
+      },
+      {
+        "preset": 3,
+        "age": 31,
+        "keys": {
+          "identity": 2,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": -0.4
+        },
+        "sample": {
+          "blink": "0.000",
+          "mouth": "0.0000,0.0000,0.0000,0.0000",
+          "weights": "-0.400,0.000,0.000,1.000,0.000,0.000"
+        }
+      },
+      {
+        "preset": 4,
+        "age": 39,
+        "keys": {
+          "identity": 3,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": 0.4
+        },
+        "sample": {
+          "blink": "0.000",
+          "mouth": "0.0000,0.0000,0.0000,0.0000",
+          "weights": "0.400,0.400,0.000,0.000,1.000,0.000"
+        }
+      },
+      {
+        "preset": 5,
+        "age": 45,
+        "keys": {
+          "identity": 4,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": 1
+        },
+        "sample": {
+          "blink": "0.000",
+          "mouth": "0.0000,0.0000,0.0000,0.0000",
+          "weights": "1.000,1.000,0.000,0.000,0.000,1.000"
+        }
+      }
+    ],
+    "load": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "customization-v15.glb",
+        "male-age-v21.webp"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "outfit-man-formal.glb": 527728,
+        "man.glb": 1338308,
+        "customization-v15.glb": 272764,
+        "male-age-v21.webp": 22336
+      },
+      "errors": []
+    }
+  },
+  "coats": {
+    "file": "cat-coats.jpg",
+    "loading": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "cat-v21.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "man.glb": 1338308,
+        "outfit-man-formal.glb": 527728,
+        "cat-v21.glb": 379592
+      },
+      "errors": []
+    }
+  },
+  "sofa": {
+    "file": "cat-sofa.jpg",
+    "frame": {
+      "engine": "three.js r179",
+      "customFace": "default",
+      "physique": "standard",
+      "skinTone": "#c38e76",
+      "beard": "stubble",
+      "blink": "0.000",
+      "faceIdentity": "0",
+      "avatarHeight": "175",
+      "petActor": "seated",
+      "petActorClip": "pet_cat_man",
+      "maleAgeAmount": "0.000",
+      "lipSlider": "0",
+      "mouthShapes": "0.0000,0.0000,0.0000,0.0000",
+      "customWeights": "0.000,0.000,0.000,0.000,0.000,0.000",
+      "petCoat": "ginger",
+      "petMode": "sofa",
+      "petClip": "cat_sofa_sit",
+      "petPosition": "-2.490,0.441,0.450"
+    },
+    "loading": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "cat-v21.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "outfit-man-formal.glb": 527728,
+        "man.glb": 1338308,
+        "cat-v21.glb": 379592
+      },
+      "errors": []
+    }
+  },
+  "petting": {
+    "file": "petting-cat.jpg",
+    "frame": {
+      "engine": "three.js r179",
+      "customFace": "default",
+      "physique": "standard",
+      "skinTone": "#c38e76",
+      "beard": "stubble",
+      "blink": "0.000",
+      "faceIdentity": "0",
+      "avatarHeight": "175",
+      "petActor": "petting",
+      "petActorClip": "pet_cat_man",
+      "maleAgeAmount": "0.000",
+      "lipSlider": "0",
+      "mouthShapes": "0.0000,0.0000,0.0000,0.0000",
+      "customWeights": "0.000,0.000,0.000,0.000,0.000,0.000",
+      "petCoat": "ginger",
+      "petMode": "pet",
+      "petClip": "cat_purr",
+      "petPosition": "-2.490,0.441,0.450"
+    },
+    "loading": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "cat-v21.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "outfit-man-formal.glb": 527728,
+        "man.glb": 1338308,
+        "cat-v21.glb": 379592
+      },
+      "errors": []
+    }
+  },
+  "sleep": {
+    "file": "cat-sleep.jpg",
+    "frame": {
+      "engine": "three.js r179",
+      "customFace": "default",
+      "physique": "standard",
+      "skinTone": "#c38e76",
+      "beard": "stubble",
+      "blink": "0.000",
+      "faceIdentity": "0",
+      "avatarHeight": "175",
+      "petActor": "none",
+      "petActorClip": "none",
+      "maleAgeAmount": "0.000",
+      "lipSlider": "0",
+      "mouthShapes": "0.0000,0.0000,0.0000,0.0000",
+      "customWeights": "0.000,0.000,0.000,0.000,0.000,0.000",
+      "petCoat": "ginger",
+      "petMode": "sleep",
+      "petClip": "cat_sleep",
+      "petPosition": "-1.750,0.112,1.930"
+    },
+    "loading": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "cat-v21.glb",
+        "cat-bed.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "outfit-man-formal.glb": 527728,
+        "man.glb": 1338308,
+        "cat-v21.glb": 379592,
+        "cat-bed.glb": 144360
+      },
+      "errors": []
+    }
+  },
+  "live": {
+    "loading": {
+      "files": [
+        "room.glb",
+        "woman.glb",
+        "outfit-woman-home.glb",
+        "cat-v21.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "outfit-woman-home.glb": 520200,
+        "woman.glb": 1381004,
+        "cat-v21.glb": 379592
+      },
+      "errors": []
+    },
+    "coldCatRequests": 0,
+    "walkMovement": "passed",
+    "checked": [
+      "rub",
+      "play",
+      "purr",
+      "female pet",
+      "disable"
+    ]
+  },
+  "petAsset": {
+    "file": "pets/cat-v21.glb",
+    "coats": [
+      "ginger",
+      "gray",
+      "black-white"
+    ],
+    "trianglesIncludingToy": 2890,
+    "walkSpeedMetersPerSecond": 0.44,
+    "animations": [
+      "cat_sleep",
+      "cat_walk_in_place",
+      "cat_sofa_sit",
+      "cat_purr",
+      "cat_rub",
+      "cat_play",
+      "pet_cat_woman",
+      "pet_cat_man"
+    ],
+    "ballNode": "Cat_Ball",
+    "bytes": 379592,
+    "sha256": "8e264831b9aed392243124470ace64cf7a3b0a28eaa729e4a5aa013a8ccc7189",
+    "catTriangles": 2722
+  },
+  "pettingSurface": {
+    "woman": {
+      "hand": "L_Hand",
+      "duration": 3.6,
+      "maxWristErrorMm": 0,
+      "contactFrames": 44,
+      "skinToPalmCenterMinMaxMm": [
+        9.169,
+        10.154
+      ],
+      "strokeMeters": 0.164
+    },
+    "man": {
+      "hand": "L_Hand",
+      "duration": 3.6,
+      "maxWristErrorMm": 0,
+      "contactFrames": 44,
+      "skinToPalmCenterMinMaxMm": [
+        10.342,
+        11.322
+      ],
+      "strokeMeters": 0.164
+    }
+  },
+  "approvedModelsByteIdentical": 41
+}

@@ -199,3 +199,9 @@ Blender transport recipes are in [stock graft](characters/MALE-GRAFT-V20.md),
 [stock face targets](characters/STOCK-FACE-V20.md) and
 [stock performance](characters/STOCK-PERFORMANCE-V20.md).
 Hair, stubble and skin texture bytes inherit the original licenses above.
+
+## v21 cat and coat atlas (CC0 1.0)
+
+The cat geometry, skeleton, original coat atlas, and authored prop/motion
+assets are original Blender work dedicated under CC0 1.0. No external
+mesh or texture is included. See [cat Blender replay](CAT-V21.md).
