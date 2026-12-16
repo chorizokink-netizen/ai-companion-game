@@ -11,6 +11,7 @@ import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
 import {portraitSource} from './call-poster.js';
+import {createCallOutfitStage} from './call-outfit.js';
 import './talking-head.css';
 
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
@@ -256,9 +257,9 @@ function callAsset(sex){
  return load;
 }
 
-export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
+export default function TalkingHeadScene({avatar,call,t=(s)=>s,outfit=null,onOutfitStatus}){
  const mount=useRef(null),bridge=useRef(null),latest=useRef(call);latest.current=call;
- const browserSpeech=useRef(null);
+ const browserSpeech=useRef(null),outfitRig=useRef(null),outfitStage=useRef(null);
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const gender=avatar?.gender==='male'?'male':'female';
  const [roomHour]=useState(()=>new Date().getHours());
@@ -464,6 +465,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            latest.current?.onGreetingDraw?.();
          }
        };
+       outfitRig.current=head;
        const api=sceneBridge(head,node,browserSpeech);bridge.current=api;
        latest.current?.onHead?.(api);
        head.cameraClock=null;
@@ -493,11 +495,19 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
      active=false;bridge.current?.stop();
      latest.current?.onHead?.(null);bridge.current=null;
      document.removeEventListener('visibilitychange',visibility);
+     outfitStage.current?.dispose();outfitStage.current=null;outfitRig.current=null;
      fxaa?.dispose();
      try{head?.dispose()}catch{}
    };
  },[gender,roomHour]);
  useEffect(()=>{bridge.current?.setState(call?.phase,call?.reaction,call?.greeting)},[call?.phase,call?.reaction,call?.greeting]);
+ useEffect(()=>{
+   if(!ready||!outfitRig.current||(!outfit&&!outfitStage.current))return;
+   const {scene,armature}=outfitRig.current;
+   outfitStage.current??=createCallOutfitStage({scene,armature,load:path=>
+     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL(path,document.baseURI).href)});
+   void outfitStage.current.set(outfit,onOutfitStatus);
+ },[outfit,onOutfitStatus,ready]);
  return <div className="companion-canvas talking-head" style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
    {!roomDiagnostics&&<img key={backdrop.regular} className="talking-head-room" alt="" aria-hidden="true"
      src={backdropPath(backdrop.regular)}
