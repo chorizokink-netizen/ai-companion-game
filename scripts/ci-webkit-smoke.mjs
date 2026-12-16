@@ -25,21 +25,26 @@ try{
  await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
  await b('Марко').tap();
  const active=page.locator('main[data-call-screen=active]');
- await expect(active.getByRole('heading',{name:'Марко'})).toBeVisible({timeout:3000});
+ await expect(active).toBeVisible({timeout:3000});
+ const surface=b('Керування дзвінком');
+ await expect(active.locator('h1, time, .video-call-settings-button, .video-call-mode, .video-call-form')).toHaveCount(0);
  await expect(page.locator('.video-call-caption')).toContainText('Привіт!');
  await expect(active).toHaveAttribute('data-call-connection','unset');
  await expect(active.locator('.companion-canvas[data-avatar-ready=true] canvas')).toBeVisible({timeout:20000});
  await mkdir(dirname(screenshot),{recursive:true});
  await page.screenshot({path:screenshot,scale:'css'});
+ await surface.tap();
+ await b('Написати повідомлення').tap();
  const field=page.getByRole('textbox',{name:'Повідомлення під час дзвінка'});
  await field.fill('Мене звати Олена.');await b('Надіслати повідомлення').tap();
  await expect(page.locator('.video-call-caption')).toContainText('Олена');
+ await b('Написати повідомлення').tap();
  await field.fill('Як мене звати?');await b('Надіслати повідомлення').tap();
  await expect(page.locator('.video-call-caption')).toContainText('Олена');
  await b('Завершити дзвінок').tap();
  await expect(page.getByRole('heading',{name:'Дзвінок завершено'})).toBeVisible();
  await page.reload({waitUntil:'domcontentloaded'});
- await expect(active.getByRole('heading',{name:'Марко'})).toBeVisible({timeout:3000});
+ await expect(active).toBeVisible({timeout:3000});
  expect(errors).toEqual([]);
  console.log('iPhone 13: age gate, once-only avatar, automatic first greeting, two demo replies, hang-up, direct reload; no JavaScript errors');
 }finally{await browser?.close();server?.kill()}

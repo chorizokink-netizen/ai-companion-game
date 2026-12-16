@@ -1,8 +1,8 @@
 [
   {
     "cast": "mira",
-    "bytes": 1658304,
-    "sha256": "5d1647cfe0483d0dcaaf873d00da30c30e71da40d030113144f691720cbc6fe4",
+    "bytes": 1748204,
+    "sha256": "89692c69132017dd11b5d22f9b003d40c0ae65907ded48f57dd59da6a93c8498",
     "articulation": {
       "aApertureMm": 28.77,
       "oApertureMm": 14.15,
@@ -19,8 +19,8 @@
   },
   {
     "cast": "marko",
-    "bytes": 1767884,
-    "sha256": "bf133e49c97388c43fd5adae08b2b57c67945d1267894eb90f11aa4b118b386c",
+    "bytes": 1798124,
+    "sha256": "da8d792d1af57c5244e7377f6eae0181231c78920e0cde49f02f1b63a5280e6c",
     "articulation": {
       "aApertureMm": 29.8,
       "oApertureMm": 14.17,
