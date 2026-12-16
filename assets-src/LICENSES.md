@@ -140,3 +140,11 @@ maps are original CC0 1.0 additions. No additional third-party assets are used.
 
 The v8 groom support cards, diffuse alpha and normal bake, and updates to
 the existing character sculpts are original Blender-authored CC0 additions.
+
+## v9 lounge capsule
+
+The simulated sweater and long-sleeve shells derive from the listed CC0 `male_casualsuit01` cut and avatar rig. The new layered outer tee, hems, neck bindings, folded hood, pocket, drawcords and Cycles-baked fabric normal tiles are original Blender-authored CC0 additions. This includes `public/models/outfit-{man,woman}-hoodie.glb`; no additional third-party assets are used. See [the v9 wardrobe rebuild](characters/WARDROBE-V9.md).
+
+The v9 forehead coverage atlas and card shaping, separated hand sculpt, and
+standing/seated motion updates are original Blender-authored CC0 additions to
+the previously listed assets.

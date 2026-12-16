@@ -1,6 +1,6 @@
 import React, {Suspense, use, useEffect, useLayoutEffect, useMemo, useRef} from 'react'
-import {useFrame, useLoader, useThree} from '@react-three/fiber'
-import {AnimationMixer, Color, MathUtils, Quaternion, Skeleton, Vector2, Vector3} from 'three'
+import {useFrame, useLoader} from '@react-three/fiber'
+import {AnimationMixer, Color, Mesh, MathUtils, Quaternion, Skeleton, Vector2, Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js'
@@ -16,7 +16,7 @@ const loadLod=()=>import('./avatar-lod.js')
 
 const setupLoader=loader=>loader.setMeshoptDecoder(MeshoptDecoder)
 const aliasHair={wave:'sweep',bun:'tied',long:'bob'}
-const aliasOutfit={knit:'sweater',shirt:'formal',hoodie:'sport',overalls:'home'}
+const aliasOutfit={knit:'sweater',shirt:'formal',overalls:'home'}
 const actionClips={movie:'watch_movie',cook:'cook',paint:'paint',game:'board_game',tea:'drink_tea'}
 const white=new Color('white')
 const breathAxis=new Vector3(1,0,0)
@@ -130,7 +130,7 @@ function homeFabricFinish(mat){
 
 // The Blender groom's atlas and vertex tint are achromatic. Keep the
 // selected sRGB dye as the albedo; don't lift dark swatches toward white.
-function hairFinish(mat){
+function hairFinish(mat,edge=false){
   mat.roughness=.91
   mat.metalness=0
   mat.envMapIntensity=.22
@@ -146,13 +146,19 @@ function hairFinish(mat){
           diffuseColor *= vec4(vec3(fiber * mix(1.0, 0.76, brightDye)), strand.a);
         #endif
       `)
+      .replace('#include <alphatest_fragment>',edge?`
+        // Core coverage was written into depth by the opaque pass. Only
+        // draw the soft rim here and leave depth unchanged for other rims.
+        if (diffuseColor.a <= 0.016 || diffuseColor.a >= 0.62) discard;
+        diffuseColor.a = smoothstep(0.016, 0.62, diffuseColor.a);
+      `:`#include <alphatest_fragment>`)
       .replace('#include <lights_fragment_end>',`
         #include <lights_fragment_end>
         reflectedLight.directSpecular *= .28;
         reflectedLight.indirectSpecular *= .22;
       `)
   }
-  mat.customProgramCacheKey=()=> 'hair-pigment-v7'
+  mat.customProgramCacheKey=()=> edge?'hair-pigment-v9-edge':'hair-pigment-v9-core'
 }
 
 function dyeFinish(mat){
@@ -171,7 +177,7 @@ function dyeFinish(mat){
 
 function pick(table,value,fallback){return Object.hasOwn(table,value)?table[value]:table[fallback]}
 
-function buildActor(character,outfit,spec,style,outfitSpec,male,multisample,groom){
+function buildActor(character,outfit,spec,style,outfitSpec,male,groom){
   const scene=cloneRig(character.scene)
   const body=scene.getObjectByName(spec.bodyMesh)
   const bones=new Map(body.skeleton.bones.map(b=>[b.name,b]))
@@ -212,12 +218,23 @@ function buildActor(character,outfit,spec,style,outfitSpec,male,multisample,groo
   for(const node of [...hairMount.children]){
     if(node.name!==activeHair){node.removeFromParent();continue}
     const mat=node.material.clone()
-    // The mobile canvas has no dynamic MSAA. Use actual alpha cutouts there.
-    mat.alphaToCoverage=multisample
+    // Keep an opaque depth-writing core for interleaved cards, then blend
+    // the partial coverage separately, even on iPhones without MSAA.
+    mat.alphaToCoverage=false
+    mat.alphaTest=.62
+    const edge=mat.clone()
+    edge.transparent=true
+    edge.depthWrite=false
+    edge.alphaTest=0
+    edge.forceSinglePass=true
+    const feather=new Mesh(node.geometry,edge)
+    feather.name=node.name+'_Feather'
+    feather.frustumCulled=false
+    node.add(feather)
     node.material=mat
     node.frustumCulled=false
-    hairFinish(mat)
-    ownedMaterials.push(mat);tints.hair.push(mat)
+    hairFinish(mat);hairFinish(edge,true)
+    ownedMaterials.push(mat,edge);tints.hair.push(mat,edge)
   }
   const fitted=outfit.scene.getObjectByName(outfitSpec.fittedSkinMesh)
   replaceFittedSkin(body,fitted,spec.facialMorphsByMesh[spec.bodyMesh])
@@ -311,8 +328,7 @@ export function preloadAvatar(manifest,avatar){
 export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview=false,manifest,position=[0,0,0],yaw=0,clip,phase,station,greeting=false,onReady,lowDetail=false}){
   const {male,spec,style,outfitSpec,files}=avatarAssets(manifest,avatar)
   const [base,outfit,groom]=use(readAvatarFiles(files))
-  const multisample=useThree(({gl})=>gl.getContext().getContextAttributes()?.antialias??false)
-  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,multisample,groom),[base,outfit,groom,spec,style,outfitSpec,male,multisample])
+  const actor=useMemo(()=>buildActor(base,outfit,spec,style,outfitSpec,male,groom),[base,outfit,groom,spec,style,outfitSpec,male])
   useEffect(()=>()=>{actor.mixer.stopAllAction();actor.mixer.uncacheRoot(actor.scene);actor.ownedMaterials.forEach(m=>m.dispose());actor.ownedGeometry.forEach(g=>g.dispose());actor.skeletons.forEach(skeleton=>skeleton.dispose())},[actor])
   useEffect(()=>{
     if(!lowDetail)return

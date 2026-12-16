@@ -23,6 +23,7 @@ TW=72
 TH=160
 W=TW*4
 H=TH*3
+SOFT_HAIRLINE='--soft-hairline' in sys.argv
 OUT=Path(sys.argv[sys.argv.index('--')+1]);OUT.mkdir(parents=True,exist_ok=True)
 def mix(a,b,t):return a+(b-a)*t
 def sm(a,b,x):
@@ -67,6 +68,16 @@ def atlas():
         w=(.490-.086*V**4) if L<2 else (.487-.155*V**2)
         edge=np.clip((w-np.abs(U-.50)) / (.092 if L<2 else .127),0.,1.)
         edge=edge*edge*(3-2*edge)
+        if SOFT_HAIRLINE:
+            # UV zero is physically at the forehead on reverse-combed cards.
+            # Vary penetration across the strand bundle, not per pixel:
+            # this breaks up the rectangular feet without fraying the crown.
+            ripple=(.52+.22*np.sin(U*45+j*2.7)+.15*np.sin(U*75-j*1.1)
+                    +.095*np.cos(U*112+j*.78))
+            root=np.clip((V-0.032*ripple)/(.036+.040*ripple),0.,1.)
+            root=root*root*(3-2*root)
+            edge*=root
+            tip=tip*tip*(3-2*tip)
         floor_alpha=(.985,.76,.35)[L]*edge*tip
         alpha=np.maximum((1.-np.exp(-density*(6.4,4.7,2.4)[L]))*edge*tip,floor_alpha)
         dry=np.clip(value/(density+.001),.32,.68)
@@ -222,6 +233,8 @@ def groom(name, cfg, scalp, mat):
         weight=R.random();phase=R.uniform(0,T)
         start=R.uniform(.000,.024) if L==0 else R.uniform(.048,.29) if L==1 else R.uniform(.26,.64)
         end=endline(a)+R.uniform(-.035,.035)+(0.009 if L==0 else R.uniform(.008,.066))
+        if SOFT_HAIRLINE and kind=='brush' and f>.33:
+            end=endline(a)+.012+.012*m.sin(19*a+.6)+.006*m.sin(37*a)
         if L==2 and kind=='texture':end+=R.uniform(-.010,.061)*f
         if long:
             # Centre/outer cards finish within 2 mm of the inner trim;
@@ -243,6 +256,9 @@ def groom(name, cfg, scalp, mat):
             reverse=(kind=='brush' and f>.33)
             travel=1-v if reverse else v
             z=mix(start,end,travel)
+            if SOFT_HAIRLINE and reverse:
+                z+=(.016*m.sin(u*P*2+phase)+.014*m.sin(P*u))*ga(v,.115)
+
             turn=flow*m.sin(a-part)*(m.sin(P*v)**1.11)*(.34+.22*f)+flow*.29*f*m.sin(P*v)*(.81+.19*weight)
             if kind=='brush':turn=.24*m.sin(a+.33)*m.sin(P*travel)-.17*f*m.sin(P*travel)+.085*f*m.sin(2*P*travel)
             if kind=='texture':turn+=.155*m.sin(a*4+phase)*m.sin(P*v)
@@ -362,5 +378,5 @@ for gender in 'fm':
     bpy.ops.export_scene.gltf(filepath=str(OUT/('groom-'+gender+'.glb')),export_format='GLB',use_selection=True,
                              export_animations=False,export_extras=True,export_yup=True,export_vertex_color='ACTIVE')
 strandColl.hide_render=True;strandColl.hide_viewport=True
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'strand-grooms-v8.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT/('strand-grooms-v9.blend' if SOFT_HAIRLINE else 'strand-grooms-v8.blend')),compress=True)
 (OUT/'groom-metrics.json').write_text(json.dumps(meta,indent=2)+'\n')

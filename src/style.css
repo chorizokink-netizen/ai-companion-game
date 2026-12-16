@@ -70,3 +70,7 @@ html[data-web-keyboard] .app .sheet.chat {
 html[data-web-keyboard] .sheet-handle { display:none; }
 html[data-web-keyboard] .sheet-head { padding-top:2px; padding-bottom:3px; }
 html[data-web-keyboard] .settings-form { min-height:0; }
+
+/* Five garment slots wrap instead of squeezing the mobile controls. */
+.garment-choices .chips{justify-content:flex-end;flex-wrap:wrap;row-gap:4px}
+.app .garment-choices .chips button{font-size:.68rem;padding-inline:5px;min-height:38px}

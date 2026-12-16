@@ -37,8 +37,10 @@ export async function splitRuntimeGrooms(directory,manifest,digest){
       const separate=new Document();
       const mesh=copyToDocument(separate,source,[trim]).get(trim);
       separate.createScene().addChild(mesh);
-      separate.getRoot().listExtensionsUsed().find(x=>x.extensionName==='EXT_meshopt_compression')
-        ?.setEncoderOptions(compression);
+      // Compression lives on the document, not the copied mesh. Preserve
+      // the mobile budget for each independently fetched groom.
+      (separate.getRoot().listExtensionsUsed().find(x=>x.extensionName==='EXT_meshopt_compression')
+        ??separate.createExtension(EXTMeshoptCompression)).setRequired(true).setEncoderOptions(compression);
       const file=`${stem}-groom-${id}.glb`;
       await save(separate,file);
       style.file=file;

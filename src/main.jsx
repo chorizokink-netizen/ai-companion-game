@@ -27,13 +27,14 @@ const icons=[Clapperboard,CookingPot,Palette,Dices,CupSoda];
 const stored=(k,f)=>{try{return JSON.parse(localStorage.getItem('tykho:'+k))??f}catch{return f}};
 const put=(k,v)=>{try{localStorage.setItem('tykho:'+k,JSON.stringify(v))}catch{}};
 const colors={skin:['#edbe9f','#bd8366','#9a614a','#663c32'],hairColor:['#422921','#211d21','#ad6c4a','#d2a775'],clothes:['#b16d53','#8d9474','#596786','#cfad7a']};
-const hairOptions=['crop','sweep','bob','tied'], outfitOptions=['home','sweater','formal','sport'];
-const hairLabels=['Коротка','Набік','Каре','Зібрана'], maleHairLabels=['Кроп','Проділ','Текстурна','Зачіс назад'], outfitLabels=['Домашнє','Светр','Класичне','Спортивне'];
+const hairOptions=['crop','sweep','bob','tied'], outfitOptions=['home','sweater','hoodie','formal','sport'];
+const hairLabels=['Коротка','Набік','Каре','Зібрана'], maleHairLabels=['Кроп','Проділ','Текстурна','Зачіс назад'], outfitLabels=['Футболка з лонгслівом','Светр','Худі','Класичне','Спортивне'];
+const outfitCompactLabels=['Шари','Светр','Худі','Класика','Спорт'];
 function normalizeAvatar(raw){
  if(!raw||typeof raw!=='object')return null;
  const next={...initialAvatar,...raw};
  const hair={wave:'sweep',bun:'tied',long:'bob'}[next.hair]??next.hair;
- const outfit={knit:'sweater',shirt:'formal',hoodie:'sport',overalls:'home'}[next.outfit]??next.outfit;
+ const outfit={knit:'sweater',shirt:'formal',overalls:'home'}[next.outfit]??next.outfit;
  return {...next,gender:next.gender==='male'?'male':'female',hair:hairOptions.includes(hair)?hair:initialAvatar.hair,outfit:outfitOptions.includes(outfit)?outfit:initialAvatar.outfit};
 }
 const skinNames=['Світла','Тепла','Мідна','Темна'],hairNames=['Каштанове','Темне','Мідне','Золотисте'],clothesNames=['Теракота','Шавлія','Синій','Медовий'];
@@ -364,7 +365,7 @@ function App(){
     <div className="tabs"><button className={step===0?'on':''} aria-pressed={step===0} onClick={()=>setStep(0)}>{t('01 · Персонаж')}</button><button className={step===1?'on':''} aria-pressed={step===1} onClick={()=>setStep(1)}>{t('02 · Стиль')}</button></div>
     {step===0?<><div className="duo"><label>{t('Ім’я')}<input value={draft.name} onChange={e=>edit('name',e.target.value.slice(0,24))} placeholder={t('Ім’я персонажа')}/></label><div><span className="small-label">{t('Персонаж')}</span><div className="seg"><button className={draft.gender==='female'?'on':''} aria-pressed={draft.gender==='female'} onClick={()=>chooseGender('female')}>{t('Жінка')}</button><button className={draft.gender==='male'?'on':''} aria-pressed={draft.gender==='male'} onClick={()=>chooseGender('male')}>{t('Чоловік')}</button></div></div></div>
       <Swatches label={t('Колір шкіри')} values={colors.skin} names={skinNames.map(t)} active={draft.skin} choose={v=>edit('skin',v)}/><button className="primary" onClick={()=>setStep(1)}>{t('Обрати стиль')} <ArrowRight size={18}/></button></>:<>
-      <div className="style-rows"><Choices label={t('Зачіска')} values={hairOptions} names={(draft.gender==='male'?maleHairLabels:hairLabels).map(t)} active={draft.hair} choose={v=>edit('hair',v)}/><Swatches label={t('Волосся')} values={colors.hairColor} names={hairNames.map(t)} active={draft.hairColor} choose={v=>edit('hairColor',v)}/><Choices label={t('Вбрання')} values={outfitOptions} names={outfitLabels.map(t)} active={draft.outfit} choose={v=>edit('outfit',v)}/><Swatches label={t('Колір одягу')} values={colors.clothes} names={clothesNames.map(t)} active={draft.clothes} choose={v=>edit('clothes',v)}/></div>
+      <div className="style-rows"><Choices label={t('Зачіска')} values={hairOptions} names={(draft.gender==='male'?maleHairLabels:hairLabels).map(t)} active={draft.hair} choose={v=>edit('hair',v)}/><Swatches label={t('Волосся')} values={colors.hairColor} names={hairNames.map(t)} active={draft.hairColor} choose={v=>edit('hairColor',v)}/><Choices garment label={t('Вбрання')} values={outfitOptions} names={outfitLabels.map(t)} compactNames={outfitCompactLabels.map(t)} active={draft.outfit} choose={v=>edit('outfit',v)}/><Swatches label={t('Колір одягу')} values={colors.clothes} names={clothesNames.map(t)} active={draft.clothes} choose={v=>edit('clothes',v)}/></div>
       <button className="primary" onClick={saveAvatar}>{t('Увійти до кімнати')} <ArrowRight size={18}/></button></>}
   </section>:<>
    <section className="home-body">
@@ -425,7 +426,7 @@ function App(){
  </main>;
 }
 function Swatches({label,values,names,active,choose}){return <div className="field swatch-field"><span className="small-label">{label}</span><div className="swatches">{values.map((v,i)=><button type="button" key={v} title={names[i]} aria-label={label+': '+names[i]} aria-pressed={active===v} onClick={()=>choose(v)} className={active===v?'on':''} style={{'--swatch':v}}>{active===v?<Check size={14}/>:null}</button>)}</div></div>}
-function Choices({label,values,names,active,choose}){return <div className="field choice-field"><span className="small-label">{label}</span><div className="chips">{values.map((v,i)=><button type="button" key={v} aria-pressed={active===v} onClick={()=>choose(v)} className={active===v?'on':''}>{names[i]}</button>)}</div></div>}
+function Choices({label,values,names,compactNames,active,choose,garment}){return <div className={garment?"field choice-field garment-choices":"field choice-field"}><span className="small-label">{label}</span><div className="chips">{values.map((v,i)=><button type="button" key={v} aria-label={compactNames?names[i]:undefined} aria-pressed={active===v} onClick={()=>choose(v)} className={active===v?'on':''}>{compactNames?.[i]??names[i]}</button>)}</div></div>}
 function Tutorial({index,step,finish,t,dialog}){
  const [Icon,title,body]=tutorial[index];
  return <section ref={dialog} className="sheet tutorial" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">

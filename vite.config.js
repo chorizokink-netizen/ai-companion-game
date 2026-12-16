@@ -40,7 +40,7 @@ function offlineRelease() {
       const modelUrl = file => 'models/' + file + '?v=' + (m.files[file]?.sha256?.slice(0,12) ?? m.schemaVersion);
       const modelHashes = Object.fromEntries(Object.entries(m.files).map(([file, info])=>[modelUrl(file),info.sha256]));
       const defaultCharacter = m.characters.woman;
-      const preload=['models/manifest.json?v=8',modelUrl(defaultCharacter.file),
+      const preload=['models/manifest.json?v=9',modelUrl(defaultCharacter.file),
         modelUrl(defaultCharacter.outfits[defaultCharacter.default.outfit].file)];
       html=Buffer.from(html.toString().replace('</head>',startupPreloads(preload)+'</head>'));
       await writeFile(htmlPath,html);

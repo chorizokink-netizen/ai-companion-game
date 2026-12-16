@@ -1,0 +1,305 @@
+{
+  "build": {
+    "runtimeCommit": "566550b6dd472c9c7194fd04020d51bfcbd086ec",
+    "builtModelManifestSha256": "99f962dc2d5ea8c55886166c3851fc17e98fbe5e8417b17766f05896aef515b6"
+  },
+  "manifestSha256": "99f962dc2d5ea8c55886166c3851fc17e98fbe5e8417b17766f05896aef515b6",
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium 140.0.7339.186",
+  "checks": [
+    {
+      "language": "uk",
+      "labels": {
+        "age": "Мені є 18",
+        "style": "Обрати стиль",
+        "tee": "Футболка з лонгслівом",
+        "hoodie": "Худі",
+        "enter": "Увійти до кімнати"
+      },
+      "clean": true,
+      "width": 390,
+      "height": 844,
+      "totalWidth": 390,
+      "tee": {
+        "width": 43,
+        "height": 38,
+        "bottom": 676,
+        "scrollWidth": 41,
+        "clientWidth": 41,
+        "scrollHeight": 36,
+        "clientHeight": 36
+      },
+      "hoodie": {
+        "width": 34,
+        "height": 38,
+        "bottom": 676,
+        "scrollWidth": 32,
+        "clientWidth": 32,
+        "scrollHeight": 36,
+        "clientHeight": 36
+      },
+      "group": {
+        "width": 236,
+        "height": 38,
+        "bottom": 676,
+        "scrollWidth": 236,
+        "clientWidth": 236,
+        "scrollHeight": 38,
+        "clientHeight": 38
+      },
+      "enter": {
+        "width": 356,
+        "height": 49,
+        "bottom": 788,
+        "scrollWidth": 356,
+        "clientWidth": 356,
+        "scrollHeight": 49,
+        "clientHeight": 49
+      },
+      "chips": [
+        {
+          "width": 43,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 41,
+          "clientWidth": 41,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        },
+        {
+          "width": 43,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 41,
+          "clientWidth": 41,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        },
+        {
+          "width": 34,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 32,
+          "clientWidth": 32,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        },
+        {
+          "width": 57,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 55,
+          "clientWidth": 55,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        },
+        {
+          "width": 43,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 41,
+          "clientWidth": 41,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        }
+      ]
+    },
+    {
+      "language": "pl",
+      "labels": {
+        "age": "Mam co najmniej 18 lat",
+        "style": "Wybierz styl",
+        "tee": "T-shirt na longsleevie",
+        "hoodie": "Bluza z kapturem",
+        "enter": "Wejdź do pokoju"
+      },
+      "clean": true,
+      "width": 390,
+      "height": 844,
+      "totalWidth": 390,
+      "tee": {
+        "width": 56,
+        "height": 38,
+        "bottom": 676,
+        "scrollWidth": 54,
+        "clientWidth": 54,
+        "scrollHeight": 36,
+        "clientHeight": 36
+      },
+      "hoodie": {
+        "width": 101,
+        "height": 38,
+        "bottom": 676,
+        "scrollWidth": 99,
+        "clientWidth": 99,
+        "scrollHeight": 36,
+        "clientHeight": 36
+      },
+      "group": {
+        "width": 311,
+        "height": 38,
+        "bottom": 676,
+        "scrollWidth": 311,
+        "clientWidth": 311,
+        "scrollHeight": 38,
+        "clientHeight": 38
+      },
+      "enter": {
+        "width": 356,
+        "height": 49,
+        "bottom": 788,
+        "scrollWidth": 356,
+        "clientWidth": 356,
+        "scrollHeight": 49,
+        "clientHeight": 49
+      },
+      "chips": [
+        {
+          "width": 56,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 54,
+          "clientWidth": 54,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        },
+        {
+          "width": 47,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 45,
+          "clientWidth": 45,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        },
+        {
+          "width": 101,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 99,
+          "clientWidth": 99,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        },
+        {
+          "width": 51,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 49,
+          "clientWidth": 49,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        },
+        {
+          "width": 39,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 37,
+          "clientWidth": 37,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "labels": {
+        "age": "I’m 18 or older",
+        "style": "Choose a style",
+        "tee": "Layered tee",
+        "hoodie": "Hoodie",
+        "enter": "Enter the room"
+      },
+      "clean": true,
+      "width": 390,
+      "height": 844,
+      "totalWidth": 390,
+      "tee": {
+        "width": 53,
+        "height": 38,
+        "bottom": 676,
+        "scrollWidth": 51,
+        "clientWidth": 51,
+        "scrollHeight": 36,
+        "clientHeight": 36
+      },
+      "hoodie": {
+        "width": 48,
+        "height": 38,
+        "bottom": 676,
+        "scrollWidth": 46,
+        "clientWidth": 46,
+        "scrollHeight": 36,
+        "clientHeight": 36
+      },
+      "group": {
+        "width": 256,
+        "height": 38,
+        "bottom": 676,
+        "scrollWidth": 256,
+        "clientWidth": 256,
+        "scrollHeight": 38,
+        "clientHeight": 38
+      },
+      "enter": {
+        "width": 356,
+        "height": 49,
+        "bottom": 788,
+        "scrollWidth": 356,
+        "clientWidth": 356,
+        "scrollHeight": 49,
+        "clientHeight": 49
+      },
+      "chips": [
+        {
+          "width": 53,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 51,
+          "clientWidth": 51,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        },
+        {
+          "width": 54,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 52,
+          "clientWidth": 52,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        },
+        {
+          "width": 48,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 46,
+          "clientWidth": 46,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        },
+        {
+          "width": 46,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 44,
+          "clientWidth": 44,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        },
+        {
+          "width": 39,
+          "height": 38,
+          "bottom": 676,
+          "scrollWidth": 37,
+          "clientWidth": 37,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "build": {
+    "runtimeCommit": "566550b6dd472c9c7194fd04020d51bfcbd086ec",
+    "builtModelManifestSha256": "99f962dc2d5ea8c55886166c3851fc17e98fbe5e8417b17766f05896aef515b6"
+  },
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium 140.0.7339.186",
+  "shots": [
+    {
+      "file": "woman-home.jpg",
+      "sha256": "be0afbb7ed2920d4b8fed7df65f938f1d46a59815260523b34fbb4c5d26906a2",
+      "gender": "woman",
+      "screen": "preview",
+      "opts": {
+        "kind": "garment",
+        "angle": 0.16
+      },
+      "proof": {
+        "kind": "garment",
+        "renderedFrames": 5
+      },
+      "slot": "home",
+      "swatch": "Шавлія",
+      "outfit": {
+        "body": "Female_Body",
+        "triangles": 6884,
+        "materials": [
+          {
+            "name": "Clothing_male_casualsuit01",
+            "color": [
+              0.3250471564086865,
+              0.3524472091245237,
+              0.24067561135365667
+            ],
+            "map": true,
+            "normal": true,
+            "roughness": 0.89,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_home_Shell",
+            "color": [
+              0.3250471564086865,
+              0.3524472091245237,
+              0.24067561135365667
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.89,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_home_Layer",
+            "color": [
+              0.6399999856948853,
+              0.6200000047683716,
+              0.5600000023841858
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.8199999928474426,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_home_Binding",
+            "color": [
+              0.23000000417232513,
+              0.13500000536441803,
+              0.1599999964237213
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.8199999928474426,
+            "metalness": 0
+          }
+        ],
+        "names": [
+          "Outfit_F_home_1",
+          "Outfit_F_home_2",
+          "Outfit_F_home_3",
+          "Outfit_F_home_4"
+        ],
+        "matchingHair": null,
+        "room": false,
+        "calls": 14,
+        "scale": [
+          356,
+          327
+        ]
+      },
+      "source": "outfit-woman-home.glb"
+    },
+    {
+      "file": "woman-sweater.jpg",
+      "sha256": "0f1a1a14525a5a6ddc49fa3108132ed95d1213544990d46e1d7d4300b1e80b64",
+      "gender": "woman",
+      "screen": "preview",
+      "opts": {
+        "kind": "garment",
+        "angle": 0.16
+      },
+      "proof": {
+        "kind": "garment",
+        "renderedFrames": 5
+      },
+      "slot": "sweater",
+      "swatch": "Медовий",
+      "outfit": {
+        "body": "Female_Body",
+        "triangles": 6130,
+        "materials": [
+          {
+            "name": "Clothing_male_casualsuit01",
+            "color": [
+              0.6540435603341883,
+              0.46445426517098176,
+              0.259048403996586
+            ],
+            "map": true,
+            "normal": true,
+            "roughness": 0.89,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_sweater_Shell",
+            "color": [
+              0.6540435603341883,
+              0.46445426517098176,
+              0.259048403996586
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.89,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_sweater_Binding",
+            "color": [
+              0.20999999344348907,
+              0.2800000011920929,
+              0.23999999463558197
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.8700000047683716,
+            "metalness": 0
+          }
+        ],
+        "names": [
+          "Outfit_F_sweater_1",
+          "Outfit_F_sweater_2",
+          "Outfit_F_sweater_3"
+        ],
+        "matchingHair": null,
+        "room": false,
+        "calls": 13,
+        "scale": [
+          356,
+          327
+        ]
+      },
+      "source": "outfit-woman-sweater.glb"
+    },
+    {
+      "file": "woman-hoodie.jpg",
+      "sha256": "33630927c8222c8d1cfa7276746318a0612dcb5536b16d24222ad35f8b555450",
+      "gender": "woman",
+      "screen": "preview",
+      "opts": {
+        "kind": "garment",
+        "angle": 0.88
+      },
+      "proof": {
+        "kind": "garment",
+        "renderedFrames": 5
+      },
+      "slot": "hoodie",
+      "swatch": "Синій",
+      "outfit": {
+        "body": "Female_Body",
+        "triangles": 7331,
+        "materials": [
+          {
+            "name": "Clothing_male_casualsuit01",
+            "color": [
+              0.17190682997917042,
+              0.2047826632738426,
+              0.29932576789739285
+            ],
+            "map": true,
+            "normal": true,
+            "roughness": 0.89,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_hoodie_Shell",
+            "color": [
+              0.17190682997917042,
+              0.2047826632738426,
+              0.29932576789739285
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.89,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_hoodie_Binding",
+            "color": [
+              0.2199999988079071,
+              0.25,
+              0.3499999940395355
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.8700000047683716,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_hoodie_Cord",
+            "color": [
+              0.550000011920929,
+              0.5299999713897705,
+              0.49000000953674316
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.8700000047683716,
+            "metalness": 0
+          }
+        ],
+        "names": [
+          "Outfit_F_hoodie_1",
+          "Outfit_F_hoodie_2",
+          "Outfit_F_hoodie_3",
+          "Outfit_F_hoodie_4"
+        ],
+        "matchingHair": null,
+        "room": false,
+        "calls": 14,
+        "scale": [
+          356,
+          327
+        ]
+      },
+      "source": "outfit-woman-hoodie.glb"
+    },
+    {
+      "file": "man-home.jpg",
+      "sha256": "8595026d0ef3c15f7bd69b5cecc3329e6ec58caced2544ad6ebee8145de02c34",
+      "gender": "man",
+      "screen": "preview",
+      "opts": {
+        "kind": "garment",
+        "angle": 0.16
+      },
+      "proof": {
+        "kind": "garment",
+        "renderedFrames": 5
+      },
+      "slot": "home",
+      "swatch": "Теракота",
+      "outfit": {
+        "body": "Male_Body",
+        "triangles": 6911,
+        "materials": [
+          {
+            "name": "Clothing_male_casualsuit01",
+            "color": [
+              0.48448459992452836,
+              0.22069205982724155,
+              0.15958042506583842
+            ],
+            "map": true,
+            "normal": true,
+            "roughness": 0.89,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_home_Shell.001",
+            "color": [
+              0.48448459992452836,
+              0.22069205982724155,
+              0.15958042506583842
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.89,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_home_Layer.001",
+            "color": [
+              0.6399999856948853,
+              0.6200000047683716,
+              0.5600000023841858
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.8199999928474426,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_home_Binding.001",
+            "color": [
+              0.23000000417232513,
+              0.13500000536441803,
+              0.1599999964237213
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.8199999928474426,
+            "metalness": 0
+          }
+        ],
+        "names": [
+          "Outfit_M_home_1",
+          "Outfit_M_home_2",
+          "Outfit_M_home_3",
+          "Outfit_M_home_4"
+        ],
+        "matchingHair": null,
+        "room": false,
+        "calls": 16,
+        "scale": [
+          356,
+          327
+        ]
+      },
+      "source": "outfit-man-home.glb"
+    },
+    {
+      "file": "man-sweater.jpg",
+      "sha256": "4a77f15f94ed3f640e99ee1aa7f70c095ca35a18c0ccd4f74472aab9b0b6b3df",
+      "gender": "man",
+      "screen": "preview",
+      "opts": {
+        "kind": "garment",
+        "angle": 0.16
+      },
+      "proof": {
+        "kind": "garment",
+        "renderedFrames": 5
+      },
+      "slot": "sweater",
+      "swatch": "Синій",
+      "outfit": {
+        "body": "Male_Body",
+        "triangles": 6174,
+        "materials": [
+          {
+            "name": "Clothing_male_casualsuit01",
+            "color": [
+              0.17190682997917042,
+              0.2047826632738426,
+              0.29932576789739285
+            ],
+            "map": true,
+            "normal": true,
+            "roughness": 0.89,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_sweater_Shell.001",
+            "color": [
+              0.17190682997917042,
+              0.2047826632738426,
+              0.29932576789739285
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.89,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_sweater_Binding.001",
+            "color": [
+              0.20999999344348907,
+              0.2800000011920929,
+              0.23999999463558197
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.8700000047683716,
+            "metalness": 0
+          }
+        ],
+        "names": [
+          "Outfit_M_sweater_1",
+          "Outfit_M_sweater_2",
+          "Outfit_M_sweater_3"
+        ],
+        "matchingHair": null,
+        "room": false,
+        "calls": 15,
+        "scale": [
+          356,
+          327
+        ]
+      },
+      "source": "outfit-man-sweater.glb"
+    },
+    {
+      "file": "man-hoodie.jpg",
+      "sha256": "7e8d94fa6c5d60ea941436ccfd076cc60947423497e18a74fc0a5e3955a509b4",
+      "gender": "man",
+      "screen": "preview",
+      "opts": {
+        "kind": "garment",
+        "angle": 0.88
+      },
+      "proof": {
+        "kind": "garment",
+        "renderedFrames": 5
+      },
+      "slot": "hoodie",
+      "swatch": "Шавлія",
+      "outfit": {
+        "body": "Male_Body",
+        "triangles": 7366,
+        "materials": [
+          {
+            "name": "Clothing_male_casualsuit01",
+            "color": [
+              0.3250471564086865,
+              0.3524472091245237,
+              0.24067561135365667
+            ],
+            "map": true,
+            "normal": true,
+            "roughness": 0.89,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_hoodie_Shell.001",
+            "color": [
+              0.3250471564086865,
+              0.3524472091245237,
+              0.24067561135365667
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.89,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_hoodie_Binding.001",
+            "color": [
+              0.2199999988079071,
+              0.25,
+              0.3499999940395355
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.8700000047683716,
+            "metalness": 0
+          },
+          {
+            "name": "Clothing_Lounge_hoodie_Cord.001",
+            "color": [
+              0.550000011920929,
+              0.5299999713897705,
+              0.49000000953674316
+            ],
+            "map": false,
+            "normal": true,
+            "roughness": 0.8700000047683716,
+            "metalness": 0
+          }
+        ],
+        "names": [
+          "Outfit_M_hoodie_1",
+          "Outfit_M_hoodie_2",
+          "Outfit_M_hoodie_3",
+          "Outfit_M_hoodie_4"
+        ],
+        "matchingHair": null,
+        "room": false,
+        "calls": 16,
+        "scale": [
+          356,
+          327
+        ]
+      },
+      "source": "outfit-man-hoodie.glb"
+    }
+  ],
+  "note": "Actual independent game editor contexts. Outfit selection and garment color controls exercised. Hood camera orbited to show folds; no model/pose was altered in QA.",
+  "errors": [],
+  "recoveredAborts": [
+    "/ai-companion-game/models/outfit-woman-home.glb",
+    "/ai-companion-game/models/room.glb",
+    "/ai-companion-game/models/outfit-man-hoodie.glb"
+  ]
+}
