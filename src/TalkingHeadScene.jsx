@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
 import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
-import {Color,MeshLambertMaterial,SRGBColorSpace,TextureLoader,Vector3} from 'three';
+import {Color,Euler,MeshLambertMaterial,Quaternion,SRGBColorSpace,TextureLoader,Vector3} from 'three';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
@@ -10,10 +10,60 @@ import './talking-head.css';
 
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
 const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:60,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:1.12,lightDirectIntensity:2.05,lightDirectColor:0xffeee0,
- avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
+ avatarMood:'neutral',avatarIdleEyeContact:1,avatarSpeakingEyeContact:1,
  avatarIdleHeadMove:.22,avatarSpeakingHeadMove:.33,lipsyncLang:'uk',lipsyncModules:[]};
-const narrow={cameraDistance:.33,cameraX:0,cameraY:.84};
-const greeting={cameraDistance:.86,cameraX:-.27,cameraY:.55};
+const narrow={cameraDistance:.38,cameraX:0,cameraY:.84};
+const wristAngles=[0,-.17,.16,-.15,.12,0];
+const listeningPoses=[[-.025,-.044],[.011,.052],[-.018,-.028],[.018,.034]];
+const listeningIntervals=[2600,3400,2900,3700];
+const depthAxis=new Vector3(0,0,1);
+
+// Fit the raised hand to the portrait rather than changing the camera for it.
+// Keep TalkingHead's wrist/finger pose; solve the two arm bones once on load.
+function fitWave(head,eyeCenter,pose){
+ const shoulder=head.armature.getObjectByName('RightShoulder');
+ const arm=head.armature.getObjectByName('RightArm');
+ const elbow=head.armature.getObjectByName('RightForeArm');
+ const hand=head.armature.getObjectByName('RightHand');
+ if(!shoulder||!arm||!elbow||!hand)return pose;
+ const bones=[shoulder,arm,elbow,hand];
+ const saved=bones.map(bone=>bone.quaternion.clone());
+ try{
+   for(const bone of bones){
+     const {x,y,z}=pose[bone.name+'.rotation'];
+     bone.rotation.set(x,y,z);
+   }
+   const wrist=hand.getWorldQuaternion(new Quaternion());
+   const root=arm.getWorldPosition(new Vector3());
+   const mid=elbow.getWorldPosition(new Vector3());
+   const end=hand.getWorldPosition(new Vector3());
+   const side=Math.sign(root.x-eyeCenter.x)||1;
+   const goal=eyeCenter.clone().add(new Vector3(-side*.013,-.111,.060));
+   const a=root.distanceTo(mid),b=mid.distanceTo(end);
+   const v=goal.sub(root),distance=Math.min(a+b-.001,Math.max(Math.abs(a-b)+.001,v.length()));
+   v.normalize();
+   const pole=new Vector3(side*.72,-1,.16);
+   pole.addScaledVector(v,-pole.dot(v)).normalize();
+   const along=(a*a+distance*distance-b*b)/(2*distance);
+   const bent=root.clone().addScaledVector(v,along).addScaledVector(pole,Math.sqrt(Math.max(0,a*a-along*along)));
+   goal.copy(root).addScaledVector(v,distance);
+   const aim=(bone,child,target)=>{
+     const from=bone.getWorldPosition(new Vector3());
+     const current=child.getWorldPosition(new Vector3()).sub(from).normalize();
+     const wanted=target.clone().sub(from).normalize();
+     const rotation=new Quaternion().setFromUnitVectors(current,wanted).multiply(bone.getWorldQuaternion(new Quaternion()));
+     bone.quaternion.copy(bone.parent.getWorldQuaternion(new Quaternion()).invert().multiply(rotation));
+   };
+   aim(arm,elbow,bent);aim(elbow,hand,goal);
+   hand.quaternion.copy(hand.parent.getWorldQuaternion(new Quaternion()).invert().multiply(wrist));
+   const fitted={...pose};
+   for(const bone of [arm,elbow,hand]){
+     const {x,y,z}=new Euler().setFromQuaternion(bone.quaternion);
+     fitted[bone.name+'.rotation']={x,y,z};
+   }
+   return fitted;
+ }finally{bones.forEach((bone,i)=>bone.quaternion.copy(saved[i]))}
+}
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 // TalkingHead's realtime morph channel is exact and already supports priority
@@ -25,28 +75,50 @@ function setClockMouth(head,name,value){
 }
 const clearClockMouth=head=>{for(const name of shapes)setClockMouth(head,name,null)};
 
-function sceneBridge(head,node,pronunciation,frameGesture){
+function shoulderLift(head){
+ const pose={};
+ for(const side of ['Left','Right']){
+   const shoulder=head.armature.getObjectByName(side+'Shoulder');
+   if(!shoulder)continue;
+   const rotation=shoulder.getWorldQuaternion(new Quaternion());
+   rotation.premultiply(new Quaternion().setFromAxisAngle(depthAxis,side==='Left'?.22:-.22));
+   rotation.premultiply(shoulder.parent.getWorldQuaternion(new Quaternion()).invert());
+   const {x,y,z}=new Euler().setFromQuaternion(rotation);
+   pose[side+'Shoulder.rotation']={x,y,z};
+ }
+ return pose;
+}
+function sceneBridge(head,node,pronunciation){
  let current=null,serial=0,lastMood,lastPhase,played=null;
- let beats=[],framed=false;
- const restoreView=()=>{if(framed){framed=false;frameGesture(null)}};
+ let beats=[],poseIndex=0,poseAt=Infinity,tiltX=null;
+ let speechAt=null,lastNod=-Infinity,nodUntil=0,glanceUntil=0,glanceStart=0,glancing=false,glanceSide=1,glanceFrom=0;
+ const focus=ms=>{if(!glancing)head.lookAtCamera(ms)};
+ const gaze=value=>head.setFixedValue('eyesRotateY',value);
+ const clearGlance=()=>{
+   if(glancing){glancing=false;gaze(null);focus(480);head.makeEyeContact(1000)}
+   glanceStart=0;glanceUntil=0;
+ };
+ const moveListening=now=>{
+   const [x,z]=listeningPoses[poseIndex%listeningPoses.length];
+   tiltX=x;poseAt=now+listeningIntervals[poseIndex++%listeningIntervals.length];
+   if(!nodUntil)head.setFixedValue('headRotateX',x);
+   head.setFixedValue('headRotateZ',z);
+ };
  const stopGesture=()=>{
    for(const timer of beats)clearTimeout(timer);
    beats=[];
    if(played!==null)head.stopGesture(190);
-   restoreView();
  };
  function gesture(kind,id){
    if(!kind||played===id)return;
    stopGesture();played=id;
    node.dataset.headGesture=kind;
-   if(kind==='wave'||kind==='shrug')framed=frameGesture(kind);
    if(kind==='wave'){
      head.playGesture('tykho-wave-0',0,false,150);
      [1,2,3,2,3].forEach((beat,index)=>beats.push(setTimeout(()=>head.playGesture('tykho-wave-'+beat,0,false,120),230*(index+1))));
-     beats.push(setTimeout(()=>{head.stopGesture(210);restoreView()},1490));
+     beats.push(setTimeout(()=>head.stopGesture(210),1490));
    }else if(kind==='shrug'){
-     head.playGesture('shrug',1.0,false,205);
-     beats.push(setTimeout(restoreView,1050));
+     head.playGesture('tykho-shrug',.94,false,240);
    }
    else if(kind==='nod')head.playGesture('tykho-nod',.31,false,160);
  }
@@ -81,7 +153,7 @@ function sceneBridge(head,node,pronunciation,frameGesture){
    return true;
  };
  return {
-   audio,stop,
+   audio,stop,focus,
    silentGreeting(text,lang){
      const clock=browserMouth(text,lang);
      // No sound begins before a gesture. Pace this visual-only greeting by
@@ -94,18 +166,49 @@ function sceneBridge(head,node,pronunciation,frameGesture){
        if(elapsed>=1850){pronunciation.current=null;clearClockMouth(head);return {from:'sil',to:'sil',mix:1}}
        return clock.sample(elapsed);
      }};
-     head.lookAtCamera(1400);
+     focus(1400);
    },
-   browserStart(text,lang,at=performance.now()){const clock=browserMouth(text,lang);clock.start(at);pronunciation.current=clock;head.lookAtCamera(1400)},
-   serverStart(item){pronunciation.current=serverMouth(item.track,item.cues,item.clock,item.durationMs,item.text,item.lang);head.lookAtCamera(1400)},
+   expression:()=>({glancing,poseIndex,glanceFrom}),
+   humanActivity(active,now=performance.now()){
+     if(active){speechAt??=now;return}
+     if(speechAt===null)return;
+     const duration=now-speechAt;speechAt=null;
+     if(lastPhase!=='listening'||duration<280||now-lastNod<1800)return;
+     lastNod=now;nodUntil=now+280;
+     head.setFixedValue('headRotateX',(tiltX??0)+.068);
+   },
+   tick(now){
+     if(poseAt<=now)moveListening(now);
+     if(nodUntil&&now>=nodUntil){nodUntil=0;head.setFixedValue('headRotateX',tiltX)}
+     if(glanceStart&&now>=glanceStart){
+       glanceStart=0;glancing=true;
+       const aim=(head.getValue('eyeLookOutLeft')??0)-(head.getValue('eyeLookInLeft')??0);
+       const direction=Math.abs(aim)>.27?-Math.sign(aim):glanceSide;
+       glanceFrom=aim;gaze(aim+.54*direction);glanceSide*=-1;
+     }
+     if(glanceUntil&&now>=glanceUntil)clearGlance();
+   },
+   browserStart(text,lang,at=performance.now()){const clock=browserMouth(text,lang);clock.start(at);pronunciation.current=clock;focus(1000)},
+   serverStart(item){pronunciation.current=serverMouth(item.track,item.cues,item.clock,item.durationMs,item.text,item.lang);focus(1000)},
    browserBoundary(index){pronunciation.current?.boundary?.(index,performance.now())},
    browserEnd(){pronunciation.current=null;clearClockMouth(head);head.resetLips()},
    setState(phase,reaction,greetingActive){
      const mood=phase==='thinking'?'thinking':callMood(reaction?.mood);
      if(mood!==lastMood||phase!==lastPhase){
-       head.lookAtCamera(1800);
+       const now=performance.now();
+       focus(750);
        applyCallMood(head,phase,mood);
-       head.setValue('headRotateZ',mood==='thinking'?-.105:null,220);
+       if(phase==='listening'){
+         if(lastPhase!=='listening'){poseIndex=0;moveListening(now)}
+       }else{
+         poseAt=Infinity;tiltX=null;
+         if(!nodUntil)head.setFixedValue('headRotateX',null);
+         head.setFixedValue('headRotateZ',mood==='thinking'?-.069:null);
+         if(lastPhase==='listening')speechAt=null;
+       }
+       if(mood==='thinking'&&lastMood!=='thinking'){
+         glanceStart=now+120;glanceUntil=now+900;
+       }else if(mood!=='thinking'&&lastMood==='thinking')clearGlance();
        lastMood=mood;lastPhase=phase;
        node.dataset.headPhase=phase;
        node.dataset.headMood=mood;
@@ -184,13 +287,16 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        const draw=head.render.bind(head);
        const eyeCenter=head.objectLeftEye.getWorldPosition(new Vector3())
          .lerp(head.objectRightEye.getWorldPosition(new Vector3()),.5);
-       const headView={...narrow,cameraX:-eyeCenter.x/(Math.tan(head.camera.fov*Math.PI/360)*(2+narrow.cameraDistance))};
-       const leftHand=head.armature.getObjectByName('LeftHand');
-       const leftElbow=head.armature.getObjectByName('LeftForeArm');
-       const handPos=leftHand?.position.clone(),elbowPos=leftElbow?.position.clone();
+       const headView={...narrow,cameraX:-(eyeCenter.x+.025)/(Math.tan(head.camera.fov*Math.PI/360)*(2+narrow.cameraDistance))};
+       const raisedHand=head.armature.getObjectByName('RightHand');
+       const raisedElbow=head.armature.getObjectByName('RightForeArm');
+       const palm=head.armature.getObjectByName('RightHandMiddle1');
+       const handPos=raisedHand?.position.clone(),elbowPos=raisedElbow?.position.clone();
+       const shoulders=import.meta.env.MODE==='review'?['LeftArm','RightArm'].map(name=>head.armature.getObjectByName(name)):null;
+       const probePoint=new Vector3();
+       let blinkCount=0,wasBlinking=false;
        let waved=false,waveOn=true,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
        const radians=Math.PI/180;
-       const wristAngles=[-.24,.20,-.16,.11];
        head.render=()=>{
          if(!active||!head.renderer)return;
          const now=performance.now();
@@ -200,10 +306,11 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            const beat=Math.min(wristAngles.length-1,Math.floor(waveAge/230));
            if(beat!==waveBeat){waveBeat=beat;head.playGesture('tykho-wave-'+beat,0,false,beat===0?145:105)}
            if(waveAge>=1700){
-             waveOn=false;head.stopGesture(220);head.setView('head',headView);latest.current?.onWaveComplete?.();
+             waveOn=false;head.stopGesture(220);latest.current?.onWaveComplete?.();
            }
          }
          waveLast=now;
+         bridge.current?.tick(now);
          if(!shortStart)shortStart=now;
          shortFrames++;
          if(now-shortStart>520){
@@ -219,33 +326,32 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            // Rotate in true 3D around the established face framing target.
            head.cameraClock=1000;
            const base=head.controlsEnd;
-           const radius=head.cameraEnd.distanceTo(base)*view.zoom*(waveOn?.58:1);
+           const radius=head.cameraEnd.distanceTo(base)*view.zoom;
            const y=view.yaw*radians, p=view.pitch*radians;
            head.controls.target.copy(base);
            head.controls.target.x=eyeCenter.x;
            head.controls.target.z=eyeCenter.z-.08;
-           // If the user swipes during the wave, pivot at the face, not the chest.
-           if(waveOn)head.controls.target.y=head.avatarHeight*.8+.06;
            head.camera.position.copy(head.controls.target);
            head.camera.position.x+=radius*Math.cos(p)*Math.sin(y);
            head.camera.position.y+=radius*Math.sin(p);
            head.camera.position.z+=radius*Math.cos(p)*Math.cos(y);
            head.camera.lookAt(head.controls.target);
-           if(now-lastGaze>115&&(Math.abs(view.yaw-gazeYaw)>1||Math.abs(view.pitch-gazePitch)>1)){head.lookAtCamera(200);lastGaze=now;gazeYaw=view.yaw;gazePitch=view.pitch}
+           if(now-lastGaze>115&&(Math.abs(view.yaw-gazeYaw)>1||Math.abs(view.pitch-gazePitch)>1)){bridge.current?.focus(200);lastGaze=now;gazeYaw=view.yaw;gazePitch=view.pitch}
          }
          // Changing the backing size clears WebGL. Always do it before the draw.
          draw();
          const canvas=head.renderer.domElement;
          canvas.__callRenderedFrames=++rendered;
-         if(waveOn&&!waved&&leftHand&&leftElbow){
-           leftHand.getWorldPosition(handPos);leftElbow.getWorldPosition(elbowPos);
+         if(waveOn&&!waved&&raisedHand&&raisedElbow){
+           raisedHand.getWorldPosition(handPos);raisedElbow.getWorldPosition(elbowPos);
            const rise=handPos.y-elbowPos.y;
            handPos.project(head.camera);
            if(import.meta.env.MODE==='review'){
              const handTrace=canvas.__callHandTrace??=[];
              if(handTrace.length<120)handTrace.push([rise,handPos.x,handPos.y]);
            }
-           if(rise>.035&&Math.abs(handPos.x)<.94&&handPos.y>-.44&&handPos.y<.85){
+           const visible=palm?.getWorldPosition(probePoint).project(head.camera)??handPos;
+           if(rise>.025&&Math.abs(visible.x)<.96&&visible.y>-.43&&visible.y<.88){
              waved=true;performance.mark('tykho:wave-hand-visible');
            }
          }
@@ -255,7 +361,17 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            canvas.__callMouthProbe={rigReady:true,source:open>.08?'viseme':'idle',viseme,open};
            canvas.__callOrbit=view&&{...view};
            canvas.__callHeadFramed=!waveOn&&head.cameraClock>=1000;
-           canvas.__callExpression={browInnerUp:head.getValue('browInnerUp')??0,view:head.viewName};
+           const hand=raisedHand?.getWorldPosition(handPos).project(head.camera);
+           const isBlinking=(head.getValue('eyeBlinkLeft')??0)>.55;
+           if(isBlinking&&!wasBlinking)blinkCount++;
+           wasBlinking=isBlinking;
+           canvas.__callExpression={browInnerUp:head.getValue('browInnerUp')??0,view:head.viewName,
+             radius:head.camera.position.distanceTo(head.controls.target),hand:hand&&[hand.x,hand.y],
+             headX:head.getValue('headRotateX')??0,headZ:head.getValue('headRotateZ')??0,
+             blinkCount,gazeOverride:head.getFixedValue('eyesRotateY'),...bridge.current?.expression(),
+             shoulders:shoulders?.map(bone=>bone?.getWorldPosition(probePoint).project(head.camera).y),
+             gaze:(head.getValue('eyeLookOutLeft')??0)-(head.getValue('eyeLookInLeft')??0)};
+
 
          }
          if(!firstDraw){
@@ -265,26 +381,21 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            latest.current?.onGreetingDraw?.();
          }
        };
-       const api=sceneBridge(head,node,browserSpeech,kind=>{
-         if(waveOn)return false;
-         if(kind&&latest.current?.orbit?.current?.engaged)return false;
-         if(kind==='wave')head.setView('upper',{cameraDistance:1.03,cameraX:-.17,cameraY:.68});
-         else if(kind==='shrug')head.setView('upper',{cameraDistance:1.09,cameraX:.12,cameraY:.63});
-         else head.setView('head',headView);
-         return true;
-       });bridge.current=api;
+       const api=sceneBridge(head,node,browserSpeech);bridge.current=api;
        latest.current?.onHead?.(api);
        head.cameraClock=null;
-       head.setView('upper',greeting);
+       head.setView('head',headView);
        // Use the built-in raised-hand pose and a small two-beat wrist wave.
        // Fixed values keep the palm inside a narrow portrait crop on reload.
-       const pose=Object.fromEntries(Object.entries(head.gestureTemplates.handup).map(([key,fields])=>[
-         key,Object.fromEntries(Object.entries(fields).map(([axis,value])=>[
-           axis,Array.isArray(value)?(value[0]+value[1])/2:value,
+       const baseWave=Object.fromEntries(Object.entries(head.gestureTemplates.handup).map(([key,fields])=>[
+         key.replace(/^Left/,'Right'),Object.fromEntries(Object.entries(fields).map(([axis,value])=>[
+           axis,(Array.isArray(value)?(value[0]+value[1])/2:value)*(axis==='x'?1:-1),
          ])),
        ]));
+       const pose=fitWave(head,eyeCenter,baseWave);
        for(const [index,angle] of wristAngles.entries())
-         head.gestureTemplates['tykho-wave-'+index]={...pose,'LeftHand.rotation':{...pose['LeftHand.rotation'],z:angle}};
+         head.gestureTemplates['tykho-wave-'+index]={...pose,'RightHand.rotation':{...pose['RightHand.rotation'],z:pose['RightHand.rotation'].z+angle}};
+       head.gestureTemplates['tykho-shrug']={...shoulderLift(head),'Head.rotation':{x:.014,y:0,z:-.038}};
        head.gestureTemplates['tykho-nod']={'Head.rotation':{x:.22,y:0,z:0}};
        api.setState(latest.current?.phase,latest.current?.reaction,waveOn);
        head.lookAtCamera(1700);

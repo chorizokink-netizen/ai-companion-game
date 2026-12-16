@@ -339,7 +339,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
        return transcribeCallWav(target,wav,{signal});
      },
      onUtterance:(text,timing)=>void sendRef.current(text,false,timing),
-     onHumanActivity:active=>{const c=call.current;if(c){c.humanSpeaking=active;markActivity(c)}},
+     onHumanActivity:active=>{const c=call.current;if(c){c.humanSpeaking=active;head.current?.humanActivity(active);markActivity(c)}},
      onInterrupt:()=>{markActivity();head.current?.stop();request.current?.abort()}
    });
    startCall();
