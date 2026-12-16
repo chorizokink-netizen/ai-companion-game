@@ -61,35 +61,74 @@ export async function transcribeCallWav(config,wave,{signal,fetchImpl=fetch}={})
   return data.transcript.trim().slice(0,800);
 }
 
+// Keep the same 20 ms frames on browsers that never finish loading AudioWorklet.
+export function callPcmFrames(size,onFrame){
+  let frame=new Float32Array(size),offset=0;
+  return input=>{
+    for(let i=0;i<input.length;){
+      const count=Math.min(size-offset,input.length-i);
+      frame.set(input.subarray(i,i+count),offset);
+      offset+=count;i+=count;
+      if(offset===size){const ready=frame;frame=new Float32Array(size);offset=0;onFrame(ready)}
+    }
+  };
+}
+
 export async function openCallMic(host,{signal,onStart,onAudio,onQuiet,isPlaying}){
   const AudioContext=host?.AudioContext||host?.webkitAudioContext;
   const WorkletNode=host?.AudioWorkletNode;
-  if(!AudioContext||!WorkletNode||!host.navigator?.mediaDevices?.getUserMedia)throw Error('Microphone capture unavailable');
+  if(!AudioContext||!host.navigator?.mediaDevices?.getUserMedia)throw Error('Microphone capture unavailable');
   const ctx=new AudioContext();
-  let stream,source,node,quiet,closed=false;
+  let stream,source,node,quiet,detachInput=()=>{},closed=false;
   const cleanup=()=>{
     if(closed)return;
     closed=true;signal.removeEventListener('abort',cleanup);
-    if(node){node.port.onmessage=null;node.disconnect()}
-    source?.disconnect();quiet?.disconnect();
+    detachInput();
+    node?.disconnect();source?.disconnect();quiet?.disconnect();
     stream?.getTracks().forEach(track=>track.stop());
     void ctx.close().catch(()=>{});
   };
   signal.addEventListener('abort',cleanup,{once:true});
+  async function loadWorklet(){
+    if(!ctx.audioWorklet||!WorkletNode)return false;
+    const abort=()=>signal.throwIfAborted();
+    let timer;
+    try{
+      return await Promise.race([
+        ctx.audioWorklet.addModule(new URL('call-pcm-worklet.js',host.document.baseURI)).then(()=>true,()=>false),
+        new Promise(resolve=>{timer=setTimeout(()=>resolve(false),1500)}),
+      ]);
+    }catch{abort();return false}
+    finally{clearTimeout(timer)}
+  }
   try{
     signal.throwIfAborted();
-    if(!ctx.audioWorklet)throw Error('Microphone capture unavailable');
     // Initiate permission and resume from the unmute gesture, before the first await.
     const input=host.navigator.mediaDevices.getUserMedia({video:false,audio:{
       channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true,
     }}).then(value=>{if(closed)value.getTracks().forEach(track=>track.stop());else stream=value;return value});
-    await Promise.all([input,ctx.resume(),ctx.audioWorklet.addModule(new URL('call-pcm-worklet.js',host.document.baseURI))]);
+    const [,,worklet]=await Promise.all([input,ctx.resume(),loadWorklet()]);
     signal.throwIfAborted();
     source=ctx.createMediaStreamSource(stream);
-    node=new WorkletNode(ctx,'call-pcm',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],
-      processorOptions:{size:Math.round(ctx.sampleRate*BLOCK_MS/1000)}});
+    const size=Math.round(ctx.sampleRate*BLOCK_MS/1000);
     const gate=callVoiceGate({onStart,onQuiet,onEnd:(frames,quietMs)=>onAudio(callWav(frames,ctx.sampleRate),{speechEndedAt:performance.now()-quietMs}),isPlaying});
-    node.port.onmessage=event=>{if(!closed)gate.push(new Float32Array(event.data))};
+    const feed=frame=>{if(!closed)gate.push(frame)};
+    if(worklet){
+      try{
+        node=new WorkletNode(ctx,'call-pcm',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],
+          processorOptions:{size}});
+      }catch{ /* Try the local capture fallback; do not request the mic twice. */ }
+    }
+    if(node){
+      node.port.onmessage=event=>feed(new Float32Array(event.data));
+      detachInput=()=>{node.port.onmessage=null};
+    }else{
+      if(!ctx.createScriptProcessor)throw Error('Microphone capture unavailable');
+      node=ctx.createScriptProcessor(1024,1,1);
+      const frames=callPcmFrames(size,feed);
+      node.onaudioprocess=event=>frames(event.inputBuffer.getChannelData(0));
+      detachInput=()=>{node.onaudioprocess=null};
+    }
     quiet=ctx.createGain();quiet.gain.value=0;
     source.connect(node).connect(quiet).connect(ctx.destination);
     return cleanup;

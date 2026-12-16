@@ -1,3 +1,4 @@
+import {CALL_CONTEXT_MESSAGES} from '../shared/call-history.mjs';
 import React,{Component,Suspense,memo,useEffect,useMemo,useRef,useState} from 'react';
 import {flushSync} from 'react-dom';
 import {MessageCircle,Mic,MicOff,Phone,PhoneOff,Send,Settings2,Video,VideoOff,X} from 'lucide-react';
@@ -216,7 +217,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
          }
          const result=await runCallTurn(target,{
            message:opening?hello[lang]:phrase,opening,language:lang,adultConfirmed:true,crisisRegion:safety||'other',
-           companion:{gender:avatar.gender},history:c.history.slice(-8),callId:c.id,
+           companion:{gender:avatar.gender},history:c.history.slice(-CALL_CONTEXT_MESSAGES),callId:c.id,
            ...(!opening?{filler:true,lastFiller:c.lastFiller,elapsedSinceSpeechMs:Math.round(performance.now()-speechEndedAt)}:{}),
          },{
            signal:networkSignal,speak:speakFromServer,stop:()=>{browserSpeech.current=null;head.current?.stop();stopSpeech()},
@@ -252,7 +253,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
          // or a model-backed server. Keep the known mode until a model turn.
          if(result?.mode==='demo')setConnection('server-demo');
          else if(result?.mode==='live')setConnection('online');
-         if(!opening&&!serverBlocked&&!serverCrisis&&sentences.length)c.history=[...c.history,{role:'user',content:phrase},{role:'assistant',content:sentences.join(' ')}].slice(-8);
+         if(!opening&&!serverBlocked&&!serverCrisis&&sentences.length)c.history=[...c.history,{role:'user',content:phrase},{role:'assistant',content:sentences.join(' ')}].slice(-CALL_CONTEXT_MESSAGES);
          if(!sentences.length)throw Error('Empty call turn');
          return;
        }catch{

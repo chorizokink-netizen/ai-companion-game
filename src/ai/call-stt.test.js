@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {callVoiceGate,callWav,transcribeCallWav} from './call-stt.js';
+import {callPcmFrames,callVoiceGate,callWav,transcribeCallWav} from './call-stt.js';
 import {createVoiceCall} from './voice-call.js';
 
 test('voice detection triggers barge-in before upload, waits 30 quiet 20ms frames, then emits mono PCM16 WAV',()=>{
@@ -68,4 +68,14 @@ test('speech clips go only to the configured endpoint and never follow a redirec
   },
  });
  assert.equal(text,'Привіт!');
+});
+
+test('fallback joins browser audio buffers into the same non-overlapping gate frames',()=>{
+ const seen=[];const feed=callPcmFrames(4,array=>seen.push(array));
+ const first=Float32Array.of(1,.5,-.5);
+ feed(first);first.fill(0);
+ feed(Float32Array.of(-1,.25,.5,.75,1,0));
+ assert.deepEqual(seen.map(a=>[...a]),[[1,.5,-.5,-1],[.25,.5,.75,1]]);
+ feed(Float32Array.of(0,0,1));
+ assert.deepEqual([...seen[2]],[0,0,0,1]);
 });
