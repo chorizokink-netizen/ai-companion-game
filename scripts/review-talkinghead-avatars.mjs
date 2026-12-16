@@ -88,9 +88,9 @@ try{
       window.reframeTalkingHead=(gesture=false)=>{
         const eyes=head.objectLeftEye.getWorldPosition(new THREE.Vector3())
           .add(head.objectRightEye.getWorldPosition(new THREE.Vector3())).multiplyScalar(.5)
-        const target=eyes.clone().add(new THREE.Vector3(gesture?.132:0,gesture?-.165:-.090,-.010))
+        const target=eyes.clone().add(new THREE.Vector3(gesture?.132:0,gesture?-.165:-.066,-.010))
         head.cameraClock=null
-        head.camera.fov=gesture?55:38;head.camera.updateProjectionMatrix()
+        head.camera.fov=gesture?55:32;head.camera.updateProjectionMatrix()
         head.controls.target.copy(target)
         const q=headDelta()
         const view=new THREE.Vector3(0,0,.90).applyQuaternion(q)
@@ -109,6 +109,12 @@ try{
           head.renderer.render(head.scene,head.camera)
           return head.renderer.domElement.toDataURL('image/png').split(',')[1]
         }finally{head.renderer.setSize(rw,rh,false)}
+      }
+      window.handsBelowPortrait=()=>{
+        window.reframeTalkingHead()
+        return ['LeftHand','RightHand'].map(n=>
+          head.armature.getObjectByName(n).getWorldPosition(new THREE.Vector3()).project(head.camera).y
+        )
       }
       window.weight=k=>Math.max(0,...(head.mtAvatar[k]?.ms??[]).map((a,i)=>a[head.mtAvatar[k].is[i]]))
       window.audioTest=async(only=null)=>{
@@ -144,20 +150,16 @@ try{
         put(2,'PP',0,.24);put(2,'aa',.28,.44);put(2,'PP',.76,.24)
         put(3,'I',0,.14);put(3,'E',.15,.22);put(3,'nn',.39,.18);put(3,'O',.61,.32)
         put(4,'TH',0,.30);put(4,'E',.32,.32);put(4,'RR',.66,.25)
-        const snapshots={},maximum={a:0,o:0,m:0},want={aa:'a',O:'o',PP:'m'}
+        const maximum={a:0,o:0,m:0},want={aa:'a',O:'o',PP:'m'}
         let done=false
         return new Promise((resolve,reject)=>{
-          const finish=()=>{done=true;resolve({snapshots,maximum,timing,preprocessing,cues})}
+          const finish=()=>{done=true;resolve({maximum,timing,preprocessing,cues,reviewRate})}
           function frame(){
             if(done)return
             for(const [key,tag] of Object.entries(want)){
               const strength=window.weight('viseme_'+key)
               maximum[tag]=Math.max(maximum[tag],strength)
-              // Only one readback per pose so capture never consumes the
-              // next short consonant's rendering window.
-              if(strength>.24&&!snapshots[tag]&&(!only||only===tag)){
-                snapshots[tag]={data:window.captureTalkingHead(),weight:strength,reviewRate}
-              }
+
             }
             requestAnimationFrame(frame)
           }
@@ -183,6 +185,8 @@ try{
     await page.waitForTimeout(500)
     const aim=await page.evaluate(()=>{window.reframeTalkingHead();return window.portraitAim()})
     assert.ok(Math.abs(aim.yaw)<7&&aim.eyes.every(e=>e.error<5),name+' frontal camera alignment: '+JSON.stringify(aim))
+    const helloHands=await page.evaluate(()=>window.handsBelowPortrait())
+    assert.ok(helloHands.every(y=>y < -1.12),name+' hand entered hello close-up')
     frames.hello=await page.evaluate(()=>window.captureTalkingHead())
     if(process.env.PREVIEW_ONLY==='1'){
       await sharp(Buffer.from(frames.hello,'base64')).jpeg({quality:91}).toFile(path.join(out,name+'-hello.jpg'))
@@ -198,16 +202,49 @@ try{
     // local classic-Flite fixture with audible word timings, not an external API.
     await page.mouse.click(10,10)
     const speech=await page.evaluate(()=>window.audioTest())
-    for(const k of ['a','o','m'])if(!speech.snapshots[k]){
+    const playbackRates={a:speech.reviewRate,o:speech.reviewRate,m:speech.reviewRate}
+    for(const k of ['a','o','m'])if(speech.maximum[k]<.24){
       const retry=await page.evaluate(pose=>window.audioTest(pose),k)
-      if(retry.snapshots[k])speech.snapshots[k]=retry.snapshots[k]
-      speech.maximum[k]=Math.max(speech.maximum[k],retry.maximum[k])
+      if(retry.maximum[k]>speech.maximum[k]){
+        speech.maximum[k]=retry.maximum[k]
+        playbackRates[k]=retry.reviewRate
+      }
     }
     for(const [i,expected] of ['aa','O','PP'].entries())
       assert.ok(speech.preprocessing[i].visemes.includes(expected),speech.timing.words[i]+' did not resolve to '+expected)
+    for(const frame of ['a','o','m'])
+      assert.ok(speech.maximum[frame]>.24,name+' did not apply '+frame+' in timed speech; '+JSON.stringify(speech.maximum))
+    // Separate the comparable shape cards from the timed audio check:
+    // capture the same renderer at a stable, equal weight for each isolated
+    // viseme. No vowel/consonant coarticulation can blur the visual comparison.
+    const articulation=await page.evaluate(async()=>{
+      const h=window.head,wait=ms=>new Promise(r=>setTimeout(r,ms))
+      const names='sil PP FF TH DD kk CH SS nn RR aa E I O U'.split(' ').map(s=>'viseme_'+s)
+      const out={}
+      h.setFixedValue('mouthSmile',0)
+      for(const [tag,name] of Object.entries({a:'viseme_aa',o:'viseme_O',m:'viseme_PP'})){
+        for(const n of names)h.setFixedValue(n,n===name ? .92 : 0)
+        for(let j=0;j<60;j++){
+          const others=Math.max(...names.filter(n=>n!==name).map(n=>window.weight(n)))
+          if(window.weight(name)>.89&&others<.022)break
+          await wait(45)
+        }
+        for(let j=0;j<20&&Math.max(window.weight('eyeBlinkLeft'),window.weight('eyeBlinkRight'))>.19;j++)await wait(36)
+        out[tag]={
+          data:window.captureTalkingHead(),
+          weight:window.weight(name),other:Math.max(...names.filter(n=>n!==name).map(n=>window.weight(n))),
+          hands:window.handsBelowPortrait()
+        }
+      }
+      for(const n of names)h.setFixedValue(n,null)
+      h.setFixedValue('mouthSmile',null)
+      return out
+    })
     for(const frame of ['a','o','m']){
-      assert.ok(speech.snapshots[frame]?.weight>.24,name+' did not apply '+frame+'; '+JSON.stringify(speech.maximum))
-      frames[frame]=speech.snapshots[frame].data
+      const a=articulation[frame]
+      assert.ok(a.weight>.84&&a.other<.045,name+' mixed shape card '+frame+': '+JSON.stringify({weight:a.weight,other:a.other}))
+      assert.ok(a.hands.every(y=>y < -1.12),name+' hand entered close-up '+frame)
+      frames[frame]=a.data
     }
     const motion=await page.evaluate(async()=>{
       const h=window.head
@@ -249,6 +286,7 @@ try{
       for(let j=0;j<20&&Math.max(window.weight('eyeBlinkLeft'),window.weight('eyeBlinkRight'))>.22;j++)await wait(36)
       const smile=window.captureTalkingHead()
       const smileAim=window.portraitAim()
+      const smileHands=window.handsBelowPortrait()
       const v=h.weight??window.weight
       const smileWeight=v('mouthSmile')+v('mouthSmileLeft')+v('mouthSmileRight')
       h.setFixedValue('mouthSmile',null,220)
@@ -262,13 +300,16 @@ try{
       const newForearm=arm.getWorldPosition(arm.position.clone()).distanceTo(after)
       for(let j=0;j<12&&Math.max(window.weight('eyeBlinkLeft'),window.weight('eyeBlinkRight'))>.48;j++)await wait(36)
       const gesture=window.captureTalkingHead(true)
+      // Request one stock blink rather than depending on a random idle
+      // delay falling within a short software-rendered observation window.
+      h.animQueue.push(h.animFactory({...h.animTemplateBlink.alt[0],name:'reviewBlink',delay:0,dt:[65,215,120]}))
       let blink=0
-      for(let i=0;i<180;i++){
-        blink=Math.max(blink,window.weight('eyeBlinkLeft'),window.weight('eyeBlinkRight'))
+      for(let i=0;i<135;i++){
+        blink=Math.max(blink,Math.min(window.weight('eyeBlinkLeft'),window.weight('eyeBlinkRight')))
         if(blink>.5)break
         await wait(38)
       }
-      return {gazeTravel,headAimTravel,pupilWeight,linkedEyeSweep,blink,smileWeight,smileAim,forearm,newForearm,handTravel:before.distanceTo(after),smile,gesture}
+      return {gazeTravel,headAimTravel,pupilWeight,linkedEyeSweep,blink,smileWeight,smileAim,smileHands,forearm,newForearm,handTravel:before.distanceTo(after),smile,gesture}
     })
     frames.smile=motion.smile;frames.gesture=motion.gesture
     for(const [pose,bytes] of Object.entries(frames)){
@@ -278,15 +319,17 @@ try{
       await sharp(buffer).jpeg({quality:91,mozjpeg:true}).toFile(path.join(out,name+'-'+pose+'.jpg'))
     }
     const {smile,gesture,...measured}=motion
-    const visemes=Object.fromEntries(Object.entries(speech.snapshots).map(([k,v])=>[k,v.weight]))
+    const visemes=speech.maximum
+    const shapeCards=Object.fromEntries(Object.entries(articulation).map(([k,{data,...v}])=>[k,v]))
     assert.ok((motion.gazeTravel>.04||motion.headAimTravel>.06)&&motion.pupilWeight>.22,name+' gaze did not respond: '+JSON.stringify(measured))
     assert.ok(motion.linkedEyeSweep.every(e=>e.left<-.06&&e.right>.06),name+' conjugate gaze did not sweep: '+JSON.stringify(measured))
     assert.ok(Math.abs(motion.smileAim.yaw)<7&&motion.smileAim.eyes.every(e=>e.error<5),name+' smile not frontal: '+JSON.stringify(motion.smileAim))
+    assert.ok(motion.smileHands.every(y=>y < -1.12),name+' hand entered smile close-up')
     assert.ok(motion.blink>.35,name+' blink not detected: '+motion.blink)
     assert.ok(motion.smileWeight>.12,name+' smile inactive: '+motion.smileWeight)
     assert.ok(motion.handTravel>.04&&Math.abs(motion.forearm-motion.newForearm)<.035,name+' hand movement not connected: '+JSON.stringify(measured))
     assert.deepEqual(errors,[])
-    audit.push({name,aim,visemePlaybackRates:Object.fromEntries(Object.entries(speech.snapshots).map(([k,v])=>[k,v.reviewRate])),visemes,timing:speech.timing,cues:speech.cues,englishMapping:speech.preprocessing,...measured})
+    audit.push({name,aim,visemePlaybackRates:playbackRates,visemes,shapeCards,helloHands,timing:speech.timing,cues:speech.cues,englishMapping:speech.preprocessing,...measured})
     await fs.writeFile(path.join(out,'review.json'),JSON.stringify({engine:'TalkingHead e3facf9551020fa19fdbc9d6abb92f223498abb6, upstream index.html',viewport:[vw,vh],audit},null,2)+'\n')
     console.log(name,visemes,measured)
     await ctx.close()

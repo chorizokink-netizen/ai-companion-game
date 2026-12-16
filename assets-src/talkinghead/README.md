@@ -40,6 +40,21 @@ Both eyes have matching iris sizes, a subdued catchlight, and optical axes
 calibrated for a front camera at approximately 0.9 m. The existing ARKit eye-look
 keys move the entire textured surface. The check enforces 1.8 MB per export.
 
+## Portrait v3
+
+Blender reshapes the fitted mouth targets rather than applying a browser-only
+gain: **A** opens the jaw and exposes the upper teeth, **O** narrows the corners
+and projects the rounded lips, and **M/P/B** closes the inner lip rims. The
+remaining audible visemes retain their individual forms with smaller gains;
+silence remains neutral. The exported-model check measures aperture, O
+protrusion and corner contraction, and the M/P/B seal.
+
+Marko's relaxed upper lids cover the top of the irises without changing the
+blink closure. His tee clears the shoulder skin and follows the same local
+weights under movement. Mira's bob uses a feathered root underlayer with
+fractional vertex coverage; the masked fringe is tucked behind that transition. The close-up framing excludes the
+hands, but the wider gesture shot still shows the working hand.
+
 ## Reproduce
 
 From the repository root, with the regular npm dependencies installed:
@@ -92,8 +107,9 @@ The test server changes only the upstream page's asset URLs and avatar
 preset, serves dependencies locally, and keeps API calls out of testing.
 An offline classical Flite fixture speaks **“Ah. No, Mom. Hello there.”**
 The harness checks the engine’s English word mapping, then uses its public
-`speakAudio` interface with timed visemes for the offline waveform; screenshots
-A/O/M capture live mouth weights during playback, not a manually set pose.
+`speakAudio` interface with timed visemes for the offline waveform and
+verifies the live weights. Separate A/O/M review cards use equal, isolated
+weights in the same engine, so adjacent phonemes don't obscure the comparison.
 The same page checks blinks, gaze, smile and the built-in raised-hand
 gesture. The portrait harness uses the engine’s frontal pose, measures pupil
 aim against the lens, checks both eyes move together under the same gaze

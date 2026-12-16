@@ -247,12 +247,16 @@ def bind_collar(outfit,surface):
 
 
 def fill_bob_roots(surface):
-    # This is a strictly opaque underlayer seated on the actual skull, not
-    # a plane floating over the forehead. The original bob remains above it.
+    # The dense root cap remains on the skull. Only a narrow leading band
+    # has fractional coverage; it dissolves into irregular, tapered wisps.
     mat,bs=material('Mira • chestnut root fibers',(.027,.014,.011),.82,'Fiber')
     bs.inputs['Specular IOR Level'].default_value=.24
+    mat.surface_render_method='BLENDED'
+    vert=next(n for n in mat.node_tree.nodes if n.type=='VERTEX_COLOR')
+    mat.node_tree.links.new(vert.outputs['Alpha'],bs.inputs['Alpha'])
+    mat.use_backface_culling=True
     vs=[];fs=[];colors=[]
-    count,rows=122,14
+    count,rows=122,20
     def hairline(x):
         return 1.706 - .076*smooth(.009,.061,abs(x-.004)) + .0021*sin(120*x+.4)
     def scalp(x,z,lift):
@@ -266,10 +270,13 @@ def fill_bob_roots(surface):
         for j in range(rows):
             f=j/(rows-1)
             x=x0+(x0-.003)*.08*sin(pi*f)
-            z=hairline(x0)+f*(1.730-.015*smooth(.016,.070,abs(x0))-hairline(x0))
-            p=scalp(x,z,.0027+.00055*sin(x*2100+f*2.6))
+            end=hairline(x0) - .00335 + .00082*sin(1470*x0)+.00042*sin(3610*x0+.5)
+            z=end+f*(1.730-.015*smooth(.016,.070,abs(x0))-end)
+            p=scalp(x,z,.00245+.00045*sin(x*2100+f*2.6))
+            coverage=float(smooth(0,.0063,z-end))
+            coverage*=float(smooth(0,.033,f)) if j==0 else 1.
             v=.83+.11*sin(x0*2870+f*2)+.08*cos(x0*4910+f*5)+.07*sin(x0*630)
-            vs.append(p);colors.append((.026*v,.0138*v,.0119*v,1))
+            vs.append(p);colors.append((.025*v,.0134*v,.0114*v,coverage))
     for i in range(count-1):
         for j in range(rows-1):
             a=i*rows+j
@@ -278,15 +285,16 @@ def fill_bob_roots(surface):
     for i in range(107):
         xx=-.049+.103*i/106+rng.uniform(-.00032,.00032)
         zz=hairline(xx)
-        length=rng.uniform(.0018,.0043)
-        width=rng.uniform(.00022,.0007)
+        length=rng.uniform(.0017,.0053)
+        width=rng.uniform(.00019,.00038)
         drift=(1 if xx>.004 else -1)*rng.uniform(.0004,.0025)
         v=rng.uniform(.8,1.34);base=len(vs)
         for t in (0.,.42,.77,1.):
             for side in (-1,1):
                 p=scalp(xx+t*drift+side*width*(1-.96*t),zz+.0032-(length+.0032)*t,.0035-.00035*t)
-                vs.append(p);colors.append((.032*v,.0168*v,.0139*v,1))
-        for k in range(3):fs.append((base+2*k,base+2*k+1,base+2*k+3,base+2*k+2))
+                coverage=float((1-smooth(.30,1.,t))*.68)
+                vs.append(p);colors.append((.030*v,.0155*v,.0129*v,coverage))
+        for k in range(3):fs.append((base+2*k+2,base+2*k+3,base+2*k+1,base+2*k))
     return mesh('Mira_Bob_Root_Underlay',vs,fs,mat,colors)
 
 
@@ -362,17 +370,3 @@ def eyes_v2(obj, handle, out):
     layer=eyes.data.uv_layers.new(name='Iris radial projection')
     for loop in eyes.data.loops:layer.data[loop.index].uv=uv[loop.vertex_index]
     return eyes
-
-
-def reveal_eyelids(obj,blink_delta):
-    """Lift only the upper crease, then subtract that lift from blink
-    displacement so lid seams still meet at full closure."""
-    p=np.array([tuple(v.co) for v in obj.data.vertices])
-    dy=np.array([blink_delta[0][:,1],blink_delta[1][:,1]])
-    closing=dy[np.argmin(dy,axis=0),np.arange(len(p))]
-    amount=np.clip(-closing*.28,0,.00155)
-    amount*=smooth(1.624,1.630,p[:,2])*(1-smooth(1.643,1.651,p[:,2]))
-    amount*=smooth(.013,.020,abs(p[:,0]))*(1-smooth(.042,.053,abs(p[:,0])))
-    for v,d in zip(obj.data.vertices,amount):v.co.z+=d
-    obj.data.update()
-    return amount

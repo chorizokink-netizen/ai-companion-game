@@ -1,8 +1,15 @@
 [
   {
     "cast": "mira",
-    "bytes": 1656592,
-    "sha256": "8787de5f0ef54876261e3fe48331a1523de96c95234d45c1e653502a546ebff4",
+    "bytes": 1658304,
+    "sha256": "5d1647cfe0483d0dcaaf873d00da30c30e71da40d030113144f691720cbc6fe4",
+    "articulation": {
+      "aApertureMm": 28.77,
+      "oApertureMm": 14.15,
+      "ppApertureMm": -0.15,
+      "oProtrusionMm": 12.5,
+      "oCornerContractionMm": 8.07
+    },
     "mixamoBoneCount": 67,
     "referenceWorldBasisMaxDegrees": 0.0016708636009441084,
     "morphCounts": {
@@ -12,8 +19,15 @@
   },
   {
     "cast": "marko",
-    "bytes": 1777660,
-    "sha256": "551d7e1b65c4e69e4060860a2d3fe7e97939cf15d83fbb9ba578e4f3584d2327",
+    "bytes": 1767884,
+    "sha256": "bf133e49c97388c43fd5adae08b2b57c67945d1267894eb90f11aa4b118b386c",
+    "articulation": {
+      "aApertureMm": 29.8,
+      "oApertureMm": 14.17,
+      "ppApertureMm": -0.16,
+      "oProtrusionMm": 12.36,
+      "oCornerContractionMm": 10.36
+    },
     "mixamoBoneCount": 67,
     "referenceWorldBasisMaxDegrees": 0.0016708636009441084,
     "morphCounts": {

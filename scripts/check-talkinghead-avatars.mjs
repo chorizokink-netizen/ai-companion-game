@@ -26,6 +26,40 @@ const delta=(node,name)=>{
   for(const v of arr)max=Math.max(max,Math.abs(v))
   return max
 }
+const median=a=>{
+  assert.ok(a.length>=2)
+  const sorted=[...a].sort((a,b)=>a-b),mid=Math.floor(a.length/2)
+  return a.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2
+}
+function articulation(node,cast){
+  const m=node.getMesh(), primitive=m.listPrimitives()[0], names=m.getExtras().targetNames
+  const p=primitive.getAttribute('POSITION').getArray()
+  const lookup=n=>primitive.listTargets()[names.indexOf('viseme_'+n)].getAttribute('POSITION').getArray()
+  const [a,o,pp]=['aa','O','PP'].map(lookup)
+  const lower=[],upper=[],corner=[],middle=[],surface=new Set()
+  const female=cast==='mira'
+  for(let i=0;i<p.length;i+=3){
+    const x=Math.abs(p[i]),y=p[i+1],z=p[i+2]
+    const seam=(female?1.5673:1.5680)-.038*x
+    if(z<(female?.148:.143))continue
+    if(x>.013&&x<.023&&Math.abs(y-seam)<.008)corner.push(i)
+    if(x>=.007||Math.abs(y-seam)>.0042)continue
+    const key=[p[i],y,z].map(x=>Math.round(x*100000)).join()
+    if(surface.has(key))continue
+    surface.add(key)
+    if(a[i+1]<-.010)lower.push(i)
+    else if(a[i+1]>-.006)upper.push(i)
+    middle.push(i)
+  }
+  const gap=d=>1000*(median(upper.map(i=>p[i+1]+d[i+1]))-median(lower.map(i=>p[i+1]+d[i+1])))
+  const aApertureMm=gap(a),oApertureMm=gap(o),ppApertureMm=gap(pp)
+  const oProtrusionMm=1000*median(middle.map(i=>o[i+2]))
+  const oCornerContractionMm=1000*median(corner.map(i=>Math.abs(p[i])-Math.abs(p[i]+o[i])))
+  assert.ok(aApertureMm>18&&aApertureMm>oApertureMm*1.50,'A not sufficiently open')
+  assert.ok(oApertureMm>7&&oProtrusionMm>7&&oCornerContractionMm>3,'O not rounded/protruding')
+  assert.ok(Math.abs(ppApertureMm)<2.5,'M/P/B does not seal at the centre')
+  return Object.fromEntries(Object.entries({aApertureMm,oApertureMm,ppApertureMm,oProtrusionMm,oCornerContractionMm}).map(([k,v])=>[k,Math.round(v*100)/100]))
+}
 const audit=[]
 for(const cast of ['mira','marko']){
   const file='public/avatars/'+cast+'.glb',payload=await fs.readFile(file)
@@ -53,11 +87,18 @@ for(const cast of ['mira','marko']){
   assert.ok(eyes.getMesh().listPrimitives()[0].getMaterial().getBaseColorTexture(),'missing iris atlas')
   const tailoring=nodes.get(cast==='mira'?'Mira_Bob_Root_Underlay':'Marko_Crewneck_Binding')
   assert.ok(tailoring?.getSkin()&&tailoring.getMesh().listPrimitives()[0].getAttribute('COLOR_0'),'missing skinned portrait detail')
+  if(cast==='mira'){
+    const roots=tailoring.getMesh().listPrimitives()[0], colors=roots.getAttribute('COLOR_0')
+    assert.equal(roots.getMaterial().getAlphaMode(),'BLEND')
+    assert.equal(colors.getElementSize(),4)
+    const alpha=new Set(colors.getArray().filter((_,i)=>i%4===3))
+    assert.ok(alpha.size>16,'root coverage has no soft falloff')
+  }
   assert.ok(delta(tongue,'tongueOut')>.02)
   assert.ok(skin.getMesh().listPrimitives()[0].getMaterial().getBaseColorTexture(),'missing game skin atlas')
   assert.ok(meshes.find(n=>n.getName().startsWith('Hair_')).getMesh().listPrimitives()[0].getMaterial().getBaseColorTexture(),'missing hair atlas')
   assert.ok(meshes.some(n=>n.getName().startsWith('Outfit_')&&n.getSkin()))
   audit.push({cast,bytes:payload.length,sha256:createHash('sha256').update(payload).digest('hex'),
-    mixamoBoneCount:bones.length,referenceWorldBasisMaxDegrees:angle,morphCounts:{arkit:weights.length,oculus:visemes.length}})
+    articulation:articulation(skin,cast),mixamoBoneCount:bones.length,referenceWorldBasisMaxDegrees:angle,morphCounts:{arkit:weights.length,oculus:visemes.length}})
 }
 console.log(JSON.stringify(audit,null,2))
