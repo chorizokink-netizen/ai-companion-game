@@ -2,6 +2,16 @@
 
 Дата набрання чинності: 15 грудня 2026 року. Ця політика описує застосунок «Тихо вдома» (com.lppl.tyhovdoma) і його вебверсію. Гра призначена лише для осіб від 18 років.
 
+## Поточна вебверсія на GitHub Pages
+
+Вебверсія працює як відеодзвінок. Вона зберігає на пристрої підтвердження віку, вибір персонажа, налаштування, адресу сервера та статичні файли для офлайн-відкриття. Текст поточної розмови лишається в оперативній пам’яті до завершення дзвінка. Вебверсія не читає стару історію для відповідей і не вмикає серверну пам’ять автоматично; дані попередньої версії можуть лишатися у сховищі сайту, доки ти їх не видалиш.
+
+Без під’єднаного сервера повідомлення не надсилаються на сервер гри. Якщо ти під’єднуєш свій сервер, він отримує розпізнаний або введений текст, короткий контекст дзвінка, мову, вибір вигаданого персонажа, підтвердження віку й ідентифікатор дзвінка; токен, якщо його введено, не зберігається після перезавантаження. Камера й мікрофон спочатку вимкнені. Зображення з камери не передається з пристрою, а розпізнавання голосу може використовувати системну або браузерну мережеву службу.
+
+## Нативний застосунок і попередні вебверсії
+
+Наведені нижче функції чату, пам’яті, нагадувань і журналу стосуються випусків, у яких вони доступні.
+
 ## Що лишається на пристрої
 
 Гра зберігає налаштування персонажа й застосунку, підтвердження віку, мову, адресу вибраного сервера, недавню історію чату та короткі факти пам’яті, наприклад ім’я, місто чи вподобання, про які ти розповів або розповіла. Деякі поточні факти профілю можуть лишатися і на пристрої, і на під’єднаному сервері, щоб гра могла згадати їх у демо-режимі. Токен під’єднання використовується в поточному сеансі й не зберігається в локальній історії чи як постійне налаштування гри.
@@ -26,6 +36,8 @@
 
 ## English summary
 
+The current GitHub Pages release is a video call. It does not save the conversation after hang-up or enable server memory by default. If you connect a server, it receives the messages and brief call context; the token is not kept after reload. The chat, reminders, journal and saved facts described below apply to earlier or native releases where these features exist.
+
 The video call leaves the camera and microphone off initially. The optional camera preview stays on your device and is never recorded or uploaded. Recognized speech is treated like other chat messages.
 
 The app is for adults 18+. Your device stores settings, recent chat history, short remembered facts and optional local reminder settings. Demo chat without a connected server does not send messages to a game server. If you connect your own server, chat and contextual data are sent there; the server stores short facts in SQLite rather than full chat history. Optional AI services, tunnels and device speech providers may process data under their own policies. The app does not record or upload audio to its own game server, sell personal data or use it for advertising.
@@ -35,6 +47,8 @@ The shared activity journal stores only dates and completed activity types on th
 Use Settings to delete individual facts or clear memory and recent chat history. Server deletion requires a reachable server and may require its token; uninstalling the app does not delete server data or backups. Questions: [project maintainers](https://github.com/chorizokink-netizen/ai-companion-game/issues). Do not share private information in public issues.
 
 ## Podsumowanie po polsku
+
+Aktualna wersja na GitHub Pages to rozmowa wideo. Nie zapisuje rozmowy po zakończeniu ani domyślnie nie uruchamia pamięci serwera. Podłączony serwer otrzymuje wiadomości i krótki kontekst rozmowy; token nie jest zachowywany po odświeżeniu. Czat, przypomnienia, dziennik i zapisane fakty opisane niżej dotyczą wcześniejszych lub natywnych wersji, w których te funkcje są dostępne.
 
 Kamera i mikrofon są początkowo wyłączone. Podgląd kamery pozostaje na Twoim urządzeniu i nie jest nagrywany ani przesyłany. Rozpoznana mowa jest przetwarzana jak pozostałe wiadomości czatu.
 

@@ -42,10 +42,10 @@ export function resemblesCallEcho(transcript,spoken){
  * sending, and should ignore awaited replies after end(). No recording begins
  * before accept({microphone:true}) or setMicrophone(true) from a user gesture. */
 export function createVoiceCall({
-  lang='uk',host=globalThis.window,onState=()=>{},onUtterance=()=>{},
+  lang='uk',host=globalThis.window,onState=()=>{},onUtterance=()=>{},onInterrupt=()=>{},
   clock=browserClock,audio=synthesis,
 }={}){
-  let state=initial, session=null, retry=null, output=null, lastOutput=null;
+  let state=initial, session=null, retry=null, output=null, external=null, lastOutput=null;
   let disruptions=0;
 
   function update(patch){
@@ -80,7 +80,7 @@ export function createVoiceCall({
     return true;
   }
   function echoAtSpeechStart(){
-    return output?.started?output.text:lastOutput?.until>=clock.now()?lastOutput.text:null;
+    return external|| (output?.started?output.text:lastOutput?.until>=clock.now()?lastOutput.text:null);
   }
   function resetListening(run,abort=false){
     if(session!==run)return;
@@ -121,6 +121,7 @@ export function createVoiceCall({
       run.echo=echoAtSpeechStart();
       // Stop on detected speech without waiting for a final transcription.
       interruptInternal();
+      if(external)onInterrupt();
     };
     r.onresult=event=>{
       if(session!==run)return;
@@ -139,6 +140,7 @@ export function createVoiceCall({
       if(!text)return;
       // Some engines omit speechstart. Interrupt here as a backstop.
       interruptInternal();
+      if(external)onInterrupt();
       disruptions=0;
       onUtterance(text);
     };
@@ -214,12 +216,14 @@ export function createVoiceCall({
         return !!supported;
       }catch{finish('speech-unavailable');return false}
     },
+    beginExternal(text){if(state.active&&text)external=String(text)},
+    endExternal(){if(external){lastOutput={text:external,until:clock.now()+echoWindow};external=null}},
     interrupt(){return interruptInternal()},
     end(){
       stopRetry();
       if(session)detach(session,true);
       interruptInternal(false);
-      lastOutput=null;
+      external=null;lastOutput=null;
       update(initial);
     },
     getState(){return state},

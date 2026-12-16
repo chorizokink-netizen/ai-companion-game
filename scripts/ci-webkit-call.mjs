@@ -1,56 +1,83 @@
 import {spawn} from 'node:child_process';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,writeFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 import {devices,expect,webkit} from '@playwright/test';
 
 const profiles=process.env.CALL_DEVICE?[process.env.CALL_DEVICE]:['iPhone 13','iPhone SE'];
 const site=process.env.CALL_URL||'http://127.0.0.1:4175/ai-companion-game/';
-const url=new URL(site);url.searchParams.set('incoming-call','1');
-const output=process.env.CALL_SCREENSHOTS;
-const verifyMouth=process.env.CALL_VERIFY_MOUTH!=='0';
-if(output)await mkdir(output,{recursive:true});
+const artifacts=process.env.CALL_ARTIFACTS||'artifacts';
+await mkdir(artifacts,{recursive:true});
 const server=process.env.CALL_URL?null:spawn(process.execPath,['scripts/review-server.mjs'],{
  env:{...process.env,REVIEW_PORT:'4175',REVIEW_DIST:process.env.CALL_DIST||'dist-call'},stdio:'inherit',
 });
+const wav=Buffer.alloc(44+12000*2);
+wav.write('RIFF',0);wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);
+wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);
+wav.writeUInt32LE(8000,24);wav.writeUInt32LE(16000,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);
+wav.write('data',36);wav.writeUInt32LE(24000,40);
+for(let i=0;i<12000;i++)wav.writeInt16LE(Math.round(Math.sin(i/8000*440*2*Math.PI)*1800),44+i*2);
+const wav64=wav.toString('base64');
+const endpoint='https://call.example.test';
+const replyText=['Привіт! Як пройшов твій день?','Приємно познайомитися, Олено!','Дякую, що поділилася цією історією.'];
 let browser;
 try{
  if(server)for(let i=0;;i++){
    if(await fetch(site).then(r=>r.ok,()=>false))break;
-   if(i>=40||server.exitCode!==null)throw Error('Call review preview unavailable');
+   if(i>=50||server.exitCode!==null)throw Error('Call review preview unavailable');
    await delay(150);
  }
  browser=await webkit.launch();
  for(const profile of profiles){
-   const capture=Boolean(output)&&profile==='iPhone 13';
-   const page=await browser.newPage({...devices[profile],locale:'uk-UA',...(capture?{viewport:{width:390,height:844},deviceScaleFactor:1}:{}),serviceWorkers:'block'});
-   const errors=[];
+   const page=await browser.newPage({...devices[profile],locale:'uk-UA',serviceWorkers:'block'});
+   const errors=[],turns=[],audioStarts=[];
    page.on('pageerror',error=>errors.push(String(error)));
    page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
+   await page.route(endpoint+'/**',async route=>{
+     const request=route.request(),path=new URL(request.url()).pathname;
+     const headers={'access-control-allow-origin':new URL(site).origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'Content-Type, Authorization'};
+     if(request.method()==='OPTIONS')return route.fulfill({status:204,headers});
+     if(path==='/api/health')return route.fulfill({status:200,headers,json:{ok:true,mode:'live'}});
+     expect(path).toBe('/api/call/turn');
+     const body=request.postDataJSON();
+     expect(body.adultConfirmed).toBe(true);
+     expect(body.callId).toMatch(/^[a-f0-9]{32}$/);
+     expect(request.headers()['x-memory-key']).toBeUndefined();
+     const index=turns.push(body)-1;
+     const payload=[{type:'start',version:1,language:'uk',crisis:false},
+       {type:'sentence',seq:0,text:replyText[index]},
+       {type:'audio',seq:0,engine:'fixture',audio:{mimeType:'audio/wav',base64:wav64},visemes:[{atMs:0,id:'A'},{atMs:730,id:'MBP'},{atMs:1350,id:'SIL'}]},
+       {type:'done',sentences:1,mode:'live'}].map(value=>JSON.stringify(value)).join('\n')+'\n';
+     return route.fulfill({status:200,headers,contentType:'application/x-ndjson',body:payload});
+   });
+   await page.exposeFunction('recordCallStart',()=>audioStarts.push(Date.now()));
    await page.addInitScript(()=>{
-     localStorage.setItem('tykho:age','true');
-     localStorage.setItem('tykho:avatar',JSON.stringify({name:'Міра',gender:'female',hair:'bob',outfit:'home'}));
-     localStorage.setItem('tykho:tutorialSeen','true');
-     const state=window.callTest={submitted:0,started:0,ended:0,lang:null,camera:[],tracksStopped:0,frames:0,recognizer:null};
+     const state=window.callTest={camera:[],tracksStopped:0,recognizer:null,localSpoken:[]};
      Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class {constructor(text){this.text=text}}});
      let job,spoken;
      Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
        resume(){},getVoices(){return [{lang:'uk-UA'}]},
-       cancel(){clearTimeout(job);if(spoken?.volume!==0&&spoken)state.ended++;spoken=null},
+       cancel(){clearTimeout(job);spoken=null},
        speak(utterance){spoken=utterance;if(utterance.volume===0)return;
-         setTimeout(()=>{if(spoken!==utterance)return;state.started=performance.now();state.lang=utterance.lang;utterance.onstart?.()},16);
-         job=setTimeout(()=>{if(spoken!==utterance)return;utterance.onend?.();spoken=null},5500);
+         state.localSpoken.push(utterance.text);
+         setTimeout(()=>{if(spoken===utterance)utterance.onstart?.()},16);
+         job=setTimeout(()=>{if(spoken!==utterance)return;utterance.onend?.();spoken=null},650);
        },
      }});
      Object.defineProperty(window,'SpeechRecognition',{configurable:true,value:class {
        start(){state.recognizer=this;setTimeout(()=>this.onstart?.(),0)}
        abort(){this.onend?.()}
      }});
+     const startAudio=window.AudioBufferSourceNode?.prototype?.start;
+     if(startAudio)AudioBufferSourceNode.prototype.start=function(...args){
+       void window.recordCallStart();
+       return startAudio.apply(this,args);
+     };
      Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:{async getUserMedia(constraints){
        state.camera.push(constraints);const stream=new MediaStream();
        Object.defineProperty(stream,'getTracks',{value:()=>[{stop(){state.tracksStopped++}}]});
+       stream.getVideoTracks=()=>[];
        return stream;
      }}});
-     document.addEventListener('submit',event=>{if(event.target.matches('.video-call-form'))state.submitted=performance.now()},true);
      const fb=new WeakMap();
      for(const kind of ['WebGLRenderingContext','WebGL2RenderingContext']){
        const proto=window[kind]?.prototype;if(!proto)continue;
@@ -63,79 +90,91 @@ try{
      }
    });
    const b=name=>page.getByRole('button',{name,exact:true});
-   const shot=async label=>{if(capture)await page.screenshot({path:`${output}/${label}.jpg`,scale:'css',type:'jpeg',quality:90})};
-   await page.goto(url.href);
-   await expect(page.getByRole('heading',{name:'Міра дзвонить…'})).toBeVisible({timeout:30000});
-   await shot('01-incoming');
-   await b('Прийняти').tap();
-   await expect(page.locator('main[data-call-screen=active]')).toBeVisible();
+   const active=page.locator('main[data-call-screen=active]');
+   const caption=page.locator('.video-call-caption');
+   await page.goto(site);
+   await b('Мені є 18').tap();
+   await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
+   await b(profile==='iPhone SE'?'Марк':'Міра').tap();
+   await expect(active).toBeVisible({timeout:3000});
+   await expect(active.locator('time')).toHaveText('00:00');
+   await expect(caption).toContainText('Привіт!');
+   await expect.poll(()=>page.evaluate(()=>callTest.localSpoken.length)).toBeGreaterThan(0);
+   await expect(active).toHaveAttribute('data-call-connection','unset');
+   for(const name of ['Подзвонити Мірі','Прийняти','Дім','Разом','Кіт'])await expect(b(name)).toHaveCount(0);
    await expect(b('Увімкнути камеру')).toHaveAttribute('aria-pressed','false');
    await expect(b('Увімкнути мікрофон')).toHaveAttribute('aria-pressed','false');
    expect(await page.evaluate(()=>callTest.camera.length)).toBe(0);
    const canvas=page.locator('.companion-canvas[data-call-scene=true][data-scene-ready=true] canvas');
    await expect(canvas).toBeVisible({timeout:45000});
-   await b('Увімкнути мікрофон').tap();
-   await expect(page.locator('main')).toHaveAttribute('data-call-phase','listening');
-   expect(await page.evaluate(()=>[callTest.recognizer.lang,callTest.recognizer.continuous])).toEqual(['uk-UA',true]);
-   await shot('02-listening');
+
+   await b('Налаштування').tap();
+   const dialog=page.getByRole('dialog',{name:'Налаштування'});
+   await expect(dialog).toBeVisible();
+   await dialog.getByLabel('Адреса сервера').fill(endpoint);
+   await b('Перевірити й зберегти').tap();
+   await expect(dialog.getByRole('status')).toContainText('Сервер підключений');
+   await b('Закрити').tap();
+   await b('Завершити дзвінок').tap();
+   await expect(page.getByRole('heading',{name:'Дзвінок завершено'})).toBeVisible();
+   await b('Подзвонити знову').tap();
+   await expect(active).toBeVisible();
+   await expect(caption).toContainText(replyText[0]);
+   await expect(active).toHaveAttribute('data-call-connection','online');
+   await expect.poll(()=>audioStarts.length).toBeGreaterThanOrEqual(1);
+   await expect(canvas).toBeVisible({timeout:45000});
    const field=page.getByRole('textbox',{name:'Повідомлення під час дзвінка'});
-   await field.fill('Привіт! Мене звати Олена.');
+   await field.fill('Мене звати Олена.');
    await b('Надіслати повідомлення').tap();
-   await expect(page.locator('.video-call-caption')).toContainText('Олена');
-   await expect(page.locator('main')).toHaveAttribute('data-call-phase','speaking',{timeout:2000});
-   if(verifyMouth)await page.waitForFunction(()=>{const probe=document.querySelector('.companion-canvas[data-call-scene=true] canvas')?.__callMouthProbe;return probe&&probe.source!=='idle'&&probe.open>.04},{},{timeout:2000});
-   const latency=await page.evaluate(()=>({ms:Math.round(callTest.started-callTest.submitted),lang:callTest.lang}));
-   expect(latency.lang).toBe('uk-UA');
-   expect(latency.ms).toBeGreaterThanOrEqual(0);
-   expect(latency.ms).toBeLessThanOrEqual(2000);
-   await shot('03-speaking');
-   await page.evaluate(()=>callTest.recognizer.onspeechstart());
-   await expect(page.locator('main')).toHaveAttribute('data-call-phase','listening');
-   expect(await page.evaluate(()=>callTest.ended)).toBeGreaterThan(0);
+   await expect(caption).toContainText(replyText[1]);
+   await expect.poll(()=>audioStarts.length).toBeGreaterThanOrEqual(2);
+   await page.waitForFunction(()=>{
+     const probe=document.querySelector('[data-call-scene=true] canvas')?.__callMouthProbe;
+     return probe?.source==='viseme'&&probe?.viseme==='A'&&probe.open>.035;
+   },undefined,{timeout:4000});
+   await page.waitForFunction(()=>document.querySelector('[data-call-scene=true] canvas')?.__callMouthProbe?.viseme==='MBP',undefined,{timeout:4000});
+   await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:4000});
+   await b('Увімкнути мікрофон').tap();
+   await expect(active).toHaveAttribute('data-call-phase','listening');
    await page.evaluate(()=>{
-     const result=[{transcript:'Ти пам’ятаєш моє ім’я?'}];result.isFinal=true;
-     callTest.utteranceEnd=performance.now();
-     callTest.recognizer.onresult({resultIndex:0,results:[result]});
+     const r=[{transcript:'Розповім тобі історію.'}];r.isFinal=true;
+     callTest.recognizer.onresult({resultIndex:0,results:[r]});
    });
-   await expect(page.locator('.video-call-caption')).toContainText('Олена');
-   await expect(page.locator('main')).toHaveAttribute('data-call-phase','speaking',{timeout:2000});
-   const spokenMs=await page.evaluate(()=>Math.round(callTest.started-callTest.utteranceEnd));
-   expect(spokenMs).toBeGreaterThanOrEqual(0);
-   expect(spokenMs).toBeLessThanOrEqual(2000);
+   await expect(caption).toContainText(replyText[2]);
+   await expect.poll(()=>audioStarts.length).toBeGreaterThanOrEqual(3);
+   expect(new Set(turns.map(body=>body.callId)).size).toBe(1);
+   expect(turns[2].history).toHaveLength(2);
+   expect(await page.evaluate(()=>callTest.localSpoken.length)).toBe(1);
    await b('Увімкнути камеру').tap();
    await expect(page.locator('.video-call-self video')).toBeVisible();
    expect(await page.evaluate(()=>callTest.camera[0].audio)).toBe(false);
-   const performanceSample=await canvas.evaluate(async el=>{
+   const sample=await canvas.evaluate(async el=>{
      await new Promise(resolve=>setTimeout(resolve,2000));
      const state=window.callTest;state.canvas=el;const start=performance.now();
      const frames=await new Promise(resolve=>{
        let count=0,ticks=0;
-       const backingWidths=new Set([el.width]);
+       const widths=new Set([el.width]);
        function frame(time){
-         ticks++;backingWidths.add(el.width);
+         ticks++;widths.add(el.width);
          if(state.drawn){count++;state.drawn=false}
-         if(time-start>=5500)resolve({count,ticks,elapsed:time-start,backingWidths:[...backingWidths]});
+         if(time-start>=6000)resolve({count,ticks,elapsed:time-start,widths:[...widths]});
          else requestAnimationFrame(frame);
        }
        requestAnimationFrame(frame);
      });
      state.canvas=null;
-     return {fps:+(1000*frames.count/frames.elapsed).toFixed(2),
-       rafFps:+(1000*frames.ticks/frames.elapsed).toFixed(2),
-       floatTargets:el.getContext('webgl2')?.getSupportedExtensions()?.includes('EXT_color_buffer_float'),
-       dpr:frames.backingWidths.map(width=>+(width/el.clientWidth).toFixed(2))};
+     return {fps:+(1000*frames.count/frames.elapsed).toFixed(2),rafFps:+(1000*frames.ticks/frames.elapsed).toFixed(2),
+       dpr:frames.widths.map(width=>+(width/el.clientWidth).toFixed(2))};
    });
-   const {fps}=performanceSample;
-   console.log(JSON.stringify({profile,...performanceSample}));
-   expect(fps,`${profile} sustained visible call draws per second`).toBeGreaterThanOrEqual(30);
+   const label=profile==='iPhone SE'?'se':'13';
+   await writeFile(artifacts+'/fps-iphone-'+label+'.json',JSON.stringify({profile,...sample,physicalIPhoneVerified:false},null,2)+'\n');
+   console.log(JSON.stringify({profile,...sample,streamedTurns:turns.length,noErrors:!errors.length}));
+   expect(sample.fps,profile+' visible call draws per second').toBeGreaterThanOrEqual(30);
    await b('Завершити дзвінок').tap();
    await expect(page.getByRole('heading',{name:'Дзвінок завершено'})).toBeVisible();
+   await expect(b('Подзвонити знову')).toBeVisible();
    expect(await page.evaluate(()=>callTest.tracksStopped)).toBe(1);
-   await shot('04-ended');
    expect(errors).toEqual([]);
-   await b('Повернутися додому').tap();
-   await expect(b('Подзвонити Мірі')).toBeVisible();
-   console.log(JSON.stringify({profile,fps,responseMs:latency.ms,spokenResponseMs:spokenMs,noErrors:true,lipMovement:verifyMouth}));
    await page.close();
  }
 }finally{await browser?.close();server?.kill()}

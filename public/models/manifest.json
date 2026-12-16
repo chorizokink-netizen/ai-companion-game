@@ -61,12 +61,12 @@
       },
       "maxActiveTriangles": 24868,
       "runtimeHairCardTriangles": {
-        "crop": 3532,
-        "sweep": 3420,
-        "bob": 3816,
-        "tied": 4644
+        "crop": 3664,
+        "sweep": 3552,
+        "bob": 3864,
+        "tied": 4776
       },
-      "maxRuntimeActiveTriangles": 24770,
+      "maxRuntimeActiveTriangles": 24902,
       "default": {
         "hair": "bob",
         "outfit": "home"
@@ -165,10 +165,24 @@
         ],
         "Male_Lashes": [
           "Blink_Left",
-          "Blink_Right"
+          "Blink_Right",
+          "Mouth_Open",
+          "Mouth_Wide",
+          "Mouth_Round",
+          "Smile"
         ],
         "Male_Teeth": [
-          "Mouth_Open"
+          "Mouth_Open",
+          "Mouth_Wide",
+          "Mouth_Round"
+        ],
+        "Male_Beard_V6": [
+          "Blink_Left",
+          "Blink_Right",
+          "Mouth_Open",
+          "Mouth_Wide",
+          "Mouth_Round",
+          "Smile"
         ]
       },
       "clipDurationsSeconds": {
@@ -185,12 +199,12 @@
       },
       "maxActiveTriangles": 25475,
       "runtimeHairCardTriangles": {
-        "crop": 3420,
-        "sweep": 3518,
-        "bob": 3518,
-        "tied": 3518
+        "crop": 3488,
+        "sweep": 3650,
+        "bob": 3650,
+        "tied": 3650
       },
-      "maxRuntimeActiveTriangles": 26200,
+      "maxRuntimeActiveTriangles": 26332,
       "default": {
         "hair": "crop",
         "outfit": "home"
@@ -200,7 +214,7 @@
         "crop": {
           "mesh": "Hair_M_Crop",
           "colorSlots": [
-            "Hair_V8_Pigment"
+            "Hair_V18_Crop_Pigment"
           ]
         },
         "sweep": {
@@ -456,8 +470,8 @@
       "sha256": "7709b2962c8618885e9af5c7a997778bb5402d36d9107a4f1100ba271631cb8c"
     },
     "man.glb": {
-      "bytes": 1806324,
-      "sha256": "f4516dd9afb0e10250c92dbcad901fe3fd58ccb33d6abd4addf9e0cec7d5834e"
+      "bytes": 1811768,
+      "sha256": "0ab5cd2c4942211982027e3548ed9f3c9e13ed60efdeee3256bc5c3224de1a82"
     },
     "outfit-man-formal.glb": {
       "bytes": 550944,
@@ -468,8 +482,8 @@
       "sha256": "0be6e3a3bc9819d8df4f9002bb36848329909fc3df83ac25fb0defbea2db98f1"
     },
     "outfit-man-sport.glb": {
-      "bytes": 510732,
-      "sha256": "49ff1b196ac3fdb3cc5be79c1d6753ab3bb9c34c25a5a849a87e9143743c471d"
+      "bytes": 487612,
+      "sha256": "aeea096e87b614923e524f3a01182ec96fc80e9307bd3450492d62a7bdd3b6ce"
     },
     "outfit-man-sweater.glb": {
       "bytes": 501324,
@@ -484,8 +498,8 @@
       "sha256": "4ec39d893ae15a2083c622acc54693eee595298b35d5b975dd79dfcccd428a7d"
     },
     "outfit-woman-sport.glb": {
-      "bytes": 436996,
-      "sha256": "dae73d6114fb041b50e4690cbdf00eb2f09ee6b844ada90be6e99ae21e7d8306"
+      "bytes": 436952,
+      "sha256": "5dcc80c1bebf5faed05e7f1fd44e55b0f48a2eafa1219e83ce5706be46c2d3ad"
     },
     "outfit-woman-sweater.glb": {
       "bytes": 500492,
@@ -504,8 +518,8 @@
       "sha256": "b67ee20cadbc041fccb0540f731671acd3b9c01920ce7e223e741414154205cf"
     },
     "woman.glb": {
-      "bytes": 1805892,
-      "sha256": "446f2b905fb78b65e9ceff034634f70186662f70436f66eb0aebae0128de96c9"
+      "bytes": 1824944,
+      "sha256": "069de9735992998e267b91d9013ea4f6a3fbbecf806c56ee7d809edc9b6da923"
     },
     "outfit-woman-hoodie.glb": {
       "bytes": 515756,
@@ -514,6 +528,55 @@
     "outfit-man-hoodie.glb": {
       "bytes": 516556,
       "sha256": "d0e7afd5547c42b85f3b72540c65b33c669b071583df5269419d7ad8e4a53126"
+    },
+    "call-surface-woman-v25.json": {
+      "bytes": 35702,
+      "sha256": "48ba4c74cee76406240924b9cd95158ca25df5d14585c3932ef7f3e4a99c50c5"
+    },
+    "call-surface-man-v25.json": {
+      "bytes": 56969,
+      "sha256": "ad47007033c52ad441610ab79ed58bb8ff02acfd4baf9c4ba0f29fbe8f7eba22"
+    },
+    "call-face-woman-v24.webp": {
+      "bytes": 509288,
+      "sha256": "42ea4281159d53e577eea83f0842f4f864895aca1017d2d09a429e2ed7bd7b65"
+    },
+    "call-face-man-v24.webp": {
+      "bytes": 527086,
+      "sha256": "dcb0c2853ea3997821647deca38a4c28a795f99c2e45ee176b442cab31134217"
+    },
+    "call-brow-fibres-v25.png": {
+      "bytes": 87562,
+      "sha256": "dbb4ea8297257537b5e5ade022e8773adf401389b80f605e19999a17c5312af6"
+    },
+    "activities/visemes-v24.glb": {
+      "bytes": 133176,
+      "sha256": "3965df41e3f6d3c863057dbd661e4194f01805760096a124790a6f88491a93d9"
+    },
+    "activities/call-motion-v24.glb": {
+      "bytes": 60824,
+      "sha256": "141bbfff4eba3834531be844e59f39d6c1136e143b9c8a7624874ec3b121a0c8"
+    },
+    "activities/call-expressions-v24.glb": {
+      "bytes": 452340,
+      "sha256": "331883d180515965734a996db61da10967b9d6bf0f4133af442181e839c4baa4"
     }
+  },
+  "call": {
+    "faceAtlas": {
+      "woman": "call-face-woman-v24.webp",
+      "man": "call-face-man-v24.webp"
+    },
+    "faceResolution": 2048,
+    "portraitOutfit": "sport",
+    "motion": "activities/call-motion-v24.glb",
+    "visemes": "activities/visemes-v24.glb",
+    "expressions": "activities/call-expressions-v24.glb",
+    "headByteCap": 4000000,
+    "surface": {
+      "man": "call-surface-man-v25.json",
+      "woman": "call-surface-woman-v25.json"
+    },
+    "browFibres": "call-brow-fibres-v25.png"
   }
 }

@@ -324,7 +324,7 @@ function Pose({manifest,avatar,activity,speaking,preview,greeting,lowDetail,fast
   if(!preview&&activity==='tea')yaw=teaYaw
   if(call)yaw=0
   // In the close-up the audio envelope, not the fixed talk animation, owns the mouth.
-  const clip=call?'idle':preview||activity==='room'?(speaking?'talk':'idle'):scene.clip
+  const clip=call?(call.greeting?'wave':'idle'):preview||activity==='room'?(speaking?'talk':'idle'):scene.clip
   return <group position={pos} rotation={[0,yaw,0]}>
     <Avatar avatar={avatar} clip={clip} speaking={speaking} manifest={manifest} station={call?'call':preview?'preview':activity} call={call} greeting={greeting} lowDetail={lowDetail} fastLighting={fastLighting} firstPass={firstPass}/>
   </group>
@@ -380,7 +380,7 @@ function Scene({avatar,activity,speaking,preview,world,roomAllowed,onFirstFrame,
     {world&&!preview&&!call&&activity==='movie'&&<MovieScreen/>}
     {world&&!call&&contactShade&&['room','cook','paint'].includes(activity)&&
       <ContactShade anchor={manifest.room.anchors[activities[activity].anchor].position}/>}
-    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={!world} greeting={!call&&activity==='room'&&world} lowDetail={world&&lowDetail} call={call} fastLighting={fastLighting} firstPass={firstPass}/>
+    <Pose manifest={manifest} avatar={avatar} activity={activity} speaking={speaking} preview={!world} greeting={call?Boolean(call.greeting):activity==='room'&&world} lowDetail={world&&lowDetail} call={call} fastLighting={fastLighting} firstPass={firstPass}/>
     <Ready notify={onFirstFrame}/>
     <CapturePortrait avatar={avatar} enabled={!call&&!world&&!fastLighting}/>
   </>
@@ -451,19 +451,19 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
   // The actual selected avatar is drawn before the portrait fades; normal
   // resolution, lighting and soft hair edges return after that first draw.
   const touchWeb=touch&&!globalThis.Capacitor?.isNativePlatform?.()
-  const firstPass=touchWeb&&!fullLighting
+  const firstPass=(inCall||touchWeb)&&!fullLighting
   // The head and shoulders fill this frame; DPR alone cannot keep full PBR
   // shading above budget on slower WebKit devices. Keep the existing lightweight
   // avatar shader as a second quality lever without changing the model or morphs.
-  const fastLighting=(!world&&touch&&!fullLighting)||(world&&mobileRoom&&pixelRatio<=(inCall?.80:.68))
+  const fastLighting=firstPass||(!world&&touch&&!fullLighting)||(world&&mobileRoom&&pixelRatio<=(inCall?.80:.68))
   const settings=inCall?callCamera:world?(preview?portraitCamera:(activities[activity]??activities.room)):previewCamera
   return <div className="companion-canvas" data-call-scene={inCall?'true':undefined} data-portrait-light={preview&&portrait?'room':undefined} data-avatar-ready={avatarReady?'true':'false'} data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden',position:'relative'}} role={preview?'group':'img'}
     aria-label={preview||inCall?t('Тривимірний персонаж'):activityLabel||t('3D-кімната')}>
     <SceneBoundary fallback={<Fallback t={t}/>}>
-      <Canvas key={inCall?'call':mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[pixelTiers.at(-1),firstPass?.68:preview&&!inCall?pixelTiers[0]:pixelRatio]} shadows={false}
+      <Canvas key={inCall?'call':mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[pixelTiers.at(-1),firstPass?(inCall?.50:.68):preview&&!inCall?pixelTiers[0]:pixelRatio]} shadows={false}
         style={{width:'100%',height:'100%',touchAction:'auto'}}
-        gl={{alpha:false,antialias:!mobileRoom&&!touchWeb,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
-        {inCall&&<CallTint/>}
+        gl={{alpha:false,antialias:!inCall&&!mobileRoom&&!touchWeb,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
+        {inCall&&!firstPass&&<CallTint/>}
         <color attach="background" args={[inCall?'#514740':!world?'#36564e':'#625950']}/>
         <MobileFrameBudget call={inCall} enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
         <Frame settings={settings} revision={revision}/><Lights preview={!world||inCall} movie={world&&!preview&&!inCall&&activity==='movie'}/>
