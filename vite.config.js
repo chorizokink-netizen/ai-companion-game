@@ -52,9 +52,13 @@ function offlineRelease() {
       await writeFile(manifestPath, manifest);
       const modelUrl = file => 'models/' + file + '?v=' + (m.files[file]?.sha256?.slice(0,12) ?? m.schemaVersion);
       const modelHashes = Object.fromEntries(Object.entries(m.files).map(([file, info])=>[modelUrl(file),info.sha256]));
-      const defaultCharacter = m.characters.woman;
-      const minimalModels = [m.room.file, m.room.lightmap.file, m.room.windowView?.file, m.interactionProps.file,
-        defaultCharacter.file, defaultCharacter.outfits[defaultCharacter.default.outfit].file].filter(Boolean).map(modelUrl);
+      const callModels={};
+      for(const sex of ['female','male']){
+        const file='talkinghead/'+sex+'.glb', sha=digest(await readFile(resolve(out,file)));
+        callModels[sex]=file+'?v='+sha.slice(0,12);
+        modelHashes[callModels[sex]]=sha;
+      }
+      const minimalModels = [callModels.female];
       const avatars=Object.fromEntries(Object.entries(m.characters).map(([id,spec])=>[id,{
         base:modelUrl(spec.file),
         hair:Object.fromEntries(Object.entries(spec.hairStyles).filter(([,h])=>h.file).map(([key,h])=>[key,modelUrl(h.file)])),
@@ -64,10 +68,10 @@ function offlineRelease() {
       const buildAssets = (await readdir(resolve(out, 'assets'), {recursive:true,withFileTypes:true}))
         .filter(entry => entry.isFile())
         .map(entry => (entry.parentPath ?? entry.path).slice(out.length + 1).replaceAll('\\','/') + '/' + entry.name);
-      const modules=buildAssets.filter(path=>/^assets\/(main|Room)-.*\.js$/.test(path));
+      const modules=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.js$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,avatars,manifestUrl})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,avatars,manifestUrl,callModels})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);
@@ -75,10 +79,20 @@ function offlineRelease() {
         id: digest(Buffer.concat([html, manifest, Buffer.from(worker)])).slice(0,20),
         shellHash: digest(html),
         manifestHash: digest(manifest), manifestUrl,
-        minimalModels, modelHashes, buildAssets, avatars
+        minimalModels, modelHashes, buildAssets, avatars, callModels
       };
       await writeFile(workerPath, worker.replace('/* RELEASE */ null', JSON.stringify(release)));
     }
   };
 }
-export default defineConfig({base:'./',plugins:[react(),offlineRelease()],server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100}});
+// Add renderer switches at build time without forking TalkingHead's
+// animation, cameras, audio, or viseme implementation.
+function talkingHeadRendererOptions(){
+  const target='new THREE.WebGLRenderer({ antialias: true, alpha: true })';
+  return {name:'talkinghead-renderer-options',enforce:'pre',transform(code,id){
+    if(!id.replaceAll('\\','/').includes('/@met4citizen/talkinghead/modules/talkinghead.mjs'))return;
+    if(!code.includes(target))throw Error('TalkingHead renderer options need review after dependency upgrade');
+    return {code:code.replace(target,"new THREE.WebGLRenderer({ antialias: this.opt.modelAntialias !== false, alpha: this.opt.modelAlpha !== false, powerPreference: 'high-performance' })"),map:null};
+  }};
+}
+export default defineConfig({base:'./',plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100}});

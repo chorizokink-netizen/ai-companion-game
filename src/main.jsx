@@ -13,7 +13,7 @@ import {personaFor} from '../shared/persona.mjs';
 import {VideoCall} from './VideoCall.jsx';
 import './style.css';
 import './ui/a11y.css';
-const Room=lazy(()=>import('./Room.jsx'));
+const Room=lazy(()=>import('./TalkingHeadScene.jsx'));
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('tykho:'+key))??fallback}catch{return fallback}};
 const save=(key,value)=>{try{localStorage.setItem('tykho:'+key,JSON.stringify(value))}catch{}};
 const lex={pl:{'Обери співрозмовника':'Wybierz rozmówcę','Лише один раз. Відеорозмова почнеться відразу.':'Tylko raz. Rozmowa zacznie się od razu.','Гру можна відкрити, лише якщо тобі є 18 років.':'Gra jest dostępna tylko dla osób pełnoletnich.'},

@@ -9,7 +9,7 @@ try{
  const b=name=>fresh.getByRole('button',{name,exact:true});
  await expect(b('Мені є 18')).toBeEnabled();
  expect(early.some(x=>/\.(?:glb|js|css)$/.test(x))).toBe(false);
- await fresh.route('**/assets/Room-*.js',async route=>{
+ await fresh.route('**/assets/TalkingHeadScene-*.js',async route=>{
   await new Promise(resolve=>setTimeout(resolve,1350));
   await route.continue();
  });
@@ -23,7 +23,7 @@ try{
  });
  expect(bytes).toBeGreaterThan(0);expect(bytes).toBeLessThanOrEqual(60000);
  await expect(fresh.locator('[data-avatar-ready=true] canvas')).toBeVisible({timeout:20000});
- await fresh.unroute('**/assets/Room-*.js');
+ await fresh.unroute('**/assets/TalkingHeadScene-*.js');
  await fresh.reload();
  await expect(fresh.locator('main[data-call-screen=active] h1')).toHaveText('Марк');
  await expect(fresh.locator('main[data-call-screen=character]')).toHaveCount(0);

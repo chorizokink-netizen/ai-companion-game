@@ -146,8 +146,8 @@ try{
    await b('Надіслати повідомлення').tap();
    await expect(caption).toContainText(replyText[1]);
    await expect.poll(()=>audioStarts.length).toBeGreaterThanOrEqual(2);
-   await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.some(frame=>frame.viseme==='A'&&frame.open>.035))).toBe(true);
-   await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.some(frame=>frame.viseme==='MBP'))).toBe(true);
+   await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.some(frame=>frame.viseme==='aa'&&frame.open>.035))).toBe(true);
+   await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.some(frame=>frame.viseme==='PP'))).toBe(true);
    await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:5000});
    await b('Увімкнути мікрофон').tap();
    await expect(active).toHaveAttribute('data-call-phase','listening');
