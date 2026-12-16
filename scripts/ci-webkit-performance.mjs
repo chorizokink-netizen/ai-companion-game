@@ -20,4 +20,5 @@ try{
       REVIEW_FPS_ENFORCE:'1',REVIEW_FPS_WARMUP_MS:'3500',REVIEW_FPS_SAMPLE_MS:'6000',
       REVIEW_FPS_OUT:`artifacts/fps-iphone-${label}.json`});
   }
+  await node('scripts/review-startup-order.mjs',{});
 }finally{server.kill()}
