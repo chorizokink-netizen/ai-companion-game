@@ -1,5 +1,5 @@
 import {preloadSelection} from './startup-preloads.js';
-import {fallbackPortrait,savedWardrobePortrait} from './call-poster.js';
+import {fallbackPortrait,posterBackdrop,savedWardrobePortrait} from './call-poster.js';
 import {registerPwa} from './pwa.js';
 import {uiLanguage} from './ui/preferences.js';
 
@@ -34,7 +34,9 @@ async function start(){
   const saved=previous?{gender:previous.gender==='male'?'male':'female',hair:previous.gender==='male'?'crop':'bob',outfit:'sport'}:null;
   const portrait=$('entry-portrait');
   portrait.onerror=()=>fallbackPortrait(portrait,saved);
-  portrait.src=savedWardrobePortrait(saved);
+  const src=savedWardrobePortrait(saved);
+  portrait.style.backgroundImage=posterBackdrop(src,saved).style?.backgroundImage??'';
+  portrait.src=src;
   preloadSelection(saved);
   stopPwa();
   // Start evaluating the engine in parallel with React for returning callers.

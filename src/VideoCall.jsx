@@ -9,7 +9,7 @@ import {speakLine,stopSpeech} from './ai/voice.js';
 import {crisisResources,defaultMemory,demoReply,language as messageLanguage,safetyFor,safetyRegion} from './ai/companion.js';
 import {checkCallServer,normaliseCallUrl} from './ai/call-settings.js';
 import {callTops,savedTop,saveTop,topGender,topLabels,validTop} from './call-top-options.js';
-import {fallbackPortrait,portraitSource,wardrobePortrait} from './call-poster.js';
+import {fallbackPortrait,portraitSource,posterBackdrop,wardrobePortrait} from './call-poster.js';
 import {createCallOrbit} from './call-orbit.js';
 import {personaFor} from '../shared/persona.mjs';
 import {browserCallFact,callReaction,nextSilencePrompt,readReaction,recallCallFact,requestsQuiet} from '../shared/call-life.mjs';
@@ -544,8 +544,9 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const reaction=caption?.reaction;
  const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,top,onTopChange,onTopError,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,waiting,streamTalking,top,topSex]);
  const connectionText={unset:copy[4],offline:copy[5],'server-demo':copy[6],checking:copy[7],online:copy[3]}[connection];
+ const fallbackSrc=screen==='active'?wardrobePortrait(avatar,top,choice?.id):portrait;
  const fallback=<img className="scene-startup-portrait call-portrait"
-   src={screen==='active'?wardrobePortrait(avatar,top,choice?.id):portrait}
+   src={fallbackSrc} {...posterBackdrop(fallbackSrc,avatar)}
    onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>;
  const controlsLabel={uk:'Керування дзвінком',pl:'Sterowanie połączeniem',en:'Call controls'}[language]??'Call controls';
  const textLabel={uk:'Написати повідомлення',pl:'Napisz wiadomość',en:'Write a message'}[language]??'Write a message';

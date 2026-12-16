@@ -2,8 +2,14 @@ import {webkit,devices,expect} from '@playwright/test';
 const browser=await webkit.launch();
 const url=process.env.REVIEW_URL||'http://127.0.0.1:4173/ai-companion-game/';
 try{
- const fresh=await browser.newPage({...devices['iPhone SE'],locale:'uk-UA',serviceWorkers:'block'});
+ const fresh=await browser.newPage({...devices['iPhone SE'],locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});
+ await fresh.addInitScript(()=>{Date.prototype.getHours=()=>19});
  const early=[];
+ // Even a slow exact-wardrobe image must leave an embedded still visible.
+ await fresh.route(/\/posters\/.*\.webp/,async route=>{
+  await new Promise(resolve=>setTimeout(resolve,2200));
+  await route.continue();
+ });
  fresh.on('request',req=>early.push(new URL(req.url()).pathname));
  await fresh.goto(url);
  const b=name=>fresh.getByRole('button',{name,exact:true});
@@ -18,17 +24,18 @@ try{
  await b('Марко').tap();
  await expect(fresh.locator('.call-portrait')).toBeVisible();
  const bytes=await fresh.locator('.call-portrait').evaluate(image=>{
-  const raw=image.src.split(',')[1]||'';
-  return image.src.startsWith('data:image/webp;base64,')?atob(raw).length:0;
+  const shown=image.src.startsWith('data:')?image.src:getComputedStyle(image).backgroundImage;
+  const raw=shown.match(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/)?.[1];
+  return raw?atob(raw).length:0;
  });
  expect(bytes).toBeGreaterThan(0);expect(bytes).toBeLessThanOrEqual(60000);
  await expect(fresh.locator('[data-avatar-ready=true] canvas')).toBeVisible({timeout:20000});
  await fresh.unroute('**/assets/TalkingHeadScene-*.js');
+ await fresh.unroute(/\/posters\/.*\.webp/);
  await fresh.reload();
  await expect(fresh.locator('main[data-call-screen=active] .video-call-surface')).toBeVisible();
  await expect(fresh.locator('main[data-call-screen=character]')).toHaveCount(0);
  await expect(fresh.locator('[data-scene-ready=true] canvas')).toBeVisible({timeout:20000});
- const first=await fresh.evaluate(()=>performance.getEntriesByName('tykho:avatar-first-frame')[0]?.startTime);
- expect(first).toBeGreaterThan(0);
+ await expect.poll(()=>fresh.evaluate(()=>performance.getEntriesByName('tykho:avatar-first-frame')[0]?.startTime??0)).toBeGreaterThan(0);
  console.log('Consent kept independent of JS/models; inline WebP call portrait, real 3D frame and direct returning call verified.');
 }finally{await browser.close()}

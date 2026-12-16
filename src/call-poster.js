@@ -47,3 +47,10 @@ export function fallbackPortrait(img,avatar){
   const fallback=portraitSource(avatar);
   if(img.src!==fallback)img.src=fallback;
 }
+
+// An embedded still remains visible even if the exact outfit image is
+// waiting on a cold network request.
+export function posterBackdrop(src,avatar){
+  const base=portraitSource(avatar);
+  return src===base?{}:{'data-poster-kind':'wardrobe',style:{backgroundImage:'url("'+base+'")'}};
+}

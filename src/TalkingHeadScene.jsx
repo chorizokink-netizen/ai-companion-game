@@ -11,7 +11,7 @@ import {callBackdrop,callRoomLighting} from './call-backdrop.js';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
-import {fallbackPortrait,wardrobePortrait} from './call-poster.js';
+import {fallbackPortrait,posterBackdrop,wardrobePortrait} from './call-poster.js';
 import {callHairRestInverse,createCallHairStage} from './call-hair.js';
 import {createCallIdle} from './call-idle.js';
 import './talking-head.css';
@@ -606,6 +606,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        img.style.visibility='hidden';
      }}/>}
    <div className="talking-head-canvas" ref={mount}/>
-   <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={poster.current} onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>
+   <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={poster.current} {...posterBackdrop(poster.current,avatar)} onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>
  </div>;
 }
