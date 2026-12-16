@@ -31,13 +31,14 @@ try{
  for(const profile of profiles){
    const page=await browser.newPage({...devices[profile],locale:'uk-UA',serviceWorkers:'block'});
    const errors=[],turns=[],audioStarts=[];
+   let returning=false;
    page.on('pageerror',error=>errors.push(String(error)));
    page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
    await page.route(endpoint+'/**',async route=>{
      const request=route.request(),path=new URL(request.url()).pathname;
      const headers={'access-control-allow-origin':new URL(site).origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'Content-Type, Authorization'};
      if(request.method()==='OPTIONS')return route.fulfill({status:204,headers});
-     if(path==='/api/health')return route.fulfill({status:200,headers,json:{ok:true,mode:'live'}});
+     if(path==='/api/health')return route.fulfill({status:200,headers,json:{ok:true,mode:returning?'demo':'live'}});
      expect(path).toBe('/api/call/turn');
      const body=request.postDataJSON();
      expect(body.adultConfirmed).toBe(true);
@@ -48,7 +49,7 @@ try{
      const payload=[{type:'start',version:1,language:'uk',crisis:false},
        {type:'sentence',seq:0,text:replyText[callIndex]},
        {type:'audio',seq:0,engine:'fixture',audio:{mimeType:'audio/wav',base64:wav64},visemes:[{atMs:0,id:'A'},{atMs:980,id:'MBP'},{atMs:2550,id:'SIL'}]},
-       {type:'done',sentences:1,mode:'live'}].map(value=>JSON.stringify(value)).join('\n')+'\n';
+       {type:'done',sentences:1,mode:returning?'local':'live'}].map(value=>JSON.stringify(value)).join('\n')+'\n';
      return route.fulfill({status:200,headers,contentType:'application/x-ndjson',body:payload});
    });
    await page.exposeFunction('recordCallStart',()=>audioStarts.push(Date.now()));
@@ -193,16 +194,19 @@ try{
    await expect(b('Подзвонити знову')).toBeVisible();
    expect(await page.evaluate(()=>callTest.tracksStopped)).toBe(1);
    expect(errors).toEqual([]);
+   returning=true;
    await page.reload();
    await expect(active).toBeVisible({timeout:3000});
    await expect(caption).toContainText(replyText[0]);
-   await expect(active).toHaveAttribute('data-call-connection','online');
+   await expect(active).toHaveAttribute('data-call-connection','server-demo');
    await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toHaveCount(0);
    await expect(b('Подзвонити знову')).toHaveCount(0);
    await expect(canvas).toBeVisible({timeout:20000});
    await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-first-frame').length>0);
    const returnWaveMs=await page.evaluate(()=>Math.round(performance.getEntriesByName('tykho:wave-first-frame')[0].startTime));
    console.log(JSON.stringify({profile,...entered,returnWaveMs,audio:'HTTPS WAV fixture; local speech stub'}));
+   await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:6000});
+   await expect(active).toHaveAttribute('data-call-connection','server-demo');
    expect(turns).toHaveLength(4);
    expect(turns[3].callId).not.toBe(turns[0].callId);
    expect(errors).toEqual([]);

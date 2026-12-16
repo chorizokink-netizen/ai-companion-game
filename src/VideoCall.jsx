@@ -124,7 +124,10 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
            }
          });
          if(!valid())return;
-         setConnection(result?.mode==='demo'?'server-demo':'online');
+         // A deterministic greeting may be marked "local" on either a demo
+         // or a model-backed server. Keep the known mode until a model turn.
+         if(result?.mode==='demo')setConnection('server-demo');
+         else if(result?.mode==='live')setConnection('online');
          if(!opening&&!serverBlocked&&!serverCrisis&&sentences.length)c.history=[...c.history,{role:'user',content:phrase},{role:'assistant',content:sentences.join(' ')}].slice(-8);
          if(!sentences.length)throw Error('Empty call turn');
          return;
