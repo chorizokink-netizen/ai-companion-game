@@ -1,0 +1,128 @@
+{
+  "browser": "Playwright Chromium",
+  "viewport": [
+    390,
+    844
+  ],
+  "scenes": [
+    {
+      "kind": "woman",
+      "bytes": 2848612,
+      "files": {
+        "call-grain-v26.webp": 2164,
+        "call-room-v26.webp": 27790,
+        "call-motion-v26.glb": 176312,
+        "visemes-v24.glb": 133176,
+        "call-face-woman-v24.webp": 509288,
+        "call-expressions-woman-v26.glb": 146224,
+        "call-surface-woman-v25.json": 35702,
+        "outfit-woman-sport.glb": 436952,
+        "woman.glb": 1381004
+      },
+      "frames": [
+        {
+          "name": "woman-hello.jpg",
+          "viseme": "Rest",
+          "motion": "call_hello"
+        },
+        {
+          "name": "woman-listen-nod.jpg",
+          "viseme": "Rest",
+          "motion": "call_nod"
+        },
+        {
+          "name": "woman-listen-mhm.jpg",
+          "viseme": "Rest",
+          "motion": "call_mhm"
+        },
+        {
+          "name": "woman-listen-surprise.jpg",
+          "viseme": "Rest",
+          "motion": "call_surprise"
+        },
+        {
+          "name": "woman-thinking.jpg",
+          "viseme": "Rest",
+          "motion": "call_think"
+        },
+        {
+          "name": "woman-cheek.jpg",
+          "viseme": "Rest",
+          "motion": "call_cheek"
+        },
+        {
+          "name": "woman-bye.jpg",
+          "viseme": "Rest",
+          "motion": "call_bye"
+        },
+        {
+          "name": "woman-hair.jpg",
+          "viseme": "Rest",
+          "motion": "call_hair"
+        }
+      ],
+      "samples": [],
+      "errors": []
+    },
+    {
+      "kind": "man",
+      "bytes": 2938131,
+      "files": {
+        "call-room-v26.webp": 27790,
+        "call-grain-v26.webp": 2164,
+        "call-motion-v26.glb": 176312,
+        "call-brow-fibres-v25.png": 87562,
+        "call-face-man-v24.webp": 527086,
+        "call-expressions-man-v26.glb": 101032,
+        "call-surface-man-v25.json": 56969,
+        "visemes-v24.glb": 133176,
+        "outfit-man-sport.glb": 487612,
+        "man.glb": 1338428
+      },
+      "frames": [
+        {
+          "name": "man-hello.jpg",
+          "viseme": "Rest",
+          "motion": "call_hello"
+        },
+        {
+          "name": "man-listen-nod.jpg",
+          "viseme": "Rest",
+          "motion": "call_nod"
+        },
+        {
+          "name": "man-listen-mhm.jpg",
+          "viseme": "Rest",
+          "motion": "call_mhm"
+        },
+        {
+          "name": "man-listen-surprise.jpg",
+          "viseme": "Rest",
+          "motion": "call_surprise"
+        },
+        {
+          "name": "man-thinking.jpg",
+          "viseme": "Rest",
+          "motion": "call_think"
+        },
+        {
+          "name": "man-cheek.jpg",
+          "viseme": "Rest",
+          "motion": "call_cheek"
+        },
+        {
+          "name": "man-bye.jpg",
+          "viseme": "Rest",
+          "motion": "call_bye"
+        },
+        {
+          "name": "man-hair.jpg",
+          "viseme": "Rest",
+          "motion": "call_hair"
+        }
+      ],
+      "samples": [],
+      "errors": []
+    }
+  ]
+}

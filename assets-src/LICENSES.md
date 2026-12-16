@@ -242,3 +242,9 @@ blender -b --factory-startup --threads 3 --python-exit-code 1 \
   --python assets-src/characters/call_surface_v25.py -- /tmp/call-v25-input.json public/models
 python assets-src/manifest-call-v25.py
 ```
+
+## v26 Video-call gestures and camera plate (CC0 1.0)
+
+- `public/models/activities/call-motion-v26.glb`: original animation authored in Blender from the existing CC0 rig; no imported motion.
+- `public/models/call-room-v26.webp`: original render of the existing CC0 `room.blend`, with lens defocus and warm practical light.
+- `public/models/call-grain-v26.webp`: original deterministic Blender sensor-grain tile.

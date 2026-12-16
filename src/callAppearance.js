@@ -2,16 +2,21 @@ import {BufferAttribute} from 'three'
 
 /** Screen-space cut before skinning. The common vertex/Morph UV address stays
  * intact so fitted outfits, sparse expressions, skin colors and ageing agree. */
-export function upperBodyGeometry(geometry,limit=1.19){
+export function upperBodyGeometry(geometry,limit=1.19,arms=new Set()){
   const pos=geometry.getAttribute('position'),index=geometry.getIndex()
   if(!pos||!index)return geometry
+  const joints=geometry.getAttribute('skinIndex'),weights=geometry.getAttribute('skinWeight')
+  const arm=new Uint8Array(pos.count)
+  if(arms.size&&joints&&weights)for(let v=0;v<pos.count;v++){
+    for(let i=0;i<4;i++)if(arms.has(joints.getComponent(v,i))&&weights.getComponent(v,i)>.16){arm[v]=1;break}
+  }
   const indices=[],groups=geometry.groups.length?geometry.groups:[{start:0,count:index.count,materialIndex:0}]
   const output=[]
   for(const g of groups){
     const from=indices.length
     for(let i=g.start;i+2<g.start+g.count;i+=3){
       const a=index.getX(i),b=index.getX(i+1),c=index.getX(i+2)
-      if(Math.max(pos.getY(a),pos.getY(b),pos.getY(c))>=limit)indices.push(a,b,c)
+      if(Math.max(pos.getY(a),pos.getY(b),pos.getY(c))>=limit||arm[a]||arm[b]||arm[c])indices.push(a,b,c)
     }
     output.push([from,indices.length-from,g.materialIndex])
   }
