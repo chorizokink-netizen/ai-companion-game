@@ -80,7 +80,7 @@ async function qr(python,link) {
     child.once('exit',code=>code===0?ok():no(Error('QR display failed')));
   });
 }
-let temp;
+let temp,secret='',tunnelAddress='';
 try{
   const ollamaExe=need('QUIET_CALL_OLLAMA_EXE');
   const python=need('QUIET_CALL_PYTHON_EXE');
@@ -112,7 +112,7 @@ try{
       messages:[{role:'user',content:'Привіт!'}]})},75000);
   if(!warmed.ok)throw Error('Gemma warmup failed: HTTP '+warmed.status);
   await warmed.json();
-  const token=randomBytes(32).toString('base64url');
+  const token=secret=randomBytes(32).toString('base64url');
   const port=await freePort();
   const local='http://127.0.0.1:'+port;
   const server=start(process.execPath,['server/index.mjs'],'call server',{
@@ -151,6 +151,7 @@ try{
   await cloud.ready;
   await until('Cloudflare Quick Tunnel',async()=>{ensureRunning(cloud,'Cloudflare Tunnel');return Boolean(tunnel)},60000);
   await until('public HTTPS health',async()=>{ensureRunning(cloud,'Cloudflare Tunnel');return ready(tunnel)},60000);
+  tunnelAddress=tunnel;
   const link=displayLink(tunnel,token);
   if(qa){
     // Developer acceptance tests use synthetic text and close both processes upon completion.
@@ -166,7 +167,7 @@ try{
     if(gone!==null&&!stop.signal.aborted)throw Error(gone+' stopped; open the launcher again and scan the new QR.');
   }
 }catch(e){
-  if(!stop.signal.aborted){console.error(e.message);process.exitCode=1}
+  if(!stop.signal.aborted){let message=String(e?.message||e); if(secret)message=message.replaceAll(secret,'[pairing key]'); if(tunnelAddress)message=message.replaceAll(tunnelAddress,'[tunnel]'); console.error(message);process.exitCode=1}
 }finally{
   await cleanup(temp);
 }

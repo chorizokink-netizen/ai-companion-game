@@ -103,7 +103,7 @@ async function webSmoke({tunnel,link,site}){
       };
       const start=AudioBufferSourceNode.prototype.start;
       AudioBufferSourceNode.prototype.start=function(at,...args){
-        if(mark.submitted&&this.buffer)mark.playing.push(performance.now()+Math.max(0,(at||0)-this.context.currentTime)*1000);
+        if(mark.submitted&&this.buffer?.duration>.15)mark.playing.push(performance.now()+Math.max(0,(at||0)-this.context.currentTime)*1000);
         return start.call(this,at,...args);
       };
     });
@@ -126,6 +126,7 @@ async function webSmoke({tunnel,link,site}){
     await expect(active.or(accept).first()).toBeVisible();
     if(await accept.isVisible())await accept.tap();
     await expect(active).toBeVisible();
+    await expect(page.locator('.companion-canvas[data-call-scene=true][data-scene-ready=true] canvas')).toBeVisible({timeout:45000});
     const form=page.locator('.video-call-form');
     const timings=[];
     for(const text of ['Привіт! Як минає твій день?','Сьогодні я дуже радію.','Мені вдалося закінчити малюнок.']){
