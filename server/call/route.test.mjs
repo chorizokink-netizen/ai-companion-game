@@ -4,6 +4,7 @@ import { once } from 'node:events';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { callLifeLines } from '../../shared/fixtures/call-life.mjs';
 import { createApp, configFromEnv } from '../index.mjs';
 
 const stubAudio = {engine:'browser',audio:null,durationMs:null,timing:'none',visemes:[]};
@@ -327,4 +328,22 @@ test('call entry warm-up is authenticated and deduplicates Ollama loading', asyn
   }
   assert.equal(modelLoads,1);
   assert.ok(piperLoads>=1);
+});
+
+test('call-life: ten HTTP replies carry bounded expression metadata, and recall a generic plan',async t=>{
+  const {post,end}=await start(t);
+  const callId='c'.repeat(32),headers={'X-Memory-Key':key};
+  for(const [text,mood,gesture] of callLifeLines){
+    const frames=(await all(post(input(text,{callId}),headers))).filter(e=>e.type==='sentence');
+    assert.ok(frames.length,text);
+    if(mood)assert.equal(frames[0].mood,mood,text);
+    if(gesture!==undefined)assert.equal(frames[0].gesture??null,gesture,text);
+    assert.ok(frames.every(e=>e.mood===frames[0].mood));
+    assert.ok(frames.slice(1).every(e=>e.gesture===undefined));
+  }
+  await all(post(input('Планую намалювати море.',{callId:'e'.repeat(32)}),headers));
+  await end('e'.repeat(32),key);
+  const greeting=owner=>all(post(input('Привіт!',{callId:'d'.repeat(32),opening:true}),{'X-Memory-Key':owner}));
+  assert.match(reply(await greeting(key)),/намалювати море/u);
+  assert.doesNotMatch(reply(await greeting(other)),/намалювати море/u);
 });

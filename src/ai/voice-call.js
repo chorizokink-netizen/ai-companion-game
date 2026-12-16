@@ -43,7 +43,7 @@ export function resemblesCallEcho(transcript,spoken){
  * sending, and should ignore awaited replies after end(). No recording begins
  * before accept({microphone:true}) or setMicrophone(true) from a user gesture. */
 export function createVoiceCall({
-  lang='uk',host=globalThis.window,onState=()=>{},onUtterance=()=>{},onInterrupt=()=>{},
+  lang='uk',host=globalThis.window,onState=()=>{},onUtterance=()=>{},onInterrupt=()=>{},onHumanActivity=()=>{},
   clock=browserClock,audio=synthesis,canTranscribe=()=>false,transcribe,openMic=openCallMic,
 }={}){
   let state=initial, session=null, serverMic=null, retry=null, output=null, external=null, lastOutput=null;
@@ -60,12 +60,14 @@ export function createVoiceCall({
   function detach(run,abort=false){
     if(session!==run)return;
     session=null;
+    if(run.speech)onHumanActivity(false);
     clock.clearTimeout(run.timer);
     const r=run.recognizer;
-    r.onstart=r.onaudiostart=r.onaudioend=r.onspeechstart=r.onresult=r.onerror=r.onend=null;
+    r.onstart=r.onaudiostart=r.onaudioend=r.onspeechstart=r.onspeechend=r.onresult=r.onerror=r.onend=null;
     if(abort)try{r.abort()}catch{}
   }
   function stopServerMic(){
+    if(serverMic?.speech||serverMic?.turn)onHumanActivity(false);
     serverMic?.abort.abort();
     serverMic=null;
   }
@@ -91,23 +93,27 @@ export function createVoiceCall({
       isPlaying:()=>!!external||!!output?.started,
       onStart(){
         if(serverMic!==run)return;
+        run.speech=true;onHumanActivity(true);
         run.echo=echoAtSpeechStart();
         run.turn?.abort();
+        run.turn=null;
         interruptInternal();
         onInterrupt();
       },
+      onQuiet(){if(serverMic===run){run.speech=false;onHumanActivity(false)}},
       onAudio(wave,timing){
         if(serverMic!==run)return;
         run.turn?.abort();
         const turn=new AbortController();
         const echo=run.echo;
-        run.turn=turn;
+        run.turn=turn;run.speech=false;
         const signal=AbortSignal.any([turn.signal,run.abort.signal]);
         void Promise.resolve().then(()=>transcribe(wave,{signal})).then(text=>{
           if(serverMic===run&&!signal.aborted&&text&&(!echo||!resemblesCallEcho(text,echo))){
             onUtterance(text,timing);
           }
-        }).catch(()=>{if(serverMic===run&&!signal.aborted)textOnly('service-unavailable')});
+        }).catch(()=>{if(serverMic===run&&!signal.aborted)textOnly('service-unavailable')})
+          .finally(()=>{if(serverMic===run&&run.turn===turn){run.turn=null;onHumanActivity(false)}});
       },
     }).then(()=>{
       if(serverMic===run)update({listening:true,recognition:'server-listening',error:null});
@@ -162,11 +168,13 @@ export function createVoiceCall({
     };
     r.onspeechstart=()=>{
       if(session!==run)return;
+      run.speech=true;onHumanActivity(true);
       run.echo=echoAtSpeechStart();
       // Stop on detected speech without waiting for a final transcription.
       interruptInternal();
       onInterrupt();
     };
+    r.onspeechend=()=>{if(session===run){run.speech=false;onHumanActivity(false)}};
     r.onresult=event=>{
       if(session!==run)return;
       const finals=[];
@@ -178,6 +186,7 @@ export function createVoiceCall({
         if(text)finals.push(text);
       }
       if(!finals.length)return;
+      run.speech=false;onHumanActivity(false);
       const echo=run.echo??echoAtSpeechStart();
       run.echo=null;
       const text=finals.filter(line=>!echo||!resemblesCallEcho(line,echo)).join(' ').slice(0,800);

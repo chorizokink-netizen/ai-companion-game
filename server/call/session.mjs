@@ -1,3 +1,4 @@
+import { recallCallFact } from '../../shared/call-life.mjs';
 import { isSafeFact } from '../../shared/profile-facts.mjs';
 
 export const validCallId = id => typeof id === 'string' && /^[a-f0-9]{32}$/u.test(id);
@@ -75,8 +76,9 @@ export function recentCallCue(message, facts, language, now = Date.now()) {
       [/переїзд|переїж|moved|moving|przeprowadz/iu, {uk:'Як справи з переїздом?',pl:'Jak tam przeprowadzka?',en:'How’s the move going?'}],
     ];
     const q=topics.find(([re])=>re.test(detail.text))?.[1][language];
-    return {kind:detail.kind,text:detail.text,...(opening && q ? {reply:q} : {})};
+    return {kind:detail.kind,text:detail.text,...(opening ? {reply:q || recallCallFact(detail,language,now) || undefined} : {})};
   }
-  const mood=recent.find(f=>f.kind==='mood');
-  return mood ? {kind:'mood',text:mood.text} : undefined;
+  const fact=recent.find(f=>f.kind==='interest'||f.kind==='mood') ?? recent.find(f=>f.kind==='name');
+  const reply=opening&&recallCallFact(fact,language,now);
+  return fact ? {kind:fact.kind,text:fact.text,...(reply?{reply}:{})} : undefined;
 }

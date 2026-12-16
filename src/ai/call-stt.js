@@ -22,7 +22,7 @@ export function callWav(frames,sourceRate){
   return wave;
 }
 
-export function callVoiceGate({onStart,onEnd,isPlaying=()=>false}){
+export function callVoiceGate({onStart,onEnd,onQuiet=()=>{},isPlaying=()=>false}){
   let noise=.002, lead=[], speech=null, attack=0, release=0, voiced=0;
   return {push(frame){
     let energy=0;for(let i=0;i<frame.length;i++)energy+=frame[i]*frame[i];
@@ -42,7 +42,7 @@ export function callVoiceGate({onStart,onEnd,isPlaying=()=>false}){
       speech=null;lead=[];attack=0;release=0;voiced=0;
       // Stop playback at speech onset, but don't upload an isolated click.
       // Wait out the pause while keeping only a short tail in the uploaded WAV.
-      if(audible)onEnd(ended,quietMs);
+      if(audible)onEnd(ended,quietMs);else onQuiet();
     }
   }};
 }
@@ -61,7 +61,7 @@ export async function transcribeCallWav(config,wave,{signal,fetchImpl=fetch}={})
   return data.transcript.trim().slice(0,800);
 }
 
-export async function openCallMic(host,{signal,onStart,onAudio,isPlaying}){
+export async function openCallMic(host,{signal,onStart,onAudio,onQuiet,isPlaying}){
   const AudioContext=host?.AudioContext||host?.webkitAudioContext;
   const WorkletNode=host?.AudioWorkletNode;
   if(!AudioContext||!WorkletNode||!host.navigator?.mediaDevices?.getUserMedia)throw Error('Microphone capture unavailable');
@@ -88,7 +88,7 @@ export async function openCallMic(host,{signal,onStart,onAudio,isPlaying}){
     source=ctx.createMediaStreamSource(stream);
     node=new WorkletNode(ctx,'call-pcm',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],
       processorOptions:{size:Math.round(ctx.sampleRate*BLOCK_MS/1000)}});
-    const gate=callVoiceGate({onStart,onEnd:(frames,quietMs)=>onAudio(callWav(frames,ctx.sampleRate),{speechEndedAt:performance.now()-quietMs}),isPlaying});
+    const gate=callVoiceGate({onStart,onQuiet,onEnd:(frames,quietMs)=>onAudio(callWav(frames,ctx.sampleRate),{speechEndedAt:performance.now()-quietMs}),isPlaying});
     node.port.onmessage=event=>{if(!closed)gate.push(new Float32Array(event.data))};
     quiet=ctx.createGain();quiet.gain.value=0;
     source.connect(node).connect(quiet).connect(ctx.destination);

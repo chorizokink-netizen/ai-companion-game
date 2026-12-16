@@ -42,7 +42,7 @@ const plan = /(?:^|(?<=[.!?;]\s))(?:(?:я\s+)?планую|(?:на\s+)?(?:зав
 const change = /(?:^|(?<=[.!?;]\s))(?:(?:я\s+)?(?:пройш(?:ов|ла) співбесіду|отрима(?:в|ла) роботу|скла(?:в|ла) іспит)|(?:я\s+)?сьогодні\s+(?:побачив|побачила|підписав|підписала)|i (?:passed|got the job)|zda(?:łem|łam))[^!?.;\n]{0,88}/giu;
 export function callFacts(message) {
   const clean = message.normalize('NFKC');
-  const facts = extractFacts(clean).filter(f => ['name','event'].includes(f.kind) && !reinforcingDependency(f.text));
+  const facts = extractFacts(clean).filter(f => ['name','event','interest'].includes(f.kind) && !reinforcingDependency(f.text));
   for (const [kind,re] of [['plan',plan],['event',change]]) {
     for (const match of [...clean.matchAll(re)].slice(-2)) {
       const text=match[0].trim();
@@ -75,7 +75,8 @@ export function callContext(input, message, language, facts, fresh, memoryCue) {
   }
   if (!deterministic && ['flirt','hostility'].includes(intent)) deterministic=baseline();
   if (!deterministic && fresh.some(f=>f.kind==='name')) deterministic=baseline();
-  if (!deterministic) deterministic=personaReply(message,input.companion?.gender,language) || memoryCue?.reply;
+  if (!deterministic) deterministic=memoryCue?.reply || personaReply(message,input.companion?.gender,language);
+  if (!deterministic && input.opening===true) deterministic={uk:'Привіт! Як пройшов твій день?',pl:'Cześć! Jak minął ci dzień?',en:'Hi! How has your day been?'}[language];
   const cue=memoryCue ? {kind:memoryCue.kind,text:memoryCue.kind==='mood' ? moodCopy[language][memoryCue.text] : memoryCue.text} : undefined;
   const persona={
     gender:input.companion?.gender,language,scene:activity.id==='room'?'':activity.scene,memoryCue:cue,

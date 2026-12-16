@@ -40,7 +40,7 @@ Use `start.resources` (structured labels, numbers and tel links) immediately for
 | Type | Payload |
 | --- | --- |
 | `start` | `version:1`, `language`, `crisis`, optional `resources`, optional `blocked` (`sexual` / `underage`) |
-| `sentence` | `seq`, `text` |
+| `sentence` | sequence, text, mood (neutral / happy / sad / surprised / thinking), and optional first-sentence gesture (nod / wave / shrug) |
 | `audio` | `seq` and the [voice payload](./visemes.md), including `engine`, `audio`, `visemes`, `durationMs`, `timing` |
 | `done` | `mode` (`live`, `demo`, `local`), `sentences`, optional `fallback` (`latency` or `provider`) |
 | `error` | `code` (after headers); disconnects can also truncate a stream |
@@ -66,7 +66,7 @@ With a `callId` the server stages up to 12 explicit facts (one current name, one
 plans and events) in RAM, not the transcript. `POST /api/call/end` with `{ "callId": "..." }`,
 the same credentials and memory key commits this short summary to SQLite; duplicate requests
 do not re-add it. Unfinished sessions expire after 30 minutes idle and do not persist.
-A next-call greeting can recall at most one recent detail without assuming whether a plan happened.
+An opening turn (opening: true) can recall at most one recent detail without assuming whether a plan happened. Browser demo mode keeps at most one short, explicit detail on this device and does not upload it. Call settings (after hanging up) let the player disable or clear browser memory and explicitly enable or clear server memory.
 The existing `/api/memory` listing and deletion include these facts; deletion invalidates pending writes.
 Clients that omit `callId` retain the v1 opt-in turn-at-a-time behavior during migration.
 The safety detector is heuristic, not a medical assessment or an emergency service. Never imply that
