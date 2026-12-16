@@ -1,7 +1,7 @@
 import {Mesh,NoBlending,OrthographicCamera,PlaneGeometry,Scene,ShaderMaterial,Vector2,WebGLRenderTarget} from 'three';
 
 export const BODY_DPR=1;
-export const FACE_DPRS=[1.5,1.25];
+export const FACE_DPRS=Object.freeze([1,1.25,1.5,1.75,2]);
 export const FOCUS=.63;
 
 // The width and height are CSS pixels. Both cameras share the original
@@ -13,16 +13,24 @@ export function portraitBands(width,height,ratio,split=true) {
 }
 
 export function portraitBudget() {
- let tier=0,since,last=0,frames=0;
+ let tier=2,since,last,frames=0,fastWindows=0;
  return {
   get ratio(){return FACE_DPRS[tier]},
+  reset(){since=last=undefined;frames=fastWindows=0},
   frame(now,interruption=false){
-   if(interruption||since===undefined||now-last>1000){since=last=now;frames=0;return false}
+   if(interruption||since===undefined||now-last>1000){
+    this.reset();since=last=now;return false;
+   }
    last=now;frames++;
    if(now-since<2000)return false;
    const fps=1000*frames/(now-since);
    frames=0;since=now;
-   if(fps<28&&tier<FACE_DPRS.length-1){tier++;return true}
+   if(fps<28){
+    fastWindows=0;
+    if(tier>0){tier--;return true}
+   }else if(fps>=55){
+    if(++fastWindows>=2&&tier<FACE_DPRS.length-1){fastWindows=0;tier++;return true}
+   }else fastWindows=0;
    return false;
   }
  };

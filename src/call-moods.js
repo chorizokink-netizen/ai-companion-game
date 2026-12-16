@@ -4,7 +4,6 @@ const intensity={neutral:0,happy:.96,sad:.95,surprised:.97,thinking:.95};
 const shape={happy:CALL_EXPRESSION_TARGETS[0],sad:CALL_EXPRESSION_TARGETS[1],
  surprised:CALL_EXPRESSION_TARGETS[2],thinking:CALL_EXPRESSION_TARGETS[3]};
 const jaw={happy:.13,surprised:.37};
-const gaze={happy:[.04,null],sad:[.28,0],surprised:[0,0],thinking:[-.36,-.44]};
 const aliases={warm:'neutral',concerned:'sad',thoughtful:'thinking'};
 export function callMood(emotion) {
  const mood=Object.hasOwn(aliases,emotion)?aliases[emotion]:emotion;
@@ -32,9 +31,6 @@ export function installCallMoods(head) {
 export function applyCallMood(head,phase,emotion) {
  const mood=phase==='thinking'?'thinking':callMood(emotion);
  if(head.moodName!==mood)head.setMood(mood);
- const eyes=gaze[mood];
- head.setFixedValue('eyesRotateX',eyes?.[0]??null);
- head.setFixedValue('eyesRotateY',eyes?.[1]??null);
  const mouth=(jaw[mood]??0)*(phase==='speaking'?.20:1);
  if(head.getBaselineValue('jawOpen')!==mouth)head.setBaselineValue('jawOpen',mouth);
  const expression=shape[mood];

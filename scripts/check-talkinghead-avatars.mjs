@@ -81,7 +81,7 @@ for(const cast of ['mira','marko']){
   const eyes=meshes.find(n=>n.getName().endsWith('_Eyes'))
   for(const node of [skin,teeth,tongue]){
     assert.deepEqual([...node.getMesh().getExtras().targetNames].sort(),
-      node===skin?[...names,...CALL_EXPRESSION_TARGETS].sort():names)
+      node===skin?[...names,...CALL_EXPRESSION_TARGETS].sort():node===teeth?[...names,'callSurpriseV7'].sort():names)
     for(const n of ['viseme_aa','viseme_O','viseme_PP'])assert.ok(delta(node,n)>.001,n+' flat on '+node.getName())
   }
   for(const n of CALL_EXPRESSION_TARGETS)assert.ok(delta(skin,n)>.001,n+' flat on '+cast)
@@ -95,7 +95,14 @@ for(const cast of ['mira','marko']){
   assert.equal(roots.getMaterial().getAlphaMode(),'BLEND')
   assert.equal(colors.getElementSize(),4)
   assert.ok(new Set(colors.getArray().filter((_,i)=>i%4===3)).size>16,'root coverage has no soft falloff')
-  const dentition=teeth.getMesh().listPrimitives()[0].getAttribute('COLOR_0')
+  const dentalMesh=teeth.getMesh(), dentalPrimitive=dentalMesh.listPrimitives()[0]
+  const dentalPose=dentalPrimitive.listTargets()[dentalMesh.getExtras().targetNames.indexOf('callSurpriseV7')].getAttribute('POSITION').getArray()
+  const dentalJaw=dentalPrimitive.listTargets()[dentalMesh.getExtras().targetNames.indexOf('jawOpen')].getAttribute('POSITION').getArray()
+  const verticalMoves=Array.from(dentalPose).map((v,i)=>.97*v+.37*dentalJaw[i]).filter((_,i)=>i%3===1)
+  assert.ok(Math.min(...verticalMoves)<-.006&&Math.max(...verticalMoves)>.00065,'upper/lower separation in surprise')
+  assert.equal(new Set(Array.from(dentalJaw).filter((_,i)=>i%3===1).map(x=>Math.round(x*100000))).size,2,
+    'each arch must move rigidly with the jaw instead of stretching its crowns')
+  const dentition=dentalPrimitive.getAttribute('COLOR_0')
   assert.ok(dentition&&dentition.getCount()>650,'missing shaded enamel and gingiva')
   const palette=dentition.getArray(), channels=dentition.getElementSize()
   let colorsOfTeeth=new Set(), gingiva=0
@@ -120,6 +127,7 @@ for(const cast of ['mira','marko']){
   if(cast==='mira')assert.ok(nodes.get('Mira_Scalp_Lining')?.getSkin(),'missing fitted crown lining')
   assert.ok(meshes.some(n=>n.getName().startsWith('Outfit_')&&n.getSkin()))
   audit.push({cast,bytes:payload.length,sha256:createHash('sha256').update(payload).digest('hex'),
+    dentalSurpriseVerticalMm:[Math.round(Math.min(...verticalMoves)*10000)/10,Math.round(Math.max(...verticalMoves)*10000)/10],
     skin:{roughness:skinMaterial.getRoughnessFactor(),metalness:skinMaterial.getMetallicFactor(),normalScale:skinMaterial.getNormalScale(),emissive:skinMaterial.getEmissiveFactor()},
     hairAlpha:groom.map(m=>({mode:m.getAlphaMode(),cutoff:m.getAlphaMode()==='MASK'?m.getAlphaCutoff():null})),
     articulation:articulation(skin,cast),mixamoBoneCount:bones.length,referenceWorldBasisMaxDegrees:angle,morphCounts:{arkit:weights.length,oculus:visemes.length,callExpression:CALL_EXPRESSION_TARGETS.length},

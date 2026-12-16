@@ -69,7 +69,7 @@ try{
         await expect.poll(()=>frame.evaluate(el=>el.__callExpression?.browInnerUp??0)).toBeGreaterThan(.13);
       }
       if(gesture==='wave'||gesture==='shrug'){
-        if(!process.env.CALL_LIFE_URL)await expect.poll(()=>frame.evaluate(el=>el.__callExpression?.view)).toBe('upper');
+        if(!process.env.CALL_LIFE_URL)await expect.poll(()=>frame.evaluate(el=>el.__callExpression?.view)).toBe('head');
         await delay(gesture==='wave'?630:260);
       }
       await page.screenshot({path:shots+'/'+shot+'.png',scale:'css',style:'#clean-call-controls{visibility:hidden}'});

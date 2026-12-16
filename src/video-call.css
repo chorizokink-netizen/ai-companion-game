@@ -65,3 +65,5 @@ html[data-web-keyboard] .video-call-header{display:none}
 
 .video-call-dialog .call-memory-choice{display:flex;align-items:flex-start;gap:.55rem}
 .video-call-dialog .call-memory-choice input{width:auto;margin:.2rem 0 0}
+
+.call-diagnostics{position:absolute;z-index:6;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));padding:6px 9px;border-radius:6px;background:#101718e8;color:#f5fff6;font:600 11px/1.3 ui-monospace,monospace;white-space:nowrap;pointer-events:none}

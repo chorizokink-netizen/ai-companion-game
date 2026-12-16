@@ -23,21 +23,20 @@ test('each real TalkingHead mood activates one v7 shape and preserves blink',()=
  assert.ok(Object.values(head.animMoods.neutral.baseline).every(x=>x===0));
 });
 
-test('thinking fixes an upward side glance, sadness looks down, and speaking softens the pose',()=>{
+test('moods leave gaze to the scene and soften the pose during speech',()=>{
  const d={},eyes={};const stock={baseline:{},anims:[]};
  const head={moodName:'',animMoods:{neutral:stock,happy:stock,sad:stock},
   setMood(m){this.moodName=m;Object.assign(d,this.animMoods[m].baseline)},
   setFixedValue(k,v){eyes[k]=v},getBaselineValue(k){return d[k]},setBaselineValue(k,n){d[k]=n}};
  installCallMoods(head);
  assert.equal(applyCallMood(head,'thinking','neutral'),'thinking');
- assert.ok(eyes.eyesRotateX<0&&eyes.eyesRotateY!==0);
+ assert.ok(d.callThoughtV7>.9);
  applyCallMood(head,'listening','sad');
- assert.ok(eyes.eyesRotateX>0);
+ assert.ok(d.callSadV7>.9);
  applyCallMood(head,'speaking','surprised');
  assert.ok(d.callSurpriseV7>0&&d.callSurpriseV7<.55);
- assert.equal(eyes.eyesRotateX,0);
  applyCallMood(head,'idle','neutral');
- assert.equal(eyes.eyesRotateX,null);
+ assert.deepEqual(eyes,{});
  applyCallMood(head,'idle','surprised');
  assert.ok(d.callSurpriseV7>.9);
 });
