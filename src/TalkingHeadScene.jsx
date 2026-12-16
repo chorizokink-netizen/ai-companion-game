@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
 import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
 import {MeshLambertMaterial,Vector3} from 'three';
-import {createPortraitRender,portraitBudget} from './portrait-render.js';
+import {createPortraitRender,FOCUS,portraitBudget} from './portrait-render.js';
 import {lightPortraitMaterial} from './portrait-light.js';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
@@ -137,6 +137,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    const budget=portraitBudget();
    const backingRatio=settings.ratio??Math.min(1.5,Math.max(1,window.devicePixelRatio||1));
    let normalLayers=0,hairMeshes=0,lastPose=0,lastDrawPose=-1;
+   const headOnly=[];
    async function load(){
      try{
        // Await bytes before allocating WebGL; a dismissed call cannot leak a renderer.
@@ -177,6 +178,8 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
              normalLayers+=mesh.geometry.morphAttributes.normal.length;
              if(settings.morphNormals!==true)delete mesh.geometry.morphAttributes.normal;
            }
+           // These small pieces and the short v7 grooms never extend below the neck.
+           if(/hair|fringe|locks|tips|bob|brows|lashes|teeth|tongue|iris|sclera/i.test(orig.name+' '+mesh.name))headOnly.push(mesh);
            const hair=orig.transparent&&/hair|fringe|locks|tips|franja|bob/i.test(orig.name+' '+mesh.name);
            const clip=hair&&settings.hairBlend!==true;
            if(hair){hairMeshes++;if(settings.hideHair)mesh.visible=false}
@@ -212,7 +215,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        if(settings.hideRoom){node.parentElement.style.backgroundImage='none'}
        head.renderer.shadowMap.enabled=false;
        fxaa=createPortraitRender(head.renderer,head.camera,{split:settings.split!==false,aa:settings.aa!==false,profile:settings.sync===true});
-       const eyeCenter=new Vector3(),rightEye=new Vector3();
+       const eyeCenter=new Vector3(),rightEye=new Vector3(),neckScreen=new Vector3(),lowerOmit=[];
        const readEyeCenter=()=>head.objectLeftEye.getWorldPosition(eyeCenter)
          .lerp(head.objectRightEye.getWorldPosition(rightEye),.5);
        const headView=()=>({...narrow,cameraX:-readEyeCenter().x/(Math.tan(head.camera.fov*Math.PI/360)*(2+narrow.cameraDistance))});
@@ -273,7 +276,15 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          if(firstDraw&&backingRatio>=1.5&&settings.fixed!==true&&budget.frame(now)){
            head.renderer.setPixelRatio(budget.ratio);
          }
-         if(!fxaa.draw(draw,head.scene))return;
+         lowerOmit.length=0;
+         if(!waveOn&&head.viewName==='head'&&head.objectNeck&&!settings.noTileCull){
+           head.camera.updateMatrixWorld();
+           head.objectNeck.getWorldPosition(neckScreen).project(head.camera);
+           // Leave a margin above the cut for head tilt and loose hair.
+           if(neckScreen.y>1-2*FOCUS+.07&&Math.abs(neckScreen.z)<=1)
+             for(const mesh of headOnly)if(mesh.visible)lowerOmit.push(mesh);
+         }
+         if(!fxaa.draw(draw,head.scene,lowerOmit))return;
          const canvas=head.renderer.domElement;
          canvas.__callRenderedFrames=++rendered;
          if(waveOn&&!waved&&leftHand&&leftElbow){

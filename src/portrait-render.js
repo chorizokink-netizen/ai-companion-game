@@ -62,12 +62,16 @@ export function createPortraitRender(renderer,camera,options={}){
       }else{
         vec2 uv=vec2(uv0.x,(uv0.y-bodyFrac)/(1.-bodyFrac));
         c=texture2D(topMap,uv);
-        if(useAA&&c.a>.0001){
+        // The surrounding fragments' existing gradients provide a first
+        // reject; pay for extra FXAA taps only where there is an edge.
+        float center=luma(c);
+        float edge=fwidth(center);
+        if(useAA&&c.a>.0001&&edge>max(.019,center*.055)){
           float nw=luma(texture2D(topMap,uv+vec2(-1.,1.)*pixel));
           float ne=luma(texture2D(topMap,uv+pixel));
           float sw=luma(texture2D(topMap,uv-pixel));
           float se=luma(texture2D(topMap,uv+vec2(1.,-1.)*pixel));
-          float m=luma(c),lo=min(m,min(min(nw,ne),min(sw,se))),hi=max(m,max(max(nw,ne),max(sw,se)));
+          float m=center,lo=min(m,min(min(nw,ne),min(sw,se))),hi=max(m,max(max(nw,ne),max(sw,se)));
           if(hi-lo>max(.04,hi*.11)){
             vec2 dir=vec2(-((nw+ne)-(sw+se)),(nw+sw)-(ne+se));
             float reduce=max((nw+ne+sw+se)*.03125,.0078);
@@ -95,7 +99,7 @@ export function createPortraitRender(renderer,camera,options={}){
   if(samples[key].length<420)samples[key].push(performance.now()-t);
  }
  return {
-  draw(draw,avatarScene){
+  draw(draw,avatarScene,lowerOmit=[]){
    const t=performance.now();
    renderer.getSize(size);
    const cssWidth=size.x,cssHeight=size.y,deviceRatio=renderer.getPixelRatio();
@@ -116,7 +120,11 @@ export function createPortraitRender(renderer,camera,options={}){
     renderer.setRenderTarget(lower);
     const auto=avatarScene.matrixWorldAutoUpdate;
     avatarScene.matrixWorldAutoUpdate=false;
-    try{step('body',draw)}finally{avatarScene.matrixWorldAutoUpdate=auto;camera.clearViewOffset()}
+    for(const mesh of lowerOmit)mesh.visible=false;
+    try{step('body',draw)}finally{
+     for(const mesh of lowerOmit)mesh.visible=true;
+     avatarScene.matrixWorldAutoUpdate=auto;camera.clearViewOffset();
+    }
    }
    renderer.setRenderTarget(null);
    step('composite',()=>renderer.render(scene,ortho));
