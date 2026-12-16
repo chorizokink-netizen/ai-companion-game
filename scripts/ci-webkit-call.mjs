@@ -275,10 +275,12 @@ try{
    if(screenshots){await page.close();continue}
    const aa=await canvas.evaluate(el=>({
      msaa:el.getContext('webgl2').getContextAttributes().antialias,
-     fxaa:el.__callFXAA,backing:[el.width,el.height],
+     fxaa:el.__callFXAA,bands:el.__portraitBands,width:el.clientWidth,
    }));
    expect(aa.msaa).toBe(false);
-   expect(aa.fxaa).toEqual(aa.backing);
+   expect(aa.fxaa).toEqual(aa.bands.upper);
+   expect(aa.bands.lower[0]).toBe(aa.width);
+   expect(aa.fxaa[0]/aa.width).toBeGreaterThanOrEqual(1.25);
    const sample=await canvas.evaluate(async el=>{
      const surface=document.querySelector('.video-call-surface');
      const emit=(type,x)=>surface.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerType:'touch',pointerId:3,clientX:x,clientY:180}));
@@ -301,7 +303,7 @@ try{
    await expect(menu).toHaveCount(0);
    await writeFile(artifacts+'/fps-iphone-'+label+'.json',JSON.stringify({profile,avatar,...sample,physicalIPhoneVerified:false},null,2)+'\n');
    console.log(JSON.stringify({profile,avatar,...sample,streamedTurns:turns.length,noErrors:!errors.length}));
-   expect(Math.min(...sample.dpr)).toBeGreaterThanOrEqual(1.5);
+   expect(Math.min(...sample.dpr)).toBeGreaterThanOrEqual(1.25);
    expect(sample.fps,profile+' '+avatar+' visible call draws per second').toBeGreaterThanOrEqual(30);
    await showMenu();
    await b('Увімкнути камеру').tap();

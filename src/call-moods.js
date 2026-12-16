@@ -1,0 +1,48 @@
+export const CALL_EXPRESSION_TARGETS=['callJoyV7','callSadV7','callSurpriseV7','callThoughtV7'];
+
+const intensity={neutral:0,happy:.96,sad:.95,surprised:.97,thinking:.95};
+const shape={happy:CALL_EXPRESSION_TARGETS[0],sad:CALL_EXPRESSION_TARGETS[1],
+ surprised:CALL_EXPRESSION_TARGETS[2],thinking:CALL_EXPRESSION_TARGETS[3]};
+const jaw={happy:.13,surprised:.37};
+const gaze={happy:[.04,null],sad:[.28,0],surprised:[0,0],thinking:[-.36,-.44]};
+const aliases={warm:'neutral',concerned:'sad',thoughtful:'thinking'};
+export function callMood(emotion) {
+ const mood=Object.hasOwn(aliases,emotion)?aliases[emotion]:emotion;
+ return Object.hasOwn(intensity,mood)?mood:'neutral';
+}
+
+// Use the engine's baseline transitions, idle body/eyes and blink templates.
+// The v7 shapes already contain cheek, lid, mouth and brow movement. Do
+// not stack the strong stock sad/joy facial baselines on top of them.
+export function installCallMoods(head) {
+ const original=head.animMoods;
+ const local={...original};
+ for(const name of Object.keys(intensity)){
+   const template=original[name]??original.neutral;
+   const baseline=Object.fromEntries(CALL_EXPRESSION_TARGETS.map(k=>[k,k===shape[name]?intensity[name]:0]));
+   baseline.jawOpen=jaw[name]??0;
+   // Suppress random mouth or brow embellishments during a deliberate pose;
+   // keeping breathing, posture, eyes and blink leaves the avatar live.
+   local[name]={...template,anims:name==='neutral'?template.anims:
+     template.anims.filter(a=>a.name!=='mouth'&&a.name!=='misc'),baseline};
+ }
+ head.animMoods=local;
+}
+
+export function applyCallMood(head,phase,emotion) {
+ const mood=phase==='thinking'?'thinking':callMood(emotion);
+ if(head.moodName!==mood)head.setMood(mood);
+ const eyes=gaze[mood];
+ head.setFixedValue('eyesRotateX',eyes?.[0]??null);
+ head.setFixedValue('eyesRotateY',eyes?.[1]??null);
+ const mouth=(jaw[mood]??0)*(phase==='speaking'?.20:1);
+ if(head.getBaselineValue('jawOpen')!==mouth)head.setBaselineValue('jawOpen',mouth);
+ const expression=shape[mood];
+ if(expression){
+   // During dialogue let visemes dominate the mouth instead of adding a
+   // full open surprise or static smile to every phoneme.
+   const target=intensity[mood]*(phase==='speaking'?(mood==='surprised'?.40:.56):1);
+   if(head.getBaselineValue(expression)!==target)head.setBaselineValue(expression,target);
+ }
+ return mood;
+}

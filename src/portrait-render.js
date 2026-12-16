@@ -1,0 +1,130 @@
+import {Mesh,NoBlending,OrthographicCamera,PlaneGeometry,Scene,ShaderMaterial,Vector2,WebGLRenderTarget} from 'three';
+
+export const BODY_DPR=1;
+export const FACE_DPRS=[1.5,1.25];
+export const FOCUS=.63;
+
+// The width and height are CSS pixels. Both cameras share the original
+// frustum; the cut is horizontal so a full-width swipe never leaves focus.
+export function portraitBands(width,height,ratio,split=true) {
+ const y=split?Math.floor(height*FOCUS):height;
+ return {y,upper:[Math.round(width*ratio),Math.round(y*ratio)],
+   lower:[width,Math.max(1,height-y)],lowerFrac:(height-y)/height};
+}
+
+export function portraitBudget() {
+ let tier=0,since,last=0,frames=0;
+ return {
+  get ratio(){return FACE_DPRS[tier]},
+  frame(now,interruption=false){
+   if(interruption||since===undefined||now-last>1000){since=last=now;frames=0;return false}
+   last=now;frames++;
+   if(now-since<2000)return false;
+   const fps=1000*frames/(now-since);
+   frames=0;since=now;
+   if(fps<28&&tier<FACE_DPRS.length-1){tier++;return true}
+   return false;
+  }
+ };
+}
+
+function medianOf(entries){
+ const s=entries.slice().sort((a,b)=>a-b);
+ return s.length?s[Math.floor(s.length/2)]:null;
+}
+
+export function createPortraitRender(renderer,camera,options={}){
+ const {split=true,aa=true,profile=false}=options;
+ const gl=renderer.getContext();
+ const target=()=>new WebGLRenderTarget(1,1,{generateMipmaps:false,stencilBuffer:false});
+ const upper=target(),lower=target();
+ const uniforms={
+  topMap:{value:upper.texture},bodyMap:{value:lower.texture},
+  bodyFrac:{value:0},pixel:{value:new Vector2(1,1)},useAA:{value:aa},
+ };
+ const material=new ShaderMaterial({
+   uniforms, depthTest:false,depthWrite:false,blending:NoBlending,
+   vertexShader:`
+    varying vec2 uv0;
+    void main(){uv0=uv;gl_Position=vec4(position.xy,0.,1.);}
+   `,
+   fragmentShader:`
+    varying vec2 uv0;
+    uniform sampler2D topMap,bodyMap;
+    uniform float bodyFrac;
+    uniform vec2 pixel;
+    uniform bool useAA;
+    float luma(vec4 c){return dot(c.rgb,vec3(.299,.587,.114))+.20*c.a;}
+    void main(){
+      vec4 c;
+      if(uv0.y<bodyFrac){
+        c=texture2D(bodyMap,vec2(uv0.x,uv0.y/bodyFrac));
+      }else{
+        vec2 uv=vec2(uv0.x,(uv0.y-bodyFrac)/(1.-bodyFrac));
+        c=texture2D(topMap,uv);
+        if(useAA&&c.a>.0001){
+          float nw=luma(texture2D(topMap,uv+vec2(-1.,1.)*pixel));
+          float ne=luma(texture2D(topMap,uv+pixel));
+          float sw=luma(texture2D(topMap,uv-pixel));
+          float se=luma(texture2D(topMap,uv+vec2(1.,-1.)*pixel));
+          float m=luma(c),lo=min(m,min(min(nw,ne),min(sw,se))),hi=max(m,max(max(nw,ne),max(sw,se)));
+          if(hi-lo>max(.04,hi*.11)){
+            vec2 dir=vec2(-((nw+ne)-(sw+se)),(nw+sw)-(ne+se));
+            float reduce=max((nw+ne+sw+se)*.03125,.0078);
+            dir=clamp(dir/(min(abs(dir.x),abs(dir.y))+reduce),vec2(-4.),vec2(4.))*pixel;
+            c=.5*(texture2D(topMap,uv-dir/6.)+texture2D(topMap,uv+dir/6.));
+          }
+        }
+      }
+      if(c.a<=.0001){gl_FragColor=vec4(0.);return;}
+      gl_FragColor=vec4(c.rgb/max(c.a,.0001),c.a);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      gl_FragColor.rgb*=gl_FragColor.a;
+    }
+   `,
+ });
+ const scene=new Scene(), ortho=new OrthographicCamera(-1,1,1,-1,0,1), plane=new PlaneGeometry(2,2);
+ const quad=new Mesh(plane,material);quad.frustumCulled=false;scene.add(quad);
+ const size=new Vector2(),samples={avatar:[],body:[],composite:[],total:[]};
+ let width=0,height=0,ratio=0,config=null;
+ const sync=()=>{if(profile)gl.finish()};
+ function step(key,action){
+  if(!profile){action();return}
+  const t=performance.now();action();sync();
+  if(samples[key].length<420)samples[key].push(performance.now()-t);
+ }
+ return {
+  draw(draw){
+   const t=performance.now();
+   renderer.getSize(size);
+   const cssWidth=size.x,cssHeight=size.y,deviceRatio=renderer.getPixelRatio();
+   if(cssWidth<1||cssHeight<1)return false;
+   if(cssWidth!==width||cssHeight!==height||ratio!==deviceRatio){
+    width=cssWidth;height=cssHeight;ratio=deviceRatio;
+    config=portraitBands(width,height,ratio,split);
+    upper.setSize(...config.upper);
+    if(split)lower.setSize(...config.lower);
+    uniforms.bodyFrac.value=config.lowerFrac;
+    uniforms.pixel.value.set(1/upper.width,1/upper.height);
+   }
+   if(split)camera.setViewOffset(width,height,0,0,width,config.y);
+   renderer.setRenderTarget(upper);
+   step('avatar',draw);
+   if(split){
+    camera.setViewOffset(width,height,0,config.y,width,height-config.y);
+    renderer.setRenderTarget(lower);
+    step('body',draw);
+    camera.clearViewOffset();
+   }
+   renderer.setRenderTarget(null);
+   step('composite',()=>renderer.render(scene,ortho));
+   if(profile&&samples.total.length<420)samples.total.push(performance.now()-t);
+   return true;
+  },
+  get size(){return config?.upper},
+  get bands(){return config},
+  get profile(){return Object.fromEntries(Object.entries(samples).map(([k,v])=>[k,{n:v.length,median:medianOf(v.slice(8))}]))},
+  dispose(){upper.dispose();lower.dispose();plane.dispose();material.dispose()},
+ };
+}
