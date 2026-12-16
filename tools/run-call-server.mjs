@@ -129,6 +129,16 @@ try{
     return h.ok===true&&h.piperReady===true&&h.transport==='websocket';
   }
   await until('protected Piper health',async()=>{ensureRunning(server,'Call server');return ready(local)},60000);
+  // Prime the real prompt, local model options and Piper before showing the QR.
+  // This is a fixed synthetic turn, held in memory and never sent to Cloudflare.
+  const rehearsal=await req(local+'/api/call/turn',{method:'POST',
+    headers:{...health,'content-type':'application/json'},
+    body:JSON.stringify({message:'Я повернулася з прогулянки. Як минув твій день?',
+      language:'uk',adultConfirmed:true,companion:{gender:'female'},remember:false})},22000);
+  if(!rehearsal.ok)throw Error('Local call warmup failed: HTTP '+rehearsal.status);
+  const primer=(await rehearsal.text()).trim().split('\n').map(line=>JSON.parse(line));
+  if(!primer.some(e=>e.type==='audio'&&e.engine==='piper'&&e.audio?.base64))throw Error('Local Piper warmup produced no WAV.');
+  if(!primer.some(e=>e.type==='done'&&e.mode==='live')&&!qa)console.warn('Gemma warmed up in fallback mode; the first real turn may be slower.');
   // A distinct empty config avoids touching the user's existing Cloudflare configuration.
   const cloud=start(cloudExe,['tunnel','--config',config,'--no-autoupdate','--url',local],
     'Cloudflare',process.env,{silent:true});
