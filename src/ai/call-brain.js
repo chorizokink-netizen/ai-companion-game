@@ -12,6 +12,28 @@ const SIL = 'SIL';
 const MAX_LINE = 2_500_000;
 const CALL_TIMEOUT = 90_000;
 
+/** One ID per physical call, shared by every turn. Never use as a memory key. */
+export function newCallId() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+/** Abort the active audio turn first. This request owns its own timeout. */
+export async function finishCall(config,callId,{fetchImpl=fetch}={}) {
+  if (config.remember!==true) return {remembered:0};
+  const res=await fetchImpl(endpoint(config.url,'/api/call/end'),{
+    method:'POST',cache:'no-store',credentials:'omit',redirect:'error',keepalive:true,
+    signal:AbortSignal.timeout(8000),
+    headers:{'Content-Type':'application/json','X-Memory-Key':session(),
+      ...(config.token ? {Authorization:'Bearer '+config.token} : {})},
+    body:JSON.stringify({callId}),
+  });
+  if (!res.ok) {
+    await res.body?.cancel();
+    throw new Error('Call summary unavailable');
+  }
+  return res.json();
+}
+
 export async function* callEvents(config,body,{signal,fetchImpl=fetch}={}) {
   const requestSignal = signal ? AbortSignal.any([signal,AbortSignal.timeout(CALL_TIMEOUT)]) : AbortSignal.timeout(CALL_TIMEOUT);
   const response = await fetchImpl(endpoint(config.url,'/api/call/turn'), {

@@ -1,5 +1,7 @@
 # Call brain acceptance
 
+[Друга версія: вибір моделі, хмарний бюджет і нові заміри](./REPORT-v2.md).
+
 - Automated coverage includes four mocked streaming wire formats, split Ukrainian UTF‑8, audio emitted before the final model fragment, cancellation, no-key demo, age gate, country-specific crisis contacts, SQLite persistence/isolation/deletion, and browser playback queue.
 - The real Ukrainian Piper integration checks that both speakers produce distinct WAVs, with sample-aligned visemes. It is conditional on `PIPER_MODEL` and `PIPER_PYTHON`; the primary test suite is keyless.
 - Claude, Gemini, OpenAI and cloud TTS use deterministic protocol fixtures, not paid/live credentials.

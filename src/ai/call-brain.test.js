@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { callEvents, runCallTurn, visemeAt } from './call-brain.js';
+import { callEvents, finishCall, newCallId, runCallTurn, visemeAt } from './call-brain.js';
 
 const config={url:'https://companion.example.com',token:'abc'};
 const body={message:'Привіт!',adultConfirmed:true};
@@ -75,4 +75,20 @@ test('incomplete or misordered streams cannot look like success',async ()=>{
 test('viseme selection uses elapsed audio time and the neutral endpoint',()=>{
   const cues=[{atMs:0,id:'SIL'},{atMs:35,id:'MBP'},{atMs:100,id:'A'},{atMs:280,id:'SIL'}];
   assert.deepEqual([0,60,101,300].map(t=>visemeAt(cues,t)),['SIL','MBP','A','SIL']);
+});
+
+
+test('hang-up persists only opted-in calls through a separate authenticated request',async()=>{
+  const id=newCallId();
+  assert.match(id,/^[a-f0-9]{32}$/);
+  assert.notEqual(newCallId(),id);
+  assert.deepEqual(await finishCall(config,id,{fetchImpl:async()=>assert.fail('memory off')}),{remembered:0});
+  assert.deepEqual(await finishCall({...config,remember:true},id,{fetchImpl:async(url,opts)=>{
+    assert.equal(url,'https://companion.example.com/api/call/end');
+    assert.equal(opts.headers.Authorization,'Bearer abc');
+    assert.match(opts.headers['X-Memory-Key'],/^[0-9a-f]{64}$/);
+    assert.deepEqual(JSON.parse(opts.body),{callId:id});
+    assert.ok(opts.keepalive);
+    return Response.json({remembered:2});
+  }}),{remembered:2});
 });

@@ -1,16 +1,37 @@
+import { availableParallelism } from 'node:os';
+
 const KEY = {openai:'OPENAI_API_KEY', claude:'ANTHROPIC_API_KEY', gemini:'GEMINI_API_KEY'};
 const MAX_LINE = 128 * 1024;
 const MAX_TOKENS = 180;
 const LOCAL = new Set(['localhost', '127.0.0.1', '[::1]']);
 
-export function configuredProvider(env = process.env) {
-  const name = env.CALL_PROVIDER || env.PROVIDER || 'demo';
-  if (!['demo', 'ollama', ...Object.keys(KEY)].includes(name)) throw new Error('Unsupported call provider');
-  return KEY[name] && !env[KEY[name]]?.trim() ? 'demo' : name;
+const DEFAULT_MODEL = {claude:'claude-haiku-4-5-20251001',gemini:'gemini-3.5-flash-lite',openai:'gpt-6-luna',ollama:'gemma3:1b'};
+const MODEL_VAR = {claude:'CALL_CLAUDE_MODEL',gemini:'CALL_GEMINI_MODEL',openai:'CALL_OPENAI_MODEL',ollama:'CALL_OLLAMA_MODEL'};
+const hasKey = (name, env) => Boolean(env[KEY[name]]?.trim());
+
+export function configuredProviders(env = process.env) {
+  const name = env.CALL_PROVIDER?.trim() || 'auto';
+  const clouds = Object.keys(KEY);
+  if (!['auto','demo','ollama',...clouds].includes(name)) throw new Error('Unsupported CALL_PROVIDER');
+  if (name === 'demo') return ['demo'];
+  const order = (env.CALL_CLOUD_ORDER ?? 'claude,gemini,openai').split(',').map(x=>x.trim());
+  if (!order.length || new Set(order).size !== order.length || order.some(x=>!clouds.includes(x))) {
+    throw new Error('CALL_CLOUD_ORDER must list distinct cloud providers');
+  }
+  const enabled = name === 'auto' ? order.filter(p=>hasKey(p,env)) : clouds.includes(name) && hasKey(name,env) ? [name] : [];
+  return [...enabled,'ollama','demo'];
+}
+
+export const configuredProvider = env => configuredProviders(env)[0];
+
+function modelFor(provider, env) {
+  return env[MODEL_VAR[provider]]?.trim() ||
+    ((env.CALL_PROVIDER === provider || (provider === 'ollama' && (!env.CALL_PROVIDER || env.CALL_PROVIDER==='auto'))) && env.CALL_MODEL?.trim()) ||
+    (env.PROVIDER === provider && env.CALL_PROVIDER === provider && env.MODEL?.trim()) || DEFAULT_MODEL[provider];
 }
 
 function requestFor(provider, env, messages) {
-  const model = env.CALL_MODEL || env.MODEL || (provider === 'ollama' ? 'qwen2.5:3b' : '');
+  const model = modelFor(provider,env);
   if (!/^[\w.:-]+(?:\/[\w.:-]+)*$/.test(model) || model.length > 120 || model.split('/').some(s => s === '.' || s === '..')) {
     throw new Error('Set a valid CALL_MODEL or MODEL');
   }
@@ -25,12 +46,13 @@ function requestFor(provider, env, messages) {
         throw new Error('OLLAMA_URL must be a loopback origin');
       }
       return [url.origin + '/api/chat', {}, {
-        model, messages, stream: true, keep_alive: '10m', think: false, options: {num_predict: MAX_TOKENS},
+        model, messages, stream: true, keep_alive: '10m', think: false, options: {num_predict: 90, num_ctx: 2048, num_thread:Math.min(6,availableParallelism()), temperature:.35},
       }];
     }
     case 'openai':
       return ['https://api.openai.com/v1/chat/completions', {authorization: 'Bearer ' + secret}, {
         model, messages, stream: true, max_completion_tokens: MAX_TOKENS,
+        ...(/^gpt-6-luna(?:-|$)/u.test(model) ? {reasoning_effort:'none'} : {}),
       }];
     case 'claude':
       return ['https://api.anthropic.com/v1/messages', {'x-api-key': secret, 'anthropic-version': '2023-06-01'}, {
@@ -41,7 +63,7 @@ function requestFor(provider, env, messages) {
         encodeURIComponent(model.replace(/^models\//, '')) + ':streamGenerateContent?alt=sse', {'x-goog-api-key': secret}, {
         ...(system ? {systemInstruction: {parts: [{text: system}]}} : {}),
         contents: dialogue.map(m => ({role: m.role === 'assistant' ? 'model' : 'user', parts: [{text: m.content}]})),
-        generationConfig: {maxOutputTokens: MAX_TOKENS},
+        generationConfig: {maxOutputTokens: MAX_TOKENS, ...(/^gemini-2\.5-flash/u.test(model) ? {thinkingConfig:{thinkingBudget:0}} : {})},
       }];
     default: throw new Error('Unsupported call provider');
   }
@@ -153,9 +175,8 @@ function demoChunks(messages, locale) {
 }
 
 /** Selects a provider explicitly, then yields only assistant-visible text deltas. */
-export async function* streamReply({messages, locale = 'uk', signal, env = process.env, fetchImpl = fetch}) {
+export async function* streamReply({messages, locale = 'uk', signal, env = process.env, provider = configuredProvider(env), fetchImpl = fetch}) {
   signal?.throwIfAborted();
-  const provider = configuredProvider(env);
   if (provider === 'demo') {
     for (const text of demoChunks(messages, locale)) {
       signal?.throwIfAborted();
@@ -193,6 +214,17 @@ export async function* streamReply({messages, locale = 'uk', signal, env = proce
   abort.throwIfAborted();
   if (!completed) throw new Error('Incomplete call provider stream');
   if (!hasText) throw new Error('Call provider returned no text');
+}
+
+// Optional loopback-only preload. No user text or credentials; never keep startup waiting.
+export async function warmCallModel(env, fetchImpl = fetch) {
+  if (env.CALL_OLLAMA_WARMUP === '0' || !configuredProviders(env).includes('ollama')) return;
+  const [url,,data] = requestFor('ollama',env,[]);
+  const res = await fetchImpl(url,{
+    method:'POST',headers:{'content-type':'application/json'},redirect:'error',
+    body:JSON.stringify({...data,stream:false}),signal:AbortSignal.timeout(90_000)
+  });
+  await res.body?.cancel();
 }
 
 export const MAX_SENTENCE_LENGTH = 240;

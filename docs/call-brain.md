@@ -5,6 +5,11 @@ This PR does not change the call screen, microphone permissions, 3D assets, mate
 Web client: import `unlockCallVoice` and `runCallTurn` from `src/ai/call-brain.js`.
 Call `unlockCallVoice()` synchronously on the actual Start Call / unmute gesture for Safari.
 Create an `AbortController` per turn; abort on hang-up, mute or interruption before submitting another.
+Create `newCallId()` once per call, include it as `callId` on every turn, and call
+`finishCall(config, callId)` once on hang-up after aborting audio. It uses its own timeout,
+can safely be retried, and sends nothing if `config.remember !== true`.
+Keep the same opted-in config and key for the call; true must come from an explicit Settings choice.
+If the person turns memory off, do not finalize that session; give them the existing delete action.
 The browser passes a final transcript, never a microphone recording, to the endpoint.
 
 ## Request
@@ -50,21 +55,20 @@ or if a failed stream has emitted no captions; do not automatically repeat a par
 
 ## Server and privacy
 
-Run `npm start --prefix server` from the repository root with `server/.env`; start with
-`server/.env.example`. `CALL_PROVIDER=demo` is deterministic and keyless; use `ollama`,
-`claude`, `gemini` or `openai` to enable the matching adapter.
-The existing provider settings are inherited when a call-specific override is not present.
-Ollama defaults to a 1,250 ms first-sentence deadline. If no complete valid sentence is ready, the turn switches wholly to the local demo reply (no mixed replies). `CALL_FIRST_SENTENCE_MS=0` disables the deadline for diagnosis; warm the model and prefer an instructed multilingual chat model instead of a coder model.
-Cloud provider/TTS applies only when explicitly configured by the operator, and requires a private
-access token. Explain that opting into a cloud backend sends current conversation context
-(including selected facts) and that cloud TTS receives only text to speak. For a crisis, deterministic
-text bypasses the model; its audio uses local Piper or browser fallback, never cloud TTS.
+Run `npm start --prefix server` from the repository root with `server/.env`; see [keys and models](./keys.md).
+The cloud priority chain only uses listed providers with configured keys and shares a 1.2 s first-sentence
+budget; local Ollama gets its own 4.5 s default. Only fall through before the first emitted sentence.
+The cloud budget is not a network or end-to-end voice latency guarantee. For crises, deterministic text
+bypasses the model and uses local Piper or browser fallback, never cloud TTS.
 
-Remembered facts are scoped to a SHA-256 hash of the opt-in random memory key and kept in the existing
-SQLite database. The call writes only an explicitly stated name, supported event phrases and one coarse
-self-reported mood. It never writes raw transcripts, crisis input, or assistant guesses. Recent moods
-influence calls for at most seven days; users can list and delete facts via the existing `/api/memory`
-routes using the same key. Recorded events aren't assumed to have happened as planned.
+Remembered facts are scoped to a SHA-256 hash of the opt-in random memory key.
+With a `callId` the server stages up to 12 explicit facts (one current name, one coarse mood,
+plans and events) in RAM, not the transcript. `POST /api/call/end` with `{ "callId": "..." }`,
+the same credentials and memory key commits this short summary to SQLite; duplicate requests
+do not re-add it. Unfinished sessions expire after 30 minutes idle and do not persist.
+A next-call greeting can recall at most one recent detail without assuming whether a plan happened.
+The existing `/api/memory` listing and deletion include these facts; deletion invalidates pending writes.
+Clients that omit `callId` retain the v1 opt-in turn-at-a-time behavior during migration.
 The safety detector is heuristic, not a medical assessment or an emergency service. Never imply that
 a contact has been notified. Reference: [Ukraine 112](https://mvs.gov.ua/112/),
 [Lifeline Ukraine](https://lifelineukraine.com/get-help), [Poland](https://www.gov.pl/web/kuratorium-oswiaty-w-szczecinie/telefony-pomocowe),

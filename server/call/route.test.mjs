@@ -13,7 +13,7 @@ const input = (message, extra) => ({message, language:'uk', adultConfirmed:true,
 const delta = (content, done=false) => JSON.stringify({message:{content},done})+'\n';
 
 async function start(t,{env={},fetcher,tts=voice}={}) {
-  const config=configFromEnv({PROVIDER:'demo',MEMORY_DB:':memory:',MAX_REQUESTS_PER_MINUTE:'120',...env});
+  const config=configFromEnv({PROVIDER:'demo',CALL_PROVIDER:'demo',MEMORY_DB:':memory:',MAX_REQUESTS_PER_MINUTE:'120',...env});
   const app=createApp(config,fetcher,{voice:tts});
   app.listen(0,'127.0.0.1');
   await once(app,'listening');
@@ -24,7 +24,9 @@ async function start(t,{env={},fetcher,tts=voice}={}) {
     method:'POST',signal,headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)
   });
   const memory=(owner,method='GET',suffix='')=>fetch(root+'/api/memory'+suffix,{method,headers:{'X-Memory-Key':owner}});
-  return {post,memory,close};
+  const end=(callId,owner)=>fetch(root+'/api/call/end',{method:'POST',
+    headers:{'Content-Type':'application/json',...(owner ? {'X-Memory-Key':owner} : {})},body:JSON.stringify({callId})});
+  return {post,memory,end,close};
 }
 async function* events(res) {
   assert.equal(res.status,200);
@@ -190,4 +192,85 @@ test('never voices exact user echoes or recent repeated assistant sentences',asy
   }});
   const f=await all(post(input('Я щойно повернувся додому.',{history:[{role:'assistant',content:'Схоже, це було непросто.'}]})));
   assert.equal(reply(f),'Хочеш видихнути й трохи перепочити?');
+});
+
+const token='9'.repeat(64), auth={Authorization:'Bearer '+token};
+const streamCloud = (...frames) => new Response(frames.map(f=>'data: '+(typeof f==='string'?f:JSON.stringify(f))+'\n\n').join(''));
+
+test('cloud uses configured order and model-specific overrides; next provider only before first sentence',async t=>{
+  const reached=[];
+  const {post}=await start(t,{env:{CALL_PROVIDER:'auto',ACCESS_TOKEN:token,CALL_CLOUD_ORDER:'gemini,openai,claude',
+    GEMINI_API_KEY:'gem',OPENAI_API_KEY:'open',ANTHROPIC_API_KEY:'ant',CALL_OPENAI_MODEL:'test-mini'},fetcher:async (url,req)=>{
+    const hostname = new URL(url).hostname;
+    reached.push(hostname);
+    if (hostname==='generativelanguage.googleapis.com') return new Response('',{status:429});
+    assert.equal(JSON.parse(req.body).model,'test-mini');
+    assert.equal(req.headers.authorization,'Bearer open');
+    return streamCloud({choices:[{delta:{content:'Добре, що ти подзвонив.'}}]},'[DONE]');
+  }});
+  const f=await all(post(input('Привіт!'),auth));
+  assert.equal(reply(f),'Добре, що ти подзвонив.');
+  assert.deepEqual(reached,['generativelanguage.googleapis.com','api.openai.com']);
+});
+
+test('slow cloud first sentence aborts, and Ollama can still generate its own full reply',{timeout:3000},async t=>{
+  let aborted=false;
+  const {post}=await start(t,{env:{CALL_PROVIDER:'auto',ACCESS_TOKEN:token,CALL_CLOUD_FIRST_SENTENCE_MS:'100',OPENAI_API_KEY:'key'},
+    fetcher:async (url,req)=>{
+      if (new URL(url).hostname==='127.0.0.1') {
+        assert.equal(aborted,true);
+        assert.equal(req.headers.authorization,undefined);
+        return new Response(delta('Я слухаю, розповідай.')+delta('',true));
+      }
+      return new Response(new ReadableStream({start(c){
+        c.enqueue(new TextEncoder().encode('data: '+JSON.stringify({choices:[{delta:{content:'Незавершений початок'}}]})+'\n\n'));
+        req.signal.addEventListener('abort',()=>{aborted=true;c.error(req.signal.reason);},{once:true});
+      }}));
+    }});
+  const f=await all(post(input('Привіт!'),auth));
+  assert.equal(reply(f),'Я слухаю, розповідай.');
+  assert.equal(finish(f).mode,'live');
+});
+
+test('call ID buffers opt-in summary until hang-up, preserves it across restart, recalls once and supports deletion',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'brain-summary-'));
+  t.after(async()=>rm(dir,{recursive:true,force:true}));
+  const env={MEMORY_DB:join(dir,'call.db')};
+  let server=await start(t,{env});
+  const callId='a'.repeat(32), next='b'.repeat(32), headers={'X-Memory-Key':key};
+  await all(server.post(input('Мене звати Ліна. Мені тривожно. У мене завтра співбесіда.',{callId}),headers));
+  await all(server.post(input('Планую піти в кіно.',{callId}),headers));
+  await all(server.post(input('Мене звати Марко.',{callId})));
+  assert.deepEqual(await (await server.memory(key)).json(),{facts:[]});
+  assert.equal((await server.end(callId)).status,401);
+  assert.deepEqual(await (await server.end(callId,other)).json(),{remembered:0});
+  assert.deepEqual(await (await server.end(callId,key)).json(),{remembered:4});
+  assert.deepEqual(await (await server.end(callId,key)).json(),{remembered:0});
+  await server.close();
+  server=await start(t,{env});
+  const {facts}=await (await server.memory(key)).json();
+  assert.deepEqual(facts.map(f=>f.kind).sort(),['event','mood','name','plan']);
+  const cue=reply(await all(server.post(input('Привіт!',{callId:next}),headers)));
+  assert.match(cue,/співбесіда/u);
+  assert.doesNotMatch(reply(await all(server.post(input('Привіт!',{callId:next}),headers))),/співбесіда/u);
+  await all(server.post(input('Мене звати Олена.',{callId:next}),headers));
+  await server.memory(key,'DELETE');
+  assert.deepEqual(await (await server.end(next,key)).json(),{remembered:0});
+  assert.deepEqual(await (await server.memory(key)).json(),{facts:[]});
+});
+
+test('prepared Ukrainian lines do not repeat adjacent failed turns',async t=>{
+  const {post}=await start(t);
+  const a=reply(await all(post(input('Мені самотньо.'))));
+  const b=reply(await all(post(input('Мені самотньо.',{history:[{role:'assistant',content:a}]}))));
+  assert.notEqual(a,b);
+});
+
+
+test('does not voice model claims of an invented shared past',async t=>{
+  const {post}=await start(t,{env:{CALL_PROVIDER:'ollama'},fetcher:async()=>new Response(
+    delta('Ти пам’ятаєш, як ми завжди мріяли про море? Можеш написати другові «Привіт»!')+delta('',true)
+  )});
+  const f=await all(post(input('Хочу написати старому другові.')));
+  assert.equal(reply(f),'Можеш написати другові «Привіт»!');
 });

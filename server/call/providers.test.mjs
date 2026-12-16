@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {once} from 'node:events';
-import {configuredProvider, streamReply, streamSentences, MAX_SENTENCE_LENGTH} from './providers.mjs';
+import {configuredProvider, configuredProviders, streamReply, streamSentences, MAX_SENTENCE_LENGTH} from './providers.mjs';
 
 const messages = [{role:'system', content:'Answer briefly.'}, {role:'user', content:'Привіт'}];
 const json = JSON.stringify;
@@ -50,7 +50,7 @@ const cases = {
       {candidates:[{content:{parts:[{text:textB}]}, finishReason:'STOP'}]}),
   },
 };
-const envFor = PROVIDER => ({PROVIDER, MODEL:'model-test', OPENAI_API_KEY:'secret', ANTHROPIC_API_KEY:'secret', GEMINI_API_KEY:'secret'});
+const envFor = PROVIDER => ({PROVIDER, CALL_PROVIDER:PROVIDER, MODEL:'model-test', OPENAI_API_KEY:'secret', ANTHROPIC_API_KEY:'secret', GEMINI_API_KEY:'secret'});
 for (const [provider, fixture] of Object.entries(cases)) test(`${provider} streams actual user-facing deltas across split bytes`, async () => {
   let calls = 0;
   const got = await collect(streamReply({
@@ -83,11 +83,11 @@ for (const [provider, fixture] of Object.entries(cases)) test(`${provider} strea
   assert.equal(calls, 1);
 });
 
-test('default demo and an unconfigured cloud provider require neither a key nor network access', async () => {
+test('default calls use Ollama; explicitly selected demo remains offline', async () => {
   const unfetched = async () => assert.fail('demo fetched');
-  assert.equal(configuredProvider({PROVIDER:'openai', OPENAI_API_KEY:'  '}), 'demo');
+  assert.equal(configuredProvider({PROVIDER:'openai', OPENAI_API_KEY:'  '}), 'ollama');
   for (const [locale, expected] of [['uk-UA', /^Привіт/], ['en-GB', /^Hi/], ['pl-PL', /^Cześć/]]) {
-    const output = await collect(streamReply({messages, locale, env:{CALL_PROVIDER:'openai'}, fetchImpl:unfetched}));
+    const output = await collect(streamReply({messages, locale, env:{CALL_PROVIDER:'demo'}, fetchImpl:unfetched}));
     assert.match(output[0], expected);
     assert.equal(output.length, 2);
   }
@@ -108,7 +108,7 @@ test('provider errors and premature streams are sanitized and do not look like s
 
 test('Ollama rejects an external origin before fetch; abort blocks any provider before fetch', async () => {
   const unfetched = async () => assert.fail('called');
-  await assert.rejects(collect(streamReply({messages, env:{PROVIDER:'ollama', OLLAMA_URL:'https://example.test'}, fetchImpl:unfetched})), /loopback/);
+  await assert.rejects(collect(streamReply({messages, env:{CALL_PROVIDER:'ollama', OLLAMA_URL:'https://example.test'}, fetchImpl:unfetched})), /loopback/);
   const controller = new AbortController();
   controller.abort();
   await assert.rejects(collect(streamReply({messages, env:{}, signal:controller.signal, fetchImpl:unfetched})), {name:'AbortError'});
@@ -128,7 +128,7 @@ test('real local HTTP test: one sentence arrives before model completion; then a
   const controller = new AbortController();
   const sentences = streamSentences(streamReply({
     messages, signal:controller.signal,
-    env:{PROVIDER:'ollama', OLLAMA_URL:`http://127.0.0.1:${upstream.address().port}`},
+    env:{CALL_PROVIDER:'ollama', OLLAMA_URL:`http://127.0.0.1:${upstream.address().port}`},
   }));
   assert.deepEqual(await sentences.next(), {value:'Перший рядок.', done:false});
   assert.equal(socketClosed, false);
@@ -146,7 +146,7 @@ test('configured timeout aborts body reads, not only headers', async t => {
   await once(upstream, 'listening');
   await assert.rejects(collect(streamReply({
     messages,
-    env:{PROVIDER:'ollama', OLLAMA_URL:`http://127.0.0.1:${upstream.address().port}`, CALL_PROVIDER_TIMEOUT_MS:'100'},
+    env:{CALL_PROVIDER:'ollama', OLLAMA_URL:`http://127.0.0.1:${upstream.address().port}`, CALL_PROVIDER_TIMEOUT_MS:'100'},
   })), {name:'TimeoutError'});
 });
 
@@ -164,4 +164,28 @@ test('sentence splitter bounds unpunctuated speech and does not split UTF-16 sur
   const values = await collect(streamSentences([input]));
   assert.equal(values.join(''), input);
   assert.ok(values.every(x => x.length <= MAX_SENTENCE_LENGTH && !/[\uD800-\uDBFF]$/u.test(x)));
+});
+
+test('auto is cloud first only for configured keys; honors priority and retains local fallback',()=>{
+  assert.deepEqual(configuredProviders({}),['ollama','demo']);
+  assert.deepEqual(configuredProviders({ANTHROPIC_API_KEY:'a',OPENAI_API_KEY:'o'}),['claude','openai','ollama','demo']);
+  assert.deepEqual(configuredProviders({ANTHROPIC_API_KEY:'a',OPENAI_API_KEY:'o',CALL_CLOUD_ORDER:'openai,gemini,claude'}),['openai','claude','ollama','demo']);
+  assert.deepEqual(configuredProviders({CALL_PROVIDER:'ollama',OPENAI_API_KEY:'o'}),['ollama','demo']);
+  assert.throws(()=>configuredProviders({CALL_CLOUD_ORDER:'openai,ollama'}),/CALL_CLOUD_ORDER/);
+  assert.throws(()=>configuredProviders({CALL_CLOUD_ORDER:'openai,openai'}),/CALL_CLOUD_ORDER/);
+});
+
+test('OpenAI Luna uses its non-reasoning stream and a pinned cloud CALL_MODEL does not leak to Ollama',async()=>{
+  await collect(streamReply({messages,env:{OPENAI_API_KEY:'fake'},fetchImpl:async (url,req)=>{
+    const data=JSON.parse(req.body);
+    assert.equal(data.model,'gpt-6-luna');
+    assert.equal(data.reasoning_effort,'none');
+    return response(cases.openai.data);
+  }}));
+  await collect(streamReply({messages,provider:'ollama',env:{CALL_PROVIDER:'openai',CALL_MODEL:'other-cloud-model'},
+    fetchImpl:async (url,req)=>{
+      assert.equal(JSON.parse(req.body).model,'gemma3:1b');
+      return response(cases.ollama.data);
+    }
+  }));
 });
