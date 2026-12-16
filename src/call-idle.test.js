@@ -1,20 +1,45 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {callHairstyles} from './call-hair-catalog.js';
 import {AnimationClip,Bone,Group,QuaternionKeyframeTrack,VectorKeyframeTrack} from 'three';
 import {idleAssetPaths,idleClip,idleIds,nextIdleAccent} from './call-idle-catalog.js';
 import {createCallIdle,prepareIdleClip} from './call-idle.js';
 
 test('six actions are available for both casts; contact and cup fits are local',()=>{
  assert.equal(idleIds.length,6);
- assert.equal(idleAssetPaths.length,11);
- assert.equal(new Set(idleAssetPaths).size,11);
+ assert.equal(idleAssetPaths.length,14);
+ assert.equal(new Set(idleAssetPaths).size,14);
  assert.equal(idleClip('female','listen-cheek').path,'anims/mira-idle-listen-cheek.glb');
  assert.equal(idleClip('male','sip-cup').path,'anims/marko-idle-sip-cup.glb');
  assert.equal(idleClip('male','sip-cup').cup,true);
  assert.equal(idleClip('female','tuck-hair','shoulder-waves').path,'anims/mira-idle-tuck-hair-shoulder-waves.glb');
+ assert.equal(idleClip('female','tuck-hair','low-ponytail').path,'anims/mira-idle-tuck-hair-low-ponytail.glb');
+ assert.equal(idleClip('male','tuck-hair','side-sweep').path,'anims/marko-idle-tuck-hair-side-sweep.glb');
+ assert.equal(idleClip('male','tuck-hair','brushed-back').path,'anims/marko-idle-tuck-hair-brushed-back.glb');
+ assert.equal(idleClip('male','tuck-hair','low-ponytail').path,'anims/marko-idle-tuck-hair.glb');
  assert.equal(idleClip('female','breath-shift').loop,true);
  assert.equal(idleClip('female','breath-shift').path,idleClip('male','breath-shift').path);
  assert.equal(idleClip('female','unknown'),null);
+});
+test('each installed hairstyle has a distinct lightweight hair-contact action',()=>{
+ const clips=new Set();
+ for(const [gender,looks] of Object.entries(callHairstyles))for(const style of ['default',...looks.map(({id})=>id)]){
+   const {path}=idleClip(gender,'tuck-hair',style);
+   assert(idleAssetPaths.includes(path));
+   const bytes=readFileSync(new URL('../public/'+path,import.meta.url));
+   assert(bytes.length<=150_000);
+   assert.equal(bytes.readUInt32LE(0),0x46546c67);
+   const gltf=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)));
+   assert.equal(gltf.animations.length,1);
+   const action=gltf.animations[0];
+   assert.equal(action.name,'tuck-hair');
+   assert(action.channels.every(({target})=>target.path==='rotation'));
+   assert(Math.abs(gltf.accessors[action.samplers[0].input].max[0]-5.2)<1e-6);
+   clips.add(createHash('sha256').update(bytes).digest('hex'));
+ }
+ assert.equal(clips.size,6);
 });
 test('listening, thinking, gentle pauses and positive reactions select distinct accents',()=>{
  assert.equal(nextIdleAccent('listening',false,0),'listen-cheek');
