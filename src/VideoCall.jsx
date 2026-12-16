@@ -1,4 +1,5 @@
 import React,{Component,Suspense,memo,useEffect,useMemo,useRef,useState} from 'react';
+import {flushSync} from 'react-dom';
 import {MessageCircle,Mic,MicOff,Phone,PhoneOff,Send,Settings2,Video,VideoOff,X} from 'lucide-react';
 import {createVoiceCall} from './ai/voice-call.js';
 import {transcribeCallWav} from './ai/call-stt.js';
@@ -152,7 +153,9 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  }
  function showControls(){
    clearTimeout(menuTimer.current);setControls(true);
-   menuTimer.current=setTimeout(closeControls,3000);
+   // Finish the three-second controls timeout even if continuous rendering
+   // is keeping lower-priority React updates queued.
+   menuTimer.current=setTimeout(()=>flushSync(closeControls),3000);
  }
  function surfaceDown(event){
    if(event.pointerType==='mouse'&&event.button!==0)return;

@@ -8,7 +8,7 @@ import sharp from 'sharp';
 const url=process.env.REVIEW_URL||'http://127.0.0.1:4189/ai-companion-game/';
 const out=process.env.REVIEW_OUT||'status/review/sharp';
 const engine=process.env.REVIEW_ENGINE==='chromium'?'chromium':'webkit';
-const expectedAA='msaa';
+const expectedAA='fxaa';
 const server=process.env.REVIEW_URL?null:spawn(process.execPath,['scripts/review-server.mjs'],{
  env:{...process.env,REVIEW_PORT:'4189',REVIEW_DIST:process.env.REVIEW_DIST||'dist-call'},stdio:'inherit',
 });
@@ -40,7 +40,7 @@ try{
    const state=()=>canvas.evaluate(el=>{
      const gl=el.getContext('webgl2');
      return {orbit:el.__callOrbit,dpr:window.devicePixelRatio,ratio:el.width/el.clientWidth,
-       antialias:gl.getContextAttributes().antialias,backing:[el.width,el.height]};
+       antialias:gl.getContextAttributes().antialias,fxaa:el.__callFXAA,backing:[el.width,el.height]};
    });
    const capture=async(tag)=>{
      await expect(page.locator('#clean-call-controls')).toHaveCount(0);
@@ -48,7 +48,8 @@ try{
      const s=await state();
      assert.equal(s.dpr,3);
      assert.ok(s.ratio>=1.5,'Face backing pixel ratio is below 1.5');
-     assert.equal(s.antialias,true);
+     assert.equal(s.antialias,false);
+     assert.deepEqual(s.fxaa,s.backing);
      const file=cast+'-'+tag+'.png';
      const screenshot=await page.screenshot({path:out+'/'+file,scale:'css',timeout:30000});
      const {width,height}=await sharp(screenshot).metadata();

@@ -273,8 +273,12 @@ try{
    await expect.poll(async()=>(await readOrbit()).zoom).toBeCloseTo(1,1);
    await expect(menu).toHaveCount(0);
    if(screenshots){await page.close();continue}
-   const nativeMSAA=await canvas.evaluate(el=>el.getContext("webgl2").getContextAttributes().antialias);
-   expect(nativeMSAA).toBe(true);
+   const aa=await canvas.evaluate(el=>({
+     msaa:el.getContext('webgl2').getContextAttributes().antialias,
+     fxaa:el.__callFXAA,backing:[el.width,el.height],
+   }));
+   expect(aa.msaa).toBe(false);
+   expect(aa.fxaa).toEqual(aa.backing);
    const sample=await canvas.evaluate(async el=>{
      const surface=document.querySelector('.video-call-surface');
      const emit=(type,x)=>surface.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerType:'touch',pointerId:3,clientX:x,clientY:180}));
