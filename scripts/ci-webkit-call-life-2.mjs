@@ -24,6 +24,7 @@ try{
   const errors=[];
   page.on('pageerror',error=>errors.push(String(error)));
   await page.addInitScript(()=>{
+    window.__callMotionReview=true;
     window.callLifeSpeech=[];
     class Recognition {
       start(){window.callLifeMic=this;this.onstart?.()}
