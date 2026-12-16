@@ -19,7 +19,7 @@ import {CinemaScenery,preloadActivity,TeaScenery} from './ActivitySet.jsx'
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
 function getManifest(){
-  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=19`).then(r=>{
+  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=20`).then(r=>{
     if(!r.ok)throw Error('Could not load 3D asset manifest')
     return r.json()
   })
@@ -46,7 +46,7 @@ const portraitCamera = {eye:[.062,1.654,2.823],focus:[-.158,1.618,2.06],fov:30}
 const teaSeat = [2.20,.008,-1.17]
 const teaYaw = -.16
 const cookStation = [2.14,.008,-1.998]
-const reviewV10=(import.meta.env.VITE_V19_REVIEW==='1'||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')?new URLSearchParams(location.search):null
+const reviewV10=((import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'||import.meta.env.VITE_V11_REVIEW==='1'||import.meta.env.VITE_V10_REVIEW==='1')?new URLSearchParams(location.search):null
 const handCamera={eye:[1.65,1.44,-2.14],focus:[2.24,1.14,-2.425],fov:34}
 const hairCamera={eye:[.009,1.754,2.52],focus:[-.157,1.688,2.07],fov:30}
 
@@ -410,7 +410,7 @@ function Pose({manifest,avatar,activity,speaking,speechCue,preview,greeting,lowD
     station={preview?'preview':activity} phase={phase} greeting={greeting} lowDetail={lowDetail}
     journey={journey?{...journey,anchors}:undefined} travelling={travelling} pack={pack} teaScenery={hasTea} faceEditor={faceEditor}
     reviewEmotion={reviewV10?.get('emotion')} reviewGesture={reviewV10?.get('gesture')}
-    reviewFaceStill={(import.meta.env.VITE_V19_REVIEW==='1'||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')&&['sheet','slider','physique-front','physique-side','male-profile','male-beard','male-mouth'].includes(reviewV10?.get('custom'))}/>
+    reviewFaceStill={((import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')&&['sheet','slider','physique-front','physique-side','male-profile','male-beard','male-mouth'].includes(reviewV10?.get('custom'))}/>
 }
 function Ready({notify}) {
   const frames=useRef(0)
@@ -540,7 +540,7 @@ export default function Room({avatar,activity='room',speaking=false,speechCue,co
   const [pixelRatio,setPixelRatio]=useState(pixelTiers[0])
   const [manualPortrait,setPortrait]=useState(false)
   const portrait=manualPortrait||faceEditor
-  const reviewCustom=(import.meta.env.VITE_V19_REVIEW==='1'||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')?reviewV10?.get('custom'):null
+  const reviewCustom=((import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')?reviewV10?.get('custom'):null
   const raisedPortrait=useMemo(()=>{
     const rise=1.57*(heightScale(avatar?.height)-1)
     const view=reviewCustom==='male-mouth'?reviewMaleMouth:reviewCustom==='male-profile'?reviewMaleProfile:reviewCustom==='male-beard'?reviewMaleBeard:

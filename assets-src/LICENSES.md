@@ -188,3 +188,14 @@ OBJ and the MPFB2 add-on code are not shipped.
 The revised mouth and nose, authored morphs, and vermilion UV mask are
 original Blender work on the existing licensed mesh and are dedicated
 under CC0 1.0.
+
+## v20 stock MPFB2 male face
+
+The new neutral face uses the unchanged MPFB2 v2.0.15 base surface at the
+recorded source revision. The male appearance keys are combinations of
+its stock positive and negative targets, and performance keys come from
+the official CC0 MakeHuman face-unit and viseme packs. Source hashes and
+Blender transport recipes are in [stock graft](characters/MALE-GRAFT-V20.md),
+[stock face targets](characters/STOCK-FACE-V20.md) and
+[stock performance](characters/STOCK-PERFORMANCE-V20.md).
+Hair, stubble and skin texture bytes inherit the original licenses above.

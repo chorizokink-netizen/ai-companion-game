@@ -165,10 +165,24 @@
         ],
         "Male_Lashes": [
           "Blink_Left",
-          "Blink_Right"
+          "Blink_Right",
+          "Mouth_Open",
+          "Mouth_Wide",
+          "Mouth_Round",
+          "Smile"
         ],
         "Male_Teeth": [
-          "Mouth_Open"
+          "Mouth_Open",
+          "Mouth_Wide",
+          "Mouth_Round"
+        ],
+        "Male_Beard_V6": [
+          "Blink_Left",
+          "Blink_Right",
+          "Mouth_Open",
+          "Mouth_Wide",
+          "Mouth_Round",
+          "Smile"
         ]
       },
       "clipDurationsSeconds": {
@@ -456,24 +470,24 @@
       "sha256": "7709b2962c8618885e9af5c7a997778bb5402d36d9107a4f1100ba271631cb8c"
     },
     "man.glb": {
-      "bytes": 1827336,
-      "sha256": "bf847b7264aea5f624ba6bb5f35e7c05bab3d86d1852836da01a361bb8b49f02"
+      "bytes": 1811644,
+      "sha256": "087ae0bdc5741b1a7c55f18fa909b6872cea4972326530756e93a48d69eb5152"
     },
     "outfit-man-formal.glb": {
-      "bytes": 552428,
-      "sha256": "8ac2f4cdd81a0fb2ce6801bf352dc548341567bbb1f8155e2064ccac19f08c78"
+      "bytes": 527728,
+      "sha256": "c36c006676bb9300ab9513a1d002316a4f8dd3b1dcef7febe8fe37bf3a13fc7a"
     },
     "outfit-man-home.glb": {
-      "bytes": 522056,
-      "sha256": "39f3fb30f08731d38e4a04e191b837b79a771a314d1702c58856b87880a85926"
+      "bytes": 497456,
+      "sha256": "a782395734c7469f2bbf867701b653bcfd50cffca4b986cc5dc0c4ce81cfc2f5"
     },
     "outfit-man-sport.glb": {
-      "bytes": 512212,
-      "sha256": "e4ad4f2c9917bc0b6d8771a15513105ed3d1d2b279bbe8c7afd2311d389cda34"
+      "bytes": 487560,
+      "sha256": "7d095c29eb910694a6050f2aee726d4dc308f5fd40d405e9f3d65ab084d2b22d"
     },
     "outfit-man-sweater.glb": {
-      "bytes": 502756,
-      "sha256": "bc786f9ea77ed7588ce10b1299553340bb78126569242667261dd0dd2bc9895f"
+      "bytes": 478152,
+      "sha256": "c1a7f7bbce4642349f6db5297fd161fa85419da1ecf373914a3e83aaf0c5d6e6"
     },
     "outfit-woman-formal.glb": {
       "bytes": 473976,
@@ -512,8 +526,8 @@
       "sha256": "b4435daed33100b440b932f7ee51ec12402af9f408ce54a1cc67988a904a77df"
     },
     "outfit-man-hoodie.glb": {
-      "bytes": 517988,
-      "sha256": "c467a13c5c09477eb99eca2800f3fd4d00cd94cc2535e67b5cb4866d0882164b"
+      "bytes": 493388,
+      "sha256": "a19494b66c23392e807f307d2471c73a5de502003a7785950d8a7004acd883c2"
     },
     "activities/cook.glb": {
       "bytes": 103892,
@@ -556,8 +570,8 @@
       "sha256": "ccd80f562d3804e886673c7a14810f71ed7aa62080c3f28f521112f0f75e9a68"
     },
     "activities/life-v12.glb": {
-      "bytes": 646588,
-      "sha256": "ed205c23ab4d8172a01a9957a8fe9513bf5c5c7b88bc898c196d8f07bc14c6db"
+      "bytes": 556656,
+      "sha256": "55ebb7e2660e1b75a5cd3da8c0f5029d716f9168c88da047d445aa65b1189355"
     },
     "activities/movie-woman-v13.glb": {
       "bytes": 140572,
@@ -576,8 +590,8 @@
       "sha256": "d700a7fc6f43d1782e1fd361e3b9461dfc497c6fc236eb9aa48da6205bdb486d"
     },
     "customization-v15.glb": {
-      "bytes": 220840,
-      "sha256": "577417b7963b05455a73b1ae3f0759970f342cf9924daddd56d4e36aa260286e"
+      "bytes": 270120,
+      "sha256": "dddd6d27b23926f00107d4858a4ec844cdf69c25e37a96430ce8fcbef373d7d8"
     },
     "styles/scandinavian.glb": {
       "bytes": 168620,
@@ -724,7 +738,8 @@
       3,
       4
     ],
-    "physiqueFaceLink": true
+    "physiqueFaceLink": true,
+    "maleStockEndpoints": true
   },
   "roomDesign": {
     "styles": {

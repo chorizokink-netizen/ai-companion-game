@@ -1,0 +1,161 @@
+{
+  "repo": "https://github.com/makehumancommunity/mpfb2",
+  "release": "v2.0.15",
+  "commit": "f4f4f1ffa8203585730a7ce433b66738777ba168",
+  "assetsLicense": "CC0-1.0",
+  "objSha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+  "targets": {
+    "cheek/l-cheek-bones-incr": "ea5aa60abcc2926e61cdabf5d40701c2b23b3f8027f949cea0b80bcbc55df301",
+    "cheek/l-cheek-volume-decr": "202ff036e39abea154e0896ad34641184c5e8b77610dca9e1e8e4ce4a5db1bc4",
+    "cheek/l-cheek-volume-incr": "75bf330b96d0036c46f779ed003782c7380c77dd06c14fd80f1fa20a5093fee1",
+    "cheek/r-cheek-bones-incr": "c608528b9e5e1c670179cfb502dab3d9478a77bb942f7c8186cd072a7369e9b9",
+    "cheek/r-cheek-volume-decr": "ea12455c7a85e7b3b5e6e4882b4b68823a00bcaef4ea048cc49be452a139c1bc",
+    "cheek/r-cheek-volume-incr": "4df3e61e843c2d3381ef534e90d347b6b8ea763428d69eba8ef2ed5ab0affb8c",
+    "chin/chin-bones-decr": "88613903c211706f31de1868318bfb88d51bd23791a11e1a4488266a88083396",
+    "chin/chin-bones-incr": "72c76aeb7956fb083aaf0d5efa00b2cdfa0f328eefc01d5e28f4610719de50c3",
+    "chin/chin-height-decr": "1f4196d330b418d576e9400a754cb99d7e60b069ee8fdef645713f84db984e0c",
+    "chin/chin-height-incr": "4f05b61b39266801b0a333c208d274ff109250fe9e4512c486a455806878e15c",
+    "chin/chin-width-decr": "6c3aaca074630e89951184130a4a158b6f62c9d0cf57cf8eb828c445ff40c21a",
+    "chin/chin-width-incr": "68764b6ec7c923597beaaf643f71c41f00c93639d9bb522c169c279db2ad299e",
+    "eyebrows/eyebrows-angle-down": "2c45c5f65406f0e987c586b03d5c07953d375fa19b38ffc7775edc160a7596df",
+    "eyebrows/eyebrows-angle-up": "87bcf04d2bc5aad60d5a403c00eda5ec567141fc38fe6a19f8c65994ba7633b5",
+    "eyebrows/eyebrows-trans-down": "9f5bbb848e40d3a320492dd08ef8d1a926b50c7fd1ca279cf8f573e0f0cdd589",
+    "eyebrows/eyebrows-trans-up": "fdaf3fb2ee5d1790202ede605d097e7666567237f1ab62a90729f72df0c16c52",
+    "eyes/l-eye-bag-incr": "45bd5a9415b7da13e42fb1b8f33e8023d2948cdfa27e40cf393496e827d754b4",
+    "eyes/l-eye-height1-decr": "158f7407a8a6fc031f5af3dbcf6bfd410d1f67c0160456db8f126c86d0214a43",
+    "eyes/l-eye-height1-incr": "73292502793b0e5b5fd5fd9538dcf6862381a9c9403c549429af5a6fe33c5db5",
+    "eyes/l-eye-height2-decr": "516b10048290ce14704b8ff372f1e2f2367545ccdd2057c7b4f97f166fd2ff55",
+    "eyes/l-eye-height2-incr": "2ad24113bdd67f07870cb0298d0b0732ab5185b11f890946212c4cbb19845e34",
+    "eyes/r-eye-bag-incr": "552483d9b4cd846d5bc864e6866d8bc9db79fdf44233cb30be2d084e5d4373d0",
+    "eyes/r-eye-height1-decr": "f35d03cb95a67301fac7622ea24945d6b529dcc1cff84f3a36e464b42865a5ac",
+    "eyes/r-eye-height1-incr": "1d6a7c7ee52419f42fdd1cf41a8d19f9589793342203f86fad6c5d786c0f15bc",
+    "eyes/r-eye-height2-decr": "b53bacabd4b07a5fbe90e28dcb09b4a8f8f727682bdd27dfb124db5211d3cf89",
+    "eyes/r-eye-height2-incr": "22fce2f25e349ab9f2beff8e3a4b54bda757535169afcfa0b4d022548f14494e",
+    "head/head-age-decr": "9952127abdd162c8d5a3cee5d368fa0bbdc6aab21fec799e9e8be84aa2351472",
+    "head/head-age-incr": "ea5b7b9404daa1f6b8ea14a11a0e8ae6a082e98d0d65f63cc2150057a168e396",
+    "head/head-diamond": "758e9bfce5b08be49725ddb16cad426db4475d30619ca5c41a7f18a87c808a61",
+    "head/head-fat-decr": "6ef17a5ba87b23aa11746ac8c539fef70be5a8f89cae4abb2c2f3f32a9c6cc57",
+    "head/head-fat-incr": "28494dfd84ee8677000ef0a8d8e3b38dff0674d16c54103997b7bbe0de943a1a",
+    "head/head-oval": "057eea7c5535c325493b9107228052b03c78fac1bcb24905313fae6351179cb8",
+    "head/head-rectangular": "a4ff15dbcda4164e823c7a6f00c234cc62cb136b1c568198c7980bf9f2d358f2",
+    "head/head-scale-horiz-decr": "ddec139b27d1f9b7a90f6474450c56897a4e417334af083e87e988fdf94ca343",
+    "head/head-square": "94b484ae145970e5368706d4f42711f50e18fcbf7d9f1ee800572c3fa69f855a",
+    "mouth/mouth-laugh-lines-in": "2151f7c8dc19be3b8ac015a06b312edc657ebe92f6df6870555c43cf729b3c7f",
+    "mouth/mouth-lowerlip-volume-decr": "01d4f0c2889b43d3b97e4c7c6179d1217214a7caa0073db36d09b2b4b6edcf18",
+    "mouth/mouth-lowerlip-volume-incr": "6eefdf010318ac86aa59aeefffdf1f7e566f280a04e9843003b0543b4dc99179",
+    "mouth/mouth-scale-horiz-decr": "aed1a3c27224d12828de1ffc3fe9c2895f4389417d016016dd4f1fefccdbc6c9",
+    "mouth/mouth-scale-horiz-incr": "3bd6ff8195f77f0bcb586f3efec0eea1ae615eecba516e4d121025e40ed0ead2",
+    "mouth/mouth-upperlip-volume-decr": "b2f940f8187112ee233ddfcdfb4a025fa01ee878b17dc44c64971c96583e7caf",
+    "mouth/mouth-upperlip-volume-incr": "e11c109910b3941d5b6c809f6a1c28c12bf08f67f5c126d109002c1aacd43ef6",
+    "nose/nose-hump-incr": "ca6649d78752cca02fdb37f10804e021713b4fbfe2f85136e12b5787cc654aa6",
+    "nose/nose-scale-depth-decr": "0842aa0f4265fef85b6e708cdd0b0665e9a951c08a1c768dc285206f0ae4c7ad",
+    "nose/nose-scale-depth-incr": "49f63b72f04f637ed38061acce579c0948d29175d949bf21e6bfed354c0a10bf",
+    "nose/nose-scale-horiz-decr": "95d8dc4a3589bbb6105191abc6e3cae47c3c424ce189b5f0a611dc098806060d",
+    "nose/nose-scale-horiz-incr": "ba550cc15c894a4412bb368acc92bd6ad94bbb63d0135c561fe30230ef6344bd",
+    "nose/nose-scale-vert-decr": "3eea81bc82ddca8e20c8fc4279092eb2c8540d05e0c2aacf868af5da4ebac108",
+    "nose/nose-scale-vert-incr": "63d297c237e7054a1ea700b83454ef508bf5f42ba8f2eb6bc1eb747ad261f34b"
+  },
+  "recipes": {
+    "CustomEyeShape": {
+      "eyes/l-eye-height2-incr": 0.52,
+      "eyes/r-eye-height2-incr": 0.52,
+      "eyes/l-eye-height1-incr": 0.19,
+      "eyes/r-eye-height1-incr": 0.19
+    },
+    "CustomNose": {
+      "nose/nose-scale-horiz-incr": 0.47,
+      "nose/nose-scale-depth-incr": 0.42,
+      "nose/nose-scale-vert-incr": 0.32
+    },
+    "CustomLips": {
+      "mouth/mouth-upperlip-volume-incr": 0.46,
+      "mouth/mouth-lowerlip-volume-incr": 0.48,
+      "mouth/mouth-scale-horiz-incr": 0.2
+    },
+    "CustomJaw": {
+      "chin/chin-width-incr": 0.5,
+      "chin/chin-bones-incr": 0.35,
+      "chin/chin-height-incr": 0.2
+    },
+    "CustomBrows": {
+      "eyebrows/eyebrows-trans-up": 0.44,
+      "eyebrows/eyebrows-angle-up": 0.2
+    },
+    "CustomAge": {
+      "head/head-age-incr": 0.51
+    },
+    "CustomAgeLines": {
+      "eyes/l-eye-bag-incr": 0.13,
+      "eyes/r-eye-bag-incr": 0.13,
+      "mouth/mouth-laugh-lines-in": 0.16
+    },
+    "PhysiqueFaceFull": {
+      "head/head-fat-incr": 0.23
+    },
+    "Identity1": {
+      "head/head-oval": 0.25,
+      "cheek/l-cheek-volume-incr": 0.15,
+      "cheek/r-cheek-volume-incr": 0.15,
+      "nose/nose-scale-depth-decr": 0.25,
+      "chin/chin-width-decr": 0.17,
+      "eyes/l-eye-height2-incr": 0.11,
+      "eyes/r-eye-height2-incr": 0.11,
+      "mouth/mouth-upperlip-volume-incr": 0.15
+    },
+    "Identity2": {
+      "head/head-square": 0.26,
+      "chin/chin-bones-incr": 0.22,
+      "cheek/l-cheek-bones-incr": 0.18,
+      "cheek/r-cheek-bones-incr": 0.18,
+      "nose/nose-hump-incr": 0.15,
+      "mouth/mouth-scale-horiz-incr": 0.14
+    },
+    "Identity3": {
+      "head/head-diamond": 0.21,
+      "head/head-scale-horiz-decr": 0.27,
+      "chin/chin-width-decr": 0.22,
+      "nose/nose-scale-vert-incr": 0.16,
+      "mouth/mouth-scale-horiz-decr": 0.15,
+      "cheek/l-cheek-volume-decr": 0.13,
+      "cheek/r-cheek-volume-decr": 0.13
+    },
+    "Identity4": {
+      "head/head-rectangular": 0.24,
+      "chin/chin-width-incr": 0.23,
+      "head/head-fat-incr": 0.13,
+      "nose/nose-scale-horiz-incr": 0.14,
+      "eyebrows/eyebrows-angle-down": 0.13
+    },
+    "CustomEyeShapeNeg": {
+      "eyes/l-eye-height2-decr": 0.52,
+      "eyes/r-eye-height2-decr": 0.52,
+      "eyes/l-eye-height1-decr": 0.19,
+      "eyes/r-eye-height1-decr": 0.19
+    },
+    "CustomNoseNeg": {
+      "nose/nose-scale-horiz-decr": 0.47,
+      "nose/nose-scale-depth-decr": 0.42,
+      "nose/nose-scale-vert-decr": 0.32
+    },
+    "CustomLipsNeg": {
+      "mouth/mouth-upperlip-volume-decr": 0.46,
+      "mouth/mouth-lowerlip-volume-decr": 0.48,
+      "mouth/mouth-scale-horiz-decr": 0.2
+    },
+    "CustomJawNeg": {
+      "chin/chin-width-decr": 0.5,
+      "chin/chin-bones-decr": 0.35,
+      "chin/chin-height-decr": 0.2
+    },
+    "CustomBrowsNeg": {
+      "eyebrows/eyebrows-trans-down": 0.44,
+      "eyebrows/eyebrows-angle-down": 0.2
+    },
+    "CustomAgeNeg": {
+      "head/head-age-decr": 0.51
+    },
+    "PhysiqueFaceFullNeg": {
+      "head/head-fat-decr": 0.23
+    }
+  }
+}

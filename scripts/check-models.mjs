@@ -189,8 +189,12 @@ if(manifest.customization){
   for(const gender of ['Woman','Man']){
     const carrier=pack.nodes.find(n=>n.name==='FaceCustomization'+gender+'Body')
     const mesh=pack.meshes[carrier?.mesh]
-    if(mesh?.extras?.targetNames?.join('|')!==labels.join('|')||
-      mesh.primitives[0]?.targets?.length!==labels.length)throw Error('v15: face carrier incomplete for '+gender)
+    const names=mesh?.extras?.targetNames??[]
+    const signed=gender==='Man'&&c.maleStockEndpoints
+    const expected=signed?[...labels,...labels.slice(0,6).map(k=>k+'Neg'),'PhysiqueFaceFullNeg']:labels
+    if(names.length!==expected.length||mesh?.primitives[0]?.targets?.length!==expected.length||
+      (signed?!expected.every(key=>names.includes(key)):names.join('|')!==labels.join('|')))
+      throw Error('Incomplete face carrier for '+gender)
   }
   console.log(c.faceFile+': '+manifest.files[c.faceFile].bytes+' bytes on customization, six sliders plus identity, age folds and physique keys')
 }

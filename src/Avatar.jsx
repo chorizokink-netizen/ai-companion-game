@@ -508,8 +508,8 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
   },[actor,custom,pack,male])
   useEffect(()=>{
     customControl.current?.set(currentFace.current)
-    actor.ageDetail.value=Math.max(0,Number(avatar.face?.age)||0)
-  },[actor,avatar.face,physique])
+    actor.ageDetail.value=male?0:Math.max(0,Number(avatar.face?.age)||0)
+  },[actor,avatar.face,physique,male])
   const activitySpec=manifest.activities?.[station]
   const activityMotion=motion?.name==='activity_'+station&&activitySpec?motion:null
   useEffect(()=>{
@@ -567,19 +567,20 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     node.dataset.blink=blink.toFixed(3)
     node.dataset.faceIdentity=String(currentFace.current.identity??0)
     node.dataset.avatarHeight=String(avatar.height??175)
-    if(import.meta.env.VITE_V19_REVIEW==='1'){
+    if((import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')){
       node.dataset.lipSlider=String(currentFace.current.lips??0)
       const body=actor.scene.getObjectByName(spec.bodyMesh)
       const influence=key=>body?.morphTargetInfluences?.[body?.morphTargetDictionary?.[key]]??0
       node.dataset.mouthShapes=['Mouth_Open','Mouth_Wide','Mouth_Round','Smile']
         .map(key=>influence(key).toFixed(4)).join(',')
-      node.dataset.customWeights=['CustomAge','CustomAgeLines','Identity1','Identity2','Identity3','Identity4']
-        .map(key=>influence(key).toFixed(3)).join(',')
+      node.dataset.customWeights=[influence('CustomAge')-influence('CustomAgeNeg'),
+        ...['CustomAgeLines','Identity1','Identity2','Identity3','Identity4'].map(influence)]
+        .map(value=>value.toFixed(3)).join(',')
     }
   }
   useFrame(({camera,gl},dt)=>{
     if(Number.isFinite(phase)&&!reviewEmotion&&!reviewGesture){
-      if(import.meta.env.VITE_V19_REVIEW==='1'||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1')auditAppearance(gl.domElement,0)
+      if((import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1')auditAppearance(gl.domElement,0)
       return
     }
     const step=Math.min(dt,.06)
@@ -629,6 +630,7 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     if(reviewEmotion||reviewFaceStill){
       motion.blinkLeft=motion.blinkRight=0
     }
+    if(reviewEmotion)motion.smile=0 // Isolate the stock expression from the entrance greeting.
     const originalOpen=motion.open
     motion.open*=jaw
     applyFaceMotion(actor.bindings,motion,speaking,wanted==='talk',greeting)
@@ -651,8 +653,8 @@ export function AnimatedAvatar({avatar={},activity='room',speaking=false,preview
     }
     actor.gaze.value.set(motion.gazeX*sceneGaze+(cueLook.x+towardCamera)*blink,
       motion.gazeY*sceneGaze+cueLook.y*blink)
-    if(import.meta.env.VITE_V19_REVIEW==='1'||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
-      if(import.meta.env.VITE_V19_REVIEW==='1'||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')auditAppearance(gl.domElement,motion.blinkLeft)
+    if((import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1'||import.meta.env.VITE_V13_REVIEW==='1'||import.meta.env.VITE_V12_REVIEW==='1'){
+      if((import.meta.env.VITE_V20_REVIEW==='1'||import.meta.env.VITE_V19_REVIEW==='1')||import.meta.env.VITE_V18_REVIEW==='1'||import.meta.env.VITE_V17_REVIEW==='1'||import.meta.env.VITE_V16_REVIEW==='1'||import.meta.env.VITE_V15_REVIEW==='1'||import.meta.env.VITE_V14_REVIEW==='1')auditAppearance(gl.domElement,motion.blinkLeft)
       if(emotionTarget&&emotionControl.current){
         gl.domElement.dataset.lifeEmotion=emotionTarget+':'+weights[emotionTarget]?.toFixed(2)
         gl.domElement.dataset.lifeGaze=actor.gaze.value.toArray().map(n=>n.toFixed(3)).join(',')

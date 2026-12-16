@@ -7,15 +7,18 @@ import bpy
 import hashlib
 import json
 import math
+import os
 import sys
 from pathlib import Path
-from mathutils import Vector
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 REV='f4f4f1ffa8203585730a7ce433b66738777ba168'
 URL='https://raw.githubusercontent.com/makehumancommunity/mpfb2/'+REV
 PATH='src/mpfb/data/3dobjs/base.obj'
 SHA='8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c'
 CONTROL_EYE_GROUPS=('helper-l-eye','helper-r-eye')
+white=os.environ.get('HEAD_CONTROL_WHITE')=='1'
 args=sys.argv[sys.argv.index('--')+1:]
 source,game_path,output=map(Path,args[:3])
 if hashlib.sha256(source.read_bytes()).hexdigest()!=SHA:
@@ -46,7 +49,7 @@ def stock_group(names):
     faces=[f for name in names for f in groups[name]]
     used=sorted({v for f in faces for v in f})
     index={v:i for i,v in enumerate(used)}
-    return [vertices[i] for i in used],[tuple(index[v] for v in f) for f in faces]
+    return [vertices[i] for i in used],[tuple(index[v] for v in f) for f in faces],None
 
 def gltf_primitive(m, p):
     s=p['positions']; n=len(s)//3
@@ -56,6 +59,17 @@ def gltf_primitive(m, p):
         x,y,z=s[i:i+3]
         vs.append((xform(x,y,z,0),-xform(x,y,z,2),xform(x,y,z,1)))
     f=p['triangles']
+    if white and p.get('normals'):
+        # Match the actual shipped shading in the white study. The raw
+        # control still uses native stock Blender normals.
+        matrix=Matrix(tuple(tuple(m[row+col*4] for col in range(3)) for row in range(3)))
+        normal_matrix=matrix.inverted_safe().transposed()
+        data=p['normals']
+        ns=[]
+        for i in range(0,n*3,3):
+            x,y,z=(normal_matrix@Vector(data[i:i+3])).normalized()
+            ns.append((x,-z,y))
+        return vs,[tuple(f[i:i+3]) for i in range(0,len(f),3)],ns
     # Preserve positions but share coincident corners of UV islands for
     # fair smooth clay lighting, independent of production texture seams.
     weld={};pos=[];remap=[]
@@ -65,7 +79,7 @@ def gltf_primitive(m, p):
             weld[key]=len(pos);pos.append(v)
         remap.append(weld[key])
     fs=[tuple(remap[f[j]] for j in (i,i+1,i+2)) for i in range(0,len(f),3)]
-    return pos,[tri for tri in fs if len(set(tri))==3]
+    return pos,[tri for tri in fs if len(set(tri))==3],None
 
 def loaded(path):
     data=json.loads(path.read_text())
@@ -79,7 +93,7 @@ def loaded(path):
 def bounds(arr):
     return [[min(v[i] for v in arr),max(v[i] for v in arr)] for i in range(3)]
 
-def mesh(name,vs,fs,material,dz):
+def mesh(name,vs,fs,normals,material,dz):
     m=bpy.data.meshes.new(name)
     m.from_pydata([(x,y,z+dz) for x,y,z in vs],[],fs)
     m.update()
@@ -87,6 +101,7 @@ def mesh(name,vs,fs,material,dz):
     scene.collection.objects.link(ob)
     m.materials.append(material)
     for p in m.polygons:p.use_smooth=True
+    if normals:m.normals_split_custom_set_from_vertices(normals)
     assert not m.shape_keys and not ob.modifiers
     return ob
 
@@ -100,8 +115,9 @@ def clay(name,color,roughness):
     bsdf.inputs['Specular IOR Level'].default_value=.19
     return mat
 
-skin=clay('Matched matte neutral clay',(.38,.340,.298),.76)
-sclera=clay('Matched pale globe',(.53,.50,.46),.75)
+skin=clay('Matched white porcelain' if white else 'Matched matte neutral clay',
+          (.73,.73,.73) if white else (.38,.340,.298),.76)
+sclera=clay('Matched neutral eye globe',(.72,.72,.72) if white else (.53,.50,.46),.75)
 scene.world.color=(.15,.15,.15)
 scene.world.use_nodes=True
 bg=scene.world.node_tree.nodes.get('Background')
@@ -148,16 +164,16 @@ for name,pos,energy,size in light_setup:
     o=bpy.data.objects.new(name,data);scene.collection.objects.link(o);o.location=pos;point_at(o,center)
 
 def eye_y(meshes):
-    lo,hi=bounds([v for vs,_ in meshes for v in vs])[2]
+    lo,hi=bounds([v for vs,_,_ in meshes for v in vs])[2]
     return (lo+hi)/2
 def surface_metrics(body,eyes,dz):
-    b=[v for vs,_ in body for v in vs]
+    b=[v for vs,_,_ in body for v in vs]
     ey=eye_y(eyes)+dz
     result={}
     for name,drop in [('upper-cheek',.028),('mid-cheek',.050),('jaw',.091)]:
         near=[abs(x) for x,y,z in b if abs(z+dz-(ey-drop))<.007 and y<-.035]
         if near:result[name+'-width-mm']=round(2000*max(near),1)
-    result['eye-globes-center-width-mm']=round(1000*2*sum(v[0] for vs,_ in eyes for v in vs if v[0]>0)/sum(1 for vs,_ in eyes for v in vs if v[0]>0),1)
+    result['eye-globes-center-width-mm']=round(1000*2*sum(v[0] for vs,_,_ in eyes for v in vs if v[0]>0)/sum(1 for vs,_,_ in eyes for v in vs if v[0]>0),1)
     return result
 
 stock=([stock_group(('body',))],[stock_group(CONTROL_EYE_GROUPS)],SHA)
@@ -165,22 +181,55 @@ target=loaded(game_path)
 baseEye=eye_y(target[1])
 samples=[('mpfb2-pristine-front',stock),('game-neutral-clay-front',target)]
 if len(args)>3:
-    samples.append(('v18-neutral-clay-front',loaded(Path(args[3]))))
+    samples.append(('previous-neutral-white-front' if white else 'v18-neutral-clay-front',loaded(Path(args[3]))))
+def reference_depth(body, eyes):
+    # Rays from the shared frontal plane report actual fore/aft differences
+    # after the same eye-height translation as the rendering, without fitting
+    # the nose or lips to each other. The central box excludes cheeks and ears.
+    shift=baseEye-eye_y(eyes)
+    points=[];faces=[]
+    for vs,fs,_ in body:
+        offset=len(points)
+        points.extend((x,y,z+shift) for x,y,z in vs)
+        faces.extend(tuple(offset+i for i in f) for f in fs)
+    tree=BVHTree.FromPolygons(points,faces)
+    result={}
+    for region, half_width, high, low in [('nose',.027,.007,.052),('mouth',.027,.061,.092)]:
+        row=[]
+        for i in range(19):
+            x=-half_width+2.*half_width*i/18
+            for j in range(17):
+                z=baseEye-high-(low-high)*j/16
+                hit,*_=tree.ray_cast(Vector((x,-.65,z)),Vector((0,1,0)),.72)
+                row.append(float(hit.y) if hit is not None and hit.y<-.045 else None)
+        result[region]=row
+    return result
+
+def compare_depth(ref,candidate):
+    out={}
+    for region,row in ref.items():
+        d=sorted(1000*abs(a-b) for a,b in zip(row,candidate[region]) if a is not None and b is not None)
+        if d:out[region]=dict(sampleCount=len(d),medianMm=round(d[len(d)//2],3),p90Mm=round(d[int(.90*(len(d)-1))],3))
+    return out
+
+stock_depth=reference_depth(stock[0],stock[1]) if white else None
 proof={}
 for name,(body,eyes,sha) in samples:
     # Single Z translation for eye-height registration, not a resculpt or
     # per-head framing. Different physical silhouette widths stay visible.
     dz=baseEye-eye_y(eyes)
-    objects=[mesh(name+'-body',vs,fs,skin,dz) for vs,fs in body]
-    objects += [mesh(name+'-eyes',vs,fs,sclera,dz) for vs,fs in eyes]
+    objects=[mesh(name+'-body',vs,fs,ns,skin,dz) for vs,fs,ns in body]
+    objects += [mesh(name+'-eyes',vs,fs,ns,sclera,dz) for vs,fs,ns in eyes]
     scene.render.filepath=str(output/(name+'.png'))
     bpy.ops.render.render(write_still=True)
     proof[name]=dict(sourceSha256=sha,translationMeters=[0,0,dz],
-        visibleBodyVertices=sum(len(vs) for vs,_ in body),displayedShapeKeys=0,
+        visibleBodyVertices=sum(len(vs) for vs,_,_ in body),displayedShapeKeys=0,
         surfaceMetrics=surface_metrics(body,eyes,dz))
+    if white and name!='mpfb2-pristine-front':
+        proof[name]['comparisonSurfaceDepthMm']=compare_depth(stock_depth,reference_depth(body,eyes))
     for ob in objects:bpy.data.objects.remove(ob,do_unlink=True)
 
-(output/'mpfb2-control-v19.json').write_text(json.dumps({
+(output/('mpfb2-control-v20.json' if white else 'mpfb2-control-v19.json')).write_text(json.dumps({
     'control':{'upstream':'MakeHuman Community MPFB2','tag':'v2.0.15','revision':REV,
         'url':URL+'/'+PATH,'sha256':SHA,'license':'CC0-1.0','licenseUrl':URL+'/LICENSE.md',
         'sourceVertices':len(vertices),'appliedTargets':[],'rig':None,'nativeScaleMetersPerUnit':.1,
@@ -188,6 +237,7 @@ for name,(body,eyes,sha) in samples:
     'render':{'blender':bpy.app.version_string,'width':390,'height':844,'cameraMm':75,
         'cameraSensorHeightMm':36,'cameraLocation':list(cam.location),'lookAt':center,
         'lightSetup':light_setup,'displayTransform':'AgX',
-        'gameGeometry':'Meshopt decoded active male shipping mesh at bind/rest (zero morph weights); not game lighting or hairstyle'},
+        'gameGeometry':'Meshopt decoded active male shipping mesh at bind/rest (zero morph weights); not game lighting or hairstyle',
+        **({'material':'identical white diffuse, no texture'} if white else {})},
     'samples':proof
 },indent=2)+'\n')

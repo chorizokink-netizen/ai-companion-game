@@ -118,3 +118,32 @@ test('restores signed customization after a GLTF whole-array animation samples t
   }
   style.dispose()
 })
+
+test('male MPFB2 ends activate independent official targets with positive weights',()=>{
+  const {body,actor,live}=buildFixture()
+  body.name='Male_Body'
+  const geometry=new BufferGeometry()
+  geometry.setAttribute('position',attr([1,0,0,0,0,0]))
+  const keys=['CustomNose','CustomNoseNeg','CustomAge','CustomAgeNeg','CustomAgeLines','Identity2']
+  geometry.morphAttributes.position=keys.map((name,i)=>attr([i+1,0,0,0,0,0],name))
+  const carrier=new Points(geometry)
+  carrier.name='FaceCustomizationManBody'
+  const style=attachCustomizationMorphs(actor,new Group().add(carrier),true)
+  const get=key=>live[body.morphTargetDictionary[key]]
+  style.set({identity:0,nose:0,age:0})
+  assert(keys.every(name=>get(name)===0))
+  style.set({identity:2,nose:-1,age:.4})
+  assert.equal(get('CustomNose'),0)
+  assert.equal(get('CustomNoseNeg'),1)
+  assert.equal(get('CustomAge'),.4)
+  assert.equal(get('CustomAgeNeg'),0)
+  assert.equal(get('CustomAgeLines'),.4)
+  assert.equal(get('Identity2'),1)
+  style.set({nose:.65,age:-.7})
+  assert.equal(get('CustomNose'),.65)
+  assert.equal(get('CustomNoseNeg'),0)
+  assert.equal(get('CustomAge'),0)
+  assert.equal(get('CustomAgeNeg'),.7)
+  assert.equal(get('CustomAgeLines'),0)
+  style.dispose()
+})

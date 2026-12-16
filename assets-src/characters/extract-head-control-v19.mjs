@@ -19,9 +19,11 @@ for(const name of ['Male_Body','Male_Eyes']){
   const matrix=node.getWorldMatrix()
   const primitives=node.getMesh().listPrimitives().map(p=>{
     if(p.getMode()!==4)throw Error('Expected triangles')
-    const positions=Array.from(p.getAttribute('POSITION').getArray())
+    const xyz=accessor=>accessor?Array.from({length:accessor.getCount()},(_,i)=>accessor.getElement(i,[0,0,0])).flat():null
+    const positions=xyz(p.getAttribute('POSITION'))
+    const normals=xyz(p.getAttribute('NORMAL'))
     const triangles=Array.from(p.getIndices().getArray())
-    return {positions,triangles,shapeTargets:p.listTargets().length}
+    return {positions,normals,triangles,shapeTargets:p.listTargets().length}
   })
   meshes[name]={matrix,primitives}
 }

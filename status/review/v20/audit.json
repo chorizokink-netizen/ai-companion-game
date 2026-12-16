@@ -1,0 +1,466 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "Chromium / iPhone 13 profile",
+  "faces": {
+    "file": "faces-man.jpg",
+    "presets": [
+      {
+        "preset": 1,
+        "age": 35,
+        "keys": {
+          "identity": 0,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": 0
+        },
+        "sample": {
+          "blink": "0.000",
+          "mouth": "0.0000,0.0000,0.0000,0.0000",
+          "weights": "0.000,0.000,0.000,0.000,0.000,0.000"
+        }
+      },
+      {
+        "preset": 2,
+        "age": 25,
+        "keys": {
+          "identity": 1,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": -1
+        },
+        "sample": {
+          "blink": "0.000",
+          "mouth": "0.0000,0.0000,0.0000,0.0000",
+          "weights": "-1.000,0.000,1.000,0.000,0.000,0.000"
+        }
+      },
+      {
+        "preset": 3,
+        "age": 31,
+        "keys": {
+          "identity": 2,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": -0.4
+        },
+        "sample": {
+          "blink": "0.000",
+          "mouth": "0.0000,0.0000,0.0000,0.0000",
+          "weights": "-0.400,0.000,0.000,1.000,0.000,0.000"
+        }
+      },
+      {
+        "preset": 4,
+        "age": 39,
+        "keys": {
+          "identity": 3,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": 0.4
+        },
+        "sample": {
+          "blink": "0.000",
+          "mouth": "0.0000,0.0000,0.0000,0.0000",
+          "weights": "0.400,0.400,0.000,0.000,1.000,0.000"
+        }
+      },
+      {
+        "preset": 5,
+        "age": 45,
+        "keys": {
+          "identity": 4,
+          "eyeShape": 0,
+          "nose": 0,
+          "lips": 0,
+          "jaw": 0,
+          "brows": 0,
+          "age": 1
+        },
+        "sample": {
+          "blink": "0.000",
+          "mouth": "0.0000,0.0000,0.0000,0.0000",
+          "weights": "1.000,1.000,0.000,0.000,0.000,1.000"
+        }
+      }
+    ],
+    "load": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "customization-v15.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "outfit-man-formal.glb": 527728,
+        "man.glb": 1338308,
+        "customization-v15.glb": 270120
+      },
+      "errors": []
+    }
+  },
+  "mouth": {
+    "file": "mouth-close.jpg",
+    "loading": [
+      {
+        "files": [
+          "room.glb",
+          "man.glb",
+          "outfit-man-formal.glb",
+          "customization-v15.glb"
+        ],
+        "bytes": {
+          "room.glb": 3928716,
+          "outfit-man-formal.glb": 527728,
+          "man.glb": 1338308,
+          "customization-v15.glb": 270120
+        },
+        "errors": []
+      },
+      {
+        "files": [
+          "room.glb",
+          "man.glb",
+          "outfit-man-formal.glb",
+          "customization-v15.glb"
+        ],
+        "bytes": {
+          "room.glb": 3928716,
+          "outfit-man-formal.glb": 527728,
+          "man.glb": 1338308,
+          "customization-v15.glb": 270120
+        },
+        "errors": []
+      }
+    ]
+  },
+  "emotions": {
+    "file": "emotions-man.jpg",
+    "expressions": [
+      {
+        "emotion": "joy",
+        "weight": "joy:0.93",
+        "gaze": "0.000,0.000",
+        "loading": {
+          "files": [
+            "room.glb",
+            "man.glb",
+            "outfit-man-formal.glb",
+            "life-v12.glb"
+          ],
+          "bytes": {
+            "room.glb": 3928716,
+            "outfit-man-formal.glb": 527728,
+            "man.glb": 1338308,
+            "life-v12.glb": 556656
+          },
+          "errors": []
+        }
+      },
+      {
+        "emotion": "sadness",
+        "weight": "sadness:0.92",
+        "gaze": "0.000,0.000",
+        "loading": {
+          "files": [
+            "room.glb",
+            "man.glb",
+            "outfit-man-formal.glb",
+            "life-v12.glb"
+          ],
+          "bytes": {
+            "room.glb": 3928716,
+            "outfit-man-formal.glb": 527728,
+            "man.glb": 1338308,
+            "life-v12.glb": 556656
+          },
+          "errors": []
+        }
+      },
+      {
+        "emotion": "surprise",
+        "weight": "surprise:0.91",
+        "gaze": "0.000,0.000",
+        "loading": {
+          "files": [
+            "room.glb",
+            "man.glb",
+            "outfit-man-formal.glb",
+            "life-v12.glb"
+          ],
+          "bytes": {
+            "room.glb": 3928716,
+            "outfit-man-formal.glb": 527728,
+            "man.glb": 1338308,
+            "life-v12.glb": 556656
+          },
+          "errors": []
+        }
+      },
+      {
+        "emotion": "thought",
+        "weight": "thought:0.93",
+        "gaze": "0.203,0.019",
+        "loading": {
+          "files": [
+            "room.glb",
+            "man.glb",
+            "outfit-man-formal.glb",
+            "life-v12.glb"
+          ],
+          "bytes": {
+            "room.glb": 3928716,
+            "outfit-man-formal.glb": 527728,
+            "man.glb": 1338308,
+            "life-v12.glb": 556656
+          },
+          "errors": []
+        }
+      },
+      {
+        "emotion": "shySmile",
+        "weight": "shySmile:0.93",
+        "gaze": "0.035,0.153",
+        "loading": {
+          "files": [
+            "room.glb",
+            "man.glb",
+            "outfit-man-formal.glb",
+            "life-v12.glb"
+          ],
+          "bytes": {
+            "room.glb": 3928716,
+            "outfit-man-formal.glb": 527728,
+            "man.glb": 1338308,
+            "life-v12.glb": 556656
+          },
+          "errors": []
+        }
+      }
+    ]
+  },
+  "live": {
+    "neutral": {
+      "mouth": "0.0000,0.0000,0.0000,0.0000",
+      "lips": "0"
+    },
+    "blink": "passed",
+    "chat": "joy",
+    "sliderEndpoints": 12,
+    "loading": {
+      "files": [
+        "room.glb",
+        "man.glb",
+        "outfit-man-formal.glb",
+        "customization-v15.glb",
+        "life-v12.glb"
+      ],
+      "bytes": {
+        "room.glb": 3928716,
+        "outfit-man-formal.glb": 527728,
+        "man.glb": 1338308,
+        "customization-v15.glb": 270120,
+        "life-v12.glb": 556656
+      },
+      "errors": []
+    }
+  },
+  "control": {
+    "file": "mpfb2-v20-neutral.jpg",
+    "control": {
+      "control": {
+        "upstream": "MakeHuman Community MPFB2",
+        "tag": "v2.0.15",
+        "revision": "f4f4f1ffa8203585730a7ce433b66738777ba168",
+        "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/f4f4f1ffa8203585730a7ce433b66738777ba168/src/mpfb/data/3dobjs/base.obj",
+        "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/f4f4f1ffa8203585730a7ce433b66738777ba168/LICENSE.md",
+        "sourceVertices": 19158,
+        "appliedTargets": [],
+        "rig": null,
+        "nativeScaleMetersPerUnit": 0.1,
+        "visibleGroups": [
+          "body",
+          "helper-l-eye",
+          "helper-r-eye"
+        ]
+      },
+      "render": {
+        "blender": "4.3.2",
+        "width": 390,
+        "height": 844,
+        "cameraMm": 75,
+        "cameraSensorHeightMm": 36,
+        "cameraLocation": [
+          0,
+          -0.9639999866485596,
+          1.600000023841858
+        ],
+        "lookAt": [
+          0,
+          -0.074,
+          1.6
+        ],
+        "lightSetup": [
+          [
+            "Key",
+            [
+              -0.31,
+              -0.48,
+              1.93
+            ],
+            10,
+            0.42
+          ],
+          [
+            "Fill",
+            [
+              0.34,
+              -0.33,
+              1.72
+            ],
+            3.7,
+            0.5
+          ],
+          [
+            "Rim",
+            [
+              0.08,
+              0.19,
+              1.92
+            ],
+            5,
+            0.44
+          ]
+        ],
+        "displayTransform": "AgX",
+        "gameGeometry": "Meshopt decoded active male shipping mesh at bind/rest (zero morph weights); not game lighting or hairstyle",
+        "material": "identical white diffuse, no texture"
+      },
+      "samples": {
+        "mpfb2-pristine-front": {
+          "sourceSha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+          "translationMeters": [
+            0,
+            0,
+            0.9074833516693115
+          ],
+          "visibleBodyVertices": 13380,
+          "displayedShapeKeys": 0,
+          "surfaceMetrics": {
+            "upper-cheek-width-mm": 164.2,
+            "mid-cheek-width-mm": 148.8,
+            "jaw-width-mm": 94.9,
+            "eye-globes-center-width-mm": 61.6
+          }
+        },
+        "game-neutral-clay-front": {
+          "sourceSha256": "087ae0bdc5741b1a7c55f18fa909b6872cea4972326530756e93a48d69eb5152",
+          "translationMeters": [
+            0,
+            0,
+            0
+          ],
+          "visibleBodyVertices": 6883,
+          "displayedShapeKeys": 0,
+          "surfaceMetrics": {
+            "upper-cheek-width-mm": 168.6,
+            "mid-cheek-width-mm": 149,
+            "jaw-width-mm": 92.6,
+            "eye-globes-center-width-mm": 62
+          },
+          "comparisonSurfaceDepthMm": {
+            "nose": {
+              "sampleCount": 323,
+              "medianMm": 0.189,
+              "p90Mm": 0.615
+            },
+            "mouth": {
+              "sampleCount": 323,
+              "medianMm": 0.152,
+              "p90Mm": 0.48
+            }
+          }
+        },
+        "previous-neutral-white-front": {
+          "sourceSha256": "bf847b7264aea5f624ba6bb5f35e7c05bab3d86d1852836da01a361bb8b49f02",
+          "translationMeters": [
+            0,
+            0,
+            0
+          ],
+          "visibleBodyVertices": 6883,
+          "displayedShapeKeys": 0,
+          "surfaceMetrics": {
+            "upper-cheek-width-mm": 176.5,
+            "mid-cheek-width-mm": 168.4,
+            "jaw-width-mm": 126.6,
+            "eye-globes-center-width-mm": 62.8
+          },
+          "comparisonSurfaceDepthMm": {
+            "nose": {
+              "sampleCount": 323,
+              "medianMm": 1.345,
+              "p90Mm": 5.208
+            },
+            "mouth": {
+              "sampleCount": 323,
+              "medianMm": 2.081,
+              "p90Mm": 4.856
+            }
+          }
+        }
+      },
+      "panelCrop": {
+        "left": 12,
+        "top": 273,
+        "width": 366,
+        "height": 313
+      }
+    }
+  },
+  "closure": {
+    "frontRayGridMm": 0.12,
+    "open-right": {
+      "samples": 43745,
+      "exposedCount": 9819
+    },
+    "blink-right": {
+      "samples": 43745,
+      "exposedCount": 0
+    },
+    "open-left": {
+      "samples": 43755,
+      "exposedCount": 10084
+    },
+    "blink-left": {
+      "samples": 43755,
+      "exposedCount": 0
+    },
+    "rest-teeth": {
+      "samples": 40826,
+      "exposedCount": 0
+    }
+  },
+  "stockPerformanceTransport": {
+    "unchangedVertexAccessors": 149,
+    "matchedAnimationChannels": 2584,
+    "stockMaleCarrierParts": 5
+  }
+}
