@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
-import {Color,SRGBColorSpace,TextureLoader} from 'three';
+import {Color,MeshLambertMaterial,SRGBColorSpace,TextureLoader} from 'three';
 import {voiceContext} from './ai/speech-level.js';
 import {oculus,oculusAudio,browserMouth,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
@@ -14,7 +14,7 @@ const hair=[
  {bone:'Ponytail3',type:'mix2',stiffness:200,damping:4,limits:[null,null,[null,.01],null]},
 ];
 const shapes=[...new Set(Object.values(oculus))].filter(x=>x!=='sil');
-const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:1.25,lightDirectIntensity:2.3,lightDirectColor:0xffeee0,
+const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:.65,lightDirectIntensity:1.5,lightDirectColor:0xffeee0,
  avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
  avatarIdleHeadMove:.22,avatarSpeakingHeadMove:.33,lipsyncLang:'uk',lipsyncModules:[]};
 const narrow={cameraDistance:.33,cameraX:0,cameraY:.84};
@@ -87,7 +87,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    const waveBeats=[];
    const node=mount.current;
    let rendered=0,lastShape,shortStart=0,shortFrames=0,tier=0,good=0,firstDraw=false;
-   const dprs=[.72,.62,.54,.47,.40,.34,.29];
+   const dprs=[.72,.62,.54,.47,.40,.34,.29,.25,.21];
    async function load(){
      try{
        // Await bytes before allocating WebGL; a dismissed call cannot leak a renderer.
@@ -115,7 +115,22 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          if(!head.mtCustoms.includes(key))head.mtCustoms.push(key);
        head.camera.fov=17;head.camera.updateProjectionMatrix();
        await head.showAvatar({url,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk',
-         ...(gender==='female'?{modelDynamicBones:hair}:{})});
+         ...(gender==='female'?{modelDynamicBones:hair}:{})},null,({scene})=>{
+         // The portrait uses diffuse lighting only. Skip per-fragment PBR,
+         // derivatives, and reflection lookups on these temporary textures.
+         const materials=new Map();
+         scene.traverse(mesh=>{
+           const orig=mesh.material;
+           if(!mesh.isMesh||!orig?.isMeshStandardMaterial)return;
+           if(!materials.has(orig)){
+             materials.set(orig,new MeshLambertMaterial({name:orig.name,map:orig.map,color:orig.color,
+               alphaMap:orig.alphaMap,alphaTest:orig.alphaTest,transparent:orig.transparent,
+               opacity:orig.opacity,side:orig.side,depthWrite:orig.depthWrite,vertexColors:orig.vertexColors}));
+           }
+           mesh.material=materials.get(orig);
+         });
+         for(const material of materials.keys())material.dispose();
+       });
        if(!active){head.dispose();return}
        head.scene.background=new Color('#43504a');
        void new TextureLoader().loadAsync(new URL('models/call-background.webp',document.baseURI).href).then(texture=>{
@@ -132,10 +147,10 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          const now=performance.now();
          if(!shortStart)shortStart=now;
          shortFrames++;
-         if(now-shortStart>780){
+         if(now-shortStart>520){
            const fps=1000*shortFrames/(now-shortStart);shortStart=now;shortFrames=0;
-           if(fps<34&&tier<dprs.length-1){head.renderer.setPixelRatio(dprs[++tier]);good=0}
-           else if(fps>51&&tier>0&&++good>=15){head.renderer.setPixelRatio(dprs[--tier]);good=0}
+           if(fps<37&&tier<dprs.length-1){head.renderer.setPixelRatio(dprs[++tier]);good=0}
+           else if(fps>51&&tier>0&&++good>=24){head.renderer.setPixelRatio(dprs[--tier]);good=0}
            else if(fps<48)good=0;
          }
          // Changing the backing size clears WebGL. Always do it before the draw.
