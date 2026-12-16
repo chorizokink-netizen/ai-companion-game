@@ -38,7 +38,7 @@ extends to the waist and is refitted to the torso skin weights. Marko’s crew-n
 opening is smoothed along its welded edge and finished with skinned knit trim.
 Both eyes have matching iris sizes, a subdued catchlight, and optical axes
 calibrated for a front camera at approximately 0.9 m. The existing ARKit eye-look
-keys move the entire textured surface. The check enforces 1.8 MB per export.
+keys move the entire textured surface. The project’s source-asset limit remains 1.8 MB per export.
 
 ## Portrait v3
 
@@ -54,6 +54,21 @@ blink closure. His tee clears the shoulder skin and follows the same local
 weights under movement. Mira's bob uses a feathered root underlayer with
 fractional vertex coverage; the masked fringe is tucked behind that transition. The close-up framing excludes the
 hands, but the wider gesture shot still shows the working hand.
+
+## Portrait v4
+
+The original bob and crop remain intact behind the forehead. Their old
+masked tips are recessed behind a thin, fitted alpha transition; Mira has
+individually sculpted swept locks and both models have short tapered fibers
+on the scalp. Marko's shorter edge uses a smaller mesh to preserve the
+1.8 MB budget.
+
+Both mouths retain the v3 motion and use twenty distinct crown shells,
+individual warm enamel shades, darker gingival bands, and a darker matte
+tongue. Mira's cheek blush, soft sub-cheekbone shading, and subtle pore
+pattern are baked in Blender into the existing albedo UVs; the complementary
+tangent normal also gives the pores relief in PBR viewers. The albedo detail
+does not depend on a particular viewer's lighting or normal-map support.
 
 ## Reproduce
 
@@ -115,3 +130,43 @@ gesture. The portrait harness uses the engine’s frontal pose, measures pupil
 aim against the lens, checks both eyes move together under the same gaze
 command, and checks frontal head yaw on the smile frame. Only the screenshot
 harness changes camera framing and controls the review poses.
+
+
+## Portrait v5: orbit and game lighting
+
+The approved v4 lips, dentition, bones and expression shapes are the input
+to a second Blender-only finishing pass. Mira’s skinned lining closes the
+crown under the existing bob. Her bob has continuous feathered coverage;
+Marko keeps a depth-writing core at 0.5 and translucent terminal card rows.
+Both neckline seams use the shirt's skinned boundary with the same weights
+on both sides; no phone-camera or game lighting code is changed.
+
+The GLB color atlas remains in the sRGB base-color slot. Skin roughness is
+0.59/0.61, metallic and emission are zero, and linear normal maps use a
+multiplier below 1. The game’s Lambert material drops the PBR normals and
+roughness by design, so the restrained correction for the shipped warm light
+is in the Blender-authored albedo, not a PBR effect that vanishes in game.
+The existing low backing-resolution tier can still make any contour pixelated.
+
+Run the v4 exporter above, or use the verified v4 GLBs at commit
+`79827ab6520198812cbb4f71802a0dd4b3a6bf41`, then run:
+
+```sh
+for cast in mira marko; do
+  node assets-src/talkinghead/transport.mjs prepare "$V4/$cast.glb" "$WORK/$cast-v4.glb"
+  blender -b --python-exit-code 1 --python assets-src/talkinghead/portrait_v5.py -- "$WORK/$cast-v4.glb" "$WORK/out/$cast.raw.glb"
+  node assets-src/talkinghead/transport.mjs pack "$WORK/out/$cast.raw.glb" "public/avatars/$cast.glb"
+done
+node scripts/check-talkinghead-avatars.mjs "$WORK/input/brunette-t.glb"
+npm run build
+# Start npm run dev -- --port 4175 in another terminal first.
+REVIEW_RASTER=.72 REVIEW_ASSETS="$PWD/dist/avatars" node scripts/review-avatars-v5.mjs
+```
+
+The orbit harness opens the actual game's video call, freezes one live pose
+per character, and aims the same camera at its head from 0°, −45°, +60° and
++32°/+20°. It neither changes the lights nor replaces the shader. The
+committed frames use the production-compacted assets and the same .72
+backing ratio the game sets at startup, pinned only for the stills. This is
+not an FPS measurement. `REVIEW_DIAGNOSTIC=1` adds an exact +90° side,
+rear, and below view for inspection outside the owner's swipe limits.

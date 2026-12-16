@@ -19,8 +19,9 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 sys.path.insert(0,str(HERE.parent/'characters'))
 from reconstruct_male_head_v18 import uv_data, bary
-from portrait_v2 import BodySurface, bind_collar, eyes_v2, fill_bob_roots, lengthen_mira
-from portrait_v3 import feather_bob_cards, fit_marko_shoulders, relaxed_upper_lid, tune_oral_helpers, tune_visemes
+from portrait_v2 import BodySurface, bind_collar, eyes_v2, lengthen_mira
+from portrait_v3 import fit_marko_shoulders, relaxed_upper_lid, tune_oral_helpers, tune_visemes
+from portrait_v4 import finish_dentition, finish_hairline, finish_mira_skin, recess_original_edge
 W=Path(sys.argv[sys.argv.index('--')+1])
 CAST=sys.argv[sys.argv.index('--')+2]
 OUT=Path(sys.argv[sys.argv.index('--')+3])
@@ -365,9 +366,9 @@ def tongue(raw,groups,targets,scale,offset,teeth_mid):
     mesh.from_pydata(unswizzle(p),[],[[lut[j] for j in f] for f in faces]);mesh.update()
     ob=bpy.data.objects.new('Tongue',mesh);bpy.context.scene.collection.objects.link(ob)
     for f in mesh.polygons:f.use_smooth=True
-    mat=bpy.data.materials.new('Tongue');mat.diffuse_color=(.146,.025,.038,1)
+    mat=bpy.data.materials.new('Tongue');mat.diffuse_color=(.103,.015,.025,1)
     mat.use_nodes=True;bs=mat.node_tree.nodes.get('Principled BSDF')
-    bs.inputs['Base Color'].default_value=(.146,.025,.038,1);bs.inputs['Roughness'].default_value=.73
+    bs.inputs['Base Color'].default_value=(.103,.015,.025,1);bs.inputs['Roughness'].default_value=.73
     bs.inputs['Specular IOR Level'].default_value=.13
     mesh.materials.append(mat)
     return ob,targets[:,ids]*scale[None,None,:]
@@ -405,15 +406,16 @@ def main():
     extras=[]
     if CAST=='woman':
         portrait.update(lengthen_mira(outfit,surface))
-        roots=fill_bob_roots(surface)
-        extras.append((roots,'head'))
-        portrait['hairRootVertices']=len(roots.data.vertices)
-        portrait['featheredFringeCorners']=feather_bob_cards(hair)
+        portrait['skinFinish']=finish_mira_skin(body,skin,OUT)
     else:
         binding,count=bind_collar(outfit,surface)
         extras.append((binding,'skin'))
         portrait['collarLoopVertices']=count
         portrait['shoulderClothVerticesRefitted']=fit_marko_shoulders(outfit,binding,surface)
+    roots=finish_hairline(surface,CAST=='woman')
+    extras.append((roots,'head'))
+    portrait['hairRootVertices']=len(roots.data.vertices)
+    portrait['recessedFringeCorners']=recess_original_edge(hair,CAST=='woman')
     old_eyes=eyes
     eyes=eyes_v2(eyes,HANDLE,OUT)
     keep=[eyes if o==old_eyes else o for o in keep]
@@ -438,6 +440,7 @@ def main():
     tint_materialless.inputs['Base Color'].default_value=(.63,.56,.47,1.)
     tint_materialless.inputs['Roughness'].default_value=.59
     tint_materialless.inputs['Specular IOR Level'].default_value=.17
+    portrait['dentition']=finish_dentition(teeth,prior[teeth.name]['Mouth_Open'])
     arm,mapping=bind_system(ref_data,src,eyes)
     remove([o for o in base_objects+ward_objects if o not in keep])
     for ob in keep:rebind(ob,arm,mapping,'eyes' if ob==eyes else 'head' if ob in (hair,teeth) else dict(extras).get(ob,'skin'))
@@ -451,7 +454,7 @@ def main():
     portrait['articulation']=tune_visemes(p,ds,names,CAST=='woman')
     # Facial controls with no affected exterior vertices (e.g. tongueOut)
     # remain present, and move the separately skinned appropriate surface.
-    metrics={'avatar':HANDLE,'names':names,'matchedFaceVertices':matched,'sleeveWeightsRefitted':sleeves,'sourceChecksums':licensed,'portraitV3':portrait,'objects':{}}
+    metrics={'avatar':HANDLE,'names':names,'matchedFaceVertices':matched,'sleeveWeightsRefitted':sleeves,'sourceChecksums':licensed,'portraitV4':portrait,'objects':{}}
     metrics['objects'][body.name]=apply_shapes(body,names,ds)
     metrics['objects'][eyes.name]=ocular_shapes(eyes)
     for ob in layers:
