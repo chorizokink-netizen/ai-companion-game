@@ -1,0 +1,421 @@
+{
+  "engine": "Playwright WebKit Linux software; not physical iPhone",
+  "report": [
+    {
+      "device": "iPhone 13",
+      "cast": "Міра",
+      "name": "original",
+      "settings": {
+        "split": false,
+        "sync": true,
+        "ratio": 1.5,
+        "fixed": true,
+        "morphNormals": true,
+        "hairBlend": true
+      },
+      "fps": 10.39,
+      "ratios": [
+        1.5
+      ],
+      "bands": {
+        "y": 664,
+        "upper": [
+          585,
+          996
+        ],
+        "lower": [
+          390,
+          1
+        ],
+        "lowerFrac": 0
+      },
+      "timings": {
+        "avatar": {
+          "n": 107,
+          "median": 27
+        },
+        "body": {
+          "n": 0,
+          "median": null
+        },
+        "composite": {
+          "n": 107,
+          "median": 7
+        },
+        "total": {
+          "n": 107,
+          "median": 34
+        },
+        "normalLayers": 0,
+        "hairMeshes": 3,
+        "shadowEnabled": false,
+        "gpu": "WebKit WebGL"
+      },
+      "devicePixelRatio": 3
+    },
+    {
+      "device": "iPhone 13",
+      "cast": "Міра",
+      "name": "noFXAA",
+      "settings": {
+        "split": false,
+        "sync": true,
+        "ratio": 1.5,
+        "fixed": true,
+        "morphNormals": true,
+        "hairBlend": true,
+        "aa": false
+      },
+      "fps": 7.43,
+      "ratios": [
+        1.5
+      ],
+      "bands": {
+        "y": 664,
+        "upper": [
+          585,
+          996
+        ],
+        "lower": [
+          390,
+          1
+        ],
+        "lowerFrac": 0
+      },
+      "timings": {
+        "avatar": {
+          "n": 99,
+          "median": 33
+        },
+        "body": {
+          "n": 0,
+          "median": null
+        },
+        "composite": {
+          "n": 99,
+          "median": 7
+        },
+        "total": {
+          "n": 99,
+          "median": 42.99999999999636
+        },
+        "normalLayers": 0,
+        "hairMeshes": 3,
+        "shadowEnabled": false,
+        "gpu": "WebKit WebGL"
+      },
+      "devicePixelRatio": 3
+    },
+    {
+      "device": "iPhone 13",
+      "cast": "Міра",
+      "name": "noRoom",
+      "settings": {
+        "split": false,
+        "sync": true,
+        "ratio": 1.5,
+        "fixed": true,
+        "morphNormals": true,
+        "hairBlend": true,
+        "hideRoom": true
+      },
+      "fps": 8.61,
+      "ratios": [
+        1.5
+      ],
+      "bands": {
+        "y": 664,
+        "upper": [
+          585,
+          996
+        ],
+        "lower": [
+          390,
+          1
+        ],
+        "lowerFrac": 0
+      },
+      "timings": {
+        "avatar": {
+          "n": 102,
+          "median": 31
+        },
+        "body": {
+          "n": 0,
+          "median": null
+        },
+        "composite": {
+          "n": 102,
+          "median": 9
+        },
+        "total": {
+          "n": 102,
+          "median": 40
+        },
+        "normalLayers": 0,
+        "hairMeshes": 3,
+        "shadowEnabled": false,
+        "gpu": "WebKit WebGL"
+      },
+      "devicePixelRatio": 3
+    },
+    {
+      "device": "iPhone 13",
+      "cast": "Міра",
+      "name": "hairClip",
+      "settings": {
+        "split": false,
+        "sync": true,
+        "ratio": 1.5,
+        "fixed": true,
+        "morphNormals": true
+      },
+      "fps": 9.49,
+      "ratios": [
+        1.5
+      ],
+      "bands": {
+        "y": 664,
+        "upper": [
+          585,
+          996
+        ],
+        "lower": [
+          390,
+          1
+        ],
+        "lowerFrac": 0
+      },
+      "timings": {
+        "avatar": {
+          "n": 105,
+          "median": 29
+        },
+        "body": {
+          "n": 0,
+          "median": null
+        },
+        "composite": {
+          "n": 105,
+          "median": 8
+        },
+        "total": {
+          "n": 105,
+          "median": 39
+        },
+        "normalLayers": 0,
+        "hairMeshes": 3,
+        "shadowEnabled": false,
+        "morphCpuMedian": 0,
+        "gpu": "WebKit WebGL"
+      },
+      "devicePixelRatio": 3
+    },
+    {
+      "device": "iPhone 13",
+      "cast": "Міра",
+      "name": "hairOff",
+      "settings": {
+        "split": false,
+        "sync": true,
+        "ratio": 1.5,
+        "fixed": true,
+        "morphNormals": true,
+        "hairBlend": true,
+        "hideHair": true
+      },
+      "fps": 13.31,
+      "ratios": [
+        1.5
+      ],
+      "bands": {
+        "y": 664,
+        "upper": [
+          585,
+          996
+        ],
+        "lower": [
+          390,
+          1
+        ],
+        "lowerFrac": 0
+      },
+      "timings": {
+        "avatar": {
+          "n": 113,
+          "median": 20
+        },
+        "body": {
+          "n": 0,
+          "median": null
+        },
+        "composite": {
+          "n": 113,
+          "median": 8
+        },
+        "total": {
+          "n": 113,
+          "median": 29
+        },
+        "normalLayers": 0,
+        "hairMeshes": 3,
+        "shadowEnabled": false,
+        "morphCpuMedian": 0,
+        "gpu": "WebKit WebGL"
+      },
+      "devicePixelRatio": 3
+    },
+    {
+      "device": "iPhone 13",
+      "cast": "Міра",
+      "name": "noMorph",
+      "settings": {
+        "split": false,
+        "sync": true,
+        "ratio": 1.5,
+        "fixed": true,
+        "morphNormals": false,
+        "morphPositions": false,
+        "hairBlend": true
+      },
+      "fps": 7.26,
+      "ratios": [
+        1.5
+      ],
+      "bands": {
+        "y": 664,
+        "upper": [
+          585,
+          996
+        ],
+        "lower": [
+          390,
+          1
+        ],
+        "lowerFrac": 0
+      },
+      "timings": {
+        "avatar": {
+          "n": 99,
+          "median": 40
+        },
+        "body": {
+          "n": 0,
+          "median": null
+        },
+        "composite": {
+          "n": 99,
+          "median": 12
+        },
+        "total": {
+          "n": 99,
+          "median": 56
+        },
+        "normalLayers": 0,
+        "hairMeshes": 3,
+        "shadowEnabled": false,
+        "morphCpuMedian": 0,
+        "gpu": "WebKit WebGL"
+      },
+      "devicePixelRatio": 3
+    },
+    {
+      "device": "iPhone 13",
+      "cast": "Міра",
+      "name": "bands125",
+      "settings": {
+        "ratio": 1.25,
+        "sync": true,
+        "fixed": true
+      },
+      "fps": 4.94,
+      "ratios": [
+        1.2512820512820513
+      ],
+      "bands": {
+        "y": 418,
+        "upper": [
+          488,
+          523
+        ],
+        "lower": [
+          390,
+          246
+        ],
+        "lowerFrac": 0.3704819277108434
+      },
+      "timings": {
+        "avatar": {
+          "n": 93,
+          "median": 24.999999999996362
+        },
+        "body": {
+          "n": 93,
+          "median": 15.999999999996362
+        },
+        "composite": {
+          "n": 93,
+          "median": 6
+        },
+        "total": {
+          "n": 93,
+          "median": 48.00000000000364
+        },
+        "normalLayers": 0,
+        "hairMeshes": 3,
+        "shadowEnabled": false,
+        "morphCpuMedian": 0,
+        "gpu": "WebKit WebGL"
+      },
+      "devicePixelRatio": 3
+    },
+    {
+      "device": "iPhone 13",
+      "cast": "Міра",
+      "name": "splitLive",
+      "settings": {},
+      "fps": 9.32,
+      "ratios": [
+        1.2512820512820513
+      ],
+      "bands": {
+        "y": 418,
+        "upper": [
+          488,
+          523
+        ],
+        "lower": [
+          390,
+          246
+        ],
+        "lowerFrac": 0.3704819277108434
+      },
+      "timings": null,
+      "devicePixelRatio": 3
+    },
+    {
+      "device": "iPhone SE",
+      "cast": "Міра",
+      "name": "splitLive",
+      "settings": {},
+      "fps": 17.7,
+      "ratios": [
+        1.25
+      ],
+      "bands": {
+        "y": 357,
+        "upper": [
+          400,
+          446
+        ],
+        "lower": [
+          320,
+          211
+        ],
+        "lowerFrac": 0.3714788732394366
+      },
+      "timings": null,
+      "devicePixelRatio": 2
+    }
+  ]
+}
