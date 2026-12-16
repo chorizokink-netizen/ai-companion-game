@@ -1,0 +1,88 @@
+[
+  {
+    "cast": "mira",
+    "bytes": 1796040,
+    "sha256": "186af1d41383b4555b4f4c04f849adaef784c0cf43c27b65e3a21f28e5a0883f",
+    "skin": {
+      "roughness": 0.5899999737739563,
+      "metalness": 0,
+      "normalScale": 0.41999998688697815,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hairAlpha": [
+      {
+        "mode": "BLEND",
+        "cutoff": null
+      }
+    ],
+    "articulation": {
+      "aApertureMm": 28.77,
+      "oApertureMm": 14.15,
+      "ppApertureMm": -0.15,
+      "oProtrusionMm": 12.5,
+      "oCornerContractionMm": 8.07
+    },
+    "mixamoBoneCount": 67,
+    "referenceWorldBasisMaxDegrees": 0.0018452385261699478,
+    "morphCounts": {
+      "arkit": 52,
+      "oculus": 15,
+      "callExpression": 4
+    },
+    "callMorphPeakMm": {
+      "callJoyV7": 17,
+      "callSadV7": 10.3,
+      "callSurpriseV7": 10.3,
+      "callThoughtV7": 9.4
+    }
+  },
+  {
+    "cast": "marko",
+    "bytes": 1619860,
+    "sha256": "747cc673fe9ad3b8262ab4d0b98c868dda035b1932e320dfe6b6d4e6df6c9559",
+    "skin": {
+      "roughness": 0.6349999904632568,
+      "metalness": 0,
+      "normalScale": 0.3700000047683716,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hairAlpha": [
+      {
+        "mode": "MASK",
+        "cutoff": 0.5
+      },
+      {
+        "mode": "BLEND",
+        "cutoff": null
+      }
+    ],
+    "articulation": {
+      "aApertureMm": 29.63,
+      "oApertureMm": 14.11,
+      "ppApertureMm": -0.2,
+      "oProtrusionMm": 12.36,
+      "oCornerContractionMm": 10.36
+    },
+    "mixamoBoneCount": 67,
+    "referenceWorldBasisMaxDegrees": 0.0018452385261699478,
+    "morphCounts": {
+      "arkit": 52,
+      "oculus": 15,
+      "callExpression": 4
+    },
+    "callMorphPeakMm": {
+      "callJoyV7": 16.3,
+      "callSadV7": 10,
+      "callSurpriseV7": 10.4,
+      "callThoughtV7": 9.5
+    }
+  }
+]

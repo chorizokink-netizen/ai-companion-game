@@ -5,6 +5,7 @@ import {NodeIO} from '@gltf-transform/core'
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions'
 import {MeshoptDecoder} from 'meshoptimizer'
 import {Matrix4,Quaternion} from 'three'
+import {CALL_EXPRESSION_TARGETS} from '../src/call-moods.js'
 await MeshoptDecoder.ready
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder})
 const weights=`eyeBlinkLeft eyeBlinkRight eyeLookDownLeft eyeLookDownRight eyeLookInLeft eyeLookInRight eyeLookOutLeft eyeLookOutRight eyeLookUpLeft eyeLookUpRight eyeSquintLeft eyeSquintRight eyeWideLeft eyeWideRight jawForward jawLeft jawRight jawOpen mouthClose mouthFunnel mouthPucker mouthLeft mouthRight mouthSmileLeft mouthSmileRight mouthFrownLeft mouthFrownRight mouthDimpleLeft mouthDimpleRight mouthStretchLeft mouthStretchRight mouthRollLower mouthRollUpper mouthShrugLower mouthShrugUpper mouthPressLeft mouthPressRight mouthLowerDownLeft mouthLowerDownRight mouthUpperUpLeft mouthUpperUpRight browDownLeft browDownRight browInnerUp browOuterUpLeft browOuterUpRight cheekPuff cheekSquintLeft cheekSquintRight noseSneerLeft noseSneerRight tongueOut`.split(' ')
@@ -79,9 +80,11 @@ for(const cast of ['mira','marko']){
   const tongue=nodes.get('Tongue')
   const eyes=meshes.find(n=>n.getName().endsWith('_Eyes'))
   for(const node of [skin,teeth,tongue]){
-    assert.deepEqual([...node.getMesh().getExtras().targetNames].sort(),names)
+    assert.deepEqual([...node.getMesh().getExtras().targetNames].sort(),
+      node===skin?[...names,...CALL_EXPRESSION_TARGETS].sort():names)
     for(const n of ['viseme_aa','viseme_O','viseme_PP'])assert.ok(delta(node,n)>.001,n+' flat on '+node.getName())
   }
+  for(const n of CALL_EXPRESSION_TARGETS)assert.ok(delta(skin,n)>.001,n+' flat on '+cast)
   for(const n of ['eyeBlinkLeft','eyeBlinkRight','mouthSmileLeft','mouthSmileRight'])assert.ok(delta(skin,n)>.005)
   for(const n of weights.filter(n=>n.startsWith('eyeLook')))assert.ok(delta(eyes,n)>.001)
   assert.ok(eyes.getMesh().listPrimitives()[0].getMaterial().getBaseColorTexture(),'missing iris atlas')
@@ -119,6 +122,7 @@ for(const cast of ['mira','marko']){
   audit.push({cast,bytes:payload.length,sha256:createHash('sha256').update(payload).digest('hex'),
     skin:{roughness:skinMaterial.getRoughnessFactor(),metalness:skinMaterial.getMetallicFactor(),normalScale:skinMaterial.getNormalScale(),emissive:skinMaterial.getEmissiveFactor()},
     hairAlpha:groom.map(m=>({mode:m.getAlphaMode(),cutoff:m.getAlphaMode()==='MASK'?m.getAlphaCutoff():null})),
-    articulation:articulation(skin,cast),mixamoBoneCount:bones.length,referenceWorldBasisMaxDegrees:angle,morphCounts:{arkit:weights.length,oculus:visemes.length}})
+    articulation:articulation(skin,cast),mixamoBoneCount:bones.length,referenceWorldBasisMaxDegrees:angle,morphCounts:{arkit:weights.length,oculus:visemes.length,callExpression:CALL_EXPRESSION_TARGETS.length},
+    callMorphPeakMm:Object.fromEntries(CALL_EXPRESSION_TARGETS.map(k=>[k,Math.round(delta(skin,k)*10000)/10]))})
 }
 console.log(JSON.stringify(audit,null,2))

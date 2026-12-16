@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
+import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
 import {Color,MeshLambertMaterial,SRGBColorSpace,TextureLoader,Vector3} from 'three';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
@@ -7,10 +8,6 @@ import {readStartupAsset} from './startup-assets.js';
 import {portraitSource} from './startup-portrait.js';
 import './talking-head.css';
 
-const expressiveMoods={
-  surprised:{browInnerUp:.71,browOuterUpLeft:.56,browOuterUpRight:.56,eyeWideLeft:.49,eyeWideRight:.49,mouthFunnel:.19},
-  thinking:{browInnerUp:.29,browDownRight:.22,eyesLookUp:.21,mouthPressLeft:.12},
-};
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
 const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:60,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:1.12,lightDirectIntensity:2.05,lightDirectColor:0xffeee0,
  avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
@@ -81,10 +78,10 @@ function sceneBridge(head,node,pronunciation,frameGesture){
    browserBoundary(index){pronunciation.current?.boundary?.(index,performance.now())},
    browserEnd(){pronunciation.current=null;for(const name of shapes)head.setValue('viseme_'+name,null);head.resetLips()},
    setState(phase,reaction,greetingActive){
-     const mood=phase==='thinking'?'thinking':reaction?.mood??'neutral';
+     const mood=phase==='thinking'?'thinking':callMood(reaction?.mood);
      if(mood!==lastMood||phase!==lastPhase){
        head.lookAtCamera(1800);
-       if(mood!==lastMood)head.setMood(mood);
+       applyCallMood(head,phase,mood);
        head.setValue('headRotateZ',mood==='thinking'?-.105:null,220);
        lastMood=mood;lastPhase=phase;
        node.dataset.headPhase=phase;
@@ -131,16 +128,11 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            }
          }});
        head.lipsync.uk=new LipsyncUk();
-       head.animMoods.happy={...head.animMoods.happy,baseline:{...head.animMoods.happy.baseline,mouthSmile:.40,cheekSquintLeft:.16,cheekSquintRight:.16}};
-       for(const [name,baseline] of Object.entries(expressiveMoods)){
-         const neutral=head.animMoods.neutral;
-         head.animMoods[name]={...neutral,baseline:{...neutral.baseline,...baseline},
-           anims:neutral.anims.filter(a=>a.name!=='misc')};
-       }
+       installCallMoods(head);
        // Upstream's eye callbacks rely on these state slots even on rigs that
        // use bones (rather than shapes) to aim the eyes.
        for(const key of [...head.mtRandomized,'eyeBlinkLeft','eyeBlinkRight','browDownLeft','browDownRight','eyesLookDown','eyesLookUp','eyesClosed',
-         'eyeLookInLeft','eyeLookOutLeft','eyeLookInRight','eyeLookOutRight','browInnerUp',...Object.values(expressiveMoods).flatMap(Object.keys)])
+         'eyeLookInLeft','eyeLookOutLeft','eyeLookInRight','eyeLookOutRight','browInnerUp'])
          if(!head.mtCustoms.includes(key))head.mtCustoms.push(key);
        head.camera.fov=17;head.camera.updateProjectionMatrix();
        await head.showAvatar({url,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
