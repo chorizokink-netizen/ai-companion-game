@@ -9,7 +9,7 @@ import SceneLoading from './SceneLoading.jsx'
 import {portraitKey,portraitSource,storePortrait} from './startup-portrait.js'
 import {StaticRoomPass,roomLayer} from './StaticRoomPass.jsx'
 import {batchRoomFurniture,buildRoomVisibility} from './room-batches.js'
-import {MobileFrameBudget,pixelTiers} from './MobileFrameBudget.jsx'
+import {MobileFrameBudget,pixelTiers,callPixelTiers} from './MobileFrameBudget.jsx'
 
 import {manifestPath} from './model-manifest.js'
 import {readStartupAsset} from './startup-assets.js'
@@ -407,9 +407,12 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
   },[avatarReady])
   const [roomLoaded,onLoaded]=useState(false)
   const revision=useRef({key:0,ready:false})
-  const [pixelRatio,setPixelRatio]=useState(pixelTiers[0])
+  const [roomPixelRatio,setRoomPixelRatio]=useState(pixelTiers[0])
+  const [callPixelRatio,setCallPixelRatio]=useState(callPixelTiers[0])
   const [portrait,setPortrait]=useState(false)
   const inCall=Boolean(call)
+  const pixelRatio=inCall?callPixelRatio:roomPixelRatio
+  const setPixelRatio=inCall?setCallPixelRatio:setRoomPixelRatio
   useEffect(()=>{
     if(!avatarReady||!inCall&&preview&&!portrait)return
     let a,b
@@ -435,11 +438,11 @@ export default function Room({avatar,activity='room',speaking=false,preview=fals
   return <div className="companion-canvas" data-call-scene={inCall?'true':undefined} data-portrait-light={preview&&portrait?'room':undefined} data-avatar-ready={avatarReady?'true':'false'} data-scene-ready={ready?'true':'false'} style={{width:'100%',height:'100%',overflow:'hidden',position:'relative'}} role={preview?'group':'img'}
     aria-label={preview||inCall?t('Тривимірний персонаж'):activityLabel||t('3D-кімната')}>
     <SceneBoundary fallback={<Fallback t={t}/>}>
-      <Canvas key={inCall?'call':mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[pixelTiers.at(-1),firstPass?.68:inCall?Math.min(pixelRatio,1):preview?pixelTiers[0]:pixelRatio]} shadows={false}
+      <Canvas key={inCall?'call':mobileRoom?'mobile-room':'full'} camera={{position:settings.eye,fov:settings.fov,near:.08,far:30}} dpr={[pixelTiers.at(-1),firstPass?.68:preview&&!inCall?pixelTiers[0]:pixelRatio]} shadows={false}
         style={{width:'100%',height:'100%',touchAction:'auto'}}
         gl={{alpha:false,antialias:!mobileRoom&&!touchWeb,powerPreference:'high-performance'}} fallback={<Fallback t={t}/>}>
         <color attach="background" args={[inCall?'#514740':!world?'#36564e':'#625950']}/>
-        <MobileFrameBudget enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
+        <MobileFrameBudget call={inCall} enabled={mobileRoom} ready={ready} onTier={setPixelRatio}/>
         <Frame settings={settings} revision={revision}/><Lights preview={!world||inCall} movie={world&&!preview&&!inCall&&activity==='movie'}/>
         <Suspense fallback={null}>
           <Scene call={call} avatar={avatar} activity={activity} speaking={inCall?call.phase==='speaking':speaking} preview={preview} world={world} roomAllowed={roomAllowed&&wantsRoom} onFirstFrame={onFirstFrame} onLoaded={onLoaded} revision={revision} contactShade={mobileRoom&&pixelRatio>1} lowDetail={mobileRoom&&pixelRatio<=.80} firstPass={firstPass} fastLighting={(!world&&touch&&!fullLighting)||(world&&mobileRoom&&!inCall&&pixelRatio<=.68)}/>

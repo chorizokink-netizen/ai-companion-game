@@ -105,20 +105,26 @@ try{
    await b('Увімкнути камеру').tap();
    await expect(page.locator('.video-call-self video')).toBeVisible();
    expect(await page.evaluate(()=>callTest.camera[0].audio)).toBe(false);
-   const fps=await canvas.evaluate(async el=>{
+   const performanceSample=await canvas.evaluate(async el=>{
      await new Promise(resolve=>setTimeout(resolve,2000));
      const state=window.callTest;state.canvas=el;const start=performance.now();
      const frames=await new Promise(resolve=>{
        let count=0;
+       const backingWidths=new Set([el.width]);
        function frame(time){
+         backingWidths.add(el.width);
          if(state.drawn){count++;state.drawn=false}
-         if(time-start>=5500)resolve({count,elapsed:time-start});
+         if(time-start>=5500)resolve({count,elapsed:time-start,backingWidths:[...backingWidths]});
          else requestAnimationFrame(frame);
        }
        requestAnimationFrame(frame);
      });
-     state.canvas=null;return +(1000*frames.count/frames.elapsed).toFixed(2);
+     state.canvas=null;
+     return {fps:+(1000*frames.count/frames.elapsed).toFixed(2),
+       dpr:frames.backingWidths.map(width=>+(width/el.clientWidth).toFixed(2))};
    });
+   const {fps,dpr}=performanceSample;
+   console.log(JSON.stringify({profile,fps,dpr}));
    expect(fps,`${profile} sustained visible call draws per second`).toBeGreaterThanOrEqual(30);
    await b('Завершити дзвінок').tap();
    await expect(page.getByRole('heading',{name:'Дзвінок завершено'})).toBeVisible();
