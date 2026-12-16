@@ -1,0 +1,32 @@
+[
+  {
+    "focus": "sleep-top",
+    "frame": {
+      "engine": "three.js r179",
+      "petCoat": "gray",
+      "petMode": "sleep",
+      "petClip": "cat_sleep",
+      "petPhase": "",
+      "petEyesClosed": "1.000",
+      "petPosition": "-1.750,0.112,1.930"
+    },
+    "requests": [
+      "cat-v22.glb"
+    ]
+  },
+  {
+    "focus": "sleep-side",
+    "frame": {
+      "engine": "three.js r179",
+      "petCoat": "gray",
+      "petMode": "sleep",
+      "petClip": "cat_sleep",
+      "petPhase": "",
+      "petEyesClosed": "1.000",
+      "petPosition": "-1.750,0.112,1.930"
+    },
+    "requests": [
+      "cat-v22.glb"
+    ]
+  }
+]

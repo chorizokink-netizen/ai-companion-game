@@ -18,12 +18,12 @@ import PetStage,{catHumanClip,useCatAsset} from './PetStage.jsx'
 import {catReviewPose,isSofaPet} from './pet.js'
 import {CinemaScenery,preloadActivity,TeaScenery} from './ActivitySet.jsx'
 
-const latestReview=import.meta.env.VITE_V22_REVIEW==='1'||import.meta.env.VITE_V21_REVIEW==='1'
+const latestReview=import.meta.env.VITE_V23_REVIEW==='1'||import.meta.env.VITE_V22_REVIEW==='1'||import.meta.env.VITE_V21_REVIEW==='1'
 
 const modelUrl = (manifest,file) => `${import.meta.env.BASE_URL}models/${file}?v=${manifest.files?.[file]?.sha256?.slice(0,12) ?? manifest.schemaVersion}`
 let manifestPromise
 function getManifest(){
-  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=22`).then(r=>{
+  return manifestPromise ??= fetch(`${import.meta.env.BASE_URL}models/manifest.json?v=23`).then(r=>{
     if(!r.ok)throw Error('Could not load 3D asset manifest')
     return r.json()
   })
@@ -68,6 +68,8 @@ const windowDesignCamera={eye:[-.25,1.53,.22],focus:[3.34,1.36,-.46],fov:53}
 const petCoatCamera={eye:[.88,1.03,2.86],focus:[.46,.202,1.62],fov:43}
 const [cx,,cz]=catReviewPose
 const petProofCameras={
+  'sleep-top':{eye:[-1.76,1.55,1.83],focus:[-1.76,.171,1.93],fov:38},
+  'sleep-side':{eye:[-2.02,.52,1.08],focus:[-1.77,.220,1.93],fov:48},
   'coat-front':{eye:[cx,.26,cz+1.00],focus:[cx,.180,cz+.165],fov:36},
   'coat-side':{eye:[cx+.97,.255,cz+.29],focus:[cx,.192,cz+.29],fov:37},
   'sleep-close':{eye:[-2.08,.82,1.21],focus:[-1.77,.223,1.92],fov:41},
@@ -287,17 +289,20 @@ function LivingBackdrop({theme,hasArt}){
     </>}
   </group>
 }
-function RoomDesignObjects({decor,theme,revision,movie}){
+function RoomDesignObjects({decor,theme,revision,movie,catAsleep=false}){
   const mounted=useMemo(()=>decor.map(({id,node,spec})=>({id,spec,object:node.clone(true)})),[decor])
   const greenery=useMemo(()=>theme?.greenery?.clone(true),[theme])
   useLayoutEffect(()=>{
     // Decor lives in the same static depth layer as the furniture, so it
     // correctly occludes the avatar and remains cheap on mobile.
-    for(const {object} of mounted)object.traverse(o=>{if(o.isMesh)o.layers.set(roomLayer)})
+    for(const {id,object} of mounted)object.traverse(o=>{
+      if(o.isMesh)o.layers.set(roomLayer)
+      if(id==='cat-bed'&&['Small wool cat toy','Loose twine toy tail'].includes(o.name))o.visible=!catAsleep
+    })
     greenery?.traverse(o=>{if(o.isMesh)o.layers.set(roomLayer)})
     revision.current.key++
     return ()=>{revision.current.key++}
-  },[mounted,greenery,revision])
+  },[mounted,greenery,revision,catAsleep])
   return <>
     {greenery&&<primitive object={greenery} dispose={null}/>}
     {mounted.map(({id,spec,object})=><group key={id} position={spec.position} rotation-y={spec.yaw}>
@@ -504,7 +509,7 @@ function Scene({avatar,activity,speaking,speechCue,preview,portrait,onReady,revi
     {preview&&!portrait?<Platform/>:<RoomModel manifest={manifest} activity={preview?'room':visual} revision={revision} hasTea={hasTea} theme={theme} hasLamp={hasLamp}/>}
     {(!preview||portrait)&&manifest.room.windowView&&<Suspense fallback={null}><EveningWindow manifest={manifest} revision={revision}/></Suspense>}
     {(!preview||portrait)&&<LivingBackdrop theme={theme} hasArt={hasArt}/>}
-    {(!preview||portrait)&&<RoomDesignObjects decor={decor} theme={theme} revision={revision} movie={visual==='movie'}/>}
+    {(!preview||portrait)&&<RoomDesignObjects decor={decor} theme={theme} revision={revision} movie={visual==='movie'} catAsleep={mode==='sleep'}/>}
     {!preview&&visual==='movie'&&<MovieScreen/>}
     {wantsCinema&&manifest.activities?.movie?.scenery?.length>0&&<SceneBoundary fallback={null}><Suspense fallback={null}><CinemaScenery manifest={manifest} male={male} style={theme?.swatches}/></Suspense></SceneBoundary>}
     {wantsTea&&<SceneBoundary fallback={null}><Suspense fallback={null}><TeaScenery manifest={manifest} onReady={teaReady} style={theme?.swatches}/></Suspense></SceneBoundary>}
@@ -600,7 +605,7 @@ export default function Room({avatar,activity='room',speaking=false,speechCue,co
   },[conversation,sceneView])
   const gallery=!preview&&(designEditing||reviewCustom==='gallery'||reviewCustom==='decor')
   const petPhase=latestReview&&reviewV10?.has('pet-phase')?Number(reviewV10.get('pet-phase')):undefined
-  const petProof=import.meta.env.VITE_V22_REVIEW==='1'?petProofCameras[reviewV10?.get('pet-focus')]:null
+  const petProof=(import.meta.env.VITE_V23_REVIEW==='1'||import.meta.env.VITE_V22_REVIEW==='1')?petProofCameras[reviewV10?.get('pet-focus')]:null
   const petCamera=!preview&&pet&&petMode!=='ambient'&&activity==='room'&&!conversation&&!gallery
     ?(petProof??(latestReview&&reviewV10?.get('pet-focus')==='coat'?petCoatCamera:PET_CAMERAS[petMode==='purr'?'sofa':petMode])):null
   const settings=petCamera??(gallery?(designAngle==='window'?windowDesignCamera:decorCamera):preview?(portrait?(detail==='hair'?hairCamera:raisedPortrait):

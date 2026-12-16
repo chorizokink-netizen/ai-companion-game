@@ -52,7 +52,7 @@ export default function PetStage({asset,coat,mode,replay,phase,visible=true,coat
       node.material=Array.isArray(node.material)?node.material.map(tint):tint(node.material)
     })
     let eyelids
-    if(import.meta.env.VITE_V22_REVIEW==='1'){
+    if((import.meta.env.VITE_V23_REVIEW==='1'||import.meta.env.VITE_V22_REVIEW==='1')){
       // Multi-material glTF weights animate each primitive below the mesh group.
       scene.getObjectByName('Cat_Details')?.traverse(part=>{
         const i=part.morphTargetDictionary?.Cat_Lids_Closed
@@ -118,7 +118,7 @@ export default function PetStage({asset,coat,mode,replay,phase,visible=true,coat
     gl.domElement.dataset.petCoat=coat
     gl.domElement.dataset.petMode=effective
     gl.domElement.dataset.petClip=clipName
-    if(import.meta.env.VITE_V22_REVIEW==='1'){
+    if((import.meta.env.VITE_V23_REVIEW==='1'||import.meta.env.VITE_V22_REVIEW==='1')){
       gl.domElement.dataset.petPhase=petClock?.current?.toFixed(3)??''
       const lids=cat.eyelids
       gl.domElement.dataset.petEyesClosed=(lids?.part.morphTargetInfluences[lids.i]??0).toFixed(3)

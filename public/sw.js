@@ -7,7 +7,7 @@ const avatarKey = new URL('.pwa-saved-avatar', root).href;
 const designKey = new URL('.pwa-room-design', root).href;
 const petKey = new URL('.pwa-room-pet', root).href;
 const migrationKey = new URL('.pwa-legacy-migrated', root).href;
-const manifestUrl = new URL('models/manifest.json?v=22', root).href;
+const manifestUrl = new URL('models/manifest.json?v=23', root).href;
 const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'privacy.html'];
 const absolute = file => new URL(file, root).href;
 const modelHash = url => {
