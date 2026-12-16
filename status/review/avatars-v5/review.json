@@ -1,0 +1,370 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "angles": [
+    {
+      "name": "front",
+      "yaw": 0,
+      "pitch": 0
+    },
+    {
+      "name": "left-three-quarter",
+      "yaw": -45,
+      "pitch": 0
+    },
+    {
+      "name": "right-profile",
+      "yaw": 60,
+      "pitch": 0
+    },
+    {
+      "name": "above",
+      "yaw": 32,
+      "pitch": 20
+    },
+    {
+      "name": "full-side",
+      "yaw": 90,
+      "pitch": 0
+    },
+    {
+      "name": "rear",
+      "yaw": 165,
+      "pitch": 15
+    },
+    {
+      "name": "below",
+      "yaw": -35,
+      "pitch": -20
+    }
+  ],
+  "avatars": {
+    "mira": {
+      "adaptiveBacking": 0.29,
+      "pivot": [
+        0.057830779764897526,
+        1.6006381125193945,
+        -0.06699482550842523
+      ],
+      "start": [
+        0,
+        1.5856381125193948,
+        2.33
+      ],
+      "target": [
+        0,
+        1.5856381125193946,
+        0
+      ],
+      "dpr": 0.72,
+      "width": 390,
+      "height": 844,
+      "direct": "ffeee0",
+      "intensity": 2.05,
+      "materials": [
+        [
+          "Female_Brows",
+          "MeshLambertMaterial",
+          0,
+          true,
+          "srgb"
+        ],
+        [
+          "Female_Eyes",
+          "MeshLambertMaterial",
+          0,
+          false,
+          "srgb"
+        ],
+        [
+          "Female_Lashes",
+          "MeshLambertMaterial",
+          0,
+          true,
+          "srgb"
+        ],
+        [
+          "Female_Teeth",
+          "MeshLambertMaterial",
+          0,
+          false,
+          null
+        ],
+        [
+          "Hair_F_Bob",
+          "MeshLambertMaterial",
+          0,
+          true,
+          "srgb"
+        ],
+        [
+          "Mira_Bob_Root_Underlay",
+          "MeshLambertMaterial",
+          0,
+          true,
+          null
+        ],
+        [
+          "Mira_Neckline_Seam",
+          "MeshLambertMaterial",
+          0,
+          false,
+          null
+        ],
+        [
+          "Mira_Scalp_Lining",
+          "MeshLambertMaterial",
+          0.5,
+          false,
+          null
+        ],
+        [
+          "Outfit_F_sport",
+          "MeshLambertMaterial",
+          0,
+          false,
+          "srgb"
+        ],
+        [
+          "Skin_F_sport",
+          "MeshLambertMaterial",
+          0,
+          false,
+          "srgb"
+        ],
+        [
+          "Tongue",
+          "MeshLambertMaterial",
+          0,
+          false,
+          null
+        ]
+      ],
+      "frames": {
+        "front": [
+          0.057830779764897526,
+          1.6006381125193947,
+          2.7057051744915745
+        ],
+        "left-three-quarter": [
+          -1.9027641924310426,
+          1.6006381125193947,
+          1.8936001466875152
+        ],
+        "right-profile": [
+          2.45905941683801,
+          1.6006381125193947,
+          1.319355174491575
+        ],
+        "above": [
+          1.438527860592777,
+          2.5489573639184764,
+          2.142582387086612
+        ],
+        "full-side": [
+          2.8305307797648975,
+          1.6006381125193947,
+          -0.06699482550842506
+        ],
+        "rear": [
+          0.7510057797648979,
+          2.3182656788751537,
+          -2.653959144044981
+        ],
+        "below": [
+          -1.4366144400130259,
+          0.6523188611203129,
+          2.0672941363026975
+        ]
+      }
+    },
+    "marko": {
+      "adaptiveBacking": 0.47,
+      "pivot": [
+        0.04540377714584178,
+        1.6026731868215776,
+        -0.0575807764350131
+      ],
+      "start": [
+        0,
+        1.5876731868215779,
+        2.33
+      ],
+      "target": [
+        0,
+        1.5876731868215777,
+        0
+      ],
+      "dpr": 0.72,
+      "width": 390,
+      "height": 844,
+      "direct": "ffeee0",
+      "intensity": 2.05,
+      "materials": [
+        [
+          "Hair_M_Crop_Cards_V18",
+          "MeshLambertMaterial",
+          0.5,
+          false,
+          "srgb"
+        ],
+        [
+          "Hair_M_Crop_Cards_V18_1",
+          "MeshLambertMaterial",
+          0,
+          true,
+          "srgb"
+        ],
+        [
+          "Male_Beard_V6",
+          "MeshLambertMaterial",
+          0,
+          true,
+          "srgb"
+        ],
+        [
+          "Male_Brows",
+          "MeshLambertMaterial",
+          0,
+          true,
+          "srgb"
+        ],
+        [
+          "Male_Eyes",
+          "MeshLambertMaterial",
+          0,
+          false,
+          "srgb"
+        ],
+        [
+          "Male_Lashes",
+          "MeshLambertMaterial",
+          0,
+          true,
+          "srgb"
+        ],
+        [
+          "Male_Teeth",
+          "MeshLambertMaterial",
+          0,
+          false,
+          null
+        ],
+        [
+          "Marko_Crewneck_Binding",
+          "MeshLambertMaterial",
+          0,
+          false,
+          null
+        ],
+        [
+          "Marko_Crop_Soft_Edge",
+          "MeshLambertMaterial",
+          0,
+          true,
+          null
+        ],
+        [
+          "Marko_Scalp_Lining",
+          "MeshLambertMaterial",
+          0.5,
+          false,
+          null
+        ],
+        [
+          "Outfit_M_sport_1",
+          "MeshLambertMaterial",
+          0,
+          false,
+          "srgb"
+        ],
+        [
+          "Outfit_M_sport_2",
+          "MeshLambertMaterial",
+          0,
+          false,
+          null
+        ],
+        [
+          "Skin_M_sport",
+          "MeshLambertMaterial",
+          0,
+          false,
+          "srgb"
+        ],
+        [
+          "Tongue",
+          "MeshLambertMaterial",
+          0,
+          false,
+          null
+        ]
+      ],
+      "frames": {
+        "front": [
+          0.045403777145841775,
+          1.6026731868215778,
+          2.715119223564987
+        ],
+        "left-three-quarter": [
+          -1.9151911950500984,
+          1.6026731868215778,
+          1.9030141957609272
+        ],
+        "right-profile": [
+          2.4466324142189544,
+          1.6026731868215778,
+          1.328769223564987
+        ],
+        "above": [
+          1.426100857973721,
+          2.5509924382206597,
+          2.1519964361600246
+        ],
+        "full-side": [
+          2.8181037771458417,
+          1.6026731868215778,
+          -0.057580776435012936
+        ],
+        "rear": [
+          0.7385787771458422,
+          2.320300753177337,
+          -2.6445450949715683
+        ],
+        "below": [
+          -1.4490414426320817,
+          0.654353935422496,
+          2.07670818537611
+        ]
+      }
+    }
+  },
+  "captures": [
+    "marko-above.jpg",
+    "marko-front.jpg",
+    "marko-left-three-quarter.jpg",
+    "marko-right-profile.jpg",
+    "mira-above.jpg",
+    "mira-front.jpg",
+    "mira-left-three-quarter.jpg",
+    "mira-right-profile.jpg"
+  ],
+  "assets": "Production-compacted GLBs rendered through local dev game; unmodified game light/materials",
+  "productionModels": {
+    "mira": {
+      "bytes": 711984,
+      "sha256": "dd93429f3d4d1258bbaac9ee173f28c4de30cceb983988170c274d265a11c3a3"
+    },
+    "marko": {
+      "bytes": 715524,
+      "sha256": "01d7ac5fe24cbb4e8ad1ecd63778c72f98698b7e2cd900991d4b7cf5c83829d9"
+    }
+  },
+  "extraVisuallyInspected": [
+    "full-side +90\u00b0",
+    "rear +165\u00b0/+15\u00b0",
+    "below \u221235\u00b0/\u221220\u00b0"
+  ]
+}

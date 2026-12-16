@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
-import {Color,MeshLambertMaterial,SRGBColorSpace,TextureLoader,Vector3} from 'three';
+import {MeshLambertMaterial,Vector3} from 'three';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
@@ -9,7 +9,7 @@ import './talking-head.css';
 
 const moods={happy:'happy',warm:'happy',thoughtful:'neutral',concerned:'sad'};
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
-const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:60,modelAntialias:false,modelAlpha:false,modelEnvironment:false,lightAmbientIntensity:1.12,lightDirectIntensity:2.05,lightDirectColor:0xffeee0,
+const defaults={cameraView:'head',cameraRotateEnable:false,modelFPS:90,modelAntialias:true,modelAlpha:true,modelEnvironment:false,lightAmbientIntensity:1.40,lightDirectIntensity:1.82,lightDirectColor:0xfff8f2,lightDirectPhi:.82,lightDirectTheta:.28,
  avatarMood:'neutral',avatarIdleEyeContact:.91,avatarSpeakingEyeContact:.94,
  avatarIdleHeadMove:.22,avatarSpeakingHeadMove:.33,lipsyncLang:'uk',lipsyncModules:[]};
 const narrow={cameraDistance:.33,cameraX:0,cameraY:.84};
@@ -79,10 +79,12 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const gender=avatar?.gender==='male'?'male':'female';
  useEffect(()=>{
-   let active=true,head,url,background;
+   let active=true,head,url;
    const node=mount.current;
    let rendered=0,lastShape,shortStart=0,shortFrames=0,tier=0,good=0,firstDraw=false;
-   const dprs=[.65,.55,.47,.39,.33,.28,.24,.20,.17,.14];
+   // Preserve Retina detail on the entire character, including while orbiting.
+   // The preblurred room is CSS, never part of the animated WebGL buffer.
+   const dprs=devicePixelRatio>=2?[2,1.75,1.5]:[Math.max(1,devicePixelRatio)];
    async function load(){
      try{
        // Await bytes before allocating WebGL; a dismissed call cannot leak a renderer.
@@ -126,11 +128,8 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          for(const material of materials.keys())material.dispose();
        });
        if(!active){head.dispose();return}
-       head.scene.background=new Color('#43504a');
-       void new TextureLoader().loadAsync(new URL('models/call-background.webp',document.baseURI).href).then(texture=>{
-         if(!active){texture.dispose();return}
-         background=texture;texture.colorSpace=SRGBColorSpace;head.scene.background=texture;
-       }).catch(()=>{});
+       head.scene.background=null;
+       head.renderer.setClearAlpha(0);
        const draw=head.render.bind(head);
        const eyeCenter=head.objectLeftEye.getWorldPosition(new Vector3())
          .lerp(head.objectRightEye.getWorldPosition(new Vector3()),.5);
@@ -158,9 +157,9 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          shortFrames++;
          if(now-shortStart>520){
            const fps=1000*shortFrames/(now-shortStart);shortStart=now;shortFrames=0;
-           if(fps<37&&tier<dprs.length-1){head.renderer.setPixelRatio(dprs[++tier]);good=0}
-           else if(fps>51&&tier>0&&++good>=24){head.renderer.setPixelRatio(dprs[--tier]);good=0}
-           else if(fps<48)good=0;
+           if(fps<34&&tier<dprs.length-1){head.renderer.setPixelRatio(dprs[++tier]);good=0}
+           else if(fps>55&&tier>0&&++good>=16){head.renderer.setPixelRatio(dprs[--tier]);good=0}
+           else if(fps<52)good=0;
          }
          const orbit=latest.current?.orbit?.current;
          const view=orbit?.tick(lastOrbit?now-lastOrbit:16);
@@ -239,7 +238,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    return()=>{
      active=false;bridge.current?.stop();
      latest.current?.onHead?.(null);bridge.current=null;
-     background?.dispose();
      try{head?.dispose()}catch{}
    };
  },[gender]);
