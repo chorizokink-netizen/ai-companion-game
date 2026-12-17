@@ -1,0 +1,51 @@
+{
+  "browser": "WebKit",
+  "viewport": [
+    390,
+    844
+  ],
+  "devicePixelRatio": 3,
+  "cast": {
+    "mira": {
+      "options": [
+        "tee",
+        "sweater",
+        "plaid"
+      ],
+      "grooms": [
+        "default",
+        "low-ponytail",
+        "shoulder-waves"
+      ],
+      "menuTop": 583.984375,
+      "hideObservedMs": 2917,
+      "sameCanvas": true,
+      "sameBaseFetchCount": true,
+      "independentlySaved": "plaid",
+      "savedHair": "low-ponytail"
+    },
+    "marko": {
+      "options": [
+        "tee",
+        "hoodie",
+        "turtleneck"
+      ],
+      "grooms": [
+        "default",
+        "side-sweep",
+        "brushed-back"
+      ],
+      "menuTop": 583.984375,
+      "hideObservedMs": 2927,
+      "sameCanvas": true,
+      "sameBaseFetchCount": true,
+      "independentlySaved": "turtleneck",
+      "savedHair": "side-sweep"
+    }
+  },
+  "simultaneousGarmentsAndHairstyles": true,
+  "threeSecondAutoHide": true,
+  "restoredMarkoAfterReload": true,
+  "restoredMiraAfterSwitch": true,
+  "pageErrors": []
+}

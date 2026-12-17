@@ -1,15 +1,19 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
 import {Euler,MeshLambertMaterial,Quaternion,Vector3} from 'three';
 import {createPortraitRender,portraitBudget} from './portrait-render.js';
-import {lightPortraitMaterial} from './portrait-light.js';
+import {createPortraitLight,lightPortraitMaterial} from './portrait-light.js';
+import {createCallWardrobe} from './call-wardrobe.js';
+import {callBackdrop,callRoomLighting} from './call-backdrop.js';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
-import {portraitSource} from './call-poster.js';
+import {fallbackPortrait,posterBackdrop,wardrobePortrait} from './call-poster.js';
+import {callHairRestInverse,createCallHairStage} from './call-hair.js';
+import {createCallIdle} from './call-idle.js';
 import './talking-head.css';
 
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
@@ -93,7 +97,7 @@ function shoulderLift(head){
  return pose;
 }
 function sceneBridge(head,node,pronunciation){
- let current=null,serial=0,lastMood,lastPhase,played=null;
+ let current=null,serial=0,lastMood,lastPhase,played=null,gestureUntil=0;
  let beats=[],poseIndex=0,poseAt=Infinity,tiltX=null;
  let speechAt=null,lastNod=-Infinity,nodUntil=0,glanceUntil=0,glanceStart=0,glancing=false,glanceSide=1,glanceFrom=0;
  const focus=ms=>{if(!glancing)head.lookAtCamera(ms)};
@@ -116,6 +120,7 @@ function sceneBridge(head,node,pronunciation){
  function gesture(kind,id){
    if(!kind||played===id)return;
    stopGesture();played=id;
+   gestureUntil=performance.now()+(kind==='wave'?1900:kind==='shrug'?1350:750);
    node.dataset.headGesture=kind;
    if(kind==='wave'){
      head.playGesture('tykho-wave-0',0,false,150);
@@ -158,6 +163,7 @@ function sceneBridge(head,node,pronunciation){
  };
  return {
    audio,stop,focus,
+   gestureActive:now=>now<gestureUntil,
    silentGreeting(text,lang){
      const clock=browserMouth(text,lang);
      // No sound begins before a gesture. Pace this visual-only greeting by
@@ -223,6 +229,11 @@ function sceneBridge(head,node,pronunciation){
  };
 }
 
+function backdropPath(path){
+ try{return new URL(JSON.parse(document.getElementById('boot-plan').textContent).callBackdrops?.[path]??path,document.baseURI).href}
+ catch{return new URL(path,document.baseURI).href}
+}
+
 function assetPath(sex){
  try {return JSON.parse(document.getElementById('boot-plan').textContent).callModels[sex]}
  catch{return 'avatars/'+(sex==='male'?'marko':'mira')+'.glb'}
@@ -250,13 +261,45 @@ function callAsset(sex){
  return load;
 }
 
-export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
+async function loadCallHair(path,signal){
+ let file=path;
+ try{file=JSON.parse(document.getElementById('boot-plan').textContent).callHair?.[path]??path}catch{}
+ const url=new URL(file,document.baseURI);
+ const response=await fetch(url,{signal,priority:'low'});
+ if(!response.ok)throw Error('Hairstyle download failed');
+ return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await response.arrayBuffer(),new URL('.',url).href);
+}
+
+export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,onHairStatus,room='default',roomHour,onRoomStatus}){
  const mount=useRef(null),bridge=useRef(null),latest=useRef(call);latest.current=call;
- const browserSpeech=useRef(null);
+ const selection=useRef(null);selection.current={hairstyle,onHairStatus};
+ const roomImage=useRef(null),applyRoomLight=useRef(null);
+ const browserSpeech=useRef(null),wardrobe=useRef(null);
+ const hairRig=useRef(null),hairStage=useRef(null);
+ const [hairId,setHairId]=useState(null);
+ const visibleHair=useRef(null);visibleHair.current=hairId;
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
+ const [shownTop,setShownTop]=useState('tee');
  const gender=avatar?.gender==='male'?'male':'female';
+ const [fallbackHour]=useState(()=>new Date().getHours());
+ const hour=roomHour??fallbackHour;
+ const [roomDiagnostics]=useState(()=>import.meta.env.MODE==='review'&&window.__portraitProfileSettings?.hideRoom===true);
+ const [shownRoom,setShownRoom]=useState(room);
+ const backdrop=callBackdrop(gender,hour,shownRoom);
+ const requested=callBackdrop(gender,hour,room);
+ const pendingRoom=requested.id!==backdrop.id;
+ const want=useRef(requested.id);want.current=requested.id;
+ const roomLight=callRoomLighting(backdrop.id,__CALL_BACKGROUND_LIGHTING__);
+ const latestRoomLight=useRef(roomLight);latestRoomLight.current=roomLight;
+ useLayoutEffect(()=>applyRoomLight.current?.(latestRoomLight.current),[backdrop.id]);
+ const poster=useRef(null);
+ if(!ready||failed)poster.current=wardrobePortrait(avatar,call?.top,hairstyle?.id,hour,shownRoom);
  useEffect(()=>{
-   let active=true,head,fxaa;
+   let active=true,head,fxaa,closet,idle,initialWardrobeReady=false;
+   const reportHair=result=>{
+     if(active){setHairId(result.id);selection.current.onHairStatus?.(result)}
+   };
+   const backdropReady=roomImage.current?.decode?.().catch(()=>{});
    const node=mount.current;
    let rendered=0,lastShape,firstDraw=false,lastPose=0,lastDrawPose=-1;
    let metricStart,metricFrames=0,metricCpu=0,normalLayers=0,hairMeshes=0;
@@ -264,7 +307,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
    const settings=import.meta.env.MODE==='review'?(window.__portraitProfileSettings??{}):{};
    const budget=portraitBudget();
    const backingRatio=settings.ratio??budget.ratio;
-   const visibility=()=>{budget.reset();metricStart=undefined;metricFrames=metricCpu=0;};
+   const visibility=()=>{idle?.resetQuiet();budget.reset();metricStart=undefined;metricFrames=metricCpu=0;};
    document.addEventListener('visibilitychange',visibility);
    async function load(){
      try{
@@ -274,7 +317,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        const pending=callAsset(gender).then(gltf=>({gltf}),error=>({error}));
        const audioCtx=voiceContext();
        if(!audioCtx)throw Error('Web Audio unavailable');
-       head=new TalkingHead(node,{...defaults,...narrow,audioCtx,modelRoot:'Armature',
+       head=new TalkingHead(node,{...defaults,...narrow,...roomLight.lighting,audioCtx,modelRoot:'Armature',
          modelPixelRatio:backingRatio/(window.devicePixelRatio||1),
          update(){
            lastPose++;
@@ -287,6 +330,13 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
              for(const name of shapes)setClockMouth(head,name,(name===from?(1-mix)*.62:0)+(name===to?mix*.62:0));
            }
          }});
+       const vertexLights=createPortraitLight(head.lightAmbient,head.lightDirect,roomLight.rim);
+       applyRoomLight.current=({lighting,exposure,rim})=>{
+         head.setLighting(lighting);
+         head.renderer.toneMappingExposure=exposure;
+         vertexLights.update(rim);
+       };
+       applyRoomLight.current(latestRoomLight.current);
        head.lipsync.uk=new LipsyncUk();
        installCallMoods(head);
        // Upstream's eye callbacks rely on these state slots even on rigs that
@@ -298,6 +348,14 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        const {gltf,error}=await pending;
        if(!active)return;
        if(error)throw error;
+       const restInverse=callHairRestInverse(gltf.scene);
+       const makePortraitMaterial=(original,clip=false)=>{
+         const material=new MeshLambertMaterial({name:original.name,map:original.map,color:original.color,
+           alphaMap:original.alphaMap,alphaTest:clip?Math.max(.36,original.alphaTest):original.alphaTest,
+           transparent:clip?false:original.transparent,opacity:original.opacity,side:original.side,
+           forceSinglePass:true,depthWrite:clip?true:original.depthWrite,vertexColors:original.vertexColors});
+         return settings.vertexLight===false?material:lightPortraitMaterial(material,vertexLights);
+       };
        await head.showAvatar({url,gltf,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
          // The portrait uses diffuse lighting only. Skip per-fragment PBR,
          // derivatives, and reflection lookups on the call textures.
@@ -310,21 +368,25 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            const hair=orig.transparent&&/hair|fringe|locks|tips|franja|bob/i.test(orig.name+' '+mesh.name);
            if(hair){hairMeshes++;if(settings.hideHair)mesh.visible=false;}
            const clip=hair&&settings.hairBlend!==true;
-           if(!materials.has(orig)){
-             const material=new MeshLambertMaterial({name:orig.name,map:orig.map,color:orig.color,
-               alphaMap:orig.alphaMap,alphaTest:clip?Math.max(.36,orig.alphaTest):orig.alphaTest,transparent:clip?false:orig.transparent,
-               opacity:orig.opacity,side:orig.side,forceSinglePass:true,depthWrite:clip?true:orig.depthWrite,vertexColors:orig.vertexColors});
-             materials.set(orig,settings.vertexLight===false?material:lightPortraitMaterial(material,head.lightAmbient,head.lightDirect));
-           }
+           if(!materials.has(orig))materials.set(orig,makePortraitMaterial(orig,clip));
            mesh.material=materials.get(orig);
          });
          for(const material of materials.keys())material.dispose();
        });
        if(!active){head.dispose();return}
+       hairRig.current={
+         head:head.objectHead,armature:head.armature,inverseRest:restInverse,
+         portraitMaterial:orig=>{
+           const clip=orig.transparent;
+           const material=new MeshLambertMaterial({name:orig.name,map:orig.map,color:orig.color,alphaMap:orig.alphaMap,
+             alphaTest:clip?Math.max(.36,orig.alphaTest):orig.alphaTest,transparent:false,
+             opacity:orig.opacity,side:orig.side,forceSinglePass:true,depthWrite:true,vertexColors:orig.vertexColors});
+           return settings.vertexLight===false?material:lightPortraitMaterial(material,vertexLights);
+         }
+       };
        performance.mark('tykho:avatar-model-ready');
        if(settings.morphPositions===false)
          head.armature.traverse(mesh=>{if(mesh.isMesh)delete mesh.geometry.morphAttributes.position});
-       if(settings.hideRoom)node.parentElement.style.backgroundImage='none';
        if(settings.sync){
          const update=head.updateMorphTargets.bind(head);
          head.updateMorphTargets=(...args)=>{
@@ -335,7 +397,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        }
        head.scene.background=null;
        head.renderer.setClearAlpha(0);
-       head.renderer.toneMappingExposure=1.38;
+       applyRoomLight.current(latestRoomLight.current);
        head.renderer.shadowMap.enabled=false;
        const draw=head.render.bind(head);
        fxaa=createPortraitRender(head.renderer,head.camera,{split:settings.split!==false,aa:settings.aa!==false,profile:settings.sync===true});
@@ -346,15 +408,39 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
        const raisedElbow=head.armature.getObjectByName('RightForeArm');
        const palm=head.armature.getObjectByName('RightHandMiddle1');
        const handPos=raisedHand?.position.clone(),elbowPos=raisedElbow?.position.clone();
+       const idleReview=import.meta.env.MODE==='review'&&settings.idleProbe===true;
+       let idleReviewDrawn=false,idleReviewAt=0;
+       const idlePresentation=idleReview&&settings.idlePresentation===true;
+       const idlePoint=new Vector3();
+       const reviewPose=idleReview?(frame)=>{
+         if(!frame){delete node.dataset.idleAction;return;}
+         node.dataset.idleAction=frame.id;
+         const anchors=['RightHand','RightHandMiddle3','RightHandThumb3','RightForeArm'];
+         const screen=Object.fromEntries(anchors.map(name=>{
+           const position=head.armature.getObjectByName(name)?.getWorldPosition(idlePoint).project(head.camera);
+           return [name,position&&[(position.x+1)*.5,(1-position.y)*.5]];
+         }));
+         node.__idleFrame={...frame,screen};
+       }:null;
+       idle=createCallIdle({head,gender,material:makePortraitMaterial,onPose:reviewPose});
+       if(idleReview)node.__seekIdle=async(id,fraction=.5)=>{
+         delete node.dataset.idleFrozen;
+         if(idlePresentation&&settings.idleSettle)applyCallMood(head,'idle',id==='soft-laugh'?'happy':'neutral');
+         const result=await idle.seek(id,fraction,visibleHair.current);
+         idleReviewAt=performance.now();
+         idleReviewDrawn=false;
+         return result;
+       };
+
        // The dedicated motion review needs bone projections; the FPS probe does not.
        const motionReview=import.meta.env.MODE==='review'&&window.__callMotionReview===true;
        const shoulders=motionReview?['LeftArm','RightArm'].map(name=>head.armature.getObjectByName(name)):null;
        const probePoint=new Vector3();
        let blinkCount=0,wasBlinking=false;
-       let waved=false,waveOn=true,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
+       let waved=false,waveOn=!idlePresentation,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
        const radians=Math.PI/180;
        head.render=()=>{
-         if(!active||!head.renderer||document.hidden||(firstDraw&&lastDrawPose===lastPose))return;
+         if(!active||!head.renderer||document.hidden||idleReviewDrawn||!initialWardrobeReady||(firstDraw&&(settings.holdFirstFrame||lastDrawPose===lastPose)))return;
          lastDrawPose=lastPose;
          const now=performance.now();
          if(waveOn&&firstDraw){
@@ -392,7 +478,16 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
            head.renderer.setPixelRatio(budget.ratio);
          }
          const beforeRender=performance.now();
-         if(!fxaa.draw(draw,head.scene))return;
+         const phase=latest.current?.phase;
+         idle.step(now,phase,latest.current?.reaction,!firstDraw||waveOn||phase==='speaking'||
+           head.isSpeaking||head.isAudioPlaying||Boolean(browserSpeech.current)||bridge.current?.gestureActive(now),visibleHair.current);
+         if(!idle.draw(()=>fxaa.draw(draw,head.scene)))return;
+         if(idlePresentation){
+           const action=node.dataset.idleAction;
+           const blinking=(head.getValue('eyeBlinkLeft')??0)>.16||(head.getValue('eyeBlinkRight')??0)>.16;
+           idleReviewDrawn=!action||!settings.idleSettle||(!blinking&&now-idleReviewAt>=320)||now-idleReviewAt>=1700;
+           if(action&&idleReviewDrawn)node.dataset.idleFrozen=action;
+         }
          const canvas=head.renderer.domElement;
          const renderMs=performance.now()-beforeRender;
          canvas.__callRenderedFrames=++rendered;
@@ -451,8 +546,28 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          if(!firstDraw){
            firstDraw=true;
            performance.mark('tykho:avatar-first-frame');performance.mark('tykho:wave-first-frame');
+           if(import.meta.env.MODE==='review'&&settings.roomProbe){
+             // The matching close-up must keep the actual first-frame pose,
+             // rather than advancing to a blink while the screenshot saves.
+             if(settings.holdFirstFrame)head.stop();
+             canvas.__roomProbe=()=>{
+               const light=latestRoomLight.current;
+               return {exposure:head.renderer.toneMappingExposure,rim:light.rim,
+                 fill:{color:'#'+head.lightAmbient.color.getHexString(),intensity:head.lightAmbient.intensity},
+                 front:{color:'#'+head.lightDirect.color.getHexString(),intensity:head.lightDirect.intensity,
+                   direction:head.lightDirect.position.clone().normalize().toArray()}};
+             };
+             canvas.__roomClose=()=>{
+               const camera=head.camera;
+               const focus=head.objectLeftEye.getWorldPosition(new Vector3())
+                 .lerp(head.objectRightEye.getWorldPosition(new Vector3()),.5);
+               focus.y-=.042;
+               camera.position.lerp(focus,.30);camera.lookAt(focus);camera.updateMatrixWorld(true);
+               fxaa.draw(()=>head.renderer.render(head.scene,camera),head.scene);
+             };
+           }
            setReady(true);
-           latest.current?.onGreetingDraw?.();
+           if(!idlePresentation)latest.current?.onGreetingDraw?.();
          }
        };
        const api=sceneBridge(head,node,browserSpeech);bridge.current=api;
@@ -471,8 +586,23 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
          head.gestureTemplates['tykho-wave-'+index]={...pose,'RightHand.rotation':{...pose['RightHand.rotation'],z:pose['RightHand.rotation'].z+angle}};
        head.gestureTemplates['tykho-shrug']={...shoulderLift(head),'Head.rotation':{x:.014,y:0,z:-.038}};
        head.gestureTemplates['tykho-nod']={'Head.rotation':{x:.22,y:0,z:0}};
+       closet=createCallWardrobe({armature:head.armature,gender,portraitMaterial:makePortraitMaterial,
+         onChange:key=>{if(active){setShownTop(key);latest.current?.onTopChange?.(key)}},
+         onError:key=>{if(active)latest.current?.onTopError?.(key)}});
+       wardrobe.current=closet;
        api.setState(latest.current?.phase,latest.current?.reaction,waveOn);
        head.lookAtCamera(1700);
+       // Keep the poster up until the first draw has the saved clothes,
+       // hair and room. A failed optional garment still lets the call open.
+       let initialTop,initialHair;
+       do{
+         initialTop=latest.current?.top;
+         initialHair=selection.current.hairstyle;
+         if(initialHair&&!hairStage.current)
+           hairStage.current=createCallHairStage({...hairRig.current,load:loadCallHair});
+         await Promise.all([closet.select(initialTop),hairStage.current?.set(initialHair,reportHair),backdropReady]);
+       }while(active&&(initialTop!==latest.current?.top||initialHair!==selection.current.hairstyle));
+       initialWardrobeReady=active;
      }catch(error){
        if(!active)return;
        console.warn('TalkingHead avatar failed:',String(error));
@@ -484,13 +614,43 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s}){
      active=false;bridge.current?.stop();
      latest.current?.onHead?.(null);bridge.current=null;
      document.removeEventListener('visibilitychange',visibility);
-     fxaa?.dispose();
+     closet?.dispose();wardrobe.current=null;
+     hairStage.current?.dispose();hairStage.current=null;hairRig.current=null;
+     idle?.dispose();
+     fxaa?.dispose();applyRoomLight.current=null;
      try{head?.dispose()}catch{}
    };
  },[gender]);
+ useEffect(()=>{if(ready)void wardrobe.current?.select(call?.top)},[call?.top,ready]);
  useEffect(()=>{bridge.current?.setState(call?.phase,call?.reaction,call?.greeting)},[call?.phase,call?.reaction,call?.greeting]);
- return <div className="companion-canvas talking-head" style={{backgroundImage:'url("'+new URL('models/call-background.webp',document.baseURI).href+'")'}} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
+ useEffect(()=>{
+   if(!ready||!hairRig.current||(!hairstyle&&!hairStage.current))return;
+   hairStage.current??=createCallHairStage({...hairRig.current,load:loadCallHair});
+   void hairStage.current.set(hairstyle,result=>{
+     setHairId(result.id);onHairStatus?.(result);
+   });
+ },[hairstyle,onHairStatus,ready]);
+ return <div className="companion-canvas talking-head" data-call-hair={hairId??'default'} data-call-top={shownTop} style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-call-scene="true" data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
+   {!roomDiagnostics&&[backdrop,...(pendingRoom?[requested]:[])].map(item=>{
+     const incoming=item.id!==backdrop.id;
+     return <img key={item.id} ref={incoming?undefined:roomImage} className="talking-head-room"
+       data-room-staged={incoming?'true':undefined} style={incoming?{visibility:'hidden'}:undefined}
+       alt="" aria-hidden="true" src={backdropPath(item.regular)}
+       srcSet={backdropPath(item.regular)+' 390w, '+backdropPath(item.large)+' 1170w'}
+       sizes="max(100vw, 46.21dvh)" decoding="async" fetchPriority="low"
+       onLoad={incoming?async({currentTarget:img})=>{
+         try{await img.decode()}catch{if(img.isConnected&&want.current===item.id)onRoomStatus?.(shownRoom,false);return}
+         if(img.isConnected&&want.current===item.id){
+           setShownRoom(item.room);onRoomStatus?.(item.room,true);
+         }
+       }:undefined}
+       onError={({currentTarget:img})=>{
+         if(img.hasAttribute('srcset')&&img.currentSrc!==img.src){img.removeAttribute('srcset');return}
+         if(incoming){if(want.current===item.id)onRoomStatus?.(shownRoom,false);}
+         else img.style.visibility='hidden';
+       }}/>;
+   })}
    <div className="talking-head-canvas" ref={mount}/>
-   <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={portraitSource(avatar)} alt=""/>
+   <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={poster.current} {...posterBackdrop(poster.current,avatar)} onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>
  </div>;
 }

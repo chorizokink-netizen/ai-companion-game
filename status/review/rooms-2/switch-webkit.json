@@ -1,0 +1,29 @@
+{
+  "engine": "webkit",
+  "viewport": [
+    390,
+    844
+  ],
+  "switches": [
+    {
+      "gender": "female",
+      "room": "kitchen",
+      "activeCanvasPreserved": true,
+      "liveFramesContinued": true,
+      "previousLightWhileLoading": true,
+      "persisted": true,
+      "failedImageKeepsRoom": true,
+      "pageErrors": []
+    },
+    {
+      "gender": "male",
+      "room": "loggia",
+      "activeCanvasPreserved": true,
+      "liveFramesContinued": true,
+      "previousLightWhileLoading": true,
+      "persisted": true,
+      "failedImageKeepsRoom": true,
+      "pageErrors": []
+    }
+  ]
+}

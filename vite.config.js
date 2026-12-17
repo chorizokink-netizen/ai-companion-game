@@ -2,11 +2,17 @@ import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
 import sharp from 'sharp';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {readFile, readdir, writeFile} from 'node:fs/promises';
 import {posix,resolve} from 'node:path';
 import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
 import {makeBootPosters} from './scripts/boot-posters.mjs';
+import {callPosterFiles} from './src/call-poster.js';
 import {compactTalkingHead} from './scripts/compact-talkinghead.mjs';
+import {callHairstyles} from './src/call-hair-catalog.js';
+import {idleAssetPaths,idleCupPath} from './src/call-idle-catalog.js';
+import {callBackdrop,callRooms} from './src/call-backdrop.js';
+import {callTops as availableCallTops} from './src/call-top-options.js';
 
 
 import {manifestPath as manifestUrl} from './src/model-manifest.js';
@@ -54,6 +60,65 @@ function offlineRelease() {
       await writeFile(manifestPath, manifest);
       const modelUrl = file => 'models/' + file + '?v=' + (m.files[file]?.sha256?.slice(0,12) ?? m.schemaVersion);
       const modelHashes = Object.fromEntries(Object.entries(m.files).map(([file, info])=>[modelUrl(file),info.sha256]));
+      // Hash room stills for on-demand PWA caching, but never prefetch them
+      // at install or add them to the consent path.
+      const callBackdrops={};
+      for(const [sex,rooms] of Object.entries(callRooms))for(const {id} of rooms)for(const hour of [12,19]){
+        const {regular,large}=callBackdrop(sex,hour,id);
+        for(const [file,width,height] of [[regular,390,844],[large,1170,2532]]){
+          const bytes=await readFile(resolve(out,file));
+          const info=await sharp(bytes).metadata();
+          if(bytes.length>250_000||info.format!=='webp'||info.width!==width||info.height!==height)
+            throw Error('Invalid call backdrop: '+file);
+          const sha=digest(bytes);
+          modelHashes[callBackdrops[file]=file+'?v='+sha.slice(0,12)]=sha;
+        }
+      }
+      // Separate top meshes take no startup bytes: only the selected outfit
+      // is fetched, using the same immutable URL/cache as the other GLBs.
+      const callTops={};
+      for(const file of Object.values(availableCallTops).flatMap(Object.values).filter(Boolean)){
+        const bytes=await readFile(resolve(out,file));
+        if(bytes.length>400_000||bytes.readUInt32LE(0)!==0x46546c67)throw Error('Invalid call top: '+file);
+        const sha=digest(bytes);
+        modelHashes[callTops[file]=file+'?v='+sha.slice(0,12)]=sha;
+      }
+      // Validate and version the exact wardrobe portraits, but don't add
+      // any to the install cache. Only the current selection downloads.
+      const callPosters=Object.fromEntries(await Promise.all(callPosterFiles.map(async file=>{
+        const bytes=await readFile(resolve(out,file));
+        const {format,width,height,hasAlpha}=await sharp(bytes).metadata();
+        if(format!=='webp'||width!==390||height!==844||hasAlpha||bytes.length>60_000)
+          throw Error('Invalid 390×844 wardrobe poster: '+file);
+        return [file,file+'?v='+digest(bytes).slice(0,12)];
+      })));
+      const artHashes=await Promise.all([
+        ['icon-1024.png',1024,1024],['icon-512.png',512,512],['icon-192.png',192,192],
+        ['apple-touch-icon.png',180,180],['splash/iphone-13.png',1170,2532],
+        ['splash/iphone-se.png',750,1334],['splash/iphone-se-1.png',640,1136],
+      ].map(async ([file,expectedWidth,expectedHeight])=>{
+        const bytes=await readFile(resolve(out,file));
+        const {format,width,height,hasAlpha}=await sharp(bytes).metadata();
+        if(format!=='png'||width!==expectedWidth||height!==expectedHeight||hasAlpha)
+          throw Error('Invalid opaque iOS app art: '+file);
+        return digest(bytes);
+      }));
+
+      const idleAnims={};
+      for(const path of idleAssetPaths){
+        const bytes=await readFile(resolve(out,path));
+        if(bytes.length>150_000||bytes.length<20||bytes.readUInt32LE(0)!==0x46546c67)
+          throw Error('Invalid idle GLB: '+path);
+        const json=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());
+        if(path===idleCupPath){
+          if(!json.meshes?.length||json.animations?.length)throw Error('Expected static Blender cup');
+        }else if(json.animations?.length!==1||json.meshes?.length||
+          json.animations[0].channels.some(channel=>channel.target.path!=='rotation')){
+          throw Error('Expected one rotation-only Mixamo action: '+path);
+        }
+        const sha=digest(bytes);
+        modelHashes[idleAnims[path]=path+'?v='+sha.slice(0,12)]=sha;
+      }
       const callModels={};
       for(const sex of ['female','male']){
         const file='avatars/'+(sex==='male'?'marko':'mira')+'.glb', path=resolve(out,file);
@@ -61,6 +126,35 @@ function offlineRelease() {
         const sha=digest(await readFile(path));
         callModels[sex]=file+'?v='+sha.slice(0,12);
         modelHashes[callModels[sex]]=sha;
+      }
+      // Separate hairstyles are cacheable on demand and never preloaded.
+      const callHair={};
+      for(const {path} of Object.values(callHairstyles).flat()){
+        const bytes=await readFile(resolve(out,path));
+        if(bytes.length>400_000||bytes.readUInt32LE(0)!==0x46546c67)throw Error('Invalid call hairstyle: '+path);
+        const sha=digest(bytes);
+        modelHashes[callHair[path]=path+'?v='+sha.slice(0,12)]=sha;
+      }
+      // Only authored combinations are advertised; every other mix uses the base portrait.
+      const wardrobePosters={};
+      const folder='avatars/wardrobe/start/';
+      const items=await readdir(resolve(out,folder)).catch(error=>{
+        if(error.code==='ENOENT')return [];
+        throw error;
+      });
+      for(const name of items){
+        const match=/^(mira|marko)-([a-z]+)-([a-z-]+)\.webp$/.exec(name);
+        if(!match)continue;
+        const [,cast,top,style]=match, gender=cast==='mira'?'female':'male';
+        if(!Object.hasOwn(availableCallTops[gender],top)||!callHairstyles[gender].some(h=>h.id===style))
+          throw Error('Invalid wardrobe poster combination: '+name);
+        const file=folder+name,bytes=await readFile(resolve(out,file));
+        const meta=await sharp(bytes).metadata();
+        if(meta.format!=='webp'||meta.width!==390||meta.height!==844||bytes.length>100_000)
+          throw Error('Invalid wardrobe poster format: '+name);
+        const sha=digest(bytes),url=file+'?v='+sha.slice(0,12);
+        modelHashes[url]=sha;
+        wardrobePosters[[gender,top,style].join(':')]=url;
       }
       const minimalModels = Object.values(callModels);
       const avatars=Object.fromEntries(Object.entries(m.characters).map(([id,spec])=>[id,{
@@ -77,15 +171,15 @@ function offlineRelease() {
       const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops,callTops,callHair,callPosters,idleAnims})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);
       const release = {
-        id: digest(Buffer.concat([html, manifest, Buffer.from(worker)])).slice(0,20),
+        id: digest(Buffer.concat([html, manifest, Buffer.from(worker), Buffer.from(artHashes.join(''))])).slice(0,20),
         shellHash: digest(html),
         manifestHash: digest(manifest), manifestUrl,
-        minimalModels, modelHashes, buildAssets:cachedAssets, avatars, callModels
+        minimalModels, modelHashes, buildAssets:cachedAssets, avatars, callModels, callPosters
       };
       await writeFile(workerPath, worker.replace('/* RELEASE */ null', JSON.stringify(release)));
     }
@@ -105,6 +199,8 @@ function talkingHeadRendererOptions(){
       .replace(environment,block=>"if (this.opt.modelEnvironment !== false) { "+block+" pmremGenerator.dispose(); }"),map:null};
   }};
 }
-export default defineConfig({base:'./',plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100,rollupOptions:{output:{manualChunks(id){
+// The public JSON is authoritative; embed it to avoid a call-start request.
+const roomLighting=JSON.parse(readFileSync(new URL('./public/backgrounds/lighting.json',import.meta.url),'utf8'));
+export default defineConfig({base:'./',define:{__CALL_BACKGROUND_LIGHTING__:JSON.stringify(roomLighting)},plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100,rollupOptions:{output:{manualChunks(id){
   if(/\/node_modules\/(three|@met4citizen\/talkinghead)\//.test(id))return 'avatar-engine';
 }}}}});

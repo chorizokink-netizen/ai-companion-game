@@ -1,0 +1,58 @@
+{
+  "mira-day": {
+    "fallback": "#666d77",
+    "exposure": 1.40,
+    "fill": {"color": "#eff6ff", "intensity": 1.53},
+    "front": {"color": "#eef6ff", "intensity": 1.92, "direction": [-0.24, 0.64, 0.73]},
+    "rim": {"color": "#b6d6ff", "intensity": 0.42, "direction": [-0.76, 0.37, -0.54]}
+  },
+  "mira-evening": {
+    "fallback": "#574439",
+    "exposure": 1.26,
+    "fill": {"color": "#fff3e9", "intensity": 1.36},
+    "front": {"color": "#fff2e4", "intensity": 1.60, "direction": [-0.19, 0.64, 0.74]},
+    "rim": {"color": "#ffbb7d", "intensity": 0.73, "direction": [-0.76, 0.36, -0.55]}
+  },
+  "marko-day": {
+    "fallback": "#68737d",
+    "exposure": 1.50,
+    "fill": {"color": "#e1efff", "intensity": 1.77},
+    "front": {"color": "#e2f2ff", "intensity": 2.36, "direction": [0.26, 0.63, 0.73]},
+    "rim": {"color": "#bcd9ff", "intensity": 0.48, "direction": [0.76, 0.37, -0.54]}
+  },
+  "marko-evening": {
+    "fallback": "#2c2526",
+    "exposure": 1.24,
+    "fill": {"color": "#f8e6d6", "intensity": 1.27},
+    "front": {"color": "#ffe6cb", "intensity": 1.37, "direction": [-0.48, 0.35, 0.80]},
+    "rim": {"color": "#ffc387", "intensity": 0.58, "direction": [-0.77, 0.18, -0.61]}
+  },
+  "mira-kitchen-day": {
+    "fallback": "#747e87",
+    "exposure": 1.40,
+    "fill": {"color": "#eff6ff", "intensity": 1.47},
+    "front": {"color": "#eef5ff", "intensity": 1.95, "direction": [-0.28, 0.61, 0.74]},
+    "rim": {"color": "#b8d7ff", "intensity": 0.46, "direction": [-0.78, 0.40, -0.48]}
+  },
+  "mira-kitchen-evening": {
+    "fallback": "#4b3b32",
+    "exposure": 1.26,
+    "fill": {"color": "#fff0e2", "intensity": 1.24},
+    "front": {"color": "#fff1e0", "intensity": 1.48, "direction": [0.27, 0.58, 0.77]},
+    "rim": {"color": "#ffc889", "intensity": 0.68, "direction": [0.65, 0.55, -0.49]}
+  },
+  "marko-loggia-day": {
+    "fallback": "#68788b",
+    "exposure": 1.43,
+    "fill": {"color": "#e5efff", "intensity": 1.55},
+    "front": {"color": "#eaf3ff", "intensity": 1.99, "direction": [-0.25, 0.62, 0.75]},
+    "rim": {"color": "#b8d7ff", "intensity": 0.63, "direction": [0.70, 0.40, -0.53]}
+  },
+  "marko-loggia-evening": {
+    "fallback": "#25242a",
+    "exposure": 1.25,
+    "fill": {"color": "#f3e5d8", "intensity": 1.27},
+    "front": {"color": "#ffe7c9", "intensity": 1.44, "direction": [-0.38, 0.58, 0.72]},
+    "rim": {"color": "#ffbc7c", "intensity": 0.77, "direction": [0.60, 0.59, -0.55]}
+  }
+}

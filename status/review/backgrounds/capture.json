@@ -1,0 +1,348 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "devicePixelRatio": 3,
+  "variants": {
+    "marko-day": {
+      "background": "marko-day@3x.webp",
+      "bytes": 51436,
+      "sha256": "b82b8e6eefc685c4278dba1ed8b9cbdca3f75573bdd5ecc4b0015abe624e27d7",
+      "requestedBackgroundFiles": 1,
+      "localHour": 12,
+      "productionAvatarSha256": "e1683d01aad4bf58c50425ce49321c7cda03af6c0d9c218c26fd318912b5212e",
+      "roomAtFirstDraw": true,
+      "lighting": {
+        "id": "marko-day",
+        "exposure": 1.5,
+        "rim": {
+          "color": 12376575,
+          "intensity": 0.48,
+          "direction": [
+            0.76,
+            0.37,
+            -0.54
+          ]
+        },
+        "fill": {
+          "color": "#e1efff",
+          "intensity": 1.77
+        },
+        "front": {
+          "color": "#e2f2ff",
+          "intensity": 2.36,
+          "direction": [
+            0.2603386605313065,
+            0.6308206005181657,
+            0.7309508545686682
+          ]
+        }
+      },
+      "closeUpZoomDistance": 0.7,
+      "backing": [
+        1170,
+        2532
+      ],
+      "ratio": 3,
+      "bands": {
+        "y": 531,
+        "upper": [
+          1170,
+          1593
+        ],
+        "lower": [
+          390,
+          313
+        ],
+        "lowerFrac": 0.3708530805687204
+      }
+    },
+    "mira-day": {
+      "background": "mira-day-v3@3x.webp",
+      "bytes": 55208,
+      "sha256": "a641eea6d11a2ef7ee32cbdb4ce7e876654718d02c12b3d4d86de3d08d533d38",
+      "requestedBackgroundFiles": 1,
+      "localHour": 12,
+      "productionAvatarSha256": "be3b2c26f5f25d6263e7af31d25028cbfda5e94dfbd149c9b186565a5bc9afaf",
+      "roomAtFirstDraw": true,
+      "lighting": {
+        "id": "mira-day",
+        "exposure": 1.4,
+        "rim": {
+          "color": 11982591,
+          "intensity": 0.42,
+          "direction": [
+            -0.76,
+            0.37,
+            -0.54
+          ]
+        },
+        "fill": {
+          "color": "#eff6ff",
+          "intensity": 1.53
+        },
+        "front": {
+          "color": "#eef6ff",
+          "intensity": 1.92,
+          "direction": [
+            -0.23998800089992497,
+            0.6399680023998001,
+            0.7299635027372718
+          ]
+        }
+      },
+      "closeUpZoomDistance": 0.7,
+      "backing": [
+        1170,
+        2532
+      ],
+      "ratio": 3,
+      "bands": {
+        "y": 531,
+        "upper": [
+          1170,
+          1593
+        ],
+        "lower": [
+          390,
+          313
+        ],
+        "lowerFrac": 0.3708530805687204
+      }
+    },
+    "mira-evening": {
+      "background": "mira-evening-v3@3x.webp",
+      "bytes": 51880,
+      "sha256": "af9f5b660d4ec7d6c943efe6183c1291321f911e9fcbb853c63b941a1a4f46b3",
+      "requestedBackgroundFiles": 1,
+      "localHour": 19,
+      "productionAvatarSha256": "be3b2c26f5f25d6263e7af31d25028cbfda5e94dfbd149c9b186565a5bc9afaf",
+      "roomAtFirstDraw": true,
+      "lighting": {
+        "id": "mira-evening",
+        "exposure": 1.26,
+        "rim": {
+          "color": 16759677,
+          "intensity": 0.73,
+          "direction": [
+            -0.76,
+            0.36,
+            -0.55
+          ]
+        },
+        "fill": {
+          "color": "#fff3e9",
+          "intensity": 1.36
+        },
+        "front": {
+          "color": "#fff2e4",
+          "intensity": 1.6,
+          "direction": [
+            -0.19063971637562968,
+            0.6421548341073842,
+            0.742491526936663
+          ]
+        }
+      },
+      "closeUpZoomDistance": 0.7,
+      "backing": [
+        1170,
+        2532
+      ],
+      "ratio": 3,
+      "bands": {
+        "y": 531,
+        "upper": [
+          1170,
+          1593
+        ],
+        "lower": [
+          390,
+          313
+        ],
+        "lowerFrac": 0.3708530805687204
+      }
+    },
+    "marko-evening": {
+      "background": "marko-evening-v3@3x.webp",
+      "bytes": 35580,
+      "sha256": "6900b8bea6bc17b292b5ff0fc036d595cd3f82e7469ac6caeb1def2059eb6774",
+      "requestedBackgroundFiles": 1,
+      "localHour": 19,
+      "productionAvatarSha256": "e1683d01aad4bf58c50425ce49321c7cda03af6c0d9c218c26fd318912b5212e",
+      "roomAtFirstDraw": true,
+      "lighting": {
+        "id": "marko-evening",
+        "exposure": 1.24,
+        "rim": {
+          "color": 16761735,
+          "intensity": 0.58,
+          "direction": [
+            -0.77,
+            0.18,
+            -0.61
+          ]
+        },
+        "fill": {
+          "color": "#f8e6d6",
+          "intensity": 1.27
+        },
+        "front": {
+          "color": "#ffe6cb",
+          "intensity": 1.37,
+          "direction": [
+            -0.48171312782232356,
+            0.35124915570377757,
+            0.8028552130372059
+          ]
+        }
+      },
+      "closeUpZoomDistance": 0.7,
+      "backing": [
+        1170,
+        2532
+      ],
+      "ratio": 3,
+      "bands": {
+        "y": 531,
+        "upper": [
+          1170,
+          1593
+        ],
+        "lower": [
+          390,
+          313
+        ],
+        "lowerFrac": 0.3708530805687204
+      }
+    }
+  },
+  "blenderFStop": 1.8,
+  "cacheMigration": {
+    "oldRelease": "16957eb8acc6c5fed9af",
+    "newRelease": "43def7d5f583c399db24",
+    "staleFilesSeeded": 6,
+    "oldImagesMigrated": false,
+    "liveGameBackground": "backgrounds/mira-day-v3@3x.webp?v=a641eea6d11a",
+    "verifiedNewOnlineAndOffline": [
+      {
+        "url": "backgrounds/mira-day-v3.webp?v=c1084a23d8cb",
+        "sha256": "c1084a23d8cb315a30ce0a780d4b769b884f4a4299a098882631f7b2878e2b0c"
+      },
+      {
+        "url": "backgrounds/mira-day-v3@3x.webp?v=a641eea6d11a",
+        "sha256": "a641eea6d11a2ef7ee32cbdb4ce7e876654718d02c12b3d4d86de3d08d533d38"
+      },
+      {
+        "url": "backgrounds/mira-evening-v3.webp?v=17bb8532707b",
+        "sha256": "17bb8532707b5cc532f2fbc375a685276e14e7c0f9fb59f21f6619d304757dfd"
+      },
+      {
+        "url": "backgrounds/mira-evening-v3@3x.webp?v=af9f5b660d4e",
+        "sha256": "af9f5b660d4ec7d6c943efe6183c1291321f911e9fcbb853c63b941a1a4f46b3"
+      },
+      {
+        "url": "backgrounds/marko-evening-v3.webp?v=ecbfb55c8651",
+        "sha256": "ecbfb55c865165e030d4569a9d3a89ce82a30eba8ef9663c12f1a816146015eb"
+      },
+      {
+        "url": "backgrounds/marko-evening-v3@3x.webp?v=6900b8bea6bc",
+        "sha256": "6900b8bea6bc17b292b5ff0fc036d595cd3f82e7469ac6caeb1def2059eb6774"
+      }
+    ]
+  },
+  "miraMobileOptics": {
+    "day": {
+      "boundaryWidths20to80CssPx": [
+        11.73,
+        13.95,
+        17.61
+      ],
+      "medianBoundaryWidth": 13.95,
+      "centralMeanRGB": [
+        172.59,
+        177.12,
+        178.13
+      ],
+      "centralMeanDisplayLuma": 176.23
+    },
+    "evening": {
+      "boundaryWidths20to80CssPx": [
+        8.67,
+        9.01,
+        7.56
+      ],
+      "medianBoundaryWidth": 8.67,
+      "centralMeanRGB": [
+        164.43,
+        117.31,
+        74.45
+      ],
+      "centralMeanDisplayLuma": 124.23
+    },
+    "mira-v2-day": {
+      "boundaryWidths20to80CssPx": [
+        1.96,
+        2.36,
+        16.07
+      ],
+      "medianBoundaryWidth": 2.36,
+      "centralMeanRGB": [
+        172.71,
+        177.21,
+        178.2
+      ],
+      "centralMeanDisplayLuma": 176.33
+    },
+    "mira-v2-evening": {
+      "boundaryWidths20to80CssPx": [
+        6.61,
+        6.8,
+        8.56
+      ],
+      "medianBoundaryWidth": 6.8,
+      "centralMeanRGB": [
+        164.39,
+        117.36,
+        74.5
+      ],
+      "centralMeanDisplayLuma": 124.26
+    },
+    "marko-day": {
+      "boundaryWidths20to80CssPx": [
+        8.69,
+        21.87,
+        58.22
+      ],
+      "medianBoundaryWidth": 21.87,
+      "centralMeanRGB": [
+        208.91,
+        210.9,
+        210.47
+      ],
+      "centralMeanDisplayLuma": 210.44
+    },
+    "marko-dusk": {
+      "boundaryWidths20to80CssPx": [
+        22.68,
+        22.33,
+        31.33
+      ],
+      "medianBoundaryWidth": 22.68,
+      "centralMeanRGB": [
+        209.16,
+        184.39,
+        163.43
+      ],
+      "centralMeanDisplayLuma": 188.14
+    },
+    "measurementNote": "Median 20\u201380% widths are for a comparable near-wall region; Mira base pair uses the identical bookcase edge, Marko reference uses the different window edge and is descriptive only. Aperture disk estimate for Mira back wall is 22 CSS px."
+  },
+  "unchangedMarkoDay": true,
+  "markoEveningWindowSampleSrgb": [
+    3.0,
+    20.0,
+    41.3
+  ]
+}

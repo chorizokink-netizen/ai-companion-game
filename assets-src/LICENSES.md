@@ -186,3 +186,33 @@ python assets-src/manifest-call-v25.py
   The TalkingHead MIT demo is loaded separately for testing. The
   non-project reference avatar is not redistributed, and no mesh or
   texture from it is present in these exports.
+
+## Call hairstyle variants (CC0 1.0)
+
+Original Blender geometry and vertex colors, fitted to the already licensed
+project TalkingHead casts without importing or redistributing another asset.
+All four standalone variants are released under CC0 1.0:
+
+- `public/avatars/mira-hair-low-ponytail.glb`
+- `public/avatars/mira-hair-shoulder-waves.glb`
+- `public/avatars/marko-hair-side-sweep.glb`
+- `public/avatars/marko-hair-brushed-back.glb`
+
+See [the call hair source guide](talkinghead/hair/README.md).
+
+## App icon, launch art and wardrobe posters
+
+- `assets-src/app-art/`, `public/icon-{1024,512,192}.png`, `public/apple-touch-icon.png`,
+  `public/splash/iphone-*.png` and `status/review/app-art/ios-home-grid.webp`:
+  original Blender geometry, materials and illustration, CC0 1.0; no downloaded
+  icons, models, textures or generated imagery.
+- `public/posters/*.webp` and `status/review/app-art/poster-*.webp`:
+  direct first-frame captures of the existing CC0 call avatars, wardrobe and
+  rooms documented above. No new external image sources.
+
+## Video-call idle animations
+
+- `assets-src/talkinghead/idle/`, `public/anims/*.glb`, and the contributing
+  motion review material are original hand-keyed Blender animations and a
+  Blender-modeled cup, CC0 1.0, using the existing CC0 call rigs above. No
+  third-party motion clips, external meshes or generated imagery were added.

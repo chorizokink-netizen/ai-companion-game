@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "hide": [
+    "Mira_Neckline_Seam"
+  ],
+  "existingPants": {
+    "mesh": "Outfit_F_sport",
+    "startIndex": 14994,
+    "indexCount": 5136
+  },
+  "accessories": {
+    "sweater": {
+      "file": "mira-top-sweater.glb",
+      "bytes": 273920,
+      "joints": 67,
+      "maxBindMatrixError": 7.800295327431428e-7,
+      "maxJointWorldDelta": 0.000003456371205468045,
+      "mesh": "Mira_Top_Sweater",
+      "triangles": 7906,
+      "materials": [
+        "Mira_Sweater_Knit",
+        "Mira_Sweater_Rib"
+      ]
+    },
+    "plaid": {
+      "file": "mira-top-plaid.glb",
+      "bytes": 351528,
+      "joints": 67,
+      "maxBindMatrixError": 7.800295327431428e-7,
+      "maxJointWorldDelta": 0.000003456371205468045,
+      "mesh": "Mira_Top_Plaid",
+      "triangles": 8978,
+      "materials": [
+        "Mira_Plaid_Flannel",
+        "Mira_Plaid_Trim",
+        "Mira_Plaid_Buttons",
+        "Mira_Plaid_Thread"
+      ]
+    }
+  }
+}

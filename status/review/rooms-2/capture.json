@@ -1,0 +1,174 @@
+{
+  "engine": "chromium",
+  "viewport": [
+    390,
+    844
+  ],
+  "devicePixelRatio": 3,
+  "backing": [
+    1170,
+    2532
+  ],
+  "variants": {
+    "marko-loggia-day": {
+      "background": "backgrounds/marko-loggia-day@3x.webp",
+      "backgroundBytes": 34032,
+      "hour": 12,
+      "backing": [
+        1170,
+        2532
+      ],
+      "dpr": 3,
+      "frames": 1,
+      "light": {
+        "exposure": 1.43,
+        "rim": {
+          "color": 12113919,
+          "intensity": 0.63,
+          "direction": [
+            0.7,
+            0.4,
+            -0.53
+          ]
+        },
+        "fill": {
+          "color": "#e5efff",
+          "intensity": 1.55
+        },
+        "front": {
+          "color": "#eaf3ff",
+          "intensity": 1.99,
+          "direction": [
+            -0.24883321938986344,
+            0.6171063840868614,
+            0.7464996581695903
+          ]
+        }
+      },
+      "poster": "posters/marko-loggia-day-tee-default.webp",
+      "posterBytes": 25914,
+      "posterSha256": "3a5b6655a1076a3da24566eab57096c16132b1139016c84b08ffcf155eea047f",
+      "posterMeanError": 0.7745827763600276
+    },
+    "mira-kitchen-day": {
+      "background": "backgrounds/mira-kitchen-day@3x.webp",
+      "backgroundBytes": 110724,
+      "hour": 12,
+      "backing": [
+        1170,
+        2532
+      ],
+      "dpr": 3,
+      "frames": 1,
+      "light": {
+        "exposure": 1.4,
+        "rim": {
+          "color": 12113919,
+          "intensity": 0.46,
+          "direction": [
+            -0.78,
+            0.4,
+            -0.48
+          ]
+        },
+        "fill": {
+          "color": "#eff6ff",
+          "intensity": 1.47
+        },
+        "front": {
+          "color": "#eef5ff",
+          "intensity": 1.95,
+          "direction": [
+            -0.28026637965116197,
+            0.6105803270971744,
+            0.7407040033637852
+          ]
+        }
+      },
+      "poster": "posters/mira-kitchen-day-tee-default.webp",
+      "posterBytes": 37414,
+      "posterSha256": "847a3a197666454492218a37b6e2b332acfea160843200c70aae00da9c6f1245",
+      "posterMeanError": 0.9492556811277191
+    },
+    "marko-loggia-evening": {
+      "background": "backgrounds/marko-loggia-evening@3x.webp",
+      "backgroundBytes": 54056,
+      "hour": 19,
+      "backing": [
+        1170,
+        2532
+      ],
+      "dpr": 3,
+      "frames": 1,
+      "light": {
+        "exposure": 1.25,
+        "rim": {
+          "color": 16759932,
+          "intensity": 0.77,
+          "direction": [
+            0.6,
+            0.59,
+            -0.55
+          ]
+        },
+        "fill": {
+          "color": "#f3e5d8",
+          "intensity": 1.27
+        },
+        "front": {
+          "color": "#ffe7c9",
+          "intensity": 1.44,
+          "direction": [
+            -0.3801520912608426,
+            0.580232139292865,
+            0.7202881729152807
+          ]
+        }
+      },
+      "poster": "posters/marko-loggia-evening-tee-default.webp",
+      "posterBytes": 27078,
+      "posterSha256": "f63535173bb539481a71fec566a87065e9cb7dba9d41773177db80a3447c245e",
+      "posterMeanError": 0.9025580264916758
+    },
+    "mira-kitchen-evening": {
+      "background": "backgrounds/mira-kitchen-evening@3x.webp",
+      "backgroundBytes": 183452,
+      "hour": 19,
+      "backing": [
+        1170,
+        2532
+      ],
+      "dpr": 3,
+      "frames": 1,
+      "light": {
+        "exposure": 1.26,
+        "rim": {
+          "color": 16763017,
+          "intensity": 0.68,
+          "direction": [
+            0.65,
+            0.55,
+            -0.49
+          ]
+        },
+        "fill": {
+          "color": "#fff0e2",
+          "intensity": 1.24
+        },
+        "front": {
+          "color": "#fff1e0",
+          "intensity": 1.48,
+          "direction": [
+            0.2697034891533011,
+            0.5793630507737577,
+            0.7691543949927476
+          ]
+        }
+      },
+      "poster": "posters/mira-kitchen-evening-tee-default.webp",
+      "posterBytes": 44960,
+      "posterSha256": "9d8490114bc3947a8cd62ebd61fb1487f828014abe122086568f047702802141",
+      "posterMeanError": 1.12159334872605
+    }
+  }
+}
