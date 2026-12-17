@@ -13,3 +13,13 @@
 .talking-head .call-portrait-fade{opacity:1;transition:opacity 240ms ease-out;object-position:center}
 .talking-head .call-portrait-fade[data-poster-visible="false"]{opacity:0}
 @media (prefers-reduced-motion:reduce){.talking-head .call-portrait-fade{transition:none}}
+
+/* Bake grain into the compositor's static room layer, below the animated
+   portrait. The face keeps its own surface detail; no extra WebGL pass. */
+.call-phone-sensor{
+ position:absolute;inset:0;pointer-events:none;
+ background-image:url('./call-phone-sensor.png');background-repeat:repeat;
+ background-size:64px 64px;opacity:.12;
+}
+.call-phone-sensor[data-dark=evening]{opacity:.23}
+.call-phone-sensor[data-dark=night]{opacity:.29}

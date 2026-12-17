@@ -7,7 +7,7 @@ import {TalkingHead} from '@met4citizen/talkinghead';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
-import {Euler,MeshLambertMaterial,Quaternion,Vector3} from 'three';
+import {Color,Euler,MeshLambertMaterial,Quaternion,Vector3} from 'three';
 import {createPortraitRender,portraitBudget} from './portrait-render.js';
 import {createPortraitLight,lightPortraitMaterial} from './portrait-light.js';
 import {createCallWardrobe} from './call-wardrobe.js';
@@ -19,10 +19,11 @@ import {fallbackPortrait,posterBackdrop,wardrobePortrait} from './call-poster.js
 import {callHairRestInverse,createCallHairStage} from './call-hair.js';
 import {createCallIdle} from './call-idle.js';
 import {createFaceRhythm,rocketboxRoundedMouth,refineRocketboxRoundVowels} from './call-face-life.js';
-import {createCallEmotions,expressionChannels,EXPRESSION_LIMIT} from './call-emotions.js';
+import {createCallEmotions,expressionChannels,EXPRESSION_LIMIT,JOY_LIMIT,refineRocketboxSmile} from './call-emotions.js';
 import {createCallMocap} from './call-mocap.js';
 import {refineRocketboxHair} from './rocketbox-hair.js';
 import {refineRocketboxFaceDetail} from './rocketbox-face-detail.js';
+import {applyPhoneOptics,blendPhoneMeter,createPhoneLens,phoneMeter,PHONE_DIAGONAL_FOV} from './call-phone-camera.js';
 import './talking-head.css';
 
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
@@ -160,13 +161,14 @@ function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
    const brow=lastPhase==='speaking'&&lastQuestion!=null?life.brow:0;
    const question={browInnerUp:.25,browOuterUpLeft:.17,browOuterUpRight:.13};
    const mouthBusy=pronunciation.current!=null||lastPhase==='speaking';
+   const joyful=expression.kind==='joy';
    for(const name of expressionChannels){
      let weight=expression.morphs[name]??0;
      if(name.startsWith('brow'))weight=Math.max(weight,brow*(question[name]??0));
-     if(name.startsWith('mouthSmile'))weight=Math.max(weight*(mouthBusy?.79:1),life.smile*(mouthBusy?.30:.40));
+     if(name.startsWith('mouthSmile'))weight=Math.max(weight*(mouthBusy?(joyful?.98:.79):1),life.smile*(mouthBusy?.30:.40));
      if(name.startsWith('cheekSquint'))weight=Math.max(weight,life.smile*.14);
      if(name.startsWith('eyeWide')||name.startsWith('eyeSquint'))weight*=1-life.blink;
-     realtime(name,Math.min(EXPRESSION_LIMIT,weight));
+     realtime(name,Math.min(joyful||name.startsWith('mouthSmile')||name.startsWith('cheekSquint')||name.startsWith('eyeSquint')?JOY_LIMIT:EXPRESSION_LIMIT,weight));
    }
 
  }
@@ -460,13 +462,21 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            }
          }});
        if(usesRocketbox)bindRocketboxRenderer(head.renderer);
+       const phone=usesRocketbox&&settings.phoneCamera!==false;
+       const lensAspect={value:1};
+       const phoneLens=phone?createPhoneLens(head.camera):null;
+       const meter={exposure:1,warmth:0};
+       const keyBase=new Color(),fillBase=new Color();
+       let meterAt, meterRoom;
        const vertexLights=createPortraitLight(head.lightAmbient,head.lightDirect,roomLight.rim);
        const faceDaylight={value:roomLight.daylight};
        applyRoomLight.current=({lighting,exposure,rim,daylight})=>{
+         meterRoom={exposure,rim,daylight,sourceX:Math.sin(lighting.lightDirectTheta)};
          faceDaylight.value=daylight;
          head.setLighting(lighting);
          head.renderer.toneMappingExposure=exposure;
          vertexLights.update(rim);
+         keyBase.copy(head.lightDirect.color);fillBase.copy(head.lightAmbient.color);
        };
        applyRoomLight.current(latestRoomLight.current);
        head.lipsync.uk=new LipsyncUk();
@@ -498,8 +508,10 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
              const original=mesh.material;
              if(mesh.isMesh){
                refineRocketboxRoundVowels(mesh,gender);
+               refineRocketboxSmile(mesh,gender);
                refineRocketboxFaceDetail(mesh,{gender,keyDirection:vertexLights.keyDir,keyColor:vertexLights.key,daylight:faceDaylight});
                refineRocketboxHair(mesh,gender);
+               if(phone)applyPhoneOptics(mesh.material,lensAspect);
                if(original?.name==='Rocketbox_Cloth'&&original.map){
                  original.map.anisotropy=Math.min(4,head.renderer.capabilities.getMaxAnisotropy());
                  original.map.needsUpdate=true;
@@ -662,7 +674,22 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          // Human input also suppresses legacy idle accents, but must never
          // move the avatar into the *companion* talking/hand gesture phase.
          const actualPhase=voiced?'speaking':phase;
-         const drawScene=()=>fxaa.draw(draw,head.scene);
+         const seconds=now*.001;
+         if(phone){
+           lensAspect.value=head.camera.aspect;
+           if(meterAt===undefined||now-meterAt>=135){
+             const survey=phoneMeter({daylight:meterRoom.daylight,night,movement:view?.yaw??0,sourceX:meterRoom.sourceX,seconds});
+             blendPhoneMeter(meter,survey,meterAt===undefined?135:now-meterAt);
+             meterAt=now;
+             head.renderer.toneMappingExposure=meterRoom.exposure*meter.exposure;
+             const w=meter.warmth, key=head.lightDirect.color, fill=head.lightAmbient.color;
+             key.setRGB(keyBase.r*(1+w),keyBase.g*(1-w*.23),keyBase.b*(1-w));
+             fill.setRGB(fillBase.r*(1+w*.70),fillBase.g,fillBase.b*(1-w*.70));
+             vertexLights.update(meterRoom.rim);
+           }
+         }
+         const renderScene=()=>fxaa.draw(draw,head.scene);
+         const drawScene=phone?()=>phoneLens(head.controls.target,seconds,orbit?.engaged,reduceMotion.matches,renderScene):renderScene;
          let drew;
          if(mocap){
            mocap.step(now,actualPhase,allowMocap);
@@ -719,6 +746,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            for(const name of shapes){const strength=head.getValue('viseme_'+name)??0;if(strength>open){viseme=name;open=strength}}
            canvas.__callMouthProbe={rigReady:true,source:open>.08?'viseme':'idle',viseme,open,cue:lastCue};
            canvas.__callOrbit=view&&{...view};
+           canvas.__callPhoneCamera=phone?{diagonalFov:PHONE_DIAGONAL_FOV,exposure:meter.exposure,warmth:meter.warmth}:null;
            canvas.__callFXAA=fxaa.size;canvas.__portraitBands=fxaa.bands;
            if(usesRocketbox)canvas.__callFaceLife={...bridge.current?.gestureMotion(),motion:node.__callMocap,
              lip:Object.fromEntries(shapes.map(k=>[k,head.getValue('viseme_'+k)??0])),
@@ -860,6 +888,8 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          else img.style.visibility='hidden';
        }}/>;
    })}
+   {rocketbox&&!(import.meta.env.MODE==='review'&&window.__portraitProfileSettings?.phoneCamera===false)&&
+     <div className="call-phone-sensor" data-dark={night?'night':backdrop.variant==='day'?'day':'evening'} aria-hidden="true"/>}
    <div className="talking-head-canvas" ref={mount}/>
    {failed&&<p className="call-rb-status" role="status">{t(rocketbox?'Модель Rocketbox поки недоступна':'Не вдалося завантажити 3D-обличчя. Дзвінок триває.')}</p>}
    <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={poster.current} {...posterBackdrop(poster.current,avatar)} onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>

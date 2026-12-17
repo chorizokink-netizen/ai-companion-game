@@ -13,7 +13,7 @@ test('facial emotion and Piper prosody share the actual segment decision',()=>{
 test('all weights stay in range and mid-transition changes are continuous',()=>{
  const fx=createCallEmotions();fx.speak('Ура!',null,'happy',0);
  assert.equal(fx.sample(0).morphs.mouthSmileLeft,0);
- assert.equal(fx.sample(320).morphs.mouthSmileLeft,.36);
+ assert.equal(fx.sample(320).morphs.mouthSmileLeft,.60);
  assert(fx.sample(320).morphs.eyeSquintLeft>.20);
  const before=fx.sample(400);fx.speak('',null,'sad',400);
  assert.deepEqual(fx.sample(400).morphs,before.morphs);
@@ -54,4 +54,26 @@ test('listening pauses blink earlier without burst-blinking',()=>{
  assert(rest.sample(1090,false,true).blink>.4);
  assert.equal(speech.sample(1090).blink,0);
  assert.equal(rest.sample(1720,false,true).blink,0);
+});
+test('spoken joy lifts lips, cheeks and eyes and holds through short neutral segments',()=>{
+ const fx=createCallEmotions();fx.speak('Ура!',null,'happy',0,8000);
+ const peak=fx.sample(400).morphs;
+ assert(peak.mouthSmileLeft>=.57&&peak.cheekSquintRight>=.55&&peak.eyeSquintRight>=.38);
+ fx.speak('Так.',null,'neutral',500);fx.speak('Чудово!',null,'happy',900);
+ assert.equal(fx.sample(1550).morphs.mouthSmileLeft,.60);
+ assert.equal(fx.sample(2080).morphs.mouthSmileLeft,0);
+});
+test('corner calibration only strengthens the positive lip lobe and leaves the speech target intact',async()=>{
+ const {Float32BufferAttribute}=await import('three');
+ const {refineRocketboxSmile}=await import('./call-emotions.js');
+ const face=new Float32BufferAttribute([1,.01,2,4,0,5,7,-.02,8],3);
+ const mouth=new Float32BufferAttribute([8,1,7,5,0,4,2,1,0],3);
+ const geo={morphTargetsRelative:true,userData:{},morphAttributes:{position:[face,mouth]}};
+ const mesh={geometry:geo,material:{name:'Rocketbox_Head'},morphTargetDictionary:{mouthSmileLeft:0,viseme_O:1}};
+ refineRocketboxSmile(mesh,'male');
+ const changed=geo.morphAttributes.position[0];
+ assert(changed.getY(0)>.024&&changed.getX(0)>1);
+ assert.equal(changed.getY(1),face.getY(1));assert.equal(changed.getY(2),face.getY(2));
+ assert.equal(geo.morphAttributes.position[1],mouth);
+ refineRocketboxSmile(mesh,'male');assert.equal(geo.morphAttributes.position[0],changed);
 });
