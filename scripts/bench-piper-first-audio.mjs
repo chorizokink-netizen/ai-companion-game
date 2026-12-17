@@ -9,6 +9,7 @@ const server=process.env.PIPER_URL?null:spawn(process.execPath,['scripts/review-
   env:{...process.env,REVIEW_PORT:'4189',REVIEW_DIST:process.env.PIPER_DIST||'dist-review'},stdio:'inherit',
 });
 const standalone=process.env.PIPER_STANDALONE!=='0';
+const early=standalone&&process.env.PIPER_EARLY==='1';
 const prompts=['Мене звати Олена.','Завтра в мене співбесіда.','Сьогодні я дуже втомилася.',
   'Можеш порадити мені фільм?','Я люблю малювати аквареллю.'];
 const rows=[];
@@ -38,8 +39,20 @@ try{
           window.piperPlay=[];
           AudioBufferSourceNode.prototype.start=function(...args){
             const result=wave.apply(this,args);
-            if(this.buffer?.duration>.08)window.piperPlay.push({at:performance.now(),
-              duration:this.buffer.duration,startedAt:this.context.currentTime});
+            if(this.buffer?.duration>.08){
+              const at=performance.now(), hz=this.buffer.sampleRate;
+              const rate=this.playbackRate.value||1, pcm=this.buffer.getChannelData(0);
+              const windowSize=Math.round(hz*.01);
+              let sustained=0,onset=null;
+              // Three 10 ms windows at RMS >= -50.5 dBFS, report their start.
+              for(let i=0;i+windowSize<=pcm.length;i+=windowSize){
+                let sum=0;
+                for(let j=i;j<i+windowSize;j++)sum+=pcm[j]*pcm[j];
+                sustained=sum/windowSize>=.003**2?sustained+1:0;
+                if(sustained===3){onset=(i-2*windowSize)/hz/rate*1000;break}
+              }
+              window.piperPlay.push({at,duration:this.buffer.duration,onset});
+            }
             return result;
           };
         },standalone);
@@ -49,14 +62,21 @@ try{
         await b('Мені є 18').tap();
         await b(cast==='male'?'Марко':'Міра').tap();
         if(standalone)await page.locator('main[data-call-screen=incoming]').waitFor();
+        if(early)await b('Відповісти').tap();
         // Let the ordinary 1.5-second ring finish, then tap the real call surface.
         await page.locator('main[data-call-screen=active]').waitFor();
         const marks=()=>page.evaluate(()=>performance.getEntriesByName('tykho:local-voice-start')
           .map(e=>({at:e.startTime,...e.detail})));
         const surface=b('Керування дзвінком'),menu=b('Написати повідомлення');
         const submit=b('Надіслати повідомлення');
-        await surface.tap();
+        if(!early&&!await marks().then(items=>items.length))await surface.tap();
         await page.waitForFunction(()=>performance.getEntriesByName('tykho:local-voice-start').length===1,undefined,{timeout:20000});
+        const warmBeforeAnswer=await page.evaluate(()=>{
+          const began=performance.getEntriesByName('tykho:piper-warm-start').at(-1)?.startTime;
+          const ready=performance.getEntriesByName('tykho:piper-warm-ready').at(-1)?.startTime;
+          const answered=performance.getEntriesByName('tykho:incoming-answer').at(-1)?.startTime;
+          return {started:began!=null&&answered!=null?Math.round(answered-began):null,ready:ready!=null&&answered!=null?Math.round(answered-ready):null};
+        });
         const run=async value=>{
           if(!await menu.isVisible())await surface.tap();
           await menu.tap();
@@ -71,7 +91,9 @@ try{
           const measurement=await page.evaluate(at=>{
             const sent=performance.getEntriesByName('test:send').at(-1).startTime;
             const played=window.piperPlay.find(clip=>Math.abs(clip.at-at)<15);
-            return {delta:Math.round((played?.at??NaN)-sent),firstClipMs:Math.round((played?.duration??0)*1000)};
+            return {delta:Math.round((played?.at??NaN)-sent),firstClipMs:Math.round((played?.duration??0)*1000),
+              onsetMs:played?.onset==null?null:Math.round(played.onset),
+              speechMs:played?.onset==null?null:Math.round(played.at-sent+played.onset)};
           },played.at);
           assert.ok(measurement.delta>=0&&measurement.firstClipMs>0,'measure real WAV scheduled, not worker-ready');
           return measurement;
@@ -83,7 +105,7 @@ try{
         const warm=await run(prompt);
         assert.equal(await page.evaluate(()=>window.legacyAudible),0);
         assert.deepEqual(errors,[]);
-        const row={profile:name,mode:standalone?'incoming':'tab',cast,prompt,cold,warm};
+        const row={profile:name,mode:early?'early-answer':standalone?'incoming':'tab',cast,prompt,warmBeforeAnswer,cold,warm};
         console.log(JSON.stringify(row));
         rows.push(row);
         if(process.env.PIPER_BENCH_RESULT)await writeFile(process.env.PIPER_BENCH_RESULT,JSON.stringify(rows,null,2)+'\n');

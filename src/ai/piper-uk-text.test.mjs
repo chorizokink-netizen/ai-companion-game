@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizePiperUkrainian as normalize} from './piper-uk-text.mjs';
+import {normalizePiperUkrainian as normalize,accentPiperUkrainian} from './piper-uk-text.mjs';
 
 test('preserves spoken punctuation for questions and pause boundaries', () => {
   assert.equal(normalize('Міро, збираєшся на прогулянку? Добре. Ходімо!'),
@@ -31,6 +31,18 @@ test('speaks Ukrainian decimal fractions and percentages', () => {
 test('speaks a local time, abbreviated minutes, and telephone digits', () => {
   assert.equal(normalize('О 19:05 будемо вдома, зачекай 2 хв.'), "о дев'ятнадцятій нуль п'ять будемо вдома, зачекай дві хвилини.");
   assert.equal(normalize('Напиши 501-123-45-67'), "напиши п'ять нуль один один два три чотири п'ять шість сім");
+});
+
+test('reads dates in Ukrainian without changing a decimal',()=>{
+  assert.equal(normalize('2026-12-17 та 08/01/2000.'),'сімнадцятого грудня дві тисячі двадцять шостого року та восьмого січня двотисячного року.');
+  assert.equal(normalize('Зустрінемось на 08.12. Число 2.12.'),'зустрінемось на восьме грудня. число дві цілі дванадцять сотих.');
+  assert.equal(normalize('01.02.1900'),'першого лютого одна тисяча дев\'ятисотого року');
+});
+
+test('reads common acronyms naturally and adds stress in the model only',()=>{
+  assert.equal(normalize('ОК. PDF, BBC, NASA, WI-FI, ШІ.'),'окей. пі ді еф, бі бі сі, наса, вай фай, штучний інтелект.');
+  assert.equal(normalize('Дякую, сьогодні співбесіда!'),'дякую, сьогодні співбесіда!');
+  assert.equal(accentPiperUkrainian('дякую, сьогодні співбесіда!'),'дя́кую, сього́дні співбе́сіда!');
 });
 
 test('emits only vocabulary symbols and bounds pathological input', () => {

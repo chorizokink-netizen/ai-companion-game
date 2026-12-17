@@ -1,5 +1,6 @@
 import {commonPiperKind,commonPiperPhrases} from './piper-chunks.mjs';
 import {normalizePiperUkrainian} from './piper-uk-text.mjs';
+import {choosePiperStyle} from './piper-style.mjs';
 const greetings={
   female:new Map([['Привіт! Як до тебе звертатися?','day'],['Не спиться? Як до тебе звертатися?','night']]),
   male:new Map([['Привіт! Я Марко, а тебе як звати?','day'],['Не спиться? Я Марко, а тебе як звати?','night']]),
@@ -28,7 +29,7 @@ function getWorker(){
     const job=jobs.get(data?.id);
     if(worker!==w||!job)return;
     if(data.wave instanceof ArrayBuffer&&data.wave.byteLength>=44&&typeof data.part==='string')
-      job.chunk?.({wave:data.wave,text:data.part,source:'piper',index:data.index});
+      job.chunk?.({wave:data.wave,text:data.part,source:'piper',index:data.index,style:data.style,gap:data.gap});
     else if(data.ok===true)job.finish();
     else if(data.ok===false)job.finish(new Error('Local Ukrainian speech unavailable'));
   });
@@ -106,7 +107,10 @@ export function warmLocalPiper(companion,lang='uk'){
   const cast=gender(companion);
   void greetingWave(cast,'day').catch(()=>{});
   if(!warmed.has(cast)){
-    const warm=request('warm',cast,undefined,{timeout:60_000}).catch(()=>{warmed.delete(cast)});
+    performance.mark('tykho:piper-warm-start',{detail:{cast}});
+    const warm=request('warm',cast,undefined,{timeout:60_000}).then(()=>{
+      performance.mark('tykho:piper-warm-ready',{detail:{cast}});
+    },()=>{warmed.delete(cast)});
     warmed.set(cast,warm);
     // Warm the tiny local acknowledgements without competing with initial ONNX download.
     void warm.then(()=>{
@@ -124,7 +128,7 @@ export async function streamLocalPiper(text,companion,signal,chunk){
     let wave;
     try{wave=await greetingWave(cast,kind)}catch{}
     if(signal?.aborted)throw cancelled();
-    if(wave){chunk({wave,text:normalized,source:'bundled',index:0});return}
+    if(wave){chunk({wave,text:normalized,source:'bundled',index:0,style:choosePiperStyle(normalized),gap:0});return}
   }
   await request('synthesize',cast,text,{signal,chunk});
 }

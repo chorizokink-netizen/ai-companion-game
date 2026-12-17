@@ -1,22 +1,28 @@
-// The first clip is useful speech, not a filler. Keep a short question intact,
-// prefer a clause boundary and cap longer sentences for the first audio buffer.
+// Start with an intelligible 4–6 word clause when the sentence is longer.
+// Boundaries between sentences are different from streaming joins within them.
 const words=text=>text.match(/\S+/gu)??[];
-export function piperChunks(text){
-  const parts=(text.match(/[^.!?]+[.!?]*/gu)??[]).map(s=>s.trim()).filter(Boolean);
-  return parts.flatMap((sentence,index)=>{
-    const tokens=words(sentence), chunks=[];
-    if(index===0&&tokens.length>8){
-      const punctuation=tokens.findIndex((w,i)=>i>=2&&i<8&&/[,;:—]$/u.test(w));
-      chunks.push(tokens.splice(0,punctuation<0?6:punctuation+1).join(' '));
+const dangling=/^(?:і|й|а|але|та|що|щоб|як|до|з|із|зі|у|в|на|для|про|під|не|за|без|чи|по)$/iu;
+export function piperSegments(text){
+  const sentences=(text.match(/[^.!?]+[.!?]*/gu)??[]).map(s=>s.trim()).filter(Boolean);
+  return sentences.flatMap((sentence,index)=>{
+    const tokens=words(sentence), clips=[];
+    const emit=(count,end)=>clips.push({text:tokens.splice(0,count).join(' '),sentence,index,end});
+    if(index===0&&tokens.length>6){
+      const boundary=tokens.slice(3,6).findIndex(w=>/[,;:—]$/u.test(w));
+      // If the last word would be a preposition/conjunction, cut before it.
+      const good=[4,5,6].filter(n=>!dangling.test(tokens[n-1]));
+      const count=boundary>=0?boundary+4:good[0]??5;
+      emit(count,false);
     }
     while(tokens.length>18){
       const punctuation=tokens.findIndex((w,i)=>i>=9&&i<18&&/[,;:—]$/u.test(w));
-      chunks.push(tokens.splice(0,punctuation<0?16:punctuation+1).join(' '));
+      emit(punctuation<0?16:punctuation+1,false);
     }
-    if(tokens.length)chunks.push(tokens.join(' '));
-    return chunks;
+    if(tokens.length)emit(tokens.length,true);
+    return clips;
   });
 }
+export function piperChunks(text){return piperSegments(text).map(clip=>clip.text)}
 export const commonPiperPhrases={
   'aha':'Ага.',
   'understand':'Розумію.',

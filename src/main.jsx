@@ -6,6 +6,7 @@ import {portraitSource} from './call-poster.js';
 import {preloadSelection} from './startup-preloads.js';
 import {registerPwa,saveOfflineAvatar} from './pwa.js';
 import {speakLine} from './ai/voice.js';
+import {warmLocalPiper} from './ai/local-piper.js';
 import {unlockCallVoice} from './ai/call-brain.js';
 import {trackAppViewport} from './ai/platform.js';
 import {preferences} from './ui/preferences.js';
@@ -75,6 +76,7 @@ function App(){
    // Warm the voice engine, but keep the greeting silent until the call surface is tapped.
    unlockCallVoice();
    const avatar=selected(value,lang,rocketbox);
+   if(isIPhoneHomeScreen()&&!isCallMuted(readCallOutput(window.localStorage)))warmLocalPiper(value,lang);
    save('avatar',avatar);
    preloadSelection(avatar);
    saveOfflineAvatar(avatar);
@@ -96,4 +98,9 @@ function App(){
    {notice&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
  </>;
 }
-export function mountGame(){createRoot(document.getElementById('root')).render(<App/>);}
+export function mountGame(){
+ const cast=read('avatar',null)?.gender;
+ if(isIPhoneHomeScreen()&&read('age',false)&&!read('ageDenied',false)&&['female','male'].includes(cast)&&
+   !isCallMuted(readCallOutput(window.localStorage)))warmLocalPiper(cast,callOptions(location.search).language);
+ createRoot(document.getElementById('root')).render(<App/>);
+}
