@@ -28,13 +28,15 @@ export function createLocalDialogue(gender,storage,enabled=true){
    gesture=({tilt:'shrug',smile:'nod'})[gesture]??gesture;
    last=text;return {text,reaction:{mood,gesture,...(humor?{humor}: {})}};
  };
+ // Ukrainian “робота” can mean work or the object form of “робот”.
+ const workForms=/^(?:робота|роботи|роботі|роботу|роботою|робіт|роботам|роботами|роботах|робоч\p{L}*)$/u;
+ const robotContext=/^(?:зібра|збудува|змайструва|сконструюва|запрограмува|полагоди|побачи|купив|купила)/u;
  const match=phrase=>{
    const words=normalize(phrase).split(' ');
-   const workForms=/^(?:робота|роботи|роботі|роботу|роботою|робіт|роботам|роботами|роботах|робоч\p{L}*)$/u;
    const scores=index.map(topic=>[topic,topic.stems.reduce((sum,stem)=>{
      const parts=stem.split(' ');
      const matched=topic.id==='work'&&stem==='робота'
-       ?words.some((word,i)=>workForms.test(word)&&!(word==='робота'&&words.slice(Math.max(0,i-3),i).some(previous=>/^(?:зібра|збудува|змайструва|сконструюва|запрограмува|полагоди|побачи|купив|купила)/u.test(previous))))
+       ?words.some((word,i)=>workForms.test(word)&&!(word==='робота'&&words.slice(Math.max(0,i-3),i).some(previous=>robotContext.test(previous))))
        :words.some((_,i)=>parts.every((part,j)=>words[i+j]?.startsWith(part)));
      return sum+(matched?(parts.length>1?12:Math.min(stem.length,8)):0);
    },0)]);

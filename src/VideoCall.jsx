@@ -59,7 +59,7 @@ const speechNotice={
 };
 
 const castCopy={
- uk:['Змінити на','Перемкнути співрозмовника','Завантажуємо одяг…'],
+ uk:['На','Перемкнути співрозмовника','Завантажуємо одяг…'],
  pl:['Zmień na','Zmień rozmówcę','Ładowanie stroju…'],
  en:['Switch to','Switch companion','Loading outfit…'],
 };
