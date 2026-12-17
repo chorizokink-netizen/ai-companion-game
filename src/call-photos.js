@@ -92,14 +92,17 @@ export async function fetchCommonsPhoto(key,signal){
  const url=commonsPhotoUrl(key);
  if(!url)return null;
  try{
-   const timeout=AbortSignal.timeout(6500);
-   const requestSignal=signal?AbortSignal.any([signal,timeout]):timeout;
-   const options={signal:requestSignal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'};
-   const response=await fetch(url,options);
+   // Metadata and the image are on separate hosts; a slow metadata hop
+   // must not use up the transfer budget for the already validated image.
+   const options=ms=>{
+     const timeout=AbortSignal.timeout(ms);
+     return {signal:signal?AbortSignal.any([signal,timeout]):timeout,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'};
+   };
+   const response=await fetch(url,options(6500));
    if(!response.ok)return null;
    const photo=verifiedCommonsImage(key,await response.json(),plainText);
    if(!photo)return null;
-   const image=await fetch(photo.src,options);
+   const image=await fetch(photo.src,options(10000));
    const type=image.headers.get('Content-Type')?.split(';',1)[0];
    if(!image.ok||!['image/jpeg','image/png'].includes(type)||Number(image.headers.get('Content-Length'))>2_500_000)return null;
    const blob=await image.blob();

@@ -138,7 +138,7 @@ try{
  const internet=await session('Міра');
  await internet.text('Покажи фото Місяця');
  const card=internet.page.locator('[data-call-photo-peek=moon]');
- try{await expect(card).toBeVisible({timeout:13500});}catch(error){
+ try{await expect(card).toBeVisible({timeout:19500});}catch(error){
    console.error(JSON.stringify({caption:await internet.caption.textContent().catch(()=>null),network:internet.network,errors:internet.errors}));throw error;
  }
  await expect(card).toContainText('Luc Viatour');
