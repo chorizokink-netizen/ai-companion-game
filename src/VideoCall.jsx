@@ -454,8 +454,9 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
      canTranscribe:()=>!!speechReady.current?.url,
      transcribe:(wav,{signal})=>{
        const target=speechReady.current;
-       if(!target)throw Error('Transcription unavailable');
-       return transcribeCallWav(target,wav,{signal});
+       const active=call.current?.config;
+       if(!target||target.url!==active?.url||target.token!==active.token)throw Error('Transcription unavailable');
+       return transcribeCallWav(active,wav,{signal});
      },
      onUtterance:(text,timing)=>void sendRef.current(text,false,timing),
      onHumanActivity:active=>{const c=call.current;if(c){c.humanSpeaking=active;head.current?.humanActivity(active);markActivity(c)}},

@@ -63,6 +63,7 @@ test('speech clips go only to the configured endpoint and never follow a redirec
    assert.equal(request.body,wave);
    assert.equal(request.headers['Content-Type'],'audio/wav');
    assert.equal(request.headers.Authorization,'Bearer sample');
+   assert.equal(request.headers['X-Memory-Key'],undefined);
    assert.equal(request.redirect,'error');
    assert.equal(request.credentials,'omit');
    return Response.json({transcript:' Привіт! '});
@@ -79,4 +80,16 @@ test('fallback joins browser audio buffers into the same non-overlapping gate fr
  assert.deepEqual(seen.map(a=>[...a]),[[1,.5,-.5,-1],[.25,.5,.75,1]]);
  feed(Float32Array.of(0,0,1));
  assert.deepEqual([...seen[2]],[0,0,0,1]);
+});
+test('server memory opt-in shares the existing owner key, not browser-only memory',async()=>{
+ const config={url:'https://owner.example',token:'sample',browserMemory:true};
+ for(const remember of [false,true]){
+  await transcribeCallWav({...config,remember},new ArrayBuffer(64),{
+   fetchImpl:async(_url,{headers})=>{
+    if(remember)assert.match(headers['X-Memory-Key'],/^[0-9a-f]{64}$/u);
+    else assert.equal(headers['X-Memory-Key'],undefined);
+    return Response.json({transcript:'Привіт.'});
+   },
+  });
+ }
 });

@@ -5,6 +5,7 @@ import { access,writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { createApp,configFromEnv } from '../index.mjs';
 import { createCallTranscriber,normalizedWav } from './transcription.mjs';
+import {callSttPrompt,commonCallWords} from './stt-hints.mjs';
 
 function wav(size=6400) {
   const b=Buffer.alloc(44+size);
@@ -40,13 +41,14 @@ test('warm whisper.cpp uses fixed loopback, Ukrainian and no redirects',async ()
     assert.equal(request.redirect,'error');
     assert.equal(request.body.get('language'),'uk');
     assert.equal(request.body.get('no_context'),'true');
+    assert.equal(request.body.get('prompt'),callSttPrompt([{kind:'call_pet',text:'Мурка'}]));
     assert.equal(request.body.get('response_format'),'json');
     assert.equal(request.body.get('beam_size'),'1');
     assert.equal(request.body.get('best_of'),'1');
     assert.deepEqual(Buffer.from(await request.body.get('file').arrayBuffer()),wav());
     return Response.json({text:'  Привіт, Міро! '});
   }});
-  assert.equal(await transcribe(wav()),'Привіт, Міро!');
+  assert.equal(await transcribe(wav(),{facts:[{kind:'call_pet',text:'Мурка'}]}),'Привіт, Міро!');
 });
 
 test('CLI only invokes configured executable and removes WAV and transcript after success or failure',async ()=>{
@@ -57,6 +59,8 @@ test('CLI only invokes configured executable and removes WAV and transcript afte
         assert.equal(executable,'whisper-cli');
         assert.equal(args[args.indexOf('-l')+1],'uk');
         assert.equal(args[args.indexOf('-m')+1],'whisper-uk.bin');
+        assert.equal(args[args.indexOf('--prompt')+1],callSttPrompt());
+        assert.ok(!args.some(a=>a.includes('Мурка')));
         const input=args[args.indexOf('-f')+1];
         dir=dirname(input);
         assert.equal(options.cwd,dir);
@@ -64,8 +68,9 @@ test('CLI only invokes configured executable and removes WAV and transcript afte
         if(fail)throw new Error('test failure');
         await writeFile(args[args.indexOf('-of')+1]+'.txt','Доброго вечора!\n');
       }});
-    if(fail)await assert.rejects(transcribe(wav()),/test failure/);
-    else assert.equal(await transcribe(wav()),'Доброго вечора!');
+    const capture=()=>transcribe(wav(),{facts:[{kind:'call_pet',text:'Мурка'}]});
+    if(fail)await assert.rejects(capture(),/test failure/);
+    else assert.equal(await capture(),'Доброго вечора!');
     await assert.rejects(access(dir),{code:'ENOENT'});
   }
 });
@@ -105,3 +110,55 @@ test('HTTP transcription keeps origin and bearer gates, validates audio, bounds 
   assert.equal(heard,1);
 });
 
+
+test('spelling prompt bounds hints and omits sensitive, raw or unrelated facts',()=>{
+ assert.equal(commonCallWords.length,50);
+ assert.equal(new Set(commonCallWords).size,50);
+ const prompt=callSttPrompt([
+  {kind:'name',text:'Соломія',original:'повний транскрипт з приватною фразою'},
+  {kind:'call_pet',text:'Мурка'},
+  {kind:'call_dessert',text:'лимонний пиріг'},
+  {kind:'city',text:'Ужгород'},
+  {kind:'call_concern',text:'моє занепокоєння'},
+  {kind:'interest',text:'мій пароль котик'},
+  {kind:'interest',text:'книжки https://example.test'},
+  {kind:'birthday',text:'вісім квітня'},
+ ]);
+ assert.match(prompt,/Соломія.*Мурка.*Ужгород.*лимонний пиріг/u);
+ assert.doesNotMatch(prompt,/пароль|https|приватною|занепокоєння|вісім квітня/u);
+});
+test('disabled hints explicitly clear the multipart prompt',async()=>{
+ const decoder=createCallTranscriber({env:{CALL_WHISPER_URL:'http://127.0.0.1:8080',CALL_WHISPER_HINTS:'0'},
+  fetchImpl:async(_url,{body})=>{
+   assert.equal(body.get('prompt'),'');
+   return Response.json({text:'Добрий день.'});
+  }});
+ assert.equal(await decoder(wav(),{facts:[{kind:'name',text:'Соломія'}]}),'Добрий день.');
+});
+test('audio opts in with the same owner as call turns; no key, another owner and deletion do not leak hints',async t=>{
+ const keys=['b'.repeat(64),'c'.repeat(64)];
+ const bearer='a'.repeat(64);
+ const config=configFromEnv({PROVIDER:'demo',CALL_PROVIDER:'demo',MEMORY_DB:':memory:',ACCESS_TOKEN:bearer,MAX_REQUESTS_PER_MINUTE:'15'});
+ const heard=[];
+ const server=createApp(config,fetch,{voice:{synthesize:async()=>({engine:'browser',visemes:[]})},
+  transcribe:async(_wav,{facts})=>{heard.push(callSttPrompt(facts));return 'Привіт.';}});
+ server.listen(0,'127.0.0.1');await once(server,'listening');
+ t.after(()=>new Promise(resolve=>{server.closeAllConnections();server.close(resolve);}));
+ const root='http://127.0.0.1:'+server.address().port;
+ const headers={authorization:'Bearer '+bearer};
+ const opts=key=>key?{'x-memory-key':key}:{};
+ const turn=await fetch(root+'/api/call/turn',{method:'POST',headers:{...headers,...opts(keys[0]),'content-type':'application/json'},
+  body:JSON.stringify({message:'Мою кішку звати Мурка.',language:'uk',adultConfirmed:true})});
+ assert.equal(turn.status,200);await turn.text();
+ const send=async key=>{
+  const response=await fetch(root+'/api/call/transcribe',{method:'POST',headers:{...headers,...opts(key),'content-type':'audio/wav'},body:wav()});
+  assert.equal(response.status,200);
+  assert.deepEqual(await response.json(),{transcript:'Привіт.'});
+ };
+ await send(keys[0]);await send(keys[1]);await send(undefined);
+ const del=await fetch(root+'/api/memory',{method:'DELETE',headers:{...headers,...opts(keys[0])}});
+ assert.equal((await del.json()).deleted,1);
+ await send(keys[0]);
+ assert.match(heard[0],/Мурка/u);
+ assert.deepEqual(heard.slice(1),[callSttPrompt(),callSttPrompt(),callSttPrompt()]);
+});

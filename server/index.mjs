@@ -140,7 +140,6 @@ function appWarmup(voice) {
 }
 
 export function createApp(config, fetcher = fetch, {voice = createCallVoice({env:config.callEnv,fetchImpl:fetcher}), transcribe=createCallTranscriber({env:config.callEnv,fetchImpl:fetcher})} = {}) {
-  const serveTranscription=callTranscriptionRoute(transcribe,config.perMinute);
   appWarmup(voice);
   let starts = [], inflight = 0;
   let warmStarted=-Infinity, warming=false;
@@ -155,6 +154,11 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
   const qaSalt=config.memoryPath===':memory:'&&config.callEnv.CALL_MEMORY_QA==='1'&&config.token ? randomBytes(32) : null;
   const qaTag=value=>value ? createHmac('sha256',qaSalt).update(value).digest('hex').slice(0,12) : null;
   const knownMinors = new Set();
+  const serveTranscription=callTranscriptionRoute(transcribe,config.perMinute,req=>{
+    const owner=memoryOwner(req.headers['x-memory-key']);
+    if(config.callEnv.CALL_WHISPER_HINTS==='0'||!owner||knownMinors.has(owner))return [];
+    try { return memory.callFacts(owner); } catch { return []; }
+  });
   const pendingWrites = new Map();
   const sessions = callSessions();
   const sweepSessions = setInterval(sessions.sweep,60_000).unref();

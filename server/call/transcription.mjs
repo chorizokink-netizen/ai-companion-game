@@ -3,6 +3,7 @@ import { mkdtemp,readFile,rm,writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import {callSttPrompt} from './stt-hints.mjs';
 
 const exec = promisify(execFile);
 const HZ=16_000, MAX_PCM_BYTES=HZ*2*20, MAX_WAV_BYTES=MAX_PCM_BYTES+4096, MAX_OUTPUT=8192;
@@ -77,7 +78,8 @@ export function createCallTranscriber({env = process.env,fetchImpl = fetch,execI
   if (!endpoint && !executable) return null;
   const threads=Number(env.CALL_WHISPER_THREADS||4);
   if (!Number.isInteger(threads) || threads<1 || threads>16) throw new Error('CALL_WHISPER_THREADS must be between 1 and 16');
-  return async (wav,{signal}={})=>{
+  const hintsEnabled=env.CALL_WHISPER_HINTS!=='0';
+  return async (wav,{signal,facts}={})=>{
     const timeout=AbortSignal.timeout(10_000);
     const bounded=signal?AbortSignal.any([signal,timeout]):timeout;
     if (endpoint) {
@@ -86,6 +88,9 @@ export function createCallTranscriber({env = process.env,fetchImpl = fetch,execI
       form.append('language','uk');form.append('response_format','json');
       // Each uploaded turn belongs to one isolated capture, not the last caller's audio.
       form.append('no_context','true');
+      // whisper.cpp's multipart field maps to whisper_full_params.initial_prompt.
+      // Send it even when disabled so no previous caller's hint can carry over.
+      form.append('prompt',hintsEnabled?callSttPrompt(facts):'');
       form.append('beam_size','1');form.append('best_of','1');
       form.append('temperature','0');form.append('temperature_inc','0');
       const response=await fetchImpl(endpoint,{method:'POST',body:form,signal:bounded,redirect:'error'});
@@ -101,7 +106,7 @@ export function createCallTranscriber({env = process.env,fetchImpl = fetch,execI
     try {
       const input=join(dir,'utterance.wav'), output=join(dir,'transcript');
       await writeFile(input,wav,{mode:0o600,signal:bounded});
-      await execImpl(executable,['-m',model,'-f',input,'-l','uk','-t',String(threads),'-nt','-nf','-bs','1','-bo','1','-otxt','-of',output],{
+      await execImpl(executable,['-m',model,'-f',input,'-l','uk','-t',String(threads),'-nt','-nf','-bs','1','-bo','1',...(hintsEnabled?['--prompt',callSttPrompt()]:[]),'-otxt','-of',output],{
         cwd:dir,signal:bounded,windowsHide:true,maxBuffer:64*1024,
       });
       const result=await readFile(output+'.txt',{encoding:'utf8',signal:bounded});
@@ -111,7 +116,7 @@ export function createCallTranscriber({env = process.env,fetchImpl = fetch,execI
   };
 }
 
-export function callTranscriptionRoute(transcribe, perMinute) {
+export function callTranscriptionRoute(transcribe, perMinute, factsForRequest=()=>[]) {
   let starts=[], active=false;
   return async function(req,res,send) {
     if (req.method!=='POST') return send(405,{error:'METHOD_NOT_ALLOWED'});
@@ -128,7 +133,7 @@ export function callTranscriptionRoute(transcribe, perMinute) {
     res.once('close',disconnect);
     try {
       const wav=normalizedWav(await readBounded(req,MAX_WAV_BYTES,{request:true}));
-      const transcript=await transcribe(wav,{signal:controller.signal});
+      const transcript=await transcribe(wav,{signal:controller.signal,facts:factsForRequest(req)});
       if (!controller.signal.aborted) return send(200,{transcript:cleanTranscript(transcript)});
     } catch (e) {
       if (!controller.signal.aborted) {
