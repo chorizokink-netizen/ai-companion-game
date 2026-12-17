@@ -1,0 +1,219 @@
+{
+  "variant": "rb",
+  "metrics": {
+    "mira": {
+      "firstFrameMs": 2339,
+      "modelReadyMs": 2008,
+      "glbBytes": 4549692,
+      "glbRequestMs": 124
+    },
+    "marko": {
+      "firstFrameMs": 937,
+      "modelReadyMs": 751,
+      "glbBytes": 4103484,
+      "glbRequestMs": 71
+    }
+  },
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 3,
+  "client": "Chromium iPhone 13 viewport emulation",
+  "frames": [
+    {
+      "file": "mira-front-rb.webp",
+      "width": 1170,
+      "height": 2532,
+      "frame": 59,
+      "room": "mira-day",
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0,
+        "cue": null
+      },
+      "blink": 0.035,
+      "smile": 0.0218826692697378,
+      "yaw": 0,
+      "motion": {
+        "base": "idle",
+        "accent": null
+      },
+      "bytes": 96738,
+      "sha256": "eb0e3cc2cf08fe172555fbb6d48c5822b2dade8dfc276f9b2c4435912cf785e9"
+    },
+    {
+      "file": "mira-three-quarter-rb.webp",
+      "width": 1170,
+      "height": 2532,
+      "frame": 87,
+      "room": "mira-day",
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0,
+        "cue": null
+      },
+      "blink": 0.035,
+      "smile": 0.007261758854736588,
+      "yaw": 37,
+      "motion": {
+        "base": "idle",
+        "accent": null
+      },
+      "bytes": 86760,
+      "sha256": "d4653047cf0a59cfdbed84b429c36d9efe73645a6468061ba98e9c3e3a8e1064"
+    },
+    {
+      "file": "mira-speaking-rb.webp",
+      "width": 1170,
+      "height": 2532,
+      "frame": 112,
+      "room": "mira-day",
+      "mouth": {
+        "rigReady": true,
+        "source": "viseme",
+        "viseme": "aa",
+        "open": 0.74,
+        "cue": {
+          "from": "aa",
+          "to": "aa",
+          "mix": 1,
+          "audioMs": 500
+        }
+      },
+      "blink": 0.035,
+      "smile": 0,
+      "yaw": 0,
+      "motion": {
+        "base": "idle",
+        "accent": null
+      },
+      "bytes": 98162,
+      "sha256": "085bfae794c2a317ca720988bbd96f4747ec96c4d04c3e867c1e83ef83477a39"
+    },
+    {
+      "file": "mira-smile-rb.webp",
+      "width": 1170,
+      "height": 2532,
+      "frame": 139,
+      "room": "mira-day",
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0,
+        "cue": null
+      },
+      "blink": 0.035,
+      "smile": 0.64,
+      "yaw": 0,
+      "motion": {
+        "base": "idle",
+        "accent": null
+      },
+      "bytes": 93888,
+      "sha256": "1c40918282a3cc8de051097cf443d8696c601a42a9e4c7e9e5ac1c868c32fa4a"
+    },
+    {
+      "file": "marko-front-rb.webp",
+      "width": 1170,
+      "height": 2532,
+      "frame": 66,
+      "room": "marko-day",
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0,
+        "cue": null
+      },
+      "blink": 0.035,
+      "smile": 0.01493439271734186,
+      "yaw": 0,
+      "motion": {
+        "base": "idle",
+        "accent": null
+      },
+      "bytes": 110572,
+      "sha256": "ddb6898d8d7c753bf6fe43273e92eb7a20e2bd8f0e0461c5c56816c20b04d9c7"
+    },
+    {
+      "file": "marko-three-quarter-rb.webp",
+      "width": 1170,
+      "height": 2532,
+      "frame": 89,
+      "room": "marko-day",
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0,
+        "cue": null
+      },
+      "blink": 0.035,
+      "smile": 0.006705316414267492,
+      "yaw": 37,
+      "motion": {
+        "base": "idle",
+        "accent": null
+      },
+      "bytes": 81344,
+      "sha256": "c46a5a2f5b627027774f00f86d7e12714a117613142c496722eed882cfcc52f6"
+    },
+    {
+      "file": "marko-speaking-rb.webp",
+      "width": 1170,
+      "height": 2532,
+      "frame": 116,
+      "room": "marko-day",
+      "mouth": {
+        "rigReady": true,
+        "source": "viseme",
+        "viseme": "aa",
+        "open": 0.74,
+        "cue": {
+          "from": "aa",
+          "to": "aa",
+          "mix": 1,
+          "audioMs": 500
+        }
+      },
+      "blink": 0.035,
+      "smile": 0,
+      "yaw": 0,
+      "motion": {
+        "base": "idle",
+        "accent": null
+      },
+      "bytes": 110864,
+      "sha256": "71000fde2d3a1c05fde10a7cb1fedcf1ee90e9ef6b5153fb284b696afebb3792"
+    },
+    {
+      "file": "marko-smile-rb.webp",
+      "width": 1170,
+      "height": 2532,
+      "frame": 146,
+      "room": "marko-day",
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0,
+        "cue": null
+      },
+      "blink": 0.035,
+      "smile": 0.64,
+      "yaw": 0,
+      "motion": {
+        "base": "idle",
+        "accent": null
+      },
+      "bytes": 111312,
+      "sha256": "a510633c015bb7fe860b6d0a1d11e4a63c962b1c7813fe81f9c45673a1d86abb"
+    }
+  ]
+}

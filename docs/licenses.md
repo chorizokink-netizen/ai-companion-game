@@ -26,3 +26,8 @@ EdgeSpeaker is a reference only; no EdgeSpeaker, Whisper, WebLLM or HeadTTS clie
 ### Rocketbox motion capture
 
 `public/anims/{mira,marko}-rb-mocap-*.glb` are rotation-only Blender retargets from the [Microsoft Rocketbox animation library](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations), covered by the same [Microsoft MIT notice](../public/avatars/licenses/Microsoft-Rocketbox-MIT.txt). The pinned FBX sources, time windows, and checksums are recorded in the [motion provenance audit](../status/review/face-life/rocketbox-mocap-source-audit.json).
+
+## Avatar comparison candidates (no imported assets)
+
+- **Avaturn / Goodsize Inc.**: [official terms](https://docs.google.com/document/d/e/2PACX-1vT5_TR6-MNs29LqI-LLKHvIKHVE0iluuapOpHODGRVDaqyfuCsEgaiE3ZIliI1-FN_-9rxJZ3iVo_jJ/pub), sections 4 and 7. Credit Avaturn, link to it, and disclose changes when using an export. Commercial use is subject to notification and the other terms. Permission to use an avatar in an application is not a verified grant to redistribute its raw GLB in this public repository. No Avaturn assets or source photographs are included.
+- **Epic MetaHuman**: [official licensing](https://www.metahuman.com/license?lang=en-US) and [Unreal Engine EULA](https://www.unrealengine.com/eula/unreal). The current license permits use with other engines subject to applicable terms. Legacy samples and Fab downloads can have separate terms for standalone redistribution; these are not treated as CC0 or repository-ready. No MetaHuman assets are included.
