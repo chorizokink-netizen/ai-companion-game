@@ -26,5 +26,20 @@ for i,(name, frame) in enumerate(contract["frames"].items()):
         key.keyframe_insert(data_path="value", frame=at)
 bpy.context.scene.frame_set(0)
 bpy.ops.wm.save_as_mainfile(filepath=str(folder / "aligned.blend"))
-(folder / "fixture.json").write_text(json.dumps({"headLod": 2, "donor": str(donor),
-  "meshes":[{"object":"Fixture","name":"Fixture_Web_Face","morph":True,"bind":"Head"}]}, indent=2))
+config={"headLod": 2, "donor": str(donor),
+  "meshes":[{"object":"Fixture","name":"Fixture_Web_Face","morph":True,"bind":"Head"}]}
+(folder / "fixture.json").write_text(json.dumps(config, indent=2))
+# Deliberately reverse OBJ order relative to FBX/Basis, and exercise the explicit
+# preview-recipe path for missing visemes. Geometry is a synthetic tetrahedron.
+cache=folder / "obj-pose-cache"
+cache.mkdir(exist_ok=True)
+for name in ["neutral",*contract["arkit"]]:
+    if name=="neutral":
+        coordinates=[v.co.copy() for v in data.vertices]
+    else:
+        coordinates=[v.co.copy() for v in data.shape_keys.key_blocks[name].data]
+    (cache / (name+".obj")).write_text("".join(f"v {v.x} {v.y} {v.z}\n" for v in reversed(coordinates)))
+config["meshes"][0].update(source="obj",cache=str(cache),
+    cacheToWorld=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]],
+    visemeRecipes=json.loads(Path(__file__).with_name("viseme-recipes.preview.json").read_text()))
+(folder / "fixture-cache.json").write_text(json.dumps(config,indent=2))

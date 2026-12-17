@@ -8,7 +8,7 @@
       "morph": true,
       "source": "obj",
       "cache": "./mira-lod2-poses",
-      "cacheToWorld": [[0,0.01,0,0],[-0.01,0,0,0],[0,0,0.01,0],[0,0,0,1]],
+      "cacheToWorld": [[0,-0.01,0,0],[-0.01,0,0,0],[0,0,0.01,0],[0,0,0,1]],
       "bind": "transfer",
       "maxErrorMeters": 0.0012,
       "maxBindMeters": 0.045

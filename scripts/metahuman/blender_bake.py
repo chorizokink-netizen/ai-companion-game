@@ -256,7 +256,8 @@ def main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=str(args.out), export_format="GLB", use_selection=True,
                               export_skins=True, export_animations=False, export_morph=True,
-                              export_morph_normal=False, export_morph_tangent=False, export_yup=True)
+                              export_morph_normal=bool(cfg.get("morphNormals", False)),
+                              export_morph_tangent=False, export_yup=True)
     report = {"headLod": cfg["headLod"], "meshes": result, "peakMorphMeters": peak,
               "bytesBeforePacking": args.out.stat().st_size}
     args.out.with_suffix(".bake.json").write_text(json.dumps(report, indent=2) + "\n")

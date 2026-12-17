@@ -1,0 +1,525 @@
+{
+  "route": "scan",
+  "client": "Chromium SwiftShader iPhone 13 profile (not a physical phone)",
+  "version": "140.0.7339.186",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3,
+  "poseMethod": "Fixed neutral rig; 35-degree camera orbit; viseme_aa or ARKit smile with fixed weights on the same renderer and room",
+  "cast": {
+    "mira": {
+      "rocketbox": {
+        "model": {
+          "bytes": 1546008,
+          "sha256": "9f5459fdd5b4455b7d4a93306e19de126d2daef4be477346e7b48ea36b2faa7b",
+          "asset": "/ai-companion-game/avatars/mira-rb.glb"
+        },
+        "frames": {
+          "front": {
+            "file": "mira-rocketbox-front.webp",
+            "bytes": 127392,
+            "sha256": "d98f87c197559f15504899272bc36c3aa3a0234cd3ee8d895a87a4d691182924",
+            "morphs": {},
+            "camera": {
+              "position": [
+                0.035854382761559354,
+                1.5671198481436162,
+                2.38
+              ],
+              "fov": 17
+            }
+          },
+          "three-quarter": {
+            "file": "mira-rocketbox-three-quarter.webp",
+            "bytes": 122688,
+            "sha256": "1ab7879a5c706a971853801f271558132f00a98d21f4e9ef0abec05565b2dd30",
+            "morphs": {},
+            "camera": {
+              "position": [
+                1.4009663012770492,
+                1.5671198481436162,
+                1.9495818654078008
+              ],
+              "fov": 17
+            }
+          },
+          "a": {
+            "file": "mira-rocketbox-a.webp",
+            "bytes": 128222,
+            "sha256": "81e242dfc731317c51bce6f6adf6bced1e7771c50add3ab7414279dcff5e31ff",
+            "morphs": {
+              "viseme_aa": 2
+            },
+            "camera": {
+              "position": [
+                0.035854382761559354,
+                1.5671198481436162,
+                2.38
+              ],
+              "fov": 17
+            }
+          },
+          "smile": {
+            "file": "mira-rocketbox-smile.webp",
+            "bytes": 128614,
+            "sha256": "0f364617127fe559975f782c383f04bb7a24e7b250a08160dddf0fe3ed4d6071",
+            "morphs": {
+              "mouthSmileLeft": 2,
+              "mouthSmileRight": 2,
+              "cheekSquintLeft": 2,
+              "cheekSquintRight": 2,
+              "eyeSquintLeft": 2,
+              "eyeSquintRight": 2
+            },
+            "camera": {
+              "position": [
+                0.035854382761559354,
+                1.5671198481436162,
+                2.38
+              ],
+              "fov": 17
+            }
+          }
+        }
+      },
+      "candidate": {
+        "model": {
+          "bytes": 3013340,
+          "sha256": "b6c51015fcae3557e1e21d732852836b75b18a5f182f26a6fbf764a2f0800592",
+          "asset": "/ai-companion-game/avatars/mira-rb.glb"
+        },
+        "frames": {
+          "front": {
+            "file": "mira-scan-front.webp",
+            "bytes": 126324,
+            "sha256": "d7d3ff6bc0ede416616094571b8e911f321de6ff5889afe5463731b060d11797",
+            "morphs": {},
+            "camera": {
+              "position": [
+                0.035854383318390255,
+                1.5671201535938217,
+                2.3800000000000003
+              ],
+              "fov": 17
+            }
+          },
+          "three-quarter": {
+            "file": "mira-scan-three-quarter.webp",
+            "bytes": 121760,
+            "sha256": "0827b6625f0b40429b35341e734c0314bcf9736e0e1b062c42e996a0abb8d535",
+            "morphs": {},
+            "camera": {
+              "position": [
+                1.40096630183388,
+                1.5671201535938217,
+                1.9495818654078003
+              ],
+              "fov": 17
+            }
+          },
+          "a": {
+            "file": "mira-scan-a.webp",
+            "bytes": 127076,
+            "sha256": "bbc2732c1c05865c451b6000e7acfc07744d6ffd20233e040b4512036c77b421",
+            "morphs": {
+              "viseme_aa": 2
+            },
+            "camera": {
+              "position": [
+                0.035854383318390255,
+                1.5671201535938217,
+                2.3800000000000003
+              ],
+              "fov": 17
+            }
+          },
+          "smile": {
+            "file": "mira-scan-smile.webp",
+            "bytes": 127216,
+            "sha256": "46065a4c0f8446e8cfbb8d532649daef040334960e505358cfddecb60dfde31e",
+            "morphs": {
+              "mouthSmileLeft": 2,
+              "mouthSmileRight": 2,
+              "cheekSquintLeft": 2,
+              "cheekSquintRight": 2,
+              "eyeSquintLeft": 2,
+              "eyeSquintRight": 2
+            },
+            "camera": {
+              "position": [
+                0.035854383318390255,
+                1.5671201535938217,
+                2.3800000000000003
+              ],
+              "fov": 17
+            }
+          }
+        }
+      },
+      "pairs": {
+        "front": {
+          "file": "mira-scan-vs-rocketbox-front.webp",
+          "bytes": 197318,
+          "left": "Rocketbox",
+          "right": "scan"
+        },
+        "three-quarter": {
+          "file": "mira-scan-vs-rocketbox-three-quarter.webp",
+          "bytes": 183472,
+          "left": "Rocketbox",
+          "right": "scan"
+        },
+        "a": {
+          "file": "mira-scan-vs-rocketbox-a.webp",
+          "bytes": 197208,
+          "left": "Rocketbox",
+          "right": "scan"
+        },
+        "smile": {
+          "file": "mira-scan-vs-rocketbox-smile.webp",
+          "bytes": 192070,
+          "left": "Rocketbox",
+          "right": "scan"
+        }
+      },
+      "rocketboxFPS": {
+        "model": {
+          "bytes": 1546008,
+          "sha256": "9f5459fdd5b4455b7d4a93306e19de126d2daef4be477346e7b48ea36b2faa7b",
+          "asset": "/ai-companion-game/avatars/mira-rb.glb"
+        },
+        "samples": [
+          {
+            "frames": 75,
+            "ms": 1250.1999999999534,
+            "fps": 59.99040153575651,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1250.0999999999767,
+            "fps": 59.9952003839704,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1250.0999999999767,
+            "fps": 59.9952003839704,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1250.2000000000698,
+            "fps": 59.99040153575093,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1250.0999999999767,
+            "fps": 59.9952003839704,
+            "renderDpr": 1
+          }
+        ],
+        "medianFPS": 60
+      },
+      "candidateFPS": {
+        "model": {
+          "bytes": 3013340,
+          "sha256": "b6c51015fcae3557e1e21d732852836b75b18a5f182f26a6fbf764a2f0800592",
+          "asset": "/ai-companion-game/avatars/mira-rb.glb"
+        },
+        "samples": [
+          {
+            "frames": 75,
+            "ms": 1250.0999999999767,
+            "fps": 59.9952003839704,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1250.3000000000466,
+            "fps": 59.98560345516852,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1250.0999999999767,
+            "fps": 59.9952003839704,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1250.1999999999534,
+            "fps": 59.99040153575651,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1250.2000000000698,
+            "fps": 59.99040153575093,
+            "renderDpr": 1
+          }
+        ],
+        "medianFPS": 59.99
+      }
+    },
+    "marko": {
+      "rocketbox": {
+        "model": {
+          "bytes": 1583412,
+          "sha256": "7bd335562d700f42118237625b38395877f38839107f6adf8ac660aecc438720",
+          "asset": "/ai-companion-game/avatars/marko-rb.glb"
+        },
+        "frames": {
+          "front": {
+            "file": "marko-rocketbox-front.webp",
+            "bytes": 101810,
+            "sha256": "24060913462efc5a271be0f2c96e85366bd38a09d4a37f398e1cf4cd5c06aeb3",
+            "morphs": {},
+            "camera": {
+              "position": [
+                0.03504675833420556,
+                1.6435513414315377,
+                2.3800000000000003
+              ],
+              "fov": 17
+            }
+          },
+          "three-quarter": {
+            "file": "marko-rocketbox-three-quarter.webp",
+            "bytes": 98456,
+            "sha256": "5ae3b62e27d120cd494fdb28c9ba8a352cbe752387944dc9de7e48b6abf434e2",
+            "morphs": {},
+            "camera": {
+              "position": [
+                1.4001586768496952,
+                1.6435513414315377,
+                1.9495818654077999
+              ],
+              "fov": 17
+            }
+          },
+          "a": {
+            "file": "marko-rocketbox-a.webp",
+            "bytes": 100444,
+            "sha256": "9c97a94727cef346838bcf3692e97d3eef3ef5b3cdcc36d0be404420811559c1",
+            "morphs": {
+              "viseme_aa": 1
+            },
+            "camera": {
+              "position": [
+                0.03504675833420556,
+                1.6435513414315377,
+                2.3800000000000003
+              ],
+              "fov": 17
+            }
+          },
+          "smile": {
+            "file": "marko-rocketbox-smile.webp",
+            "bytes": 100062,
+            "sha256": "c1fbb9f5d746ca2f7ca0a0d08ed0fad3e48310dd41dd8cf5b15746cdbdbf0a36",
+            "morphs": {
+              "mouthSmileLeft": 1,
+              "mouthSmileRight": 1,
+              "cheekSquintLeft": 1,
+              "cheekSquintRight": 1,
+              "eyeSquintLeft": 1,
+              "eyeSquintRight": 1
+            },
+            "camera": {
+              "position": [
+                0.03504675833420556,
+                1.6435513414315377,
+                2.3800000000000003
+              ],
+              "fov": 17
+            }
+          }
+        }
+      },
+      "candidate": {
+        "model": {
+          "bytes": 2772132,
+          "sha256": "93fe57ca104a5fdb98ffa6f189b37ebbf3c7d9f6a653325a6ec3708f24724b54",
+          "asset": "/ai-companion-game/avatars/marko-rb.glb"
+        },
+        "frames": {
+          "front": {
+            "file": "marko-scan-front.webp",
+            "bytes": 101452,
+            "sha256": "09f0a4631c9b2234caf5041e9c57606cf3cf7e5e4f2ef3193589a46f92827df7",
+            "morphs": {},
+            "camera": {
+              "position": [
+                0.03504675143967575,
+                1.643551380034597,
+                2.38
+              ],
+              "fov": 17
+            }
+          },
+          "three-quarter": {
+            "file": "marko-scan-three-quarter.webp",
+            "bytes": 98510,
+            "sha256": "83c307e6c75c9c0bbc4f141ca48a1958e054abdbdb6b6be1e6199911835f0e67",
+            "morphs": {},
+            "camera": {
+              "position": [
+                1.4001586699551645,
+                1.643551380034597,
+                1.9495818654077972
+              ],
+              "fov": 17
+            }
+          },
+          "a": {
+            "file": "marko-scan-a.webp",
+            "bytes": 101550,
+            "sha256": "18a574521492182ae27c8dc57aebaacc9cb541f9c7c0886a5a2fa66e359c6a5d",
+            "morphs": {
+              "viseme_aa": 1
+            },
+            "camera": {
+              "position": [
+                0.03504675143967575,
+                1.643551380034597,
+                2.38
+              ],
+              "fov": 17
+            }
+          },
+          "smile": {
+            "file": "marko-scan-smile.webp",
+            "bytes": 101168,
+            "sha256": "e3e227b6bcb045cf9dd8b7d64ea7b442d178ee9dcb5bb5696c161f441f713567",
+            "morphs": {
+              "mouthSmileLeft": 1,
+              "mouthSmileRight": 1,
+              "cheekSquintLeft": 1,
+              "cheekSquintRight": 1,
+              "eyeSquintLeft": 1,
+              "eyeSquintRight": 1
+            },
+            "camera": {
+              "position": [
+                0.03504675143967575,
+                1.643551380034597,
+                2.38
+              ],
+              "fov": 17
+            }
+          }
+        }
+      },
+      "pairs": {
+        "front": {
+          "file": "marko-scan-vs-rocketbox-front.webp",
+          "bytes": 160398,
+          "left": "Rocketbox",
+          "right": "scan"
+        },
+        "three-quarter": {
+          "file": "marko-scan-vs-rocketbox-three-quarter.webp",
+          "bytes": 154772,
+          "left": "Rocketbox",
+          "right": "scan"
+        },
+        "a": {
+          "file": "marko-scan-vs-rocketbox-a.webp",
+          "bytes": 160668,
+          "left": "Rocketbox",
+          "right": "scan"
+        },
+        "smile": {
+          "file": "marko-scan-vs-rocketbox-smile.webp",
+          "bytes": 159450,
+          "left": "Rocketbox",
+          "right": "scan"
+        }
+      },
+      "rocketboxFPS": {
+        "model": {
+          "bytes": 1583412,
+          "sha256": "7bd335562d700f42118237625b38395877f38839107f6adf8ac660aecc438720",
+          "asset": "/ai-companion-game/avatars/marko-rb.glb"
+        },
+        "samples": [
+          {
+            "frames": 75,
+            "ms": 1250.2000000000698,
+            "fps": 59.99040153575093,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1250.2999999999302,
+            "fps": 59.98560345517411,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1250.1000000000931,
+            "fps": 59.995200383964814,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1250.1999999999534,
+            "fps": 59.99040153575651,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1250.2000000000698,
+            "fps": 59.99040153575093,
+            "renderDpr": 1
+          }
+        ],
+        "medianFPS": 59.99
+      },
+      "candidateFPS": {
+        "model": {
+          "bytes": 2772132,
+          "sha256": "93fe57ca104a5fdb98ffa6f189b37ebbf3c7d9f6a653325a6ec3708f24724b54",
+          "asset": "/ai-companion-game/avatars/marko-rb.glb"
+        },
+        "samples": [
+          {
+            "frames": 76,
+            "ms": 1250.9000000000233,
+            "fps": 60.75625549604172,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1250.6999999999534,
+            "fps": 59.96641880547117,
+            "renderDpr": 1
+          },
+          {
+            "frames": 74,
+            "ms": 1250.1000000000931,
+            "fps": 59.19526437884528,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1250.1999999999534,
+            "fps": 59.99040153575651,
+            "renderDpr": 1
+          },
+          {
+            "frames": 75,
+            "ms": 1252.9000000000233,
+            "fps": 59.861122196503,
+            "renderDpr": 1
+          }
+        ],
+        "medianFPS": 59.97
+      }
+    }
+  }
+}
