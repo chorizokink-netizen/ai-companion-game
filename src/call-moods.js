@@ -4,6 +4,15 @@ const intensity={neutral:0,happy:.96,sad:.95,surprised:.97,thinking:.95};
 const shape={happy:CALL_EXPRESSION_TARGETS[0],sad:CALL_EXPRESSION_TARGETS[1],
  surprised:CALL_EXPRESSION_TARGETS[2],thinking:CALL_EXPRESSION_TARGETS[3]};
 const jaw={happy:.13,surprised:.37};
+const rbHeads=new WeakSet();
+const rbExpressions={
+ neutral:{},
+ happy:{mouthSmileLeft:.79,mouthSmileRight:.79,cheekSquintLeft:.24,cheekSquintRight:.24},
+ sad:{browInnerUp:.52,mouthFrownLeft:.42,mouthFrownRight:.42},
+ surprised:{browInnerUp:.48,browOuterUpLeft:.58,browOuterUpRight:.58,eyeWideLeft:.42,eyeWideRight:.42},
+ thinking:{browDownRight:.41,browOuterUpLeft:.23,mouthPressLeft:.36,mouthPressRight:.36}
+};
+const rbTargets=[...new Set(Object.values(rbExpressions).flatMap(Object.keys))];
 const aliases={warm:'neutral',concerned:'sad',thoughtful:'thinking'};
 export function callMood(emotion) {
  const mood=Object.hasOwn(aliases,emotion)?aliases[emotion]:emotion;
@@ -13,12 +22,15 @@ export function callMood(emotion) {
 // Use the engine's baseline transitions, idle body/eyes and blink templates.
 // The v7 shapes already contain cheek, lid, mouth and brow movement. Do
 // not stack the strong stock sad/joy facial baselines on top of them.
-export function installCallMoods(head) {
+export function installCallMoods(head,rocketbox=false) {
+ if(rocketbox)rbHeads.add(head);
  const original=head.animMoods;
  const local={...original};
  for(const name of Object.keys(intensity)){
    const template=original[name]??original.neutral;
-   const baseline=Object.fromEntries(CALL_EXPRESSION_TARGETS.map(k=>[k,k===shape[name]?intensity[name]:0]));
+   const baseline=Object.fromEntries(rocketbox
+     ?rbTargets.map(k=>[k,rbExpressions[name][k]??0])
+     :CALL_EXPRESSION_TARGETS.map(k=>[k,k===shape[name]?intensity[name]:0]));
    baseline.jawOpen=jaw[name]??0;
    // Suppress random mouth or brow embellishments during a deliberate pose;
    // keeping breathing, posture, eyes and blink leaves the avatar live.
@@ -36,6 +48,13 @@ export function applyCallMood(head,phase,emotion) {
  if(head.moodName!==mood)head.setMood(mood);
  const mouth=(jaw[mood]??0)*(phase==='speaking'?.20:1);
  if(head.getBaselineValue('jawOpen')!==mouth)head.setBaselineValue('jawOpen',mouth);
+ if(rbHeads.has(head)){
+   for(const k of rbTargets){
+     const n=(rbExpressions[mood][k]??0)*(phase==='speaking'&&k.startsWith('mouth')?.5:1);
+     if(head.getBaselineValue(k)!==n)head.setBaselineValue(k,n);
+   }
+   return mood;
+ }
  const expression=shape[mood];
  if(expression){
    // During dialogue let visemes dominate the mouth instead of adding a

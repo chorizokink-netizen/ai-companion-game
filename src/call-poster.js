@@ -12,6 +12,8 @@ export function portraitSource(avatar){
   if(!embedded){
     try{embedded=JSON.parse(document.getElementById('boot-posters').textContent)}catch{}
   }
+  if(avatar?.rocketbox)
+    return embedded?.rocketbox?.[gender]??new URL(rocketboxPosterPath(gender,12,'default'),document.baseURI).href;
   return embedded?.[gender]??new URL('avatars/'+castFor(gender)+'-poster.webp',document.baseURI).href;
 }
 
@@ -22,6 +24,11 @@ export function callPosterPath(gender,top,hair,hour=19,room){
   return 'posters/current/'+backdrop.id+'-'+outfit+'-'+style+'.webp';
 }
 
+export function rocketboxPosterPath(gender,hour,room){
+ return 'posters/rocketbox/'+callBackdrop(gender,hour,room).id+'.webp';
+}
+export const rocketboxPosterFiles=Object.entries(callRooms).flatMap(([gender,rooms])=>
+ rooms.flatMap(({id})=>[12,19].map(hour=>rocketboxPosterPath(gender,hour,id))));
 export const callPosterFiles=Object.keys(callTops).flatMap(gender=>
   callRooms[gender].flatMap(({id})=>[12,19].flatMap(hour=>
     Object.keys(callTops[gender]).flatMap(outfit=>
@@ -29,7 +36,7 @@ export const callPosterFiles=Object.keys(callTops).flatMap(gender=>
 
 export function wardrobePortrait(avatar,top,hair,hour=new Date().getHours(),room){
   const gender=genderFor(avatar);
-  const path=callPosterPath(gender,top,hair,hour,room);
+  const path=avatar?.rocketbox?rocketboxPosterPath(gender,hour,room):callPosterPath(gender,top,hair,hour,room);
   if(!versions){
     try{versions=JSON.parse(document.getElementById('boot-plan').textContent).callPosters}catch{}
   }

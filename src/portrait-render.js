@@ -42,7 +42,7 @@ function medianOf(entries){
 }
 
 export function createPortraitRender(renderer,camera,options={}){
- const {split=true,aa=true,profile=false}=options;
+ const {split=true,aa=true,profile=false,directAtMinimum=false}=options;
  const gl=renderer.getContext();
  const target=()=>new WebGLRenderTarget(1,1,{generateMipmaps:false,stencilBuffer:false});
  const upper=target(),lower=target();
@@ -120,6 +120,9 @@ export function createPortraitRender(renderer,camera,options={}){
     uniforms.aaStart.value=split?1-FOCUS:0;
     uniforms.pixel.value.set(1/upper.width,1/upper.height);
    }
+   // Slow devices at native CSS resolution benefit most from skipping the
+   // full-screen post-process. Keep the model's real materials and scene light.
+   if(directAtMinimum&&deviceRatio===1&&!profile){draw();return true;}
    if(bandsActive)camera.setViewOffset(width,height,0,0,width,config.y);
    renderer.setRenderTarget(upper);
    step('avatar',draw);

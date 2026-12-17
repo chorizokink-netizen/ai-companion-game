@@ -1,10 +1,20 @@
 export function callOptions(search=''){
  const query=new URLSearchParams(search);
- return {language:query.get('lang')==='en'?'en':'uk',rocketbox:query.get('avatar')==='rb'};
+ return {language:query.get('lang')==='en'?'en':'uk',rocketbox:query.get('avatar')!=='old'};
 }
 export function rocketboxPath(gender){
  return 'avatars/'+(gender==='male'?'marko':'mira')+'-rb.glb';
 }
+export function callModelPath(gender,rocketbox){
+ const sex=gender==='male'?'male':'female';
+ try{
+   const plan=JSON.parse(document.getElementById('boot-plan').textContent);
+   const path=(rocketbox?plan.rocketboxModels:plan.callModels)?.[sex];
+   if(path)return path;
+ }catch{}
+ return rocketbox?rocketboxPath(sex):'avatars/'+(sex==='male'?'marko':'mira')+'.glb';
+}
+
 const outputKey='tykho:call-output';
 export function readCallOutput(storage){
  try{

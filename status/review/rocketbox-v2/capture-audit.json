@@ -1,0 +1,428 @@
+{
+  "browser": "Chromium iPhone 13 viewport emulation (not physical iPhone)",
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 3,
+  "shots": {
+    "mira-opening.webp": {
+      "eye": [
+        -0.027744798318795824,
+        0.3262913912890187
+      ],
+      "sincePick": 3274.0999999999767,
+      "sinceFirstFrame": 764.5999999999767,
+      "width": 1170,
+      "height": 2532,
+      "frame": 7,
+      "mouth": {
+        "rigReady": true,
+        "source": "viseme",
+        "viseme": "I",
+        "open": 0.62
+      },
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "action": null,
+      "cup": false,
+      "smile": 0.07379410927823063,
+      "mood": "happy",
+      "bytes": 71730
+    },
+    "mira-a.webp": {
+      "source": "game server-audio clock held at a fixture cue",
+      "eye": [
+        0.25992955705460224,
+        0.34155059914782715
+      ],
+      "sincePick": 20499.5,
+      "sinceFirstFrame": 17990,
+      "width": 1170,
+      "height": 2532,
+      "frame": 55,
+      "mouth": {
+        "rigReady": true,
+        "source": "viseme",
+        "viseme": "aa",
+        "open": 0.62
+      },
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "action": null,
+      "cup": false,
+      "smile": 0.8021093998755217,
+      "mood": "neutral",
+      "bytes": 72332
+    },
+    "mira-o.webp": {
+      "source": "game server-audio clock held at a fixture cue",
+      "eye": [
+        0.18016831130246216,
+        0.30052335843623634
+      ],
+      "sincePick": 29952.5,
+      "sinceFirstFrame": 27443,
+      "width": 1170,
+      "height": 2532,
+      "frame": 79,
+      "mouth": {
+        "rigReady": true,
+        "source": "viseme",
+        "viseme": "O",
+        "open": 0.62
+      },
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "action": null,
+      "cup": false,
+      "smile": 0.8512161036727245,
+      "mood": "neutral",
+      "bytes": 71932
+    },
+    "mira-m.webp": {
+      "source": "game server-audio clock held at a fixture cue",
+      "eye": [
+        0.08785410685219819,
+        0.31374513008711635
+      ],
+      "sincePick": 38340.5,
+      "sinceFirstFrame": 35831,
+      "width": 1170,
+      "height": 2532,
+      "frame": 106,
+      "mouth": {
+        "rigReady": true,
+        "source": "viseme",
+        "viseme": "PP",
+        "open": 0.62
+      },
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "action": null,
+      "cup": false,
+      "smile": 0.2953451469417444,
+      "mood": "neutral",
+      "bytes": 71216
+    },
+    "mira-smile.webp": {
+      "source": "real happy reaction",
+      "eye": [
+        -0.02250164797921713,
+        0.34321804799053973
+      ],
+      "sincePick": 50152.89999999991,
+      "sinceFirstFrame": 47643.39999999991,
+      "width": 1170,
+      "height": 2532,
+      "frame": 169,
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0.015146040968143403
+      },
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "action": "breath-shift",
+      "cup": false,
+      "smile": 0.5035013947600296,
+      "mood": "happy",
+      "bytes": 69626
+    },
+    "mira-three-quarter.webp": {
+      "source": "native touch swipe",
+      "eye": [
+        0.01470161950570974,
+        0.3457408854770949
+      ],
+      "sincePick": 59176.79999999993,
+      "sinceFirstFrame": 56667.29999999993,
+      "width": 1170,
+      "height": 2532,
+      "frame": 221,
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0
+      },
+      "orbit": {
+        "yaw": 35.05823901494439,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "action": null,
+      "cup": false,
+      "smile": 0.6402650755301225,
+      "mood": "neutral",
+      "bytes": 70024
+    },
+    "mira-camera-swipe.webp": {
+      "source": "second native touch swipe",
+      "eye": [
+        -0.0006866535174019481,
+        0.1636603016295682
+      ],
+      "sincePick": 67685.29999999993,
+      "sinceFirstFrame": 65175.79999999993,
+      "width": 1170,
+      "height": 2532,
+      "frame": 274,
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0
+      },
+      "orbit": {
+        "yaw": 60,
+        "pitch": -16.988495174279794,
+        "zoom": 1
+      },
+      "action": null,
+      "cup": false,
+      "smile": 0.004704341139624135,
+      "mood": "thinking",
+      "bytes": 68172
+    },
+    "marko-opening.webp": {
+      "eye": [
+        0.1945291508884046,
+        0.4184851020248028
+      ],
+      "sincePick": 3130.0999999999767,
+      "sinceFirstFrame": 1576,
+      "width": 1170,
+      "height": 2532,
+      "frame": 15,
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0
+      },
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "action": null,
+      "cup": false,
+      "smile": 0.28080642354271645,
+      "mood": "happy",
+      "bytes": 59170
+    },
+    "marko-a.webp": {
+      "source": "game server-audio clock held at a fixture cue",
+      "eye": [
+        0.136649782009827,
+        0.39658641289189617
+      ],
+      "sincePick": 11250.599999999977,
+      "sinceFirstFrame": 9696.5,
+      "width": 1170,
+      "height": 2532,
+      "frame": 62,
+      "mouth": {
+        "rigReady": true,
+        "source": "viseme",
+        "viseme": "aa",
+        "open": 0.62
+      },
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "action": null,
+      "cup": false,
+      "smile": 0.8153506709995353,
+      "mood": "neutral",
+      "bytes": 53962
+    },
+    "marko-o.webp": {
+      "source": "game server-audio clock held at a fixture cue",
+      "eye": [
+        0.16118256536958972,
+        0.35335622005746437
+      ],
+      "sincePick": 16401.199999999953,
+      "sinceFirstFrame": 14847.099999999977,
+      "width": 1170,
+      "height": 2532,
+      "frame": 88,
+      "mouth": {
+        "rigReady": true,
+        "source": "viseme",
+        "viseme": "O",
+        "open": 0.62
+      },
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "action": null,
+      "cup": false,
+      "smile": 0.8438000777888304,
+      "mood": "neutral",
+      "bytes": 55062
+    },
+    "marko-m.webp": {
+      "source": "game server-audio clock held at a fixture cue",
+      "eye": [
+        0.19239702203241718,
+        0.3384318491467579
+      ],
+      "sincePick": 20941.300000000047,
+      "sinceFirstFrame": 19387.20000000007,
+      "width": 1170,
+      "height": 2532,
+      "frame": 105,
+      "mouth": {
+        "rigReady": true,
+        "source": "viseme",
+        "viseme": "PP",
+        "open": 0.62
+      },
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "action": null,
+      "cup": false,
+      "smile": 0.46916873137061127,
+      "mood": "neutral",
+      "bytes": 55388
+    },
+    "marko-smile.webp": {
+      "source": "real happy reaction",
+      "eye": [
+        0.1174274805367956,
+        0.4026267666976161
+      ],
+      "sincePick": 30853,
+      "sinceFirstFrame": 29298.900000000023,
+      "width": 1170,
+      "height": 2532,
+      "frame": 170,
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0.014197427892104668
+      },
+      "orbit": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "action": "breath-shift",
+      "cup": false,
+      "smile": 0.560102213876616,
+      "mood": "happy",
+      "bytes": 53432
+    },
+    "marko-three-quarter.webp": {
+      "source": "native touch swipe",
+      "eye": [
+        -0.06518446537716276,
+        0.3276253750031031
+      ],
+      "sincePick": 40285.10000000009,
+      "sinceFirstFrame": 38731.00000000012,
+      "width": 1170,
+      "height": 2532,
+      "frame": 223,
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0
+      },
+      "orbit": {
+        "yaw": 35.063668025076474,
+        "pitch": 0,
+        "zoom": 1
+      },
+      "action": null,
+      "cup": false,
+      "smile": 0.7163848710558419,
+      "mood": "neutral",
+      "bytes": 57796
+    },
+    "marko-camera-swipe.webp": {
+      "source": "second native touch swipe",
+      "eye": [
+        0.11951164275567551,
+        0.16988012956916784
+      ],
+      "sincePick": 48478.60000000009,
+      "sinceFirstFrame": 46924.50000000012,
+      "width": 1170,
+      "height": 2532,
+      "frame": 274,
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0
+      },
+      "orbit": {
+        "yaw": 60,
+        "pitch": -16.986009612980254,
+        "zoom": 1
+      },
+      "action": null,
+      "cup": false,
+      "smile": 0.007761506413761023,
+      "mood": "thinking",
+      "bytes": 55600
+    }
+  },
+  "mira": {
+    "models": [
+      {
+        "path": "/avatars/mira-rb.glb",
+        "status": 200
+      },
+      {
+        "path": "/avatars/mira-rb.glb",
+        "status": 200
+      }
+    ],
+    "openingReadings": 189,
+    "maxOpeningSampleMs": 5189
+  },
+  "marko": {
+    "models": [
+      {
+        "path": "/avatars/marko-rb.glb",
+        "status": 200
+      },
+      {
+        "path": "/avatars/marko-rb.glb",
+        "status": 200
+      }
+    ],
+    "openingReadings": 190,
+    "maxOpeningSampleMs": 5160
+  }
+}

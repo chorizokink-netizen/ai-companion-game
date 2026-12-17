@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {callOptions,rocketboxPath,readCallOutput,saveCallOutput,captionsOn,captionWindow,wordOffsets,callDuration,callFarewell,farewellTopic} from './call-experience.js';
-test('Ukrainian by default, English and Rocketbox only by explicit URL',()=>{
+test('Ukrainian and Rocketbox by default, legacy models only through avatar=old',()=>{
  for(const qs of ['', '?lang=uk', '?lang=pl', '?lang=de'])assert.equal(callOptions(qs).language,'uk');
  assert.deepEqual(callOptions('?lang=en&avatar=rb'),{language:'en',rocketbox:true});
- assert.equal(callOptions('?avatar=RB').rocketbox,false);
+ assert.equal(callOptions('').rocketbox,true);
+ assert.equal(callOptions('?avatar=unknown').rocketbox,true);
+ assert.equal(callOptions('?avatar=old').rocketbox,false);
  assert.equal(rocketboxPath('female'),'avatars/mira-rb.glb');
  assert.equal(rocketboxPath('male'),'avatars/marko-rb.glb');
 });
