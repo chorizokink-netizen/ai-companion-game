@@ -2,7 +2,7 @@ import {preloadSelection} from './startup-preloads.js';
 import {fallbackPortrait,posterBackdrop,savedWardrobePortrait} from './call-poster.js';
 import {registerPwa} from './pwa.js';
 import {isNightCall} from './night-call.js';
-import {uiLanguage} from './ui/preferences.js';
+import {callOptions} from './call-experience.js';
 
 const copy={
   uk:['Як на пристрої','Мова інтерфейсу','ПЕРЕД ТИМ ЯК УВІЙТИ','Тихий вечір починається тут.','Відеорозмова з віртуальним компаньйоном. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.','Мені є 18','Мені немає 18','Гру можна відкрити, лише якщо тобі є 18 років.','Завантажуємо 3D-сцену','Оновлено','Не вдалося завантажити гру. Онови сторінку.'],
@@ -15,13 +15,11 @@ const $=id=>document.getElementById(id);
 let stopPwa=()=>{}, starting=false;
 function renderCopy(){
   const prefs=read('preferences',{});
-  const lang=uiLanguage(prefs.language,navigator.languages);
+  const lang=callOptions(location.search).language;
   document.documentElement.lang=lang;
   document.documentElement.dataset.textSize=prefs.fontSize||'standard';
   document.documentElement.dataset.contrast=String(!!prefs.contrast);
-  const c=copy[lang]; const select=$('entry-language');
-  select.options[0].textContent=c[0];select.setAttribute('aria-label',c[1]);
-  select.value=prefs.language||'auto';
+  const c=copy[lang];
   for(const [i,id] of ['entry-kicker','entry-title','entry-description','entry-yes','entry-no','entry-denied','entry-loading'].entries())$(id).textContent=c[i+2];
   return c;
 }
@@ -42,7 +40,7 @@ async function start(){
   preloadSelection(saved);
   stopPwa();
   // Start evaluating the engine in parallel with React for returning callers.
-  if(saved)void import('./TalkingHeadScene.jsx').then(scene=>scene.warmCallAvatar(saved.gender),()=>{});
+  if(saved)void import('./TalkingHeadScene.jsx').then(scene=>scene.warmCallAvatar(saved.gender,callOptions(location.search).rocketbox),()=>{});
   try{const entry=await import('./main.jsx');performance.mark('tykho:main-ready');entry.mountGame()}
   catch{const status=$('entry-loading');status.dataset.failed='';status.textContent=c[10]}
 }
@@ -52,7 +50,6 @@ const booted=Symbol.for('tykho.booted');
 if(!window[booted]){
   window[booted]=true;
   renderCopy();
-  $('entry-language').addEventListener('change',e=>{write('preferences',{...read('preferences',{}),language:e.target.value});renderCopy()});
   $('entry-yes').disabled=read('ageDenied',false)===true;
   $('entry-yes').addEventListener('click',()=>{write('age',true);void start()});
   $('entry-no').addEventListener('click',()=>{$('entry-denied').hidden=false});

@@ -8,7 +8,8 @@ import {registerPwa,saveOfflineAvatar} from './pwa.js';
 import {speakLine} from './ai/voice.js';
 import {unlockCallVoice} from './ai/call-brain.js';
 import {trackAppViewport} from './ai/platform.js';
-import {preferences,uiLanguage} from './ui/preferences.js';
+import {preferences} from './ui/preferences.js';
+import {callOptions,isCallMuted,readCallOutput} from './call-experience.js';
 import {translate} from './ui/copy.js';
 import {personaFor} from '../shared/persona.mjs';
 import {VideoCall} from './VideoCall.jsx';
@@ -22,14 +23,14 @@ const Room=lazy(()=>import('./TalkingHeadScene.jsx'));
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('tykho:'+key))??fallback}catch{return fallback}};
 const save=(key,value)=>{try{localStorage.setItem('tykho:'+key,JSON.stringify(value))}catch{}};
 const lex={pl:{'Обери співрозмовника':'Wybierz rozmówcę','Лише один раз. Відеорозмова почнеться відразу.':'Tylko raz. Rozmowa zacznie się od razu.','Гру можна відкрити, лише якщо тобі є 18 років.':'Gra jest dostępna tylko dla osób pełnoletnich.'},
- en:{'Обери співрозмовника':'Choose your companion','Лише один раз. Відеорозмова почнеться відразу.':'Just once. The video call starts immediately.','Гру можна відкрити, лише якщо тобі є 18 років.':'You must be 18 or older to play.'}};
+ en:{'Модель Rocketbox поки недоступна':'The Rocketbox model is not available yet','Обери співрозмовника':'Choose your companion','Лише один раз. Відеорозмова почнеться відразу.':'Just once. The video call starts immediately.','Гру можна відкрити, лише якщо тобі є 18 років.':'You must be 18 or older to play.'}};
 function selected(gender,language){
  const value=gender==='male'?'male':'female';
  return {...initialAvatar,gender:value,hair:value==='male'?'crop':'bob',outfit:'sport',name:personaFor(value,language).name};
 }
 function App(){
  const prefs=preferences(read('preferences',{}));
- const lang=uiLanguage(prefs.language,navigator.languages);
+ const {language:lang,rocketbox}=callOptions(location.search);
  const saved=read('avatar',null);
  const [gender,setGender]=useState(()=>['female','male'].includes(saved?.gender)?saved.gender:null);
  const [denied,setDenied]=useState(()=>read('ageDenied',false));
@@ -44,12 +45,15 @@ function App(){
  },[]);
  const reject=useCallback(()=>{
    const line=declineLine[lang]??declineLine.uk;
+   const output=readCallOutput(window.localStorage);
+   if(isCallMuted(output)){setDeclined(line);setIncoming(false);return;}
+   const volume=output.volume/100;
    if(lang==='uk'&&typeof Audio==='function'){
      const audio=new Audio(gender==='male'?markoDecline:miraDecline);
-     declineAudio.current=audio;
-     const fallback=()=>{if(declineAudio.current===audio){declineAudio.current=null;speakLine(line,lang,{companion:gender})}};
+     declineAudio.current=audio;audio.volume=volume;
+     const fallback=()=>{if(declineAudio.current===audio){declineAudio.current=null;speakLine(line,lang,{companion:gender,volume})}};
      try{Promise.resolve(audio.play()).catch(fallback)}catch{fallback()}
-   }else speakLine(line,lang,{companion:gender});
+   }else speakLine(line,lang,{companion:gender,volume});
    setDeclined(line);setIncoming(false);
  },[gender,lang]);
  const answer=useCallback(tap=>{
@@ -87,7 +91,7 @@ function App(){
          <img src={portraitSource(avatar)} alt=""/><span>{avatar.name}<ArrowRight size={17} aria-hidden="true"/></span>
        </button>})}
      </div>
-   </main>:incoming?<IncomingCall avatar={selected(gender,lang)} language={lang} onAnswer={answer} onReject={reject}/>:<VideoCall avatar={selected(gender,lang)} Room={Room} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio} initialDecline={declined} stopDecline={stopDecline}/>}
+   </main>:incoming?<IncomingCall avatar={selected(gender,lang)} language={lang} onAnswer={answer} onReject={reject}/>:<VideoCall avatar={selected(gender,lang)} Room={Room} rocketbox={rocketbox} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio} initialDecline={declined} stopDecline={stopDecline}/>}
    {notice&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
  </>;
 }
