@@ -22,3 +22,7 @@ EdgeSpeaker is a reference only; no EdgeSpeaker, Whisper, WebLLM or HeadTTS clie
 ## Rocketbox cast
 
 `public/avatars/mira-rb.glb` and `public/avatars/marko-rb.glb` derive from the highest-poly facial exports of `Female_Adult_08` and `Male_Adult_02` in [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9), © 2020 Microsoft, [MIT](../public/avatars/licenses/Microsoft-Rocketbox-MIT.txt). The included HeadBox facial shapes are the editions released in those Microsoft FBXs; no separately sourced Unity or Maya files are redistributed. The GLBs were converted with Blender for TalkingHead.
+
+### Rocketbox motion capture
+
+`public/anims/{mira,marko}-rb-mocap-*.glb` are rotation-only Blender retargets from the [Microsoft Rocketbox animation library](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations), covered by the same [Microsoft MIT notice](../public/avatars/licenses/Microsoft-Rocketbox-MIT.txt). The pinned FBX sources, time windows, and checksums are recorded in the [motion provenance audit](../status/review/face-life/rocketbox-mocap-source-audit.json).

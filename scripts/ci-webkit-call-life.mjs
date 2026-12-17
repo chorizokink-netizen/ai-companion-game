@@ -24,7 +24,7 @@ try{
   // assertions; the real WASM audio and its timing have their own test.
   await page.route(url=>url.origin===new URL(site).origin&&url.pathname.startsWith(new URL('voice/',site).pathname),
     route=>route.fulfill({status:200,body:'unavailable in motion fixture'}));
-  // This fixture verifies the ordinary greeting and wave, independent of CI run time.
+  // This fixture verifies the ordinary greeting and unobstructed face, independent of CI run time.
   await page.addInitScript(()=>{Date.prototype.getHours=()=>12});
   const errors=[];
   page.on('pageerror',error=>errors.push(String(error)));
@@ -69,14 +69,17 @@ try{
   for(const [line,mood,gesture,shot] of callLifeLines){
     await submit(line);
     if(mood)await expect(face,line).toHaveAttribute('data-head-mood',mood);
-    if(gesture)await expect(face).toHaveAttribute('data-head-gesture',gesture);
+    if(gesture)await expect(face).not.toHaveAttribute('data-head-gesture',gesture);
     if(shot){
       if(!process.env.CALL_LIFE_URL && ['surprised','thinking'].includes(mood)){
-        await expect.poll(()=>frame.evaluate(el=>el.__callExpression?.browInnerUp??0)).toBeGreaterThan(.13);
+        expect(await frame.evaluate(el=>Math.max(...(el.__callFaceLife?.brows??[0])))).toBeLessThanOrEqual(.25);
       }
       if(gesture==='wave'||gesture==='shrug'){
-        if(!process.env.CALL_LIFE_URL)await expect.poll(()=>frame.evaluate(el=>el.__callExpression?.view)).toBe('head');
-        await delay(gesture==='wave'?630:260);
+        // A short reply must not immediately launch a hand gesture.
+        if(!process.env.CALL_LIFE_URL){
+          await expect.poll(()=>frame.evaluate(el=>el.__callExpression?.view)).toBe('head');
+          expect(await frame.evaluate(el=>el.__callFaceLife?.motion?.accent??null)).toBe(null);
+        }
       }
       await page.screenshot({path:shots+'/'+shot+'.png',scale:'css',style:'#clean-call-controls{visibility:hidden}'});
     }

@@ -50,22 +50,21 @@ try{
    await expect(page.locator('.call-portrait:visible').first()).toHaveAttribute('src',new RegExp('/posters/rocketbox/'+cast+'-'));
    await expect(page.locator('[data-avatar-variant="rb"][data-avatar-ready="true"] canvas')).toBeVisible({timeout:45000});
    assert.deepEqual(models.map(p=>p.split('/').at(-1)),[cast+'-rb.glb']);
-   // Delay the first tap until the mug is up. This replays the previously
-   // silent greeting after 20 seconds and must interrupt the sip immediately.
-   await page.waitForFunction(()=>window.idleAudit.at(-1)?.cup===true,{},{timeout:65000});
+   // An open call should remain unblocked well past the former mug onset.
+   await page.waitForTimeout(22_000);
    await surface.tap();
    await page.waitForFunction(()=>window.fixtureVoices.some(x=>x.end),{},{timeout:9000});
    const evidence=await page.evaluate(start=>{
      const frames=window.idleAudit;
      const voice=window.fixtureVoices.find(v=>v.end);
-     return {firstCup:frames.find(f=>f.cup)?.now-start,
+     return {anyCup:frames.some(f=>f.cup),
        earlyCup:frames.some(f=>f.now-start<19_750&&f.cup),
        speakCup:frames.some(f=>f.cup&&(f.greeting||f.speaking||f.now>=voice.start&&f.now<=voice.end)),
        voicedGreeting:voice.text,frames:frames.length};
    },started);
    assert.equal(evidence.earlyCup,false);
    assert.equal(evidence.speakCup,false,JSON.stringify(evidence));
-   assert(evidence.firstCup>=19750);
+   assert.equal(evidence.anyCup,false);
    assert.match(evidence.voicedGreeting,/привіт|вечір|ніч|тих|пізно|не спиться/iu);
    if(!await button('Завершити дзвінок').isVisible())await surface.tap();
    await expect(page.getByRole('button',{name:'Кімната',exact:true})).toBeVisible();
