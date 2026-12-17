@@ -11,8 +11,9 @@ export function photoArchiveLabel(lang){return (copy[lang]??copy.uk)[0]}
 function Credit({photo,lang,links=false}){
  if(!photo.license)return null;
  const [, , , ,source]=(copy[lang]??copy.uk);
+ const edited={uk:'кадровано й тоновано',en:'cropped and color graded',pl:'kadrowane i tonowane'}[lang]??'кадровано й тоновано';
  return <figcaption className="call-photo-credit">
-   {photo.author} · {links?<><a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.license}</a> · <a href={photo.source} target="_blank" rel="noopener noreferrer">{source}</a></>:photo.license}
+   {photo.author} · {links?<><a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.license}</a> · <a href={photo.source} target="_blank" rel="noopener noreferrer">{source}</a>{photo.edited?' · '+edited:''}</>:photo.license}
   </figcaption>;
 }
 export function PhotoArchiveButton({count,lang,onClick}){
@@ -44,6 +45,7 @@ export function CallPhotos({photos,peek,viewer,lang,onView,onClose,onError}){
     onCancel={e=>{e.preventDefault();onClose()}} onClose={onClose}>
     <header>
       <h2 id="call-photo-title">{current?photoName(current.key,lang):history}</h2>
+      {current&&<button type="button" aria-label={history} onClick={()=>onView('history')}><Images size={18} aria-hidden="true"/></button>}
       <button ref={close} type="button" aria-label={closeLabel} onClick={onClose}><X size={23} aria-hidden="true"/></button>
     </header>
     {current?<figure className="call-photo-full-content" data-photo-full={current.key}

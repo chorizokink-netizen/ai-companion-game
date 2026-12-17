@@ -1,3 +1,4 @@
+import {lifePhotoAssets} from './call-photo-life.js';
 export const PHOTO_COOLDOWN=150_000;
 export const PHOTO_PEEK_MS=4500;
 const commons=Object.freeze({
@@ -6,6 +7,7 @@ const commons=Object.freeze({
  forest:'File:Waterfall in autumn (Unsplash).jpg',
 });
 const photoAsk=/(?<!\p{L})(?:покажи(?: мені)?|скинь|надішли|пришли|(?:можеш|можна) (?:скинути|надіслати|показати|зробити)|зроби (?:фото|знімок)|show me|send (?:me )?(?:a )?(?:photo|picture)|take (?:a )?selfie|pokaż|wyślij)(?!\p{L})/iu;
+export const wantsPhotoHistory=input=>/^(?:покажи|відкрий) (?:мені )?(?:історію фото|фото (?:цього )?дзвінка)[.!? ]*$/iu.test(String(input??'').trim());
 const photoNoun=/(?<!\p{L})(?:фото|селфі|знімок|photo|picture|selfie|zdjęcie)(?!\p{L})/iu;
 export function callPhotoIntent(input){
  const text=String(input??'').normalize('NFKC').trim().toLowerCase();
@@ -22,10 +24,10 @@ export function callPhotoIntent(input){
   window:/(?<!\p{L})(?:вікн\p{L}*|window|okno)(?!\p{L})/iu,
   dinner:/(?<!\p{L})(?:вечер\p{L}*|снідан\p{L}*|обід\p{L}*|dinner|kolacj\p{L}*)(?!\p{L})/iu,
  };
- if(ask)for(const [key,re] of Object.entries(topics))if(re.test(text))return {key,ask};
- if(/^(?:як\p{L}* (?:в тебе |у тебе )?погод|що за вікном|what.s the weather|jaka pogoda)/iu.test(text))return {key:'window',ask};
- if(/^(?:що (?:у |в )?тебе на (?:вечерю|обід)|що готуєш|what are you cooking)/iu.test(text))return {key:'dinner',ask};
- if(/^(?:що (?:ти )?(?:зараз )?читаєш|what are you reading|co czytasz)/iu.test(text))return {key:'book',ask};
+ if(ask)for(const [key,re] of Object.entries(topics))if(re.test(text))return {key,ask,life:true};
+ if(/^(?:як\p{L}* (?:в тебе |у тебе )?погод|що за вікном|what.s the weather|jaka pogoda)/iu.test(text))return {key:'window',ask,life:true};
+ if(/^(?:що (?:у |в )?тебе на (?:вечерю|обід)|що готуєш|what are you cooking)/iu.test(text))return {key:'dinner',ask,life:true};
+ if(/^(?:що (?:ти )?(?:зараз )?читаєш|what are you reading|co czytasz)/iu.test(text))return {key:'book',ask,life:true};
  if(/^(?:що (?:ти )?(?:зараз )?робиш|чим (?:ти )?займаєшся|what are you doing|co robisz|покажи[.!? ]*$)/iu.test(text))return {key:'selfie',ask};
  if(ask&&/^(?:(?:будь ласка[ ,]+)?(?:скинь|надішли|пришли|покажи|зроби|(?:можеш|можна) (?:скинути|надіслати|показати|зробити))(?: мені)? (?:своє |якесь |одне )?(?:фото|селфі|знімок)|(?:send (?:me )?|show me )(?:a )?(?:photo|picture)|(?:pokaż|wyślij) (?:mi )?zdjęcie)[,.!? ]*(?: будь ласка[.!]?)?$/iu.test(text))return {key:'selfie',ask};
  if(ask&&photoNoun.test(text))return {key:'unsupported',ask};
@@ -109,6 +111,18 @@ export async function fetchCommonsPhoto(key,signal){
    if(!blob.size||blob.size>2_500_000)return null;
    const {src:remoteSource,...credit}=photo;
    return {blob,credit};
+ }catch{return null}
+}
+export async function fetchLifePhoto(key,signal){
+ if(!Object.hasOwn(lifePhotoAssets,key))return null;
+ const {path,...credit}=lifePhotoAssets[key];
+ try{
+   const deadline=AbortSignal.timeout(6500);
+   const options={signal:signal?AbortSignal.any([signal,deadline]):deadline,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'};
+   const reply=await fetch(new URL(path,document.baseURI),options);
+   if(!reply.ok||!/^image\/webp(?:;|$)/i.test(reply.headers.get('Content-Type')??''))return null;
+   const blob=await reply.blob();
+   return blob.size>0&&blob.size<360_000?{blob,credit}:null;
  }catch{return null}
 }
 export function loadPhoto(src,signal){

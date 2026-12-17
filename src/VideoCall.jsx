@@ -1,5 +1,5 @@
 import {CallPhotos,PhotoArchiveButton} from './CallPhotos.jsx';
-import {callPhotoIntent,fetchCommonsPhoto,loadPhoto,photoEligible,photoLine,PHOTO_PEEK_MS} from './call-photos.js';
+import {callPhotoIntent,fetchCommonsPhoto,fetchLifePhoto,wantsPhotoHistory,loadPhoto,photoEligible,photoLine,PHOTO_PEEK_MS} from './call-photos.js';
 import {REPLY_INHALE_MS} from './call-alive-details.js';
 import {CALL_CONTEXT_MESSAGES} from '../shared/call-history.mjs';
 import React,{Component,Suspense,memo,useCallback,useEffect,useMemo,useRef,useState} from 'react';
@@ -203,8 +203,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    let src;
    try{
      let credit,blob;
-     if(intent.remote){
-       const remote=await fetchCommonsPhoto(intent.key,signal);
+     if(intent.remote||intent.life){
+       const remote=await (intent.life?fetchLifePhoto:fetchCommonsPhoto)(intent.key,signal);
        if(!remote||!valid())return false;
        ({credit,blob}=remote);
      }else{
@@ -477,14 +477,20 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const x=event.clientX-box.left,y=event.clientY-box.top;
    return x>=0&&x<=52&&y>=0&&y<=68;
  }
- const cornerPointer=useRef(null);
+ const cornerPointer=useRef(null),photoHold=useRef(null);
  function surfaceDown(event){
    if(event.pointerType==='mouse'&&event.button!==0)return;
    event.currentTarget.setPointerCapture?.(event.pointerId);
-   if(diagnosticsCorner(event)&&event.isPrimary){cornerPointer.current={id:event.pointerId,x:event.clientX,y:event.clientY};return;}
+   if(diagnosticsCorner(event)&&event.isPrimary){photoHold.current=null;cornerPointer.current={id:event.pointerId,x:event.clientX,y:event.clientY};return;}
+   if(event.isPrimary&&!typing&&!wardrobe)photoHold.current={id:event.pointerId,x:event.clientX,y:event.clientY,at:performance.now()};
+   else photoHold.current=null;
    orbit.current.down(event.pointerId,event.clientX,event.clientY,performance.now());
  }
- function surfaceMove(event){orbit.current.move(event.pointerId,event.clientX,event.clientY,performance.now())}
+ function surfaceMove(event){
+   const hold=photoHold.current;
+   if(hold?.id===event.pointerId&&Math.hypot(event.clientX-hold.x,event.clientY-hold.y)>12)photoHold.current=null;
+   orbit.current.move(event.pointerId,event.clientX,event.clientY,performance.now());
+ }
  function surfaceEnd(event,cancelled=false){
    if(event.pointerType==='mouse'&&event.button!==0&&!cancelled)return;
    const corner=cornerPointer.current;
@@ -496,6 +502,17 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        if(cornerTap.current.count===3){cornerTap.current.count=0;flushSync(()=>setDiagnostics(value=>!value));}
      }else cornerTap.current.count=0;
      return;
+   }
+   const hold=photoHold.current;
+   if(hold?.id===event.pointerId){
+     photoHold.current=null;
+     if(!cancelled&&performance.now()-hold.at>=650&&Math.hypot(event.clientX-hold.x,event.clientY-hold.y)<=12){
+       orbit.current.end(event.pointerId,event.clientX,event.clientY,performance.now(),true);
+       activateAudio();closeControls();
+       const line={uk:'Скинь фото',en:'Send me a photo',pl:'Wyślij mi zdjęcie'}[language]??'Скинь фото';
+       void sendRef.current(line,false,{source:'gesture'});
+       return;
+     }
    }
    if(!cancelled)activateAudio();
    const action=orbit.current.end(event.pointerId,event.clientX,event.clientY,performance.now(),cancelled);
@@ -530,7 +547,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      if(!waitFor){captionTiming.current=null;setSpokenCaption(null);}
      if(!blocked){c.farewellTopic=farewellTopic(phrase)||c.farewellTopic;c.farewellSafe=true;}
      else c.farewellSafe=false;
-     clearTimeout(humanTimer.current);setHumanCaption(blocked?'':phrase);
+     clearTimeout(humanTimer.current);setHumanCaption(blocked||timing?.source==='gesture'?'':phrase);
      if(!blocked)humanTimer.current=setTimeout(()=>setHumanCaption(''),3000);
    }
    const reflective=rocketbox&&!opening&&!blocked&&callReaction(phrase).mood==='thinking';
@@ -545,6 +562,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      });
    }:undefined;
    try{
+     if(!opening&&!blocked&&!c.quiet&&wantsPhotoHistory(phrase)){openPhoto('history');return;}
      const photo=!opening&&!blocked&&!c.quiet?callPhotoIntent(phrase):null;
      if(photo){
        const eligible=photoEligible(photo,c.lastPhoto??-Infinity,c.photoPending,performance.now());
@@ -995,7 +1013,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
     {(screen==='active'||farewell)?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} hairstyle={rocketbox?null:choice} onHairStatus={onHairStatus} room={room} roomHour={roomHour} onRoomStatus={onRoomStatus} rocketbox={rocketbox}/></Suspense></SceneGuard>:fallback}
     {screen==='active'&&<button ref={surface} type="button" className="video-call-surface" aria-label={controlsLabel}
      aria-expanded={controls} aria-controls={controls?'clean-call-controls':undefined}
-     onPointerDown={surfaceDown} onPointerMove={surfaceMove} onPointerUp={e=>surfaceEnd(e)}
+     onContextMenu={event=>event.preventDefault()} onPointerDown={surfaceDown} onPointerMove={surfaceMove} onPointerUp={e=>surfaceEnd(e)}
      onPointerCancel={e=>surfaceEnd(e,true)} onLostPointerCapture={e=>surfaceEnd(e,true)}
      onClick={e=>{if(e.detail===0){activateAudio();if(wardrobe)closeControls();else showControls()}}}/>}
    </div>
@@ -1047,7 +1065,6 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
         {roomStatus!=='ready'&&<p role="status">{roomStatus==='loading'?roomLoading:roomError}</p>}
        </>}
       </div>}
-      {photos.length>0&&<PhotoArchiveButton count={photos.length} lang={language} onClick={()=>openPhoto('history')}/>}
       {cameraError&&<p className="video-call-note" role="status">{t('Камера недоступна. Дзвінок продовжується без відео з твого боку.')}</p>}
       {typing&&<form className="video-call-form" onSubmit={typed}>
        <input autoFocus aria-label={t('Повідомлення під час дзвінка')} placeholder={t('Або напиши повідомлення…')} maxLength={800} value={input} onChange={e=>{setInput(e.target.value);markActivity();showControls()}}/>
