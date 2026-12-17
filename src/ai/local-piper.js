@@ -1,5 +1,6 @@
 import {commonPiperKind,commonPiperPhrases} from './piper-chunks.mjs';
 import {normalizePiperUkrainian} from './piper-uk-text.mjs';
+import {choosePiperStyle} from './piper-style.mjs';
 const greetings={
   female:new Map([['Привіт! Як до тебе звертатися?','day'],['Не спиться? Як до тебе звертатися?','night']]),
   male:new Map([['Привіт! Я Марко, а тебе як звати?','day'],['Не спиться? Я Марко, а тебе як звати?','night']]),
@@ -12,14 +13,15 @@ const baseUrl=()=>new URL(import.meta.env.BASE_URL,document.baseURI);
 export const hasLocalPiper=()=>typeof Worker==='function'&&typeof document!=='undefined'
   &&!globalThis.window?.Capacitor?.isNativePlatform?.();
 const cancelled=()=>new DOMException('Speech cancelled','AbortError');
-function firstVisitVoiceCache(base){
-  if(navigator.serviceWorker?.controller)return undefined;
+function voiceCacheName(base){
   try{
     const id=JSON.parse(document.getElementById('boot-plan').textContent).voiceId;
     if(/^[a-f0-9]{20}$/.test(id))return 'tykho-voice:'+base.pathname+':'+id;
   }catch{}
 }
-
+function firstVisitVoiceCache(base){
+  return navigator.serviceWorker?.controller?undefined:voiceCacheName(base);
+}
 
 function getWorker(){
   if(worker)return worker;
@@ -28,7 +30,7 @@ function getWorker(){
     const job=jobs.get(data?.id);
     if(worker!==w||!job)return;
     if(data.wave instanceof ArrayBuffer&&data.wave.byteLength>=44&&typeof data.part==='string')
-      job.chunk?.({wave:data.wave,text:data.part,source:'piper',index:data.index});
+      job.chunk?.({wave:data.wave,text:data.part,source:'piper',index:data.index,style:data.style,gap:data.gap});
     else if(data.ok===true)job.finish();
     else if(data.ok===false)job.finish(new Error('Local Ukrainian speech unavailable'));
   });
@@ -100,13 +102,28 @@ export function prefetchLocalGreeting(companion,lang='uk',night=false,{engine=tr
   }catch{}
 }
 
+/** Prime the worker before the incoming screen without delaying Answer. */
+export function prepareIncomingPiper(companion,lang='uk',{cacheOnly=false}={}){
+  if(lang!=='uk'||!hasLocalPiper())return;
+  if(!cacheOnly&&(companion==='male'||companion==='female')){warmLocalPiper(companion,lang);return}
+  try{
+    const base=baseUrl();
+    performance.mark('tykho:piper-prepare-start',{detail:{cacheOnly}});
+    getWorker().postMessage({type:'prepare',baseUrl:base.href,
+      cacheOnly,voiceCache:cacheOnly?voiceCacheName(base):firstVisitVoiceCache(base)});
+  }catch{}
+}
+
 /** Load one same-origin voice session asynchronously; never request or record speech here. */
 export function warmLocalPiper(companion,lang='uk'){
   if(lang!=='uk'||!hasLocalPiper())return;
   const cast=gender(companion);
   void greetingWave(cast,'day').catch(()=>{});
   if(!warmed.has(cast)){
-    const warm=request('warm',cast,undefined,{timeout:60_000}).catch(()=>{warmed.delete(cast)});
+    performance.mark('tykho:piper-warm-start',{detail:{cast}});
+    const warm=request('warm',cast,undefined,{timeout:60_000}).then(()=>{
+      performance.mark('tykho:piper-warm-ready',{detail:{cast}});
+    },()=>{warmed.delete(cast)});
     warmed.set(cast,warm);
     // Warm the tiny local acknowledgements without competing with initial ONNX download.
     void warm.then(()=>{
@@ -124,7 +141,7 @@ export async function streamLocalPiper(text,companion,signal,chunk){
     let wave;
     try{wave=await greetingWave(cast,kind)}catch{}
     if(signal?.aborted)throw cancelled();
-    if(wave){chunk({wave,text:normalized,source:'bundled',index:0});return}
+    if(wave){chunk({wave,text:normalized,source:'bundled',index:0,style:choosePiperStyle(normalized),gap:0});return}
   }
   await request('synthesize',cast,text,{signal,chunk});
 }

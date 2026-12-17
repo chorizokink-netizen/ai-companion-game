@@ -1,9 +1,9 @@
 import * as ort from 'onnxruntime-web/wasm';
+import {piperStyle,trimPiperLead} from './piper-style.mjs';
 
 export const PIPER_STEM='uk_UA-ukrainian_tts-medium';
 export const PIPER_MODEL=PIPER_STEM+'-q8.onnx';
 export const PIPER_RUNTIME='ort-wasm-simd-threaded';
-const NORMAL_SPEED=0.95;
 
 export function piperInputIds(text,map){
   // This voice is trained on lowercase, NFD Unicode codepoints, not eSpeak.
@@ -61,8 +61,9 @@ function sentences(text){
 }
 const tensor64=(values,dims)=>new ort.Tensor('int64',BigInt64Array.from(values,BigInt),dims);
 
-export async function synthesizePiper(engine,text,gender,isCanceled=()=>false){
+export async function synthesizePiper(engine,text,gender,isCanceled=()=>false,{style='neutral',trimLead=false}={}){
   const {session,config}=engine;
+  const profile=piperStyle(style);
   const sid=gender==='male'?config.speaker_id_map.mykyta:config.speaker_id_map.lada;
   const sampleRate=config.audio.sample_rate;
   const parts=sentences(text);
@@ -73,8 +74,8 @@ export async function synthesizePiper(engine,text,gender,isCanceled=()=>false){
     const ids=piperInputIds(sentence,config.phoneme_id_map);
     const input={
       input:tensor64(ids,[1,ids.length]),input_lengths:tensor64([ids.length],[1]),
-      scales:new ort.Tensor('float32',Float32Array.of(config.inference.noise_scale,
-        config.inference.length_scale/NORMAL_SPEED,config.inference.noise_w),[3]),
+      scales:new ort.Tensor('float32',Float32Array.of(config.inference.noise_scale*profile.noise,
+        config.inference.length_scale/profile.speed,config.inference.noise_w*profile.variation),[3]),
       sid:tensor64([sid],[1]),
     };
     let output;
@@ -83,8 +84,8 @@ export async function synthesizePiper(engine,text,gender,isCanceled=()=>false){
       const audio=output[session.outputNames[0]].data;
       if(!(audio instanceof Float32Array)||!audio.length||audio.length>sampleRate*40)
         throw new Error('Invalid Piper waveform');
-      chunks.push(audio.slice());
-      if(index+1<parts.length)chunks.push(new Float32Array(Math.round(sampleRate*0.16)));
+      chunks.push((trimLead?trimPiperLead(audio,sampleRate):audio).slice());
+      if(index+1<parts.length)chunks.push(new Float32Array(Math.round(sampleRate*profile.gap/1000)));
     }finally{
       for(const value of Object.values(input))value.dispose();
       if(output)for(const value of Object.values(output))value.dispose();

@@ -1,6 +1,7 @@
 import {speechTag} from './companion.js';
 import {nativePlugin} from './platform.js';
 import {hasLocalPiper,streamLocalPiper} from './local-piper.js';
+import {piperStyle} from './piper-style.mjs';
 import {idleSpeech, pcmSpeechLevel, primeVoiceContext, pronunciationEstimate, voiceContext} from './speech-level.js';
 
 const remove=handle=>Promise.resolve(handle?.remove()).catch(()=>{});
@@ -252,7 +253,7 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
   const controller=new AbortController();
   const samples=new Float32Array(512), state={source:'pcm',level:0};
   const queue=[];
-  let analyser,gain,source,release,timer,wake,done=false,failed=false,started=false;
+  let analyser,gain,source,release,timer,wake,done=false,failed=false,started=false,earliest=0;
   const notify=()=>{const fn=wake;wake=null;fn?.()};
   const abort=()=>task.cancel();
   const task={
@@ -279,7 +280,7 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
   void streamLocalPiper(line,companion,controller.signal,chunk=>{
     if(playback!==task)return;
     const buffer=ctx.decodeAudioData(chunk.wave.slice(0)).catch(()=>null);
-    queue.push({source:chunk.source,text:chunk.text,index:chunk.index,buffer});notify();
+    queue.push({source:chunk.source,text:chunk.text,index:chunk.index,style:chunk.style,gap:chunk.gap,buffer});notify();
   }).then(()=>{done=true;notify()},()=>{failed=true;done=true;notify()});
 
   void (async()=>{
@@ -303,7 +304,7 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
           await new Promise(resolve=>{wake=resolve});
           continue;
         }
-        const {buffer:decoded,source:kind,text,index}=queue.shift();
+        const {buffer:decoded,source:kind,text,index,style,gap}=queue.shift();
         const buffer=await decoded;
         if(playback!==task)return;
         if(!buffer||buffer.duration<=0||buffer.duration>25||ctx.state!=='running')
@@ -311,7 +312,8 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
         await new Promise(resolve=>{
           const node=ctx.createBufferSource();
           source=node;
-          node.buffer=buffer;node.playbackRate.value=rateScale;
+          const profile=piperStyle(style), playRate=rateScale*profile.pitch;
+          node.buffer=buffer;node.playbackRate.value=playRate;
           node.connect(analyser);
           release=()=>{
             clearTimeout(timer);
@@ -321,9 +323,11 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
           };
           try{
             node.onended=release;
-            const audioStart=ctx.currentTime;
+            const audioStart=Math.max(ctx.currentTime,earliest);
+            gain.gain.setValueAtTime(volume*profile.gain,audioStart);
             node.start(audioStart);
-            timer=setTimeout(release,buffer.duration*1000/rateScale+1250);
+            earliest=audioStart+buffer.duration/playRate+(gap??0)/1000;
+            timer=setTimeout(release,(audioStart-ctx.currentTime+buffer.duration/playRate)*1000+1250);
             if(!started){
               started=true;
               performance.mark('tykho:local-voice-start',{detail:{source:kind,cast:companion==='male'?'male':'female'}});
@@ -333,7 +337,7 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
             performance.mark('tykho:local-voice-chunk',{detail:{index,durationMs:buffer.duration*1000}});
             // Keep the clock, duration and decoded PCM used by the face.
             // The fourth arg is the text for this clip's own timing.
-            onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*rateScale,buffer.duration*1000,buffer,text);
+            onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*playRate,buffer.duration*1000,buffer,text);
           }catch(error){release?.();throw error}
         });
       }

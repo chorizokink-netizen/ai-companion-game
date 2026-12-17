@@ -5,6 +5,7 @@ import {incomingDelayMs,startIncomingRing} from './incoming-call.js';
 import {isNightCall} from './night-call.js';
 import {callOptions,isCallMuted,readCallOutput} from './call-experience.js';
 import {prefetchLocalGreeting,warmLocalPiper} from './ai/local-piper.js';
+import {fastPiperWarmup} from './ai/piper-warmup.mjs';
 import './incoming-call.css';
 
 const labels={
@@ -28,8 +29,11 @@ export function IncomingCall({avatar,language,onAnswer,onReject}){
    let ringing=true;
    const {rocketbox}=callOptions(location.search);
    if(!isCallMuted(readCallOutput(window.localStorage))){
-     if(rocketbox)prefetchLocalGreeting(avatar.gender,language,isNightCall(new Date().getHours()),{engine:false});
-     else warmLocalPiper(avatar.gender,language);
+     // Let an observed fast link warm speech during the ring, without
+     // starting a cold 20 MB transfer ahead of a slow or unmeasured face.
+     if(!rocketbox||fastPiperWarmup(performance.getEntriesByType('resource'),location.origin,performance.now()))
+       warmLocalPiper(avatar.gender,language);
+     else prefetchLocalGreeting(avatar.gender,language,isNightCall(new Date().getHours()),{engine:false});
    }
    void import('./TalkingHeadScene.jsx').then(scene=>{
      if(ringing)scene.warmCallAvatar(avatar.gender,rocketbox);
