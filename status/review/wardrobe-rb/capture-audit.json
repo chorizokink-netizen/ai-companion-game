@@ -1,0 +1,147 @@
+{
+  "client": "iPhone 13 viewport emulation (Chromium)",
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 3,
+  "casts": {
+    "mira": {
+      "tee": {
+        "file": "mira-tee.webp",
+        "draw": 75,
+        "dimensions": [
+          1170,
+          2532
+        ],
+        "requests": [],
+        "models": [
+          "mira-rb.glb"
+        ],
+        "sha256": "27eb5c17781c04037a2306037aad2cb216fbfe79e3906d12135dac038634703f"
+      },
+      "forest": {
+        "file": "mira-forest.webp",
+        "draw": 119,
+        "dimensions": [
+          1170,
+          2532
+        ],
+        "requests": [
+          "mira-forest.webp"
+        ],
+        "models": [
+          "mira-rb.glb"
+        ],
+        "sha256": "14f7f80097576784df99f102cd355e45cda6d05243ac319623cc7836319fdfa9"
+      },
+      "linen": {
+        "file": "mira-linen.webp",
+        "draw": 172,
+        "dimensions": [
+          1170,
+          2532
+        ],
+        "requests": [
+          "mira-forest.webp",
+          "mira-linen.webp"
+        ],
+        "models": [
+          "mira-rb.glb"
+        ],
+        "sha256": "3489c9af95ff7490595f4240e171edc4c758a088eee21da2471145f245b32f88"
+      },
+      "lounge": {
+        "file": "mira-lounge.webp",
+        "draw": 121,
+        "dimensions": [
+          1170,
+          2532
+        ],
+        "requests": [
+          "mira-lounge.webp"
+        ],
+        "models": [
+          "mira-rb.glb"
+        ],
+        "sha256": "61913c44efaa0defa7e5e787ac7a0ee919d390fbf63fbb949de5a64027ace3c1"
+      }
+    },
+    "marko": {
+      "tee": {
+        "file": "marko-tee.webp",
+        "draw": 68,
+        "dimensions": [
+          1170,
+          2532
+        ],
+        "requests": [],
+        "models": [
+          "marko-rb.glb"
+        ],
+        "sha256": "941780796a7b6c5f199dddb2a7c688b3990f81c1315d5e7b8a117aafd591d391"
+      },
+      "charcoal": {
+        "file": "marko-charcoal.webp",
+        "draw": 113,
+        "dimensions": [
+          1170,
+          2532
+        ],
+        "requests": [
+          "marko-charcoal.webp"
+        ],
+        "models": [
+          "marko-rb.glb"
+        ],
+        "sha256": "ebf526410898b25bd473e87b6216261ceb0863ba35c14edc214737d8fecd5309"
+      },
+      "check": {
+        "file": "marko-check.webp",
+        "draw": 166,
+        "dimensions": [
+          1170,
+          2532
+        ],
+        "requests": [
+          "marko-charcoal.webp",
+          "marko-check.webp"
+        ],
+        "models": [
+          "marko-rb.glb"
+        ],
+        "sha256": "0ca1a0c675727f391e8cda3d224101fd886a578c9af73a74d70e9a44cbc6ed49"
+      },
+      "lounge": {
+        "file": "marko-lounge.webp",
+        "draw": 74,
+        "dimensions": [
+          1170,
+          2532
+        ],
+        "requests": [
+          "marko-lounge.webp"
+        ],
+        "models": [
+          "marko-rb.glb"
+        ],
+        "sha256": "9032094485a0cd396bbc601113b97d8d1e6f599d50899c878d963aad3edce215"
+      }
+    }
+  },
+  "incomingSmoke": {
+    "environment": "production build, installed iPhone 13 browser profile",
+    "cases": [
+      "mira forest at 12",
+      "mira lounge at 23",
+      "marko check at 12",
+      "marko lounge at 23"
+    ],
+    "assertions": [
+      "matching transparent incoming art and active room",
+      "no swatch before answer",
+      "only selected swatch after answer",
+      "same active Rocketbox model"
+    ]
+  }
+}

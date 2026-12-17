@@ -11,6 +11,7 @@ import {Color,Euler,MeshLambertMaterial,Quaternion,Vector3} from 'three';
 import {createPortraitRender,portraitBudget} from './portrait-render.js';
 import {createPortraitLight,lightPortraitMaterial} from './portrait-light.js';
 import {createCallWardrobe} from './call-wardrobe.js';
+import {createRocketboxWardrobe} from './rocketbox-wardrobe-texture.js';
 import {callBackdrop,callRoomLighting} from './call-backdrop.js';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,LipsyncUk} from './ai/lipsync-uk.mjs';
@@ -823,9 +824,11 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        head.gestureTemplates['tykho-shrug']={...shoulderLift(head),'Head.rotation':{x:.014,y:0,z:-.038}};
        head.gestureTemplates['tykho-nod']={'Head.rotation':{x:.22,y:0,z:0}};
        }
-       if(!usesRocketbox)closet=createCallWardrobe({armature:head.armature,gender,portraitMaterial:makePortraitMaterial,
+       const outfitEvents={armature:head.armature,gender,
          onChange:key=>{if(active){setShownTop(key);latest.current?.onTopChange?.(key)}},
-         onError:key=>{if(active)latest.current?.onTopError?.(key)}});
+         onError:key=>{if(active)latest.current?.onTopError?.(key)}};
+       closet=usesRocketbox?createRocketboxWardrobe({...outfitEvents,renderer:head.renderer}):
+         createCallWardrobe({...outfitEvents,portraitMaterial:makePortraitMaterial});
        wardrobe.current=closet;
        api.setState(latest.current?.phase,latest.current?.reaction,waveOn);
        api.focus(1700);
@@ -892,6 +895,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
      <div className="call-phone-sensor" data-dark={night?'night':backdrop.variant==='day'?'day':'evening'} aria-hidden="true"/>}
    <div className="talking-head-canvas" ref={mount}/>
    {failed&&<p className="call-rb-status" role="status">{t(rocketbox?'Модель Rocketbox поки недоступна':'Не вдалося завантажити 3D-обличчя. Дзвінок триває.')}</p>}
-   <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={poster.current} {...posterBackdrop(poster.current,avatar)} onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>
+   <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={poster.current} {...posterBackdrop(poster.current,avatar,hour,shownRoom)} onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>
  </div>;
 }

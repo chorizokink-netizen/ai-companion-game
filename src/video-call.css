@@ -137,3 +137,4 @@ html[data-web-keyboard] .video-call-header{display:none}
 .call-mic-actions{display:grid;gap:8px;margin-top:18px}
 .call-mic-secondary{min-height:44px;border:1px solid #e4dcc24a;border-radius:12px;background:#23342e;color:inherit;font:inherit}
 .call-mic-dialog #call-mic-description{font-size:15px;line-height:1.55}
+.call-wardrobe-option img[data-rb-preview]{object-position:center 73%}

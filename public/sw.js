@@ -19,6 +19,7 @@ const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png',
 const absolute = file => new URL(file, root).href;
 const scripts = new Set(release.buildAssets.filter(path => path.endsWith('.js')));
 const posters = new Set(Object.values(release.callPosters??{}));
+const fabrics = new Set(Object.values(release.rocketboxTopTextures??{}));
 const backgrounds = new Set(paths.filter(path => path.endsWith('.webp')));
 const modelHash = url => {
   const key=url.href.slice(root.href.length);
@@ -256,10 +257,10 @@ self.addEventListener('fetch', event => {
   }
   // Serve other cached pages (like privacy.html) as themselves, never the game.
   // Other origin paths and game/server API traffic are never cached.
-  const model = isModel(url), background = backgrounds.has(path), poster = posters.has(path+url.search);
+  const model = isModel(url), background = backgrounds.has(path), poster = posters.has(path+url.search), fabric=fabrics.has(path+url.search);
   const splash = !url.search && /^splash\/iphone-(?:13|se|se-1)\.png$/.test(path);
   const script = !url.search && scripts.has(path);
-  if (url.href !== manifestUrl && !model && !poster && !splash && !script && !path.startsWith('assets/') && !paths.includes(path)) return;
+  if (url.href !== manifestUrl && !model && !poster && !fabric && !splash && !script && !path.startsWith('assets/') && !paths.includes(path)) return;
   const rocketboxHash=release.rocketboxHashes?.[path+url.search];
   const bypass=Boolean(rocketboxHash&&event.request.cache==='reload');
   const cached = caches.open(cacheName).then(async cache => ({cache, hit:bypass?null:await cache.match(event.request)}));
@@ -282,7 +283,7 @@ self.addEventListener('fetch', event => {
   const lookup = cached.then(async ({cache,hit}) => {
     if (hit) return {response:hit};
     const response = await fetch(event.request);
-    if ((model || background || poster || splash) && response.ok) {
+    if ((model || background || poster || fabric || splash) && response.ok && (!fabric || /image\/webp/i.test(response.headers.get('content-type')||''))) {
       // Hand back the response without waiting on the disk write.
       const copy=response.clone();
       const write=(async()=>{
