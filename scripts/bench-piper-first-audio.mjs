@@ -39,20 +39,9 @@ try{
           window.piperPlay=[];
           AudioBufferSourceNode.prototype.start=function(...args){
             const result=wave.apply(this,args);
-            if(this.buffer?.duration>.08){
-              const at=performance.now(), hz=this.buffer.sampleRate;
-              const rate=this.playbackRate.value||1, pcm=this.buffer.getChannelData(0);
-              const windowSize=Math.round(hz*.01);
-              let sustained=0,onset=null;
-              // Three 10 ms windows at RMS >= -50.5 dBFS, report their start.
-              for(let i=0;i+windowSize<=pcm.length;i+=windowSize){
-                let sum=0;
-                for(let j=i;j<i+windowSize;j++)sum+=pcm[j]*pcm[j];
-                sustained=sum/windowSize>=.003**2?sustained+1:0;
-                if(sustained===3){onset=(i-2*windowSize)/hz/rate*1000;break}
-              }
-              window.piperPlay.push({at,duration:this.buffer.duration,onset});
-            }
+            if(this.buffer?.duration>.08)window.piperPlay.push({
+              at:performance.now(),buffer:this.buffer,rate:this.playbackRate.value||1,
+            });
             return result;
           };
         },standalone);
@@ -91,12 +80,23 @@ try{
           assert.equal(played.cast,cast);
           const measurement=await page.evaluate(at=>{
             const sent=performance.getEntriesByName('test:send').at(-1).startTime;
-            const played=window.piperPlay.find(clip=>Math.abs(clip.at-at)<15);
-            return {delta:Math.round((played?.at??NaN)-sent),firstClipMs:Math.round((played?.duration??0)*1000),
-              onsetMs:played?.onset==null?null:Math.round(played.onset),
-              speechMs:played?.onset==null?null:Math.round(played.at-sent+played.onset)};
+            const played=window.piperPlay.findLast(clip=>clip.at>=sent&&clip.at<=at&&at-clip.at<100);
+            if(!played)return null;
+            // Do the PCM work *after* observing playback, never in the start hook.
+            const hz=played.buffer.sampleRate, pcm=played.buffer.getChannelData(0);
+            const windowSize=Math.round(hz*.01);
+            let sustained=0,onset=null;
+            for(let i=0;i+windowSize<=pcm.length;i+=windowSize){
+              let sum=0;
+              for(let j=i;j<i+windowSize;j++)sum+=pcm[j]*pcm[j];
+              sustained=sum/windowSize>=.003**2?sustained+1:0;
+              if(sustained===3){onset=(i-2*windowSize)/hz/played.rate*1000;break}
+            }
+            return {delta:Math.round(played.at-sent),firstClipMs:Math.round(played.buffer.duration*1000),
+              onsetMs:onset==null?null:Math.round(onset),
+              speechMs:onset==null?null:Math.round(played.at-sent+onset)};
           },played.at);
-          assert.ok(measurement.delta>=0&&measurement.firstClipMs>0,'measure real WAV scheduled, not worker-ready');
+          assert.ok(measurement&&measurement.delta>=0&&measurement.firstClipMs>0,'measure real WAV scheduled, not worker-ready');
           return measurement;
         };
         const cold=await run(prompt);
