@@ -81,7 +81,7 @@ try{
    expect(s.requests).toEqual([]);snapshots.push({avatar,selfie:true,archive:true,swipe:true,cooldown:true,requests:0});
    await done(s);
  }
- const objects=quick?[['cup','Покажи чашку']]:[['cup','Покажи чашку'],['book','Покажи книжку'],['guitar','Покажи гітару'],['window','Яка в тебе погода?'],['dinner','Що в тебе на вечерю?']];
+ const objects=quick?[['cup','Покажи чашку']]:[['cup','Покажи чашку'],['book','Покажи книжку'],['guitar','Покажи гітару'],['window','Яка в тебе погода?'],['dinner',handheld?'Покажи, що в тебе на вечерю':'Що в тебе на вечерю?']];
  for(const [key,request] of only?[]:objects){
    const s=await session(key==='guitar'?'Марко':'Міра',key==='window'?22:12);
    await s.text(request);

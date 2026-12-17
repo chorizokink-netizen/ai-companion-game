@@ -541,12 +541,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      });
    }:undefined;
    try{
-     if(blocked){
-       if(blocked.type==='underage'){stopCall();current.current.onUnderage();return}
-       captionFor(blocked.reply,lang,{crisis:blocked.type==='crisis',reaction:callReaction(phrase,blocked.reply,{blocked:true,crisis:blocked.type==='crisis'})});if(blocked.type!=='crisis')captionBegin(blocked.reply);return;
-     }
-     const target={...callConfig.current};
-     const photo=!opening&&!c.quiet?callPhotoIntent(phrase):null;
+     const photo=!opening&&!blocked&&!c.quiet?callPhotoIntent(phrase):null;
      if(photo){
        const eligible=photoEligible(photo,c.lastPhoto??-Infinity,c.photoPending,performance.now());
        // A slow image host must not hold up the character's voice. The same
@@ -570,6 +565,11 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
          return;
        }
      }
+     if(blocked){
+       if(blocked.type==='underage'){stopCall();current.current.onUnderage();return}
+       captionFor(blocked.reply,lang,{crisis:blocked.type==='crisis',reaction:callReaction(phrase,blocked.reply,{blocked:true,crisis:blocked.type==='crisis'})});if(blocked.type!=='crisis')captionBegin(blocked.reply);return;
+     }
+     const target={...callConfig.current};
      // A predictable night greeting works even with an older laptop server.
      // Once the caller speaks, continue using the configured server.
      if(target.url&&c.offlineUrl!==target.url&&!(opening&&c.night)){
