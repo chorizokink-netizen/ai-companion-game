@@ -29,3 +29,5 @@
 .incoming-progress i{height:100%;width:100%;display:block;background:#93d9aa;transform-origin:left;animation:incoming-fill 1.5s linear both}
 @keyframes incoming-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.incoming-progress{display:none}}
+
+.incoming-call[data-call-light=night] .incoming-photo{filter:brightness(.86)}

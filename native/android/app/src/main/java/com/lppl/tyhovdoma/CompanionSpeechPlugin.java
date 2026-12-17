@@ -301,7 +301,9 @@ public class CompanionSpeechPlugin extends Plugin {
             tts.setSpeechRate(Math.max(0.65F, Math.min(1.5F, call.getFloat("rate", 1.0F))));
             utteranceId = "companion-" + ++utteranceSequence;
             speechRequestId = call.getString("requestId", utteranceId);
-            int queued = tts.speak(call.getString("text"), TextToSpeech.QUEUE_FLUSH, null, utteranceId);
+            Bundle voiceParams = new Bundle();
+            voiceParams.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, Math.max(0F, Math.min(1F, call.getFloat("volume", 1.0F))));
+            int queued = tts.speak(call.getString("text"), TextToSpeech.QUEUE_FLUSH, voiceParams, utteranceId);
             if (queued != TextToSpeech.SUCCESS) throw new IllegalStateException("TTS queue unavailable");
             call.resolve();
         } catch (RuntimeException e) {

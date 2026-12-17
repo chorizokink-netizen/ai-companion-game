@@ -1,6 +1,7 @@
 import {preloadSelection} from './startup-preloads.js';
 import {fallbackPortrait,posterBackdrop,savedWardrobePortrait} from './call-poster.js';
 import {registerPwa} from './pwa.js';
+import {isNightCall} from './night-call.js';
 import {uiLanguage} from './ui/preferences.js';
 
 const copy={
@@ -29,6 +30,7 @@ async function start(){
   starting=true;performance.mark('tykho:boot-start');
   const c=renderCopy();
   $('entry-gate').hidden=true;
+  $('entry-splash').dataset.callLight=isNightCall(new Date().getHours())?'night':'normal';
   $('entry-splash').hidden=false;
   const previous=read('avatar',null);
   const saved=previous?{gender:previous.gender==='male'?'male':'female',hair:previous.gender==='male'?'crop':'bob',outfit:'sport'}:null;

@@ -16,6 +16,7 @@ html,body,#root{background:#191c18;color:#f1ddbd;min-height:100%}body{margin:0}
 }
 #entry-splash{position:fixed;inset:0;max-width:none;padding:0;overflow:hidden;background:#465550}
 #entry-splash .entry-image{position:absolute;inset:0;width:100%;height:100%;margin:0;object-position:center;border-radius:0;background-size:cover;background-position:center;background-repeat:no-repeat}
+#entry-splash[data-call-light=night] .entry-image{filter:brightness(.86)}
 #entry-splash .entry-brand,#entry-splash p{position:absolute;z-index:1;left:0;right:0;text-align:center;text-shadow:0 1px 5px #141a16}
 #entry-splash .entry-brand{top:max(18px,env(safe-area-inset-top))}
 #entry-splash p{bottom:max(18px,env(safe-area-inset-bottom))}

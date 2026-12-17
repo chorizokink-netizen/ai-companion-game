@@ -1,3 +1,4 @@
+import {isNightCall} from './night-call.js';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -282,16 +283,16 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
  const [shownTop,setShownTop]=useState('tee');
  const gender=avatar?.gender==='male'?'male':'female';
  const [fallbackHour]=useState(()=>new Date().getHours());
- const hour=roomHour??fallbackHour;
+ const hour=roomHour??fallbackHour,night=isNightCall(hour);
  const [roomDiagnostics]=useState(()=>import.meta.env.MODE==='review'&&window.__portraitProfileSettings?.hideRoom===true);
  const [shownRoom,setShownRoom]=useState(room);
  const backdrop=callBackdrop(gender,hour,shownRoom);
  const requested=callBackdrop(gender,hour,room);
  const pendingRoom=requested.id!==backdrop.id;
  const want=useRef(requested.id);want.current=requested.id;
- const roomLight=callRoomLighting(backdrop.id,__CALL_BACKGROUND_LIGHTING__);
+ const roomLight=callRoomLighting(backdrop.id,__CALL_BACKGROUND_LIGHTING__,night);
  const latestRoomLight=useRef(roomLight);latestRoomLight.current=roomLight;
- useLayoutEffect(()=>applyRoomLight.current?.(latestRoomLight.current),[backdrop.id]);
+ useLayoutEffect(()=>applyRoomLight.current?.(latestRoomLight.current),[backdrop.id,night]);
  const poster=useRef(null);
  if(!ready||failed)poster.current=wardrobePortrait(avatar,call?.top,hairstyle?.id,hour,shownRoom);
  useEffect(()=>{
@@ -437,7 +438,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        const shoulders=motionReview?['LeftArm','RightArm'].map(name=>head.armature.getObjectByName(name)):null;
        const probePoint=new Vector3();
        let blinkCount=0,wasBlinking=false;
-       let waved=false,waveOn=!idlePresentation,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
+       let waved=false,waveOn=!idlePresentation&&!night,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
        const radians=Math.PI/180;
        head.render=()=>{
          if(!active||!head.renderer||document.hidden||idleReviewDrawn||!initialWardrobeReady||(firstDraw&&(settings.holdFirstFrame||lastDrawPose===lastPose)))return;

@@ -95,3 +95,26 @@ test('WAV queue finishes once if Web Audio never emits ended',async t=>{
   assert.equal(stops,1);
   lateEnded();assert.equal(ended,1);
 });
+
+test('night wave attenuates audio and keeps visemes in source time',async t=>{
+ const prev=globalThis.window;
+ t.after(()=>{stopSpeech();globalThis.window=prev});
+ let context,speaker,gain;
+ globalThis.window={AudioContext:class{
+   constructor(){context=this}
+   state='running';currentTime=1;destination={};
+   async decodeAudioData(){return {duration:3}}
+   createAnalyser(){return {connect(){},disconnect(){}}}
+   createGain(){return gain={gain:{value:1},connect(){},disconnect(){}}}
+   createBufferSource(){return speaker={playbackRate:{value:1},connect(){},disconnect(){},start(){},stop(){}}}
+ }};
+ let ready;
+ const clock=await new Promise(resolve=>{
+   ready=speakLine('Не спиться?','uk',{wave:new ArrayBuffer(16),rateScale:.9,volume:.8,onAudioClock:resolve});
+ });
+ assert.equal(ready,true);
+ assert.equal(speaker.playbackRate.value,.9);
+ assert.equal(gain.gain.value,.8);
+ context.currentTime=2;
+ assert.equal(clock(),.9);
+});

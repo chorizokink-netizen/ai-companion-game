@@ -38,7 +38,9 @@ try{
  }
  browser=await (process.env.CALL_ENGINE==='chromium'?chromium:webkit).launch({env:browserEnv});
  for(const profile of profiles)for(const avatar of avatars){
-   const page=await browser.newPage({...devices[profile],...(screenshots?{viewport:{width:390,height:844}}:{}),locale:'uk-UA',serviceWorkers:'block'});
+   const page=await browser.newPage({...devices[profile],...(screenshots?{viewport:{width:390,height:844}}:{}),locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});
+   // This fixture verifies the ordinary greeting and wave, independent of CI run time.
+   await page.addInitScript(()=>{Date.prototype.getHours=()=>12});
    const errors=[],turns=[],audioStarts=[];
    const serverMic=process.env.CALL_SERVER_MIC==='1'||(profile==='iPhone SE'&&avatar!=='Міра');
    const remember=profile==='iPhone SE'&&avatar==='Марко';
