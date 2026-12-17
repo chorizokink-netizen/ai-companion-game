@@ -45,6 +45,8 @@ try{
    await expect(canvas).toBeVisible({timeout:60000});
    if(await button('Кімната').isVisible())await page.keyboard.press('Escape');
    if(shot){
+     await page.waitForTimeout(1100);
+     assert.equal(await page.evaluate(()=>performance.getEntriesByName('tykho:wave-hand-visible').length),0);
      const image=sharp(await page.screenshot({scale:'css'}));
      const {width,height}=await image.metadata();
      assert.deepEqual([width,height],[390,844]);

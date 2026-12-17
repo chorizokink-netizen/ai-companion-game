@@ -40,7 +40,7 @@ try{
  for(const profile of profiles)for(const avatar of avatars){
    const page=await browser.newPage({...devices[profile],...(screenshots?{viewport:{width:390,height:844}}:{}),locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});
    // This fixture verifies the ordinary greeting and wave, independent of CI run time.
-   await page.clock.setFixedTime(new Date('2026-12-17T12:00:00Z'));
+   await page.addInitScript(()=>{Date.prototype.getHours=()=>12});
    const errors=[],turns=[],audioStarts=[];
    const serverMic=process.env.CALL_SERVER_MIC==='1'||(profile==='iPhone SE'&&avatar!=='Міра');
    const remember=profile==='iPhone SE'&&avatar==='Марко';
