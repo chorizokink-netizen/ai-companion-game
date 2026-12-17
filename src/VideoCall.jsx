@@ -175,7 +175,6 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  function onGreetingDraw(){
    const c=call.current;
    if(c&&!isCallMuted(outputRef.current)){
-     clearTimeout(c.voiceWarmTimer);
      warmLocalPiper(avatar.gender,language);
    }
    const next=head.current;
@@ -526,7 +525,6 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    ++generation.current;queued.current=null;request.current?.abort();request.current=null;
    visemeRef.current=null;captionRef.current=null;browserSpeech.current=null;head.current?.stop();stopSpeech();controller.current?.end();stopCamera();
    const c=call.current;call.current=null;
-   clearTimeout(c?.voiceWarmTimer);
    if(c?.id&&c.config.url&&c.config.remember){
      const pending={url:c.config.url,done:null};
      pending.done=finishCall(c.config,c.id).catch(()=>{}).finally(()=>{if(lastSummary.current===pending)lastSummary.current=null});
@@ -548,11 +546,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    controller.current?.accept({microphone:false});
    if(!isCallMuted(outputRef.current)){
      prefetchLocalGreeting(avatar.gender,language,night);
-     // Fetch first, initialize after the 3D frame (or if the scene fails).
-     const c=call.current;
-     c.voiceWarmTimer=setTimeout(()=>{
-       if(call.current===c&&!isCallMuted(outputRef.current))warmLocalPiper(avatar.gender,language);
-     },5500);
+     warmLocalPiper(avatar.gender,language);
    }
    closeControls();setDiagnostics(false);cornerTap.current={at:-Infinity,count:0};cornerPointer.current=null;orbit.current=createCallOrbit();
    captionRef.current=null;setCaption(null);setInput('');setCameraError(false);setCamera('off');
