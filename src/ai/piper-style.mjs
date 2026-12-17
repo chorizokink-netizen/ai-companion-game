@@ -35,7 +35,7 @@ export function trimPiperLead(audio,hz){
   let peak=0;
   for(const sample of audio)if(Number.isFinite(sample))peak=Math.max(peak,Math.abs(sample));
   if(peak<.004)return audio;
-  const fine=.0012*peak, strong=.005*peak, scan=Math.min(audio.length,Math.round(hz*1.6));
+  const fine=.0012*peak, strong=.005*peak, scan=Math.min(audio.length,Math.round(hz*4));
   let quietStart=-1,loudStart=-1,run=0,lightRun=0;
   for(let i=0;i+windowSize<=scan;i+=windowSize){
     let energy=0;

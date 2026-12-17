@@ -24,3 +24,11 @@ test('trim keeps a quiet leading consonant and the PCM used by the face',()=>{
   const noPadding=audio.subarray(400);
   equal(trimPiperLead(noPadding,1000),noPadding);
 });
+
+test('trim removes an occasional two-second silent model lead-in',()=>{
+  const audio=new Float32Array(3000);
+  audio.fill(.25,1950,2470);
+  const clipped=trimPiperLead(audio,1000);
+  equal(clipped.byteOffset,1910*4);
+  equal(clipped.length,1090);
+});
