@@ -5,7 +5,7 @@ import {MessageCircle,Mic,MicOff,Phone,PhoneOff,PanelsTopLeft,Scissors,Send,Sett
 import {dialogueIntent} from '../server/dialogue-copy.mjs';
 import {createLocalDialogue,localNameSlot} from './ai/local-dialog.js';
 import {createVoiceCall} from './ai/voice-call.js';
-import {warmLocalPiper} from './ai/local-piper.js';
+import {prefetchLocalGreeting,warmLocalPiper} from './ai/local-piper.js';
 import {normalizePiperUkrainian} from './ai/piper-uk-text.mjs';
 import {transcribeCallWav} from './ai/call-stt.js';
 import {newCallId,finishCall,runCallTurn,unlockCallVoice,warmCall} from './ai/call-brain.js';
@@ -173,6 +173,11 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    else if(item?.at)next?.browserStart(item.text,item.lang,item.at);
  }
  function onGreetingDraw(){
+   const c=call.current;
+   if(c&&!isCallMuted(outputRef.current)){
+     clearTimeout(c.voiceWarmTimer);
+     warmLocalPiper(avatar.gender,language);
+   }
    const next=head.current;
    if(next&&!audioAllowed.current){
      next.silentGreeting(captionRef.current?.text??greeting[language],captionRef.current?.lang??language);
@@ -516,6 +521,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    ++generation.current;queued.current=null;request.current?.abort();request.current=null;
    visemeRef.current=null;captionRef.current=null;browserSpeech.current=null;head.current?.stop();stopSpeech();controller.current?.end();stopCamera();
    const c=call.current;call.current=null;
+   clearTimeout(c?.voiceWarmTimer);
    if(c?.id&&c.config.url&&c.config.remember){
      const pending={url:c.config.url,done:null};
      pending.done=finishCall(c.config,c.id).catch(()=>{}).finally(()=>{if(lastSummary.current===pending)lastSummary.current=null});
@@ -535,7 +541,15 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      localDialogue:createLocalDialogue(avatar.gender,window.localStorage,target.browserMemory),localActive:false,
      browserFact:target.browserMemory?loadLocalFact():null,lastActivity:performance.now(),lastPrompt:-Infinity,promptCount:0,quiet:false,humanSpeaking:false};
    controller.current?.accept({microphone:false});
-   if(!isCallMuted(outputRef.current))warmLocalPiper(avatar.gender,language);
+   if(!isCallMuted(outputRef.current)){
+     prefetchLocalGreeting(avatar.gender,language,night);
+     // A regular Safari tab has no ring interval: keep the large model off
+     // the first 3D frame, with a fallback if the renderer never appears.
+     const c=call.current;
+     c.voiceWarmTimer=setTimeout(()=>{
+       if(call.current===c&&!isCallMuted(outputRef.current))warmLocalPiper(avatar.gender,language);
+     },5500);
+   }
    closeControls();setDiagnostics(false);cornerTap.current={at:-Infinity,count:0};cornerPointer.current=null;orbit.current=createCallOrbit();
    captionRef.current=null;setCaption(null);setInput('');setCameraError(false);setCamera('off');
    setConnection(target.url?'checking':'unset');setWaiting(false);setStreamTalking(false);setStarted(Date.now());

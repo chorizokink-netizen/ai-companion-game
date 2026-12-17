@@ -84,6 +84,11 @@ function greetingWave(cast,kind){
   return greetingCache.get(key);
 }
 
+/** Warm only the small exact greeting while the first 3D frame is pending. */
+export function prefetchLocalGreeting(companion,lang='uk',night=false){
+  if(lang==='uk'&&hasLocalPiper())void greetingWave(gender(companion),night?'night':'day').catch(()=>{});
+}
+
 /** Load one same-origin voice session asynchronously; never request or record speech here. */
 export function warmLocalPiper(companion,lang='uk'){
   if(lang!=='uk'||!hasLocalPiper())return;
