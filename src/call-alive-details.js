@@ -105,6 +105,9 @@ export function createCallLifeRig(armature,eyes,hair,male){
  const head=armature.getObjectByName('Head');
  const neck=armature.getObjectByName('Neck');
  const savedH=new Quaternion(),savedN=new Quaternion(),q=new Quaternion();
+ const chest=armature.getObjectByName('Spine1');
+ const breathing=[chest,neck,armature.getObjectByName('LeftArm'),armature.getObjectByName('RightArm')]
+   .filter(Boolean).map(bone=>({bone,rest:new Vector3()}));
  const axisEuler=new Euler(0,0,0,'YXZ'),sampleEuler=new Euler(0,0,0,'YXZ');
  const lens=new Vector3(),ray=new Vector3();
  const savedEyes=eyes.map(eye=>({eye,saved:new Quaternion(),rest:eye.quaternion.clone()}));
@@ -113,37 +116,55 @@ export function createCallLifeRig(armature,eyes,hair,male){
  return {
    prepare:(now,t)=>clock.prepare(now,t),cancel:()=>clock.cancel(),
    reset(){clock.reset();zeroHair()},
-   draw(now,phase,view,camera,face,reduced,setChest,render,probe){
+   draw(now,phase,view,camera,face,reduced,render,probe){
      if(!head||!neck)return render();
      const preview=sampleEuler.setFromQuaternion(head.quaternion,'YXZ');
      // Include this frame's orbit follow in the driver; unlike camera shake,
      // head/mocap motion produces physical lag in the bound hair vertices.
      const s=clock.sample(now,phase,view,preview.y,preview.x,reduced);
      hair.value.set(s.hairYaw,s.hairPitch);
-     setChest(s.breath);
-     if(!s.gaze||reduced){probe?.(s);return render()}
-     savedH.copy(head.quaternion);savedN.copy(neck.quaternion);
-     turn(neck,-s.headPitch*.20,s.headYaw*.20);
-     turn(head,-s.headPitch*.80,s.headYaw*.80);
-     const natural=1-(face?.expression?.gaze??0);
-     const ex=0.11*((face?.yaw??0)*natural+(face?.expression?.yaw??0));
-     const ey=0.12*((face?.pitch??0)*natural+(face?.expression?.pitch??0));
-     head.worldToLocal(lens.copy(camera.position));
-     for(const {eye,saved,rest} of savedEyes){
-       saved.copy(eye.quaternion);
-       ray.copy(lens).sub(eye.position);
-       const y=bound(Math.atan2(ray.x,ray.z)+ex,-.53,.53);
-       const x=bound(Math.atan2(-ray.y,Math.hypot(ray.x,ray.z))+ey,-.40,.37);
-       eye.quaternion.copy(q.setFromEuler(axisEuler.set(x,y,0,'YXZ')));
-       // Preserve the model's small per-eye roll, but not its baked forward
-       // pitch (the lens solution above already provides the pitch).
-       eye.quaternion.multiply(q.setFromEuler(axisEuler.set(0,0,2*rest.z,'YXZ')));
-       s.eyeYaw=y;s.eyePitch=x;
+     // Apply the already-eased breath directly to this draw. Feeding it back
+     // through TalkingHead's next update misses the pre-WAV beat on slow frames.
+     const expanding=s.breath>0;
+     if(expanding){
+       const amount=s.breath*.73/20;
+       const bx=1+amount,by=1+amount*.5,bz=1+amount*3;
+       for(const {bone,rest} of breathing){
+         rest.copy(bone.scale);
+         if(bone===chest)bone.scale.set(rest.x*bx,rest.y*by,rest.z*bz);
+         else bone.scale.set(rest.x/bx,rest.y/by,rest.z/bz);
+       }
      }
-     try{probe?.(s);return render()}
-     finally{
-       head.quaternion.copy(savedH);neck.quaternion.copy(savedN);
-       for(const {eye,saved} of savedEyes)eye.quaternion.copy(saved);
+     let turned=false;
+     try{
+       if(s.gaze&&!reduced){
+         savedH.copy(head.quaternion);savedN.copy(neck.quaternion);
+         for(const {eye,saved} of savedEyes)saved.copy(eye.quaternion);
+         turned=true;
+         turn(neck,-s.headPitch*.20,s.headYaw*.20);
+         turn(head,-s.headPitch*.80,s.headYaw*.80);
+         const natural=1-(face?.expression?.gaze??0);
+         const ex=0.11*((face?.yaw??0)*natural+(face?.expression?.yaw??0));
+         const ey=0.12*((face?.pitch??0)*natural+(face?.expression?.pitch??0));
+         head.worldToLocal(lens.copy(camera.position));
+         for(const {eye,rest} of savedEyes){
+           ray.copy(lens).sub(eye.position);
+           const y=bound(Math.atan2(ray.x,ray.z)+ex,-.53,.53);
+           const x=bound(Math.atan2(-ray.y,Math.hypot(ray.x,ray.z))+ey,-.40,.37);
+           eye.quaternion.copy(q.setFromEuler(axisEuler.set(x,y,0,'YXZ')));
+           // Preserve the model's small per-eye roll, but not its baked forward
+           // pitch (the lens solution above already provides the pitch).
+           eye.quaternion.multiply(q.setFromEuler(axisEuler.set(0,0,2*rest.z,'YXZ')));
+           s.eyeYaw=y;s.eyePitch=x;
+         }
+       }
+       probe?.(s);return render();
+     }finally{
+       if(turned){
+         head.quaternion.copy(savedH);neck.quaternion.copy(savedN);
+         for(const {eye,saved} of savedEyes)eye.quaternion.copy(saved);
+       }
+       if(expanding)for(const {bone,rest} of breathing)bone.scale.copy(rest);
      }
    }
  };

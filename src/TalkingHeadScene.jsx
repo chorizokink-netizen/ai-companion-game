@@ -608,14 +608,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        if(animateDetails)details=createCallLifeRig(head.armature,[head.objectLeftEye,head.objectRightEye],hairInertia,gender==='male');
        const chest=animateDetails?head.armature.getObjectByName('Spine1'):null;
        const lifeProbe=import.meta.env.MODE==='review'&&settings.aliveProbe?s=>{head.renderer.domElement.__callAlive={...s,chestDepth:chest?.scale.z,at:performance.now()};}:null;
-       let lastChest=-1;
-       const setChest=value=>{
-         if(Math.abs(value-lastChest)>.009||(value===0&&lastChest!==0)){
-           const breath=head.mtAvatar.chestInhale;
-           if(breath){breath.realtime=value*.73;breath.needsUpdate=true;}
-           lastChest=value;
-         }
-       };
        if(usesRocketbox)mocap=createCallMocap({armature:head.armature,gender,
          reduced:()=>reduceMotion.matches,
          onPose:import.meta.env.MODE==='review'?pose=>{node.__callMocap=pose;}:null});
@@ -717,7 +709,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          let drew;
          if(mocap){
            mocap.step(now,actualPhase,allowMocap);
-           const afterMocap=details&&firstDraw?()=>throughLens(()=>details.draw(now,actualPhase,orbit?.engaged?view:null,head.camera,bridge.current?.gestureMotion(),reduceMotion.matches,setChest,renderScene,lifeProbe)):drawScene;
+           const afterMocap=details&&firstDraw?()=>throughLens(()=>details.draw(now,actualPhase,orbit?.engaged?view:null,head.camera,bridge.current?.gestureMotion(),reduceMotion.matches,renderScene,lifeProbe)):drawScene;
            drew=mocap.draw(now,afterMocap,allowMocap);
          }else{
            // Legacy portraits retain their quieter idle path, but no mug.

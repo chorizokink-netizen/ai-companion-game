@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createCallLifeClock,GAZE_FOLLOW_MS,REPLY_INHALE_MS} from './call-alive-details.js';
+import {createCallLifeClock,createCallLifeRig,GAZE_FOLLOW_MS,REPLY_INHALE_MS} from './call-alive-details.js';
 
 test('eyes target orbit immediately, neck follows after 210ms, double tap centers',()=>{
  const clock=createCallLifeClock();
@@ -59,4 +59,22 @@ test('a second swipe after a settled turn still gives eyes a lead',()=>{
  }
  state=clock.sample(1900+GAZE_FOLLOW_MS,'idle',{yaw:-30,pitch:0},0,0,false);
  assert(state.headYaw<settled-.005);
+});
+
+test('the first pre-WAV render expands the torso immediately and restores the underlying pose',async()=>{
+ const {Bone,Group,Vector2,Vector3}=await import('three');
+ const armature=new Group(), chest=new Bone(),neck=new Bone(),head=new Bone();
+ chest.name='Spine1';neck.name='Neck';head.name='Head';
+ armature.add(chest);chest.add(neck);neck.add(head);
+ const rig=createCallLifeRig(armature,[],{value:new Vector2()},false);
+ rig.prepare(100,385);
+ const interrupted=Error('draw interrupted');
+ assert.throws(()=>rig.draw(340,'listening',null,{position:new Vector3(0,1.58,1)},
+  null,false,()=>{
+   assert(chest.scale.z>1.085);
+   assert(Math.abs(chest.scale.z*neck.scale.z-1)<1e-12);
+   throw interrupted;
+  }), error=>error===interrupted);
+ assert.deepEqual(chest.scale.toArray(),[1,1,1]);
+ assert.deepEqual(neck.scale.toArray(),[1,1,1]);
 });
