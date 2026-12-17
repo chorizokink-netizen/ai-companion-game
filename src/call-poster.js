@@ -6,8 +6,7 @@ const castFor=gender=>gender==='male'?'marko':'mira';
 const genderFor=avatar=>avatar?.gender==='male'?'male':'female';
 let embedded,versions;
 
-// Keep the existing inline cast portrait for daylight and offline fallback.
-// The full wardrobe matrix is for the default evening rooms.
+// Current default room/day portraits are embedded as the offline fallback.
 export function portraitSource(avatar){
   const gender=genderFor(avatar);
   if(!embedded){
@@ -20,23 +19,17 @@ export function callPosterPath(gender,top,hair,hour=19,room){
   const backdrop=callBackdrop(gender,hour,room);
   const outfit=validTop(gender,top);
   const style=callHairstyle(gender,hair)?.id??'default';
-  if(backdrop.room!=='default')
-    return outfit==='tee'&&style==='default'?'posters/'+backdrop.id+'-tee-default.webp':null;
-  if(backdrop.variant!=='evening')return null;
-  return 'posters/'+castFor(gender)+'-'+outfit+'-'+style+'.webp';
+  return 'posters/current/'+backdrop.id+'-'+outfit+'-'+style+'.webp';
 }
 
-export const callPosterFiles=Object.keys(callTops).flatMap(gender=>[
-  ...Object.keys(callTops[gender]).flatMap(outfit=>
-    [null,...callHairstyles[gender].map(hair=>hair.id)].map(hair=>callPosterPath(gender,outfit,hair))),
-  ...callRooms[gender].filter(({id})=>id!=='default').flatMap(({id})=>
-    [12,19].map(hour=>callPosterPath(gender,'tee',null,hour,id))),
-]);
+export const callPosterFiles=Object.keys(callTops).flatMap(gender=>
+  callRooms[gender].flatMap(({id})=>[12,19].flatMap(hour=>
+    Object.keys(callTops[gender]).flatMap(outfit=>
+      [null,...callHairstyles[gender].map(hair=>hair.id)].map(hair=>callPosterPath(gender,outfit,hair,hour,id))))));
 
 export function wardrobePortrait(avatar,top,hair,hour=new Date().getHours(),room){
   const gender=genderFor(avatar);
   const path=callPosterPath(gender,top,hair,hour,room);
-  if(!path)return portraitSource(avatar);
   if(!versions){
     try{versions=JSON.parse(document.getElementById('boot-plan').textContent).callPosters}catch{}
   }

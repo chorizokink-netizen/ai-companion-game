@@ -1,24 +1,24 @@
 import React,{useEffect,useRef} from 'react';
-import {Phone,Video} from 'lucide-react';
+import {Phone,PhoneOff,Video} from 'lucide-react';
 import {fallbackPortrait,posterBackdrop,savedWardrobePortrait} from './call-poster.js';
 import {incomingDelayMs,startIncomingRing} from './incoming-call.js';
 import './incoming-call.css';
 
 const labels={
- uk:['Вхідний відеодзвінок','Подзвонити','З’єднуємо…'],
- pl:['Przychodzące połączenie wideo','Połącz','Łączenie…'],
- en:['Incoming video call','Connect','Connecting…']
+ uk:['Вхідний відеодзвінок','Відповісти','Відхилити','З’єднуємо…'],
+ pl:['Przychodzące połączenie wideo','Odbierz','Odrzuć','Łączenie…'],
+ en:['Incoming video call','Answer','Decline','Connecting…']
 };
 
-export function IncomingCall({avatar,language,onAnswer}){
+export function IncomingCall({avatar,language,onAnswer,onReject}){
  const answered=useRef(false),cleanup=useRef(null);
- const [title,connect,connecting]=labels[language]??labels.uk;
+ const [title,connect,decline,connecting]=labels[language]??labels.uk;
  const src=savedWardrobePortrait(avatar);
- function answer(tap){
+ function settle(action){
    if(answered.current)return;
    answered.current=true;
    cleanup.current?.();
-   onAnswer(tap);
+   action();
  }
  useEffect(()=>{
    let timer=0,ringTimer=0,ring=()=>{};
@@ -26,7 +26,7 @@ export function IncomingCall({avatar,language,onAnswer}){
    function show(){
      stop();
      if(document.hidden||answered.current)return;
-     timer=setTimeout(()=>{if(!document.hidden)answer(false)},incomingDelayMs);
+     timer=setTimeout(()=>{if(!document.hidden)settle(()=>onAnswer(false))},incomingDelayMs);
      ringTimer=setTimeout(()=>{if(!answered.current&&!document.hidden)ring=startIncomingRing()},0);
    }
    const restored=event=>{if(event.persisted)show()};
@@ -50,10 +50,16 @@ export function IncomingCall({avatar,language,onAnswer}){
      <h1 id="incoming-name">{avatar.name}</h1>
    </header>
    <div className="incoming-actions">
-     <button type="button" onClick={()=>answer(true)}>
+     <div className="incoming-buttons">
+     <button type="button" onClick={()=>settle(()=>onAnswer(true))}>
        <span className="incoming-answer-icon"><Phone size={29} aria-hidden="true"/></span>
        <span>{connect}</span>
      </button>
+     <button type="button" onClick={()=>settle(onReject)}>
+       <span className="incoming-answer-icon incoming-decline-icon"><PhoneOff size={29} aria-hidden="true"/></span>
+       <span>{decline}</span>
+     </button>
+     </div>
      <div aria-hidden="true" className="incoming-progress"><i/></div>
      <p>{connecting}</p>
    </div>

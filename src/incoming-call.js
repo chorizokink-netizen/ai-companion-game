@@ -39,3 +39,5 @@ export function startIncomingRing(host=globalThis.window){
  }catch{}
  return stop;
 }
+
+export const declineLine={uk:"Добре, наберу пізніше.",pl:"Dobrze, zadzwonię później.",en:"Okay, I’ll call back later."};

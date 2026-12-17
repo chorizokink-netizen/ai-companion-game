@@ -19,8 +19,10 @@
 }
 .incoming-header h1{margin:0;font:500 clamp(44px,13vw,64px)/1 Georgia,serif;text-shadow:0 2px 20px #111f18}
 .incoming-actions{position:absolute;inset:auto 0 max(28px,calc(env(safe-area-inset-bottom) + 13px));display:grid;justify-items:center;gap:8px}
+.incoming-buttons{display:flex;justify-content:center;gap:clamp(10px,8vw,36px)}
 .incoming-actions button{display:grid;justify-items:center;gap:9px;color:inherit;background:none;border:0;padding:4px 12px;font:650 15px/1.15 system-ui;cursor:pointer}
 .incoming-answer-icon{display:grid;place-items:center;width:68px;height:68px;border:1px solid #8cdfae;border-radius:50%;background:#137044;box-shadow:0 0 0 7px #85d9ab21,0 6px 25px #0a231ba0}
+.incoming-decline-icon{background:#9b2636;border-color:#f5a3ad;box-shadow:0 0 0 7px #ed889b21,0 6px 25px #300e16a0}
 .incoming-actions button:focus-visible{outline:2px solid #f3de9c;outline-offset:7px;border-radius:14px}
 .incoming-actions p{margin:0;color:#d4e4db;font:500 12px/1.2 system-ui}
 .incoming-progress{width:64px;height:3px;overflow:hidden;border-radius:4px;background:#d5ecde40}

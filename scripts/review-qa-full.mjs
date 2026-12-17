@@ -8,14 +8,18 @@ const scenes={female:{avatar:'Міра',top:'sweater',hair:'low-ponytail',room:'
 const phrases=['Мене звати Олена','Я дуже втомилася','Ця робота забирає час','Мені сумно','Через дощ не вийшла надвір','Я люблю джаз','Пам’ятаєш, що я люблю?','Кіт заснув на стільці','Я зібрала робота','Як мене звати?'];
 const wantScreens=process.env.QA_SHOTS_390==='1';
 const selectedProfile=process.env.QA_PROFILE;
+const selectedMode=process.env.QA_MODE;
+const standalone=process.env.QA_PWA==='1';
 const browser=await webkit.launch(process.env.QA_PROXY?{proxy:{server:process.env.QA_PROXY}}:{});
 const results=[];
 try{
  for(const [profile,device,hour,period] of [['iphone13','iPhone 13',10,'day'],['iphone-se','iPhone SE',20,'evening']]){
   if(selectedProfile&&profile!==selectedProfile)continue;
   for(const mode of ['text','voice']){
+   if(selectedMode&&mode!==selectedMode)continue;
    const context=await browser.newContext({...devices[device],...(wantScreens?{viewport:{width:390,height:844},screen:{width:390,height:844}}:{}),locale:'uk-UA',timezoneId:'Europe/Warsaw',serviceWorkers:'allow'});
-   await context.addInitScript(()=>{
+   await context.addInitScript(standalone=>{
+    if(standalone)Object.defineProperty(navigator,'standalone',{configurable:true,value:true});
     let active,timer;
     window.qaSpoken=[];
     Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text}}});
@@ -35,7 +39,7 @@ try{
      current.onresult({resultIndex,results:current.results});
      return current.lang;
     };
-   });
+   },standalone);
    const errors=[],badResponses=[],api=[],replies=[];
    let page=await context.newPage();
    const fixed=new Date(`2026-12-17T${String(hour-1).padStart(2,'0')}:00:00Z`);
@@ -51,6 +55,7 @@ try{
    const caption=()=>page.locator('.video-call-caption p');
    const scene=()=>page.locator('[data-call-scene][data-avatar-ready=true]');
    const screenshot=async name=>{
+    if(process.env.QA_NO_SHOTS==='1')return;
     const dir=out+'/'+profile+'/'+mode;
     await mkdir(dir,{recursive:true});
     await page.screenshot({path:dir+'/'+name+'.png',scale:'css',timeout:15000});
@@ -108,7 +113,9 @@ try{
    const initial=profile==='iphone13'?'female':'male';
    const other=initial==='female'?'male':'female';
    await button(scenes[initial].avatar).tap();
-   await expect(caption()).toHaveText(/як (?:до тебе звертатися|звати)/iu);
+   if(standalone)await expect(page.locator('main[data-call-screen=incoming]')).toBeVisible();
+   await expect(page.locator('main[data-call-screen=active]')).toBeVisible({timeout:20000});
+   await expect(caption()).toHaveText(/як (?:до тебе звертатися|звати)/iu,{timeout:15000});
    await assertScene(initial);
    if(process.env.QA_BASELINE){
     const greeting=await page.evaluate(()=>window.qaSpoken[0]??null);
@@ -179,6 +186,13 @@ try{
    page=await context.newPage();
    await monitor(page);
    assert.ok((await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000}))?.ok());
+   if(standalone){
+    await expect(button('Відхилити')).toBeVisible();
+    const poster=page.locator('.incoming-photo');
+    const expected=scenes[other];
+    assert.ok((await poster.getAttribute('src')).includes('/posters/current/'+expected.backdrop+'-'+period+'-'+expected.top+'-'+expected.hair+'.webp'));
+    await expect.poll(()=>poster.evaluate(n=>n.complete&&n.naturalWidth>0)).toBe(true);
+   }
    await assertScene(other,true);
    await expect(caption()).toContainText('Олена');
    await screenshot('08-reopened');
@@ -197,6 +211,6 @@ try{
    results.push({profile,mode,replies,badResponses});
    await context.close();
   }
-  assert.deepEqual(results.at(-2).replies,results.at(-1).replies);
+  if(!selectedMode)assert.deepEqual(results.at(-2).replies,results.at(-1).replies);
  }
 }finally{await browser.close()}

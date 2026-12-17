@@ -1,10 +1,11 @@
-import React,{lazy,useCallback,useEffect,useState} from 'react';
+import React,{lazy,useCallback,useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowRight} from 'lucide-react';
 import {initialAvatar} from './content.js';
 import {portraitSource} from './call-poster.js';
 import {preloadSelection} from './startup-preloads.js';
 import {registerPwa,saveOfflineAvatar} from './pwa.js';
+import {speakLine} from './ai/voice.js';
 import {unlockCallVoice} from './ai/call-brain.js';
 import {trackAppViewport} from './ai/platform.js';
 import {preferences,uiLanguage} from './ui/preferences.js';
@@ -12,7 +13,9 @@ import {translate} from './ui/copy.js';
 import {personaFor} from '../shared/persona.mjs';
 import {VideoCall} from './VideoCall.jsx';
 import {IncomingCall} from './IncomingCall.jsx';
-import {isIPhoneHomeScreen} from './incoming-call.js';
+import {declineLine,isIPhoneHomeScreen} from './incoming-call.js';
+import miraDecline from './media/mira-decline-uk.mp3?url&no-inline';
+import markoDecline from './media/marko-decline-uk.mp3?url&no-inline';
 import './style.css';
 import './ui/a11y.css';
 const Room=lazy(()=>import('./TalkingHeadScene.jsx'));
@@ -33,6 +36,22 @@ function App(){
  const [notice,setNotice]=useState(false);
  const [openingAudio,setOpeningAudio]=useState(false);
  const [incoming,setIncoming]=useState(isIPhoneHomeScreen);
+ const [declined,setDeclined]=useState(null);
+ const declineAudio=useRef(null);
+ const stopDecline=useCallback(()=>{
+   const audio=declineAudio.current;declineAudio.current=null;
+   audio?.pause();
+ },[]);
+ const reject=useCallback(()=>{
+   const line=declineLine[lang]??declineLine.uk;
+   if(lang==='uk'&&typeof Audio==='function'){
+     const audio=new Audio(gender==='male'?markoDecline:miraDecline);
+     declineAudio.current=audio;
+     const fallback=()=>{if(declineAudio.current===audio){declineAudio.current=null;speakLine(line,lang,{companion:gender})}};
+     try{Promise.resolve(audio.play()).catch(fallback)}catch{fallback()}
+   }else speakLine(line,lang,{companion:gender});
+   setDeclined(line);setIncoming(false);
+ },[gender,lang]);
  const answer=useCallback(tap=>{
    if(tap){unlockCallVoice();setOpeningAudio(true)}
    setIncoming(false);
@@ -68,7 +87,7 @@ function App(){
          <img src={portraitSource(avatar)} alt=""/><span>{avatar.name}<ArrowRight size={17} aria-hidden="true"/></span>
        </button>})}
      </div>
-   </main>:incoming?<IncomingCall avatar={selected(gender,lang)} language={lang} onAnswer={answer}/>:<VideoCall avatar={selected(gender,lang)} Room={Room} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio}/>}
+   </main>:incoming?<IncomingCall avatar={selected(gender,lang)} language={lang} onAnswer={answer} onReject={reject}/>:<VideoCall avatar={selected(gender,lang)} Room={Room} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio} initialDecline={declined} stopDecline={stopDecline}/>}
    {notice&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
  </>;
 }
