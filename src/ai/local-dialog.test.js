@@ -50,3 +50,15 @@ test('asks for name, persists it only when allowed, respects clearing and ignore
  assert.equal(privateDialogue.reply('Як мене звати?').text,'Тебе звати Тарас.');
  assert.equal(local.getItem(localNameSlot),undefined);
 });
+
+test('distinguishes pets sleeping and a physical robot from the caller’s sleep and work',()=>{
+ const first=(id,cast)=>corpus.find(topic=>topic.id===id)[cast][0];
+ for(const [gender,cast] of [['female','mira'],['male','marko']]){
+   const reply=phrase=>createLocalDialogue(gender,storage()).reply(phrase).text;
+   assert.equal(reply('Кіт заснув на стільці'),first('cats',cast));
+   assert.equal(reply('Мій пес нарешті заснув'),first('dogs',cast));
+   assert.equal(reply('Мені важко заснути, навіть коли кіт поруч'),first('sleep',cast));
+   assert.notEqual(reply('Я зібрала робота'),first('work',cast));
+   assert.equal(reply('Розповім про справи на роботі'),first('work',cast));
+ }
+});
