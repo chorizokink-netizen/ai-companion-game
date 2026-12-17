@@ -1,0 +1,36 @@
+{
+  "mira": {
+    "samples": 45,
+    "baselineContacts": [
+      154,
+      28
+    ],
+    "newContactPairs": [
+      0,
+      0
+    ],
+    "posedSamples": 150,
+    "newPosedContactPairs": [
+      0,
+      0
+    ],
+    "maxNormalizedDisplacement": 0.007424799771639985
+  },
+  "marko": {
+    "samples": 45,
+    "baselineContacts": [
+      212,
+      0
+    ],
+    "newContactPairs": [
+      0,
+      0
+    ],
+    "posedSamples": 150,
+    "newPosedContactPairs": [
+      0,
+      0
+    ],
+    "maxNormalizedDisplacement": 0.0023529037098780434
+  }
+}

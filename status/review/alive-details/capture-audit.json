@@ -1,0 +1,486 @@
+{
+  "client": "iPhone 13 viewport emulation (Chromium)",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3,
+  "casts": {
+    "mira": {
+      "before": {
+        "fps": {
+          "runs": [
+            60,
+            60.7,
+            60,
+            60,
+            59.9
+          ],
+          "median": 60
+        }
+      },
+      "after": {
+        "fps": {
+          "runs": [
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "median": 60
+        }
+      },
+      "swipe": [
+        {
+          "file": "mira-swipe-01.webp",
+          "pose": {
+            "headYaw": 0,
+            "headPitch": 0,
+            "gaze": false,
+            "hairYaw": 0.0021787064159195036,
+            "hairPitch": 0.009131415244287091,
+            "breath": 0.3986059838457291,
+            "lead": 0,
+            "rate": 0.24974901266637797,
+            "male": false,
+            "chestDepth": 1.0456984601134967,
+            "at": 15456.099999999977
+          },
+          "n": 777,
+          "canvas": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-swipe-02.webp",
+          "pose": {
+            "headYaw": 0.43730935215436545,
+            "headPitch": 0,
+            "gaze": true,
+            "hairYaw": 0.00013834331583136976,
+            "hairPitch": -8.398517286370378e-06,
+            "breath": 0.28205876292549253,
+            "lead": 0,
+            "rate": 0.24900193625538602,
+            "male": false,
+            "eyeYaw": 0.20693495012706825,
+            "eyePitch": 0.007205385727073081,
+            "chestDepth": 1.0352314519988237,
+            "at": 23496.29999999993
+          },
+          "n": 846,
+          "canvas": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-swipe-03.webp",
+          "pose": {
+            "headYaw": 0.43730968779153057,
+            "headPitch": 0,
+            "gaze": true,
+            "hairYaw": -0.05601817985514502,
+            "hairPitch": -0.026741725469428393,
+            "breath": 0.35099926725450775,
+            "lead": 0,
+            "rate": 0.26720675645659075,
+            "male": false,
+            "eyeYaw": 0.3144708363799042,
+            "eyePitch": 0.020423886733741254,
+            "chestDepth": 1.0802423101009044,
+            "at": 27870
+          },
+          "n": 884,
+          "canvas": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "followMs": 245,
+      "turn": [
+        {
+          "file": "mira-turn-01.webp",
+          "pose": {
+            "headYaw": 0.4373096877923192,
+            "headPitch": 0,
+            "gaze": true,
+            "hairYaw": 0.001881376689990656,
+            "hairPitch": 0.007379531264030775,
+            "breath": 0.1387547591536087,
+            "lead": 0,
+            "rate": 0.25275293007408567,
+            "male": false,
+            "eyeYaw": 0.2247051675251409,
+            "eyePitch": 0.03743347974561384,
+            "chestDepth": 1.0176093567601245,
+            "at": 32425.699999999953
+          },
+          "n": 921,
+          "canvas": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-turn-02.webp",
+          "pose": {
+            "headYaw": 0.35713630436182914,
+            "headPitch": 0.13681088334922067,
+            "gaze": true,
+            "hairYaw": -0.0006699310198437316,
+            "hairPitch": -0.0005201289585822953,
+            "breath": 0.027532506095483217,
+            "lead": 0,
+            "rate": 0.24900885007116552,
+            "male": false,
+            "eyeYaw": 0.20695138015543665,
+            "eyePitch": -0.0898800983797102,
+            "chestDepth": 1.0055893437634855,
+            "at": 41373.5
+          },
+          "n": 992,
+          "canvas": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-turn-03.webp",
+          "pose": {
+            "headYaw": 0.35713625381898434,
+            "headPitch": 0.1368111237211018,
+            "gaze": true,
+            "hairYaw": 0.0020260526114858125,
+            "hairPitch": 0.008490142627492944,
+            "breath": 0.46135314263251903,
+            "lead": 0,
+            "rate": 0.24900050072019195,
+            "male": false,
+            "eyeYaw": 0.1976899689968948,
+            "eyePitch": -0.06028974971450182,
+            "chestDepth": 1.0523964503732515,
+            "at": 45814.29999999993
+          },
+          "n": 1029,
+          "canvas": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "inhale": [
+        {
+          "file": "mira-inhale-01.webp",
+          "pose": {
+            "headYaw": 0,
+            "headPitch": 0,
+            "gaze": false,
+            "hairYaw": 0.00096275626527569,
+            "hairPitch": 0.0024222197411247178,
+            "breath": 0.05940984855423747,
+            "lead": 0,
+            "rate": 0.24938148820724146,
+            "male": false,
+            "chestDepth": 1.006505378416689,
+            "at": 18163
+          },
+          "n": 792,
+          "canvas": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-inhale-02.webp",
+          "pose": {
+            "headYaw": 0,
+            "headPitch": 0,
+            "gaze": false,
+            "hairYaw": -0.05488497771651785,
+            "hairPitch": -0.05206337740279421,
+            "breath": 0.8924590182134314,
+            "lead": 23.5,
+            "rate": 0.24921413641646012,
+            "male": false,
+            "chestDepth": 1.0977242624943708,
+            "at": 19779.699999999953
+          },
+          "n": 799,
+          "canvas": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-inhale-03.webp",
+          "pose": {
+            "headYaw": 0,
+            "headPitch": 0,
+            "gaze": false,
+            "hairYaw": 0.0032402175307608785,
+            "hairPitch": 0.004267735026201554,
+            "breath": 0.18396987484982452,
+            "lead": 0,
+            "rate": 0.25301469373085844,
+            "male": false,
+            "chestDepth": 1.0201447012960558,
+            "at": 26697.199999999953
+          },
+          "n": 865,
+          "canvas": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "audio": {
+        "source": "piper",
+        "cast": "female",
+        "audioAt": 19803,
+        "at": 19803.199999999953
+      }
+    },
+    "marko": {
+      "before": {
+        "fps": {
+          "runs": [
+            60,
+            59.9,
+            60,
+            60,
+            59.5
+          ],
+          "median": 60
+        }
+      },
+      "after": {
+        "fps": {
+          "runs": [
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "median": 60
+        }
+      },
+      "followMs": 266,
+      "swipe": [
+        {
+          "file": "marko-swipe-01.webp",
+          "pose": {
+            "headYaw": 0,
+            "headPitch": 0,
+            "gaze": false,
+            "hairYaw": 0.000966696231472534,
+            "hairPitch": 0.0005074108081246873,
+            "breath": 0.39127612461318395,
+            "lead": 0,
+            "rate": 0.24911385377335932,
+            "male": true,
+            "chestDepth": 1.0361814997942305,
+            "at": 18401.899999999907
+          },
+          "n": 941,
+          "canvas": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-swipe-02.webp",
+          "pose": {
+            "headYaw": 0.43730916122255364,
+            "headPitch": 0,
+            "gaze": true,
+            "hairYaw": -0.0017735396753060348,
+            "hairPitch": -0.0027027178102223834,
+            "breath": 0.47590395111648504,
+            "lead": 0,
+            "rate": 0.2490003478843908,
+            "male": true,
+            "eyeYaw": 0.23819266686984006,
+            "eyePitch": 0.023724623373990235,
+            "chestDepth": 1.0487905231598247,
+            "at": 25528.5
+          },
+          "n": 1009,
+          "canvas": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-swipe-03.webp",
+          "pose": {
+            "headYaw": 0.4373096877912404,
+            "headPitch": 0,
+            "gaze": true,
+            "hairYaw": -0.08366670957325517,
+            "hairPitch": -0.058949107781478764,
+            "breath": 0.6075485542838369,
+            "lead": 0,
+            "rate": 0.26242927498251006,
+            "male": true,
+            "eyeYaw": 0.3379541231803396,
+            "eyePitch": 0.05607913673566849,
+            "chestDepth": 1.0968411272802858,
+            "at": 29486.899999999907
+          },
+          "n": 1046,
+          "canvas": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "turn": [
+        {
+          "file": "marko-turn-01.webp",
+          "pose": {
+            "headYaw": 0.4373096877923192,
+            "headPitch": 0,
+            "gaze": true,
+            "hairYaw": 0.004828306512107974,
+            "hairPitch": 0.04886970964964275,
+            "breath": 0.22020352073665952,
+            "lead": 0,
+            "rate": 0.2973936298909499,
+            "male": true,
+            "eyeYaw": 0.3210129806700349,
+            "eyePitch": -0.11310902475883003,
+            "chestDepth": 1.0248487540333222,
+            "at": 33150.89999999991
+          },
+          "n": 1083,
+          "canvas": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-turn-02.webp",
+          "pose": {
+            "headYaw": 0.3571363009727783,
+            "headPitch": 0.13681089657031828,
+            "gaze": true,
+            "hairYaw": -0.023694950990071406,
+            "hairPitch": -0.028269649981428273,
+            "breath": 0.2708662800435865,
+            "lead": 0,
+            "rate": 0.2492468388083928,
+            "male": true,
+            "eyeYaw": 0.24169837022986837,
+            "eyePitch": -0.08303566584233515,
+            "chestDepth": 1.0340550018538492,
+            "at": 40413
+          },
+          "n": 1153,
+          "canvas": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-turn-03.webp",
+          "pose": {
+            "headYaw": 0.35713625381891667,
+            "headPitch": 0.13681112372193618,
+            "gaze": true,
+            "hairYaw": 5.8454082250572245e-05,
+            "hairPitch": 0.0008498466444436786,
+            "breath": 0.2979723256581703,
+            "lead": 0,
+            "rate": 0.24901250758832344,
+            "male": true,
+            "eyeYaw": 0.208917050253075,
+            "eyePitch": -0.13237662375614517,
+            "chestDepth": 1.024276032091688,
+            "at": 44112.19999999995
+          },
+          "n": 1190,
+          "canvas": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "inhale": [
+        {
+          "file": "marko-inhale-01.webp",
+          "pose": {
+            "headYaw": 0,
+            "headPitch": 0,
+            "gaze": false,
+            "hairYaw": -5.335003067453277e-05,
+            "hairPitch": -0.00032166534002789056,
+            "breath": 0.2439105392263396,
+            "lead": 0,
+            "rate": 0.2518244310108355,
+            "male": true,
+            "chestDepth": 1.0267082040452842,
+            "at": 16490
+          },
+          "n": 792,
+          "canvas": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-inhale-02.webp",
+          "pose": {
+            "headYaw": 0,
+            "headPitch": 0,
+            "gaze": false,
+            "hairYaw": 0.0013285551851674375,
+            "hairPitch": 0.010291765631751739,
+            "breath": 0.770140246644843,
+            "lead": 70.60000000009313,
+            "rate": 0.24900001532488222,
+            "male": true,
+            "chestDepth": 1.0843303570076104,
+            "at": 38625.60000000009
+          },
+          "n": 1013,
+          "canvas": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-inhale-03.webp",
+          "pose": {
+            "headYaw": 0,
+            "headPitch": 0,
+            "gaze": false,
+            "hairYaw": 0.004948918380847098,
+            "hairPitch": 0.023589414951503664,
+            "breath": 0.44956578002937486,
+            "lead": 0,
+            "rate": 0.261822812102039,
+            "male": true,
+            "chestDepth": 1.0492274529132166,
+            "at": 45589.10000000009
+          },
+          "n": 1071,
+          "canvas": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "audio": {
+        "source": "piper",
+        "cast": "male",
+        "audioAt": 38696.30000000005,
+        "at": 38696.40000000014
+      }
+    }
+  }
+}

@@ -294,7 +294,7 @@ function talkingHeadRendererOptions(){
     const audioStart="source.start( this.audioCtx.currentTime + delay/1000);";
     if(!code.includes(audioStart))throw Error('TalkingHead audio-clock hook needs review after dependency upgrade');
     return {code:code.replace(audioStart,
-        "const callAudioAt=this.audioCtx.currentTime+delay/1000; source.start(callAudioAt); this.onCallAudioStart?.(audio,callAudioAt);")
+        "const callAudioAt=this.audioCtx.currentTime+(delay+(this.callAudioLeadMs||0))/1000; this.callAudioLeadMs=0; source.start(callAudioAt); this.onCallAudioStart?.(audio,callAudioAt);")
       .replace(target,"new THREE.WebGLRenderer({ antialias: this.opt.modelAntialias !== false, alpha: this.opt.modelAlpha !== false, powerPreference: 'high-performance' })")
       .replace('await loader.loadAsync( avatar.url, onprogress )',
         "avatar.gltf ?? await loader.loadAsync(avatar.url, onprogress)")
