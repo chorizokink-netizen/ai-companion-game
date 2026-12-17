@@ -1,0 +1,74 @@
+[
+  {
+    "profile": "iPhone 13",
+    "gender": "female",
+    "cold": {
+      "manual": true,
+      "answerMs": 3519,
+      "faceMs": 14204,
+      "sentBeforeAnswer": true,
+      "networkStartMs": 357,
+      "warmStartMs": 356,
+      "poster": true,
+      "answerToFaceMs": 10685,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "warm": {
+      "manual": true,
+      "answerMs": 607,
+      "faceMs": 1989,
+      "sentBeforeAnswer": true,
+      "warmStartMs": 22,
+      "poster": true,
+      "answerToFaceMs": 1382
+    },
+    "offline": {
+      "manual": true,
+      "answerMs": 636,
+      "faceMs": 1396.0000000000002,
+      "sentBeforeAnswer": true,
+      "warmStartMs": 25,
+      "poster": true,
+      "answerToFaceMs": 760
+    }
+  },
+  {
+    "profile": "iPhone SE",
+    "gender": "male",
+    "cold": {
+      "manual": true,
+      "answerMs": 3619,
+      "faceMs": 12823,
+      "sentBeforeAnswer": true,
+      "networkStartMs": 349.00000000000006,
+      "warmStartMs": 348.00000000000006,
+      "poster": true,
+      "answerToFaceMs": 9204,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      }
+    },
+    "warm": {
+      "manual": true,
+      "answerMs": 430,
+      "faceMs": 1633,
+      "sentBeforeAnswer": true,
+      "warmStartMs": 21,
+      "poster": true,
+      "answerToFaceMs": 1203
+    },
+    "offline": {
+      "manual": true,
+      "answerMs": 543,
+      "faceMs": 1425,
+      "sentBeforeAnswer": true,
+      "warmStartMs": 25,
+      "poster": true,
+      "answerToFaceMs": 882
+    }
+  }
+]

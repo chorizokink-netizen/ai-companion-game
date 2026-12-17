@@ -1,4 +1,5 @@
 import {callModelPath} from './call-experience.js';
+import {tryCallModel} from './startup-model.js';
 import {isNightCall} from './night-call.js';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
@@ -239,20 +240,22 @@ function backdropPath(path){
  catch{return new URL(path,document.baseURI).href}
 }
 
-// The shell can start parsing while React loads, not after its first render.
+// Start parsing while React loads or the incoming call rings.
 const startupParses=new Map();
+async function parseCallModel(url,reload=false){
+ const bytes=await readStartupAsset(url,{reload});
+ performance.mark('tykho:avatar-bytes-ready');
+ const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+   .parseAsync(bytes,new URL('.',new URL(url,document.baseURI)).href);
+ performance.mark('tykho:avatar-parse-ready');
+ return gltf;
+}
 export function warmCallAvatar(sex,rocketbox=false){
- const key=callModelPath(sex,rocketbox);
- if(startupParses.has(key))return;
- const url=key;
- const pending=readStartupAsset(url).then(bytes=>{
-   performance.mark('tykho:avatar-bytes-ready');
-   return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-     .parseAsync(bytes,new URL('.',new URL(url,document.baseURI)).href)
-     .then(gltf=>{performance.mark('tykho:avatar-parse-ready');return gltf});
- });
- startupParses.set(key,pending);
- void pending.catch(()=>{if(startupParses.get(key)===pending)startupParses.delete(key)});
+ const url=callModelPath(sex,rocketbox);
+ if(startupParses.has(url))return;
+ const pending=tryCallModel(()=>parseCallModel(url),()=>parseCallModel(url,true));
+ startupParses.set(url,pending);
+ void pending.catch(()=>{});
 }
 function callAsset(sex,rocketbox=false){
  const url=callModelPath(sex,rocketbox);
@@ -280,6 +283,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
  const [hairId,setHairId]=useState(null);
  const visibleHair=useRef(null);visibleHair.current=hairId;
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
+ const [renderRetry,setRenderRetry]=useState(0);
  const [shownTop,setShownTop]=useState('tee');
  const gender=avatar?.gender==='male'?'male':'female';
  const [fallbackHour]=useState(()=>new Date().getHours());
@@ -311,6 +315,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
    const visibility=()=>{idle?.resetQuiet();budget.reset();metricStart=undefined;metricFrames=metricCpu=0;};
    document.addEventListener('visibilitychange',visibility);
    async function load(){
+     let exhaustedModel=false;
      try{
        const url=callModelPath(gender,rocketbox),usesRocketbox=rocketbox;
        // WebGL setup and GLB parsing can overlap. Wrap rejection now so an
@@ -348,7 +353,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        head.camera.fov=17;head.camera.updateProjectionMatrix();
        const {gltf,error}=await pending;
        if(!active)return;
-       if(error)throw error;
+       if(error){exhaustedModel=true;throw error;}
        const restInverse=callHairRestInverse(gltf.scene);
        const makePortraitMaterial=(original,clip=false)=>{
          const material=new MeshLambertMaterial({name:original.name,map:original.map,color:original.color,
@@ -638,6 +643,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        initialWardrobeReady=active;
      }catch(error){
        if(!active)return;
+       if(!exhaustedModel&&renderRetry===0){setRenderRetry(1);return;}
        console.warn('TalkingHead avatar failed:',String(error));
        setFailed(true);
      }
@@ -653,7 +659,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
      fxaa?.dispose();applyRoomLight.current=null;
      try{head?.dispose()}catch{}
    };
- },[gender,rocketbox]);
+ },[gender,rocketbox,renderRetry]);
  useEffect(()=>{if(ready)void wardrobe.current?.select(call?.top)},[call?.top,ready]);
  useEffect(()=>{bridge.current?.setState(call?.phase,call?.reaction,call?.greeting)},[call?.phase,call?.reaction,call?.greeting]);
  useEffect(()=>{
@@ -684,7 +690,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        }}/>;
    })}
    <div className="talking-head-canvas" ref={mount}/>
-   {rocketbox&&failed&&<p className="call-rb-status" role="status">{t('Модель Rocketbox поки недоступна')}</p>}
+   {failed&&<p className="call-rb-status" role="status">{t(rocketbox?'Модель Rocketbox поки недоступна':'Не вдалося завантажити 3D-обличчя. Дзвінок триває.')}</p>}
    <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={poster.current} {...posterBackdrop(poster.current,avatar)} onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>
  </div>;
 }

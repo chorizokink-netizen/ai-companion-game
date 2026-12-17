@@ -50,7 +50,8 @@ export function registerPwa(onUpdated,{observeOnly=false}={}) {
     const ready=()=>document.querySelector('.companion-canvas[data-avatar-ready="true"]');
     firstFrame=new MutationObserver(()=>{if(ready())start()});
     firstFrame.observe(document,{subtree:true,attributes:true,attributeFilter:['data-avatar-ready']});
-    fallback=setTimeout(start,8000);
+    // Avoid competing with the multi-megabyte Rocketbox download.
+    fallback=setTimeout(start,callOptions(location.search).rocketbox?26000:8000);
     if(ready())start();
   }
   return () => {
