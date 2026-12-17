@@ -10,6 +10,11 @@ import sys
 from pathlib import Path
 from mathutils import Vector
 
+# Optional low-budget real-time mesh export; the original Cycles workflow is unchanged.
+if '--handheld' in sys.argv:
+    sys.path.insert(0,str(Path(__file__).parent))
+    from export_handheld_rooms import HandheldExporter
+
 args=sys.argv[sys.argv.index('--')+1:]
 out=Path(args[0]);out.mkdir(parents=True,exist_ok=True)
 preview='--preview' in args
@@ -59,10 +64,11 @@ def box(n,p,s,m,b=.009):
     return finish(o,n,m,b)
 
 def ball(n,p,s,m):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,location=p)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16 if '--handheld' in args else 24,ring_count=8 if '--handheld' in args else 12,location=p)
     o=bpy.context.object;o.scale=s;return finish(o,n,m,smooth=True)
 
 def lathe(n,p,profile,m,count=48):
+    if '--handheld' in args:count=min(count,24)
     vs=[(r*math.cos(2*math.pi*i/count),r*math.sin(2*math.pi*i/count),z) for r,z in profile for i in range(count)]
     ts=[]
     for j in range(len(profile)-1):
@@ -280,10 +286,16 @@ def lighting(theme):
     scene.view_settings.exposure=-.08 if d else -.15
 
 themes=('day',) if '--day' in args else ('evening',) if '--evening' in args else ('day','evening')
+handheld=HandheldExporter('kitchen',out) if '--handheld' in args else None
 for kind in themes:
     lighting(kind)
     scene.render.resolution_y=844 if preview else 2532
     scene.render.resolution_x=390 if preview else 1170
     scene.cycles.samples=24 if preview else 38
     scene.render.filepath=str(out/f'mira-kitchen-{kind}.png')
-    bpy.ops.render.render(write_still=True)
+    if handheld:
+        handheld.bake(kind)
+    else:
+        bpy.ops.render.render(write_still=True)
+
+if handheld:handheld.write()

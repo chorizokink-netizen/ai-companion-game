@@ -5,6 +5,7 @@
 | `@met4citizen/talkinghead` 1.8.2 (including its motion library, playback worklet, and dynamic bones) | [TalkingHead](https://github.com/met4citizen/TalkingHead), © Mika Suominen, [MIT](../public/talkinghead/LICENSE-TalkingHead.txt) | Library used as an npm dependency. The app supplies server audio, camera framing, and a Ukrainian text estimator; no Google TTS credentials or endpoints are used. |
 | Three.js used by TalkingHead | [Three.js](https://github.com/mrdoob/three.js), [MIT](../public/talkinghead/LICENSE-three.txt) | npm dependency, bundled with the call. |
 | `public/avatars/mira.glb` and `public/avatars/marko.glb` | Original Blender cast, CC0 1.0; [source assets and inputs](../assets-src/LICENSES.md#talkinghead-cast-exports). | Project meshes, clothing, textures and Mixamo-compatible rig; no placeholder avatar meshes or textures. |
+| `public/handheld-rooms/*.glb` | Project-authored Blender scenes and baked vertex colors, derived from PR #70. [Sources and rebuild instructions](../assets-src/call-backgrounds/HANDHELD.md). | No imported geometry, imagery or third-party textures. |
 | Background, startup visual and prior project artwork | [Existing project asset credits](../assets-src/LICENSES.md). | The call continues to use the project's room background. |
 | `status/review/talkinghead/` | Deterministic locally captured screenshots of the above models and the project interface. | The license and attribution for the pictured assets are the same as above. |
 
@@ -26,3 +27,5 @@ EdgeSpeaker is a reference only; no EdgeSpeaker, Whisper, WebLLM or HeadTTS clie
 ### Rocketbox motion capture
 
 `public/anims/{mira,marko}-rb-mocap-*.glb` are rotation-only Blender retargets from the [Microsoft Rocketbox animation library](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations), covered by the same [Microsoft MIT notice](../public/avatars/licenses/Microsoft-Rocketbox-MIT.txt). The pinned FBX sources, time windows, and checksums are recorded in the [motion provenance audit](../status/review/face-life/rocketbox-mocap-source-audit.json).
+
+The additional handheld walking and sit/stand clips are Blender retargets from the same MIT library; see the [source names and retarget notes](../assets-src/talkinghead/handheld/README.md).

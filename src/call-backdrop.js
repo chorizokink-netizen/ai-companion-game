@@ -15,8 +15,8 @@ export function validCallRoom(gender,id){
  return callRooms[gender]?.find(room=>room.id===id)?.id??'default';
 }
 const roomSlot=gender=>'tykho:call-room:'+gender;
-export function savedCallRoom(gender){
- try{return validCallRoom(gender,localStorage.getItem(roomSlot(gender)))}catch{return 'default'}
+export function savedCallRoom(gender,fallback='default'){
+ try{return validCallRoom(gender,localStorage.getItem(roomSlot(gender))??fallback)}catch{return fallback}
 }
 export function saveCallRoom(gender,id){
  try{localStorage.setItem(roomSlot(gender),validCallRoom(gender,id))}catch{}
