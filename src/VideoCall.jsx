@@ -307,6 +307,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  function activateAudio(){
    if(audioAllowed.current)return;
    audioAllowed.current=true;markActivity();unlockCallVoice();head.current?.browserEnd();
+   if(!isCallMuted(outputRef.current))warmLocalPiper(avatar.gender,language);
    const item=captionRef.current;
    if(!item?.crisis&&!request.current){
      speakLocal(item?.text??greeting[language],item?.lang??language);
@@ -550,7 +551,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    controller.current?.accept({microphone:false});
    if(!isCallMuted(outputRef.current)){
      prefetchLocalGreeting(avatar.gender,language,night);
-     warmLocalPiper(avatar.gender,language);
+     if(audioAllowed.current)warmLocalPiper(avatar.gender,language);
    }
    closeControls();setDiagnostics(false);cornerTap.current={at:-Infinity,count:0};cornerPointer.current=null;orbit.current=createCallOrbit();
    captionRef.current=null;setCaption(null);setInput('');setCameraError(false);setCamera('off');
