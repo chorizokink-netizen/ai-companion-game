@@ -50,6 +50,7 @@ try{
          if(shot==='listening'){
            if(!await button('Увімкнути мікрофон').isVisible())await menu.tap();
            await button('Увімкнути мікрофон').tap();
+    if(await page.getByRole('dialog',{name:'Мікрофон для розмови'}).isVisible())await page.getByRole('button',{name:'Дозволити мікрофон',exact:true}).tap();
            await expect(page.locator('main')).toHaveAttribute('data-call-phase','listening');
          }else if(shot==='laughing'){
            const input=page.getByRole('textbox',{name:'Повідомлення під час дзвінка'});

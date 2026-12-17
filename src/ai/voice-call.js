@@ -1,5 +1,6 @@
 import {speechTag} from './companion.js';
 import {openCallMic} from './call-stt.js';
+import {createCallTurnQueue} from './call-turn-queue.js';
 import {speakLine,stopSpeech,unlockSpeech} from './voice.js';
 
 const echoWindow=1600, startTimeout=15000, speechTimeout=30000, maxReconnects=4;
@@ -48,6 +49,9 @@ export function createVoiceCall({
 }={}){
   let state=initial, session=null, serverMic=null, retry=null, output=null, external=null, lastOutput=null;
   let disruptions=0;
+  const turns=createCallTurnQueue(clock,(text,timing)=>{
+    if(state.active&&state.microphone)onUtterance(text,timing);
+  });
 
   function update(patch){
     const changed=Object.keys(patch).some(k=>state[k]!==patch[k]);
@@ -72,6 +76,7 @@ export function createVoiceCall({
     serverMic=null;
   }
   function textOnly(error){
+    turns.clear();
     stopServerMic();
     stopRetry();
     if(session)detach(session,true);
@@ -79,12 +84,13 @@ export function createVoiceCall({
   }
   function fallback(error){
     if(lang!=='uk'||!transcribe||!canTranscribe()||!state.active||!state.microphone
-        ||['not-allowed','aborted'].includes(error)){
+        ||['not-allowed','service-not-allowed','permission-denied','aborted'].includes(error)){
       textOnly(error);return;
     }
     if(serverMic)return;
     stopRetry();
     if(session)detach(session,true);
+    turns.clear();
     const run={abort:new AbortController(),turn:null,echo:null};
     serverMic=run;
     update({listening:false,recognition:'starting',error:null});
@@ -117,7 +123,7 @@ export function createVoiceCall({
       },
     }).then(()=>{
       if(serverMic===run)update({listening:true,recognition:'server-listening',error:null});
-    }).catch(()=>{if(serverMic===run)textOnly(error)});
+    }).catch(cause=>{if(serverMic===run)textOnly(cause?.name==='NotAllowedError'?'not-allowed':error)});
   }
   function interruptInternal(publish=true){
     if(!output)return false;
@@ -134,6 +140,7 @@ export function createVoiceCall({
   }
   function resetListening(run,abort=false){
     if(session!==run)return;
+    if(run.speech)turns.ended();
     detach(run,abort);
     if(!state.active||!state.microphone)return;
     disruptions++;
@@ -159,45 +166,53 @@ export function createVoiceCall({
     session=run;
     r.lang=speechTag(lang);
     r.continuous=true;
-    r.interimResults=false;
+    r.interimResults=true;
     r.maxAlternatives=1;
     r.onstart=()=>began(run);
     r.onaudiostart=()=>began(run);
     r.onaudioend=()=>{
       if(session===run)update({listening:false,recognition:'starting'});
     };
-    r.onspeechstart=()=>{
-      if(session!==run)return;
-      run.speech=true;run.speechEndedAt=undefined;onHumanActivity(true);
+    const speechBegan=()=>{
+      if(session!==run||run.speech)return;
+      run.speech=true;turns.began();onHumanActivity(true);
       run.echo=echoAtSpeechStart();
-      // Stop on detected speech without waiting for a final transcription.
+      // Browser VAD: silence the current audio immediately, before any text.
       interruptInternal();
       onInterrupt();
     };
-    r.onspeechend=()=>{if(session===run){run.speechEndedAt=clock.now();run.speech=false;onHumanActivity(false)}};
+    r.onspeechstart=speechBegan;
+    r.onspeechend=()=>{if(session===run){turns.ended();run.speech=false;onHumanActivity(false)}};
     r.onresult=event=>{
       if(session!==run)return;
       const finals=[];
+      let interim='';
       for(let i=event.resultIndex??0;i<event.results.length;i++){
-        const entry=event.results[i];
-        if(!entry.isFinal||run.seen.has(i))continue;
+        const entry=event.results[i],text=entry[0]?.transcript?.trim();
+        if(!entry.isFinal){if(text)interim=text;continue}
+        if(run.seen.has(i))continue;
         run.seen.add(i);
-        const text=entry[0]?.transcript?.trim();
         if(text)finals.push(text);
       }
-      if(!finals.length)return;
-      run.speech=false;onHumanActivity(false);
       const echo=run.echo??echoAtSpeechStart();
-      run.echo=null;
-      const text=finals.filter(line=>!echo||!resemblesCallEcho(line,echo)).join(' ').slice(0,800);
-      if(!text)return;
-      // Some engines omit speechstart. Interrupt here as a backstop.
+      if(interim&&(!echo||!resemblesCallEcho(interim,echo))){
+        speechBegan(); // Engines can omit the speechstart event.
+        turns.began();
+        // Updated hypotheses keep a pause from committing the prior clause.
+        // If the engine omits speechend, its final will restart the quiet window.
+      }
+      if(!finals.length)return;
+      const text=finals.filter(line=>!echo||!resemblesCallEcho(line,echo)).join(' ');
+      if(!text){
+        if(!interim){run.speech=false;turns.ended();onHumanActivity(false)}
+        return;
+      }
       const stoppedLocal=interruptInternal();
       if(stoppedLocal||external)onInterrupt();
       disruptions=0;
-      const recognizedAt=clock.now();
-      onUtterance(text,{speechEndedAt:run.speechEndedAt,recognizedAt,source:'web-speech'});
-      run.speechEndedAt=undefined;
+      if(!interim){run.speech=false;onHumanActivity(false)}
+      turns.finals(text,{withoutEnd:!interim});
+      if(!interim)run.echo=null;
     };
     r.onerror=event=>{
       if(session!==run)return;
@@ -236,6 +251,7 @@ export function createVoiceCall({
         update({microphone:true,listening:false,recognition:'starting',error:null});
         return openRecognizer();
       }
+      turns.clear();
       stopRetry();
       if(session)detach(session,true);
       stopServerMic();
@@ -276,6 +292,7 @@ export function createVoiceCall({
     endExternal(){if(external){lastOutput={text:external,until:clock.now()+echoWindow};external=null}},
     interrupt(){return interruptInternal()},
     end(){
+      turns.clear();
       stopRetry();
       if(session)detach(session,true);
       stopServerMic();
@@ -283,6 +300,8 @@ export function createVoiceCall({
       external=null;lastOutput=null;
       update(initial);
     },
+    cancelPendingTurn(){turns.clear();if(session?.speech){session.speech=false;onHumanActivity(false)}},
+    hasPendingTurn(){return turns.pending()},
     getState(){return state},
   };
 }
