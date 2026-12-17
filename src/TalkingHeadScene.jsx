@@ -1,3 +1,4 @@
+import {drawSelfieAvatar,selfieCamera,stillCanvas} from './call-photo-still.js';
 import {callModelPath} from './call-experience.js';
 import {tryCallModel} from './startup-model.js';
 import {bindRocketboxRenderer,warmRocketboxTranscoder} from './rocketbox-textures.js';
@@ -326,6 +327,7 @@ function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod,details){
      if(rocketbox&&!item.filler)audioEmotion={text:item.text,mood:item.faceMood,style:item.style,
        at:performance.now()+(item.startsIn??0),duration:item.durationMs};
    },
+   capturePhoto(key,signal){return head.captureCallStill?.(key,signal)},
    browserBoundary(index){pronunciation.current?.boundary?.(index,performance.now())},
    browserEnd(){details?.cancel();pronunciation.current=null;clearClockMouth(head,rocketbox);head.resetLips()},
    setState(phase,reaction,greetingActive){
@@ -432,6 +434,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
    const node=mount.current;
    let rendered=0,lastShape,lastCue,firstDraw=false,lastPose=0,lastDrawPose=-1;
    let metricStart,metricFrames=0,metricCpu=0,normalLayers=0,hairMeshes=0;
+   let still=null;
    const morphCpu=[];
    const settings=import.meta.env.MODE==='review'?(window.__portraitProfileSettings??{}):{};
    const animateDetails=rocketbox&&settings.aliveDetails!==false;
@@ -628,6 +631,46 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        let blinkCount=0,wasBlinking=false;
        let smiled=false,waved=false,waveOn=!usesRocketbox&&!idlePresentation&&!night,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
        const radians=Math.PI/180;
+       function capturePhoto(key,signal){
+         if(!active||signal?.aborted)return Promise.resolve(null);
+         const props=key==='selfie'?Promise.resolve(null):import('./call-photo-room.js');
+         return props.then(async roomModule=>({roomModule,view:await roomModule?.prepareRoomPhoto(key,signal)})).then(({roomModule,view})=>new Promise(resolve=>{
+           if(!active||signal?.aborted||still){resolve(null);return;}
+           const finish=blob=>{
+             signal?.removeEventListener('abort',cancel);
+             clearTimeout(timeout);
+             resolve(blob);
+           };
+           const cancel=()=>{
+             if(still?.finish===finish)still=null;
+             finish(null);
+           };
+           const timeout=setTimeout(cancel,2600);
+           still={key,roomModule,view,finish,cancel};
+           signal?.addEventListener('abort',cancel,{once:true});
+         })).catch(()=>null);
+       }
+       function renderPhoto(job,now){
+         const renderer=head.renderer;
+         const alternate=gender==='male';
+         let props;
+         try{
+           if(job.key==='selfie'){
+             // Leonid's spatial room pass installs its camera and background
+             // before renderScene. Use that exact optical frame when active.
+             const handheld=head.scene.background?.isTexture?{camera:head.camera,focus:head.controls.target,lensApplied:true}:null;
+             const view=selfieCamera(head.camera,head.controls.target,handheld,alternate,phone);
+             drawSelfieAvatar(head,view,now);
+           }else{
+             props=job.roomModule.createRoomPhoto(job.key,{night,alternate,view:job.view,room:roomImage.current?.currentSrc?.includes('kitchen')?'kitchen':null});
+             props.camera.aspect=head.camera.aspect;props.camera.updateProjectionMatrix();
+             renderer.render(props.scene,props.camera);
+           }
+           void stillCanvas(renderer,roomImage.current,{selfie:job.key==='selfie',alternate,night}).then(job.finish,()=>job.finish(null));
+         }catch{job.finish(null)}
+         finally{props?.dispose()}
+       }
+       head.captureCallStill=capturePhoto;
        head.render=()=>{
          if(!active||!head.renderer||document.hidden||idleReviewDrawn||!initialWardrobeReady||(firstDraw&&(settings.holdFirstFrame||lastDrawPose===lastPose)))return;
          lastDrawPose=lastPose;
@@ -707,15 +750,20 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          const throughLens=drawFrame=>phone?phoneLens(head.controls.target,seconds,orbit?.engaged,reduceMotion.matches,drawFrame):drawFrame();
          const drawScene=()=>throughLens(renderScene);
          let drew;
+         const drawWithPhoto=()=>{
+           if(firstDraw&&still){const pending=still;still=null;renderPhoto(pending,now);}
+           return renderScene();
+         };
+         const defaultPhotoFrame=()=>firstDraw&&still?throughLens(drawWithPhoto):drawScene();
          if(mocap){
            mocap.step(now,actualPhase,allowMocap);
-           const afterMocap=details&&firstDraw?()=>throughLens(()=>details.draw(now,actualPhase,orbit?.engaged?view:null,head.camera,bridge.current?.gestureMotion(),reduceMotion.matches,renderScene,lifeProbe)):drawScene;
+           const afterMocap=details&&firstDraw?()=>throughLens(()=>details.draw(now,actualPhase,orbit?.engaged?view:null,head.camera,bridge.current?.gestureMotion(),reduceMotion.matches,drawWithPhoto,lifeProbe)):defaultPhotoFrame;
            drew=mocap.draw(now,afterMocap,allowMocap);
          }else{
            // Legacy portraits retain their quieter idle path, but no mug.
            idle?.step(now,phase,callState?.reaction,!firstDraw||greeting||speaking||
              phase==='speaking'||phase==='thinking'||bridge.current?.gestureActive(now),visibleHair.current,undefined);
-           drew=idle?idle.draw(drawScene):drawScene();
+           drew=idle?idle.draw(defaultPhotoFrame):defaultPhotoFrame();
          }
          if(!drew)return;
          if(idlePresentation&&idle){
@@ -869,6 +917,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
    void load();
    return()=>{
      active=false;bridge.current?.stop();
+     still?.cancel();
      latest.current?.onHead?.(null);bridge.current=null;
      document.removeEventListener('visibilitychange',visibility);
      closet?.dispose();wardrobe.current=null;
