@@ -1,0 +1,3684 @@
+{
+  "chromium-gpu-small-q4": {
+    "model": "small",
+    "dtype": "q4",
+    "device": "webgpu",
+    "mode": "chromium",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [],
+    "browserVersion": "140.0.7339.186",
+    "browser": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+      "secure": true,
+      "isolated": false,
+      "webgpu": true,
+      "adapter": true,
+      "adapterInfo": {
+        "vendor": "google",
+        "architecture": "swiftshader",
+        "description": ""
+      },
+      "features": [
+        "depth32float-stencil8",
+        "rg11b10ufloat-renderable",
+        "bgra8unorm-storage",
+        "texture-compression-bc",
+        "core-features-and-limits",
+        "chromium-experimental-timestamp-query-inside-passes",
+        "float32-filterable",
+        "indirect-first-instance",
+        "texture-compression-astc-sliced-3d",
+        "float32-blendable",
+        "texture-compression-astc",
+        "texture-compression-etc2",
+        "depth-clip-control",
+        "texture-compression-bc-sliced-3d",
+        "clip-distances",
+        "timestamp-query",
+        "chromium-experimental-unorm16-texture-formats",
+        "texture-component-swizzle",
+        "subgroups"
+      ],
+      "webSpeech": "function"
+    },
+    "error": "Error: page.evaluate: Target page, context or browser has been closed",
+    "metrics": null,
+    "times": null,
+    "assetBytes": 302101039
+  },
+  "node-citrinet-q8": {
+    "model": "citrinet",
+    "device": "cpu",
+    "dtype": "q8",
+    "mode": "sherpa-native",
+    "loadMs": 1184.445509001307,
+    "warmMs": 107.51347599943983,
+    "records": [
+      {
+        "id": "uk_ua_0000",
+        "condition": "clean",
+        "text": "жінки усім подорожнім жінкам радять казати що вони за міжні незалежно від справжнього сімейного стану",
+        "durationMs": 511.0696949996054,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0001",
+        "condition": "room10",
+        "text": "такі батьки можуть вирішити створити для своєї дитини план всиновлені",
+        "durationMs": 498.4009559993865,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0002",
+        "condition": "clean",
+        "text": "місячна кора становить приблизно сімдесят кілометрів у товщину на ближній стороні та сто кілометрів у товщину на давній стороні",
+        "durationMs": 665.9361460006039,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0003",
+        "condition": "room10",
+        "text": "рослини продукують кисень яким дихає людина і поглинають воглакистий газ який людина виводить з організму тобто видихає",
+        "durationMs": 660.0369000007049,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0004",
+        "condition": "clean",
+        "text": "такі елементи як кації калі вважаються металами звичайно також є такі метали як слілом та золото",
+        "durationMs": 686.0268709988304,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0005",
+        "condition": "room10",
+        "text": "науковці змогли зробити висноно щоденна матерія впливає на іншу темну матерію таким самим чином як і звичайноки",
+        "durationMs": 805.9320550000848,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0006",
+        "condition": "clean",
+        "text": "це володіння автомобілями також призводить до збільшення числадитип на дорогах що призводить до винаходу нових методів галузі охорони здоров'я для лікування тілесних ушкоджень",
+        "durationMs": 859.7833730000275,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0007",
+        "condition": "room10",
+        "text": "цей гарячий шокола задовольняє вимогам бддійських стандартів афоктові супін коштують зовсім ідечому але вони прокасі",
+        "durationMs": 725.7279229997948,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0008",
+        "condition": "clean",
+        "text": "в кіплах лежить сто двадцять кілометрів на північ від півострова найбільший остров кін- дзордж із поселенням вілья ласестрельяс",
+        "durationMs": 750.5974609994155,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0009",
+        "condition": "room10",
+        "text": "сьогодні в атлантичному океані сформувався субтропічний орган джері десятий ураган сезону атлантичних ураганів який отримав назву",
+        "durationMs": 802.0981549998396,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0010",
+        "condition": "clean",
+        "text": "данієль лантан експерт оон зсьього захворювання заявила що спалах ймовірно був викликаний миротворцями",
+        "durationMs": 738.3669299997564,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0011",
+        "condition": "room10",
+        "text": "люди тепер пишуть повідомлення на екрані комп'ютера не мають жодної необхідності набижатися до стругачки",
+        "durationMs": 537.4977689989464,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0012",
+        "condition": "clean",
+        "text": "минуло два роки після завершення війни і колишні союзники стали ворогами що призвели до початку холодної війни",
+        "durationMs": 562.3535359991365,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0013",
+        "condition": "room10",
+        "text": "широко відомі такі види спортивних змагань як футбол баскетбол малийбол воднеполо фектування регб велоспорт хокей на люду хокей на роликах і мотогонки формули один",
+        "durationMs": 948.8598909993016,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0014",
+        "condition": "clean",
+        "text": "чора маертелі дав присягу в нові тимчасові виборчіо ради тев що складається з девітит чувани",
+        "durationMs": 664.7259060009674,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0015",
+        "condition": "room10",
+        "text": "оскільки с тво забруднення період їхнього розкту не було такою проблемою як сьогодні вони як прави розташовані в містах або в кампусах і до них више дістатися ні ніж до збудованих у сучасну епоху",
+        "durationMs": 1181.2687940000615,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0016",
+        "condition": "clean",
+        "text": "дорожній потік це визначення рух окремих подіїв і транспортних засопів між двома точками а також їхнії взаємодії",
+        "durationMs": 699.6619500005181,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0017",
+        "condition": "room10",
+        "text": "зраді губернатора заявила що дев'ятнадцять із поранених були співробітниками поліції",
+        "durationMs": 495.33581899959245,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0018",
+        "condition": "clean",
+        "text": "гавань стала місцем сумнозвісного морського протистояння в тисячі вісімсот вісімдесят дев'ятому коли сім студен із німеччини сша та британії відмовилися її залишити",
+        "durationMs": 1197.0502650001436,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0019",
+        "condition": "room10",
+        "text": "як і у всіх південноафриканських національних парках з відвідувачів берутьться щоденну плату за охорону та вхід",
+        "durationMs": 1004.6209180000005,
+        "outcome": "ok"
+      }
+    ],
+    "metrics": {
+      "utterances": 20,
+      "words": 351,
+      "substitutions": 67,
+      "deletions": 10,
+      "insertions": 7,
+      "wer_percent": 23.932,
+      "entries": [
+        {
+          "id": "uk_ua_0000",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0001",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0002",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0003",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0004",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 3,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0005",
+          "outcome": "ok",
+          "words": 18,
+          "substitutions": 3,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0006",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 2,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0007",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 6,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0008",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 7,
+          "deletions": 1,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0009",
+          "outcome": "ok",
+          "words": 16,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0010",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 3,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0011",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0012",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0013",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 6,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0014",
+          "outcome": "ok",
+          "words": 15,
+          "substitutions": 9,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0015",
+          "outcome": "ok",
+          "words": 33,
+          "substitutions": 6,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0016",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 4,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0017",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0018",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 3
+        },
+        {
+          "id": "uk_ua_0019",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 2,
+          "deletions": 1,
+          "insertions": 0
+        }
+      ]
+    },
+    "times": {
+      "p50": 0.713,
+      "p95": 1.181,
+      "max": 1.197,
+      "under": 20
+    },
+    "assetBytes": 36526648
+  },
+  "node-fastconformer-fp32": {
+    "model": "fastconformer",
+    "device": "cpu",
+    "dtype": "fp32",
+    "mode": "sherpa-native",
+    "loadMs": 5895.518950999758,
+    "warmMs": 241.7496560010477,
+    "records": [
+      {
+        "id": "uk_ua_0000",
+        "condition": "clean",
+        "text": "Жінки, усім подорожнім жінкам радять казати, що вони заміжні, незалежно від справжнього сімейного стану",
+        "durationMs": 920.3627150000102,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0001",
+        "condition": "room10",
+        "text": "Такі батьки можуть вирішити створити для своєї дитини плану встановлення",
+        "durationMs": 806.1311670007854,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0002",
+        "condition": "clean",
+        "text": "Місячна кора становить приблизно сімдесят кілометрів у товщину на ближній стороні та сто кілометрів у товщну на дальній стороні",
+        "durationMs": 1248.5093220002454,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0003",
+        "condition": "room10",
+        "text": "Рослинни продукують кисень, яким дихає людина і поглинає двоглакистиний газ, який людина виводить з організму, тобто видихає.",
+        "durationMs": 967.0133889994759,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0004",
+        "condition": "clean",
+        "text": "Такі елементи, як кації калій вважаються металами, звичайно, також є такі мета, як сріблом та золотим.",
+        "durationMs": 966.243115000907,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0005",
+        "condition": "room10",
+        "text": "Науковці змоги зробити висаник, щоденна матерія впливає на іншу темну матерію таким, самим чином, як і звучай",
+        "durationMs": 1112.782475000131,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0006",
+        "condition": "clean",
+        "text": "Володіння автомобілями також призводить до збільшення числади тепер на дорогах, що призводить до винаходу нових методів галузі охорони здоров'я та лікування тілесних ушкоджень",
+        "durationMs": 1402.4431030011328,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0007",
+        "condition": "room10",
+        "text": "Цей гарячий шоколад задовольняє вимогу медівських скандат.лотой сукі, кошти зовсім недошно, але вони приклися.",
+        "durationMs": 1328.9950589987711,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0008",
+        "condition": "clean",
+        "text": "В хібалах лежить сто двадцять кілометрів на північ від півострова, найбільший острок кіньвджорш із поселенням вірієялас естрейєс.",
+        "durationMs": 1090.2654159999656,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0009",
+        "condition": "room10",
+        "text": "Сьогодні в Атлантичному океані сформувався суб тропічний орган жері десятий орган сезону атлантичних органів, який отримав назву",
+        "durationMs": 1265.3416070006642,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0010",
+        "condition": "clean",
+        "text": "Даніє лантань експерт Оон зсього захворювання заявила, що спалах ймовірно був викликаний миротворцями",
+        "durationMs": 1041.8930020005064,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0011",
+        "condition": "room10",
+        "text": "Люди тепер пижуть повідомлення на екрані компютера, не мають жодної необхідності набиратися до стругачки",
+        "durationMs": 890.6853820008109,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0012",
+        "condition": "clean",
+        "text": "Минуло два роки після завершення війни і колишні союзники стали ворогами, що прозвели до початку холодної війни",
+        "durationMs": 926.7735680004989,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0013",
+        "condition": "room10",
+        "text": "Шроко відомі такі ви диспортивних змагань як футбол, баскетболу, Голийбол воднеполо, фектування рельбі, елоспорт, Хокейна Ліду, Хопеє на роликах і мотогонків формили один",
+        "durationMs": 2601.617435000662,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0014",
+        "condition": "clean",
+        "text": "Вчора артирір дав присягу на новій тимчасовійй виборчий раді тавер що складається з деретину з.",
+        "durationMs": 1553.525344999798,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0015",
+        "condition": "room10",
+        "text": "Оскількис тво забрунення період їхнього розвитку не було такою проблемою, як сьогодні, вони як право розташовані в містах або в кампосах, і до них хочш дістатися, він ніжно розбудованих сучасного походу",
+        "durationMs": 1681.716929999311,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0016",
+        "condition": "clean",
+        "text": "Дорожній потік це визначення руху окремих подій в транспорних засудів між двома точками, а також їхні взаємодії",
+        "durationMs": 886.9600420002826,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0017",
+        "condition": "room10",
+        "text": "Зраці губернатора заявила, що дев'ятнадцять із поранених були співробітниками поліції",
+        "durationMs": 606.9873779997579,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0018",
+        "condition": "clean",
+        "text": "Гавань стала місцем сумнозвісного морського протистояння в тияча вісімсот вісімдесят дев'ятому, коли Сім студент із Німеччини, США та Британі відмовилися її залишити.",
+        "durationMs": 1163.220172000365,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0019",
+        "condition": "room10",
+        "text": "Такки у всіх південноафриканських національних парках з відвідучів беруться щоденну плату за охорону та вхід.",
+        "durationMs": 901.006039001004,
+        "outcome": "ok"
+      }
+    ],
+    "metrics": {
+      "utterances": 20,
+      "words": 351,
+      "substitutions": 95,
+      "deletions": 15,
+      "insertions": 6,
+      "wer_percent": 33.048,
+      "entries": [
+        {
+          "id": "uk_ua_0000",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0001",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0002",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0003",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0004",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 4,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0005",
+          "outcome": "ok",
+          "words": 18,
+          "substitutions": 4,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0006",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 3,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0007",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 8,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0008",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 7,
+          "deletions": 2,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0009",
+          "outcome": "ok",
+          "words": 16,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0010",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 2,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0011",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 4,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0012",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0013",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 15,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0014",
+          "outcome": "ok",
+          "words": 15,
+          "substitutions": 7,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0015",
+          "outcome": "ok",
+          "words": 33,
+          "substitutions": 12,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0016",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0017",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0018",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 3
+        },
+        {
+          "id": "uk_ua_0019",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 4,
+          "deletions": 2,
+          "insertions": 0
+        }
+      ]
+    },
+    "times": {
+      "p50": 1.066,
+      "p95": 1.682,
+      "max": 2.602,
+      "under": 17
+    },
+    "assetBytes": 457115964
+  },
+  "node-geode-q8": {
+    "model": "geode",
+    "device": "cpu",
+    "dtype": "q8",
+    "mode": "sherpa-native",
+    "loadMs": 7466.353224001068,
+    "warmMs": 7849.8958490017685,
+    "records": [
+      {
+        "id": "uk_ua_0000",
+        "condition": "clean",
+        "text": "Жінки усім подорожнім жінкам радять казати, що вони заміжні, незалежно від справжнього сімейного стану.",
+        "durationMs": 16595.27350999997,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0001",
+        "condition": "room10",
+        "text": "Такі батьки можуть вирішити створити для своєї дитини план в синовлення.",
+        "durationMs": 20585.193426999467,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0002",
+        "condition": "clean",
+        "text": "Місячна кора становить приблизно 70 км у товщину на ближній стороні та 100 км у товщину на даній стороні.",
+        "durationMs": 22400.93684800013,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0003",
+        "condition": "room10",
+        "text": "Рослини продукують кисень, яким дихає людина, і поглинають вуглекистий газ, який людина виводить з організму, тобто видихає.",
+        "durationMs": 24716.81348200036,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0004",
+        "condition": "clean",
+        "text": "Такі елементи, як кальцій і калій, вважаються металами. Звичайно, також є такі метали, як срібло та золото.",
+        "durationMs": 14184.302606001438,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0005",
+        "condition": "room10",
+        "text": "Науковці змогли зробити висновок, що темна матерія впливає на іншу темну матерію, таким самим чином, як і звичайно.",
+        "durationMs": 13384.018713000842,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0006",
+        "condition": "clean",
+        "text": "Володіння автомобілями також призводить до збільшення числа ДТП на дорогах, що призводить до винаходу нових методів галузі охорони здоров'я для лікування.",
+        "durationMs": 15977.590932001476,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0007",
+        "condition": "room10",
+        "text": "ей гарячий шоколад задовольняє вимогам бельгійських стандартів. А фруктові соки коштують зовсім недешево, але вони прекрасні.",
+        "durationMs": 18163.02186199937,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0008",
+        "condition": "clean",
+        "text": "Архіпелаг лежить 120 км на північ від півострова. Найбільший остров Кінг Дорж із поселенням Вілья Лас Естрелліс.",
+        "durationMs": 12800.130812000134,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0009",
+        "condition": "room10",
+        "text": "Сьогодні в Атлантичному океані сформувався субтропічний ураган Джеррі, десятий ураган сезону атлантичних ураганів, який отримав назву.",
+        "durationMs": 17852.20127499997,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0010",
+        "condition": "clean",
+        "text": "Данієль Лантань, експерт ОООН з цього захворювання, заявила, що спалах, ймовірно, був викликаний миротворцями.",
+        "durationMs": 19251.404282000294,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0011",
+        "condition": "room10",
+        "text": "Люди тепер пишуть повідомлення на екрані комп'ютера, не маючи жодної необхідності набажатися до струг",
+        "durationMs": 16750.98985600016,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0012",
+        "condition": "clean",
+        "text": "Минуло два роки після завершення війни, і колишні союзники стали ворогами, що призвело до початку Холодної війни.",
+        "durationMs": 17774.339477000467,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0013",
+        "condition": "room10",
+        "text": "Широко відомі такі види спортивних змагань, як футбол, баскетбол, волейбол, водне пол, фах, фах, фах, фах, фах, фах, фах, фах, фах, фах, фах, фах, фах, фах, фах, фах",
+        "durationMs": 33809.42055500054,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0014",
+        "condition": "clean",
+        "text": "Чора Мартелін дав присягу в новій тимчасовій виборчій раді ТВР, що складається з дев'яти членів.",
+        "durationMs": 16527.268970001387,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0015",
+        "condition": "room10",
+        "text": "Оскільки світлове забруднення в період їхнього розквіту не було такою проблемою, як сьогодні, вони як правило розташовані в містах або в кампусах і до них легше дістатися, ніж до збудованих у сучасну епоху.",
+        "durationMs": 20070.4084959998,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0016",
+        "condition": "clean",
+        "text": "Дорожній потік – це визначення руху окремих водіїв і транспортних засобів між двома точками, а також їхньої взаємодії.",
+        "durationMs": 13293.08164699978,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0017",
+        "condition": "room10",
+        "text": "Зрадці губернатора заявила, що 19 із поранених були співробітниками поліції.",
+        "durationMs": 8228.03462200136,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0018",
+        "condition": "clean",
+        "text": "Гавань стала місцем сумнозвісного морського протистояння в 1889-му, коли сім суден із Німеччини, США та Британії відмовилися її залишити.",
+        "durationMs": 13362.57237800055,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0019",
+        "condition": "room10",
+        "text": "Як і у всіх південноафриканських національних парків, з відвідачів беруть щоденну плату за охорону та в",
+        "durationMs": 15412.517220000154,
+        "outcome": "ok"
+      }
+    ],
+    "metrics": {
+      "utterances": 20,
+      "words": 351,
+      "substitutions": 35,
+      "deletions": 6,
+      "insertions": 5,
+      "wer_percent": 13.105,
+      "entries": [
+        {
+          "id": "uk_ua_0000",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0001",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0002",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0003",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0004",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0005",
+          "outcome": "ok",
+          "words": 18,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0006",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 0,
+          "deletions": 4,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0007",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 2,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0008",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0009",
+          "outcome": "ok",
+          "words": 16,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0010",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0011",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0012",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0013",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 14,
+          "deletions": 0,
+          "insertions": 3
+        },
+        {
+          "id": "uk_ua_0014",
+          "outcome": "ok",
+          "words": 15,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0015",
+          "outcome": "ok",
+          "words": 33,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0016",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0017",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0018",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0019",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 4,
+          "deletions": 1,
+          "insertions": 0
+        }
+      ]
+    },
+    "times": {
+      "p50": 16.673,
+      "p95": 24.717,
+      "max": 33.809,
+      "under": 0
+    },
+    "assetBytes": 1036560139
+  },
+  "node-moonshine-q4-fixed": {
+    "model": "moonshine",
+    "dtype": "q4",
+    "device": "cpu",
+    "mode": "node",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [
+      {
+        "id": "uk_ua_0000",
+        "condition": "clean",
+        "durationMs": 1639.737968,
+        "text": "жінки усім подорожнім жінкам радять казати що вони заміжні незалежно від справжнього сімейного стану",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0001",
+        "condition": "room10",
+        "durationMs": 1046.1407309999995,
+        "text": "такі батьки можуть вирішити створити для своєї дитини план в встановлення",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0002",
+        "condition": "clean",
+        "durationMs": 2028.0745389999993,
+        "text": "Місяць на кора стає 0,3. Навіть приблизно 70 кілометрів у товщину на ближній стороні та 100 кілометрів у товщину наданні. Стороні.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0003",
+        "condition": "room10",
+        "durationMs": 1183.398561,
+        "text": "Рослини продукують кесень, яким дихає людина. І поглинають вуглекислий газ, який людина виводить з організму. Тобто видихає.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0004",
+        "condition": "clean",
+        "durationMs": 834.1352310000002,
+        "text": "В такі елементи, як кальцій і калій, вважаються металами. Звичайно, також є такі метали, як слівно та золото. Чи",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0005",
+        "condition": "room10",
+        "durationMs": 915.3059990000002,
+        "text": "Науковці змогли зробити висновок, що темна матерія впливає на іншу тему матерію. Таким самим чином, як і звичайно.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0006",
+        "condition": "clean",
+        "durationMs": 2536.5190759999987,
+        "text": "Це володіння автомобілями. Також призводить до збільшення числа, де тепер на дорогах. Що призводить до винаходу нових методів галузі охорони здоров'я для лікування тілесних ушкоджень.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0007",
+        "condition": "room10",
+        "durationMs": 859.8266949999997,
+        "text": "Цей гарячий шоколад задовольняє вимогам донійських стандартів. А фруктові соки коштують зовсім не для чого. Але вони втекаються.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0008",
+        "condition": "clean",
+        "durationMs": 746.5513740000006,
+        "text": "Прихіпила. Лежить 120 кілометрів на північ від півострова. Найбільший острів – кінг-джорж із поселенням віріалас Естреліус.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0009",
+        "condition": "room10",
+        "durationMs": 1860.6091789999991,
+        "text": "Сьогодні в Атлантичному океані сформувався субтропічний ураган Джері. Десятий ураган сезону Атлантичних ураганів, який отримав назву.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0010",
+        "condition": "clean",
+        "durationMs": 783.9533570000021,
+        "text": "Даніель Лантан. Експерт ООН з цього захворювання заявила, що спалаха, ймовірно, був викликаний миротворцями.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0011",
+        "condition": "room10",
+        "durationMs": 532.3479480000024,
+        "text": "Люди тепер пишуть повідомлення на екрані комп'ютера. Не маючи жодної необхідності, набиратися до стругачки.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0012",
+        "condition": "clean",
+        "durationMs": 1201.3219720000016,
+        "text": "Минуло два роки після завершення війни. І колишній союзники став ворогами. Що призвели до початку Холодної війни.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0013",
+        "condition": "room10",
+        "durationMs": 1559.8698780000013,
+        "text": "Ще року відомі такі види спортивних змагань, як футбол, баскетбол, волейбол. Водне поло, фехтування, регбі, велоспорт. Хокей на люду, хокей на роликах і мотогоньки, формули один.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0014",
+        "condition": "clean",
+        "durationMs": 1034.6716149999993,
+        "text": "що рамр телінг дав присягу в новій тим часовій виборчій раді тебе що складається з дев'яти чи ранньо",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0015",
+        "condition": "room10",
+        "durationMs": 2244.4471699999995,
+        "text": "Оскільки світове забруднення в період їхнього розквіту не було такою проблемою, як сьогодні. Вони, як правило, розташовані в містах або в кампусах. І до них легше дістатися ніж до збудованих сучасного епоху.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0016",
+        "condition": "clean",
+        "durationMs": 1064.8337429999992,
+        "text": "Дорожній потік. Це визначення руху окремих водіїв і транспертизації між двома точками. А також їхньої взаємодії.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0017",
+        "condition": "room10",
+        "durationMs": 1097.3217440000008,
+        "text": "Із раціо губернатора заявила, що 19 із поранених були співробітниками поліції. Музика",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0018",
+        "condition": "clean",
+        "durationMs": 1728.0293039999997,
+        "text": "В гавань стала містцям сумнозвісного морського протистояння в 1889-му. Коли 700-день із Німеччини, США та Британії відмовилися її залишити.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0019",
+        "condition": "room10",
+        "durationMs": 961.2240409999977,
+        "text": "як і у всіх південно африканських національних парках з відвідувачами беруть щоденну плату за охорону та вхід",
+        "outcome": "ok"
+      }
+    ],
+    "loadMs": 2340.811479,
+    "warmMs": 147.08912099999998,
+    "metrics": {
+      "utterances": 20,
+      "words": 351,
+      "substitutions": 45,
+      "deletions": 5,
+      "insertions": 17,
+      "wer_percent": 19.088,
+      "entries": [
+        {
+          "id": "uk_ua_0000",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0001",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0002",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 5,
+          "deletions": 1,
+          "insertions": 4
+        },
+        {
+          "id": "uk_ua_0003",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0004",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0005",
+          "outcome": "ok",
+          "words": 18,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0006",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 2,
+          "deletions": 1,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0007",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0008",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 5,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0009",
+          "outcome": "ok",
+          "words": 16,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0010",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0011",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0012",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0013",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 4,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0014",
+          "outcome": "ok",
+          "words": 15,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 3
+        },
+        {
+          "id": "uk_ua_0015",
+          "outcome": "ok",
+          "words": 33,
+          "substitutions": 2,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0016",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 1,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0017",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0018",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0019",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        }
+      ]
+    },
+    "times": {
+      "p50": 1.081,
+      "p95": 2.244,
+      "max": 2.537,
+      "under": 13
+    },
+    "assetBytes": 65597178
+  },
+  "node-moonshine-q4": {
+    "model": "moonshine",
+    "dtype": "q4",
+    "device": "cpu",
+    "mode": "node",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [],
+    "error": "Error: An error occurred during model execution: \"Missing the following inputs: attention_mask.",
+    "metrics": null,
+    "times": null,
+    "assetBytes": 65597178
+  },
+  "node-small-q4": {
+    "model": "small",
+    "dtype": "q4",
+    "device": "cpu",
+    "mode": "node",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [
+      {
+        "id": "uk_ua_0000",
+        "condition": "clean",
+        "durationMs": 7786.537003000001,
+        "text": "Жінки усім подорожням жінкам радять казати, що вони заміжні, незалежно від справжнього сімейного стану.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0001",
+        "condition": "room10",
+        "durationMs": 6483.13725,
+        "text": "Такі батьки можуть вирішити створити для своїї дитини план встановлення.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0002",
+        "condition": "clean",
+        "durationMs": 7197.770693000002,
+        "text": "Місяжна кора становить приблизно 70 км утовщину на ближній стороні та 100 км утовщину на дальній стороні.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0003",
+        "condition": "room10",
+        "durationMs": 8056.023997000004,
+        "text": "Рослини продукують кесень, яким дихає людина, і поглядають вуглокеслий газ, який людина виводить з організму. Тобто, витихає.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0004",
+        "condition": "clean",
+        "durationMs": 7636.666682000003,
+        "text": "Такі елементи, як кальційкалій, вважаються металами. Звичайно, також є такі метали, як срібло та золото.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0005",
+        "condition": "room10",
+        "durationMs": 7234.227991,
+        "text": "Науковці змогли зробити висновок, що темна матерія впливає на іншу темну матерію таким самим чином як і звичайним.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0006",
+        "condition": "clean",
+        "durationMs": 11899.945821999994,
+        "text": "Це володіння автомобілями також призводить до збільшення числа ДТП на дорогах, що призводить до винаходу нових методів галузі охорони здоров'я для лікування тілесних ускоджень.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0007",
+        "condition": "room10",
+        "durationMs": 8892.87468800001,
+        "text": "Цей гарячий шоколад задоволняє вимогам бельгійських стандарт. А фруктові соки коштують зовсім недешого, але вони прекрасні.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0008",
+        "condition": "clean",
+        "durationMs": 6976.962010000003,
+        "text": "В рахіпелах лежить 120 км на північ від півострова, найбільший остров Кінгдорож і з поселенням Вілья Лаз Естрельєс.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0009",
+        "condition": "room10",
+        "durationMs": 16209.305091999995,
+        "text": "Сьогодні в Атлантичному океані сформувався субтропічний ураган Джеррі, десятий ураган сезону Атлантичних ураганів, який отримав назву.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0010",
+        "condition": "clean",
+        "durationMs": 6364.808630999993,
+        "text": "Даніель Лантань, експерт ОООН з цього захворювання, заявила, що спалах імовірно був викликаний миротворцями.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0011",
+        "condition": "room10",
+        "durationMs": 7385.555701999998,
+        "text": "Люди тепер пищуть повідомлення на екрані комп'ютера, немає чужого необхідності набажатися до стругачки.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0012",
+        "condition": "clean",
+        "durationMs": 6098.572465000005,
+        "text": "Минулого два роки після завершення війни і килишні союзники ставув врагами, що прозвило до початку холодної війни.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0013",
+        "condition": "room10",
+        "durationMs": 7477.778245000009,
+        "text": "Широковідомі такі ведеспортивних змагань, як футбол, баскетбол, волейбол, водне поло, фехтування, рехбі, велоспорт, хокей на люду, хокей на роликах і мотогонки Формули 1.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0014",
+        "condition": "clean",
+        "durationMs": 4503.964286,
+        "text": "Щором Артелін дав присягу в новій тимчасовій виборчій раді ТВР, що складається з 9 членів.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0015",
+        "condition": "room10",
+        "durationMs": 6212.8177350000005,
+        "text": "Оскільки сітло забруднення в період їхнього розкрито не було такою проблемою, як сьогодні. Вони, як право, розташовані в містах або в кампусах. І до них легше дістатися, ніж до збудованих у сьогодній епоху.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0016",
+        "condition": "clean",
+        "durationMs": 4657.292161999998,
+        "text": "Дорожний потік - це визначення руху у кримих водіїх і транспортних засобів між двома точками, а також їх в них взиму дії.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0017",
+        "condition": "room10",
+        "durationMs": 3546.681573,
+        "text": "Візрацію губернатора заявила, що 19 із пораними були співробітниками поліції.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0018",
+        "condition": "clean",
+        "durationMs": 4228.165913999999,
+        "text": "Гавань стала місцем сумнозвісного морського протистояння в 1889-му, коли сім суден із Німеччини США та Британії відмовилися її залишити.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0019",
+        "condition": "room10",
+        "durationMs": 3877.833225999999,
+        "text": "Як і у всіх південно-африканських національних парках, звідь віддойщі беруть щоденно плату за охорону та вхід.",
+        "outcome": "ok"
+      }
+    ],
+    "resumed": true,
+    "loadMs": 7688.411036,
+    "warmMs": 3285.279153999999,
+    "metrics": {
+      "utterances": 20,
+      "words": 351,
+      "substitutions": 57,
+      "deletions": 9,
+      "insertions": 6,
+      "wer_percent": 20.513,
+      "entries": [
+        {
+          "id": "uk_ua_0000",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0001",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0002",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 3,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0003",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 4,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0004",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 1,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0005",
+          "outcome": "ok",
+          "words": 18,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0006",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 2,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0007",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 3,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0008",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 7,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0009",
+          "outcome": "ok",
+          "words": 16,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0010",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0011",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 4,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0012",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0013",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 4,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0014",
+          "outcome": "ok",
+          "words": 15,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0015",
+          "outcome": "ok",
+          "words": 33,
+          "substitutions": 4,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0016",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 4
+        },
+        {
+          "id": "uk_ua_0017",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0018",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0019",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 0
+        }
+      ]
+    },
+    "times": {
+      "p50": 7.087,
+      "p95": 11.9,
+      "max": 16.209,
+      "under": 0
+    },
+    "assetBytes": 302101039
+  },
+  "node-small-q8": {
+    "model": "small",
+    "dtype": "q8",
+    "device": "cpu",
+    "mode": "node",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [
+      {
+        "id": "uk_ua_0000",
+        "condition": "clean",
+        "durationMs": 9084.013613000001,
+        "text": "Жінки усім подорожням жінкам радять казати, що вони заміжні, незалежно від справжнього сімейного стану.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0001",
+        "condition": "room10",
+        "durationMs": 7314.392366,
+        "text": "Такі батьки можуть вирішити створити для своєї дитини план всиновування.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0002",
+        "condition": "clean",
+        "durationMs": 6927.929666999997,
+        "text": "Місяжна кора становить приблизно 70 км утовщину на ближній стороні та 100 км утовщину на дальній стороні.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0003",
+        "condition": "room10",
+        "durationMs": 8963.782799,
+        "text": "Рослини продукують кесень, яким дихає людина, і поглянають вуглокеслий газ, який людина виводить з організму, тобто витихає.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0004",
+        "condition": "clean",
+        "durationMs": 11715.060378000002,
+        "text": "Такі елементи, як кальцій калій, вважаються металами. Звичайно, також є такі метали, як свібло та золото.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0005",
+        "condition": "room10",
+        "durationMs": 20321.273081,
+        "text": "Науковці змогли зробити висновок, що темна матерія впливає на іншу темну матерію, таким самим чином, як і звичайним.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0006",
+        "condition": "clean",
+        "durationMs": 13116.32246299999,
+        "text": "Це володіння автомобіями також призводить до збільшення числа ДТП на дорогах, що призводить до виноходу нових методів галузі охорони здоров'я для лікування телесних узкоджень.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0007",
+        "condition": "room10",
+        "durationMs": 11261.066806999996,
+        "text": "Цей гарячий шоколад задоволняє вимогам бельгійських стандарт. А фруктові соки коштують зовсім недешого, але вони прекрасні.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0008",
+        "condition": "clean",
+        "durationMs": 14929.556569000008,
+        "text": "В рахіпелах лежить 120 км на північ від Півострова, найбільшій остров Кінгдорож і з поселенням Вілья Лаз Естрельєс.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0009",
+        "condition": "room10",
+        "durationMs": 11888.201176999995,
+        "text": "Сьогодні, в Атлантичному океані, сформувався субтропічний ураган Джеррі, десятий ураган сезону Атлантичних ураганів, який отримав назву.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0010",
+        "condition": "clean",
+        "durationMs": 7304.631175000002,
+        "text": "Даніель Лантань, експерт ОООН з цього захворювання, заявила, що спалах ймовірно був викликаний миротворцями.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0011",
+        "condition": "room10",
+        "durationMs": 6105.292943000008,
+        "text": "Люди тепер пищуть повідомлення на екрані комп'ютера, не маючи жодної необхідності наборатися до стругачки.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0012",
+        "condition": "clean",
+        "durationMs": 5952.475955000002,
+        "text": "Минулого два роки після завершення війни і киличні союзники ставув ворогами, що прозвило до початку холодної війни.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0013",
+        "condition": "room10",
+        "durationMs": 9201.27187299999,
+        "text": "Широковідомі такі види спортивних змагань, як футбол, баскетбол, волейбол, водне поло, фехтування, рехбі, велоспорт, хокей на люду, хокей на роликах і мотогонки формули 1.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0014",
+        "condition": "clean",
+        "durationMs": 5163.027465000021,
+        "text": "Шуора Мартелі дав присягу в новій тимчасовій виборчій раді ТВР, що складається з 9 членів.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0015",
+        "condition": "room10",
+        "durationMs": 8332.258388000017,
+        "text": "Оскільки світло забруднення в період їхнього розкиту не було такою проблемою, як сьогодні. Вони, як право, розташовані в містах або в кампусах, і до них легше дістатися, ніж до збудованих у сьогодній епоху.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0016",
+        "condition": "clean",
+        "durationMs": 5065.317394999991,
+        "text": "Дорожний потік - це визначення руху у кримах водіїв і транспортних засобів між двома точками, а також їх в ній взиму дії.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0017",
+        "condition": "room10",
+        "durationMs": 6291.07639100001,
+        "text": "Незратів губернатора заявила, що 19 із поранених були з півробітниками поліції.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0018",
+        "condition": "clean",
+        "durationMs": 10180.115695999999,
+        "text": "Гавань стала місцем сумнозвісного морського протистояння в 1889-му, коли сім суден із Німеччини США та Британії відмовилися її залишити.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0019",
+        "condition": "room10",
+        "durationMs": 8070.625391999998,
+        "text": "Як і у всіх південно-африканських національних парках, звідь віддойши беруть щодену плату за охорону та вход.",
+        "outcome": "ok"
+      }
+    ],
+    "resumed": true,
+    "loadMs": 5397.179298,
+    "warmMs": 8511.879836,
+    "metrics": {
+      "utterances": 20,
+      "words": 351,
+      "substitutions": 55,
+      "deletions": 6,
+      "insertions": 7,
+      "wer_percent": 19.373,
+      "entries": [
+        {
+          "id": "uk_ua_0000",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0001",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0002",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 3,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0003",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 4,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0004",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 1,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0005",
+          "outcome": "ok",
+          "words": 18,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0006",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 5,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0007",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 3,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0008",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 8,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0009",
+          "outcome": "ok",
+          "words": 16,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0010",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0011",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0012",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 4,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0013",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 3,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0014",
+          "outcome": "ok",
+          "words": 15,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0015",
+          "outcome": "ok",
+          "words": 33,
+          "substitutions": 4,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0016",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 4,
+          "deletions": 0,
+          "insertions": 4
+        },
+        {
+          "id": "uk_ua_0017",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0018",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0019",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 4,
+          "deletions": 0,
+          "insertions": 0
+        }
+      ]
+    },
+    "times": {
+      "p50": 8.648,
+      "p95": 14.93,
+      "max": 20.321,
+      "under": 0
+    },
+    "assetBytes": 251846613
+  },
+  "node-turbo-q4": {
+    "model": "turbo",
+    "dtype": "q4",
+    "device": "cpu",
+    "mode": "node",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [
+      {
+        "id": "uk_ua_0000",
+        "condition": "clean",
+        "durationMs": 19212.626806,
+        "text": "Жінки, усім подорожнім жінкам радять казати, що вони заміжні, незалежно від справжнього сімейного стану.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0001",
+        "condition": "room10",
+        "durationMs": 16924.993174999996,
+        "text": "Такі батьки можуть вирішити створити для своєї дитини план всиновування.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0002",
+        "condition": "clean",
+        "durationMs": 18425.336535999988,
+        "text": "Місячна кора становить приблизно 70 кілометрів у товщину на ближній стороні та 100 кілометрів у товщину на дальній стороні.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0003",
+        "condition": "room10",
+        "durationMs": 12543.732651999999,
+        "text": "Рослини продукують кисень, яким дихає людина, і поглинають вуглекислий газ, який людина виводить з організму, тобто видихає.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0004",
+        "condition": "clean",
+        "durationMs": 16866.927378,
+        "text": "Такі елементи, як кальцій і калій, вважаються металами. Звичайно, також є такі метали, як срібло та золото.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0005",
+        "condition": "room10",
+        "durationMs": 17024.673458000005,
+        "text": "Науковці змогли зробити висновок, що темна матерія впливає на іншу темну матерію, таким самим чином, як і звичайно.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0006",
+        "condition": "clean",
+        "durationMs": 15717.576272999999,
+        "text": "Володіння автомобілями також призводить до збільшення числа ДТП на дорогах, що призводить до винаходу нових методів галузі охорони здоров'я для лікування тілесних ушкоджень.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0007",
+        "condition": "room10",
+        "durationMs": 14484.577387000012,
+        "text": "Цей гарячий шоколад задовольняє вимогам бельгійських стандартів. А фруктові соки коштують зовсім не дешево, але вони прекрасні.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0008",
+        "condition": "clean",
+        "durationMs": 12881.115187999996,
+        "text": "Архіпелаг лежить 120 км на північ від півострова. Найбільший остров Кінгдорж із поселенням Вілья Лас Естрелліс.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0009",
+        "condition": "room10",
+        "durationMs": 13398.713158999992,
+        "text": "Сьогодні в Атлантичному океані сформувався субтропічний ураган Джері, десятий ураган сезону атлантичних ураганів, який отримав назву.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0010",
+        "condition": "clean",
+        "durationMs": 10789.876462000004,
+        "text": "Даніель Лантань, експерт ООН з цього захворювання, заявила, що спалах ймовірно був викликаний миротворцями.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0011",
+        "condition": "room10",
+        "durationMs": 10440.777062000001,
+        "text": "Люди тепер пишуть повідомлення на екрані комп'ютера, не маючи жодної необхідності набажатися до стругачки.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0012",
+        "condition": "clean",
+        "durationMs": 12105.434794,
+        "text": "Минуло два роки після завершення війни, і колишні союзники стали ворогами, що призвело до початку Холодної війни.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0013",
+        "condition": "room10",
+        "durationMs": 15613.822305000002,
+        "text": "Широко відомі такі види спортивних змагань, як футбол, баскетбол, волейбол, водне поло, фехтування, регбі, велоспорт, хоккей на люду, хоккей на роликах і мотогонки Формули 1.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0014",
+        "condition": "clean",
+        "durationMs": 11833.474892000013,
+        "text": "Чора Мартелін дав присягу в новій тимчасовій виборчій раді ТВР, що складається з 9 членів.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0015",
+        "condition": "room10",
+        "durationMs": 11827.420521000007,
+        "text": "Оскільки світлове забруднення в період їхнього розкиту не було такою проблемою, як сьогодні, вони, як правило, розташовані в містах або в кампусах, і до них легше дістатися, ніж до збудованих у сучасну епоху.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0016",
+        "condition": "clean",
+        "durationMs": 10649.230828,
+        "text": "Дорожній потік – це визначення руху окремих водіїв і транспортних засобів між двома точками, а також їхньої взаємодії.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0017",
+        "condition": "room10",
+        "durationMs": 12030.228441999992,
+        "text": "З рація губернатора заявила, що 19 із поранених були співробітниками поліції.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0018",
+        "condition": "clean",
+        "durationMs": 10851.879233,
+        "text": "Гавань стала місцем сумнозвісного морського протистояння в 1889-му, коли сім студент із Німеччини, США та Британії відмовилися її залишити.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0019",
+        "condition": "room10",
+        "durationMs": 11204.319384000002,
+        "text": "Як і у всіх південно-африканських національних парках, з відвідачів беруть щоденну плату за охорону та вхід.",
+        "outcome": "ok"
+      }
+    ],
+    "resumed": true,
+    "loadMs": 13467.990892999998,
+    "warmMs": 10763.971137999999,
+    "metrics": {
+      "utterances": 20,
+      "words": 351,
+      "substitutions": 20,
+      "deletions": 3,
+      "insertions": 2,
+      "wer_percent": 7.123,
+      "entries": [
+        {
+          "id": "uk_ua_0000",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0001",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0002",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0003",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0004",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0005",
+          "outcome": "ok",
+          "words": 18,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0006",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 0,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0007",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0008",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 3,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0009",
+          "outcome": "ok",
+          "words": 16,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0010",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0011",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0012",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0013",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0014",
+          "outcome": "ok",
+          "words": 15,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0015",
+          "outcome": "ok",
+          "words": 33,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0016",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0017",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0018",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0019",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        }
+      ]
+    },
+    "times": {
+      "p50": 12.712,
+      "p95": 18.425,
+      "max": 19.213,
+      "under": 0
+    },
+    "assetBytes": 761859026
+  },
+  "node-turbo-q8": {
+    "model": "turbo",
+    "dtype": "q8",
+    "device": "cpu",
+    "mode": "node",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [
+      {
+        "id": "uk_ua_0000",
+        "condition": "clean",
+        "durationMs": 9399.458056000001,
+        "text": "Жінки усім подорожнім жінкам радять казати, що вони заміжні, незалежно від справжнього сімейного стану.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0001",
+        "condition": "room10",
+        "durationMs": 10378.124804,
+        "text": "Такі батьки можуть вирішити створити для своєї дитини.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0002",
+        "condition": "clean",
+        "durationMs": 9068.395949999998,
+        "text": "Місячна кора становить приблизно 70 кілометів на біжі.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0003",
+        "condition": "room10",
+        "durationMs": 9534.454539999999,
+        "text": "Рослини продукують кисень, яким дихає людина і поглинають вуглокисний газ, який людина виводить з організму, тобто видихає.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0004",
+        "condition": "clean",
+        "durationMs": 10308.264238000003,
+        "text": "Такі елементи, як кальцій і калій, вважаються металами. Звичайно, також є такі метали, як срібно та золота.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0005",
+        "condition": "room10",
+        "durationMs": 10069.827689999998,
+        "text": "Науковці змогли зробити висновок, що темна матерія впливає на іншу темну матерію.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0006",
+        "condition": "clean",
+        "durationMs": 13842.230164000008,
+        "text": "Володіння автомобілями також призводить до збільшення дітей, що призводить до збільшення дітей, що збільшення дітей, що збільшення дітей, що збільшення дітей, що збільшення дітей, що збільшення дітей, що збільшення дітей, що збільшення дітей, що збільшення дітей, що збільшення дітей, що збільшення дітей, що збільшення дітей, що збільшення дітей, що зб",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0007",
+        "condition": "room10",
+        "durationMs": 8313.650628999996,
+        "text": "Цей гарячий шоколад задоволює вимоги бельгівських стандартів.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0008",
+        "condition": "clean",
+        "durationMs": 12477.355037000001,
+        "text": "Архіпелаг лежить 120 км на північ від півострова. Найбільший остров Кінгдорж із поселенням Вілія Лас-Естреліс.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0009",
+        "condition": "room10",
+        "durationMs": 11638.583562,
+        "text": "Сьогодні в Атлантичному океані сформувався субтропічний ураган Джері, 10-й ураган сезону Атлантичний ураганів, який отримав назву.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0010",
+        "condition": "clean",
+        "durationMs": 9882.857181999992,
+        "text": "Даніель Лантань, експерт ООН з цього захворювання, заявила, що спалах, ймовірно був викликаний миротворцями.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0011",
+        "condition": "room10",
+        "durationMs": 8424.957963999987,
+        "text": "Люди тепер пишуть повідомлення на екрані комп'є, не мають жодні.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0012",
+        "condition": "clean",
+        "durationMs": 8952.593792999978,
+        "text": "Минуло два роки після завершення війни і колишній свої війни.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0013",
+        "condition": "room10",
+        "durationMs": 15129.949798999995,
+        "text": "Широковідомі такі види спортивних змагань, як футбол, баскетбол, волейбол, водне пол, фехтування, регбі, велоспорт, хоккей на льду, хоккей на релі, хоккей на релі, хоккей на релі, хоккей на релі, хоккей на релі, хоккей на релі, хоккей на релі, хоккей на релі, хоккей на релі, хоккей на релі, хоккей на р",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0014",
+        "condition": "clean",
+        "durationMs": 10427.652987999987,
+        "text": "Чора Мартелі дав присягу в новій тимчасовій виборчій раді ТВР, що складається з 9 членів.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0015",
+        "condition": "room10",
+        "durationMs": 11405.799437000009,
+        "text": "Оскільки світло забруднення в період їхнього розклюту не було такою проблемою, як сьогодні. Вони, як правило, розташовані в містах або в кампусах і до них легше дістатися, ніж до збудованих в сучасні.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0016",
+        "condition": "clean",
+        "durationMs": 9621.674816000013,
+        "text": "Дорожній потік – це визначення руху окремих водів і транспортних засобів між двома точками, а також їхнією взаємодією.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0017",
+        "condition": "room10",
+        "durationMs": 8836.895576999988,
+        "text": "Дністрація губернатора заявила, що 19 з поранених були співробітниками поліції.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0018",
+        "condition": "clean",
+        "durationMs": 14478.396693999995,
+        "text": "Гавань стала місцем сумно-звісного морського протистоянина в 1889-му, коли сім студентів з Німеччини, США та Британія відмові зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі зі з",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0019",
+        "condition": "room10",
+        "durationMs": 11569.379805000004,
+        "text": "Як і у всіх південно-афріканських національних парків, з відвідування беруть щоденну плату за охорону та вхід.",
+        "outcome": "ok"
+      }
+    ],
+    "loadMs": 6664.549679000001,
+    "warmMs": 9028.595029,
+    "metrics": {
+      "utterances": 20,
+      "words": 351,
+      "substitutions": 71,
+      "deletions": 44,
+      "insertions": 108,
+      "wer_percent": 63.533,
+      "entries": [
+        {
+          "id": "uk_ua_0000",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0001",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 0,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0002",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 2,
+          "deletions": 11,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0003",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0004",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0005",
+          "outcome": "ok",
+          "words": 18,
+          "substitutions": 0,
+          "deletions": 6,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0006",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 17,
+          "deletions": 1,
+          "insertions": 26
+        },
+        {
+          "id": "uk_ua_0007",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 3,
+          "deletions": 10,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0008",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 4,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0009",
+          "outcome": "ok",
+          "words": 16,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0010",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0011",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 3,
+          "deletions": 4,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0012",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 2,
+          "deletions": 7,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0013",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 10,
+          "deletions": 1,
+          "insertions": 26
+        },
+        {
+          "id": "uk_ua_0014",
+          "outcome": "ok",
+          "words": 15,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0015",
+          "outcome": "ok",
+          "words": 33,
+          "substitutions": 4,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0016",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0017",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0018",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 8,
+          "deletions": 0,
+          "insertions": 55
+        },
+        {
+          "id": "uk_ua_0019",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 0
+        }
+      ]
+    },
+    "times": {
+      "p50": 10.189,
+      "p95": 14.478,
+      "max": 15.13,
+      "under": 0
+    },
+    "assetBytes": 1087527940
+  },
+  "node-zipfa-q8": {
+    "model": "zipfa",
+    "device": "cpu",
+    "dtype": "q8",
+    "mode": "sherpa-native",
+    "loadMs": 962.5405539991334,
+    "warmMs": 21.426936000352725,
+    "records": [
+      {
+        "id": "uk_ua_0000",
+        "condition": "clean",
+        "text": "жінки усім подорожнім жінкам радять казати що вони заміжні незалежно від справжнього сімейного стану",
+        "durationMs": 126.89928200052236,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0001",
+        "condition": "room10",
+        "text": "такі батьки можуть вирішити створити для своєї дитини план синовлен",
+        "durationMs": 69.27066199932597,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0002",
+        "condition": "clean",
+        "text": "місячня кора становить приблизно сімдесяткілометрів у товщину наближній стороні та стуй клеметрів у товщину на даній стороні",
+        "durationMs": 162.19308800100407,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0003",
+        "condition": "room10",
+        "text": "рослини продукуют кесинь яким дихає людина і поглинають вугакисний газ який людина виводит ьз організму тобто видихає",
+        "durationMs": 88.7941620003403,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0004",
+        "condition": "clean",
+        "text": "такі лементи якації калі вважаються металами звичайно також я такі метали як сліблим та золотом",
+        "durationMs": 129.1390970000066,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0005",
+        "condition": "room10",
+        "text": "науковці змови зробити виснов що демна матерія впливає на іншу тему матері таким самим чином як звичайник",
+        "durationMs": 188.1701090005663,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0006",
+        "condition": "clean",
+        "text": "володіння автомобілями також призводитьд о збільшеня числади тепе на дорогах що призводить до винахуду нових методів галузі охорони здоров'я для лікування тілесних ушкоджень",
+        "durationMs": 160.5586999994557,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0007",
+        "condition": "room10",
+        "text": "цей гарячий шуколад задоволяє вимогу беліських стандатів а фотові сокі куштують зовсім удешоо але вони пекасі",
+        "durationMs": 123.67055899994739,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0008",
+        "condition": "clean",
+        "text": "гіблах лежить то двадцять кілометрів на північ від півостова найбільший осро кінвддорж із поселенням віля лас естреаліс",
+        "durationMs": 128.2431470008305,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0009",
+        "condition": "room10",
+        "text": "сьогодні в атантичному океані сформувався субтропічний ораганджерів десятий урагансезону атлантичних ураганів який отримав назву",
+        "durationMs": 147.39667699905112,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0010",
+        "condition": "clean",
+        "text": "даніяльлантань експерт оон  цього захворювання заявила що спалахаймовірно був викликаний миротворцями",
+        "durationMs": 126.82350499926542,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0011",
+        "condition": "room10",
+        "text": "люди тепер пижуть повідомлення на крані камп'ютра не мають жоної небхідності набиратися достругачку",
+        "durationMs": 76.53305399981036,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0012",
+        "condition": "clean",
+        "text": "минуло два роки після завершення війни і колишні селюзники стали ворогами що призвели до початку холодної війни",
+        "durationMs": 83.15845000106492,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0013",
+        "condition": "room10",
+        "text": "широковідомі такі видеспортивних змагань як футбол маскетбол волийбол в однеполу фехтування регбі велоспорд хокейна люду хокеінароликах і модогонки формили один",
+        "durationMs": 156.0803449992818,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0014",
+        "condition": "clean",
+        "text": "чора мартелі дав присягув наві тимчасовій виборчі раді тебе що складається здвіти чианів",
+        "durationMs": 88.40852899993479,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0015",
+        "condition": "room10",
+        "text": "оскількіство забрудненя переод їхнього розкиту не було такою пробемою як сьогодні вони як право розташовані в містах або в кампоса і до них легше дістатися ні ніж дозбудованих усучасниго поход",
+        "durationMs": 183.20148599923414,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0016",
+        "condition": "clean",
+        "text": "дорожній потік це визначення руху окремих удії фітраспорних засобів між доматочкам а також їхної взимодії",
+        "durationMs": 104.67547699954594,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0017",
+        "condition": "room10",
+        "text": "зраців убернатора заявила що дев'ятнадцять із збораненик буле співробітникам и поліції",
+        "durationMs": 64.91830899904016,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0018",
+        "condition": "clean",
+        "text": "гавань стала місцем сумнозвісного морського протестояння в тисчеві сімсотві сімдесят дев'ятому коли сім суден із німеччини сішата британі відмовилися її залишити",
+        "durationMs": 139.77157000044826,
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0019",
+        "condition": "room10",
+        "text": "як і у всіх південноафіканських націнальних парках звідвідощів беруться щоденну плату за охорону та вхід",
+        "durationMs": 101.50948600130505,
+        "outcome": "ok"
+      }
+    ],
+    "metrics": {
+      "utterances": 20,
+      "words": 351,
+      "substitutions": 114,
+      "deletions": 30,
+      "insertions": 5,
+      "wer_percent": 42.45,
+      "entries": [
+        {
+          "id": "uk_ua_0000",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0001",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0002",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 6,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0003",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0004",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 6,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0005",
+          "outcome": "ok",
+          "words": 18,
+          "substitutions": 6,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0006",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 6,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0007",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 10,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0008",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 8,
+          "deletions": 1,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0009",
+          "outcome": "ok",
+          "words": 16,
+          "substitutions": 3,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0010",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 2,
+          "deletions": 3,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0011",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 8,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0012",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0013",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 13,
+          "deletions": 5,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0014",
+          "outcome": "ok",
+          "words": 15,
+          "substitutions": 8,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0015",
+          "outcome": "ok",
+          "words": 33,
+          "substitutions": 12,
+          "deletions": 3,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0016",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 5,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0017",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0018",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 4,
+          "deletions": 1,
+          "insertions": 3
+        },
+        {
+          "id": "uk_ua_0019",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 4,
+          "deletions": 2,
+          "insertions": 0
+        }
+      ]
+    },
+    "times": {
+      "p50": 0.127,
+      "p95": 0.183,
+      "max": 0.188,
+      "under": 20
+    },
+    "assetBytes": 19368680
+  },
+  "webkit-gpu-small-q4": {
+    "model": "small",
+    "dtype": "q4",
+    "device": "webgpu",
+    "mode": "webkit",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [],
+    "browserVersion": "26.0",
+    "browser": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+      "secure": true,
+      "isolated": false,
+      "webgpu": false,
+      "adapter": false,
+      "adapterInfo": null,
+      "features": [],
+      "webSpeech": "undefined"
+    },
+    "error": "Error: WebGPU adapter unavailable",
+    "metrics": null,
+    "times": null,
+    "assetBytes": 302101039
+  },
+  "webkit-gpu-small-q8": {
+    "model": "small",
+    "dtype": "q8",
+    "device": "webgpu",
+    "mode": "webkit",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [],
+    "browserVersion": "26.0",
+    "browser": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+      "secure": true,
+      "isolated": false,
+      "webgpu": false,
+      "adapter": false,
+      "adapterInfo": null,
+      "features": [],
+      "webSpeech": "undefined"
+    },
+    "error": "Error: WebGPU adapter unavailable",
+    "metrics": null,
+    "times": null,
+    "assetBytes": 251846613
+  },
+  "webkit-gpu-turbo-q4": {
+    "model": "turbo",
+    "dtype": "q4",
+    "device": "webgpu",
+    "mode": "webkit",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [],
+    "browserVersion": "26.0",
+    "browser": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+      "secure": true,
+      "isolated": false,
+      "webgpu": false,
+      "adapter": false,
+      "adapterInfo": null,
+      "features": [],
+      "webSpeech": "undefined"
+    },
+    "error": "Error: WebGPU adapter unavailable",
+    "metrics": null,
+    "times": null,
+    "assetBytes": 761859026
+  },
+  "webkit-gpu-turbo-q8": {
+    "model": "turbo",
+    "dtype": "q8",
+    "device": "webgpu",
+    "mode": "webkit",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [],
+    "browserVersion": "26.0",
+    "browser": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+      "secure": true,
+      "isolated": false,
+      "webgpu": false,
+      "adapter": false,
+      "adapterInfo": null,
+      "features": [],
+      "webSpeech": "undefined"
+    },
+    "error": "Error: WebGPU adapter unavailable",
+    "metrics": null,
+    "times": null,
+    "assetBytes": 1087527940
+  },
+  "webkit-moonshine-q4-fixed": {
+    "model": "moonshine",
+    "dtype": "q4",
+    "device": "wasm",
+    "mode": "webkit",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [
+      {
+        "id": "uk_ua_0000",
+        "condition": "clean",
+        "durationMs": 4743,
+        "text": "жінки усім подорожнім жінкам радять казати що вони заміжні незалежно від справжнього сімейного стану",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0001",
+        "condition": "room10",
+        "durationMs": 3387,
+        "text": "такі батьки можуть вирішити створити для своєї дитини план в встановлення",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0002",
+        "condition": "clean",
+        "durationMs": 6390,
+        "text": "Місяць на кора стає 0,3. Навіть приблизно 70 кілометрів у товщину на ближній стороні та 100 кілометрів у товщину наданні. Стороні.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0003",
+        "condition": "room10",
+        "durationMs": 5295,
+        "text": "Рослини продукують кесень, яким дихає людина. І поглинають вуглекислий газ, який людина виводить з організму. Тобто видихає.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0004",
+        "condition": "clean",
+        "durationMs": 4127,
+        "text": "В такі елементи, як кальцій і калій, вважаються металами. Звичайно, також є такі метали, як слівно та золото. Чи",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0005",
+        "condition": "room10",
+        "durationMs": 4828,
+        "text": "Науковці змогли зробити висновок, що темна матерія впливає на іншу тему матерію. Таким самим чином, як і звичайно.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0006",
+        "condition": "clean",
+        "durationMs": 7866,
+        "text": "Це володіння автомобілями. Також призводить до збільшення числа, де тепер на дорогах. Що призводить до винаходу нових методів галузі охорони здоров'я для лікування тілесних ушкоджень.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0007",
+        "condition": "room10",
+        "durationMs": 5830,
+        "text": "Цей гарячий шоколад задовольняє вимогам донійських стандартів. А фруктові соки коштують зовсім не для чого. Але вони втекаються.",
+        "outcome": "ok"
+      }
+    ],
+    "browserVersion": "26.0",
+    "browser": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+      "secure": true,
+      "isolated": false,
+      "webgpu": false,
+      "adapter": false,
+      "adapterInfo": null,
+      "features": [],
+      "webSpeech": "undefined"
+    },
+    "loadMs": 8812,
+    "warmMs": 405,
+    "metrics": null,
+    "times": {
+      "p50": 5.062,
+      "p95": 7.866,
+      "max": 7.866,
+      "under": 0
+    },
+    "assetBytes": 65597178
+  },
+  "webkit-moonshine-q4": {
+    "model": "moonshine",
+    "dtype": "q4",
+    "device": "wasm",
+    "mode": "webkit",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [],
+    "browserVersion": "26.0",
+    "browser": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+      "secure": true,
+      "isolated": false,
+      "webgpu": false,
+      "adapter": false,
+      "adapterInfo": null,
+      "features": [],
+      "webSpeech": "undefined"
+    },
+    "error": "Error: page.evaluate: Error: An error occurred during model execution: \"Missing the following inputs: attention_mask.",
+    "metrics": null,
+    "times": null,
+    "assetBytes": 65597178
+  },
+  "webkit-moonshine-q8": {
+    "model": "moonshine",
+    "dtype": "q8",
+    "device": "wasm",
+    "mode": "webkit",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [],
+    "browserVersion": "26.0",
+    "browser": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+      "secure": true,
+      "isolated": false,
+      "webgpu": false,
+      "adapter": false,
+      "adapterInfo": null,
+      "features": [],
+      "webSpeech": "undefined"
+    },
+    "error": "Error: page.evaluate: Error: Can't create a session. ERROR_CODE: 9, ERROR_MESSAGE: Could not find an implementation for ConvInteger(10) node with name '/conv1/Conv_quant'",
+    "metrics": null,
+    "times": null,
+    "assetBytes": 128661136
+  },
+  "webkit-small-q4": {
+    "model": "small",
+    "dtype": "q4",
+    "device": "wasm",
+    "mode": "webkit",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [],
+    "browserVersion": "26.0",
+    "browser": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+      "secure": true,
+      "isolated": false,
+      "webgpu": false,
+      "adapter": false,
+      "adapterInfo": null,
+      "features": [],
+      "webSpeech": "undefined"
+    },
+    "error": "Error: page.evaluate: Target page, context or browser has been closed",
+    "metrics": null,
+    "times": null,
+    "assetBytes": 302101039
+  },
+  "webkit-small-q8": {
+    "model": "small",
+    "dtype": "q8",
+    "device": "wasm",
+    "mode": "webkit",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [
+      {
+        "id": "uk_ua_0000",
+        "condition": "clean",
+        "durationMs": 50615,
+        "text": "Жінки усім подорожням жінкам радять казати, що вони заміжні, незалежно від справжнього сімейного стану.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0001",
+        "condition": "room10",
+        "durationMs": 34904,
+        "text": "Такі батьки можуть вирішити створити для своєї дитини план всиновування.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0002",
+        "condition": "clean",
+        "durationMs": 35588,
+        "text": "Місяжна кора становить приблизно 70 км утовщину на ближній стороні та 100 км утовщину на дальній стороні.",
+        "outcome": "ok"
+      }
+    ],
+    "browserVersion": "26.0",
+    "browser": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+      "secure": true,
+      "isolated": false,
+      "webgpu": false,
+      "adapter": false,
+      "adapterInfo": null,
+      "features": [],
+      "webSpeech": "undefined"
+    },
+    "loadMs": 27272,
+    "warmMs": 47689,
+    "error": "Error: page.evaluate: Target page, context or browser has been closed",
+    "metrics": null,
+    "times": {
+      "p50": 35.588,
+      "p95": 50.615,
+      "max": 50.615,
+      "under": 0
+    },
+    "assetBytes": 251846613
+  },
+  "webkit-tinyasr-q4": {
+    "model": "tinyasr",
+    "dtype": "q4",
+    "device": "wasm",
+    "mode": "webkit",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "linux x64",
+    "modelCorpus": "status/review/stt/corpus.json (20 exact test WAVs)",
+    "records": [
+      {
+        "id": "uk_ua_0000",
+        "condition": "clean",
+        "durationMs": 3848,
+        "text": "Жінки усім подорожнім жінкам радять казати, що вони заміжні, незалежно від справжнього сімейного стану.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0001",
+        "condition": "room10",
+        "durationMs": 1780,
+        "text": "Такі батьки можуть вирішити створити для своєї дитини план всиновування.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0002",
+        "condition": "clean",
+        "durationMs": 2789,
+        "text": "Місячна кора становить приблизно 70 кілометрів у товщину на ближній стороні та 100 кілометрів у товщину на дальній стороні.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0003",
+        "condition": "room10",
+        "durationMs": 3271.0000000000036,
+        "text": "Рослини продукують кисень, яким дихає людина, і поглинають вуглекислий газ, який людина виводить з організму, тобто видихає.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0004",
+        "condition": "clean",
+        "durationMs": 2457,
+        "text": "Такі елементи, як кальцій і калій, вважаються металами. Звичайно, також є такі метали, як срібло та золото.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0005",
+        "condition": "room10",
+        "durationMs": 4473.000000000004,
+        "text": "Науковці змогли зробити висновок, що темна матерія впливає на іншу темну матерію. Таким самим чином, як і звичайним.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0006",
+        "condition": "clean",
+        "durationMs": 4205,
+        "text": "Володіння автомобілями також призводить до збільшення числа ДТП на дорогах, що призводить до винаходу нових методів галузі охорони здоров'я для лікування тілесних ушкоджень.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0007",
+        "condition": "room10",
+        "durationMs": 2505,
+        "text": "Цей гарячий шоколад задовольняє вимогам бельгійських стандартів. А фруктові соки коштують зовсім не дешево, але вони прекрасні.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0008",
+        "condition": "clean",
+        "durationMs": 2787,
+        "text": "Архіпелаг лежить 120 кілометрів на північ від півострова, найбільший остро Кінг-Джордж, із поселенням Вільялас Естреліес.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0009",
+        "condition": "room10",
+        "durationMs": 3338,
+        "text": "Сьогодні в Атлантичному океані сформувався субтропічний ураган Джері, десятий ураган сезону Атлантичних ураганів, який отримав назву.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0010",
+        "condition": "clean",
+        "durationMs": 3154.0000000000073,
+        "text": "Даніель Лантань, експерт ООН з цього захворювання, заявила, що спалах, ймовірно, був викликаний миротворцями.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0011",
+        "condition": "room10",
+        "durationMs": 1625,
+        "text": "Люди тепер пишуть повідомлення на екрані комп'ютера, не мають жодної необхідності наближатися до стругачки.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0012",
+        "condition": "clean",
+        "durationMs": 2153,
+        "text": "Минуло два роки після завершення війни, і колишні союзники стали ворогами, що призвели до початку Холодної війни.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0013",
+        "condition": "room10",
+        "durationMs": 5386.000000000007,
+        "text": "Широковідомі такі види спортивних змагань, як футбол, баскетбол, волейбол, водне поло, фехтування, регбі, велоспорт, хокей на люду, хокей на роликах і мотогонки Формули-1.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0014",
+        "condition": "clean",
+        "durationMs": 4030,
+        "text": "Вчора Мартелін дав присягу в новій тимчасовій виборчій раді ТВР. Що складається з дев'яти членів.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0015",
+        "condition": "room10",
+        "durationMs": 7141,
+        "text": "Оскільки світове забруднення в період їхнього розквіту не було такою проблемою, як сьогодні, вони, як правило, розташовані в містах або в кампусах, і до них легше дістатися, ніж до збудованих у сучасну епоху.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0016",
+        "condition": "clean",
+        "durationMs": 2467,
+        "text": "Дорожній потік — це визначення руху окремих водіїв і транспортних засобів між двома точками, а також їхньої взаємодії.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0017",
+        "condition": "room10",
+        "durationMs": 2405,
+        "text": "З раціо губернатора заявила, що 19 із поранених були співробітниками поліції.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0018",
+        "condition": "clean",
+        "durationMs": 4503,
+        "text": "Гавань стала місцем сумнозвісного морського протистояння в 1889-му, коли сім суден із Німеччини, США та Британії відмовилися її залишити.",
+        "outcome": "ok"
+      },
+      {
+        "id": "uk_ua_0019",
+        "condition": "room10",
+        "durationMs": 3041,
+        "text": "Як і у всіх південноафриканських національних парках, звідвідувачі беруть щоденну плату за охорону та вхід.",
+        "outcome": "ok"
+      }
+    ],
+    "browserVersion": "26.0",
+    "browser": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+      "secure": true,
+      "isolated": false,
+      "webgpu": false,
+      "adapter": false,
+      "adapterInfo": null,
+      "features": [],
+      "webSpeech": "undefined"
+    },
+    "loadMs": 4873,
+    "warmMs": 41,
+    "metrics": {
+      "utterances": 20,
+      "words": 351,
+      "substitutions": 19,
+      "deletions": 6,
+      "insertions": 2,
+      "wer_percent": 7.692,
+      "entries": [
+        {
+          "id": "uk_ua_0000",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0001",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0002",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0003",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0004",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0005",
+          "outcome": "ok",
+          "words": 18,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0006",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 0,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0007",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0008",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 4,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0009",
+          "outcome": "ok",
+          "words": 16,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0010",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0011",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0012",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0013",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 2,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0014",
+          "outcome": "ok",
+          "words": 15,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0015",
+          "outcome": "ok",
+          "words": 33,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0016",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0017",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0018",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0019",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 2,
+          "deletions": 2,
+          "insertions": 0
+        }
+      ]
+    },
+    "times": {
+      "p50": 3.098,
+      "p95": 5.386,
+      "max": 7.141,
+      "under": 0
+    },
+    "assetBytes": 41292478
+  }
+}

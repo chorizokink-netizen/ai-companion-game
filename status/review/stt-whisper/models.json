@@ -1,0 +1,54 @@
+{
+  "small": {
+    "repo": "onnx-community/whisper-small",
+    "revision": "36050c46d777d46dc4b5f43f6d90574fc38f8732",
+    "variants": [
+      "q4",
+      "q8"
+    ]
+  },
+  "turbo": {
+    "repo": "onnx-community/whisper-large-v3-turbo",
+    "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+    "variants": [
+      "q4",
+      "q8"
+    ]
+  },
+  "moonshine": {
+    "repo": "onnx-community/moonshine-tiny-uk-ONNX",
+    "revision": "05d89814b7a378a319b81dbaa5bfcb18e7744d3a",
+    "variants": [
+      "q4",
+      "q8"
+    ]
+  },
+  "geode": {
+    "repo": "Maximilian228/Geode-STT-whisper-turbo-uk",
+    "revision": "ca95ab703026cd68bab4cdac5ab34df945e6bbf8",
+    "variants": [
+      "sherpa-q8"
+    ]
+  },
+  "citrinet": {
+    "repo": "mults/mova-asr-uk-citrinet512-int8",
+    "revision": "406d84e2b678149645c2f61e2386e8785b926ed0",
+    "variants": [
+      "sherpa-q8"
+    ]
+  },
+  "fastconformer": {
+    "repo": "NeonIH/sherpa-onnx-nemo-fast-conformer-ctc-uk",
+    "revision": "57609af22ada6a140a99d55a93a2756c26a8383d",
+    "variants": [
+      "sherpa-fp32"
+    ]
+  },
+  "zipfa": {
+    "repo": "aloudreader/zipfa-ukrainian",
+    "revision": "08d846ee259c75aec1a4289b48729adf402d14a8",
+    "variants": [
+      "sherpa-q8"
+    ]
+  }
+}
