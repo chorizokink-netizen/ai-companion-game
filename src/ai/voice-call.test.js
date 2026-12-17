@@ -220,3 +220,15 @@ test('a trailing connector permits a longer mid-sentence pause',()=>{
  r.onresult({resultIndex:1,results:result(['Я залишився вдома, тому що'],['надворі було холодно.'])});
  s.advance(quietMs);assert.deepEqual(s.received,['Я залишився вдома, тому що надворі було холодно.']);
 });
+
+test('a VAD event without any final expires so idle nudges can resume',()=>{
+ const s=setup(),r=s.acceptMic();
+ r.onspeechstart();s.advance(100);r.onspeechend();
+ assert.equal(s.call.hasPendingTurn(),true);
+ s.advance(2499);assert.equal(s.call.hasPendingTurn(),true);
+ s.advance(1);assert.equal(s.call.hasPendingTurn(),false);
+ s.advance(15_000);assert.deepEqual(s.received,[]);
+ r.onspeechstart();r.onspeechend();
+ r.onresult({resultIndex:0,results:result(['Я знову тут.'])});
+ s.advance(quietMs);assert.deepEqual(s.received,['Я знову тут.']);
+});

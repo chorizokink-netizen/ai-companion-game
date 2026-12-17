@@ -31,7 +31,10 @@ export function createCallTurnQueue(clock,commit){
     ended(at=clock.now()){
       active=false;endedAt=at;clearCutoff();arm();
       // A late final must not inherit the timestamp of an unrelated utterance.
-      if(!parts.length)cutoff=clock.setTimeout(()=>{if(!active&&!parts.length)endedAt=undefined},CALL_TURN_FINAL_WAIT_MS);
+      if(!parts.length)cutoff=clock.setTimeout(()=>{
+        cutoff=null;
+        if(!active&&!parts.length)endedAt=undefined;
+      },CALL_TURN_FINAL_WAIT_MS);
     },
     finals(text,{withoutEnd=false}={}){
       if(!text)return;
