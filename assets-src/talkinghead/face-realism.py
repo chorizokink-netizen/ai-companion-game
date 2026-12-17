@@ -59,10 +59,19 @@ def paint_skin():
     color=pixels(img)
     x,y,z,face,cheek,nose,forehead,lip=face_mask(color.shape[0])
     ax=np.abs(x)
-    warm=(ga(ax,.013,.008)*ga(z,1.598,.010)*.67+
-          ga(ax,.025,.013)*ga(z,1.575,.012)*.28)*face
-    mottling=(.56*np.sin(290*x+60*z)+.22*np.sin(618*z-100*x))*.021*face
-    color[:,:,:3]*=(1+mottling[...,None]+warm[...,None]*np.array([.10,-.09,-.108],dtype='f'))
+    # Half-strength warmth on broader, feathered masks. Neutralizing a
+    # little pre-existing red pigment keeps the nose and cheeks from looking
+    # inflamed; the correction changes chroma, not the sculpted shadows.
+    warm=(ga(ax,.013,.012)*ga(z,1.598,.014)*.67+
+          ga(ax,.025,.018)*ga(z,1.575,.016)*.28)*face
+    mottling=(.56*np.sin(290*x+60*z)+.22*np.sin(618*z-100*x))*(.008 if cast=='mira' else .003)*face
+    tone=np.clip((.78*cheek+.60*ga(ax,.015,.017)*ga(z,1.600,.018)*face+
+        .32*ga(ax,.030,.018)*ga(z,1.575,.014)*face)*(1-.91*lip),0,1)
+    if cast=='marko':
+        tone=np.clip(tone+.40*forehead+.19*ga(ax,.04,.027)*ga(z,1.565,.020)*face,0,1)
+    cool=np.array([-.033,.024,.021] if cast=='mira' else [-.048,.033,.036],dtype='f')
+    color[:,:,:3]*=(1+mottling[...,None]+warm[...,None]*np.array([.05,-.045,-.054],dtype='f')
+      +tone[...,None]*cool)
     if cast=='mira':
         rng=np.random.default_rng(7441)
         marks=np.zeros_like(face)
@@ -74,9 +83,9 @@ def paint_skin():
         marks+=.34*ga(x,.043,.0011)*ga(z,1.580,.00082)
         color[:,:,:3]*=1-(marks*face)[...,None]*np.array([.69,.99,1.10],dtype='f')
     # Preserve MPFB's lip outline; soft warm transition and a restrained wet band.
-    color[:,:,:3]*=1+lip[...,None]*np.array([.038,-.012,-.005],dtype='f')
+    color[:,:,:3]*=1+lip[...,None]*np.array([.019,-.006,-.0025],dtype='f')
     save('skin',np.clip(color,0,1))
-    del color,x,y,z,face,cheek,nose,forehead,lip,warm,mottling
+    del color,x,y,z,face,cheek,nose,forehead,lip,warm,mottling,tone
 
     size=1024
     x,y,z,face,cheek,nose,forehead,lip=face_mask(size)
@@ -177,10 +186,16 @@ def sculpt_eyes():
     for sign in (-1,1):
         m=sign*p[:,0]>0
         center=(p[m].min(0)+p[m].max(0))*.5
-        shell[m]=center+(p[m]-center)*1.018
+        # Do not dilate glTF Y. The quantized globe touches the positive
+        # int16 limit on that axis; scaling beyond it wraps the shell down
+        # into the torso. Offset only along the lateral and depth axes.
+        shell[m]=p[m]+(p[m]-center)*np.array([.018,0,.018])
         shell[m,2]+=11*(1-smooth(.33,.56,r[m]))*smooth(center[2],center[2]+115,p[m,2])
-    np.rint(inner).astype('<i2').tofile(out/(cast+'-iris-pos.bin'))
-    np.rint(shell).astype('<i2').tofile(out/(cast+'-cornea-pos.bin'))
+    for key,positions in [('iris',inner),('cornea',shell)]:
+        rounded=np.rint(positions)
+        assert np.all((-32767<=rounded)&(rounded<=32767)),key+' exceeds signed normalized position range'
+        assert np.max(np.abs(rounded-p))<=28,key+' has a vertex outside the globe envelope'
+        rounded.astype('<i2').tofile(out/(cast+'-'+key+'-pos.bin'))
 
 paint_skin()
 paint_iris()

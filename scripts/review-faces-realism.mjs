@@ -37,7 +37,14 @@ async function sample(gender,label,photo){
    const meta=await sharp(shot).metadata();
    assert.deepEqual([meta.width,meta.height],[1170,2532]);
    const cast=gender==='male'?'marko':'mira';
-   await sharp(shot).jpeg({quality:89,mozjpeg:true,chromaSubsampling:'4:4:4'}).toFile(folder+'/'+cast+'-'+label+'@3x.jpg');
+   await sharp(shot).jpeg({quality:91,mozjpeg:true,chromaSubsampling:'4:4:4'}).toFile(folder+'/'+cast+'-'+label+'@3x.jpg');
+   if(label==='after'){
+    // Native-pixel crop from the same real call frame, keeping both irises,
+    // the complete upper/lower lash lines, and the brow cards.
+    const top=cast==='mira'?846:830;
+    await sharp(folder+'/'+cast+'-after@3x.jpg').extract({left:226,top,width:730,height:365})
+       .jpeg({quality:94,mozjpeg:true,chromaSubsampling:'4:4:4'}).toFile(folder+'/'+cast+'-eyes@3x.jpg');
+   }
    assert.deepEqual(errors,[]);
    console.log(cast,label,meta.width,meta.height);
    return;

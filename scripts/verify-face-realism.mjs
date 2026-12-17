@@ -8,6 +8,26 @@ const [orig='public/avatars',source='public/avatars',beforeDist,afterDist]=proce
 await MeshoptDecoder.ready;
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder});
 const report={};
+// Evaluate quantized positions with the actual skin palette. The
+// production compactor places its dequantization in inverse-bind matrices,
+// so the accessor bounds alone do not describe the rendered shell.
+function eyeBounds(node){
+ const prim=node.getMesh().listPrimitives()[0],skin=node.getSkin();
+ const [pos,joints,weights]=['POSITION','JOINTS_0','WEIGHTS_0'].map(n=>prim.getAttribute(n));
+ const ib=skin.getInverseBindMatrices(),world=skin.listJoints().map(j=>j.getWorldMatrix());
+ const transform=(m,[x,y,z])=>[0,1,2].map(a=>m[a]*x+m[4+a]*y+m[8+a]*z+m[12+a]);
+ const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+ for(let i=0;i<pos.getCount();i++){
+  const p=pos.getElement(i,[]),ids=joints.getElement(i,[]),w=weights.getElement(i,[]);
+  const v=[0,0,0];
+  for(const [k,id] of ids.entries())if(w[k]){
+   const q=transform(world[id],transform(ib.getElement(id,[]),p));
+   q.forEach((value,a)=>{v[a]+=value*w[k]});
+  }
+  v.forEach((value,a)=>{min[a]=Math.min(min[a],value);max[a]=Math.max(max[a],value)});
+ }
+ return {min,max};
+}
 function validateMaterials(root){
  const skin=root.listMaterials().find(m=>m.getExtras().portraitSurface==='skin');
  const map=skin.getNormalTexture();
@@ -18,6 +38,12 @@ function validateMaterials(root){
  assert(cornea?.getSkin()&&eye?.getSkin());
  const mat=cornea.getMesh().listPrimitives()[0].getMaterial();
  assert.equal(mat.getAlphaMode(),'BLEND');
+ const globe=eyeBounds(eye), shell=eyeBounds(cornea);
+ for(const a of [0,1,2]){
+  assert(shell.min[a]>=globe.min[a]-.003&&shell.max[a]<=globe.max[a]+.003,
+   'cornea vertex outside the eye after applying the skin palette: '+JSON.stringify({globe,shell}));
+ }
+ return {globe,shell};
 }
 for(const cast of ['mira','marko']){
  const file='/'+cast+'.glb', old=(await io.read(orig+file)).getRoot(), candidate=(await io.read(source+file)).getRoot();
@@ -44,10 +70,10 @@ for(const cast of ['mira','marko']){
    }
   }
  }
- validateMaterials(candidate);
- const row=report[cast]={source:{before:oldSize,after:newSize},preservedMorphTargets:targets};
+ const ocularSource=validateMaterials(candidate);
+ const row=report[cast]={source:{before:oldSize,after:newSize},preservedMorphTargets:targets,ocularSource};
  if(beforeDist&&afterDist){
-  validateMaterials((await io.read(afterDist+file)).getRoot());
+  row.ocularBuilt=validateMaterials((await io.read(afterDist+file)).getRoot());
   row.built={before:(await stat(beforeDist+file)).size,after:(await stat(afterDist+file)).size};
   assert(row.built.after<=row.built.before*1.3);
  }

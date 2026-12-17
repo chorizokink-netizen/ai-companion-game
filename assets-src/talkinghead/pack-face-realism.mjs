@@ -73,13 +73,15 @@ if(mode==='extract'){
  const sourcePositionView=j.bufferViews[position.bufferView];
  assert.equal(position.componentType,5122);
  assert.equal(sourcePositionView.byteStride,8);
+ const originalEyes=await readFile(work('eye-pos.bin'));
  const addPos=async(label)=>{
   const bytes=await readFile(work(label+'-pos.bin'));
   const stride=Buffer.alloc(position.count*8);
   assert.equal(bytes.length,position.count*6);
   const min=[Infinity,Infinity,Infinity], max=[-Infinity,-Infinity,-Infinity];
   for(let i=0;i<position.count;i++)for(let axis=0;axis<3;axis++){
-   const v=bytes.readInt16LE(i*6+axis*2);
+   const k=i*6+axis*2,v=bytes.readInt16LE(k);
+   assert(Math.abs(v-originalEyes.readInt16LE(k))<=28,label+' outside ocular envelope');
    stride.writeInt16LE(v,i*8+axis*2);min[axis]=Math.min(v,min[axis]);max[axis]=Math.max(v,max[axis]);
   }
   const b=view(stride,34962);
