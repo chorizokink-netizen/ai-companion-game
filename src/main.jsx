@@ -23,7 +23,7 @@ const Room=lazy(()=>import('./TalkingHeadScene.jsx'));
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('tykho:'+key))??fallback}catch{return fallback}};
 const save=(key,value)=>{try{localStorage.setItem('tykho:'+key,JSON.stringify(value))}catch{}};
 const lex={pl:{'Обери співрозмовника':'Wybierz rozmówcę','Лише один раз. Відеорозмова почнеться відразу.':'Tylko raz. Rozmowa zacznie się od razu.','Гру можна відкрити, лише якщо тобі є 18 років.':'Gra jest dostępna tylko dla osób pełnoletnich.'},
- en:{'Модель Rocketbox поки недоступна':'The Rocketbox model is not available yet','Обери співрозмовника':'Choose your companion','Лише один раз. Відеорозмова почнеться відразу.':'Just once. The video call starts immediately.','Гру можна відкрити, лише якщо тобі є 18 років.':'You must be 18 or older to play.'}};
+ en:{'Модель Rocketbox поки недоступна':'The Rocketbox model is not available yet','Не вдалося завантажити 3D-обличчя. Дзвінок триває.':'The 3D face could not load. The call is still connected.','Обери співрозмовника':'Choose your companion','Лише один раз. Відеорозмова почнеться відразу.':'Just once. The video call starts immediately.','Гру можна відкрити, лише якщо тобі є 18 років.':'You must be 18 or older to play.'}};
 function selected(gender,language,rocketbox){
  const value=gender==='male'?'male':'female';
  return {...initialAvatar,gender:value,rocketbox,hair:value==='male'?'crop':'bob',outfit:'sport',name:personaFor(value,language).name};
@@ -57,6 +57,7 @@ function App(){
    setDeclined(line);setIncoming(false);
  },[gender,lang]);
  const answer=useCallback(tap=>{
+   performance.mark('tykho:incoming-answer',{detail:{manual:tap}});
    if(tap){unlockCallVoice();setOpeningAudio(true)}
    setIncoming(false);
  },[]);

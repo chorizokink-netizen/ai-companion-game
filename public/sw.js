@@ -137,7 +137,9 @@ self.addEventListener('fetch', event => {
   const splash = !url.search && /^splash\/iphone-(?:13|se|se-1)\.png$/.test(path);
   const script = !url.search && scripts.has(path);
   if (url.href !== manifestUrl && !model && !poster && !splash && !script && !path.startsWith('assets/') && !paths.includes(path)) return;
-  const cached = caches.open(cacheName).then(async cache => ({cache, hit:await cache.match(event.request)}));
+  const rocketboxHash=release.rocketboxHashes?.[path+url.search];
+  const bypass=Boolean(rocketboxHash&&event.request.cache==='reload');
+  const cached = caches.open(cacheName).then(async cache => ({cache, hit:bypass?null:await cache.match(event.request)}));
   if (script) {
     // Only this release's hashed modules may revalidate. Stale JS serves
     // immediately; a failed/redirected refresh never replaces it.
@@ -159,7 +161,12 @@ self.addEventListener('fetch', event => {
     const response = await fetch(event.request);
     if ((model || background || poster || splash) && response.ok) {
       // Hand back the response without waiting on the disk write.
-      return {response, write:cache.put(event.request,response.clone()).catch(()=>{})};
+      const copy=response.clone();
+      const write=(async()=>{
+        if(rocketboxHash&&await digest(copy)!==rocketboxHash)return;
+        await cache.put(event.request,copy);
+      })().catch(()=>{});
+      return {response,write};
     }
     return {response};
   });

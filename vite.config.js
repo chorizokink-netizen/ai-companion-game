@@ -119,7 +119,7 @@ function offlineRelease() {
         const sha=digest(bytes);
         modelHashes[idleAnims[path]=path+'?v='+sha.slice(0,12)]=sha;
       }
-      const callModels={},rocketboxModels={};
+      const callModels={},rocketboxModels={},rocketboxHashes={};
       for(const sex of ['female','male']){
         const file='avatars/'+(sex==='male'?'marko':'mira')+'.glb', path=resolve(out,file);
         await compactTalkingHead(path);
@@ -128,9 +128,13 @@ function offlineRelease() {
         modelHashes[callModels[sex]]=sha;
         const rb=file.replace(/\.glb$/,'-rb.glb');
         const rbBytes=await readFile(resolve(out,rb));
-        if(rbBytes.length>6_000_000||rbBytes.readUInt32LE(0)!==0x46546c67)throw Error('Invalid Rocketbox GLB: '+rb);
+        if(rbBytes.length<20||rbBytes.length>6_000_000||rbBytes.readUInt32LE(0)!==0x46546c67||rbBytes.readUInt32LE(8)!==rbBytes.length)throw Error('Invalid Rocketbox GLB: '+rb);
+        const rbData=JSON.parse(rbBytes.subarray(20,20+rbBytes.readUInt32LE(12)).toString());
+        if(rbData.images?.some(image=>image.uri&&!image.uri.startsWith('data:')))
+          throw Error('Rocketbox textures must be embedded for offline use: '+rb);
         const rbHash=digest(rbBytes);
         modelHashes[rocketboxModels[sex]=rb+'?v='+rbHash.slice(0,12)]=rbHash;
+        rocketboxHashes[rocketboxModels[sex]]=rbHash;
       }
       // Separate hairstyles are cacheable on demand and never preloaded.
       const callHair={};
@@ -184,7 +188,7 @@ function offlineRelease() {
         id: digest(Buffer.concat([html, manifest, Buffer.from(worker), Buffer.from(artHashes.join(''))])).slice(0,20),
         shellHash: digest(html),
         manifestHash: digest(manifest), manifestUrl,
-        minimalModels, modelHashes, buildAssets:cachedAssets, avatars, callModels, rocketboxModels, callPosters
+        minimalModels, modelHashes, buildAssets:cachedAssets, avatars, callModels, rocketboxModels, rocketboxHashes, callPosters
       };
       await writeFile(workerPath, worker.replace('/* RELEASE */ null', JSON.stringify(release)));
     }
