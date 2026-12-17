@@ -261,7 +261,7 @@ export function createVoiceCall({
       update({microphone:false,listening:false,recognition:'idle',error:null});
       return true;
     },
-    speak(line,{lang:replyLanguage=lang,wave,onBoundary,onAudioClock,rateScale,volume,companion,waitFor}={}){
+    speak(line,{lang:replyLanguage=lang,wave,onBoundary,onAudioClock,rateScale,volume,companion,waitFor,voiceStyle}={}){
       if(!state.active||typeof line!=='string'||!line.trim())return false;
       interruptInternal();
       const token={text:line,started:false,timer:null};
@@ -278,7 +278,7 @@ export function createVoiceCall({
       },speechTimeout);
       try{
         const supported=audio.speak(line,replyLanguage,{
-          wave,onBoundary,onAudioClock,rateScale,volume,companion,waitFor,
+          wave,onBoundary,onAudioClock,rateScale,volume,companion,waitFor,voiceStyle,
           onStart:()=>{
             if(output!==token)return;
             token.started=true;

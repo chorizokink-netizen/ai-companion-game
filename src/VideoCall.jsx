@@ -3,14 +3,15 @@ import React,{Component,Suspense,memo,useCallback,useEffect,useMemo,useRef,useSt
 import {flushSync} from 'react-dom';
 import {MessageCircle,Mic,MicOff,Phone,PhoneOff,PanelsTopLeft,Scissors,Send,Settings2,Shirt,UserRoundCog,Video,VideoOff,X} from 'lucide-react';
 import {dialogueIntent} from '../server/dialogue-copy.mjs';
-import {createLocalDialogue,localNameSlot} from './ai/local-dialog.js';
+import {localNameSlot} from './ai/local-dialog.js';
+import {createRichLocalDialogue,richRequestsQuiet} from './ai/rich-local-dialog.mjs';
 import {createVoiceCall} from './ai/voice-call.js';
 import {callAcknowledgments,createCallAcknowledgmentPicker} from './ai/call-acknowledgment.mjs';
 import {playCallAcknowledgment,primeCallAcknowledgments,readyCallAcknowledgments} from './ai/call-acknowledgment-audio.js';
 import {choosePiperStyle} from './ai/piper-style.mjs';
 import {callBrainBackend,callBrainEnabled,callBrainStatus,generateCallBrain,subscribeCallBrain,warmCallBrain,CALL_BRAIN_DOWNLOAD_MB} from './ai/call-brain-local.js';
 import {brainTurnMessages,callBrainTurnBudget,nextBrainHistory,readGeneratedCallLine,shouldGenerateCallBrain} from './ai/call-brain-dialog.mjs';
-import {brainFactPrompt,brainFactsFrom,brainMemoryPreference,brainMemorySlot,readBrainFacts,recallBrainFact,recentBrainFacts,rememberBrainFacts,selectedBrainFacts} from './ai/call-brain-memory.mjs';
+import {brainFactPrompt,brainMemoryPreference,brainMemorySlot,readBrainFacts,recallBrainFact,rememberBrainFacts} from './ai/call-brain-memory.mjs';
 import {prefetchLocalGreeting,warmLocalPiper} from './ai/local-piper.js';
 import {normalizePiperUkrainian} from './ai/piper-uk-text.mjs';
 import {transcribeCallWav} from './ai/call-stt.js';
@@ -25,7 +26,7 @@ import {rocketboxTopAt, rocketboxTopKeys, rocketboxTopLabel, validRocketboxTop, 
 import {fallbackPortrait,portraitSource,posterBackdrop,wardrobePortrait} from './call-poster.js';
 import {createCallOrbit} from './call-orbit.js';
 import {personaFor} from '../shared/persona.mjs';
-import {browserCallFact,callReaction,nextSilencePrompt,readReaction,recallCallFact,requestsQuiet} from '../shared/call-life.mjs';
+import {browserCallFact,callReaction,nextSilencePrompt,readReaction,recallCallFact} from '../shared/call-life.mjs';
 import {serverRequest} from './ai/server.js';
 import {CallHairPicker,hairPickerCopy} from './CallHairPicker.jsx';
 import {callRooms,savedCallRoom,saveCallRoom} from './call-backdrop.js';
@@ -267,7 +268,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const item=browserSpeech.current;
    item.faceMood=captionRef.current?.reaction?.opening?undefined:captionRef.current?.reaction?.mood;
    const spoken=controller.current?.speak(text,{
-     lang,...speechProfile(),companion:avatar.gender,waitFor,
+     lang,...speechProfile(),companion:avatar.gender,waitFor,voiceStyle:captionRef.current?.reaction?.voiceStyle,
      onBoundary:index=>{if(!item.clock){head.current?.browserBoundary(index);captionBoundary(index)}},
      onAudioClock(clock,durationMs,buffer,part,style,startsIn){
        if(browserSpeech.current!==item)return;
@@ -291,7 +292,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    if(!c||ack.current||request.current||!audioAllowed.current||isCallMuted(outputRef.current)||
       document.hidden||callConfig.current.url||c.humanSpeaking||
       messageLanguage(phrase,c.lang||language)!=='uk'||safetyFor(phrase,'uk',safety)||
-      requestsQuiet(phrase)||['flirt','hostility'].includes(dialogueIntent(phrase)))return;
+      richRequestsQuiet(phrase)||['flirt','hostility'].includes(dialogueIntent(phrase)))return;
    const available=readyCallAcknowledgments(avatar.gender);
    if(!available.length)return;
    const sad=choosePiperStyle(phrase)==='sad';
@@ -467,7 +468,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const lang=opening?language:messageLanguage(phrase,c.lang||language);
    c.lang=lang;
    const blocked=opening?null:safetyFor(phrase,lang,safety);
-   if(!opening){c.quiet=!!blocked||requestsQuiet(phrase);c.idleNudges=0;}
+   if(!opening){c.quiet=!!blocked||richRequestsQuiet(phrase);c.idleNudges=0;}
    if(!opening){
      captionRef.current=null;setCaption(null);
      if(!waitFor){captionTiming.current=null;setSpokenCaption(null);}
@@ -571,16 +572,15 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      if(lang==='uk'&&!sensitive){
        c.localActive=!target.url||c.offlineUrl===target.url;
        const profile=c.localDialogue.profile();
-       const now=Date.now(),useBrainFacts=!opening&&!target.url;
-       const picked=useBrainFacts?selectedBrainFacts(c.brainFacts,phrase,now):[];
+       const useBrainFacts=!opening&&!target.url;
+       const picked=useBrainFacts?c.localDialogue.pickFacts(phrase):[];
        const recall=useBrainFacts?recallBrainFact(phrase,picked):'';
-       const eligible=!opening&&!target.url&&!recall&&shouldGenerateCallBrain(phrase,profile);
        const resolved=opening?c.localDialogue.greeting(c.browserFact):c.localDialogue.reply(phrase);
+       const eligible=!opening&&!target.url&&!resolved.factual&&!recall&&!richRequestsQuiet(phrase)&&shouldGenerateCallBrain(phrase,profile);
        ({text:line,reaction}=resolved);
        if(opening)reaction=callReaction('',line,{opening:true});
        if(!opening){
          setWave(false);
-         if(recall){line=recall;reaction=callReaction(phrase,line);}
          if(eligible&&callBrainStatus()==='ready'){
            const timeoutMs=callBrainTurnBudget(callBrainBackend());
            const localSignal=AbortSignal.any([attempt.signal,AbortSignal.timeout(timeoutMs)]);
@@ -591,14 +591,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
            const safe=readGeneratedCallLine(generated,{phrase,unsafe:value=>!!safetyFor(value,'uk',safety)});
            if(safe){line=safe;reaction=callReaction(phrase,safe);usedBrain=true;}
          }
-         if(useBrainFacts){
-           const fresh=brainFactsFrom(phrase,now);
-           if(fresh.length){
-             c.brainFacts=recentBrainFacts([...fresh,...c.brainFacts],now);
-             if(target.brainMemory)rememberBrainFacts(localStorage,c.brainFacts,now);
-           }
-         }
-         if(eligible)c.brainHistory=nextBrainHistory(c.brainHistory,phrase,line);
+         if(useBrainFacts&&target.brainMemory&&resolved.factsChanged)rememberBrainFacts(localStorage,c.localDialogue.facts());
+         if(eligible&&line)c.brainHistory=nextBrainHistory(c.brainHistory,phrase,line);
          rememberLocal(c,phrase);
        }
      }else{
@@ -611,8 +605,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        reaction=callReaction(phrase,line,{opening});
      }
      if(opening&&c.night){line=nightOpening(line,lang);reaction={mood:'warm',gesture:'nod'};}
+     if(!line)return;
      c.previous=line;
-     if(!opening)performance.mark(usedBrain?'tykho:brain-turn':'tykho:local-dialogue-turn');
+     if(!opening)performance.mark(usedBrain?'tykho:brain-turn':'tykho:local-dialogue-turn',{detail:{mood:reaction?.mood,voiceStyle:reaction?.voiceStyle}});
      captionFor(line,lang,{reaction,visible:opening||timing?.source==='text',opening});
      if(opening&&!head.current){
        const deadline=performance.now()+1550;
@@ -656,8 +651,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    stopCall();setFarewell(false);rejectedBeforeCall.current=false;setDeclineCaption(null);setEndNote(null);setHumanCaption('');setSpokenCaption(null);
    const target={...callConfig.current};
    const hour=new Date().getHours(),night=isNightCall(hour);
-   call.current={night,startedAt:performance.now(),id:newCallId(),config:target,history:[],brainHistory:[],brainFacts:target.brainMemory?readBrainFacts(localStorage):[],memory:defaultMemory(),turn:0,checkedUrl:'',offlineUrl:'',
-     localDialogue:createLocalDialogue(avatar.gender,window.localStorage,target.browserMemory),localActive:false,
+   call.current={night,startedAt:performance.now(),id:newCallId(),config:target,history:[],brainHistory:[],memory:defaultMemory(),turn:0,checkedUrl:'',offlineUrl:'',
+     localDialogue:createRichLocalDialogue(avatar.gender,window.localStorage,target.browserMemory,{initialFacts:!target.url&&target.brainMemory?readBrainFacts(localStorage):[]}),localActive:false,
      browserFact:target.browserMemory?loadLocalFact():null,lastActivity:performance.now(),lastPrompt:-Infinity,promptCount:0,quiet:false,humanSpeaking:false,pickAck:createCallAcknowledgmentPicker()};
    controller.current?.accept({microphone:false});
    if(!isCallMuted(outputRef.current)){
@@ -786,6 +781,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      if(!line)return;
      c.lastPrompt=now;c.promptCount++;c.idleNudges=(c.idleNudges??0)+1;
      const prompt=c.localActive&&lang==='uk'?c.localDialogue.idle():{text:line,reaction:{mood:'neutral',gesture:'nod'}};
+     if(!prompt.text)return;
      captionFor(prompt.text,lang,{reaction:prompt.reaction});
      speakLocal(prompt.text,lang);
    },250);
@@ -824,10 +820,10 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    if(c){
      if(c.config.url!==updated.url||c.config.token!==updated.token||c.config.remember!==updated.remember){c.id=newCallId();c.history=[];c.brainHistory=[];c.memory=defaultMemory()}
      if(c.config.browserMemory!==updated.browserMemory){
-       c.localDialogue=createLocalDialogue(avatar.gender,window.localStorage,updated.browserMemory);
+       c.localDialogue=createRichLocalDialogue(avatar.gender,window.localStorage,updated.browserMemory);
        c.browserFact=updated.browserMemory?loadLocalFact():null;c.brainHistory=[];
      }
-     if(c.config.brainMemory!==updated.brainMemory||c.config.browserMemory!==updated.browserMemory||c.config.url!==updated.url)c.brainFacts=[];
+     if(c.config.brainMemory!==updated.brainMemory||c.config.browserMemory!==updated.browserMemory||c.config.url!==updated.url)c.localDialogue.clearFacts();
      c.localActive=false;c.config=updated;c.checkedUrl='';c.offlineUrl='';c.browserFact=updated.browserMemory?loadLocalFact():null;
    }
    setConfig(updated);callConfig.current=updated;saveUrl(url);
@@ -855,7 +851,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        localStorage.removeItem(localFactSlot);
        localStorage.removeItem(localNameSlot);
        localStorage.removeItem(brainMemorySlot);
-       if(call.current){call.current.browserFact=null;call.current.brainHistory=[];call.current.brainFacts=[];call.current.localDialogue.clear();}
+       if(call.current){call.current.browserFact=null;call.current.brainHistory=[];call.current.localDialogue.clear();}
      }
      setMemoryStatus(memoryCopy[4]);
    }catch{setMemoryStatus(memoryCopy[5])}

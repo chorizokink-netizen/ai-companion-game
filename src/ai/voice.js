@@ -1,7 +1,7 @@
 import {speechTag} from './companion.js';
 import {nativePlugin} from './platform.js';
 import {hasLocalPiper,streamLocalPiper} from './local-piper.js';
-import {piperStyle} from './piper-style.mjs';
+import {piperStyle,readPiperStyle} from './piper-style.mjs';
 import {idleSpeech, pcmSpeechLevel, primeVoiceContext, pronunciationEstimate, voiceContext} from './speech-level.js';
 
 const remove=handle=>Promise.resolve(handle?.remove()).catch(()=>{});
@@ -231,7 +231,7 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale
   return true;
 }
 
-export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave,companion,rateScale=1,volume=1,signal,waitFor}={}){
+export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave,companion,rateScale=1,volume=1,signal,waitFor,voiceStyle}={}){
   if(signal?.aborted)return false;
   const handlers={onStart,onEnd,onError,onAudioClock,onBoundary,companion,rateScale,volume};
   const plugin=nativePlugin('CompanionSpeech');
@@ -239,14 +239,17 @@ export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBounda
   previous?.cancel();
   if(previous?.plugin?.stopSpeaking)call(()=>previous.plugin.stopSpeaking()).catch(()=>{});
   if(previous&&!previous.plugin)globalThis.window?.speechSynthesis?.cancel();
-  const fallback=()=>plugin?.speak?speakNative(plugin,line,lang,handlers):speakBrowser(line,lang,handlers);
+  const style=readPiperStyle(voiceStyle);
+  const profile=piperStyle(style);
+  const fallbackHandlers=style?{...handlers,rateScale:rateScale*(profile.speed/.95),volume:volume*profile.gain}:handlers;
+  const fallback=()=>plugin?.speak?speakNative(plugin,line,lang,fallbackHandlers):speakBrowser(line,lang,fallbackHandlers);
   if(wave)return speakWave(wave,fallback,handlers)||fallback();
   // Native platforms and non-Ukrainian locales retain their existing speech path.
   if(plugin?.speak||lang!=='uk'||!hasLocalPiper())return fallback();
-  return speakLocalStream(line,fallback,{...handlers,signal,waitFor});
+  return speakLocalStream(line,fallback,{...handlers,signal,waitFor,voiceStyle:style});
 }
 
-function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rateScale,volume,companion,signal,waitFor}){
+function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rateScale,volume,companion,signal,waitFor,voiceStyle}){
   let ctx;
   try{ctx=voiceContext()}catch{}
   if(!ctx)return fallback();
@@ -281,7 +284,7 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
     if(playback!==task)return;
     const buffer=ctx.decodeAudioData(chunk.wave.slice(0)).catch(()=>null);
     queue.push({source:chunk.source,text:chunk.text,index:chunk.index,style:chunk.style,gap:chunk.gap,buffer});notify();
-  }).then(()=>{done=true;notify()},()=>{failed=true;done=true;notify()});
+  },{voiceStyle}).then(()=>{done=true;notify()},()=>{failed=true;done=true;notify()});
 
   void (async()=>{
     try{
@@ -338,7 +341,7 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
               onStart?.();
             }
             if(playback!==task)return;
-            performance.mark('tykho:local-voice-chunk',{detail:{index,durationMs:buffer.duration*1000}});
+            performance.mark('tykho:local-voice-chunk',{detail:{index,durationMs:buffer.duration*1000,style}});
             // Keep the clock, duration and decoded PCM used by the face.
             // The fourth arg is the text for this clip's own timing.
             onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*playRate,buffer.duration*1000,buffer,text,style,Math.max(0,audioStart-ctx.currentTime)*1000);

@@ -1,6 +1,6 @@
 import {commonPiperKind,commonPiperPhrases} from './piper-chunks.mjs';
 import {normalizePiperUkrainian} from './piper-uk-text.mjs';
-import {choosePiperStyle} from './piper-style.mjs';
+import {choosePiperStyle,readPiperStyle} from './piper-style.mjs';
 const greetings={
   female:new Map([['Привіт! Як до тебе звертатися?','day'],['Не спиться? Як до тебе звертатися?','night']]),
   male:new Map([['Привіт! Я Марко, а тебе як звати?','day'],['Не спиться? Я Марко, а тебе як звати?','night']]),
@@ -43,7 +43,7 @@ function getWorker(){
   return w;
 }
 
-function request(type,cast,text,{signal,timeout=24_000,chunk}={}){
+function request(type,cast,text,{signal,timeout=24_000,chunk,voiceStyle}={}){
   return new Promise((resolve,reject)=>{
     if(signal?.aborted)return reject(cancelled());
     const w=getWorker(), id=++next;
@@ -62,7 +62,7 @@ function request(type,cast,text,{signal,timeout=24_000,chunk}={}){
     signal?.addEventListener('abort',abort,{once:true});
     try{
       const base=baseUrl();
-      w.postMessage({id,type,gender:cast,text,baseUrl:base.href,voiceCache:firstVisitVoiceCache(base)});
+      w.postMessage({id,type,gender:cast,text,voiceStyle,baseUrl:base.href,voiceCache:firstVisitVoiceCache(base)});
     }
     catch(error){finish(error)}
   });
@@ -136,7 +136,7 @@ export function warmLocalPiper(companion,lang='uk'){
   }
 }
 
-export async function streamLocalPiper(text,companion,signal,chunk){
+export async function streamLocalPiper(text,companion,signal,chunk,{voiceStyle}={}){
   if(signal?.aborted)throw cancelled();
   const cast=gender(companion), normalized=normalizePiperUkrainian(text);
   const kind=greetings[cast].get(text)??commonPiperKind(normalized);
@@ -144,7 +144,7 @@ export async function streamLocalPiper(text,companion,signal,chunk){
     let wave;
     try{wave=await greetingWave(cast,kind)}catch{}
     if(signal?.aborted)throw cancelled();
-    if(wave){chunk({wave,text:normalized,source:'bundled',index:0,style:choosePiperStyle(normalized),gap:0});return}
+    if(wave){chunk({wave,text:normalized,source:'bundled',index:0,style:readPiperStyle(voiceStyle)??choosePiperStyle(normalized),gap:0});return}
   }
-  await request('synthesize',cast,text,{signal,chunk});
+  await request('synthesize',cast,text,{signal,chunk,voiceStyle});
 }

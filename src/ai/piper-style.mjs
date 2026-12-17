@@ -6,6 +6,8 @@ const profiles={
   sad:{speed:.87,noise:.84,variation:.85,gain:.78,pitch:.982,gap:245},
   question:{speed:.96,noise:1,variation:1.06,gain:.97,pitch:1.006,gap:205},
 };
+export const piperStyleForMood=mood=>({happy:'happy',sad:'sad',thinking:'question',surprised:'warm'})[mood];
+export const readPiperStyle=style=>Object.hasOwn(profiles,style)?style:undefined;
 export function piperStyle(name){return Object.hasOwn(profiles,name)?profiles[name]:profiles.neutral}
 
 const sad=/(?:^|[^\p{L}])(?:сумн\p{L}*|болюч\p{L}*|болить|тяжко|важко|непросто|самотн\p{L}*|втрат\p{L}*|горю\p{L}*|співчуваю|шкода|страшно|засмуч\p{L}*|втом\p{L}*|горе)(?!\p{L})/u;
