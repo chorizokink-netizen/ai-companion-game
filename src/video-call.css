@@ -138,3 +138,6 @@ html[data-web-keyboard] .video-call-header{display:none}
 .call-mic-secondary{min-height:44px;border:1px solid #e4dcc24a;border-radius:12px;background:#23342e;color:inherit;font:inherit}
 .call-mic-dialog #call-mic-description{font-size:15px;line-height:1.55}
 .call-wardrobe-option img[data-rb-preview]{object-position:center 73%}
+
+.neural-call-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;pointer-events:none;transform-origin:center}
+.neural-call-video[data-ready=false]{opacity:0}

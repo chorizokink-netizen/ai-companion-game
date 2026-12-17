@@ -1,0 +1,178 @@
+"""Loopback integration: real DTLS/SRTP/VP8 or H.264 receive, no WAN or physical device."""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import os
+import runpy
+import secrets
+import socket
+import sys
+import time
+from pathlib import Path
+
+import aiohttp
+import aioice.ice
+import numpy as np
+from aiortc import RTCConfiguration, RTCPeerConnection, RTCSessionDescription
+
+HERE = Path(__file__).resolve().parent
+ORIGIN = "https://chorizokink-netizen.github.io"
+
+
+def only_loopback_ice():
+    # Test fixture only: never enumerate real adapters or allocate a non-loopback ICE socket.
+    aioice.ice.get_host_addresses = lambda **_options: ["127.0.0.1"]
+
+
+def loopback_port():
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        return sock.getsockname()[1]
+
+
+async def until(predicate, seconds=6):
+    end = time.monotonic() + seconds
+    while not predicate():
+        if time.monotonic() >= end:
+            raise TimeoutError("Expected peer state, frame or event did not arrive")
+        await asyncio.sleep(.02)
+
+
+async def main(actual):
+    only_loopback_ice()
+    token = secrets.token_urlsafe(32)
+    port = loopback_port()
+    root = f"http://127.0.0.1:{port}"
+    env = {k: v for k, v in os.environ.items() if not k.startswith("NEURAL_")}
+    env["NEURAL_TOKEN"] = token
+    if not actual:
+        env["NEURAL_TEST_TONE"] = "1"
+    server = await asyncio.create_subprocess_exec(
+        sys.executable, "-u", str(HERE / "smoke.py"), "--serve-fixture", str(port),
+        env=env, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+    )
+    peers = []
+    collectors = set()
+    try:
+        boot = json.loads(await asyncio.wait_for(server.stdout.readline(), 25))
+        assert boot == {"type": "neural:ready", "mode": "stub", "testTone": not actual}
+        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=7)) as session:
+            for _ in range(50):
+                try:
+                    async with session.get(root + "/health") as reply:
+                        assert await reply.json() == {"ok": True}
+                        break
+                except aiohttp.ClientConnectorError:
+                    await asyncio.sleep(.04)
+            else:
+                raise TimeoutError("Health did not open")
+            public = {"Origin": ORIGIN}
+            auth = {"Origin": ORIGIN, "Authorization": "Bearer " + token}
+            async with session.options(root + "/api/neural/offer", headers=public) as reply:
+                assert reply.status == 204 and reply.headers["Access-Control-Allow-Origin"] == ORIGIN
+            async with session.post(root + "/api/neural/offer", headers=public, json={}) as reply:
+                assert reply.status == 401 and reply.headers["Access-Control-Allow-Origin"] == ORIGIN
+            async with session.get(root + "/health", headers={"Origin": "https://invalid.example"}) as reply:
+                assert reply.status == 403 and "Access-Control-Allow-Origin" not in reply.headers
+            results = []
+            for character in ("mira", "mark"):
+                peer = RTCPeerConnection(configuration=RTCConfiguration(iceServers=[]))
+                peers.append(peer)
+                peer.addTransceiver("audio", direction="recvonly")
+                peer.addTransceiver("video", direction="recvonly")
+                channel = peer.createDataChannel("neural-events")
+                hits = {}
+                messages = []
+
+                @channel.on("message")
+                def receive(data):
+                    if isinstance(data, str):
+                        messages.append(json.loads(data))
+
+                @peer.on("track")
+                def track(thing):
+                    async def consume():
+                        while True:
+                            frame = await thing.recv()
+                            stamp = time.monotonic()
+                            if thing.kind == "video":
+                                rgb = frame.to_ndarray(format="rgb24")
+                                median = np.median(rgb[:18, :18], axis=(0, 1))
+                                if median[1] > 170 and median[2] > 130 and median[0] < 80:
+                                    hits.setdefault("visibleSpeech", stamp)
+                                else:
+                                    hits.setdefault("idleVideo", stamp)
+                            else:
+                                loudness = np.max(np.abs(frame.to_ndarray().astype(np.int32)))
+                                if loudness >= 100:
+                                    hits.setdefault("audibleSpeech", stamp)
+                                else:
+                                    hits.setdefault("idleAudio", stamp)
+                    task = asyncio.create_task(consume())
+                    collectors.add(task)
+
+                await peer.setLocalDescription(await peer.createOffer())
+                async with session.post(root + "/api/neural/offer", headers=auth, json={
+                    "type": peer.localDescription.type, "sdp": peer.localDescription.sdp, "character": character,
+                }) as reply:
+                    payload = await reply.json()
+                    assert reply.status == 200 and payload["mode"] == "stub", payload
+                await peer.setRemoteDescription(RTCSessionDescription(sdp=payload["sdp"], type=payload["type"]))
+                await until(lambda: peer.connectionState == "connected" and channel.readyState == "open")
+                await until(lambda: "idleVideo" in hits and "idleAudio" in hits)
+                uid = secrets.token_urlsafe(12)
+                sent = time.monotonic()
+                phrase = "Привіт, як ти сьогодні?" if character == "mira" else "Радий чути тебе сьогодні."
+                async with session.post(root + "/api/neural/speak", headers=auth, json={
+                    "text": phrase, "character": character, "sessionId": payload["sessionId"],
+                    "utteranceId": uid, "language": "uk",
+                }) as reply:
+                    accepted = await reply.json()
+                    assert reply.status == 200 and accepted["accepted"] and accepted["id"] == uid, accepted
+                    assert accepted["durationMs"] > 0
+                await until(lambda: "visibleSpeech" in hits and "audibleSpeech" in hits and messages)
+                measured = next(m for m in messages if m["type"] == "neural:first-frame" and m["id"] == uid)
+                assert measured["synthesisToFirstFrameMs"] >= accepted["synthesisToFirstFrameMs"]
+                hits.pop("idleVideo", None)
+                hits.pop("idleAudio", None)
+                async with session.post(root + "/api/neural/cancel", headers=auth, json={
+                    "sessionId": payload["sessionId"], "utteranceId": uid,
+                }) as reply:
+                    assert reply.status == 200
+                await until(lambda: "idleVideo" in hits and "idleAudio" in hits)
+                results.append({
+                    "character": character, "durationMs": accepted["durationMs"],
+                    "synthesisToPreparedFrameMs": accepted["synthesisToFirstFrameMs"],
+                    "synthesisToServerFirstFrameMs": measured["synthesisToFirstFrameMs"],
+                    "requestToDecodedFirstFrameMs": round((hits["visibleSpeech"] - sent) * 1000),
+                    "requestToDecodedAudioMs": round((hits["audibleSpeech"] - sent) * 1000),
+                })
+                await peer.close()
+            print(json.dumps({"mode": "Piper ONNX on CPU" if actual else "deterministic test tone",
+                              "transport": "loopback WebRTC", "results": results}, ensure_ascii=False))
+    finally:
+        for task in collectors:
+            task.cancel()
+        await asyncio.gather(*collectors, return_exceptions=True)
+        for peer in peers:
+            await peer.close()
+        if server.returncode is None:
+            server.terminate()
+        _, errors = await server.communicate()
+        if errors:
+            print(errors.decode("utf-8", errors="replace"), file=sys.stderr)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--actual", action="store_true", help="use repository Piper weights instead of test tone")
+    parser.add_argument("--serve-fixture", type=int, help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.serve_fixture is not None:
+        only_loopback_ice()
+        sys.argv = [str(HERE / "app.py"), "--port", str(args.serve_fixture)]
+        runpy.run_path(sys.argv[0], run_name="__main__")
+    else:
+        asyncio.run(main(args.actual))

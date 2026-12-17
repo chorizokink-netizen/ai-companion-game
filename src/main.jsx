@@ -14,6 +14,7 @@ import {callOptions,isCallMuted,readCallOutput} from './call-experience.js';
 import {translate} from './ui/copy.js';
 import {personaFor} from '../shared/persona.mjs';
 import {VideoCall} from './VideoCall.jsx';
+import {keepNeuralPairing,parseNeuralPairing} from './ai/neural-stream.js';
 import {IncomingCall} from './IncomingCall.jsx';
 import {declineLine,isIPhoneHomeScreen} from './incoming-call.js';
 import miraDecline from './media/mira-decline-uk.mp3?url&no-inline';
@@ -98,4 +99,9 @@ function App(){
    {notice&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
  </>;
 }
-export function mountGame(){createRoot(document.getElementById('root')).render(<App/>);}
+export function mountGame(pairingFragment=''){
+ // The inline startup shell passes the scrubbed fragment once, without
+ // using storage or attaching credentials to a global object.
+ keepNeuralPairing(parseNeuralPairing(pairingFragment));
+ createRoot(document.getElementById('root')).render(<App/>);
+}

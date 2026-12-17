@@ -1,0 +1,49 @@
+{
+  "environment": "Linux, test-only loopback ICE; not Windows RTX 4060",
+  "runs": [
+    {
+      "mode": "Piper ONNX on CPU",
+      "transport": "loopback WebRTC",
+      "results": [
+        {
+          "character": "mira",
+          "durationMs": 1479,
+          "synthesisToPreparedFrameMs": 247,
+          "synthesisToServerFirstFrameMs": 325,
+          "requestToDecodedFirstFrameMs": 332,
+          "requestToDecodedAudioMs": 410
+        },
+        {
+          "character": "mark",
+          "durationMs": 2304,
+          "synthesisToPreparedFrameMs": 223,
+          "synthesisToServerFirstFrameMs": 319,
+          "requestToDecodedFirstFrameMs": 335,
+          "requestToDecodedAudioMs": 385
+        }
+      ]
+    },
+    {
+      "mode": "deterministic test tone",
+      "transport": "loopback WebRTC",
+      "results": [
+        {
+          "character": "mira",
+          "durationMs": 800,
+          "synthesisToPreparedFrameMs": 6,
+          "synthesisToServerFirstFrameMs": 70,
+          "requestToDecodedFirstFrameMs": 90,
+          "requestToDecodedAudioMs": 160
+        },
+        {
+          "character": "mark",
+          "durationMs": 800,
+          "synthesisToPreparedFrameMs": 3,
+          "synthesisToServerFirstFrameMs": 105,
+          "requestToDecodedFirstFrameMs": 111,
+          "requestToDecodedAudioMs": 139
+        }
+      ]
+    }
+  ]
+}
