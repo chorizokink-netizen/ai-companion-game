@@ -1,0 +1,52 @@
+/** Validate the two production rigs and their shipped decoders after building. */
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {NodeIO} from '@gltf-transform/core';
+import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
+import {MeshoptDecoder} from 'meshoptimizer';
+
+const dist=resolve(process.argv[2]??'dist');
+const original=process.argv[3];
+const rootIO=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder});
+await MeshoptDecoder.ready;
+const serviceWorker=await readFile(resolve(dist,'sw.js'),'utf8');
+const release=JSON.parse(serviceWorker.match(/^const release = (.*);$/m)?.[1]??'null');
+assert(release,'The service worker has no release manifest');
+for(const ext of ['js','wasm']){
+ const asset=release.buildAssets.find(file=>new RegExp('^assets/basis_transcoder-[^.]+\\.'+ext+'$').test(file));
+ assert(asset,'Missing offline decoder asset '+ext);
+ assert((await readFile(resolve(dist,asset))).length>1000);
+}
+const signature=doc=>{
+ const root=doc.getRoot();
+ const m=root.listMeshes().find(mesh=>mesh.getExtras().targetNames?.length===67);
+ assert(m,'Missing facial expression registry');
+ const p=m.listPrimitives().find(p=>p.getMaterial().getName()==='Rocketbox_Head');
+ assert(p,'Missing head primitive');
+ const active=p.listTargets().map(t=>t.getAttribute('POSITION')?.getArray().some(v=>v!==0)??false);
+ const joints=root.listSkins().flatMap(s=>s.listJoints().map(j=>j.getName()));
+ return {names:m.getExtras().targetNames,active,joints,indices:p.getIndices().getCount(),vertices:p.getAttribute('POSITION').getCount()};
+};
+for(const [sex,cast] of [['female','mira'],['male','marko']]){
+ const file='avatars/'+cast+'-rb.glb';
+ const path=resolve(dist,file);
+ const binary=await readFile(path);
+ const json=JSON.parse(binary.subarray(20,20+binary.readUInt32LE(12)).toString());
+ for(const key of ['EXT_meshopt_compression','KHR_texture_basisu'])
+   assert(json.extensionsRequired.includes(key),'Missing '+key);
+ assert(json.images.length===5&&json.images.every(i=>i.mimeType==='image/ktx2'&&Number.isInteger(i.bufferView)&&!i.uri));
+ assert(release.rocketboxModels[sex].startsWith(file+'?v='));
+ const doc=await rootIO.read(path),sig=signature(doc);
+ assert.equal(new Set(sig.names).size,67);
+ for(const name of ['viseme_aa','viseme_PP','mouthSmileLeft','mouthSmileRight','eyeBlinkLeft'])
+   assert(sig.active[sig.names.indexOf(name)],name+' is missing or no-op');
+ if(original)assert.deepEqual(sig,signature(await rootIO.read(resolve(original,file))));
+ for(const material of doc.getRoot().listMaterials()){
+   const name=material.getName();
+   const want=name.endsWith('_Body')?512:name.endsWith('_Head')?Number(process.env.ROCKETBOX_HEAD_SIZE??1024):1024;
+   for(const tex of [material.getBaseColorTexture(),material.getNormalTexture()].filter(Boolean))
+     assert.deepEqual(tex.getSize(),[want,want]);
+ }
+ console.log(cast,binary.length,'bytes,',sig.names.length,'named targets,',sig.active.filter(Boolean).length,'nonzero facial deltas,',sig.joints.length,'joints');
+}
