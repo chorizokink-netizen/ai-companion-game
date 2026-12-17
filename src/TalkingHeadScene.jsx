@@ -12,11 +12,13 @@ import {createPortraitLight,lightPortraitMaterial} from './portrait-light.js';
 import {createCallWardrobe} from './call-wardrobe.js';
 import {callBackdrop,callRoomLighting} from './call-backdrop.js';
 import {voiceContext} from './ai/speech-level.js';
-import {browserMouth,serverMouth,serverTiming,LipsyncUk} from './ai/lipsync-uk.mjs';
+import {browserMouth,serverMouth,LipsyncUk} from './ai/lipsync-uk.mjs';
 import {readStartupAsset} from './startup-assets.js';
 import {fallbackPortrait,posterBackdrop,wardrobePortrait} from './call-poster.js';
 import {callHairRestInverse,createCallHairStage} from './call-hair.js';
 import {createCallIdle} from './call-idle.js';
+import {createFaceRhythm,rocketboxRoundedMouth,refineRocketboxRoundVowels} from './call-face-life.js';
+import {createCallMocap} from './call-mocap.js';
 import './talking-head.css';
 
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
@@ -84,7 +86,15 @@ function setClockMouth(head,name,value){
  const morph=head.mtAvatar['viseme_'+name];
  if(morph){morph.realtime=value;morph.needsUpdate=true}
 }
-const clearClockMouth=head=>{for(const name of shapes)setClockMouth(head,name,null)};
+const rbMouthChannels=['jawOpen','mouthFunnel','mouthPucker'];
+function setMouthChannel(head,name,value){
+ const morph=head.mtAvatar[name];
+ if(morph&&morph.realtime!==value){morph.realtime=value;morph.needsUpdate=true;}
+}
+function clearClockMouth(head,rocketbox){
+ for(const name of shapes)setClockMouth(head,name,rocketbox?0:null);
+ if(rocketbox)for(const name of rbMouthChannels)setMouthChannel(head,name,0);
+}
 
 function shoulderLift(head){
  const pose={};
@@ -99,11 +109,58 @@ function shoulderLift(head){
  }
  return pose;
 }
-function sceneBridge(head,node,pronunciation){
+function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
+ const rhythm=rocketbox?createFaceRhythm():null;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const lens=new Vector3(),eyeFrom=new Vector3(),eyeTo=new Vector3(),eyeWorld=new Quaternion();
+ const clampEyes=x=>Math.max(-.72,Math.min(.72,x));
+ const lastFace={};
+ let life=null,lastQuestion,lastSpokenQuestion;
+ const realtime=(name,value)=>{
+   const m=head.mtAvatar[name];
+   if(m&&m.realtime!==value){m.realtime=value;m.needsUpdate=true;}
+ };
+ const aim=(name,value)=>{
+   if(Math.abs((lastFace[name]??99)-value)>.012){
+     lastFace[name]=value;head.setFixedValue(name,value);
+   }
+ };
+ function faceTick(now){
+   if(!rhythm)return;
+   if(lastPhase==='speaking'&&lastQuestion!=null&&lastSpokenQuestion!==lastQuestion){
+     lastSpokenQuestion=lastQuestion;rhythm.question(now);
+   }
+   if(lastPhase==='listening'&&speechAt!==null&&!acknowledged&&now-speechAt>750&&now-lastNod>3900){
+     acknowledged=true;lastNod=now;onListeningNod?.(now);
+   }
+   life=rhythm.sample(now,reduce.matches);
+   const left=head.objectLeftEye,right=head.objectRightEye;
+   if(left?.isObject3D&&right?.isObject3D&&head.camera){
+     left.getWorldPosition(eyeFrom).lerp(right.getWorldPosition(eyeTo),.5);
+     left.getWorldQuaternion(eyeWorld).invert();
+     head.camera.getWorldPosition(lens).sub(eyeFrom).applyQuaternion(eyeWorld);
+     const horizontal=clampEyes(2.15*Math.atan2(lens.x,Math.max(.15,lens.z))+life.yaw);
+     const vertical=clampEyes(1.7*Math.atan2(-lens.y,Math.hypot(lens.x,lens.z))+life.pitch);
+     aim('eyesRotateY',horizontal);
+     aim('eyesRotateX',vertical);
+   }
+   for(const name of ['eyeBlinkLeft','eyeBlinkRight'])realtime(name,.035+.94*life.blink);
+   // Own these channels while in the call: no mood baseline or engine
+   // randomization may leak into Marko's brow between spoken questions.
+   const brow=lastPhase==='speaking'&&lastQuestion!=null?life.brow:0;
+   for(const [name,peak] of [['browInnerUp',.25],['browOuterUpLeft',.17],['browOuterUpRight',.13],['browDownLeft',0],['browDownRight',0]])
+     realtime(name,brow*peak);
+   for(const side of ['Left','Right']){
+     for(const [name,peak] of [['mouthSmile'+side,lastPhase==='speaking'?.30:.45],['cheekSquint'+side,.14]]){
+       const base=head.getBaselineValue(name)??0;
+       realtime(name,life.smile>.002?Math.max(base*0.55,peak*life.smile):null);
+     }
+   }
+ }
  let current=null,serial=0,lastMood,lastPhase,played=null,gestureUntil=0;
  let beats=[],poseIndex=0,poseAt=Infinity,tiltX=null;
- let speechAt=null,lastNod=-Infinity,nodUntil=0,glanceUntil=0,glanceStart=0,glancing=false,glanceSide=1,glanceFrom=0;
- const focus=ms=>{if(!glancing)head.lookAtCamera(ms)};
+ let speechAt=null,acknowledged=false,lastNod=-Infinity,nodUntil=0,glanceUntil=0,glanceStart=0,glancing=false,glanceSide=1,glanceFrom=0;
+ const focus=ms=>{if(!rhythm&&!glancing)head.lookAtCamera(ms)};
  const gaze=value=>head.setFixedValue('eyesRotateY',value);
  const clearGlance=()=>{
    if(glancing){glancing=false;gaze(null);focus(480);head.makeEyeContact(1000)}
@@ -121,7 +178,7 @@ function sceneBridge(head,node,pronunciation){
    if(played!==null)head.stopGesture(190);
  };
  function gesture(kind,id){
-   if(!kind||played===id)return;
+   if(rocketbox||!kind||played===id)return;
    stopGesture();played=id;
    gestureUntil=performance.now()+(kind==='wave'?1900:kind==='shrug'?1350:750);
    node.dataset.headGesture=kind;
@@ -135,8 +192,8 @@ function sceneBridge(head,node,pronunciation){
    else if(kind==='nod')head.playGesture('tykho-nod',.31,false,160);
  }
  const stop=()=>{
-   ++serial;current=null;pronunciation.current=null;stopGesture();
-   clearClockMouth(head);
+   ++serial;current=null;pronunciation.current=null;head.onCallAudioStart=null;stopGesture();
+   clearClockMouth(head,rocketbox);
    head.stopSpeaking();
  };
  const audio=(text,lang,opts)=>{
@@ -151,23 +208,43 @@ function sceneBridge(head,node,pronunciation){
        if(ctx.state!=='running')throw Error('gestural audio permission required');
        const buffer=await ctx.decodeAudioData(opts.wave.slice(0));
        if(id!==serial||opts.signal?.aborted)return;
-       const tracks=serverTiming(opts.talkingHead,opts.visemeCues,buffer.duration*1000,text,lang);
-       head.speakAudio({audio:buffer,words:[],...tracks},{isRaw:true,lipsyncLang:'uk'});
-       opts.onStart?.();
-       const started=performance.now();
-       const audioStart=ctx.currentTime;
-       opts.onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart),buffer.duration*1000);
+       // Keep the installed voice and Web Audio path untouched. Sample
+       // the phonemes from the actual buffer's scheduled playback clock.
+       let started=performance.now(),seen=false;
+       head.onCallAudioStart=(scheduled,at)=>{
+         if(scheduled!==buffer||id!==serial||opts.signal?.aborted)return;
+         seen=true;head.onCallAudioStart=null;
+         const trace=import.meta.env.MODE==='review'?{duration:buffer.duration,rate:buffer.sampleRate,start:at,max:0,samples:0}:null;
+         if(trace)node.__callAudioClock=trace;
+         const clock=()=>{
+           const elapsed=Math.max(0,ctx.currentTime-at);
+           if(trace){trace.max=Math.max(trace.max,elapsed);trace.samples++;}
+           return elapsed;
+         };
+         pronunciation.current=serverMouth(opts.talkingHead,opts.visemeCues,clock,buffer.duration*1000,text,lang,buffer);
+         started=performance.now();
+         opts.onStart?.();
+         opts.onAudioClock?.(clock,buffer.duration*1000);
+       };
+       head.speakAudio({audio:buffer,words:[]},{isRaw:true,lipsyncLang:'uk'});
        while(id===serial&&(head.isSpeaking||head.isAudioPlaying||performance.now()-started<120)){
          if(performance.now()-started>buffer.duration*1000+1250){head.stopSpeaking();break;}
          await sleep(45);
        }
-       if(id===serial){current=null;opts.onEnd?.()}
-     }catch(error){if(id===serial){current=null;if(opts.onError)opts.onError(error);else opts.onEnd?.()}}
+       if(id===serial){
+         current=null;head.onCallAudioStart=null;pronunciation.current=null;clearClockMouth(head,rocketbox);
+         if(!seen)throw Error('Call audio did not start');
+         opts.onEnd?.();
+       }
+     }catch(error){if(id===serial){current=null;head.onCallAudioStart=null;pronunciation.current=null;clearClockMouth(head,rocketbox);if(opts.onError)opts.onError(error);else opts.onEnd?.()}}
    })();
    return true;
  };
  return {
-   audio,stop,focus,
+   audio,stop,focus,faceTick,gestureMotion:()=>life,
+   resetFace:()=>rhythm?.reset(),
+   greet:()=>rhythm?.warm('greeting',performance.now()),
+   farewell:()=>rhythm?.warm('farewell',performance.now()),
    gestureActive:now=>now<gestureUntil,
    speechActive:()=>Boolean(current||pronunciation.current),
    silentGreeting(text,lang){
@@ -179,21 +256,24 @@ function sceneBridge(head,node,pronunciation){
      pronunciation.current={sample(now){
        if(previous!==undefined)elapsed+=Math.min(50,Math.max(0,now-previous));
        previous=now;
-       if(elapsed>=1850){pronunciation.current=null;clearClockMouth(head);return {from:'sil',to:'sil',mix:1}}
+       if(elapsed>=1850){pronunciation.current=null;clearClockMouth(head,rocketbox);return {from:'sil',to:'sil',mix:1}}
        return clock.sample(elapsed);
      }};
      focus(1400);
    },
    expression:()=>({glancing,poseIndex,glanceFrom}),
    humanActivity(active,now=performance.now()){
-     if(active){speechAt??=now;return}
+     if(active){if(speechAt===null){speechAt=now;acknowledged=false;}return}
      if(speechAt===null)return;
      const duration=now-speechAt;speechAt=null;
-     if(lastPhase!=='listening'||duration<280||now-lastNod<1800)return;
-     lastNod=now;nodUntil=now+280;
+     if(lastPhase!=='listening'||duration<280||acknowledged||now-lastNod<(rocketbox?3900:1800))return;
+     lastNod=now;
+     if(rocketbox){onListeningNod?.(now);return;}
+     nodUntil=now+280;
      head.setFixedValue('headRotateX',(tiltX??0)+.068);
    },
    tick(now){
+     if(rocketbox)return;
      if(poseAt<=now)moveListening(now);
      if(nodUntil&&now>=nodUntil){nodUntil=0;head.setFixedValue('headRotateX',tiltX)}
      if(glanceStart&&now>=glanceStart){
@@ -205,21 +285,22 @@ function sceneBridge(head,node,pronunciation){
      if(glanceUntil&&now>=glanceUntil)clearGlance();
    },
    browserStart(text,lang,at=performance.now()){const clock=browserMouth(text,lang);clock.start(at);pronunciation.current=clock;focus(1000)},
-   serverStart(item){pronunciation.current=serverMouth(item.track,item.cues,item.clock,item.durationMs,item.text,item.lang);focus(1000)},
+   serverStart(item){pronunciation.current=serverMouth(item.track,item.cues,item.clock,item.durationMs,item.text,item.lang,item.buffer);focus(1000)},
    browserBoundary(index){pronunciation.current?.boundary?.(index,performance.now())},
-   browserEnd(){pronunciation.current=null;clearClockMouth(head);head.resetLips()},
+   browserEnd(){pronunciation.current=null;clearClockMouth(head,rocketbox);head.resetLips()},
    setState(phase,reaction,greetingActive){
-     const mood=phase==='thinking'?'thinking':callMood(reaction?.mood);
+     const mood=phase==='thinking'?'thinking':callMood(rocketbox&&reaction?.opening?'neutral':reaction?.mood);
+     if(rhythm)lastQuestion=reaction?.question?reaction.id:null;
      if(mood!==lastMood||phase!==lastPhase){
        const now=performance.now();
        focus(750);
        applyCallMood(head,phase,mood);
        if(phase==='listening'){
-         if(lastPhase!=='listening'){poseIndex=0;moveListening(now)}
+         if(!rocketbox&&lastPhase!=='listening'){poseIndex=0;moveListening(now)}
        }else{
          poseAt=Infinity;tiltX=null;
          if(!nodUntil)head.setFixedValue('headRotateX',null);
-         head.setFixedValue('headRotateZ',mood==='thinking'?-.069:null);
+         head.setFixedValue('headRotateZ',!rocketbox&&mood==='thinking'?-.069:null);
          if(lastPhase==='listening')speechAt=null;
        }
        if(mood==='thinking'&&lastMood!=='thinking'){
@@ -229,7 +310,7 @@ function sceneBridge(head,node,pronunciation){
        node.dataset.headPhase=phase;
        node.dataset.headMood=mood;
      }
-     if(!greetingActive&&reaction?.gesture)gesture(reaction.gesture,reaction.id);
+     if(!rocketbox&&!greetingActive&&reaction?.gesture)gesture(reaction.gesture,reaction.id);
      else delete node.dataset.headGesture;
    }
  };
@@ -300,19 +381,19 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
  const poster=useRef(null);
  if(!ready||failed)poster.current=wardrobePortrait(avatar,call?.top,hairstyle?.id,hour,shownRoom);
  useEffect(()=>{
-   let active=true,head,fxaa,closet,idle,initialWardrobeReady=false;
+   let active=true,head,fxaa,closet,idle,mocap,initialWardrobeReady=false;
    const reportHair=result=>{
      if(active){setHairId(result.id);selection.current.onHairStatus?.(result)}
    };
    const backdropReady=roomImage.current?.decode?.().catch(()=>{});
    const node=mount.current;
-   let rendered=0,lastShape,firstDraw=false,lastPose=0,lastDrawPose=-1;
+   let rendered=0,lastShape,lastCue,firstDraw=false,lastPose=0,lastDrawPose=-1;
    let metricStart,metricFrames=0,metricCpu=0,normalLayers=0,hairMeshes=0;
    const morphCpu=[];
    const settings=import.meta.env.MODE==='review'?(window.__portraitProfileSettings??{}):{};
    const budget=portraitBudget();
    const backingRatio=settings.ratio??budget.ratio;
-   const visibility=()=>{idle?.resetQuiet();budget.reset();metricStart=undefined;metricFrames=metricCpu=0;};
+   const visibility=()=>{bridge.current?.resetFace();idle?.resetQuiet();budget.reset();metricStart=undefined;metricFrames=metricCpu=0;};
    document.addEventListener('visibilitychange',visibility);
    async function load(){
      let exhaustedModel=false;
@@ -327,13 +408,20 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          modelPixelRatio:backingRatio/(window.devicePixelRatio||1),
          update(){
            lastPose++;
+           if(firstDraw)bridge.current?.faceTick(performance.now());
            const clock=browserSpeech.current;
-           if(!clock){lastShape=null;return;}
+           if(!clock){if(lastShape&&usesRocketbox)clearClockMouth(head,true);lastShape=null;lastCue=null;return;}
            const {from,to,mix}=clock.sample(performance.now());
+           if(import.meta.env.MODE==='review')lastCue={from,to,mix,audioMs:clock.time?.()};
            if(browserSpeech.current!==clock){lastShape=null;return;}
-           const key=from+' '+to+' '+Math.round(mix*8);
+           const key=from+' '+to+' '+Math.round(mix*20);
            if(key!==lastShape){lastShape=key;
-             for(const name of shapes)setClockMouth(head,name,(name===from?(1-mix)*.62:0)+(name===to?mix*.62:0));
+             for(const name of shapes){
+               const strength=usesRocketbox?(name==='PP'?.96:name==='FF'?.92:name==='O'?.72:name==='U'?.97:.74):.62;
+               setClockMouth(head,name,(name===from?(1-mix)*strength:0)+(name===to?mix*strength:0));
+             }
+             if(usesRocketbox)for(const [name,value] of Object.entries(rocketboxRoundedMouth(from,to,mix)))
+               setMouthChannel(head,name,value);
            }
          }});
        const vertexLights=createPortraitLight(head.lightAmbient,head.lightDirect,roomLight.rim);
@@ -370,6 +458,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            // every frame; keep the full facial rig.
            scene.traverse(mesh=>{
              const original=mesh.material;
+             if(mesh.isMesh)refineRocketboxRoundVowels(mesh,gender);
              if(!mesh.isMesh||!/^Rocketbox_(?:Body|Hair)$/.test(original?.name))return;
              const layers=Object.values(mesh.geometry.morphAttributes).flat();
              if(layers.length&&layers.every(target=>target.array.every(v=>Math.abs(v)<.000001))){
@@ -445,8 +534,12 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          }));
          node.__idleFrame={...frame,screen};
        }:null;
-       idle=createCallIdle({head,gender,rocketbox,material:makePortraitMaterial,onPose:reviewPose});
-       if(idleReview)node.__seekIdle=async(id,fraction=.5)=>{
+       const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+       if(usesRocketbox)mocap=createCallMocap({armature:head.armature,gender,
+         reduced:()=>reduceMotion.matches,
+         onPose:import.meta.env.MODE==='review'?pose=>{node.__callMocap=pose;}:null});
+       else idle=createCallIdle({head,gender,material:makePortraitMaterial,onPose:reviewPose});
+       if(idleReview&&idle)node.__seekIdle=async(id,fraction=.5)=>{
          delete node.dataset.idleFrozen;
          if(idlePresentation&&settings.idleSettle)applyCallMood(head,'idle',id==='soft-laugh'?'happy':'neutral');
          const result=await idle.seek(id,fraction,visibleHair.current);
@@ -460,7 +553,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        const shoulders=motionReview?['LeftArm','RightArm'].map(name=>head.armature.getObjectByName(name)):null;
        const probePoint=new Vector3();
        let blinkCount=0,wasBlinking=false;
-       let waved=false,waveOn=!idlePresentation&&!night,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
+       let smiled=false,waved=false,waveOn=!usesRocketbox&&!idlePresentation&&!night,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
        const radians=Math.PI/180;
        head.render=()=>{
          if(!active||!head.renderer||document.hidden||idleReviewDrawn||!initialWardrobeReady||(firstDraw&&(settings.holdFirstFrame||lastDrawPose===lastPose)))return;
@@ -512,12 +605,26 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          }
          const beforeRender=performance.now();
          const callState=latest.current,phase=callState?.phase;
-         const greeting=waveOn||callState?.greeting;
-         const speaking=head.isSpeaking||head.isAudioPlaying||bridge.current?.speechActive()||callState?.speechPending?.(now);
-         idle.step(now,phase,callState?.reaction,!firstDraw||greeting||speaking||
-           phase==='speaking'||phase==='thinking'||bridge.current?.gestureActive(now),visibleHair.current,callState?.startedAt);
-         if(!idle.draw(()=>fxaa.draw(draw,head.scene)))return;
-         if(idlePresentation){
+         const greeting=waveOn||callState?.greeting||callState?.farewell;
+         const voiced=phase==='speaking'||head.isSpeaking||head.isAudioPlaying;
+         const speaking=voiced||bridge.current?.speechActive()||callState?.speechPending?.(now);
+         const allowMocap=firstDraw&&!callState?.farewell;
+         // Human input also suppresses legacy idle accents, but must never
+         // move the avatar into the *companion* talking/hand gesture phase.
+         const actualPhase=voiced?'speaking':phase;
+         const drawScene=()=>fxaa.draw(draw,head.scene);
+         let drew;
+         if(mocap){
+           mocap.step(now,actualPhase,allowMocap);
+           drew=mocap.draw(now,drawScene,allowMocap);
+         }else{
+           // Legacy portraits retain their quieter idle path, but no mug.
+           idle?.step(now,phase,callState?.reaction,!firstDraw||greeting||speaking||
+             phase==='speaking'||phase==='thinking'||bridge.current?.gestureActive(now),visibleHair.current,undefined);
+           drew=idle?idle.draw(drawScene):drawScene();
+         }
+         if(!drew)return;
+         if(idlePresentation&&idle){
            const action=node.dataset.idleAction;
            const blinking=(head.getValue('eyeBlinkLeft')??0)>.16||(head.getValue('eyeBlinkRight')??0)>.16;
            idleReviewDrawn=!action||!settings.idleSettle||(!blinking&&now-idleReviewAt>=320)||now-idleReviewAt>=1700;
@@ -536,6 +643,10 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            metricStart=now;metricFrames=metricCpu=0;
          }else if(canvas.__callRenderMetrics.dpr!==head.renderer.getPixelRatio()){
            canvas.__callRenderMetrics={...canvas.__callRenderMetrics,dpr:head.renderer.getPixelRatio()};
+         }
+         if(usesRocketbox&&!smiled&&bridge.current?.gestureMotion()?.warm==='greeting'&&
+           (head.getValue('mouthSmileLeft')??0)>.16){
+           smiled=true;performance.mark('tykho:greeting-smile-visible');
          }
          if(waveOn&&!waved&&raisedHand&&raisedElbow){
            raisedHand.getWorldPosition(handPos);raisedElbow.getWorldPosition(elbowPos);
@@ -556,9 +667,14 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
              age:node.dataset.idleAction==='sip-cup'?node.__idleFrame?.time:null};
            let viseme=shapes[0],open=0;
            for(const name of shapes){const strength=head.getValue('viseme_'+name)??0;if(strength>open){viseme=name;open=strength}}
-           canvas.__callMouthProbe={rigReady:true,source:open>.08?'viseme':'idle',viseme,open};
+           canvas.__callMouthProbe={rigReady:true,source:open>.08?'viseme':'idle',viseme,open,cue:lastCue};
            canvas.__callOrbit=view&&{...view};
            canvas.__callFXAA=fxaa.size;canvas.__portraitBands=fxaa.bands;
+           if(usesRocketbox)canvas.__callFaceLife={...bridge.current?.gestureMotion(),motion:node.__callMocap,
+             lip:Object.fromEntries(shapes.map(k=>[k,head.getValue('viseme_'+k)??0])),
+             smileLeft:head.getValue('mouthSmileLeft')??0,brow:head.getValue('browInnerUp')??0,
+             brows:['browInnerUp','browOuterUpLeft','browOuterUpRight'].map(k=>head.getValue(k)??0),
+             mouthRefinement:Object.fromEntries(rbMouthChannels.map(k=>[k,head.getValue(k)??0]))};
            canvas.__callBlink=Math.max(head.getValue('eyeBlinkLeft')??0,head.getValue('eyeBlinkRight')??0);
            if(settings.sync)canvas.__portraitReadProfile=()=>({
              ...fxaa.profile,normalLayers,hairMeshes,shadowEnabled:head.renderer.shadowMap.enabled,
@@ -583,7 +699,8 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          }
          if(!firstDraw){
            firstDraw=true;
-           performance.mark('tykho:avatar-first-frame');performance.mark('tykho:wave-first-frame');
+           performance.mark('tykho:avatar-first-frame');
+           if(!usesRocketbox)performance.mark('tykho:wave-first-frame');
            if(import.meta.env.MODE==='review'&&settings.roomProbe){
              // The matching close-up must keep the actual first-frame pose,
              // rather than advancing to a blink while the screenshot saves.
@@ -605,15 +722,17 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
              };
            }
            setReady(true);
+           if(usesRocketbox)bridge.current?.greet();
            if(!idlePresentation)latest.current?.onGreetingDraw?.();
          }
        };
-       const api=sceneBridge(head,node,browserSpeech);bridge.current=api;
+       const api=sceneBridge(head,node,browserSpeech,usesRocketbox,now=>mocap?.nod(now));bridge.current=api;
        latest.current?.onHead?.(api);
        head.cameraClock=null;
        head.setView('head',headView);
        // Use the built-in raised-hand pose and a small two-beat wrist wave.
        // Fixed values keep the palm inside a narrow portrait crop on reload.
+       if(!usesRocketbox){
        const baseWave=Object.fromEntries(Object.entries(head.gestureTemplates.handup).map(([key,fields])=>[
          key.replace(/^Left/,'Right'),Object.fromEntries(Object.entries(fields).map(([axis,value])=>[
            axis,(Array.isArray(value)?(value[0]+value[1])/2:value)*(axis==='x'?1:-1),
@@ -624,12 +743,13 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          head.gestureTemplates['tykho-wave-'+index]={...pose,'RightHand.rotation':{...pose['RightHand.rotation'],z:pose['RightHand.rotation'].z+angle}};
        head.gestureTemplates['tykho-shrug']={...shoulderLift(head),'Head.rotation':{x:.014,y:0,z:-.038}};
        head.gestureTemplates['tykho-nod']={'Head.rotation':{x:.22,y:0,z:0}};
+       }
        if(!usesRocketbox)closet=createCallWardrobe({armature:head.armature,gender,portraitMaterial:makePortraitMaterial,
          onChange:key=>{if(active){setShownTop(key);latest.current?.onTopChange?.(key)}},
          onError:key=>{if(active)latest.current?.onTopError?.(key)}});
        wardrobe.current=closet;
        api.setState(latest.current?.phase,latest.current?.reaction,waveOn);
-       head.lookAtCamera(1700);
+       api.focus(1700);
        // Keep the poster up until the first draw has the saved clothes,
        // hair and room. A failed optional garment still lets the call open.
        let initialTop,initialHair;
@@ -655,7 +775,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
      document.removeEventListener('visibilitychange',visibility);
      closet?.dispose();wardrobe.current=null;
      hairStage.current?.dispose();hairStage.current=null;hairRig.current=null;
-     idle?.dispose();
+     idle?.dispose();mocap?.dispose();
      fxaa?.dispose();applyRoomLight.current=null;
      try{head?.dispose()}catch{}
    };

@@ -1,0 +1,36 @@
+{
+  "browser": "Chromium iPhone 13 viewport emulation (not physical iPhone)",
+  "fixture": "Normal app call/TTS and microphone controls; deterministic browser TTS/STT events. Real motion downloads and rendered poses, no WAV or real mic.",
+  "casts": [
+    {
+      "cast": "mira",
+      "assets": [
+        "mira-rb-mocap-idle.glb",
+        "mira-rb-mocap-talking.glb",
+        "mira-rb-mocap-shrug.glb",
+        "mira-rb-mocap-nod.glb",
+        "mira-rb-mocap-listening.glb"
+      ],
+      "observedDraws": 800,
+      "roles": [
+        "idle",
+        "talking",
+        "listening"
+      ],
+      "voicedFrames": 735,
+      "onsets": [
+        5729.299999999814,
+        15378.899999999441
+      ],
+      "offSpeech": [],
+      "cupFrames": 0
+    },
+    {
+      "cast": "marko",
+      "assets": [
+        "marko-rb-mocap-idle.glb"
+      ],
+      "idle": true
+    }
+  ]
+}

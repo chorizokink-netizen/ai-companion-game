@@ -1,0 +1,2581 @@
+{
+  "browser": "Chromium iPhone 13 viewport emulation (not physical iPhone)",
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 3,
+  "capture": "Live call WebGL draws and the actual CSS-cover room image; overlays omitted. No manually set poses or held audio clock.",
+  "voice": "Real Ukrainian Piper production createCallVoice payloads replayed unchanged in the normal NDJSON call-turn envelope.",
+  "casts": {
+    "mira": {
+      "sequential": [
+        {
+          "targetAudioMs": 1100,
+          "offsetMs": 90,
+          "file": "mira-speaking-01.webp",
+          "frame": 111,
+          "renderMs": 8179.3,
+          "audioMs": 1190,
+          "room": "mira-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "kk",
+            "open": 0.74
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 8179.299999999814,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": false,
+            "yaw": -0.004397090523321136,
+            "pitch": 0.0015351316455881866,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0.74,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.04043129351788661,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 84686,
+          "fixture": 0,
+          "sha256": "4542dab3b9ec5f11d4f8f332a79fa0bf65b368fd544f0942b2049fb68013d781"
+        },
+        {
+          "targetAudioMs": 1600,
+          "offsetMs": 60,
+          "file": "mira-speaking-02.webp",
+          "frame": 112,
+          "renderMs": 8655.2,
+          "audioMs": 1660,
+          "room": "mira-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "FF",
+            "open": 0.92
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 8655.200000000186,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0.92,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0.92
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.03949452686171516,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 82556,
+          "fixture": 0,
+          "sha256": "970114a525980a548671ce5f4da5871082f427303bea02f8f64b0e1b2889e7f4"
+        },
+        {
+          "targetAudioMs": 2100,
+          "offsetMs": 120,
+          "file": "mira-speaking-03.webp",
+          "frame": 114,
+          "renderMs": 9225.3,
+          "audioMs": 2220,
+          "room": "mira-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "aa",
+            "open": 0.74
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 9225.299999999814,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": "shrug"
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0.014092176845839839,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": "shrug"
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0.74,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0.74,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.03713141350001315,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 83486,
+          "fixture": 0,
+          "sha256": "c15ed64548f03b3f8fe154b641137a20a20a6ac7da000c38bd841872c69d5bf7"
+        },
+        {
+          "targetAudioMs": 2600,
+          "offsetMs": -11,
+          "file": "mira-speaking-04.webp",
+          "frame": 116,
+          "renderMs": 9607.9,
+          "audioMs": 2589,
+          "room": "mira-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "E",
+            "open": 0.74
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 9607.899999999441,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": "shrug"
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": "shrug"
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0.74,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.034226886307592415,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 84550,
+          "fixture": 0,
+          "sha256": "a139c7a219bfd980be2bd9bc4db34e357ff2c8bef7a5080c8a6edaaa95c7e39e"
+        },
+        {
+          "targetAudioMs": 3100,
+          "offsetMs": -61,
+          "file": "mira-speaking-05.webp",
+          "frame": 118,
+          "renderMs": 10078.3,
+          "audioMs": 3039,
+          "room": "mira-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "FF",
+            "open": 0.92
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 10078.299999999814,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": "shrug"
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": "shrug"
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0.92,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0.92
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.030932473249035936,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 82406,
+          "fixture": 0,
+          "sha256": "9b0892e3dcb26797a56a82bc326ee7a8d7c65035a67f32e0a4c283de00337c6a"
+        },
+        {
+          "targetAudioMs": 3600,
+          "offsetMs": 80,
+          "file": "mira-speaking-06.webp",
+          "frame": 121,
+          "renderMs": 10729.1,
+          "audioMs": 3680,
+          "room": "mira-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "idle",
+            "viseme": "PP",
+            "open": 0
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 10729.099999999627,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": "shrug"
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0.016270627205131945,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": "shrug"
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.02560946735934344,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 82406,
+          "fixture": 0,
+          "sha256": "21cd53f7e8923621506be70e08aa790b62996d085125d02648301cd1489f325e"
+        }
+      ],
+      "phonemes": [
+        {
+          "letter": "а",
+          "shape": "aa",
+          "interval": {
+            "startMs": 2664,
+            "endMs": 2722
+          },
+          "cueDistanceMs": 0,
+          "file": "mira-sound-a.webp",
+          "frame": 177,
+          "renderMs": 16010.2,
+          "audioMs": 2682,
+          "room": "mira-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "aa",
+            "open": 0.738860316924925
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 16010.200000000186,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0.738860316924925,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0.738860316924925,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.09103529831484668,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 83386,
+          "fixture": 1,
+          "sha256": "7a958686c32b51d2c56df85a4f6da76930e1d9d595009bf209676bbf775c740d"
+        },
+        {
+          "letter": "о",
+          "shape": "O",
+          "interval": {
+            "startMs": 1363,
+            "endMs": 1445
+          },
+          "cueDistanceMs": 34,
+          "file": "mira-sound-o.webp",
+          "frame": 169,
+          "renderMs": 14646.8,
+          "audioMs": 1329,
+          "room": "mira-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "O",
+            "open": 0.19305151586264718
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 14646.799999999814,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0.006117091394448704,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0.19305151586264718,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0.19305151586264718,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.09304738936792363,
+            "browInnerUp": 0.006117091394448704,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 82648,
+          "fixture": 1,
+          "sha256": "98e90478907938c9eac3820d82e333a688115b9efea12e0d8a674570acc87079"
+        },
+        {
+          "letter": "у",
+          "shape": "U",
+          "interval": {
+            "startMs": 2965,
+            "endMs": 3012
+          },
+          "cueDistanceMs": 0,
+          "file": "mira-sound-u.webp",
+          "frame": 179,
+          "renderMs": 16290.5,
+          "audioMs": 2969,
+          "room": "mira-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "U",
+            "open": 0.86
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 16290.5,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": false,
+            "yaw": -0.19310139484719002,
+            "pitch": 0.11087089195274402,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0.86
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0.86,
+            "I": 0,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.08707787911096827,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 83286,
+          "fixture": 1,
+          "sha256": "13891d1de69bfe7be98be6220cc5240242e9a155ae95e8b13437d724436d8c92"
+        },
+        {
+          "letter": "і",
+          "shape": "I",
+          "interval": {
+            "startMs": 1607,
+            "endMs": 1665
+          },
+          "cueDistanceMs": 0,
+          "file": "mira-sound-i.webp",
+          "frame": 171,
+          "renderMs": 14942.6,
+          "audioMs": 1631,
+          "room": "mira-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "I",
+            "open": 0.74
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 14942.599999999627,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0.005865638911939267,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0.74,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0.74,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.09365160633529213,
+            "browInnerUp": 0.005865638911939267,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 83386,
+          "fixture": 1,
+          "sha256": "58dc8302c64d4badebf5f2328eec3f36bb535e265368eb565153eab1842ef7cf"
+        },
+        {
+          "letter": "м",
+          "shape": "PP",
+          "interval": {
+            "startMs": 1723,
+            "endMs": 1862
+          },
+          "cueDistanceMs": 0,
+          "file": "mira-sound-m.webp",
+          "frame": 172,
+          "renderMs": 15087.3,
+          "audioMs": 1771,
+          "room": "mira-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "PP",
+            "open": 0.96
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 15087.299999999814,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0.00570142618156473,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0.96,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0.96,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.09374867231387012,
+            "browInnerUp": 0.00570142618156473,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 84094,
+          "fixture": 1,
+          "sha256": "bc496dd07801e94d42f23a4476118c99a6f7612a2ac725927ab23d8fe066ad85"
+        },
+        {
+          "letter": "п",
+          "shape": "PP",
+          "interval": {
+            "startMs": 3372,
+            "endMs": 3465
+          },
+          "cueDistanceMs": 0,
+          "file": "mira-sound-p.webp",
+          "frame": 182,
+          "renderMs": 16742.9,
+          "audioMs": 3419,
+          "room": "mira-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "PP",
+            "open": 0.96
+          },
+          "blink": 0.1885389941424127,
+          "guard": {
+            "now": 16742.89999999944,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0.16333935547065181,
+            "contact": false,
+            "yaw": -0.19310139484719002,
+            "pitch": 0.11087089195274402,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0.96,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0.96,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.07850004332720908,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.1885389941424127,
+            "eyeBlinkRight": 0.1885389941424127,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 82686,
+          "fixture": 1,
+          "sha256": "05c61ec75f44e4da5f728891d36694a793512f09e884a99ecdbad9f7abc91002"
+        },
+        {
+          "letter": "в",
+          "shape": "FF",
+          "interval": {
+            "startMs": 3569,
+            "endMs": 3662
+          },
+          "cueDistanceMs": 19,
+          "file": "mira-sound-v.webp",
+          "frame": 183,
+          "renderMs": 16880.5,
+          "audioMs": 3550,
+          "room": "mira-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "FF",
+            "open": 0.92
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 16880.5,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": false,
+            "yaw": -0.19310139484719002,
+            "pitch": 0.11087089195274402,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0.92,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0.92
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.07508754746330841,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 82672,
+          "fixture": 1,
+          "sha256": "931b3e177a76fa92e99d533cd435cfc9aa847d323700a2410fa763cff15eb758"
+        },
+        {
+          "letter": "ф",
+          "shape": "FF",
+          "interval": {
+            "startMs": 1038,
+            "endMs": 1131
+          },
+          "cueDistanceMs": 8,
+          "file": "mira-sound-f.webp",
+          "frame": 167,
+          "renderMs": 14344.1,
+          "audioMs": 1030,
+          "room": "mira-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "FF",
+            "open": 0.92
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 14344.099999999627,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0.006254548402235874,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0.92,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0.92
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.09158015503041753,
+            "browInnerUp": 0.006254548402235874,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 82678,
+          "fixture": 1,
+          "sha256": "3491e9a4d3569ffbe5ad4762ed85fa29361278b02093299fe69a420e9579326b"
+        }
+      ],
+      "capture": [
+        {
+          "fixture": 0,
+          "text": "Аня обрала музику і м’яко проспівала: мама, поле, вода, фарба.",
+          "engine": "piper",
+          "timing": "aligned",
+          "wavSha256": "a951be38d540b8fa93d97547060f0a8359499ec0aa5378fff9ce5ead58dbaf18",
+          "voiceMs": 3684,
+          "wavBytes": 162492,
+          "mediaStarts": [
+            {
+              "audioSeconds": 3.683628117913832,
+              "at": 6971.5999999996275,
+              "sampleRate": 44100
+            }
+          ],
+          "frames": 12,
+          "renderedVisemes": [
+            "nn",
+            "kk",
+            "FF",
+            "PP",
+            "aa",
+            "O",
+            "E"
+          ],
+          "rendererSpeech": 12
+        },
+        {
+          "fixture": 1,
+          "text": "А, о, у, і, ма, па, ва, фа. А, о, у, і, ма, па, ва, фа. А, о, у, і, ма, па, ва, фа.",
+          "engine": "piper",
+          "timing": "aligned",
+          "wavSha256": "438dc5c8ec17e07ae7d102ed24544f365ffdd9687adda767832efaa79604a955",
+          "voiceMs": 4289,
+          "wavBytes": 189188,
+          "mediaStarts": [
+            {
+              "audioSeconds": 4.288979591836735,
+              "at": 13320.399999999441,
+              "sampleRate": 44100
+            }
+          ],
+          "frames": 26,
+          "renderedVisemes": [
+            "PP",
+            "aa",
+            "FF",
+            "O",
+            "U",
+            "I"
+          ],
+          "rendererSpeech": 26
+        }
+      ],
+      "turns": [
+        {
+          "opening": true,
+          "message": "Привіт!",
+          "voice": null,
+          "wavSha256": null
+        },
+        {
+          "opening": false,
+          "message": "Розкажи мені невеличку історію.",
+          "voice": "piper",
+          "wavSha256": "a951be38d540b8fa93d97547060f0a8359499ec0aa5378fff9ce5ead58dbaf18"
+        },
+        {
+          "opening": false,
+          "message": "Повтори, будь ласка, звуки.",
+          "voice": "piper",
+          "wavSha256": "438dc5c8ec17e07ae7d102ed24544f365ffdd9687adda767832efaa79604a955"
+        }
+      ]
+    },
+    "marko": {
+      "sequential": [
+        {
+          "targetAudioMs": 1000,
+          "offsetMs": 10,
+          "file": "marko-speaking-01.webp",
+          "frame": 84,
+          "renderMs": 4344.7,
+          "audioMs": 1010,
+          "room": "marko-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "PP",
+            "open": 0.96
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 4344.700000000186,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0.96,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0.04676327164155615
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0.96,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.043841478311143295,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 66440,
+          "fixture": 0,
+          "sha256": "8a1b3c55a7a069a789259ec01849c604125d40d8ff351dedac9e154749d8e004"
+        },
+        {
+          "targetAudioMs": 1500,
+          "offsetMs": -20,
+          "file": "marko-speaking-02.webp",
+          "frame": 86,
+          "renderMs": 4817.1,
+          "audioMs": 1480,
+          "room": "marko-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "U",
+            "open": 0.4650462524303027
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 4817.0999999996275,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": false,
+            "yaw": -0.18089567176877175,
+            "pitch": 0.041313876397199016,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0.4650462524303027
+            },
+            "smileLeft": 0.04184685393614939
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0.4650462524303027,
+            "I": 0,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.04081317941107747,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 66516,
+          "fixture": 0,
+          "sha256": "c02250c75c68854f7e3f6eaf53f39b7029e7212b3a6b7559b82f8097f1763869"
+        },
+        {
+          "targetAudioMs": 2000,
+          "offsetMs": 32,
+          "file": "marko-speaking-03.webp",
+          "frame": 88,
+          "renderMs": 5387.5,
+          "audioMs": 2032,
+          "room": "marko-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "O",
+            "open": 0.74
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 5387.5,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": false,
+            "yaw": -0.18089567176877175,
+            "pitch": 0.041313876397199016,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0.74,
+              "U": 0
+            },
+            "smileLeft": 0.03671487739198429
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0.74,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.037250920613197486,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 65950,
+          "fixture": 0,
+          "sha256": "9b6f7c4b2c599422f49ed9a61cb498b1c35e77409e47f6ff8bd01c4d84a10170"
+        },
+        {
+          "targetAudioMs": 2500,
+          "offsetMs": -79,
+          "file": "marko-speaking-04.webp",
+          "frame": 90,
+          "renderMs": 5782.3,
+          "audioMs": 2421,
+          "room": "marko-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "PP",
+            "open": 0.96
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 5782.299999999814,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": "shrug"
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": false,
+            "yaw": -0.18067423535137755,
+            "pitch": 0.04126330361848845,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": "shrug"
+            },
+            "lip": {
+              "PP": 0.96,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0.031582222940638525
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0.96,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.03333457602872924,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 66064,
+          "fixture": 0,
+          "sha256": "36400073081ee86bca380838ea2ce0cdde3002f8c2ffdf945fac0a0d35e1d35e"
+        },
+        {
+          "targetAudioMs": 3000,
+          "offsetMs": 30,
+          "file": "marko-speaking-05.webp",
+          "frame": 93,
+          "renderMs": 6391.1,
+          "audioMs": 3030,
+          "room": "marko-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "aa",
+            "open": 0.74
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 6391.0999999996275,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": "shrug"
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": "shrug"
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0.74,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0.02428055631979071
+          },
+          "morphs": {
+            "aa": 0.74,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.027192356376169912,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 66798,
+          "fixture": 0,
+          "sha256": "618a9f6708bddde93e2ac47e91e038109cffcbcc237a62c9971985f343b9511c"
+        },
+        {
+          "targetAudioMs": 3500,
+          "offsetMs": 0,
+          "file": "marko-speaking-06.webp",
+          "frame": 95,
+          "renderMs": 6872.2,
+          "audioMs": 3500,
+          "room": "marko-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "DD",
+            "open": 0.3943453849765476
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 6872.200000000186,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": "shrug"
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": "shrug"
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0.3943453849765476,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0.3456546150234524,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0.019879827184044848
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.02316104379821611,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 67284,
+          "fixture": 0,
+          "sha256": "70ba1c2352dd30b084f8a7994c17f8979b8a462d99be7c89c3857e48b517ed6c"
+        }
+      ],
+      "phonemes": [
+        {
+          "letter": "а",
+          "shape": "aa",
+          "interval": {
+            "startMs": 67,
+            "endMs": 172
+          },
+          "cueDistanceMs": 35,
+          "file": "marko-sound-a.webp",
+          "frame": 141,
+          "renderMs": 11659.1,
+          "audioMs": 32,
+          "room": "marko-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "aa",
+            "open": 0.74
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 11659.099999999627,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0.74,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0.74,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.05033278487579396,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 66240,
+          "fixture": 1,
+          "sha256": "fdbf6e97fcd201308e84231e69192f8423dac85939f454710c263fcd89a3b8a4"
+        },
+        {
+          "letter": "о",
+          "shape": "O",
+          "interval": {
+            "startMs": 2006,
+            "endMs": 2157
+          },
+          "cueDistanceMs": 0,
+          "file": "marko-sound-o.webp",
+          "frame": 148,
+          "renderMs": 13639.7,
+          "audioMs": 2011,
+          "room": "marko-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "O",
+            "open": 0.74
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 13639.700000000186,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0.74,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0.74,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.05221804644917532,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 66142,
+          "fixture": 1,
+          "sha256": "dfef41f3f424d7723ec0088bf070a303ac626bbf94bab36ca8357454fcfa4f45"
+        },
+        {
+          "letter": "і",
+          "shape": "I",
+          "interval": {
+            "startMs": 2343,
+            "endMs": 2401
+          },
+          "cueDistanceMs": 70,
+          "file": "marko-sound-i.webp",
+          "frame": 149,
+          "renderMs": 13896.3,
+          "audioMs": 2273,
+          "room": "marko-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "I",
+            "open": 0.6925863537340733
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 13896.299999999814,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0.6925863537340733,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0.6925863537340733,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.05189670564209525,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 66530,
+          "fixture": 1,
+          "sha256": "3536345d68e3afcfdacde195cb103c7e20a968a57f035c916baa2f7522898e80"
+        },
+        {
+          "letter": "м",
+          "shape": "PP",
+          "interval": {
+            "startMs": 2482,
+            "endMs": 2610
+          },
+          "cueDistanceMs": 0,
+          "file": "marko-sound-m.webp",
+          "frame": 150,
+          "renderMs": 14140.9,
+          "audioMs": 2511,
+          "room": "marko-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "PP",
+            "open": 0.96
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 14140.899999999441,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": -0.022860198623890684,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0.96,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0.96,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.05132326724782219,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 66700,
+          "fixture": 1,
+          "sha256": "37b9676c98b232ab6ade857f2c714397bc877e8ea5c5e0cc73bce22c87916109"
+        },
+        {
+          "letter": "п",
+          "shape": "PP",
+          "interval": {
+            "startMs": 2749,
+            "endMs": 2877
+          },
+          "cueDistanceMs": 18,
+          "file": "marko-sound-p.webp",
+          "frame": 151,
+          "renderMs": 14361.2,
+          "audioMs": 2731,
+          "room": "marko-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "PP",
+            "open": 0.96
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 14361.200000000186,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0.96,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0.96,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.05050613526135961,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 66272,
+          "fixture": 1,
+          "sha256": "241b9421dbf4092587c8d86d858105bc7b2ed7abe2a69dc898781fc01cef7e84"
+        },
+        {
+          "letter": "в",
+          "shape": "FF",
+          "interval": {
+            "startMs": 4781,
+            "endMs": 4827
+          },
+          "cueDistanceMs": 38,
+          "file": "marko-sound-v.webp",
+          "frame": 160,
+          "renderMs": 16408.1,
+          "audioMs": 4743,
+          "room": "marko-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "FF",
+            "open": 0.84433360859168
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 16408.099999999627,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": "shrug"
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": false,
+            "yaw": -0.14149629988190895,
+            "pitch": 0.11946512555868458,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": "shrug"
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0.84433360859168,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0.060862097437126866,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0.060862097437126866,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0.84433360859168
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.03500280329970236,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 65696,
+          "fixture": 1,
+          "sha256": "61f257b9ea10e943b2a8a50c3038e14efd88beb5fc8df70738dc21793fb3d83c"
+        },
+        {
+          "letter": "ф",
+          "shape": "FF",
+          "interval": {
+            "startMs": 5036,
+            "endMs": 5187
+          },
+          "cueDistanceMs": 64,
+          "file": "marko-sound-f.webp",
+          "frame": 161,
+          "renderMs": 16639.6,
+          "audioMs": 4972,
+          "room": "marko-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "FF",
+            "open": 0.5928521043874794
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 16639.599999999627,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": "shrug"
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": false,
+            "yaw": -0.14149629988190895,
+            "pitch": 0.11946512555868458,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": "shrug"
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0.5928521043874794,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0,
+            "I": 0,
+            "PP": 0,
+            "FF": 0.5928521043874794
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.03278581832637759,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 66440,
+          "fixture": 1,
+          "sha256": "4c29229f760eaadbbb3baea0ba47f30e2b048fade2a8899f824c4b5938fbfa60"
+        },
+        {
+          "targetAudioMs": 1500,
+          "offsetMs": -20,
+          "file": "marko-speaking-02.webp",
+          "frame": 86,
+          "renderMs": 4817.1,
+          "audioMs": 1480,
+          "room": "marko-evening",
+          "phase": "speaking",
+          "mouth": {
+            "rigReady": true,
+            "source": "viseme",
+            "viseme": "U",
+            "open": 0.4650462524303027
+          },
+          "blink": 0.035,
+          "guard": {
+            "now": 4817.0999999996275,
+            "phase": "speaking",
+            "greeting": false,
+            "speaking": true,
+            "cup": false,
+            "age": null
+          },
+          "learned": {
+            "base": "talking",
+            "accent": null
+          },
+          "faceLife": {
+            "blink": 0,
+            "contact": false,
+            "yaw": -0.18089567176877175,
+            "pitch": 0.041313876397199016,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0.4650462524303027
+            },
+            "smileLeft": 0.04184685393614939
+          },
+          "morphs": {
+            "aa": 0,
+            "O": 0,
+            "U": 0.4650462524303027,
+            "I": 0,
+            "PP": 0,
+            "FF": 0
+          },
+          "face": {
+            "jawOpen": 0,
+            "mouthFunnel": 0,
+            "mouthPucker": 0,
+            "mouthRollLower": 0.04081317941107747,
+            "browInnerUp": 0,
+            "eyeBlinkLeft": 0.035,
+            "eyeBlinkRight": 0.035,
+            "headRotateX": 0,
+            "headRotateY": 0,
+            "headRotateZ": 0
+          },
+          "bytes": 66516,
+          "fixture": 0,
+          "sha256": "c02250c75c68854f7e3f6eaf53f39b7029e7212b3a6b7559b82f8097f1763869",
+          "letter": "у",
+          "shape": "U",
+          "cueDistanceMs": 0,
+          "interval": {
+            "startMs": 1420,
+            "endMs": 1571
+          },
+          "reusedSequential": true
+        }
+      ],
+      "capture": [
+        {
+          "fixture": 0,
+          "text": "Аня обрала музику і м’яко проспівала: мама, поле, вода, фарба.",
+          "engine": "piper",
+          "timing": "aligned",
+          "wavSha256": "3fc197ee986daec55a8daf14f2af7a76b2b3b41c375ca40a0b00c576d832c9e3",
+          "voiceMs": 4996,
+          "wavBytes": 220348,
+          "mediaStarts": [
+            {
+              "audioSeconds": 4.995555555555556,
+              "at": 3342.2999999998137,
+              "sampleRate": 44100
+            }
+          ],
+          "frames": 21,
+          "renderedVisemes": [
+            "aa",
+            "DD",
+            "PP",
+            "kk",
+            "U",
+            "O",
+            "FF"
+          ],
+          "rendererSpeech": 21
+        },
+        {
+          "fixture": 1,
+          "text": "А, о, у, і, ма, па, ва, фа. А, о, у, і, ма, па, ва, фа. А, о, у, і, ма, па, ва, фа.",
+          "engine": "piper",
+          "timing": "aligned",
+          "wavSha256": "42fc713c957164b92580968529e7292d374232a8d50ce9c5a9835e190d8538d2",
+          "voiceMs": 5524,
+          "wavBytes": 243644,
+          "mediaStarts": [
+            {
+              "audioSeconds": 5.523809523809524,
+              "at": 11628.700000000186,
+              "sampleRate": 44100
+            }
+          ],
+          "frames": 23,
+          "renderedVisemes": [
+            "aa",
+            "PP",
+            "O",
+            "I",
+            "FF"
+          ],
+          "rendererSpeech": 23
+        },
+        {
+          "fixture": 2,
+          "text": "А, о, у, і, ма, па, ва, фа. А, о, у, і, ма, па, ва, фа. А, о, у, і, ма, па, ва, фа.",
+          "engine": "piper",
+          "timing": "aligned",
+          "wavSha256": "42fc713c957164b92580968529e7292d374232a8d50ce9c5a9835e190d8538d2",
+          "voiceMs": 5524,
+          "wavBytes": 243644,
+          "mediaStarts": [
+            {
+              "audioSeconds": 5.523809523809524,
+              "at": 20176.39999999944,
+              "sampleRate": 44100
+            }
+          ],
+          "frames": 19,
+          "renderedVisemes": [
+            "PP",
+            "aa",
+            "O"
+          ],
+          "rendererSpeech": 19
+        }
+      ],
+      "turns": [
+        {
+          "opening": true,
+          "message": "Привіт!",
+          "voice": null,
+          "wavSha256": null
+        },
+        {
+          "opening": false,
+          "message": "Розкажи мені невеличку історію.",
+          "voice": "piper",
+          "wavSha256": "3fc197ee986daec55a8daf14f2af7a76b2b3b41c375ca40a0b00c576d832c9e3"
+        },
+        {
+          "opening": false,
+          "message": "Повтори, будь ласка, звуки.",
+          "voice": "piper",
+          "wavSha256": "42fc713c957164b92580968529e7292d374232a8d50ce9c5a9835e190d8538d2"
+        },
+        {
+          "opening": false,
+          "message": "Повтори, будь ласка, звуки.",
+          "voice": "piper",
+          "wavSha256": "42fc713c957164b92580968529e7292d374232a8d50ce9c5a9835e190d8538d2"
+        }
+      ]
+    }
+  }
+}

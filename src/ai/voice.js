@@ -220,7 +220,7 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale
       timer=setTimeout(finish,buffer.duration*1000/rateScale+1250);
       onStart?.();
       // Report source-audio time so visemes keep their original timestamps.
-      onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*rateScale,buffer.duration*1000);
+      onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*rateScale,buffer.duration*1000,buffer);
     }catch{
       if(playback!==task)return;
       task.cancel();

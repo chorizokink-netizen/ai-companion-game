@@ -1,0 +1,310 @@
+{
+  "mira": {
+    "targetSHA256": "721ffbeab0c437190f80ad79778919d9989c794c0f09bd9353ad4ed4b7f0bf66",
+    "clips": {
+      "idle": {
+        "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_02.max.fbx",
+        "captureWindowSeconds": [
+          0.35,
+          6.95
+        ],
+        "sourceSHA256": "0e7720884f3f4716c247dedb3467a07819ea52bc9169f9a1e1311152998c4ba3",
+        "bytes": 15276,
+        "sha256": "0f3a74bd33892291288373424f645f774e452b20180a931c99da6d1a1ca33543",
+        "duration": 6.6,
+        "fps": 24,
+        "frames": 159,
+        "tracks": [
+          "Spine",
+          "Spine1",
+          "Spine2",
+          "Neck",
+          "Head"
+        ],
+        "maximumLocalDeltaDegrees": {
+          "Spine": 1.456,
+          "Spine1": 1.19,
+          "Spine2": 1.777,
+          "Neck": 1.814,
+          "Head": 3.254
+        }
+      },
+      "talking": {
+        "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_static/f_gestic_talk_relaxed_01.max.fbx",
+        "captureWindowSeconds": [
+          5.4,
+          9.8
+        ],
+        "sourceSHA256": "a22d59d1d0cc34a16df70a994ef829d3206034f6416bc9bd3de387fb3f204c61",
+        "bytes": 18704,
+        "sha256": "82afe617312ff5c686cfe6f00d580beae2c99f6d50b816f60f1ca865a189651e",
+        "duration": 4.4,
+        "fps": 24,
+        "frames": 107,
+        "tracks": [
+          "Spine",
+          "Spine1",
+          "Spine2",
+          "Neck",
+          "Head",
+          "RightShoulder",
+          "RightArm",
+          "RightForeArm",
+          "RightHand"
+        ],
+        "maximumLocalDeltaDegrees": {
+          "Spine": 1.935,
+          "Spine1": 1.054,
+          "Spine2": 2.818,
+          "Neck": 2.133,
+          "Head": 2.416,
+          "RightShoulder": 3.136,
+          "RightArm": 18.436,
+          "RightForeArm": 39.515,
+          "RightHand": 13.129
+        }
+      },
+      "listening": {
+        "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_static/f_gestic_listen_relaxed_01.max.fbx",
+        "captureWindowSeconds": [
+          0.0,
+          5.0
+        ],
+        "sourceSHA256": "df0a16f6db2f0ba3fdae9742923c870efd257d324016b8fa7ce4ad34f2cf36b8",
+        "bytes": 12084,
+        "sha256": "b3433ee0506ec9a8e190a509015bcf36fea9287589104b5bd953f14b5fc33f96",
+        "duration": 5.0,
+        "fps": 24,
+        "frames": 121,
+        "tracks": [
+          "Spine",
+          "Spine1",
+          "Spine2",
+          "Neck",
+          "Head"
+        ],
+        "maximumLocalDeltaDegrees": {
+          "Spine": 2.438,
+          "Spine1": 4.322,
+          "Spine2": 4.022,
+          "Neck": 4.098,
+          "Head": 4.363
+        }
+      },
+      "nod": {
+        "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_static/f_gestic_listen_accept_03.max.fbx",
+        "captureWindowSeconds": [
+          0.0,
+          4.0
+        ],
+        "sourceSHA256": "6abf790c9778e1c0bb7635883aa1c7f158a04af25bff809ac58b31b6df95b418",
+        "bytes": 4700,
+        "sha256": "585a445a27687b7f6d267683bee3722ee2fb87132406963b5523e656ce53ca0e",
+        "duration": 4.0,
+        "fps": 24,
+        "frames": 97,
+        "tracks": [
+          "Neck",
+          "Head"
+        ],
+        "maximumLocalDeltaDegrees": {
+          "Neck": 3.749,
+          "Head": 2.693
+        }
+      },
+      "shrug": {
+        "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_static/f_gestic_shrug_02.max.fbx",
+        "captureWindowSeconds": [
+          0.0,
+          4.667
+        ],
+        "sourceSHA256": "e5fb918b3f198b615c7918b57ace6f0730eb44d8f6e393fbd4e6bec401e9f3f6",
+        "bytes": 24236,
+        "sha256": "62e97e40bbf38e8af86146b5677ee6d4ba9c73d8dc75417ced6b330fe815c8ba",
+        "duration": 4.8,
+        "fps": 24,
+        "frames": 116,
+        "tracks": [
+          "Spine",
+          "Spine1",
+          "Spine2",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftArm",
+          "LeftForeArm",
+          "RightShoulder",
+          "RightArm",
+          "RightForeArm"
+        ],
+        "maximumLocalDeltaDegrees": {
+          "Spine": 2.035,
+          "Spine1": 1.577,
+          "Spine2": 1.449,
+          "Neck": 3.037,
+          "Head": 4.773,
+          "LeftShoulder": 8.497,
+          "LeftArm": 9.052,
+          "LeftForeArm": 19.809,
+          "RightShoulder": 7.841,
+          "RightArm": 11.378,
+          "RightForeArm": 28.483
+        }
+      }
+    }
+  },
+  "marko": {
+    "targetSHA256": "77884b010ec1f1cad86f4e634ccfa3d348dca291b106b9e66233bbcf16550207",
+    "clips": {
+      "idle": {
+        "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_02.max.fbx",
+        "captureWindowSeconds": [
+          5.8,
+          12.4
+        ],
+        "sourceSHA256": "d6d13b12e1f8d677dfaffef342a5ffeacf5ee3b38036de83425ab68316cd4e5e",
+        "bytes": 15276,
+        "sha256": "55fc175940fe16064d4c49bbfdf17d38f9c4f753b78f1ca2842acf1da3c0c580",
+        "duration": 6.6,
+        "fps": 24,
+        "frames": 159,
+        "tracks": [
+          "Spine",
+          "Spine1",
+          "Spine2",
+          "Neck",
+          "Head"
+        ],
+        "maximumLocalDeltaDegrees": {
+          "Spine": 0.576,
+          "Spine1": 1.583,
+          "Spine2": 1.244,
+          "Neck": 2.823,
+          "Head": 3.254
+        }
+      },
+      "talking": {
+        "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_static/m_gestic_talk_relaxed_01.max.fbx",
+        "captureWindowSeconds": [
+          0.7,
+          5.1
+        ],
+        "sourceSHA256": "560c369eeec15c56534cdd8a87bdebd76f365a783c43b473e879a1707721be07",
+        "bytes": 18720,
+        "sha256": "729b8a7d07a7ec3e5bd5924b5cb83ea012a9d2d5013c50db0f640e76c41ba26a",
+        "duration": 4.4,
+        "fps": 24,
+        "frames": 107,
+        "tracks": [
+          "Spine",
+          "Spine1",
+          "Spine2",
+          "Neck",
+          "Head",
+          "RightShoulder",
+          "RightArm",
+          "RightForeArm",
+          "RightHand"
+        ],
+        "maximumLocalDeltaDegrees": {
+          "Spine": 1.357,
+          "Spine1": 3.057,
+          "Spine2": 2.4,
+          "Neck": 4.506,
+          "Head": 4.701,
+          "RightShoulder": 4.816,
+          "RightArm": 13.624,
+          "RightForeArm": 32.151,
+          "RightHand": 11.768
+        }
+      },
+      "listening": {
+        "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_static/m_gestic_listen_relaxed_01.max.fbx",
+        "captureWindowSeconds": [
+          1.8,
+          6.8
+        ],
+        "sourceSHA256": "f03508d900b1489f8270070376dd76c75388263927948dc0bc2f98e7f248036c",
+        "bytes": 12084,
+        "sha256": "1afdb4ad7a181fbea5fcaeb3d263af85248518560c44afcee3c4edd27eb663e4",
+        "duration": 5.0,
+        "fps": 24,
+        "frames": 121,
+        "tracks": [
+          "Spine",
+          "Spine1",
+          "Spine2",
+          "Neck",
+          "Head"
+        ],
+        "maximumLocalDeltaDegrees": {
+          "Spine": 0.946,
+          "Spine1": 2.667,
+          "Spine2": 2.096,
+          "Neck": 2.58,
+          "Head": 3.047
+        }
+      },
+      "nod": {
+        "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_static/m_gestic_listen_accept_03.max.fbx",
+        "captureWindowSeconds": [
+          0.0,
+          3.267
+        ],
+        "sourceSHA256": "e7bc1e8f9f53bc271472ad33aa6d3a4f983323952b2b929b544545cf47c3d379",
+        "bytes": 4716,
+        "sha256": "ef99ca56250a9f3b37dd267cebec4349b18e4aad2426b8b8164425f1985a1482",
+        "duration": 4.0,
+        "fps": 24,
+        "frames": 97,
+        "tracks": [
+          "Neck",
+          "Head"
+        ],
+        "maximumLocalDeltaDegrees": {
+          "Neck": 5.909,
+          "Head": 6.696
+        }
+      },
+      "shrug": {
+        "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_static/m_gestic_shrug_02.max.fbx",
+        "captureWindowSeconds": [
+          0.0,
+          3.433
+        ],
+        "sourceSHA256": "b1db069a0e3a18f786ee29dcec1a7e529b182cbd1efd226df39e838d8d0781ac",
+        "bytes": 24236,
+        "sha256": "c4d6615dff243573621e776f28336e3f9e915d3c7c2f86e303ef5af5e431af8f",
+        "duration": 4.8,
+        "fps": 24,
+        "frames": 116,
+        "tracks": [
+          "Spine",
+          "Spine1",
+          "Spine2",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftArm",
+          "LeftForeArm",
+          "RightShoulder",
+          "RightArm",
+          "RightForeArm"
+        ],
+        "maximumLocalDeltaDegrees": {
+          "Spine": 0.475,
+          "Spine1": 0.849,
+          "Spine2": 0.78,
+          "Neck": 0.921,
+          "Head": 1.717,
+          "LeftShoulder": 6.819,
+          "LeftArm": 12.183,
+          "LeftForeArm": 27.513,
+          "RightShoulder": 6.618,
+          "RightArm": 16.346,
+          "RightForeArm": 25.246
+        }
+      }
+    }
+  }
+}

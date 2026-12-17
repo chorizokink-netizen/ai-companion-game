@@ -31,16 +31,129 @@ export function serverTiming(track,cues,durationMs,text,lang){
   return oculusAudio(cues,durationMs,text,lang);
 }
 
-/** Some operating systems deliver the greeting before the avatar has mounted.
- * Bind to the actual WAV clock once it has started, not the renderer's clock. */
-export function serverMouth(track,cues,audioTime,durationMs,text,lang){
-  const {visemes,vtimes,vdurations}=serverTiming(track,cues,durationMs,text,lang);
-  const spans=visemes.map((viseme,i)=>({viseme,startMs:vtimes[i],
-    endMs:Math.min(vtimes[i]+vdurations[i],vtimes[i+1]??Infinity)})).filter(s=>s.endMs>s.startMs);
-  const silence=id=>id==='Rest'?'sil':id;
-  return {sample(){
-    const sample=sampleVisemes(spans,audioTime()*1000);
-    return {...sample,from:silence(sample.from),to:silence(sample.to)};
+const neutralMouth=Object.freeze({from:'sil',to:'sil',mix:1});
+const smooth=value=>value*value*(3-2*value);
+
+// Retain genuine audio pauses. A short Piper phoneme can be just one
+// 23 ms alignment frame: borrow at most 12 ms on either side for a
+// readable lip pose, without stretching audio or accumulating clock drift.
+function alignedSpans(timeline,durationMs){
+  const {visemes,vtimes,vdurations}=timeline;
+  const result=[];
+  function append(viseme,startMs,endMs){
+    if(endMs<=startMs)return;
+    const previous=result.at(-1);
+    if(previous?.viseme===viseme&&previous.endMs===startMs)previous.endMs=endMs;
+    else result.push({viseme,startMs,endMs});
+  }
+  let end=0;
+  for(let i=0;i<visemes.length;i++){
+    const start=vtimes[i];
+    if(start>end)append('sil',end,start);
+    end=Math.min(start+vdurations[i],vtimes[i+1]??Infinity,durationMs);
+    append(visemes[i],start,end);
+  }
+  if(end<durationMs)append('sil',end,durationMs);
+
+  const lengths=result.map(span=>span.endMs-span.startMs);
+  const borrowing=(span,length)=>span.viseme==='sil'?0:Math.min(12,Math.max(0,(46-length)*.5));
+  for(let i=1;i<result.length;i++){
+    const previous=result[i-1],next=result[i];
+    const travel=borrowing(previous,lengths[i-1])-borrowing(next,lengths[i]);
+    const shift=Math.max(-lengths[i-1]*.28,Math.min(lengths[i]*.28,travel));
+    previous.endMs=next.startMs+=shift;
+  }
+  return result;
+}
+
+function alignedMouth(spans,t,durationMs){
+  if(!spans.length||!Number.isFinite(t)||t<0||t>=durationMs)return neutralMouth;
+  let min=0,max=spans.length;
+  while(min<max){
+    const mid=(min+max)>>>1;
+    if(spans[mid].endMs<=t)min=mid+1;else max=mid;
+  }
+  const span=spans[min];
+  if(!span)return neutralMouth;
+  const previous=spans[min-1],next=spans[min+1];
+  function edge(left,right){
+    const width=Math.min(14,(left.endMs-left.startMs)*.2,(right.endMs-right.startMs)*.2);
+    const offset=t-right.startMs;
+    if(width>0&&Math.abs(offset)<width)return {from:left.viseme,to:right.viseme,mix:smooth(.5+offset/(2*width))};
+  }
+  return previous&&edge(previous,span)||next&&edge(span,next)||{from:span.viseme,to:span.viseme,mix:1};
+}
+
+// Detect quiet runs from decoded source audio, not from volume or render FPS.
+// 10 ms RMS blocks, a conservative relative noise floor, and a 60 ms minimum
+// avoid treating stops and individual unvoiced phonemes as inter-word silence.
+export function pcmSpeechPauses(buffer){
+  if(!buffer?.numberOfChannels||!buffer.sampleRate)return [];
+  const pcm=buffer.getChannelData(0),rate=buffer.sampleRate;
+  const block=Math.round(rate*.01),levels=[];
+  let peak=0;
+  for(let i=0;i<pcm.length;i+=block){
+    let energy=0;
+    for(let j=i;j<Math.min(pcm.length,i+block);j++)energy+=pcm[j]*pcm[j];
+    const rms=Math.sqrt(energy/Math.min(block,pcm.length-i));
+    levels.push(rms);peak=Math.max(peak,rms);
+  }
+  const floor=Math.max(.0005,peak*.014);
+  const pauses=[];
+  let start=-1;
+  for(let i=0;i<=levels.length;i++){
+    if(i<levels.length&&levels[i]<floor){if(start<0)start=i;continue;}
+    if(start>=0&&i-start>=6)pauses.push({startMs:start*block*1000/rate,endMs:Math.min(i*block,pcm.length)*1000/rate});
+    start=-1;
+  }
+  return pauses;
+}
+
+// Consecutive sentence pauses in Piper often vary by several hundred ms.
+// When the internal long PCM gaps agree with the sentence segmentation,
+// fit each clause independently instead of smearing that error over a reply.
+// This does not claim phoneme alignment inside a clause.
+function estimateAtPcmAnchors(text,lang,pauses,start,stop){
+  const clauses=String(text).split(/[.!?…]+/u).map(clause=>clause.trim()).filter(Boolean);
+  const internal=pauses.filter(p=>p.startMs>start&&p.endMs<stop&&p.endMs-p.startMs>=130);
+  if(clauses.length<2||internal.length!==clauses.length-1)return null;
+  const result={visemes:[],vtimes:[],vdurations:[]};
+  for(let i=0;i<clauses.length;i++){
+    const from=internal[i-1]?.endMs??start,to=internal[i]?.startMs??stop;
+    if(to-from<65)return null;
+    const timeline=oculusAudio(null,to-from,clauses[i],lang);
+    result.visemes.push(...timeline.visemes);
+    result.vtimes.push(...timeline.vtimes.map(at=>at+from-start));
+    result.vdurations.push(...timeline.vdurations);
+  }
+  return result;
+}
+
+/** Sample from the scheduled WAV clock. For local Piper, phonemes are still
+ * text estimates, but quiet regions and the speech bounds come from the PCM. */
+export function serverMouth(track,cues,audioTime,durationMs,text,lang,buffer){
+  const pauses=pcmSpeechPauses(buffer);
+  const estimated=!track?.visemes?.length&&!cues?.length;
+  const start=estimated&&pauses[0]?.startMs===0?pauses[0].endMs:0;
+  const last=pauses.at(-1);
+  const stop=estimated&&last?.endMs>=durationMs-1?last.startMs:durationMs;
+  const timeline=(estimated&&estimateAtPcmAnchors(text,lang,pauses,start,stop))
+    ||serverTiming(track,cues,stop-start,text,lang);
+  const spans=alignedSpans(timeline,stop-start),fadeMs=24;
+  let previousT=-1,index=0;
+  return {time(){return previousT},sample(){
+    const t=audioTime()*1000;
+    if(t<previousT)index=0;
+    previousT=t;
+    while(pauses[index]?.endMs<=t)index++;
+    const pause=pauses[index];
+    if(pause&&t>=pause.startMs&&t<pause.endMs){
+      if(t>=pause.startMs+fadeMs)return neutralMouth;
+      const before=alignedMouth(spans,pause.startMs-start-.1,stop-start);
+      const blend=(before.mix<.5?before.from:before.to);
+      return {from:blend,to:'sil',mix:smooth((t-pause.startMs)/fadeMs)};
+    }
+    return alignedMouth(spans,t-start,stop-start);
   }};
 }
 
