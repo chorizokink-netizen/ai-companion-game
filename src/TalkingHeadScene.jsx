@@ -465,7 +465,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        await head.showAvatar({url,gltf,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
          if(usesRocketbox){
            // The export retains 67 placeholder targets on the body and hair
-           // because the three primitives share a source mesh. They are all
+           // because its primitives share a source mesh. They are all
            // zero or <0.25 µm import noise. Do not skin/mix those targets on
            // every frame; keep the full facial rig.
            scene.traverse(mesh=>{
@@ -474,8 +474,12 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
                refineRocketboxRoundVowels(mesh,gender);
                refineRocketboxFaceDetail(mesh,{gender,keyDirection:vertexLights.keyDir,keyColor:vertexLights.key,daylight:faceDaylight});
                refineRocketboxHair(mesh,gender);
+               if(original?.name==='Rocketbox_Cloth'&&original.map){
+                 original.map.anisotropy=Math.min(4,head.renderer.capabilities.getMaxAnisotropy());
+                 original.map.needsUpdate=true;
+               }
              }
-             if(!mesh.isMesh||!/^Rocketbox_(?:Body|Hair)$/.test(original?.name))return;
+             if(!mesh.isMesh||!/^Rocketbox_(?:Body|Cloth|Hair)$/.test(original?.name))return;
              const layers=Object.values(mesh.geometry.morphAttributes).flat();
              if(layers.length&&layers.every(target=>target.array.every(v=>Math.abs(v)<.000001))){
                mesh.geometry.morphAttributes={};
