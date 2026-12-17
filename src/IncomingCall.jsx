@@ -4,7 +4,7 @@ import {fallbackPortrait,posterBackdrop,savedWardrobePortrait} from './call-post
 import {incomingDelayMs,startIncomingRing} from './incoming-call.js';
 import {isNightCall} from './night-call.js';
 import {callOptions,isCallMuted,readCallOutput} from './call-experience.js';
-import {warmLocalPiper} from './ai/local-piper.js';
+import {prefetchLocalGreeting,warmLocalPiper} from './ai/local-piper.js';
 import './incoming-call.css';
 
 const labels={
@@ -26,9 +26,13 @@ export function IncomingCall({avatar,language,onAnswer,onReject}){
  useEffect(()=>{
    // Share the parser started by the shell, never issue a second GLB transfer.
    let ringing=true;
-   if(!isCallMuted(readCallOutput(window.localStorage)))warmLocalPiper(avatar.gender,language);
+   const {rocketbox}=callOptions(location.search);
+   if(!isCallMuted(readCallOutput(window.localStorage))){
+     if(rocketbox)prefetchLocalGreeting(avatar.gender,language,isNightCall(new Date().getHours()),{engine:false});
+     else warmLocalPiper(avatar.gender,language);
+   }
    void import('./TalkingHeadScene.jsx').then(scene=>{
-     if(ringing)scene.warmCallAvatar(avatar.gender,callOptions(location.search).rocketbox);
+     if(ringing)scene.warmCallAvatar(avatar.gender,rocketbox);
    },()=>{});
    return ()=>{ringing=false};
  },[avatar.gender,language]);

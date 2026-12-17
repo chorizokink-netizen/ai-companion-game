@@ -2,6 +2,7 @@ import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
 import sharp from 'sharp';
 import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
 import {readFileSync} from 'node:fs';
 import {readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {posix,resolve} from 'node:path';
@@ -141,8 +142,9 @@ function offlineRelease() {
         const rbBytes=await readFile(resolve(out,rb));
         if(rbBytes.length<20||rbBytes.length>6_000_000||rbBytes.readUInt32LE(0)!==0x46546c67||rbBytes.readUInt32LE(8)!==rbBytes.length)throw Error('Invalid Rocketbox GLB: '+rb);
         const rbData=JSON.parse(rbBytes.subarray(20,20+rbBytes.readUInt32LE(12)).toString());
-        if(rbData.images?.some(image=>image.uri&&!image.uri.startsWith('data:')))
-          throw Error('Rocketbox textures must be embedded for offline use: '+rb);
+        if(!['EXT_meshopt_compression','KHR_texture_basisu'].every(name=>rbData.extensionsRequired?.includes(name))||
+            !rbData.images?.length||rbData.images.some(image=>image.mimeType!=='image/ktx2'||image.uri||!Number.isInteger(image.bufferView)))
+          throw Error('Rocketbox must use meshopt and embedded KTX2 for offline use: '+rb);
         const rbHash=digest(rbBytes);
         modelHashes[rocketboxModels[sex]=rb+'?v='+rbHash.slice(0,12)]=rbHash;
         rocketboxHashes[rocketboxModels[sex]]=rbHash;
@@ -187,6 +189,14 @@ function offlineRelease() {
         .filter(entry => entry.isFile())
         .map(entry => (entry.parentPath ?? entry.path).slice(out.length + 1).replaceAll('\\','/') + '/' + entry.name);
       const cachedAssets=buildAssets.filter(path=>!/^assets\/draco_/.test(path));
+      // Serve a deterministic wire-compressed Basis binary even on static
+      // hosts that don't negotiate compression for application/wasm.
+      const basisBinary=cachedAssets.find(path=>/^assets\/basis_transcoder-.*\.wasm$/.test(path));
+      if(basisBinary){
+        const file=resolve(out,basisBinary);
+        await writeFile(file+'.gz',gzipSync(await readFile(file),{level:9}));
+        cachedAssets.push(basisBinary+'.gz');
+      }
       // Optional, large voice files are fetched on demand, never a condition
       // for installing the PWA shell or opening a call.
       await rm(resolve(out,'voice/uk_UA-ukrainian_tts-medium.onnx'),{force:true}); // FP32 is for maintaining the Q8 asset, not Pages.
@@ -200,6 +210,12 @@ function offlineRelease() {
       })));
       const voiceId=digest(Buffer.from(JSON.stringify(voiceAssets))).slice(0,20);
 
+      // Meshopt's WASM is bundled into avatar-engine; Three's separate local
+      // Basis wrapper/WASM must both be in the installation cache as well.
+      for(const ext of ['js','wasm']){
+        if(!cachedAssets.some(path=>/^assets\/basis_transcoder-/.test(path)&&path.endsWith('.'+ext)))
+          throw Error('Missing local Basis decoder in PWA cache: '+ext);
+      }
       const modules=buildAssets.filter(path=>/^assets\/(index|main|TalkingHeadScene|avatar-engine|speech-level)-.*\.js$/.test(path));
       const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
@@ -238,6 +254,8 @@ function talkingHeadRendererOptions(){
 }
 // The public JSON is authoritative; embed it to avoid a call-start request.
 const roomLighting=JSON.parse(readFileSync(new URL('./public/backgrounds/lighting.json',import.meta.url),'utf8'));
-export default defineConfig({base:'./',define:{__CALL_BACKGROUND_LIGHTING__:JSON.stringify(roomLighting)},plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],optimizeDeps:{exclude:['@met4citizen/talkinghead']},server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100,rollupOptions:{output:{manualChunks(id){
+export default defineConfig({base:'./',define:{__CALL_BACKGROUND_LIGHTING__:JSON.stringify(roomLighting)},plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],
+  // Dev must use the same GLTF injection as production instead of Vite's cached upstream loader.
+  optimizeDeps:{exclude:['@met4citizen/talkinghead']},server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100,rollupOptions:{output:{manualChunks(id){
   if(/\/node_modules\/(three|@met4citizen\/talkinghead)\//.test(id))return 'avatar-engine';
 }}}}});

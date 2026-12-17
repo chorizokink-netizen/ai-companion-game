@@ -1,0 +1,186 @@
+[
+  {
+    "profile": "iPhone 13",
+    "gender": "female",
+    "cold": {
+      "manual": true,
+      "answerMs": 3738,
+      "faceMs": 8663,
+      "sentBeforeAnswer": true,
+      "networkStartMs": 363,
+      "networkEndMs": 6223,
+      "warmStartMs": 362,
+      "bytesMs": 6314,
+      "parseMs": 6897,
+      "decoderEndMs": 6572,
+      "poster": true,
+      "answerToFaceMs": 4925,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "warm": {
+      "manual": true,
+      "answerMs": 364,
+      "faceMs": 3082,
+      "sentBeforeAnswer": true,
+      "warmStartMs": 33,
+      "bytesMs": 170,
+      "parseMs": 830.0000000000001,
+      "decoderEndMs": 225,
+      "poster": true,
+      "answerToFaceMs": 2718
+    },
+    "offline": {
+      "manual": true,
+      "answerMs": 303,
+      "faceMs": 2553,
+      "sentBeforeAnswer": true,
+      "warmStartMs": 20,
+      "bytesMs": 190,
+      "parseMs": 867,
+      "decoderEndMs": 149,
+      "poster": true,
+      "answerToFaceMs": 2250
+    }
+  },
+  {
+    "profile": "iPhone 13",
+    "gender": "male",
+    "cold": {
+      "manual": true,
+      "answerMs": 3852,
+      "faceMs": 8481,
+      "sentBeforeAnswer": true,
+      "networkStartMs": 361,
+      "networkEndMs": 5711,
+      "warmStartMs": 359,
+      "bytesMs": 5805,
+      "parseMs": 6877,
+      "decoderEndMs": 6541,
+      "poster": true,
+      "answerToFaceMs": 4629,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "warm": {
+      "manual": true,
+      "answerMs": 286.00000000000006,
+      "faceMs": 2923,
+      "sentBeforeAnswer": true,
+      "warmStartMs": 58,
+      "bytesMs": 173.00000000000003,
+      "parseMs": 1000,
+      "decoderEndMs": 171,
+      "poster": true,
+      "answerToFaceMs": 2637
+    },
+    "offline": {
+      "manual": true,
+      "answerMs": 279,
+      "faceMs": 2469,
+      "sentBeforeAnswer": true,
+      "warmStartMs": 38,
+      "bytesMs": 168,
+      "parseMs": 789,
+      "decoderEndMs": 118.00000000000001,
+      "poster": true,
+      "answerToFaceMs": 2190
+    }
+  },
+  {
+    "profile": "iPhone SE",
+    "gender": "female",
+    "cold": {
+      "manual": true,
+      "answerMs": 3926,
+      "faceMs": 8931.000000000002,
+      "sentBeforeAnswer": true,
+      "networkStartMs": 354,
+      "networkEndMs": 6216,
+      "warmStartMs": 354,
+      "bytesMs": 6217.000000000001,
+      "parseMs": 6865,
+      "decoderEndMs": 6567,
+      "poster": true,
+      "answerToFaceMs": 5005,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      }
+    },
+    "warm": {
+      "manual": true,
+      "answerMs": 235.00000000000003,
+      "faceMs": 2607,
+      "sentBeforeAnswer": true,
+      "warmStartMs": 18.000000000000004,
+      "bytesMs": 105,
+      "parseMs": 587,
+      "decoderEndMs": 117,
+      "poster": true,
+      "answerToFaceMs": 2372
+    },
+    "offline": {
+      "manual": true,
+      "answerMs": 186,
+      "faceMs": 2068,
+      "sentBeforeAnswer": true,
+      "warmStartMs": 31,
+      "bytesMs": 115,
+      "parseMs": 532,
+      "decoderEndMs": 113,
+      "poster": true,
+      "answerToFaceMs": 1882
+    }
+  },
+  {
+    "profile": "iPhone SE",
+    "gender": "male",
+    "cold": {
+      "manual": true,
+      "answerMs": 3925.0000000000005,
+      "faceMs": 8786,
+      "sentBeforeAnswer": true,
+      "networkStartMs": 359,
+      "networkEndMs": 5702,
+      "warmStartMs": 358,
+      "bytesMs": 5805,
+      "parseMs": 6896,
+      "decoderEndMs": 6543,
+      "poster": true,
+      "answerToFaceMs": 4861,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      }
+    },
+    "warm": {
+      "manual": true,
+      "answerMs": 631,
+      "faceMs": 2979,
+      "sentBeforeAnswer": true,
+      "warmStartMs": 17,
+      "bytesMs": 360,
+      "parseMs": 956.0000000000001,
+      "decoderEndMs": 372,
+      "poster": true,
+      "answerToFaceMs": 2348
+    },
+    "offline": {
+      "manual": true,
+      "answerMs": 224,
+      "faceMs": 2309,
+      "sentBeforeAnswer": true,
+      "warmStartMs": 29,
+      "bytesMs": 111,
+      "parseMs": 515,
+      "decoderEndMs": 105,
+      "poster": true,
+      "answerToFaceMs": 2085
+    }
+  }
+]
