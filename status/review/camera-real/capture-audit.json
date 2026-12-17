@@ -1,0 +1,484 @@
+{
+  "client": "iPhone 13 viewport emulation (Chromium)",
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 3,
+  "casts": {
+    "mira": {
+      "before": {
+        "fps": [
+          58.6,
+          50.6,
+          60
+        ],
+        "frame": {
+          "name": "mira-before.webp",
+          "draw": 383,
+          "phone": null,
+          "face": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "motion": {
+              "base": "idle",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0,
+            "brows": [
+              0,
+              0,
+              0
+            ],
+            "mouthRefinement": {
+              "jawOpen": 0,
+              "mouthFunnel": 0,
+              "mouthPucker": 0
+            }
+          },
+          "dimensions": [
+            1170,
+            2532
+          ],
+          "sha256": "942e461241b5810cd331872eea3df2bd5fe79af250357a00cb02a3d1f325fd01"
+        }
+      },
+      "after": {
+        "fps": [
+          59.2,
+          60,
+          60
+        ],
+        "frame": {
+          "name": "mira-after.webp",
+          "draw": 408,
+          "phone": {
+            "diagonalFov": 73,
+            "exposure": 0.9932865683898621,
+            "warmth": 0.00923683939297674
+          },
+          "face": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "motion": {
+              "base": "idle",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0,
+            "brows": [
+              0,
+              0,
+              0
+            ],
+            "mouthRefinement": {
+              "jawOpen": 0,
+              "mouthFunnel": 0,
+              "mouthPucker": 0
+            }
+          },
+          "dimensions": [
+            1170,
+            2532
+          ],
+          "sha256": "85d7ebee1ca7c87e300b7a02d0d0ed9cba76d2189ea795428e17b6f48e2e3f00"
+        }
+      },
+      "joy": {
+        "frame": {
+          "name": "mira-joy.webp",
+          "draw": 734,
+          "phone": {
+            "diagonalFov": 73,
+            "exposure": 0.9954460874428754,
+            "warmth": 0.006753747582073416
+          },
+          "face": {
+            "blink": 0,
+            "contact": false,
+            "yaw": -0.16182352143223347,
+            "pitch": 0.08327792109939268,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "expression": {
+              "kind": "joy",
+              "morphs": {
+                "mouthSmileLeft": 0.5554513368158235,
+                "mouthSmileRight": 0.536936292255296,
+                "cheekSquintLeft": 0.536936292255296,
+                "cheekSquintRight": 0.5461938145355598,
+                "eyeSquintLeft": 0.4351035471723951,
+                "eyeSquintRight": 0.45361859173292257,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0.544342310079507,
+            "brows": [
+              0,
+              0,
+              0
+            ],
+            "mouthRefinement": {
+              "jawOpen": 0,
+              "mouthFunnel": 0,
+              "mouthPucker": 0
+            }
+          },
+          "dimensions": [
+            1170,
+            2532
+          ],
+          "sha256": "c350767a09b9b955f986a77554d77499d04f6050dd7a7efdf4612f8245e84c71"
+        },
+        "audio": {
+          "source": "piper",
+          "cast": "female"
+        }
+      }
+    },
+    "marko": {
+      "before": {
+        "fps": [
+          59.3,
+          60,
+          60
+        ],
+        "frame": {
+          "name": "marko-before.webp",
+          "draw": 396,
+          "phone": null,
+          "face": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "motion": {
+              "base": "idle",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0,
+            "brows": [
+              0,
+              0,
+              0
+            ],
+            "mouthRefinement": {
+              "jawOpen": 0,
+              "mouthFunnel": 0,
+              "mouthPucker": 0
+            }
+          },
+          "dimensions": [
+            1170,
+            2532
+          ],
+          "sha256": "3785c9b98675b2db7892b435d74e0f29353d1ca7750ef0262049f793dd875a01"
+        }
+      },
+      "after": {
+        "fps": [
+          60,
+          60,
+          60
+        ],
+        "frame": {
+          "name": "marko-after.webp",
+          "draw": 407,
+          "phone": {
+            "diagonalFov": 73,
+            "exposure": 0.9882717038887499,
+            "warmth": 0.015266092298190535
+          },
+          "face": {
+            "blink": 0,
+            "contact": true,
+            "yaw": 0,
+            "pitch": 0,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "motion": {
+              "base": "idle",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0,
+            "brows": [
+              0,
+              0,
+              0
+            ],
+            "mouthRefinement": {
+              "jawOpen": 0,
+              "mouthFunnel": 0,
+              "mouthPucker": 0
+            }
+          },
+          "dimensions": [
+            1170,
+            2532
+          ],
+          "sha256": "7eb9f2c6c3a833cfc811fbdb6e9d8d8142af14b189f9dca1d809722b34671a9a"
+        }
+      },
+      "joy": {
+        "frame": {
+          "name": "marko-joy.webp",
+          "draw": 732,
+          "phone": {
+            "diagonalFov": 73,
+            "exposure": 0.9986015176476729,
+            "warmth": 0.011687108763599815
+          },
+          "face": {
+            "blink": 0,
+            "contact": false,
+            "yaw": -0.21920440707512345,
+            "pitch": 0.11416513228233871,
+            "brow": 0,
+            "smile": 0,
+            "warm": null,
+            "expression": {
+              "kind": "joy",
+              "morphs": {
+                "mouthSmileLeft": 0.5461624610960336,
+                "mouthSmileRight": 0.5279570457261659,
+                "cheekSquintLeft": 0.5279570457261659,
+                "cheekSquintRight": 0.5370597534110997,
+                "eyeSquintLeft": 0.427827261191893,
+                "eyeSquintRight": 0.4460326765617608,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "motion": {
+              "base": "talking",
+              "accent": null
+            },
+            "lip": {
+              "PP": 0,
+              "FF": 0,
+              "TH": 0,
+              "DD": 0,
+              "kk": 0,
+              "CH": 0,
+              "SS": 0,
+              "nn": 0,
+              "RR": 0,
+              "aa": 0,
+              "E": 0,
+              "I": 0,
+              "O": 0,
+              "U": 0
+            },
+            "smileLeft": 0.5352392118741129,
+            "brows": [
+              0,
+              0,
+              0
+            ],
+            "mouthRefinement": {
+              "jawOpen": 0,
+              "mouthFunnel": 0,
+              "mouthPucker": 0
+            }
+          },
+          "dimensions": [
+            1170,
+            2532
+          ],
+          "sha256": "db29b251b9918f8f7edff0e5c051364d2b538138c064ffc554041927ec2e5a0c"
+        },
+        "audio": {
+          "source": "piper",
+          "cast": "male"
+        }
+      }
+    }
+  }
+}

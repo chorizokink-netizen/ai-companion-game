@@ -1,9 +1,10 @@
 import {choosePiperStyle} from './ai/piper-style.mjs';
 
 export const EXPRESSION_LIMIT=.40;
+export const JOY_LIMIT=.60;
 const ease=n=>{const t=Math.max(0,Math.min(1,n));return t*t*(3-2*t)};
 const channels={
- joy:{mouthSmileLeft:.36,mouthSmileRight:.34,cheekSquintLeft:.34,cheekSquintRight:.36,eyeSquintLeft:.24,eyeSquintRight:.26},
+ joy:{mouthSmileLeft:.60,mouthSmileRight:.58,cheekSquintLeft:.58,cheekSquintRight:.59,eyeSquintLeft:.47,eyeSquintRight:.49},
  empathy:{browInnerUp:.24,browOuterUpLeft:.055,browOuterUpRight:.055,eyeSquintLeft:.08,eyeSquintRight:.08},
  surprise:{browInnerUp:.16,browOuterUpLeft:.18,browOuterUpRight:.17,eyeWideLeft:.23,eyeWideRight:.23},
  thought:{browInnerUp:.07,browOuterUpLeft:.08,eyeSquintLeft:.08,eyeSquintRight:.065},
@@ -13,7 +14,7 @@ const channels={
 const durations={joy:320,empathy:390,surprise:250,thought:260,micro:300,neutral:320};
 export const expressionChannels=[...new Set(Object.values(channels).flatMap(Object.keys))];
 const attention={
- joy:{hold:1650},empathy:{hold:1650},surprise:{hold:420},thought:{hold:500},micro:{hold:850},neutral:{hold:0},
+ joy:{hold:1400},empathy:{hold:1650},surprise:{hold:420},thought:{hold:500},micro:{hold:850},neutral:{hold:0},
 };
 
 export function spokenEmotion(text,mood,style=choosePiperStyle(text)){
@@ -44,8 +45,10 @@ export function createCallEmotions(){
  return {
    speak(text,mood,style,now,remaining=0){
      const next=spokenEmotion(text,mood,style);
+     if(now>=until)transition('neutral',until);
+     if(kind==='joy'&&(next==='neutral'||next==='joy'))return; // One timed smile across adjacent speech segments.
      if(next==='neutral'&&kind==='thought')return; // Let the pre-answer gaze settle naturally.
-     transition(next,now,next==='surprise'?attention.surprise.hold:Math.max(attention[next].hold,remaining-360));
+     transition(next,now,(next==='surprise'||next==='joy')?attention[next].hold:Math.max(attention[next].hold,remaining-360));
    },
    listen(reaction,now){
      if(reaction?.mood==='sad')transition('empathy',now);
@@ -63,4 +66,25 @@ export function createCallEmotions(){
      return {kind,morphs,gaze:focus,yaw:side*.31*focus*scale,pitch:-.23*focus*scale};
    }
  };
+}
+
+/** HeadBox's stock smile moves the corners only a few millimetres. Refine the
+ * upward lip-corner lobe using its authored support, not a global stretch.
+ * No new morph slots, texture edits or changes to the speech shapes. */
+export function refineRocketboxSmile(mesh,gender){
+ const geo=mesh.geometry,targets=geo?.morphAttributes?.position,dict=mesh.morphTargetDictionary;
+ if(mesh.material?.name!=='Rocketbox_Head'||!targets||!dict||!geo.morphTargetsRelative||geo.userData.callSmileCorners)return;
+ for(const name of ['mouthSmileLeft','mouthSmileRight']){
+  const source=targets[dict[name]];
+  if(!source)continue;
+  const target=source.clone();
+  let peak=0;for(let i=0;i<source.count;i++)peak=Math.max(peak,source.getY(i));
+  if(!peak)continue;
+  for(let i=0;i<source.count;i++){
+   const y=source.getY(i),lobe=ease((y/peak-.15)/.70);
+   if(lobe>0)target.setXYZ(i,source.getX(i)*(1+.20*lobe),y*(1+(gender==='male'?1.54:1.28)*lobe),source.getZ(i));
+  }
+  targets[dict[name]]=target;
+ }
+ geo.userData.callSmileCorners=true;
 }
