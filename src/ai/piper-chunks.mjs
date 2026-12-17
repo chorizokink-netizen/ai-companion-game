@@ -29,6 +29,7 @@ export const commonPiperPhrases={
   'understand':'Розумію.',
   'bye':'До зустрічі!',
   'hello':'Привіт!',
+  'photo':'Зараз покажу фото.',
   'mira-farewell':'Було тепло з тобою поговорити.',
   'marko-farewell':'Ще почуємось, бережи себе.',
 };

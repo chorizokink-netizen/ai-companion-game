@@ -117,7 +117,7 @@ try{
        const requested=page.waitForRequest('https://commons.wikimedia.org/w/api.php?**');
        await stalled.text('Можна показати фото Місяця?');await requested;
        await expect(stalled.caption).toContainText('Зараз покажу фото');
-       await page.waitForFunction(n=>performance.getEntriesByName('tykho:local-voice-start').length>n,voiceCount,{timeout:5000});
+       await page.waitForFunction(n=>performance.getEntriesByName('tykho:local-voice-start').slice(n).some(m=>m.detail?.source==='bundled'),voiceCount,{timeout:5000});
        await expect(page.locator('[data-call-photo-peek]')).toHaveCount(0);
        if(action==='interrupt'){
          await stalled.text('Можеш скинути фото?');
