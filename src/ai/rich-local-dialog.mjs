@@ -69,7 +69,7 @@ const questions={
   stop:['Добре, не будемо про це.','Гаразд, цю тему залишимо. Можемо просто побути тут.','Не наполягатиму. Можеш змінити тему, коли захочеш.'],
   quiet:['Добре, побудьмо тихо.','Звісно, можна без слів.','Домовились. Не засипатиму тебе питаннями.','Нема куди поспішати. Побудьмо в тиші.','Добре, зробімо паузу.','Нічого казати не треба.'],
   name:['Тебе звати ','Пам’ятаю твоє ім’я: ','Запам’ятала твоє ім’я: '],
-  noName:['Поки не знаю. Як до тебе звертатися?','Ти ще не сказав, як до тебе звертатися.'],
+  noName:['Поки не знаю. Як до тебе звертатися?','Я ще не знаю твого імені.'],
   meet:['Приємно познайомитися{address}! Як минув твій день?','Рада знайомству{address}. Як тобі сьогодні?'],
   greeting:['Привіт! Як до тебе звертатися?','Привіт{address}! Як тобі сьогодні?'],
   pet:['Схоже, улюбленець уже влаштувався. А ти зараз маєш хвилинку відпочити?','У них виходить відпочивати без жодних докорів сумління. Нам би трохи того вміння.'],
@@ -154,13 +154,15 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
      if(richRequestsQuiet(input)){asking=false;lastIntent='';return choice(copy.quiet)?emit('general',copy.quiet):{text:'',intent:'general',reaction:tone('general','')};}
      if(isNameQuestion(input)||nameRecall.test(input.trim())){
        asking=!name;
-       return {...emit('general',name?copy.name.map(start=>start+name+'.'):copy.noName),factual:true};
+       const options=name?copy.name.map(start=>start+name+'.'):copy.noName;
+       if(!choice(options))return {text:options[0],intent:'general',factual:true,reaction:tone('general',options[0])};
+       return {...emit('general',options),factual:true};
      }
      const raw=input.trim(),normalized=normalize(raw);
      const detected=softBye.test(raw)?'goodbye':identityQuestion.test(raw)?'persona':detectRichIntent(raw);
      const declared=extractProfile(raw).find(value=>value.kind==='name')?.text;
      const bare=raw.replace(/[.!?…]+$/u,'');
-     if(validName(declared)||(asking&&detected==='general'&&!specific.test(raw)&&(cleanName.test(bare)||commonBareName.test(bare))&&validName(bare))){
+     if(validName(declared)||(asking&&detected==='general'&&commonBareName.test(bare)&&validName(bare))){
        name=capital(declared||bare);asking=false;
        if(enabled)try{storage?.setItem(localNameSlot,name)}catch{}
        return {...emit('greeting',fill(copy.meet,'{address}',addressed(name)),'happy'),factual:true};
@@ -212,7 +214,10 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
        lastRecall=turn;
        const fact=collected[0];
        const alternatives=fact&&(!resolved||resolved.includes(fact.text))?factCopy(fact):[];
-       return {...emit('clarify',[resolved,...alternatives].filter(Boolean),'thinking'),factual:true};
+       const options=[resolved,...alternatives].filter(Boolean);
+       // A known fact must not become an unrelated prompt once its wording runs out.
+       if(resolved&&!choice(options))return {text:resolved,intent:'clarify',factual:true,reaction:tone('clarify',resolved,'thinking')};
+       return {...emit('clarify',options,'thinking'),factual:true};
      }
      if(!['greeting','goodbye','clarify','sadness','loneliness','tired'].includes(detected)&&turn-lastRecall>=4&&!/(?:не хочу|не зараз|не треба).*(?:про|репетир)/iu.test(raw)){
        const focus=memoryFocus(collected,raw,lastSpoken);

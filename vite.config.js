@@ -11,6 +11,7 @@ import {CALL_BRAIN_BACKENDS} from './src/ai/call-brain-model.mjs';
 import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
 import {makeBootPosters} from './scripts/boot-posters.mjs';
 import {callPosterFiles,rocketboxPosterFiles} from './src/call-poster.js';
+import {rocketboxTopTextures as fabricFiles} from './src/rocketbox-wardrobe.js';
 import {compactTalkingHead} from './scripts/compact-talkinghead.mjs';
 import {callHairstyles} from './src/call-hair-catalog.js';
 import {mocapPaths} from './src/call-mocap.js';
@@ -122,13 +123,21 @@ function offlineRelease() {
         const sha=digest(bytes);
         modelHashes[callTops[file]=file+'?v='+sha.slice(0,12)]=sha;
       }
+      const rocketboxTopTextures=Object.fromEntries(await Promise.all(fabricFiles.map(async file=>{
+        const bytes=await readFile(resolve(out,file));
+        const {format,width,height,hasAlpha}=await sharp(bytes).metadata();
+        if(format!=='webp'||width!==1024||height!==1024||hasAlpha||bytes.length>150_000)
+          throw Error('Invalid 1K Rocketbox cloth: '+file);
+        return [file,file+'?v='+digest(bytes).slice(0,12)];
+      })));
       // Validate and version the exact wardrobe portraits, but don't add
       // any to the install cache. Only the current selection downloads.
       const callPosters=Object.fromEntries(await Promise.all([...callPosterFiles,...rocketboxPosterFiles].map(async file=>{
         const bytes=await readFile(resolve(out,file));
         const {format,width,height,hasAlpha}=await sharp(bytes).metadata();
-        if(format!=='webp'||width!==390||height!==844||hasAlpha||bytes.length>60_000)
-          throw Error('Invalid 390×844 wardrobe poster: '+file);
+        const layer=file.startsWith('posters/rocketbox-wardrobe/');
+        if(format!=='webp'||width!==(layer?600:390)||height!==(layer?1298:844)||Boolean(hasAlpha)!==layer||bytes.length>65_000)
+          throw Error('Invalid wardrobe poster: '+file);
         return [file,file+'?v='+digest(bytes).slice(0,12)];
       })));
       const artHashes=await Promise.all([
@@ -260,7 +269,7 @@ function offlineRelease() {
       const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,rocketboxModels,callBackdrops,callTops,callHair,callPosters,idleAnims,callMocap,voiceId})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,rocketboxModels,callBackdrops,callTops,callHair,callPosters,rocketboxTopTextures,idleAnims,callMocap,voiceId})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);
@@ -268,7 +277,7 @@ function offlineRelease() {
         id: digest(Buffer.concat([html, manifest, Buffer.from(worker), Buffer.from(artHashes.join('')), Buffer.from(voiceId),Buffer.from(JSON.stringify(brainModel))])).slice(0,20),
         shellHash: digest(html),
         manifestHash: digest(manifest), manifestUrl,
-        minimalModels, modelHashes, voiceAssets, voiceId, brainModel, buildAssets:cachedAssets, avatars, callModels, rocketboxModels, rocketboxHashes, callPosters
+        minimalModels, modelHashes, voiceAssets, voiceId, brainModel, buildAssets:cachedAssets, avatars, callModels, rocketboxModels, rocketboxHashes, callPosters, rocketboxTopTextures
       };
       await writeFile(workerPath, worker.replace('/* RELEASE */ null', JSON.stringify(release)));
     }

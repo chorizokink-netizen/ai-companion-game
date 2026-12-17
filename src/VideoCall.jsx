@@ -22,6 +22,7 @@ import {isNightCall,nightOpening,nightVoice,normalVoice} from './night-call.js';
 import {crisisResources,defaultMemory,demoReply,language as messageLanguage,safetyFor,safetyRegion} from './ai/companion.js';
 import {checkCallServer,normaliseCallUrl} from './ai/call-settings.js';
 import {callTops,savedTop,saveTop,topGender,topLabels,validTop} from './call-top-options.js';
+import {rocketboxTopAt, rocketboxTopKeys, rocketboxTopLabel, validRocketboxTop, saveRocketboxTop} from './rocketbox-wardrobe.js';
 import {fallbackPortrait,portraitSource,posterBackdrop,wardrobePortrait} from './call-poster.js';
 import {createCallOrbit} from './call-orbit.js';
 import {personaFor} from '../shared/persona.mjs';
@@ -164,10 +165,10 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const speechReady=useRef(null);
  const [streamTalking,setStreamTalking]=useState(false),[wave,setWave]=useState(true);
  const topSex=topGender(avatar?.gender),outfitCopy=topLabels(language);
- const [tops,setTops]=useState(()=>({female:savedTop('female'),male:savedTop('male')}));
+ const [tops,setTops]=useState(()=>({female:rocketbox?rocketboxTopAt('female',roomHour):savedTop('female'),male:rocketbox?rocketboxTopAt('male',roomHour):savedTop('male')}));
  const [topStatus,setTopStatus]=useState('ready'),top=tops[topSex];
- const onTopChange=key=>{saveTop(topSex,key);setTopStatus('ready');};
- const onTopError=key=>{setTops(previous=>({...previous,[topSex]:validTop(topSex,key)}));setTopStatus('error');};
+ const onTopChange=key=>{if(rocketbox)saveRocketboxTop(topSex,key,roomHour);else saveTop(topSex,key);setTopStatus('ready');};
+ const onTopError=key=>{setTops(previous=>({...previous,[topSex]:rocketbox?validRocketboxTop(topSex,key):validTop(topSex,key)}));setTopStatus('error');};
  const video=useRef(null),stream=useRef(null),version=useRef(0),generation=useRef(0),mounted=useRef(false);
  const current=useRef(null),controller=useRef(null),title=useRef(null),request=useRef(null),queued=useRef(null);
  const call=useRef(null),visemeRef=useRef(null),captionRef=useRef(null),picture=useRef(null),check=useRef(null),dialog=useRef(null),settingsButton=useRef(null);
@@ -661,6 +662,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    closeControls();setDiagnostics(false);cornerTap.current={at:-Infinity,count:0};cornerPointer.current=null;orbit.current=createCallOrbit();
    captionRef.current=null;setCaption(null);setInput('');setCameraError(false);setCamera('off');
    setConnection(target.url?'checking':'unset');setWaiting(false);setStreamTalking(false);setStarted(Date.now());
+   if(rocketbox){setTopStatus('ready');setTops(previous=>({...previous,[topSex]:rocketboxTopAt(topSex,hour)}))}
    setWave(!night&&!rocketbox);setRoomHour(hour);setRoomStatus('ready');setScreen('active');
    if(target.url){
      void warmCall(target).catch(()=>{});
@@ -891,11 +893,11 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  function typed(e){e.preventDefault();const text=input.trim().slice(0,800);if(!text)return;activateAudio();controller.current?.cancelPendingTurn();void sendRef.current(text,false,{source:'text'});setInput('');setTyping(false);showControls(false)}
  const phase=voice.speaking||streamTalking?'speaking':(voice.listening||voice.microphone)?'listening':'idle';
  const reaction=caption?.reaction;
- const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,farewell,startedAt:call.current?.startedAt,speechPending:now=>now<(browserSpeech.current?.pendingUntil??0)||Boolean(call.current?.humanSpeaking),top:rocketbox?'tee':top,onTopChange,onTopError,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,farewell,waiting,streamTalking,top,topSex,rocketbox,started]);
+ const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,farewell,startedAt:call.current?.startedAt,speechPending:now=>now<(browserSpeech.current?.pendingUntil??0)||Boolean(call.current?.humanSpeaking),top,onTopChange,onTopError,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,farewell,waiting,streamTalking,top,topSex,rocketbox,started,roomHour]);
  const connectionText={unset:copy[4],offline:copy[5],'server-demo':copy[6],checking:copy[7],online:copy[3]}[connection];
  const fallbackSrc=screen==='active'||declineCaption?wardrobePortrait(avatar,top,choice?.id,roomHour,room):portrait;
  const fallback=<img className="scene-startup-portrait call-portrait"
-   src={fallbackSrc} {...posterBackdrop(fallbackSrc,avatar)}
+   src={fallbackSrc} {...posterBackdrop(fallbackSrc,avatar,roomHour,room)}
    onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>;
  const controlsLabel={uk:'Керування дзвінком',pl:'Sterowanie połączeniem',en:'Call controls'}[language]??'Call controls';
  const textLabel={uk:'Написати повідомлення',pl:'Napisz wiadomość',en:'Write a message'}[language]??'Write a message';
@@ -926,12 +928,12 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        {onSwitchAvatar&&<button type="button" data-switch-companion aria-label={cast[1]+': '+otherName} onClick={switchCompanion}>
         <UserRoundCog size={17} aria-hidden="true"/><span>{cast[0]} {targetName}</span>
        </button>}
-       {!rocketbox&&<><button type="button" aria-expanded={wardrobe==='tops'} aria-controls={wardrobe==='tops'?'call-wardrobe':undefined} onClick={()=>toggleWardrobe('tops')}>
+       <button type="button" aria-expanded={wardrobe==='tops'} aria-controls={wardrobe==='tops'?'call-wardrobe':undefined} onClick={()=>toggleWardrobe('tops')}>
         <Shirt size={17} aria-hidden="true"/><span>{outfitCopy.title}</span>
        </button>
-       <button type="button" aria-expanded={wardrobe==='hair'} aria-controls={wardrobe==='hair'?'call-wardrobe':undefined} onClick={()=>toggleWardrobe('hair')}>
+       {!rocketbox&&<button type="button" aria-expanded={wardrobe==='hair'} aria-controls={wardrobe==='hair'?'call-wardrobe':undefined} onClick={()=>toggleWardrobe('hair')}>
         <Scissors size={17} aria-hidden="true"/><span>{hairLabel}</span>
-       </button></>}
+       </button>}
        <button type="button" aria-expanded={wardrobe==='rooms'} aria-controls={wardrobe==='rooms'?'call-wardrobe':undefined} onClick={()=>toggleWardrobe('rooms')}>
         <PanelsTopLeft size={17} aria-hidden="true"/><span>{roomLabel}</span>
        </button>
@@ -943,8 +945,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
       </div>
       {wardrobe&&<div className="call-wardrobe" id="call-wardrobe" role="group" aria-label={wardrobe==='tops'?outfitCopy.title:wardrobe==='hair'?hairLabel:roomLabel}>
        {wardrobe==='tops'?<>
-        {Object.keys(callTops[topSex]).map(key=><button type="button" className="call-wardrobe-option" key={key} aria-pressed={top===key} data-call-top-option={key} onClick={()=>chooseTop(key)}>
-          <img src={wardrobePreview(topSex,key)} alt=""/><span>{outfitCopy[key]}</span>
+        {(rocketbox?rocketboxTopKeys(topSex,isNightCall(roomHour)):Object.keys(callTops[topSex])).map(key=><button type="button" className="call-wardrobe-option" key={key} aria-pressed={top===key} data-call-top-option={key} onClick={()=>chooseTop(key)}>
+          <img src={rocketbox?wardrobePortrait(avatar,key,null,12,'default'):wardrobePreview(topSex,key)} data-rb-preview={rocketbox?'true':undefined} alt=""/><span>{rocketbox?rocketboxTopLabel(topSex,key,language):outfitCopy[key]}</span>
         </button>)}
         {topStatus!=='ready'&&<p role="status">{topStatus==='loading'?cast[2]:outfitCopy.error}</p>}
        </>:wardrobe==='hair'?<CallHairPicker gender={avatar.gender} language={language} selection={choice} status={currentHairStatus} onChange={chooseHair}/>:<>

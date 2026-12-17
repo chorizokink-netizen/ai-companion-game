@@ -102,3 +102,28 @@ test('recalls a prior opt-in conversational detail even before the caller shares
  match(text,/Як до тебе звертатися/u);
  equal(dialogue.profile().awaitingName,true);
 });
+
+test('does not turn a capitalized topic word into the caller’s name',()=>{
+ for(const gender of ['female','male']){
+   const dialogue=create(gender);
+   dialogue.greeting();
+   dialogue.reply('Як мене звати?');
+   dialogue.reply('Новини.');
+   equal(dialogue.profile().name,'');
+   const unknown=dialogue.reply('Як мене звати?');
+   match(unknown.text,/не знаю/u);
+ }
+});
+
+test('direct factual recall remains true after distinct phrasings are exhausted',()=>{
+ for(const gender of ['female','male']){
+   const dialogue=create(gender);
+   dialogue.greeting();
+   dialogue.reply('Мене звати Павло.');
+   dialogue.reply('Мого кота звати Піксель.');
+   for(let i=0;i<8;i++){
+     match(dialogue.reply('Як мене звати?').text,/Павло/u);
+     match(dialogue.reply('Нагадай, як звати мого кота?').text,/Піксель/u);
+   }
+ }
+});
