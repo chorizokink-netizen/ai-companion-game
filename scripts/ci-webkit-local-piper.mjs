@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
+import {availableParallelism} from 'node:os';
 import {setTimeout as delay} from 'node:timers/promises';
 import {devices,webkit} from '@playwright/test';
 
@@ -26,7 +27,12 @@ try{
     if(attempt>=65||server.exitCode!==null)throw Error('Local review build unavailable');
     await delay(100);
   }
-  browser=await webkit.launch({env:{...process.env,LP_NUM_THREADS:process.env.LP_NUM_THREADS||'4'}});
+  const browserEnv={...process.env};
+  // Avoid letting software WebGL occupy every runner thread alongside ONNX and the audio clock.
+  if(browserEnv.LIBGL_ALWAYS_SOFTWARE==='1'){
+    browserEnv.LP_NUM_THREADS=String(Math.max(1,Math.min(4,availableParallelism(),Number(browserEnv.LP_NUM_THREADS)||4)));
+  }
+  browser=await webkit.launch({env:browserEnv});
   for(const [cast,button] of [['female','Міра'],['male','Марко']]){
     const context=await browser.newContext({...devices['iPhone 13'],locale:'uk-UA',timezoneId:'Europe/Warsaw'});
     let requests=[],errors=[];
@@ -114,6 +120,13 @@ try{
         firstDynamicReplyMs:Math.round(second.time-send),sameOriginOnly:true,voiceCacheOffline:cached,visemesChecked:Boolean(server)};
       console.log(JSON.stringify(result));
       results.push(result);
+    }catch(error){
+      const page=context.pages()[0];
+      const marks=await page?.evaluate(()=>performance.getEntriesByType('mark')
+        .filter(mark=>/^(?:test:|tykho:(?:local-voice-|piper-warm))/.test(mark.name))
+        .map(mark=>({name:mark.name,time:Math.round(mark.startTime),detail:mark.detail}))).catch(()=>null);
+      console.error(JSON.stringify({cast,marks,errors}));
+      throw error;
     }finally{await context.close()}
   }
   const out=process.env.PIPER_ARTIFACTS||'artifacts';

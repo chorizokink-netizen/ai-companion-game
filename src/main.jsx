@@ -6,6 +6,7 @@ import {portraitSource} from './call-poster.js';
 import {preloadSelection} from './startup-preloads.js';
 import {registerPwa,saveOfflineAvatar} from './pwa.js';
 import {speakLine} from './ai/voice.js';
+import {warmLocalPiper} from './ai/local-piper.js';
 import {unlockCallVoice} from './ai/call-brain.js';
 import {trackAppViewport} from './ai/platform.js';
 import {preferences} from './ui/preferences.js';
@@ -75,6 +76,7 @@ function App(){
    // Warm the voice engine, but keep the greeting silent until the call surface is tapped.
    unlockCallVoice();
    const avatar=selected(value,lang,rocketbox);
+   if(!rocketbox&&isIPhoneHomeScreen()&&!isCallMuted(readCallOutput(window.localStorage)))warmLocalPiper(value,lang);
    save('avatar',avatar);
    preloadSelection(avatar);
    saveOfflineAvatar(avatar);

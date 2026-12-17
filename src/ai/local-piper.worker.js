@@ -1,6 +1,7 @@
 import {createPiperSession,synthesizePiper,PIPER_RUNTIME,PIPER_STEM,PIPER_MODEL} from './piper-wasm.mjs';
-import {piperChunks} from './piper-chunks.mjs';
-import {normalizePiperUkrainian} from './piper-uk-text.mjs';
+import {piperSegments} from './piper-chunks.mjs';
+import {choosePiperStyle,piperStyle,piperSegmentStyle} from './piper-style.mjs';
+import {normalizePiperUkrainian,accentPiperUkrainian} from './piper-uk-text.mjs';
 
 let enginePromise=null,downloadPromise=null;
 let assetRoot=null;
@@ -8,21 +9,41 @@ let queue=Promise.resolve();
 const pending=new Map();
 const probed=new Set();
 
-function downloadAssets(baseUrl,voiceCache){
+function piperAssetRoot(baseUrl){
   const base=new URL(baseUrl);
   if(base.origin!==self.location.origin||!/^https?:$/.test(base.protocol)||
      base.username||base.password||base.search||base.hash||!base.pathname.endsWith('/'))
     throw new Error('Invalid Ukrainian audio asset location');
-  const root=new URL('voice/',base).href;
+  return {base,root:new URL('voice/',base).href};
+}
+
+function isVoiceCache(base,voiceCache){
+  const prefix='tykho-voice:'+base.pathname+':';
+  return typeof voiceCache==='string'&&voiceCache.startsWith(prefix)&&
+    /^[a-f0-9]{20}$/.test(voiceCache.slice(prefix.length));
+}
+
+async function prepareEngine(baseUrl,voiceCache,cacheOnly){
+  if(cacheOnly){
+    // Share Rocketbox's asset budget: only prime when the entire heavy bundle is local.
+    const {base,root}=piperAssetRoot(baseUrl);
+    if(!isVoiceCache(base,voiceCache)||!await self.caches?.has(voiceCache))return;
+    const cache=await self.caches.open(voiceCache);
+    const files=[PIPER_MODEL,PIPER_STEM+'.onnx.json',PIPER_RUNTIME+'.wasm',PIPER_RUNTIME+'.mjs'];
+    if(!(await Promise.all(files.map(file=>cache.match(new URL(file,root))))).every(response=>response?.ok))return;
+  }
+  await loadEngine(baseUrl,voiceCache);
+}
+
+function downloadAssets(baseUrl,voiceCache){
+  const {base,root}=piperAssetRoot(baseUrl);
   if(downloadPromise&&assetRoot!==root)throw new Error('Ukrainian audio asset location changed');
   if(!downloadPromise){
     assetRoot=root;
     const asset=name=>new URL(name,root).href;
     // On the very first visit the call can appear before the SW takes control.
     // Fill its versioned cache directly for fixed model URLs in this case.
-    const cachePrefix='tykho-voice:'+base.pathname+':';
-    const unclaimed=typeof voiceCache==='string'&&voiceCache.startsWith(cachePrefix)&&
-      /^[a-f0-9]{20}$/.test(voiceCache.slice(cachePrefix.length))&&!self.navigator.serviceWorker?.controller;
+    const unclaimed=isVoiceCache(base,voiceCache)&&!self.navigator.serviceWorker?.controller;
     const cache=unclaimed&&self.caches?self.caches.open(voiceCache).catch(()=>null):Promise.resolve(null);
     const reader=async (name,cacheMode='default')=>{
       const request=new Request(asset(name),{mode:'same-origin',redirect:'error',cache:cacheMode});
@@ -70,7 +91,12 @@ function loadEngine(baseUrl,voiceCache){
 }
 
 self.onmessage=({data})=>{
-  const {id,type,gender,text,baseUrl,voiceCache}=data??{};
+  const {id,type,gender,text,baseUrl,voiceCache,cacheOnly}=data??{};
+  if(type==='prepare'){
+    // The session has one shared graph and does not need a selected speaker.
+    void prepareEngine(baseUrl,voiceCache,cacheOnly===true).catch(()=>{});
+    return;
+  }
   if(type==='prefetch'){
     // A regular Safari tab has no ring. Fetch early, but don't initialize
     // ONNX or run inference while the 3D scene prepares its first frame.
@@ -101,10 +127,13 @@ self.onmessage=({data})=>{
       }
       const normalizedText=normalizePiperUkrainian(typeof text==='string'?text.slice(0,600):'');
       if(!normalizedText)throw new Error('Empty Ukrainian speech');
-      for(const [index,part] of piperChunks(normalizedText).entries()){
+      const replyStyle=choosePiperStyle(normalizedText);
+      for(const [index,clip] of piperSegments(normalizedText).entries()){
         if(job.cancelled)return;
-        const wave=await synthesizePiper(engine,part,gender,()=>job.cancelled);
-        if(!job.cancelled)self.postMessage({id,wave,part,index},[wave]);
+        const style=piperSegmentStyle(clip.sentence,replyStyle);
+        const part=clip.text;
+        const wave=await synthesizePiper(engine,accentPiperUkrainian(part),gender,()=>job.cancelled,{style,trimLead:true});
+        if(!job.cancelled)self.postMessage({id,wave,part,index,style,gap:clip.end?piperStyle(style).gap:0},[wave]);
         // Give the worker a turn to process a newer cancel message.
         await new Promise(resolve=>setTimeout(resolve,0));
       }
