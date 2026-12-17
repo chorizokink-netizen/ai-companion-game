@@ -48,6 +48,10 @@ try{
    let returning=false;
    page.on('pageerror',error=>errors.push(String(error)));
    page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
+   // This suite exercises the legacy fallback and the server WAV path;
+   // ci-webkit-local-piper.mjs uses the real local models and WASM.
+   await page.route(url=>url.origin===new URL(site).origin&&url.pathname.startsWith(new URL('voice/',site).pathname),
+     route=>route.fulfill({status:200,body:'unavailable in server fixture'}));
    await page.route(endpoint+'/**',async route=>{
      const request=route.request(),path=new URL(request.url()).pathname;
      const headers={'access-control-allow-origin':new URL(site).origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'Content-Type, Authorization, X-Memory-Key'};
@@ -355,3 +359,8 @@ try{
 
 // The full CI pass also exercises an actual offline call and idle clock.
 if(!screenshots&&!process.env.CALL_DEVICE&&!process.env.CALL_AVATAR)await import('./ci-webkit-call-life.mjs');
+
+// Keep model-backed audio in the established WebKit CI workflow. An external
+// preview can run the dedicated probe itself with PIPER_URL.
+if(!screenshots&&!process.env.CALL_DEVICE&&!process.env.CALL_AVATAR&&!process.env.CALL_URL)
+  await import('./ci-webkit-local-piper.mjs');

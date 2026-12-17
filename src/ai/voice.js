@@ -1,5 +1,6 @@
 import {speechTag} from './companion.js';
 import {nativePlugin} from './platform.js';
+import {hasLocalPiper,synthesizeLocalPiper} from './local-piper.js';
 import {idleSpeech, pcmSpeechLevel, primeVoiceContext, pronunciationEstimate, voiceContext} from './speech-level.js';
 
 const remove=handle=>Promise.resolve(handle?.remove()).catch(()=>{});
@@ -229,7 +230,8 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale
   return true;
 }
 
-export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave,companion,rateScale=1,volume=1}={}){
+export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave,companion,rateScale=1,volume=1,signal}={}){
+  if(signal?.aborted)return false;
   const handlers={onStart,onEnd,onError,onAudioClock,onBoundary,companion,rateScale,volume};
   const plugin=nativePlugin('CompanionSpeech');
   const previous=playback;
@@ -237,7 +239,32 @@ export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBounda
   if(previous?.plugin?.stopSpeaking)call(()=>previous.plugin.stopSpeaking()).catch(()=>{});
   if(previous&&!previous.plugin)globalThis.window?.speechSynthesis?.cancel();
   const fallback=()=>plugin?.speak?speakNative(plugin,line,lang,handlers):speakBrowser(line,lang,handlers);
-  return wave&&speakWave(wave,fallback,handlers)||fallback();
+  if(wave)return speakWave(wave,fallback,handlers)||fallback();
+  // Native platforms and non-Ukrainian locales retain their existing speech path.
+  if(plugin?.speak||lang!=='uk'||!hasLocalPiper())return fallback();
+  const aborter=new AbortController();
+  const abort=()=>task.cancel();
+  const task={read:()=>idleSpeech,cancel(){
+    if(playback===task)playback=null;
+    aborter.abort();
+    signal?.removeEventListener('abort',abort);
+  }};
+  const tryFallback=()=>{if(!fallback()){onError?.('voice-audio');onEnd?.()}};
+  playback=task;
+  signal?.addEventListener('abort',abort,{once:true});
+  void synthesizeLocalPiper(line,companion,aborter.signal).then(result=>{
+    if(playback!==task||signal?.aborted)return;
+    task.cancel();
+    const localStart=()=>{
+      performance.mark('tykho:local-voice-start',{detail:{source:result.source,cast:companion==='male'?'male':'female'}});
+      onStart?.();
+    };
+    if(!speakWave(result.wave,fallback,{...handlers,onStart:localStart}))tryFallback();
+  },()=>{
+    if(playback!==task||signal?.aborted)return;
+    task.cancel();tryFallback();
+  });
+  return true;
 }
 export function startRecognition(lang,{onText,onStart,onEnd,onError}){
   const plugin=nativePlugin('CompanionSpeech');

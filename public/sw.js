@@ -3,6 +3,9 @@ const release = /* RELEASE */ null;
 const root = new URL('./', self.location.href);
 const prefix = 'tykho-release:' + root.pathname + ':';
 const cacheName = prefix + release.id;
+const voicePrefix='tykho-voice:'+root.pathname+':';
+const voiceCacheName=release.voiceId?voicePrefix+release.voiceId:null;
+
 const avatarKey = new URL('.pwa-saved-avatar', root).href;
 const migrationKey = new URL('.pwa-legacy-migrated', root).href;
 const manifestUrl = new URL(release.manifestUrl, root).href;
@@ -100,6 +103,9 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
     }
     await caches.delete(key);
   }
+  if(voiceCacheName){
+    for(const key of await caches.keys())if(key!==voiceCacheName&&key.startsWith(voicePrefix))await caches.delete(key);
+  }
   await self.clients.claim();
 })()));
 
@@ -127,6 +133,23 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || !inScope(url)) return;
   const path = url.pathname.slice(root.pathname.length);
+  if(voiceCacheName&&!url.search&&Object.hasOwn(release.voiceAssets??{},path)&&!event.request.headers.get('range')){
+    const load=caches.open(voiceCacheName).then(async cache=>{
+      const hit=await cache.match(event.request);
+      if(hit)return {response:hit};
+      const response=await fetch(event.request,{redirect:'error'});
+      const mime=response.headers.get('content-type')||'';
+      // Do not cache a hosting error page or a partial response.
+      if(response.status===200&&!mime.includes('text/html')){
+        return {response,write:cache.put(event.request,response.clone()).catch(()=>{})};
+      }
+      return {response};
+    });
+    event.waitUntil(load.then(({write})=>write,()=>{}));
+    event.respondWith(load.then(({response})=>response));
+    return;
+  }
+
   if (event.request.mode === 'navigate' && (path === '' || path === 'index.html')) {
     event.respondWith(caches.open(cacheName).then(async cache => await cache.match(root.href) || fetch(event.request)));
     return;

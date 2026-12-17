@@ -5,6 +5,8 @@ import {MessageCircle,Mic,MicOff,Phone,PhoneOff,PanelsTopLeft,Scissors,Send,Sett
 import {dialogueIntent} from '../server/dialogue-copy.mjs';
 import {createLocalDialogue,localNameSlot} from './ai/local-dialog.js';
 import {createVoiceCall} from './ai/voice-call.js';
+import {warmLocalPiper} from './ai/local-piper.js';
+import {normalizePiperUkrainian} from './ai/piper-uk-text.mjs';
 import {transcribeCallWav} from './ai/call-stt.js';
 import {newCallId,finishCall,runCallTurn,unlockCallVoice,warmCall} from './ai/call-brain.js';
 import {speakLine,stopSpeech} from './ai/voice.js';
@@ -222,7 +224,20 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    // The existing controller owns speech recognition and echo suppression.
    if(!audioAllowed.current||isCallMuted(outputRef.current))return;
    browserSpeech.current={text,lang,at:null,pendingUntil:performance.now()+1500};
-   const spoken=controller.current?.speak(text,{lang,...speechProfile(),companion:avatar.gender,onBoundary:index=>{head.current?.browserBoundary(index);captionBoundary(index)}});
+   const item=browserSpeech.current;
+   const spoken=controller.current?.speak(text,{
+     lang,...speechProfile(),companion:avatar.gender,
+     onBoundary:index=>{if(!item.clock){head.current?.browserBoundary(index);captionBoundary(index)}},
+     onAudioClock(clock,durationMs){
+       if(browserSpeech.current!==item)return;
+       Object.assign(item,{clock,durationMs});
+       if(item.caption)Object.assign(item.caption,{clock,durationMs});
+       // Same source-audio clock contract as a server WAV. Both faces get PCM
+       // amplitude and deterministic Ukrainian cues without trusting OS TTS.
+       item.text=normalizePiperUkrainian(text)||text;
+       head.current?.serverStart(item);
+     }
+   });
    if(!spoken)captionBegin(text);
 
  }
@@ -520,6 +535,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      localDialogue:createLocalDialogue(avatar.gender,window.localStorage,target.browserMemory),localActive:false,
      browserFact:target.browserMemory?loadLocalFact():null,lastActivity:performance.now(),lastPrompt:-Infinity,promptCount:0,quiet:false,humanSpeaking:false};
    controller.current?.accept({microphone:false});
+   if(!isCallMuted(outputRef.current))warmLocalPiper(avatar.gender,language);
    closeControls();setDiagnostics(false);cornerTap.current={at:-Infinity,count:0};cornerPointer.current=null;orbit.current=createCallOrbit();
    captionRef.current=null;setCaption(null);setInput('');setCameraError(false);setCamera('off');
    setConnection(target.url?'checking':'unset');setWaiting(false);setStreamTalking(false);setStarted(Date.now());

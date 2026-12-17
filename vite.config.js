@@ -176,19 +176,31 @@ function offlineRelease() {
         .filter(entry => entry.isFile())
         .map(entry => (entry.parentPath ?? entry.path).slice(out.length + 1).replaceAll('\\','/') + '/' + entry.name);
       const cachedAssets=buildAssets.filter(path=>!/^assets\/draco_/.test(path));
+      // Optional, large voice files are fetched on demand, never a condition
+      // for installing the PWA shell or opening a call.
+      const voiceFiles=(await readdir(resolve(out,'voice')).catch(error=>{
+        if(error.code==='ENOENT')return [];
+        throw error;
+      })).sort().filter(name=>/^(?:greeting-(?:female|male)-(?:day|night)\.wav|ort-wasm-simd-threaded\.(?:mjs|wasm)|uk_UA-ukrainian_tts-medium\.onnx(?:\.json)?)$/.test(name));
+      const voiceAssets=Object.fromEntries(await Promise.all(voiceFiles.map(async name=>{
+        const file='voice/'+name;
+        return [file,digest(await readFile(resolve(out,file)))];
+      })));
+      const voiceId=digest(Buffer.from(JSON.stringify(voiceAssets))).slice(0,20);
+
       const modules=buildAssets.filter(path=>/^assets\/(index|main|TalkingHeadScene|avatar-engine|speech-level)-.*\.js$/.test(path));
       const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,rocketboxModels,callBackdrops,callTops,callHair,callPosters,idleAnims})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,rocketboxModels,callBackdrops,callTops,callHair,callPosters,idleAnims,voiceId})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);
       const release = {
-        id: digest(Buffer.concat([html, manifest, Buffer.from(worker), Buffer.from(artHashes.join(''))])).slice(0,20),
+        id: digest(Buffer.concat([html, manifest, Buffer.from(worker), Buffer.from(artHashes.join('')), Buffer.from(voiceId)])).slice(0,20),
         shellHash: digest(html),
         manifestHash: digest(manifest), manifestUrl,
-        minimalModels, modelHashes, buildAssets:cachedAssets, avatars, callModels, rocketboxModels, rocketboxHashes, callPosters
+        minimalModels, modelHashes, voiceAssets, voiceId, buildAssets:cachedAssets, avatars, callModels, rocketboxModels, rocketboxHashes, callPosters
       };
       await writeFile(workerPath, worker.replace('/* RELEASE */ null', JSON.stringify(release)));
     }
