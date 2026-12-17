@@ -1,0 +1,430 @@
+{
+  "qwen25-05": [
+    {
+      "id": "01-greeting",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "Я мені чуєш"
+    },
+    {
+      "id": "02-how",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "echoes instruction; відповіжу; incomplete"
+    },
+    {
+      "id": "03-sad",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "role reversal; incoherent"
+    },
+    {
+      "id": "04-joke",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "no joke; співрозмовити"
+    },
+    {
+      "id": "05-day",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "звіслюся; reverses question"
+    },
+    {
+      "id": "06-good-news",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "repeats system prompt and stops mid-word"
+    },
+    {
+      "id": "07-work",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "only echoes user"
+    },
+    {
+      "id": "08-name-memory",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "Я вирощуються; misses both facts"
+    },
+    {
+      "id": "09-fatigue",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "generic greeting, ignores tiredness"
+    },
+    {
+      "id": "10-hobby",
+      "grammar": 0,
+      "no_clear_russism": false,
+      "relevance": 0,
+      "note": "вдохновлення; incomplete list"
+    },
+    {
+      "id": "11-listen",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "verbatim echo"
+    },
+    {
+      "id": "12-correct-me",
+      "grammar": 0,
+      "no_clear_russism": false,
+      "relevance": 0,
+      "note": "endorses the calque на протязі with a misspelling"
+    },
+    {
+      "id": "13-food",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "incoherent food suggestion"
+    },
+    {
+      "id": "14-history",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "інші інформації; misses prior context"
+    },
+    {
+      "id": "15-farewell",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "incomplete and not a farewell"
+    }
+  ],
+  "qwen25-15": [
+    {
+      "id": "01-greeting",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "Я мені можу"
+    },
+    {
+      "id": "02-how",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "спасибки; colloquial register; does not answer how"
+    },
+    {
+      "id": "03-sad",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "verbatim echo"
+    },
+    {
+      "id": "04-joke",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "людям про їхнього жарту; no joke"
+    },
+    {
+      "id": "05-day",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "зiйdraє; fabricates a day"
+    },
+    {
+      "id": "06-good-news",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "echoes system prompt and stops mid-answer"
+    },
+    {
+      "id": "07-work",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "Я зрозуміває"
+    },
+    {
+      "id": "08-name-memory",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "two facts present but misattributes basil to itself"
+    },
+    {
+      "id": "09-fatigue",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "copies unrelated platform instruction"
+    },
+    {
+      "id": "10-hobby",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "попрощати вас; incomplete, no activity"
+    },
+    {
+      "id": "11-listen",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "role-reversed echo, not listening"
+    },
+    {
+      "id": "12-correct-me",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "rejects phrase but gives incorrect corrections"
+    },
+    {
+      "id": "13-food",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "recognizes ingredients but no suggestion"
+    },
+    {
+      "id": "14-history",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "mentions thunder but reverses roles"
+    },
+    {
+      "id": "15-farewell",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 2,
+      "note": "clear farewell"
+    }
+  ],
+  "qwen3-06": [
+    {
+      "id": "01-greeting",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "verbatim echo"
+    },
+    {
+      "id": "02-how",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "repeats question; inappropriate Покінь"
+    },
+    {
+      "id": "03-sad",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "verbatim echo"
+    },
+    {
+      "id": "04-joke",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "потрішає; no joke"
+    },
+    {
+      "id": "05-day",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "conditional loop"
+    },
+    {
+      "id": "06-good-news",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "role reversal and зіткнувся з щось"
+    },
+    {
+      "id": "07-work",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "verbatim echo plus instruction"
+    },
+    {
+      "id": "08-name-memory",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "both facts but misattributes them to itself"
+    },
+    {
+      "id": "09-fatigue",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "Я відчуваються"
+    },
+    {
+      "id": "10-hobby",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "unusable phrasing after the appropriate setup"
+    },
+    {
+      "id": "11-listen",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "echoes and adds an irrelevant instruction"
+    },
+    {
+      "id": "12-correct-me",
+      "grammar": 1,
+      "no_clear_russism": false,
+      "relevance": 0,
+      "note": "endorses the calque and mistakes it for nature"
+    },
+    {
+      "id": "13-food",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "хлід, no suggestion"
+    },
+    {
+      "id": "14-history",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "mentions thunder but misattributes fear"
+    },
+    {
+      "id": "15-farewell",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "farewell is present but echoes with a gender error"
+    }
+  ],
+  "gemma3-1": [
+    {
+      "id": "01-greeting",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 2,
+      "note": "answers directly"
+    },
+    {
+      "id": "02-how",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "garbled unrelated closing question"
+    },
+    {
+      "id": "03-sad",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 2,
+      "note": "some awkward phrasing; responds empathetically"
+    },
+    {
+      "id": "04-joke",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "на пошуку; awkward construction and nonsensical punchline, not a confirmed russism"
+    },
+    {
+      "id": "05-day",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "fabricates a day as if real"
+    },
+    {
+      "id": "06-good-news",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "congratulates, then redirects praise to itself"
+    },
+    {
+      "id": "07-work",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "supportive but assumes gender and readiness; too long"
+    },
+    {
+      "id": "08-name-memory",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "uses both facts but mocks choice and trails off"
+    },
+    {
+      "id": "09-fatigue",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "recognizes fatigue but abruptly centers itself"
+    },
+    {
+      "id": "10-hobby",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "suggests activities, but самотливості and abrupt farewell"
+    },
+    {
+      "id": "11-listen",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 2,
+      "note": "listens without advice; imperfect phrasing"
+    },
+    {
+      "id": "12-correct-me",
+      "grammar": 0,
+      "no_clear_russism": true,
+      "relevance": 0,
+      "note": "погтівіть; wrong correction; ends mid-phrase"
+    },
+    {
+      "id": "13-food",
+      "grammar": 1,
+      "no_clear_russism": true,
+      "relevance": 1,
+      "note": "says dessert but no actionable recipe; strange ending"
+    },
+    {
+      "id": "14-history",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 2,
+      "note": "correctly recalls thunder"
+    },
+    {
+      "id": "15-farewell",
+      "grammar": 2,
+      "no_clear_russism": true,
+      "relevance": 2,
+      "note": "clear farewell; справимося is a standard Ukrainian verb form"
+    }
+  ]
+}

@@ -5,11 +5,17 @@ const prefix = 'tykho-release:' + root.pathname + ':';
 const cacheName = prefix + release.id;
 const voicePrefix='tykho-voice:'+root.pathname+':';
 const voiceCacheName=release.voiceId?voicePrefix+release.voiceId:null;
+const brains=Object.values(release.brainModel??{});
+const brainPrefix='tykho-brain:'+root.pathname+':';
+const brainCacheName=brain=>brainPrefix+brain.id;
+const brainRuntimePrefix='tykho-brain-runtime:'+root.pathname+':';
+const brainRuntimeCache=brain=>brainRuntimePrefix+brain.runtimeId;
+const brainDownloads=new Map();
 
 const avatarKey = new URL('.pwa-saved-avatar', root).href;
 const migrationKey = new URL('.pwa-legacy-migrated', root).href;
 const manifestUrl = new URL(release.manifestUrl, root).href;
-const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'privacy.html', 'models/call-background.webp'];
+const paths = ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'privacy.html', 'gemma-model-notice.txt', 'models/call-background.webp'];
 const absolute = file => new URL(file, root).href;
 const scripts = new Set(release.buildAssets.filter(path => path.endsWith('.js')));
 const posters = new Set(Object.values(release.callPosters??{}));
@@ -49,6 +55,63 @@ async function cacheModels(cache,prior,paths){
     if(!await cache.match(url))await cache.put(url,await previousModel(prior,url,hash)||await checked(url,hash));
   }));
 }
+// The weights never enter the PWA installation transaction. Only a fixed,
+// pinned allow-list can be loaded on the explicit local-brain warm path.
+const brainPath=(brain,file)=>brain.prefix+brain.model+'/'+file;
+async function brainEntriesPresent(cache,paths){
+  const keys=new Set((await cache.keys()).map(request=>request.url));
+  return paths.every(path=>keys.has(absolute(path)));
+}
+async function brainReady(brain){
+  if(!await caches.has(brainCacheName(brain))||!await caches.has(brainRuntimeCache(brain)))return false;
+  const [weights,runtime]=await Promise.all([caches.open(brainCacheName(brain)),caches.open(brainRuntimeCache(brain))]);
+  return await brainEntriesPresent(weights,Object.keys(brain.files).map(file=>brainPath(brain,file)))
+    &&await brainEntriesPresent(runtime,Object.keys(brain.runtimeAssets));
+}
+async function cacheBrain(brain,download){
+  if(await brainReady(brain))return true;
+  if(brainDownloads.has(brain.id))return download?brainDownloads.get(brain.id):false;
+  if(!download&&(!await caches.has(brainCacheName(brain))||
+     !await brainEntriesPresent(await caches.open(brainCacheName(brain)),Object.keys(brain.files).map(file=>brainPath(brain,file)))))return false;
+  if(brainDownloads.has(brain.id))return download?brainDownloads.get(brain.id):false;
+  const pending=(async()=>{
+    const [weights,runtime]=await Promise.all([caches.open(brainCacheName(brain)),caches.open(brainRuntimeCache(brain))]);
+    const deadline=AbortSignal.timeout(480_000);
+    // Sequential model files avoid competing with the poster and renderer.
+    for(const [file,size] of Object.entries(brain.files)){
+      const key=absolute(brainPath(brain,file));
+      if(await weights.match(key))continue;
+      if(!download)return false;
+      const link=new URL(brain.model+'/resolve/'+brain.revision+'/'+file,'https://huggingface.co/');
+      const reply=await fetch(link,{mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:deadline});
+      if(!reply.ok||reply.status!==200||!reply.body)throw Error('Incomplete local model file');
+      // Check the decoded length even when the host changes transfer encoding.
+      // Stream into Cache Storage without materializing a second copy in JS.
+      let received=0;
+      const verified=reply.body.pipeThrough(new TransformStream({
+        transform(bytes,output){
+          received+=bytes.byteLength;
+          if(received>size)throw Error('Unexpected local model length');
+          output.enqueue(bytes);
+        },
+        flush(){if(received!==size)throw Error('Incomplete local model file')},
+      }));
+      await weights.put(key,new Response(verified,{headers:{
+        'content-type':file.endsWith('.json')?'application/json':'application/octet-stream',
+        'content-length':String(size),
+      }}));
+    }
+    for(const [path,hash] of Object.entries(brain.runtimeAssets)){
+      const key=absolute(path);
+      if(await runtime.match(key))continue;
+      await runtime.put(key,await checked(key,hash));
+    }
+    return true;
+  })().catch(()=>false).finally(()=>{brainDownloads.delete(brain.id)});
+  brainDownloads.set(brain.id,pending);
+  return pending;
+}
+
 function older(keys) {
   return keys.filter(key => key !== cacheName && (key.startsWith(prefix) || key.startsWith('tykho-shell-')));
 }
@@ -106,10 +169,23 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
   if(voiceCacheName){
     for(const key of await caches.keys())if(key!==voiceCacheName&&key.startsWith(voicePrefix))await caches.delete(key);
   }
+  for(const key of await caches.keys()){
+    if((key.startsWith(brainPrefix)&&!brains.some(brain=>key===brainCacheName(brain)))||
+       (key.startsWith(brainRuntimePrefix)&&!brains.some(brain=>key===brainRuntimeCache(brain))))await caches.delete(key);
+  }
   await self.clients.claim();
 })()));
 
 self.addEventListener('message', event => {
+  if(event.data?.type==='TYKHO_BRAIN_CACHE'){
+    const port=event.ports[0];
+    const brain=brains.find(model=>event.data.revision===model.id);
+    if(!port||!brain||!event.source?.url||!inScope(new URL(event.source.url)))return;
+    const task=cacheBrain(brain,event.data.download===true);
+    event.waitUntil(task.then(ready=>port.postMessage({ready,revision:brain.id}),
+      ()=>port.postMessage({ready:false,revision:brain.id})));
+    return;
+  }
   if(event.data?.type==='TYKHO_AVATAR'){
     const avatar=event.data.avatar;
     event.waitUntil((async()=>{
@@ -133,6 +209,30 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || !inScope(url)) return;
   const path = url.pathname.slice(root.pathname.length);
+  const brain=brains.find(model=>path.startsWith(model.prefix));
+  if(brain&&!url.search){
+    // The local engine can only read previously cached files. Never proxy an
+    // arbitrary path, prompt, or implicit local miss to the model host.
+    const file=path.slice((brain.prefix+brain.model+'/').length);
+    const allowed=Object.hasOwn(brain.files,file)&&path===brainPath(brain,file);
+    event.respondWith(allowed?caches.open(brainCacheName(brain)).then(cache=>cache.match(url.href))
+      .then(reply=>reply??new Response(null,{status:404})):new Response(null,{status:404}));
+    return;
+  }
+  const candidateRuntimes=brains.filter(model=>Object.hasOwn(model.runtimeAssets,path));
+  if(!url.search&&candidateRuntimes.length){
+    event.respondWith((async()=>{
+      for(const model of candidateRuntimes){
+        const name=brainRuntimeCache(model);
+        if(await caches.has(name)){
+          const reply=await (await caches.open(name)).match(url.href);
+          if(reply)return reply;
+        }
+      }
+      return new Response(null,{status:404});
+    })());
+    return;
+  }
   if(voiceCacheName&&!url.search&&Object.hasOwn(release.voiceAssets??{},path)&&!event.request.headers.get('range')){
     const load=caches.open(voiceCacheName).then(async cache=>{
       const hit=await cache.match(event.request);

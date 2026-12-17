@@ -55,6 +55,7 @@ export function createLocalDialogue(gender,storage,enabled=true){
    return recallCallFact(detail,'uk')?.replace(/^Привіт! /u,'')??'';
  };
  return {
+   profile(){return {name,awaitingName:asking}},
    clear(){name='';detail=null;asking=false;lastTopic=null;try{storage?.removeItem(localNameSlot)}catch{}},
    greeting(storedFact){
      asking=!name;

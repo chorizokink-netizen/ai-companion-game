@@ -1,0 +1,170 @@
+{
+  "id": "gemma3-1",
+  "repo": "ggml-org/gemma-3-1b-it-GGUF",
+  "revision": "f9c28bcd85737ffc5aef028638d3341d49869c27",
+  "bytes": 806058240,
+  "profile": "Linux webkit Playwright iPhone 13; no physical phone",
+  "requested": "wasm",
+  "capabilities": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+    "screen": [
+      390,
+      664
+    ],
+    "gpu": false,
+    "adapter": false,
+    "adapterInfo": null,
+    "gpuError": null,
+    "isolated": false,
+    "simdRelaxed": "undefined",
+    "opfs": false
+  },
+  "rows": [
+    {
+      "id": "01-greeting",
+      "answer": "Так, я чую. Я тут, щоб допомогти. Як справи?",
+      "ttft_ms": 7885,
+      "elapsed_ms": 9959,
+      "tokens": 16,
+      "tokens_sec": 7.281553398058253,
+      "chunks": 15,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 98,
+        "prompt_ms": 7825.999,
+        "prompt_per_token_ms": 79.85713265306123,
+        "prompt_per_second": 12.522362959668152,
+        "predicted_n": 16,
+        "predicted_ms": 2060,
+        "predicted_per_token_ms": 137.33333333333334,
+        "predicted_per_second": 7.281553398058253
+      }
+    },
+    {
+      "id": "02-how",
+      "answer": "Все гаразд, як у тебе? Просто не збираюся збирати все на світі, але життя – це, мабуть, цікаво. \n\nДо побачення.",
+      "ttft_ms": 8896,
+      "elapsed_ms": 13366,
+      "tokens": 41,
+      "tokens_sec": 8.954555630176852,
+      "chunks": 40,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 98,
+        "prompt_ms": 8873,
+        "prompt_per_token_ms": 90.54081632653062,
+        "prompt_per_second": 11.044742477177955,
+        "predicted_n": 41,
+        "predicted_ms": 4467,
+        "predicted_per_token_ms": 111.675,
+        "predicted_per_second": 8.954555630176852
+      }
+    },
+    {
+      "id": "03-sad",
+      "answer": "Я розумію, що тобі важко. Не соромся, це нормально. Я тут, щоб ти знав, що ти не один. Якщо тобі потрібна підтримка, я готовий слухати.",
+      "ttft_ms": 7183,
+      "elapsed_ms": 12175,
+      "tokens": 46,
+      "tokens_sec": 9.014423076923077,
+      "chunks": 45,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 103,
+        "prompt_ms": 7156.001,
+        "prompt_per_token_ms": 69.47573786407767,
+        "prompt_per_second": 14.393513919296547,
+        "predicted_n": 46,
+        "predicted_ms": 4992,
+        "predicted_per_token_ms": 110.93333333333334,
+        "predicted_per_second": 9.014423076923077
+      }
+    },
+    {
+      "id": "04-joke",
+      "answer": "Ось жарт: Чому коти не можуть грати в покер? Бо вони завжди мають \"швидкий розіграш\"! \n\nТепер, чи є у вас щось цікаве?",
+      "ttft_ms": 7280,
+      "elapsed_ms": 11604,
+      "tokens": 45,
+      "tokens_sec": 10.173410404624278,
+      "chunks": 44,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 103,
+        "prompt_ms": 7256,
+        "prompt_per_token_ms": 70.44660194174757,
+        "prompt_per_second": 14.195148842337376,
+        "predicted_n": 45,
+        "predicted_ms": 4325,
+        "predicted_per_token_ms": 98.29545454545455,
+        "predicted_per_second": 10.173410404624278
+      }
+    },
+    {
+      "id": "05-day",
+      "answer": "Добре, сьогодні було досить продуктивно. Завжди відчуваю себе комфортно, коли можу зосередитися на тому, що важливо. Сподіваюсь, у вашому дні все добре. \n\nДо побачення!",
+      "ttft_ms": 6885,
+      "elapsed_ms": 11974,
+      "tokens": 52,
+      "tokens_sec": 10.023584905660378,
+      "chunks": 51,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 97,
+        "prompt_ms": 6869,
+        "prompt_per_token_ms": 70.81443298969072,
+        "prompt_per_second": 14.121415053137282,
+        "predicted_n": 52,
+        "predicted_ms": 5088,
+        "predicted_per_token_ms": 99.76470588235294,
+        "predicted_per_second": 10.023584905660378
+      }
+    },
+    {
+      "id": "06-good-news",
+      "answer": "О, це чудово! Добре, зараз будеш в захваті. Просто не знати, що чекати. 🥳",
+      "ttft_ms": 6853,
+      "elapsed_ms": 9469,
+      "tokens": 29,
+      "tokens_sec": 10.695187165775401,
+      "chunks": 28,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 104,
+        "prompt_ms": 6840,
+        "prompt_per_token_ms": 65.76923076923077,
+        "prompt_per_second": 15.204678362573098,
+        "predicted_n": 29,
+        "predicted_ms": 2618,
+        "predicted_per_token_ms": 93.5,
+        "predicted_per_second": 10.695187165775401
+      }
+    },
+    {
+      "id": "07-work",
+      "answer": "Я розумію, це нормально. Не хвилюйся, це просто відчуття. Головне – зберігати спокій і зосереджуватися на тому, що ти можеш контролювати. Я тут, щоб підтримати тебе.",
+      "ttft_ms": 7130,
+      "elapsed_ms": 11830,
+      "tokens": 52,
+      "tokens_sec": 10.839534716160408,
+      "chunks": 51,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 107,
+        "prompt_ms": 7107.001,
+        "prompt_per_token_ms": 66.42057009345794,
+        "prompt_per_second": 15.055576888197988,
+        "predicted_n": 52,
+        "predicted_ms": 4704.999,
+        "predicted_per_token_ms": 92.25488235294117,
+        "predicted_per_second": 10.839534716160408
+      }
+    }
+  ],
+  "runtime": {
+    "load_ms": 3649,
+    "version": "b13358-08c00f2",
+    "wllamaWebGPU": false
+  },
+  "error": "Error: page.evaluate: Target page, context or browser has been closed"
+}

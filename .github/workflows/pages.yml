@@ -29,6 +29,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
       - name: Run client, shared and server tests
         run: node --test
       - name: Build production website
@@ -45,6 +47,12 @@ jobs:
           npx playwright install --with-deps webkit
       - name: Test production website in WebKit
         run: node scripts/ci-webkit-smoke.mjs
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GALLIUM_DRIVER: llvmpipe
+          LP_NUM_THREADS: '4'
+      - name: Check browser-only call fallback and memory
+        run: node scripts/review-call-brain.mjs
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           GALLIUM_DRIVER: llvmpipe

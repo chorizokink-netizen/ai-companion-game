@@ -6,6 +6,7 @@ import {isNightCall} from './night-call.js';
 import {callOptions,isCallMuted,readCallOutput} from './call-experience.js';
 import {prefetchLocalGreeting,warmLocalPiper} from './ai/local-piper.js';
 import {fastPiperWarmup} from './ai/piper-warmup.mjs';
+import {warmCallBrain} from './ai/call-brain-local.js';
 import './incoming-call.css';
 
 const labels={
@@ -27,6 +28,7 @@ export function IncomingCall({avatar,language,onAnswer,onReject}){
  useEffect(()=>{
    // Share the parser started by the shell, never issue a second GLB transfer.
    let ringing=true;
+   if(language==='uk'&&!document.hidden)void warmCallBrain({allowDownload:true,wifiOnly:true}).catch(()=>{});
    const {rocketbox}=callOptions(location.search);
    if(!isCallMuted(readCallOutput(window.localStorage))){
      // Let an observed fast link warm speech during the ring, without

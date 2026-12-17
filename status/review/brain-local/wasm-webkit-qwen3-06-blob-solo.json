@@ -1,0 +1,69 @@
+{
+  "id": "qwen3-06",
+  "repo": "unsloth/Qwen3-0.6B-GGUF",
+  "revision": "50968a4468ef4233ed78cd7c3de230dd1d61a56b",
+  "bytes": 396705472,
+  "profile": "Linux webkit Playwright iPhone 13; no physical phone",
+  "requested": "wasm",
+  "capabilities": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+    "screen": [
+      390,
+      664
+    ],
+    "gpu": false,
+    "adapter": false,
+    "adapterInfo": null,
+    "gpuError": null,
+    "isolated": false,
+    "simdRelaxed": "undefined",
+    "opfs": false
+  },
+  "rows": [
+    {
+      "id": "01-greeting",
+      "answer": "Привіт! Ти мене чуєш?",
+      "ttft_ms": 8942,
+      "elapsed_ms": 10349,
+      "tokens": 15,
+      "tokens_sec": 9.168297859660864,
+      "chunks": 14,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 151,
+        "prompt_ms": 8728,
+        "prompt_per_token_ms": 57.80132450331126,
+        "prompt_per_second": 17.3006416131989,
+        "predicted_n": 15,
+        "predicted_ms": 1527.001,
+        "predicted_per_token_ms": 109.0715,
+        "predicted_per_second": 9.168297859660864
+      }
+    },
+    {
+      "id": "02-how",
+      "answer": "Спокій, як у тебе справи! 😊",
+      "ttft_ms": 8021,
+      "elapsed_ms": 9371,
+      "tokens": 16,
+      "tokens_sec": 10.409445114118746,
+      "chunks": 14,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 149,
+        "prompt_ms": 7908,
+        "prompt_per_token_ms": 53.07382550335571,
+        "prompt_per_second": 18.841679312089024,
+        "predicted_n": 16,
+        "predicted_ms": 1440.999,
+        "predicted_per_token_ms": 96.06660000000001,
+        "predicted_per_second": 10.409445114118746
+      }
+    }
+  ],
+  "runtime": {
+    "load_ms": 4919,
+    "version": "b13358-08c00f2",
+    "wllamaWebGPU": false
+  }
+}

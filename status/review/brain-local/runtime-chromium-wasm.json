@@ -1,0 +1,27 @@
+{
+  "profile": "Playwright Chromium iPhone 13, Linux, not a physical phone",
+  "model": "ggml-org/gemma-3-1b-it-GGUF",
+  "loaded": {
+    "ready": true,
+    "state": "ready",
+    "backend": "wasm",
+    "elapsed": 4815
+  },
+  "browserGpu": {
+    "gpu": true,
+    "adapter": false,
+    "info": null
+  },
+  "offline": {
+    "text": "Звичайно, я розумію. Світ наповнений красою, і в кожному дні є щось, що приносить радість.",
+    "elapsed": 7256,
+    "metrics": {
+      "device": "wasm",
+      "ttft": 3384,
+      "tps": 8.005373413225238,
+      "tokens": 32
+    }
+  },
+  "abort": null,
+  "fixture": "Exact GGUF seeded in versioned Cache Storage locally; diagnostic quota override; inference run with network offline. Tests engine, not download bandwidth or physical iPhone."
+}

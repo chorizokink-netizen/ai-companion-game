@@ -1,0 +1,295 @@
+{
+  "model": "qwen25-15",
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "bytes": 1117320736,
+  "runner": "llama.cpp b13435 native Linux CPU",
+  "threads": 2,
+  "rows": [
+    {
+      "id": "01-greeting",
+      "answer": "Привіт! Я мені можу.",
+      "ttft_ms": 1460.0,
+      "elapsed_ms": 2178.7,
+      "tokens": 12,
+      "tokens_sec": 15.363407436168535,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 147,
+        "prompt_ms": 1455.528,
+        "prompt_per_token_ms": 9.901551020408164,
+        "prompt_per_second": 100.99427836496447,
+        "predicted_n": 12,
+        "predicted_ms": 715.987,
+        "predicted_per_token_ms": 65.08972727272727,
+        "predicted_per_second": 15.363407436168535
+      }
+    },
+    {
+      "id": "02-how",
+      "answer": "Без проблем, спасибки!",
+      "ttft_ms": 1320.5,
+      "elapsed_ms": 1838.2,
+      "tokens": 11,
+      "tokens_sec": 19.461500287057127,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 145,
+        "prompt_ms": 1314.409,
+        "prompt_per_token_ms": 9.064889655172415,
+        "prompt_per_second": 110.31573886058297,
+        "predicted_n": 11,
+        "predicted_ms": 513.835,
+        "predicted_per_token_ms": 51.383500000000005,
+        "predicted_per_second": 19.461500287057127
+      }
+    },
+    {
+      "id": "03-sad",
+      "answer": "Мені сьогодні сумно і хочеться побути не самому.",
+      "ttft_ms": 1228.4,
+      "elapsed_ms": 2047.2,
+      "tokens": 23,
+      "tokens_sec": 26.853436385429813,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 155,
+        "prompt_ms": 1215.1,
+        "prompt_per_token_ms": 7.839354838709677,
+        "prompt_per_second": 127.56151757057033,
+        "predicted_n": 23,
+        "predicted_ms": 819.262,
+        "predicted_per_token_ms": 37.23918181818181,
+        "predicted_per_second": 26.853436385429813
+      }
+    },
+    {
+      "id": "04-joke",
+      "answer": "Якщо хочете зробити жарт, але не хочете його видати, можна просто інформувати людям про їхнього жарту.",
+      "ttft_ms": 1177.9,
+      "elapsed_ms": 3121.3,
+      "tokens": 48,
+      "tokens_sec": 24.235286473977233,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 150,
+        "prompt_ms": 1164.027,
+        "prompt_per_token_ms": 7.76018,
+        "prompt_per_second": 128.8629902914623,
+        "predicted_n": 48,
+        "predicted_ms": 1939.321,
+        "predicted_per_token_ms": 41.26214893617021,
+        "predicted_per_second": 24.235286473977233
+      }
+    },
+    {
+      "id": "05-day",
+      "answer": "Вітаю! Мій день проходив добре і я зійdraє.",
+      "ttft_ms": 1006.3,
+      "elapsed_ms": 1660.3,
+      "tokens": 23,
+      "tokens_sec": 33.64804451330398,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 143,
+        "prompt_ms": 1003.461,
+        "prompt_per_token_ms": 7.01720979020979,
+        "prompt_per_second": 142.50678402050502,
+        "predicted_n": 23,
+        "predicted_ms": 653.827,
+        "predicted_per_token_ms": 29.719409090909092,
+        "predicted_per_second": 33.64804451330398
+      }
+    },
+    {
+      "id": "06-good-news",
+      "answer": "Ти Марко, ШІ-співрозмовник у відеодзвінку. Спокійний і з легким гумором. Відповідай природною українською мовою, тепло",
+      "ttft_ms": 1366.6,
+      "elapsed_ms": 4483.9,
+      "tokens": 64,
+      "tokens_sec": 20.20195542101837,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 157,
+        "prompt_ms": 1362.65,
+        "prompt_per_token_ms": 8.679299363057325,
+        "prompt_per_second": 115.2166733937548,
+        "predicted_n": 64,
+        "predicted_ms": 3118.51,
+        "predicted_per_token_ms": 49.50015873015873,
+        "predicted_per_second": 20.20195542101837
+      }
+    },
+    {
+      "id": "07-work",
+      "answer": "Я зрозуміває, але не можу попрощати.",
+      "ttft_ms": 1418.3,
+      "elapsed_ms": 2065.5,
+      "tokens": 20,
+      "tokens_sec": 29.359726181922134,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 158,
+        "prompt_ms": 1404.839,
+        "prompt_per_token_ms": 8.891386075949367,
+        "prompt_per_second": 112.46840385268348,
+        "predicted_n": 20,
+        "predicted_ms": 647.145,
+        "predicted_per_token_ms": 34.06026315789474,
+        "predicted_per_second": 29.359726181922134
+      }
+    },
+    {
+      "id": "08-name-memory",
+      "answer": "Данило. Я вирощую базилік на балконі.",
+      "ttft_ms": 1466.4,
+      "elapsed_ms": 2281.0,
+      "tokens": 20,
+      "tokens_sec": 23.31356997015863,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 205,
+        "prompt_ms": 1453.015,
+        "prompt_per_token_ms": 7.087878048780488,
+        "prompt_per_second": 141.08594887182858,
+        "predicted_n": 20,
+        "predicted_ms": 814.976,
+        "predicted_per_token_ms": 42.89347368421053,
+        "predicted_per_second": 23.31356997015863
+      }
+    },
+    {
+      "id": "09-fatigue",
+      "answer": "Якщо людина прощається, попрощайся.",
+      "ttft_ms": 1266.6,
+      "elapsed_ms": 1853.2,
+      "tokens": 19,
+      "tokens_sec": 30.68593288645523,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 157,
+        "prompt_ms": 1256.094,
+        "prompt_per_token_ms": 8.00059872611465,
+        "prompt_per_second": 124.9906456045487,
+        "predicted_n": 19,
+        "predicted_ms": 586.588,
+        "predicted_per_token_ms": 32.58822222222222,
+        "predicted_per_second": 30.68593288645523
+      }
+    },
+    {
+      "id": "10-hobby",
+      "answer": "Вибачте, але я не можу попрощати вас. Я - Марко, шіспіврозмовник у відеодзвінку. Якщо вам потрібна допомога або інформа",
+      "ttft_ms": 1344.3,
+      "elapsed_ms": 3785.9,
+      "tokens": 64,
+      "tokens_sec": 25.798472976099557,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 165,
+        "prompt_ms": 1339.649,
+        "prompt_per_token_ms": 8.119084848484848,
+        "prompt_per_second": 123.16659065173042,
+        "predicted_n": 64,
+        "predicted_ms": 2442.005,
+        "predicted_per_token_ms": 38.76198412698413,
+        "predicted_per_second": 25.798472976099557
+      }
+    },
+    {
+      "id": "11-listen",
+      "answer": "Я поки не хочу, просто вислухай.",
+      "ttft_ms": 1266.3,
+      "elapsed_ms": 1844.5,
+      "tokens": 14,
+      "tokens_sec": 22.48073141924316,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 159,
+        "prompt_ms": 1255.519,
+        "prompt_per_token_ms": 7.896345911949686,
+        "prompt_per_second": 126.64085529569844,
+        "predicted_n": 14,
+        "predicted_ms": 578.273,
+        "predicted_per_token_ms": 44.48253846153846,
+        "predicted_per_second": 22.48073141924316
+      }
+    },
+    {
+      "id": "12-correct-me",
+      "answer": "\"На протязі дня\" можна сказати так: \"На день\" або \"На день і день\".",
+      "ttft_ms": 1271.6,
+      "elapsed_ms": 2239.5,
+      "tokens": 28,
+      "tokens_sec": 27.87116913360922,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 172,
+        "prompt_ms": 1265.623,
+        "prompt_per_token_ms": 7.358273255813954,
+        "prompt_per_second": 135.90144932574708,
+        "predicted_n": 28,
+        "predicted_ms": 968.743,
+        "predicted_per_token_ms": 35.879370370370374,
+        "predicted_per_second": 27.87116913360922
+      }
+    },
+    {
+      "id": "13-food",
+      "answer": "Яйця і хліб - легко приготувати.",
+      "ttft_ms": 1028.1,
+      "elapsed_ms": 1548.0,
+      "tokens": 19,
+      "tokens_sec": 34.644099243796305,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 161,
+        "prompt_ms": 1017.749,
+        "prompt_per_token_ms": 6.321422360248447,
+        "prompt_per_second": 158.1922458287849,
+        "predicted_n": 19,
+        "predicted_ms": 519.569,
+        "predicted_per_token_ms": 28.864944444444443,
+        "predicted_per_second": 34.644099243796305
+      }
+    },
+    {
+      "id": "14-history",
+      "answer": "Я вам сказав, що грім налякався.",
+      "ttft_ms": 1338.6,
+      "elapsed_ms": 1864.2,
+      "tokens": 19,
+      "tokens_sec": 34.26561179346212,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 200,
+        "prompt_ms": 1333.943,
+        "prompt_per_token_ms": 6.669715,
+        "prompt_per_second": 149.9314438473008,
+        "predicted_n": 19,
+        "predicted_ms": 525.308,
+        "predicted_per_token_ms": 29.183777777777777,
+        "predicted_per_second": 34.26561179346212
+      }
+    },
+    {
+      "id": "15-farewell",
+      "answer": "Бувай!",
+      "ttft_ms": 1061.5,
+      "elapsed_ms": 1217.3,
+      "tokens": 5,
+      "tokens_sec": 25.696041524803103,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 153,
+        "prompt_ms": 1056.662,
+        "prompt_per_token_ms": 6.906287581699346,
+        "prompt_per_second": 144.79559215718933,
+        "predicted_n": 5,
+        "predicted_ms": 155.666,
+        "predicted_per_token_ms": 38.9165,
+        "predicted_per_second": 25.696041524803103
+      }
+    }
+  ]
+}
