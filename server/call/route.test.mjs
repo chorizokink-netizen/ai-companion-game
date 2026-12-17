@@ -471,3 +471,16 @@ test('adds a verified memory detail when the local model replies with a generic 
  assert.ok(rows.some(x=>x.type==='sentence'&&/післязавтра/u.test(x.text)));
  assert.equal(rows.filter(x=>x.type==='sentence').length,2);
 });
+
+test('a browser-dialog detail survives eight intervening turns without leaking to another owner',async t=>{
+ const {post,memory}=await start(t);
+ const headers={'X-Memory-Key':key};
+ const callId='c'.repeat(32);
+ await all(post(input('Сьогодні я знайшов загублений гаманець.',{callId}),headers));
+ const stored=(await (await memory(key)).json()).facts;
+ assert.ok(stored.some(f=>f.kind==='event'&&/гаманець/u.test(f.text)));
+ const history=Array.from({length:8},(_,i)=>({role:i%2?'assistant':'user',content:'Тепер поговорімо про погоду.'}));
+ const query=input('Про що ми говорили?',{callId,history});
+ assert.match(reply(await all(post(query,headers))),/загублений гаманець/u);
+ assert.doesNotMatch(reply(await all(post(query,{'X-Memory-Key':other}))),/гаманець/u);
+});

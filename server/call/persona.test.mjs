@@ -36,7 +36,7 @@ test('retains the eight newest dialogue messages plus isolated selected fact dat
  for(const rows of [messages,localMessages]){
    assert.equal(rows.length,10);
    assert.equal(rows[1].content,'Спостереження 10');
-   assert.match(rows[0].content,/фіолетовий/u);
+   assert.deepEqual(JSON.parse(rows[0].content.split('ПАМ’ЯТЬ: ')[1]),{facts:[{topic:'колір велосипеда',said:'фіолетовий'}]});
    assert.equal(rows.at(-1).role,'user');
  }
 });
@@ -55,6 +55,6 @@ test('both local and cloud instructions give two grounded memory examples',()=>{
 test('pins a related fact, but not one the companion just mentioned',()=>{
  const facts=[{kind:'call_interview',text:'післязавтра співбесіда'}];
  const msg='Хвилююсь перед співбесідою.';
- assert.match(callContext({},msg,'uk',facts,[]).localMessages[0].content,/Це спогад.*післязавтра/u);
+ assert.match(callContext({},msg,'uk',facts,[]).localMessages[0].content,/related.*післязавтра/u);
  assert.doesNotMatch(callContext({history:[{role:'assistant',content:'Ти згадував співбесіду.'}]},msg,'uk',facts,[]).localMessages[0].content,/Це спогад/u);
 });

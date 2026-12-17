@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createMemory} from '../memory.mjs';
-import {factLemma,trigramSimilarity,missingCallValue,recallCallValue,selectCallFacts,utteranceFacts} from './facts.mjs';
+import {factLemma,lemmaSimilarity,LEMMA_MATCH_THRESHOLD,recallRecentDetail,missingCallValue,recallCallValue,selectCallFacts,utteranceFacts} from './facts.mjs';
 
 test('persists a dated structured slot, ranks it against unrelated facts, and recalls the latest value',()=>{
  const db=createMemory();try{
@@ -90,10 +90,12 @@ test('interview inflections and deletion share a lemma; SQLite retains the origi
  } finally { db.close(); }
 });
 
-test('trigram similarity ranks similar words but not a different topic',()=>{
- assert.ok(trigramSimilarity('велосипед','велосепед')>=.55);
- assert.ok(trigramSimilarity('співбесіда','співбесда')>=.65);
- assert.ok(trigramSimilarity('співбесіда','десерт')<.3);
+test('ASR lemma similarity accepts the inclusive 0.7 boundary and rejects an unrelated word',()=>{
+ assert.equal(LEMMA_MATCH_THRESHOLD,.7);
+ assert.equal(lemmaSimilarity('абвгдежзий','абвглежцюй'),.7);
+ assert.ok(lemmaSimilarity('велосипед','велосепед')>=LEMMA_MATCH_THRESHOLD);
+ assert.ok(lemmaSimilarity('співбесіда','співбесда')>=LEMMA_MATCH_THRESHOLD);
+ assert.ok(lemmaSimilarity('співбесіда','десерт')<LEMMA_MATCH_THRESHOLD);
  const facts=[{kind:'plan',text:'купити абонемент',updatedAt:2},{kind:'event',text:'зустріч з архітектором',updatedAt:1}];
  assert.equal(selectCallFacts([],facts,'Як там з архїтектором?')[0].kind,'event');
 });
@@ -109,4 +111,17 @@ test('specific dessert cue beats a fuzzy generic pet word',()=>{
  const pet={kind:'call_pet',text:'Луна'};
  assert.equal(recallCallValue(query,[pet],'uk'),undefined);
  assert.match(missingCallValue(query,[pet],'uk'),/десерт/u);
+});
+
+test('general recall picks one recent stored detail; a different topic must not leak it',()=>{
+ const facts=[{kind:'name',text:'Марта',updatedAt:30},{kind:'interest',text:'малювати аквареллю',updatedAt:10},{kind:'plan',text:'піти в кіно',updatedAt:20}];
+ assert.equal(recallRecentDetail('Про що ми говорили?',facts,'uk'),'Ти згадував чи згадувала: «піти в кіно».');
+ assert.equal(recallRecentDetail('Що я казала про десерт?',facts,'uk'),undefined);
+ assert.equal(recallRecentDetail('Що ти пам’ятаєш?',[],'uk'),undefined);
+});
+
+test('speech recognizer may split the interview topic with an extra consonant without changing the remembered date',()=>{
+ const facts=utteranceFacts('Мене завтра спів Басіда. Автра спів Басіда.','uk');
+ assert.match(recallCallValue('Хай, коли в мене спів без сіда, Оле спів без сіда!',facts,'uk'),/завтра/u);
+ assert.equal(recallCallValue('Хай, коли в мене спів без сіда, Оле спів без сіда!',[],'uk'),undefined);
 });

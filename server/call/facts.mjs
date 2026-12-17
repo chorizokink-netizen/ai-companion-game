@@ -1,7 +1,7 @@
 import {isSafeFact} from '../../shared/profile-facts.mjs';
 
 const norm = s => String(s).normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim();
-const interviewWord = /(?<!\p{L})сп[іи]в\s*б[еаиі]\s*с[іи]?д[ауиі](?!\p{L})/giu;
+const interviewWord = /(?<!\p{L})сп[іи]в\s*б[еаиі](?:з(?=\s))?\s*с[іи]?д[ауиі](?!\p{L})/giu;
 const normalizeInterview = text => text.replace(interviewWord,raw=>'співбесід'+(raw.at(-1).toLowerCase()==='у'?'у':'а'));
 const slots = [
   ['pet',/(?:мою\s+)?(?:кішку|кицьку|кота|собаку|пса)\s+(?:звати|звуть)\s+([\p{L}’'-]{2,30})/iu, /кіш|киц|кот|собак|пса|вихован/iu, (v)=>`Ти казав, що твого улюбленця звати ${v}.`],
@@ -47,17 +47,24 @@ export function utteranceFacts(message,language){
 
 
 const stems=text=>norm(text).replace(/[\u2019\u02bc']/gu,'').match(/[\p{L}]{4,}/gu)?.map(w=>w.replace(/(?:ування|ювання|ського|ському|ення|ання|ого|ому|ами|ями|ові|еві|ою|ею|[аеєиіїоуяюь])$/u,''))??[];
-const closeStem=(a,b)=>{
- if(a===b)return true;
- if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false;
- for(let i=0;i<Math.min(a.length,b.length);i++){
-   if(a[i]===b[i])continue;
-   if(a.length>b.length)return a.slice(i+1)===b.slice(i);
-   if(a.length<b.length)return a.slice(i)===b.slice(i+1);
-   return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+// Restricted Damerau–Levenshtein: a swapped adjacent pair is one ASR error.
+export const LEMMA_MATCH_THRESHOLD = 0.7;
+export function lemmaSimilarity(a,b) {
+ if (a===b) return 1;
+ const longer=Math.max(a.length,b.length);
+ if (Math.min(a.length,b.length)<4 || longer>48) return 0;
+ let prevPrev, prev=Array.from({length:b.length+1},(_,j)=>j);
+ for(let i=1;i<=a.length;i++){
+   const row=[i];
+   for(let j=1;j<=b.length;j++){
+     row[j]=Math.min(prev[j]+1,row[j-1]+1,prev[j-1]+Number(a[i-1]!==b[j-1]));
+     if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) row[j]=Math.min(row[j],prevPrev[j-2]+1);
+   }
+   [prevPrev,prev]=[prev,row];
  }
- return true;
-};
+ return (longer-prev[b.length])/longer;
+}
+const lexicalMatch=(a,b)=>lemmaSimilarity(a,b)>=LEMMA_MATCH_THRESHOLD;
 // Bounded lexical matching: no network or model call, and no guessing stored values.
 const alias = new Map([
  ['співбесід','співбесіда'],['інтерв','співбесіда'],
@@ -66,24 +73,16 @@ const alias = new Map([
 ]);
 const lemmaWords=text=>stems(normalizeInterview(text)).map(x=>alias.get(x)??x);
 export const factLemma=text=>[...new Set(lemmaWords(text))].slice(0,20).join(' ');
-const grams=word=>new Set(Array.from({length:Math.max(0,word.length-2)},(_,i)=>word.slice(i,i+3)));
-export function trigramSimilarity(a,b){
- if(a===b)return 1;
- if(Math.min(a.length,b.length)<5)return 0;
- const ag=grams(a), bg=grams(b);
- let hits=0;
- for(const g of ag)if(bg.has(g))hits++;
- return 2*hits/(ag.size+bg.size);
-}
-const lexicalMatch=(a,b)=>closeStem(a,b)||trigramSimilarity(a,b)>=.65;
 const topicWords=Object.fromEntries(Object.entries({pet:'кішка кицька кішку кошеня котик собака песик улюбленець',bike:'велосипед ровер',dessert:'десерт солодощі',interview:'співбесіда інтерв’ю'}).map(([k,v])=>[k,[...new Set([...stems(v),...lemmaWords(v)])]]));
 const topicMatch=(name,pattern,message,words)=>pattern.test(message)||words.some(a=>topicWords[name].some(b=>lexicalMatch(a,b)));
-const spokenSlots=message=>{
+const spokenSlots=(message,words)=>{
  const named=slots.filter(([, , pattern])=>pattern.test(message));
- return named.length?named:slots;
+ if(named.length) return named.length===1?named:[];
+ const fuzzy=slots.filter(([name,,pattern])=>topicMatch(name,pattern,message,words));
+ return fuzzy.length===1?fuzzy:[];
 };
 const recallCue=message=>/(?:нагадай|згадай|пам.{0,3}ята)|^(?:а\s+)?гада[йє][,\s]/iu.test(message.trim());
-const asksRecall=message=>recall.test(message)||recallCue(message)||/коли\s+(?:(?:в|у)\s+)?мене\s+сп[іи]вб[еаиі]с[іи]д/iu.test(message)||(/[?]/u.test(message)&&(norm(message).replace(/[’ʼ']/gu,'').match(/[\p{L}]{4,}/gu)??[]).some(a=>['нагадай','памятаєш','згадай','який','коли','звати','звуть','називається'].some(b=>closeStem(a,b))));
+const asksRecall=message=>recall.test(message)||recallCue(message)||/коли\s+(?:(?:в|у)\s+)?мене\s+сп[іи]вб[еаиі]с[іи]д/iu.test(message)||(/[?]/u.test(message)&&(norm(message).replace(/[’ʼ']/gu,'').match(/[\p{L}]{4,}/gu)??[]).some(a=>['нагадай','памятаєш','згадай','який','коли','звати','звуть','називається'].some(b=>lexicalMatch(a,b))));
 
 const label={call_pet:'ім’я улюбленця',call_bike:'колір велосипеда',call_dessert:'улюблений десерт',call_interview:'співбесіда',call_concern:'що турбує',name:'ім’я',plan:'план',event:'подія',interest:'інтерес',mood:'настрій'};
 export function selectCallFacts(current,stored,message){
@@ -122,13 +121,20 @@ export function memoryNeedsDetail(focus,response,message){
  const spoken=lemmaWords(response);
  return expected.length>0&&!expected.some(x=>spoken.some(w=>lexicalMatch(x,w)));
 }
-export const factData=facts=>facts.slice(0,5).map(f=>({kind:label[f.kind]??f.kind,text:f.text}));
+export const factData=facts=>facts.slice(0,5).filter(f=>label[f.kind]&&safe(f.text)).map(f=>({topic:label[f.kind],said:f.text}));
+const generalRecall=/^(?:(?:а|і)\s+)?(?:що\s+(?:ми\s+(?:обговорювали|говорили)|я\s+(?:казав|казала|тобі розповідав|тобі розповідала))|про що ми говорили|що ти пам[’'ʼ]?ятаєш)(?:\s+(?:раніше|сьогодні))?[.!?\s]*$/iu;
+export function recallRecentDetail(message,facts,language){
+ if(language!=='uk'||!generalRecall.test(message.trim()))return;
+ const [latest]=facts.filter(f=>label[f.kind]&&safe(f.text)&&f.kind!=='name'&&f.kind!=='mood')
+   .sort((a,b)=>(b.updatedAt??0)-(a.updatedAt??0));
+ if(latest)return `Ти згадував чи згадувала: «${latest.text.replace(/[«»]/gu,'')}».`;
+}
 
 export function recallCallValue(message,facts,language){
  message=normalizeInterview(message);
  const words=[...lemmaWords(message),...stems(message)];
  if(language!=='uk'||!asksRecall(message))return;
- for(const [name,,topic,reply] of spokenSlots(message)){
+ for(const [name,,topic,reply] of spokenSlots(message,words)){
    const f=facts.find(x=>x.kind==='call_'+name&&safe(x.text));
    if(topicMatch(name,topic,message,words) && (name!=='bike'||/кол|барв|кольору/iu.test(message)) && f)return reply(f.text);
  }
@@ -157,7 +163,7 @@ export function missingCallValue(message,facts,language){
    dessert:'Не пам’ятаю, який десерт ти називав. Нагадаєш?',
    interview:'Не пам’ятаю, коли співбесіда. Нагадаєш день?'
  };
- for(const [name,,topic] of spokenSlots(message)){
+ for(const [name,,topic] of spokenSlots(message,words)){
    if(next[name]&&(explicit||noisy===name||ownQuestion[name].test(message))&&topicMatch(name,topic,message,words)
        &&!facts.some(f=>f.kind==='call_'+name&&safe(f.text)))return next[name];
  }

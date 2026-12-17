@@ -1,4 +1,5 @@
-import {factData,memoryFocus,recallCallValue,missingCallValue} from './facts.mjs';
+import {factData,memoryFocus,recallCallValue,missingCallValue,recallRecentDetail} from './facts.mjs';
+import {browserCallFact} from '../../shared/call-life.mjs';
 import {CALL_CONTEXT_MESSAGES} from '../../shared/call-history.mjs';
 import { personaReply } from '../../shared/persona.mjs';
 import { dialogueIntent } from '../dialogue-copy.mjs';
@@ -51,6 +52,13 @@ export function callFacts(message) {
       if (isSafeFact(text) && !reinforcingDependency(text)) facts.push({kind,text});
     }
   }
+  // Same bounded declaration parser as the browser dialogue, not the full transcript.
+  // Don't turn a spoken question or a quotation into a new saved detail.
+  const browserDetail=!/[?«“„"]|(?:^|\s)не\s/iu.test(clean)&&browserCallFact(clean);
+  if(browserDetail?.kind==='event'&&!facts.some(f=>['event','interest','plan'].includes(f.kind))&&!reinforcingDependency(browserDetail.text)){
+    const kind=/^я (?:люблю|обожнюю|захоплююсь)\s/iu.test(browserDetail.text)?'interest':/^я планую\s/iu.test(browserDetail.text)?'plan':'event';
+    facts.push({kind,text:browserDetail.text});
+  }
   // Persist one coarse self-reported mood, not the transcript or an inferred diagnosis.
   const moods = Object.entries(moodPatterns).flatMap(([mood,pattern]) => {
     const m = pattern.exec(clean);
@@ -70,6 +78,7 @@ export function callContext(input, message, language, facts, fresh, memoryCue) {
   if (needsBoundary(message)) deterministic = boundary[language];
   else if ((deterministic=recallCallValue(message,facts,language))) { /* answer from a verified stored value */ }
   else if ((deterministic=missingCallValue(message,facts,language))) { /* ask rather than invent a missing fact */ }
+  else if ((deterministic=recallRecentDetail(message,facts,language))) { /* explicit general recall, one verified fact */ }
   else if (isNameQuestion(message) || identityQuestion.test(message)) deterministic = baseline();
   else if (moodQuestion.test(message)) {
     const text = moodCopy[language][known('mood')];
