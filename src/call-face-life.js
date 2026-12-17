@@ -3,7 +3,7 @@ const ease = t => {t=clamp(t);return t*t*(3-2*t);};
 const pulse=(age,rise,hold,fall)=>age<0?0:age<rise?ease(age/rise):age<rise+hold?1:1-ease((age-rise-hold)/fall);
 
 export function createFaceRhythm(random=Math.random){
- let blink=-Infinity,nextBlink,cycleStart,lensUntil,cycleEnd,side=1,yaw=0,pitch=0;
+ let blink=-Infinity,nextBlink,pauseBlink,cycleStart,lensUntil,cycleEnd,side=1,yaw=0,pitch=0;
  let question=-Infinity,warm=-Infinity,warmKind=null;
  function cycle(at){
    const span=3800+2400*random();
@@ -18,10 +18,14 @@ export function createFaceRhythm(random=Math.random){
  return {
    question(now){question=now;},
    warm(kind,now){warmKind=kind;warm=now;},
-   reset(){nextBlink=undefined;blink=-Infinity;cycleStart=undefined;},
-   sample(now,reduced=false){
+   reset(){nextBlink=pauseBlink=undefined;blink=-Infinity;cycleStart=undefined;},
+   sample(now,reduced=false,paused=false){
      if(nextBlink===undefined)nextBlink=now+2000+4000*random();
-     if(now>=nextBlink){blink=now;nextBlink=now+2000+4000*random();}
+     if(!paused)pauseBlink=undefined;
+     else pauseBlink??=Math.max(now+650,blink+1750)+750*random();
+     if(now>=Math.min(nextBlink,pauseBlink??Infinity)){
+       blink=now;nextBlink=now+2000+4000*random();pauseBlink=undefined;
+     }
      if(cycleStart===undefined||now>=cycleEnd)cycle(now);
      const blinkValue=pulse(now-blink,55,18,112);
      const g=warmKind==='greeting'?pulse(now-warm,270,920,650):pulse(now-warm,180,840,560);

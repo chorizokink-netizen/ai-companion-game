@@ -6,15 +6,15 @@ export const mocapPath=(gender,role)=>'anims/'+(gender==='male'?'marko':'mira')+
 export const mocapPaths=['female','male'].flatMap(gender=>mocapRoles.map(role=>mocapPath(gender,role)));
 
 export function createMocapSchedule(random=Math.random){
- let speakingSince=null,lastGesture=-Infinity,nextGap=9000,nodAt=-Infinity;
+ let speakingSince=null,lastGesture=-Infinity,nextGap=9000,nodAt=-Infinity,slowNod=false;
  return {
-   nod(now){nodAt=now;},
+   nod(now,slow=false){nodAt=now;slowNod=slow;},
    sample(now,phase,canGesture=true){
      const speaking=phase==='speaking',listening=phase==='listening';
      if(speaking) speakingSince??=now;else speakingSince=null;
      const base=speaking?'talking':listening?'listening':'idle';
      if(listening&&now-nodAt<=1000&&now-lastGesture>1200){
-       nodAt=-Infinity;return {base,accent:'nod'};
+       nodAt=-Infinity;return {base,accent:'nod',...(slowNod?{slow:true}:{})};
      }
      if(!listening)nodAt=-Infinity;
      if(canGesture&&speaking&&now-speakingSince>=2200&&now-lastGesture>=nextGap){
@@ -82,21 +82,21 @@ export function createCallMocap({armature,gender,read=loadClip,onPose,reduced=()
    if(!enabled||reduced()){one=null;nextAccent=null;return;}
    if(phase==='speaking')warm('shrug');
    else if(phase==='listening')warm('nod');
-   const {base,accent}=schedule.sample(now,phase,clips.get('shrug')!=null);
+   const {base,accent,slow}=schedule.sample(now,phase,clips.get('shrug')!=null);
    warm(base);
    const want=clips.get(base)?base:current?.role??(clips.get('idle')?'idle':null);
    if(want&&current?.role!==want){
      previous=current;current={role:want,at:now,clip:clips.get(want)};baseStarted=now;
    }
    if(previous&&now-baseStarted>=350)previous=null;
-   if(accent&&clips.get(accent))nextAccent=accent;
+   if(accent&&clips.get(accent))nextAccent={role:accent,slow};
    if(nextAccent){
-     one={role:nextAccent,at:now,clip:clips.get(nextAccent),release:null};nextAccent=null;
+     one={...nextAccent,at:now,clip:clips.get(nextAccent.role),release:null,speed:nextAccent.slow?.72:1};nextAccent=null;
    }
    if(one){
      const invalid=one.role==='shrug'?phase!=='speaking':phase!=='listening';
      if(invalid)one.release??=now;
-     if(now-one.at>=one.clip.duration*1000||one.release!==null&&now-one.release>=140)one=null;
+     if((now-one.at)*one.speed>=one.clip.duration*1000||one.release!==null&&now-one.release>=140)one=null;
    }
  }
  function apply(item,seconds,weight){
@@ -116,20 +116,20 @@ export function createCallMocap({armature,gender,read=loadClip,onPose,reduced=()
      if(previous)apply(previous,loopTime(previous),1-blend);
      if(current)apply(current,loopTime(current),blend);
      if(one&&!(one.release!==null&&now-one.release>=140)){
-       const age=(now-one.at)/1000;
-       const w=ease(age/.24)*ease((one.clip.duration-age)/.34)*
+       const age=(now-one.at)*one.speed/1000;
+       const w=(one.role==='nod'?(one.slow?.39:.44):1)*ease(age/.24)*ease((one.clip.duration-age)/.34)*
          (one.release===null?1:1-ease((now-one.release)/140));
        // Freeze the outgoing hand pose and dissolve it when speech stops;
        // do not advance an authored gesture while the other person talks.
-       const t=one.release===null?age:(one.release-one.at)/1000;
+       const t=one.release===null?age:(one.release-one.at)*one.speed/1000;
        apply(one,t,w);
      }
-     onPose?.(current?{base:current.role,accent:one?.release===null?one.role:null}:null);
+     onPose?.(current?{base:current.role,accent:one?.release===null?one.role:null,...(one?.release===null&&one.slow?{slow:true}:{})}:null);
      return render();
    }finally{
      for(const [bone,q] of saved)bone.quaternion.copy(q);
      saved.clear();
    }
  }
- return {step,draw,nod:now=>{warm('nod');schedule.nod(now);},dispose:()=>scope.abort()};
+ return {step,draw,nod:(now,slow)=>{warm('nod');schedule.nod(now,slow);},dispose:()=>scope.abort()};
 }

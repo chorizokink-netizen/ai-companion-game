@@ -102,7 +102,7 @@ export function visemeAt(cues,elapsedMs) {
  */
 export async function runCallTurn(config,body,{
   signal,fetchImpl,onEvent=()=>{},onViseme=()=>{},onSpeaking=()=>{},
-  speak=speakLine,stop=stopSpeech,raf=globalThis.requestAnimationFrame,
+  speak=speakLine,stop=stopSpeech,beforeAnswer,raf=globalThis.requestAnimationFrame,
   caf=globalThis.cancelAnimationFrame
 }={}) {
   const internal = new AbortController();
@@ -144,7 +144,7 @@ export async function runCallTurn(config,body,{
     timer=setTimeout(cancel,35_000);
     try {
       if (!speak(text,language,{
-        wave,signal:playbackSignal,visemeCues:visemes,talkingHead:event.talkingHead,onStart:()=>onSpeaking(true,event.seq,text,isFiller?event.id:undefined),onEnd:finish,
+        wave,seq:event.seq,filler:isFiller,signal:playbackSignal,visemeCues:visemes,talkingHead:event.talkingHead,onStart:()=>onSpeaking(true,event.seq,text,isFiller?event.id:undefined),onEnd:finish,
         onAudioClock:audioTime=>tick(audioTime)
       })) finish();
     } catch { finish(); }
@@ -173,7 +173,7 @@ export async function runCallTurn(config,body,{
         if (event.seq!==nextAudio++ || !sentences.has(event.seq)) throw new Error('Invalid audio order');
         const text=sentences.get(event.seq);
         sentences.delete(event.seq);
-        queue=queue.then(()=>play(text,event)).catch(error=>{playbackError=error;internal.abort();});
+        queue=queue.then(async()=>{if(beforeAnswer)await beforeAnswer();return play(text,event)}).catch(error=>{playbackError=error;internal.abort();});
       }
       if (event.type==='done') {
         if (!started || sentences.size || event.sentences!==nextText) throw new Error('Incomplete call turn');

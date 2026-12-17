@@ -337,7 +337,7 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
             performance.mark('tykho:local-voice-chunk',{detail:{index,durationMs:buffer.duration*1000}});
             // Keep the clock, duration and decoded PCM used by the face.
             // The fourth arg is the text for this clip's own timing.
-            onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*playRate,buffer.duration*1000,buffer,text);
+            onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*playRate,buffer.duration*1000,buffer,text,style,Math.max(0,audioStart-ctx.currentTime)*1000);
           }catch(error){release?.();throw error}
         });
       }
