@@ -17,6 +17,8 @@ import sys
 import tempfile
 import wave
 
+from portrait_framing import REFERENCE_HEIGHT, REFERENCE_WIDTH, cover_filter, portrait_filter
+
 MODEL_FPS = 25
 MAX_SECONDS = 20
 RGB = re.compile(r"RGB output:\s*([0-9]+)x([0-9]+),\s*25 fps")
@@ -33,6 +35,7 @@ def run() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--cli", default=os.environ.get("AUDIOCPP_CLI", "audiocpp_cli"))
     p.add_argument("--ffmpeg", default=os.environ.get("NEURAL_FFMPEG", "ffmpeg"))
+    p.add_argument("--ffprobe", default=os.environ.get("NEURAL_FFPROBE", "ffprobe"))
     p.add_argument("--model", default=os.environ.get("AUDIOCPP_MODEL"), type=Path)
     p.add_argument("--threads", type=int, default=min(6, os.cpu_count() or 1))
     p.add_argument("--timeout", type=int, default=240, help="CPU budget per utterance; set smaller for CUDA")
@@ -44,6 +47,7 @@ def run() -> None:
     p.add_argument("--device", required=True, choices=["cpu", "cuda"])
     p.add_argument("--mode", required=True, choices=["idle", "speech"])
     p.add_argument("--emotion", choices=EMOTIONS, default="neutral")
+    p.add_argument("--review-gesture", help="local offline review only: explicit audio.cpp gesture JSON")
     args = p.parse_args()
     if not (128 <= args.width <= 1024 and 128 <= args.height <= 1536 and
             12 <= args.fps <= 30 and 1 <= args.threads <= 16 and 5 <= args.timeout <= 1200):
@@ -70,20 +74,22 @@ def run() -> None:
         frames = folder / "rgb"
         frames.mkdir()
         common = [ffmpeg, "-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
-        # Bound decoded input pixel and downstream raw-file size regardless of source dimensions.
+        # Give the model the exact composition we mean to display. Paste-back
+        # composites animated facial pixels into this real 9:16 reference.
+        # Never stretch a face or manufacture letterbox pixels around it.
+        framing = portrait_filter(args.portrait, args.ffprobe)
         subprocess.run(common + ["-i", str(args.portrait.resolve()), "-frames:v", "1",
-            "-vf", "scale=640:640:force_original_aspect_ratio=decrease:force_divisible_by=2",
-            "-q:v", "2", str(face)], check=True, stdout=subprocess.DEVNULL, timeout=30)
+            "-vf", framing, "-q:v", "2", str(face)], check=True, stdout=subprocess.DEVNULL, timeout=30)
         subprocess.run(common + ["-i", str(args.audio.resolve()), "-vn", "-ar", "16000", "-ac", "1",
             "-c:a", "pcm_s16le", str(audio)], check=True, stdout=subprocess.DEVNULL, timeout=30)
         options = {
             "reference_image_file": str(face),
             "emotion": args.emotion if args.mode == "speech" else "neutral",
             "head_motion": "0.68" if args.mode == "speech" else "0.28",
-            "drive_eyes": "true", "paste_back": "true",
+            "drive_eyes": "true", "paste_back": "true", "conditioning": "source",
         }
         if args.mode == "speech" and dur > 1.5:
-            options["gestures"] = "auto"
+            options["gestures"] = args.review_gesture if args.review_gesture else "auto"
         cmd = [cli, "--family", "talkinghead", "--task", "gen", "--backend", args.device,
             "--threads", str(args.threads), "--model", str(args.model.resolve()),
             "--audio", str(audio), "--out-dir", str(frames), "--log"]
@@ -98,15 +104,16 @@ def run() -> None:
             raise RuntimeError("model did not produce RGB24: " + logs[-2400:])
         w, h = map(int, found[-1])
         files = sorted(frames.glob("talkinghead_video_*.rgb"))
-        if (not 2 <= w <= 640 or not 2 <= h <= 640 or not files or
+        if (not 2 <= w <= REFERENCE_WIDTH or not 2 <= h <= REFERENCE_HEIGHT or
+                w * REFERENCE_HEIGHT != h * REFERENCE_WIDTH or not files or
                 abs(len(files) - dur * MODEL_FPS) > 2 or
                 any(f.name != f"talkinghead_video_{i:06d}.rgb" or f.stat().st_size != w*h*3
                     for i,f in enumerate(files))):
             raise RuntimeError("model frame sequence is incomplete or cannot be synchronized to audio")
         # A tiny hold covers 25-fps rounding only; output trim guarantees exact
         # server frame contract. Portrait cover-crop avoids black matte edges.
-        vf = (f"fps={args.fps},scale={args.width}:{args.height}:force_original_aspect_ratio=increase,"
-              f"crop={args.width}:{args.height},tpad=stop_mode=clone:stop_duration=0.15,setsar=1")
+        vf = (f"fps={args.fps}," + cover_filter(args.width, args.height) +
+              ",tpad=stop_mode=clone:stop_duration=0.15")
         mux = [ffmpeg, "-nostdin", "-hide_banner", "-loglevel", "error", "-f", "image2",
             "-c:v", "rawvideo", "-pixel_format", "rgb24", "-video_size", f"{w}x{h}",
             "-framerate", str(MODEL_FPS), "-i", str(frames / "talkinghead_video_%06d.rgb"),

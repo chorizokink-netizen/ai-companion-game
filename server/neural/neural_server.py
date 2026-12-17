@@ -90,7 +90,7 @@ class Settings:
     pairing: str
     ffmpeg: str
     adapter: Adapter | None
-    width: int = 384
+    width: int = 360
     height: int = 640
     fps: int = 24
     ready_timeout: float = 10.0
@@ -129,7 +129,7 @@ def load_settings(config_path: Path) -> Settings:
     if b" libx264 " not in encoder_list or b" aac " not in encoder_list:
         raise ValueError("FFmpeg must include libx264 and native AAC encoders")
     width, height, fps = (cfg.get(key, default) for key, default in
-                          (("width", 384), ("height", 640), ("fps", 24)))
+                          (("width", 360), ("height", 640), ("fps", 24)))
     if (type(width) is not int or type(height) is not int or width % 2 or height % 2 or
             not 128 <= width <= 720 or not 128 <= height <= 1024 or
             max(width, height) * min(width, height) > 720 * 720 or fps not in (15, 20, 24, 25, 30)):
@@ -373,8 +373,8 @@ class State:
                     mux = sp.Popen([
                         cfg.ffmpeg, "-nostdin", "-hide_banner", "-loglevel", "error", "-filter_threads", "1",
                         *video_source, "-i", str(wav), "-map", "0:v:0", "-map", "1:a:0", "-t", f"{length:.6f}",
-                        *(["-vf", f"fps={cfg.fps},scale={cfg.width}:{cfg.height}:force_original_aspect_ratio=decrease,"
-                                  f"pad={cfg.width}:{cfg.height}:(ow-iw)/2:(oh-ih)/2,setsar=1"] if prerendered else []),
+                        *(["-vf", f"fps={cfg.fps},scale={cfg.width}:{cfg.height}:force_original_aspect_ratio=increase:flags=lanczos,"
+                                  f"crop={cfg.width}:{cfg.height}:exact=1,setsar=1"] if prerendered else ["-vf", "setsar=1"]),
                         "-c:v", "libx264", "-threads:v", "2", "-preset", "veryfast", "-tune", "zerolatency",
                         "-profile:v", "baseline", "-pix_fmt", "yuv420p",
                         "-g", str(cfg.fps), "-keyint_min", str(cfg.fps), "-sc_threshold", "0",
