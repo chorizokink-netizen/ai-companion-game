@@ -1,0 +1,248 @@
+{
+  "sampleRate": 48,
+  "method": "Blender evaluated skinned triangles, nominal TalkingHead stance; both hands/fingers against torso and face. Runtime masks and gains; matched listening+nodding / talking+shrugging envelopes sampled concurrently. No skin, material, or model edits. Not a physical iPhone test.",
+  "casts": {
+    "mira": {
+      "triangleCounts": {
+        "torso": 1709,
+        "hands": {
+          "Left": 802,
+          "Right": 802
+        },
+        "face": 3353
+      },
+      "neutralBaseline": {
+        "LeftFacePairs": 0,
+        "LeftBodyPairs": 0,
+        "LeftFingerToLipVerticalClearanceM": 0.6525285840034485,
+        "RightFacePairs": 0,
+        "RightBodyPairs": 0,
+        "RightFingerToLipVerticalClearanceM": 0.6387613415718079,
+        "HeadWorldDeltaDegrees": 0.0
+      },
+      "clips": {
+        "idle": {
+          "samples": 318,
+          "collisionMax": {
+            "LeftFacePairs": 0,
+            "LeftBodyPairs": 0,
+            "RightFacePairs": 0,
+            "RightBodyPairs": 0
+          },
+          "minFingerToLipVerticalClearanceM": {
+            "Left": 0.6422,
+            "Right": 0.6367
+          },
+          "maxHeadWorldDeltaDegrees": 5.353,
+          "contactAtSeconds": {
+            "LeftFacePairs": [],
+            "LeftBodyPairs": [],
+            "RightFacePairs": [],
+            "RightBodyPairs": []
+          }
+        },
+        "listening": {
+          "samples": 241,
+          "collisionMax": {
+            "LeftFacePairs": 0,
+            "LeftBodyPairs": 0,
+            "RightFacePairs": 0,
+            "RightBodyPairs": 0
+          },
+          "minFingerToLipVerticalClearanceM": {
+            "Left": 0.6352,
+            "Right": 0.6388
+          },
+          "maxHeadWorldDeltaDegrees": 4.48,
+          "contactAtSeconds": {
+            "LeftFacePairs": [],
+            "LeftBodyPairs": [],
+            "RightFacePairs": [],
+            "RightBodyPairs": []
+          }
+        },
+        "talking": {
+          "samples": 212,
+          "collisionMax": {
+            "LeftFacePairs": 0,
+            "LeftBodyPairs": 0,
+            "RightFacePairs": 0,
+            "RightBodyPairs": 0
+          },
+          "minFingerToLipVerticalClearanceM": {
+            "Left": 0.6477,
+            "Right": 0.6179
+          },
+          "maxHeadWorldDeltaDegrees": 7.042,
+          "contactAtSeconds": {
+            "LeftFacePairs": [],
+            "LeftBodyPairs": [],
+            "RightFacePairs": [],
+            "RightBodyPairs": []
+          }
+        },
+        "nod": {
+          "samples": 193,
+          "collisionMax": {
+            "LeftFacePairs": 0,
+            "LeftBodyPairs": 0,
+            "RightFacePairs": 0,
+            "RightBodyPairs": 0
+          },
+          "minFingerToLipVerticalClearanceM": {
+            "Left": 0.6313,
+            "Right": 0.6356
+          },
+          "maxHeadWorldDeltaDegrees": 6.567,
+          "contactAtSeconds": {
+            "LeftFacePairs": [],
+            "LeftBodyPairs": [],
+            "RightFacePairs": [],
+            "RightBodyPairs": []
+          }
+        },
+        "shrug": {
+          "samples": 231,
+          "collisionMax": {
+            "LeftFacePairs": 0,
+            "LeftBodyPairs": 0,
+            "RightFacePairs": 0,
+            "RightBodyPairs": 0
+          },
+          "minFingerToLipVerticalClearanceM": {
+            "Left": 0.5983,
+            "Right": 0.5722
+          },
+          "maxHeadWorldDeltaDegrees": 7.249,
+          "contactAtSeconds": {
+            "LeftFacePairs": [],
+            "LeftBodyPairs": [],
+            "RightFacePairs": [],
+            "RightBodyPairs": []
+          }
+        }
+      }
+    },
+    "marko": {
+      "triangleCounts": {
+        "torso": 911,
+        "hands": {
+          "Left": 810,
+          "Right": 810
+        },
+        "face": 3720
+      },
+      "neutralBaseline": {
+        "LeftFacePairs": 0,
+        "LeftBodyPairs": 0,
+        "LeftFingerToLipVerticalClearanceM": 0.7268545627593994,
+        "RightFacePairs": 0,
+        "RightBodyPairs": 0,
+        "RightFingerToLipVerticalClearanceM": 0.7157741785049438,
+        "HeadWorldDeltaDegrees": 0.0
+      },
+      "clips": {
+        "idle": {
+          "samples": 318,
+          "collisionMax": {
+            "LeftFacePairs": 0,
+            "LeftBodyPairs": 0,
+            "RightFacePairs": 0,
+            "RightBodyPairs": 0
+          },
+          "minFingerToLipVerticalClearanceM": {
+            "Left": 0.7124,
+            "Right": 0.7063
+          },
+          "maxHeadWorldDeltaDegrees": 5.639,
+          "contactAtSeconds": {
+            "LeftFacePairs": [],
+            "LeftBodyPairs": [],
+            "RightFacePairs": [],
+            "RightBodyPairs": []
+          }
+        },
+        "listening": {
+          "samples": 241,
+          "collisionMax": {
+            "LeftFacePairs": 0,
+            "LeftBodyPairs": 0,
+            "RightFacePairs": 0,
+            "RightBodyPairs": 0
+          },
+          "minFingerToLipVerticalClearanceM": {
+            "Left": 0.7046,
+            "Right": 0.7087
+          },
+          "maxHeadWorldDeltaDegrees": 5.273,
+          "contactAtSeconds": {
+            "LeftFacePairs": [],
+            "LeftBodyPairs": [],
+            "RightFacePairs": [],
+            "RightBodyPairs": []
+          }
+        },
+        "talking": {
+          "samples": 212,
+          "collisionMax": {
+            "LeftFacePairs": 0,
+            "LeftBodyPairs": 0,
+            "RightFacePairs": 0,
+            "RightBodyPairs": 0
+          },
+          "minFingerToLipVerticalClearanceM": {
+            "Left": 0.6992,
+            "Right": 0.6909
+          },
+          "maxHeadWorldDeltaDegrees": 8.987,
+          "contactAtSeconds": {
+            "LeftFacePairs": [],
+            "LeftBodyPairs": [],
+            "RightFacePairs": [],
+            "RightBodyPairs": []
+          }
+        },
+        "nod": {
+          "samples": 193,
+          "collisionMax": {
+            "LeftFacePairs": 0,
+            "LeftBodyPairs": 0,
+            "RightFacePairs": 0,
+            "RightBodyPairs": 0
+          },
+          "minFingerToLipVerticalClearanceM": {
+            "Left": 0.6893,
+            "Right": 0.7083
+          },
+          "maxHeadWorldDeltaDegrees": 15.097,
+          "contactAtSeconds": {
+            "LeftFacePairs": [],
+            "LeftBodyPairs": [],
+            "RightFacePairs": [],
+            "RightBodyPairs": []
+          }
+        },
+        "shrug": {
+          "samples": 231,
+          "collisionMax": {
+            "LeftFacePairs": 0,
+            "LeftBodyPairs": 0,
+            "RightFacePairs": 0,
+            "RightBodyPairs": 0
+          },
+          "minFingerToLipVerticalClearanceM": {
+            "Left": 0.6488,
+            "Right": 0.6034
+          },
+          "maxHeadWorldDeltaDegrees": 10.991,
+          "contactAtSeconds": {
+            "LeftFacePairs": [],
+            "LeftBodyPairs": [],
+            "RightFacePairs": [],
+            "RightBodyPairs": []
+          }
+        }
+      }
+    }
+  }
+}

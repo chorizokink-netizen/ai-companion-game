@@ -10,6 +10,7 @@ import {makeBootPosters} from './scripts/boot-posters.mjs';
 import {callPosterFiles,rocketboxPosterFiles} from './src/call-poster.js';
 import {compactTalkingHead} from './scripts/compact-talkinghead.mjs';
 import {callHairstyles} from './src/call-hair-catalog.js';
+import {mocapPaths} from './src/call-mocap.js';
 import {idleAssetPaths,idleCupPath} from './src/call-idle-catalog.js';
 import {callBackdrop,callRooms} from './src/call-backdrop.js';
 import {callTops as availableCallTops} from './src/call-top-options.js';
@@ -119,6 +120,16 @@ function offlineRelease() {
         const sha=digest(bytes);
         modelHashes[idleAnims[path]=path+'?v='+sha.slice(0,12)]=sha;
       }
+      const callMocap={};
+      for(const path of mocapPaths){
+        const bytes=await readFile(resolve(out,path));
+        if(bytes.length>150_000||bytes.length<20||bytes.readUInt32LE(0)!==0x46546c67)throw Error('Invalid motion clip: '+path);
+        const gltf=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());
+        if(gltf.meshes?.length||gltf.animations?.length!==1||
+          gltf.animations[0].channels.some(channel=>channel.target.path!=='rotation'))throw Error('Expected rotation-only motion: '+path);
+        const sha=digest(bytes);
+        modelHashes[callMocap[path]=path+'?v='+sha.slice(0,12)]=sha;
+      }
       const callModels={},rocketboxModels={},rocketboxHashes={};
       for(const sex of ['female','male']){
         const file='avatars/'+(sex==='male'?'marko':'mira')+'.glb', path=resolve(out,file);
@@ -193,7 +204,7 @@ function offlineRelease() {
       const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,rocketboxModels,callBackdrops,callTops,callHair,callPosters,idleAnims,voiceId})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,rocketboxModels,callBackdrops,callTops,callHair,callPosters,idleAnims,callMocap,voiceId})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);
@@ -215,7 +226,11 @@ function talkingHeadRendererOptions(){
   return {name:'talkinghead-renderer-options',enforce:'pre',transform(code,id){
     if(!id.replaceAll('\\','/').includes('/@met4citizen/talkinghead/modules/talkinghead.mjs'))return;
     if(!code.includes(target)||!environment.test(code)||!code.includes('await loader.loadAsync( avatar.url, onprogress )'))throw Error('TalkingHead renderer options need review after dependency upgrade');
-    return {code:code.replace(target,"new THREE.WebGLRenderer({ antialias: this.opt.modelAntialias !== false, alpha: this.opt.modelAlpha !== false, powerPreference: 'high-performance' })")
+    const audioStart="source.start( this.audioCtx.currentTime + delay/1000);";
+    if(!code.includes(audioStart))throw Error('TalkingHead audio-clock hook needs review after dependency upgrade');
+    return {code:code.replace(audioStart,
+        "const callAudioAt=this.audioCtx.currentTime+delay/1000; source.start(callAudioAt); this.onCallAudioStart?.(audio,callAudioAt);")
+      .replace(target,"new THREE.WebGLRenderer({ antialias: this.opt.modelAntialias !== false, alpha: this.opt.modelAlpha !== false, powerPreference: 'high-performance' })")
       .replace('await loader.loadAsync( avatar.url, onprogress )',
         "avatar.gltf ?? await loader.loadAsync(avatar.url, onprogress)")
       .replace(environment,block=>"if (this.opt.modelEnvironment !== false) { "+block+" pmremGenerator.dispose(); }"),map:null};
@@ -223,6 +238,6 @@ function talkingHeadRendererOptions(){
 }
 // The public JSON is authoritative; embed it to avoid a call-start request.
 const roomLighting=JSON.parse(readFileSync(new URL('./public/backgrounds/lighting.json',import.meta.url),'utf8'));
-export default defineConfig({base:'./',define:{__CALL_BACKGROUND_LIGHTING__:JSON.stringify(roomLighting)},plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100,rollupOptions:{output:{manualChunks(id){
+export default defineConfig({base:'./',define:{__CALL_BACKGROUND_LIGHTING__:JSON.stringify(roomLighting)},plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],optimizeDeps:{exclude:['@met4citizen/talkinghead']},server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100,rollupOptions:{output:{manualChunks(id){
   if(/\/node_modules\/(three|@met4citizen\/talkinghead)\//.test(id))return 'avatar-engine';
 }}}}});

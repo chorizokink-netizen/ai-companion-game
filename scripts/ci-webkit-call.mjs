@@ -94,7 +94,7 @@ try{
      const state=window.callTest={camera:[],tracksStopped:0,recognizer:null,localSpoken:[],mouthFrames:[]};
      function recordMouth(){
        const probe=document.querySelector('[data-call-scene=true] canvas')?.__callMouthProbe;
-       if(probe?.source==='viseme')state.mouthFrames.push({viseme:probe.viseme,open:probe.open});
+       if(probe?.source==='viseme'||probe?.cue)state.mouthFrames.push({viseme:probe.viseme,open:probe.open,cue:probe.cue});
        requestAnimationFrame(recordMouth);
      }
      requestAnimationFrame(recordMouth);
@@ -171,7 +171,7 @@ try{
    const canvas=page.locator('.companion-canvas[data-call-scene=true][data-scene-ready=true] canvas');
    await expect(canvas).toBeVisible({timeout:45000});
 
-   await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-hand-visible').length>0,undefined,{timeout:10000});
+   await page.waitForFunction(()=>performance.getEntriesByName('tykho:greeting-smile-visible').length>0,undefined,{timeout:10000});
    await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.length)).toBeGreaterThan(0);
    if(screenshots)await page.waitForFunction(()=>document.querySelector('[data-call-scene] canvas')?.__callHeadFramed,undefined,{timeout:15000});
    await shot('clean');
@@ -187,9 +187,11 @@ try{
    const entered=await page.evaluate(()=>{
      const at=name=>performance.getEntriesByName(name)[0]?.startTime;
      const pick=at('test:avatar-pick');
-     return {waveMs:Math.round(at('tykho:wave-first-frame')-pick),visibleHandMs:Math.round(at('tykho:wave-hand-visible')-pick),speechFixtureMs:Math.round(at('fixture:first-speech')-pick)};
+     return {firstFrameMs:Math.round(at('tykho:avatar-first-frame')-pick),greetingSmileMs:Math.round(at('tykho:greeting-smile-visible')-pick),speechFixtureMs:Math.round(at('fixture:first-speech')-pick)};
    });
-   expect(entered.waveMs).toBeGreaterThan(0);
+   expect(entered.firstFrameMs).toBeGreaterThan(0);
+   expect(entered.greetingSmileMs).toBeGreaterThanOrEqual(entered.firstFrameMs);
+   expect(await page.evaluate(()=>performance.getEntriesByName('tykho:wave-hand-visible').length)).toBe(0);
    expect(entered.speechFixtureMs).toBeGreaterThan(0);
 
    await expect(menu).toHaveCount(0,{timeout:6000});
@@ -222,7 +224,10 @@ try{
    await expect(page.locator('[data-head-mood]')).toHaveAttribute('data-head-mood','surprised');
    await expect.poll(()=>audioStarts.length).toBeGreaterThanOrEqual(2);
    await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.some(frame=>frame.viseme==='aa'&&frame.open>.035))).toBe(true);
-   await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.some(frame=>frame.viseme==='PP'))).toBe(true);
+   await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.some(frame=>frame.viseme==='PP'&&frame.open>.035))).toBe(true).catch(async error=>{
+     const heard=await page.evaluate(()=>({cues:[...new Set(callTest.mouthFrames.map(f=>f.viseme+':'+(f.cue?.from??'—')+'/'+(f.cue?.to??'—')))],clock:document.querySelector('.talking-head-canvas')?.__callAudioClock}));
+     throw new Error('Expected native /m p b/ closure; rendered '+JSON.stringify(heard),{cause:error});
+   });
    await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:5000});
    await showMenu();
    await b('Увімкнути мікрофон').tap();
@@ -345,9 +350,9 @@ try{
    await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toHaveCount(0);
    await expect(b('Подзвонити знову')).toHaveCount(0);
    await expect(canvas).toBeVisible({timeout:20000});
-   await page.waitForFunction(()=>performance.getEntriesByName('tykho:wave-hand-visible').length>0,undefined,{timeout:10000});
-   const returnWaveMs=await page.evaluate(()=>Math.round(performance.getEntriesByName('tykho:wave-hand-visible')[0].startTime));
-   console.log(JSON.stringify({profile,avatar,...entered,returnWaveMs,audio:'HTTPS WAV fixture; local speech stub',recognition:serverMic?'WAV fallback fixture':'WebKit SpeechRecognition fixture'}));
+   await page.waitForFunction(()=>performance.getEntriesByName('tykho:greeting-smile-visible').length>0,undefined,{timeout:10000});
+   const returnSmileMs=await page.evaluate(()=>Math.round(performance.getEntriesByName('tykho:greeting-smile-visible')[0].startTime));
+   console.log(JSON.stringify({profile,avatar,...entered,returnSmileMs,audio:'HTTPS WAV fixture; local speech stub',recognition:serverMic?'WAV fallback fixture':'WebKit SpeechRecognition fixture'}));
    await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:6000});
    await expect(active).toHaveAttribute('data-call-connection','server-demo');
    expect(turns).toHaveLength(4);

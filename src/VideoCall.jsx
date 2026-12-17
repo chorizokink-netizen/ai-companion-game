@@ -108,7 +108,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const humanTimer=useRef(null);
  const [spokenCaption,setSpokenCaption]=useState(null), [spokenCount,setSpokenCount]=useState(0);
  const captionTiming=useRef(null);
- const [endNote,setEndNote]=useState(null);
+ const [endNote,setEndNote]=useState(null),[farewell,setFarewell]=useState(false);
+ const farewellTimer=useRef(null);
  const [declineCaption,setDeclineCaption]=useState(initialDecline);
  const rejectedBeforeCall=useRef(Boolean(initialDecline));
  const [voice,setVoice]=useState(initialState);
@@ -149,9 +150,12 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const callConfig=useRef(config);callConfig.current=config;
  current.current={t,language,safety,onUnderage};
  const portrait=portraitSource(avatar);
- function captionFor(text,lang,{crisis=false,crisisRegion=safety,reaction,continued=false,visible=false}={}){
+ function captionFor(text,lang,{crisis=false,crisisRegion=safety,reaction,continued=false,visible=false,opening=false}={}){
    const appearance=continued?captionRef.current?.reaction:null;
-   const value={text,lang,crisis,crisisRegion,visible,reaction:appearance??{...(reaction??callReaction('',text,{crisis})),id:++reactionId.current}};
+   const hasQuestion=!crisis&&text.includes('?');
+   const nextReaction=appearance?{...appearance,question:appearance.question||hasQuestion}
+     :{...(reaction??callReaction('',text,{crisis})),question:hasQuestion,opening,id:++reactionId.current};
+   const value={text,lang,crisis,crisisRegion,visible,reaction:nextReaction};
    captionRef.current=value;setCaption(value);
    if(!crisis&&(!audioAllowed.current||isCallMuted(outputRef.current)))captionBegin(text);
  }
@@ -234,14 +238,14 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const spoken=controller.current?.speak(text,{
      lang,...speechProfile(),companion:avatar.gender,
      onBoundary:index=>{if(!item.clock){head.current?.browserBoundary(index);captionBoundary(index)}},
-     onAudioClock(clock,durationMs,part){
+     onAudioClock(clock,durationMs,buffer,part){
        if(browserSpeech.current!==item)return;
        const normalized=normalizePiperUkrainian(text)||text;
        const waveText=part??normalized;
        const wordCount=value=>value.trim().split(/\s+/u).length;
        const previous=item.playedWords??0,length=wordCount(waveText),total=wordCount(normalized);
        item.playedWords=previous+length;
-       Object.assign(item,{clock,durationMs,text:waveText});
+       Object.assign(item,{clock,durationMs,buffer,text:waveText});
        if(item.caption)Object.assign(item.caption,{clock,durationMs,segment:part?{previous,length,total}:null});
        // The current WAV (not the whole reply) drives the existing head contract.
        head.current?.serverStart(item);
@@ -275,8 +279,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
          head.current?.browserStart(text,lang,item.at);
          opts.onStart?.();
        },
-       onAudioClock(clock,durationMs){
-         Object.assign(item,{clock,durationMs,track:opts.talkingHead,cues:opts.visemeCues});
+       onAudioClock(clock,durationMs,buffer){
+         Object.assign(item,{clock,durationMs,buffer,track:opts.talkingHead,cues:opts.visemeCues});
          if(item.caption)Object.assign(item.caption,{clock,durationMs});
          head.current?.serverStart(item);
          opts.onAudioClock?.(clock);
@@ -448,7 +452,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
                clearTimeout(deadline);
                sentences.push(event.text);
                const reaction=readReaction(event,callReaction(phrase,event.text,{opening,blocked:serverBlocked,crisis:serverCrisis}));
-               captionFor(sentences.join(' '),responseLang,{crisis:serverCrisis,reaction,continued:sentences.length>1});
+               captionFor(sentences.join(' '),responseLang,{crisis:serverCrisis,reaction,continued:sentences.length>1,opening});
              }
            },
            onViseme(value){if(valid())visemeRef.current=value},
@@ -500,7 +504,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      }
      if(opening&&c.night){line=nightOpening(line,lang);reaction={mood:'warm',gesture:'nod'};}
      c.previous=line;
-     captionFor(line,lang,{reaction,visible:opening||timing?.source==='text'});
+     captionFor(line,lang,{reaction,visible:opening||timing?.source==='text',opening});
      if(opening&&!head.current){
        const deadline=performance.now()+1550;
        while(!head.current&&valid()&&performance.now()<deadline)
@@ -521,7 +525,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    if(video.current)video.current.srcObject=null;
  }
  function stopCall(){
-   stopDecline();clearTimeout(menuTimer.current);clearTimeout(humanTimer.current);captionTiming.current=null;
+   stopDecline();clearTimeout(farewellTimer.current);clearTimeout(menuTimer.current);clearTimeout(humanTimer.current);captionTiming.current=null;
    ++generation.current;queued.current=null;request.current?.abort();request.current=null;
    visemeRef.current=null;captionRef.current=null;browserSpeech.current=null;head.current?.stop();stopSpeech();controller.current?.end();stopCamera();
    const c=call.current;call.current=null;
@@ -537,7 +541,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    setSpeechFallback(!!speechReady.current);
  }
  function startCall(){
-   stopCall();rejectedBeforeCall.current=false;setDeclineCaption(null);setEndNote(null);setHumanCaption('');setSpokenCaption(null);
+   stopCall();setFarewell(false);rejectedBeforeCall.current=false;setDeclineCaption(null);setEndNote(null);setHumanCaption('');setSpokenCaption(null);
    const target={...callConfig.current};
    const hour=new Date().getHours(),night=isNightCall(hour);
    call.current={night,startedAt:performance.now(),id:newCallId(),config:target,history:[],memory:defaultMemory(),turn:0,checkedUrl:'',offlineUrl:'',
@@ -551,7 +555,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    closeControls();setDiagnostics(false);cornerTap.current={at:-Infinity,count:0};cornerPointer.current=null;orbit.current=createCallOrbit();
    captionRef.current=null;setCaption(null);setInput('');setCameraError(false);setCamera('off');
    setConnection(target.url?'checking':'unset');setWaiting(false);setStreamTalking(false);setStarted(Date.now());
-   setWave(!night);setRoomHour(hour);setRoomStatus('ready');setScreen('active');
+   setWave(!night&&!rocketbox);setRoomHour(hour);setRoomStatus('ready');setScreen('active');
    if(target.url){
      void warmCall(target).catch(()=>{});
      if(night){
@@ -566,6 +570,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        },()=>{if(current()&&!startedCall.checkedUrl)setConnection('offline')});
      }
    }
+   head.current?.greet();
    void sendRef.current(hello[language],true);
  }
  function finish(){
@@ -573,9 +578,19 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const duration=callDuration(Date.now()-started);
    const options=speechProfile(), topic=call.current.farewellSafe?call.current.farewellTopic:null;
    const line=callFarewell(language,avatar.gender,topic);
+   const outgoing=rocketbox&&picture.current?.querySelector('[data-avatar-ready="true"]')?head.current:null;
    stopCall();setEndNote({duration,line});setHumanCaption('');setSpokenCaption(null);
+   if(outgoing){
+     setFarewell(true);
+     outgoing.farewell();
+     farewellTimer.current=setTimeout(()=>{outgoing.browserEnd();setFarewell(false);},3200);
+   }
    if(options.volume>0){
-     unlockCallVoice();speakLine(line,language,{...options,companion:avatar.gender});
+     unlockCallVoice();
+     speakLine(line,language,{...options,companion:avatar.gender,
+       onStart:()=>outgoing?.browserStart(line,language),
+       onBoundary:index=>outgoing?.browserBoundary(index),
+       onEnd:()=>outgoing?.browserEnd(),onError:()=>outgoing?.browserEnd()});
    }
    closeControls();setCaption(null);setInput('');setCamera('off');setWaiting(false);setStreamTalking(false);setSettings(false);setWave(false);setScreen('ended');
  }
@@ -603,7 +618,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      onInterrupt:()=>{markActivity();head.current?.stop();request.current?.abort()}
    });
    if(!initialDecline)startCall();
-   const stopOnPageHide=event=>{stopCall();if(event.persisted){setCaption(null);setInput('');setScreen('ended');setCamera('off')}};
+   const stopOnPageHide=event=>{stopCall();if(event.persisted){setFarewell(false);setCaption(null);setInput('');setScreen('ended');setCamera('off')}};
    const restore=event=>{if(event.persisted&&mounted.current&&!rejectedBeforeCall.current)startCall()};
    const hideCamera=()=>{if(document.visibilityState==='hidden'){if(!call.current){stopDecline();stopSpeech()}stopCamera();setCamera('off');controller.current?.setMicrophone(false)}};
    window.addEventListener('pagehide',stopOnPageHide);window.addEventListener('pageshow',restore);
@@ -730,7 +745,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  function typed(e){e.preventDefault();const text=input.trim().slice(0,800);if(!text)return;activateAudio();void sendRef.current(text,false,{source:'text'});setInput('');setTyping(false);showControls()}
  const phase=voice.speaking||streamTalking?'speaking':(voice.listening||voice.microphone)?'listening':'idle';
  const reaction=caption?.reaction;
- const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,startedAt:call.current?.startedAt,speechPending:now=>now<(browserSpeech.current?.pendingUntil??0)||Boolean(call.current?.humanSpeaking),top:rocketbox?'tee':top,onTopChange,onTopError,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,waiting,streamTalking,top,topSex,rocketbox,started]);
+ const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,farewell,startedAt:call.current?.startedAt,speechPending:now=>now<(browserSpeech.current?.pendingUntil??0)||Boolean(call.current?.humanSpeaking),top:rocketbox?'tee':top,onTopChange,onTopError,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,farewell,waiting,streamTalking,top,topSex,rocketbox,started]);
  const connectionText={unset:copy[4],offline:copy[5],'server-demo':copy[6],checking:copy[7],online:copy[3]}[connection];
  const fallbackSrc=screen==='active'||declineCaption?wardrobePortrait(avatar,top,choice?.id,roomHour,room):portrait;
  const fallback=<img className="scene-startup-portrait call-portrait"
@@ -741,7 +756,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const closeSettings=()=>{setSettings(false);requestAnimationFrame(()=>settingsButton.current?.focus({preventScroll:true}))};
  return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} data-call-light={isNightCall(roomHour)?'night':'normal'} aria-label={t('Відеодзвінок')}>
    <div className="video-call-picture" ref={picture}>
-    {screen==='active'?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} hairstyle={rocketbox?null:choice} onHairStatus={onHairStatus} room={room} roomHour={roomHour} onRoomStatus={onRoomStatus} rocketbox={rocketbox}/></Suspense></SceneGuard>:fallback}
+    {(screen==='active'||farewell)?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} hairstyle={rocketbox?null:choice} onHairStatus={onHairStatus} room={room} roomHour={roomHour} onRoomStatus={onRoomStatus} rocketbox={rocketbox}/></Suspense></SceneGuard>:fallback}
     {screen==='active'&&<button ref={surface} type="button" className="video-call-surface" aria-label={controlsLabel}
      aria-expanded={controls} aria-controls={controls?'clean-call-controls':undefined}
      onPointerDown={surfaceDown} onPointerMove={surfaceMove} onPointerUp={e=>surfaceEnd(e)}

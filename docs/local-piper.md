@@ -10,7 +10,7 @@ WebKit у тестовому середовищі не надав WebGPU-ада�
 
 ## Контракт для міміки
 
-На початку кожного WAV застосунок подає чинний `serverStart({text, lang, clock, durationMs})`: `clock()` повертає секунди цього WAV, `durationMs` — його тривалість, а `text` — саме озвучений, нормалізований фрагмент. `readSpeechLevel()` і далі дає амплітуду PCM. Час прив’язаний до джерела Web Audio, оцінка візем приблизна. Відеодзвінок отримує один початок і кінець на всю репліку; зупинка прибирає активний і ще не відтворені WAV. Файли аватарів не змінені.
+На початку кожного WAV застосунок подає чинний `serverStart({text, lang, clock, durationMs, buffer})`: `clock()` повертає секунди цього WAV, `durationMs` — його тривалість, `buffer` — декодований PCM для аналізу артикуляції, а `text` — озвучений фрагмент. `readSpeechLevel()` і далі дає амплітуду PCM. Час прив’язаний до джерела Web Audio, оцінка візем приблизна. Відеодзвінок отримує один початок і кінець на всю репліку; зупинка прибирає активний і ще не відтворені WAV. Файли аватарів не змінені.
 
 Відтворення артефактів: `node scripts/prepare-local-piper.mjs --common-only` для коротких WAV; `python scripts/pack-piper-weights.py public/voice/uk_UA-ukrainian_tts-medium.onnx public/voice/uk_UA-ukrainian_tts-medium-q8.onnx` для моделі.
 

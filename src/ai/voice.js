@@ -220,7 +220,7 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale
       timer=setTimeout(finish,buffer.duration*1000/rateScale+1250);
       onStart?.();
       // Report source-audio time so visemes keep their original timestamps.
-      onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*rateScale,buffer.duration*1000);
+      onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*rateScale,buffer.duration*1000,buffer);
     }catch{
       if(playback!==task)return;
       task.cancel();
@@ -331,9 +331,9 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
             }
             if(playback!==task)return;
             performance.mark('tykho:local-voice-chunk',{detail:{index,durationMs:buffer.duration*1000}});
-            // The first two callback args keep the existing WAV contract. The
-            // optional text is for this WAV's independent TalkingHead timeline.
-            onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*rateScale,buffer.duration*1000,text,index);
+            // Keep the clock, duration and decoded PCM used by the face.
+            // The fourth arg is the text for this clip's own timing.
+            onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*rateScale,buffer.duration*1000,buffer,text);
           }catch(error){release?.();throw error}
         });
       }
