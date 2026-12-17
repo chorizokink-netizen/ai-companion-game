@@ -236,7 +236,9 @@ try{
    await expect.poll(()=>audioStarts.length).toBeGreaterThanOrEqual(3);
    expect(new Set(turns.map(body=>body.callId)).size).toBe(1);
    expect(turns[2].history).toHaveLength(2);
-   expect(await page.evaluate(()=>callTest.localSpoken.length)).toBe(1);
+   const localSpoken=await page.evaluate(()=>callTest.localSpoken);
+   expect(localSpoken).toHaveLength(2); // Local opening and its farewell; the laptop voiced the next three lines.
+   expect(localSpoken[1]).toMatch(/бережи себе|тепло з тобою поговорити/u);
    await expect(active).toHaveAttribute('data-call-phase','speaking');
    await page.evaluate(serverMic=>serverMic?callTest.emitPCM(2,0):callTest.recognizer.onspeechstart(),serverMic);
    await expect(active).toHaveAttribute('data-call-phase','listening',{timeout:2200});
