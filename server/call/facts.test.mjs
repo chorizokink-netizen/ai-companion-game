@@ -1,3 +1,4 @@
+import {callSttPrompt} from './stt-hints.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createMemory} from '../memory.mjs';
@@ -124,4 +125,23 @@ test('speech recognizer may split the interview topic with an extra consonant wi
  const facts=utteranceFacts('Мене завтра спів Басіда. Автра спів Басіда.','uk');
  assert.match(recallCallValue('Хай, коли в мене спів без сіда, Оле спів без сіда!',facts,'uk'),/завтра/u);
  assert.equal(recallCallValue('Хай, коли в мене спів без сіда, Оле спів без сіда!',[],'uk'),undefined);
+});
+
+
+test('pet hints come only from an explicit first-person statement',()=>{
+ const db=createMemory();try{
+   const save=(message,updatedAt)=>db.add('one',utteranceFacts(message,'uk').map(x=>({...x,updatedAt})));
+   const hints=()=>callSttPrompt(db.callFacts('one'));
+   save('Мою кішку звати Луна.',10);
+   assert.match(hints(),/Луна/u);
+   for(const question of ['Сусідську кішку звати Зірка','Чи мою кішку звати Зірка','А чи мою кішку звати Зірка','Її кішку звати Зірка']){
+     assert.deepEqual(utteranceFacts(question,'uk'),[]);
+     save(question,20);
+   }
+   assert.match(hints(),/Луна/u);
+   assert.doesNotMatch(hints(),/Зірка/u);
+   save('Тепер мою кішку звати Зірка.',30);
+   assert.match(hints(),/Зірка/u);
+   assert.doesNotMatch(hints(),/Луна/u);
+ }finally{db.close()}
 });
