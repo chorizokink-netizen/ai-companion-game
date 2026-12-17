@@ -26,6 +26,7 @@ import {callTops,savedTop,saveTop,topGender,topLabels,validTop} from './call-top
 import {rocketboxTopAt, rocketboxTopKeys, rocketboxTopLabel, validRocketboxTop, saveRocketboxTop} from './rocketbox-wardrobe.js';
 import {fallbackPortrait,portraitSource,posterBackdrop,wardrobePortrait} from './call-poster.js';
 import {createCallOrbit} from './call-orbit.js';
+import {handheldRoom,handheldRoomLine,wantsRoomTour} from './call-handheld.js';
 import {personaFor} from '../shared/persona.mjs';
 import {browserCallFact,callReaction,nextSilencePrompt,readReaction,recallCallFact} from '../shared/call-life.mjs';
 import {serverRequest} from './ai/server.js';
@@ -101,7 +102,7 @@ const wardrobePreview=(gender,key)=>`${import.meta.env.BASE_URL}avatars/wardrobe
 
 export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='auto',onUnderage=noop,onSwitchAvatar,openingAudio=false,initialDecline=null,stopDecline=noop}){
  const [hairStyles,setHairStyles]=useState(()=>({female:savedHair('female'),male:savedHair('male')}));
- const [rooms,setRooms]=useState(()=>({female:savedCallRoom('female'),male:savedCallRoom('male')}));
+ const [rooms,setRooms]=useState(()=>({female:savedCallRoom('female',rocketbox?handheldRoom('female'):'default'),male:savedCallRoom('male',rocketbox?handheldRoom('male'):'default')}));
  const appliedRooms=useRef({...rooms});
  const [roomHour,setRoomHour]=useState(()=>new Date().getHours());
  const [roomStatus,setRoomStatus]=useState('ready');
@@ -495,6 +496,13 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      if(blocked){
        if(blocked.type==='underage'){stopCall();current.current.onUnderage();return}
        captionFor(blocked.reply,lang,{crisis:blocked.type==='crisis',reaction:callReaction(phrase,blocked.reply,{blocked:true,crisis:blocked.type==='crisis'})});if(blocked.type!=='crisis')captionBegin(blocked.reply);return;
+     }
+     if(!opening&&rocketbox&&wantsRoomTour(phrase)&&head.current?.showRoom?.()){
+       const line=(handheldRoomLine[lang]??handheldRoomLine.uk)[avatar.gender];
+       const reaction=callReaction(phrase,line);
+       captionFor(line,lang,{reaction,visible:true});
+       speakLocal(line,lang);
+       return;
      }
      const target={...callConfig.current};
      // A predictable night greeting works even with an older laptop server.

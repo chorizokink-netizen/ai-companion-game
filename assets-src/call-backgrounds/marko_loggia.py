@@ -11,6 +11,11 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
+# Optional low-budget real-time mesh export; the original Cycles workflow is unchanged.
+if '--handheld' in sys.argv:
+    sys.path.insert(0,str(Path(__file__).parent))
+    from export_handheld_rooms import HandheldExporter
+
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 OUT=Path(args[0] if args else '/tmp/marko-loggia')
 OUT.mkdir(parents=True,exist_ok=True)
@@ -121,13 +126,13 @@ def line(name,points,r,m,loop=False):
     o=bpy.data.objects.new(name,c);S.collection.objects.link(o);o.data.materials.append(m)
 
 def sphere(name,loc,scale,m):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=10,radius=1,location=loc)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=12 if '--handheld' in args else 16,ring_count=8 if '--handheld' in args else 10,radius=1,location=loc)
     o=attach(bpy.context.object,name,m);o.scale=scale
     for p in o.data.polygons:p.use_smooth=True
     return o
 
 def cyl(name,loc,r,h,m,axis='z'):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=24,radius=r,depth=h,location=loc)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=16 if '--handheld' in args else 24,radius=r,depth=h,location=loc)
     o=attach(bpy.context.object,name,m)
     if axis=='x':o.rotation_euler.y=math.pi/2
     if axis=='y':o.rotation_euler.x=math.pi/2
@@ -228,9 +233,10 @@ def sackpoint(theta,a):
     z=.45+.651*cs+.18*math.sin(a)*sn+.045*math.cos(6*a+theta)*sn**2
     z=max(.066,z)
     return (x,y,z)
-sec=64;rings=32
+sec,rings=(40,24) if '--handheld' in args else (64,32)
 vertices=[sackpoint(math.pi*i/rings,math.tau*j/sec) for i in range(rings+1) for j in range(sec)]
 faces=[(i*sec+j,i*sec+(j+1)%sec,(i+1)*sec+(j+1)%sec,(i+1)*sec+j) for i in range(rings) for j in range(sec)]
+if '--handheld' in args:faces=[face[::-1] for face in faces]
 mesh('Hand-profiled fabric sack with pleated shoulder',vertices,faces,sack,True)
 line('Lower stitched beanbag seam',[sackpoint(2.12,math.tau*i/96) for i in range(96)],.006,stitch,True)
 line('Upper outer beanbag welt',[sackpoint(math.pi*i/63,.38+.115*math.sin(math.pi*i/63)) for i in range(1,63)],.005,stitch)
@@ -293,6 +299,7 @@ cam.data.dof.focus_object=bpy.context.object;cam.data.dof.focus_object.name='Cal
 cam.data.dof.aperture_fstop=1.8;cam.data.dof.aperture_blades=9
 S.camera=cam
 
+handheld=HandheldExporter('loggia',OUT) if '--handheld' in args else None
 for mode in modes:
     evening=mode=='evening'
     S.view_settings.exposure=-.56 if evening else -.24
@@ -318,4 +325,9 @@ for mode in modes:
     S['Call room']='Marko loggia'
     S['Time preset']=mode
     S.render.filepath=str(OUT/(f'marko-loggia-{mode}'+('-preview' if preview else '')+'.png'))
-    bpy.ops.render.render(write_still=True)
+    if handheld:
+        handheld.bake(mode)
+    else:
+        bpy.ops.render.render(write_still=True)
+
+if handheld:handheld.write()
