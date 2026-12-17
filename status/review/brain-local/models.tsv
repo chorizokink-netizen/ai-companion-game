@@ -1,0 +1,4 @@
+qwen25-05	Qwen/Qwen2.5-0.5B-Instruct-GGUF	9217f5db79a29953eb74d5343926648285ec7e67	qwen2.5-0.5b-instruct-q4_k_m.gguf	491400032
+qwen25-15	Qwen/Qwen2.5-1.5B-Instruct-GGUF	91cad51170dc346986eccefdc2dd33a9da36ead9	qwen2.5-1.5b-instruct-q4_k_m.gguf	1117320736
+qwen3-06	unsloth/Qwen3-0.6B-GGUF	50968a4468ef4233ed78cd7c3de230dd1d61a56b	Qwen3-0.6B-Q4_K_M.gguf	396705472
+gemma3-1	ggml-org/gemma-3-1b-it-GGUF	f9c28bcd85737ffc5aef028638d3341d49869c27	gemma-3-1b-it-Q4_K_M.gguf	806058240

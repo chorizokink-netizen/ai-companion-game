@@ -8,6 +8,9 @@ import {createVoiceCall} from './ai/voice-call.js';
 import {callAcknowledgments,createCallAcknowledgmentPicker} from './ai/call-acknowledgment.mjs';
 import {playCallAcknowledgment,primeCallAcknowledgments,readyCallAcknowledgments} from './ai/call-acknowledgment-audio.js';
 import {choosePiperStyle} from './ai/piper-style.mjs';
+import {callBrainBackend,callBrainEnabled,callBrainStatus,generateCallBrain,subscribeCallBrain,warmCallBrain,CALL_BRAIN_DOWNLOAD_MB} from './ai/call-brain-local.js';
+import {brainTurnMessages,callBrainTurnBudget,nextBrainHistory,readGeneratedCallLine,shouldGenerateCallBrain} from './ai/call-brain-dialog.mjs';
+import {brainFactPrompt,brainFactsFrom,brainMemoryPreference,brainMemorySlot,readBrainFacts,recallBrainFact,recentBrainFacts,rememberBrainFacts,selectedBrainFacts} from './ai/call-brain-memory.mjs';
 import {prefetchLocalGreeting,warmLocalPiper} from './ai/local-piper.js';
 import {normalizePiperUkrainian} from './ai/piper-uk-text.mjs';
 import {transcribeCallWav} from './ai/call-stt.js';
@@ -51,6 +54,7 @@ const localFactSlot='tykho:call-memory-fact';
 const localPreference='tykho:call-memory-browser';
 function loadLocalFact(){try{return JSON.parse(localStorage.getItem(localFactSlot))}catch{return null}}
 function useLocalMemory(){try{return localStorage.getItem(localPreference)!=='off'}catch{return true}}
+function useBrainMemory(){try{return localStorage.getItem(brainMemoryPreference)==='on'}catch{return false}}
 function serverMemorySlot(url){return 'tykho:call-memory-server:'+url}
 function rememberOnServer(url){try{return !!url&&localStorage.getItem(serverMemorySlot(url))==='on'}catch{return false}}
 const memoryLabels={
@@ -59,6 +63,10 @@ const memoryLabels={
  en:['Remember short details in this browser','Remember on the connected server','Clear browser memory','Delete all remembered facts on this server','Memory cleared','Could not clear memory','Only short details are saved, not the call transcript.'],
 };
 const noop=()=>{};
+const brainLabels={
+ uk:{title:'ШІ на пристрої',download:'Завантажити модель',loading:'Модель завантажується. Поки відповідає локальний діалог.',ready:'Модель готова. Текст не залишає пристрій.',error:'Модель поки недоступна. Локальний діалог працює.',idle:'Експериментальний режим. Модель працює без мережі після завантаження.'},
+ en:{title:'On-device AI',download:'Download model',loading:'Downloading the model. Local dialogue still works.',ready:'Model ready. Conversation text stays on this device.',error:'The model is unavailable. Local dialogue still works.',idle:'One download, then the model works offline.'},
+};
 const speechNotice={
  uk:['Якщо розпізнавання Safari недоступне, після ввімкнення мікрофона короткі уривки голосу йдуть на твій сервер для розпізнавання.','Розпізнавання голосу на твоєму сервері'],
  pl:['Gdy rozpoznawanie Safari jest niedostępne, po włączeniu mikrofonu krótkie fragmenty głosu trafiają na Twój serwer w celu rozpoznania.','Rozpoznawanie mowy na Twoim serwerze'],
@@ -110,6 +118,10 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const hairLabel=hairPickerCopy(language)[0];
  const copy=localCopy[language]??localCopy.uk, safety=safetyRegion(region,navigator.languages);
  const memoryCopy=memoryLabels[language]??memoryLabels.uk;
+ const brainCopy=brainLabels[language]??brainLabels.uk;
+ const [brainStatus,setBrainStatus]=useState(callBrainStatus), [brainTerms,setBrainTerms]=useState(false);
+ useEffect(()=>subscribeCallBrain(()=>setBrainStatus(callBrainStatus())),[]);
+ const warmAfterFace=useRef(false);
  const [screen,setScreen]=useState(initialDecline?'ended':'active'),[started,setStarted]=useState(Date.now);
  const [output,setOutput]=useState(()=>readCallOutput(window.localStorage));
  const outputRef=useRef(output);outputRef.current=output;
@@ -143,7 +155,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const [camera,setCamera]=useState('off'),[cameraError,setCameraError]=useState(false);
  const [input,setInput]=useState(''),[caption,setCaption]=useState(null),[waiting,setWaiting]=useState(false);
  const [settings,setSettings]=useState(false),[formStatus,setFormStatus]=useState(null);
- const [config,setConfig]=useState(()=>{const url=readUrl();return {url,token:'',remember:rememberOnServer(url),browserMemory:useLocalMemory()}});
+ const [config,setConfig]=useState(()=>{const url=readUrl();return {url,token:'',remember:rememberOnServer(url),browserMemory:useLocalMemory(),brainMemory:useLocalMemory()&&useBrainMemory()}});
  const [memoryStatus,setMemoryStatus]=useState(null);
  const lastSummary=useRef(null),reactionId=useRef(0);
  const [connection,setConnection]=useState(()=>config.url?'checking':'unset');
@@ -184,6 +196,10 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  }
  function onHead(next){
    head.current=next;
+   if(next&&!warmAfterFace.current&&language==='uk'&&!callConfig.current.url){
+     warmAfterFace.current=true;
+     void warmCallBrain({allowDownload:true,wifiOnly:true}).catch(()=>{});
+   }
    const item=browserSpeech.current;
    if(item?.clock)next?.serverStart(item);
    else if(item?.at)next?.browserStart(item.text,item.lang,item.at,item.faceMood,!item.filler);
@@ -550,13 +566,40 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      if(!valid())return;
      const sensitive=!opening&&(['flirt','hostility'].includes(dialogueIntent(phrase))||
        /(?:ти (?:людина|ш[іi]|бот)|чи ти справжн|ніхто крім тебе|(?:тільки|лише) ти мене розумієш|ти єдина людина)/iu.test(phrase));
-     let line,reaction;
+     let line,reaction,usedBrain=false;
      if(lang==='uk'&&!sensitive){
        c.localActive=!target.url||c.offlineUrl===target.url;
+       const profile=c.localDialogue.profile();
+       const now=Date.now(),useBrainFacts=!opening&&!target.url;
+       const picked=useBrainFacts?selectedBrainFacts(c.brainFacts,phrase,now):[];
+       const recall=useBrainFacts?recallBrainFact(phrase,picked):'';
+       const eligible=!opening&&!target.url&&!recall&&shouldGenerateCallBrain(phrase,profile);
        const resolved=opening?c.localDialogue.greeting(c.browserFact):c.localDialogue.reply(phrase);
        ({text:line,reaction}=resolved);
        if(opening)reaction=callReaction('',line,{opening:true});
-       if(!opening){setWave(false);rememberLocal(c,phrase);}
+       if(!opening){
+         setWave(false);
+         if(recall){line=recall;reaction=callReaction(phrase,line);}
+         if(eligible&&callBrainStatus()==='ready'){
+           const timeoutMs=callBrainTurnBudget(callBrainBackend());
+           const localSignal=AbortSignal.any([attempt.signal,AbortSignal.timeout(timeoutMs)]);
+           const messages=brainTurnMessages({cast:avatar.gender,phrase,history:c.brainHistory,name:profile.name,fact:c.browserFact,details:brainFactPrompt(picked),remember:target.browserMemory});
+           let generated;
+           try{generated=await generateCallBrain(messages,{signal:localSignal,timeoutMs})}catch{}
+           if(!valid())return;
+           const safe=readGeneratedCallLine(generated,{phrase,unsafe:value=>!!safetyFor(value,'uk',safety)});
+           if(safe){line=safe;reaction=callReaction(phrase,safe);usedBrain=true;}
+         }
+         if(useBrainFacts){
+           const fresh=brainFactsFrom(phrase,now);
+           if(fresh.length){
+             c.brainFacts=recentBrainFacts([...fresh,...c.brainFacts],now);
+             if(target.brainMemory)rememberBrainFacts(localStorage,c.brainFacts,now);
+           }
+         }
+         if(eligible)c.brainHistory=nextBrainHistory(c.brainHistory,phrase,line);
+         rememberLocal(c,phrase);
+       }
      }else{
        c.localActive=false;
        const remembered=opening&&callConfig.current.browserMemory?recallCallFact(c.browserFact,lang):'';
@@ -568,6 +611,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      }
      if(opening&&c.night){line=nightOpening(line,lang);reaction={mood:'warm',gesture:'nod'};}
      c.previous=line;
+     if(!opening)performance.mark(usedBrain?'tykho:brain-turn':'tykho:local-dialogue-turn');
      captionFor(line,lang,{reaction,visible:opening||timing?.source==='text',opening});
      if(opening&&!head.current){
        const deadline=performance.now()+1550;
@@ -611,7 +655,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    stopCall();setFarewell(false);rejectedBeforeCall.current=false;setDeclineCaption(null);setEndNote(null);setHumanCaption('');setSpokenCaption(null);
    const target={...callConfig.current};
    const hour=new Date().getHours(),night=isNightCall(hour);
-   call.current={night,startedAt:performance.now(),id:newCallId(),config:target,history:[],memory:defaultMemory(),turn:0,checkedUrl:'',offlineUrl:'',
+   call.current={night,startedAt:performance.now(),id:newCallId(),config:target,history:[],brainHistory:[],brainFacts:target.brainMemory?readBrainFacts(localStorage):[],memory:defaultMemory(),turn:0,checkedUrl:'',offlineUrl:'',
      localDialogue:createLocalDialogue(avatar.gender,window.localStorage,target.browserMemory),localActive:false,
      browserFact:target.browserMemory?loadLocalFact():null,lastActivity:performance.now(),lastPrompt:-Infinity,promptCount:0,quiet:false,humanSpeaking:false,pickAck:createCallAcknowledgmentPicker()};
    controller.current?.accept({microphone:false});
@@ -758,10 +802,12 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    let url;
    try{url=normaliseCallUrl(form.get('url'))}catch{setFormStatus(copy[8]);return}
    const updated={url,token:String(form.get('token')??'').trim().slice(0,512),
-     remember:!!url&&form.has('remember'),browserMemory:form.has('browserMemory')};
+     remember:!!url&&form.has('remember'),browserMemory:form.has('browserMemory'),brainMemory:form.has('browserMemory')&&form.has('brainMemory')};
    try{
      if(url)localStorage.setItem(serverMemorySlot(url),updated.remember?'on':'off');
      localStorage.setItem(localPreference,updated.browserMemory?'on':'off');
+     localStorage.setItem(brainMemoryPreference,updated.brainMemory?'on':'off');
+     if(!updated.brainMemory)localStorage.removeItem(brainMemorySlot);
      if(!updated.browserMemory){localStorage.removeItem(localFactSlot);localStorage.removeItem(localNameSlot);}
    }catch{}
    setMemoryStatus(null);
@@ -774,8 +820,12 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    speechReady.current=null;setSpeechFallback(false);
    const c=call.current;
    if(c){
-     if(c.config.url!==updated.url||c.config.token!==updated.token||c.config.remember!==updated.remember){c.id=newCallId();c.history=[];c.memory=defaultMemory()}
-     if(c.config.browserMemory!==updated.browserMemory)c.localDialogue=createLocalDialogue(avatar.gender,window.localStorage,updated.browserMemory);
+     if(c.config.url!==updated.url||c.config.token!==updated.token||c.config.remember!==updated.remember){c.id=newCallId();c.history=[];c.brainHistory=[];c.memory=defaultMemory()}
+     if(c.config.browserMemory!==updated.browserMemory){
+       c.localDialogue=createLocalDialogue(avatar.gender,window.localStorage,updated.browserMemory);
+       c.browserFact=updated.browserMemory?loadLocalFact():null;c.brainHistory=[];
+     }
+     if(c.config.brainMemory!==updated.brainMemory||c.config.browserMemory!==updated.browserMemory||c.config.url!==updated.url)c.brainFacts=[];
      c.localActive=false;c.config=updated;c.checkedUrl='';c.offlineUrl='';c.browserFact=updated.browserMemory?loadLocalFact():null;
    }
    setConfig(updated);callConfig.current=updated;saveUrl(url);
@@ -799,9 +849,11 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        if(!target.url)return;
        await serverRequest(target,'/api/memory',{method:'DELETE'});
      }else{
+       request.current?.abort();
        localStorage.removeItem(localFactSlot);
        localStorage.removeItem(localNameSlot);
-       if(call.current){call.current.browserFact=null;call.current.localDialogue.clear();}
+       localStorage.removeItem(brainMemorySlot);
+       if(call.current){call.current.browserFact=null;call.current.brainHistory=[];call.current.brainFacts=[];call.current.localDialogue.clear();}
      }
      setMemoryStatus(memoryCopy[4]);
    }catch{setMemoryStatus(memoryCopy[5])}
@@ -947,7 +999,24 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
       <label>{copy[1]}<input name="token" type="password" autoComplete="off" defaultValue={config.token} maxLength={512}/></label>
       <label className="call-memory-choice"><input name="browserMemory" type="checkbox" defaultChecked={config.browserMemory}/>{memoryCopy[0]}</label>
       <label className="call-memory-choice"><input name="remember" type="checkbox" defaultChecked={config.remember}/>{memoryCopy[1]}</label>
+      {language==='uk'&&!config.url&&<label className="call-memory-choice"><input name="brainMemory" type="checkbox" defaultChecked={config.brainMemory}/>Запам’ятовувати більше деталей між дзвінками</label>}
       <p>{memoryCopy[6]}</p>
+      {language==='uk'&&!config.url&&callBrainEnabled()&&<div className="call-brain-settings">
+       <strong>{brainCopy.title}</strong>
+       <p><a href={import.meta.env.BASE_URL+'gemma-model-notice.txt'} target="_blank" rel="noreferrer">Про модель і ліцензію</a></p>
+       <p role="status">{brainCopy[brainStatus]??brainCopy.idle}</p>
+       {brainStatus!=='ready'&&brainStatus!=='loading'&&<>
+        <label className="call-memory-choice"><input type="checkbox" checked={brainTerms} onChange={event=>setBrainTerms(event.target.checked)}/>
+          Погоджуюся з <a href="https://ai.google.dev/gemma/terms" rel="noreferrer" target="_blank">умовами Gemma</a> та <a href="https://ai.google.dev/gemma/prohibited_use_policy" rel="noreferrer" target="_blank">обмеженнями використання</a>.
+        </label>
+        <button type="button" disabled={!brainTerms} onClick={()=>void warmCallBrain({allowDownload:true,wifiOnly:false,acceptedTerms:true}).catch(()=>{})}>
+         {brainCopy.download} (до {CALL_BRAIN_DOWNLOAD_MB} МБ)
+        </button>
+        {brainStatus==='error'&&<button type="button" disabled={!brainTerms} onClick={()=>void warmCallBrain({allowDownload:true,wifiOnly:false,acceptedTerms:true,preferredBackend:'wasm'}).catch(()=>{})}>
+         Спробувати запасний режим WASM (окреме завантаження)
+        </button>}
+       </>}
+      </div>}
       <button type="button" onClick={()=>void forgetMemory(false)}>{memoryCopy[2]}</button>
       {config.url&&<button type="button" onClick={()=>void forgetMemory(true)}>{memoryCopy[3]}</button>}
       {memoryStatus&&<p role="status">{memoryStatus}</p>}

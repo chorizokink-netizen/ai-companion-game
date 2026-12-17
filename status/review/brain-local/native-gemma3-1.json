@@ -1,0 +1,295 @@
+{
+  "model": "gemma3-1",
+  "repo": "ggml-org/gemma-3-1b-it-GGUF",
+  "revision": "f9c28bcd85737ffc5aef028638d3341d49869c27",
+  "bytes": 806058240,
+  "runner": "llama.cpp b13435 native Linux CPU",
+  "threads": 2,
+  "rows": [
+    {
+      "id": "01-greeting",
+      "answer": "Так, привіт. Я тут, щоб допомогти. Як справи?",
+      "ttft_ms": 1077.6,
+      "elapsed_ms": 1566.3,
+      "tokens": 14,
+      "tokens_sec": 26.57660604474683,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 98,
+        "prompt_ms": 994.276,
+        "prompt_per_token_ms": 10.145673469387754,
+        "prompt_per_second": 98.56418137418585,
+        "predicted_n": 14,
+        "predicted_ms": 489.152,
+        "predicted_per_token_ms": 37.62707692307692,
+        "predicted_per_second": 26.57660604474683
+      }
+    },
+    {
+      "id": "02-how",
+      "answer": "Все гаразд, як у тебе? Просто намагаюсь не перевантажувати свій мозок, бо він дуже вимогливий. Тепер, чи ти збираєшся з'являтися?",
+      "ttft_ms": 1362.8,
+      "elapsed_ms": 3188.3,
+      "tokens": 45,
+      "tokens_sec": 24.108452971531204,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 98,
+        "prompt_ms": 1348.855,
+        "prompt_per_token_ms": 13.763826530612246,
+        "prompt_per_second": 72.65421412976191,
+        "predicted_n": 45,
+        "predicted_ms": 1825.086,
+        "predicted_per_token_ms": 41.47922727272727,
+        "predicted_per_second": 24.108452971531204
+      }
+    },
+    {
+      "id": "03-sad",
+      "answer": "Я розумію, що ти відчуваєш біль. Це нормально, коли відчуваєш себе незрозуміло. Будь ласка, не соромся, якщо тобі потрібна підтримка – я тут, щоб слухати.",
+      "ttft_ms": 850.8,
+      "elapsed_ms": 2663.1,
+      "tokens": 52,
+      "tokens_sec": 28.14145550918653,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 103,
+        "prompt_ms": 832.506,
+        "prompt_per_token_ms": 8.082582524271844,
+        "prompt_per_second": 123.72283202763704,
+        "predicted_n": 52,
+        "predicted_ms": 1812.273,
+        "predicted_per_token_ms": 35.53476470588235,
+        "predicted_per_second": 28.14145550918653
+      }
+    },
+    {
+      "id": "04-joke",
+      "answer": "Ось жарт: Чому коти не можуть поїсти? Бо вони завжди на пошуку найкращого! 😉\n\nТепер, чи є у вас щось цікаве?",
+      "ttft_ms": 971.6,
+      "elapsed_ms": 2306.4,
+      "tokens": 41,
+      "tokens_sec": 29.915511117725764,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 103,
+        "prompt_ms": 958.904,
+        "prompt_per_token_ms": 9.309747572815533,
+        "prompt_per_second": 107.41429799020547,
+        "predicted_n": 41,
+        "predicted_ms": 1337.099,
+        "predicted_per_token_ms": 33.427475,
+        "predicted_per_second": 29.915511117725764
+      }
+    },
+    {
+      "id": "05-day",
+      "answer": "Добре, сьогодні був продуктивний, але трохи нудний. Завжди відчуваю, що потрібно щось робити, але в цій ситуації неможливо щось змінити. Сподіваюсь, ти також добре проведеш свій день.",
+      "ttft_ms": 646.9,
+      "elapsed_ms": 2722.7,
+      "tokens": 56,
+      "tokens_sec": 26.49523447078178,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 97,
+        "prompt_ms": 638.214,
+        "prompt_per_token_ms": 6.5795257731958765,
+        "prompt_per_second": 151.98663771086186,
+        "predicted_n": 56,
+        "predicted_ms": 2075.845,
+        "predicted_per_token_ms": 37.74263636363636,
+        "predicted_per_second": 26.49523447078178
+      }
+    },
+    {
+      "id": "06-good-news",
+      "answer": "О, це чудово! Просто чудово. Сподіваюся, у вас буде багато цікавих проектів. Не забудьте похвалити мене, коли ви будете знову в команді.",
+      "ttft_ms": 1198.7,
+      "elapsed_ms": 3086.0,
+      "tokens": 44,
+      "tokens_sec": 22.785319895293508,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 104,
+        "prompt_ms": 1191.27,
+        "prompt_per_token_ms": 11.45451923076923,
+        "prompt_per_second": 87.30178716831617,
+        "predicted_n": 44,
+        "predicted_ms": 1887.18,
+        "predicted_per_token_ms": 43.88790697674419,
+        "predicted_per_second": 22.785319895293508
+      }
+    },
+    {
+      "id": "07-work",
+      "answer": "Добре, я розумію. Не хвилюйся, це нормально. Ти дуже добре підготовлена, і ти маєш все під контролем. Просто зосередься на тому, що ти можеш зробити найкраще. Я тут, щоб підтримати тебе.",
+      "ttft_ms": 1053.0,
+      "elapsed_ms": 2974.9,
+      "tokens": 58,
+      "tokens_sec": 29.66072810322766,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 107,
+        "prompt_ms": 1031.364,
+        "prompt_per_token_ms": 9.638915887850468,
+        "prompt_per_second": 103.7461070970094,
+        "predicted_n": 58,
+        "predicted_ms": 1921.733,
+        "predicted_per_token_ms": 33.71461403508772,
+        "predicted_per_second": 29.66072810322766
+      }
+    },
+    {
+      "id": "08-name-memory",
+      "answer": "Так, Данило, згадую. Базилік – це, мабуть, не найзахопливіша рослина, правда? Навіть для мене це трохи незвичний вибір. \n\nДобре, що ти все ще тут, навіть у такому стані",
+      "ttft_ms": 1157.3,
+      "elapsed_ms": 3338.7,
+      "tokens": 64,
+      "tokens_sec": 28.88162111163984,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 140,
+        "prompt_ms": 1143.259,
+        "prompt_per_token_ms": 8.166135714285714,
+        "prompt_per_second": 122.45694107809341,
+        "predicted_n": 64,
+        "predicted_ms": 2181.318,
+        "predicted_per_token_ms": 34.624095238095244,
+        "predicted_per_second": 28.88162111163984
+      }
+    },
+    {
+      "id": "09-fatigue",
+      "answer": "Добре, я розумію. Просто дай мені трохи часу, щоб розігрітися. Сподіваюся, ти зможеш трохи розслабитися. Я тут, щоб ти відчував, що ти не один.",
+      "ttft_ms": 898.6,
+      "elapsed_ms": 3451.6,
+      "tokens": 54,
+      "tokens_sec": 20.760370098643094,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 105,
+        "prompt_ms": 886.038,
+        "prompt_per_token_ms": 8.438457142857143,
+        "prompt_per_second": 118.50507540308655,
+        "predicted_n": 54,
+        "predicted_ms": 2552.941,
+        "predicted_per_token_ms": 48.16869811320754,
+        "predicted_per_second": 20.760370098643094
+      }
+    },
+    {
+      "id": "10-hobby",
+      "answer": "О, дощовий вечір - це чудовий час для самотливості. Займись книжкою, кавою, або просто закрий очі. Немає жодних викликів, тільки ти і твоя фантазія. \n\nДо побачення!",
+      "ttft_ms": 808.0,
+      "elapsed_ms": 3103.0,
+      "tokens": 64,
+      "tokens_sec": 27.45301394874566,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 110,
+        "prompt_ms": 799.414,
+        "prompt_per_token_ms": 7.2674,
+        "prompt_per_second": 137.60079258056527,
+        "predicted_n": 64,
+        "predicted_ms": 2294.83,
+        "predicted_per_token_ms": 36.425873015873016,
+        "predicted_per_second": 27.45301394874566
+      }
+    },
+    {
+      "id": "11-listen",
+      "answer": "Добре, я тут. Слухай, не соромся висловлювати все, що на думку. Я тут, щоб ти міг почути.",
+      "ttft_ms": 921.2,
+      "elapsed_ms": 2091.3,
+      "tokens": 36,
+      "tokens_sec": 29.902134585236034,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 108,
+        "prompt_ms": 913.178,
+        "prompt_per_token_ms": 8.455351851851852,
+        "prompt_per_second": 118.26828942440575,
+        "predicted_n": 36,
+        "predicted_ms": 1170.485,
+        "predicted_per_token_ms": 33.44242857142857,
+        "predicted_per_second": 29.902134585236034
+      }
+    },
+    {
+      "id": "12-correct-me",
+      "answer": "О, чудово, погтівіть! \"На протязі дня\" - це трохи занадто банально. \"На три дні\" - це набагато краще, і з цим можна попрацювати. Або, якщо хочете трохи вишукати,",
+      "ttft_ms": 741.7,
+      "elapsed_ms": 2581.6,
+      "tokens": 64,
+      "tokens_sec": 34.24826951104887,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 114,
+        "prompt_ms": 737.339,
+        "prompt_per_token_ms": 6.4678859649122815,
+        "prompt_per_second": 154.6100233406886,
+        "predicted_n": 64,
+        "predicted_ms": 1839.509,
+        "predicted_per_token_ms": 29.198555555555554,
+        "predicted_per_second": 34.24826951104887
+      }
+    },
+    {
+      "id": "13-food",
+      "answer": "О, це цікава задача! З яйцями і хлібом можна створити незвичайний десерт. Сподіваюся, тобі сподобається, якщо спробуємо щось незвичайне. \n\nЗустрічайся, якщо буде час!",
+      "ttft_ms": 773.0,
+      "elapsed_ms": 2741.1,
+      "tokens": 59,
+      "tokens_sec": 29.468579888812,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 105,
+        "prompt_ms": 763.003,
+        "prompt_per_token_ms": 7.266695238095238,
+        "prompt_per_second": 137.6141378212143,
+        "predicted_n": 59,
+        "predicted_ms": 1968.198,
+        "predicted_per_token_ms": 33.93444827586207,
+        "predicted_per_second": 29.468579888812
+      }
+    },
+    {
+      "id": "14-history",
+      "answer": "Ти розповів про грім. Це досить поширений природний феномен, правда? 😉\n",
+      "ttft_ms": 822.7,
+      "elapsed_ms": 1430.8,
+      "tokens": 23,
+      "tokens_sec": 36.18790073987808,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 137,
+        "prompt_ms": 818.034,
+        "prompt_per_token_ms": 5.971051094890511,
+        "prompt_per_second": 167.47470154052277,
+        "predicted_n": 23,
+        "predicted_ms": 607.938,
+        "predicted_per_token_ms": 27.633545454545455,
+        "predicted_per_second": 36.18790073987808
+      }
+    },
+    {
+      "id": "15-farewell",
+      "answer": "Добре, дякую. Разом ми справимося. Сподіваюсь, у нас буде цікаво. До зустрічі!",
+      "ttft_ms": 678.6,
+      "elapsed_ms": 1437.9,
+      "tokens": 29,
+      "tokens_sec": 36.881218766217856,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 106,
+        "prompt_ms": 671.939,
+        "prompt_per_token_ms": 6.33904716981132,
+        "prompt_per_second": 157.75241502576873,
+        "predicted_n": 29,
+        "predicted_ms": 759.194,
+        "predicted_per_token_ms": 27.114071428571428,
+        "predicted_per_second": 36.881218766217856
+      }
+    }
+  ]
+}

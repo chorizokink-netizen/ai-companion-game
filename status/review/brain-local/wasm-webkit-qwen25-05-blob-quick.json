@@ -1,0 +1,69 @@
+{
+  "id": "qwen25-05",
+  "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "bytes": 491400032,
+  "profile": "Linux webkit Playwright iPhone 13; no physical phone",
+  "requested": "wasm",
+  "capabilities": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+    "screen": [
+      390,
+      664
+    ],
+    "gpu": false,
+    "adapter": false,
+    "adapterInfo": null,
+    "gpuError": null,
+    "isolated": false,
+    "simdRelaxed": "undefined",
+    "opfs": false
+  },
+  "rows": [
+    {
+      "id": "01-greeting",
+      "answer": "Привіт! Я мені чуєш.",
+      "ttft_ms": 5966,
+      "elapsed_ms": 6588,
+      "tokens": 14,
+      "tokens_sec": 18.18181818181818,
+      "chunks": 13,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 147,
+        "prompt_ms": 5820,
+        "prompt_per_token_ms": 39.59183673469388,
+        "prompt_per_second": 25.257731958762886,
+        "predicted_n": 14,
+        "predicted_ms": 715,
+        "predicted_per_token_ms": 55,
+        "predicted_per_second": 18.18181818181818
+      }
+    },
+    {
+      "id": "02-how",
+      "answer": "Я у тебе справи! Якщо у тебе жаль, я можу допомогти. Якщо у тебе жаль, я можу допомогти. Якщо у тебе жаль, я можу допомогти.",
+      "ttft_ms": 5352,
+      "elapsed_ms": 8400,
+      "tokens": 58,
+      "tokens_sec": 18.327968383289907,
+      "chunks": 57,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 145,
+        "prompt_ms": 5279,
+        "prompt_per_token_ms": 36.40689655172414,
+        "prompt_per_second": 27.467323356696344,
+        "predicted_n": 58,
+        "predicted_ms": 3110.001,
+        "predicted_per_token_ms": 54.56142105263158,
+        "predicted_per_second": 18.327968383289907
+      }
+    }
+  ],
+  "runtime": {
+    "load_ms": 2849,
+    "version": "b13358-08c00f2",
+    "wllamaWebGPU": false
+  }
+}

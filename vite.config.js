@@ -4,8 +4,10 @@ import sharp from 'sharp';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {readFileSync} from 'node:fs';
-import {readFile, readdir, rm, writeFile} from 'node:fs/promises';
-import {posix,resolve} from 'node:path';
+import {copyFile, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
+import {dirname,posix,resolve} from 'node:path';
+import {createRequire} from 'node:module';
+import {CALL_BRAIN_BACKENDS} from './src/ai/call-brain-model.mjs';
 import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
 import {makeBootPosters} from './scripts/boot-posters.mjs';
 import {callPosterFiles,rocketboxPosterFiles} from './src/call-poster.js';
@@ -19,6 +21,40 @@ import {callTops as availableCallTops} from './src/call-top-options.js';
 
 import {manifestPath as manifestUrl} from './src/model-manifest.js';
 
+const require=createRequire(import.meta.url);
+const brainOrtDir=dirname(require.resolve('onnxruntime-web',{
+  paths:[dirname(require.resolve('@huggingface/transformers'))],
+}));
+const brainOrtFiles=['mjs','wasm'].map(ext=>'ort-wasm-simd-threaded.asyncify.'+ext);
+async function buildOptionalBrain(out,buildAssets){
+  const workers=buildAssets.filter(path=>/^assets\/call-brain-local\.worker-/.test(path));
+  if(!workers.length) return null;
+  if(workers.length!==1)throw Error('Local brain worker must have one optional entry');
+  const runtime=resolve(out,'brain-runtime');
+  await mkdir(runtime,{recursive:true});
+  await Promise.all(brainOrtFiles.map(file=>copyFile(resolve(brainOrtDir,file),resolve(runtime,file))));
+  const wllamaDir=dirname(require.resolve('@wllama/wllama'));
+  const compatDir=dirname(require.resolve('@wllama/wllama-compat'));
+  const wllamaFiles=['wllama.wasm','wllama-compat.wasm'];
+  await copyFile(resolve(wllamaDir,'wasm/wllama.wasm'),resolve(runtime,wllamaFiles[0]));
+  await copyFile(resolve(compatDir,'wasm/wllama.wasm'),resolve(runtime,wllamaFiles[1]));
+  await copyFile(resolve(wllamaDir,'../LICENCE'),resolve(runtime,'Wllama-LICENSE'));
+  // Include notices with the exact distributed library version.
+  for(const name of ['LICENSE','ThirdPartyNotices.txt'])
+    await copyFile(resolve('assets-src','brain-runtime',name),resolve(runtime,name));
+  const tfDir=dirname(require.resolve('@huggingface/transformers'));
+  await copyFile(resolve(tfDir,'..','LICENSE'),resolve(runtime,'Transformers-LICENSE'));
+  const brainRuntimeMap={webgpu:brainOrtFiles,wasm:wllamaFiles};
+  return Object.fromEntries(await Promise.all(Object.entries(CALL_BRAIN_BACKENDS).map(async ([backend,data])=>{
+    const optional=[...workers,...brainRuntimeMap[backend].map(file=>'brain-runtime/'+file)];
+    const runtimeAssets=Object.fromEntries(await Promise.all(optional.map(async path=>[
+      path,createHash('sha256').update(await readFile(resolve(out,path))).digest('hex'),
+    ])));
+    const runtimeId=createHash('sha256').update(JSON.stringify(runtimeAssets)).digest('hex').slice(0,20);
+    return [backend,{...data,runtimeId,runtimeAssets}];
+  })));
+}
+
 function offlineRelease() {
   let out,root;
   return {
@@ -28,7 +64,8 @@ function offlineRelease() {
     async closeBundle() {
       const digest = data => createHash('sha256').update(data).digest('hex');
       const htmlPath=resolve(out,'index.html');
-      let html=await readFile(htmlPath);
+      let html=await readFile(htmlPath).catch(error=>{if(error.code!=='ENOENT')throw error});
+      if(!html)return; // Do not hide the original Rollup error if emit failed.
       const posters=await makeBootPosters(root);
       // The shell and its tiny binding code share the HTML response. The
       // main game, CSS, Three.js and all models stay off the consent path.
@@ -188,7 +225,10 @@ function offlineRelease() {
       const buildAssets = (await readdir(resolve(out, 'assets'), {recursive:true,withFileTypes:true}))
         .filter(entry => entry.isFile())
         .map(entry => (entry.parentPath ?? entry.path).slice(out.length + 1).replaceAll('\\','/') + '/' + entry.name);
-      const cachedAssets=buildAssets.filter(path=>!/^assets\/draco_/.test(path));
+      const brainModel=await buildOptionalBrain(out,buildAssets);
+      if(buildAssets.some(path=>/^assets\/ort-wasm-simd-threaded[.-].*\.wasm$/.test(path)))
+        throw Error('Optional Gemma WASM must not enter the PWA shell');
+      const cachedAssets=buildAssets.filter(path=>!/^assets\/draco_/.test(path)&&!Object.values(brainModel??{}).some(model=>Object.hasOwn(model.runtimeAssets,path)));
       // Serve a deterministic wire-compressed Basis binary even on static
       // hosts that don't negotiate compression for application/wasm.
       const basisBinary=cachedAssets.find(path=>/^assets\/basis_transcoder-.*\.wasm$/.test(path));
@@ -225,10 +265,10 @@ function offlineRelease() {
       ].join('')));
       await writeFile(htmlPath,html);
       const release = {
-        id: digest(Buffer.concat([html, manifest, Buffer.from(worker), Buffer.from(artHashes.join('')), Buffer.from(voiceId)])).slice(0,20),
+        id: digest(Buffer.concat([html, manifest, Buffer.from(worker), Buffer.from(artHashes.join('')), Buffer.from(voiceId),Buffer.from(JSON.stringify(brainModel))])).slice(0,20),
         shellHash: digest(html),
         manifestHash: digest(manifest), manifestUrl,
-        minimalModels, modelHashes, voiceAssets, voiceId, buildAssets:cachedAssets, avatars, callModels, rocketboxModels, rocketboxHashes, callPosters
+        minimalModels, modelHashes, voiceAssets, voiceId, brainModel, buildAssets:cachedAssets, avatars, callModels, rocketboxModels, rocketboxHashes, callPosters
       };
       await writeFile(workerPath, worker.replace('/* RELEASE */ null', JSON.stringify(release)));
     }
@@ -255,6 +295,13 @@ function talkingHeadRendererOptions(){
 // The public JSON is authoritative; embed it to avoid a call-start request.
 const roomLighting=JSON.parse(readFileSync(new URL('./public/backgrounds/lighting.json',import.meta.url),'utf8'));
 export default defineConfig({base:'./',define:{__CALL_BACKGROUND_LIGHTING__:JSON.stringify(roomLighting)},plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],
+  worker:{format:'es',rollupOptions:{output:{inlineDynamicImports:true,assetFileNames(asset){
+    // ORT embeds a fallback URL to this same binary. Reuse its lazy runtime
+    // path instead of quietly adding a second 21 MB file to the PWA shell.
+    return (asset.names??[asset.name]).some(name=>brainOrtFiles.includes(name))
+      ?'brain-runtime/[name][extname]':'assets/[name]-[hash][extname]';
+  }}}},
+
   // Dev must use the same GLTF injection as production instead of Vite's cached upstream loader.
   optimizeDeps:{exclude:['@met4citizen/talkinghead']},server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100,rollupOptions:{output:{manualChunks(id){
   if(/\/node_modules\/(three|@met4citizen\/talkinghead)\//.test(id))return 'avatar-engine';
