@@ -12,9 +12,9 @@ OUT = Path(sys.argv[-1])
 # Flat color swatches, selected individually in sRGB.
 PALETTES = {
     'forest': ('#1c4136', '#285344', '#132f2a'),
-    'linen': ('#dcd5c1', '#eee7d7', '#b0a38e'),
+    'linen': ('#d6c5a7', '#f4e4c9', '#a58c6c'),
     'charcoal': ('#2b333b', '#37434d', '#171d25'),
-    'check': ('#37434a', '#8e594f', '#c4b197'),
+    'check': ('#34444b', '#a07260', '#bbad8e'),
     'mira-lounge': ('#64536d', '#baa2b8', '#47374e'),
     'marko-lounge': ('#57627a', '#a8aabd', '#39465c'),
 }
@@ -69,41 +69,46 @@ def swatch(cast,style,pos):
         lay(high,.085*stripe(z,.013,.21))
         lay(low,.72*collar)
         lay(high,.26*front*stroke(x,chest,[(-.070,.033),(-.035,.051),(0,.055),(.035,.051),(.070,.033)],.0024))
+    elif style=='linen':
+        # Ivory pullover: alternating twist stitches and fine purl columns.
+        # Let the original neckline edge define the silhouette; no painted collar.
+        pitch=.032
+        column=np.mod(x+pitch*.5,pitch)-pitch*.5
+        twist=np.sin(2*np.pi*z/.024)
+        strand1=stripe(column-.0034*twist,pitch,.052)
+        strand2=stripe(column+.0034*twist,pitch,.052)
+        pick=step(twist,-.7,.7)
+        stitches=strand1*(.60+.40*pick)+strand2*(1-.40*pick)
+        thread=.5+.5*np.cos(2*np.pi*(z+.23*abs(column))/.0071)
+        purl=stripe(x,pitch,.045,pitch*.5)
+        lay(high,.17+stitches*(.26+.26*thread))
+        lay(low,.33*purl+.21*stitches*(1-thread))
+        lay(high,.095*stripe(z,.0071,.15))
+    elif style=='check':
+        # Collarless brushed-flannel sweatshirt: plaid continues to the real edge
+        # of the mesh. No lapels, buttons, contrasting neckline or faux placket.
+        tile=.066
+        broadx=stripe(x,tile,.154)
+        broadz=stripe(z,tile,.160,1.399)
+        lay(high,.48*broadx+.41*broadz+.24*broadx*broadz)
+        pin=stripe(x,tile,.023,.014)+stripe(z,tile,.023,1.413)
+        lay(low,pin*.37)
+        lay(color('#273138'),.29*(stripe(x,tile,.032,-.017)+stripe(z,tile,.030,1.383)))
+        twill=.5+.5*np.cos(2*np.pi*(x+.72*z)/.0060)
+        lay(high,.085*twill)
     else:
-        if style=='check':
-            tile=.072
-            broadx=stripe(x,tile,.142)
-            broadz=stripe(z,tile,.147,1.399)
-            lay(high,.39*broadx+.34*broadz+.24*broadx*broadz)
-            checked=stripe(x,tile,.026,.015)+stripe(z,tile,.029,1.413)
-            lay(low,checked*.41)
-            lay(color('#252e36'),.36*(stripe(x,tile,.026,-.018)+stripe(z,tile,.026,1.380)))
-        elif style=='linen':
-            lay(high,.11*stripe(x,.008,.105))
-        else:
-            lay(high,.16*stripe(x,.015,.075))
-            lay(high,.16*stripe(z,.021,.036,shoulder))
-        # Hand-laid split collar, placket edges, pocket/piping, and staggered buttons.
+        lay(high,.16*stripe(x,.015,.075))
+        lay(high,.16*stripe(z,.021,.036,shoulder))
         zipline=front*(1-step(ax,.007,.013))*step(chest,.061,.092)
-        if style=='lounge':
-            lap=[(.081,.005),(.066,.070),(.030,.110),(.009,.151),(.009,.340)]
-            lap2=[(-xx,zz) for xx,zz in lap]
-            lay(low,.59*front*(stroke(x,chest,lap,.009)+stroke(x,chest,lap2,.009)))
-            lay(high,.74*front*(stroke(x,chest,lap,.0038)+stroke(x,chest,lap2,.0038)))
-            lay(low,.33*zipline)
-            px=.086
-            pocket=[(px-.026,.165),(px+.030,.165),(px+.027,.231),(px+.002,.242),(px-.023,.231),(px-.026,.165)]
-            lay(high,.56*front*stroke(x,chest,pocket,.0031))
-        else:
-            left=[(-.082,.006),(-.072,.043),(-.063,.132),(-.031,.106),(-.004,.137)]
-            right=[(-xx,zz) for xx,zz in left]
-            for paths in (left,right):
-                lay(low,.68*front*stroke(x,chest,paths,.007))
-                lay(high,.44*front*stroke(x,chest,paths,.0033))
-            lay(high,.41*zipline)
-            for p in [-.010,.010]:
-                lay(low,.54*front*stroke(x,chest,[(p,.122),(p,.540)],.0023))
-        bcol=color('#e4dad0' if style in ('check','lounge') else '#a89a81')
+        lap=[(.081,.005),(.066,.070),(.030,.110),(.009,.151),(.009,.340)]
+        lap2=[(-xx,zz) for xx,zz in lap]
+        lay(low,.59*front*(stroke(x,chest,lap,.009)+stroke(x,chest,lap2,.009)))
+        lay(high,.74*front*(stroke(x,chest,lap,.0038)+stroke(x,chest,lap2,.0038)))
+        lay(low,.33*zipline)
+        px=.086
+        pocket=[(px-.026,.165),(px+.030,.165),(px+.027,.231),(px+.002,.242),(px-.023,.231),(px-.026,.165)]
+        lay(high,.56*front*stroke(x,chest,pocket,.0031))
+        bcol=color('#e4dad0')
         for bz in (.170,.236,.302,.368,.434,.5):
             circle=1-step(np.hypot(x,chest-bz),.0025,.0044)
             shadow=1-step(np.hypot(x-.0013,chest-bz-.0018),.0032,.0052)
