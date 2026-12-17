@@ -34,10 +34,10 @@ async function start(){
   const previous=read('avatar',null);
   const {rocketbox,language}=callOptions(location.search);
   const saved=previous?{gender:previous.gender==='male'?'male':'female',hair:previous.gender==='male'?'crop':'bob',outfit:'sport',rocketbox}:null;
-  // This is after the age gate, but before React, avatar selection and Answer.
-  // The graph is shared between both Piper speakers, so a first caller can prime it without picking a cast.
+  // Start the worker before React, selection and Answer, after age consent.
+  // Rocketbox gets the cold network first; the worker can still use a cached graph.
   if(isIPhoneHomeScreen()&&!isCallMuted(readCallOutput(window.localStorage)))
-    void import('./ai/local-piper.js').then(voice=>voice.prepareIncomingPiper(saved?.gender,language),()=>{});
+    void import('./ai/local-piper.js').then(voice=>voice.prepareIncomingPiper(saved?.gender,language,{cacheOnly:rocketbox}),()=>{});
   const portrait=$('entry-portrait');
   const posterAvatar=saved??{rocketbox};
   portrait.onerror=()=>fallbackPortrait(portrait,posterAvatar);

@@ -13,14 +13,15 @@ const baseUrl=()=>new URL(import.meta.env.BASE_URL,document.baseURI);
 export const hasLocalPiper=()=>typeof Worker==='function'&&typeof document!=='undefined'
   &&!globalThis.window?.Capacitor?.isNativePlatform?.();
 const cancelled=()=>new DOMException('Speech cancelled','AbortError');
-function firstVisitVoiceCache(base){
-  if(navigator.serviceWorker?.controller)return undefined;
+function voiceCacheName(base){
   try{
     const id=JSON.parse(document.getElementById('boot-plan').textContent).voiceId;
     if(/^[a-f0-9]{20}$/.test(id))return 'tykho-voice:'+base.pathname+':'+id;
   }catch{}
 }
-
+function firstVisitVoiceCache(base){
+  return navigator.serviceWorker?.controller?undefined:voiceCacheName(base);
+}
 
 function getWorker(){
   if(worker)return worker;
@@ -101,13 +102,15 @@ export function prefetchLocalGreeting(companion,lang='uk',night=false,{engine=tr
   }catch{}
 }
 
-/** Start the shared ONNX session before the incoming screen; do not delay Answer. */
-export function prepareIncomingPiper(companion,lang='uk'){
+/** Prime the worker before the incoming screen without delaying Answer. */
+export function prepareIncomingPiper(companion,lang='uk',{cacheOnly=false}={}){
   if(lang!=='uk'||!hasLocalPiper())return;
-  if(companion==='male'||companion==='female'){warmLocalPiper(companion,lang);return}
+  if(!cacheOnly&&(companion==='male'||companion==='female')){warmLocalPiper(companion,lang);return}
   try{
     const base=baseUrl();
-    getWorker().postMessage({type:'prepare',baseUrl:base.href,voiceCache:firstVisitVoiceCache(base)});
+    performance.mark('tykho:piper-prepare-start',{detail:{cacheOnly}});
+    getWorker().postMessage({type:'prepare',baseUrl:base.href,
+      cacheOnly,voiceCache:cacheOnly?voiceCacheName(base):firstVisitVoiceCache(base)});
   }catch{}
 }
 

@@ -72,7 +72,8 @@ try{
         if(!early&&!await marks().then(items=>items.length))await surface.tap();
         await page.waitForFunction(()=>performance.getEntriesByName('tykho:local-voice-start').length===1,undefined,{timeout:20000});
         const warmBeforeAnswer=await page.evaluate(()=>{
-          const began=performance.getEntriesByName('tykho:piper-warm-start').at(-1)?.startTime;
+          const began=(performance.getEntriesByName('tykho:piper-prepare-start')[0]??
+            performance.getEntriesByName('tykho:piper-warm-start')[0])?.startTime;
           const ready=performance.getEntriesByName('tykho:piper-warm-ready').at(-1)?.startTime;
           const answered=performance.getEntriesByName('tykho:incoming-answer').at(-1)?.startTime;
           return {started:began!=null&&answered!=null?Math.round(answered-began):null,ready:ready!=null&&answered!=null?Math.round(answered-ready):null};

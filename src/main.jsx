@@ -76,7 +76,7 @@ function App(){
    // Warm the voice engine, but keep the greeting silent until the call surface is tapped.
    unlockCallVoice();
    const avatar=selected(value,lang,rocketbox);
-   if(isIPhoneHomeScreen()&&!isCallMuted(readCallOutput(window.localStorage)))warmLocalPiper(value,lang);
+   if(!rocketbox&&isIPhoneHomeScreen()&&!isCallMuted(readCallOutput(window.localStorage)))warmLocalPiper(value,lang);
    save('avatar',avatar);
    preloadSelection(avatar);
    saveOfflineAvatar(avatar);
