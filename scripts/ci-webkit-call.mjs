@@ -376,3 +376,9 @@ if(!screenshots&&!process.env.CALL_DEVICE&&!process.env.CALL_AVATAR&&!process.en
   process.env.CALL_TURNS_OUT??='artifacts/call-turns';
   await import('./review-call-turns.mjs');
 }
+
+// Exercise the cached early clip on the real Web Audio/Piper path for both casts.
+if(!screenshots&&!process.env.CALL_DEVICE&&!process.env.CALL_AVATAR&&!process.env.CALL_URL){
+  process.env.CALL_ACK_OUT??='artifacts/call-acknowledgments';
+  await import('./review-call-acknowledgments.mjs');
+}

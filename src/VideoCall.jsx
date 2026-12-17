@@ -5,6 +5,9 @@ import {MessageCircle,Mic,MicOff,Phone,PhoneOff,PanelsTopLeft,Scissors,Send,Sett
 import {dialogueIntent} from '../server/dialogue-copy.mjs';
 import {createLocalDialogue,localNameSlot} from './ai/local-dialog.js';
 import {createVoiceCall} from './ai/voice-call.js';
+import {callAcknowledgments,createCallAcknowledgmentPicker} from './ai/call-acknowledgment.mjs';
+import {playCallAcknowledgment,primeCallAcknowledgments,readyCallAcknowledgments} from './ai/call-acknowledgment-audio.js';
+import {choosePiperStyle} from './ai/piper-style.mjs';
 import {prefetchLocalGreeting,warmLocalPiper} from './ai/local-piper.js';
 import {normalizePiperUkrainian} from './ai/piper-uk-text.mjs';
 import {transcribeCallWav} from './ai/call-stt.js';
@@ -155,7 +158,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const video=useRef(null),stream=useRef(null),version=useRef(0),generation=useRef(0),mounted=useRef(false);
  const current=useRef(null),controller=useRef(null),title=useRef(null),request=useRef(null),queued=useRef(null);
  const call=useRef(null),visemeRef=useRef(null),captionRef=useRef(null),picture=useRef(null),check=useRef(null),dialog=useRef(null),settingsButton=useRef(null);
- const head=useRef(null),browserSpeech=useRef(null),serverSpeechEnd=useRef(null);
+ const head=useRef(null),browserSpeech=useRef(null),serverSpeechEnd=useRef(null),ack=useRef(null),previewRef=useRef(null);
  const callConfig=useRef(config);callConfig.current=config;
  current.current={t,language,safety,onUnderage};
  const portrait=portraitSource(avatar);
@@ -199,6 +202,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const value={...outputRef.current,...next};
    outputRef.current=value;saveCallOutput(window.localStorage,value);setOutput(value);
    if(isCallMuted(value)){
+     cancelAck();
      controller.current?.interrupt();head.current?.stop();stopSpeech();stopDecline();
      serverSpeechEnd.current?.();
      captionTiming.current=null;setSpokenCaption(null);
@@ -239,13 +243,13 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    },75);
    return ()=>clearInterval(tick);
  },[spokenCaption]);
- function speakLocal(text,lang){
+ function speakLocal(text,lang,{waitFor}={}){
    // The existing controller owns speech recognition and echo suppression.
    if(!audioAllowed.current||isCallMuted(outputRef.current))return;
    browserSpeech.current={text,lang,at:null,pendingUntil:performance.now()+1500};
    const item=browserSpeech.current;
    const spoken=controller.current?.speak(text,{
-     lang,...speechProfile(),companion:avatar.gender,
+     lang,...speechProfile(),companion:avatar.gender,waitFor,
      onBoundary:index=>{if(!item.clock){head.current?.browserBoundary(index);captionBoundary(index)}},
      onAudioClock(clock,durationMs,buffer,part){
        if(browserSpeech.current!==item)return;
@@ -263,6 +267,37 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    if(!spoken)captionBegin(text);
 
  }
+ function cancelAck(){ack.current?.play.cancel()}
+ function previewAck(phrase,timing){
+   const c=call.current;
+   if(!c||ack.current||request.current||!audioAllowed.current||isCallMuted(outputRef.current)||
+      document.hidden||callConfig.current.url||c.humanSpeaking||
+      messageLanguage(phrase,c.lang||language)!=='uk'||safetyFor(phrase,'uk',safety)||
+      requestsQuiet(phrase)||['flirt','hostility'].includes(dialogueIntent(phrase)))return;
+   const available=readyCallAcknowledgments(avatar.gender);
+   if(!available.length)return;
+   const sad=choosePiperStyle(phrase)==='sad';
+   const suitable=available.filter(id=>!sad||['hear','understand','listening','mm'].includes(id));
+   c.pickAck(suitable,id=>{
+     const text=callAcknowledgments[id], item={phrase,text,speechEndedAt:timing.speechEndedAt};
+     const play=playCallAcknowledgment(avatar.gender,id,{...speechProfile(),speechEndedAt:timing.speechEndedAt,onEnd(){
+       if(ack.current!==item)return;
+       ack.current=null;
+       controller.current?.endExternal();
+       captionEnd(item.caption);
+       head.current?.browserEnd();
+     }});
+     if(!play)return false;
+     item.play=play;ack.current=item;
+     controller.current?.beginExternal(text);
+     item.caption=captionBegin(text);
+     const {buffer,clock}=play,at=performance.now();
+     Object.assign(item.caption,{clock,durationMs:buffer.duration*1000});
+     head.current?.serverStart({text,lang:'uk',at,buffer,clock,durationMs:buffer.duration*1000});
+     return true;
+   });
+ }
+ previewRef.current=previewAck;
  function speakFromServer(text,lang,opts){
    if(!audioAllowed.current||isCallMuted(outputRef.current))return false;
    if(opts.signal?.aborted)return false;
@@ -403,6 +438,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      return;
    }
    const speechEndedAt=timing?.speechEndedAt??performance.now();
+   const preview=ack.current;
+   const waitFor=preview&&preview.phrase===phrase&&preview.speechEndedAt===speechEndedAt?preview.play.done:undefined;
+   if(preview&&!waitFor)cancelAck();
    controller.current.interrupt();
    visemeRef.current=null;
    const attempt=new AbortController(),id=++generation.current;
@@ -413,7 +451,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const blocked=opening?null:safetyFor(phrase,lang,safety);
    if(!opening){c.quiet=!!blocked||requestsQuiet(phrase);c.idleNudges=0;}
    if(!opening){
-     captionRef.current=null;setCaption(null);captionTiming.current=null;setSpokenCaption(null);
+     captionRef.current=null;setCaption(null);
+     if(!waitFor){captionTiming.current=null;setSpokenCaption(null);}
      if(!blocked){c.farewellTopic=farewellTopic(phrase)||c.farewellTopic;c.farewellSafe=true;}
      else c.farewellSafe=false;
      clearTimeout(humanTimer.current);setHumanCaption(blocked?'':phrase);
@@ -521,11 +560,11 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        while(!head.current&&valid()&&performance.now()<deadline)
          await new Promise(resolve=>setTimeout(resolve,42));
      }
-     if(valid())speakLocal(line,lang);
+     if(valid())speakLocal(line,lang,{waitFor});
    }finally{
      if(generation.current!==id)return;
      markActivity(c);
-     visemeRef.current=null;controller.current?.endExternal?.();setStreamTalking(false);request.current=null;setWaiting(false);
+     visemeRef.current=null;if(!ack.current)controller.current?.endExternal?.();setStreamTalking(false);request.current=null;setWaiting(false);
      if(queued.current){const next=queued.current;queued.current=null;void sendRef.current(next.phrase,next.opening,next.timing)}
    }
  }
@@ -536,6 +575,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    if(video.current)video.current.srcObject=null;
  }
  function stopCall(){
+   cancelAck();
    if(mounted.current)setMicHelp(null);
    stopDecline();clearTimeout(farewellTimer.current);clearTimeout(menuTimer.current);clearTimeout(humanTimer.current);captionTiming.current=null;
    ++generation.current;queued.current=null;request.current?.abort();request.current=null;
@@ -558,7 +598,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const hour=new Date().getHours(),night=isNightCall(hour);
    call.current={night,startedAt:performance.now(),id:newCallId(),config:target,history:[],memory:defaultMemory(),turn:0,checkedUrl:'',offlineUrl:'',
      localDialogue:createLocalDialogue(avatar.gender,window.localStorage,target.browserMemory),localActive:false,
-     browserFact:target.browserMemory?loadLocalFact():null,lastActivity:performance.now(),lastPrompt:-Infinity,promptCount:0,quiet:false,humanSpeaking:false};
+     browserFact:target.browserMemory?loadLocalFact():null,lastActivity:performance.now(),lastPrompt:-Infinity,promptCount:0,quiet:false,humanSpeaking:false,pickAck:createCallAcknowledgmentPicker()};
    controller.current?.accept({microphone:false});
    if(!isCallMuted(outputRef.current)){
      prefetchLocalGreeting(avatar.gender,language,night,{engine:!rocketbox});
@@ -629,9 +669,10 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        return transcribeCallWav(active,wav,{signal});
      },
      onUtterance:(text,timing)=>void sendRef.current(text,false,timing),
+     onTurnPreview:(text,timing)=>previewRef.current?.(text,timing),
      onHumanActivity:active=>{const c=call.current;if(c){c.humanSpeaking=active;head.current?.humanActivity(active);markActivity(c)}},
      onInterrupt:()=>{
-       markActivity();queued.current=null;request.current?.abort();
+       cancelAck();markActivity();queued.current=null;request.current?.abort();
        browserSpeech.current=null;visemeRef.current=null;captionTiming.current=null;
        setSpokenCaption(null);head.current?.stop();
      }
@@ -639,7 +680,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    if(!initialDecline)startCall();
    const stopOnPageHide=event=>{stopCall();if(event.persisted){setFarewell(false);setCaption(null);setInput('');setScreen('ended');setCamera('off')}};
    const restore=event=>{if(event.persisted&&mounted.current&&!rejectedBeforeCall.current)startCall()};
-   const hideCamera=()=>{if(document.visibilityState==='hidden'){if(!call.current){stopDecline();stopSpeech()}stopCamera();setCamera('off');controller.current?.setMicrophone(false)}};
+   const hideCamera=()=>{if(document.visibilityState==='hidden'){cancelAck();if(!call.current){stopDecline();stopSpeech()}stopCamera();setCamera('off');controller.current?.setMicrophone(false)}};
    window.addEventListener('pagehide',stopOnPageHide);window.addEventListener('pageshow',restore);
    document.addEventListener('visibilitychange',hideCamera);
    return ()=>{
@@ -713,7 +754,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    setFormStatus(url?copy[7]:copy[4]);
    setConnection(url?'checking':'unset');
    // Abort old-origin speech before changing identity; never reuse old transcript.
-   queued.current=null;request.current?.abort();controller.current?.interrupt();controller.current?.setMicrophone(false);
+   cancelAck();queued.current=null;request.current?.abort();controller.current?.interrupt();controller.current?.setMicrophone(false);
    speechReady.current=null;setSpeechFallback(false);
    const c=call.current;
    if(c){
@@ -768,10 +809,11 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  function enableMic(){
    try{localStorage.setItem(micIntroSlot,'seen')}catch{}
    setMicHelp(null);activateAudio();showControls();
+   if(!callConfig.current.url&&!isCallMuted(outputRef.current))primeCallAcknowledgments(avatar.gender,language);
    controller.current?.setMicrophone(true);
  }
  function toggleMic(){
-   if(voice.microphone){showControls();controller.current?.setMicrophone(false);return}
+   if(voice.microphone){cancelAck();showControls();controller.current?.setMicrophone(false);return}
    if(voice.recognition==='text-only'){
      setMicHelp(['not-allowed','service-not-allowed','permission-denied'].includes(voice.error)?'denied':'unavailable');return;
    }
