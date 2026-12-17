@@ -20,3 +20,24 @@ test('room changes update already compiled portrait shader uniforms in place',()
  assert.notDeepEqual(portraitRim.value,before.rim);
  assert.notDeepEqual(portraitKeyDirection.value,before.direction);
 });
+
+test('only opted-in skin uses the packed surface atlas and cornea uses its own shader',()=>{
+ const rig=createPortraitLight(new AmbientLight(),new DirectionalLight(),{
+   direction:[1,0,-1],color:0xffffff,intensity:.4});
+ const detail={isTexture:true},map={isTexture:true};
+ const diffuse=lightPortraitMaterial(new MeshLambertMaterial(),rig);
+ const material=new MeshLambertMaterial();material.map=map;
+ const skin=lightPortraitMaterial(material,rig,{surface:'skin',detail});
+ const cornea=lightPortraitMaterial(new MeshLambertMaterial(),rig,{surface:'cornea'});
+ const compile=mat=>{
+  const shader={uniforms:{},vertexShader:'',fragmentShader:'uniform float opacity;\nvec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;'};
+  mat.onBeforeCompile(shader);return shader;
+ };
+ const skinned=compile(skin);
+ assert.equal(skinned.uniforms.portraitDetail.value,detail);
+ assert.match(skinned.fragmentShader,/texture2D\(portraitDetail,vMapUv\)/);
+ assert.match(skinned.fragmentShader,/detail\.a/);
+ assert.doesNotMatch(compile(diffuse).fragmentShader,/portraitDetail|dFdx/);
+ assert.match(compile(cornea).fragmentShader,/diffuseColor\.a\*=/);
+ assert.equal(new Set([skin,cornea,diffuse].map(m=>m.customProgramCacheKey())).size,3);
+});

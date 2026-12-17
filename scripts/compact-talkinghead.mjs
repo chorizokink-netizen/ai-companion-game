@@ -9,11 +9,11 @@ export async function compactTalkingHead(path){
  const doc=await io.read(path);
  const root=doc.getRoot();
  const faceMeshes=new Set(root.listNodes().filter(n=>/^Skin_[FM]_sport$/.test(n.getName())).map(n=>n.getMesh()));
- // The call scene converts these assets to Lambert and reads no normal,
- // AO, emissive or metallic-roughness textures. Keep authored maps in
- // public source GLBs, but don't send the unused maps to the browser.
+ // The facial detail atlas carries tangent normals in RGB and roughness
+ // in alpha. Clothes, hair, and eye cards never use another material map.
  for(const material of root.listMaterials()){
-  material.setNormalTexture(null).setOcclusionTexture(null).setEmissiveTexture(null).setMetallicRoughnessTexture(null);
+  if(material.getExtras().portraitSurface!=='skin')material.setNormalTexture(null);
+  material.setOcclusionTexture(null).setEmissiveTexture(null).setMetallicRoughnessTexture(null);
  }
  // Keep the entire ARKit/Oculus registry on the primary skin even for a
  // neutral/no-op key. Drop redundant zero layers on secondary meshes only.
