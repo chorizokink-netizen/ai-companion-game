@@ -65,6 +65,12 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
           GALLIUM_DRIVER: llvmpipe
           LP_NUM_THREADS: '8'
+      - name: Verify dialogue memory, Piper style and Rocketbox emotion
+        run: node scripts/review-dialog-rich.mjs
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GALLIUM_DRIVER: llvmpipe
+          LP_NUM_THREADS: '4'
       - name: Enforce iPhone startup and FPS budgets
         run: node scripts/ci-webkit-performance.mjs
         env:
