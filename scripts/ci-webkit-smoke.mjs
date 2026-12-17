@@ -39,7 +39,7 @@ try{
  await b('Написати повідомлення').tap();
  const field=page.getByRole('textbox',{name:'Повідомлення під час дзвінка'});
  await field.fill('Мене звати Олена.');await b('Надіслати повідомлення').tap();
- await expect(page.locator('.video-call-caption')).toContainText('Приємно познайомитися, Олено!');
+ await expect(page.locator('.video-call-caption')).toContainText('Радий знайомству, Олено!');
  await b('Написати повідомлення').tap();
  await field.fill('Як мене звати?');await b('Надіслати повідомлення').tap();
  await expect(page.locator('.video-call-caption')).toContainText('Тебе звати Олена.');
