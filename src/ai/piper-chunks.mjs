@@ -7,11 +7,12 @@ export function piperSegments(text){
   return sentences.flatMap((sentence,index)=>{
     const tokens=words(sentence), clips=[];
     const emit=(count,end)=>clips.push({text:tokens.splice(0,count).join(' '),sentence,index,end});
-    if(index===0&&tokens.length>6){
-      const boundary=tokens.slice(3,6).findIndex(w=>/[,;:—]$/u.test(w));
+    const longFirst=index===0&&(tokens.length>6||(tokens.length>4&&sentence.length>36));
+    if(longFirst){
+      const boundary=tokens.slice(3,Math.min(6,tokens.length-1)).findIndex(w=>/[,;:—]$/u.test(w));
       // If the last word would be a preposition/conjunction, cut before it.
-      const good=[4,5,6].filter(n=>!dangling.test(tokens[n-1]));
-      const count=boundary>=0?boundary+4:good[0]??5;
+      const good=[4,5,6].filter(n=>n<tokens.length&&!dangling.test(tokens[n-1]));
+      const count=boundary>=0?boundary+4:good[0]??Math.min(5,tokens.length-1);
       emit(count,false);
     }
     while(tokens.length>18){

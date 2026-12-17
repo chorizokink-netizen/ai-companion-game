@@ -23,6 +23,12 @@ test('sentence and internal joins are distinguished without breaking short quest
   ]);
 });
 
+test('long six-word question does not delay the first four words',()=>{
+  const text='Який фільм тобі сподобався всупереч відгукам?';
+  deepEqual(piperChunks(text),['Який фільм тобі сподобався','всупереч відгукам?']);
+  deepEqual(piperChunks('Як минув твій день?'),['Як минув твій день?']);
+});
+
 test('bundled audio is an exact match, not a filler before original text',()=>{
   equal(commonPiperKind('Розумію.'),'understand');
   equal(commonPiperKind('Розумію?'),undefined);
