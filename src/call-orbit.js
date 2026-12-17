@@ -9,6 +9,7 @@ export function createCallOrbit(){
  let target=neutral(),actual=neutral(),start=null,pinch=null,drift=null,lastTap=null,skipTap=false,engaged=false;
  return {
    get engaged(){return engaged},
+   get view(){return actual},
    down(id,x,y,at){
      const point={x,y,at}; points.set(id,point);
      if(points.size===1){start={...point,id};skipTap=false;drift=null}

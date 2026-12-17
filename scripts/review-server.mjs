@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const prefix='/ai-companion-game/';
 const dist=process.env.REVIEW_DIST||'dist', port=Number(process.env.REVIEW_PORT||4173);
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.wasm':'application/wasm','.json':'application/json','.wav':'audio/wav','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg','.webmanifest':'application/manifest+json'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.wasm':'application/wasm','.json':'application/json','.wav':'audio/wav','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg','.mp4':'video/mp4','.webmanifest':'application/manifest+json'};
 let blockVoice=false;
 // Only the owning test process can toggle local network simulation; there is
 // no HTTP control route and this preview server is not shipped with Pages.

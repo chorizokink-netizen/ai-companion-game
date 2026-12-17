@@ -13,7 +13,7 @@ const copy={
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('tykho:'+k))??f}catch{return f}};
 const write=(k,v)=>{try{localStorage.setItem('tykho:'+k,JSON.stringify(v))}catch{}};
 const $=id=>document.getElementById(id);
-let stopPwa=()=>{}, starting=false;
+let stopPwa=()=>{}, starting=false, bootPairingFragment='';
 function renderCopy(){
   const prefs=read('preferences',{});
   const lang=callOptions(location.search).language;
@@ -48,7 +48,7 @@ async function start(){
   stopPwa();
   // Start evaluating the engine in parallel with React for returning callers.
   if(saved)void import('./TalkingHeadScene.jsx').then(scene=>scene.warmCallAvatar(saved.gender,rocketbox),()=>{});
-  try{const entry=await import('./main.jsx');performance.mark('tykho:main-ready');entry.mountGame()}
+  try{const entry=await import('./main.jsx');performance.mark('tykho:main-ready');entry.mountGame(bootPairingFragment);bootPairingFragment='';}
   catch{const status=$('entry-loading');status.dataset.failed='';status.textContent=c[10]}
 }
 // Production inlines this entry but Rollup may also import its shared exports
@@ -56,10 +56,16 @@ async function start(){
 const booted=Symbol.for('tykho.booted');
 if(!window[booted]){
   window[booted]=true;
+  // The fragment never enters storage or a request. Pass it to the lazy
+  // game entry only after the age gate; the inlined shell keeps it briefly.
+  if(location.hash.startsWith('#neural=')){
+    bootPairingFragment=location.hash.slice(0,1901);
+    history.replaceState(history.state,'',location.pathname+location.search);
+  }
   renderCopy();
   $('entry-yes').disabled=read('ageDenied',false)===true;
   $('entry-yes').addEventListener('click',()=>{write('age',true);void start()});
-  $('entry-no').addEventListener('click',()=>{$('entry-denied').hidden=false});
+  $('entry-no').addEventListener('click',()=>{bootPairingFragment='';$('entry-denied').hidden=false});
   if(read('age',false)===true&&!read('ageDenied',false))void start();
   else if(navigator.serviceWorker?.controller)stopPwa=registerPwa(()=>{
     const msg=$('entry-update');if(!msg)return;
