@@ -198,3 +198,10 @@ SQLite зберігає первинний фрагмент факту окре�
 | small | так | 19/39 (48,7%) | 3/9 | 1484 / 1588 мс |
 
 З підказкою small точніша, однак збільшує медіану на **926 мс** (>600 мс), тому лишено **base Q5_1 із підказкою**. У base слово «співбесіда» точно розпізнано у 2/2 відповідних фразах проти 1/2 без підказки. «Десерт» іноді впізнається, але base повернула точну назву десерту в 0/2 таких фраз; small із підказкою відтворила «лимонний пиріг» в 1/2, без надійного розпізнавання займенника в першій фразі. «Мурка» лишилася 0/2 у обох моделей; підказка не є підставою дописувати нерозпізнану букву.
+
+
+### Hinted base Q5_1: three synthetic calls
+
+Three 180-second local HTTPS calls used generated test PCM, not customer recordings. All 36 input clips were transcribed. There were 17 model-generated turns and 52 Piper audio segments. Correct recall in played audio: 1/3, unchanged from the previous test. The interview fixture passed via the local reply path; the fictional pet-name and dessert fixtures did not pass. This does not verify a physical iPhone microphone.
+
+Hinted base decoding had a 558 ms median versus 1,484 ms for hinted small (+926 ms), so base remains the selected model. On the same nine generated clips, base made 28/39 word errors with hints versus 32/39 without. Hints improved aggregate recognition but did not increase end-to-end recall in this test.
