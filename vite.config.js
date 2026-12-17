@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import sharp from 'sharp';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {readFile, readdir, writeFile} from 'node:fs/promises';
+import {readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {posix,resolve} from 'node:path';
 import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
 import {makeBootPosters} from './scripts/boot-posters.mjs';
@@ -178,10 +178,11 @@ function offlineRelease() {
       const cachedAssets=buildAssets.filter(path=>!/^assets\/draco_/.test(path));
       // Optional, large voice files are fetched on demand, never a condition
       // for installing the PWA shell or opening a call.
+      await rm(resolve(out,'voice/uk_UA-ukrainian_tts-medium.onnx'),{force:true}); // FP32 is for maintaining the Q8 asset, not Pages.
       const voiceFiles=(await readdir(resolve(out,'voice')).catch(error=>{
         if(error.code==='ENOENT')return [];
         throw error;
-      })).sort().filter(name=>/^(?:greeting-(?:female|male)-(?:day|night)\.wav|ort-wasm-simd-threaded\.(?:mjs|wasm)|uk_UA-ukrainian_tts-medium\.onnx(?:\.json)?)$/.test(name));
+      })).sort().filter(name=>/^(?:greeting-(?:female|male)-(?:day|night|aha|understand|bye|hello|mira-farewell|marko-farewell)\.wav|ort-wasm-simd-threaded\.(?:mjs|wasm)|uk_UA-ukrainian_tts-medium(?:-q8\.onnx|\.onnx\.json))$/.test(name));
       const voiceAssets=Object.fromEntries(await Promise.all(voiceFiles.map(async name=>{
         const file='voice/'+name;
         return [file,digest(await readFile(resolve(out,file)))];

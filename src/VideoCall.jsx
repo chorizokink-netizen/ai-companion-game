@@ -219,7 +219,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      // WebKit voices may omit word events. Follow the audio clock for WAV,
      // or pace approximately from the actual speech start for browser TTS.
      const count=item.clock&&item.durationMs
-       ?Math.floor(item.clock()*1000/item.durationMs*item.words.length)+1
+       ?Math.floor(item.segment
+         ?(item.segment.previous+Math.min(1,item.clock()*1000/item.durationMs)*item.segment.length)*item.words.length/item.segment.total
+         :item.clock()*1000/item.durationMs*item.words.length)+1
        :Math.floor((performance.now()-item.at)/item.interval)+1;
      setSpokenCount(Math.min(item.words.length,Math.max(1,count)));
    },75);
@@ -233,13 +235,16 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const spoken=controller.current?.speak(text,{
      lang,...speechProfile(),companion:avatar.gender,
      onBoundary:index=>{if(!item.clock){head.current?.browserBoundary(index);captionBoundary(index)}},
-     onAudioClock(clock,durationMs){
+     onAudioClock(clock,durationMs,part){
        if(browserSpeech.current!==item)return;
-       Object.assign(item,{clock,durationMs});
-       if(item.caption)Object.assign(item.caption,{clock,durationMs});
-       // Same source-audio clock contract as a server WAV. Both faces get PCM
-       // amplitude and deterministic Ukrainian cues without trusting OS TTS.
-       item.text=normalizePiperUkrainian(text)||text;
+       const normalized=normalizePiperUkrainian(text)||text;
+       const waveText=part??normalized;
+       const wordCount=value=>value.trim().split(/\s+/u).length;
+       const previous=item.playedWords??0,length=wordCount(waveText),total=wordCount(normalized);
+       item.playedWords=previous+length;
+       Object.assign(item,{clock,durationMs,text:waveText});
+       if(item.caption)Object.assign(item.caption,{clock,durationMs,segment:part?{previous,length,total}:null});
+       // The current WAV (not the whole reply) drives the existing head contract.
        head.current?.serverStart(item);
      }
    });
@@ -543,8 +548,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    controller.current?.accept({microphone:false});
    if(!isCallMuted(outputRef.current)){
      prefetchLocalGreeting(avatar.gender,language,night);
-     // A regular Safari tab has no ring interval: keep the large model off
-     // the first 3D frame, with a fallback if the renderer never appears.
+     // Fetch first, initialize after the 3D frame (or if the scene fails).
      const c=call.current;
      c.voiceWarmTimer=setTimeout(()=>{
        if(call.current===c&&!isCallMuted(outputRef.current))warmLocalPiper(avatar.gender,language);

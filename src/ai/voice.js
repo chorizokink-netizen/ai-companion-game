@@ -1,6 +1,6 @@
 import {speechTag} from './companion.js';
 import {nativePlugin} from './platform.js';
-import {hasLocalPiper,synthesizeLocalPiper} from './local-piper.js';
+import {hasLocalPiper,streamLocalPiper} from './local-piper.js';
 import {idleSpeech, pcmSpeechLevel, primeVoiceContext, pronunciationEstimate, voiceContext} from './speech-level.js';
 
 const remove=handle=>Promise.resolve(handle?.remove()).catch(()=>{});
@@ -242,30 +242,114 @@ export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBounda
   if(wave)return speakWave(wave,fallback,handlers)||fallback();
   // Native platforms and non-Ukrainian locales retain their existing speech path.
   if(plugin?.speak||lang!=='uk'||!hasLocalPiper())return fallback();
-  const aborter=new AbortController();
+  return speakLocalStream(line,fallback,{...handlers,signal});
+}
+
+function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rateScale,volume,companion,signal}){
+  let ctx;
+  try{ctx=voiceContext()}catch{}
+  if(!ctx)return fallback();
+  const controller=new AbortController();
+  const samples=new Float32Array(512), state={source:'pcm',level:0};
+  const queue=[];
+  let analyser,gain,source,release,timer,wake,done=false,failed=false,started=false;
+  const notify=()=>{const fn=wake;wake=null;fn?.()};
   const abort=()=>task.cancel();
-  const task={read:()=>idleSpeech,cancel(){
-    if(playback===task)playback=null;
-    aborter.abort();
-    signal?.removeEventListener('abort',abort);
-  }};
-  const tryFallback=()=>{if(!fallback()){onError?.('voice-audio');onEnd?.()}};
+  const task={
+    read(){
+      if(!source||ctx.state!=='running')return idleSpeech;
+      analyser.getFloatTimeDomainData(samples);
+      state.level=pcmSpeechLevel(samples);
+      return state;
+    },
+    cancel(){
+      if(playback!==task)return;
+      playback=null;
+      signal?.removeEventListener('abort',abort);
+      controller.abort();
+      notify();
+      release?.();
+      analyser?.disconnect();
+      gain?.disconnect();
+    },
+  };
   playback=task;
   signal?.addEventListener('abort',abort,{once:true});
-  void synthesizeLocalPiper(line,companion,aborter.signal).then(result=>{
-    if(playback!==task||signal?.aborted)return;
-    task.cancel();
-    const localStart=()=>{
-      performance.mark('tykho:local-voice-start',{detail:{source:result.source,cast:companion==='male'?'male':'female'}});
-      onStart?.();
-    };
-    if(!speakWave(result.wave,fallback,{...handlers,onStart:localStart}))tryFallback();
-  },()=>{
-    if(playback!==task||signal?.aborted)return;
-    task.cancel();tryFallback();
-  });
+  // Start decode on arrival so the next buffer is ready during playback.
+  void streamLocalPiper(line,companion,controller.signal,chunk=>{
+    if(playback!==task)return;
+    const buffer=ctx.decodeAudioData(chunk.wave.slice(0)).catch(()=>null);
+    queue.push({source:chunk.source,text:chunk.text,index:chunk.index,buffer});notify();
+  }).then(()=>{done=true;notify()},()=>{failed=true;done=true;notify()});
+
+  void (async()=>{
+    try{
+      if(ctx.state!=='running'){
+        let deadline;
+        try{
+          await Promise.race([ctx.resume(),new Promise((_,reject)=>{
+            deadline=setTimeout(()=>reject(Error('Audio gesture unavailable')),500);
+          })]);
+        }finally{clearTimeout(deadline)}
+      }
+      if(playback!==task)return;
+      analyser=ctx.createAnalyser();
+      analyser.fftSize=samples.length;
+      gain=ctx.createGain();gain.gain.value=volume;
+      analyser.connect(gain);gain.connect(ctx.destination);
+      while(playback===task){
+        if(!queue.length){
+          if(done)break;
+          await new Promise(resolve=>{wake=resolve});
+          continue;
+        }
+        const {buffer:decoded,source:kind,text,index}=queue.shift();
+        const buffer=await decoded;
+        if(playback!==task)return;
+        if(!buffer||buffer.duration<=0||buffer.duration>25||ctx.state!=='running')
+          throw Error('Unsupported reply audio');
+        await new Promise(resolve=>{
+          const node=ctx.createBufferSource();
+          source=node;
+          node.buffer=buffer;node.playbackRate.value=rateScale;
+          node.connect(analyser);
+          release=()=>{
+            clearTimeout(timer);
+            release=null;source=null;node.onended=null;
+            try{node.stop()}catch{}
+            node.disconnect();resolve();
+          };
+          try{
+            node.onended=release;
+            const audioStart=ctx.currentTime;
+            node.start(audioStart);
+            timer=setTimeout(release,buffer.duration*1000/rateScale+1250);
+            if(!started){
+              started=true;
+              performance.mark('tykho:local-voice-start',{detail:{source:kind,cast:companion==='male'?'male':'female'}});
+              onStart?.();
+            }
+            if(playback!==task)return;
+            performance.mark('tykho:local-voice-chunk',{detail:{index,durationMs:buffer.duration*1000}});
+            // The first two callback args keep the existing WAV contract. The
+            // optional text is for this WAV's independent TalkingHead timeline.
+            onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*rateScale,buffer.duration*1000,text,index);
+          }catch(error){release?.();throw error}
+        });
+      }
+      if(playback!==task)return;
+      if(failed||!started)throw Error('Local speech unavailable');
+      task.cancel();onEnd?.();
+    }catch{
+      if(playback!==task)return;
+      task.cancel();
+      // Never restart a half-spoken reply in a different voice.
+      if(started||!fallback()){onError?.('voice-audio');onEnd?.()}
+    }
+  })();
   return true;
 }
+
 export function startRecognition(lang,{onText,onStart,onEnd,onError}){
   const plugin=nativePlugin('CompanionSpeech');
   if(plugin?.start)return startNativeRecognition(plugin,lang,{onText,onStart,onEnd,onError});
