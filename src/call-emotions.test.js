@@ -17,8 +17,8 @@ test('all weights stay in range and mid-transition changes are continuous',()=>{
  assert(fx.sample(320).morphs.eyeSquintLeft>.20);
  const before=fx.sample(400);fx.speak('',null,'sad',400);
  assert.deepEqual(fx.sample(400).morphs,before.morphs);
- assert(fx.sample(595).morphs.browInnerUp>.12);
- assert.equal(fx.sample(790).morphs.browInnerUp,.27);
+ assert(fx.sample(595).morphs.browInnerUp>.11);
+ assert.equal(fx.sample(790).morphs.browInnerUp,.24);
  assert.equal(fx.sample(790).morphs.mouthSmileLeft,0);
  for(let t=800;t<3200;t+=10)for(const weight of Object.values(fx.sample(t).morphs))assert(weight>=0&&weight<=EXPRESSION_LIMIT);
 });
@@ -46,7 +46,7 @@ test('positive listening gets a micro-smile; compassionate listening does not sm
  assert.equal(fx.sample(300).morphs.mouthSmileLeft,.14);
  fx.listen({mood:'sad'},300);
  assert.equal(fx.sample(690).morphs.mouthSmileLeft,0);
- assert(fx.sample(690).morphs.browInnerUp>.25);
+ assert(fx.sample(690).morphs.browInnerUp>.22);
 });
 test('listening pauses blink earlier without burst-blinking',()=>{
  const rest=createFaceRhythm(()=>.5),speech=createFaceRhythm(()=>.5);

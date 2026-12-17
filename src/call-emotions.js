@@ -4,7 +4,7 @@ export const EXPRESSION_LIMIT=.40;
 const ease=n=>{const t=Math.max(0,Math.min(1,n));return t*t*(3-2*t)};
 const channels={
  joy:{mouthSmileLeft:.36,mouthSmileRight:.34,cheekSquintLeft:.34,cheekSquintRight:.36,eyeSquintLeft:.24,eyeSquintRight:.26},
- empathy:{browInnerUp:.27,browOuterUpLeft:.055,browOuterUpRight:.055,eyeSquintLeft:.08,eyeSquintRight:.08},
+ empathy:{browInnerUp:.24,browOuterUpLeft:.055,browOuterUpRight:.055,eyeSquintLeft:.08,eyeSquintRight:.08},
  surprise:{browInnerUp:.16,browOuterUpLeft:.18,browOuterUpRight:.17,eyeWideLeft:.23,eyeWideRight:.23},
  thought:{browInnerUp:.07,browOuterUpLeft:.08,eyeSquintLeft:.08,eyeSquintRight:.065},
  micro:{mouthSmileLeft:.14,mouthSmileRight:.12,cheekSquintLeft:.13,cheekSquintRight:.12,eyeSquintLeft:.085,eyeSquintRight:.08},
