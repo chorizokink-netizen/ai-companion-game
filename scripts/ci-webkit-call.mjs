@@ -3,6 +3,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {availableParallelism} from 'node:os';
 import {setTimeout as delay} from 'node:timers/promises';
 import {chromium,devices,expect,webkit} from '@playwright/test';
+import {stubLocalPiper} from './stub-local-piper.mjs';
 
 const profiles=process.env.CALL_DEVICE?[process.env.CALL_DEVICE]:['iPhone 13','iPhone SE'];
 const avatars=process.env.CALL_AVATAR?[process.env.CALL_AVATAR]:['Міра','Марко'];
@@ -50,8 +51,7 @@ try{
    page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
    // This suite exercises the legacy fallback and the server WAV path;
    // ci-webkit-local-piper.mjs uses the real local models and WASM.
-   await page.route(url=>url.origin===new URL(site).origin&&url.pathname.startsWith(new URL('voice/',site).pathname),
-     route=>route.fulfill({status:200,body:'unavailable in server fixture'}));
+   await stubLocalPiper(page,site);
    await page.route(endpoint+'/**',async route=>{
      const request=route.request(),path=new URL(request.url()).pathname;
      const headers={'access-control-allow-origin':new URL(site).origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'Content-Type, Authorization, X-Memory-Key'};
