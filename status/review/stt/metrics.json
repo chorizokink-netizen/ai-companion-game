@@ -1,0 +1,859 @@
+{
+  "node-tiny": {
+    "coverage": {
+      "ok": 20
+    },
+    "errors": {},
+    "latency": {
+      "observations": 20,
+      "medianMs": 7536.941,
+      "p95Ms": 9009.761,
+      "maxMs": 10124.448,
+      "within1500Ms": 0
+    },
+    "diagnosticsAttemptTime": null,
+    "exactCorpusWER": {
+      "utterances": 20,
+      "words": 351,
+      "substitutions": 180,
+      "deletions": 15,
+      "insertions": 28,
+      "wer_percent": 63.533,
+      "entries": [
+        {
+          "id": "uk_ua_0000",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 6,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0001",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0002",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 9,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0003",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 12,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0004",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 4,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0005",
+          "outcome": "ok",
+          "words": 18,
+          "substitutions": 9,
+          "deletions": 1,
+          "insertions": 4
+        },
+        {
+          "id": "uk_ua_0006",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 19,
+          "deletions": 0,
+          "insertions": 3
+        },
+        {
+          "id": "uk_ua_0007",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 10,
+          "deletions": 0,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0008",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 11,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0009",
+          "outcome": "ok",
+          "words": 16,
+          "substitutions": 7,
+          "deletions": 2,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0010",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0011",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 7,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0012",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 7,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0013",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 13,
+          "deletions": 2,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0014",
+          "outcome": "ok",
+          "words": 15,
+          "substitutions": 10,
+          "deletions": 0,
+          "insertions": 5
+        },
+        {
+          "id": "uk_ua_0015",
+          "outcome": "ok",
+          "words": 33,
+          "substitutions": 17,
+          "deletions": 0,
+          "insertions": 3
+        },
+        {
+          "id": "uk_ua_0016",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 8,
+          "deletions": 2,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0017",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0018",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 9,
+          "deletions": 1,
+          "insertions": 3
+        },
+        {
+          "id": "uk_ua_0019",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 7,
+          "deletions": 2,
+          "insertions": 0
+        }
+      ]
+    },
+    "conditionWER": {
+      "clean": {
+        "werPercent": 62.069,
+        "words": 174,
+        "utterances": 10,
+        "latency": {
+          "observations": 10,
+          "medianMs": 7536.941,
+          "p95Ms": 9009.761,
+          "maxMs": 9009.761,
+          "within1500Ms": 0
+        }
+      },
+      "room10": {
+        "werPercent": 64.972,
+        "words": 177,
+        "utterances": 10,
+        "latency": {
+          "observations": 10,
+          "medianMs": 7479.677,
+          "p95Ms": 10124.448,
+          "maxMs": 10124.448,
+          "within1500Ms": 0
+        }
+      }
+    }
+  },
+  "chromium-tiny": {
+    "coverage": {
+      "ok": 20
+    },
+    "errors": {},
+    "latency": {
+      "observations": 20,
+      "medianMs": 7788.2,
+      "p95Ms": 9114.3,
+      "maxMs": 10181.7,
+      "within1500Ms": 0
+    },
+    "diagnosticsAttemptTime": null,
+    "exactCorpusWER": {
+      "utterances": 20,
+      "words": 351,
+      "substitutions": 180,
+      "deletions": 15,
+      "insertions": 28,
+      "wer_percent": 63.533,
+      "entries": [
+        {
+          "id": "uk_ua_0000",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 6,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0001",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0002",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 9,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0003",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 12,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0004",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 4,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0005",
+          "outcome": "ok",
+          "words": 18,
+          "substitutions": 9,
+          "deletions": 1,
+          "insertions": 4
+        },
+        {
+          "id": "uk_ua_0006",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 19,
+          "deletions": 0,
+          "insertions": 3
+        },
+        {
+          "id": "uk_ua_0007",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 10,
+          "deletions": 0,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0008",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 11,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0009",
+          "outcome": "ok",
+          "words": 16,
+          "substitutions": 7,
+          "deletions": 2,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0010",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0011",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 7,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0012",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 7,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0013",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 13,
+          "deletions": 2,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0014",
+          "outcome": "ok",
+          "words": 15,
+          "substitutions": 10,
+          "deletions": 0,
+          "insertions": 5
+        },
+        {
+          "id": "uk_ua_0015",
+          "outcome": "ok",
+          "words": 33,
+          "substitutions": 17,
+          "deletions": 0,
+          "insertions": 3
+        },
+        {
+          "id": "uk_ua_0016",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 8,
+          "deletions": 2,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0017",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0018",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 9,
+          "deletions": 1,
+          "insertions": 3
+        },
+        {
+          "id": "uk_ua_0019",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 7,
+          "deletions": 2,
+          "insertions": 0
+        }
+      ]
+    },
+    "conditionWER": {
+      "clean": {
+        "werPercent": 62.069,
+        "words": 174,
+        "utterances": 10,
+        "latency": {
+          "observations": 10,
+          "medianMs": 7638.95,
+          "p95Ms": 10181.7,
+          "maxMs": 10181.7,
+          "within1500Ms": 0
+        }
+      },
+      "room10": {
+        "werPercent": 64.972,
+        "words": 177,
+        "utterances": 10,
+        "latency": {
+          "observations": 10,
+          "medianMs": 8085.3,
+          "p95Ms": 9071.1,
+          "maxMs": 9071.1,
+          "within1500Ms": 0
+        }
+      }
+    }
+  },
+  "node-base": {
+    "coverage": {
+      "ok": 20
+    },
+    "errors": {},
+    "latency": {
+      "observations": 20,
+      "medianMs": 15960.234,
+      "p95Ms": 20353.363,
+      "maxMs": 24866.618,
+      "within1500Ms": 0
+    },
+    "diagnosticsAttemptTime": null,
+    "exactCorpusWER": {
+      "utterances": 20,
+      "words": 351,
+      "substitutions": 141,
+      "deletions": 9,
+      "insertions": 14,
+      "wer_percent": 46.724,
+      "entries": [
+        {
+          "id": "uk_ua_0000",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 6,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0001",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0002",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 9,
+          "deletions": 0,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0003",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 8,
+          "deletions": 1,
+          "insertions": 4
+        },
+        {
+          "id": "uk_ua_0004",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 5,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0005",
+          "outcome": "ok",
+          "words": 18,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0006",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 10,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0007",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 6,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0008",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 9,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0009",
+          "outcome": "ok",
+          "words": 16,
+          "substitutions": 7,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0010",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0011",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 6,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0012",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 7,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0013",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 14,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0014",
+          "outcome": "ok",
+          "words": 15,
+          "substitutions": 6,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0015",
+          "outcome": "ok",
+          "words": 33,
+          "substitutions": 13,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0016",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 9,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0017",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 6,
+          "deletions": 1,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0018",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 4,
+          "deletions": 0,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0019",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 6,
+          "deletions": 2,
+          "insertions": 0
+        }
+      ]
+    },
+    "conditionWER": {
+      "clean": {
+        "werPercent": 44.828,
+        "words": 174,
+        "utterances": 10,
+        "latency": {
+          "observations": 10,
+          "medianMs": 15939.831,
+          "p95Ms": 24866.618,
+          "maxMs": 24866.618,
+          "within1500Ms": 0
+        }
+      },
+      "room10": {
+        "werPercent": 48.588,
+        "words": 177,
+        "utterances": 10,
+        "latency": {
+          "observations": 10,
+          "medianMs": 16336.681,
+          "p95Ms": 20353.363,
+          "maxMs": 20353.363,
+          "within1500Ms": 0
+        }
+      }
+    }
+  },
+  "chromium-base": {
+    "coverage": {
+      "ok": 20
+    },
+    "errors": {},
+    "latency": {
+      "observations": 20,
+      "medianMs": 16864.85,
+      "p95Ms": 20253.7,
+      "maxMs": 22834.2,
+      "within1500Ms": 0
+    },
+    "diagnosticsAttemptTime": null,
+    "exactCorpusWER": {
+      "utterances": 20,
+      "words": 351,
+      "substitutions": 141,
+      "deletions": 9,
+      "insertions": 14,
+      "wer_percent": 46.724,
+      "entries": [
+        {
+          "id": "uk_ua_0000",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 6,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0001",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0002",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 9,
+          "deletions": 0,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0003",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 8,
+          "deletions": 1,
+          "insertions": 4
+        },
+        {
+          "id": "uk_ua_0004",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 5,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0005",
+          "outcome": "ok",
+          "words": 18,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0006",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 10,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0007",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 6,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0008",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 9,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0009",
+          "outcome": "ok",
+          "words": 16,
+          "substitutions": 7,
+          "deletions": 2,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0010",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 5,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0011",
+          "outcome": "ok",
+          "words": 14,
+          "substitutions": 6,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0012",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 7,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0013",
+          "outcome": "ok",
+          "words": 25,
+          "substitutions": 14,
+          "deletions": 1,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0014",
+          "outcome": "ok",
+          "words": 15,
+          "substitutions": 6,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0015",
+          "outcome": "ok",
+          "words": 33,
+          "substitutions": 13,
+          "deletions": 0,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0016",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 9,
+          "deletions": 0,
+          "insertions": 0
+        },
+        {
+          "id": "uk_ua_0017",
+          "outcome": "ok",
+          "words": 10,
+          "substitutions": 6,
+          "deletions": 1,
+          "insertions": 1
+        },
+        {
+          "id": "uk_ua_0018",
+          "outcome": "ok",
+          "words": 19,
+          "substitutions": 4,
+          "deletions": 0,
+          "insertions": 2
+        },
+        {
+          "id": "uk_ua_0019",
+          "outcome": "ok",
+          "words": 17,
+          "substitutions": 6,
+          "deletions": 2,
+          "insertions": 0
+        }
+      ]
+    },
+    "conditionWER": {
+      "clean": {
+        "werPercent": 44.828,
+        "words": 174,
+        "utterances": 10,
+        "latency": {
+          "observations": 10,
+          "medianMs": 16512.95,
+          "p95Ms": 22834.2,
+          "maxMs": 22834.2,
+          "within1500Ms": 0
+        }
+      },
+      "room10": {
+        "werPercent": 48.588,
+        "words": 177,
+        "utterances": 10,
+        "latency": {
+          "observations": 10,
+          "medianMs": 16986.15,
+          "p95Ms": 20253.7,
+          "maxMs": 20253.7,
+          "within1500Ms": 0
+        }
+      }
+    }
+  },
+  "chromium-speech": {
+    "coverage": {
+      "timeout": 20
+    },
+    "errors": {
+      "bounded capture time": 20
+    },
+    "latency": null,
+    "diagnosticsAttemptTime": {
+      "observations": 20,
+      "medianMs": 15548.0,
+      "p95Ms": 20281,
+      "maxMs": 20341,
+      "within1500Ms": 0
+    },
+    "exactCorpusWER": null
+  }
+}

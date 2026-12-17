@@ -68,11 +68,11 @@ function request(type,cast,text,{signal,timeout=24_000,chunk}={}){
   });
 }
 
-function greetingWave(cast,kind){
-  const key=cast+'-'+kind;
+function greetingWave(cast,kind,variant='greeting'){
+  const key=variant+'-'+cast+'-'+kind;
   if(!greetingCache.has(key)){
     const pending=(async()=>{
-      const base=baseUrl(),url=new URL('voice/greeting-'+key+'.wav',base);
+      const base=baseUrl(),url=new URL('voice/'+key+'.wav',base);
       const cacheName=firstVisitVoiceCache(base);
       const cache=cacheName?await globalThis.caches?.open(cacheName).catch(()=>null):null;
       const hit=await cache?.match(url.href).catch(()=>null);
@@ -90,6 +90,9 @@ function greetingWave(cast,kind){
   }
   return greetingCache.get(key);
 }
+
+// Uses the same versioned Cache Storage / service-worker file path as greetings.
+export function loadCallAcknowledgment(cast,id){return greetingWave(gender(cast),id,'ack')}
 
 /** Fetch voice assets early, without starting inference before the first frame. */
 export function prefetchLocalGreeting(companion,lang='uk',night=false,{engine=true}={}){

@@ -1,0 +1,107 @@
+{
+  "site": "http://127.0.0.1:4218/ai-companion-game/",
+  "profile": "Playwright WebKit iPhone 13 390×844",
+  "scope": "injected SpeechRecognition VAD/finals → scheduled real AudioBufferSource PCM at first 5 ms RMS > .015; clock movement verified; not device microphone/speaker or acoustic latency",
+  "results": [
+    {
+      "cast": "female",
+      "clipsFetched": 8,
+      "cachedClipsReadableOffline": 8,
+      "filled": 2,
+      "eligible": 5,
+      "rows": [
+        {
+          "id": "yes",
+          "sourceStarted": 444,
+          "mainStarted": 1152,
+          "overlap": 0,
+          "synthesisDuringClip": true,
+          "ticked": true
+        },
+        {
+          "id": null,
+          "sourceStarted": null,
+          "mainStarted": 1125,
+          "overlap": 0,
+          "synthesisDuringClip": false,
+          "ticked": false
+        },
+        {
+          "id": "interesting",
+          "sourceStarted": 446,
+          "mainStarted": 1293,
+          "overlap": 0,
+          "synthesisDuringClip": true,
+          "ticked": true
+        },
+        {
+          "id": null,
+          "sourceStarted": null,
+          "mainStarted": 1017,
+          "overlap": 0,
+          "synthesisDuringClip": false,
+          "ticked": false
+        },
+        {
+          "id": null,
+          "sourceStarted": null,
+          "mainStarted": 938,
+          "overlap": 0,
+          "synthesisDuringClip": false,
+          "ticked": false
+        }
+      ],
+      "interruptMs": 0
+    },
+    {
+      "cast": "male",
+      "clipsFetched": 8,
+      "cachedClipsReadableOffline": 8,
+      "filled": 2,
+      "eligible": 5,
+      "rows": [
+        {
+          "id": "okay",
+          "sourceStarted": 452,
+          "mainStarted": 1244,
+          "overlap": 0,
+          "synthesisDuringClip": true,
+          "ticked": true
+        },
+        {
+          "id": null,
+          "sourceStarted": null,
+          "mainStarted": 1072,
+          "overlap": 0,
+          "synthesisDuringClip": false,
+          "ticked": false
+        },
+        {
+          "id": "listening",
+          "sourceStarted": 456,
+          "mainStarted": 1329,
+          "overlap": 0,
+          "synthesisDuringClip": true,
+          "ticked": true
+        },
+        {
+          "id": null,
+          "sourceStarted": null,
+          "mainStarted": 1617,
+          "overlap": 0,
+          "synthesisDuringClip": false,
+          "ticked": false
+        },
+        {
+          "id": null,
+          "sourceStarted": null,
+          "mainStarted": 1440,
+          "overlap": 0,
+          "synthesisDuringClip": false,
+          "ticked": false
+        }
+      ],
+      "interruptMs": 0
+    }
+  ]
+}

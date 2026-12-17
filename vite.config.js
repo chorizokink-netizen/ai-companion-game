@@ -203,7 +203,7 @@ function offlineRelease() {
       const voiceFiles=(await readdir(resolve(out,'voice')).catch(error=>{
         if(error.code==='ENOENT')return [];
         throw error;
-      })).sort().filter(name=>/^(?:greeting-(?:female|male)-(?:day|night|aha|understand|bye|hello|mira-farewell|marko-farewell)\.wav|ort-wasm-simd-threaded\.(?:mjs|wasm)|uk_UA-ukrainian_tts-medium(?:-q8\.onnx|\.onnx\.json))$/.test(name));
+      })).sort().filter(name=>/^(?:greeting-(?:female|male)-(?:day|night|aha|understand|bye|hello|mira-farewell|marko-farewell)\.wav|ack-(?:female|male)-(?:mm|aha|understand|interesting|hear|listening|yes|okay)\.wav|ort-wasm-simd-threaded\.(?:mjs|wasm)|uk_UA-ukrainian_tts-medium(?:-q8\.onnx|\.onnx\.json))$/.test(name));
       const voiceAssets=Object.fromEntries(await Promise.all(voiceFiles.map(async name=>{
         const file='voice/'+name;
         return [file,digest(await readFile(resolve(out,file)))];

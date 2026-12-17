@@ -1,0 +1,2617 @@
+{
+  "client": "Chromium iPhone 13 viewport emulation",
+  "clock": "Actual call/audio events, expression sampling stepped at 400 ms for reproducible render frames",
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 3,
+  "stepMs": 400,
+  "casts": {
+    "mira": {
+      "joy": {
+        "audio": {
+          "source": "piper",
+          "cast": "female"
+        },
+        "frames": [
+          {
+            "file": "mira-joy-01.webp",
+            "targetMs": 0,
+            "actualMs": 0,
+            "wallMs": 0.5,
+            "draw": 351,
+            "expression": {
+              "kind": "joy",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": {
+                "from": "sil",
+                "to": "sil",
+                "mix": 1,
+                "audioMs": 225.66312925170072
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "1b5eb88769ebda45bbf98778d6ae2745c56f59b9f6c6fc3f371daac4b6d84dcf"
+          },
+          {
+            "file": "mira-joy-02.webp",
+            "targetMs": 400,
+            "actualMs": 400,
+            "wallMs": 1231.3,
+            "draw": 352,
+            "expression": {
+              "kind": "joy",
+              "morphs": {
+                "mouthSmileLeft": 0.36,
+                "mouthSmileRight": 0.34,
+                "cheekSquintLeft": 0.34,
+                "cheekSquintRight": 0.36,
+                "eyeSquintLeft": 0.24,
+                "eyeSquintRight": 0.26,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": {
+                "from": "sil",
+                "to": "sil",
+                "mix": 1,
+                "audioMs": 1481.6565986394562
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0.2844,
+              "mouthSmileRight": 0.2686,
+              "cheekSquintLeft": 0.34,
+              "cheekSquintRight": 0.36,
+              "eyeSquintLeft": 0.24,
+              "eyeSquintRight": 0.26,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "672d787283f9200c69542d3c67785f9c60c6d41629ee988b7fe3dd0c9fddac25"
+          },
+          {
+            "file": "mira-joy-03.webp",
+            "targetMs": 800,
+            "actualMs": 800,
+            "wallMs": 1566.6,
+            "draw": 353,
+            "expression": {
+              "kind": "joy",
+              "morphs": {
+                "mouthSmileLeft": 0.36,
+                "mouthSmileRight": 0.34,
+                "cheekSquintLeft": 0.34,
+                "cheekSquintRight": 0.36,
+                "eyeSquintLeft": 0.24,
+                "eyeSquintRight": 0.26,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "E",
+              "open": 0.74,
+              "cue": {
+                "from": "E",
+                "to": "E",
+                "mix": 1,
+                "audioMs": 8.907755102040317
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0.2844,
+              "mouthSmileRight": 0.2686,
+              "cheekSquintLeft": 0.34,
+              "cheekSquintRight": 0.36,
+              "eyeSquintLeft": 0.24,
+              "eyeSquintRight": 0.26,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "c08377b83501b48128fe873481542da9940509d8476f53a75ef8fa89cf7d065b"
+          },
+          {
+            "file": "mira-joy-04.webp",
+            "targetMs": 1200,
+            "actualMs": 1200,
+            "wallMs": 1743.8,
+            "draw": 354,
+            "expression": {
+              "kind": "joy",
+              "morphs": {
+                "mouthSmileLeft": 0.36,
+                "mouthSmileRight": 0.34,
+                "cheekSquintLeft": 0.34,
+                "cheekSquintRight": 0.36,
+                "eyeSquintLeft": 0.24,
+                "eyeSquintRight": 0.26,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "U",
+              "open": 0.97,
+              "cue": {
+                "from": "U",
+                "to": "U",
+                "mix": 1,
+                "audioMs": 193.00136054421776
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0.2844,
+              "mouthSmileRight": 0.2686,
+              "cheekSquintLeft": 0.34,
+              "cheekSquintRight": 0.36,
+              "eyeSquintLeft": 0.24,
+              "eyeSquintRight": 0.26,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "a603aad8ede6ac7308bf11ff335e73d50715513f5cf562588a5407cb536e7111"
+          },
+          {
+            "file": "mira-joy-05.webp",
+            "targetMs": 1600,
+            "actualMs": 1600,
+            "wallMs": 1913.3,
+            "draw": 355,
+            "expression": {
+              "kind": "joy",
+              "morphs": {
+                "mouthSmileLeft": 0.36,
+                "mouthSmileRight": 0.34,
+                "cheekSquintLeft": 0.34,
+                "cheekSquintRight": 0.36,
+                "eyeSquintLeft": 0.24,
+                "eyeSquintRight": 0.26,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "O",
+              "open": 0.72,
+              "cue": {
+                "from": "O",
+                "to": "O",
+                "mix": 1,
+                "audioMs": 368.1872108843531
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0.2844,
+              "mouthSmileRight": 0.2686,
+              "cheekSquintLeft": 0.34,
+              "cheekSquintRight": 0.36,
+              "eyeSquintLeft": 0.24,
+              "eyeSquintRight": 0.26,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "7f0043652851c8334c5089897c016ba0acae4b711bfc437af9980118813af320"
+          },
+          {
+            "file": "mira-joy-06.webp",
+            "targetMs": 2000,
+            "actualMs": 2000,
+            "wallMs": 2107,
+            "draw": 356,
+            "expression": {
+              "kind": "joy",
+              "morphs": {
+                "mouthSmileLeft": 0.36,
+                "mouthSmileRight": 0.34,
+                "cheekSquintLeft": 0.34,
+                "cheekSquintRight": 0.36,
+                "eyeSquintLeft": 0.24,
+                "eyeSquintRight": 0.26,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "O",
+              "open": 0.05823625688595816,
+              "cue": {
+                "from": "sil",
+                "to": "O",
+                "mix": 0.08088369011938634,
+                "audioMs": 573.0655782312913
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0.2844,
+              "mouthSmileRight": 0.2686,
+              "cheekSquintLeft": 0.34,
+              "cheekSquintRight": 0.36,
+              "eyeSquintLeft": 0.24,
+              "eyeSquintRight": 0.26,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "bfc66ef58dfd8a0313f74d91cc1316f57e70187a4f733017949ab2667add84aa"
+          }
+        ]
+      },
+      "empathy": {
+        "audio": {
+          "source": "piper",
+          "cast": "female"
+        },
+        "frames": [
+          {
+            "file": "mira-empathy-01.webp",
+            "targetMs": 0,
+            "actualMs": 0,
+            "wallMs": 0.2,
+            "draw": 459,
+            "expression": {
+              "kind": "empathy",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "E",
+              "open": 0.74,
+              "cue": {
+                "from": "E",
+                "to": "E",
+                "mix": 1,
+                "audioMs": 108.30947845805079
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "9443f5cea884b7aaba689420c8c44fcbc5047bc56a4ce9b0a726d3ab9b988a12"
+          },
+          {
+            "file": "mira-empathy-02.webp",
+            "targetMs": 400,
+            "actualMs": 400,
+            "wallMs": 1373.6,
+            "draw": 460,
+            "expression": {
+              "kind": "empathy",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0.08,
+                "eyeSquintRight": 0.08,
+                "browInnerUp": 0.24,
+                "browOuterUpLeft": 0.055,
+                "browOuterUpRight": 0.055,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "O",
+              "open": 0.72,
+              "cue": {
+                "from": "O",
+                "to": "O",
+                "mix": 1,
+                "audioMs": 1453.6272108843527
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0.08,
+              "eyeSquintRight": 0.08,
+              "browInnerUp": 0.24,
+              "browOuterUpLeft": 0.055,
+              "browOuterUpRight": 0.055,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "ae1dd228f5cf728a8a0cb414443c0349ffbdf4f1f461027598f9effc828046a9"
+          },
+          {
+            "file": "mira-empathy-03.webp",
+            "targetMs": 800,
+            "actualMs": 800,
+            "wallMs": 1536.8,
+            "draw": 461,
+            "expression": {
+              "kind": "empathy",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0.08,
+                "eyeSquintRight": 0.08,
+                "browInnerUp": 0.24,
+                "browOuterUpLeft": 0.055,
+                "browOuterUpRight": 0.055,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "O",
+              "open": 0.72,
+              "cue": {
+                "from": "O",
+                "to": "O",
+                "mix": 1,
+                "audioMs": 1621.7919274376434
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0.08,
+              "eyeSquintRight": 0.08,
+              "browInnerUp": 0.24,
+              "browOuterUpLeft": 0.055,
+              "browOuterUpRight": 0.055,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "f57e7480be1a9ee046bbaef0b84a1a0bf7cf0739aa12a09902cab3c387771b45"
+          },
+          {
+            "file": "mira-empathy-04.webp",
+            "targetMs": 1200,
+            "actualMs": 1200,
+            "wallMs": 1750.4,
+            "draw": 462,
+            "expression": {
+              "kind": "empathy",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0.08,
+                "eyeSquintRight": 0.08,
+                "browInnerUp": 0.24,
+                "browOuterUpLeft": 0.055,
+                "browOuterUpRight": 0.055,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "I",
+              "open": 0.6939944300112201,
+              "cue": {
+                "from": "PP",
+                "to": "I",
+                "mix": 0.937830310825973,
+                "audioMs": 1827.009886621316
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0.08,
+              "eyeSquintRight": 0.08,
+              "browInnerUp": 0.24,
+              "browOuterUpLeft": 0.055,
+              "browOuterUpRight": 0.055,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "5e50f0fe28403a16bd4875bf11437f92458db5313e41ee4dc05aa04b0b4fe99d"
+          },
+          {
+            "file": "mira-empathy-05.webp",
+            "targetMs": 1600,
+            "actualMs": 1600,
+            "wallMs": 1943.6,
+            "draw": 463,
+            "expression": {
+              "kind": "empathy",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0.08,
+                "eyeSquintRight": 0.08,
+                "browInnerUp": 0.24,
+                "browOuterUpLeft": 0.055,
+                "browOuterUpRight": 0.055,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "aa",
+              "open": 0.74,
+              "cue": {
+                "from": "aa",
+                "to": "aa",
+                "mix": 1,
+                "audioMs": 0
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0.08,
+              "eyeSquintRight": 0.08,
+              "browInnerUp": 0.24,
+              "browOuterUpLeft": 0.055,
+              "browOuterUpRight": 0.055,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "14f11c60c0e5c5f21627ab7de1f4d92e34a4447d39a4e9cd858e0a65512eee04"
+          },
+          {
+            "file": "mira-empathy-06.webp",
+            "targetMs": 2000,
+            "actualMs": 2000,
+            "wallMs": 2107.7,
+            "draw": 464,
+            "expression": {
+              "kind": "empathy",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0.08,
+                "eyeSquintRight": 0.08,
+                "browInnerUp": 0.24,
+                "browOuterUpLeft": 0.055,
+                "browOuterUpRight": 0.055,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "aa",
+              "open": 0.74,
+              "cue": {
+                "from": "aa",
+                "to": "aa",
+                "mix": 1,
+                "audioMs": 165.3144671201826
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0.08,
+              "eyeSquintRight": 0.08,
+              "browInnerUp": 0.24,
+              "browOuterUpLeft": 0.055,
+              "browOuterUpRight": 0.055,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "00bfde0bfc374c263cc77234dd2ee416964d3f52eab484daf61047a174166bca"
+          }
+        ]
+      },
+      "surprise": {
+        "audio": {
+          "source": "piper",
+          "cast": "female"
+        },
+        "frames": [
+          {
+            "file": "mira-surprise-01.webp",
+            "targetMs": 0,
+            "actualMs": 0,
+            "wallMs": 0.3,
+            "draw": 573,
+            "expression": {
+              "kind": "surprise",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "O",
+              "open": 0.72,
+              "cue": {
+                "from": "O",
+                "to": "O",
+                "mix": 1,
+                "audioMs": 78.36734693877645
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "db9bf0172e4376679c168728aefa25b0a6e118a41751302ddadd2bff4e91191d"
+          },
+          {
+            "file": "mira-surprise-02.webp",
+            "targetMs": 400,
+            "actualMs": 400,
+            "wallMs": 1563.6,
+            "draw": 574,
+            "expression": {
+              "kind": "surprise",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0.16,
+                "browOuterUpLeft": 0.18,
+                "browOuterUpRight": 0.17,
+                "eyeWideLeft": 0.23,
+                "eyeWideRight": 0.23
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "FF",
+              "open": 0.9080684389303294,
+              "cue": {
+                "from": "U",
+                "to": "FF",
+                "mix": 0.9870309118807927,
+                "audioMs": 1628.299319727894
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0.16,
+              "browOuterUpLeft": 0.18,
+              "browOuterUpRight": 0.17,
+              "eyeWideLeft": 0.23,
+              "eyeWideRight": 0.23
+            },
+            "sha256": "e336d4be965e9cf7cf8c5b67e2db815a4b75cd4549382e3b786a1ffc5213ce1d"
+          },
+          {
+            "file": "mira-surprise-03.webp",
+            "targetMs": 800,
+            "actualMs": 800,
+            "wallMs": 1813.9,
+            "draw": 575,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0.09590518518518519,
+                "browOuterUpLeft": 0.10789333333333333,
+                "browOuterUpRight": 0.10189925925925926,
+                "eyeWideLeft": 0.1378637037037037,
+                "eyeWideRight": 0.1378637037037037
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "aa",
+              "open": 0.13471014553153235,
+              "cue": {
+                "from": "aa",
+                "to": "sil",
+                "mix": 0.8179592627952266,
+                "audioMs": 1877.913832199546
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0.09590518518518519,
+              "browOuterUpLeft": 0.10789333333333333,
+              "browOuterUpRight": 0.10189925925925926,
+              "eyeWideLeft": 0.1378637037037037,
+              "eyeWideRight": 0.1378637037037037
+            },
+            "sha256": "8cb049ea013c3f550a7b0b4ccd2a403000959851842bbc303d706bbc18529383"
+          },
+          {
+            "file": "mira-surprise-04.webp",
+            "targetMs": 1200,
+            "actualMs": 1200,
+            "wallMs": 1999.3,
+            "draw": 576,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": {
+                "from": "sil",
+                "to": "sil",
+                "mix": 1,
+                "audioMs": 2069.4784580498863
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "77971a7f63049383a47e23b4964532c42c65422319fc866aa623b06d62e55936"
+          },
+          {
+            "file": "mira-surprise-05.webp",
+            "targetMs": 1600,
+            "actualMs": 1600,
+            "wallMs": 2213.4,
+            "draw": 577,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": {
+                "from": "sil",
+                "to": "sil",
+                "mix": 1,
+                "audioMs": 2278.4580498866235
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "79687e775087a567a4adc5762b897264fbee667cd1565f9542e28a8302999875"
+          },
+          {
+            "file": "mira-surprise-06.webp",
+            "targetMs": 2000,
+            "actualMs": 2000,
+            "wallMs": 2367.3,
+            "draw": 578,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "O",
+              "open": 0.72,
+              "cue": {
+                "from": "O",
+                "to": "O",
+                "mix": 1,
+                "audioMs": 0
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "a817d547a649cac957c22a64fc778769eb9e98ef4c3728a17d971cccf91c89a2"
+          }
+        ]
+      },
+      "thought": {
+        "audio": {
+          "source": "piper",
+          "cast": "female"
+        },
+        "frames": [
+          {
+            "file": "mira-thought-01.webp",
+            "targetMs": 0,
+            "actualMs": 0,
+            "wallMs": 37.5,
+            "draw": 677,
+            "expression": {
+              "kind": "thought",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "idle",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": null
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "f650b0d24172d704a53b238b15f408091ff86ed83ef726b37b5e56fc54772d0e"
+          },
+          {
+            "file": "mira-thought-02.webp",
+            "targetMs": 400,
+            "actualMs": 400,
+            "wallMs": 989.8,
+            "draw": 678,
+            "expression": {
+              "kind": "thought",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0.08,
+                "eyeSquintRight": 0.065,
+                "browInnerUp": 0.07,
+                "browOuterUpLeft": 0.08,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 1,
+              "yaw": 0.31,
+              "pitch": -0.23
+            },
+            "phase": "idle",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": null
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0.08,
+              "eyeSquintRight": 0.065,
+              "browInnerUp": 0.07,
+              "browOuterUpLeft": 0.08,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "49797925d02f52d9bea57cf54a8da527c0c7069839ada793f32227ab5eabc7a2"
+          },
+          {
+            "file": "mira-thought-03.webp",
+            "targetMs": 800,
+            "actualMs": 800,
+            "wallMs": 1182.7,
+            "draw": 679,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0.07611259259259259,
+                "eyeSquintRight": 0.06184148148148148,
+                "browInnerUp": 0.06659851851851853,
+                "browOuterUpLeft": 0.07611259259259259,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0.012740740740740742,
+              "yaw": 0.00394962962962963,
+              "pitch": -0.0029303703703703705
+            },
+            "phase": "idle",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": null
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0.07611259259259259,
+              "eyeSquintRight": 0.06184148148148148,
+              "browInnerUp": 0.06659851851851853,
+              "browOuterUpLeft": 0.07611259259259259,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "c2b9d17e35bd7f61bf81f5f446e3106eb2b8b51f79563c6543848e36d0c1f243"
+          },
+          {
+            "file": "mira-thought-04.webp",
+            "targetMs": 1200,
+            "actualMs": 1200,
+            "wallMs": 1365,
+            "draw": 680,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "idle",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": null
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "815786969f6a49c0d81d315ddf6a46e530c99e164063f678cf080c0ce6a8b36c"
+          },
+          {
+            "file": "mira-thought-05.webp",
+            "targetMs": 1600,
+            "actualMs": 1600,
+            "wallMs": 1579.1,
+            "draw": 681,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "idle",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": null
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "6a0af87f994a65c5783ed5133751057b077c3b8a45bb314a76eb1536ff5f8d20"
+          },
+          {
+            "file": "mira-thought-06.webp",
+            "targetMs": 2000,
+            "actualMs": 2000,
+            "wallMs": 1763.9,
+            "draw": 682,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "idle",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "PP",
+              "open": 0.96,
+              "cue": {
+                "from": "PP",
+                "to": "PP",
+                "mix": 1,
+                "audioMs": 0
+              }
+            },
+            "blink": 0.03500224674858687,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "6579252e1d9f027907406ced0dbcd27baa6200a2619d9cbd4c37aca79d06b205"
+          }
+        ]
+      }
+    },
+    "marko": {
+      "joy": {
+        "audio": {
+          "source": "piper",
+          "cast": "male"
+        },
+        "frames": [
+          {
+            "file": "marko-joy-01.webp",
+            "targetMs": 0,
+            "actualMs": 0,
+            "wallMs": 0.2,
+            "draw": 379,
+            "expression": {
+              "kind": "joy",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "U",
+              "open": 0.97,
+              "cue": {
+                "from": "U",
+                "to": "U",
+                "mix": 1,
+                "audioMs": 20.784761904762554
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "233d60fec6be6a2180382067dba99f175fb63664d232a5a752c8956a1e7bf562"
+          },
+          {
+            "file": "marko-joy-02.webp",
+            "targetMs": 400,
+            "actualMs": 400,
+            "wallMs": 1179,
+            "draw": 380,
+            "expression": {
+              "kind": "joy",
+              "morphs": {
+                "mouthSmileLeft": 0.36,
+                "mouthSmileRight": 0.34,
+                "cheekSquintLeft": 0.34,
+                "cheekSquintRight": 0.36,
+                "eyeSquintLeft": 0.24,
+                "eyeSquintRight": 0.26,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": {
+                "from": "sil",
+                "to": "sil",
+                "mix": 1,
+                "audioMs": 1229.2702040816328
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0.2844,
+              "mouthSmileRight": 0.2686,
+              "cheekSquintLeft": 0.34,
+              "cheekSquintRight": 0.36,
+              "eyeSquintLeft": 0.24,
+              "eyeSquintRight": 0.26,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "2a10c9d3b76516f5e6cd45b539a929a9bac89e15c3d09a2bf3f404df99514f9e"
+          },
+          {
+            "file": "marko-joy-03.webp",
+            "targetMs": 800,
+            "actualMs": 800,
+            "wallMs": 1407.9,
+            "draw": 381,
+            "expression": {
+              "kind": "joy",
+              "morphs": {
+                "mouthSmileLeft": 0.36,
+                "mouthSmileRight": 0.34,
+                "cheekSquintLeft": 0.34,
+                "cheekSquintRight": 0.36,
+                "eyeSquintLeft": 0.24,
+                "eyeSquintRight": 0.26,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "E",
+              "open": 0.74,
+              "cue": {
+                "from": "E",
+                "to": "E",
+                "mix": 1,
+                "audioMs": 0
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0.2844,
+              "mouthSmileRight": 0.2686,
+              "cheekSquintLeft": 0.34,
+              "cheekSquintRight": 0.36,
+              "eyeSquintLeft": 0.24,
+              "eyeSquintRight": 0.26,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "567fe5fbd9a9585db556432337a3623d4a317acd9b749f332b05da1b81dd87e3"
+          },
+          {
+            "file": "marko-joy-04.webp",
+            "targetMs": 1200,
+            "actualMs": 1200,
+            "wallMs": 1591.5,
+            "draw": 382,
+            "expression": {
+              "kind": "joy",
+              "morphs": {
+                "mouthSmileLeft": 0.36,
+                "mouthSmileRight": 0.34,
+                "cheekSquintLeft": 0.34,
+                "cheekSquintRight": 0.36,
+                "eyeSquintLeft": 0.24,
+                "eyeSquintRight": 0.26,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": {
+                "from": "sil",
+                "to": "sil",
+                "mix": 1,
+                "audioMs": 195.97061224489786
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0.2844,
+              "mouthSmileRight": 0.2686,
+              "cheekSquintLeft": 0.34,
+              "cheekSquintRight": 0.36,
+              "eyeSquintLeft": 0.24,
+              "eyeSquintRight": 0.26,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "aedb0c0ea28e447c63e59d0fa195ddcb43ca2577b370a4b8d2beb5702fc74634"
+          },
+          {
+            "file": "marko-joy-05.webp",
+            "targetMs": 1600,
+            "actualMs": 1600,
+            "wallMs": 1770.4,
+            "draw": 383,
+            "expression": {
+              "kind": "joy",
+              "morphs": {
+                "mouthSmileLeft": 0.36,
+                "mouthSmileRight": 0.34,
+                "cheekSquintLeft": 0.34,
+                "cheekSquintRight": 0.36,
+                "eyeSquintLeft": 0.24,
+                "eyeSquintRight": 0.26,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "U",
+              "open": 0.97,
+              "cue": {
+                "from": "U",
+                "to": "U",
+                "mix": 1,
+                "audioMs": 380.0642176870735
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0.2844,
+              "mouthSmileRight": 0.2686,
+              "cheekSquintLeft": 0.34,
+              "cheekSquintRight": 0.36,
+              "eyeSquintLeft": 0.24,
+              "eyeSquintRight": 0.26,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "6d6294d495c56183b2f37532b67efa0b9e53b847a9c062a7155651be37ba6590"
+          },
+          {
+            "file": "marko-joy-06.webp",
+            "targetMs": 2000,
+            "actualMs": 2000,
+            "wallMs": 1909.6,
+            "draw": 384,
+            "expression": {
+              "kind": "joy",
+              "morphs": {
+                "mouthSmileLeft": 0.36,
+                "mouthSmileRight": 0.34,
+                "cheekSquintLeft": 0.34,
+                "cheekSquintRight": 0.36,
+                "eyeSquintLeft": 0.24,
+                "eyeSquintRight": 0.26,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "O",
+              "open": 0.72,
+              "cue": {
+                "from": "O",
+                "to": "O",
+                "mix": 1,
+                "audioMs": 522.5882993197276
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0.2844,
+              "mouthSmileRight": 0.2686,
+              "cheekSquintLeft": 0.34,
+              "cheekSquintRight": 0.36,
+              "eyeSquintLeft": 0.24,
+              "eyeSquintRight": 0.26,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "82e3e99fcc3a265a6ec80bdc94ebec4a6acc0e180357be82e5c7a3de3e0f0382"
+          }
+        ]
+      },
+      "empathy": {
+        "audio": {
+          "source": "piper",
+          "cast": "male"
+        },
+        "frames": [
+          {
+            "file": "marko-empathy-01.webp",
+            "targetMs": 0,
+            "actualMs": 0,
+            "wallMs": 0.3,
+            "draw": 495,
+            "expression": {
+              "kind": "empathy",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "PP",
+              "open": 0.461771195942994,
+              "cue": {
+                "from": "PP",
+                "to": "E",
+                "mix": 0.5189883375593812,
+                "audioMs": 76.95673469387847
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "e98aa06d1feeb11a0f4b01981e480bb3440ad6f7d16b67c94a713eb63277a652"
+          },
+          {
+            "file": "marko-empathy-02.webp",
+            "targetMs": 400,
+            "actualMs": 400,
+            "wallMs": 1426.1,
+            "draw": 496,
+            "expression": {
+              "kind": "empathy",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0.08,
+                "eyeSquintRight": 0.08,
+                "browInnerUp": 0.24,
+                "browOuterUpLeft": 0.055,
+                "browOuterUpRight": 0.055,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": {
+                "from": "sil",
+                "to": "sil",
+                "mix": 1,
+                "audioMs": 1482.12970521542
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0.08,
+              "eyeSquintRight": 0.08,
+              "browInnerUp": 0.24,
+              "browOuterUpLeft": 0.055,
+              "browOuterUpRight": 0.055,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "3d9da177a6a731381389d135bb43a9b0017732bca93570d86f37c8aedf55bba9"
+          },
+          {
+            "file": "marko-empathy-03.webp",
+            "targetMs": 800,
+            "actualMs": 800,
+            "wallMs": 1612.3,
+            "draw": 497,
+            "expression": {
+              "kind": "empathy",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0.08,
+                "eyeSquintRight": 0.08,
+                "browInnerUp": 0.24,
+                "browOuterUpLeft": 0.055,
+                "browOuterUpRight": 0.055,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "O",
+              "open": 0.0853777330672525,
+              "cue": {
+                "from": "O",
+                "to": "sil",
+                "mix": 0.8814198151843715,
+                "audioMs": 1658.8451700680284
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0.08,
+              "eyeSquintRight": 0.08,
+              "browInnerUp": 0.24,
+              "browOuterUpLeft": 0.055,
+              "browOuterUpRight": 0.055,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "a47644b11fe3686bcfae3dbceffc46bead63fb9c916e3f20b7c810a32cfe9958"
+          },
+          {
+            "file": "marko-empathy-04.webp",
+            "targetMs": 1200,
+            "actualMs": 1200,
+            "wallMs": 1840.5,
+            "draw": 498,
+            "expression": {
+              "kind": "empathy",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0.08,
+                "eyeSquintRight": 0.08,
+                "browInnerUp": 0.24,
+                "browOuterUpLeft": 0.055,
+                "browOuterUpRight": 0.055,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "O",
+              "open": 0.27765941728883864,
+              "cue": {
+                "from": "sil",
+                "to": "O",
+                "mix": 0.38563807956783147,
+                "audioMs": 1884.0148752834475
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0.08,
+              "eyeSquintRight": 0.08,
+              "browInnerUp": 0.24,
+              "browOuterUpLeft": 0.055,
+              "browOuterUpRight": 0.055,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "0597881df80f0b4f86becd0ab8980c9bc31f520fba571ce7c8efbcea21a8155c"
+          },
+          {
+            "file": "marko-empathy-05.webp",
+            "targetMs": 1600,
+            "actualMs": 1600,
+            "wallMs": 2018,
+            "draw": 499,
+            "expression": {
+              "kind": "empathy",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0.08,
+                "eyeSquintRight": 0.08,
+                "browInnerUp": 0.24,
+                "browOuterUpLeft": 0.055,
+                "browOuterUpRight": 0.055,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "O",
+              "open": 0.72,
+              "cue": {
+                "from": "O",
+                "to": "O",
+                "mix": 1,
+                "audioMs": 2060.7303401360523
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0.08,
+              "eyeSquintRight": 0.08,
+              "browInnerUp": 0.24,
+              "browOuterUpLeft": 0.055,
+              "browOuterUpRight": 0.055,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "f0778f4089de94b4e96986993ba17718062c8be552b321c529ffed231a9d4095"
+          },
+          {
+            "file": "marko-empathy-06.webp",
+            "targetMs": 2000,
+            "actualMs": 2000,
+            "wallMs": 2190.5,
+            "draw": 500,
+            "expression": {
+              "kind": "empathy",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0.08,
+                "eyeSquintRight": 0.08,
+                "browInnerUp": 0.24,
+                "browOuterUpLeft": 0.055,
+                "browOuterUpRight": 0.055,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "I",
+              "open": 0.74,
+              "cue": {
+                "from": "I",
+                "to": "I",
+                "mix": 1,
+                "audioMs": 2228.895056689343
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0.08,
+              "eyeSquintRight": 0.08,
+              "browInnerUp": 0.24,
+              "browOuterUpLeft": 0.055,
+              "browOuterUpRight": 0.055,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "31d98e68e67774ae279ca40488815b0730d919bf7b66af9bc32c1b28ff84e317"
+          }
+        ]
+      },
+      "surprise": {
+        "audio": {
+          "source": "piper",
+          "cast": "male"
+        },
+        "frames": [
+          {
+            "file": "marko-surprise-01.webp",
+            "targetMs": 0,
+            "actualMs": 0,
+            "wallMs": 0.2,
+            "draw": 605,
+            "expression": {
+              "kind": "surprise",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "O",
+              "open": 0.72,
+              "cue": {
+                "from": "O",
+                "to": "O",
+                "mix": 1,
+                "audioMs": 81.26984126984382
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "af6bc50061159322b667b11fc9e486367a8c7791e185ddc941baba9811a7babb"
+          },
+          {
+            "file": "marko-surprise-02.webp",
+            "targetMs": 400,
+            "actualMs": 400,
+            "wallMs": 1818.1,
+            "draw": 606,
+            "expression": {
+              "kind": "surprise",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0.16,
+                "browOuterUpLeft": 0.18,
+                "browOuterUpRight": 0.17,
+                "eyeWideLeft": 0.23,
+                "eyeWideRight": 0.23
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "E",
+              "open": 0.74,
+              "cue": {
+                "from": "E",
+                "to": "E",
+                "mix": 1,
+                "audioMs": 1880.8163265306134
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0.16,
+              "browOuterUpLeft": 0.18,
+              "browOuterUpRight": 0.17,
+              "eyeWideLeft": 0.23,
+              "eyeWideRight": 0.23
+            },
+            "sha256": "9db53e0c0cc8bc13f50e8318eea504b2416e95c690a36c6e7317a77faf711474"
+          },
+          {
+            "file": "marko-surprise-03.webp",
+            "targetMs": 800,
+            "actualMs": 800,
+            "wallMs": 2012.5,
+            "draw": 607,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0.09590518518518519,
+                "browOuterUpLeft": 0.10789333333333333,
+                "browOuterUpRight": 0.10189925925925926,
+                "eyeWideLeft": 0.1378637037037037,
+                "eyeWideRight": 0.1378637037037037
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "O",
+              "open": 0.72,
+              "cue": {
+                "from": "O",
+                "to": "O",
+                "mix": 1,
+                "audioMs": 2069.4784580498863
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0.09590518518518519,
+              "browOuterUpLeft": 0.10789333333333333,
+              "browOuterUpRight": 0.10189925925925926,
+              "eyeWideLeft": 0.1378637037037037,
+              "eyeWideRight": 0.1378637037037037
+            },
+            "sha256": "54451c5c9bd97fac9bade9e1ce6cb2e9c54efa81799bb50aafcc86c81151b077"
+          },
+          {
+            "file": "marko-surprise-04.webp",
+            "targetMs": 1200,
+            "actualMs": 1200,
+            "wallMs": 2184.3,
+            "draw": 608,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "I",
+              "open": 0.74,
+              "cue": {
+                "from": "I",
+                "to": "I",
+                "mix": 1,
+                "audioMs": 2249.433106575964
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "089c43ade441d8eed615170b0508a07b92b79777f8ea9d44c244f1e9e22afa0e"
+          },
+          {
+            "file": "marko-surprise-05.webp",
+            "targetMs": 1600,
+            "actualMs": 1600,
+            "wallMs": 2383,
+            "draw": 609,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "U",
+              "open": 0.97,
+              "cue": {
+                "from": "U",
+                "to": "U",
+                "mix": 1,
+                "audioMs": 2440.997732426304
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "972e98ba8945582fd6531bf9d0c352482f0c161186faf841e8205a5f6d4dde6a"
+          },
+          {
+            "file": "marko-surprise-06.webp",
+            "targetMs": 2000,
+            "actualMs": 2000,
+            "wallMs": 2546.1,
+            "draw": 610,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "speaking",
+            "lip": {
+              "rigReady": true,
+              "source": "viseme",
+              "viseme": "FF",
+              "open": 0.48554005018790963,
+              "cue": {
+                "from": "FF",
+                "to": "aa",
+                "mix": 0.47223907588270697,
+                "audioMs": 2609.3424036281194
+              }
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "c05b4c0132295cb954bfc2e7e01333191af85d1e8dfaf311916ad62d8be0804c"
+          }
+        ]
+      },
+      "thought": {
+        "audio": {
+          "source": "piper",
+          "cast": "male"
+        },
+        "frames": [
+          {
+            "file": "marko-thought-01.webp",
+            "targetMs": 0,
+            "actualMs": 0,
+            "wallMs": 31.8,
+            "draw": 709,
+            "expression": {
+              "kind": "thought",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "idle",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": null
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "0caa26523a5e950d97101fd82f0938fe41bd80436000a54271586783c4b609cf"
+          },
+          {
+            "file": "marko-thought-02.webp",
+            "targetMs": 400,
+            "actualMs": 400,
+            "wallMs": 966.5,
+            "draw": 710,
+            "expression": {
+              "kind": "thought",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0.08,
+                "eyeSquintRight": 0.065,
+                "browInnerUp": 0.07,
+                "browOuterUpLeft": 0.08,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 1,
+              "yaw": 0.31,
+              "pitch": -0.23
+            },
+            "phase": "idle",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": null
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0.08,
+              "eyeSquintRight": 0.065,
+              "browInnerUp": 0.07,
+              "browOuterUpLeft": 0.08,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "862135dd4d7779ab0c7ce5ea2440e0ab2ace861745f7f1f568ff4f903bbbf69a"
+          },
+          {
+            "file": "marko-thought-03.webp",
+            "targetMs": 800,
+            "actualMs": 800,
+            "wallMs": 1139.1,
+            "draw": 711,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0.07611259259259259,
+                "eyeSquintRight": 0.06184148148148148,
+                "browInnerUp": 0.06659851851851853,
+                "browOuterUpLeft": 0.07611259259259259,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0.012740740740740742,
+              "yaw": 0.00394962962962963,
+              "pitch": -0.0029303703703703705
+            },
+            "phase": "idle",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": null
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0.07611259259259259,
+              "eyeSquintRight": 0.06184148148148148,
+              "browInnerUp": 0.06659851851851853,
+              "browOuterUpLeft": 0.07611259259259259,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "0b4ab2074362179a71b089b91fbcc24201d2a5f937748d827cfffefee7819f10"
+          },
+          {
+            "file": "marko-thought-04.webp",
+            "targetMs": 1200,
+            "actualMs": 1200,
+            "wallMs": 1318.6,
+            "draw": 712,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "idle",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": null
+            },
+            "blink": 0.0415778281876367,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "38ad62109f4c213938bab14bd75e6c54746602b4c798723c97c16ded203f84f6"
+          },
+          {
+            "file": "marko-thought-05.webp",
+            "targetMs": 1600,
+            "actualMs": 1600,
+            "wallMs": 1505.3,
+            "draw": 713,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "idle",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": null
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "1cc7b621f7c3dcdb894ad0b4e850e76fefc9194322c7122c7e5a27efc57e556c"
+          },
+          {
+            "file": "marko-thought-06.webp",
+            "targetMs": 2000,
+            "actualMs": 2000,
+            "wallMs": 1701.1,
+            "draw": 714,
+            "expression": {
+              "kind": "neutral",
+              "morphs": {
+                "mouthSmileLeft": 0,
+                "mouthSmileRight": 0,
+                "cheekSquintLeft": 0,
+                "cheekSquintRight": 0,
+                "eyeSquintLeft": 0,
+                "eyeSquintRight": 0,
+                "browInnerUp": 0,
+                "browOuterUpLeft": 0,
+                "browOuterUpRight": 0,
+                "eyeWideLeft": 0,
+                "eyeWideRight": 0
+              },
+              "gaze": 0,
+              "yaw": 0,
+              "pitch": 0
+            },
+            "phase": "idle",
+            "lip": {
+              "rigReady": true,
+              "source": "idle",
+              "viseme": "PP",
+              "open": 0,
+              "cue": null
+            },
+            "blink": 0.035,
+            "actual": {
+              "mouthSmileLeft": 0,
+              "mouthSmileRight": 0,
+              "cheekSquintLeft": 0,
+              "cheekSquintRight": 0,
+              "eyeSquintLeft": 0,
+              "eyeSquintRight": 0,
+              "browInnerUp": 0,
+              "browOuterUpLeft": 0,
+              "browOuterUpRight": 0,
+              "eyeWideLeft": 0,
+              "eyeWideRight": 0
+            },
+            "sha256": "f446205506aa26e7d7ced029e0fa6aecbd214cd90a6bc1f5081679c9617d43d3"
+          }
+        ]
+      }
+    }
+  }
+}

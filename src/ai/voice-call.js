@@ -44,14 +44,14 @@ export function resemblesCallEcho(transcript,spoken){
  * sending, and should ignore awaited replies after end(). No recording begins
  * before accept({microphone:true}) or setMicrophone(true) from a user gesture. */
 export function createVoiceCall({
-  lang='uk',host=globalThis.window,onState=()=>{},onUtterance=()=>{},onInterrupt=()=>{},onHumanActivity=()=>{},onHumanWords=()=>{},
+  lang='uk',host=globalThis.window,onState=()=>{},onUtterance=()=>{},onTurnPreview=()=>{},onInterrupt=()=>{},onHumanActivity=()=>{},onHumanWords=()=>{},
   clock=browserClock,audio=synthesis,canTranscribe=()=>false,transcribe,openMic=openCallMic,
 }={}){
   let state=initial, session=null, serverMic=null, retry=null, output=null, external=null, lastOutput=null;
   let disruptions=0;
   const turns=createCallTurnQueue(clock,(text,timing)=>{
     if(state.active&&state.microphone)onUtterance(text,timing);
-  });
+  },(text,timing)=>{if(state.active&&state.microphone)onTurnPreview(text,timing)});
 
   function update(patch){
     const changed=Object.keys(patch).some(k=>state[k]!==patch[k]);
@@ -261,7 +261,7 @@ export function createVoiceCall({
       update({microphone:false,listening:false,recognition:'idle',error:null});
       return true;
     },
-    speak(line,{lang:replyLanguage=lang,wave,onBoundary,onAudioClock,rateScale,volume,companion}={}){
+    speak(line,{lang:replyLanguage=lang,wave,onBoundary,onAudioClock,rateScale,volume,companion,waitFor}={}){
       if(!state.active||typeof line!=='string'||!line.trim())return false;
       interruptInternal();
       const token={text:line,started:false,timer:null};
@@ -278,7 +278,7 @@ export function createVoiceCall({
       },speechTimeout);
       try{
         const supported=audio.speak(line,replyLanguage,{
-          wave,onBoundary,onAudioClock,rateScale,volume,companion,
+          wave,onBoundary,onAudioClock,rateScale,volume,companion,waitFor,
           onStart:()=>{
             if(output!==token)return;
             token.started=true;
