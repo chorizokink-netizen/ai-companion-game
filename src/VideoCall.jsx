@@ -70,7 +70,7 @@ const roomCopy={
 };
 const wardrobePreview=(gender,key)=>`${import.meta.env.BASE_URL}avatars/wardrobe/${gender==='male'?'marko':'mira'}-${key}.webp`;
 
-export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=noop,onSwitchAvatar,openingAudio=false}){
+export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=noop,onSwitchAvatar,openingAudio=false,initialDecline=null,stopDecline=noop}){
  const [hairStyles,setHairStyles]=useState(()=>({female:savedHair('female'),male:savedHair('male')}));
  const [rooms,setRooms]=useState(()=>({female:savedCallRoom('female'),male:savedCallRoom('male')}));
  const appliedRooms=useRef({...rooms});
@@ -92,7 +92,9 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const hairLabel=hairPickerCopy(language)[0];
  const copy=localCopy[language]??localCopy.uk, safety=safetyRegion(region,navigator.languages);
  const memoryCopy=memoryLabels[language]??memoryLabels.uk;
- const [screen,setScreen]=useState('active'),[started,setStarted]=useState(Date.now);
+ const [screen,setScreen]=useState(initialDecline?'ended':'active'),[started,setStarted]=useState(Date.now);
+ const [declineCaption,setDeclineCaption]=useState(initialDecline);
+ const rejectedBeforeCall=useRef(Boolean(initialDecline));
  const [voice,setVoice]=useState(initialState);
  const [controls,setControls]=useState(false),[typing,setTyping]=useState(false);
  const [wardrobe,setWardrobe]=useState(null);
@@ -408,7 +410,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    if(video.current)video.current.srcObject=null;
  }
  function stopCall(){
-   clearTimeout(menuTimer.current);
+   stopDecline();clearTimeout(menuTimer.current);
    ++generation.current;queued.current=null;request.current?.abort();request.current=null;
    visemeRef.current=null;captionRef.current=null;browserSpeech.current=null;head.current?.stop();stopSpeech();controller.current?.end();stopCamera();
    const c=call.current;call.current=null;
@@ -424,7 +426,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    setSpeechFallback(!!speechReady.current);
  }
  function startCall(){
-   stopCall();
+   stopCall();rejectedBeforeCall.current=false;setDeclineCaption(null);
    const target={...callConfig.current};
    call.current={id:newCallId(),config:target,history:[],memory:defaultMemory(),turn:0,checkedUrl:'',offlineUrl:'',
      localDialogue:createLocalDialogue(avatar.gender,window.localStorage,target.browserMemory),localActive:false,
@@ -461,10 +463,10 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
      onHumanActivity:active=>{const c=call.current;if(c){c.humanSpeaking=active;head.current?.humanActivity(active);markActivity(c)}},
      onInterrupt:()=>{markActivity();head.current?.stop();request.current?.abort()}
    });
-   startCall();
+   if(!initialDecline)startCall();
    const stopOnPageHide=event=>{stopCall();if(event.persisted){setCaption(null);setInput('');setScreen('ended');setCamera('off')}};
-   const restore=event=>{if(event.persisted&&mounted.current)startCall()};
-   const hideCamera=()=>{if(document.visibilityState==='hidden'){stopCamera();setCamera('off');controller.current?.setMicrophone(false)}};
+   const restore=event=>{if(event.persisted&&mounted.current&&!rejectedBeforeCall.current)startCall()};
+   const hideCamera=()=>{if(document.visibilityState==='hidden'){if(rejectedBeforeCall.current){stopDecline();stopSpeech()}stopCamera();setCamera('off');controller.current?.setMicrophone(false)}};
    window.addEventListener('pagehide',stopOnPageHide);window.addEventListener('pageshow',restore);
    document.addEventListener('visibilitychange',hideCamera);
    return ()=>{
@@ -591,7 +593,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const reaction=caption?.reaction;
  const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,top,onTopChange,onTopError,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,waiting,streamTalking,top,topSex]);
  const connectionText={unset:copy[4],offline:copy[5],'server-demo':copy[6],checking:copy[7],online:copy[3]}[connection];
- const fallbackSrc=screen==='active'?wardrobePortrait(avatar,top,choice?.id,roomHour,room):portrait;
+ const fallbackSrc=screen==='active'||declineCaption?wardrobePortrait(avatar,top,choice?.id,roomHour,room):portrait;
  const fallback=<img className="scene-startup-portrait call-portrait"
    src={fallbackSrc} {...posterBackdrop(fallbackSrc,avatar)}
    onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>;
@@ -660,7 +662,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
     </div>
    </>:<>
      <button ref={settingsButton} type="button" className="video-call-settings-button" aria-label={t('Налаштування')} onClick={()=>{setFormStatus(null);setMemoryStatus(null);setSettings(true)}}><Settings2 size={20} aria-hidden="true"/></button>
-     <header className="video-call-header"><h1 tabIndex={-1} ref={title}>{t('Дзвінок завершено')}</h1></header>
+     <header className="video-call-header"><h1 tabIndex={-1} ref={title}>{t('Дзвінок завершено')}</h1>{declineCaption&&<p className="decline-caption" role="status">{declineCaption}</p>}</header>
      <div className="video-call-identity" aria-hidden="true"><img src={portrait} alt=""/><span><PhoneOff size={17}/></span></div>
      <div className="video-call-bottom video-call-controls">
        <CallButton label={copy[9]} action={()=>{audioAllowed.current=true;unlockCallVoice();startCall()}} icon={Phone} tone="green"/>

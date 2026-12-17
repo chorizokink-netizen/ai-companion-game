@@ -112,3 +112,5 @@ html[data-web-keyboard] .video-call-header{display:none}
  .call-appearance-actions button{min-width:0;padding:0 3px;gap:3px;font-size:clamp(9px,2.85vw,12px);white-space:normal}
  .call-appearance-actions button svg{width:14px;flex-shrink:0}
 }
+
+.decline-caption{margin:.6rem auto 0;color:#fff9ed;text-align:center;font-size:.95rem;text-shadow:0 2px 7px #151a15}

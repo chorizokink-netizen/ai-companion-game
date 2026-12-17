@@ -119,7 +119,7 @@ export function readSpeechLevel(){
   return playback?.read?.() ?? idleSpeech;
 }
 
-function speakBrowser(line,lang,{onStart,onEnd,onError,onBoundary}){
+function speakBrowser(line,lang,{onStart,onEnd,onError,onBoundary,companion}){
   const host=globalThis.window;
   const engine=host?.speechSynthesis;
   if(!engine||!host.SpeechSynthesisUtterance)return false;
@@ -136,6 +136,7 @@ function speakBrowser(line,lang,{onStart,onEnd,onError,onBoundary}){
     utterance=new host.SpeechSynthesisUtterance(line);
     utterance.lang=speechTag(lang);
     utterance.rate=.9;
+    if(companion)utterance.pitch=companion==='male'?.84:1.12;
     const voice=engine.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));
     if(voice)utterance.voice=voice;
     utterance.onstart=()=>{if(playback===task){envelope.start();onStart?.()}};
@@ -221,8 +222,8 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock}){
   return true;
 }
 
-export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave}={}){
-  const handlers={onStart,onEnd,onError,onAudioClock,onBoundary};
+export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave,companion}={}){
+  const handlers={onStart,onEnd,onError,onAudioClock,onBoundary,companion};
   const plugin=nativePlugin('CompanionSpeech');
   const previous=playback;
   previous?.cancel();
