@@ -20,6 +20,10 @@ try{
   await mkdir(shots,{recursive:true});
   browser=engine==='chromium'?await chromium.launch({args:['--enable-unsafe-swiftshader']}):await webkit.launch();
   const page=await browser.newPage({...devices['iPhone 13'],viewport:{width:390,height:844},locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});
+  // Keep the 425 ms mock speech clock deterministic for idle/motion
+  // assertions; the real WASM audio and its timing have their own test.
+  await page.route(url=>url.origin===new URL(site).origin&&url.pathname.startsWith(new URL('voice/',site).pathname),
+    route=>route.fulfill({status:200,body:'unavailable in motion fixture'}));
   // This fixture verifies the ordinary greeting and wave, independent of CI run time.
   await page.addInitScript(()=>{Date.prototype.getHours=()=>12});
   const errors=[];

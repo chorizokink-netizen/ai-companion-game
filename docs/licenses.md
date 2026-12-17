@@ -10,10 +10,14 @@
 
 EdgeSpeaker is a reference only; no EdgeSpeaker, Whisper, WebLLM or HeadTTS client code/assets are bundled here.
 
-## Local server voice (downloaded by the operator, not bundled)
+## Browser voice (bundled)
+
+- [Same-origin voice assets](../public/voice/README.md): the original Ukrainian Piper model and settings at pinned revision `614fc090`, the ONNX Runtime Web 1.22.0 WebAssembly engine, and four generic greeting WAVs generated offline with them. ONNX Runtime's MIT license and third-party notices are distributed alongside the runtime. Lada (0) speaks for Mira and Mykyta (1) speaks for Marko.
+
+## Optional server voice (native runtime installed by the operator)
 
 - Both characters use the same [Piper uk_UA Ukrainian TTS medium model](https://huggingface.co/rhasspy/piper-voices/blob/main/uk/uk_UA/ukrainian_tts/medium/MODEL_CARD). Its [speaker map](https://huggingface.co/rhasspy/piper-voices/blob/main/uk/uk_UA/ukrainian_tts/medium/uk_UA-ukrainian_tts-medium.onnx.json#L267) is Lada (female, ID 0, Mira) and Mykyta (male, ID 1, Marko). The [collection metadata](https://huggingface.co/rhasspy/piper-voices/blob/main/README.md) declares MIT; the model card lists the training dataset as CC0, and the [dataset maintainers](https://github.com/egorsmkv/ukrainian-tts-datasets#voices) document both speakers.
-- The [OHF Piper runtime](https://github.com/OHF-Voice/piper1-gpl/blob/main/LICENSE.md) is GPL-3.0. The optional [whisper.cpp](https://github.com/ggml-org/whisper.cpp/blob/master/LICENSE) runtime and [OpenAI Whisper](https://github.com/openai/whisper#license) code and published model weights are MIT. This repository does not distribute those runtimes or their model weights.
+- The [OHF Piper runtime](https://github.com/OHF-Voice/piper1-gpl/blob/main/LICENSE.md) is GPL-3.0. The optional [whisper.cpp](https://github.com/ggml-org/whisper.cpp/blob/master/LICENSE) runtime and [OpenAI Whisper](https://github.com/openai/whisper#license) code and published model weights are MIT. This repository does not distribute either native runtime or Whisper model weights.
 
 ## Rocketbox cast
 

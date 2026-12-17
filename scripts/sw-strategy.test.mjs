@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm';
 
 const source=await readFile(new URL('../public/sw.js',import.meta.url),'utf8');
 const root='https://example.test/ai-companion-game/';
-const release={id:'test',manifestUrl:'models/manifest.json',
+const release={id:'test',manifestUrl:'models/manifest.json',voiceId:'voice-test',voiceAssets:{'voice/test.onnx':'hash'},
   callPosters:{'posters/mira-sweater-low-ponytail.webp':'posters/mira-sweater-low-ponytail.webp?v=test'},
   modelHashes:{'avatars/mira.glb?v=abc':'abc'},buildAssets:['assets/main-X.js']};
 
@@ -20,7 +20,7 @@ function fixture({network=()=>{throw Error('Unexpected network request')}}={}){
     fetch:(request,options)=>{requests.push([request.url,options]);return network(request,options)}
   });
   return {requests,storage,get(path,mode='cors'){
-    const request={url:root+path,method:'GET',mode};
+    const request={url:root+path,method:'GET',mode,headers:new Headers()};
     let response,done;
     handlers.get('fetch')({request,respondWith:p=>{response=p},waitUntil:p=>{done=p}});
     return {response,done};
@@ -72,4 +72,21 @@ test('only requested versioned wardrobe art is cached and works offline',async()
   assert.equal(await (await cached.response).text(),'webp');
   await cached.done;
   assert.equal(requests.length,1);
+});
+
+test('voice assets are cached lazily and can be served without the network',async()=>{
+  let online=true;
+  const {get,requests}=fixture({network:()=>{
+    if(!online)throw Error('offline');
+    return new Response('weight bytes',{headers:{'content-type':'application/octet-stream'}});
+  }});
+  const first=get('voice/test.onnx');
+  assert.equal(await (await first.response).text(),'weight bytes');
+  await first.done;
+  online=false;
+  const later=get('voice/test.onnx');
+  assert.equal(await (await later.response).text(),'weight bytes');
+  await later.done;
+  assert.equal(requests.length,1);
+  assert.equal(get('voice/not-in-release.onnx').response,undefined);
 });
