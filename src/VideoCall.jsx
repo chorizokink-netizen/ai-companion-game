@@ -26,6 +26,7 @@ import {callTops,savedTop,saveTop,topGender,topLabels,validTop} from './call-top
 import {rocketboxTopAt, rocketboxTopKeys, rocketboxTopLabel, validRocketboxTop, saveRocketboxTop} from './rocketbox-wardrobe.js';
 import {fallbackPortrait,portraitSource,posterBackdrop,wardrobePortrait} from './call-poster.js';
 import {createCallOrbit} from './call-orbit.js';
+import {handheldRoom,handheldRoomLine,wantsRoomTour} from './call-handheld.js';
 import {personaFor} from '../shared/persona.mjs';
 import {browserCallFact,callReaction,nextSilencePrompt,readReaction,recallCallFact} from '../shared/call-life.mjs';
 import {serverRequest} from './ai/server.js';
@@ -101,7 +102,7 @@ const wardrobePreview=(gender,key)=>`${import.meta.env.BASE_URL}avatars/wardrobe
 
 export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='auto',onUnderage=noop,onSwitchAvatar,openingAudio=false,initialDecline=null,stopDecline=noop}){
  const [hairStyles,setHairStyles]=useState(()=>({female:savedHair('female'),male:savedHair('male')}));
- const [rooms,setRooms]=useState(()=>({female:savedCallRoom('female'),male:savedCallRoom('male')}));
+ const [rooms,setRooms]=useState(()=>({female:savedCallRoom('female',rocketbox?handheldRoom('female'):'default'),male:savedCallRoom('male',rocketbox?handheldRoom('male'):'default')}));
  const appliedRooms=useRef({...rooms});
  const [roomHour,setRoomHour]=useState(()=>new Date().getHours());
  const [roomStatus,setRoomStatus]=useState('ready');
@@ -454,6 +455,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const c=call.current;
    if(!c||!controller.current?.getState().active)return;
    if(!opening&&!phrase)return;
+   if(!opening)head.current?.cancelRoomTour?.();
    markActivity(c);
    if(request.current){
      queued.current={phrase,opening,timing};request.current.abort();
@@ -496,6 +498,14 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        if(blocked.type==='underage'){stopCall();current.current.onUnderage();return}
        captionFor(blocked.reply,lang,{crisis:blocked.type==='crisis',reaction:callReaction(phrase,blocked.reply,{blocked:true,crisis:blocked.type==='crisis'})});if(blocked.type!=='crisis')captionBegin(blocked.reply);return;
      }
+     if(!opening&&rocketbox&&wantsRoomTour(phrase)&&head.current?.showRoom?.(()=>{
+       if(!valid()||c.humanSpeaking)return;
+       const line=(handheldRoomLine[lang]??handheldRoomLine.uk)[avatar.gender];
+       const reaction=callReaction(phrase,line);
+       markActivity(c);
+       captionFor(line,lang,{reaction,visible:true});
+       speakLocal(line,lang);
+     }))return;
      const target={...callConfig.current};
      // A predictable night greeting works even with an older laptop server.
      // Once the caller speaks, continue using the configured server.
@@ -637,7 +647,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    if(mounted.current)setMicHelp(null);
    stopDecline();clearTimeout(farewellTimer.current);clearTimeout(menuTimer.current);clearTimeout(humanTimer.current);captionTiming.current=null;
    ++generation.current;queued.current=null;request.current?.abort();request.current=null;
-   visemeRef.current=null;captionRef.current=null;browserSpeech.current=null;head.current?.stop();stopSpeech();controller.current?.end();stopCamera();
+   visemeRef.current=null;captionRef.current=null;browserSpeech.current=null;head.current?.cancelRoomTour?.();head.current?.stop();stopSpeech();controller.current?.end();stopCamera();
    const c=call.current;call.current=null;
    if(c?.id&&c.config.url&&c.config.remember){
      const pending={url:c.config.url,done:null};
@@ -732,7 +742,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      onTurnPreview:(text,timing)=>previewRef.current?.(text,timing),
      onHumanActivity:active=>{const c=call.current;if(c){c.humanSpeaking=active;head.current?.humanActivity(active);markActivity(c)}},
      onInterrupt:()=>{
-       cancelAck();markActivity();queued.current=null;request.current?.abort();
+       cancelAck();markActivity();head.current?.cancelRoomTour?.();queued.current=null;request.current?.abort();
        browserSpeech.current=null;visemeRef.current=null;captionTiming.current=null;
        setSpokenCaption(null);head.current?.stop();
      }

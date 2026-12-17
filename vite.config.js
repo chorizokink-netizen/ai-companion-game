@@ -114,6 +114,24 @@ function offlineRelease() {
           modelHashes[callBackdrops[file]=file+'?v='+sha.slice(0,12)]=sha;
         }
       }
+      // Spatial rooms are selected on demand after the first portrait frame.
+      // Revision and integrity track the baked GLB without entering the shell.
+      const callHandheldRooms={},callHandheldMotion={},handheldRoomHashes={};
+      const spatialRooms={female:'handheld-rooms/mira-kitchen-v1.glb',male:'handheld-rooms/marko-loggia-v1.glb'};
+      for(const [gender,file] of Object.entries(spatialRooms)){
+        const bytes=await readFile(resolve(out,file));
+        if(bytes.length<20||bytes.length>450_000||bytes.readUInt32LE(0)!==0x46546c67||bytes.readUInt32LE(8)!==bytes.length)
+          throw Error('Invalid handheld room GLB: '+file);
+        const sha=digest(bytes),url=file+'?v='+sha.slice(0,12);
+        modelHashes[callHandheldRooms[gender]=url]=handheldRoomHashes[url]=sha;
+      }
+      for(const cast of ['mira','marko'])for(const role of ['walk','seat','rise']){
+        const file='anims/'+cast+'-rb-handheld-'+role+'.glb',bytes=await readFile(resolve(out,file));
+        if(bytes.length<20||bytes.length>48_000||bytes.readUInt32LE(0)!==0x46546c67||bytes.readUInt32LE(8)!==bytes.length)
+          throw Error('Invalid handheld animation GLB: '+file);
+        const sha=digest(bytes),url=file+'?v='+sha.slice(0,12);
+        modelHashes[callHandheldMotion[file]=url]=handheldRoomHashes[url]=sha;
+      }
       // Separate top meshes take no startup bytes: only the selected outfit
       // is fetched, using the same immutable URL/cache as the other GLBs.
       const callTops={};
@@ -269,7 +287,7 @@ function offlineRelease() {
       const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,rocketboxModels,callBackdrops,callTops,callHair,callPosters,rocketboxTopTextures,idleAnims,callMocap,voiceId})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,rocketboxModels,callBackdrops,callHandheldRooms,callHandheldMotion,callTops,callHair,callPosters,rocketboxTopTextures,idleAnims,callMocap,voiceId})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);
@@ -277,7 +295,7 @@ function offlineRelease() {
         id: digest(Buffer.concat([html, manifest, Buffer.from(worker), Buffer.from(artHashes.join('')), Buffer.from(voiceId),Buffer.from(JSON.stringify(brainModel))])).slice(0,20),
         shellHash: digest(html),
         manifestHash: digest(manifest), manifestUrl,
-        minimalModels, modelHashes, voiceAssets, voiceId, brainModel, buildAssets:cachedAssets, avatars, callModels, rocketboxModels, rocketboxHashes, callPosters, rocketboxTopTextures
+        minimalModels, modelHashes, voiceAssets, voiceId, brainModel, buildAssets:cachedAssets, avatars, callModels, rocketboxModels, rocketboxHashes, handheldRoomHashes, callPosters, rocketboxTopTextures
       };
       await writeFile(workerPath, worker.replace('/* RELEASE */ null', JSON.stringify(release)));
     }

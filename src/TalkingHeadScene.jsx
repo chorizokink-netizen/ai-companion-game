@@ -26,6 +26,10 @@ import {bindHairInertia,createCallLifeRig,REPLY_INHALE_MS} from './call-alive-de
 import {refineRocketboxHair} from './rocketbox-hair.js';
 import {refineRocketboxFaceDetail} from './rocketbox-face-detail.js';
 import {applyPhoneOptics,blendPhoneMeter,createPhoneLens,phoneMeter,PHONE_DIAGONAL_FOV} from './call-phone-camera.js';
+import {createHandheldCamera,createHandheldStory,handheldRoom} from './call-handheld.js';
+import {HANDHELD_ROOM_LAYOUT,loadHandheldRoom,disposeHandheldRoom} from './call-handheld-room.js';
+import {createHandheldPose} from './call-handheld-pose.js';
+import {createHandheldRoomStage} from './call-handheld-render.js';
 import './talking-head.css';
 
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
@@ -420,11 +424,12 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
  const want=useRef(requested.id);want.current=requested.id;
  const roomLight={...callRoomLighting(backdrop.id,__CALL_BACKGROUND_LIGHTING__,night),daylight:backdrop.variant==='day'?1:0};
  const latestRoomLight=useRef(roomLight);latestRoomLight.current=roomLight;
+ const liveBackdrop=useRef(backdrop);liveBackdrop.current=backdrop;
  useLayoutEffect(()=>applyRoomLight.current?.(latestRoomLight.current),[backdrop.id,night]);
  const poster=useRef(null);
  if(!ready||failed)poster.current=wardrobePortrait(avatar,call?.top,hairstyle?.id,hour,shownRoom);
  useEffect(()=>{
-   let active=true,head,fxaa,closet,idle,mocap,details,initialWardrobeReady=false;
+   let active=true,head,fxaa,closet,idle,mocap,details,handheldPose,initialWardrobeReady=false;
    const reportHair=result=>{
      if(active){setHairId(result.id);selection.current.onHairStatus?.(result)}
    };
@@ -435,13 +440,42 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
    const morphCpu=[];
    const settings=import.meta.env.MODE==='review'?(window.__portraitProfileSettings??{}):{};
    const animateDetails=rocketbox&&settings.aliveDetails!==false;
+   const handheld=rocketbox&&settings.handheld!==false&&settings.phoneCamera!==false&&!settings.roomProbe&&!roomDiagnostics;
+   let story=handheld?createHandheldStory():null;
+   let roomGroup=null,roomRequest=null,roomSince=0,roomToken=0,roomAbort,roomStage;
+   const roomLayout=HANDHELD_ROOM_LAYOUT[gender];
+   function clearRoom(){
+     roomStage?.clear();
+     if(roomGroup){roomGroup.removeFromParent();disposeHandheldRoom(roomGroup);roomGroup=null}
+     delete node.parentElement?.dataset.callHandheld;
+   }
+   function syncHandheldRoom(){
+     const wanted=liveBackdrop.current;
+     if(!handheld||!roomLayout||roomRequest===wanted.id)return;
+     roomRequest=wanted.id;
+     const token=++roomToken;
+     roomAbort?.abort();
+     clearRoom();
+     story=createHandheldStory();
+     if(wanted.room!==handheldRoom(gender))return;
+     // Keep the accepted poster/first animation frame on the critical path.
+     // A failed 3D download leaves the existing pre-rendered room intact.
+     roomAbort=new AbortController();
+     void loadHandheldRoom(gender,wanted.variant,{signal:roomAbort.signal}).then(group=>{
+       if(!active||roomToken!==token){disposeHandheldRoom(group);return;}
+       roomStage.attach(group);
+       roomGroup=group;roomSince=performance.now();
+       node.parentElement.dataset.callHandheld='true';
+       performance.mark('tykho:handheld-room-ready',{detail:{gender,variant:wanted.variant}});
+     }).catch(()=>{});
+   }
    const hairInertia={value:new Vector2()};
    const budget=portraitBudget();
    // Paint once through the poster fade at CSS resolution; restore the
    // normal adaptive sharpness budget from the next rendered frame.
    let firstFrameDirect=rocketbox&&settings.ratio===undefined&&!settings.holdFirstFrame;
    const backingRatio=firstFrameDirect?1:settings.ratio??budget.ratio;
-   const visibility=()=>{bridge.current?.resetFace();idle?.resetQuiet();details?.reset();budget.reset();metricStart=undefined;metricFrames=metricCpu=0;};
+   const visibility=()=>{bridge.current?.resetFace();idle?.resetQuiet();details?.reset();story?.reset();budget.reset();metricStart=undefined;metricFrames=metricCpu=0;};
    document.addEventListener('visibilitychange',visibility);
    async function load(){
      let exhaustedModel=false;
@@ -580,11 +614,20 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        head.renderer.setClearAlpha(0);
        applyRoomLight.current(latestRoomLight.current);
        head.renderer.shadowMap.enabled=false;
-       const draw=head.render.bind(head);
+       if(handheld)roomStage=createHandheldRoomStage(head.renderer,head.scene);
+       const renderHead=head.render.bind(head);
+       const draw=()=>{roomStage?.useBand(head.camera);renderHead();};
        fxaa=createPortraitRender(head.renderer,head.camera,{split:settings.split!==false,aa:settings.aa!==false,profile:settings.sync===true,directAtMinimum:usesRocketbox});
        const eyeCenter=head.objectLeftEye.getWorldPosition(new Vector3())
          .lerp(head.objectRightEye.getWorldPosition(new Vector3()),.5);
-       const orbitPivot=eyeCenter.clone(),liveEye=new Vector3(),rightEye=new Vector3();
+       const orbitPivot=eyeCenter.clone(),liveEye=new Vector3(),rightEye=new Vector3(),phoneEye=new Vector3(),phoneEyeRight=new Vector3();
+       handheldPose=handheld?createHandheldPose(head.armature,gender):null;
+       let handheldLens,handheldLocomotion=false;
+       void handheldPose?.ready.then(available=>{handheldLocomotion=available;});
+       const armatureOrigin=head.armature.position.clone(),roomKeyDirection=new Vector3();
+
+       const probeHandheld=import.meta.env.MODE==='review'&&settings.handheldProbe;
+       let windowLight=0,swipeAt=-Infinity,gestureYaw=0,gesturePitch=0,gestureZoom=1;
        const headView={...narrow,cameraX:-(eyeCenter.x+.025)/(Math.tan(head.camera.fov*Math.PI/360)*(2+narrow.cameraDistance))};
        const raisedHand=head.armature.getObjectByName('RightHand');
        const raisedElbow=head.armature.getObjectByName('RightForeArm');
@@ -690,10 +733,27 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          // move the avatar into the *companion* talking/hand gesture phase.
          const actualPhase=voiced?'speaking':phase;
          const seconds=now*.001;
+         if(firstDraw)syncHandheldRoom();
+         const spatial=Boolean(roomGroup);
+         if(spatial&&view&&(Math.abs(view.yaw-gestureYaw)>.4||Math.abs(view.pitch-gesturePitch)>.3||Math.abs(view.zoom-gestureZoom)>.007)){
+           swipeAt=now;gestureYaw=view.yaw;gesturePitch=view.pitch;gestureZoom=view.zoom;
+         }
+         const phoneState=spatial&&handheldLens&&story?story.tick(now,{
+           speaking:Boolean(speaking),spatial,locomotion:handheldLocomotion,reduced:reduceMotion.matches,swiping:now-swipeAt<2200,
+           override:import.meta.env.MODE==='review'?settings.handheldScenario:undefined,
+           at:import.meta.env.MODE==='review'?settings.handheldAt:undefined,
+         },roomLayout):null;
          if(phone){
            lensAspect.value=head.camera.aspect;
            if(meterAt===undefined||now-meterAt>=135){
-             const survey=phoneMeter({daylight:meterRoom.daylight,night,movement:view?.yaw??0,sourceX:meterRoom.sourceX,seconds});
+             const survey=phoneMeter({daylight:meterRoom.daylight,night,movement:(view?.yaw??0)+38*(phoneState?.show??0),sourceX:meterRoom.sourceX,seconds});
+             const walkLight=roomLayout?.[meterRoom.daylight?'dayLight':'eveningLight'];
+             if(phoneState&&walkLight){
+               const distance=Math.hypot(walkLight[0]-phoneState.x,walkLight[2]-phoneState.z);
+               windowLight=Math.min(.65,Math.max(0,(meterRoom.daylight?2.05:1.30)-distance)*.74);
+               survey.exposure+=windowLight*(meterRoom.daylight?.10:.042);
+               survey.warmth+=windowLight*(meterRoom.daylight?-.034:.052);
+             }else windowLight=0;
              blendPhoneMeter(meter,survey,meterAt===undefined?135:now-meterAt);
              meterAt=now;
              head.renderer.toneMappingExposure=meterRoom.exposure*meter.exposure;
@@ -701,10 +761,34 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
              key.setRGB(keyBase.r*(1+w),keyBase.g*(1-w*.23),keyBase.b*(1-w));
              fill.setRGB(fillBase.r*(1+w*.70),fillBase.g,fillBase.b*(1-w*.70));
              vertexLights.update(meterRoom.rim);
+             if(phoneState&&walkLight&&windowLight>.0001){
+               roomKeyDirection.set(walkLight[0]-phoneState.x,walkLight[1]-eyeCenter.y-phoneState.y,walkLight[2]-phoneState.z).normalize();
+               vertexLights.keyDir.lerp(roomKeyDirection,windowLight*.47).normalize();
+             }
            }
          }
          const renderScene=()=>fxaa.draw(draw,head.scene);
-         const throughLens=drawFrame=>phone?phoneLens(head.controls.target,seconds,orbit?.engaged,reduceMotion.matches,drawFrame):drawFrame();
+         const throughLens=drawFrame=>{
+           if(!phoneState)return phone?phoneLens(head.controls.target,seconds,orbit?.engaged,reduceMotion.matches,drawFrame):drawFrame();
+           const rig=head.armature;
+           const reveal=Math.min(1,(now-roomSince)/620);
+           // Render offsets are temporary. TalkingHead's gaze targets, bind
+           // poses and animation clocks never accumulate world displacement.
+           rig.position.set(armatureOrigin.x+phoneState.x,armatureOrigin.y+phoneState.y,armatureOrigin.z+phoneState.z);
+           try{
+             return handheldLens(phoneState,{seconds,view:orbit?.engaged?view:null,spatial,reduced:reduceMotion.matches,warmStart:reveal,
+               probe:probeHandheld?frame=>{ head.renderer.domElement.__callHandheld={...frame,stage:phoneState.stage,scenario:phoneState.scenario,elapsed:phoneState.elapsed,
+                 roomReady:spatial,speaking:Boolean(speaking),side:phoneState.side,driftScale:phoneState.driftScale,windowLight}; }:null,
+             },follow=>handheldPose(phoneState,head.camera,()=>{
+               if(phoneState.show<.998&&phoneState.dock<.998){
+                 const center=head.objectLeftEye.getWorldPosition(phoneEye).lerp(head.objectRightEye.getWorldPosition(phoneEyeRight),.5);
+                 follow(center,phoneState);
+               }
+               roomStage.sample(head.camera,now,now-swipeAt<2200||phoneState.stage!=='held');
+               return drawFrame();
+             }));
+           }finally{rig.position.copy(armatureOrigin);}
+         };
          const drawScene=()=>throughLens(renderScene);
          let drew;
          if(mocap){
@@ -823,9 +907,21 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          }
        };
        const api=sceneBridge(head,node,browserSpeech,usesRocketbox,(now,slow)=>mocap?.nod(now,slow),details);bridge.current=api;
-       latest.current?.onHead?.(api);
        head.cameraClock=null;
        head.setView('head',headView);
+       if(handheld){
+         handheldLens=createHandheldCamera(head.camera,eyeCenter,head.controlsEnd,head.cameraEnd.distanceTo(head.controlsEnd));
+         api.showRoom=onPoint=>{
+           if(!roomGroup||reduceMotion.matches||!story?.show(()=>{
+             performance.mark('tykho:handheld-room-tour-pointing',{detail:{gender}});
+             queueMicrotask(onPoint);
+           }))return false;
+           performance.mark('tykho:handheld-room-tour-requested',{detail:{gender}});
+           return true;
+         };
+         api.cancelRoomTour=()=>story?.cancelTour();
+       }
+       latest.current?.onHead?.(api);
        // Use the built-in raised-hand pose and a small two-beat wrist wave.
        // Fixed values keep the palm inside a narrow portrait crop on reload.
        if(!usesRocketbox){
@@ -873,7 +969,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
      document.removeEventListener('visibilitychange',visibility);
      closet?.dispose();wardrobe.current=null;
      hairStage.current?.dispose();hairStage.current=null;hairRig.current=null;
-     idle?.dispose();mocap?.dispose();
+     idle?.dispose();mocap?.dispose();handheldPose?.dispose?.();roomAbort?.abort();clearRoom();roomStage?.dispose();
      fxaa?.dispose();applyRoomLight.current=null;
      try{head?.dispose()}catch{}
    };

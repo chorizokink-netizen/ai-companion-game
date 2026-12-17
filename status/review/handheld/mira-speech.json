@@ -1,0 +1,22 @@
+{
+  "client": "iPhone 13 profile (Chromium SwiftShader emulation, not physical iPhone)",
+  "engine": "140.0.7339.186",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3,
+  "cast": "mira",
+  "voice": [
+    {
+      "source": "bundled",
+      "cast": "female",
+      "audioAt": 3658.899999999441,
+      "at": 3658.899999999441
+    }
+  ],
+  "quietSamples": 90,
+  "speakingSamples": 69,
+  "quietScale": 0.9334503924894807,
+  "speechScale": 0.22022305178471158
+}

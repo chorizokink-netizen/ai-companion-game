@@ -262,6 +262,7 @@ self.addEventListener('fetch', event => {
   const script = !url.search && scripts.has(path);
   if (url.href !== manifestUrl && !model && !poster && !fabric && !splash && !script && !path.startsWith('assets/') && !paths.includes(path)) return;
   const rocketboxHash=release.rocketboxHashes?.[path+url.search];
+  const roomHash=release.handheldRoomHashes?.[path+url.search];
   const bypass=Boolean(rocketboxHash&&event.request.cache==='reload');
   const cached = caches.open(cacheName).then(async cache => ({cache, hit:bypass?null:await cache.match(event.request)}));
   if (script) {
@@ -287,7 +288,8 @@ self.addEventListener('fetch', event => {
       // Hand back the response without waiting on the disk write.
       const copy=response.clone();
       const write=(async()=>{
-        if(rocketboxHash&&await digest(copy)!==rocketboxHash)return;
+        const assetHash=rocketboxHash??roomHash;
+        if(assetHash&&await digest(copy)!==assetHash)return;
         await cache.put(event.request,copy);
       })().catch(()=>{});
       return {response,write};

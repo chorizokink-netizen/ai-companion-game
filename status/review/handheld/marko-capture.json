@@ -1,0 +1,1389 @@
+{
+  "client": "iPhone 13 profile (Chromium SwiftShader emulation, not physical iPhone)",
+  "engine": "140.0.7339.186",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3,
+  "cast": "marko",
+  "candidate": "http://127.0.0.1:4276/",
+  "scenarios": {
+    "grip": {
+      "frames": [
+        {
+          "file": "marko-grip-01.webp",
+          "at": 0.2,
+          "delta": null,
+          "bytes": 67812,
+          "pose": {
+            "camera": [
+              -0.03878470747937135,
+              1.4627900964599436,
+              0.7306214108448709
+            ],
+            "target": [
+              0.033592700467810994,
+              1.4406308366284135,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": -0.4614986630214137,
+            "widthDistance": 0.6079510006238257,
+            "stage": "held",
+            "scenario": "grip",
+            "elapsed": 0.2,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.5632993115633705,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 111,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-grip-02.webp",
+          "at": 2.9,
+          "delta": 25.3,
+          "bytes": 68130,
+          "pose": {
+            "camera": [
+              -0.055831019349787916,
+              1.4387562508157403,
+              0.7300954410642629
+            ],
+            "target": [
+              0.004533557077292319,
+              1.4430787940428211,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": 1.2572607885779934,
+            "widthDistance": 0.6057253410996412,
+            "stage": "regrip",
+            "scenario": "grip",
+            "elapsed": 2.9,
+            "roomReady": true,
+            "speaking": false,
+            "side": -0.5296612500000004,
+            "driftScale": 0.7181532674592037,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 118,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-grip-03.webp",
+          "at": 3.65,
+          "delta": 16.13,
+          "bytes": 66462,
+          "pose": {
+            "camera": [
+              0.01109793892030042,
+              1.4422017897959671,
+              0.7387881149401725
+            ],
+            "target": [
+              0.03766912735375359,
+              1.4427328538599005,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": 1.1848875027729038,
+            "widthDistance": 0.6119644989452584,
+            "stage": "regrip",
+            "scenario": "grip",
+            "elapsed": 3.65,
+            "roomReady": true,
+            "speaking": false,
+            "side": 0.7367635546875,
+            "driftScale": 0.7783767637334458,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 119,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-grip-04.webp",
+          "at": 5.3,
+          "delta": 20.47,
+          "bytes": 68520,
+          "pose": {
+            "camera": [
+              0.052064469341130126,
+              1.4610962885235967,
+              0.7421345704566015
+            ],
+            "target": [
+              0.0591801436745821,
+              1.4375502746152153,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": 0.07419015519389338,
+            "widthDistance": 0.6152255228718269,
+            "stage": "held",
+            "scenario": "grip",
+            "elapsed": 5.3,
+            "roomReady": true,
+            "speaking": false,
+            "side": 1,
+            "driftScale": 0.8515271841705465,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 125,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-grip-05.webp",
+          "at": 8.2,
+          "delta": 23.49,
+          "bytes": 67462,
+          "pose": {
+            "camera": [
+              -0.0333536518241844,
+              1.4407425118248434,
+              0.7368520345062469
+            ],
+            "target": [
+              0.013306980048016653,
+              1.4406811689573822,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": 1.5382673039275772,
+            "widthDistance": 0.6112346646376776,
+            "stage": "regrip",
+            "scenario": "grip",
+            "elapsed": 8.2,
+            "roomReady": true,
+            "speaking": false,
+            "side": 0.23194503784179799,
+            "driftScale": 0.9036767641864804,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 132,
+          "backing": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "video": {
+        "file": "marko-grip.webm",
+        "duration": 12,
+        "bytes": 627055,
+        "stream": {
+          "codec_name": "vp9",
+          "width": 390,
+          "height": 844,
+          "avg_frame_rate": "24/1"
+        },
+        "webglFrames": 288,
+        "first": {
+          "camera": [
+            -0.03730076961538614,
+            1.4622639156680888,
+            0.7326354471314269
+          ],
+          "target": [
+            0.03534468948686507,
+            1.4399378575778359,
+            0.1274009725455069
+          ],
+          "actor": [
+            0,
+            -0.24,
+            0
+          ],
+          "roll": -0.30201333354081894,
+          "widthDistance": 0.6099873644800529,
+          "stage": "held",
+          "scenario": "grip",
+          "elapsed": 0,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.45530960140245746,
+          "windowLight": 0.0817731883201923
+        },
+        "last": {
+          "camera": [
+            -0.03703227482817577,
+            1.4711854050394428,
+            0.7418401681028255
+          ],
+          "target": [
+            0.03636668864663223,
+            1.4376065873687582,
+            0.1274009725455069
+          ],
+          "actor": [
+            0,
+            -0.24,
+            0
+          ],
+          "roll": -0.5214179363274969,
+          "widthDistance": 0.619718056758444,
+          "stage": "held",
+          "scenario": "grip",
+          "elapsed": 11.958333333333334,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999534764383,
+          "windowLight": 0.0817731883201923
+        }
+      }
+    },
+    "distance": {
+      "frames": [
+        {
+          "file": "marko-distance-01.webp",
+          "at": 0.2,
+          "delta": null,
+          "bytes": 67570,
+          "pose": {
+            "camera": [
+              -0.03023166572540052,
+              1.4666017820690862,
+              0.7266385151232082
+            ],
+            "target": [
+              0.0404510679656431,
+              1.4459064770362302,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": 0.01918838107046082,
+            "widthDistance": 0.6037466164932143,
+            "stage": "held",
+            "scenario": "distance",
+            "elapsed": 0.2,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9375693881718772,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 139,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-distance-02.webp",
+          "at": 2.65,
+          "delta": 16.32,
+          "bytes": 66230,
+          "pose": {
+            "camera": [
+              -0.030630512467203306,
+              1.4500640841469243,
+              0.6072362165500552
+            ],
+            "target": [
+              0.031730891443567305,
+              1.442656833206749,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": -0.020554792715519667,
+            "widthDistance": 0.48392734315506236,
+            "stage": "near",
+            "scenario": "distance",
+            "elapsed": 2.65,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9594975113019332,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 146,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-distance-03.webp",
+          "at": 5.75,
+          "delta": 47.82,
+          "bytes": 74082,
+          "pose": {
+            "camera": [
+              -0.060298501151077905,
+              1.4935694949232652,
+              0.9970192827326025
+            ],
+            "target": [
+              0.03398166629517105,
+              1.3754539821603669,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": -0.506663972736011,
+            "widthDistance": 0.8826528364773972,
+            "stage": "wide",
+            "scenario": "distance",
+            "elapsed": 5.75,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9737337065724886,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 153,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-distance-04.webp",
+          "at": 7.25,
+          "delta": 10.72,
+          "bytes": 73900,
+          "pose": {
+            "camera": [
+              -0.06531220509029798,
+              1.485530927748798,
+              1.0231847831102885
+            ],
+            "target": [
+              0.035009769573720595,
+              1.3738142495687844,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": -0.6909730530363164,
+            "widthDistance": 0.9082806559946245,
+            "stage": "wide",
+            "scenario": "distance",
+            "elapsed": 7.25,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9850569241762628,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 158,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-distance-05.webp",
+          "at": 9.8,
+          "delta": 47,
+          "bytes": 67440,
+          "pose": {
+            "camera": [
+              -0.03106034104611591,
+              1.4644991733610444,
+              0.7268042801022891
+            ],
+            "target": [
+              0.03459267695821021,
+              1.4479271734464798,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": -0.06654366074373902,
+            "widthDistance": 0.6032157781957094,
+            "stage": "held",
+            "scenario": "distance",
+            "elapsed": 9.8,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.990307393081469,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 165,
+          "backing": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "video": {
+        "file": "marko-distance.webm",
+        "duration": 12,
+        "bytes": 610140,
+        "stream": {
+          "codec_name": "vp9",
+          "width": 390,
+          "height": 844,
+          "avg_frame_rate": "24/1"
+        },
+        "webglFrames": 288,
+        "first": {
+          "camera": [
+            -0.03951621099811739,
+            1.465452055831496,
+            0.7434739708663816
+          ],
+          "target": [
+            0.03746529641476365,
+            1.4386500651300314,
+            0.1274009725455069
+          ],
+          "actor": [
+            0,
+            -0.24,
+            0
+          ],
+          "roll": -0.7088422245973464,
+          "widthDistance": 0.6214422245464122,
+          "stage": "held",
+          "scenario": "distance",
+          "elapsed": 0,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999844509841,
+          "windowLight": 0.0817731883201923
+        },
+        "last": {
+          "camera": [
+            -0.03857848499017433,
+            1.4615558610031005,
+            0.7287743427741393
+          ],
+          "target": [
+            0.035184089412411516,
+            1.4391766208536674,
+            0.1274009725455069
+          ],
+          "actor": [
+            0,
+            -0.24,
+            0
+          ],
+          "roll": -0.6380865417486635,
+          "widthDistance": 0.6062933928324692,
+          "stage": "held",
+          "scenario": "distance",
+          "elapsed": 11.958333333333334,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.999999999999999,
+          "windowLight": 0.0817731883201923
+        }
+      }
+    },
+    "table": {
+      "frames": [
+        {
+          "file": "marko-table-01.webp",
+          "at": 0.2,
+          "delta": null,
+          "bytes": 68308,
+          "pose": {
+            "camera": [
+              -0.040551239591575194,
+              1.4669069754550694,
+              0.7296150027653092
+            ],
+            "target": [
+              0.04109229439286886,
+              1.4404145241877624,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": -0.7840832962451485,
+            "widthDistance": 0.6083002998595322,
+            "stage": "held",
+            "scenario": "table",
+            "elapsed": 0.2,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9935078471691335,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 171,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-table-02.webp",
+          "at": 2.3,
+          "delta": 29.07,
+          "bytes": 68548,
+          "pose": {
+            "camera": [
+              -0.08490015497811344,
+              1.2966091174556775,
+              0.7508511864183026
+            ],
+            "target": [
+              0.012681323872798172,
+              1.361196660745765,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": -0.39974925016768653,
+            "widthDistance": 0.63433734317082,
+            "stage": "setting-down",
+            "scenario": "table",
+            "elapsed": 2.3,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9957938163958028,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 178,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-table-03.webp",
+          "at": 4.5,
+          "delta": 22.84,
+          "bytes": 68868,
+          "pose": {
+            "camera": [
+              -0.12,
+              1.16,
+              0.74
+            ],
+            "target": [
+              -0.0019532416657944383,
+              1.3021161806167152,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": 0,
+            "widthDistance": 0.6398512439500981,
+            "stage": "table",
+            "scenario": "table",
+            "elapsed": 4.5,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9974394820163065,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 187,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-table-04.webp",
+          "at": 7.35,
+          "delta": 3.1,
+          "bytes": 69232,
+          "pose": {
+            "camera": [
+              -0.12,
+              1.16,
+              0.74
+            ],
+            "target": [
+              -0.0019532416657944383,
+              1.3021161806167152,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": 0,
+            "widthDistance": 0.6398512439500981,
+            "stage": "table",
+            "scenario": "table",
+            "elapsed": 7.35,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9983385186642041,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 194,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-table-05.webp",
+          "at": 9.55,
+          "delta": 19.32,
+          "bytes": 67996,
+          "pose": {
+            "camera": [
+              -0.09536614709879085,
+              1.2548311629125868,
+              0.7482100742703038
+            ],
+            "target": [
+              0.00932767137392107,
+              1.3442303112462886,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": -0.21925471398157437,
+            "widthDistance": 0.6358906699532064,
+            "stage": "picking-up",
+            "scenario": "table",
+            "elapsed": 9.55,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9986935350737753,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 195,
+          "backing": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "video": {
+        "file": "marko-table.webm",
+        "duration": 12,
+        "bytes": 631357,
+        "stream": {
+          "codec_name": "vp9",
+          "width": 390,
+          "height": 844,
+          "avg_frame_rate": "24/1"
+        },
+        "webglFrames": 288,
+        "first": {
+          "camera": [
+            -0.040943045724791266,
+            1.464817764062108,
+            0.7333465096367366
+          ],
+          "target": [
+            0.041007075263435014,
+            1.4376906642231555,
+            0.1274009725455069
+          ],
+          "actor": [
+            0,
+            -0.24,
+            0
+          ],
+          "roll": -0.8165033971788506,
+          "widthDistance": 0.6120634736662827,
+          "stage": "held",
+          "scenario": "table",
+          "elapsed": 0,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.999999999999999,
+          "windowLight": 0.0817731883201923
+        },
+        "last": {
+          "camera": [
+            -0.03640252632649146,
+            1.4711209243700858,
+            0.7413693092983531
+          ],
+          "target": [
+            0.04094934503142762,
+            1.4460827529866098,
+            0.1274009725455069
+          ],
+          "actor": [
+            0,
+            -0.24,
+            0
+          ],
+          "roll": -0.4739005698525928,
+          "widthDistance": 0.6193281364219267,
+          "stage": "held",
+          "scenario": "table",
+          "elapsed": 11.958333333333334,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999999994,
+          "windowLight": 0.0817731883201923
+        }
+      }
+    },
+    "walk": {
+      "frames": [
+        {
+          "file": "marko-walk-01.webp",
+          "at": 0.2,
+          "delta": null,
+          "bytes": 69350,
+          "pose": {
+            "camera": [
+              -0.03822304209779798,
+              1.4696388778233944,
+              0.7382389470001572
+            ],
+            "target": [
+              0.04277811033515401,
+              1.438242348080833,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": -0.6108946832917286,
+            "widthDistance": 0.6169845701565007,
+            "stage": "seated",
+            "scenario": "walk",
+            "elapsed": 0.2,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9991543714144783,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 202,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-walk-02.webp",
+          "at": 2.55,
+          "delta": 37.7,
+          "bytes": 74780,
+          "pose": {
+            "camera": [
+              -0.04916147934390114,
+              1.7629951784705775,
+              0.953458850918931
+            ],
+            "target": [
+              0.038862668217183816,
+              1.6774766815293838,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              0.04387735649100734,
+              0
+            ],
+            "roll": 0.011600792536376046,
+            "widthDistance": 0.8351247106245506,
+            "stage": "standing",
+            "scenario": "walk",
+            "elapsed": 2.55,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9994513899315587,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 209,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-walk-03.webp",
+          "at": 4.45,
+          "delta": 15.28,
+          "bytes": 75268,
+          "pose": {
+            "camera": [
+              -0.007225971717262948,
+              1.7710610172904953,
+              0.8368109923468097
+            ],
+            "target": [
+              0.08859929580873413,
+              1.6777028747483573,
+              0.009105560413856212
+            ],
+            "actor": [
+              0.04954260816251663,
+              0.04708360544736932,
+              -0.11829541213165068
+            ],
+            "roll": -0.5781119483913933,
+            "widthDistance": 0.8384476767972251,
+            "stage": "walking",
+            "scenario": "walk",
+            "elapsed": 4.45,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9996440836883378,
+            "windowLight": 0.17282952681643043
+          },
+          "number": 216,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-walk-04.webp",
+          "at": 6.6,
+          "delta": 26.5,
+          "bytes": 73170,
+          "pose": {
+            "camera": [
+              0.2567191573734807,
+              1.7355530593744577,
+              0.26980862387538485
+            ],
+            "target": [
+              0.3664891004480205,
+              1.6302967677260254,
+              -0.5508357157521983
+            ],
+            "actor": [
+              0.31419296948291814,
+              0.0032781165484810568,
+              -0.6782366882977051
+            ],
+            "roll": -0.6685185942190273,
+            "widthDistance": 0.8346169537560086,
+            "stage": "walking",
+            "scenario": "walk",
+            "elapsed": 6.6,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9997689180183003,
+            "windowLight": 0.5713208197207527
+          },
+          "number": 223,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-walk-05.webp",
+          "at": 8.4,
+          "delta": 36.87,
+          "bytes": 74602,
+          "pose": {
+            "camera": [
+              0.29582113008515754,
+              1.5594092068481513,
+              0.17503307849254918
+            ],
+            "target": [
+              0.3663739782126012,
+              1.4300867705207772,
+              -0.6025990274544931
+            ],
+            "actor": [
+              0.34,
+              -0.15868051875000014,
+              -0.73
+            ],
+            "roll": 0.10956354176067933,
+            "widthDistance": 0.7914630055259525,
+            "stage": "sitting",
+            "scenario": "walk",
+            "elapsed": 8.4,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9998500544022428,
+            "windowLight": 0.6005344276421336
+          },
+          "number": 230,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-walk-06.webp",
+          "at": 10.7,
+          "delta": 34.29,
+          "bytes": 62772,
+          "pose": {
+            "camera": [
+              0.29883816548546527,
+              1.322230273398517,
+              0.07616843304439676
+            ],
+            "target": [
+              0.3817930697551691,
+              1.2821132141654217,
+              -0.6025990274544931
+            ],
+            "actor": [
+              0.34,
+              -0.39,
+              -0.73
+            ],
+            "roll": -0.4013692114540866,
+            "widthDistance": 0.6849935474265575,
+            "stage": "seated",
+            "scenario": "walk",
+            "elapsed": 10.7,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9999027399877128,
+            "windowLight": 0.6005344276421336
+          },
+          "number": 237,
+          "backing": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "video": {
+        "file": "marko-walk.webm",
+        "duration": 12,
+        "bytes": 606614,
+        "stream": {
+          "codec_name": "vp9",
+          "width": 390,
+          "height": 844,
+          "avg_frame_rate": "24/1"
+        },
+        "webglFrames": 288,
+        "first": {
+          "camera": [
+            -0.03594205527215168,
+            1.4726545506535758,
+            0.7386747229523729
+          ],
+          "target": [
+            0.03985619897965744,
+            1.4449784310826221,
+            0.1274009725455069
+          ],
+          "actor": [
+            0,
+            -0.24,
+            0
+          ],
+          "roll": -0.4391559357524099,
+          "widthDistance": 0.6165767923613434,
+          "stage": "seated",
+          "scenario": "walk",
+          "elapsed": 0,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999999994,
+          "windowLight": 0.0817731883201923
+        },
+        "last": {
+          "camera": [
+            0.2976329599256522,
+            1.3167499835838823,
+            0.06641691999850667
+          ],
+          "target": [
+            0.37635039237691265,
+            1.279462540026231,
+            -0.6025990274544931
+          ],
+          "actor": [
+            0.34,
+            -0.39,
+            -0.73
+          ],
+          "roll": -0.49235024355448026,
+          "widthDistance": 0.6746622307238035,
+          "stage": "seated",
+          "scenario": "walk",
+          "elapsed": 11.958333333333334,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999999994,
+          "windowLight": 0.6005344276421336
+        }
+      }
+    },
+    "show": {
+      "frames": [
+        {
+          "file": "marko-show-01.webp",
+          "at": 0.2,
+          "delta": null,
+          "bytes": 69280,
+          "pose": {
+            "camera": [
+              -0.036647505831235286,
+              1.4709298306631102,
+              0.7354036127149952
+            ],
+            "target": [
+              0.03806153400891409,
+              1.4431878305906474,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": -0.4923517367020505,
+            "widthDistance": 0.6132032857502688,
+            "stage": "held",
+            "scenario": "show",
+            "elapsed": 0.2,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9999235219848458,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 238,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-show-02.webp",
+          "at": 3.35,
+          "delta": 51.09,
+          "bytes": 56944,
+          "pose": {
+            "camera": [
+              -0.011717317442584828,
+              1.5079602623747808,
+              0.8731983112652624
+            ],
+            "target": [
+              0.3977982170602427,
+              1.5500399219125496,
+              -0.9170241349681024
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": -0.7761856957826914,
+            "widthDistance": 1.836945855964112,
+            "stage": "turning",
+            "scenario": "show",
+            "elapsed": 3.35,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9999506885077659,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 245,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-show-03.webp",
+          "at": 5.4,
+          "delta": 32.2,
+          "bytes": 52314,
+          "pose": {
+            "camera": [
+              0.03154400620232563,
+              1.5355682475066723,
+              0.8724612483567855
+            ],
+            "target": [
+              0.67,
+              1.66,
+              -1.69
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": 0.14533318040256477,
+            "widthDistance": 2.6437316366028822,
+            "stage": "showing",
+            "scenario": "show",
+            "elapsed": 5.4,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9999691624197208,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 252,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-show-04.webp",
+          "at": 6.8,
+          "delta": 4.68,
+          "bytes": 52882,
+          "pose": {
+            "camera": [
+              0.022464136520884248,
+              1.5429916904046812,
+              0.8827709825754312
+            ],
+            "target": [
+              0.67,
+              1.66,
+              -1.69
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": -0.5397895726384935,
+            "widthDistance": 2.6555873489283206,
+            "stage": "showing",
+            "scenario": "show",
+            "elapsed": 6.8,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9999812384228808,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 261,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-show-05.webp",
+          "at": 8.8,
+          "delta": 28.38,
+          "bytes": 56838,
+          "pose": {
+            "camera": [
+              -0.009017666595170726,
+              1.5107300799291283,
+              0.8885950149702933
+            ],
+            "target": [
+              0.4225253701738726,
+              1.5635993025466015,
+              -0.9838028093542431
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": -0.7748943576104943,
+            "widthDistance": 1.922211788492434,
+            "stage": "returning",
+            "scenario": "show",
+            "elapsed": 8.8,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9999885854605708,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 270,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "marko-show-06.webp",
+          "at": 10.8,
+          "delta": 50.68,
+          "bytes": 69120,
+          "pose": {
+            "camera": [
+              -0.0424543004115725,
+              1.4677241932842482,
+              0.7506295515240785
+            ],
+            "target": [
+              0.04297638335408883,
+              1.4356160786284329,
+              0.1274009725455069
+            ],
+            "actor": [
+              0,
+              -0.24,
+              0
+            ],
+            "roll": -0.8125920689498682,
+            "widthDistance": 0.629875538825782,
+            "stage": "held",
+            "scenario": "show",
+            "elapsed": 10.8,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9999925918537522,
+            "windowLight": 0.0817731883201923
+          },
+          "number": 277,
+          "backing": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "video": {
+        "file": "marko-show.webm",
+        "duration": 12,
+        "bytes": 624598,
+        "stream": {
+          "codec_name": "vp9",
+          "width": 390,
+          "height": 844,
+          "avg_frame_rate": "24/1"
+        },
+        "webglFrames": 288,
+        "first": {
+          "camera": [
+            -0.03592356350262213,
+            1.4621093857039298,
+            0.7379493745995767
+          ],
+          "target": [
+            0.03750229932083044,
+            1.447697487503742,
+            0.1274009725455069
+          ],
+          "actor": [
+            0,
+            -0.24,
+            0
+          ],
+          "roll": -0.4377606476879073,
+          "widthDistance": 0.6151165835773565,
+          "stage": "held",
+          "scenario": "show",
+          "elapsed": 0,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999999994,
+          "windowLight": 0.6005344276421336
+        },
+        "last": {
+          "camera": [
+            -0.031627909762898324,
+            1.461845352909377,
+            0.743374686934453
+          ],
+          "target": [
+            0.03798625983360086,
+            1.4411441153584348,
+            0.1274009725455069
+          ],
+          "actor": [
+            0,
+            -0.24,
+            0
+          ],
+          "roll": -0.11363404732692955,
+          "widthDistance": 0.6202405103368093,
+          "stage": "held",
+          "scenario": "show",
+          "elapsed": 11.958333333333334,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999999996,
+          "windowLight": 0.0817731883201923
+        }
+      }
+    }
+  }
+}

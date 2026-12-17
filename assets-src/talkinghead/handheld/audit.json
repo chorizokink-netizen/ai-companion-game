@@ -1,0 +1,180 @@
+{
+  "mira": {
+    "walk": {
+      "filename": "mira-rb-handheld-walk.glb",
+      "sourceSHA256": "75a8083f0a1c324cef42aae08e3de6c46503ae2f6916956e571a2bb79ef350be",
+      "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_xy/f_walk_slow_01.max.fbx",
+      "rangeSeconds": [
+        0.0,
+        1.5
+      ],
+      "durationSeconds": 1.5,
+      "clipSHA256": "8f6c63db8a42f7a4fb756e0a7ffd2e87ea76bcbd1a6b5b3b18d4e63295ddebec",
+      "bytes": 15928,
+      "frames": 37,
+      "channels": [
+        "Hips",
+        "Spine",
+        "Spine1",
+        "Spine2",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm"
+      ]
+    },
+    "seat": {
+      "filename": "mira-rb-handheld-seat.glb",
+      "sourceSHA256": "6ef5c1d78ed9050e722795cb2edca96e9551647a47729cab1d84a4c8383a3ed5",
+      "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_xyz/f_sit_down_chair_01.max.fbx",
+      "rangeSeconds": [
+        0.196,
+        3.773
+      ],
+      "durationSeconds": 3.577,
+      "clipSHA256": "688a105c77cd754ab3e2ba04ee84dabd9850ce74c61b640c77c12a6e8d2260d8",
+      "bytes": 20764,
+      "frames": 87,
+      "channels": [
+        "Hips",
+        "Spine",
+        "Spine1",
+        "Spine2",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ]
+    },
+    "rise": {
+      "filename": "mira-rb-handheld-rise.glb",
+      "sourceSHA256": "c9e35246ca52ddf85c6a6d9d1da2f064eb0d7089393d3d92667eff6c1da23a20",
+      "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_xyz/f_sit_stand_up_chair_01.max.fbx",
+      "rangeSeconds": [
+        0.7,
+        2.6333
+      ],
+      "durationSeconds": 1.9333,
+      "clipSHA256": "96d0a358b18eba3de128d18781dd470ad97ca3ef9d479a56de9ba3a1bd441ce2",
+      "bytes": 12924,
+      "frames": 47,
+      "channels": [
+        "Hips",
+        "Spine",
+        "Spine1",
+        "Spine2",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ]
+    }
+  },
+  "marko": {
+    "walk": {
+      "filename": "marko-rb-handheld-walk.glb",
+      "sourceSHA256": "8c5e5ed18be9e1062a26d230677d2801a679c70fd67f8aa8de14ff37f6d20577",
+      "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_xy/m_walk_slow_01.max.fbx",
+      "rangeSeconds": [
+        0.0,
+        1.4667
+      ],
+      "durationSeconds": 1.4667,
+      "clipSHA256": "22e602de3f8fb2d96acdc15f323df994e4468f6ed712147c50a97a1dc2a7c620",
+      "bytes": 15660,
+      "frames": 36,
+      "channels": [
+        "Hips",
+        "Spine",
+        "Spine1",
+        "Spine2",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm"
+      ]
+    },
+    "seat": {
+      "filename": "marko-rb-handheld-seat.glb",
+      "sourceSHA256": "2dbfccc5febc8d37ff9d1593f75253cbd8d5393c6a448695184755535491e4cf",
+      "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_xyz/m_sit_down_chair_01.max.fbx",
+      "rangeSeconds": [
+        0.029,
+        2.61
+      ],
+      "durationSeconds": 2.581,
+      "clipSHA256": "0da1be4352b043c82b6f64133f8609b291d2f228451cff4d963d28581dc6abdd",
+      "bytes": 16060,
+      "frames": 63,
+      "channels": [
+        "Hips",
+        "Spine",
+        "Spine1",
+        "Spine2",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ]
+    },
+    "rise": {
+      "filename": "marko-rb-handheld-rise.glb",
+      "sourceSHA256": "69439ca9df8e330af75e82bd1b4e64e5e6858d3de0761515e67bad649a9989ac",
+      "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_xyz/m_sit_stand_up_chair_01.max.fbx",
+      "rangeSeconds": [
+        0.125,
+        2.025
+      ],
+      "durationSeconds": 1.9,
+      "clipSHA256": "97b151019e5572bd77cb07389ac3083094d99efd21b05a40c5b9adc794cef2c3",
+      "bytes": 12908,
+      "frames": 47,
+      "channels": [
+        "Hips",
+        "Spine",
+        "Spine1",
+        "Spine2",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ]
+    }
+  }
+}
