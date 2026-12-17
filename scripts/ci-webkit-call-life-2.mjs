@@ -2,6 +2,7 @@ import {spawn} from 'node:child_process';
 import {mkdir} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 import {chromium,devices,expect,webkit} from '@playwright/test';
+import {stubLocalPiper} from './stub-local-piper.mjs';
 
 
 const engine=process.env.CALL_ENGINE==='chromium'?'chromium':'webkit';
@@ -23,8 +24,7 @@ try{
   const page=await browser.newPage({...devices['iPhone 13'],viewport:{width:390,height:844},locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});
   // Keep the 425 ms mock speech clock deterministic for idle/motion
   // assertions; the real WASM audio and its timing have their own test.
-  await page.route(url=>url.origin===new URL(site).origin&&url.pathname.startsWith(new URL('voice/',site).pathname),
-    route=>route.fulfill({status:200,body:'unavailable in motion fixture'}));
+  await stubLocalPiper(page,site);
   // This fixture verifies the ordinary greeting and wave, independent of CI run time.
   await page.addInitScript(()=>{Date.prototype.getHours=()=>12});
   const errors=[];

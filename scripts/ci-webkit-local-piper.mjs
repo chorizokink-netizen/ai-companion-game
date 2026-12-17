@@ -77,12 +77,21 @@ try{
       assert.equal(second.cast,cast);
       const send=await page.evaluate(()=>performance.getEntriesByName('test:send')[0]?.startTime);
       assert.ok(Number.isFinite(send)&&second.time>=send);
+      await page.waitForFunction(send=>performance.getEntriesByName('tykho:local-voice-chunk')
+        .some(e=>e.startTime>=send&&e.detail.index===1),send,{timeout:15000});
+      const chunks=await page.evaluate(send=>performance.getEntriesByName('tykho:local-voice-chunk')
+        .filter(e=>e.startTime>=send).map(e=>({time:e.startTime,...e.detail})),send);
+      assert.deepEqual(chunks.slice(0,2).map(chunk=>chunk.index),[0,1],'two clips in speech order');
+      assert.ok(chunks[1].time>chunks[0].time+chunks[0].durationMs-250,'clips do not overlap');
+      assert.equal((await piperMarks()).length,2,'one start per reply, not per clip');
+      if(server)await page.waitForFunction(()=>document.querySelector('[data-call-scene=true] canvas')?.__callMouthProbe?.source==='viseme',
+        undefined,{timeout:8000});
       assert.equal(await page.evaluate(()=>window.legacyAudible),0,'never use audible OS TTS on healthy Ukrainian path');
       assert.deepEqual(errors,[]);
       assert.deepEqual(requests.filter(url=>/^https?:/.test(url)&&new URL(url).origin!==base.origin),[],'no CDN and no server TTS');
       let cached=false;
       if(server){
-        const required=['uk_UA-ukrainian_tts-medium.onnx','uk_UA-ukrainian_tts-medium.onnx.json',
+        const required=['uk_UA-ukrainian_tts-medium-q8.onnx','uk_UA-ukrainian_tts-medium.onnx.json',
           'ort-wasm-simd-threaded.wasm','ort-wasm-simd-threaded.mjs','greeting-'+cast+'-day.wav']
           .map(path=>new URL('voice/'+path,site).href);
         const cachedProbe=()=>page.evaluate(async assets=>{

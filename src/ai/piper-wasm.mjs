@@ -1,6 +1,7 @@
 import * as ort from 'onnxruntime-web/wasm';
 
 export const PIPER_STEM='uk_UA-ukrainian_tts-medium';
+export const PIPER_MODEL=PIPER_STEM+'-q8.onnx';
 export const PIPER_RUNTIME='ort-wasm-simd-threaded';
 const NORMAL_SPEED=0.95;
 
@@ -20,13 +21,14 @@ export function piperInputIds(text,map){
   return ids;
 }
 
-export async function createPiperSession({model,config,wasm,mjs}){
+export async function createPiperSession({model,config,wasm,mjs,wasmBinary}){
   if(config.phoneme_type!=='text'||config.audio.sample_rate!==22050||
      config.speaker_id_map?.lada!==0||config.speaker_id_map?.mykyta!==1)
     throw new Error('Unexpected Ukrainian voice model');
-  ort.env.wasm.numThreads=1; // Works on Pages without COOP/COEP.
+  ort.env.wasm.numThreads=globalThis.crossOriginIsolated ? Math.max(1,Math.min(4,globalThis.navigator?.hardwareConcurrency??2)) : 1;
   ort.env.wasm.proxy=false; // This process already runs in a dedicated Worker.
   ort.env.wasm.wasmPaths={wasm,mjs};
+  if(wasmBinary)ort.env.wasm.wasmBinary=wasmBinary;
   const session=await ort.InferenceSession.create(model,{executionProviders:['wasm']});
   return {session,config};
 }

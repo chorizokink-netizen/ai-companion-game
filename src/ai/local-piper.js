@@ -1,3 +1,5 @@
+import {commonPiperKind,commonPiperPhrases} from './piper-chunks.mjs';
+import {normalizePiperUkrainian} from './piper-uk-text.mjs';
 const greetings={
   female:new Map([['Привіт! Як до тебе звертатися?','day'],['Не спиться? Як до тебе звертатися?','night']]),
   male:new Map([['Привіт! Я Марко, а тебе як звати?','day'],['Не спиться? Я Марко, а тебе як звати?','night']]),
@@ -23,9 +25,12 @@ function getWorker(){
   if(worker)return worker;
   const w=new Worker(new URL('./local-piper.worker.js',import.meta.url),{type:'module'});
   w.addEventListener('message',({data})=>{
-    if(worker!==w||!jobs.has(data?.id)||typeof data.ok!=='boolean')return;
-    if(data.ok)jobs.get(data.id).finish(null,data.wave);
-    else jobs.get(data.id).finish(new Error('Local Ukrainian speech unavailable'));
+    const job=jobs.get(data?.id);
+    if(worker!==w||!job)return;
+    if(data.wave instanceof ArrayBuffer&&data.wave.byteLength>=44&&typeof data.part==='string')
+      job.chunk?.({wave:data.wave,text:data.part,source:'piper',index:data.index});
+    else if(data.ok===true)job.finish();
+    else if(data.ok===false)job.finish(new Error('Local Ukrainian speech unavailable'));
   });
   w.addEventListener('error',()=>{
     if(worker!==w)return;
@@ -36,7 +41,7 @@ function getWorker(){
   return w;
 }
 
-function request(type,cast,text,{signal,timeout=24_000}={}){
+function request(type,cast,text,{signal,timeout=24_000,chunk}={}){
   return new Promise((resolve,reject)=>{
     if(signal?.aborted)return reject(cancelled());
     const w=getWorker(), id=++next;
@@ -51,7 +56,7 @@ function request(type,cast,text,{signal,timeout=24_000}={}){
       try{w.postMessage({id,type:'cancel'})}catch{}
       finish(new Error('Local speech timed out'));
     },timeout);
-    jobs.set(id,{finish});
+    jobs.set(id,{finish,chunk});
     signal?.addEventListener('abort',abort,{once:true});
     try{
       const base=baseUrl();
@@ -84,9 +89,15 @@ function greetingWave(cast,kind){
   return greetingCache.get(key);
 }
 
-/** Warm only the small exact greeting while the first 3D frame is pending. */
+/** Fetch voice assets early, without starting inference before the first frame. */
 export function prefetchLocalGreeting(companion,lang='uk',night=false){
-  if(lang==='uk'&&hasLocalPiper())void greetingWave(gender(companion),night?'night':'day').catch(()=>{});
+  if(lang!=='uk'||!hasLocalPiper())return;
+  void greetingWave(gender(companion),night?'night':'day').catch(()=>{});
+  if(warmed.has(gender(companion)))return;
+  try{
+    const base=baseUrl();
+    getWorker().postMessage({type:'prefetch',baseUrl:base.href,voiceCache:firstVisitVoiceCache(base)});
+  }catch{}
 }
 
 /** Load one same-origin voice session asynchronously; never request or record speech here. */
@@ -97,20 +108,23 @@ export function warmLocalPiper(companion,lang='uk'){
   if(!warmed.has(cast)){
     const warm=request('warm',cast,undefined,{timeout:60_000}).catch(()=>{warmed.delete(cast)});
     warmed.set(cast,warm);
+    // Warm the tiny local acknowledgements without competing with initial ONNX download.
+    void warm.then(()=>{
+      for(const kind of Object.keys(commonPiperPhrases))
+        if(kind!== (cast==='male'?'mira-farewell':'marko-farewell'))void greetingWave(cast,kind).catch(()=>{});
+    });
   }
 }
 
-export async function synthesizeLocalPiper(text,companion,signal){
+export async function streamLocalPiper(text,companion,signal,chunk){
   if(signal?.aborted)throw cancelled();
-  const cast=gender(companion), kind=greetings[cast].get(text);
+  const cast=gender(companion), normalized=normalizePiperUkrainian(text);
+  const kind=greetings[cast].get(text)??commonPiperKind(normalized);
   if(kind){
-    try{
-      const wave=await greetingWave(cast,kind);
-      if(signal?.aborted)throw cancelled();
-      return {wave,source:'bundled'};
-    }catch{if(signal?.aborted)throw cancelled()}
+    let wave;
+    try{wave=await greetingWave(cast,kind)}catch{}
+    if(signal?.aborted)throw cancelled();
+    if(wave){chunk({wave,text:normalized,source:'bundled',index:0});return}
   }
-  const wave=await request('synthesize',cast,text,{signal});
-  if(!(wave instanceof ArrayBuffer)||wave.byteLength<44)throw Error('Invalid local speech');
-  return {wave,source:'piper'};
+  await request('synthesize',cast,text,{signal,chunk});
 }

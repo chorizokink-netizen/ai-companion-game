@@ -7,6 +7,7 @@ import {createRequire} from 'node:module';
 import {dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createPiperSession,synthesizePiper,PIPER_RUNTIME,PIPER_STEM} from '../src/ai/piper-wasm.mjs';
+import {commonPiperPhrases} from '../src/ai/piper-chunks.mjs';
 import {normalizePiperUkrainian} from '../src/ai/piper-uk-text.mjs';
 
 const root=new URL('../',import.meta.url);
@@ -72,12 +73,17 @@ if(!process.argv.includes('--assets-only')){
   const config=JSON.parse(await readFile(new URL(PIPER_STEM+'.onnx.json',voice),'utf8'));
   const engine=await createPiperSession({model,config,wasm:new URL(PIPER_RUNTIME+'.wasm',voice),mjs:new URL(PIPER_RUNTIME+'.mjs',voice)});
   try{
-    for(const [name,gender,kind,text] of samples){
+    for(const [name,gender,kind,text] of process.argv.includes('--common-only')?[]:samples){
       const speech=normalizePiperUkrainian(text);
       const wave=new Uint8Array(await synthesizePiper(engine,speech,gender));
       await writeFile(path(review,name+'.wav'),wave);
       if(kind)await writeFile(path(voice,`greeting-${gender}-${kind}.wav`),wave);
       console.log(name,((wave.byteLength-44)/44100).toFixed(2)+' s',speech);
+    }
+    for(const gender of ['female','male'])for(const [kind,text] of Object.entries(commonPiperPhrases)){
+      if(kind===(gender==='male'?'mira-farewell':'marko-farewell'))continue;
+      const wave=await synthesizePiper(engine,normalizePiperUkrainian(text),gender);
+      await writeFile(path(voice,`greeting-${gender}-${kind}.wav`),new Uint8Array(wave));
     }
   }finally{await engine.session.release()}
 }

@@ -179,7 +179,6 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  function onGreetingDraw(){
    const c=call.current;
    if(c&&!isCallMuted(outputRef.current)){
-     clearTimeout(c.voiceWarmTimer);
      warmLocalPiper(avatar.gender,language);
    }
    const next=head.current;
@@ -223,7 +222,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      // WebKit voices may omit word events. Follow the audio clock for WAV,
      // or pace approximately from the actual speech start for browser TTS.
      const count=item.clock&&item.durationMs
-       ?Math.floor(item.clock()*1000/item.durationMs*item.words.length)+1
+       ?Math.floor(item.segment
+         ?(item.segment.previous+Math.min(1,item.clock()*1000/item.durationMs)*item.segment.length)*item.words.length/item.segment.total
+         :item.clock()*1000/item.durationMs*item.words.length)+1
        :Math.floor((performance.now()-item.at)/item.interval)+1;
      setSpokenCount(Math.min(item.words.length,Math.max(1,count)));
    },75);
@@ -237,13 +238,16 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const spoken=controller.current?.speak(text,{
      lang,...speechProfile(),companion:avatar.gender,
      onBoundary:index=>{if(!item.clock){head.current?.browserBoundary(index);captionBoundary(index)}},
-     onAudioClock(clock,durationMs,buffer){
+     onAudioClock(clock,durationMs,buffer,part){
        if(browserSpeech.current!==item)return;
-       Object.assign(item,{clock,durationMs,buffer});
-       if(item.caption)Object.assign(item.caption,{clock,durationMs});
-       // Same source-audio clock contract as a server WAV. Both faces get PCM
-       // amplitude and deterministic Ukrainian cues without trusting OS TTS.
-       item.text=normalizePiperUkrainian(text)||text;
+       const normalized=normalizePiperUkrainian(text)||text;
+       const waveText=part??normalized;
+       const wordCount=value=>value.trim().split(/\s+/u).length;
+       const previous=item.playedWords??0,length=wordCount(waveText),total=wordCount(normalized);
+       item.playedWords=previous+length;
+       Object.assign(item,{clock,durationMs,buffer,text:waveText});
+       if(item.caption)Object.assign(item.caption,{clock,durationMs,segment:part?{previous,length,total}:null});
+       // The current WAV (not the whole reply) drives the existing head contract.
        head.current?.serverStart(item);
      }
    });
@@ -303,6 +307,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  function activateAudio(){
    if(audioAllowed.current)return;
    audioAllowed.current=true;markActivity();unlockCallVoice();head.current?.browserEnd();
+   if(!isCallMuted(outputRef.current))warmLocalPiper(avatar.gender,language);
    const item=captionRef.current;
    if(!item?.crisis&&!request.current){
      speakLocal(item?.text??greeting[language],item?.lang??language);
@@ -525,7 +530,6 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    ++generation.current;queued.current=null;request.current?.abort();request.current=null;
    visemeRef.current=null;captionRef.current=null;browserSpeech.current=null;head.current?.stop();stopSpeech();controller.current?.end();stopCamera();
    const c=call.current;call.current=null;
-   clearTimeout(c?.voiceWarmTimer);
    if(c?.id&&c.config.url&&c.config.remember){
      const pending={url:c.config.url,done:null};
      pending.done=finishCall(c.config,c.id).catch(()=>{}).finally(()=>{if(lastSummary.current===pending)lastSummary.current=null});
@@ -547,12 +551,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    controller.current?.accept({microphone:false});
    if(!isCallMuted(outputRef.current)){
      prefetchLocalGreeting(avatar.gender,language,night);
-     // A regular Safari tab has no ring interval: keep the large model off
-     // the first 3D frame, with a fallback if the renderer never appears.
-     const c=call.current;
-     c.voiceWarmTimer=setTimeout(()=>{
-       if(call.current===c&&!isCallMuted(outputRef.current))warmLocalPiper(avatar.gender,language);
-     },5500);
+     if(audioAllowed.current)warmLocalPiper(avatar.gender,language);
    }
    closeControls();setDiagnostics(false);cornerTap.current={at:-Infinity,count:0};cornerPointer.current=null;orbit.current=createCallOrbit();
    captionRef.current=null;setCaption(null);setInput('');setCameraError(false);setCamera('off');
