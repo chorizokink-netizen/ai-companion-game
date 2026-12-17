@@ -1,8 +1,8 @@
 import {isNightCall} from './night-call.js';
 
 const looks={
- female:{tee:['Сіра футболка з принтом','Szary T-shirt z nadrukiem','Grey printed tee'],forest:['Темно-зелений светр','Ciemnozielony sweter','Forest-green sweater'],linen:['Світла сорочка','Jasna koszula','Light shirt'],lounge:['Піжамна кофта','Góra od piżamy','Pajama top']},
- male:{tee:['Бежевий светр','Beżowy sweter','Beige sweater'],charcoal:['Темна футболка','Ciemny T-shirt','Dark tee'],check:['Сорочка в клітинку','Koszula w kratę','Checked shirt'],lounge:['Піжамна кофта','Góra od piżamy','Pajama top']},
+ female:{tee:['Сіра футболка з принтом','Szary T-shirt z nadrukiem','Grey printed tee'],forest:['Темно-зелений светр','Ciemnozielony sweter','Forest-green sweater'],linen:['Світлий в’язаний джемпер','Jasny sweter z dzianiny','Light knit pullover'],lounge:['Піжамна кофта','Góra od piżamy','Pajama top']},
+ male:{tee:['Бежевий светр','Beżowy sweter','Beige sweater'],charcoal:['Темна футболка','Ciemny T-shirt','Dark tee'],check:['Фланелевий світшот у клітинку','Flanelowa bluza w kratę','Plaid flannel sweatshirt'],lounge:['Піжамна кофта','Góra od piżamy','Pajama top']},
 };
 const sex=gender=>gender==='male'?'male':'female';
 const cast=gender=>sex(gender)==='male'?'marko':'mira';
