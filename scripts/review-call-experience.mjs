@@ -65,8 +65,8 @@ try{
    await expect(page.getByRole('slider',{name:'Гучність голосу'})).toHaveValue('60');
    await page.goto(new URL('?lang=en&avatar=rb',url).href);
    await expect(page.locator('html')).toHaveAttribute('lang','en');
-   // If the preview assets are absent, this must remain a working base call.
-   await expect(page.locator('[data-avatar-ready=true] canvas')).toBeVisible({timeout:60_000});
+   // The explicit Rocketbox alias is equivalent to the default model.
+   await expect(page.locator('[data-avatar-variant="rb"][data-avatar-ready=true] canvas')).toBeVisible({timeout:60_000});
    await page.getByRole('button',{name:'Call controls',exact:true}).tap();
    await expect(page.getByRole('button',{name:'Room',exact:true})).toBeVisible();
    await expect(page.getByRole('button',{name:/^(Outfit|Hair|Clothes)$/i})).toHaveCount(0);

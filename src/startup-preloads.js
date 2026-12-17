@@ -1,6 +1,6 @@
 import {warmStartupAsset} from './startup-assets.js';
 
-import {callOptions,rocketboxPath} from './call-experience.js';
+import {callOptions,callModelPath} from './call-experience.js';
 
 const hinted=new Set();
 function preload(url,rel,as){
@@ -17,8 +17,8 @@ function preload(url,rel,as){
 export function preloadSelection(saved){
   try{
     const plan=JSON.parse(document.getElementById('boot-plan').textContent);
-    // Fetch only the requested cast; the alternate is cached after first scene.
-    if(saved)warmStartupAsset(callOptions(location.search).rocketbox?rocketboxPath(saved.gender):plan.callModels[saved.gender==='male'?'male':'female']);
+    // Fetch only the requested cast; the other model is loaded only when selected.
+    if(saved)warmStartupAsset(callModelPath(saved.gender,callOptions(location.search).rocketbox));
     for(const url of plan.modules)preload(url,'modulepreload');
     for(const url of plan.styles)preload(url,'preload','style');
     preload('models/call-background.webp','preload','image');

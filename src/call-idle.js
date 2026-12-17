@@ -1,7 +1,7 @@
 import {Quaternion} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {idleClip,idleCupPath,createIdleSchedule} from './call-idle-catalog.js';
-import {idleCupSocket} from './call-idle-cup.js';
+import {idleClip,idleCupPath,createIdleSchedule,cupAllowed} from './call-idle-catalog.js';
+import {idleCupSocket,rocketboxCupSocket} from './call-idle-cup.js';
 
 const ease=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
 const joints=/^(?:Hips|Spine[12]?|Neck|Head|(?:Left|Right)(?:Shoulder|Arm|ForeArm|Hand(?:(?:Thumb|Index|Middle|Ring|Pinky)[123])?))$/;
@@ -45,17 +45,17 @@ export function prepareIdleClip(armature,animations){
 
 /** Apply only to the draw, after TalkingHead has driven its rig. Restoring
  * the originals keeps its speech, gestures and dynamic bone state intact. */
-export function createCallIdle({head,gender,material,read=gltf,onPose=null}){
+export function createCallIdle({head,gender,rocketbox=false,material,read=gltf,onPose=null}){
  const armature=head.armature;
  const controller=new AbortController(),cache=new Map();
  const sample=new Quaternion();
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
- const schedule=createIdleSchedule();
+ const schedule=createIdleSchedule(rocketbox);
  let cup=null,cupLoad=null,active=null,outgoing=null,fixed=null,desired=null,lastNow,quietStart=null;
  let held=false,serial=0;
  const waitForCup=()=>{
    if(!cupLoad)cupLoad=(async()=>{
-     const socket=idleCupSocket[gender];
+     const socket=(rocketbox?rocketboxCupSocket:idleCupSocket)[gender];
      const hand=armature.getObjectByName('RightHand');
      if(!socket||!hand?.isObject3D)throw Error('No authored cup grip');
      const {scene}=await read(idleCupPath,controller.signal);
@@ -76,7 +76,7 @@ export function createCallIdle({head,gender,material,read=gltf,onPose=null}){
    return cupLoad;
  };
  const get=async (id,hair)=>{
-   const spec=idleClip(gender,id,hair);
+   const spec=idleClip(gender,id,hair,rocketbox);
    if(!spec)throw Error('Unknown idle action');
    if(!cache.has(spec.path))cache.set(spec.path,(async()=>{
      const [doc]=await Promise.all([read(spec.path,controller.signal),spec.cup?waitForCup():null]);
@@ -85,7 +85,7 @@ export function createCallIdle({head,gender,material,read=gltf,onPose=null}){
    return cache.get(spec.path);
  };
  function queue(id,hair){
-   const {path}=idleClip(gender,id,hair);
+   const {path}=idleClip(gender,id,hair,rocketbox);
    if(desired===path)return;
    desired=path;const token=++serial;
    void get(id,hair).then(clip=>{
@@ -99,21 +99,25 @@ export function createCallIdle({head,gender,material,read=gltf,onPose=null}){
      if(id!=='breath-shift')queue('breath-shift',hair);
    });
  }
- function step(now,phase,reaction,block,hair){
+ function step(now,phase,reaction,block,hair,startedAt){
    const dt=lastNow===undefined?0:Math.min(.075,Math.max(0,(now-lastNow)/1000));
+   const elapsed=lastNow===undefined?0:Math.max(0,(now-lastNow)/1000);
    lastNow=now;
    if(fixed)return;
    // A pony-to-waves swap must not leave the tighter ear path active.
-   if(active&&idleClip(gender,active.clip.id,hair).path!==active.clip.path){
+   if(active&&idleClip(gender,active.clip.id,hair,rocketbox)?.path!==active.clip.path){
      active=null;outgoing=null;desired=null;++serial;
    }
-   held=block||motion.matches;
+   held=block||phase==='speaking'||motion.matches;
+   if(!cupAllowed(now,startedAt)&&(active?.clip.cup||desired?.endsWith('-sip-cup.glb'))){
+     active=null;outgoing=null;desired=null;++serial;
+   }
    if(outgoing){
      outgoing.age+=dt;
      outgoing.mixAge+=dt*(held?2:1);
      if(outgoing.mixAge>=fadeIn)outgoing=null;
    }
-   const action=schedule.pick(now,phase,reaction,held,!active||active.clip.loop);
+   const action=schedule.pick(now,phase,reaction,held,!active||active.clip.loop,startedAt);
    if(held){
      quietStart=null;
      if(desired!==null){desired=null;++serial;}
@@ -123,7 +127,7 @@ export function createCallIdle({head,gender,material,read=gltf,onPose=null}){
    }
    quietStart??=now;
    if(active){
-     active.age+=dt;
+     active.age+=active.clip.cup?elapsed*(rocketbox?1:1.55):dt;
      if(!active.clip.loop&&active.age>=active.clip.duration){active=null;desired=null}
    }
    if(action)queue(action,hair);
@@ -151,7 +155,7 @@ export function createCallIdle({head,gender,material,read=gltf,onPose=null}){
    const prior=fixed?null:outgoing;
    if(prior)apply(prior.clip,prior.age%prior.clip.duration,1-ease(prior.mixAge/fadeIn));
    if(weight>0)apply(clip,t,weight);
-   if(cup)cup.visible=clip.cup&&weight>.22;
+   if(cup)cup.visible=clip.cup&&weight>.22&&(!rocketbox||(t>=1.05&&t<=4.2));
    try{onPose?.(weight>0?{id:clip.id,time:t,duration:clip.duration,weight,cup:!!cup?.visible}:null);return render()}
    finally{
      if(weight>0)restore(clip);

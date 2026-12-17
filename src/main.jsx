@@ -24,9 +24,9 @@ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('tykho:'+
 const save=(key,value)=>{try{localStorage.setItem('tykho:'+key,JSON.stringify(value))}catch{}};
 const lex={pl:{'Обери співрозмовника':'Wybierz rozmówcę','Лише один раз. Відеорозмова почнеться відразу.':'Tylko raz. Rozmowa zacznie się od razu.','Гру можна відкрити, лише якщо тобі є 18 років.':'Gra jest dostępna tylko dla osób pełnoletnich.'},
  en:{'Модель Rocketbox поки недоступна':'The Rocketbox model is not available yet','Обери співрозмовника':'Choose your companion','Лише один раз. Відеорозмова почнеться відразу.':'Just once. The video call starts immediately.','Гру можна відкрити, лише якщо тобі є 18 років.':'You must be 18 or older to play.'}};
-function selected(gender,language){
+function selected(gender,language,rocketbox){
  const value=gender==='male'?'male':'female';
- return {...initialAvatar,gender:value,hair:value==='male'?'crop':'bob',outfit:'sport',name:personaFor(value,language).name};
+ return {...initialAvatar,gender:value,rocketbox,hair:value==='male'?'crop':'bob',outfit:'sport',name:personaFor(value,language).name};
 }
 function App(){
  const prefs=preferences(read('preferences',{}));
@@ -73,7 +73,7 @@ function App(){
  function choose(value){
    // Warm the voice engine, but keep the greeting silent until the call surface is tapped.
    unlockCallVoice();
-   const avatar=selected(value,lang);
+   const avatar=selected(value,lang,rocketbox);
    save('avatar',avatar);
    preloadSelection(avatar);
    saveOfflineAvatar(avatar);
@@ -87,11 +87,11 @@ function App(){
    {!gender?<main className="call-choose" data-call-screen="character">
      <header><span>тихо вдома · 18+</span><h1>{t('Обери співрозмовника')}</h1><p>{t('Лише один раз. Відеорозмова почнеться відразу.')}</p></header>
      <div className="call-choices">
-       {['female','male'].map(value=>{const avatar=selected(value,lang);return <button key={value} type="button" onClick={()=>choose(value)} data-persona={value}>
+       {['female','male'].map(value=>{const avatar=selected(value,lang,rocketbox);return <button key={value} type="button" onClick={()=>choose(value)} data-persona={value}>
          <img src={portraitSource(avatar)} alt=""/><span>{avatar.name}<ArrowRight size={17} aria-hidden="true"/></span>
        </button>})}
      </div>
-   </main>:incoming?<IncomingCall avatar={selected(gender,lang)} language={lang} onAnswer={answer} onReject={reject}/>:<VideoCall avatar={selected(gender,lang)} Room={Room} rocketbox={rocketbox} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio} initialDecline={declined} stopDecline={stopDecline}/>}
+   </main>:incoming?<IncomingCall avatar={selected(gender,lang,rocketbox)} language={lang} onAnswer={answer} onReject={reject}/>:<VideoCall avatar={selected(gender,lang,rocketbox)} Room={Room} rocketbox={rocketbox} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio} initialDecline={declined} stopDecline={stopDecline}/>}
    {notice&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
  </>;
 }

@@ -1,8 +1,10 @@
+import {callOptions} from './call-experience.js';
+
 // An active game is never reloaded. A staged update becomes active when
 // the last client using the previous release has been closed.
-export function saveOfflineAvatar(avatar){
-  const selection=avatar?{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit}:null;
-  navigator.serviceWorker?.controller?.postMessage({type:'TYKHO_AVATAR',avatar:selection});
+export function saveOfflineAvatar(avatar,{warm=false}={}){
+  const selection=avatar?{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit,rocketbox:callOptions(location.search).rocketbox}:null;
+  navigator.serviceWorker?.controller?.postMessage({type:'TYKHO_AVATAR',avatar:selection,warm});
 }
 const lastReleaseKey = 'tykho:pwa-release';
 export function registerPwa(onUpdated,{observeOnly=false}={}) {
@@ -30,7 +32,7 @@ export function registerPwa(onUpdated,{observeOnly=false}={}) {
   }
   const controllerChanged=()=>{
     detect();
-    try{saveOfflineAvatar(JSON.parse(localStorage.getItem('tykho:avatar')))}catch{}
+    try{saveOfflineAvatar(JSON.parse(localStorage.getItem('tykho:avatar')),{warm:true})}catch{}
   };
   sw.addEventListener('controllerchange',controllerChanged);
   detect();

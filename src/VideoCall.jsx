@@ -221,7 +221,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  function speakLocal(text,lang){
    // The existing controller owns speech recognition and echo suppression.
    if(!audioAllowed.current||isCallMuted(outputRef.current))return;
-   browserSpeech.current={text,lang,at:null};
+   browserSpeech.current={text,lang,at:null,pendingUntil:performance.now()+1500};
    const spoken=controller.current?.speak(text,{lang,...speechProfile(),companion:avatar.gender,onBoundary:index=>{head.current?.browserBoundary(index);captionBoundary(index)}});
    if(!spoken)captionBegin(text);
 
@@ -243,7 +243,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const playWithoutHead=(wave)=>{
      if(done||opts.signal?.aborted)return;
      // Playing the real server WAV need not wait for the renderer to finish loading.
-     const item={text,lang,at:null};
+     const item={text,lang,at:null,pendingUntil:performance.now()+1500};
+     browserSpeech.current=item;
      const spoken=speakLine(text,lang,{...opts,...profile,companion:avatar.gender,wave,
        onStart(){
          item.at=performance.now();browserSpeech.current=item;item.caption=captionBegin(text);
@@ -515,7 +516,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    stopCall();rejectedBeforeCall.current=false;setDeclineCaption(null);setEndNote(null);setHumanCaption('');setSpokenCaption(null);
    const target={...callConfig.current};
    const hour=new Date().getHours(),night=isNightCall(hour);
-   call.current={night,id:newCallId(),config:target,history:[],memory:defaultMemory(),turn:0,checkedUrl:'',offlineUrl:'',
+   call.current={night,startedAt:performance.now(),id:newCallId(),config:target,history:[],memory:defaultMemory(),turn:0,checkedUrl:'',offlineUrl:'',
      localDialogue:createLocalDialogue(avatar.gender,window.localStorage,target.browserMemory),localActive:false,
      browserFact:target.browserMemory?loadLocalFact():null,lastActivity:performance.now(),lastPrompt:-Infinity,promptCount:0,quiet:false,humanSpeaking:false};
    controller.current?.accept({microphone:false});
@@ -701,7 +702,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  function typed(e){e.preventDefault();const text=input.trim().slice(0,800);if(!text)return;activateAudio();void sendRef.current(text,false,{source:'text'});setInput('');setTyping(false);showControls()}
  const phase=voice.speaking||streamTalking?'speaking':(voice.listening||voice.microphone)?'listening':'idle';
  const reaction=caption?.reaction;
- const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,top,onTopChange,onTopError,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,waiting,streamTalking,top,topSex]);
+ const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,startedAt:call.current?.startedAt,speechPending:now=>now<(browserSpeech.current?.pendingUntil??0)||Boolean(call.current?.humanSpeaking),top:rocketbox?'tee':top,onTopChange,onTopError,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,waiting,streamTalking,top,topSex,rocketbox,started]);
  const connectionText={unset:copy[4],offline:copy[5],'server-demo':copy[6],checking:copy[7],online:copy[3]}[connection];
  const fallbackSrc=screen==='active'||declineCaption?wardrobePortrait(avatar,top,choice?.id,roomHour,room):portrait;
  const fallback=<img className="scene-startup-portrait call-portrait"

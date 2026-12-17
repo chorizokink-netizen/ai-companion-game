@@ -7,7 +7,7 @@ import {readFile, readdir, writeFile} from 'node:fs/promises';
 import {posix,resolve} from 'node:path';
 import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
 import {makeBootPosters} from './scripts/boot-posters.mjs';
-import {callPosterFiles} from './src/call-poster.js';
+import {callPosterFiles,rocketboxPosterFiles} from './src/call-poster.js';
 import {compactTalkingHead} from './scripts/compact-talkinghead.mjs';
 import {callHairstyles} from './src/call-hair-catalog.js';
 import {idleAssetPaths,idleCupPath} from './src/call-idle-catalog.js';
@@ -85,7 +85,7 @@ function offlineRelease() {
       }
       // Validate and version the exact wardrobe portraits, but don't add
       // any to the install cache. Only the current selection downloads.
-      const callPosters=Object.fromEntries(await Promise.all(callPosterFiles.map(async file=>{
+      const callPosters=Object.fromEntries(await Promise.all([...callPosterFiles,...rocketboxPosterFiles].map(async file=>{
         const bytes=await readFile(resolve(out,file));
         const {format,width,height,hasAlpha}=await sharp(bytes).metadata();
         if(format!=='webp'||width!==390||height!==844||hasAlpha||bytes.length>60_000)
@@ -119,13 +119,18 @@ function offlineRelease() {
         const sha=digest(bytes);
         modelHashes[idleAnims[path]=path+'?v='+sha.slice(0,12)]=sha;
       }
-      const callModels={};
+      const callModels={},rocketboxModels={};
       for(const sex of ['female','male']){
         const file='avatars/'+(sex==='male'?'marko':'mira')+'.glb', path=resolve(out,file);
         await compactTalkingHead(path);
         const sha=digest(await readFile(path));
         callModels[sex]=file+'?v='+sha.slice(0,12);
         modelHashes[callModels[sex]]=sha;
+        const rb=file.replace(/\.glb$/,'-rb.glb');
+        const rbBytes=await readFile(resolve(out,rb));
+        if(rbBytes.length>6_000_000||rbBytes.readUInt32LE(0)!==0x46546c67)throw Error('Invalid Rocketbox GLB: '+rb);
+        const rbHash=digest(rbBytes);
+        modelHashes[rocketboxModels[sex]=rb+'?v='+rbHash.slice(0,12)]=rbHash;
       }
       // Separate hairstyles are cacheable on demand and never preloaded.
       const callHair={};
@@ -156,7 +161,7 @@ function offlineRelease() {
         modelHashes[url]=sha;
         wardrobePosters[[gender,top,style].join(':')]=url;
       }
-      const minimalModels = Object.values(callModels);
+      const minimalModels = []; // Cache only the selected variant/cast, not four heavy files.
       const avatars=Object.fromEntries(Object.entries(m.characters).map(([id,spec])=>[id,{
         base:modelUrl(spec.file),
         hair:Object.fromEntries(Object.entries(spec.hairStyles).filter(([,h])=>h.file).map(([key,h])=>[key,modelUrl(h.file)])),
@@ -171,7 +176,7 @@ function offlineRelease() {
       const styles=buildAssets.filter(path=>/^assets\/(main|TalkingHeadScene)-.*\.css$/.test(path));
       html=Buffer.from(html.toString().replace('</head>',[
         '<script id="boot-posters" type="application/json">'+JSON.stringify(posters)+'</script>',
-        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,callBackdrops,callTops,callHair,callPosters,idleAnims})+'</script>',
+        '<script id="boot-plan" type="application/json">'+JSON.stringify({modules,styles,avatars,manifestUrl,callModels,rocketboxModels,callBackdrops,callTops,callHair,callPosters,idleAnims})+'</script>',
         '</head>'
       ].join('')));
       await writeFile(htmlPath,html);
@@ -179,7 +184,7 @@ function offlineRelease() {
         id: digest(Buffer.concat([html, manifest, Buffer.from(worker), Buffer.from(artHashes.join(''))])).slice(0,20),
         shellHash: digest(html),
         manifestHash: digest(manifest), manifestUrl,
-        minimalModels, modelHashes, buildAssets:cachedAssets, avatars, callModels, callPosters
+        minimalModels, modelHashes, buildAssets:cachedAssets, avatars, callModels, rocketboxModels, callPosters
       };
       await writeFile(workerPath, worker.replace('/* RELEASE */ null', JSON.stringify(release)));
     }

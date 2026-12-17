@@ -1,4 +1,4 @@
-import {rocketboxPath} from './call-experience.js';
+import {callModelPath} from './call-experience.js';
 import {isNightCall} from './night-call.js';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
@@ -168,6 +168,7 @@ function sceneBridge(head,node,pronunciation){
  return {
    audio,stop,focus,
    gestureActive:now=>now<gestureUntil,
+   speechActive:()=>Boolean(current||pronunciation.current),
    silentGreeting(text,lang){
      const clock=browserMouth(text,lang);
      // No sound begins before a gesture. Pace this visual-only greeting by
@@ -238,16 +239,10 @@ function backdropPath(path){
  catch{return new URL(path,document.baseURI).href}
 }
 
-function assetPath(sex,rocketbox){
- if(rocketbox)return rocketboxPath(sex);
- try {return JSON.parse(document.getElementById('boot-plan').textContent).callModels[sex]}
- catch{return 'avatars/'+(sex==='male'?'marko':'mira')+'.glb'}
-}
-
 // The shell can start parsing while React loads, not after its first render.
 const startupParses=new Map();
 export function warmCallAvatar(sex,rocketbox=false){
- const key=assetPath(sex,rocketbox);
+ const key=callModelPath(sex,rocketbox);
  if(startupParses.has(key))return;
  const url=key;
  const pending=readStartupAsset(url).then(bytes=>{
@@ -260,7 +255,7 @@ export function warmCallAvatar(sex,rocketbox=false){
  void pending.catch(()=>{if(startupParses.get(key)===pending)startupParses.delete(key)});
 }
 function callAsset(sex,rocketbox=false){
- const url=assetPath(sex,rocketbox);
+ const url=callModelPath(sex,rocketbox);
  warmCallAvatar(sex,rocketbox);
  const load=startupParses.get(url);
  startupParses.delete(url);
@@ -284,7 +279,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
  const hairRig=useRef(null),hairStage=useRef(null);
  const [hairId,setHairId]=useState(null);
  const visibleHair=useRef(null);visibleHair.current=hairId;
- const [rbFallback,setRbFallback]=useState(false);
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const [shownTop,setShownTop]=useState('tee');
  const gender=avatar?.gender==='male'?'male':'female';
@@ -318,7 +312,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
    document.addEventListener('visibilitychange',visibility);
    async function load(){
      try{
-       let url=assetPath(gender,rocketbox),usesRocketbox=rocketbox;
+       const url=callModelPath(gender,rocketbox),usesRocketbox=rocketbox;
        // WebGL setup and GLB parsing can overlap. Wrap rejection now so an
        // early device failure cannot leave an unhandled parsing rejection.
        const pending=callAsset(gender,rocketbox).then(gltf=>({gltf}),error=>({error}));
@@ -345,15 +339,14 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        };
        applyRoomLight.current(latestRoomLight.current);
        head.lipsync.uk=new LipsyncUk();
-       installCallMoods(head);
+       installCallMoods(head,usesRocketbox);
        // Upstream's eye callbacks rely on these state slots even on rigs that
        // use bones (rather than shapes) to aim the eyes.
        for(const key of [...head.mtRandomized,'eyeBlinkLeft','eyeBlinkRight','browDownLeft','browDownRight','eyesLookDown','eyesLookUp','eyesClosed',
          'eyeLookInLeft','eyeLookOutLeft','eyeLookInRight','eyeLookOutRight','browInnerUp'])
          if(!head.mtCustoms.includes(key))head.mtCustoms.push(key);
        head.camera.fov=17;head.camera.updateProjectionMatrix();
-       let {gltf,error}=await pending;
-       if(error&&rocketbox&&active){usesRocketbox=false;url=assetPath(gender);gltf=await callAsset(gender);error=null;setRbFallback(true);}
+       const {gltf,error}=await pending;
        if(!active)return;
        if(error)throw error;
        const restInverse=callHairRestInverse(gltf.scene);
@@ -365,7 +358,22 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          return settings.vertexLight===false?material:lightPortraitMaterial(material,vertexLights);
        };
        await head.showAvatar({url,gltf,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
-         if(usesRocketbox)return; // Keep the preview asset's original materials.
+         if(usesRocketbox){
+           // The export retains 67 placeholder targets on the body and hair
+           // because the three primitives share a source mesh. They are all
+           // zero or <0.25 µm import noise. Do not skin/mix those targets on
+           // every frame; keep the full facial rig.
+           scene.traverse(mesh=>{
+             const original=mesh.material;
+             if(!mesh.isMesh||!/^Rocketbox_(?:Body|Hair)$/.test(original?.name))return;
+             const layers=Object.values(mesh.geometry.morphAttributes).flat();
+             if(layers.length&&layers.every(target=>target.array.every(v=>Math.abs(v)<.000001))){
+               mesh.geometry.morphAttributes={};
+               mesh.morphTargetInfluences=undefined;mesh.morphTargetDictionary=undefined;
+             }
+           });
+           return;
+         }
          // The portrait uses diffuse lighting only. Skip per-fragment PBR,
          // derivatives, and reflection lookups on the call textures.
          const materials=new Map();
@@ -409,9 +417,10 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        applyRoomLight.current(latestRoomLight.current);
        head.renderer.shadowMap.enabled=false;
        const draw=head.render.bind(head);
-       fxaa=createPortraitRender(head.renderer,head.camera,{split:settings.split!==false,aa:settings.aa!==false,profile:settings.sync===true});
+       fxaa=createPortraitRender(head.renderer,head.camera,{split:settings.split!==false,aa:settings.aa!==false,profile:settings.sync===true,directAtMinimum:usesRocketbox});
        const eyeCenter=head.objectLeftEye.getWorldPosition(new Vector3())
          .lerp(head.objectRightEye.getWorldPosition(new Vector3()),.5);
+       const orbitPivot=eyeCenter.clone(),liveEye=new Vector3(),rightEye=new Vector3();
        const headView={...narrow,cameraX:-(eyeCenter.x+.025)/(Math.tan(head.camera.fov*Math.PI/360)*(2+narrow.cameraDistance))};
        const raisedHand=head.armature.getObjectByName('RightHand');
        const raisedElbow=head.armature.getObjectByName('RightForeArm');
@@ -431,7 +440,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          }));
          node.__idleFrame={...frame,screen};
        }:null;
-       idle=createCallIdle({head,gender,material:makePortraitMaterial,onPose:reviewPose});
+       idle=createCallIdle({head,gender,rocketbox,material:makePortraitMaterial,onPose:reviewPose});
        if(idleReview)node.__seekIdle=async(id,fraction=.5)=>{
          delete node.dataset.idleFrozen;
          if(idlePresentation&&settings.idleSettle)applyCallMood(head,'idle',id==='soft-laugh'?'happy':'neutral');
@@ -473,8 +482,18 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            const radius=head.cameraEnd.distanceTo(base)*view.zoom;
            const y=view.yaw*radians, p=view.pitch*radians;
            head.controls.target.copy(base);
-           head.controls.target.x=eyeCenter.x;
-           head.controls.target.z=eyeCenter.z-.08;
+           if(usesRocketbox){
+             // The tight crop must follow head translation as the live
+             // character turns to look at the viewer during the swipe.
+             head.objectLeftEye.getWorldPosition(liveEye)
+               .lerp(head.objectRightEye.getWorldPosition(rightEye),.5);
+             orbitPivot.lerp(liveEye,.55);
+             head.controls.target.x=orbitPivot.x;
+             head.controls.target.z=orbitPivot.z;
+           }else{
+             head.controls.target.x=eyeCenter.x;
+             head.controls.target.z=eyeCenter.z-.08;
+           }
            head.camera.position.copy(head.controls.target);
            head.camera.position.x+=radius*Math.cos(p)*Math.sin(y);
            head.camera.position.y+=radius*Math.sin(p);
@@ -487,9 +506,11 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            head.renderer.setPixelRatio(budget.ratio);
          }
          const beforeRender=performance.now();
-         const phase=latest.current?.phase;
-         idle.step(now,phase,latest.current?.reaction,!firstDraw||waveOn||phase==='speaking'||
-           head.isSpeaking||head.isAudioPlaying||Boolean(browserSpeech.current)||bridge.current?.gestureActive(now),visibleHair.current);
+         const callState=latest.current,phase=callState?.phase;
+         const greeting=waveOn||callState?.greeting;
+         const speaking=head.isSpeaking||head.isAudioPlaying||bridge.current?.speechActive()||callState?.speechPending?.(now);
+         idle.step(now,phase,callState?.reaction,!firstDraw||greeting||speaking||
+           phase==='speaking'||phase==='thinking'||bridge.current?.gestureActive(now),visibleHair.current,callState?.startedAt);
          if(!idle.draw(()=>fxaa.draw(draw,head.scene)))return;
          if(idlePresentation){
            const action=node.dataset.idleAction;
@@ -525,6 +546,9 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            }
          }
          if(import.meta.env.MODE==='review'){
+           if(idleReview)canvas.__callIdleGuard={now,phase,greeting:Boolean(greeting),
+             speaking:Boolean(speaking||phase==='speaking'),cup:node.dataset.idleAction==='sip-cup'&&node.__idleFrame?.cup===true,
+             age:node.dataset.idleAction==='sip-cup'?node.__idleFrame?.time:null};
            let viseme=shapes[0],open=0;
            for(const name of shapes){const strength=head.getValue('viseme_'+name)??0;if(strength>open){viseme=name;open=strength}}
            canvas.__callMouthProbe={rigReady:true,source:open>.08?'viseme':'idle',viseme,open};
@@ -639,7 +663,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
      setHairId(result.id);onHairStatus?.(result);
    });
  },[hairstyle,onHairStatus,ready]);
- return <div className="companion-canvas talking-head" data-call-hair={hairId??'default'} data-call-top={shownTop} style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-call-scene="true" data-avatar-variant={rocketbox?(rbFallback?'rb-unavailable':'rb'):'standard'} data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
+ return <div className="companion-canvas talking-head" data-call-hair={hairId??'default'} data-call-top={shownTop} style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-call-scene="true" data-avatar-variant={rocketbox?'rb':'standard'} data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
    {!roomDiagnostics&&[backdrop,...(pendingRoom?[requested]:[])].map(item=>{
      const incoming=item.id!==backdrop.id;
      return <img key={item.id} ref={incoming?undefined:roomImage} className="talking-head-room"
@@ -660,7 +684,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        }}/>;
    })}
    <div className="talking-head-canvas" ref={mount}/>
-   {rocketbox&&(rbFallback||failed)&&<p className="call-rb-status" role="status">{t('Модель Rocketbox поки недоступна')}</p>}
+   {rocketbox&&failed&&<p className="call-rb-status" role="status">{t('Модель Rocketbox поки недоступна')}</p>}
    <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={poster.current} {...posterBackdrop(poster.current,avatar)} onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>
  </div>;
 }

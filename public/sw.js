@@ -32,7 +32,8 @@ async function previousModel(keys, request, hash) {
 }
 function avatarModels(avatar){
   if(!avatar)return [];
-  if(release.callModels)return [release.callModels[avatar.gender==='male'?'male':'female']];
+  const models=avatar.rocketbox!==false&&release.rocketboxModels||release.callModels;
+  if(models)return [models[avatar.gender==='male'?'male':'female']];
   const c=release.avatars[avatar.gender==='male'?'man':'woman'];
   const hair=Object.hasOwn(c.hair,avatar.hair)?c.hair[avatar.hair]:undefined;
   const outfit=Object.hasOwn(c.outfits,avatar.outfit)?c.outfits[avatar.outfit]:c.outfits[c.default.outfit];
@@ -110,7 +111,10 @@ self.addEventListener('message', event => {
       if(!avatar){await cache.delete(avatarKey);return}
       // Data stays in this origin's Cache Storage, not on the server.
       await cache.put(avatarKey,new Response(JSON.stringify(avatar)));
-      await cacheModels(cache,[],avatarModels(avatar));
+      // A regular selection already fetches through this worker. When a new
+      // controller takes over, warm the model only if its earlier fetch
+      // bypassed this cache.
+      if(event.data.warm!==false)await cacheModels(cache,[],avatarModels(avatar));
     })().catch(()=>{}));
     return;
   }
