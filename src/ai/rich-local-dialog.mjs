@@ -133,8 +133,11 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
    clear(){name='';facts=[];asking=false;lastIntent='';try{storage?.removeItem(localNameSlot)}catch{}},
    greeting(storedFact){
      asking=!name;
-     if(!name)return emit('greeting',[copy.greeting[0]],'happy');
      const prior=storedFact?.kind!=='name'?recallCallFact(storedFact,'uk',now()):'';
+     if(!name){
+       const withNameQuestion=prior?.replace(/\. [^.?!]+\?$/u,'. Як до тебе звертатися?');
+       return emit('greeting',[withNameQuestion,copy.greeting[0]].filter(Boolean),'happy');
+     }
      return emit('greeting',[...(prior?[prior.replace(/^Привіт!/u,()=>`Привіт${addressed(name)}!`)]:[]),copy.greeting[1].replace('{address}',()=>addressed(name))],'happy');
    },
    idle(){

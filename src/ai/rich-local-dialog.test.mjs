@@ -94,3 +94,11 @@ test('the same dialogue mood drives prosody and Rocketbox emotion',()=>{
  equal(readPiperStyle('invalid-or-untrusted'),undefined);
  ok(piperStyle('sad').gain<piperStyle('happy').gain);
 });
+
+test('recalls a prior opt-in conversational detail even before the caller shares a name',()=>{
+ const dialogue=create();
+ const {text}=dialogue.greeting({kind:'event',text:'Завтра я піду в кіно',updatedAt:fixed()-86400_000});
+ match(text,/Минулого разу.*кіно/u);
+ match(text,/Як до тебе звертатися/u);
+ equal(dialogue.profile().awaitingName,true);
+});
