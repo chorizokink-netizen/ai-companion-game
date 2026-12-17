@@ -35,11 +35,15 @@ try{
    const main=page.locator('main[data-call-screen=active]');
    await expect(main).toHaveAttribute('data-call-light',shot?'night':'normal',{timeout:20000});
    await expect(main.locator('.video-call-caption')).toContainText(shot?'Не спиться?':'Привіт!',{timeout:20000});
+   // The ordinary launch can show a silent greeting until the caller enables audio.
+   const surface=button('Керування дзвінком');
+   if(!(await page.evaluate(()=>window.qaSpoken.length)))await surface.tap();
    await expect.poll(()=>page.evaluate(()=>window.qaSpoken[0]??null),{timeout:20000}).toMatchObject({
      volume:shot ? .8 : 1,rate:shot ? .81 : .9,text:expect.stringMatching(shot?/^Не спиться\?/u:/^Привіт!/u),
    });
    const canvas=main.locator(`[data-call-backdrop="${backdrop}"][data-avatar-ready=true] canvas`);
    await expect(canvas).toBeVisible({timeout:60000});
+   if(await button('Кімната').isVisible())await page.keyboard.press('Escape');
    if(shot){
      const image=sharp(await page.screenshot({scale:'css'}));
      const {width,height}=await image.metadata();
