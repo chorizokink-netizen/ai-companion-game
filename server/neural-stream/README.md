@@ -1,5 +1,7 @@
 # Відеоміст «Тихо вдома»
 
+**RTX 4060 / Ampixa TalkingHead:** start with `install-neural.bat`, then `start-neural.bat`. See the [Windows setup checklist and benchmark](../../status/review/neural-stream/RTX4060.md); the original stub launcher below is still available for transport tests.
+
 Python 3.12 **x64** + aiortc. Бере текст українською, синтезує голос Lada (Міра) або Mykyta (Марко) із уже наявної моделі Piper ONNX і передає телефонному браузеру відео й аудіо через WebRTC. Типовий режим **stub** показує оригінальний 1,5-секундний тестовий кліп з рухом рота від PCM, а не фотореалістичний або нейронний аватар. Кліп `stub-avatar.mp4` (≈10 КБ) створено тут; `make_stub.py` відтворює його без сторонніх кадрів.
 
 ## 5 кроків

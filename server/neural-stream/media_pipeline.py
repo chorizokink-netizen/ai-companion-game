@@ -16,7 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
-FPS = 24
+FPS = 25
 AUDIO_RATE = 48000
 MAX_SECONDS = 35
 VOWELS = re.compile(r"[а-яіїєґ]", re.I)

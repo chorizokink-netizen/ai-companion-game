@@ -40,13 +40,30 @@ async def until(predicate, seconds=6):
         await asyncio.sleep(.02)
 
 
-async def main(actual):
+async def read_ready(stream):
+    while line := await stream.readline():
+        try:
+            event = json.loads(line)
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            continue  # Native GPU dependencies can print startup diagnostics.
+        if isinstance(event, dict) and event.get("type") == "neural:ready":
+            return event
+    raise RuntimeError("The server exited before announcing readiness")
+
+
+async def main(actual, ampixa=False):
     only_loopback_ice()
     token = secrets.token_urlsafe(32)
     port = loopback_port()
     root = f"http://127.0.0.1:{port}"
     env = {k: v for k, v in os.environ.items() if not k.startswith("NEURAL_")}
     env["NEURAL_TOKEN"] = token
+    if ampixa:
+        env["NEURAL_ADAPTER"] = "ampixa_adapter:create"
+        env["NEURAL_PIPER_MODEL"] = str(HERE / "models/piper/uk_UA-ukrainian_tts-medium-q8.onnx")
+        env["NEURAL_PIPER_CONFIG"] = str(HERE / "models/piper/uk_UA-ukrainian_tts-medium.onnx.json")
+        if "NEURAL_VIDEO_HEIGHT" in os.environ:
+            env["NEURAL_VIDEO_HEIGHT"] = os.environ["NEURAL_VIDEO_HEIGHT"]
     if not actual:
         env["NEURAL_TEST_TONE"] = "1"
     server = await asyncio.create_subprocess_exec(
@@ -56,8 +73,9 @@ async def main(actual):
     peers = []
     collectors = set()
     try:
-        boot = json.loads(await asyncio.wait_for(server.stdout.readline(), 25))
-        assert boot == {"type": "neural:ready", "mode": "stub", "testTone": not actual}
+        mode = "neural" if ampixa else "stub"
+        boot = await asyncio.wait_for(read_ready(server.stdout), 900 if ampixa else 25)
+        assert boot == {"type": "neural:ready", "mode": mode, "testTone": not actual}
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=7)) as session:
             for _ in range(50):
                 try:
@@ -84,6 +102,7 @@ async def main(actual):
                 peer.addTransceiver("video", direction="recvonly")
                 channel = peer.createDataChannel("neural-events")
                 hits = {}
+                idle_frames = []
                 messages = []
 
                 @channel.on("message")
@@ -99,8 +118,19 @@ async def main(actual):
                             stamp = time.monotonic()
                             if thing.kind == "video":
                                 rgb = frame.to_ndarray(format="rgb24")
-                                median = np.median(rgb[:18, :18], axis=(0, 1))
-                                if median[1] > 170 and median[2] > 130 and median[0] < 80:
+                                if ampixa:
+                                    y, x = rgb.shape[:2]
+                                    small = rgb[y//5:3*y//5:2, x//4:3*x//4:2].astype(np.int16)
+                                    if len(idle_frames) < 6:
+                                        idle_frames.append(small)
+                                        if len(idle_frames) < 6:
+                                            continue
+                                    delta = np.abs(small - idle_frames[-1])
+                                    speaking = np.mean(np.max(delta, axis=2) > 18) > .018
+                                else:
+                                    median = np.median(rgb[:18, :18], axis=(0, 1))
+                                    speaking = median[1] > 170 and median[2] > 130 and median[0] < 80
+                                if speaking and "sent" in hits:
                                     hits.setdefault("visibleSpeech", stamp)
                                 else:
                                     hits.setdefault("idleVideo", stamp)
@@ -118,12 +148,12 @@ async def main(actual):
                     "type": peer.localDescription.type, "sdp": peer.localDescription.sdp, "character": character,
                 }) as reply:
                     payload = await reply.json()
-                    assert reply.status == 200 and payload["mode"] == "stub", payload
+                    assert reply.status == 200 and payload["mode"] == mode, payload
                 await peer.setRemoteDescription(RTCSessionDescription(sdp=payload["sdp"], type=payload["type"]))
                 await until(lambda: peer.connectionState == "connected" and channel.readyState == "open")
                 await until(lambda: "idleVideo" in hits and "idleAudio" in hits)
                 uid = secrets.token_urlsafe(12)
-                sent = time.monotonic()
+                sent = hits["sent"] = time.monotonic()
                 phrase = "Привіт, як ти сьогодні?" if character == "mira" else "Радий чути тебе сьогодні."
                 async with session.post(root + "/api/neural/speak", headers=auth, json={
                     "text": phrase, "character": character, "sessionId": payload["sessionId"],
@@ -132,7 +162,8 @@ async def main(actual):
                     accepted = await reply.json()
                     assert reply.status == 200 and accepted["accepted"] and accepted["id"] == uid, accepted
                     assert accepted["durationMs"] > 0
-                await until(lambda: "visibleSpeech" in hits and "audibleSpeech" in hits and messages)
+                await until(lambda: "visibleSpeech" in hits and "audibleSpeech" in hits and
+                            any(m.get("type") == "neural:first-frame" for m in messages))
                 measured = next(m for m in messages if m["type"] == "neural:first-frame" and m["id"] == uid)
                 assert measured["synthesisToFirstFrameMs"] >= accepted["synthesisToFirstFrameMs"]
                 hits.pop("idleVideo", None)
@@ -150,7 +181,8 @@ async def main(actual):
                     "requestToDecodedAudioMs": round((hits["audibleSpeech"] - sent) * 1000),
                 })
                 await peer.close()
-            print(json.dumps({"mode": "Piper ONNX on CPU" if actual else "deterministic test tone",
+            print(json.dumps({"mode": "Ampixa TensorRT + Piper ONNX" if ampixa else
+                              ("Piper ONNX on CPU" if actual else "deterministic test tone"),
                               "transport": "loopback WebRTC", "results": results}, ensure_ascii=False))
     finally:
         for task in collectors:
@@ -168,6 +200,7 @@ async def main(actual):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--actual", action="store_true", help="use repository Piper weights instead of test tone")
+    parser.add_argument("--ampixa", action="store_true", help="use real resident Ampixa plus Piper")
     parser.add_argument("--serve-fixture", type=int, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.serve_fixture is not None:
@@ -175,4 +208,4 @@ if __name__ == "__main__":
         sys.argv = [str(HERE / "app.py"), "--port", str(args.serve_fixture)]
         runpy.run_path(sys.argv[0], run_name="__main__")
     else:
-        asyncio.run(main(args.actual))
+        asyncio.run(main(args.actual or args.ampixa, args.ampixa))

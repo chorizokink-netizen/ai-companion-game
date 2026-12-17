@@ -70,7 +70,8 @@ def digest(path):
 
 
 def wait_for_health(local, server):
-    for _ in range(120):
+    deadline = time.monotonic() + (900 if os.environ.get("NEURAL_ADAPTER") else 30)
+    while time.monotonic() < deadline:
         if server.poll() is not None:
             raise RuntimeError("The server stopped before health became ready.")
         try:
@@ -199,6 +200,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix="neural-pair-") as work:
         try:
             server = subprocess.Popen([sys.executable, "-u", str(HERE / "app.py"), "--port", str(args.port)], env=env)
+            if env.get("NEURAL_ADAPTER"):
+                print("Preparing the neural model (first TensorRT build may take several minutes)...", flush=True)
             wait_for_health(local, server)
             endpoint = local
             if not args.local:

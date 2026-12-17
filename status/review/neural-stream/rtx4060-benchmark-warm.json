@@ -1,0 +1,231 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060",
+  "os": "Windows-11-10.0.26300-SP0",
+  "model": "Ampixa TalkingHead",
+  "torch": "2.5.1+cu121",
+  "tensorrt": "11.5.0.63",
+  "startupSeconds": 6.57,
+  "torchPeakReservedMiB": 100,
+  "firstFrameMsMedian": 257.1,
+  "firstFrameWithin600": 12,
+  "sustainedAtLeast25": 12,
+  "runs": [
+    {
+      "actor": "mira",
+      "repetition": 1,
+      "audioMs": 1904,
+      "frames": 48,
+      "size": [
+        360,
+        640
+      ],
+      "piperMs": 97.6,
+      "synthesisToFirstFrameMs": 173.0,
+      "sustainedFps": 45.17,
+      "maxLateAgainst25FpsMs": 22.3,
+      "changedFrames": 48,
+      "audioFeaturesMs": 13.2,
+      "motionMs": 9.6,
+      "firstAdapterFrameMs": 73.3
+    },
+    {
+      "actor": "mark",
+      "repetition": 1,
+      "audioMs": 4510,
+      "frames": 113,
+      "size": [
+        360,
+        640
+      ],
+      "piperMs": 158.7,
+      "synthesisToFirstFrameMs": 235.7,
+      "sustainedFps": 43.63,
+      "maxLateAgainst25FpsMs": 23.3,
+      "changedFrames": 113,
+      "audioFeaturesMs": 14.0,
+      "motionMs": 9.9,
+      "firstAdapterFrameMs": 73.2
+    },
+    {
+      "actor": "mira",
+      "repetition": 1,
+      "audioMs": 4987,
+      "frames": 125,
+      "size": [
+        360,
+        640
+      ],
+      "piperMs": 198.9,
+      "synthesisToFirstFrameMs": 278.6,
+      "sustainedFps": 43.95,
+      "maxLateAgainst25FpsMs": 23.4,
+      "changedFrames": 125,
+      "audioFeaturesMs": 13.9,
+      "motionMs": 10.4,
+      "firstAdapterFrameMs": 75.6
+    },
+    {
+      "actor": "mark",
+      "repetition": 1,
+      "audioMs": 7639,
+      "frames": 191,
+      "size": [
+        360,
+        640
+      ],
+      "piperMs": 283.8,
+      "synthesisToFirstFrameMs": 367.7,
+      "sustainedFps": 44.96,
+      "maxLateAgainst25FpsMs": 21.7,
+      "changedFrames": 191,
+      "audioFeaturesMs": 15.3,
+      "motionMs": 9.4,
+      "firstAdapterFrameMs": 77.9
+    },
+    {
+      "actor": "mira",
+      "repetition": 2,
+      "audioMs": 2004,
+      "frames": 51,
+      "size": [
+        360,
+        640
+      ],
+      "piperMs": 144.1,
+      "synthesisToFirstFrameMs": 221.6,
+      "sustainedFps": 43.78,
+      "maxLateAgainst25FpsMs": 22.2,
+      "changedFrames": 51,
+      "audioFeaturesMs": 14.7,
+      "motionMs": 9.5,
+      "firstAdapterFrameMs": 74.2
+    },
+    {
+      "actor": "mark",
+      "repetition": 2,
+      "audioMs": 4434,
+      "frames": 111,
+      "size": [
+        360,
+        640
+      ],
+      "piperMs": 169.8,
+      "synthesisToFirstFrameMs": 248.0,
+      "sustainedFps": 44.72,
+      "maxLateAgainst25FpsMs": 22.2,
+      "changedFrames": 111,
+      "audioFeaturesMs": 14.2,
+      "motionMs": 10.1,
+      "firstAdapterFrameMs": 74.6
+    },
+    {
+      "actor": "mira",
+      "repetition": 2,
+      "audioMs": 4824,
+      "frames": 121,
+      "size": [
+        360,
+        640
+      ],
+      "piperMs": 173.2,
+      "synthesisToFirstFrameMs": 253.5,
+      "sustainedFps": 44.05,
+      "maxLateAgainst25FpsMs": 22.5,
+      "changedFrames": 121,
+      "audioFeaturesMs": 14.7,
+      "motionMs": 10.3,
+      "firstAdapterFrameMs": 76.1
+    },
+    {
+      "actor": "mark",
+      "repetition": 2,
+      "audioMs": 7499,
+      "frames": 188,
+      "size": [
+        360,
+        640
+      ],
+      "piperMs": 335.5,
+      "synthesisToFirstFrameMs": 415.9,
+      "sustainedFps": 43.94,
+      "maxLateAgainst25FpsMs": 21.5,
+      "changedFrames": 188,
+      "audioFeaturesMs": 14.0,
+      "motionMs": 10.5,
+      "firstAdapterFrameMs": 75.0
+    },
+    {
+      "actor": "mira",
+      "repetition": 3,
+      "audioMs": 2050,
+      "frames": 52,
+      "size": [
+        360,
+        640
+      ],
+      "piperMs": 111.1,
+      "synthesisToFirstFrameMs": 188.1,
+      "sustainedFps": 43.58,
+      "maxLateAgainst25FpsMs": 22.8,
+      "changedFrames": 52,
+      "audioFeaturesMs": 14.2,
+      "motionMs": 9.7,
+      "firstAdapterFrameMs": 74.5
+    },
+    {
+      "actor": "mark",
+      "repetition": 3,
+      "audioMs": 4626,
+      "frames": 116,
+      "size": [
+        360,
+        640
+      ],
+      "piperMs": 181.6,
+      "synthesisToFirstFrameMs": 260.7,
+      "sustainedFps": 44.35,
+      "maxLateAgainst25FpsMs": 23.2,
+      "changedFrames": 116,
+      "audioFeaturesMs": 14.7,
+      "motionMs": 10.0,
+      "firstAdapterFrameMs": 75.3
+    },
+    {
+      "actor": "mira",
+      "repetition": 3,
+      "audioMs": 4903,
+      "frames": 123,
+      "size": [
+        360,
+        640
+      ],
+      "piperMs": 207.4,
+      "synthesisToFirstFrameMs": 288.1,
+      "sustainedFps": 44.45,
+      "maxLateAgainst25FpsMs": 22.1,
+      "changedFrames": 123,
+      "audioFeaturesMs": 13.8,
+      "motionMs": 10.7,
+      "firstAdapterFrameMs": 75.7
+    },
+    {
+      "actor": "mark",
+      "repetition": 3,
+      "audioMs": 7396,
+      "frames": 185,
+      "size": [
+        360,
+        640
+      ],
+      "piperMs": 275.6,
+      "synthesisToFirstFrameMs": 355.4,
+      "sustainedFps": 44.39,
+      "maxLateAgainst25FpsMs": 23.2,
+      "changedFrames": 185,
+      "audioFeaturesMs": 14.2,
+      "motionMs": 9.2,
+      "firstAdapterFrameMs": 73.8
+    }
+  ],
+  "scope": "Piper PCM + neural RGB; no WebRTC, phone, or WAN"
+}
