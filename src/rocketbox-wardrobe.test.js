@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 import {Texture,MeshStandardMaterial} from 'three';
-import {rocketboxTopKeys,rocketboxTopAt,saveRocketboxTop,rocketboxTopTexture,rocketboxWardrobePoster} from './rocketbox-wardrobe.js';
+import {rocketboxTopLabel,rocketboxTopKeys,rocketboxTopAt,saveRocketboxTop,rocketboxTopTexture,rocketboxWardrobePoster} from './rocketbox-wardrobe.js';
 import {createRocketboxWardrobe} from './rocketbox-wardrobe-texture.js';
 
 test('three daytime outfits, automatic night lounge from 22:00 to 06:00, cast-local preferences',()=>{
@@ -17,6 +17,13 @@ test('three daytime outfits, automatic night lounge from 22:00 to 06:00, cast-lo
  assert.equal(rocketboxTopAt('female',6,store),'forest');
  assert.equal(rocketboxWardrobePoster('male','check'),'posters/rocketbox-wardrobe/marko-check.webp');
  assert.equal(rocketboxTopTexture('female','check'),null);
+});
+test('saved alternate keys resolve to the collarless replacement labels',()=>{
+ assert.equal(rocketboxTopLabel('female','linen','uk'),'Світлий в’язаний джемпер');
+ assert.equal(rocketboxTopLabel('male','check','uk'),'Фланелевий світшот у клітинку');
+ const store={getItem:key=>key.endsWith(':female')?'linen':'check'};
+ assert.equal(rocketboxTopAt('female',12,store),'linen');
+ assert.equal(rocketboxTopAt('male',12,store),'check');
 });
 test('same under-2 MB model; alternative cloth swatches are separate 1K WebP files',()=>{
  for(const [gender,cast] of [['male','marko'],['female','mira']]){

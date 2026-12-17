@@ -1,0 +1,81 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 3,
+  "frames": [
+    {
+      "file": "mira-front.webp",
+      "key": "linen",
+      "cameraYaw": 0,
+      "headTurn": 0,
+      "draw": 149,
+      "dimensions": [
+        1170,
+        2532
+      ],
+      "requests": [
+        "mira-linen.webp"
+      ],
+      "models": [
+        "mira-rb.glb"
+      ],
+      "sha256": "e63d3915bec451cfb3bbf6dd5b4a78f84c03d260690176832f67f6b7c795dde8"
+    },
+    {
+      "file": "mira-three-quarter.webp",
+      "key": "linen",
+      "cameraYaw": 17,
+      "headTurn": -25.00000000000006,
+      "draw": 199,
+      "dimensions": [
+        1170,
+        2532
+      ],
+      "requests": [
+        "mira-linen.webp"
+      ],
+      "models": [
+        "mira-rb.glb"
+      ],
+      "sha256": "0110adbf916cf2b809e7da7286777c4666d44c8822a8ef4bb0dc3d0385e6fc03"
+    },
+    {
+      "file": "marko-front.webp",
+      "key": "check",
+      "cameraYaw": 0,
+      "headTurn": 0,
+      "draw": 92,
+      "dimensions": [
+        1170,
+        2532
+      ],
+      "requests": [
+        "marko-check.webp"
+      ],
+      "models": [
+        "marko-rb.glb"
+      ],
+      "sha256": "c20b4104fc1b7acc9e507685dd58bf16b0e98420c968fb3d6486624fdd71a024"
+    },
+    {
+      "file": "marko-three-quarter.webp",
+      "key": "check",
+      "cameraYaw": 17,
+      "headTurn": -25.00000000000006,
+      "draw": 143,
+      "dimensions": [
+        1170,
+        2532
+      ],
+      "requests": [
+        "marko-check.webp"
+      ],
+      "models": [
+        "marko-rb.glb"
+      ],
+      "sha256": "f0d92bb2f6fb0593dce3a0b297c4fc36cf7e39c174431b11dab8da83e48258bd"
+    }
+  ]
+}
