@@ -103,8 +103,9 @@ try{
    for(const action of ['interrupt','hangup']){
      const stalled=await session('Міра');
      const page=stalled.page;
-     // Wait for the opening voice to start before counting this turn.
-     await page.waitForFunction(()=>performance.getEntriesByName('tykho:local-voice-start').length>0);
+     // Unlock audio with a real control gesture and exclude the opening turn.
+     await stalled.button('Керування дзвінком').tap();
+     await page.waitForFunction(()=>performance.getEntriesByName('tykho:local-voice-start').length>0,{},{timeout:20000});
      const voiceCount=await page.evaluate(()=>performance.getEntriesByName('tykho:local-voice-start').length);
      let release;
      const hold=new Promise(resolve=>{release=resolve});
@@ -128,7 +129,7 @@ try{
        }
        release();await delay(200);
        await expect(page.locator('[data-call-photo-peek=moon]')).toHaveCount(0);
-       await expect(stalled.caption).not.toContainText('Фото зараз не відкрилося');
+       await expect(stalled.caption.filter({hasText:'Фото зараз не відкрилося'})).toHaveCount(0);
        snapshots.push({action,voiceBeforeImage:true,noLatePhoto:true});
      }finally{release();await done(stalled);}
    }
