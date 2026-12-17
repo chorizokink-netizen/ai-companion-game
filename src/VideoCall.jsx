@@ -549,15 +549,24 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      const photo=!opening&&!c.quiet?callPhotoIntent(phrase):null;
      if(photo){
        const eligible=photoEligible(photo,c.lastPhoto??-Infinity,c.photoPending,performance.now());
+       // A slow image host must not hold up the character's voice. The same
+       // turn signal still cancels the download on interruption or hang-up.
+       const remote=eligible&&photo.remote;
+       if(remote){
+         const lead=photoLine('fetching',lang,avatar.gender);
+         c.previous=lead;
+         captionFor(lead,lang,{reaction:{mood:'happy',gesture:null},visible:timing?.source==='text'});
+         speakLocal(lead,lang,{waitFor});
+       }
        const shared=eligible&&await sharePhoto(c,photo,attempt.signal,valid);
-       if(!valid())return;
+       if(!valid()||(shared&&remote))return;
        const key=shared?photo.key:photo.ask?(photo.key==='unsupported'?'unsupported':eligible?'fail':'cool'):null;
        const comment=key&&photoLine(key,lang,avatar.gender);
        if(comment){
          const reaction=shared?{mood:'happy',gesture:null}:callReaction('',comment);
          c.previous=comment;
          captionFor(comment,lang,{reaction,visible:timing?.source==='text'});
-         speakLocal(comment,lang,{waitFor});
+         speakLocal(comment,lang,{waitFor:remote?undefined:waitFor});
          return;
        }
      }

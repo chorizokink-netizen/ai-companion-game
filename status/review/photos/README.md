@@ -8,7 +8,7 @@
 
 ## Зовнішні фото
 
-Wikimedia Commons через [MediaWiki Action API](https://www.mediawiki.org/wiki/API:Cross-site_requests) та [imageinfo](https://www.mediawiki.org/wiki/API:Imageinfo). Запит містить лише одну наперед відому назву файла, без репліки, ідентифікатора дзвінка, cookies або referrer. Користувацький текст не стає пошуковим запитом. Допускаються лише три заздалегідь переглянуті предметні фото без людей: [шаруваті хмари](https://commons.wikimedia.org/wiki/File:Stratocumulus_Cloud.jpg), [Місяць](https://commons.wikimedia.org/wiki/File:Full_Moon_Luc_Viatour.jpg) і [лісовий водоспад](https://commons.wikimedia.org/wiki/File:Waterfall_in_autumn_(Unsplash).jpg). Довільного пошуку людей чи матеріалів 18+ немає. Перевіряються назва, джерело, тип, розмір, автор і дозволена ліцензія CC; за помилки невідоме фото не підставляється. Повний перегляд показує активні посилання на джерело й ліцензію.
+Wikimedia Commons через [MediaWiki Action API](https://www.mediawiki.org/wiki/API:Cross-site_requests) та [imageinfo](https://www.mediawiki.org/wiki/API:Imageinfo). Запит містить лише одну наперед відому назву файла, без репліки, ідентифікатора дзвінка, cookies або referrer. Користувацький текст не стає пошуковим запитом. Допускаються лише три заздалегідь переглянуті предметні фото без людей: [шаруваті хмари](https://commons.wikimedia.org/wiki/File:Stratocumulus_Cloud.jpg), [Місяць](https://commons.wikimedia.org/wiki/File:Full_Moon_Luc_Viatour.jpg) і [лісовий водоспад](https://commons.wikimedia.org/wiki/File:Waterfall_in_autumn_(Unsplash).jpg). Довільного пошуку людей чи матеріалів 18+ немає. Перевіряються назва, джерело, тип, розмір, автор і дозволена ліцензія CC; за помилки невідоме фото не підставляється. Персонаж озвучує короткий вступ, не чекаючи відповіді Wikimedia; нова репліка або завершення дзвінка перериває завантаження. Повний перегляд показує активні посилання на джерело й ліцензію.
 
 ## Сумісність із call-handheld
 
@@ -25,3 +25,5 @@ Playwright WebKit, профіль iPhone 13, знімки інтерфейсу 3
 - У локальній перевірці з `call-handheld` (`b1e1708`): [Міра на кухні](mira-handheld.webp), [Марко на лоджії](marko-handheld.webp). Обидва кадри знято після підтвердження, що просторову сцену відкрито.
 
 `node --test src/call-photos.test.js` перевіряє наміри, кулдаун і тривалість, whitelist, метадані, окрему камеру та побудову 3D-предметів. Для перевірки в браузері: `npm run build -- --mode review --outDir dist-call`, потім `node scripts/review-call-photos.mjs`; для живої версії встановити `CALL_PHOTOS_URL` на HTTPS-URL Pages, а `CALL_PHOTOS_SHOTS=/tmp/photos-live` лишає кадри за межами репозиторію.
+
+Для імітації завислого запиту Wikimedia та перевірки голосу, переривання новою реплікою і завершенням дзвінка: `CALL_PHOTOS_ONLY=slow node scripts/review-call-photos.mjs`.

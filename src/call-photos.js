@@ -5,11 +5,11 @@ const commons=Object.freeze({
  moon:'File:Full Moon Luc Viatour.jpg',
  forest:'File:Waterfall in autumn (Unsplash).jpg',
 });
-const photoAsk=/(?<!\p{L})(?:покажи(?: мені)?|скинь|надішли|пришли|зроби (?:фото|знімок)|show me|send (?:me )?(?:a )?(?:photo|picture)|take (?:a )?selfie|pokaż|wyślij)(?!\p{L})/iu;
+const photoAsk=/(?<!\p{L})(?:покажи(?: мені)?|скинь|надішли|пришли|(?:можеш|можна) (?:скинути|надіслати|показати|зробити)|зроби (?:фото|знімок)|show me|send (?:me )?(?:a )?(?:photo|picture)|take (?:a )?selfie|pokaż|wyślij)(?!\p{L})/iu;
 const photoNoun=/(?<!\p{L})(?:фото|селфі|знімок|photo|picture|selfie|zdjęcie)(?!\p{L})/iu;
 export function callPhotoIntent(input){
  const text=String(input??'').normalize('NFKC').trim().toLowerCase();
- if(!text||text.length>220||/(?:не (?:показуй|скидай|надсилай|треба фото)|без фото|не хочу|don.t (?:send|show)|no (?:more )?(?:photos|pictures)|nago|порно|ероти|оголен|роздяг|нюд|nsfw|nude|explicit|труп|кров|жорсток|suicid|селебр|знаменит|зірк\p{L}* (?:кіно|сцени)|celebrity|скрін|screenshot)/iu.test(text))return null;
+ if(!text||text.length>220||/(?:не (?:показуй|скидай|надсилай|треба фото|фото(?!\p{L}))|без фото|не хочу|don.t (?:send|show)|no (?:more )?(?:photos|pictures)|nago|порно|ероти|оголен|роздяг|нюд|nsfw|nude|explicit|труп|кров|жорсток|suicid|селебр|знаменит|зірк\p{L}* (?:кіно|сцени)|celebrity|скрін|screenshot)/iu.test(text))return null;
  const ask=photoAsk.test(text);
  if(ask&&/(?:твоє |твого |твою |your )?(?:селфі|selfie)|покажи (?:себе|своє обличчя)|show me your face/iu.test(text))return {key:'selfie',ask};
  if(ask&&/(?:хмар\p{L}*|clouds?)/iu.test(text))return {key:'cloud',ask,remote:true};
@@ -27,7 +27,7 @@ export function callPhotoIntent(input){
  if(/^(?:що (?:у |в )?тебе на (?:вечерю|обід)|що готуєш|what are you cooking)/iu.test(text))return {key:'dinner',ask};
  if(/^(?:що (?:ти )?(?:зараз )?читаєш|what are you reading|co czytasz)/iu.test(text))return {key:'book',ask};
  if(/^(?:що (?:ти )?(?:зараз )?робиш|чим (?:ти )?займаєшся|what are you doing|co robisz|покажи[.!? ]*$)/iu.test(text))return {key:'selfie',ask};
- if(ask&&/^(?:(?:будь ласка[ ,]+)?(?:скинь|надішли|пришли|покажи|зроби)(?: мені)? (?:своє |якесь |одне )?(?:фото|селфі|знімок)|(?:send (?:me )?|show me )(?:a )?(?:photo|picture)|(?:pokaż|wyślij) (?:mi )?zdjęcie)[,.!? ]*(?: будь ласка[.!]?)?$/iu.test(text))return {key:'selfie',ask};
+ if(ask&&/^(?:(?:будь ласка[ ,]+)?(?:скинь|надішли|пришли|покажи|зроби|(?:можеш|можна) (?:скинути|надіслати|показати|зробити))(?: мені)? (?:своє |якесь |одне )?(?:фото|селфі|знімок)|(?:send (?:me )?|show me )(?:a )?(?:photo|picture)|(?:pokaż|wyślij) (?:mi )?zdjęcie)[,.!? ]*(?: будь ласка[.!]?)?$/iu.test(text))return {key:'selfie',ask};
  if(ask&&photoNoun.test(text))return {key:'unsupported',ask};
  return null;
 }
@@ -41,9 +41,9 @@ const names={
 };
 export const photoName=(key,lang)=> (names[lang]??names.uk)[key];
 const lines={
- uk:{selfie:['Ось, глянь, це я зараз.','Ось тобі мій свіжий кадр.'],cup:'Ось, глянь. Чай іще теплий.',book:'Ось книжка, яку я залишаю під рукою.',guitar:'Ось моя гітара. Стоїть там, де її легко взяти.',window:'Ось який зараз вигляд із мого вікна.',dinner:'Ось, глянь, що в мене сьогодні на вечерю.',cloud:'Ось фото хмар із Вікісховища. Глянь, які вони шаруваті.',moon:'Ось фото Місяця з Вікісховища. Видно навіть кратери.',forest:'Ось фото лісового водоспаду з Вікісховища.',cool:'Щойно надсилався кадр. Ще одне фото можна буде трохи згодом.',fail:'Фото зараз не відкрилося. Спробуємо іншим разом?',unsupported:'Такого фото не маю. Можу показати себе, кімнату, хмари чи Місяць.'},
- en:{selfie:['Here, have a look. This is me right now.','Here’s a quick selfie.'],cup:'Here’s my cup. The tea is still warm.',book:'Here’s the book I keep nearby.',guitar:'Here’s my guitar.',window:'Here’s the view from my window.',dinner:'Here’s what I’m having for dinner.',cloud:'Here’s a cloud photo from Wikimedia Commons.',moon:'Here’s a photo of the Moon from Wikimedia Commons.',forest:'Here’s a forest waterfall from Wikimedia Commons.',cool:'I sent a photo just now. Let’s wait a little before the next one.',fail:'That photo didn’t open. We can try another time.',unsupported:'I don’t have that photo. I can show you a selfie, the room, clouds or the Moon.'},
- pl:{selfie:['Zobacz, tak teraz wyglądam.','Mam dla ciebie szybkie selfie.'],cup:'Zobacz, herbata jest jeszcze ciepła.',book:'Oto książka, którą trzymam pod ręką.',guitar:'Oto moja gitara.',window:'Taki mam widok z okna.',dinner:'Zobacz, co mam dziś na kolację.',cloud:'Oto zdjęcie chmur z Wikimedia Commons.',moon:'Oto zdjęcie Księżyca z Wikimedia Commons.',forest:'Oto leśny wodospad z Wikimedia Commons.',cool:'Przed chwilą było zdjęcie. Z następnym chwilę poczekajmy.',fail:'Zdjęcie się nie otworzyło. Spróbujemy innym razem?',unsupported:'Nie mam takiego zdjęcia. Mogę pokazać siebie, pokój, chmury albo Księżyc.'},
+ uk:{selfie:['Ось, глянь, це я зараз.','Ось тобі мій свіжий кадр.'],cup:'Ось, глянь. Чай іще теплий.',book:'Ось книжка, яку я залишаю під рукою.',guitar:'Ось моя гітара. Стоїть там, де її легко взяти.',window:'Ось який зараз вигляд із мого вікна.',dinner:'Ось, глянь, що в мене сьогодні на вечерю.',cloud:'Ось фото хмар із Вікісховища. Глянь, які вони шаруваті.',moon:'Ось фото Місяця з Вікісховища. Видно навіть кратери.',forest:'Ось фото лісового водоспаду з Вікісховища.',fetching:'Зараз покажу фото з Вікісховища.',cool:'Щойно надсилався кадр. Ще одне фото можна буде трохи згодом.',fail:'Фото зараз не відкрилося. Спробуємо іншим разом?',unsupported:'Такого фото не маю. Можу показати себе, кімнату, хмари чи Місяць.'},
+ en:{selfie:['Here, have a look. This is me right now.','Here’s a quick selfie.'],cup:'Here’s my cup. The tea is still warm.',book:'Here’s the book I keep nearby.',guitar:'Here’s my guitar.',window:'Here’s the view from my window.',dinner:'Here’s what I’m having for dinner.',cloud:'Here’s a cloud photo from Wikimedia Commons.',moon:'Here’s a photo of the Moon from Wikimedia Commons.',forest:'Here’s a forest waterfall from Wikimedia Commons.',fetching:'I’ll pull up a photo from Wikimedia Commons.',cool:'I sent a photo just now. Let’s wait a little before the next one.',fail:'That photo didn’t open. We can try another time.',unsupported:'I don’t have that photo. I can show you a selfie, the room, clouds or the Moon.'},
+ pl:{selfie:['Zobacz, tak teraz wyglądam.','Mam dla ciebie szybkie selfie.'],cup:'Zobacz, herbata jest jeszcze ciepła.',book:'Oto książka, którą trzymam pod ręką.',guitar:'Oto moja gitara.',window:'Taki mam widok z okna.',dinner:'Zobacz, co mam dziś na kolację.',cloud:'Oto zdjęcie chmur z Wikimedia Commons.',moon:'Oto zdjęcie Księżyca z Wikimedia Commons.',forest:'Oto leśny wodospad z Wikimedia Commons.',fetching:'Zaraz pokażę zdjęcie z Wikimedia Commons.',cool:'Przed chwilą było zdjęcie. Z następnym chwilę poczekajmy.',fail:'Zdjęcie się nie otworzyło. Spróbujemy innym razem?',unsupported:'Nie mam takiego zdjęcia. Mogę pokazać siebie, pokój, chmury albo Księżyc.'},
 };
 export function photoLine(key,lang,gender){
  const line=(lines[lang]??lines.uk)[key];

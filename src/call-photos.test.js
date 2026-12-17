@@ -7,14 +7,14 @@ import {createRoomPhoto} from './call-photo-room.js';
 
 test('photo requests and conversational triggers are conservative',()=>{
  const yes=[
-  ['скинь фото','selfie'],['Що робиш?','selfie'],['Покажи своє селфі','selfie'],
+  ['скинь фото','selfie'],['Можеш скинути фото?','selfie'],['Можна показати фото Місяця?','moon'],['Покажи, що в тебе на вечерю','dinner'],['Що робиш?','selfie'],['Покажи своє селфі','selfie'],
   ['покажи чашку','cup'],['покажи книжку','book'],['покажи гітару','guitar'],
   ['Що в тебе на вечерю?','dinner'],['Яка в тебе погода?','window'],['покажи вигляд із вікна','window'],
   ['Покажи фото хмар','cloud'],['Покажи Місяць','moon'],['Покажи фото водоспаду','forest'],
   ['Скинь фото акторки','unsupported'],['show me a selfie','selfie'],['pokaż gitarę','guitar'],
  ];
  for(const [text,key] of yes)assert.equal(callPhotoIntent(text)?.key,key,text);
- for(const text of ['книжка','Я сьогодні пила чай.','Я завтра піду в кіно.','Не скидай фото','Не показуй Місяць','Покажи оголене фото','Скинь фото знаменитості','Без фото, будь ласка','Не хочу готувати.'])
+ for(const text of ['книжка','Я сьогодні пила чай.','Я завтра піду в кіно.','Не скидай фото','Покажи чашку, не фото','Не показуй Місяць','Покажи оголене фото','Скинь фото знаменитості','Без фото, будь ласка','Не хочу готувати.'])
    assert.equal(callPhotoIntent(text),null,text);
 });
 test('photo cooldown is 150 seconds for automatic and explicit requests, 4.5 second peek',()=>{
