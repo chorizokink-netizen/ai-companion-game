@@ -57,7 +57,7 @@ try{
  await optIn.getByRole('button',{name:'Перевірити й зберегти',exact:true}).tap();
  await optIn.getByRole('button',{name:'Закрити',exact:true}).tap();
  await button('Подзвонити знову').tap();
- await submit('Мій велосипед зелений.',/./u);
+ await submit('Мій велосипед зелений.',/зелений/u);
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('tykho:local-brain-facts-v1'))[0].text)).toBe('зелений');
  await hangup();await button('Подзвонити знову').tap();
  await submit('Якого кольору мій велосипед?',/зелений/u);

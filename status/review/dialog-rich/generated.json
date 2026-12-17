@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "01-evening",
+    "title": "Знайомство після довгого дня",
+    "persona": "mira",
+    "greeting": "Привіт! Як до тебе звертатися?",
+    "turns": [
+      {
+        "input": "Привіт, Міро!",
+        "text": "Привіт! Як тобі сьогодні?",
+        "intent": "greeting",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      },
+      {
+        "input": "Мене звати Олена.",
+        "text": "Приємно познайомитися, Олено! Як минув твій день?",
+        "intent": "greeting",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "wave"
+        }
+      },
+      {
+        "input": "Як у тебе справи?",
+        "text": "У мене все гаразд, дякую, що питаєш. А в тебе?",
+        "intent": "wellbeing",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Сьогодні я дуже втомилася.",
+        "text": "Схоже, день забрав чимало сил. Можна нічого не вирішувати цієї миті.",
+        "intent": "tired",
+        "reaction": {
+          "mood": "sad",
+          "voiceStyle": "sad",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Та просто ноги гудуть.",
+        "text": "Це радше тіло втомилося чи забагато думок?",
+        "intent": "tired",
+        "reaction": {
+          "mood": "sad",
+          "voiceStyle": "sad",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "І хочеться тиші.",
+        "text": "Добре, побудьмо тихо.",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "А нагадаєш, як мене звати?",
+        "text": "Тебе звати Олена.",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Добраніч, Міро.",
+        "text": "Дякую за розмову. Нехай далі в тебе буде спокійно.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      }
+    ]
+  },
+  {
+    "id": "02-pet",
+    "title": "Дім і кішка",
+    "persona": "marko",
+    "greeting": "Привіт! Я Марко, а тебе як звати?",
+    "turns": [
+      {
+        "input": "Привіт, Марку.",
+        "text": "Привіт! Ну що, як твій день?",
+        "intent": "greeting",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      },
+      {
+        "input": "Мою кішку звати Луна.",
+        "text": "Твого улюбленця звати Луна. Який у нього характер?",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Кіт спить, а я ще не збираюся.",
+        "text": "Улюбленець знайшов спосіб не відповідати на жодне повідомлення. Де він задрімав?",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "І всю подушку зайняв.",
+        "text": "Що було далі? Тут уже цікаво.",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Розкажи короткий жарт.",
+        "text": "Доросле життя — це коли вдома є пакет для пакетів, а ти вже мрієш про окрему полицю для нього.",
+        "intent": "joke",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "nod",
+          "humor": true
+        }
+      },
+      {
+        "input": "Ха, це було смішно.",
+        "text": "О, цей жарт вижив. Ще один чи не випробовувати долю?",
+        "intent": "joke",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "nod",
+          "humor": true
+        }
+      },
+      {
+        "input": "Нагадай, як звати мою кішку?",
+        "text": "Твого улюбленця звати Луна.",
+        "intent": "clarify",
+        "reaction": {
+          "mood": "thinking",
+          "voiceStyle": "question",
+          "gesture": "shrug"
+        }
+      },
+      {
+        "input": "До завтра!",
+        "text": "Бувай, не затримую. Нехай далі все буде без сюрпризів, якщо вони не приємні.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      }
+    ]
+  },
+  {
+    "id": "03-interview",
+    "title": "Співбесіда та хвилювання",
+    "persona": "mira",
+    "greeting": "Привіт! Як до тебе звертатися?",
+    "turns": [
+      {
+        "input": "Добрий вечір.",
+        "text": "Привіт! Як тобі сьогодні?",
+        "intent": "greeting",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      },
+      {
+        "input": "У мене завтра співбесіда.",
+        "text": "Як ти перед співбесідою: більше хвилюєшся чи вже просто хочеш, щоб вона відбулася?",
+        "intent": "work",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Трохи хвилююся через роботу.",
+        "text": "Що на роботі зараз найбільше займає твої думки?",
+        "intent": "work",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Найбільше через перше запитання.",
+        "text": "Ти хочеш розібрати справу по кроках чи просто виговоритися?",
+        "intent": "work",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Мені тривожно, але не хочу зараз репетирувати.",
+        "text": "Що в цій історії для тебе найважливіше?",
+        "intent": "general",
+        "reaction": {
+          "mood": "sad",
+          "voiceStyle": "sad",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Коли в мене співбесіда?",
+        "text": "Пам’ятаю: «У мене завтра співбесіда». Як ти зараз?",
+        "intent": "clarify",
+        "reaction": {
+          "mood": "thinking",
+          "voiceStyle": "question",
+          "gesture": "shrug"
+        }
+      },
+      {
+        "input": "Дякую, тепер трохи легше.",
+        "text": "Будь ласка. Як ти зараз після цієї розмови?",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Гаразд, бувай.",
+        "text": "Дякую за розмову. Нехай далі в тебе буде спокійно.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      }
+    ]
+  },
+  {
+    "id": "04-showers",
+    "title": "Прогулянка під дощем",
+    "persona": "marko",
+    "greeting": "Привіт! Я Марко, а тебе як звати?",
+    "turns": [
+      {
+        "input": "Гей, Марку, як ти?",
+        "text": "Усе гаразд, дякую. У тебе як, день іде за планом?",
+        "intent": "wellbeing",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "У нас зранку ллє дощ.",
+        "text": "Я не бачу твого вікна. Там прогулянка чи випробування для парасолі?",
+        "intent": "weather",
+        "reaction": {
+          "mood": "surprised",
+          "voiceStyle": "warm",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Додому добіг без парасолі.",
+        "text": "Парасоля виявилася потрібнішою, ніж обіцяло небо. Ти вже в сухому?",
+        "intent": "weather",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Аж смішно, наскрізь промок.",
+        "text": "У мокрих шкарпетках навіть жарти звучать гірше. Добре, якщо вже можна зігрітися.",
+        "intent": "weather",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Тепер хочу щось гаряче поїсти.",
+        "text": "Ти зараз обираєш, що поїсти, чи вже розповідаєш мені про щось смачне?",
+        "intent": "food",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Мабуть, зроблю суп.",
+        "text": "Голод — це коли відкриваєш холодильник утретє, ніби там оновився асортимент.",
+        "intent": "food",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Не розчув, скажи інакше.",
+        "text": "Я нечітко сказав. Коли день довгий, однієї чистої сковорідки часом достатньо, щоб вибрати меню.",
+        "intent": "clarify",
+        "reaction": {
+          "mood": "thinking",
+          "voiceStyle": "question",
+          "gesture": "shrug"
+        }
+      },
+      {
+        "input": "Піду грітися, до зустрічі.",
+        "text": "Бувай, не затримую. Нехай далі все буде без сюрпризів, якщо вони не приємні.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      }
+    ]
+  },
+  {
+    "id": "05-study",
+    "title": "Навчання без сил",
+    "persona": "mira",
+    "greeting": "Привіт! Як до тебе звертатися?",
+    "turns": [
+      {
+        "input": "Привіт, є хвилинка?",
+        "text": "Привіт! Як тобі сьогодні?",
+        "intent": "greeting",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      },
+      {
+        "input": "Мені треба готуватися до іспиту.",
+        "text": "Що саме зараз вивчаєш? Мені цікаво, де стало складно чи захопливо.",
+        "intent": "study",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Вчюся весь вечір і вже нічого не лізе в голову.",
+        "text": "Може, на сьогодні й досить. Коли очі злипаються, ще один абзац рідко щось змінює.",
+        "intent": "study",
+        "reaction": {
+          "mood": "thinking",
+          "voiceStyle": "question",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Залишився один розділ.",
+        "text": "Іноді одне вдале пояснення варте десяти сторінок.",
+        "intent": "study",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Може, на сьогодні досить?",
+        "text": "Дякую за розмову. Нехай далі в тебе буде спокійно.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      },
+      {
+        "input": "Хочеться спати, але шкода кидати.",
+        "text": "Якщо не спиться, можемо поговорити тихіше й повільніше.",
+        "intent": "sleep",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Добре, відкрию його завтра.",
+        "text": "Що в цій історії для тебе найважливіше?",
+        "intent": "general",
+        "reaction": {
+          "mood": "surprised",
+          "voiceStyle": "warm",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "На добраніч.",
+        "text": "До зустрічі. Бережи себе сьогодні.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      }
+    ]
+  },
+  {
+    "id": "06-relationships",
+    "title": "Що сказати подрузі",
+    "persona": "marko",
+    "greeting": "Привіт! Я Марко, а тебе як звати?",
+    "turns": [
+      {
+        "input": "Марку, привіт.",
+        "text": "Привіт! Ну що, як твій день?",
+        "intent": "greeting",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      },
+      {
+        "input": "Ми з подругою посварилися.",
+        "text": "Людські стосунки, шкода, не комплектують інструкцією. Що там зараз найменш зрозуміло?",
+        "intent": "relationships",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Вона сказала, що я її не слухаю.",
+        "text": "Якщо забрати здогади про чужі думки, що ти точно знаєш про свої?",
+        "intent": "relationships",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Може, вона й права.",
+        "text": "Що у вас найчастіше губиться: слова, час чи бажання дослухати?",
+        "intent": "relationships",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Мені сумно від цього.",
+        "text": "Шкода, що тобі зараз так. Не підбиратиму веселих гасел.",
+        "intent": "sadness",
+        "reaction": {
+          "mood": "sad",
+          "voiceStyle": "sad",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Хочу написати, але не зараз.",
+        "text": "Що було далі? Тут уже цікаво.",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "А як ти розумієш, що когось слухаєш?",
+        "text": "Я не вмію читати думки. Якщо не певен, краще перепитаю, ніж зроблю вигляд, що все зрозумів.",
+        "intent": "persona",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Дякую, бувай.",
+        "text": "Бувай, не затримую. Нехай далі все буде без сюрпризів, якщо вони не приємні.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      }
+    ]
+  },
+  {
+    "id": "07-good-news",
+    "title": "Нарешті вдалося",
+    "persona": "mira",
+    "greeting": "Привіт! Як до тебе звертатися?",
+    "turns": [
+      {
+        "input": "Міро, у мене гарна новина!",
+        "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+        "intent": "joy",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Я нарешті закінчила проєкт на роботі.",
+        "text": "От і видихнути можна. Що найприємніше тепер, коли вже вдалося?",
+        "intent": "joy",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Сама не вірила, що встигну.",
+        "text": "Було непросто, а тепер це вже позаду. Як хочеш відсвяткувати?",
+        "intent": "joy",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Я така радаа.",
+        "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+        "intent": "joy",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Хочу відсвяткувати піцою.",
+        "text": "Тобі зараз хочеться чогось ситного чи просто смачного?",
+        "intent": "food",
+        "reaction": {
+          "mood": "surprised",
+          "voiceStyle": "warm",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Тільки не з ананасом.",
+        "text": "Яка страва для тебе найбільше пахне домом?",
+        "intent": "food",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Ти взагалі любиш жартувати?",
+        "text": "Я Міра, співрозмовниця в цій грі. Можу вислухати й поговорити з тобою.",
+        "intent": "persona",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Побігла замовляти, па.",
+        "text": "Дякую за розмову. Нехай далі в тебе буде спокійно.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      }
+    ]
+  },
+  {
+    "id": "08-alone",
+    "title": "Тихий вихідний",
+    "persona": "marko",
+    "greeting": "Привіт! Я Марко, а тебе як звати?",
+    "turns": [
+      {
+        "input": "Алло, це Марко?",
+        "text": "Я Марко, персонаж дзвінка. У жодному сусідньому під’їзді мене шукати не треба.",
+        "intent": "persona",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Якось самотньо сьогодні.",
+        "text": "Тиша буває затишна, а буває завелика. Схоже, у тебе зараз другий випадок.",
+        "intent": "loneliness",
+        "reaction": {
+          "mood": "sad",
+          "voiceStyle": "sad",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Усі роз’їхалися, вдома тихо.",
+        "text": "Хочеться, щоб хтось був поруч, навіть без розмови?",
+        "intent": "loneliness",
+        "reaction": {
+          "mood": "sad",
+          "voiceStyle": "sad",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Ні, мені не сумно, просто ні з ким поговорити.",
+        "text": "Тут не видають медалей за те, що все переживаєш наодинці.",
+        "intent": "loneliness",
+        "reaction": {
+          "mood": "sad",
+          "voiceStyle": "sad",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Може, скажеш щось смішне?",
+        "text": "Доросле життя — це коли вдома є пакет для пакетів, а ти вже мрієш про окрему полицю для нього.",
+        "intent": "joke",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "nod",
+          "humor": true
+        }
+      },
+      {
+        "input": "Смішно. А ти хто насправді?",
+        "text": "Тут я Марко. Можу слухати, ставити питання й інколи недоречно, але без злості жартувати.",
+        "intent": "persona",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Я не зрозумів останнього речення.",
+        "text": "Я нечітко сказав. Можна звертатися Марко, без по батькові й без урочистостей.",
+        "intent": "clarify",
+        "reaction": {
+          "mood": "thinking",
+          "voiceStyle": "question",
+          "gesture": "shrug"
+        }
+      },
+      {
+        "input": "Дякую за компанію, бувай.",
+        "text": "Бувай, не затримую. Нехай далі все буде без сюрпризів, якщо вони не приємні.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      }
+    ]
+  },
+  {
+    "id": "09-five-facts",
+    "title": "Кілька фактів без плутанини",
+    "persona": "mira",
+    "greeting": "Привіт! Як до тебе звертатися?",
+    "turns": [
+      {
+        "input": "Мене звати Назар.",
+        "text": "Приємно познайомитися, Назаре! Як минув твій день?",
+        "intent": "greeting",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "wave"
+        }
+      },
+      {
+        "input": "Мого кота звати Піксель.",
+        "text": "О, Піксель! Як ви познайомилися?",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Мій велосипед зелений.",
+        "text": "Колір велосипеда запам’ятала: зелений. Де любиш кататися?",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Мій улюблений десерт — чизкейк.",
+        "text": "Улюблений десерт — чизкейк. Є місце, де його роблять саме так, як ти любиш?",
+        "intent": "food",
+        "reaction": {
+          "mood": "surprised",
+          "voiceStyle": "warm",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Післязавтра маю співбесіду.",
+        "text": "Як ти перед співбесідою: більше хвилюєшся чи вже просто хочеш, щоб вона відбулася?",
+        "intent": "work",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Якого кольору мій велосипед?",
+        "text": "Твій велосипед зелений.",
+        "intent": "clarify",
+        "reaction": {
+          "mood": "thinking",
+          "voiceStyle": "question",
+          "gesture": "shrug"
+        }
+      },
+      {
+        "input": "Який мій улюблений десерт?",
+        "text": "Твій улюблений десерт — чизкейк.",
+        "intent": "clarify",
+        "reaction": {
+          "mood": "thinking",
+          "voiceStyle": "question",
+          "gesture": "shrug"
+        }
+      },
+      {
+        "input": "Нагадай, як звати мого кота?",
+        "text": "Твого улюбленця звати Піксель.",
+        "intent": "clarify",
+        "reaction": {
+          "mood": "thinking",
+          "voiceStyle": "question",
+          "gesture": "shrug"
+        }
+      }
+    ]
+  },
+  {
+    "id": "10-insomnia",
+    "title": "Пізній дзвінок",
+    "persona": "marko",
+    "greeting": "Привіт! Я Марко, а тебе як звати?",
+    "turns": [
+      {
+        "input": "Привіт, ще не дуже пізно?",
+        "text": "Привіт. Говори тихіше, якщо не хочеш нікого розбудити.",
+        "intent": "greeting",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      },
+      {
+        "input": "Не можу заснути.",
+        "text": "Якщо мозок відкрив нараду опівночі, не обов’язково бути присутнім на всіх пунктах.",
+        "intent": "sleep",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Робота з голови не йде.",
+        "text": "Що на роботі найбільше шумить: повідомлення, люди чи всі завдання разом?",
+        "intent": "work",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Не хочу зараз про роботу, давай про щось інше.",
+        "text": "Домовились, тему закрито.",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "У вас там теж так вітряно?",
+        "text": "Я не бачу твого вікна. Там прогулянка чи випробування для парасолі?",
+        "intent": "weather",
+        "reaction": {
+          "mood": "surprised",
+          "voiceStyle": "warm",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Може, тихенько щось скажеш?",
+        "text": "Що було далі? Тут уже цікаво.",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Оце саме те, дякую.",
+        "text": "Будь ласка, рахунок за дружню балаканину не виставляю. Ще про щось поговоримо?",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "На добраніч, Марку.",
+        "text": "Бувай, не затримую. Нехай далі все буде без сюрпризів, якщо вони не приємні.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      }
+    ]
+  },
+  {
+    "id": "11-kitchen",
+    "title": "На кухні після роботи",
+    "persona": "mira",
+    "greeting": "Привіт! Як до тебе звертатися?",
+    "turns": [
+      {
+        "input": "Привіт! Як поживаєш?",
+        "text": "У мене все гаразд, дякую, що питаєш. А в тебе?",
+        "intent": "wellbeing",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Дуже зголодніла.",
+        "text": "Тобі зараз хочеться чогось ситного чи просто смачного?",
+        "intent": "food",
+        "reaction": {
+          "mood": "surprised",
+          "voiceStyle": "warm",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Є тільки макарони й сир.",
+        "text": "Макарони із сиром звучать як вечеря, яку не треба довго вигадувати. Хочеш щось просте й тепле?",
+        "intent": "food",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "На роботі навіть пообідати не встигла.",
+        "text": "Що на роботі зараз найбільше займає твої думки?",
+        "intent": "work",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Тепер ніби відпустило.",
+        "text": "Що в цій історії для тебе найважливіше?",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Мій улюблений десерт — медівник.",
+        "text": "Улюблений десерт — медівник. Є місце, де його роблять саме так, як ти любиш?",
+        "intent": "food",
+        "reaction": {
+          "mood": "surprised",
+          "voiceStyle": "warm",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Нагадай, який мій улюблений десерт?",
+        "text": "Твій улюблений десерт — медівник.",
+        "intent": "clarify",
+        "reaction": {
+          "mood": "thinking",
+          "voiceStyle": "question",
+          "gesture": "shrug"
+        }
+      },
+      {
+        "input": "Гаразд, піду вечеряти. До зв’язку.",
+        "text": "Дякую за розмову. Нехай далі в тебе буде спокійно.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      }
+    ]
+  },
+  {
+    "id": "12-robot-drawing",
+    "title": "Робот, не робота",
+    "persona": "marko",
+    "greeting": "Привіт! Я Марко, а тебе як звати?",
+    "turns": [
+      {
+        "input": "Привіт, Марку!",
+        "text": "Привіт! Ну що, як твій день?",
+        "intent": "greeting",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      },
+      {
+        "input": "Я намалював маленького робота.",
+        "text": "Робота? Оце цікаво. Що він уже вміє?",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Вийшов кривенький, але симпатичний.",
+        "text": "Що було далі? Тут уже цікаво.",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Ні, це не про роботу, малюю для себе.",
+        "text": "Домовились, тему закрито.",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Розкажи якийсь жарт.",
+        "text": "Доросле життя — це коли вдома є пакет для пакетів, а ти вже мрієш про окрему полицю для нього.",
+        "intent": "joke",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "nod",
+          "humor": true
+        }
+      },
+      {
+        "input": "Давай ще один.",
+        "text": "Пішов би на курси з відкладання справ, але, мабуть, запишуся завтра.",
+        "intent": "joke",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "nod",
+          "humor": true
+        }
+      },
+      {
+        "input": "Оцей кращий.",
+        "text": "Можеш розповісти коротку версію, а я, якщо що, перепитаю.",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Добре, до зустрічі.",
+        "text": "Бувай, не затримую. Нехай далі все буде без сюрпризів, якщо вони не приємні.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      }
+    ]
+  },
+  {
+    "id": "13-mixed",
+    "title": "Втома й вдала розмова",
+    "persona": "mira",
+    "greeting": "Привіт! Як до тебе звертатися?",
+    "turns": [
+      {
+        "input": "Добридень, Міро.",
+        "text": "Привіт! Як тобі сьогодні?",
+        "intent": "greeting",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      },
+      {
+        "input": "Думаю про стосунки з братом.",
+        "text": "Що ти хочеш, щоб інша людина в цій історії нарешті почула?",
+        "intent": "relationships",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Нарешті поговорили без сварки.",
+        "text": "Добре, що ви змогли поговорити. З чого вдалося почати?",
+        "intent": "joy",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Я дуже втомилася, але така рада, що ми помирилися.",
+        "text": "Схоже, тепер трохи легше. Мабуть, варто хоч хвильку цьому порадіти.",
+        "intent": "joy",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Давно не було так спокійно.",
+        "text": "Що в цій історії для тебе найважливіше?",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Чесно, не зовсім зрозуміла, що ти мала на увазі.",
+        "text": "Перепитаю коротше: що в цій історії для тебе найважливіше?",
+        "intent": "clarify",
+        "reaction": {
+          "mood": "thinking",
+          "voiceStyle": "question",
+          "gesture": "shrug"
+        }
+      },
+      {
+        "input": "А що ти вмієш у цій грі?",
+        "text": "Я Міра, співрозмовниця в цій грі. Можу вислухати й поговорити з тобою.",
+        "intent": "persona",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "До побачення.",
+        "text": "Дякую за розмову. Нехай далі в тебе буде спокійно.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      }
+    ]
+  },
+  {
+    "id": "14-correction",
+    "title": "Уточнення кольору",
+    "persona": "marko",
+    "greeting": "Привіт! Я Марко, а тебе як звати?",
+    "turns": [
+      {
+        "input": "Здоров, Марку. Як справи?",
+        "text": "Усе гаразд, дякую. У тебе як, день іде за планом?",
+        "intent": "wellbeing",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Мій велосипед синій.",
+        "text": "Отже, велосипед синій. Куди на ньому найчастіше їздиш?",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Тепер мій велосипед не синій, а жовтий.",
+        "text": "Отже, велосипед жовтий. Куди на ньому найчастіше їздиш?",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Якого коліру мій велосипед?",
+        "text": "Твій велосипед жовтий.",
+        "intent": "clarify",
+        "reaction": {
+          "mood": "thinking",
+          "voiceStyle": "question",
+          "gesture": "shrug"
+        }
+      },
+      {
+        "input": "Хочу поїхати на ньому після дощу.",
+        "text": "Я не бачу твого вікна. Там прогулянка чи випробування для парасолі?",
+        "intent": "weather",
+        "reaction": {
+          "mood": "surprised",
+          "voiceStyle": "warm",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Дощ уже майже скінчився.",
+        "text": "Якщо вітер сам відкриває двері, то хоч у чомусь сьогодні є сервіс.",
+        "intent": "weather",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Може, ще встигну до темряви.",
+        "text": "Що було далі? Тут уже цікаво.",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Ну все, рушаю. Бувай.",
+        "text": "Бувай, не затримую. Нехай далі все буде без сюрпризів, якщо вони не приємні.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      }
+    ]
+  },
+  {
+    "id": "15-misheard",
+    "title": "Пошкоджені слова в розмові",
+    "persona": "mira",
+    "greeting": "Привіт! Як до тебе звертатися?",
+    "turns": [
+      {
+        "input": "Превіт, Міро.",
+        "text": "Привіт! Як тобі сьогодні?",
+        "intent": "greeting",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      },
+      {
+        "input": "У мене завтра співбисида.",
+        "text": "Як ти перед співбесідою: більше хвилюєшся чи вже просто хочеш, щоб вона відбулася?",
+        "intent": "work",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Сумно, бо ніхто не питає, як я.",
+        "text": "Мені шкода, що тобі так сумно. Хочеш побути з цим у розмові?",
+        "intent": "sadness",
+        "reaction": {
+          "mood": "sad",
+          "voiceStyle": "sad",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Ні, про роботу зараз не хочу.",
+        "text": "Добре, не будемо про це.",
+        "intent": "general",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Погода сьогодні якась похмура.",
+        "text": "Яка в тебе зараз погода за вікном? Тут я її не бачу.",
+        "intent": "weather",
+        "reaction": {
+          "mood": "happy",
+          "voiceStyle": "happy",
+          "gesture": "nod"
+        }
+      },
+      {
+        "input": "Ти мене чуєш? Я не розумію, що ти сказала.",
+        "text": "Я нечітко сказала. Дощ може бути дуже затишний, щоправда, тільки якщо ноги сухі.",
+        "intent": "clarify",
+        "reaction": {
+          "mood": "thinking",
+          "voiceStyle": "question",
+          "gesture": "shrug"
+        }
+      },
+      {
+        "input": "Нагадай, про що ми говорили?",
+        "text": "Ти згадував чи згадувала: «У мене завтра співбесіда». Щось змінилося відтоді?",
+        "intent": "clarify",
+        "reaction": {
+          "mood": "thinking",
+          "voiceStyle": "question",
+          "gesture": "shrug"
+        }
+      },
+      {
+        "input": "Гаразд, поговоримо потім.",
+        "text": "Дякую за розмову. Нехай далі в тебе буде спокійно.",
+        "intent": "goodbye",
+        "reaction": {
+          "mood": "neutral",
+          "gesture": "wave"
+        }
+      }
+    ]
+  }
+]

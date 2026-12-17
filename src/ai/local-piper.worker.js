@@ -1,6 +1,6 @@
 import {createPiperSession,synthesizePiper,PIPER_RUNTIME,PIPER_STEM,PIPER_MODEL} from './piper-wasm.mjs';
 import {piperSegments} from './piper-chunks.mjs';
-import {choosePiperStyle,piperStyle,piperSegmentStyle} from './piper-style.mjs';
+import {choosePiperStyle,piperStyle,piperSegmentStyle,readPiperStyle} from './piper-style.mjs';
 import {normalizePiperUkrainian,accentPiperUkrainian} from './piper-uk-text.mjs';
 
 let enginePromise=null,downloadPromise=null;
@@ -127,10 +127,11 @@ self.onmessage=({data})=>{
       }
       const normalizedText=normalizePiperUkrainian(typeof text==='string'?text.slice(0,600):'');
       if(!normalizedText)throw new Error('Empty Ukrainian speech');
-      const replyStyle=choosePiperStyle(normalizedText);
+      const explicitStyle=readPiperStyle(data?.voiceStyle);
+      const replyStyle=explicitStyle??choosePiperStyle(normalizedText);
       for(const [index,clip] of piperSegments(normalizedText).entries()){
         if(job.cancelled)return;
-        const style=piperSegmentStyle(clip.sentence,replyStyle);
+        const style=explicitStyle??piperSegmentStyle(clip.sentence,replyStyle);
         const part=clip.text;
         const wave=await synthesizePiper(engine,accentPiperUkrainian(part),gender,()=>job.cancelled,{style,trimLead:true});
         if(!job.cancelled)self.postMessage({id,wave,part,index,style,gap:clip.end?piperStyle(style).gap:0},[wave]);
