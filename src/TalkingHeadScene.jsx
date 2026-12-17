@@ -20,6 +20,8 @@ import {callHairRestInverse,createCallHairStage} from './call-hair.js';
 import {createCallIdle} from './call-idle.js';
 import {createFaceRhythm,rocketboxRoundedMouth,refineRocketboxRoundVowels} from './call-face-life.js';
 import {createCallMocap} from './call-mocap.js';
+import {refineRocketboxHair} from './rocketbox-hair.js';
+import {refineRocketboxFaceDetail} from './rocketbox-face-detail.js';
 import './talking-head.css';
 
 const shapes=['PP','FF','TH','DD','kk','CH','SS','nn','RR','aa','E','I','O','U'];
@@ -379,7 +381,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
  const requested=callBackdrop(gender,hour,room);
  const pendingRoom=requested.id!==backdrop.id;
  const want=useRef(requested.id);want.current=requested.id;
- const roomLight=callRoomLighting(backdrop.id,__CALL_BACKGROUND_LIGHTING__,night);
+ const roomLight={...callRoomLighting(backdrop.id,__CALL_BACKGROUND_LIGHTING__,night),daylight:backdrop.variant==='day'?1:0};
  const latestRoomLight=useRef(roomLight);latestRoomLight.current=roomLight;
  useLayoutEffect(()=>applyRoomLight.current?.(latestRoomLight.current),[backdrop.id,night]);
  const poster=useRef(null);
@@ -433,7 +435,9 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          }});
        if(usesRocketbox)bindRocketboxRenderer(head.renderer);
        const vertexLights=createPortraitLight(head.lightAmbient,head.lightDirect,roomLight.rim);
-       applyRoomLight.current=({lighting,exposure,rim})=>{
+       const faceDaylight={value:roomLight.daylight};
+       applyRoomLight.current=({lighting,exposure,rim,daylight})=>{
+         faceDaylight.value=daylight;
          head.setLighting(lighting);
          head.renderer.toneMappingExposure=exposure;
          vertexLights.update(rim);
@@ -466,7 +470,11 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            // every frame; keep the full facial rig.
            scene.traverse(mesh=>{
              const original=mesh.material;
-             if(mesh.isMesh)refineRocketboxRoundVowels(mesh,gender);
+             if(mesh.isMesh){
+               refineRocketboxRoundVowels(mesh,gender);
+               refineRocketboxFaceDetail(mesh,{gender,keyDirection:vertexLights.keyDir,keyColor:vertexLights.key,daylight:faceDaylight});
+               refineRocketboxHair(mesh,gender);
+             }
              if(!mesh.isMesh||!/^Rocketbox_(?:Body|Hair)$/.test(original?.name))return;
              const layers=Object.values(mesh.geometry.morphAttributes).flat();
              if(layers.length&&layers.every(target=>target.array.every(v=>Math.abs(v)<.000001))){
