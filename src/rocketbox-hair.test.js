@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {BufferGeometry,DoubleSide,Float32BufferAttribute,FrontSide,Mesh,MeshStandardMaterial,Texture} from 'three';
 import {refineRocketboxHair} from './rocketbox-hair.js';
 
-test('Rocketbox hair keeps the authored color/alpha map, draws each winding once and writes depth',()=>{
+test('Rocketbox hair keeps the authored color/alpha map, draws each winding once and feathers Mira’s fringe',()=>{
  for(const gender of ['male','female']){
    const map=new Texture();
    const geometry=new BufferGeometry();
@@ -13,7 +13,7 @@ test('Rocketbox hair keeps the authored color/alpha map, draws each winding once
    assert(refineRocketboxHair(mesh,gender));
    const finish=mesh.material;
    assert.equal(finish.side,FrontSide);
-   assert.equal(finish.depthWrite,true);
+   assert.equal(finish.depthWrite,gender==='male');
    assert.equal(finish.transparent,true);
    assert.equal(finish.forceSinglePass,true);
    assert.equal(finish.map,map);
@@ -21,7 +21,8 @@ test('Rocketbox hair keeps the authored color/alpha map, draws each winding once
    assert(finish.anisotropy>0&&finish.specularIntensity<.4&&finish.clearcoat===0);
    const shader={fragmentShader:'#include <alphatest_fragment>'};
    finish.onBeforeCompile(shader);
-   assert.match(shader.fragmentShader,/diffuseColor\.a = smoothstep\(0\.18, 0\.79, diffuseColor\.a\)/);
+   assert.match(shader.fragmentShader,gender==='male'?/smoothstep\(0\.18, 0\.79, diffuseColor\.a\)/:/smoothstep\(0\.055, 0\.94, diffuseColor\.a\)/);
+   assert.equal(shader.fragmentShader.includes('root-vMapUv.x'),gender==='female');
    assert(refineRocketboxHair(mesh,gender));
    assert.equal(mesh.material,finish);
    assert.equal(mesh.geometry,geometry);

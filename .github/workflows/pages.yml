@@ -33,6 +33,8 @@ jobs:
         run: node --test
       - name: Build production website
         run: npm run build
+      - name: Check Rocketbox texture and rig budgets
+        run: node scripts/check-rocketbox-light.mjs dist
       - name: Install WebKit
         run: |
           # The hosted runner's unrelated Microsoft APT feed occasionally

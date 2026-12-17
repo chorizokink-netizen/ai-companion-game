@@ -35,9 +35,24 @@ for(const [sex,cast] of [['female','mira'],['male','marko']]){
  const json=JSON.parse(binary.subarray(20,20+binary.readUInt32LE(12)).toString());
  for(const key of ['EXT_meshopt_compression','KHR_texture_basisu'])
    assert(json.extensionsRequired.includes(key),'Missing '+key);
- assert(json.images.length===5&&json.images.every(i=>i.mimeType==='image/ktx2'&&Number.isInteger(i.bufferView)&&!i.uri));
+ assert(binary.length<=1_600_000,cast+' exceeds 1.6 MB');
+ assert(json.images.length===7&&json.images.every(i=>i.mimeType==='image/ktx2'&&Number.isInteger(i.bufferView)&&!i.uri));
  assert(release.rocketboxModels[sex].startsWith(file+'?v='));
  const doc=await rootIO.read(path),sig=signature(doc);
+ const primitive=key=>doc.getRoot().listMeshes()[0].listPrimitives().find(p=>p.getMaterial().getName()===key);
+ const body=primitive('Rocketbox_Body'),cloth=primitive('Rocketbox_Cloth');
+ assert(body&&cloth,'Expected separate body and cloth primitives');
+ assert.equal(cloth.getIndices().getCount()/3,cast==='mira'?778:698);
+ for(const key of body.listSemantics())assert.equal(cloth.getAttribute(key),body.getAttribute(key));
+ assert.equal(cloth.listTargets().length,sig.names.length);
+ for(const target of cloth.listTargets())
+   for(const key of target.listSemantics())assert(target.getAttribute(key).getArray().every(v=>Math.abs(v)<.000001));
+ const cm=cloth.getMaterial();
+ for(const tex of [cm.getBaseColorTexture(),cm.getNormalTexture()]){
+   const ktx=Buffer.from(tex.getImage());
+   assert.equal(ktx[ktx.readUInt32LE(48)+12],166,'Clothing must use UASTC');
+   assert(ktx.readUInt32LE(40)>1,'Clothing needs mipmaps');
+ }
  assert.equal(new Set(sig.names).size,67);
  for(const name of ['viseme_aa','viseme_PP','mouthSmileLeft','mouthSmileRight','eyeBlinkLeft'])
    assert(sig.active[sig.names.indexOf(name)],name+' is missing or no-op');

@@ -1,0 +1,104 @@
+{
+  "finish": "before",
+  "variant": "rb",
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 3,
+  "client": "Chromium iPhone 13 viewport emulation",
+  "frames": [
+    {
+      "file": "mira-front-before.webp",
+      "width": 1170,
+      "height": 2532,
+      "frame": 68,
+      "room": "mira-day",
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0,
+        "cue": null
+      },
+      "blink": 0.035,
+      "smile": 0.0064712725108780015,
+      "yaw": 0,
+      "motion": {
+        "base": "idle",
+        "accent": null
+      },
+      "bytes": 82706,
+      "sha256": "57286a9dfc59905fc3b57508cca691040deaac864f276034bec6556b654ed111"
+    },
+    {
+      "file": "mira-three-quarter-before.webp",
+      "width": 1170,
+      "height": 2532,
+      "frame": 101,
+      "room": "mira-day",
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0,
+        "cue": null
+      },
+      "blink": 0.035,
+      "smile": 0,
+      "yaw": 29,
+      "motion": {
+        "base": "idle",
+        "accent": null
+      },
+      "bytes": 77032,
+      "sha256": "ac71f08e9fb582563668203b4165a99232f318aa8ae0425799ad6f654303b08c"
+    },
+    {
+      "file": "marko-front-before.webp",
+      "width": 1170,
+      "height": 2532,
+      "frame": 90,
+      "room": "marko-evening",
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0,
+        "cue": null
+      },
+      "blink": 0.035,
+      "smile": 0,
+      "yaw": 0,
+      "motion": {
+        "base": "idle",
+        "accent": null
+      },
+      "bytes": 67920,
+      "sha256": "619df994ebc29092360e2e6c3cfcc63e540ef16ccab13e52b20c77b1e73cb216"
+    },
+    {
+      "file": "marko-three-quarter-before.webp",
+      "width": 1170,
+      "height": 2532,
+      "frame": 132,
+      "room": "marko-evening",
+      "mouth": {
+        "rigReady": true,
+        "source": "idle",
+        "viseme": "PP",
+        "open": 0,
+        "cue": null
+      },
+      "blink": 0.035,
+      "smile": 0,
+      "yaw": 29,
+      "motion": {
+        "base": "idle",
+        "accent": null
+      },
+      "bytes": 63126,
+      "sha256": "81de179831a689705723a9b926269b99ae3df3d99fc51d6d6833b1e435555069"
+    }
+  ]
+}

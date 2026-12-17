@@ -47,20 +47,46 @@ export function refineRocketboxHair(mesh, gender) {
  const marko=gender==='male';
  const material=new MeshPhysicalMaterial({
    name:source.name,map:source.map,color:source.color,vertexColors:source.vertexColors,
-   side:FrontSide,transparent:true,forceSinglePass:true,depthWrite:true,
-   alphaTest:.11,metalness:0,roughness:marko?.75:.71,
+   side:FrontSide,transparent:true,forceSinglePass:true,depthWrite:marko,
+   alphaTest:marko?.11:.026,metalness:0,roughness:marko?.75:.71,
    anisotropy:.42,anisotropyRotation:Math.PI*.5,specularIntensity:marko?.29:.34,
    clearcoat:0,opacity:source.opacity,
  });
  material.onBeforeCompile=shader=>{
+   // Mira’s light fringe must not punch a hard depth edge through adjacent
+   // translucent strands. Opaque face and body still occlude it normally.
+   // The front card intersects the painted scalp at full source alpha.
+   // Follow its *authored right UV boundary*, not a screen-space band.
+   // These knots are the front fringe island's root edge (0–1 atlas UV).
+   const fringe=marko?'':`
+     float hb = vMapUv.y;
+     if (hb > .395 && hb < .718) {
+       float root;
+       if (hb < .432268) root=mix(.518429,.534636,(hb-.396369)/.035899);
+       else if (hb < .481238) root=mix(.534636,.554606,(hb-.432268)/.048970);
+       else if (hb < .527430) root=mix(.554606,.563228,(hb-.481238)/.046192);
+       else if (hb < .581939) root=mix(.563228,.558598,(hb-.527430)/.054509);
+       else if (hb < .626040) root=mix(.558598,.547578,(hb-.581939)/.044101);
+       else if (hb < .655769) root=mix(.547578,.530930,(hb-.626040)/.029729);
+       else if (hb < .682120) root=mix(.530930,.514645,(hb-.655769)/.026351);
+       else if (hb < .703089) root=mix(.514645,.496593,(hb-.682120)/.020969);
+       else root=mix(.496593,.486108,(hb-.703089)/.014288);
+       float inset=root-vMapUv.x;
+       if (inset > -.001 && inset < .019) {
+         float rootBand=smoothstep(.395,.443,hb);
+         diffuseColor.a*=mix(1.0,smoothstep(.001,.019,inset),rootBand);
+       }
+     }
+   `;
    shader.fragmentShader=shader.fragmentShader.replace('#include <alphatest_fragment>',`
      // Retain a feathered silhouette, but discard pigment-free fringe before
      // it can shade or write depth. The stronger core stops scalp bleed.
-     diffuseColor.a = smoothstep(0.18, 0.79, diffuseColor.a);
+     diffuseColor.a = ${marko?'smoothstep(0.18, 0.79, diffuseColor.a)':'smoothstep(0.055, 0.94, diffuseColor.a)'};
+     ${fringe}
      #include <alphatest_fragment>
    `);
  };
- material.customProgramCacheKey=()=> 'rocketbox-hair-card-coverage-v1';
+ material.customProgramCacheKey=()=>marko?'rocketbox-hair-card-coverage-v1':'rocketbox-hair-card-feather-v2';
  material.userData.rocketboxHairFinish=true;
  mesh.material=material;
  return true;
