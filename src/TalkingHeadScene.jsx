@@ -7,7 +7,7 @@ import {TalkingHead} from '@met4citizen/talkinghead';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
-import {Color,Euler,MeshLambertMaterial,Quaternion,Vector3} from 'three';
+import {Color,Euler,MeshLambertMaterial,Quaternion,Vector2,Vector3} from 'three';
 import {createPortraitRender,portraitBudget} from './portrait-render.js';
 import {createPortraitLight,lightPortraitMaterial} from './portrait-light.js';
 import {createCallWardrobe} from './call-wardrobe.js';
@@ -22,6 +22,7 @@ import {createCallIdle} from './call-idle.js';
 import {createFaceRhythm,rocketboxRoundedMouth,refineRocketboxRoundVowels} from './call-face-life.js';
 import {createCallEmotions,expressionChannels,EXPRESSION_LIMIT,JOY_LIMIT,refineRocketboxSmile} from './call-emotions.js';
 import {createCallMocap} from './call-mocap.js';
+import {bindHairInertia,createCallLifeRig,REPLY_INHALE_MS} from './call-alive-details.js';
 import {refineRocketboxHair} from './rocketbox-hair.js';
 import {refineRocketboxFaceDetail} from './rocketbox-face-detail.js';
 import {applyPhoneOptics,blendPhoneMeter,createPhoneLens,phoneMeter,PHONE_DIAGONAL_FOV} from './call-phone-camera.js';
@@ -115,7 +116,7 @@ function shoulderLift(head){
  }
  return pose;
 }
-function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
+function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod,details){
  const rhythm=rocketbox?createFaceRhythm():null;
  const emotions=rocketbox?createCallEmotions():null;
  let audioEmotion=null,humanMood=null;
@@ -150,7 +151,7 @@ function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
    const left=head.objectLeftEye,right=head.objectRightEye;
    if(left?.isObject3D&&right?.isObject3D&&head.camera){
      left.getWorldPosition(eyeFrom).lerp(right.getWorldPosition(eyeTo),.5);
-     left.getWorldQuaternion(eyeWorld).invert();
+     (details?left.parent:left).getWorldQuaternion(eyeWorld).invert();
      head.camera.getWorldPosition(lens).sub(eyeFrom).applyQuaternion(eyeWorld);
      const natural=1-expression.gaze;
      const horizontal=clampEyes(2.15*Math.atan2(lens.x,Math.max(.15,lens.z))+life.yaw*natural+expression.yaw);
@@ -208,9 +209,9 @@ function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
    else if(kind==='nod')head.playGesture('tykho-nod',.31,false,160);
  }
  const stop=()=>{
-   ++serial;current=null;pronunciation.current=null;head.onCallAudioStart=null;stopGesture();
+   ++serial;current=null;pronunciation.current=null;head.onCallAudioStart=null;head.callAudioLeadMs=0;stopGesture();
    clearClockMouth(head,rocketbox);
-   audioEmotion=null;emotions?.clear(performance.now());
+   audioEmotion=null;emotions?.clear(performance.now());details?.cancel();
    head.stopSpeaking();
  };
  const audio=(text,lang,opts)=>{
@@ -238,12 +239,15 @@ function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
            if(trace){trace.max=Math.max(trace.max,elapsed);trace.samples++;}
            return elapsed;
          };
-         pronunciation.current=serverMouth(opts.talkingHead,opts.visemeCues,clock,buffer.duration*1000,text,lang,buffer);
+         const mouth=serverMouth(opts.talkingHead,opts.visemeCues,clock,buffer.duration*1000,text,lang,buffer);
+         pronunciation.current={time:()=>mouth.time?.(),sample:now=>ctx.currentTime<at
+           ?{from:'sil',to:'sil',mix:1}:mouth.sample(now)};
          started=performance.now();
          if(rocketbox&&!opts.filler)audioEmotion={text,mood:opts.faceMood,at:started+Math.max(0,at-ctx.currentTime)*1000,duration:buffer.duration*1000};
          opts.onStart?.();
          opts.onAudioClock?.(clock,buffer.duration*1000);
        };
+       head.callAudioLeadMs=opts.filler?0:prepareReply(REPLY_INHALE_MS);
        head.speakAudio({audio:buffer,words:[]},{isRaw:true,lipsyncLang:'uk'});
        while(id===serial&&(head.isSpeaking||head.isAudioPlaying||performance.now()-started<120)){
          if(performance.now()-started>buffer.duration*1000+1250){head.stopSpeaking();break;}
@@ -258,8 +262,12 @@ function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
    })();
    return true;
  };
+ const prepareReply=ms=>{
+   if(!details||reduce.matches||document.hidden)return 0;
+   const now=performance.now();details.prepare(now,now+ms);return ms;
+ };
  return {
-   audio,stop,focus,faceTick,gestureMotion:()=>life,
+   audio,stop,focus,faceTick,prepareReply,gestureMotion:()=>life,
    think:()=>emotions?.think(performance.now()),
    humanWords(reaction){
      if(!rocketbox||lastPhase!=='listening')return;
@@ -319,7 +327,7 @@ function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
        at:performance.now()+(item.startsIn??0),duration:item.durationMs};
    },
    browserBoundary(index){pronunciation.current?.boundary?.(index,performance.now())},
-   browserEnd(){pronunciation.current=null;clearClockMouth(head,rocketbox);head.resetLips()},
+   browserEnd(){details?.cancel();pronunciation.current=null;clearClockMouth(head,rocketbox);head.resetLips()},
    setState(phase,reaction,greetingActive){
      const mood=phase==='thinking'?'thinking':callMood(rocketbox&&reaction?.opening?'neutral':reaction?.mood);
      if(rhythm)lastQuestion=reaction?.question?reaction.id:null;
@@ -416,7 +424,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
  const poster=useRef(null);
  if(!ready||failed)poster.current=wardrobePortrait(avatar,call?.top,hairstyle?.id,hour,shownRoom);
  useEffect(()=>{
-   let active=true,head,fxaa,closet,idle,mocap,initialWardrobeReady=false;
+   let active=true,head,fxaa,closet,idle,mocap,details,initialWardrobeReady=false;
    const reportHair=result=>{
      if(active){setHairId(result.id);selection.current.onHairStatus?.(result)}
    };
@@ -426,12 +434,14 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
    let metricStart,metricFrames=0,metricCpu=0,normalLayers=0,hairMeshes=0;
    const morphCpu=[];
    const settings=import.meta.env.MODE==='review'?(window.__portraitProfileSettings??{}):{};
+   const animateDetails=rocketbox&&settings.aliveDetails!==false;
+   const hairInertia={value:new Vector2()};
    const budget=portraitBudget();
    // Paint once through the poster fade at CSS resolution; restore the
    // normal adaptive sharpness budget from the next rendered frame.
    let firstFrameDirect=rocketbox&&settings.ratio===undefined&&!settings.holdFirstFrame;
    const backingRatio=firstFrameDirect?1:settings.ratio??budget.ratio;
-   const visibility=()=>{bridge.current?.resetFace();idle?.resetQuiet();budget.reset();metricStart=undefined;metricFrames=metricCpu=0;};
+   const visibility=()=>{bridge.current?.resetFace();idle?.resetQuiet();details?.reset();budget.reset();metricStart=undefined;metricFrames=metricCpu=0;};
    document.addEventListener('visibilitychange',visibility);
    async function load(){
      let exhaustedModel=false;
@@ -512,6 +522,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
                refineRocketboxSmile(mesh,gender);
                refineRocketboxFaceDetail(mesh,{gender,keyDirection:vertexLights.keyDir,keyColor:vertexLights.key,daylight:faceDaylight});
                refineRocketboxHair(mesh,gender);
+               if(animateDetails)bindHairInertia(mesh,hairInertia,gender==='male');
                if(phone)applyPhoneOptics(mesh.material,lensAspect);
                if(original?.name==='Rocketbox_Cloth'&&original.map){
                  original.map.anisotropy=Math.min(4,head.renderer.capabilities.getMaxAnisotropy());
@@ -594,6 +605,17 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          node.__idleFrame={...frame,screen};
        }:null;
        const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+       if(animateDetails)details=createCallLifeRig(head.armature,[head.objectLeftEye,head.objectRightEye],hairInertia,gender==='male');
+       const chest=animateDetails?head.armature.getObjectByName('Spine1'):null;
+       const lifeProbe=import.meta.env.MODE==='review'&&settings.aliveProbe?s=>{head.renderer.domElement.__callAlive={...s,chestDepth:chest?.scale.z,at:performance.now()};}:null;
+       let lastChest=-1;
+       const setChest=value=>{
+         if(Math.abs(value-lastChest)>.009||(value===0&&lastChest!==0)){
+           const breath=head.mtAvatar.chestInhale;
+           if(breath){breath.realtime=value*.73;breath.needsUpdate=true;}
+           lastChest=value;
+         }
+       };
        if(usesRocketbox)mocap=createCallMocap({armature:head.armature,gender,
          reduced:()=>reduceMotion.matches,
          onPose:import.meta.env.MODE==='review'?pose=>{node.__callMocap=pose;}:null});
@@ -690,11 +712,13 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            }
          }
          const renderScene=()=>fxaa.draw(draw,head.scene);
-         const drawScene=phone?()=>phoneLens(head.controls.target,seconds,orbit?.engaged,reduceMotion.matches,renderScene):renderScene;
+         const throughLens=drawFrame=>phone?phoneLens(head.controls.target,seconds,orbit?.engaged,reduceMotion.matches,drawFrame):drawFrame();
+         const drawScene=()=>throughLens(renderScene);
          let drew;
          if(mocap){
            mocap.step(now,actualPhase,allowMocap);
-           drew=mocap.draw(now,drawScene,allowMocap);
+           const afterMocap=details&&firstDraw?()=>throughLens(()=>details.draw(now,actualPhase,orbit?.engaged?view:null,head.camera,bridge.current?.gestureMotion(),reduceMotion.matches,setChest,renderScene,lifeProbe)):drawScene;
+           drew=mocap.draw(now,afterMocap,allowMocap);
          }else{
            // Legacy portraits retain their quieter idle path, but no mug.
            idle?.step(now,phase,callState?.reaction,!firstDraw||greeting||speaking||
@@ -806,7 +830,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            if(!idlePresentation)latest.current?.onGreetingDraw?.();
          }
        };
-       const api=sceneBridge(head,node,browserSpeech,usesRocketbox,(now,slow)=>mocap?.nod(now,slow));bridge.current=api;
+       const api=sceneBridge(head,node,browserSpeech,usesRocketbox,(now,slow)=>mocap?.nod(now,slow),details);bridge.current=api;
        latest.current?.onHead?.(api);
        head.cameraClock=null;
        head.setView('head',headView);

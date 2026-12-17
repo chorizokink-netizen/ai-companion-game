@@ -157,11 +157,11 @@ function speakBrowser(line,lang,{onStart,onEnd,onError,onBoundary,companion,rate
   }catch{task.cancel();return false}
 }
 
-function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale,volume}){
+function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale,volume,prepareSpeech}){
   let ctx;
   try{ctx=voiceContext()}catch{return false}
   if(!ctx)return false;
-  let source,analyser,gain,started=false,timer;
+  let source,analyser,gain,started=false,timer,startTimer;
   const state={source:'pcm',level:0};
   const samples=new Float32Array(512);
   const task={
@@ -175,7 +175,7 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale
       if(playback!==task)return;
       playback=null;
       started=false;
-      clearTimeout(timer);
+      clearTimeout(timer);clearTimeout(startTimer);
       if(source){
         source.onended=null;
         try{source.stop()}catch{}
@@ -213,15 +213,18 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale
       }else analyser.connect(ctx.destination);
       const finish=()=>{if(playback===task){task.cancel();onEnd?.()}};
       source.onended=finish;
-      const audioStart=ctx.currentTime;
+      const lead=Math.max(0,prepareSpeech?.()||0);
+      const audioStart=ctx.currentTime+lead/1000;
       source.start(audioStart);
-      started=true;
       // WebKit can lose the ended event when its audio device is throttled or
       // suspended, e.g. in a restored call. Don't wedge the streaming queue.
-      timer=setTimeout(finish,buffer.duration*1000/rateScale+1250);
-      onStart?.();
-      // Report source-audio time so visemes keep their original timestamps.
-      onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*rateScale,buffer.duration*1000,buffer);
+      timer=setTimeout(finish,lead+buffer.duration*1000/rateScale+1250);
+      const begin=()=>{
+        if(playback!==task)return;
+        started=true;onStart?.();
+        onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*rateScale,buffer.duration*1000,buffer);
+      };
+      if(lead)startTimer=setTimeout(begin,lead);else begin();
     }catch{
       if(playback!==task)return;
       task.cancel();
@@ -231,9 +234,9 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale
   return true;
 }
 
-export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave,companion,rateScale=1,volume=1,signal,waitFor}={}){
+export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave,companion,rateScale=1,volume=1,signal,waitFor,prepareSpeech}={}){
   if(signal?.aborted)return false;
-  const handlers={onStart,onEnd,onError,onAudioClock,onBoundary,companion,rateScale,volume};
+  const handlers={onStart,onEnd,onError,onAudioClock,onBoundary,companion,rateScale,volume,prepareSpeech};
   const plugin=nativePlugin('CompanionSpeech');
   const previous=playback;
   previous?.cancel();
@@ -246,7 +249,7 @@ export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBounda
   return speakLocalStream(line,fallback,{...handlers,signal,waitFor});
 }
 
-function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rateScale,volume,companion,signal,waitFor}){
+function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rateScale,volume,companion,signal,waitFor,prepareSpeech}){
   let ctx;
   try{ctx=voiceContext()}catch{}
   if(!ctx)return fallback();
@@ -319,29 +322,36 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
           const profile=piperStyle(style), playRate=rateScale*profile.pitch;
           node.buffer=buffer;node.playbackRate.value=playRate;
           node.connect(analyser);
+          let startTimer;
           release=()=>{
-            clearTimeout(timer);
+            clearTimeout(timer);clearTimeout(startTimer);
             release=null;source=null;node.onended=null;
             try{node.stop()}catch{}
             node.disconnect();resolve();
           };
           try{
             node.onended=release;
-            const audioStart=Math.max(ctx.currentTime,earliest);
+            const lead=!started&&kind==='piper'?Math.max(0,prepareSpeech?.()||0):0;
+            const audioStart=Math.max(ctx.currentTime+lead/1000,earliest);
             gain.gain.setValueAtTime(volume*profile.gain,audioStart);
             node.start(audioStart);
             earliest=audioStart+buffer.duration/playRate+(gap??0)/1000;
             timer=setTimeout(release,(audioStart-ctx.currentTime+buffer.duration/playRate)*1000+1250);
-            if(!started){
-              started=true;
-              performance.mark('tykho:local-voice-start',{detail:{source:kind,cast:companion==='male'?'male':'female'}});
-              onStart?.();
-            }
-            if(playback!==task)return;
-            performance.mark('tykho:local-voice-chunk',{detail:{index,durationMs:buffer.duration*1000}});
-            // Keep the clock, duration and decoded PCM used by the face.
-            // The fourth arg is the text for this clip's own timing.
-            onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*playRate,buffer.duration*1000,buffer,text,style,Math.max(0,audioStart-ctx.currentTime)*1000);
+            const audioAt=performance.now()+Math.max(0,audioStart-ctx.currentTime)*1000;
+            const begin=()=>{
+              if(playback!==task)return;
+              if(!started){
+                started=true;
+                performance.mark('tykho:local-voice-start',{detail:{source:kind,cast:companion==='male'?'male':'female',audioAt}});
+                onStart?.();
+              }
+              if(playback!==task)return;
+              performance.mark('tykho:local-voice-chunk',{detail:{index,durationMs:buffer.duration*1000}});
+              // Keep the clock, duration and decoded PCM used by the face.
+              // The fourth arg is the text for this clip's own timing.
+              onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*playRate,buffer.duration*1000,buffer,text,style,Math.max(0,audioStart-ctx.currentTime)*1000);
+            };
+            if(lead)startTimer=setTimeout(begin,lead);else begin();
           }catch(error){release?.();throw error}
         });
       }

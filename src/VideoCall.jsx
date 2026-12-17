@@ -1,3 +1,4 @@
+import {REPLY_INHALE_MS} from './call-alive-details.js';
 import {CALL_CONTEXT_MESSAGES} from '../shared/call-history.mjs';
 import React,{Component,Suspense,memo,useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {flushSync} from 'react-dom';
@@ -268,6 +269,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    item.faceMood=captionRef.current?.reaction?.opening?undefined:captionRef.current?.reaction?.mood;
    const spoken=controller.current?.speak(text,{
      lang,...speechProfile(),companion:avatar.gender,waitFor,
+     prepareSpeech:captionRef.current?.reaction?.opening?undefined:()=>head.current?.prepareReply(REPLY_INHALE_MS),
      onBoundary:index=>{if(!item.clock){head.current?.browserBoundary(index);captionBoundary(index)}},
      onAudioClock(clock,durationMs,buffer,part,style,startsIn){
        if(browserSpeech.current!==item)return;
@@ -336,6 +338,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      const item={text,lang,at:null,pendingUntil:performance.now()+1500,faceMood:opts.faceMood,filler:opts.filler};
      browserSpeech.current=item;
      const spoken=speakLine(text,lang,{...opts,...profile,companion:avatar.gender,wave,
+       prepareSpeech:opts.filler?undefined:()=>head.current?.prepareReply(REPLY_INHALE_MS),
        onStart(){
          item.at=performance.now();browserSpeech.current=item;item.caption=captionBegin(text);
          head.current?.browserStart(text,lang,item.at,item.faceMood,!item.filler);

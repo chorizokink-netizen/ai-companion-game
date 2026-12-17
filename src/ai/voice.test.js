@@ -118,3 +118,27 @@ test('night wave attenuates audio and keeps visemes in source time',async t=>{
  context.currentTime=2;
  assert.equal(clock(),.9);
 });
+
+test('PCM inhale lead schedules sound and captions once and cancels cleanly',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  const prev=globalThis.window;
+  t.after(()=>{stopSpeech();globalThis.window=prev});
+  const starts=[];const nodes=[];let captions=0,clock;
+  globalThis.window={AudioContext:class{
+    state='running';currentTime=1;destination={};
+    async decodeAudioData(){return {duration:3}}
+    createAnalyser(){return {connect(){},disconnect(){}}}
+    createBufferSource(){
+      const node={stopped:false,connect(){},disconnect(){},start(at){starts.push(at)},stop(){this.stopped=true}};
+      nodes.push(node);return node;
+    }
+  }};
+  const speak=()=>speakLine('Привіт','uk',{wave:new ArrayBuffer(16),prepareSpeech:()=>285,
+    onStart:()=>captions++,onAudioClock:value=>{clock=value}});
+  assert.equal(speak(),true);await Promise.resolve();
+  assert.deepEqual(starts,[1.285]);
+  t.mock.timers.tick(284);assert.equal(captions,0);
+  stopSpeech();t.mock.timers.tick(1100);assert.equal(captions,0);assert(nodes[0].stopped);
+  assert.equal(speak(),true);await Promise.resolve();
+  t.mock.timers.tick(285);assert.equal(captions,1);assert.equal(clock(),0);
+});
