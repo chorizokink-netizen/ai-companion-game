@@ -39,10 +39,10 @@ try{
  await b('Написати повідомлення').tap();
  const field=page.getByRole('textbox',{name:'Повідомлення під час дзвінка'});
  await field.fill('Мене звати Олена.');await b('Надіслати повідомлення').tap();
- await expect(page.locator('.video-call-caption')).toContainText('Олена');
+ await expect(page.locator('.video-call-caption')).toContainText('Приємно познайомитися, Олено!');
  await b('Написати повідомлення').tap();
  await field.fill('Як мене звати?');await b('Надіслати повідомлення').tap();
- await expect(page.locator('.video-call-caption')).toContainText('Олена');
+ await expect(page.locator('.video-call-caption')).toContainText('Тебе звати Олена.');
  await b('Завершити дзвінок').tap();
  await expect(page.getByRole('heading',{name:'Дзвінок завершено'})).toBeVisible();
  await page.reload({waitUntil:'domcontentloaded'});
