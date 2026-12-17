@@ -1,10 +1,13 @@
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {MeshoptEncoder} from 'meshoptimizer';
+import sharp from 'sharp';
 const [raw='public/handheld-rooms',out=raw]=process.argv.slice(2);
 await MeshoptEncoder.ready;
 await mkdir(out,{recursive:true});
-for(const file of ['mira-kitchen-v1.glb','marko-loggia-v1.glb']){
+// Blender authors the RGB image; Sharp only converts it to a transport format.
+const detail=await sharp(resolve(raw,'room-detail.png')).webp({quality:79,effort:6}).toBuffer();
+for(const file of ['mira-kitchen-v2.glb','marko-loggia-v2.glb']){
  const original=await readFile(resolve(raw,file));
  const end=20+original.readUInt32LE(12);
  const doc=JSON.parse(original.subarray(20,end));
@@ -34,6 +37,12 @@ for(const file of ['mira-kitchen-v1.glb','marko-loggia-v1.glb']){
   compressed.push(payload,Buffer.alloc((4-payload.byteLength%4)%4));
   offset+=Math.ceil(payload.byteLength/4)*4;
  }
+ // Embed only in the selected room; the main page/offline shell never fetches it.
+ const detailView=views.length;
+ views.push({buffer:0,byteOffset:offset,byteLength:detail.byteLength});
+ doc.extras={surfaceDetail:{bufferView:detailView,width:2048,height:2048,mimeType:'image/webp'}};
+ compressed.push(detail,Buffer.alloc((4-detail.byteLength%4)%4));
+ offset+=Math.ceil(detail.byteLength/4)*4;
  doc.extensionsUsed.push('EXT_meshopt_compression');
  doc.extensionsRequired.push('EXT_meshopt_compression');
  doc.buffers=[{byteLength:offset},{byteLength:bin.length,extensions:{EXT_meshopt_compression:{fallback:true}}}];

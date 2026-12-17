@@ -50,7 +50,11 @@ test('the tabletop shot is stationary and local/user aiming is non-destructive',
  assert.deepEqual(frame(s('table',4),1).camera,layout.table);
  assert.deepEqual(frame(s('table',6),2).camera,layout.table);
  near(frame(s('table',6),2).roll,0);
- assert.ok(frame(s('held',4),2,{yaw:32,pitch:2,zoom:1}).camera[0]>.25);
+ const swipe={yaw:32,pitch:2,zoom:1};
+ assert.ok(frame(s('held',4),2,swipe).camera[0]>frame(s('held',4),2).camera[0]+.25);
+ const parked=frame(s('table',6),2,swipe);
+ assert.deepEqual(parked.camera,layout.table);
+ assert.ok(Math.abs(parked.target[0]-frame(s('table',6),2).target[0])>.13);
  assert.ok(frame(s('distance',6),2).widthDistance>frame(s('distance',2.6),2).widthDistance+.30);
  near(frame(s('show',5),2).target[0],layout.show[0]);
  assert.deepEqual(camera.position,start);

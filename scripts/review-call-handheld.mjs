@@ -12,6 +12,8 @@ const mode=process.env.REVIEW_MODE||'capture';
 assert(['capture','fps','smoke','speech'].includes(mode),'REVIEW_MODE: capture, fps, smoke or speech');
 const candidate=process.env.REVIEW_URL||(mode==='smoke'?live:'http://127.0.0.1:4276/');
 const baseline=process.env.REVIEW_BASELINE_URL;
+const revision=process.env.REVIEW_REV||'v1';
+const expectedRoom=process.env.REVIEW_EXPECT_ROOM;
 const proxy=process.env.REVIEW_PROXY;
 const output=resolve(process.env.REVIEW_OUTPUT||'status/review/handheld');
 const scope=process.env.REVIEW_SCENARIOS?.split(',');
@@ -117,11 +119,24 @@ async function liveSmoke(cast){
   await page.waitForFunction(()=>performance.getEntriesByName('tykho:handheld-room-tour-pointing').length===1,undefined,{timeout:14500});
   const tourDelay=await page.evaluate(()=>performance.getEntriesByName('tykho:handheld-room-tour-pointing')[0].startTime-performance.getEntriesByName('tykho:handheld-room-tour-requested')[0].startTime);
   assert(tourDelay>=2000&&tourDelay<13500,`Pointing and its caption must follow the actual turn, got ${tourDelay}ms`);
+  let selfie=false;
+  if(revision==='v2'){
+   const writeButton=choose(page,'Написати повідомлення');
+   if(!await writeButton.isVisible())await choose(page,'Керування дзвінком').tap();
+   await writeButton.tap();
+   await page.getByRole('textbox',{name:'Повідомлення під час дзвінка'}).fill('Скинь фото');
+   await choose(page,'Надіслати повідомлення').tap();
+   const preview=page.locator('[data-call-photo-peek=selfie] img');
+   await expect(preview).toBeVisible({timeout:15000});
+   assert.deepEqual(await preview.evaluate(i=>[i.naturalWidth,i.naturalHeight]),[630,840]);
+   selfie=true;
+  }
   assertClean(errors);
   const resources=[...asset];
   const room=resources.filter(u=>/room|kitchen|loggia|handheld/i.test(new URL(u).pathname));
   assert(room.length>0,`${id} did not download a room model`);
-  return {cast:id,url:page.url(),room,difference:softCadence(difference),frames:await canvas.evaluate(c=>c.__callRenderedFrames),mark:await page.evaluate(()=>performance.getEntriesByName('tykho:handheld-room-ready').at(-1).startTime),typedTour:true};
+  if(expectedRoom)assert(room.some(u=>new URL(u).pathname.includes(expectedRoom)),`${id} did not fetch the expected deployed room revision: ${room.join(', ')}`);
+  return {cast:id,url:page.url(),room,difference:softCadence(difference),frames:await canvas.evaluate(c=>c.__callRenderedFrames),mark:await page.evaluate(()=>performance.getEntriesByName('tykho:handheld-room-ready').at(-1).startTime),typedTour:true,selfie};
  }finally{await page.close()}
 }
 async function renderedFps(cast,url,checkRoom){
@@ -156,7 +171,7 @@ async function renderedFps(cast,url,checkRoom){
 }
 async function fpsFor(cast){
  assert(baseline,'Set REVIEW_BASELINE_URL to an exact main review build');
- const before=await renderedFps(cast,baseline,false),after=await renderedFps(cast,candidate,true);
+ const before=await renderedFps(cast,baseline,revision==='v2'),after=await renderedFps(cast,candidate,true);
  // Single-frame quantization is 0.77 FPS in a 1.3s window. A 60 Hz
  // ceiling pair therefore may straddle 60 by a fraction of a frame.
  const withinOneFrame=after.median+.77>=before.median;
@@ -228,8 +243,9 @@ async function captureClip(cast,scenario,{page,canvas,errors}){
  // renderer draw, before the browser invalidates its drawing buffer. Fixed
  // scenario times remove headless/compositor jitter without interpolating
  // or duplicating frames. Localhost is a secure WebCodecs context.
- const spec={scenario,...viewport,duration:clipLength,fps:24};
- const clip=await page.evaluate(async({scenario,width,height,duration,fps})=>{
+ const spec={scenario,...viewport,duration:clipLength,fps:24,timeout:Number(process.env.REVIEW_CLIP_TIMEOUT||45000)};
+ assert(Number.isFinite(spec.timeout)&&spec.timeout>=45000);
+ const clip=await page.evaluate(async({scenario,width,height,duration,fps,timeout})=>{
   const settings=window.__portraitProfileSettings;
   const outputs=[];
   const config={codec:'vp09.00.10.08',width,height,bitrate:390000,framerate:fps,latencyMode:'quality'};
@@ -245,7 +261,7 @@ async function captureClip(cast,scenario,{page,canvas,errors}){
   let index=0,first,last;
   try{
    await new Promise((resolve,reject)=>{
-    const wait=setTimeout(()=>reject(Error('Timed out waiting for live WebGL frames ('+index+'/'+total+')')),45000);
+    const wait=setTimeout(()=>reject(Error('Timed out waiting for live WebGL frames ('+index+'/'+total+')')),timeout);
     settings.handheldScenario=scenario;
     settings.handheldAt=0;
     window.__handheldVideoFrame=canvas=>{

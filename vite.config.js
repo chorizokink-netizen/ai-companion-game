@@ -117,10 +117,10 @@ function offlineRelease() {
       // Spatial rooms are selected on demand after the first portrait frame.
       // Revision and integrity track the baked GLB without entering the shell.
       const callHandheldRooms={},callHandheldMotion={},handheldRoomHashes={};
-      const spatialRooms={female:'handheld-rooms/mira-kitchen-v1.glb',male:'handheld-rooms/marko-loggia-v1.glb'};
+      const spatialRooms={female:'handheld-rooms/mira-kitchen-v2.glb',male:'handheld-rooms/marko-loggia-v2.glb'};
       for(const [gender,file] of Object.entries(spatialRooms)){
         const bytes=await readFile(resolve(out,file));
-        if(bytes.length<20||bytes.length>450_000||bytes.readUInt32LE(0)!==0x46546c67||bytes.readUInt32LE(8)!==bytes.length)
+        if(bytes.length<20||bytes.length>1_250_000||bytes.readUInt32LE(0)!==0x46546c67||bytes.readUInt32LE(8)!==bytes.length)
           throw Error('Invalid handheld room GLB: '+file);
         const sha=digest(bytes),url=file+'?v='+sha.slice(0,12);
         modelHashes[callHandheldRooms[gender]=url]=handheldRoomHashes[url]=sha;

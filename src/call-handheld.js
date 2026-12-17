@@ -62,6 +62,11 @@ export function sampleHandheld(scenario,t,layout,driftScale=1,travel=false,out={
    x=between(0,start,waypoint,seat,path);
    z=between(2,start,waypoint,seat,path);
    y=mix(start[1],0,path)+mix(-.30,seat[1]-.79,path)*seatWeight;
+   // Plant each step once and feed the same cadence into the torso, wrist
+   // and lens. No separate camera bob; two rises per captured walk cycle.
+   const step=2*Math.PI*stridePhase;
+   x+=.014*Math.sin(step)*walking;
+   y+=(.012-.012*Math.cos(2*step))*walking;
    wide=hold(t,1.1,2.9,7.5,9.65)*.78+.22*rise(t,7.5,9.5);
    if(t>=9.5)stage='seated';
    else if(t>=7.5)stage='sitting';
@@ -177,36 +182,33 @@ export function createHandheldCamera(camera,eye,authorTarget,authorDistance){
    const oldFov=camera.fov,newFov=phoneVerticalFov(camera.aspect);
    oldPos.copy(camera.position);oldRot.copy(camera.quaternion);
    const meters=Math.max(.31,authorDistance-.080)*Math.tan(oldFov*rad/2)/Math.tan(newFov*rad/2)*1.03+.080;
-   const d=(meters-.122*state.near+.285*state.wide)*(view?.zoom??1);
+   const d=(meters-.245*state.near+.285*state.wide)*(view?.zoom??1);
    const sx=state.x,sy=state.y,sz=state.z;
    const blend=state.dock;
    const amp=(reduced?0:state.driftScale)*(1-blend);
    const walk=reduced?0:state.stride;
    const wag=.52*Math.sin(seconds*1.41+.6)+.28*Math.sin(seconds*2.83)+.19*Math.sin(seconds*.66+1.2);
    const dip=.58*Math.sin(seconds*1.78)+.25*Math.sin(seconds*.68+1.89)+.17*Math.sin(seconds*3.46+.47);
-   const steps=Math.cos(state.stridePhase*Math.PI*4);
    const sway=Math.sin(state.stridePhase*Math.PI*2);
-   center.set(eye.x+sx+state.side*.012,focusY+sy-.068*state.wide,eye.z+sz);
+   center.set(eye.x+sx+state.side*.012,focusY+sy-.040*state.wide,eye.z+sz);
    center.x-=.05*state.regrip;
    const yaw=(view?.yaw??0)*rad;
    const pitch=(view?.pitch??0)*rad;
    viewOffset.set(d*Math.sin(yaw)*Math.cos(pitch),d*Math.sin(pitch),d*Math.cos(yaw)*Math.cos(pitch));
    pose.copy(center).add(viewOffset);
-   pose.x+=state.side*(.034+.026*state.wide)+amp*(.011*wag+.008*walk*sway);
-   pose.y+=.022+.093*state.wide-.012*state.near-.032*state.regrip+amp*(.009*dip+.006*walk*steps);
+   pose.x+=state.side*(.094+.030*state.wide)+amp*.009*wag;
+   pose.y+=-.062+.030*state.wide-.012*state.near-.024*state.regrip+amp*.008*dip;
    pose.z+=amp*.009*Math.sin(seconds*1.16+.2);
    look.copy(center);
    look.x+=amp*.005*Math.sin(seconds*.93+.2)+state.regrip*.014;
    look.y+=amp*.005*Math.sin(seconds*1.3+2);
    if(blend>.0001){
      basePos.fromArray(state.table);
-     // Keep a deliberate swipe when the real phone is sitting on a surface.
-     basePos.x+=viewOffset.x*.48;
-     basePos.y+=viewOffset.y*.48;
-     basePos.z+=(viewOffset.z-d)*.48;
+     // A resting phone can pan/tilt for the user's view, not slide on the desk.
      if(blend===1)pose.copy(basePos);
      else pose.lerp(basePos,blend);
-     look.y-=.13*blend;
+     look.x-=viewOffset.x*.48*blend;
+     look.y-=(.13+viewOffset.y*.48)*blend;
    }
    if(spatial&&state.show>.0001){
      prop.fromArray(state.showAt);
@@ -226,7 +228,7 @@ export function createHandheldCamera(camera,eye,authorTarget,authorDistance){
    camera.updateProjectionMatrix();aim();
    try{
      const drawn=draw(follow);
-     if(probe)probe({camera:pose.toArray(),target:look.toArray(),actor:[sx,sy,sz],roll,widthDistance:pose.distanceTo(look)});
+     if(probe)probe({camera:camera.position.toArray(),target:look.toArray(),actor:[sx,sy,sz],roll,widthDistance:camera.position.distanceTo(look)});
      return drawn;
    }finally{
      camera.position.copy(oldPos);camera.quaternion.copy(oldRot);

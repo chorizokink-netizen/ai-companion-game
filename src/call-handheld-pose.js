@@ -45,6 +45,7 @@ export function createHandheldPose(armature,gender,{read=readMotion}={}){
  const byName=new Map();
  armature.traverse(bone=>byName.set(bone.name,bone));
  const head=byName.get('Head'),hips=byName.get('Hips');
+ const eyes=['LeftEye','RightEye'].map(name=>byName.get(name));
  const bones=new Map();
  const remember=bone=>{
   if(bone&&!bones.has(bone))bones.set(bone,bone.quaternion.clone());
@@ -54,7 +55,7 @@ export function createHandheldPose(armature,gender,{read=readMotion}={}){
  const temp=new Vector3(),across=new Vector3(),along=new Vector3(),normal=new Vector3(),middle=new Vector3(),index=new Vector3(),pinky=new Vector3();
  const matrix=new Matrix4(),native=new Quaternion(),frame=new Quaternion();
  const rig=sideNames.map((name,i)=>{
-  const arm=get(name+'Arm'),elbow=get(name+'ForeArm'),hand=get(name+'Hand');
+  const clavicle=get(name+'Shoulder'),arm=get(name+'Arm'),elbow=get(name+'ForeArm'),hand=get(name+'Hand');
   const palm=[...['Middle','Index','Pinky'].map(digit=>byName.get(name+'Hand'+digit+1))];
   if(!arm||!elbow||!hand||palm.some(b=>!b))return null;
   palm[0].getWorldPosition(middle);palm[1].getWorldPosition(index);palm[2].getWorldPosition(pinky);
@@ -76,7 +77,15 @@ export function createHandheldPose(armature,gender,{read=readMotion}={}){
    const axis=across.clone().applyQuaternion(native.invert());
    fingers.push({bone,axis,angle:digit==='Thumb'?[.15,.29,.12][j-1]:(.29+finger*.055)*[1.04,1.66,1.19][j-1]});
   }
-  return {arm,elbow,hand,inverse,fingers,sign:i?1:-1};
+  const sign=i?1:-1;
+  // Hand bind frames differ even between the two hands of the same model.
+  // Define the phone in hand-local space once; neither camera nor wrist is
+  // allowed to acquire a separate motion after the contact solve.
+  const mount=frameBasis(frame,along.set(-.12*sign,.88,.40),normal.set(-sign,.12,.19),across,matrix).multiply(inverse).clone();
+  const handToLens=mount.clone().invert();
+  const lensToWrist=new Vector3(.075*sign,-.155,-.139);
+  return {clavicle,arm,elbow,hand,mount,handToLens,lensToWrist,fingers,sign,inverse,
+    lens:new Vector3(),rotation:new Quaternion()};
  });
 
  const abort=new AbortController(),clips=new Map();
@@ -95,10 +104,11 @@ export function createHandheldPose(armature,gender,{read=readMotion}={}){
  })).then(flags=>flags.every(Boolean));
 
  const q=new Quaternion(),rot=new Quaternion(),parent=new Quaternion(),pose=new Quaternion();
- const shoulder=new Vector3(),joint=new Vector3(),wrist=new Vector3(),target=new Vector3(),goal=new Vector3(),pivot=new Vector3(),dir=new Vector3(),pole=new Vector3();
- const pelvis=new Vector3(),avatarForward=new Vector3();
- const pointA=new Vector3(),pointB=new Vector3(),camPos=new Vector3(),camX=new Vector3(),camY=new Vector3(),camZ=new Vector3();
- const bodySide=new Vector3(),aimDir=new Vector3(),aimNormal=new Vector3(),camFromHead=new Vector3();
+ const shoulder=new Vector3(),joint=new Vector3(),wrist=new Vector3(),target=new Vector3(),goal=new Vector3(),dir=new Vector3(),pole=new Vector3();
+ const pelvis=new Vector3(),avatarForward=new Vector3(),eyeCenter=new Vector3();
+ const pointA=new Vector3(),pointB=new Vector3(),camPos=new Vector3(),camRot=new Quaternion();
+ const bodySide=new Vector3(),aimDir=new Vector3(),aimNormal=new Vector3(),solution=new Vector3();
+ const solutionRot=new Quaternion();
  const lower=new Vector3(0,-1,0);
  const save=()=>{
   for(const [bone,backup] of bones)backup.copy(bone.quaternion);
@@ -141,50 +151,53 @@ export function createHandheldPose(armature,gender,{read=readMotion}={}){
   goal.copy(shoulder).addScaledVector(dir,d);
   aim(arm,elbow,joint);aim(elbow,hand,goal);
  }
- function lap(bundle,weight){
-  if(!bundle||weight<.002)return;
-  const {arm,elbow,hand}=bundle;
+ function relax(bundle,seat,stride,phase){
+  if(!bundle)return;
+  const {arm,elbow,hand,sign}=bundle;
   arm.getWorldPosition(shoulder);elbow.getWorldPosition(joint);hand.getWorldPosition(wrist);
   bodySide.copy(shoulder).sub(pelvis).setY(0).normalize();
-  target.copy(pelvis).addScaledVector(bodySide,.239).addScaledVector(avatarForward,.255);
-  target.y+=.065;
-  goal.copy(wrist).lerp(target,weight);
-  pole.copy(lower).multiplyScalar(.82).addScaledVector(bodySide,.24).addScaledVector(avatarForward,.76);
+  // Elbow hangs under the shoulder. The forearm swings close to the side
+  // with the opposite foot, rather than inheriting the A-pose from body IK.
+  const swing=Math.sin(phase*Math.PI*2)*stride*sign;
+  const a=shoulder.distanceTo(joint),b=joint.distanceTo(wrist);
+  target.copy(shoulder).addScaledVector(lower,(a+b)*.935)
+   .addScaledVector(avatarForward,.062+.070*swing).addScaledVector(bodySide,.016);
+  goal.copy(pelvis).addScaledVector(bodySide,.168).addScaledVector(avatarForward,.311);
+  goal.y+=.078;
+  goal.lerpVectors(target,goal,seat);
+  pole.copy(lower).addScaledVector(bodySide,.44).addScaledVector(avatarForward,-.25+.60*seat);
   solve(bundle);
- }
- function contact(bundle,weight,show,regrip){
-  if(!bundle||weight<.002)return;
-  const {arm,elbow,hand,sign,inverse,fingers}=bundle;
-  arm.getWorldPosition(shoulder);elbow.getWorldPosition(joint);hand.getWorldPosition(wrist);
-  bodySide.copy(shoulder).sub(pivot).setY(0).normalize();
-  // Seat the wrist to the outer underside of the phone, never over the
-  // subject. For a wide shot the arm can reach its physical limit, but does
-  // not visibly detach or elongate to match a virtual camera distance.
-  target.copy(camPos).addScaledVector(camX,(.191-.051*regrip)*sign)
-   .addScaledVector(camY,-.342+.092*regrip).addScaledVector(camZ,-.13);
-  const reach=target.sub(pivot).dot(bodySide);
-  target.add(pivot).addScaledVector(bodySide,Math.max(0,.202-reach));
-  target.y=Math.min(target.y,pivot.y-.107-show*.013);
-  goal.copy(wrist).lerp(target,weight);
-  pole.copy(lower).addScaledVector(bodySide,.80).addScaledVector(camZ,-.15);
-  solve(bundle);
-  // Fingers curl around an upright phone; the near side of the palm mostly
-  // points inwards and the wrist does not spin with slight camera drift.
-  aimDir.copy(camY).addScaledVector(camZ,.22).addScaledVector(camX,-sign*.10);
-  aimNormal.copy(camX).multiplyScalar(-sign).addScaledVector(camZ,.21);
-  frameBasis(q,aimDir,aimNormal,across,matrix).multiply(inverse);
-  orient(hand,q,.76*weight);
-  for(const {bone,axis,angle} of fingers){
-   rot.setFromAxisAngle(axis,angle*weight);
+  // Palm turns toward thigh when sitting, fingers relaxing forward/down.
+  aimDir.copy(avatarForward).multiplyScalar(seat).addScaledVector(lower,1-.94*seat);
+  aimNormal.copy(bodySide).multiplyScalar(-1+seat).addScaledVector(lower,seat);
+  frameBasis(q,aimDir,aimNormal,across,matrix).multiply(bundle.inverse);
+  orient(hand,q,.86);
+  for(const {bone,axis,angle} of bundle.fingers){
+   rot.setFromAxisAngle(axis,angle*(.26+.13*seat));
    bone.quaternion.multiply(rot);
   }
  }
- function drawHandheld(state,camera,draw){
+ function contact(bundle,weight){
+  if(!bundle||weight<.002)return;
+  const {arm,elbow,hand,mount,lensToWrist,handToLens,fingers}=bundle;
+  arm.getWorldPosition(shoulder);elbow.getWorldPosition(joint);hand.getWorldPosition(wrist);
+  bodySide.copy(shoulder).sub(pelvis).setY(0).normalize();
+  target.copy(lensToWrist).applyQuaternion(camRot).add(camPos);
+  goal.copy(wrist).lerp(target,weight);
+  pole.copy(lower).addScaledVector(bodySide,.35).addScaledVector(avatarForward,-.08);
+  solve(bundle);
+  orient(hand,q.copy(camRot).multiply(mount),weight);
+  for(const {bone,axis,angle} of fingers){
+   rot.setFromAxisAngle(axis,angle*.76*weight);
+   bone.quaternion.multiply(rot);
+  }
+  hand.getWorldQuaternion(bundle.rotation).multiply(handToLens);
+  hand.getWorldPosition(bundle.lens).sub(temp.copy(lensToWrist).applyQuaternion(bundle.rotation));
+ }
+ function drawHandheld(state,camera,draw,follow,record){
   if(!state||!camera||!head||!hips)return draw();
   const side=clamp(finite(state.side),-1,1),grip=clamp(finite(state.grip)),seat=clamp(finite(state.seat));
-  const stride=clamp(finite(state.stride)),phase=finite(state.stridePhase),show=clamp(finite(state.show)),regrip=clamp(finite(state.regrip));
-  const wide=clamp(finite(state.wide));
-  if(grip<.002&&seat<.002&&stride<.002)return draw();
+  const stride=clamp(finite(state.stride)),phase=finite(state.stridePhase);
   save();
   try{
    motion('walk',((phase%1)+1)%1,stride*(1-seat));
@@ -197,25 +210,45 @@ export function createHandheldPose(armature,gender,{read=readMotion}={}){
      motion('rise',1-seat,w*smooth(seat/.18));
     }else motion('seat',seat,1);
    }
-   let safeGrip=0;
-   if(grip>.002){
-    camera.getWorldPosition(camPos);camera.getWorldQuaternion(q);
-    camX.set(1,0,0).applyQuaternion(q);camY.set(0,1,0).applyQuaternion(q);camZ.set(0,0,1).applyQuaternion(q);
-    head.getWorldPosition(pivot);camFromHead.copy(camPos).sub(pivot);
-    // During outward camera turns hide the hand rather than reaching
-    // through the face for an off-axis optical position.
-    const facing=camFromHead.normalize().dot(camZ);
-    safeGrip=grip*(1-smooth((.38-facing)/.36))*(1-.80*smooth((wide-.18)/.57)*(1-regrip));
+   if(follow&&eyes.every(Boolean)){
+    eyes[0].getWorldPosition(eyeCenter).lerp(eyes[1].getWorldPosition(temp),.5);
+    follow(eyeCenter,state);
    }
-   if(seat>.002){
-    hips.getWorldPosition(pelvis);armature.getWorldQuaternion(q);
-    avatarForward.set(0,0,1).applyQuaternion(q);
-   }
+   hips.getWorldPosition(pelvis);armature.getWorldQuaternion(q);
+   avatarForward.set(0,0,1).applyQuaternion(q);
+   camPos.copy(camera.position);camRot.copy(camera.quaternion);
+   // Both hands can take the same phone during a transfer. For most of the
+   // shot contact is exactly 100%, including the wide and outward views.
+   const carrier=smooth((side+.32)/.64);
+   const weights=[grip*(1-smooth((side-.03)/.74)),grip*smooth((side+.77)/.74)];
    for(let i=0;i<2;i++){
-    const hold=safeGrip*smooth((.60+(i?side:-side))/1.16);
-    lap(rig[i],seat*(1-hold)*.84);
-    contact(rig[i],hold,show,regrip);
+    const bundle=rig[i];
+    // Protract the shoulder slightly as the supporting arm reaches, without
+    // scaling or sliding any bone. The free shoulder retains the walk clip.
+    if(bundle?.clavicle&&weights[i]>.002){
+     bundle.arm.getWorldPosition(goal).addScaledVector(avatarForward,(.017+.061*clamp(finite(state.wide)))*weights[i]);
+     aim(bundle.clavicle,bundle.arm,goal);
+    }
+    relax(bundle,seat,stride,phase);
+    contact(rig[i],weights[i]);
    }
+   const mounted=grip*(1-clamp(finite(state.dock)));
+   if(mounted>.002&&rig.every(Boolean)){
+    if(carrier<.002||carrier>.998){
+     const held=rig[carrier<.5?0:1];
+     solution.copy(held.lens);solutionRot.copy(held.rotation);
+    }else{
+     solution.lerpVectors(rig[0].lens,rig[1].lens,carrier);
+     solutionRot.copy(rig[0].rotation).slerp(rig[1].rotation,carrier);
+    }
+    camera.position.lerp(solution,mounted);
+    camera.quaternion.slerp(solutionRot,mounted);
+    camera.updateMatrixWorld(true);
+   }
+   if(record)record({mount:mounted,carrier:mounted>.002?(carrier<.002?'right':carrier>.998?'left':'both'):'table',
+    wrists:rig.map(hand=>hand?.hand.getWorldPosition(temp).toArray()),
+    mountedLenses:mounted>.002?rig.map((hand,i)=>weights[i]>.002?hand?.lens.toArray():null):null,
+    head:head.getWorldPosition(temp).toArray(),shoulders:rig.map(hand=>hand?.arm.getWorldPosition(temp).toArray())});
    return draw();
   }finally{restore()}
  }

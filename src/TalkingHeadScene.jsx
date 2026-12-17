@@ -623,7 +623,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        fxaa=createPortraitRender(head.renderer,head.camera,{split:settings.split!==false,aa:settings.aa!==false,profile:settings.sync===true,directAtMinimum:usesRocketbox});
        const eyeCenter=head.objectLeftEye.getWorldPosition(new Vector3())
          .lerp(head.objectRightEye.getWorldPosition(new Vector3()),.5);
-       const orbitPivot=eyeCenter.clone(),liveEye=new Vector3(),rightEye=new Vector3(),phoneEye=new Vector3(),phoneEyeRight=new Vector3();
+       const orbitPivot=eyeCenter.clone(),liveEye=new Vector3(),rightEye=new Vector3();
        handheldPose=handheld?createHandheldPose(head.armature,gender):null;
        let handheldLens,handheldLocomotion=false;
        void handheldPose?.ready.then(available=>{handheldLocomotion=available;});
@@ -818,18 +818,15 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            // Render offsets are temporary. TalkingHead's gaze targets, bind
            // poses and animation clocks never accumulate world displacement.
            rig.position.set(armatureOrigin.x+phoneState.x,armatureOrigin.y+phoneState.y,armatureOrigin.z+phoneState.z);
+           let mountedFrame;
            try{
              return handheldLens(phoneState,{seconds,view:orbit?.engaged?view:null,spatial,reduced:reduceMotion.matches,warmStart:reveal,
-               probe:probeHandheld?frame=>{ head.renderer.domElement.__callHandheld={...frame,stage:phoneState.stage,scenario:phoneState.scenario,elapsed:phoneState.elapsed,
+               probe:probeHandheld?frame=>{ head.renderer.domElement.__callHandheld={...frame,...mountedFrame,stage:phoneState.stage,scenario:phoneState.scenario,elapsed:phoneState.elapsed,
                  roomReady:spatial,speaking:Boolean(speaking),side:phoneState.side,driftScale:phoneState.driftScale,windowLight}; }:null,
              },follow=>handheldPose(phoneState,head.camera,()=>{
-               if(phoneState.show<.998&&phoneState.dock<.998){
-                 const center=head.objectLeftEye.getWorldPosition(phoneEye).lerp(head.objectRightEye.getWorldPosition(phoneEyeRight),.5);
-                 follow(center,phoneState);
-               }
                roomStage.sample(head.camera,now,now-swipeAt<2200||phoneState.stage!=='held');
                return drawFrame();
-             }));
+             },follow,probeHandheld?frame=>{mountedFrame=frame}:null));
            }finally{rig.position.copy(armatureOrigin);}
          };
          const drawScene=()=>throughLens(renderScene);

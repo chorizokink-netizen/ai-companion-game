@@ -11,7 +11,7 @@ test('3D room shares the portrait lens and paints only on the timed backdrop pas
    getSize(v){return v.set(390,844)},getRenderTarget(){return target},
    setRenderTarget(v){target=v},render(world,lens){
      assert.equal(lens,camera);assert.ok(world.children.includes(room));
-     assert.deepEqual([target.width,target.height],[203,439]);renders++;
+     assert.deepEqual([target.width,target.height],[324,701]);renders++;
    },
  },portrait);
  stage.attach(room);stage.sample(camera,0,false);

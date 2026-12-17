@@ -172,17 +172,34 @@ def extensions(room):
             furniture('Wall console shelf support',steel,(-.491,1.036,z),(.55,.029,.035),.008)
 
 
+def detail_channel(name):
+    """Match the actual surface, not the prop's generic material slot."""
+    name=name.lower()
+    if any(w in name for w in ('woven','textile','linen','cotton','fabric')):
+        return 2
+    if 'flooring' in name:
+        return 6
+    if 'oak' in name or 'oiled smoked ash' in name:
+        return 1
+    if any(w in name for w in ('brick','quartz','terracotta','glazed tile','ceramics','speckle-glaze')):
+        return 3
+    if any(w in name for w in ('plaster','limewash','mortar','grout','overhead','cabinet paint')):
+        return 4
+    return 0
+
+
 class HandheldExporter:
     def __init__(self, room, out):
         self.room = room
         self.out = Path(out)
         self.mesh = None
         self.colors = {}
+        self.ao = None
 
     def prepare(self):
         scene = bpy.context.scene
         extensions(self.room)
-        scene.cycles.samples = 10
+        scene.cycles.samples = 20
         scene.cycles.use_denoising = False
         scene.cycles.use_adaptive_sampling = False
         scene.cycles.max_bounces = 5
@@ -272,7 +289,18 @@ class HandheldExporter:
         print('Room mesh',self.room,len(vertices),'vertices',len(self.mesh.loop_triangles),'triangles',flush=True)
 
     def bake(self, mode):
-        if self.mesh is None:self.prepare()
+        if self.mesh is None:
+            self.prepare()
+            # Capture local soft contact darkening separately so it survives
+            # the room's noise-reduced, aesthetically directed bounce floor.
+            bpy.context.scene.world.light_settings.distance=.34
+            occlusion=self.mesh.color_attributes.new(name='local contact',type='FLOAT_COLOR',domain='CORNER')
+            self.mesh.color_attributes.active_color=occlusion
+            bpy.ops.object.bake(type='AO',target='VERTEX_COLORS')
+            self.ao=array('f',[0])*(4*len(self.mesh.loops))
+            occlusion.data.foreach_get('color',self.ao)
+            self.mesh.color_attributes.remove(occlusion)
+        bpy.context.scene.cycles.samples=24
         attr=self.mesh.color_attributes.new(name=mode,type='FLOAT_COLOR',domain='CORNER')
         self.mesh.color_attributes.active_color=attr
         bpy.ops.object.bake(type='COMBINED',target='VERTEX_COLORS',
@@ -297,7 +325,7 @@ class HandheldExporter:
                       for node in m.node_tree.nodes)
             flat=any(token in name for token in ('plaster','limewash','overhead','enamel','grout','mortar'))
             wood=any(token in name for token in ('oak','ash','cabinet','quartz','tile','brass'))
-            bake_weight=1 if emits else .23 if flat else .49 if wood else .69
+            bake_weight=1 if emits else .29 if flat else .54 if wood else .67
             tint=(.93,.99,1.08) if day else (1.09,.84,.64)
             for loop in face.loop_indices:
                 p=self.mesh.vertices[self.mesh.loops[loop].vertex_index]
@@ -313,7 +341,8 @@ class HandheldExporter:
                 rgb=[]
                 for c in range(3):
                     v=max(0,raw[loop*4+c])*gain
-                    base=m.diffuse_color[c]*bounce*tint[c]
+                    contact=1 if emits else .78+.22*max(0,min(1,self.ao[loop*4]))
+                    base=m.diffuse_color[c]*bounce*tint[c]*contact
                     x=bake_weight*v+(1-bake_weight)*base
                     rgb.append(max(0,min(255,round(255*math.sqrt(min(1,x/(1+.24*x)))))))
                 colors[loop]=bytes(rgb)
@@ -343,8 +372,11 @@ class HandheldExporter:
                 seen[key][2]=num+1
         for key,(idx,total,n) in seen.items():
             col=[round(v/n) for v in total]
+            surface=detail_channel(self.mesh.materials[key[1]].name)
             bins[0].extend(struct.pack('<hhh',*key[0]))
-            bins[1].extend(col[:3]);bins[2].extend(col[3:])
+            # Color RGBA lane was already padded to four-byte GPU stride.
+            # Fourth lane is a baked surface selector, NOT opacity.
+            bins[1].extend((*col[:3],surface));bins[2].extend((*col[3:],surface))
         count=len(seen)
         accessor_type=5123 if count<=65535 else 5125
         form='<H' if count<=65535 else '<I'
@@ -365,11 +397,11 @@ class HandheldExporter:
             dict(bufferView=0,componentType=5122,count=count,type='VEC3',
                  min=[min(key[0][i] for key in seen) for i in range(3)],
                  max=[max(key[0][i] for key in seen) for i in range(3)]),
-            dict(bufferView=1,componentType=5121,count=count,type='VEC3',normalized=True),
-            dict(bufferView=2,componentType=5121,count=count,type='VEC3',normalized=True),
+            dict(bufferView=1,componentType=5121,count=count,type='VEC4',normalized=True),
+            dict(bufferView=2,componentType=5121,count=count,type='VEC4',normalized=True),
             dict(bufferView=3,componentType=accessor_type,count=len(self.mesh.loop_triangles)*3,type='SCALAR')
         ]
-        info=dict(asset=dict(version='2.0',generator='Tykho Blender #70 vertex-light exporter'),
+        info=dict(asset=dict(version='2.0',generator='Tykho v2 Blender window and practical lighting + short-range contact bake'),
             extensionsUsed=['KHR_mesh_quantization','KHR_materials_unlit'],
             extensionsRequired=['KHR_mesh_quantization','KHR_materials_unlit'],
             scene=0,scenes=[dict(nodes=[0])],nodes=[dict(mesh=0,scale=[1/768]*3)],
@@ -379,6 +411,6 @@ class HandheldExporter:
         header=json.dumps(info,separators=(',',':')).encode()
         header+=b' '*(-len(header)%4)
         blob=struct.pack('<4sII',b'glTF',2,28+len(header)+len(data))+struct.pack('<I4s',len(header),b'JSON')+header+struct.pack('<I4s',len(data),b'BIN\x00')+data
-        path=self.out/(ROOMS[self.room]+'-v1.glb')
+        path=self.out/(ROOMS[self.room]+'-v2.glb')
         path.write_bytes(blob)
         print(path,len(blob),'bytes',count,'unique vertices',len(self.mesh.loop_triangles),'triangles',flush=True)

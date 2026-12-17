@@ -37,7 +37,10 @@ export function createHandheldRoomStage(renderer,portrait){
    sample(camera,now,live){
      if(!wall)return;
      renderer.getSize(size);
-     const scale=.52;
+     // Resolve enough room detail to stay natural when stretched to a DPR3
+     // portrait. The stage still renders behind both portrait bands once;
+     // cap the offscreen buffer on desktops and very tall screens.
+     const scale=Math.min(.83,772/size.y,770/size.x);
      otherSize.set(Math.max(28,Math.round(size.x*scale)),Math.max(28,Math.round(size.y*scale)));
      const resized=otherSize.x!==buffer.width||otherSize.y!==buffer.height;
      if(resized)buffer.setSize(otherSize.x,otherSize.y);

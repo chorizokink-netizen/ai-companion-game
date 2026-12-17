@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
+import sharp from 'sharp';
 import {Box3,Raycaster,Vector3} from 'three';
 import {loadHandheldRoom,disposeHandheldRoom,HANDHELD_ROOM_LAYOUT} from './call-handheld-room.js';
 
@@ -13,7 +14,15 @@ test('Blender rooms decode in one batched mesh with both daylight and evening',a
  globalThis.fetch=async (url,{signal}={})=>{
    signal?.throwIfAborted();
    const bytes=files[url.pathname]??=await readFile(fileURLToPath(url));
-   assert(bytes.length<450_000,'room must stay below 450KB');
+   assert(bytes.length<1_250_000,'selected room and embedded map stay below 1.25 MB');
+   const jsonBytes=bytes.readUInt32LE(12);
+   const doc=JSON.parse(bytes.subarray(20,20+jsonBytes));
+   const map=doc.extras.surfaceDetail;
+   const view=doc.bufferViews[map.bufferView];
+   const start=28+jsonBytes+(view.byteOffset??0);
+   const info=await sharp(bytes.subarray(start,start+view.byteLength)).metadata();
+   assert.deepEqual([info.format,info.width,info.height],['webp',2048,2048]);
+   assert.equal(info.channels,3,'packed oak, textile and mineral Blender texture');
    return new Response(bytes);
  };
  try{
@@ -26,6 +35,10 @@ test('Blender rooms decode in one batched mesh with both daylight and evening',a
      const positions=mesh.geometry.attributes.position;
      const a=mesh.geometry.attributes.color.array,b=dark.geometry.attributes.color.array;
      assert(a.length===b.length&&a.length===positions.count*3,'shared day/evening geometry');
+     const surface=mesh.geometry.attributes.roomSurface.array;
+     assert.deepEqual(surface,dark.geometry.attributes.roomSurface.array);
+     const materials=new Set(surface);
+     for(const kind of [0,1,2,3,4])assert(materials.has(kind),'at least five visible material families');
      assert(mesh.geometry.index.count<120_000,'room must stay below 40K triangles');
      let daylight=0,eveningLight=0,warm=0;
      for(let i=0;i<a.length;i+=3){
