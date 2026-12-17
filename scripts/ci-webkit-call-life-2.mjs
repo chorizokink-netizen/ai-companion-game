@@ -111,6 +111,7 @@ try{
   await delay(1000);
   if(!await page.locator('#clean-call-controls').isVisible())await surface.tap();
   await page.locator('#clean-call-controls button').filter({has:page.locator('svg.lucide-mic-off')}).tap();
+   await page.getByRole('button',{name:'Дозволити мікрофон',exact:true}).tap();
   await expect(face).toHaveAttribute('data-head-phase','listening');
   await page.evaluate(()=>window.callLifeMic.onspeechstart());
   await page.waitForTimeout(1000);

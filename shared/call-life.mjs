@@ -2,8 +2,8 @@ import {extractProfile,isSafeFact} from './profile-facts.mjs';
 
 export const moods = ['neutral','happy','sad','surprised','thinking'];
 export const gestures = ['nod','wave','shrug'];
-export const idleWait = 8_000;
-export const idleCooldown = 20_000;
+export const idleWait = 15_000;
+export const idleCooldown = 40_000;
 const week = 7 * 86400_000;
 const patterns = {
   sad: /сумно|засмутив|засмутил|розчарув|сумую|боляче|важко|втратив|втратила|тривожно|розплакав|поганий день|не вдалось|не вдалося|\b(?:sad|lonely|grief|sorry|heartbroken)\b|smutno|przykro|samotn/iu,
@@ -84,7 +84,7 @@ const nudges={
   en:['How are you feeling? We can also just sit quietly.','Is there anything you’d like to talk about?','Want to tell me about something nice from today?'],
 };
 export function nextSilencePrompt(state,now,language) {
-  if(state.quiet||now-state.lastActivity<=idleWait||now-state.lastPrompt<idleCooldown)return '';
+  if(state.quiet||(state.idleNudges??0)>=2||now-state.lastActivity<idleWait||now-state.lastPrompt<idleCooldown)return '';
   const lines=nudges[language]??nudges.uk;
   return lines[state.promptCount%lines.length];
 }

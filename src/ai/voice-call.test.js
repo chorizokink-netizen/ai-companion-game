@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createVoiceCall,resemblesCallEcho} from './voice-call.js';
+import {CALL_TURN_QUIET_MS as quietMs} from './call-turn-queue.js';
 
 function setup({unsupported=false,throwOnStart=false,playback=true}={}){
   const events=[],states=[],received=[],recognizers=[],timings=[];
@@ -49,7 +50,7 @@ test('call starts with the microphone off; explicit activation requests continuo
   const r=recognizers[0];
   assert.equal(r.lang,'uk-UA');
   assert.equal(r.continuous,true);
-  assert.equal(r.interimResults,false);
+  assert.equal(r.interimResults,true);
   assert.equal(call.getState().listening,false);
   r.onaudiostart();
   assert.equal(call.getState().listening,true);
@@ -60,13 +61,14 @@ test('call starts with the microphone off; explicit activation requests continuo
   assert.equal(call.getState().recognition,'idle');
 });
 
-test('one completed transcript per browser final; interim, repeated and invalid finals do not send',()=>{
+test('final fragments are joined once; interim, repeated and invalid results do not send',()=>{
   const s=setup();
   const r=s.acceptMic();
   r.onresult({resultIndex:0,results:result(['Пр',false])});
   r.onresult({resultIndex:0,results:result([' Привіт '])});
   r.onresult({resultIndex:0,results:result(['Привіт'],['Як справи?'],[' '])});
-  assert.deepEqual(s.received,['Привіт','Як справи?']);
+  s.advance(quietMs-1);assert.deepEqual(s.received,[]);
+  s.advance(1);assert.deepEqual(s.received,['Привіт Як справи?']);
 });
 
 test('speech-start immediately cuts playback; isolated real interrupt sends once and matching echo is discarded',()=>{
@@ -82,6 +84,7 @@ test('speech-start immediately cuts playback; isolated real interrupt sends once
   assert.deepEqual(s.received,[]);
   r.onspeechstart();
   r.onresult({resultIndex:1,results:result(['Розкажи як минув день'],['Гарно, я бачила друзів.'])});
+  s.advance(quietMs);
   assert.deepEqual(s.received,['Гарно, я бачила друзів.']);
   assert.equal(s.outputs[0].lang,'uk');
 });
@@ -165,7 +168,55 @@ test('Web Speech measures final from speech end without inventing a missing time
  const s=setup(),r=s.acceptMic();
  r.onspeechstart();s.advance(300);r.onspeechend();s.advance(100);
  r.onresult({resultIndex:0,results:result(['Я вдома'])});
+ s.advance(quietMs-100);
  r.onspeechstart();s.advance(200);
  r.onresult({resultIndex:1,results:result(['Я вдома'],['Я читаю'])});
- assert.deepEqual(s.timings,[{source:'web-speech',speechEndedAt:300,recognizedAt:400},{source:'web-speech',speechEndedAt:undefined,recognizedAt:600}]);
+ s.advance(quietMs);
+ assert.deepEqual(s.timings,[{source:'web-speech',speechEndedAt:300,recognizedAt:400},{source:'web-speech',speechEndedAt:undefined,recognizedAt:1150}]);
+});
+
+test('a 450 ms pause midway through a thought does not turn two fragments into two replies',()=>{
+ const s=setup(),r=s.acceptMic();
+ r.onspeechstart();s.advance(300);r.onspeechend();
+ r.onresult({resultIndex:0,results:result(['Я хотів сказати'])});
+ s.advance(450);
+ r.onspeechstart();s.advance(230);
+ assert.equal(s.call.hasPendingTurn(),true);assert.deepEqual(s.received,[]);
+ r.onspeechend();s.advance(80);
+ r.onresult({resultIndex:1,results:result(['Я хотів сказати'],['що поїду завтра.'])});
+ s.advance(quietMs-81);assert.deepEqual(s.received,[]);
+ s.advance(1);assert.deepEqual(s.received,['Я хотів сказати що поїду завтра.']);
+ assert.equal(s.call.hasPendingTurn(),false);
+});
+
+test('native final can arrive after quiet window; send as soon as it arrives instead of waiting twice',()=>{
+ const s=setup(),r=s.acceptMic();
+ r.onspeechstart();s.advance(450);r.onspeechend();s.advance(quietMs+150);
+ r.onresult({resultIndex:0,results:result(['Пізній результат'])});
+ s.advance(0);assert.deepEqual(s.received,['Пізній результат']);
+});
+
+test('silent reconnect preserves completed fragments; muting or typing discards pending voice',()=>{
+ const s=setup(),first=s.acceptMic();
+ first.onresult({resultIndex:0,results:result(['До перерви'])});first.onend();
+ s.advance(250);
+ const second=s.recognizers.at(-1);second.onstart();second.onspeechstart();s.advance(400);
+ second.onspeechend();second.onresult({resultIndex:0,results:result(['після перерви'])});
+ s.advance(quietMs);assert.deepEqual(s.received,['До перерви після перерви']);
+ second.onresult({resultIndex:1,results:result(['після перерви'],['не надсилати'])});
+ s.call.cancelPendingTurn();s.advance(1000);
+ second.onresult({resultIndex:2,results:result(['після перерви'],['не надсилати'],['ще раз'])});
+ s.call.setMicrophone(false);s.advance(1000);
+ assert.deepEqual(s.received,['До перерви після перерви']);
+});
+
+test('a trailing connector permits a longer mid-sentence pause',()=>{
+ const s=setup(),r=s.acceptMic();
+ r.onspeechstart();s.advance(300);r.onspeechend();
+ r.onresult({resultIndex:0,results:result(['Я залишився вдома, тому що'])});
+ s.advance(900);
+ assert.deepEqual(s.received,[]);
+ r.onspeechstart();s.advance(400);r.onspeechend();
+ r.onresult({resultIndex:1,results:result(['Я залишився вдома, тому що'],['надворі було холодно.'])});
+ s.advance(quietMs);assert.deepEqual(s.received,['Я залишився вдома, тому що надворі було холодно.']);
 });

@@ -23,16 +23,17 @@ test('recall is grounded in a short explicit browser fact, bounded and expires a
   assert.equal(recallCallFact(fact,'uk',now+7*86400_000+1),'');
   assert.equal(recallCallFact({kind:'mood',text:'toString',updatedAt:now},'uk',now),'');
 });
-test('idle clock starts after 8 s, waits 20 s between prompts and honors explicit quiet',()=>{
+test('idle clock starts after 15 s, waits 40 s between prompts and honors explicit quiet',()=>{
   const state={lastActivity:500,lastPrompt:-Infinity,promptCount:0,quiet:false};
-  assert.equal(nextSilencePrompt(state,8500,'uk'),'');
-  const first=nextSilencePrompt(state,8501,'uk');
+  assert.equal(nextSilencePrompt(state,15499,'uk'),'');
+  const first=nextSilencePrompt(state,15500,'uk');
   assert.ok(first);
-  state.lastPrompt=8501;state.promptCount=1;
-  assert.equal(nextSilencePrompt(state,28500,'uk'),'');
-  assert.notEqual(nextSilencePrompt(state,28501,'uk'),first);
+  state.lastPrompt=15500;state.promptCount=1;
+  assert.equal(nextSilencePrompt(state,55499,'uk'),'');
+  assert.notEqual(nextSilencePrompt(state,55500,'uk'),first);
+  assert.equal(nextSilencePrompt({...state,idleNudges:2},100_000,'uk'),'');
   assert.ok(requestsQuiet('Давай трохи помовчимо'));
-  assert.equal(nextSilencePrompt({...state,quiet:true},30000,'uk'),'');
+  assert.equal(nextSilencePrompt({...state,quiet:true},90000,'uk'),'');
 });
 
 test('call moods recognize common spoken Ukrainian reactions without relying on the reply',()=>{

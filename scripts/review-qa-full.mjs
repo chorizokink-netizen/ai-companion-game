@@ -128,6 +128,7 @@ try{
    if(mode==='voice'){
     await showMenu();
     await button('Увімкнути мікрофон').tap();
+    if(await page.getByRole('dialog',{name:'Мікрофон для розмови'}).isVisible())await page.getByRole('button',{name:'Дозволити мікрофон',exact:true}).tap();
     await expect(button('Вимкнути мікрофон')).toBeVisible();
     await screenshot('03-mic-enabled');
    }
