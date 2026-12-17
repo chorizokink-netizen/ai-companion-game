@@ -355,11 +355,19 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            alphaMap:original.alphaMap,alphaTest:clip?Math.max(.36,original.alphaTest):original.alphaTest,
            transparent:clip?false:original.transparent,opacity:original.opacity,side:original.side,
            forceSinglePass:true,depthWrite:clip?true:original.depthWrite,vertexColors:original.vertexColors});
-         return settings.vertexLight===false?material:lightPortraitMaterial(material,vertexLights);
+         const surface=original.userData?.portraitSurface;
+         if(surface==='cornea'){
+           material.transparent=true;
+           material.depthWrite=false;
+           if(settings.vertexLight!==false)material.opacity=1;
+         }
+         return settings.vertexLight===false?material:lightPortraitMaterial(material,vertexLights,{
+           surface,detail:surface==='skin'?original.normalMap:null
+         });
        };
        await head.showAvatar({url,gltf,body:gender==='male'?'M':'F',avatarMood:'neutral',lipsyncLang:'uk'},null,({scene})=>{
-         // The portrait uses diffuse lighting only. Skip per-fragment PBR,
-         // derivatives, and reflection lookups on the call textures.
+         // Keep diffuse lighting for hair, clothing and cards. Skin and
+         // cornea add one small, surface-specific term instead of using PBR.
          const materials=new Map();
          scene.traverse(mesh=>{
            const orig=mesh.material;
