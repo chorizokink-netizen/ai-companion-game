@@ -1,0 +1,76 @@
+{
+  "mira": {
+    "shapeChannels": [
+      "browInnerUp",
+      "browOuterUpLeft",
+      "browOuterUpRight",
+      "cheekSquintLeft",
+      "cheekSquintRight",
+      "eyeSquintLeft",
+      "eyeSquintRight",
+      "eyeWideLeft",
+      "eyeWideRight",
+      "mouthSmileLeft",
+      "mouthSmileRight"
+    ],
+    "states": {
+      "joy": {
+        "verticesOver012mm": 451,
+        "peakMm": 3.378
+      },
+      "empathy": {
+        "verticesOver012mm": 217,
+        "peakMm": 2.385
+      },
+      "surprise": {
+        "verticesOver012mm": 169,
+        "peakMm": 2.286
+      },
+      "thought": {
+        "verticesOver012mm": 177,
+        "peakMm": 0.696
+      },
+      "micro": {
+        "verticesOver012mm": 313,
+        "peakMm": 1.298
+      }
+    }
+  },
+  "marko": {
+    "shapeChannels": [
+      "browInnerUp",
+      "browOuterUpLeft",
+      "browOuterUpRight",
+      "cheekSquintLeft",
+      "cheekSquintRight",
+      "eyeSquintLeft",
+      "eyeSquintRight",
+      "eyeWideLeft",
+      "eyeWideRight",
+      "mouthSmileLeft",
+      "mouthSmileRight"
+    ],
+    "states": {
+      "joy": {
+        "verticesOver012mm": 283,
+        "peakMm": 3.378
+      },
+      "empathy": {
+        "verticesOver012mm": 97,
+        "peakMm": 2.387
+      },
+      "surprise": {
+        "verticesOver012mm": 93,
+        "peakMm": 1.591
+      },
+      "thought": {
+        "verticesOver012mm": 70,
+        "peakMm": 0.696
+      },
+      "micro": {
+        "verticesOver012mm": 184,
+        "peakMm": 1.298
+      }
+    }
+  }
+}

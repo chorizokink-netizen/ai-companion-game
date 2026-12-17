@@ -19,6 +19,7 @@ import {fallbackPortrait,posterBackdrop,wardrobePortrait} from './call-poster.js
 import {callHairRestInverse,createCallHairStage} from './call-hair.js';
 import {createCallIdle} from './call-idle.js';
 import {createFaceRhythm,rocketboxRoundedMouth,refineRocketboxRoundVowels} from './call-face-life.js';
+import {createCallEmotions,expressionChannels,EXPRESSION_LIMIT} from './call-emotions.js';
 import {createCallMocap} from './call-mocap.js';
 import {refineRocketboxHair} from './rocketbox-hair.js';
 import {refineRocketboxFaceDetail} from './rocketbox-face-detail.js';
@@ -114,6 +115,8 @@ function shoulderLift(head){
 }
 function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
  const rhythm=rocketbox?createFaceRhythm():null;
+ const emotions=rocketbox?createCallEmotions():null;
+ let audioEmotion=null,humanMood=null;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const lens=new Vector3(),eyeFrom=new Vector3(),eyeTo=new Vector3(),eyeWorld=new Quaternion();
  const clampEyes=x=>Math.max(-.72,Math.min(.72,x));
@@ -134,31 +137,38 @@ function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
      lastSpokenQuestion=lastQuestion;rhythm.question(now);
    }
    if(lastPhase==='listening'&&speechAt!==null&&!acknowledged&&now-speechAt>750&&now-lastNod>3900){
-     acknowledged=true;lastNod=now;onListeningNod?.(now);
+     acknowledged=true;lastNod=now;onListeningNod?.(now,humanMood==='sad');
    }
-   life=rhythm.sample(now,reduce.matches);
+   if(audioEmotion&&now>=audioEmotion.at){
+     const {text,mood,style,duration}=audioEmotion;
+     audioEmotion=null;emotions.speak(text,mood,style,now,duration);
+   }
+   const expression=emotions.sample(now,reduce.matches);
+   life={...rhythm.sample(now,reduce.matches,lastPhase==='listening'&&speechAt===null),expression};
    const left=head.objectLeftEye,right=head.objectRightEye;
    if(left?.isObject3D&&right?.isObject3D&&head.camera){
      left.getWorldPosition(eyeFrom).lerp(right.getWorldPosition(eyeTo),.5);
      left.getWorldQuaternion(eyeWorld).invert();
      head.camera.getWorldPosition(lens).sub(eyeFrom).applyQuaternion(eyeWorld);
-     const horizontal=clampEyes(2.15*Math.atan2(lens.x,Math.max(.15,lens.z))+life.yaw);
-     const vertical=clampEyes(1.7*Math.atan2(-lens.y,Math.hypot(lens.x,lens.z))+life.pitch);
+     const natural=1-expression.gaze;
+     const horizontal=clampEyes(2.15*Math.atan2(lens.x,Math.max(.15,lens.z))+life.yaw*natural+expression.yaw);
+     const vertical=clampEyes(1.7*Math.atan2(-lens.y,Math.hypot(lens.x,lens.z))+life.pitch*natural+expression.pitch);
      aim('eyesRotateY',horizontal);
      aim('eyesRotateX',vertical);
    }
    for(const name of ['eyeBlinkLeft','eyeBlinkRight'])realtime(name,.035+.94*life.blink);
-   // Own these channels while in the call: no mood baseline or engine
-   // randomization may leak into Marko's brow between spoken questions.
    const brow=lastPhase==='speaking'&&lastQuestion!=null?life.brow:0;
-   for(const [name,peak] of [['browInnerUp',.25],['browOuterUpLeft',.17],['browOuterUpRight',.13],['browDownLeft',0],['browDownRight',0]])
-     realtime(name,brow*peak);
-   for(const side of ['Left','Right']){
-     for(const [name,peak] of [['mouthSmile'+side,lastPhase==='speaking'?.30:.45],['cheekSquint'+side,.14]]){
-       const base=head.getBaselineValue(name)??0;
-       realtime(name,life.smile>.002?Math.max(base*0.55,peak*life.smile):null);
-     }
+   const question={browInnerUp:.25,browOuterUpLeft:.17,browOuterUpRight:.13};
+   const mouthBusy=pronunciation.current!=null||lastPhase==='speaking';
+   for(const name of expressionChannels){
+     let weight=expression.morphs[name]??0;
+     if(name.startsWith('brow'))weight=Math.max(weight,brow*(question[name]??0));
+     if(name.startsWith('mouthSmile'))weight=Math.max(weight*(mouthBusy?.79:1),life.smile*(mouthBusy?.30:.40));
+     if(name.startsWith('cheekSquint'))weight=Math.max(weight,life.smile*.14);
+     if(name.startsWith('eyeWide')||name.startsWith('eyeSquint'))weight*=1-life.blink;
+     realtime(name,Math.min(EXPRESSION_LIMIT,weight));
    }
+
  }
  let current=null,serial=0,lastMood,lastPhase,played=null,gestureUntil=0;
  let beats=[],poseIndex=0,poseAt=Infinity,tiltX=null;
@@ -197,6 +207,7 @@ function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
  const stop=()=>{
    ++serial;current=null;pronunciation.current=null;head.onCallAudioStart=null;stopGesture();
    clearClockMouth(head,rocketbox);
+   audioEmotion=null;emotions?.clear(performance.now());
    head.stopSpeaking();
  };
  const audio=(text,lang,opts)=>{
@@ -226,6 +237,7 @@ function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
          };
          pronunciation.current=serverMouth(opts.talkingHead,opts.visemeCues,clock,buffer.duration*1000,text,lang,buffer);
          started=performance.now();
+         if(rocketbox&&!opts.filler)audioEmotion={text,mood:opts.faceMood,at:started+Math.max(0,at-ctx.currentTime)*1000,duration:buffer.duration*1000};
          opts.onStart?.();
          opts.onAudioClock?.(clock,buffer.duration*1000);
        };
@@ -245,6 +257,13 @@ function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
  };
  return {
    audio,stop,focus,faceTick,gestureMotion:()=>life,
+   think:()=>emotions?.think(performance.now()),
+   humanWords(reaction){
+     if(!rocketbox||lastPhase!=='listening')return;
+     if(reaction?.mood==='sad')humanMood='sad';
+     if(humanMood==='sad'&&reaction?.mood!=='sad')return;
+     emotions.listen(reaction,performance.now());
+   },
    resetFace:()=>rhythm?.reset(),
    greet:()=>rhythm?.warm('greeting',performance.now()),
    farewell:()=>rhythm?.warm('farewell',performance.now()),
@@ -266,12 +285,12 @@ function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
    },
    expression:()=>({glancing,poseIndex,glanceFrom}),
    humanActivity(active,now=performance.now()){
-     if(active){if(speechAt===null){speechAt=now;acknowledged=false;}return}
+     if(active){if(speechAt===null){speechAt=now;humanMood=null;acknowledged=false;}return}
      if(speechAt===null)return;
      const duration=now-speechAt;speechAt=null;
      if(lastPhase!=='listening'||duration<280||acknowledged||now-lastNod<(rocketbox?3900:1800))return;
      lastNod=now;
-     if(rocketbox){onListeningNod?.(now);return;}
+     if(rocketbox){onListeningNod?.(now,humanMood==='sad');return;}
      nodUntil=now+280;
      head.setFixedValue('headRotateX',(tiltX??0)+.068);
    },
@@ -287,8 +306,15 @@ function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
      }
      if(glanceUntil&&now>=glanceUntil)clearGlance();
    },
-   browserStart(text,lang,at=performance.now()){const clock=browserMouth(text,lang);clock.start(at);pronunciation.current=clock;focus(1000)},
-   serverStart(item){pronunciation.current=serverMouth(item.track,item.cues,item.clock,item.durationMs,item.text,item.lang,item.buffer);focus(1000)},
+   browserStart(text,lang,at=performance.now(),mood,allow=true){
+     const clock=browserMouth(text,lang);clock.start(at);pronunciation.current=clock;focus(1000);
+     if(rocketbox&&allow)audioEmotion={text,mood,at,duration:0};
+   },
+   serverStart(item){
+     pronunciation.current=serverMouth(item.track,item.cues,item.clock,item.durationMs,item.text,item.lang,item.buffer);focus(1000);
+     if(rocketbox&&!item.filler)audioEmotion={text:item.text,mood:item.faceMood,style:item.style,
+       at:performance.now()+(item.startsIn??0),duration:item.durationMs};
+   },
    browserBoundary(index){pronunciation.current?.boundary?.(index,performance.now())},
    browserEnd(){pronunciation.current=null;clearClockMouth(head,rocketbox);head.resetLips()},
    setState(phase,reaction,greetingActive){
@@ -297,7 +323,7 @@ function sceneBridge(head,node,pronunciation,rocketbox,onListeningNod){
      if(mood!==lastMood||phase!==lastPhase){
        const now=performance.now();
        focus(750);
-       applyCallMood(head,phase,mood);
+       if(!rocketbox)applyCallMood(head,phase,mood);
        if(phase==='listening'){
          if(!rocketbox&&lastPhase!=='listening'){poseIndex=0;moveListening(now)}
        }else{
@@ -720,6 +746,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
                gaze:(head.getValue('eyeLookOutLeft')??0)-(head.getValue('eyeLookInLeft')??0)});
            }
            canvas.__callExpression=expression;
+           if(usesRocketbox)window.__callEmotionReviewFrame?.(head,canvas,node,now);
          }
          if(!firstDraw){
            firstDraw=true;
@@ -750,7 +777,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            if(!idlePresentation)latest.current?.onGreetingDraw?.();
          }
        };
-       const api=sceneBridge(head,node,browserSpeech,usesRocketbox,now=>mocap?.nod(now));bridge.current=api;
+       const api=sceneBridge(head,node,browserSpeech,usesRocketbox,(now,slow)=>mocap?.nod(now,slow));bridge.current=api;
        latest.current?.onHead?.(api);
        head.cameraClock=null;
        head.setView('head',headView);

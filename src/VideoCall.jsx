@@ -160,7 +160,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const call=useRef(null),visemeRef=useRef(null),captionRef=useRef(null),picture=useRef(null),check=useRef(null),dialog=useRef(null),settingsButton=useRef(null);
  const head=useRef(null),browserSpeech=useRef(null),serverSpeechEnd=useRef(null),ack=useRef(null),previewRef=useRef(null);
  const callConfig=useRef(config);callConfig.current=config;
- current.current={t,language,safety,onUnderage};
+ current.current={t,language,safety,onUnderage,rocketbox};
  const portrait=portraitSource(avatar);
  function captionFor(text,lang,{crisis=false,crisisRegion=safety,reaction,continued=false,visible=false,opening=false}={}){
    const appearance=continued?captionRef.current?.reaction:null;
@@ -186,7 +186,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    head.current=next;
    const item=browserSpeech.current;
    if(item?.clock)next?.serverStart(item);
-   else if(item?.at)next?.browserStart(item.text,item.lang,item.at);
+   else if(item?.at)next?.browserStart(item.text,item.lang,item.at,item.faceMood,!item.filler);
  }
  function onGreetingDraw(){
    const c=call.current;
@@ -248,17 +248,18 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    if(!audioAllowed.current||isCallMuted(outputRef.current))return;
    browserSpeech.current={text,lang,at:null,pendingUntil:performance.now()+1500};
    const item=browserSpeech.current;
+   item.faceMood=captionRef.current?.reaction?.opening?undefined:captionRef.current?.reaction?.mood;
    const spoken=controller.current?.speak(text,{
      lang,...speechProfile(),companion:avatar.gender,waitFor,
      onBoundary:index=>{if(!item.clock){head.current?.browserBoundary(index);captionBoundary(index)}},
-     onAudioClock(clock,durationMs,buffer,part){
+     onAudioClock(clock,durationMs,buffer,part,style,startsIn){
        if(browserSpeech.current!==item)return;
        const normalized=normalizePiperUkrainian(text)||text;
        const waveText=part??normalized;
        const wordCount=value=>value.trim().split(/\s+/u).length;
        const previous=item.playedWords??0,length=wordCount(waveText),total=wordCount(normalized);
        item.playedWords=previous+length;
-       Object.assign(item,{clock,durationMs,buffer,text:waveText});
+       Object.assign(item,{clock,durationMs,buffer,text:waveText,style,startsIn});
        if(item.caption)Object.assign(item.caption,{clock,durationMs,segment:part?{previous,length,total}:null});
        // The current WAV (not the whole reply) drives the existing head contract.
        head.current?.serverStart(item);
@@ -315,16 +316,16 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const playWithoutHead=(wave)=>{
      if(done||opts.signal?.aborted)return;
      // Playing the real server WAV need not wait for the renderer to finish loading.
-     const item={text,lang,at:null,pendingUntil:performance.now()+1500};
+     const item={text,lang,at:null,pendingUntil:performance.now()+1500,faceMood:opts.faceMood,filler:opts.filler};
      browserSpeech.current=item;
      const spoken=speakLine(text,lang,{...opts,...profile,companion:avatar.gender,wave,
        onStart(){
          item.at=performance.now();browserSpeech.current=item;item.caption=captionBegin(text);
-         head.current?.browserStart(text,lang,item.at);
+         head.current?.browserStart(text,lang,item.at,item.faceMood,!item.filler);
          opts.onStart?.();
        },
-       onAudioClock(clock,durationMs,buffer){
-         Object.assign(item,{clock,durationMs,buffer,track:opts.talkingHead,cues:opts.visemeCues});
+       onAudioClock(clock,durationMs,buffer,part,style,startsIn){
+         Object.assign(item,{clock,durationMs,buffer,text:part??text,style,startsIn,track:opts.talkingHead,cues:opts.visemeCues});
          if(item.caption)Object.assign(item.caption,{clock,durationMs});
          head.current?.serverStart(item);
          opts.onAudioClock?.(clock);
@@ -458,6 +459,17 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      clearTimeout(humanTimer.current);setHumanCaption(blocked?'':phrase);
      if(!blocked)humanTimer.current=setTimeout(()=>setHumanCaption(''),3000);
    }
+   const reflective=rocketbox&&!opening&&!blocked&&callReaction(phrase).mood==='thinking';
+   const thinkUntil=reflective?performance.now()+820:0;
+   if(reflective)head.current?.think();
+   const beforeAnswer=reflective?async()=>{
+     const wait=thinkUntil-performance.now();
+     if(wait>0)await new Promise(resolve=>{
+       const end=()=>{clearTimeout(timer);attempt.signal.removeEventListener('abort',end);resolve()};
+       const timer=setTimeout(end,wait);
+       if(attempt.signal.aborted)end();else attempt.signal.addEventListener('abort',end,{once:true});
+     });
+   }:undefined;
    try{
      if(blocked){
        if(blocked.type==='underage'){stopCall();current.current.onUnderage();return}
@@ -468,6 +480,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      // Once the caller speaks, continue using the configured server.
      if(target.url&&c.offlineUrl!==target.url&&!(opening&&c.night)){
        let sentences=[],responseLang=lang,serverCrisis=false,serverBlocked;
+       const sentenceMoods=new Map();
        const warmup=opening?new AbortController():null;
        const deadline=warmup?setTimeout(()=>warmup.abort(),2200):undefined;
        const networkSignal=warmup?AbortSignal.any([attempt.signal,warmup.signal]):attempt.signal;
@@ -487,9 +500,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
          const result=await runCallTurn(target,{
            message:opening?hello[lang]:phrase,opening,language:lang,adultConfirmed:true,crisisRegion:safety||'other',
            companion:{gender:avatar.gender},history:c.history.slice(-CALL_CONTEXT_MESSAGES),callId:c.id,
-           ...(!opening?{filler:true,contextualLead:true,lastFiller:c.lastFiller,elapsedSinceSpeechMs:Math.round(performance.now()-speechEndedAt)}:{}),
+           ...(!opening?{filler:!reflective,contextualLead:!reflective,lastFiller:c.lastFiller,elapsedSinceSpeechMs:Math.round(performance.now()-speechEndedAt)}:{}),
          },{
-           signal:networkSignal,speak:speakFromServer,stop:()=>{browserSpeech.current=null;head.current?.stop();stopSpeech()},
+           signal:networkSignal,beforeAnswer,speak:(text,lang,opts)=>speakFromServer(text,lang,{...opts,faceMood:opening?undefined:sentenceMoods.get(opts.seq)}),stop:()=>{browserSpeech.current=null;head.current?.stop();stopSpeech()},
            onEvent(event){
              if(!valid())return;
              if(event.type==='start'){
@@ -502,6 +515,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
                clearTimeout(deadline);
                sentences.push(event.text);
                const reaction=readReaction(event,callReaction(phrase,event.text,{opening,blocked:serverBlocked,crisis:serverCrisis}));
+               sentenceMoods.set(event.seq,reaction.mood);
                captionFor(sentences.join(' '),responseLang,{crisis:serverCrisis,reaction,continued:sentences.length>1,opening});
              }
            },
@@ -560,6 +574,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        while(!head.current&&valid()&&performance.now()<deadline)
          await new Promise(resolve=>setTimeout(resolve,42));
      }
+     if(beforeAnswer)await beforeAnswer();
      if(valid())speakLocal(line,lang,{waitFor});
    }finally{
      if(generation.current!==id)return;
@@ -657,7 +672,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        if(wasSpeaking!==state.speaking||state.recognition==='idle')markActivity();
        wasSpeaking=state.speaking;
        const item=browserSpeech.current;
-       if(item&&state.speaking&&!item.at){item.at=performance.now();item.caption=captionBegin(item.text);head.current?.browserStart(item.text,item.lang,item.at)}
+       if(item&&state.speaking&&!item.at){item.at=performance.now();item.caption=captionBegin(item.text);head.current?.browserStart(item.text,item.lang,item.at,item.faceMood)}
        else if(item?.at&&!state.speaking&&!request.current){captionEnd(item.caption);browserSpeech.current=null;head.current?.browserEnd()}
        else if(item&&!item.at&&state.error==='speech-unavailable'){browserSpeech.current=null;captionBegin(item.text);}
      },
@@ -669,6 +684,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        return transcribeCallWav(active,wav,{signal});
      },
      onUtterance:(text,timing)=>void sendRef.current(text,false,timing),
+     onHumanWords:text=>{if(current.current.rocketbox&&!safetyFor(text,call.current?.lang??current.current.language,current.current.safety))head.current?.humanWords(callReaction(text));},
      onTurnPreview:(text,timing)=>previewRef.current?.(text,timing),
      onHumanActivity:active=>{const c=call.current;if(c){c.humanSpeaking=active;head.current?.humanActivity(active);markActivity(c)}},
      onInterrupt:()=>{

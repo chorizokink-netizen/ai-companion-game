@@ -44,7 +44,7 @@ export function resemblesCallEcho(transcript,spoken){
  * sending, and should ignore awaited replies after end(). No recording begins
  * before accept({microphone:true}) or setMicrophone(true) from a user gesture. */
 export function createVoiceCall({
-  lang='uk',host=globalThis.window,onState=()=>{},onUtterance=()=>{},onTurnPreview=()=>{},onInterrupt=()=>{},onHumanActivity=()=>{},
+  lang='uk',host=globalThis.window,onState=()=>{},onUtterance=()=>{},onTurnPreview=()=>{},onInterrupt=()=>{},onHumanActivity=()=>{},onHumanWords=()=>{},
   clock=browserClock,audio=synthesis,canTranscribe=()=>false,transcribe,openMic=openCallMic,
 }={}){
   let state=initial, session=null, serverMic=null, retry=null, output=null, external=null, lastOutput=null;
@@ -116,6 +116,7 @@ export function createVoiceCall({
         const signal=AbortSignal.any([turn.signal,run.abort.signal]);
         void Promise.resolve().then(()=>transcribe(wave,{signal})).then(text=>{
           if(serverMic===run&&!signal.aborted&&text&&(!echo||!resemblesCallEcho(text,echo))){
+            onHumanWords(text);
             onUtterance(text,{...timing,recognizedAt:clock.now(),source:'whisper'});
           }
         }).catch(()=>{if(serverMic===run&&!signal.aborted)textOnly('service-unavailable')})
@@ -198,6 +199,7 @@ export function createVoiceCall({
       if(interim&&(!echo||!resemblesCallEcho(interim,echo))){
         speechBegan(); // Engines can omit the speechstart event.
         turns.began();
+        onHumanWords(interim);
         // Updated hypotheses keep a pause from committing the prior clause.
         // If the engine omits speechend, its final will restart the quiet window.
       }
@@ -210,6 +212,7 @@ export function createVoiceCall({
       const stoppedLocal=interruptInternal();
       if(stoppedLocal||external)onInterrupt();
       disruptions=0;
+      onHumanWords(text);
       if(!interim){run.speech=false;onHumanActivity(false)}
       turns.finals(text,{withoutEnd:!interim});
       if(!interim)run.echo=null;
