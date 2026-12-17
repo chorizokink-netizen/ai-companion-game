@@ -29,6 +29,7 @@ function App(){
  const [gender,setGender]=useState(()=>['female','male'].includes(saved?.gender)?saved.gender:null);
  const [denied,setDenied]=useState(()=>read('ageDenied',false));
  const [notice,setNotice]=useState(false);
+ const [openingAudio,setOpeningAudio]=useState(false);
  const t=(key,data)=>lex[lang]?.[key]??translate(lang,key,data);
  useEffect(()=>{
    document.documentElement.lang=lang;
@@ -41,6 +42,7 @@ function App(){
  },[]);
  function choose(value){
    unlockCallVoice();
+   setOpeningAudio(true);
    const avatar=selected(value,lang);
    save('avatar',avatar);
    preloadSelection(avatar);
@@ -59,7 +61,7 @@ function App(){
          <img src={portraitSource(avatar)} alt=""/><span>{avatar.name}<ArrowRight size={17} aria-hidden="true"/></span>
        </button>})}
      </div>
-   </main>:<VideoCall avatar={selected(gender,lang)} Room={Room} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose}/>}
+   </main>:<VideoCall avatar={selected(gender,lang)} Room={Room} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio}/>}
    {notice&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
  </>;
 }
