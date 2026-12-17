@@ -1,0 +1,14 @@
+{
+  "profile": "Playwright WebKit iPhone 13",
+  "mock": "SpeechRecognition events and speechSynthesis callbacks; not Siri/audio latency",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "cutMs": 0,
+  "pauseMs": 451,
+  "separateReply": false,
+  "replyMs": 681.0000000000018,
+  "permission": "intro before start; denied → Safari instructions; text fallback",
+  "errors": []
+}

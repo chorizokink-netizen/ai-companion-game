@@ -64,6 +64,7 @@ try{
  await expect(canvas).toBeVisible({timeout:15000});
  await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:6000});
  await button('Увімкнути мікрофон').tap();
+    if(await page.getByRole('dialog',{name:'Мікрофон для розмови'}).isVisible())await page.getByRole('button',{name:'Дозволити мікрофон',exact:true}).tap();
  await expect(active).toHaveAttribute('data-call-phase','listening');
  await snap('02-listening');
  await active.getByRole('textbox').fill('Сьогодні я навчився чогось нового.');

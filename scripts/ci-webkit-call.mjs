@@ -231,6 +231,7 @@ try{
    await expect(active).not.toHaveAttribute('data-call-phase','speaking',{timeout:5000});
    await showMenu();
    await b('Увімкнути мікрофон').tap();
+   await page.getByRole('button',{name:'Дозволити мікрофон',exact:true}).tap();
    await expect(active).toHaveAttribute('data-call-phase','listening');
    if(serverMic){
      expect(clips).toBe(0);
@@ -369,3 +370,9 @@ if(!screenshots&&!process.env.CALL_DEVICE&&!process.env.CALL_AVATAR)await import
 // preview can run the dedicated probe itself with PIPER_URL.
 if(!screenshots&&!process.env.CALL_DEVICE&&!process.env.CALL_AVATAR&&!process.env.CALL_URL)
   await import('./ci-webkit-local-piper.mjs');
+
+// No-server turn timing and mic consent must work through the actual call UI.
+if(!screenshots&&!process.env.CALL_DEVICE&&!process.env.CALL_AVATAR&&!process.env.CALL_URL){
+  process.env.CALL_TURNS_OUT??='artifacts/call-turns';
+  await import('./review-call-turns.mjs');
+}

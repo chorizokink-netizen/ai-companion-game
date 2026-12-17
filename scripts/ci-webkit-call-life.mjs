@@ -96,12 +96,12 @@ try{
   const recentNudges=rows=>rows.slice(1); // The only first utterance is the reloaded greeting.
   // Browser timers run at real speed. The first idle prompt follows the
   // completed opening speech, not page navigation or the first pointer event.
-  await expect.poll(async()=>recentNudges(await get()).length,{timeout:12500}).toBe(1);
+  await expect.poll(async()=>recentNudges(await get()).length,{timeout:20000}).toBe(1);
   const before=await get(),first=recentNudges(before)[0];
-  expect(first.at-before[0].at).toBeGreaterThanOrEqual(8000);
-  await expect.poll(async()=>recentNudges(await get()).length,{timeout:25000}).toBe(2);
+  expect(first.at-before[0].at).toBeGreaterThanOrEqual(15000);
+  await expect.poll(async()=>recentNudges(await get()).length,{timeout:46000}).toBe(2);
   const second=recentNudges(await get())[1];
-  expect(second.at-first.at).toBeGreaterThanOrEqual(19900);
+  expect(second.at-first.at).toBeGreaterThanOrEqual(40000);
   expect(second.text).not.toBe(first.text);
   await submit('Давай трохи помовчимо.');
   await expect(caption).not.toBeEmpty();

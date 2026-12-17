@@ -62,6 +62,13 @@ const speechNotice={
  en:['If Safari speech recognition is unavailable, enabling your mic sends short speech clips to your server for transcription.','Speech recognition on your server'],
 };
 
+const micCopy={
+ uk:['Мікрофон для розмови','Safari попросить доступ до мікрофона, щоб розпізнавати твої репліки. Гра не зберігає аудіо.','Доступ до мікрофона вимкнено.','Відкрий гру в Safari → меню сторінки біля адреси → Параметри вебсайту → Мікрофон → Дозволити. Потім повернись сюди й спробуй знову.','Голосове розпізнавання зараз недоступне. Можна продовжити текстом.','Дозволити мікрофон','Спробувати знову','Продовжити текстом'],
+ pl:['Mikrofon do rozmowy','Safari poprosi o dostęp do mikrofonu, by rozpoznawać Twoje wypowiedzi. Gra nie zapisuje dźwięku.','Dostęp do mikrofonu jest wyłączony.','Otwórz grę w Safari → menu strony przy adresie → Ustawienia witryny → Mikrofon → Pozwól. Wróć i spróbuj ponownie.','Rozpoznawanie mowy jest teraz niedostępne. Możesz kontynuować tekstowo.','Zezwól na mikrofon','Spróbuj ponownie','Kontynuuj tekstowo'],
+ en:['Microphone for calls','Safari will ask for microphone access to recognize what you say. The game does not save audio.','Microphone access is off.','Open the game in Safari → Page Menu by the address → Website Settings → Microphone → Allow, then come back and try again.','Speech recognition is currently unavailable. You can continue by typing.','Allow microphone','Try again','Continue typing'],
+};
+const micIntroSlot='tykho:mic-intro-v1';
+
 const castCopy={
  uk:['На','Перемкнути співрозмовника','Завантажуємо одяг…'],
  pl:['Zmień na','Zmień rozmówcę','Ładowanie stroju…'],
@@ -113,6 +120,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const [declineCaption,setDeclineCaption]=useState(initialDecline);
  const rejectedBeforeCall=useRef(Boolean(initialDecline));
  const [voice,setVoice]=useState(initialState);
+ const [micHelp,setMicHelp]=useState(null),micDialog=useRef(null);
+ const micLabels=micCopy[language]??micCopy.uk;
  const [controls,setControls]=useState(false),[typing,setTyping]=useState(false);
  const [wardrobe,setWardrobe]=useState(null);
  const cast=castCopy[language]??castCopy.uk;
@@ -316,8 +325,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  function closeControls(){
    clearTimeout(menuTimer.current);setControls(false);setTyping(false);setWardrobe(null);
  }
- function showControls(){
+ function showControls(hold){
    clearTimeout(menuTimer.current);setControls(true);
+   if(hold===true||(hold!==false&&typing))return;
    // Finish the three-second controls timeout even if continuous rendering
    // is keeping lower-priority React updates queued.
    menuTimer.current=setTimeout(()=>flushSync(closeControls),3000);
@@ -401,7 +411,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const lang=opening?language:messageLanguage(phrase,c.lang||language);
    c.lang=lang;
    const blocked=opening?null:safetyFor(phrase,lang,safety);
-   if(!opening)c.quiet=!!blocked||requestsQuiet(phrase);
+   if(!opening){c.quiet=!!blocked||requestsQuiet(phrase);c.idleNudges=0;}
    if(!opening){
      captionRef.current=null;setCaption(null);captionTiming.current=null;setSpokenCaption(null);
      if(!blocked){c.farewellTopic=farewellTopic(phrase)||c.farewellTopic;c.farewellSafe=true;}
@@ -526,6 +536,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    if(video.current)video.current.srcObject=null;
  }
  function stopCall(){
+   if(mounted.current)setMicHelp(null);
    stopDecline();clearTimeout(farewellTimer.current);clearTimeout(menuTimer.current);clearTimeout(humanTimer.current);captionTiming.current=null;
    ++generation.current;queued.current=null;request.current?.abort();request.current=null;
    visemeRef.current=null;captionRef.current=null;browserSpeech.current=null;head.current?.stop();stopSpeech();controller.current?.end();stopCamera();
@@ -597,15 +608,18 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  }
  useEffect(()=>{
    mounted.current=true;
+   let wasSpeaking=false;
    controller.current=createVoiceCall({
      lang:language,onState:state=>{
        if(!mounted.current)return;
        setVoice(state);
-       markActivity();
+       if(state.recognition==='text-only')setMicHelp(['not-allowed','service-not-allowed','permission-denied'].includes(state.error)?'denied':'unavailable');
+       if(wasSpeaking!==state.speaking||state.recognition==='idle')markActivity();
+       wasSpeaking=state.speaking;
        const item=browserSpeech.current;
        if(item&&state.speaking&&!item.at){item.at=performance.now();item.caption=captionBegin(item.text);head.current?.browserStart(item.text,item.lang,item.at)}
        else if(item?.at&&!state.speaking&&!request.current){captionEnd(item.caption);browserSpeech.current=null;head.current?.browserEnd()}
-       else if(item&&!item.at&&state.error==='speech-unavailable')captionBegin(item.text);
+       else if(item&&!item.at&&state.error==='speech-unavailable'){browserSpeech.current=null;captionBegin(item.text);}
      },
      canTranscribe:()=>!!speechReady.current?.url,
      transcribe:(wav,{signal})=>{
@@ -616,7 +630,11 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      },
      onUtterance:(text,timing)=>void sendRef.current(text,false,timing),
      onHumanActivity:active=>{const c=call.current;if(c){c.humanSpeaking=active;head.current?.humanActivity(active);markActivity(c)}},
-     onInterrupt:()=>{markActivity();head.current?.stop();request.current?.abort()}
+     onInterrupt:()=>{
+       markActivity();queued.current=null;request.current?.abort();
+       browserSpeech.current=null;visemeRef.current=null;captionTiming.current=null;
+       setSpokenCaption(null);head.current?.stop();
+     }
    });
    if(!initialDecline)startCall();
    const stopOnPageHide=event=>{stopCall();if(event.persisted){setFarewell(false);setCaption(null);setInput('');setScreen('ended');setCamera('off')}};
@@ -636,13 +654,13 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  useEffect(()=>{
    title.current?.focus({preventScroll:true});
    const escape=e=>{
-     if(e.key!=='Escape'||screen!=='active'||settings)return;
+     if(e.key!=='Escape'||screen!=='active'||settings||micHelp)return;
      e.preventDefault();
      if(controls){closeControls();surface.current?.focus({preventScroll:true});}
      else finish();
    };
    window.addEventListener('keydown',escape);return ()=>window.removeEventListener('keydown',escape);
- },[screen,settings,controls]);
+ },[screen,settings,controls,micHelp]);
  useEffect(()=>{
    if(!wave||screen!=='active'||!picture.current)return;
    let timer;
@@ -658,18 +676,18 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    if(screen!=='active')return;
    const timer=setInterval(()=>{
      const c=call.current, state=controller.current?.getState();
-     if(!c||!state?.active||(!c.localActive&&!head.current)||!audioAllowed.current||document.hidden||typing||settings||state.speaking||
-        c.humanSpeaking||request.current||queued.current)return;
+     if(!c||!state?.active||(!c.localActive&&!head.current)||!audioAllowed.current||document.hidden||typing||settings||micHelp||state.speaking||
+        c.humanSpeaking||(browserSpeech.current&&!browserSpeech.current.at)||controller.current?.hasPendingTurn()||request.current||queued.current)return;
      const now=performance.now(), lang=c.lang||language;
      const line=nextSilencePrompt(c,now,lang);
      if(!line)return;
-     c.lastPrompt=now;c.promptCount++;
+     c.lastPrompt=now;c.promptCount++;c.idleNudges=(c.idleNudges??0)+1;
      const prompt=c.localActive&&lang==='uk'?c.localDialogue.idle():{text:line,reaction:{mood:'neutral',gesture:'nod'}};
      captionFor(prompt.text,lang,{reaction:prompt.reaction});
      speakLocal(prompt.text,lang);
    },250);
    return ()=>clearInterval(timer);
- },[screen,typing,settings,language]);
+ },[screen,typing,settings,micHelp,language]);
  useEffect(()=>{
    if(camera==='on'&&video.current&&stream.current){video.current.srcObject=stream.current;void video.current.play().catch(()=>{});}
  },[camera]);
@@ -743,7 +761,28 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      for(const track of media.getVideoTracks())track.addEventListener('ended',()=>{if(version.current===id){stopCamera();setCamera('off')}},{once:true});
    }catch{if(id===version.current){setCamera('off');setCameraError(true)}}
  }
- function typed(e){e.preventDefault();const text=input.trim().slice(0,800);if(!text)return;activateAudio();void sendRef.current(text,false,{source:'text'});setInput('');setTyping(false);showControls()}
+ useEffect(()=>{
+   if(micHelp&&!micDialog.current?.open)micDialog.current?.showModal();
+   else if(!micHelp&&micDialog.current?.open)micDialog.current.close();
+ },[micHelp]);
+ function enableMic(){
+   try{localStorage.setItem(micIntroSlot,'seen')}catch{}
+   setMicHelp(null);activateAudio();showControls();
+   controller.current?.setMicrophone(true);
+ }
+ function toggleMic(){
+   if(voice.microphone){showControls();controller.current?.setMicrophone(false);return}
+   if(voice.recognition==='text-only'){
+     setMicHelp(['not-allowed','service-not-allowed','permission-denied'].includes(voice.error)?'denied':'unavailable');return;
+   }
+   let seen=false;
+   try{seen=localStorage.getItem(micIntroSlot)==='seen'}catch{}
+   if(seen)enableMic();else{clearTimeout(menuTimer.current);setMicHelp('intro')}
+ }
+ function typeWithoutMic(){
+   setMicHelp(null);setWardrobe(null);setTyping(true);markActivity();showControls(true);
+ }
+ function typed(e){e.preventDefault();const text=input.trim().slice(0,800);if(!text)return;activateAudio();controller.current?.cancelPendingTurn();void sendRef.current(text,false,{source:'text'});setInput('');setTyping(false);showControls(false)}
  const phase=voice.speaking||streamTalking?'speaking':(voice.listening||voice.microphone)?'listening':'idle';
  const reaction=caption?.reaction;
  const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,farewell,startedAt:call.current?.startedAt,speechPending:now=>now<(browserSpeech.current?.pendingUntil??0)||Boolean(call.current?.humanSpeaking),top:rocketbox?'tee':top,onTopChange,onTopError,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,farewell,waiting,streamTalking,top,topSex,rocketbox,started]);
@@ -810,17 +849,16 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
         {roomStatus!=='ready'&&<p role="status">{roomStatus==='loading'?roomLoading:roomError}</p>}
        </>}
       </div>}
-      {(cameraError||voice.recognition==='text-only')&&<p className="video-call-note" role="status">{cameraError?t('Камера недоступна. Дзвінок продовжується без відео з твого боку.'):t('Мікрофон недоступний. Можна написати повідомлення.')}</p>}
-      {language==='uk'&&speechFallback&&(!voice.microphone||voice.recognition==='server-listening')&&<p className="video-call-note" role="status">{(speechNotice[language]??speechNotice.uk)[voice.microphone?1:0]}</p>}
+      {cameraError&&<p className="video-call-note" role="status">{t('Камера недоступна. Дзвінок продовжується без відео з твого боку.')}</p>}
       {typing&&<form className="video-call-form" onSubmit={typed}>
        <input autoFocus aria-label={t('Повідомлення під час дзвінка')} placeholder={t('Або напиши повідомлення…')} maxLength={800} value={input} onChange={e=>{setInput(e.target.value);markActivity();showControls()}}/>
        <button type="submit" disabled={!input.trim()} aria-label={t('Надіслати повідомлення')}><Send size={18}/></button>
       </form>}
       <div className="video-call-controls">
-       <CallButton label={t(voice.microphone?'Вимкнути мікрофон':'Увімкнути мікрофон')} pressed={voice.microphone} action={()=>{activateAudio();showControls();controller.current?.setMicrophone(!voice.microphone)}} icon={voice.microphone?Mic:MicOff}/>
+       <CallButton label={t(voice.microphone?'Вимкнути мікрофон':'Увімкнути мікрофон')} pressed={voice.microphone} action={toggleMic} icon={voice.microphone?Mic:MicOff}/>
        <CallButton label={t(camera==='off'?'Увімкнути камеру':'Вимкнути камеру')} pressed={camera==='on'} action={()=>{showControls();void toggleCamera()}} icon={camera==='on'?Video:VideoOff}/>
        <CallButton label={t('Завершити дзвінок')} action={finish} icon={PhoneOff} tone="red"/>
-       <CallButton label={textLabel} pressed={typing} action={()=>{markActivity();showControls();setWardrobe(null);setTyping(!typing)}} icon={MessageCircle} tone="compact"/>
+       <CallButton label={textLabel} pressed={typing} action={()=>{markActivity();setWardrobe(null);setTyping(!typing);showControls(!typing)}} icon={MessageCircle} tone="compact"/>
       </div>
     </div>}
     </div>
@@ -832,6 +870,18 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        <CallButton label={copy[9]} action={()=>{audioAllowed.current=true;unlockCallVoice();startCall()}} icon={Phone} tone="green"/>
      </div>
    </>}
+   <dialog className="video-call-dialog call-mic-dialog" ref={micDialog}
+    aria-labelledby="call-mic-title" aria-describedby="call-mic-description"
+    onCancel={e=>{e.preventDefault();setMicHelp(null);surface.current?.focus({preventScroll:true})}}>
+     <header><h2 id="call-mic-title">{micLabels[0]}</h2><button type="button" aria-label={t('Закрити')} onClick={()=>setMicHelp(null)}><X size={20} aria-hidden="true"/></button></header>
+     <p id="call-mic-description">{micHelp==='denied'?micLabels[2]:micHelp==='unavailable'?micLabels[4]:micLabels[1]}</p>
+     {micHelp==='denied'&&<p>{micLabels[3]}</p>}
+     {micHelp==='intro'&&speechFallback&&<p>{(speechNotice[language]??speechNotice.uk)[0]}</p>}
+     <div className="call-mic-actions">
+      <button type="button" className="primary" onClick={enableMic}>{micHelp==='intro'?micLabels[5]:micLabels[6]}</button>
+      <button type="button" className="call-mic-secondary" onClick={typeWithoutMic}>{micLabels[7]}</button>
+     </div>
+   </dialog>
    <dialog className="video-call-dialog" ref={dialog} onCancel={e=>{e.preventDefault();closeSettings()}} aria-labelledby="call-settings-title">
      <form onSubmit={configure} key={settings?'open':'closed'}>
       <header><h2 id="call-settings-title">{t('Налаштування')}</h2><button type="button" aria-label={t('Закрити')} onClick={closeSettings}><X size={20}/></button></header>

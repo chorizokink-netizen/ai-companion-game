@@ -50,7 +50,10 @@ try{
    await expect(caption).toHaveText(/як (?:до тебе звертатися|звати)/iu);
    await expect(page.locator('[data-avatar-ready=true] canvas')).toBeVisible({timeout:30000});
    await surface.tap();
-   if(mode==='голос')await button('Увімкнути мікрофон').tap();
+   if(mode==='голос'){
+     await button('Увімкнути мікрофон').tap();
+     await page.getByRole('button',{name:'Дозволити мікрофон',exact:true}).tap();
+   }
    const rows=[];
    for(const phrase of messages){
     const previous=await collect();
