@@ -1,0 +1,117 @@
+{
+  "client": "iPhone 13 profile (Chromium SwiftShader emulation, not physical iPhone)",
+  "engine": "140.0.7339.186",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3,
+  "cast": "mira",
+  "baselineCommit": "fd24dfd07b29779a6f81eab2b33a95ea1e3425f5",
+  "before": {
+    "url": "http://127.0.0.1:4275/",
+    "build": "/assets/main-BXAInbXJ.js",
+    "runs": [
+      {
+        "n": 77,
+        "ms": 1301.4,
+        "fps": 59.17,
+        "dpr": 1,
+        "cpuMs": 0.44,
+        "scenario": "baseline",
+        "endPose": "baseline"
+      },
+      {
+        "n": 78,
+        "ms": 1300.1,
+        "fps": 60,
+        "dpr": 1,
+        "cpuMs": 0.34,
+        "scenario": "baseline",
+        "endPose": "baseline"
+      },
+      {
+        "n": 78,
+        "ms": 1300.2,
+        "fps": 59.99,
+        "dpr": 1,
+        "cpuMs": 0.74,
+        "scenario": "baseline",
+        "endPose": "baseline"
+      },
+      {
+        "n": 78,
+        "ms": 1300.1,
+        "fps": 60,
+        "dpr": 1,
+        "cpuMs": 0.66,
+        "scenario": "baseline",
+        "endPose": "baseline"
+      },
+      {
+        "n": 78,
+        "ms": 1300.1,
+        "fps": 60,
+        "dpr": 1,
+        "cpuMs": 0.64,
+        "scenario": "baseline",
+        "endPose": "baseline"
+      }
+    ],
+    "median": 60
+  },
+  "after": {
+    "url": "http://127.0.0.1:4276/",
+    "build": "/assets/main-CGTDwtKU.js",
+    "runs": [
+      {
+        "n": 78,
+        "ms": 1300.3,
+        "fps": 59.99,
+        "dpr": 1,
+        "cpuMs": 0.79,
+        "scenario": "grip",
+        "endPose": "held"
+      },
+      {
+        "n": 78,
+        "ms": 1302.3,
+        "fps": 59.89,
+        "dpr": 1,
+        "cpuMs": 0.65,
+        "scenario": "distance",
+        "endPose": "wide"
+      },
+      {
+        "n": 78,
+        "ms": 1300.1,
+        "fps": 60,
+        "dpr": 1,
+        "cpuMs": 0.86,
+        "scenario": "table",
+        "endPose": "table"
+      },
+      {
+        "n": 78,
+        "ms": 1300.1,
+        "fps": 60,
+        "dpr": 1,
+        "cpuMs": 0.56,
+        "scenario": "walk",
+        "endPose": "walking"
+      },
+      {
+        "n": 78,
+        "ms": 1300.1,
+        "fps": 60,
+        "dpr": 1,
+        "cpuMs": 1.33,
+        "scenario": "show",
+        "endPose": "showing"
+      }
+    ],
+    "median": 60
+  },
+  "withinOneFrame": true,
+  "roundedMatch": true
+}

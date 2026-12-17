@@ -1,0 +1,22 @@
+{
+  "client": "iPhone 13 profile (Chromium SwiftShader emulation, not physical iPhone)",
+  "engine": "140.0.7339.186",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3,
+  "cast": "marko",
+  "voice": [
+    {
+      "source": "bundled",
+      "cast": "male",
+      "audioAt": 3474.0999999996275,
+      "at": 3474.0999999996275
+    }
+  ],
+  "quietSamples": 60,
+  "speakingSamples": 100,
+  "quietScale": 0.7970133784029129,
+  "speechScale": 0.22000700286072097
+}

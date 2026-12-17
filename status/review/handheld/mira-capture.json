@@ -1,0 +1,1389 @@
+{
+  "client": "iPhone 13 profile (Chromium SwiftShader emulation, not physical iPhone)",
+  "engine": "140.0.7339.186",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3,
+  "cast": "mira",
+  "candidate": "http://127.0.0.1:4276/",
+  "scenarios": {
+    "grip": {
+      "frames": [
+        {
+          "file": "mira-grip-01.webp",
+          "at": 0.2,
+          "delta": null,
+          "bytes": 75494,
+          "pose": {
+            "camera": [
+              -0.03782218206002725,
+              1.3063734616480194,
+              0.6596939105211305
+            ],
+            "target": [
+              0.08393407469473455,
+              1.2809429164790709,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": -0.4631789191475762,
+            "widthDistance": 0.6160528730124551,
+            "stage": "held",
+            "scenario": "grip",
+            "elapsed": 0.2,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.5936816753525732,
+            "windowLight": 0
+          },
+          "number": 112,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-grip-02.webp",
+          "at": 2.9,
+          "delta": 29.7,
+          "bytes": 75958,
+          "pose": {
+            "camera": [
+              -0.05318713148509159,
+              1.2819280000087847,
+              0.6603280691319482
+            ],
+            "target": [
+              0.05286693636419913,
+              1.2842628855519491,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": 1.4350273689895185,
+            "widthDistance": 0.6132441777814385,
+            "stage": "regrip",
+            "scenario": "grip",
+            "elapsed": 2.9,
+            "roomReady": true,
+            "speaking": false,
+            "side": -0.5296612500000004,
+            "driftScale": 0.7446790149107712,
+            "windowLight": 0
+          },
+          "number": 120,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-grip-03.webp",
+          "at": 3.65,
+          "delta": 23.43,
+          "bytes": 76002,
+          "pose": {
+            "camera": [
+              0.008443226230857845,
+              1.2844220571235843,
+              0.6707970686653506
+            ],
+            "target": [
+              0.07906559489868101,
+              1.2761789409450432,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": 1.020006730027162,
+            "widthDistance": 0.6185686019401526,
+            "stage": "regrip",
+            "scenario": "grip",
+            "elapsed": 3.65,
+            "roomReady": true,
+            "speaking": false,
+            "side": 0.7367635546875,
+            "driftScale": 0.8395005125023354,
+            "windowLight": 0
+          },
+          "number": 128,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-grip-04.webp",
+          "at": 5.3,
+          "delta": 28.92,
+          "bytes": 76032,
+          "pose": {
+            "camera": [
+              0.052610334724565985,
+              1.3156417853282185,
+              0.6615882665249976
+            ],
+            "target": [
+              0.11585229210487291,
+              1.2803998238140104,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": 0.07539146065526244,
+            "widthDistance": 0.609574401631369,
+            "stage": "held",
+            "scenario": "grip",
+            "elapsed": 5.3,
+            "roomReady": true,
+            "speaking": false,
+            "side": 1,
+            "driftScale": 0.8991458549405764,
+            "windowLight": 0
+          },
+          "number": 136,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-grip-05.webp",
+          "at": 8.2,
+          "delta": 34.36,
+          "bytes": 74644,
+          "pose": {
+            "camera": [
+              -0.02169190271627603,
+              1.2744725592825397,
+              0.6573605612129576
+            ],
+            "target": [
+              0.061500011651880696,
+              1.2848095554494476,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": 2.415053325042559,
+            "widthDistance": 0.6068503206409911,
+            "stage": "regrip",
+            "scenario": "grip",
+            "elapsed": 8.2,
+            "roomReady": true,
+            "speaking": false,
+            "side": 0.23194503784179799,
+            "driftScale": 0.9319781340929952,
+            "windowLight": 0
+          },
+          "number": 142,
+          "backing": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "video": {
+        "file": "mira-grip.webm",
+        "duration": 12,
+        "bytes": 608872,
+        "stream": {
+          "codec_name": "vp9",
+          "width": 390,
+          "height": 844,
+          "avg_frame_rate": "24/1"
+        },
+        "webglFrames": 288,
+        "first": {
+          "camera": [
+            -0.037885796010375776,
+            1.3132137053453046,
+            0.6554904185417201
+          ],
+          "target": [
+            0.07547917113102698,
+            1.285860969876465,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.6101532935312637,
+          "widthDistance": 0.6104054532978425,
+          "stage": "held",
+          "scenario": "grip",
+          "elapsed": 0,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9168053405243269,
+          "windowLight": 0
+        },
+        "last": {
+          "camera": [
+            -0.034766789640480536,
+            1.309314448922624,
+            0.6570967046632235
+          ],
+          "target": [
+            0.08161814206282697,
+            1.2836605720810965,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.4114157357902602,
+          "widthDistance": 0.6124753337058458,
+          "stage": "held",
+          "scenario": "grip",
+          "elapsed": 11.958333333333334,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999999496,
+          "windowLight": 0
+        }
+      }
+    },
+    "distance": {
+      "frames": [
+        {
+          "file": "mira-distance-01.webp",
+          "at": 0.2,
+          "delta": null,
+          "bytes": 77196,
+          "pose": {
+            "camera": [
+              -0.03627889932328218,
+              1.3146810135149138,
+              0.6708794806873789
+            ],
+            "target": [
+              0.08042161935711381,
+              1.2757379483514502,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": -0.5067078232463775,
+            "widthDistance": 0.6267443711432938,
+            "stage": "held",
+            "scenario": "distance",
+            "elapsed": 0.2,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9572648605974544,
+            "windowLight": 0
+          },
+          "number": 150,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-distance-02.webp",
+          "at": 2.65,
+          "delta": 30.35,
+          "bytes": 80280,
+          "pose": {
+            "camera": [
+              -0.03513960806192306,
+              1.291931553194483,
+              0.543123398779241
+            ],
+            "target": [
+              0.08098965819588366,
+              1.280929849368946,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": -0.4281351228732193,
+            "widthDistance": 0.5005760058713132,
+            "stage": "near",
+            "scenario": "distance",
+            "elapsed": 2.65,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9740648694452495,
+            "windowLight": 0
+          },
+          "number": 159,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-distance-03.webp",
+          "at": 5.75,
+          "delta": 48.88,
+          "bytes": 81376,
+          "pose": {
+            "camera": [
+              -0.06082857191899372,
+              1.337564503020871,
+              0.9101859083818878
+            ],
+            "target": [
+              0.09222989051756479,
+              1.2223373093506458,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": -0.6101832062622164,
+            "widthDistance": 0.8750866862081276,
+            "stage": "wide",
+            "scenario": "distance",
+            "elapsed": 5.75,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.97960654886887,
+            "windowLight": 0
+          },
+          "number": 160,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-distance-04.webp",
+          "at": 7.25,
+          "delta": 11.49,
+          "bytes": 80802,
+          "pose": {
+            "camera": [
+              -0.06548158467532864,
+              1.3354986824582287,
+              0.9435765992821182
+            ],
+            "target": [
+              0.09132578665507991,
+              1.2108436105673768,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": -0.76544823755971,
+            "widthDistance": 0.909580488556702,
+            "stage": "wide",
+            "scenario": "distance",
+            "elapsed": 7.25,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.986774630680029,
+            "windowLight": 0
+          },
+          "number": 167,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-distance-05.webp",
+          "at": 9.8,
+          "delta": 44.78,
+          "bytes": 76238,
+          "pose": {
+            "camera": [
+              -0.04115876442319512,
+              1.307533508621105,
+              0.6709670262253346
+            ],
+            "target": [
+              0.07868985109026524,
+              1.2775739323909614,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": -0.8899433211722423,
+            "widthDistance": 0.6269304668652282,
+            "stage": "held",
+            "scenario": "distance",
+            "elapsed": 9.8,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9914182581711678,
+            "windowLight": 0
+          },
+          "number": 174,
+          "backing": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "video": {
+        "file": "mira-distance.webm",
+        "duration": 12,
+        "bytes": 617111,
+        "stream": {
+          "codec_name": "vp9",
+          "width": 390,
+          "height": 844,
+          "avg_frame_rate": "24/1"
+        },
+        "webglFrames": 288,
+        "first": {
+          "camera": [
+            -0.03564779207180871,
+            1.30652386767974,
+            0.6544117380812328
+          ],
+          "target": [
+            0.08229925463311907,
+            1.2797911729701987,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.47789137379049323,
+          "widthDistance": 0.6101882720065605,
+          "stage": "held",
+          "scenario": "distance",
+          "elapsed": 0,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999999861,
+          "windowLight": 0
+        },
+        "last": {
+          "camera": [
+            -0.035663123474596166,
+            1.3150420098694071,
+            0.6705696424491284
+          ],
+          "target": [
+            0.09258837541343717,
+            1.285162746510139,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.47904819781900715,
+          "widthDistance": 0.628198554536424,
+          "stage": "held",
+          "scenario": "distance",
+          "elapsed": 11.958333333333334,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999999996,
+          "windowLight": 0
+        }
+      }
+    },
+    "table": {
+      "frames": [
+        {
+          "file": "mira-table-01.webp",
+          "at": 0.2,
+          "delta": null,
+          "bytes": 76322,
+          "pose": {
+            "camera": [
+              -0.0256542554333965,
+              1.317606682015692,
+              0.6687711230540649
+            ],
+            "target": [
+              0.08131801275927204,
+              1.2827839803560144,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": 0.27913552892475535,
+            "widthDistance": 0.6226890706206176,
+            "stage": "held",
+            "scenario": "table",
+            "elapsed": 0.2,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9932519586806473,
+            "windowLight": 0
+          },
+          "number": 175,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-table-02.webp",
+          "at": 2.3,
+          "delta": 45.46,
+          "bytes": 86252,
+          "pose": {
+            "camera": [
+              0.05111896543517955,
+              1.2289468762332694,
+              0.7176207347471515
+            ],
+            "target": [
+              0.03683490288584142,
+              1.2075910824240803,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": 0.016747879765559765,
+            "widthDistance": 0.6617911691468344,
+            "stage": "setting-down",
+            "scenario": "table",
+            "elapsed": 2.3,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9946938439123508,
+            "windowLight": 0
+          },
+          "number": 176,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-table-03.webp",
+          "at": 4.5,
+          "delta": 41.68,
+          "bytes": 93158,
+          "pose": {
+            "camera": [
+              0.12,
+              1.16,
+              0.74
+            ],
+            "target": [
+              -0.0011456172384406438,
+              1.1463772936941363,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": 0,
+            "widthDistance": 0.6944556047697795,
+            "stage": "table",
+            "scenario": "table",
+            "elapsed": 4.5,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9958276348507603,
+            "windowLight": 0
+          },
+          "number": 177,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-table-04.webp",
+          "at": 7.35,
+          "delta": 4.47,
+          "bytes": 92504,
+          "pose": {
+            "camera": [
+              0.12,
+              1.16,
+              0.74
+            ],
+            "target": [
+              -0.0011456172384406438,
+              1.1463772936941363,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": 0,
+            "widthDistance": 0.6944556047697795,
+            "stage": "table",
+            "scenario": "table",
+            "elapsed": 7.35,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9973977728552874,
+            "windowLight": 0
+          },
+          "number": 185,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-table-05.webp",
+          "at": 9.55,
+          "delta": 36.73,
+          "bytes": 86710,
+          "pose": {
+            "camera": [
+              0.07152315488523572,
+              1.207526617641555,
+              0.7273808403868298
+            ],
+            "target": [
+              0.027465166657345216,
+              1.1870156959277782,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": -0.059470654200519196,
+            "widthDistance": 0.6728098361585995,
+            "stage": "picking-up",
+            "scenario": "table",
+            "elapsed": 9.55,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.998311454221382,
+            "windowLight": 0
+          },
+          "number": 192,
+          "backing": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "video": {
+        "file": "mira-table.webm",
+        "duration": 12,
+        "bytes": 639933,
+        "stream": {
+          "codec_name": "vp9",
+          "width": 390,
+          "height": 844,
+          "avg_frame_rate": "24/1"
+        },
+        "webglFrames": 288,
+        "first": {
+          "camera": [
+            -0.035163095299436696,
+            1.3168276926183886,
+            0.6668528817679878
+          ],
+          "target": [
+            0.09002478215268468,
+            1.284201241105729,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.44131879914788347,
+          "widthDistance": 0.6240805525544683,
+          "stage": "held",
+          "scenario": "table",
+          "elapsed": 0,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999999996,
+          "windowLight": 0
+        },
+        "last": {
+          "camera": [
+            -0.03755087298878582,
+            1.3125205837148304,
+            0.6713253090343384
+          ],
+          "target": [
+            0.07850286100196419,
+            1.2796190703954735,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.6214874793442267,
+          "widthDistance": 0.6267153096934922,
+          "stage": "held",
+          "scenario": "table",
+          "elapsed": 11.958333333333334,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999999997,
+          "windowLight": 0
+        }
+      }
+    },
+    "walk": {
+      "frames": [
+        {
+          "file": "mira-walk-01.webp",
+          "at": 0.2,
+          "delta": null,
+          "bytes": 76442,
+          "pose": {
+            "camera": [
+              -0.0375259992482865,
+              1.3062305523641327,
+              0.6600703366086452
+            ],
+            "target": [
+              0.08466978174685261,
+              1.2805853554045843,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": -0.43123033218021783,
+            "widthDistance": 0.6165174088007239,
+            "stage": "seated",
+            "scenario": "walk",
+            "elapsed": 0.2,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.5718629309525488,
+            "windowLight": 0
+          },
+          "number": 118,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-walk-02.webp",
+          "at": 2.55,
+          "delta": 40.73,
+          "bytes": 80802,
+          "pose": {
+            "camera": [
+              -0.05278845977418336,
+              1.6140821436694404,
+              0.8687904713689749
+            ],
+            "target": [
+              0.028274682071823043,
+              1.525551469787331,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.016122643508992663,
+              0
+            ],
+            "roll": -0.20106156490312885,
+            "widthDistance": 0.8212815606306031,
+            "stage": "standing",
+            "scenario": "walk",
+            "elapsed": 2.55,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.7222951709226046,
+            "windowLight": 0
+          },
+          "number": 125,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-walk-03.webp",
+          "at": 4.45,
+          "delta": 20.32,
+          "bytes": 80590,
+          "pose": {
+            "camera": [
+              -0.19539101539976225,
+              1.6290290059012456,
+              0.7779825271103639
+            ],
+            "target": [
+              -0.12739057186943764,
+              1.533752360912826,
+              -0.055015547544466484
+            ],
+            "actor": [
+              -0.1437994091922548,
+              0,
+              -0.11134402678834954
+            ],
+            "roll": -0.1311547593782822,
+            "widthDistance": 0.8411821989196065,
+            "stage": "walking",
+            "scenario": "walk",
+            "elapsed": 4.45,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.7816336475070751,
+            "windowLight": 0.038121143367916686
+          },
+          "number": 126,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-walk-04.webp",
+          "at": 6.6,
+          "delta": 22.22,
+          "bytes": 81658,
+          "pose": {
+            "camera": [
+              -0.7757368999235,
+              1.6241459837255472,
+              0.3488089604197737
+            ],
+            "target": [
+              -0.7063658911995699,
+              1.5304792851938294,
+              -0.48785103979183464
+            ],
+            "actor": [
+              -0.7212163035099245,
+              0,
+              -0.5441795190357177
+            ],
+            "roll": -0.4080176440344124,
+            "widthDistance": 0.8447400447589163,
+            "stage": "walking",
+            "scenario": "walk",
+            "elapsed": 6.6,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.8282929970664104,
+            "windowLight": 0.47031014103278845
+          },
+          "number": 127,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-walk-05.webp",
+          "at": 8.4,
+          "delta": 40.91,
+          "bytes": 87596,
+          "pose": {
+            "camera": [
+              -0.8234699309458284,
+              1.489097270228075,
+              0.2594982424532132
+            ],
+            "target": [
+              -0.8591196956311086,
+              1.3803570142870731,
+              -0.5236715207561169
+            ],
+            "actor": [
+              -0.77,
+              -0.13833686250000013,
+              -0.58
+            ],
+            "roll": -0.60501961292769,
+            "widthDistance": 0.791486087679113,
+            "stage": "sitting",
+            "scenario": "walk",
+            "elapsed": 8.4,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.8921033129043227,
+            "windowLight": 0.47031014103278845
+          },
+          "number": 135,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-walk-06.webp",
+          "at": 10.7,
+          "delta": 43.62,
+          "bytes": 86770,
+          "pose": {
+            "camera": [
+              -0.8093775271120347,
+              1.277450700424669,
+              0.13977073168745818
+            ],
+            "target": [
+              -0.6782206556916792,
+              1.2282527096461993,
+              -0.5236715207561169
+            ],
+            "actor": [
+              -0.77,
+              -0.34,
+              -0.58
+            ],
+            "roll": -0.2903863988565877,
+            "widthDistance": 0.6780694577584353,
+            "stage": "seated",
+            "scenario": "walk",
+            "elapsed": 10.7,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.91515809759078,
+            "windowLight": 0.5018235621331628
+          },
+          "number": 136,
+          "backing": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "video": {
+        "file": "mira-walk.webm",
+        "duration": 12,
+        "bytes": 622399,
+        "stream": {
+          "codec_name": "vp9",
+          "width": 390,
+          "height": 844,
+          "avg_frame_rate": "24/1"
+        },
+        "webglFrames": 288,
+        "first": {
+          "camera": [
+            -0.0362944017675279,
+            1.3072898020976413,
+            0.6618027963923446
+          ],
+          "target": [
+            0.08597834342930882,
+            1.2801315992936153,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.24445884922351852,
+          "widthDistance": 0.6182938952665722,
+          "stage": "seated",
+          "scenario": "walk",
+          "elapsed": 0,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.35858598808187675,
+          "windowLight": 0
+        },
+        "last": {
+          "camera": [
+            -0.8040932483447987,
+            1.2691517696415118,
+            0.141721407262895
+          ],
+          "target": [
+            -0.6852632202863228,
+            1.2284015417428717,
+            -0.5236715207561169
+          ],
+          "actor": [
+            -0.77,
+            -0.34,
+            -0.58
+          ],
+          "roll": 0.07100601702703607,
+          "widthDistance": 0.677147624451185,
+          "stage": "seated",
+          "scenario": "walk",
+          "elapsed": 11.958333333333334,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999988482288,
+          "windowLight": 0.5018235621331628
+        }
+      }
+    },
+    "show": {
+      "frames": [
+        {
+          "file": "mira-show-01.webp",
+          "at": 0.2,
+          "delta": null,
+          "bytes": 76396,
+          "pose": {
+            "camera": [
+              -0.03937634596434427,
+              1.3063333252075113,
+              0.6582018680572029
+            ],
+            "target": [
+              0.08009280831190212,
+              1.2802539028957713,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": -0.7591661259987417,
+            "widthDistance": 0.6141698390943872,
+            "stage": "held",
+            "scenario": "show",
+            "elapsed": 0.2,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9998600296458985,
+            "windowLight": 0
+          },
+          "number": 224,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-show-02.webp",
+          "at": 3.35,
+          "delta": 47.39,
+          "bytes": 45722,
+          "pose": {
+            "camera": [
+              -0.08234594509732482,
+              1.3540395756633692,
+              0.8016878135851452
+            ],
+            "target": [
+              -0.5509810627747269,
+              1.4012740705482787,
+              -0.8840377765682093
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": 0.16453200758291575,
+            "widthDistance": 1.7502916146532326,
+            "stage": "turning",
+            "scenario": "show",
+            "elapsed": 3.35,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9999120289690224,
+            "windowLight": 0
+          },
+          "number": 232,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-show-03.webp",
+          "at": 5.4,
+          "delta": 28.86,
+          "bytes": 41158,
+          "pose": {
+            "camera": [
+              -0.12044450288195344,
+              1.3858055123388944,
+              0.8098484562259176
+            ],
+            "target": [
+              -1.02,
+              1.52,
+              -1.58
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": -0.367454470338827,
+            "widthDistance": 2.5570654854030086,
+            "stage": "showing",
+            "scenario": "show",
+            "elapsed": 5.4,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9999429937213801,
+            "windowLight": 0
+          },
+          "number": 239,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-show-04.webp",
+          "at": 6.8,
+          "delta": 2.26,
+          "bytes": 41052,
+          "pose": {
+            "camera": [
+              -0.12575252205213105,
+              1.38536237079966,
+              0.8168844973304793
+            ],
+            "target": [
+              -1.02,
+              1.52,
+              -1.58
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": -0.7679774510264654,
+            "widthDistance": 2.561808177158469,
+            "stage": "showing",
+            "scenario": "show",
+            "elapsed": 6.8,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.99996300948927,
+            "windowLight": 0
+          },
+          "number": 246,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-show-05.webp",
+          "at": 8.8,
+          "delta": 27.03,
+          "bytes": 44322,
+          "pose": {
+            "camera": [
+              -0.09909185436051338,
+              1.3543768739252586,
+              0.8160949061336857
+            ],
+            "target": [
+              -0.5891845365308594,
+              1.4146181368099178,
+              -0.9441631139895635
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": -0.8966585194130593,
+            "widthDistance": 1.8282035292272805,
+            "stage": "returning",
+            "scenario": "show",
+            "elapsed": 8.8,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9999767336626534,
+            "windowLight": 0
+          },
+          "number": 254,
+          "backing": [
+            1170,
+            2532
+          ]
+        },
+        {
+          "file": "mira-show-06.webp",
+          "at": 10.8,
+          "delta": 48.25,
+          "bytes": 77714,
+          "pose": {
+            "camera": [
+              -0.041417967485589215,
+              1.3120801403666909,
+              0.6793756921055514
+            ],
+            "target": [
+              0.09273460479051224,
+              1.2733333413086003,
+              0.05632847924388305
+            ],
+            "actor": [
+              0,
+              -0.3,
+              0
+            ],
+            "roll": -0.7953301829675555,
+            "widthDistance": 0.6385029808389587,
+            "stage": "held",
+            "scenario": "show",
+            "elapsed": 10.8,
+            "roomReady": true,
+            "speaking": false,
+            "side": -1,
+            "driftScale": 0.9999817050886759,
+            "windowLight": 0
+          },
+          "number": 255,
+          "backing": [
+            1170,
+            2532
+          ]
+        }
+      ],
+      "video": {
+        "file": "mira-show.webm",
+        "duration": 12,
+        "bytes": 655176,
+        "stream": {
+          "codec_name": "vp9",
+          "width": 390,
+          "height": 844,
+          "avg_frame_rate": "24/1"
+        },
+        "webglFrames": 288,
+        "first": {
+          "camera": [
+            -0.030716167279816294,
+            1.3112959210011792,
+            0.6722668810743923
+          ],
+          "target": [
+            0.08146048312358209,
+            1.2774531837314824,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.10577786675834425,
+          "widthDistance": 0.6269840880047545,
+          "stage": "held",
+          "scenario": "show",
+          "elapsed": 0,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999999998,
+          "windowLight": 0
+        },
+        "last": {
+          "camera": [
+            -0.03976386731067142,
+            1.3149088563465527,
+            0.6605012841383321
+          ],
+          "target": [
+            0.08001314763727095,
+            1.2848734289941801,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.7884679599955946,
+          "widthDistance": 0.616663148226084,
+          "stage": "held",
+          "scenario": "show",
+          "elapsed": 11.958333333333334,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999999998,
+          "windowLight": 0
+        }
+      }
+    }
+  }
+}

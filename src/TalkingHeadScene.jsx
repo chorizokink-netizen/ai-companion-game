@@ -750,7 +750,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
              const walkLight=roomLayout?.[meterRoom.daylight?'dayLight':'eveningLight'];
              if(phoneState&&walkLight){
                const distance=Math.hypot(walkLight[0]-phoneState.x,walkLight[2]-phoneState.z);
-               windowLight=Math.min(.65,Math.max(0,1.30-distance)*.74);
+               windowLight=Math.min(.65,Math.max(0,(meterRoom.daylight?2.05:1.30)-distance)*.74);
                survey.exposure+=windowLight*(meterRoom.daylight?.10:.042);
                survey.warmth+=windowLight*(meterRoom.daylight?-.034:.052);
              }else windowLight=0;
