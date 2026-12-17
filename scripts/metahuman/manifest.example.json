@@ -1,0 +1,19 @@
+{
+  "headLod": 2,
+  "donor": "./mira-canonical-rig.glb",
+  "meshes": [
+    {
+      "object": "MH_FaceMesh",
+      "name": "MH_Face_Web",
+      "morph": true,
+      "source": "obj",
+      "cache": "./mira-lod2-poses",
+      "cacheToWorld": [[0,0.01,0,0],[-0.01,0,0,0],[0,0,0.01,0],[0,0,0,1]],
+      "bind": "transfer",
+      "maxErrorMeters": 0.0012,
+      "maxBindMeters": 0.045
+    },
+    { "object": "MH_VisibleBody", "name": "MH_Body_Web", "bind": "transfer" },
+    { "object": "MH_HairCards", "name": "MH_Hair_Web", "bind": "Head" }
+  ]
+}

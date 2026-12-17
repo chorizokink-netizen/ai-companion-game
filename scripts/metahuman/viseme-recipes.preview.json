@@ -1,0 +1,17 @@
+{
+  "viseme_sil": {},
+  "viseme_PP": {"mouthClose":0.86,"mouthPressLeft":0.55,"mouthPressRight":0.55},
+  "viseme_FF": {"jawOpen":0.14,"mouthRollLower":0.67,"mouthUpperUpLeft":0.28,"mouthUpperUpRight":0.28},
+  "viseme_TH": {"jawOpen":0.24,"tongueOut":0.45,"mouthStretchLeft":0.11,"mouthStretchRight":0.11},
+  "viseme_DD": {"jawOpen":0.18,"tongueOut":0.11,"mouthUpperUpLeft":0.23,"mouthUpperUpRight":0.23},
+  "viseme_kk": {"jawOpen":0.33,"mouthFunnel":0.20,"mouthLowerDownLeft":0.14,"mouthLowerDownRight":0.14},
+  "viseme_CH": {"jawOpen":0.21,"mouthFunnel":0.37,"mouthPucker":0.26},
+  "viseme_SS": {"jawOpen":0.15,"mouthStretchLeft":0.37,"mouthStretchRight":0.37},
+  "viseme_nn": {"jawOpen":0.15,"mouthClose":0.17,"tongueOut":0.06,"mouthStretchLeft":0.11,"mouthStretchRight":0.11},
+  "viseme_RR": {"jawOpen":0.22,"mouthFunnel":0.30,"mouthPucker":0.23,"mouthRollLower":0.12},
+  "viseme_aa": {"jawOpen":0.78,"mouthLowerDownLeft":0.27,"mouthLowerDownRight":0.27},
+  "viseme_E": {"jawOpen":0.39,"mouthStretchLeft":0.36,"mouthStretchRight":0.36},
+  "viseme_I": {"jawOpen":0.24,"mouthStretchLeft":0.52,"mouthStretchRight":0.52,"mouthSmileLeft":0.18,"mouthSmileRight":0.18},
+  "viseme_O": {"jawOpen":0.43,"mouthFunnel":0.66,"mouthPucker":0.27},
+  "viseme_U": {"jawOpen":0.17,"mouthFunnel":0.43,"mouthPucker":0.77}
+}

@@ -1,0 +1,6 @@
+{
+  "mode": "sequence",
+  "lod": 2,
+  "out": "mira-lod2-poses",
+  "faceComponent": "Face"
+}

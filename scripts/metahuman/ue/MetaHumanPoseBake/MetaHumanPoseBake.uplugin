@@ -1,0 +1,10 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1",
+  "FriendlyName": "MetaHuman Pose Bake",
+  "Description": "Local editor-only bridge from a posed skeletal component to model-space vertex samples.",
+  "Category": "Editor",
+  "CanContainContent": false,
+  "Modules": [{"Name":"MetaHumanPoseBake","Type":"Editor","LoadingPhase":"Default"}]
+}

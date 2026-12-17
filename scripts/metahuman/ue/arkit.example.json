@@ -1,0 +1,10 @@
+{
+  "mode": "clips",
+  "lod": 2,
+  "out": "mira-lod2-arkit",
+  "faceComponent": "Face",
+  "arkitOnly": true,
+  "arkitClip": "/Game/MetaHumans/Common/Face/ARKit/AS_MetaHuman_ARKit_Mapping",
+  "arkitPoseAsset": "/Game/MetaHumans/Common/Face/ARKit/PA_MetaHuman_ARKit_Mapping",
+  "names": { "neutral": "default" }
+}
