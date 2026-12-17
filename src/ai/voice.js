@@ -231,7 +231,7 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale
   return true;
 }
 
-export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave,companion,rateScale=1,volume=1,signal}={}){
+export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave,companion,rateScale=1,volume=1,signal,waitFor}={}){
   if(signal?.aborted)return false;
   const handlers={onStart,onEnd,onError,onAudioClock,onBoundary,companion,rateScale,volume};
   const plugin=nativePlugin('CompanionSpeech');
@@ -243,10 +243,10 @@ export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBounda
   if(wave)return speakWave(wave,fallback,handlers)||fallback();
   // Native platforms and non-Ukrainian locales retain their existing speech path.
   if(plugin?.speak||lang!=='uk'||!hasLocalPiper())return fallback();
-  return speakLocalStream(line,fallback,{...handlers,signal});
+  return speakLocalStream(line,fallback,{...handlers,signal,waitFor});
 }
 
-function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rateScale,volume,companion,signal}){
+function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rateScale,volume,companion,signal,waitFor}){
   let ctx;
   try{ctx=voiceContext()}catch{}
   if(!ctx)return fallback();
@@ -285,6 +285,10 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
 
   void (async()=>{
     try{
+      // The worker is already synthesizing. Hold only the output so the
+      // optional recorded backchannel and the reply cannot overlap.
+      if(waitFor)await waitFor;
+      if(playback!==task)return;
       if(ctx.state!=='running'){
         let deadline;
         try{
