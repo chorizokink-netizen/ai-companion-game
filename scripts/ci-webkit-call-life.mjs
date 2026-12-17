@@ -30,6 +30,12 @@ try{
   page.on('pageerror',error=>errors.push(String(error)));
   await page.addInitScript(()=>{
     window.callLifeSpeech=[];
+    class Recognition{
+      constructor(){window.callLifeMic=this}
+      start(){this.onstart?.()}
+      abort(){}
+    }
+    Object.defineProperty(window,'webkitSpeechRecognition',{configurable:true,value:Recognition});
     Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class {constructor(text){this.text=text}}});
     let current,job;
     Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
@@ -94,11 +100,22 @@ try{
   await surface.tap();
   const get=()=>page.evaluate(()=>callLifeSpeech);
   const recentNudges=rows=>rows.slice(1); // The only first utterance is the reloaded greeting.
-  // Browser timers run at real speed. The first idle prompt follows the
-  // completed opening speech, not page navigation or the first pointer event.
+  await expect.poll(async()=>(await get()).length).toBe(1);
+  await expect(active).not.toHaveAttribute('data-call-phase','speaking');
+  if(!await button('Увімкнути мікрофон').isVisible())await surface.tap();
+  await button('Увімкнути мікрофон').tap();
+  await button('Дозволити мікрофон').tap();
+  await expect(active).toHaveAttribute('data-call-phase','listening');
+  // A noise can produce start/end without any result. It must not pin the
+  // pending turn or permanently silence idle prompts.
+  const quietAt=await page.evaluate(()=>{
+    callLifeMic.onspeechstart();
+    callLifeMic.onspeechend();
+    return performance.now();
+  });
   await expect.poll(async()=>recentNudges(await get()).length,{timeout:20000}).toBe(1);
   const before=await get(),first=recentNudges(before)[0];
-  expect(first.at-before[0].at).toBeGreaterThanOrEqual(15000);
+  expect(first.at-quietAt).toBeGreaterThanOrEqual(15000);
   await expect.poll(async()=>recentNudges(await get()).length,{timeout:46000}).toBe(2);
   const second=recentNudges(await get())[1];
   expect(second.at-first.at).toBeGreaterThanOrEqual(40000);
@@ -106,5 +123,5 @@ try{
   await submit('Давай трохи помовчимо.');
   await expect(caption).not.toBeEmpty();
   expect(errors).toEqual([]);
-  console.log(JSON.stringify({browserRecall:true,idleAfterMs:Math.round(first.at-before[0].at),nudgeGapMs:Math.round(second.at-first.at),viewport:page.viewportSize(),errors}));
+  console.log(JSON.stringify({browserRecall:true,idleAfterMs:Math.round(first.at-quietAt),noFinalRegression:true,nudgeGapMs:Math.round(second.at-first.at),viewport:page.viewportSize(),errors}));
 }finally{await browser?.close();server?.kill()}
