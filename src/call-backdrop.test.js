@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {callBackdrop,callRoomLighting} from './call-backdrop.js';
+import {callBackdrop,callRooms,callRoomLighting,validCallRoom} from './call-backdrop.js';
 import profiles from '../public/backgrounds/lighting.json' with {type:'json'};
 
 test('calls select their own room and one local-time lighting preset',()=>{
@@ -19,8 +19,14 @@ test('calls select their own room and one local-time lighting preset',()=>{
  }
 });
 
-test('all four room profiles define a real light rig, with independent Marko fill',()=>{
- assert.deepEqual(Object.keys(profiles).sort(),['marko-day','marko-evening','mira-day','mira-evening']);
+test('each selectable room has two distinct assets and a dedicated light rig',()=>{
+ const ids=Object.entries(callRooms).flatMap(([gender,rooms])=>rooms.flatMap(({id})=>[12,19].map(hour=>callBackdrop(gender,hour,id).id)));
+ assert.equal(new Set(ids).size,8);
+ assert.deepEqual(Object.keys(profiles).sort(),ids.sort());
+ assert.equal(callBackdrop('female',12,'kitchen').large,'backgrounds/mira-kitchen-day@3x.webp');
+ assert.equal(callBackdrop('male',19,'loggia').regular,'backgrounds/marko-loggia-evening.webp');
+ assert.equal(validCallRoom('female','loggia'),'default');
+ assert.equal(validCallRoom('male','../../remote'),'default');
  for(const {fallback,exposure,fill,front,rim} of Object.values(profiles)){
    assert.match(fallback,/^#[a-f0-9]{6}$/i);
    assert(exposure>1&&exposure<2);

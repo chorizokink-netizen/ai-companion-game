@@ -1,4 +1,4 @@
-import {callBackdrop} from './call-backdrop.js';
+import {callBackdrop,callRooms,savedCallRoom} from './call-backdrop.js';
 import {callHairstyle,callHairstyles,savedHair} from './call-hair-catalog.js';
 import {callTops,savedTop,validTop} from './call-top-options.js';
 
@@ -7,7 +7,7 @@ const genderFor=avatar=>avatar?.gender==='male'?'male':'female';
 let embedded,versions;
 
 // Keep the existing inline cast portrait for daylight and offline fallback.
-// The wardrobe assets are authored against the default evening rooms only.
+// The full wardrobe matrix is for the default evening rooms.
 export function portraitSource(avatar){
   const gender=genderFor(avatar);
   if(!embedded){
@@ -16,20 +16,26 @@ export function portraitSource(avatar){
   return embedded?.[gender]??new URL('avatars/'+castFor(gender)+'-poster.webp',document.baseURI).href;
 }
 
-export function callPosterPath(gender,top,hair,hour=19){
-  if(callBackdrop(gender,hour).variant!=='evening')return null;
+export function callPosterPath(gender,top,hair,hour=19,room){
+  const backdrop=callBackdrop(gender,hour,room);
   const outfit=validTop(gender,top);
   const style=callHairstyle(gender,hair)?.id??'default';
+  if(backdrop.room!=='default')
+    return outfit==='tee'&&style==='default'?'posters/'+backdrop.id+'-tee-default.webp':null;
+  if(backdrop.variant!=='evening')return null;
   return 'posters/'+castFor(gender)+'-'+outfit+'-'+style+'.webp';
 }
 
-export const callPosterFiles=Object.keys(callTops).flatMap(gender=>
-  Object.keys(callTops[gender]).flatMap(outfit=>
-    [null,...callHairstyles[gender].map(hair=>hair.id)].map(hair=>callPosterPath(gender,outfit,hair))));
+export const callPosterFiles=Object.keys(callTops).flatMap(gender=>[
+  ...Object.keys(callTops[gender]).flatMap(outfit=>
+    [null,...callHairstyles[gender].map(hair=>hair.id)].map(hair=>callPosterPath(gender,outfit,hair))),
+  ...callRooms[gender].filter(({id})=>id!=='default').flatMap(({id})=>
+    [12,19].map(hour=>callPosterPath(gender,'tee',null,hour,id))),
+]);
 
-export function wardrobePortrait(avatar,top,hair,hour=new Date().getHours()){
+export function wardrobePortrait(avatar,top,hair,hour=new Date().getHours(),room){
   const gender=genderFor(avatar);
-  const path=callPosterPath(gender,top,hair,hour);
+  const path=callPosterPath(gender,top,hair,hour,room);
   if(!path)return portraitSource(avatar);
   if(!versions){
     try{versions=JSON.parse(document.getElementById('boot-plan').textContent).callPosters}catch{}
@@ -40,7 +46,7 @@ export function wardrobePortrait(avatar,top,hair,hour=new Date().getHours()){
 export function savedWardrobePortrait(avatar){
   if(!avatar)return portraitSource(avatar);
   const gender=genderFor(avatar);
-  return wardrobePortrait(avatar,savedTop(gender),savedHair(gender));
+  return wardrobePortrait(avatar,savedTop(gender),savedHair(gender),new Date().getHours(),savedCallRoom(gender));
 }
 
 export function fallbackPortrait(img,avatar){

@@ -23,3 +23,30 @@ python assets-src/call-backgrounds/encode_backgrounds.py "$WORK/mira" "$WORK/mar
 ```
 
 The Blender scripts also save editable room scenes to the work folders. The WebP encoding step only sizes and compresses Cycles pixels. Revised files use `-v3` paths in addition to the build’s content revision, and the accepted Marko day keeps its original path and bytes. See [the in-game review](../../status/review/backgrounds/README.md).
+
+## Optional call rooms
+
+`mira_kitchen.py` models Mira’s kitchen, with a planted window, ceramic kettle,
+cup shelves and a warm table pendant. `marko_loggia.py` models Marko’s enclosed
+loggia, with a squash-shaped beanbag, festoon lights, glazing and modeled city
+silhouettes and windows. Both use project-authored Blender geometry and materials
+with no imported pictures, third-party textures, or generated imagery.
+
+Each camera matches the existing call backdrop for that companion, with a
+face-plane focus and f/1.8 aperture. Daylight and evening light are separate
+Cycles renders. The in-game portrait direction, fill, rim and exposure are in
+`public/backgrounds/lighting.json`.
+
+```sh
+WORK=/tmp/rooms-2
+mkdir -p "$WORK"
+blender -b -t 4 --python-exit-code 1 -P assets-src/call-backgrounds/mira_kitchen.py -- "$WORK"
+blender -b -t 4 --python-exit-code 1 -P assets-src/call-backgrounds/marko_loggia.py -- "$WORK"
+python assets-src/call-backgrounds/encode_rooms2.py "$WORK" public/backgrounds
+```
+
+The room picker preserves the current call and saves the room independently
+per companion. It keeps the old backdrop and portrait lighting until the selected
+image decodes. Only the active size and room are fetched. The optional rooms each
+have one default-outfit/default-hairstyle startup poster per lighting variant; any
+other wardrobe selection uses the existing inline fallback, not an incorrect poster.
