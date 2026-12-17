@@ -2,7 +2,8 @@ import {preloadSelection} from './startup-preloads.js';
 import {fallbackPortrait,posterBackdrop,portraitSource,savedWardrobePortrait} from './call-poster.js';
 import {registerPwa} from './pwa.js';
 import {isNightCall} from './night-call.js';
-import {callOptions} from './call-experience.js';
+import {callOptions,isCallMuted,readCallOutput} from './call-experience.js';
+import {isIPhoneHomeScreen} from './incoming-call.js';
 
 const copy={
   uk:['Як на пристрої','Мова інтерфейсу','ПЕРЕД ТИМ ЯК УВІЙТИ','Тихий вечір починається тут.','Відеорозмова з віртуальним компаньйоном. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.','Мені є 18','Мені немає 18','Гру можна відкрити, лише якщо тобі є 18 років.','Завантажуємо 3D-сцену','Оновлено','Не вдалося завантажити гру. Онови сторінку.'],
@@ -31,8 +32,12 @@ async function start(){
   $('entry-splash').dataset.callLight=isNightCall(new Date().getHours())?'night':'normal';
   $('entry-splash').hidden=false;
   const previous=read('avatar',null);
-  const {rocketbox}=callOptions(location.search);
+  const {rocketbox,language}=callOptions(location.search);
   const saved=previous?{gender:previous.gender==='male'?'male':'female',hair:previous.gender==='male'?'crop':'bob',outfit:'sport',rocketbox}:null;
+  // This is after the age gate, but before React, avatar selection and Answer.
+  // The graph is shared between both Piper speakers, so a first caller can prime it without picking a cast.
+  if(isIPhoneHomeScreen()&&!isCallMuted(readCallOutput(window.localStorage)))
+    void import('./ai/local-piper.js').then(voice=>voice.prepareIncomingPiper(saved?.gender,language),()=>{});
   const portrait=$('entry-portrait');
   const posterAvatar=saved??{rocketbox};
   portrait.onerror=()=>fallbackPortrait(portrait,posterAvatar);

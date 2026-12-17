@@ -101,6 +101,16 @@ export function prefetchLocalGreeting(companion,lang='uk',night=false){
   }catch{}
 }
 
+/** Start the shared ONNX session before the incoming screen; do not delay Answer. */
+export function prepareIncomingPiper(companion,lang='uk'){
+  if(lang!=='uk'||!hasLocalPiper())return;
+  if(companion==='male'||companion==='female'){warmLocalPiper(companion,lang);return}
+  try{
+    const base=baseUrl();
+    getWorker().postMessage({type:'prepare',baseUrl:base.href,voiceCache:firstVisitVoiceCache(base)});
+  }catch{}
+}
+
 /** Load one same-origin voice session asynchronously; never request or record speech here. */
 export function warmLocalPiper(companion,lang='uk'){
   if(lang!=='uk'||!hasLocalPiper())return;

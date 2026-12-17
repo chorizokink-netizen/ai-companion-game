@@ -72,6 +72,11 @@ function loadEngine(baseUrl,voiceCache){
 
 self.onmessage=({data})=>{
   const {id,type,gender,text,baseUrl,voiceCache}=data??{};
+  if(type==='prepare'){
+    // The session has one shared graph and does not need a selected speaker.
+    try{void loadEngine(baseUrl,voiceCache).catch(()=>{})}catch{}
+    return;
+  }
   if(type==='prefetch'){
     // A regular Safari tab has no ring. Fetch early, but don't initialize
     // ONNX or run inference while the 3D scene prepares its first frame.

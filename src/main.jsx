@@ -98,9 +98,4 @@ function App(){
    {notice&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
  </>;
 }
-export function mountGame(){
- const cast=read('avatar',null)?.gender;
- if(isIPhoneHomeScreen()&&read('age',false)&&!read('ageDenied',false)&&['female','male'].includes(cast)&&
-   !isCallMuted(readCallOutput(window.localStorage)))warmLocalPiper(cast,callOptions(location.search).language);
- createRoot(document.getElementById('root')).render(<App/>);
-}
+export function mountGame(){createRoot(document.getElementById('root')).render(<App/>);}
