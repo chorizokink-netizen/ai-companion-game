@@ -26,5 +26,5 @@ test('duration and contextual farewell contain no raw transcript',()=>{
  assert.equal(callDuration(65022),'01:05');
  assert.equal(callDuration(-1),'00:00');
  assert.equal(callFarewell('uk','female',farewellTopic('Завтра у мене співбесіда в компанії')),'Удачі завтра на співбесіді!');
- assert.equal(callFarewell('uk','male',farewellTopic('Зустрінуся з Олею')),'Радий був почути тебе. Бережи себе.');
+ assert.equal(callFarewell('uk','male',farewellTopic('Зустрінуся з Олею')),'Ще почуємось, бережи себе.');
 });

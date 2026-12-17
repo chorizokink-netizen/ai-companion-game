@@ -143,7 +143,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const video=useRef(null),stream=useRef(null),version=useRef(0),generation=useRef(0),mounted=useRef(false);
  const current=useRef(null),controller=useRef(null),title=useRef(null),request=useRef(null),queued=useRef(null);
  const call=useRef(null),visemeRef=useRef(null),captionRef=useRef(null),picture=useRef(null),check=useRef(null),dialog=useRef(null),settingsButton=useRef(null);
- const head=useRef(null),browserSpeech=useRef(null);
+ const head=useRef(null),browserSpeech=useRef(null),serverSpeechEnd=useRef(null);
  const callConfig=useRef(config);callConfig.current=config;
  current.current={t,language,safety,onUnderage};
  const portrait=portraitSource(avatar);
@@ -181,6 +181,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    outputRef.current=value;saveCallOutput(window.localStorage,value);setOutput(value);
    if(isCallMuted(value)){
      controller.current?.interrupt();head.current?.stop();stopSpeech();stopDecline();
+     serverSpeechEnd.current?.();
      captionTiming.current=null;setSpokenCaption(null);
      if(captionRef.current&&!captionRef.current.crisis)captionBegin(captionRef.current.text);
    }
@@ -227,9 +228,20 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  }
  function speakFromServer(text,lang,opts){
    if(!audioAllowed.current||isCallMuted(outputRef.current))return false;
+   if(opts.signal?.aborted)return false;
    const profile=speechProfile();
+   let done=false;
+   const finish=()=>{
+     if(done)return;
+     done=true;
+     if(serverSpeechEnd.current===finish)serverSpeechEnd.current=null;
+     opts.signal?.removeEventListener('abort',finish);
+     opts.onEnd?.();
+   };
+   serverSpeechEnd.current=finish;
+   opts.signal?.addEventListener('abort',finish,{once:true});
    const playWithoutHead=(wave)=>{
-     if(opts.signal?.aborted)return;
+     if(done||opts.signal?.aborted)return;
      // Playing the real server WAV need not wait for the renderer to finish loading.
      const item={text,lang,at:null};
      const spoken=speakLine(text,lang,{...opts,...profile,companion:avatar.gender,wave,
@@ -248,18 +260,17 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        onEnd(){
          captionEnd(item.caption);
          if(browserSpeech.current===item)browserSpeech.current=null;
-         try{head.current?.browserEnd()}finally{opts.onEnd?.()}
+         try{head.current?.browserEnd()}finally{finish()}
        },
-       onError(){if(!item.caption)captionBegin(text);opts.onEnd?.()}
+       onError(){if(!item.caption)captionBegin(text);finish()}
      });
-     if(!spoken){captionBegin(text);opts.onEnd?.()}
+     if(!spoken){captionBegin(text);finish()}
    };
-   if(opts.signal?.aborted)return false;
    let sceneCaption;
    if(profile.volume!==1||profile.rateScale!==1||!head.current?.audio(text,lang,{...opts,
      onStart:()=>{sceneCaption=captionBegin(text);opts.onStart?.()},
      onAudioClock:(clock,durationMs)=>{if(sceneCaption)Object.assign(sceneCaption,{clock,durationMs});},
-     onEnd:()=>{if(sceneCaption)captionEnd(sceneCaption);opts.onEnd?.()},
+     onEnd:()=>{if(sceneCaption)captionEnd(sceneCaption);finish()},
      onError:()=>playWithoutHead(opts.wave)}))
      playWithoutHead(opts.wave);
    return true;

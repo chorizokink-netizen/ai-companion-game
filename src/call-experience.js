@@ -35,7 +35,7 @@ export function farewellTopic(message){
  return '';
 }
 export function callFarewell(lang,gender,topic){
- const generic=lang==='en'?'It was good to talk. Take care.':gender==='male'?'Радий був почути тебе. Бережи себе.':'Рада була почути тебе. Бережи себе.';
+ const generic=lang==='en'?'I’m glad we got to talk.':gender==='male'?'Ще почуємось, бережи себе.':'Було тепло з тобою поговорити.';
  const uk={interviewTomorrow:'Удачі завтра на співбесіді!',interview:'Удачі на співбесіді!',exam:'Нехай іспит пройде спокійно!',rest:'Сподіваюся, вдасться трохи відпочити.'};
  const en={interviewTomorrow:'Good luck with your interview tomorrow!',interview:'Good luck with your interview!',exam:'I hope your exam goes smoothly!',rest:'I hope you get some rest.'};
  return (lang==='en'?en:uk)[topic]??generic;
