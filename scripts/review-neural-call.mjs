@@ -54,7 +54,7 @@ try{
      await button('Мені є 18').tap();await button(name).tap();
      await phase('listen');
      await shot('listen');
-     if(process.env.NEURAL_IDLE_ONLY){console.log('Real WebKit idle video decoded',gender);break;}
+     if(process.env.NEURAL_IDLE_ONLY){console.log('Real WebKit idle video decoded',gender);continue;}
      await expect(main).toHaveAttribute('data-call-light',hour===23?'night':'normal');
      await expect(button('Скинь фото')).toHaveCount(0);
      await surface.tap();await phase('speak');
@@ -76,7 +76,7 @@ try{
      await phase('listen');
      await say('скинь фото');
      const card=page.locator('[data-call-photo-peek=selfie]');
-     await expect(card).toBeVisible({timeout:9000});await shot('photo');
+     await expect(card).toBeVisible({timeout:9000});await phase('listen');await shot('photo');
      await card.tap();
      await expect(page.locator('[data-photo-full=selfie]')).toBeVisible();
      const v=await page.locator('[data-photo-full=selfie]').boundingBox();
