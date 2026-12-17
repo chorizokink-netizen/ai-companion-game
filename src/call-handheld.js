@@ -16,7 +16,8 @@ export function handheldRoom(gender){
 }
 
 export function wantsRoomTour(text){
- return /(?:^|[^\p{L}])(?:покаж(?:и|іть)[, ]+(?:(?:мені|нам|свою|свою́|свій|будь ласка)\s+){0,3}(?:кухню|лоджію|балкон|кімнату|що\s+(?:[ву]\s+тебе|там|позаду))|що\s+(?:там\s+)?(?:[ву]\s+тебе\s+)?позаду|show\s+(?:me\s+)?(?:(?:your|the)\s+)?(?:room|kitchen|balcony|loggia|what(?:'s| is) behind you)|pokaż\s+(?:mi\s+)?(?:kuchnię|balkon|pokój|loggię|co masz za sobą))(?=$|[^\p{L}])/iu.test(text);
+ const direct=text.replace(/«[^»]*»|“[^”]*”|"[^"]*"|„[^”]*”/gu,' ').replace(/,\s*/gu,' ');
+ return /(?:^|[^\p{L}])(?:покаж(?:и|іть)[, ]+(?:(?:мені|нам|свою|свою́|свій|будь ласка)\s+){0,3}(?:кухню|лоджію|балкон|кімнату|що\s+(?:[ву]\s+тебе|там|позаду))|що\s+(?:там\s+)?(?:[ву]\s+тебе\s+)?позаду|show\s+(?:me\s+)?(?:(?:your|the)\s+)?(?:room|kitchen|balcony|loggia|what(?:'s| is) behind you)|pokaż\s+(?:mi\s+)?(?:kuchnię|balkon|pokój|loggię|co masz za sobą))(?=$|[^\p{L}])/iu.test(direct);
 }
 
 export const handheldRoomLine={
@@ -83,13 +84,18 @@ const auto=Object.freeze([
  [8,'distance'],[24,'grip'],[44,'table'],[70,'walk'],[96,'show'],[123,'return'],
 ]);
 export function createHandheldStory(){
- let last,life=0,index=0,event=null,quiet=0,travel=false,drift=1,pace=1,after=-Infinity,requested=false;
+ let last,life=0,index=0,event=null,quiet=0,travel=false,drift=1,pace=1,after=-Infinity,requested=null;
  const sample={};
  return {
-   reset(){last=undefined;quiet=0;drift=1;pace=1;},
-   show(){
-     if(event?.name==='show')return true;
-     requested=true;
+   reset(){last=undefined;quiet=0;drift=1;pace=1;requested=null;if(event)event.onPoint=null;},
+   cancelTour(){
+     requested=null;
+     if(event?.name==='show')event.onPoint=null;
+   },
+   show(onPoint){
+     if(event?.name==='show'&&event.elapsed<7.7){
+       if(!event.pointed){event.onPoint=onPoint;event.manual=true;}
+     }else requested=onPoint;
      return true;
    },
    tick(now,{speaking,reduced,spatial,locomotion=true,swiping=false,override,at},layout){
@@ -105,9 +111,15 @@ export function createHandheldStory(){
      }
      if(event?.override)event=null;
      if(!event&&index===auto.length&&life>=Math.max(after+57,182)){index=0;life=0;after=-Infinity}
+     if(requested&&spatial&&!reduced&&(!event||['grip','distance'].includes(event.name))){
+       // Handheld adjustments are safe to ease out of; a seated/standing
+       // transition or the tabletop pickup must finish before changing aim.
+       const entry=event?{side:sample.side,regrip:sample.regrip,near:sample.near,wide:sample.wide}:null;
+       event={name:'show',elapsed:0,manual:true,onPoint:requested,entry};
+       requested=null;pace=1;
+     }
      if(!event&&!reduced){
-       if(requested&&spatial){event={name:'show',elapsed:0,manual:true};requested=false}
-       else if(index<auto.length&&life>=auto[index][0]&&quiet>=2.3&&life>=after+10&&!swiping){
+       if(index<auto.length&&life>=auto[index][0]&&quiet>=2.3&&life>=after+10&&!swiping){
          const name=auto[index++][1];
          const needsWalk=name==='walk'||name==='return';
          if((!needsWalk||spatial&&locomotion)&&(name!=='show'||spatial))event={name,elapsed:0};
@@ -125,6 +137,14 @@ export function createHandheldStory(){
          const sampleAt= name==='return'?span-t:t;
          const state=sampleHandheld(name==='return'?'walk':name,sampleAt,layout,drift,travel,sample);
          if(name==='return'){state.rising=state.stage==='sitting';state.direction=-1;}
+         if(event.entry&&t<1.10){
+           const blend=rise(t,0,1.10);
+           for(const [key,value] of Object.entries(event.entry))state[key]=mix(value,state[key],blend);
+         }
+         if(name==='show'&&state.show>=.68&&event.onPoint&&!event.pointed){
+           const point=event.onPoint;event.onPoint=null;event.pointed=true;
+           point();
+         }
          return state;
        }
      }

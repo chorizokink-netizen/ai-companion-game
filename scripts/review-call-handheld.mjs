@@ -111,9 +111,12 @@ async function liveSmoke(cast){
   await cleanUI.evaluate(style=>style.remove());
   await choose(page,'Керування дзвінком').tap();
   await choose(page,'Написати повідомлення').tap();
-  await page.getByRole('textbox',{name:'Повідомлення під час дзвінка'}).fill('Покажи кімнату');
+  await page.getByRole('textbox',{name:'Повідомлення під час дзвінка'}).fill('Покажи, будь ласка, кімнату');
   await choose(page,'Надіслати повідомлення').tap();
   await page.waitForFunction(()=>performance.getEntriesByName('tykho:handheld-room-tour-requested').length>0,undefined,{timeout:35000});
+  await page.waitForFunction(()=>performance.getEntriesByName('tykho:handheld-room-tour-pointing').length===1,undefined,{timeout:14500});
+  const tourDelay=await page.evaluate(()=>performance.getEntriesByName('tykho:handheld-room-tour-pointing')[0].startTime-performance.getEntriesByName('tykho:handheld-room-tour-requested')[0].startTime);
+  assert(tourDelay>=2000&&tourDelay<13500,`Pointing and its caption must follow the actual turn, got ${tourDelay}ms`);
   assertClean(errors);
   const resources=[...asset];
   const room=resources.filter(u=>/room|kitchen|loggia|handheld/i.test(new URL(u).pathname));

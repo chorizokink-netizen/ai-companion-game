@@ -63,3 +63,35 @@ test('review timelines allow only known cases and explicit tour prompts avoid ge
    assert.equal(wantsRoomTour(text),true,text);
  for(const text of ['Розкажи про кухню','show me the price','я готую вечерю в кухні'])assert.equal(wantsRoomTour(text),false,text);
 });
+
+test('room request politely interrupts automatic reframing, speaks at the target, and never repeats',()=>{
+ assert.ok(wantsRoomTour('Покажи, будь ласка, кімнату.'));
+ assert.ok(!wantsRoomTour('Він написав: «Покажи кімнату».'));
+ const clock=createHandheldStory();
+ let now=0,told=0,f,pointedAt;
+ const tick=()=>f=clock.tick(now,{speaking:false,reduced:false,spatial:true},layout);
+ for(;now<=9000;now+=16)tick();
+ assert.equal(f.scenario,'distance');
+ clock.show(()=>{told++;pointedAt=now;});
+ tick();
+ assert.equal(f.scenario,'show');
+ assert.equal(told,0);
+ for(;now<=14500;now+=16)tick();
+ assert.equal(told,1);
+ assert.ok(pointedAt>12000&&pointedAt<13300);
+ clock.show(()=>{told++;});
+ for(;now<=17000;now+=16)tick();
+ assert.equal(told,1);
+});
+
+test('a later turn cancels a held room request and its pointing line',()=>{
+ const clock=createHandheldStory();
+ let told=0,now=0;
+ const tick=()=>clock.tick(now,{speaking:false,reduced:false,spatial:true},layout);
+ tick();
+ clock.show(()=>told++);
+ for(;now<=950;now+=16)tick();
+ clock.cancelTour();
+ for(;now<=6000;now+=16)tick();
+ assert.equal(told,0);
+});

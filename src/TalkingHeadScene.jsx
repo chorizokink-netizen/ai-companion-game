@@ -911,11 +911,15 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        head.setView('head',headView);
        if(handheld){
          handheldLens=createHandheldCamera(head.camera,eyeCenter,head.controlsEnd,head.cameraEnd.distanceTo(head.controlsEnd));
-         api.showRoom=()=>{
-           if(!roomGroup||reduceMotion.matches||!story?.show())return false;
+         api.showRoom=onPoint=>{
+           if(!roomGroup||reduceMotion.matches||!story?.show(()=>{
+             performance.mark('tykho:handheld-room-tour-pointing',{detail:{gender}});
+             queueMicrotask(onPoint);
+           }))return false;
            performance.mark('tykho:handheld-room-tour-requested',{detail:{gender}});
            return true;
          };
+         api.cancelRoomTour=()=>story?.cancelTour();
        }
        latest.current?.onHead?.(api);
        // Use the built-in raised-hand pose and a small two-beat wrist wave.
