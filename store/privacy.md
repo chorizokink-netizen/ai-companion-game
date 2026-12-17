@@ -38,19 +38,23 @@
 
 Доступ до мікрофона та сповіщень можна відкликати в налаштуваннях Android. Гра не продає персональні дані та не використовує їх для реклами. Для запитань про дані звернися до [супровідників проєкту](https://github.com/chorizokink-netizen/ai-companion-game/issues). Цей канал публічний: не публікуй там токени, повідомлення з чату чи інші особисті відомості.
 
+Експериментальне нейровідео вимкнене за замовчуванням. Якщо ти під’єднаєш свій ПК, браузер передає туди лише синтезовані репліки компаньйона у вигляді аудіо, яке може містити деталі його відповіді, щоб синхронізувати рух губ. Цей окремий режим не надсилає мікрофон, камеру, текст розмови або історію. Адреса й код сполучення лишаються в пам’яті відкритої сторінки. Прототип ПК видаляє тимчасове аудіо та відео після завершення або спливу сесії; при втраті підключення дзвінок продовжується в 3D.
+
 ## English summary
 
 The current GitHub Pages release is a video call. It does not keep a transcript after hang-up. Offline it may keep one short detail locally and recall it for seven days. Server memory is opt-in and stores short facts in SQLite. You can turn off browser memory or clear browser and server facts in Settings after hanging up. If you connect a server, it receives the messages and brief call context; the token is not kept after reload. The chat, reminders, journal and saved facts described below apply to earlier or native releases where these features exist.
 
 The video call leaves the camera and microphone off initially. The optional camera preview stays on your device and is never recorded or uploaded. Recognized speech is treated like other chat messages. If device speech recognition is unavailable, then after you enable the microphone, short Ukrainian speech clips may be sent to a connected server configured for whisper.cpp transcription. The server discards the clips after processing.
 
-The app is for adults 18+. Your device stores settings, recent chat history, short remembered facts and optional local reminder settings. Demo chat without a connected server does not send messages to a game server. If you connect your own server, chat and contextual data are sent there; the server stores short facts in SQLite rather than full chat history. Optional AI services, tunnels and device speech providers may process data under their own policies. The app does not send audio to a game server unless the connected server's transcription fallback is used. It does not sell personal data or use it for advertising.
+The app is for adults 18+. Your device stores settings, recent chat history, short remembered facts and optional local reminder settings. Demo chat without a connected server does not send messages to a game server. If you connect your own server, chat and contextual data are sent there; the server stores short facts in SQLite rather than full chat history. Optional AI services, tunnels and device speech providers may process data under their own policies. For speech recognition, the app sends microphone audio to a game server only when the connected server's transcription fallback is used. It does not sell personal data or use it for advertising.
 
 The shared activity journal stores only dates and completed activity types on this device. It is not sent to the server and can be cleared separately from chat and memory.
 
 Use Settings to delete individual facts or clear memory and recent chat history. Server deletion requires a reachable server and may require its token; uninstalling the app does not delete server data or backups. Questions: [project maintainers](https://github.com/chorizokink-netizen/ai-companion-game/issues). Do not share private information in public issues.
 
 3D snapshots never include your camera. For supported illustration requests, the browser asks Wikimedia Commons for a fixed file without sending conversation text or a call ID; Wikimedia may see the IP address and file requested. Call photos are kept only in the open tab until the next call or reload.
+
+Experimental neural video is off by default. If you pair your PC, the browser sends it only synthesized companion audio, which may contain personal details from its reply, to animate lip movement. This separate mode does not send microphone audio, camera frames, conversation text or history. The address and pairing code stay in page memory. The prototype PC discards temporary audio and video after the session ends or expires; the call continues in 3D if the connection drops.
 
 ## Podsumowanie po polsku
 
@@ -60,8 +64,10 @@ Kamera i mikrofon są początkowo wyłączone. Podgląd kamery pozostaje na Twoi
 Zdjęcia z gry nie zawierają obrazu z Twojej kamery. Przy obsługiwanej prośbie o ilustrację przeglądarka pobiera z Wikimedia Commons z góry wybrany plik bez treści rozmowy i identyfikatora połączenia. Wikimedia może widzieć adres IP i nazwę pliku. Zdjęcia zostają w karcie do następnej rozmowy lub odświeżenia.
 
 
-Gra jest przeznaczona dla osób 18+. Urządzenie zapisuje ustawienia, ostatnią historię rozmów, krótkie fakty i opcjonalne ustawienia przypomnień. Działający bez połączenia tryb demonstracyjny nie przesyła wiadomości do serwera gry. Po podłączeniu własnego serwera otrzyma on wiadomości i kontekst rozmowy, a krótkie fakty zapisze w SQLite zamiast pełnej historii. Opcjonalne usługi AI, tunele i systemowe usługi głosowe mają własne zasady przetwarzania danych. Gra wysyła dźwięk na podłączony serwer wyłącznie w trybie zapasowej transkrypcji. Nie sprzedaje danych ani nie używa ich do celów reklamowych.
+Gra jest przeznaczona dla osób 18+. Urządzenie zapisuje ustawienia, ostatnią historię rozmów, krótkie fakty i opcjonalne ustawienia przypomnień. Działający bez połączenia tryb demonstracyjny nie przesyła wiadomości do serwera gry. Po podłączeniu własnego serwera otrzyma on wiadomości i kontekst rozmowy, a krótkie fakty zapisze w SQLite zamiast pełnej historii. Opcjonalne usługi AI, tunele i systemowe usługi głosowe mają własne zasady przetwarzania danych. W przypadku rozpoznawania mowy gra wysyła dźwięk z mikrofonu do podłączonego serwera wyłącznie w trybie zapasowej transkrypcji. Nie sprzedaje danych ani nie używa ich do celów reklamowych.
 
 Dziennik wspólnych zajęć zapisuje na tym urządzeniu wyłącznie daty i rodzaje ukończonych zajęć. Nie jest wysyłany na serwer i można go wyczyścić niezależnie od czatu i pamięci.
 
 W ustawieniach można usunąć poszczególne fakty albo wyczyścić pamięć i historię. Usunięcie danych z serwera wymaga połączenia i może wymagać ponownego podania tokenu. Odinstalowanie gry nie usuwa danych z serwera ani jego kopii zapasowych. Pytania: [opiekunowie projektu](https://github.com/chorizokink-netizen/ai-companion-game/issues). Nie udostępniaj danych osobowych w publicznych zgłoszeniach.
+
+Eksperymentalne wideo neuronowe jest domyślnie wyłączone. Po sparowaniu Twojego komputera przeglądarka wysyła do niego wyłącznie syntezowany głos rozmówcy, który może zawierać dane z odpowiedzi, aby animować usta. Ten odrębny tryb nie wysyła dźwięku z mikrofonu, obrazu z kamery, tekstu ani historii rozmowy. Adres i kod pozostają w pamięci otwartej strony. Prototyp usuwa pliki tymczasowe po zakończeniu lub wygaśnięciu sesji; w razie utraty połączenia rozmowa toczy się dalej w 3D.

@@ -28,6 +28,7 @@ import {callTops,savedTop,saveTop,topGender,topLabels,validTop} from './call-top
 import {rocketboxTopAt, rocketboxTopKeys, rocketboxTopLabel, validRocketboxTop, saveRocketboxTop} from './rocketbox-wardrobe.js';
 import {fallbackPortrait,portraitSource,posterBackdrop,wardrobePortrait} from './call-poster.js';
 import {createCallOrbit} from './call-orbit.js';
+import {createNeuralReceiver,neuralSettings} from './call-neural.js';
 import {handheldRoom,handheldRoomLine,wantsRoomTour} from './call-handheld.js';
 import {personaFor} from '../shared/persona.mjs';
 import {browserCallFact,callReaction,nextSilencePrompt,readReaction,recallCallFact} from '../shared/call-life.mjs';
@@ -56,6 +57,11 @@ function readUrl(){
  try{return normaliseCallUrl(JSON.parse(localStorage.getItem('tykho:call-server'))??JSON.parse(localStorage.getItem('tykho:server'))?.url??'')}
  catch{return ''}
 }
+const neuralCopy={
+ uk:{title:'Нейровідео з твого ПК (експеримент)',address:'HTTPS-адреса ПК або HLS-потоку',pair:'Код підключення ПК (не потрібно для прямого HLS)',save:'Застосувати до наступного дзвінка',error:'Потрібні коректна HTTPS-адреса й код підключення або пряме посилання HTTPS на .m3u8.',notice:'На вибраний ПК надсилається лише синтезований голос компаньйона, який може містити деталі відповіді. Мікрофон, камера й текст не передаються через нейровідео. Адреса й код не зберігаються після перезавантаження.',armed:'Готово. Почни новий дзвінок.',off:'Нейровідео вимкнено.',connecting:'Підключаємо нейровідео…',ready:'Нейровідео',fallback:'Нейровідео недоступне. Дзвінок триває в 3D.'},
+ en:{title:'Neural video from your PC (experimental)',address:'HTTPS PC or HLS stream address',pair:'PC pairing code (not needed for a direct HLS feed)',save:'Apply to next call',error:'Enter an HTTPS PC address and pairing code, or a direct HTTPS .m3u8 URL.',notice:'Only the synthesized companion voice goes to the selected PC; the audio may include details of the reply. This does not send microphone, camera, or text. The address and code are not kept after reload.',armed:'Ready. Start a new call.',off:'Neural video is off.',connecting:'Connecting neural video…',ready:'Neural video',fallback:'Neural video is unavailable. The call continues in 3D.'},
+ pl:{title:'Wideo neuronowe z twojego komputera (eksperymentalne)',address:'Adres HTTPS komputera lub strumienia HLS',pair:'Kod parowania (niepotrzebny dla bezpośredniego HLS)',save:'Zastosuj do następnego połączenia',error:'Podaj adres HTTPS i kod parowania lub bezpośredni adres HTTPS pliku .m3u8.',notice:'Do wybranego komputera trafia wyłącznie syntezowany głos rozmówcy, który może zawierać szczegóły odpowiedzi. Mikrofon, kamera i tekst nie są tu przesyłane. Adres i kod nie są zapisywane po odświeżeniu.',armed:'Gotowe. Rozpocznij nowe połączenie.',off:'Wideo neuronowe jest wyłączone.',connecting:'Łączenie wideo neuronowego…',ready:'Wideo neuronowe',fallback:'Wideo neuronowe jest niedostępne. Rozmowa trwa w 3D.'},
+};
 const localFactSlot='tykho:call-memory-fact';
 const localPreference='tykho:call-memory-browser';
 function loadLocalFact(){try{return JSON.parse(localStorage.getItem(localFactSlot))}catch{return null}}
@@ -129,6 +135,31 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  useEffect(()=>subscribeCallBrain(()=>setBrainStatus(callBrainStatus())),[]);
  const warmAfterFace=useRef(false);
  const [screen,setScreen]=useState(initialDecline?'ended':'active'),[started,setStarted]=useState(Date.now);
+ const neuralLabels=neuralCopy[language]??neuralCopy.uk;
+ const [neuralConfig,setNeuralConfig]=useState(null),[neuralForm,setNeuralForm]=useState(null),[neuralState,setNeuralState]=useState('off');
+ const [neuralVisible,setNeuralVisible]=useState(()=>!document.hidden);
+ const neuralIdle=useRef(null),neuralClip=useRef(null),neuralReceiver=useRef(null);
+ useEffect(()=>{
+   if(!neuralConfig)return;
+   const check=()=>setNeuralVisible(!document.hidden);
+   document.addEventListener('visibilitychange',check);check();
+   return ()=>document.removeEventListener('visibilitychange',check);
+ },[neuralConfig]);
+ useEffect(()=>{
+   if(!neuralConfig||screen!=='active'||!neuralVisible){setNeuralState('off');return;}
+   setNeuralState('connecting');
+   const receiver=createNeuralReceiver({idle:neuralIdle.current,clip:neuralClip.current,config:neuralConfig,gender:avatar.gender,onState:setNeuralState});
+   neuralReceiver.current=receiver;
+   return ()=>{if(neuralReceiver.current===receiver)neuralReceiver.current=null;receiver.stop()};
+ },[neuralConfig,screen,neuralVisible,started,avatar.gender]);
+ const prepareNeural=(wave,opts)=>neuralReceiver.current?.prepare(wave,opts);
+ function configureNeural(event){
+   try{
+     const form=new FormData(event.currentTarget.form);
+     const config=neuralSettings(form.get('neuralAddress'),form.get('neuralPair'),avatar.gender);
+     setNeuralConfig(config);setNeuralForm(config?neuralLabels.armed:neuralLabels.off);
+   }catch{setNeuralForm(neuralLabels.error);}
+ }
  const [output,setOutput]=useState(()=>readCallOutput(window.localStorage));
  const outputRef=useRef(output);outputRef.current=output;
  const outputLabels=outputCopy[language]??outputCopy.uk;
@@ -321,7 +352,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const item=browserSpeech.current;
    item.faceMood=captionRef.current?.reaction?.opening?undefined:captionRef.current?.reaction?.mood;
    const spoken=controller.current?.speak(text,{
-     lang,...speechProfile(),companion:avatar.gender,waitFor,voiceStyle:captionRef.current?.reaction?.voiceStyle,
+     lang,...speechProfile(),companion:avatar.gender,waitFor,prepareVisual:neuralConfig&&!captionRef.current?.crisis?prepareNeural:undefined,voiceStyle:captionRef.current?.reaction?.voiceStyle,
      prepareSpeech:captionRef.current?.reaction?.opening?undefined:()=>head.current?.prepareReply(REPLY_INHALE_MS),
      onBoundary:index=>{if(!item.clock){head.current?.browserBoundary(index);captionBoundary(index)}},
      onAudioClock(clock,durationMs,buffer,part,style,startsIn){
@@ -391,6 +422,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      const item={text,lang,at:null,pendingUntil:performance.now()+1500,faceMood:opts.faceMood,filler:opts.filler};
      browserSpeech.current=item;
      const spoken=speakLine(text,lang,{...opts,...profile,companion:avatar.gender,wave,
+       prepareVisual:neuralConfig&&!opts.filler&&!captionRef.current?.crisis?prepareNeural:undefined,
        prepareSpeech:opts.filler?undefined:()=>head.current?.prepareReply(REPLY_INHALE_MS),
        onStart(){
          item.at=performance.now();browserSpeech.current=item;item.caption=captionBegin(text);
@@ -414,7 +446,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      if(!spoken){captionBegin(text);finish()}
    };
    let sceneCaption;
-   if(profile.volume!==1||profile.rateScale!==1||!head.current?.audio(text,lang,{...opts,
+   if((!opts.filler&&opts.wave&&neuralReceiver.current?.canPrepare())||profile.volume!==1||profile.rateScale!==1||!head.current?.audio(text,lang,{...opts,
      onStart:()=>{sceneCaption=captionBegin(text);opts.onStart?.()},
      onAudioClock:(clock,durationMs)=>{if(sceneCaption)Object.assign(sceneCaption,{clock,durationMs});},
      onEnd:()=>{if(sceneCaption)captionEnd(sceneCaption);finish()},
@@ -721,6 +753,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    cancelAck();
    if(mounted.current)setMicHelp(null);
    stopDecline();clearTimeout(farewellTimer.current);clearTimeout(menuTimer.current);clearTimeout(humanTimer.current);captionTiming.current=null;
+   neuralReceiver.current?.stop();
    ++generation.current;queued.current=null;request.current?.abort();request.current=null;
    visemeRef.current=null;captionRef.current=null;browserSpeech.current=null;head.current?.cancelRoomTour?.();head.current?.stop();stopSpeech();controller.current?.end();stopCamera();
    const c=call.current;call.current=null;
@@ -990,9 +1023,13 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const controlsLabel={uk:'Керування дзвінком',pl:'Sterowanie połączeniem',en:'Call controls'}[language]??'Call controls';
  const textLabel={uk:'Написати повідомлення',pl:'Napisz wiadomość',en:'Write a message'}[language]??'Write a message';
  const closeSettings=()=>{setSettings(false);requestAnimationFrame(()=>settingsButton.current?.focus({preventScroll:true}))};
- return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} data-call-light={isNightCall(roomHour)?'night':'normal'} aria-label={t('Відеодзвінок')}>
+ return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} data-call-neural={neuralConfig?neuralState:undefined} data-call-light={isNightCall(roomHour)?'night':'normal'} aria-label={t('Відеодзвінок')}>
    <div className="video-call-picture" ref={picture}>
     {(screen==='active'||farewell)?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} hairstyle={rocketbox?null:choice} onHairStatus={onHairStatus} room={room} roomHour={roomHour} onRoomStatus={onRoomStatus} rocketbox={rocketbox}/></Suspense></SceneGuard>:fallback}
+    {screen==='active'&&neuralConfig&&<>
+     <video className="call-neural-video" ref={neuralIdle} data-neural-layer="idle" data-neural-visible={neuralState==='ready'&&phase!=='speaking'} muted autoPlay playsInline aria-hidden="true"/>
+     <video className="call-neural-video" ref={neuralClip} data-neural-layer="speech" data-neural-visible={neuralState==='speaking'} muted autoPlay playsInline aria-hidden="true"/>
+    </>}
     {screen==='active'&&<button ref={surface} type="button" className="video-call-surface" aria-label={controlsLabel}
      aria-expanded={controls} aria-controls={controls?'clean-call-controls':undefined}
      onPointerDown={surfaceDown} onPointerMove={surfaceMove} onPointerUp={e=>surfaceEnd(e)}
@@ -1003,6 +1040,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
     onView={openPhoto} onClose={closePhoto} onError={photoUnloaded}/>
    {screen==='active'?<>
     {diagnostics&&<CallDiagnostics picture={picture}/>}
+    {neuralConfig&&neuralState!=='off'&&neuralState!=='speaking'&&<p className="call-neural-status" role="status">{neuralLabels[neuralState]}</p>}
     {camera==='on'&&<div className="video-call-self"><video ref={video} muted autoPlay playsInline aria-label={t('Локальне зображення твоєї камери')}/></div>}
     {caption?.crisis&&<div className="video-call-crisis" aria-live="assertive" lang={caption.lang}>
      <p>{caption.text}</p>{crisisResources(caption.lang,caption.crisisRegion).map(link=><a key={link.href} href={link.href}>{link.number} {link.label}</a>)}</div>}
@@ -1112,6 +1150,14 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
       {memoryStatus&&<p role="status">{memoryStatus}</p>}
       <p>{copy[12]} {(speechNotice[language]??speechNotice.uk)[0]}</p><button className="primary" type="submit">{copy[2]}</button>
       <p role="status">{formStatus??connectionText}</p>
+      {rocketbox&&<fieldset className="call-neural-settings">
+       <legend>{neuralLabels.title}</legend>
+       <label>{neuralLabels.address}<input name="neuralAddress" type="text" inputMode="url" autoComplete="off" defaultValue={neuralConfig?.endpoint} placeholder="https://…" maxLength={1024}/></label>
+       <label>{neuralLabels.pair}<input name="neuralPair" type="password" autoComplete="off" defaultValue={neuralConfig?.token} maxLength={160}/></label>
+       <p>{neuralLabels.notice}</p>
+       <button type="button" data-call-neural-configure onClick={configureNeural}>{neuralLabels.save}</button>
+       {neuralForm&&<p role="status">{neuralForm}</p>}
+      </fieldset>}
      </form>
    </dialog>
  </main>;

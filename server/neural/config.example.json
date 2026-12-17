@@ -1,0 +1,14 @@
+{
+  "bind": "127.0.0.1",
+  "port": 8443,
+  "origins": ["https://chorizokink-netizen.github.io", "http://127.0.0.1:4173"],
+  "tlsCert": "private/tls.pem",
+  "tlsKey": "private/tls-key.pem",
+  "ffmpeg": "ffmpeg",
+  "width": 384,
+  "height": 640,
+  "fps": 24,
+  "readyTimeoutSeconds": 10,
+  "runTimeoutSeconds": 45,
+  "adapter": null
+}

@@ -142,3 +142,48 @@ test('PCM inhale lead schedules sound and captions once and cancels cleanly',asy
   assert.equal(speak(),true);await Promise.resolve();
   t.mock.timers.tick(285);assert.equal(captions,1);assert.equal(clock(),0);
 });
+
+test('neural speech waits for the matching decoded clip and uses its bounded source offset',async t=>{
+ const prev=globalThis.window;
+ t.after(()=>{stopSpeech();globalThis.window=prev});
+ let context,source,release,finished=0,aligned;
+ const starts=[];
+ globalThis.window={AudioContext:class{
+   constructor(){context=this}
+   state='running';currentTime=1;destination={};
+   async decodeAudioData(){return {duration:3}}
+   createAnalyser(){return {connect(){},disconnect(){}}}
+   createBufferSource(){return source={playbackRate:{value:1},connect(){},disconnect(){},start(...args){starts.push(args)},stop(){}}}
+ }};
+ const wave=new ArrayBuffer(16);
+ let selected;
+ const clock=new Promise(resolve=>selected=resolve);
+ const video=new Promise(resolve=>release=resolve);
+ speakLine('Привіт','uk',{wave,rateScale:.9,
+  prepareVisual(bytes,opts){assert.equal(bytes,wave);assert.equal(opts.rate,.9);return video},onAudioClock:selected});
+ await flush();assert.deepEqual(starts,[]);
+ release({elapsed:()=>.061,finish(){finished++},align(clock){aligned=clock}});
+ const heard=await clock;
+ assert.deepEqual(starts,[[1,.061]]);
+ assert.equal(aligned,heard);
+ context.currentTime=2;assert.ok(Math.abs(heard()-.961)<1e-10);
+ source.onended();assert.equal(finished,1);
+});
+
+test('late or failed neural media leaves the full original WAV in the Rocketbox call',async t=>{
+ const prev=globalThis.window;
+ t.after(()=>{stopSpeech();globalThis.window=prev});
+ const starts=[];let finished=0;
+ globalThis.window={AudioContext:class{
+   state='running';currentTime=1;destination={};
+   async decodeAudioData(){return {duration:3}}
+   createAnalyser(){return {connect(){},disconnect(){}}}
+   createBufferSource(){return {connect(){},disconnect(){},start(...args){starts.push(args)},stop(){}}}
+ }};
+ for(const fallback of [null,{elapsed:()=>.19,finish(){finished++},align(){assert.fail('late video became authoritative')}}]){
+  const clock=await new Promise(resolve=>speakLine('Привіт','uk',{wave:new ArrayBuffer(16),prepareVisual:async()=>fallback,onAudioClock:resolve}));
+  assert.equal(clock(),0);
+ }
+ assert.deepEqual(starts,[[1,0],[1,0]]);
+ assert.equal(finished,1);
+});

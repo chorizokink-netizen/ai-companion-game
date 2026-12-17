@@ -157,11 +157,12 @@ function speakBrowser(line,lang,{onStart,onEnd,onError,onBoundary,companion,rate
   }catch{task.cancel();return false}
 }
 
-function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale,volume,prepareSpeech}){
+function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale,volume,prepareSpeech,prepareVisual}){
   let ctx;
   try{ctx=voiceContext()}catch{return false}
   if(!ctx)return false;
-  let source,analyser,gain,started=false,timer,startTimer;
+  let source,analyser,gain,started=false,timer,startTimer,visual;
+  const visualSignal=prepareVisual?new AbortController():null;
   const state={source:'pcm',level:0};
   const samples=new Float32Array(512);
   const task={
@@ -175,6 +176,7 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale
       if(playback!==task)return;
       playback=null;
       started=false;
+      visualSignal?.abort();visual?.finish();
       clearTimeout(timer);clearTimeout(startTimer);
       if(source){
         source.onended=null;
@@ -213,16 +215,23 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale
       }else analyser.connect(ctx.destination);
       const finish=()=>{if(playback===task){task.cancel();onEnd?.()}};
       source.onended=finish;
-      const lead=Math.max(0,prepareSpeech?.()||0);
+      const preparation=prepareVisual?.(wave,{rate:rateScale,signal:visualSignal.signal});
+      if(preparation){try{visual=await preparation}catch{}if(playback!==task){visual?.finish();return;}}
+      const offset=visual?.elapsed?.()??0;
+      if(visual&&(offset>.12||offset>=buffer.duration-.035)){visual.finish();visual=null;}
+      const initial=visual?offset:0;
+      const lead=visual?0:Math.max(0,prepareSpeech?.()||0);
       const audioStart=ctx.currentTime+lead/1000;
-      source.start(audioStart);
+      const clock=()=>Math.max(0,ctx.currentTime-audioStart)*rateScale+initial;
+      source.start(audioStart,initial);
+      visual?.align?.(clock);
       // WebKit can lose the ended event when its audio device is throttled or
       // suspended, e.g. in a restored call. Don't wedge the streaming queue.
-      timer=setTimeout(finish,lead+buffer.duration*1000/rateScale+1250);
+      timer=setTimeout(finish,lead+(buffer.duration-initial)*1000/rateScale+1250);
       const begin=()=>{
         if(playback!==task)return;
         started=true;onStart?.();
-        onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*rateScale,buffer.duration*1000,buffer);
+        onAudioClock?.(clock,buffer.duration*1000,buffer);
       };
       if(lead)startTimer=setTimeout(begin,lead);else begin();
     }catch{
@@ -234,9 +243,9 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale
   return true;
 }
 
-export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave,companion,rateScale=1,volume=1,signal,waitFor,voiceStyle,prepareSpeech}={}){
+export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave,companion,rateScale=1,volume=1,signal,waitFor,voiceStyle,prepareSpeech,prepareVisual}={}){
   if(signal?.aborted)return false;
-  const handlers={onStart,onEnd,onError,onAudioClock,onBoundary,companion,rateScale,volume,prepareSpeech};
+  const handlers={onStart,onEnd,onError,onAudioClock,onBoundary,companion,rateScale,volume,prepareSpeech,prepareVisual};
   const plugin=nativePlugin('CompanionSpeech');
   const previous=playback;
   previous?.cancel();
@@ -252,7 +261,7 @@ export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBounda
   return speakLocalStream(line,fallback,{...handlers,signal,waitFor,voiceStyle:style});
 }
 
-function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rateScale,volume,companion,signal,waitFor,voiceStyle,prepareSpeech}){
+function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rateScale,volume,companion,signal,waitFor,voiceStyle,prepareSpeech,prepareVisual}){
   let ctx;
   try{ctx=voiceContext()}catch{}
   if(!ctx)return fallback();
@@ -286,7 +295,7 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
   void streamLocalPiper(line,companion,controller.signal,chunk=>{
     if(playback!==task)return;
     const buffer=ctx.decodeAudioData(chunk.wave.slice(0)).catch(()=>null);
-    queue.push({source:chunk.source,text:chunk.text,index:chunk.index,style:chunk.style,gap:chunk.gap,buffer});notify();
+    queue.push({source:chunk.source,text:chunk.text,index:chunk.index,style:chunk.style,gap:chunk.gap,buffer,wave:prepareVisual?chunk.wave:null});notify();
   },{voiceStyle}).then(()=>{done=true;notify()},()=>{failed=true;done=true;notify()});
 
   void (async()=>{
@@ -314,32 +323,41 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
           await new Promise(resolve=>{wake=resolve});
           continue;
         }
-        const {buffer:decoded,source:kind,text,index,style,gap}=queue.shift();
+        const {buffer:decoded,source:kind,text,index,style,gap,wave}=queue.shift();
         const buffer=await decoded;
         if(playback!==task)return;
         if(!buffer||buffer.duration<=0||buffer.duration>25||ctx.state!=='running')
           throw Error('Unsupported reply audio');
+        const profile=piperStyle(style),playRate=rateScale*profile.pitch;
+        let visual;
+        const preparation=wave&&prepareVisual?.(wave,{rate:playRate,signal:controller.signal});
+        if(preparation){try{visual=await preparation}catch{}if(playback!==task){visual?.finish();return;}}
         await new Promise(resolve=>{
           const node=ctx.createBufferSource();
           source=node;
-          const profile=piperStyle(style), playRate=rateScale*profile.pitch;
           node.buffer=buffer;node.playbackRate.value=playRate;
           node.connect(analyser);
           let startTimer;
           release=()=>{
             clearTimeout(timer);clearTimeout(startTimer);
             release=null;source=null;node.onended=null;
+            visual?.finish();
             try{node.stop()}catch{}
             node.disconnect();resolve();
           };
           try{
             node.onended=release;
-            const lead=!started&&kind==='piper'?Math.max(0,prepareSpeech?.()||0):0;
+            const offset=visual?.elapsed?.()??0;
+            if(visual&&(offset>.12||offset>=buffer.duration-.035)){visual.finish();visual=null;}
+            const initial=visual?offset:0;
+            const lead=!visual&&!started&&kind==='piper'?Math.max(0,prepareSpeech?.()||0):0;
             const audioStart=Math.max(ctx.currentTime+lead/1000,earliest);
+            const clock=()=>Math.max(0,ctx.currentTime-audioStart)*playRate+initial;
             gain.gain.setValueAtTime(volume*profile.gain,audioStart);
-            node.start(audioStart);
-            earliest=audioStart+buffer.duration/playRate+(gap??0)/1000;
-            timer=setTimeout(release,(audioStart-ctx.currentTime+buffer.duration/playRate)*1000+1250);
+            node.start(audioStart,initial);
+            visual?.align?.(clock);
+            earliest=audioStart+(buffer.duration-initial)/playRate+(gap??0)/1000;
+            timer=setTimeout(release,(audioStart-ctx.currentTime+(buffer.duration-initial)/playRate)*1000+1250);
             const audioAt=performance.now()+Math.max(0,audioStart-ctx.currentTime)*1000;
             const begin=()=>{
               if(playback!==task)return;
@@ -352,7 +370,7 @@ function speakLocalStream(line,fallback,{onStart,onEnd,onError,onAudioClock,rate
               performance.mark('tykho:local-voice-chunk',{detail:{index,durationMs:buffer.duration*1000,style}});
               // Keep the clock, duration and decoded PCM used by the face.
               // The fourth arg is the text for this clip's own timing.
-              onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*playRate,buffer.duration*1000,buffer,text,style,Math.max(0,audioStart-ctx.currentTime)*1000);
+              onAudioClock?.(clock,buffer.duration*1000,buffer,text,style,Math.max(0,audioStart-ctx.currentTime)*1000);
             };
             if(lead)startTimer=setTimeout(begin,lead);else begin();
           }catch(error){release?.();throw error}

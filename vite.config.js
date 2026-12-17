@@ -255,7 +255,7 @@ function offlineRelease() {
       const brainModel=await buildOptionalBrain(out,buildAssets);
       if(buildAssets.some(path=>/^assets\/ort-wasm-simd-threaded[.-].*\.wasm$/.test(path)))
         throw Error('Optional Gemma WASM must not enter the PWA shell');
-      const cachedAssets=buildAssets.filter(path=>!/^assets\/draco_/.test(path)&&!Object.values(brainModel??{}).some(model=>Object.hasOwn(model.runtimeAssets,path)));
+      const cachedAssets=buildAssets.filter(path=>!/^assets\/(?:draco_|hls\.light-)/.test(path)&&!Object.values(brainModel??{}).some(model=>Object.hasOwn(model.runtimeAssets,path)));
       // Serve a deterministic wire-compressed Basis binary even on static
       // hosts that don't negotiate compression for application/wasm.
       const basisBinary=cachedAssets.find(path=>/^assets\/basis_transcoder-.*\.wasm$/.test(path));
