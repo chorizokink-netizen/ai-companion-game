@@ -237,7 +237,7 @@ test('slow cloud first sentence aborts, and Ollama can still generate its own fu
   assert.equal(finish(f).mode,'live');
 });
 
-test('call ID buffers opt-in summary until hang-up, preserves it across restart, recalls once and supports deletion',async t=>{
+test('call ID stores opt-in facts during the call, preserves it across restart, recalls once and supports deletion',async t=>{
   const dir=await mkdtemp(join(tmpdir(),'brain-summary-'));
   let server;
   t.after(async()=>{
@@ -250,15 +250,15 @@ test('call ID buffers opt-in summary until hang-up, preserves it across restart,
   await all(server.post(input('Мене звати Ліна. Мені тривожно. У мене завтра співбесіда.',{callId}),headers));
   await all(server.post(input('Планую піти в кіно.',{callId}),headers));
   await all(server.post(input('Мене звати Марко.',{callId})));
-  assert.deepEqual(await (await server.memory(key)).json(),{facts:[]});
+  assert.equal((await (await server.memory(key)).json()).facts.length,5);
   assert.equal((await server.end(callId)).status,401);
   assert.deepEqual(await (await server.end(callId,other)).json(),{remembered:0});
-  assert.deepEqual(await (await server.end(callId,key)).json(),{remembered:4});
+  assert.deepEqual(await (await server.end(callId,key)).json(),{remembered:5});
   assert.deepEqual(await (await server.end(callId,key)).json(),{remembered:0});
   await server.close();
   server=await start(t,{env});
   const {facts}=await (await server.memory(key)).json();
-  assert.deepEqual(facts.map(f=>f.kind).sort(),['event','mood','name','plan']);
+  assert.deepEqual(facts.map(f=>f.kind).sort(),['call_interview','event','mood','name','plan']);
   const cue=reply(await all(server.post(input('Привіт!',{callId:next}),headers)));
   assert.match(cue,/співбесіда/u);
   assert.doesNotMatch(reply(await all(server.post(input('Привіт!',{callId:next}),headers))),/співбесіда/u);
@@ -346,4 +346,141 @@ test('call-life: ten HTTP replies carry bounded expression metadata, and recall 
   const greeting=owner=>all(post(input('Привіт!',{callId:'d'.repeat(32),opening:true}),{'X-Memory-Key':owner}));
   assert.match(reply(await greeting(key)),/намалювати море/u);
   assert.doesNotMatch(reply(await greeting(other)),/намалювати море/u);
+});
+
+test('a topic-specific Piper sentence arrives before the provider, which still streams the continuation', {timeout:3000}, async t=>{
+ let release;
+ const gate=new Promise(resolve=>{release=resolve});
+ const {post}=await start(t,{env:{CALL_PROVIDER:'ollama'},fetcher:async()=>{
+   await gate;
+   return new Response(delta('Що ти хочеш намалювати?',true));
+ },tts:{async synthesize(){return {...stubAudio,engine:'piper'}}}});
+ try{
+  const it=events(await post(input('Хочу спробувати малювати аквареллю.',{contextualLead:true})));
+  const start=(await it.next()).value;
+  const first=(await it.next()).value;
+  const audio=(await it.next()).value;
+  assert.equal(start.type,'start');
+  assert.equal(first.contextualLead,true);
+  assert.match(first.text,/творче/u);
+  const words=first.text.match(/[\p{L}]+/gu).length;
+  assert.ok(words>=5&&words<=8);
+  assert.equal(audio.contextualLead,true);
+  assert.equal(audio.engine,'piper');
+  release();
+  const continuation=await Array.fromAsync(it);
+  assert.match(reply(continuation),/намалювати/u);
+  assert.equal(finish(continuation).mode,'live');
+ }finally{release()}
+});
+
+test('direct recall uses opt-in facts from an earlier call, not another owner',async t=>{
+ const {post}=await start(t);
+ const headers={'X-Memory-Key':key};
+ await all(post(input('Мій улюблений десерт — лимонний пиріг.',{callId:'c'.repeat(32)}),headers));
+ const ask=input('Нагадай, який мій улюблений десерт?',{callId:'d'.repeat(32)});
+ const found=await all(post(ask,headers));
+ assert.equal(finish(found).mode,'local');
+ assert.match(reply(found),/лимонний пиріг/u);
+ assert.doesNotMatch(reply(await all(post(ask,{'X-Memory-Key':other}))),/лимонний пиріг/u);
+});
+
+test('an unfamiliar plan is in model context after the original message ages out',async t=>{
+ const seen=[];
+ const {post}=await start(t,{env:{CALL_PROVIDER:'ollama'},fetcher:async(_url, init)=>{
+   seen.push(JSON.parse(init.body).messages);
+   return new Response(delta('Розкажи мені трохи більше про це.',true));
+ }});
+ const callId='e'.repeat(32),headers={'X-Memory-Key':key};
+ const fact='Завтра я піду на репетицію хору.';
+ const history=[{role:'user',content:fact},{role:'assistant',content:'Маркер давньої відповіді.'}];
+ await all(post(input(fact,{callId}),headers));
+ for(let i=0;i<5;i++){
+   const line='Міркую про різні речі, номер '+i+'.';
+   await all(post(input(line,{callId,history}),headers));
+   history.push({role:'user',content:line},{role:'assistant',content:'Я уважно тебе слухаю.'});
+ }
+ await all(post(input('Що я планую на завтра?',{callId,history}),headers));
+ const last=seen.at(-1);
+ assert.ok(last.some(x=>x.role==='system'&&/репетицію хору/u.test(x.content)));
+ assert.ok(last.every(x=>x.content!=='Маркер давньої відповіді.'));
+ assert.equal(last.filter(x=>x.role!=='system').length,9);
+});
+
+test('fact extraction waits for response completion and a delete cancels the queued write', {timeout:3000}, async t=>{
+ let release, arrived;
+ let gate, entered;
+ const pause=()=>{gate=new Promise(r=>{release=r});entered=new Promise(r=>{arrived=r})};
+ pause();
+ const {post,memory}=await start(t,{env:{CALL_PROVIDER:'ollama'},fetcher:async()=>{
+   const wait=gate;arrived();
+   await wait;
+   return new Response(delta('Розкажи мені трохи більше про це.',true));
+ }});
+ const headers={'X-Memory-Key':key};
+ try{
+   const first=all(post(input('Мою кішку звати Луна.',{callId:'a'.repeat(32)}),headers));
+   await entered;
+   assert.deepEqual((await (await memory(key)).json()).facts,[]);
+   release();
+   await first;
+   const facts=(await (await memory(key)).json()).facts;
+   assert.ok(facts.some(f=>f.kind==='call_pet'&&f.text==='Луна'));
+   pause();
+   const second=all(post(input('Мою кішку звати Мура.',{callId:'b'.repeat(32)}),headers));
+   await entered;
+   assert.equal((await (await memory(key,'DELETE')).json()).deleted,1);
+   release();
+   await second;
+   assert.deepEqual((await (await memory(key)).json()).facts,[]);
+ }finally{release()}
+});
+
+test('voice turns and text chat look up the same opt-in owner, not the call ID',async t=>{
+ const {root,post}=await start(t);
+ const headers={'X-Memory-Key':key};
+ const chat=(message,owner=key)=>fetch(root+'/api/chat',{
+   method:'POST',headers:{'Content-Type':'application/json','X-Memory-Key':owner},body:JSON.stringify(input(message))
+ }).then(r=>r.json());
+ await chat('Мене звати Олена.');
+ let turn=await all(post(input('Як мене звати?',{callId:'a'.repeat(32)}),headers));
+ assert.match(reply(turn),/Олена/iu);
+ await all(post(input('Мене звати Марко.',{callId:'a'.repeat(32)}),headers));
+ assert.match((await chat('Як мене звати?')).reply,/Марко/iu);
+ turn=await all(post(input('Як мене звати?',{callId:'b'.repeat(32)}),headers));
+ assert.match(reply(turn),/Марко/iu);
+ assert.doesNotMatch((await chat('Як мене звати?',other)).reply,/Марко/iu);
+});
+
+test('unrecognized recall value prompts clarification without sending it to the model',async t=>{
+ let upstream=0;
+ const {post}=await start(t,{env:{CALL_PROVIDER:'ollama'},fetcher:async()=>{upstream++;throw Error('unexpected upstream')}});
+ const f=await all(post(input('І понятаєш як звати мою кишку, звати мою чишку?',{callId:'e'.repeat(32)}),{'X-Memory-Key':key}));
+ assert.equal(upstream,0);
+ assert.equal(finish(f).mode,'local');
+ assert.match(reply(f),/Не пам’ятаю імені/u);
+});
+
+test('adds a verified memory detail when the local model replies with a generic question',async t=>{
+ const {post}=await start(t,{env:{CALL_PROVIDER:'ollama'},fetcher:async()=>new Response(JSON.stringify({message:{content:'Що саме тебе хвилює?'},done:true})+'\n')});
+ const profile='c'.repeat(64);
+ for await(const _ of events(await post(input('У мене післязавтра співбесіда.',{remember:true}),{'x-memory-key':profile}))) {}
+ await new Promise(resolve=>setTimeout(resolve,30));
+ const rows=[];
+ for await(const e of events(await post(input('Хвилююсь перед співбесідою.',{remember:true}),{'x-memory-key':profile}))) rows.push(e);
+ assert.ok(rows.some(x=>x.type==='sentence'&&/післязавтра/u.test(x.text)));
+ assert.equal(rows.filter(x=>x.type==='sentence').length,2);
+});
+
+test('a browser-dialog detail survives eight intervening turns without leaking to another owner',async t=>{
+ const {post,memory}=await start(t);
+ const headers={'X-Memory-Key':key};
+ const callId='c'.repeat(32);
+ await all(post(input('Сьогодні я знайшов загублений гаманець.',{callId}),headers));
+ const stored=(await (await memory(key)).json()).facts;
+ assert.ok(stored.some(f=>f.kind==='event'&&/гаманець/u.test(f.text)));
+ const history=Array.from({length:8},(_,i)=>({role:i%2?'assistant':'user',content:'Тепер поговорімо про погоду.'}));
+ const query=input('Про що ми говорили?',{callId,history});
+ assert.match(reply(await all(post(query,headers))),/загублений гаманець/u);
+ assert.doesNotMatch(reply(await all(post(query,{'X-Memory-Key':other}))),/гаманець/u);
 });

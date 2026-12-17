@@ -48,8 +48,8 @@ function App(){
    return ()=>{clearTimeout(timer);remove()};
  },[]);
  function choose(value){
+   // Warm the voice engine, but keep the greeting silent until the call surface is tapped.
    unlockCallVoice();
-   setOpeningAudio(true);
    const avatar=selected(value,lang);
    save('avatar',avatar);
    preloadSelection(avatar);

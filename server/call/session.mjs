@@ -1,3 +1,4 @@
+import {isCallValueSlot} from './facts.mjs';
 import { recallCallFact } from '../../shared/call-life.mjs';
 import { isSafeFact } from '../../shared/profile-facts.mjs';
 
@@ -48,9 +49,9 @@ export function callSessions(now = Date.now) {
     add(value,fresh) {
       const updatedAt=now();
       for (const fact of fresh) {
-        const onePerKind=['mood','name'].includes(fact.kind);
+        const onePerKind=['mood','name'].includes(fact.kind)||isCallValueSlot(fact.kind);
         value.facts=value.facts.filter(f=>f.kind!==fact.kind || (!onePerKind && f.text.toLowerCase()!==fact.text.toLowerCase()));
-        value.facts.push({...fact,updatedAt});
+        value.facts.push({...fact,updatedAt:fact.updatedAt??updatedAt});
       }
       if (value.facts.length>12) {
         const fixed=value.facts.filter(f=>['mood','name'].includes(f.kind));

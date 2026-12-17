@@ -110,7 +110,7 @@ export function createVoiceCall({
         const signal=AbortSignal.any([turn.signal,run.abort.signal]);
         void Promise.resolve().then(()=>transcribe(wave,{signal})).then(text=>{
           if(serverMic===run&&!signal.aborted&&text&&(!echo||!resemblesCallEcho(text,echo))){
-            onUtterance(text,timing);
+            onUtterance(text,{...timing,recognizedAt:clock.now(),source:'whisper'});
           }
         }).catch(()=>{if(serverMic===run&&!signal.aborted)textOnly('service-unavailable')})
           .finally(()=>{if(serverMic===run&&run.turn===turn){run.turn=null;onHumanActivity(false)}});
@@ -168,13 +168,13 @@ export function createVoiceCall({
     };
     r.onspeechstart=()=>{
       if(session!==run)return;
-      run.speech=true;onHumanActivity(true);
+      run.speech=true;run.speechEndedAt=undefined;onHumanActivity(true);
       run.echo=echoAtSpeechStart();
       // Stop on detected speech without waiting for a final transcription.
       interruptInternal();
       onInterrupt();
     };
-    r.onspeechend=()=>{if(session===run){run.speech=false;onHumanActivity(false)}};
+    r.onspeechend=()=>{if(session===run){run.speechEndedAt=clock.now();run.speech=false;onHumanActivity(false)}};
     r.onresult=event=>{
       if(session!==run)return;
       const finals=[];
@@ -195,7 +195,9 @@ export function createVoiceCall({
       const stoppedLocal=interruptInternal();
       if(stoppedLocal||external)onInterrupt();
       disruptions=0;
-      onUtterance(text);
+      const recognizedAt=clock.now();
+      onUtterance(text,{speechEndedAt:run.speechEndedAt,recognizedAt,source:'web-speech'});
+      run.speechEndedAt=undefined;
     };
     r.onerror=event=>{
       if(session!==run)return;

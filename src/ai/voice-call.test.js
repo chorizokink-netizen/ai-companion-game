@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createVoiceCall,resemblesCallEcho} from './voice-call.js';
 
 function setup({unsupported=false,throwOnStart=false,playback=true}={}){
-  const events=[],states=[],received=[],recognizers=[];
+  const events=[],states=[],received=[],recognizers=[],timings=[];
   let time=0,next=0,waiting=new Map(),outputs=[];
   const clock={now:()=>time,setTimeout(fn,delay){const id=++next;waiting.set(id,{fn,at:time+delay});return id},clearTimeout:id=>waiting.delete(id)};
   function advance(ms){
@@ -32,8 +32,8 @@ function setup({unsupported=false,throwOnStart=false,playback=true}={}){
     stop(){events.push('voice:stop')},
   };
   const host=unsupported?{}:{webkitSpeechRecognition:Recognition};
-  const call=createVoiceCall({host,clock,audio,onState:state=>states.push(state),onUtterance:text=>received.push(text)});
-  return {events,states,received,recognizers,outputs,waiting,call,advance,
+  const call=createVoiceCall({host,clock,audio,onState:state=>states.push(state),onUtterance:(text,timing)=>{received.push(text);timings.push(timing)}});
+  return {events,states,received,timings,recognizers,outputs,waiting,call,advance,
     acceptMic(){call.accept({microphone:true});const mic=recognizers.at(-1);mic.onstart();return mic},
   };
 }
@@ -159,4 +159,13 @@ test('speech status follows audible playback and no reply leaves microphone text
   assert.equal(s.call.getState().speaking,false);
   assert.equal(s.call.getState().error,'speech-unavailable');
   assert.equal(s.waiting.size,0);
+});
+
+test('Web Speech measures final from speech end without inventing a missing timestamp',()=>{
+ const s=setup(),r=s.acceptMic();
+ r.onspeechstart();s.advance(300);r.onspeechend();s.advance(100);
+ r.onresult({resultIndex:0,results:result(['Я вдома'])});
+ r.onspeechstart();s.advance(200);
+ r.onresult({resultIndex:1,results:result(['Я вдома'],['Я читаю'])});
+ assert.deepEqual(s.timings,[{source:'web-speech',speechEndedAt:300,recognizedAt:400},{source:'web-speech',speechEndedAt:undefined,recognizedAt:600}]);
 });

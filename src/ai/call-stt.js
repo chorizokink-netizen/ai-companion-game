@@ -1,4 +1,4 @@
-import {endpoint} from './server.js';
+import {endpoint,session} from './server.js';
 
 export const CALL_SILENCE_MS=600;
 const RATE=16000, BLOCK_MS=20, PRE=12, END=CALL_SILENCE_MS/BLOCK_MS, MAX=600, TAIL=9, MIN_VOICED=3;
@@ -52,7 +52,8 @@ export async function transcribeCallWav(config,wave,{signal,fetchImpl=fetch}={})
   const response=await fetchImpl(endpoint(config.url,'/api/call/transcribe'),{
     method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
     signal:signal?AbortSignal.any([signal,deadline]):deadline,
-    headers:{'Content-Type':'audio/wav',...(config.token?{Authorization:'Bearer '+config.token}:{})},
+    headers:{'Content-Type':'audio/wav',...(config.token?{Authorization:'Bearer '+config.token}:{}),
+      ...(config.remember===true?{'X-Memory-Key':session()}:{})},
     body:wave,
   });
   if(!response.ok){await response.body?.cancel();throw Error('Transcription unavailable')}

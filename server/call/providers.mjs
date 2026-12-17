@@ -10,7 +10,7 @@ const MODEL_VAR = {claude:'CALL_CLAUDE_MODEL',gemini:'CALL_GEMINI_MODEL',openai:
 const hasKey = (name, env) => Boolean(env[KEY[name]]?.trim());
 
 export function configuredProviders(env = process.env) {
-  const name = env.CALL_PROVIDER?.trim() || 'auto';
+  const name = env.CALL_PROVIDER?.trim() || env.LLM_PROVIDER?.trim() || 'auto';
   const clouds = Object.keys(KEY);
   if (!['auto','demo','ollama',...clouds].includes(name)) throw new Error('Unsupported CALL_PROVIDER');
   if (name === 'demo') return ['demo'];

@@ -1,3 +1,5 @@
+import {factData,memoryFocus,recallCallValue,missingCallValue,recallRecentDetail} from './facts.mjs';
+import {browserCallFact} from '../../shared/call-life.mjs';
 import {CALL_CONTEXT_MESSAGES} from '../../shared/call-history.mjs';
 import { personaReply } from '../../shared/persona.mjs';
 import { dialogueIntent } from '../dialogue-copy.mjs';
@@ -50,6 +52,13 @@ export function callFacts(message) {
       if (isSafeFact(text) && !reinforcingDependency(text)) facts.push({kind,text});
     }
   }
+  // Same bounded declaration parser as the browser dialogue, not the full transcript.
+  // Don't turn a spoken question or a quotation into a new saved detail.
+  const browserDetail=!/[?«“„"]|(?:^|\s)не\s/iu.test(clean)&&browserCallFact(clean);
+  if(browserDetail?.kind==='event'&&!facts.some(f=>['event','interest','plan'].includes(f.kind))&&!reinforcingDependency(browserDetail.text)){
+    const kind=/^я (?:люблю|обожнюю|захоплююсь)\s/iu.test(browserDetail.text)?'interest':/^я планую\s/iu.test(browserDetail.text)?'plan':'event';
+    facts.push({kind,text:browserDetail.text});
+  }
   // Persist one coarse self-reported mood, not the transcript or an inferred diagnosis.
   const moods = Object.entries(moodPatterns).flatMap(([mood,pattern]) => {
     const m = pattern.exec(clean);
@@ -67,6 +76,9 @@ export function callContext(input, message, language, facts, fresh, memoryCue) {
   const intent=dialogueIntent(message);
   let deterministic;
   if (needsBoundary(message)) deterministic = boundary[language];
+  else if ((deterministic=recallCallValue(message,facts,language))) { /* answer from a verified stored value */ }
+  else if ((deterministic=missingCallValue(message,facts,language))) { /* ask rather than invent a missing fact */ }
+  else if ((deterministic=recallRecentDetail(message,facts,language))) { /* explicit general recall, one verified fact */ }
   else if (isNameQuestion(message) || identityQuestion.test(message)) deterministic = baseline();
   else if (moodQuestion.test(message)) {
     const text = moodCopy[language][known('mood')];
@@ -81,7 +93,7 @@ export function callContext(input, message, language, facts, fresh, memoryCue) {
   const cue=memoryCue ? {kind:memoryCue.kind,text:memoryCue.kind==='mood' ? moodCopy[language][memoryCue.text] : memoryCue.text} : undefined;
   const persona={
     gender:input.companion?.gender,language,scene:activity.id==='room'?'':activity.scene,memoryCue:cue,
-    facts:facts.filter(f=>f.kind==='name')
+    facts:factData(facts)
   };
   const history=(Array.isArray(input.history) ? input.history : []).slice(-CALL_CONTEXT_MESSAGES).flatMap(turn=>{
     const role=turn?.role==='user' ? 'user' : ['assistant','companion','bot'].includes(turn?.role) ? 'assistant' : null;
@@ -90,13 +102,14 @@ export function callContext(input, message, language, facts, fresh, memoryCue) {
     return role && content && !callCrisis(content) && !isSexual(content) && !isUnderage(content) &&
       !reinforcingDependency(content) ? [{role,content}] : [];
   });
+  if(language==='uk'&&input.opening!==true)persona.focus=memoryFocus(facts,message,history);
   const local = () => callFallback({
     message,language,activity:activity.id,history,baseline:baseline(),
     structured: (fresh.length>0 || ['bored','joy'].includes(intent)) && !/(?:не хочу|помовч)/iu.test(message) || /(?:твій день|твої захоплення|що ти любиш|радію|вдалося|побачимось|дякую)/iu.test(message)
   });
   if (!deterministic && /(?:просто|трохи) помовча|без (?:порад|запитань)|порад (?:зараз )?не хочу/iu.test(message)) deterministic=local();
   const user={role:'user',content:message};
-  return {deterministic, local,
+  return {deterministic, local, focus:persona.focus,
     messages:[{role:'system',content:callPersona(persona)},...history,user],
     localMessages:[{role:'system',content:compactCallPersona(persona)},...history,user]
   };

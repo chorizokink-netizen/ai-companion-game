@@ -1,7 +1,9 @@
+import {selectCallFacts,utteranceFacts} from './call/facts.mjs';
 import { createServer } from 'node:http';
 import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath,pathToFileURL } from 'node:url';
 import { activityOf,clean,compose,demoReply,isRepeatedReply } from './character.mjs';
+import { createHmac,randomBytes } from 'node:crypto';
 import { createMemory,extractFacts,memoryOwner } from './memory.mjs';
 import { isNameQuestion,isProfileKind } from '../shared/profile-facts.mjs';
 import { blockedReply,isCrisis,isSexual,isUnderage,languageOf } from './policy.mjs';
@@ -138,7 +140,6 @@ function appWarmup(voice) {
 }
 
 export function createApp(config, fetcher = fetch, {voice = createCallVoice({env:config.callEnv,fetchImpl:fetcher}), transcribe=createCallTranscriber({env:config.callEnv,fetchImpl:fetcher})} = {}) {
-  const serveTranscription=callTranscriptionRoute(transcribe,config.perMinute);
   appWarmup(voice);
   let starts = [], inflight = 0;
   let warmStarted=-Infinity, warming=false;
@@ -149,7 +150,15 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
     void warmCallModel(config.callEnv,fetcher).catch(()=>{}).finally(()=>{warming=false});
   };
   const memory = createMemory(config.memoryPath);
+  // Raw transcripts and facts are only for explicit synthetic, local QA.
+  const qaSalt=config.memoryPath===':memory:'&&config.callEnv.CALL_MEMORY_QA==='1'&&config.token ? randomBytes(32) : null;
+  const qaTag=value=>value ? createHmac('sha256',qaSalt).update(value).digest('hex').slice(0,12) : null;
   const knownMinors = new Set();
+  const serveTranscription=callTranscriptionRoute(transcribe,config.perMinute,req=>{
+    const owner=memoryOwner(req.headers['x-memory-key']);
+    if(config.callEnv.CALL_WHISPER_HINTS==='0'||!owner||knownMinors.has(owner))return [];
+    try { return memory.callFacts(owner); } catch { return []; }
+  });
   const pendingWrites = new Map();
   const sessions = callSessions();
   const sweepSessions = setInterval(sessions.sweep,60_000).unref();
@@ -236,33 +245,57 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
         const busy = inflight >= 2 || starts.length >= config.perMinute;
         if (busy && !crisis) return send(429,{error:'TRY_AGAIN_LATER'},{'retry-after':'60'});
         if (!busy) { starts.push(now); inflight++; }
+        const turnStarted=performance.now();
+        const trace=input.measureLatency===true&&typeof input.traceId==='string'&&/^[a-f0-9]{16}$/u.test(input.traceId)&&config.callEnv.CALL_TRACE==='1'
+          ? data=>console.error('CALL_TRACE '+JSON.stringify({id:input.traceId,...data})) : undefined;
+        const canRemember=Boolean(!crisis&&!blocked&&owner);
+        const active=canRemember&&input.callId?sessions.active(owner,input.callId):null;
+        const remember=canRemember&&!input.opening&&(!input.callId||(active&&!active.ended));
+        const qa=qaSalt&&localDirect&&LOOPBACK.has(req.socket.remoteAddress)&&trace&&!blocked&&!crisis
+          ? event=>trace({stage:'memory-qa',owner:qaTag(owner),call:qaTag(input.callId),...event}) : undefined;
+        qa?.({step:'transcript',text:message,language,opening:input.opening===true,active:!!active&&!active.ended,willStore:!!remember});
+        const job=remember?{cancelled:false,profile:new Set(),superseded:new Set()}:null;
+        if(job){
+          if(!pendingWrites.has(owner))pendingWrites.set(owner,new Set());
+          pendingWrites.get(owner).add(job);
+        }
         try {
-          const canRemember = !crisis && !blocked && owner;
-          const fresh = !crisis && !blocked ? callFacts(message) : [];
-          const active = canRemember && input.callId ? sessions.active(owner,input.callId) : null;
-          const stored = canRemember ? memory.list(owner).filter(f=>['name','event','plan','mood','interest'].includes(f.kind)) : [];
-          const memoryCue = active && !active.ended && !active.greeted ? recentCallCue(message,stored,language) : undefined;
-          if (active && !active.ended) {
-            active.greeted=true;
-            sessions.add(active,fresh);
-          } else if (canRemember && fresh.length && !input.callId) {
-            // v1 clients without call IDs still retain opt-in turn-level memory.
-            memory.add(owner,fresh);
-            for (const pending of pendingWrites.get(owner) ?? []) {
-              for (const fact of fresh) if (pending.profile.has(fact.kind)) pending.superseded.add(fact.kind);
+          const searchStart=performance.now();
+          const stored=canRemember?memory.callFacts(owner):[];
+          const memoryCue=active&&!active.ended&&!active.greeted?recentCallCue(message,stored,language):undefined;
+          if(active&&!active.ended)active.greeted=true;
+          const facts=selectCallFacts([],stored,message);
+          qa?.({step:'lookup',found:facts.map(({kind,text})=>({kind,text}))});
+          trace?.({stage:'lookup',atMs:searchStart-turnStarted,durationMs:performance.now()-searchStart,serverTime:performance.timeOrigin+searchStart});
+          const callVoice=busy?{synthesize:async()=>({engine:'browser',audio:null,durationMs:null,visemes:[],timing:'none'})}:voice;
+          return await serveCall({req,res,input,message,language,facts,fresh:[],memoryCue,blocked,crisis,config,voice:callVoice,fetcher,turnStarted,qa});
+        } finally {
+          if(!busy)inflight--;
+          if(!job)qa?.({step:'write',saved:[],skipped:true});
+          if(job)setImmediate(()=>{
+            const start=performance.now();
+            try {
+              if(job.cancelled||knownMinors.has(owner)){qa?.({step:'write',saved:[],skipped:true});return;}
+              const fresh=[...callFacts(message),...utteranceFacts(message,language)].map(f=>({...f,updatedAt:now}));
+              trace?.({stage:'extract',atMs:start-turnStarted,durationMs:performance.now()-start});
+              if(fresh.length)memory.add(owner,fresh);
+              if(qa){
+                const after=memory.list(owner);
+                qa({step:'write',saved:fresh.filter(f=>after.some(x=>x.kind===f.kind&&x.text===f.text&&x.updatedAt===f.updatedAt)).map(({kind,text})=>({kind,text}))});
+              }
+              if(!fresh.length)return;
+              if(active&&!active.ended)sessions.add(active,fresh);
+              for(const pending of pendingWrites.get(owner)??[]){
+                for(const fact of fresh)if(pending.profile.has(fact.kind))pending.superseded.add(fact.kind);
+              }
+            } catch { trace?.({stage:'write-failed'}); qa?.({step:'write',saved:[],error:true}); }
+            finally {
+              const writes=pendingWrites.get(owner);
+              writes?.delete(job);
+              if(!writes?.size)pendingWrites.delete(owner);
             }
-          }
-          // Fresh names/moods take priority for recall before the call ends.
-          const current = active?.facts.slice().reverse() ?? fresh.slice().reverse();
-          const all = [...current,...stored];
-          const facts = [
-            ...all.filter(f=>f.kind==='name').slice(0,1),
-            ...all.filter(f=>f.kind==='mood' && Date.now()-(f.updatedAt ?? Date.now()) <= 7*86400000).slice(0,1),
-            ...all.filter(f=>f.kind==='event' || f.kind==='plan').slice(0,4)
-          ];
-          const callVoice = busy ? {synthesize: async () => ({engine:'browser',audio:null,durationMs:null,visemes:[],timing:'none'})} : voice;
-          return await serveCall({req,res,input,message,language,facts,fresh,memoryCue,blocked,crisis,config,voice:callVoice,fetcher});
-        } finally { if (!busy) inflight--; }
+          }).unref();
+        }
       }
       const mode = config.provider === 'demo' ? 'demo' : 'live';
       if (isCrisis(message)) return send(200, {reply:crisisMessage(language,input.crisisRegion),mode,language,crisis:true});

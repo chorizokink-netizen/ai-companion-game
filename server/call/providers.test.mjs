@@ -200,3 +200,9 @@ test('first phrase can yield on a clause or at 12 complete words before the answ
   assert.deepEqual(await collect(streamSentences(['1 2 3 4 5 6 7 8 9 10 11 до','бре і тепер.'],'uk',{firstWords:12})),
     ['1 2 3 4 5 6 7 8 9 10 11 добре','і тепер.']);
 });
+
+test('Gemini LLM alias is cloud-first only with a configured key; call override wins',()=>{
+ assert.deepEqual(configuredProviders({LLM_PROVIDER:'gemini',GEMINI_API_KEY:'synthetic-fixture'}),['gemini','ollama','demo']);
+ assert.deepEqual(configuredProviders({LLM_PROVIDER:'gemini',GEMINI_API_KEY:''}),['ollama','demo']);
+ assert.deepEqual(configuredProviders({CALL_PROVIDER:'ollama',LLM_PROVIDER:'gemini',GEMINI_API_KEY:'synthetic-fixture'}),['ollama','demo']);
+});

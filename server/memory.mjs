@@ -1,3 +1,4 @@
+import {factLemma,isCallValueSlot} from './call/facts.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
@@ -34,6 +35,10 @@ export function createMemory(path = ':memory:') {
       UNIQUE(owner,kind,fingerprint)
     );
     CREATE INDEX IF NOT EXISTS facts_owner_recent ON facts(owner,updatedAt DESC,id DESC);`);
+  // Existing rows retain their literal fact; their search lemmas are derived on read.
+  const columns = db.prepare('PRAGMA table_info(facts)').all();
+  if (!columns.some(x=>x.name==='lemma')) db.exec('ALTER TABLE facts ADD COLUMN lemma TEXT');
+  if (!columns.some(x=>x.name==='original')) db.exec('ALTER TABLE facts ADD COLUMN original TEXT');
   // Migrate old per-value rows to one current slot, keeping the latest per owner.
   const profileSql = profileKinds.map(kind => "'" + kind + "'").join(',');
   if (!db.prepare("SELECT 1 FROM sqlite_master WHERE type='index' AND name='facts_current_profile'").get()) {
@@ -49,23 +54,24 @@ export function createMemory(path = ':memory:') {
       db.exec('COMMIT');
     } catch (e) { db.exec('ROLLBACK'); db.close(); throw e; }
   }
-  const list = db.prepare('SELECT id,kind,text,updatedAt FROM facts WHERE owner=? ORDER BY updatedAt DESC,id DESC LIMIT 100');
+  const list = db.prepare('SELECT id,kind,text,updatedAt,lemma,original FROM facts WHERE owner=? ORDER BY updatedAt DESC,id DESC LIMIT 100');
   const currentName = db.prepare("SELECT text FROM facts WHERE owner=? AND kind='name'");
-  const insert = db.prepare(`INSERT INTO facts(owner,kind,text,fingerprint,updatedAt) VALUES(?,?,?,?,?)
-     ON CONFLICT(owner,kind,fingerprint) DO UPDATE SET text=excluded.text,updatedAt=excluded.updatedAt WHERE excluded.updatedAt >= facts.updatedAt`);
+  const insert = db.prepare(`INSERT INTO facts(owner,kind,text,fingerprint,updatedAt,lemma,original) VALUES(?,?,?,?,?,?,?)
+     ON CONFLICT(owner,kind,fingerprint) DO UPDATE SET text=excluded.text,updatedAt=excluded.updatedAt,lemma=excluded.lemma,original=excluded.original WHERE excluded.updatedAt >= facts.updatedAt`);
   const remove = db.prepare('DELETE FROM facts WHERE owner=? AND id=?');
   const clear = db.prepare('DELETE FROM facts WHERE owner=?');
   const prune = db.prepare('DELETE FROM facts WHERE owner=? AND id NOT IN (SELECT id FROM facts WHERE owner=? ORDER BY updatedAt DESC,id DESC LIMIT 100)');
   return {
-    list(owner) { return list.all(owner); },
+    list(owner) { return list.all(owner).map(({lemma,original,...f})=>f); },
+    callFacts(owner) { return list.all(owner); },
     name(owner) { return owner ? currentName.get(owner)?.text : undefined; },
     add(owner, facts) {
       if (!owner || !facts.length) return;
       db.exec('BEGIN');
       try {
         for (const f of facts) {
-          const fingerprint = (isProfileKind(f.kind) || f.kind === 'mood') ? '@current' : normalize(f.text);
-          insert.run(owner,f.kind,f.text,fingerprint,f.updatedAt ?? Date.now());
+          const fingerprint = (isProfileKind(f.kind) || isCallValueSlot(f.kind) || f.kind === 'mood') ? '@current' : normalize(f.text);
+          insert.run(owner,f.kind,f.text,fingerprint,f.updatedAt ?? Date.now(),factLemma(f.text),f.original ?? f.text);
         }
         prune.run(owner,owner);
         db.exec('COMMIT');
