@@ -19,7 +19,9 @@ try{
   }
   await mkdir(shots,{recursive:true});
   browser=engine==='chromium'?await chromium.launch({args:['--enable-unsafe-swiftshader']}):await webkit.launch();
-  const page=await browser.newPage({...devices['iPhone 13'],viewport:{width:390,height:844},locale:'uk-UA',serviceWorkers:'block'});
+  const page=await browser.newPage({...devices['iPhone 13'],viewport:{width:390,height:844},locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});
+  // This fixture verifies the ordinary greeting and wave, independent of CI run time.
+  await page.clock.setFixedTime(new Date('2026-12-17T12:00:00Z'));
   const errors=[];
   page.on('pageerror',error=>errors.push(String(error)));
   await page.addInitScript(()=>{

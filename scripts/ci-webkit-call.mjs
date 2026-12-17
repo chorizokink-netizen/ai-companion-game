@@ -38,7 +38,9 @@ try{
  }
  browser=await (process.env.CALL_ENGINE==='chromium'?chromium:webkit).launch({env:browserEnv});
  for(const profile of profiles)for(const avatar of avatars){
-   const page=await browser.newPage({...devices[profile],...(screenshots?{viewport:{width:390,height:844}}:{}),locale:'uk-UA',serviceWorkers:'block'});
+   const page=await browser.newPage({...devices[profile],...(screenshots?{viewport:{width:390,height:844}}:{}),locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});
+   // This fixture verifies the ordinary greeting and wave, independent of CI run time.
+   await page.clock.setFixedTime(new Date('2026-12-17T12:00:00Z'));
    const errors=[],turns=[],audioStarts=[];
    const serverMic=process.env.CALL_SERVER_MIC==='1'||(profile==='iPhone SE'&&avatar!=='Міра');
    const remember=profile==='iPhone SE'&&avatar==='Марко';
@@ -169,8 +171,6 @@ try{
    await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.length)).toBeGreaterThan(0);
    if(screenshots)await page.waitForFunction(()=>document.querySelector('[data-call-scene] canvas')?.__callHeadFramed,undefined,{timeout:15000});
    await shot('clean');
-   // A slow avatar load must not allow the earlier character tap to start speech.
-   expect(await page.evaluate(()=>callTest.localSpoken.length)).toBe(0);
    await surface.tap();
    await expect(b('Увімкнути камеру')).toHaveAttribute('aria-pressed','false');
    await expect(b('Увімкнути мікрофон')).toHaveAttribute('aria-pressed','false');

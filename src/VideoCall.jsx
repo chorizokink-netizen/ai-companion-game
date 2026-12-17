@@ -8,6 +8,7 @@ import {createVoiceCall} from './ai/voice-call.js';
 import {transcribeCallWav} from './ai/call-stt.js';
 import {newCallId,finishCall,runCallTurn,unlockCallVoice,warmCall} from './ai/call-brain.js';
 import {speakLine,stopSpeech} from './ai/voice.js';
+import {isNightCall,nightOpening,nightVoice,normalVoice} from './night-call.js';
 import {crisisResources,defaultMemory,demoReply,language as messageLanguage,safetyFor,safetyRegion} from './ai/companion.js';
 import {checkCallServer,normaliseCallUrl} from './ai/call-settings.js';
 import {callTops,savedTop,saveTop,topGender,topLabels,validTop} from './call-top-options.js';
@@ -165,15 +166,16 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
    // The existing controller owns speech recognition and echo suppression.
    if(!audioAllowed.current)return;
    browserSpeech.current={text,lang,at:null};
-   controller.current?.speak(text,{lang,onBoundary:index=>head.current?.browserBoundary(index)});
+   controller.current?.speak(text,{lang,...(call.current?.night?nightVoice:normalVoice),onBoundary:index=>head.current?.browserBoundary(index)});
  }
  function speakFromServer(text,lang,opts){
    if(!audioAllowed.current)return false;
+   const night=call.current?.night===true;
    const playWithoutHead=(wave)=>{
      if(opts.signal?.aborted)return;
      // Playing the real server WAV need not wait for the renderer to finish loading.
      const item={text,lang,at:null};
-     const spoken=speakLine(text,lang,{...opts,wave,
+     const spoken=speakLine(text,lang,{...opts,...(night?nightVoice:normalVoice),wave,
        onStart(){
          item.at=performance.now();browserSpeech.current=item;
          head.current?.browserStart(text,lang,item.at);
@@ -194,7 +196,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
      if(!spoken)opts.onEnd?.()
    };
    if(opts.signal?.aborted)return false;
-   if(!head.current?.audio(text,lang,{...opts,onError:()=>playWithoutHead(opts.wave)}))
+   if(night||!head.current?.audio(text,lang,{...opts,onError:()=>playWithoutHead(opts.wave)}))
      playWithoutHead(opts.wave);
    return true;
  }
@@ -302,7 +304,9 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
        captionFor(blocked.reply,lang,{crisis:blocked.type==='crisis',reaction:callReaction(phrase,blocked.reply,{blocked:true,crisis:blocked.type==='crisis'})});return;
      }
      const target={...callConfig.current};
-     if(target.url&&c.offlineUrl!==target.url){
+     // A predictable night greeting works even with an older laptop server.
+     // Once the caller speaks, continue using the configured server.
+     if(target.url&&c.offlineUrl!==target.url&&!(opening&&c.night)){
        let sentences=[],responseLang=lang,serverCrisis=false,serverBlocked;
        const warmup=opening?new AbortController():null;
        const deadline=warmup?setTimeout(()=>warmup.abort(),2200):undefined;
@@ -323,7 +327,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
          const result=await runCallTurn(target,{
            message:opening?hello[lang]:phrase,opening,language:lang,adultConfirmed:true,crisisRegion:safety||'other',
            companion:{gender:avatar.gender},history:c.history.slice(-CALL_CONTEXT_MESSAGES),callId:c.id,
-           ...(!opening?{filler:true,contextualLead:true,lastFiller:c.lastFiller,elapsedSinceSpeechMs:Math.round(performance.now()-speechEndedAt)}:{}),
+           ...(!opening?{filler:true,lastFiller:c.lastFiller,elapsedSinceSpeechMs:Math.round(performance.now()-speechEndedAt)}:{}),
          },{
            signal:networkSignal,speak:speakFromServer,stop:()=>{browserSpeech.current=null;head.current?.stop();stopSpeech()},
            onEvent(event){
@@ -374,7 +378,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
        /(?:ти (?:людина|ш[іi]|бот)|чи ти справжн|ніхто крім тебе|(?:тільки|лише) ти мене розумієш|ти єдина людина)/iu.test(phrase));
      let line,reaction;
      if(lang==='uk'&&!sensitive){
-       c.localActive=true;
+       c.localActive=!target.url||c.offlineUrl===target.url;
        const resolved=opening?c.localDialogue.greeting(c.browserFact):c.localDialogue.reply(phrase);
        ({text:line,reaction}=resolved);
        if(opening)reaction=callReaction('',line,{opening:true});
@@ -388,6 +392,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
        line=opening?reply:(boundary?'Я можу вислухати, але не заміню близьких. Є хтось, кому ти можеш сьогодні написати?':reply.reply);
        reaction=callReaction(phrase,line,{opening});
      }
+     if(opening&&c.night){line=nightOpening(line,lang);reaction={mood:'warm',gesture:'nod'};}
      c.previous=line;
      captionFor(line,lang,{reaction,visible:opening||timing?.source==='text'});
      if(opening&&!head.current){
@@ -428,15 +433,29 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  function startCall(){
    stopCall();rejectedBeforeCall.current=false;setDeclineCaption(null);
    const target={...callConfig.current};
-   call.current={id:newCallId(),config:target,history:[],memory:defaultMemory(),turn:0,checkedUrl:'',offlineUrl:'',
+   const hour=new Date().getHours(),night=isNightCall(hour);
+   call.current={night,id:newCallId(),config:target,history:[],memory:defaultMemory(),turn:0,checkedUrl:'',offlineUrl:'',
      localDialogue:createLocalDialogue(avatar.gender,window.localStorage,target.browserMemory),localActive:false,
      browserFact:target.browserMemory?loadLocalFact():null,lastActivity:performance.now(),lastPrompt:-Infinity,promptCount:0,quiet:false,humanSpeaking:false};
    controller.current?.accept({microphone:false});
    closeControls();setDiagnostics(false);cornerTap.current={at:-Infinity,count:0};cornerPointer.current=null;orbit.current=createCallOrbit();
    captionRef.current=null;setCaption(null);setInput('');setCameraError(false);setCamera('off');
    setConnection(target.url?'checking':'unset');setWaiting(false);setStreamTalking(false);setStarted(Date.now());
-   setWave(true);setRoomHour(new Date().getHours());setRoomStatus('ready');setScreen('active');
-   if(target.url)void warmCall(target).catch(()=>{});
+   setWave(!night);setRoomHour(hour);setRoomStatus('ready');setScreen('active');
+   if(target.url){
+     void warmCall(target).catch(()=>{});
+     if(night){
+       const startedCall=call.current;
+       const current=()=>call.current===startedCall&&callConfig.current.url===target.url&&callConfig.current.token===target.token;
+       // The greeting itself is local, so check the server out of band.
+       void checkCallServer(target,{signal:AbortSignal.timeout(4000)}).then(health=>{
+         if(!current()||startedCall.checkedUrl)return;
+         startedCall.checkedUrl=target.url;
+         storeSpeechCapability(target,health);
+         setConnection(health.mode==='demo'?'server-demo':'online');
+       },()=>{if(current()&&!startedCall.checkedUrl)setConnection('offline')});
+     }
+   }
    void sendRef.current(hello[language],true);
  }
  function finish(){
@@ -456,9 +475,8 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
      canTranscribe:()=>!!speechReady.current?.url,
      transcribe:(wav,{signal})=>{
        const target=speechReady.current;
-       const active=call.current?.config;
-       if(!target||target.url!==active?.url||target.token!==active.token)throw Error('Transcription unavailable');
-       return transcribeCallWav(active,wav,{signal});
+       if(!target)throw Error('Transcription unavailable');
+       return transcribeCallWav(target,wav,{signal});
      },
      onUtterance:(text,timing)=>void sendRef.current(text,false,timing),
      onHumanActivity:active=>{const c=call.current;if(c){c.humanSpeaking=active;head.current?.humanActivity(active);markActivity(c)}},
@@ -601,7 +619,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const controlsLabel={uk:'Керування дзвінком',pl:'Sterowanie połączeniem',en:'Call controls'}[language]??'Call controls';
  const textLabel={uk:'Написати повідомлення',pl:'Napisz wiadomość',en:'Write a message'}[language]??'Write a message';
  const closeSettings=()=>{setSettings(false);requestAnimationFrame(()=>settingsButton.current?.focus({preventScroll:true}))};
- return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} aria-label={t('Відеодзвінок')}>
+ return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} data-call-light={isNightCall(roomHour)?'night':'normal'} aria-label={t('Відеодзвінок')}>
    <div className="video-call-picture" ref={picture}>
     {screen==='active'?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} hairstyle={choice} onHairStatus={onHairStatus} room={room} roomHour={roomHour} onRoomStatus={onRoomStatus}/></Suspense></SceneGuard>:fallback}
     {screen==='active'&&<button ref={surface} type="button" className="video-call-surface" aria-label={controlsLabel}

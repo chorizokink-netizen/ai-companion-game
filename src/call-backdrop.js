@@ -36,15 +36,16 @@ export function callBackdrop(gender,hour,selection){
  return {id,cast,room,variant,regular:stem+'.webp',large:stem+'@3x.webp'};
 }
 
-export function callRoomLighting(id,profiles){
+export function callRoomLighting(id,profiles,night=false){
  const {fallback,exposure,fill,front,rim}=profiles[id];
  const [x,y,z]=front.direction;
  const length=Math.hypot(x,y,z);
- return {fallback,exposure,
+ const dim=night ? .90 : 1;
+ return {fallback,exposure:exposure*(night ? .94 : 1),
    lighting:{
-     lightAmbientColor:rgb(fill.color),lightAmbientIntensity:fill.intensity,
-     lightDirectColor:rgb(front.color),lightDirectIntensity:front.intensity,
+     lightAmbientColor:rgb(fill.color),lightAmbientIntensity:fill.intensity*dim,
+     lightDirectColor:rgb(front.color),lightDirectIntensity:front.intensity*dim,
      lightDirectPhi:Math.acos(y/length),lightDirectTheta:Math.atan2(x,z),
    },
-   rim:{...rim,color:rgb(rim.color)}};
+   rim:{...rim,intensity:rim.intensity*dim,color:rgb(rim.color)}};
 }

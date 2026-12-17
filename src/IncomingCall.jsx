@@ -2,6 +2,7 @@ import React,{useEffect,useRef} from 'react';
 import {Phone,PhoneOff,Video} from 'lucide-react';
 import {fallbackPortrait,posterBackdrop,savedWardrobePortrait} from './call-poster.js';
 import {incomingDelayMs,startIncomingRing} from './incoming-call.js';
+import {isNightCall} from './night-call.js';
 import './incoming-call.css';
 
 const labels={
@@ -42,7 +43,7 @@ export function IncomingCall({avatar,language,onAnswer,onReject}){
      window.removeEventListener('pageshow',restored);
    };
  },[onAnswer]);
- return <main className="incoming-call" data-call-screen="incoming" aria-labelledby="incoming-name">
+ return <main className="incoming-call" data-call-screen="incoming" data-call-light={isNightCall(new Date().getHours())?'night':'normal'} aria-labelledby="incoming-name">
    <img className="incoming-photo" src={src} {...posterBackdrop(src,avatar)}
     onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>
    <header className="incoming-header">

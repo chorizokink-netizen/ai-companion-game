@@ -110,7 +110,7 @@ export function createVoiceCall({
         const signal=AbortSignal.any([turn.signal,run.abort.signal]);
         void Promise.resolve().then(()=>transcribe(wave,{signal})).then(text=>{
           if(serverMic===run&&!signal.aborted&&text&&(!echo||!resemblesCallEcho(text,echo))){
-            onUtterance(text,{...timing,recognizedAt:clock.now(),source:'whisper'});
+            onUtterance(text,timing);
           }
         }).catch(()=>{if(serverMic===run&&!signal.aborted)textOnly('service-unavailable')})
           .finally(()=>{if(serverMic===run&&run.turn===turn){run.turn=null;onHumanActivity(false)}});
@@ -168,13 +168,13 @@ export function createVoiceCall({
     };
     r.onspeechstart=()=>{
       if(session!==run)return;
-      run.speech=true;run.speechEndedAt=undefined;onHumanActivity(true);
+      run.speech=true;onHumanActivity(true);
       run.echo=echoAtSpeechStart();
       // Stop on detected speech without waiting for a final transcription.
       interruptInternal();
       onInterrupt();
     };
-    r.onspeechend=()=>{if(session===run){run.speechEndedAt=clock.now();run.speech=false;onHumanActivity(false)}};
+    r.onspeechend=()=>{if(session===run){run.speech=false;onHumanActivity(false)}};
     r.onresult=event=>{
       if(session!==run)return;
       const finals=[];
@@ -195,9 +195,7 @@ export function createVoiceCall({
       const stoppedLocal=interruptInternal();
       if(stoppedLocal||external)onInterrupt();
       disruptions=0;
-      const recognizedAt=clock.now();
-      onUtterance(text,{speechEndedAt:run.speechEndedAt,recognizedAt,source:'web-speech'});
-      run.speechEndedAt=undefined;
+      onUtterance(text);
     };
     r.onerror=event=>{
       if(session!==run)return;
@@ -242,7 +240,7 @@ export function createVoiceCall({
       update({microphone:false,listening:false,recognition:'idle',error:null});
       return true;
     },
-    speak(line,{lang:replyLanguage=lang,wave,onBoundary}={}){
+    speak(line,{lang:replyLanguage=lang,wave,onBoundary,rateScale,volume}={}){
       if(!state.active||typeof line!=='string'||!line.trim())return false;
       interruptInternal();
       const token={text:line,started:false,timer:null};
@@ -259,7 +257,7 @@ export function createVoiceCall({
       },speechTimeout);
       try{
         const supported=audio.speak(line,replyLanguage,{
-          wave,onBoundary,
+          wave,onBoundary,rateScale,volume,
           onStart:()=>{
             if(output!==token)return;
             token.started=true;

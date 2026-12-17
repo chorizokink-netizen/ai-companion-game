@@ -15,7 +15,9 @@ try{
    await delay(150);
  }
  browser=await webkit.launch();
- page=await browser.newPage({...devices['iPhone 13'],locale:'uk-UA'});
+ page=await browser.newPage({...devices['iPhone 13'],locale:'uk-UA',timezoneId:'UTC'});
+ // This fixture verifies the ordinary greeting and wave, independent of CI run time.
+ await page.clock.setFixedTime(new Date('2026-12-17T12:00:00Z'));
  const errors=[];
  page.on('pageerror',error=>errors.push(String(error)));
  page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())});

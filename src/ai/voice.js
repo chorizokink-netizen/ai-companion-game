@@ -58,7 +58,7 @@ function startNativeRecognition(plugin,lang,{onText,onStart,onEnd,onError}){
   }};
 }
 
-function speakNative(plugin,line,lang,{onStart,onEnd,onError}){
+function speakNative(plugin,line,lang,{onStart,onEnd,onError,rateScale,volume}){
   playback?.cancel();
   const requestId=String(++sequence);
   const handles=[];
@@ -89,7 +89,7 @@ function speakNative(plugin,line,lang,{onStart,onEnd,onError}){
         add('speechEnd',()=>finish()),
         add('speechError',data=>finish(data?.error||'speech-error'))
       ]);
-      if(active)await plugin.speak({text:line,lang:speechTag(lang),rate:.9,requestId});
+      if(active)await plugin.speak({text:line,lang:speechTag(lang),rate:.9*rateScale,volume,requestId});
     }catch(error){finish(error?.code||'speech-error')}
   })();
   return true;
@@ -119,7 +119,7 @@ export function readSpeechLevel(){
   return playback?.read?.() ?? idleSpeech;
 }
 
-function speakBrowser(line,lang,{onStart,onEnd,onError,onBoundary,companion}){
+function speakBrowser(line,lang,{onStart,onEnd,onError,onBoundary,companion,rateScale,volume}){
   const host=globalThis.window;
   const engine=host?.speechSynthesis;
   if(!engine||!host.SpeechSynthesisUtterance)return false;
@@ -135,7 +135,8 @@ function speakBrowser(line,lang,{onStart,onEnd,onError,onBoundary,companion}){
     engine.resume();
     utterance=new host.SpeechSynthesisUtterance(line);
     utterance.lang=speechTag(lang);
-    utterance.rate=.9;
+    utterance.rate=.9*rateScale;
+    utterance.volume=volume;
     if(companion)utterance.pitch=companion==='male'?.84:1.12;
     const voice=engine.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));
     if(voice)utterance.voice=voice;
@@ -154,11 +155,11 @@ function speakBrowser(line,lang,{onStart,onEnd,onError,onBoundary,companion}){
   }catch{task.cancel();return false}
 }
 
-function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock}){
+function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale,volume}){
   let ctx;
   try{ctx=voiceContext()}catch{return false}
   if(!ctx)return false;
-  let source,analyser,started=false,timer;
+  let source,analyser,gain,started=false,timer;
   const state={source:'pcm',level:0};
   const samples=new Float32Array(512);
   const task={
@@ -179,6 +180,7 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock}){
         source.disconnect();
       }
       analyser?.disconnect();
+      gain?.disconnect();
     },
   };
   playback=task;
@@ -201,8 +203,12 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock}){
       analyser.fftSize=samples.length;
       source=ctx.createBufferSource();
       source.buffer=buffer;
+      if(rateScale!==1)source.playbackRate.value=rateScale;
       source.connect(analyser);
-      analyser.connect(ctx.destination);
+      if(volume!==1){
+        gain=ctx.createGain();gain.gain.value=volume;
+        analyser.connect(gain);gain.connect(ctx.destination);
+      }else analyser.connect(ctx.destination);
       const finish=()=>{if(playback===task){task.cancel();onEnd?.()}};
       source.onended=finish;
       const audioStart=ctx.currentTime;
@@ -210,9 +216,10 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock}){
       started=true;
       // WebKit can lose the ended event when its audio device is throttled or
       // suspended, e.g. in a restored call. Don't wedge the streaming queue.
-      timer=setTimeout(finish,buffer.duration*1000+1250);
+      timer=setTimeout(finish,buffer.duration*1000/rateScale+1250);
       onStart?.();
-      onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart),buffer.duration*1000);
+      // Report source-audio time so visemes keep their original timestamps.
+      onAudioClock?.(()=>Math.max(0,ctx.currentTime-audioStart)*rateScale,buffer.duration*1000);
     }catch{
       if(playback!==task)return;
       task.cancel();
@@ -222,8 +229,8 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock}){
   return true;
 }
 
-export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave,companion}={}){
-  const handlers={onStart,onEnd,onError,onAudioClock,onBoundary,companion};
+export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave,companion,rateScale=1,volume=1}={}){
+  const handlers={onStart,onEnd,onError,onAudioClock,onBoundary,companion,rateScale,volume};
   const plugin=nativePlugin('CompanionSpeech');
   const previous=playback;
   previous?.cancel();

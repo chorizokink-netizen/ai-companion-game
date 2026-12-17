@@ -114,3 +114,5 @@ html[data-web-keyboard] .video-call-header{display:none}
 }
 
 .decline-caption{margin:.6rem auto 0;color:#fff9ed;text-align:center;font-size:.95rem;text-shadow:0 2px 7px #151a15}
+
+.video-call[data-call-light=night] :is(.call-portrait,.talking-head-room){filter:brightness(.86)}
