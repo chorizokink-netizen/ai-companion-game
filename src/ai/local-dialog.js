@@ -28,13 +28,26 @@ export function createLocalDialogue(gender,storage,enabled=true){
    gesture=({tilt:'shrug',smile:'nod'})[gesture]??gesture;
    last=text;return {text,reaction:{mood,gesture,...(humor?{humor}: {})}};
  };
+ // Ukrainian “робота” can mean work or the object form of “робот”.
+ const workForms=/^(?:робота|роботи|роботі|роботу|роботою|робіт|роботам|роботами|роботах|робоч\p{L}*)$/u;
+ const robotContext=/^(?:зібра|збудува|змайструва|сконструюва|запрограмува|полагоди|побачи|купив|купила)/u;
  const match=phrase=>{
    const words=normalize(phrase).split(' ');
-   return index.map(topic=>[topic,topic.stems.reduce((sum,stem)=>{
+   const scores=index.map(topic=>[topic,topic.stems.reduce((sum,stem)=>{
      const parts=stem.split(' ');
-     return sum+(words.some((_,i)=>parts.every((part,j)=>words[i+j]?.startsWith(part)))
-       ?(parts.length>1?12:Math.min(stem.length,8)):0);
-   },0)]).reduce((best,item)=>item[1]>best[1]?item:best,[null,0])[0];
+     const matched=topic.id==='work'&&stem==='робота'
+       ?words.some((word,i)=>workForms.test(word)&&!(word==='робота'&&words.slice(Math.max(0,i-3),i).some(previous=>robotContext.test(previous))))
+       :words.some((_,i)=>parts.every((part,j)=>words[i+j]?.startsWith(part)));
+     return sum+(matched?(parts.length>1?12:Math.min(stem.length,8)):0);
+   },0)]);
+   const [winner]=scores.reduce((best,item)=>item[1]>best[1]?item:best,[null,0]);
+   // A pet named as the subject of sleeping isn't the caller's insomnia.
+   if(winner?.id==='sleep'){
+     const pet=scores.find(([topic,score])=>score>0&&(topic.id==='cats'||topic.id==='dogs'));
+     if(pet&&words.some((word,i)=>/^(?:кіт|котик|кошеня|киця|пес|собака|цуценя)$/u.test(word)&&
+       words.slice(i+1,i+4).some(next=>/^(?:заснув|заснула|заснуло|засинає|спить|поспав|поспала)$/u.test(next))))return pet[0];
+   }
+   return winner;
  };
  const recall=()=>{
    if(!detail)return '';

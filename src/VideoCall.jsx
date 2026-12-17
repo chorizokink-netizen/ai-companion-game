@@ -59,7 +59,7 @@ const speechNotice={
 };
 
 const castCopy={
- uk:['Змінити на','Перемкнути співрозмовника','Завантажуємо одяг…'],
+ uk:['На','Перемкнути співрозмовника','Завантажуємо одяг…'],
  pl:['Zmień na','Zmień rozmówcę','Ładowanie stroju…'],
  en:['Switch to','Switch companion','Loading outfit…'],
 };
@@ -70,7 +70,7 @@ const roomCopy={
 };
 const wardrobePreview=(gender,key)=>`${import.meta.env.BASE_URL}avatars/wardrobe/${gender==='male'?'marko':'mira'}-${key}.webp`;
 
-export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=noop,onSwitchAvatar}){
+export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=noop,onSwitchAvatar,openingAudio=false}){
  const [hairStyles,setHairStyles]=useState(()=>({female:savedHair('female'),male:savedHair('male')}));
  const [rooms,setRooms]=useState(()=>({female:savedCallRoom('female'),male:savedCallRoom('male')}));
  const appliedRooms=useRef({...rooms});
@@ -106,7 +106,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
  const otherName=personaFor(otherGender,language).name;
  const targetName=language==='uk'?(otherGender==='male'?'Марка':'Міру'):otherName;
  const activeCast=useRef(avatar.gender),surface=useRef(null);
- const menuTimer=useRef(null),audioAllowed=useRef(false);
+ const menuTimer=useRef(null),audioAllowed=useRef(openingAudio);
  const [diagnostics,setDiagnostics]=useState(false),cornerTap=useRef({at:-Infinity,count:0});
  const orbit=useRef(null); if(!orbit.current)orbit.current=createCallOrbit();
  const [camera,setCamera]=useState('off'),[cameraError,setCameraError]=useState(false);
@@ -387,7 +387,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
        reaction=callReaction(phrase,line,{opening});
      }
      c.previous=line;
-     captionFor(line,lang,{reaction,visible:timing?.source==='text'});
+     captionFor(line,lang,{reaction,visible:opening||timing?.source==='text'});
      if(opening&&!head.current){
        const deadline=performance.now()+1550;
        while(!head.current&&valid()&&performance.now()<deadline)

@@ -250,6 +250,11 @@ def build(style):
     y=-.018+(-cos(a))*(.089+.063*sin(u*pi)-.017*u)
     zz=1.435+.008*cos(a)-.069*rear*(1-u)+.083*rear*u+.056*side*u
     zz+=.004*sin(a*2.7+u*5)*sin(u*pi)
+    # Seat the front tips on the shoulders instead of extending above the
+    # collar into the exposed neck during head movement.
+    tip=max(0.,1.-min(j,48-j)/9.)**2
+    x+=math.copysign(.038*tip*u,x)
+    zz-=.040*tip*u
     p=Vector((x,y,zz))
     near,normal,_,_=bodyTree.find_nearest(p)
     if near is not None and zz>1.448 and abs(x)<.126:
