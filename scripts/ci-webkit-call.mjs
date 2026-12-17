@@ -171,6 +171,8 @@ try{
    await expect.poll(()=>page.evaluate(()=>callTest.mouthFrames.length)).toBeGreaterThan(0);
    if(screenshots)await page.waitForFunction(()=>document.querySelector('[data-call-scene] canvas')?.__callHeadFramed,undefined,{timeout:15000});
    await shot('clean');
+   // A slow avatar load must not allow the earlier character tap to start speech.
+   expect(await page.evaluate(()=>callTest.localSpoken.length)).toBe(0);
    await surface.tap();
    await expect(b('Увімкнути камеру')).toHaveAttribute('aria-pressed','false');
    await expect(b('Увімкнути мікрофон')).toHaveAttribute('aria-pressed','false');

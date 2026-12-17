@@ -327,7 +327,7 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
          const result=await runCallTurn(target,{
            message:opening?hello[lang]:phrase,opening,language:lang,adultConfirmed:true,crisisRegion:safety||'other',
            companion:{gender:avatar.gender},history:c.history.slice(-CALL_CONTEXT_MESSAGES),callId:c.id,
-           ...(!opening?{filler:true,lastFiller:c.lastFiller,elapsedSinceSpeechMs:Math.round(performance.now()-speechEndedAt)}:{}),
+           ...(!opening?{filler:true,contextualLead:true,lastFiller:c.lastFiller,elapsedSinceSpeechMs:Math.round(performance.now()-speechEndedAt)}:{}),
          },{
            signal:networkSignal,speak:speakFromServer,stop:()=>{browserSpeech.current=null;head.current?.stop();stopSpeech()},
            onEvent(event){
@@ -475,8 +475,9 @@ export function VideoCall({avatar,Room,t,language='uk',region='auto',onUnderage=
      canTranscribe:()=>!!speechReady.current?.url,
      transcribe:(wav,{signal})=>{
        const target=speechReady.current;
-       if(!target)throw Error('Transcription unavailable');
-       return transcribeCallWav(target,wav,{signal});
+       const active=call.current?.config;
+       if(!target||target.url!==active?.url||target.token!==active.token)throw Error('Transcription unavailable');
+       return transcribeCallWav(active,wav,{signal});
      },
      onUtterance:(text,timing)=>void sendRef.current(text,false,timing),
      onHumanActivity:active=>{const c=call.current;if(c){c.humanSpeaking=active;head.current?.humanActivity(active);markActivity(c)}},
