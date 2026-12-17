@@ -1,0 +1,29 @@
+.incoming-call{
+ position:fixed;inset:0;isolation:isolate;overflow:hidden;
+ box-sizing:border-box;min-height:290px;height:var(--web-viewport-height,100dvh);
+ color:#fff9ed;background:#222d25;text-align:center;
+}
+.incoming-photo{
+ position:absolute;z-index:-2;inset:0;display:block;width:100%;height:100%;
+ object-fit:cover;object-position:50% 45%;background-size:cover;background-position:center;
+}
+.incoming-call::before{
+ content:"";position:absolute;z-index:-1;inset:0;
+ background:linear-gradient(180deg,#0d1816ed 0%,#101d18a8 17%,transparent 42%,transparent 54%,#0b1513f0 92%,#0b1513 100%);
+}
+.incoming-header{padding:max(39px,calc(env(safe-area-inset-top) + 10px)) 18px 0}
+.incoming-header p{
+ width:fit-content;margin:0 auto 12px;display:flex;align-items:center;gap:7px;
+ padding:7px 12px;border:1px solid #d5efdc55;border-radius:20px;
+ color:#f2fae9;background:#15291f92;font:650 13px/1.1 system-ui;
+}
+.incoming-header h1{margin:0;font:500 clamp(44px,13vw,64px)/1 Georgia,serif;text-shadow:0 2px 20px #111f18}
+.incoming-actions{position:absolute;inset:auto 0 max(28px,calc(env(safe-area-inset-bottom) + 13px));display:grid;justify-items:center;gap:8px}
+.incoming-actions button{display:grid;justify-items:center;gap:9px;color:inherit;background:none;border:0;padding:4px 12px;font:650 15px/1.15 system-ui;cursor:pointer}
+.incoming-answer-icon{display:grid;place-items:center;width:68px;height:68px;border:1px solid #8cdfae;border-radius:50%;background:#137044;box-shadow:0 0 0 7px #85d9ab21,0 6px 25px #0a231ba0}
+.incoming-actions button:focus-visible{outline:2px solid #f3de9c;outline-offset:7px;border-radius:14px}
+.incoming-actions p{margin:0;color:#d4e4db;font:500 12px/1.2 system-ui}
+.incoming-progress{width:64px;height:3px;overflow:hidden;border-radius:4px;background:#d5ecde40}
+.incoming-progress i{height:100%;width:100%;display:block;background:#93d9aa;transform-origin:left;animation:incoming-fill 1.5s linear both}
+@keyframes incoming-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.incoming-progress{display:none}}

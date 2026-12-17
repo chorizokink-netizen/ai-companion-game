@@ -1,4 +1,4 @@
-import React,{lazy,useEffect,useState} from 'react';
+import React,{lazy,useCallback,useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowRight} from 'lucide-react';
 import {initialAvatar} from './content.js';
@@ -11,6 +11,8 @@ import {preferences,uiLanguage} from './ui/preferences.js';
 import {translate} from './ui/copy.js';
 import {personaFor} from '../shared/persona.mjs';
 import {VideoCall} from './VideoCall.jsx';
+import {IncomingCall} from './IncomingCall.jsx';
+import {isIPhoneHomeScreen} from './incoming-call.js';
 import './style.css';
 import './ui/a11y.css';
 const Room=lazy(()=>import('./TalkingHeadScene.jsx'));
@@ -30,6 +32,11 @@ function App(){
  const [denied,setDenied]=useState(()=>read('ageDenied',false));
  const [notice,setNotice]=useState(false);
  const [openingAudio,setOpeningAudio]=useState(false);
+ const [incoming,setIncoming]=useState(isIPhoneHomeScreen);
+ const answer=useCallback(tap=>{
+   if(tap){unlockCallVoice();setOpeningAudio(true)}
+   setIncoming(false);
+ },[]);
  const t=(key,data)=>lex[lang]?.[key]??translate(lang,key,data);
  useEffect(()=>{
    document.documentElement.lang=lang;
@@ -61,7 +68,7 @@ function App(){
          <img src={portraitSource(avatar)} alt=""/><span>{avatar.name}<ArrowRight size={17} aria-hidden="true"/></span>
        </button>})}
      </div>
-   </main>:<VideoCall avatar={selected(gender,lang)} Room={Room} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio}/>}
+   </main>:incoming?<IncomingCall avatar={selected(gender,lang)} language={lang} onAnswer={answer}/>:<VideoCall avatar={selected(gender,lang)} Room={Room} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio}/>}
    {notice&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
  </>;
 }
