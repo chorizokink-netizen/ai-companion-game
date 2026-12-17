@@ -11,7 +11,7 @@ export function createHandheldRoomStage(renderer,portrait){
  const previous=new Vector3(Infinity,Infinity,Infinity),lastRotation=new Quaternion();
  const buffer=new WebGLRenderTarget(1,1,{depthBuffer:true,stencilBuffer:false,
    generateMipmaps:false,colorSpace:LinearSRGBColorSpace});
- let wall=null,last=-Infinity,fov=0;
+ let wall=null,last=-Infinity,fov=0,stillBuffer=null;
  const useBand=camera=>{
    if(portrait.background!==buffer.texture)return;
    const band=camera.view;
@@ -52,7 +52,24 @@ export function createHandheldRoomStage(renderer,portrait){
      }
      portrait.background=buffer.texture;
    },
+   // The front-camera still gets actual parallax, without altering the cached
+   // plate used by the live room, or its motion cadence.
+   withStill(camera,draw){
+     if(!wall)return draw();
+     renderer.getSize(size);
+     const w=Math.max(28,Math.round(size.x*.72)),h=Math.max(28,Math.round(size.y*.72));
+     stillBuffer??=new WebGLRenderTarget(w,h,{depthBuffer:true,stencilBuffer:false,
+       generateMipmaps:false,colorSpace:LinearSRGBColorSpace});
+     if(stillBuffer.width!==w||stillBuffer.height!==h)stillBuffer.setSize(w,h);
+     const previous=portrait.background,from=renderer.getRenderTarget();
+     try{
+       renderer.setRenderTarget(stillBuffer);
+       try{renderer.render(scene,camera)}finally{renderer.setRenderTarget(from)}
+       portrait.background=stillBuffer.texture;
+       return draw();
+     }finally{portrait.background=previous}
+   },
    useBand,
-   dispose(){this.clear();buffer.dispose();},
+   dispose(){this.clear();buffer.dispose();stillBuffer?.dispose();},
  };
 }

@@ -10,7 +10,7 @@
 
 Опційний «ШІ на пристрої» одноразово завантажує файли моделі, після чого генерує відповіді у браузері. Запит на завантаження не містить тексту чи аудіо дзвінка. Без під’єднаного сервера короткий контекст відповіді (не більше восьми попередніх реплік) лишається в оперативній пам’яті до кінця дзвінка. Лише якщо окремо ввімкнути запам’ятовування деталей між дзвінками, браузер зберігає до 12 коротких фактів і використовує їх не довше семи днів; їх можна видалити кнопкою «Стерти пам’ять браузера». Системне голосове розпізнавання залишається окремою функцією.
 
-Селфі й фото кімнати рендеряться на цьому пристрої з 3D-графіки гри, а не з твоєї камери. Якщо попросиш ілюстрацію із безпечного набору тем, браузер запитає на Вікісховищі заздалегідь визначений файл без тексту розмови, облікових даних або ідентифікатора дзвінка. Сервіс може бачити IP-адресу й запитаний файл. Історія фото лишається в пам’яті вкладки: її видно після завершення дзвінка, а наступний дзвінок чи перезавантаження її очищає.
+Селфі рендеряться на цьому пристрої з 3D-графіки гри, а не з твоєї камери. П’ять ліцензованих фото речей і вигляду з вікна постачаються разом із грою. Якщо попросиш окрему зовнішню ілюстрацію із безпечного набору тем, браузер запитає на Вікісховищі заздалегідь визначений файл без тексту розмови, облікових даних або ідентифікатора дзвінка. Сервіс може бачити IP-адресу й запитаний файл. Історія фото лишається в пам’яті вкладки: її видно після завершення дзвінка, а наступний дзвінок чи перезавантаження її очищає.
 
 ## Нативний застосунок і попередні вебверсії
 
@@ -50,14 +50,14 @@ The shared activity journal stores only dates and completed activity types on th
 
 Use Settings to delete individual facts or clear memory and recent chat history. Server deletion requires a reachable server and may require its token; uninstalling the app does not delete server data or backups. Questions: [project maintainers](https://github.com/chorizokink-netizen/ai-companion-game/issues). Do not share private information in public issues.
 
-3D snapshots never include your camera. For supported illustration requests, the browser asks Wikimedia Commons for a fixed file without sending conversation text or a call ID; Wikimedia may see the IP address and file requested. Call photos are kept only in the open tab until the next call or reload.
+3D selfies never include your camera. Five licensed life photos ship with the game. For supported external illustrations, the browser asks Wikimedia Commons for a fixed file without sending conversation text or a call ID; Wikimedia may see the IP address and file requested. Call photos are kept only in the open tab until the next call or reload.
 
 ## Podsumowanie po polsku
 
 Aktualna wersja na GitHub Pages to rozmowa wideo. Nie zapisuje transkrypcji po zakończeniu. W trybie offline może zapisać jedną krótką wzmiankę lokalnie i przypomnieć ją przez siedem dni. Pamięć serwera wymaga włączenia i zapisuje krótkie fakty w SQLite. Po zakończeniu rozmowy w ustawieniach można wyłączyć pamięć przeglądarki lub usunąć zapisane fakty. Podłączony serwer otrzymuje wiadomości i krótki kontekst rozmowy; token nie jest zachowywany po odświeżeniu. Czat, przypomnienia, dziennik i zapisane fakty opisane niżej dotyczą wcześniejszych lub natywnych wersji, w których te funkcje są dostępne.
 
 Kamera i mikrofon są początkowo wyłączone. Podgląd kamery pozostaje na Twoim urządzeniu i nie jest nagrywany ani przesyłany. Rozpoznana mowa jest przetwarzana jak pozostałe wiadomości czatu. Gdy rozpoznawanie na urządzeniu jest niedostępne, po włączeniu mikrofonu krótkie fragmenty mowy ukraińskiej mogą trafić na podłączony serwer skonfigurowany do transkrypcji whisper.cpp. Serwer usuwa je po przetworzeniu.
-Zdjęcia z gry nie zawierają obrazu z Twojej kamery. Przy obsługiwanej prośbie o ilustrację przeglądarka pobiera z Wikimedia Commons z góry wybrany plik bez treści rozmowy i identyfikatora połączenia. Wikimedia może widzieć adres IP i nazwę pliku. Zdjęcia zostają w karcie do następnej rozmowy lub odświeżenia.
+Autoportrety 3D nie zawierają obrazu z Twojej kamery. Pięć licencjonowanych zdjęć jest dołączonych do gry. Przy obsługiwanej prośbie o ilustrację zewnętrzną przeglądarka pobiera z Wikimedia Commons z góry wybrany plik bez treści rozmowy i identyfikatora połączenia. Wikimedia może widzieć adres IP i nazwę pliku. Zdjęcia zostają w karcie do następnej rozmowy lub odświeżenia.
 
 
 Gra jest przeznaczona dla osób 18+. Urządzenie zapisuje ustawienia, ostatnią historię rozmów, krótkie fakty i opcjonalne ustawienia przypomnień. Działający bez połączenia tryb demonstracyjny nie przesyła wiadomości do serwera gry. Po podłączeniu własnego serwera otrzyma on wiadomości i kontekst rozmowy, a krótkie fakty zapisze w SQLite zamiast pełnej historii. Opcjonalne usługi AI, tunele i systemowe usługi głosowe mają własne zasady przetwarzania danych. Gra wysyła dźwięk na podłączony serwer wyłącznie w trybie zapasowej transkrypcji. Nie sprzedaje danych ani nie używa ich do celów reklamowych.

@@ -1,4 +1,4 @@
-import {drawSelfieAvatar,selfieCamera,stillCanvas} from './call-photo-still.js';
+import {drawSelfieAvatar,selfieCamera,selfieLook,selfieLooks,stillCanvas} from './call-photo-still.js';
 import {callModelPath} from './call-experience.js';
 import {tryCallModel} from './startup-model.js';
 import {bindRocketboxRenderer,warmRocketboxTranscoder} from './rocketbox-textures.js';
@@ -12,7 +12,8 @@ import {Color,Euler,MeshLambertMaterial,Quaternion,Vector2,Vector3} from 'three'
 import {createPortraitRender,portraitBudget} from './portrait-render.js';
 import {createPortraitLight,lightPortraitMaterial} from './portrait-light.js';
 import {createCallWardrobe} from './call-wardrobe.js';
-import {createRocketboxWardrobe} from './rocketbox-wardrobe-texture.js';
+import {createRocketboxWardrobe,fetchSwatch} from './rocketbox-wardrobe-texture.js';
+import {rocketboxTopKeys,rocketboxTopTexture} from './rocketbox-wardrobe.js';
 import {callBackdrop,callRoomLighting} from './call-backdrop.js';
 import {voiceContext} from './ai/speech-level.js';
 import {browserMouth,serverMouth,LipsyncUk} from './ai/lipsync-uk.mjs';
@@ -674,44 +675,46 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        let blinkCount=0,wasBlinking=false;
        let smiled=false,waved=false,waveOn=!usesRocketbox&&!idlePresentation&&!night,waveAge=0,waveLast=0,waveBeat=-1,lastOrbit=0,lastGaze=0,gazeYaw=Infinity,gazePitch=Infinity;
        const radians=Math.PI/180;
-       function capturePhoto(key,signal){
-         if(!active||signal?.aborted)return Promise.resolve(null);
-         const props=key==='selfie'?Promise.resolve(null):import('./call-photo-room.js');
-         return props.then(async roomModule=>({roomModule,view:await roomModule?.prepareRoomPhoto(key,signal)})).then(({roomModule,view})=>new Promise(resolve=>{
-           if(!active||signal?.aborted||still){resolve(null);return;}
+       let previousSelfie=-1;
+       async function capturePhoto(key,signal){
+         if(key!=='selfie'||!active||signal?.aborted)return null;
+         const lookId=selfieLook(previousSelfie),look=selfieLooks[lookId];
+         let texture=null;
+         if(usesRocketbox&&look.outfit){
+           const other=rocketboxTopKeys(gender,night).filter(k=>k!==latest.current?.top&&k!=='tee');
+           const path=other.length&&rocketboxTopTexture(gender,other[Math.floor(Math.random()*other.length)]);
+           if(path){
+             const deadline=AbortSignal.timeout(850);
+             const scope=signal?AbortSignal.any([signal,deadline]):deadline;
+             texture=await fetchSwatch(path,scope,document.baseURI).catch(()=>null);
+           }
+         }
+         return new Promise(resolve=>{
+           if(!active||signal?.aborted||still){texture?.dispose();resolve(null);return;}
+           let done=false;
            const finish=blob=>{
-             signal?.removeEventListener('abort',cancel);
-             clearTimeout(timeout);
-             resolve(blob);
+             if(done)return;done=true;
+             signal?.removeEventListener('abort',cancel);clearTimeout(timeout);
+             texture?.dispose();if(blob&&!signal?.aborted)previousSelfie=lookId;
+             resolve(signal?.aborted?null:blob);
            };
            const cancel=()=>{
              if(still?.finish===finish)still=null;
              finish(null);
            };
-           const timeout=setTimeout(cancel,2600);
-           still={key,roomModule,view,finish,cancel};
+           const timeout=setTimeout(cancel,3300);
+           still={look,finish,texture,cancel};
            signal?.addEventListener('abort',cancel,{once:true});
-         })).catch(()=>null);
+         });
        }
-       function renderPhoto(job,now){
-         const renderer=head.renderer;
-         const alternate=gender==='male';
-         let props;
+       function renderPhoto(job){
          try{
-           if(job.key==='selfie'){
-             // Leonid's spatial room pass installs its camera and background
-             // before renderScene. Use that exact optical frame when active.
-             const handheld=head.scene.background?.isTexture?{camera:head.camera,focus:head.controls.target,lensApplied:true}:null;
-             const view=selfieCamera(head.camera,head.controls.target,handheld,alternate,phone);
-             drawSelfieAvatar(head,view,now);
-           }else{
-             props=job.roomModule.createRoomPhoto(job.key,{night,alternate,view:job.view,room:roomImage.current?.currentSrc?.includes('kitchen')?'kitchen':null});
-             props.camera.aspect=head.camera.aspect;props.camera.updateProjectionMatrix();
-             renderer.render(props.scene,props.camera);
-           }
-           void stillCanvas(renderer,roomImage.current,{selfie:job.key==='selfie',alternate,night}).then(job.finish,()=>job.finish(null));
+           const eyes=head.objectLeftEye.getWorldPosition(new Vector3()).lerp(head.objectRightEye.getWorldPosition(new Vector3()),.5);
+           const offset=new Vector3(job.look.offset[0],0,job.look.offset[1]);
+           const view=selfieCamera(head.camera,eyes,job.look,offset);
+           const draw=()=>stillCanvas(head.renderer,roomImage.current,{look:job.look,night});
+           void drawSelfieAvatar(head,view,job.look,{offset,texture:job.texture,stage:roomStage,draw}).then(job.finish,()=>job.finish(null));
          }catch{job.finish(null)}
-         finally{props?.dispose()}
        }
        head.captureCallStill=capturePhoto;
        head.render=()=>{
@@ -835,7 +838,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          const drawScene=()=>throughLens(renderScene);
          let drew;
          const drawWithPhoto=()=>{
-           if(firstDraw&&still){const pending=still;still=null;renderPhoto(pending,now);}
+           if(firstDraw&&still){const pending=still;still=null;renderPhoto(pending);}
            return renderScene();
          };
          const defaultPhotoFrame=()=>firstDraw&&still?throughLens(drawWithPhoto):drawScene();

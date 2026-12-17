@@ -1,9 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Vector3,PerspectiveCamera} from 'three';
-import {callPhotoIntent,commonsPhotoUrl,photoEligible,PHOTO_COOLDOWN,PHOTO_PEEK_MS,verifiedCommonsImage} from './call-photos.js';
-import {selfieCamera} from './call-photo-still.js';
-import {createRoomPhoto} from './call-photo-room.js';
+import {callPhotoIntent,commonsPhotoUrl,photoEligible,PHOTO_COOLDOWN,PHOTO_PEEK_MS,verifiedCommonsImage,wantsPhotoHistory} from './call-photos.js';
+import {selfieCamera,selfieLook,selfieLooks} from './call-photo-still.js';
+import {lifePhotoAssets} from './call-photo-life.js';
+import {readFileSync} from 'node:fs';
 
 test('photo requests and conversational triggers are conservative',()=>{
  const yes=[
@@ -54,20 +55,33 @@ test('Commons is an exact file allowlist; validate hostname, filename, metadata 
  ])assert.equal(verifiedCommonsImage('moon',data(info),clean),null);
  assert.equal(verifiedCommonsImage('moon',data(base,'File:Non-reviewed.jpg'),clean),null);
 });
-test('photo camera is independent of the live camera and can use the handheld frame contract',()=>{
+test('selfie camera has a distinctly elevated 3/4 angle and leaves the video camera untouched',()=>{
  const camera=new PerspectiveCamera(35,.46,.05,30);camera.position.set(0,1.58,2.1);
  const focus=new Vector3(0,1.53,1.25);camera.lookAt(focus);
  const before=camera.position.clone();
- const left=selfieCamera(camera,focus,null,true),right=selfieCamera(camera,focus,null,false);
- assert(left.camera.position.x<0&&right.camera.position.x>0);
- assert.equal(left.useLens,true);assert.deepEqual(camera.position,before);
- const handheld=selfieCamera(camera,focus,{camera:right.camera,focus,lensApplied:true});
- assert.notEqual(handheld.camera,right.camera);assert.deepEqual(handheld.camera.position,right.camera.position);assert.equal(handheld.useLens,false);
-});
-test('each room photo builds real renderable props and can dispose them',()=>{
- for(const id of ['cup','book','guitar','window','dinner']){
-   const {scene,camera,dispose}=createRoomPhoto(id,{night:id==='window'});
-   let count=0;scene.traverse(o=>{if(o.isMesh)count++});
-   assert(count>=8,id);assert(camera.isPerspectiveCamera);dispose();
+ const left=selfieCamera(camera,focus,selfieLooks[0]),right=selfieCamera(camera,focus,selfieLooks[1]);
+ assert(left.camera.position.x<-.27&&right.camera.position.x>.27);
+ assert(left.camera.position.y>focus.y+.24&&right.camera.position.y>focus.y+.20);
+ assert.notEqual(left.camera.fov,camera.fov);
+ assert.deepEqual(camera.position,before);
+ for(let previous=-1;previous<selfieLooks.length;previous++)for(const r of [0,.24,.50,.75,.999]){
+   const next=selfieLook(previous,()=>r);assert.notEqual(next,previous);assert.ok(selfieLooks[next]);
  }
+ assert.ok(selfieLooks.some(x=>x.outfit)&&selfieLooks.some(x=>!x.outfit));
+});
+test('life pictures are five fixed, credited and locally bundled WebP adaptations',()=>{
+ for(const [key,phrase] of Object.entries({cup:'Покажи чашку',book:'Що ти читаєш?',guitar:'Покажи гітару',window:'Що за вікном?',dinner:'Покажи, що в тебе на вечерю'})){
+   assert.equal(callPhotoIntent(phrase)?.key,key);
+   assert.equal(callPhotoIntent(phrase)?.life,true);
+   const item=lifePhotoAssets[key];
+   assert.ok(item.edited&&item.author);
+   assert.match(item.license,/^CC /u.test(item.license)?/^CC BY(?:-SA)? /u:/^CC0 /u);
+   assert.equal(new URL(item.source).hostname,'commons.wikimedia.org');
+   assert.equal(new URL(item.licenseUrl).hostname,'creativecommons.org');
+   const bytes=readFileSync(new URL('../public/'+item.path,import.meta.url));
+   assert.equal(bytes.toString('ascii',8,12),'WEBP');assert.ok(bytes.length<100_000);
+ }
+ assert.equal(commonsPhotoUrl('cup'),null);
+ assert.ok(wantsPhotoHistory('Покажи фото дзвінка'));
+ assert.ok(!wantsPhotoHistory('Покажи фото'));
 });

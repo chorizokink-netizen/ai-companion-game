@@ -1,7 +1,7 @@
 import {Texture,SRGBColorSpace,LinearFilter,LinearMipmapLinearFilter} from 'three';
 import {rocketboxTopTexture,validRocketboxTop} from './rocketbox-wardrobe.js';
 
-async function fetchSwatch(file,signal,base){
+export async function fetchSwatch(file,signal,base){
  let revision;try{revision=JSON.parse(document.getElementById('boot-plan').textContent).rocketboxTopTextures?.[file]}catch{}
  const response=await fetch(new URL(revision??file,base),{signal});
  if(!response.ok)throw Error('Fabric texture unavailable');
