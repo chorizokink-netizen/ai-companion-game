@@ -1,5 +1,6 @@
 import {callModelPath} from './call-experience.js';
 import {tryCallModel} from './startup-model.js';
+import {bindRocketboxRenderer,warmRocketboxTranscoder} from './rocketbox-textures.js';
 import {isNightCall} from './night-call.js';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
@@ -324,10 +325,13 @@ function backdropPath(path){
 // Start parsing while React loads or the incoming call rings.
 const startupParses=new Map();
 async function parseCallModel(url,reload=false){
- const bytes=await readStartupAsset(url,{reload});
+ const model=readStartupAsset(url,{reload});
+ const textures=/-rb\.glb(?:\?|$)/u.test(url)?warmRocketboxTranscoder():null;
+ const bytes=await model;
  performance.mark('tykho:avatar-bytes-ready');
- const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-   .parseAsync(bytes,new URL('.',new URL(url,document.baseURI)).href);
+ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+ if(textures)loader.setKTX2Loader(await textures);
+ const gltf=await loader.parseAsync(bytes,new URL('.',new URL(url,document.baseURI)).href);
  performance.mark('tykho:avatar-parse-ready');
  return gltf;
 }
@@ -392,7 +396,10 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
    const morphCpu=[];
    const settings=import.meta.env.MODE==='review'?(window.__portraitProfileSettings??{}):{};
    const budget=portraitBudget();
-   const backingRatio=settings.ratio??budget.ratio;
+   // Paint once through the poster fade at CSS resolution; restore the
+   // normal adaptive sharpness budget from the next rendered frame.
+   let firstFrameDirect=rocketbox&&settings.ratio===undefined&&!settings.holdFirstFrame;
+   const backingRatio=firstFrameDirect?1:settings.ratio??budget.ratio;
    const visibility=()=>{bridge.current?.resetFace();idle?.resetQuiet();budget.reset();metricStart=undefined;metricFrames=metricCpu=0;};
    document.addEventListener('visibilitychange',visibility);
    async function load(){
@@ -424,6 +431,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
                setMouthChannel(head,name,value);
            }
          }});
+       if(usesRocketbox)bindRocketboxRenderer(head.renderer);
        const vertexLights=createPortraitLight(head.lightAmbient,head.lightDirect,roomLight.rim);
        applyRoomLight.current=({lighting,exposure,rim})=>{
          head.setLighting(lighting);
@@ -600,6 +608,10 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            if(now-lastGaze>115&&(Math.abs(view.yaw-gazeYaw)>1||Math.abs(view.pitch-gazePitch)>1)){bridge.current?.focus(200);lastGaze=now;gazeYaw=view.yaw;gazePitch=view.pitch}
          }
          // Changing the backing size clears WebGL. Always do it before the draw.
+         if(firstDraw&&firstFrameDirect){
+           firstFrameDirect=false;
+           head.renderer.setPixelRatio(budget.ratio);
+         }
          if(firstDraw&&settings.fixed!==true&&budget.frame(now)){
            head.renderer.setPixelRatio(budget.ratio);
          }

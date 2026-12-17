@@ -1,0 +1,2 @@
+mira 1089392 bytes, 67 named targets, 66 nonzero facial deltas, 93 joints
+marko 973044 bytes, 67 named targets, 66 nonzero facial deltas, 93 joints

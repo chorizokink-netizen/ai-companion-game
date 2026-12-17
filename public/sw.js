@@ -146,7 +146,7 @@ self.addEventListener('fetch', event => {
       return {response};
     });
     event.waitUntil(load.then(({write})=>write,()=>{}));
-    event.respondWith(load.then(({response})=>response));
+    event.respondWith(load.then(({response})=>response,()=>new Response(null,{status:503})));
     return;
   }
 

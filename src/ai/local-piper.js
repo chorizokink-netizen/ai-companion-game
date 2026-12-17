@@ -90,10 +90,10 @@ function greetingWave(cast,kind){
 }
 
 /** Fetch voice assets early, without starting inference before the first frame. */
-export function prefetchLocalGreeting(companion,lang='uk',night=false){
+export function prefetchLocalGreeting(companion,lang='uk',night=false,{engine=true}={}){
   if(lang!=='uk'||!hasLocalPiper())return;
   void greetingWave(gender(companion),night?'night':'day').catch(()=>{});
-  if(warmed.has(gender(companion)))return;
+  if(!engine||warmed.has(gender(companion)))return;
   try{
     const base=baseUrl();
     getWorker().postMessage({type:'prefetch',baseUrl:base.href,voiceCache:firstVisitVoiceCache(base)});

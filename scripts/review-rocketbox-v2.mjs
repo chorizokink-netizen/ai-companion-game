@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-import {chromium,devices,expect} from '@playwright/test';
+import {chromium,devices,expect,webkit} from '@playwright/test';
 import sharp from 'sharp';
 
 const url=process.env.REVIEW_URL||'http://127.0.0.1:4217/';
@@ -15,13 +15,16 @@ const variant=process.env.RB_QUERY;
 const postersOnly=process.env.RB_POSTERS_ONLY==='1';
 const recapture=process.env.RB_RECAPTURE==='1';
 const frontOnly=process.env.RB_FRONT_ONLY==='1';
+const compareFaces=process.env.RB_COMPARE_FACES==='1';
 const viewport={width:390,height:844},dpr=3;
 const castList=[['mira','female'],['marko','male']].filter(([cast])=>!process.env.RB_CAST||process.env.RB_CAST===cast);
-const browser=await chromium.launch({
+const useWebKit=process.env.RB_BROWSER==='webkit';
+if(useWebKit&&!compareFaces)throw new Error('WebKit mode only supports the matched face comparison');
+const browser=useWebKit?await webkit.launch():await chromium.launch({
  executablePath:process.env.CHROMIUM_BIN||'/usr/bin/chromium',
  args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--no-sandbox']
 });
-const suite={browser:'Chromium iPhone 13 viewport emulation (not physical iPhone)',viewport:[390,844],dpr,shots:{}};
+const suite={browser:(useWebKit?'WebKit':'Chromium')+' iPhone 13 viewport emulation (not physical iPhone)',viewport:[390,844],dpr,shots:{}};
 const camera=page=>page.locator('[data-avatar-variant="rb"][data-avatar-ready="true"] canvas');
 const capture=async (page,cast,tag,data={})=>{
  const before=await page.evaluate(()=>window.__rbFixture.ratio(3));
@@ -29,12 +32,24 @@ const capture=async (page,cast,tag,data={})=>{
    const live=window.__rbFixture.read();
    return live.width===1170&&live.height===2532&&live.frame>frame&&!live.cup;
  },before,{timeout:15000});
- const captured=await page.evaluate(()=>window.__rbFixture.pause());
+ const captured=await page.evaluate(live=>live?window.__rbFixture.read():window.__rbFixture.pause(),compareFaces);
  let bytes;
- try{bytes=await page.screenshot({scale:'device',timeout:30000});}
- finally{await page.evaluate(()=>window.__rbFixture.resume());}
+ try{
+   if(compareFaces){
+     // Read within the real render pass. WebKit may discard the default
+     // framebuffer before a compositor screenshot of a paused scene.
+     let data;
+     await expect.poll(async()=>{
+       data=await page.evaluate(()=>window.__rbFixture.capturePixels());
+       return !!data;
+     },{timeout:15000}).toBe(true);
+     bytes=Buffer.from(data.split(',')[1],'base64');
+     const center=await sharp(bytes).extract({left:290,top:510,width:630,height:640}).stats();
+     assert(center.channels[3]?.mean>55&&center.channels[0].mean>35,'Face capture contains no lit subject');
+   }else bytes=await page.screenshot({scale:'device',timeout:30000});
+ }finally{await page.evaluate(live=>live?window.__rbFixture.ratio(1):window.__rbFixture.resume(),compareFaces);}
  const name=cast+'-'+tag+'.webp';
- const meta=await sharp(bytes).webp({quality:79}).toFile(resolve(output,name));
+ const meta=await sharp(bytes).webp(compareFaces?{lossless:true}:{quality:79}).toFile(resolve(output,name));
  assert.deepEqual([meta.width,meta.height],[1170,2532]);
  suite.shots[name]={...data,...captured,bytes:meta.size};
  await writeFile(resolve(output,'capture-audit.json'),JSON.stringify(suite,null,2)+'\n');
@@ -54,7 +69,8 @@ async function swipe(page,ax,ay,bx,by){
 }
 async function start(cast,gender,{room='default',hour=19,poster=false}={}){
  const page=await browser.newPage({...devices['iPhone 13'],viewport,screen:viewport,deviceScaleFactor:dpr,locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});
- const errors=[],models=[];
+ const errors=[],models=[],failedRequests=[];
+ if(compareFaces)page.on('requestfailed',request=>failedRequests.push([request.url(),request.failure()]));
  page.on('pageerror',err=>errors.push(String(err)));
  page.on('console',message=>{if(/(?:avatar failed|THREE.WebGLProgram: Shader Error)/i.test(message.text()))errors.push(message.text())});
  page.on('response',response=>{if(/\/avatars\/.*\.glb$/i.test(new URL(response.url()).pathname))models.push({path:new URL(response.url()).pathname,status:response.status()})});
@@ -67,7 +83,7 @@ async function start(cast,gender,{room='default',hour=19,poster=false}={}){
      if(event.target.closest('[data-persona]'))window.__rbPicked=performance.now();
    },true);
  },{room,hour,gender,poster});
- await page.route(/\/src\/TalkingHeadScene\.jsx(?:\?.*)?$/,async route=>{
+ await page.route(/\/(?:src\/TalkingHeadScene\.jsx|assets\/TalkingHeadScene-[\w-]+\.js)(?:\?.*)?$/,async route=>{
    const response=await route.fetch({maxRetries:2}),source=await response.text();
    const marker=/bridge\.current\s*=\s*api\s*;/;
    assert(marker.test(source),'The review hook could not find the real scene bridge');
@@ -91,6 +107,22 @@ async function start(cast,gender,{room='default',hour=19,poster=false}={}){
        },
        happy(){
          api.browserEnd();api.setState('idle',{mood:'happy'},false);
+       },
+       capturePixels(){
+         if(Math.max(head.getValue('eyeBlinkLeft')??0,head.getValue('eyeBlinkRight')??0)>.12)return null;
+         // Lock the comparison to the same neutral head and torso pose.
+         // Do not change any facial morph; the real call animates A/smile.
+         const saved=[];
+         for(const name of ['Hips','Spine','Spine1','Spine2','Neck','Head','LeftEye','RightEye']){
+           const bone=head.armature.getObjectByName(name),rest=head.poseAvatar.props[name+'.quaternion'];
+           if(bone&&rest){saved.push([bone,bone.quaternion.clone()]);bone.quaternion.copy(rest)}
+         }
+         try{
+           lastDrawPose=-1;
+           head.render();
+           return head.renderer.domElement.toDataURL('image/png');
+         }finally{for(const [bone,rotation] of saved)bone.quaternion.copy(rotation)}
+
        },
        pause(){head.stop();return this.read()},
        resume(){this.ratio(1);head.start()},
@@ -119,7 +151,8 @@ async function start(cast,gender,{room='default',hour=19,poster=false}={}){
  await page.goto(target.href);
  await page.getByRole('button',{name:'Мені є 18',exact:true}).tap();
  await page.locator('[data-persona="'+gender+'"]').tap();
- await expect(camera(page)).toBeVisible({timeout:45000});
+ try{await expect(camera(page)).toBeVisible({timeout:45000});}
+ catch(error){console.error({errors,models,failedRequests});throw error;}
  assert(models.some(item=>item.path.endsWith('/'+cast+'-rb.glb')&&item.status===200),JSON.stringify(models));
  assert(models.every(item=>item.path.endsWith('/'+cast+'-rb.glb')),JSON.stringify(models));
  return {page,errors,models};
@@ -132,7 +165,7 @@ try{
    if(!postersOnly){
      const {page,errors,models}=await start(cast,gender);
      const read=()=>page.evaluate(()=>window.__rbFixture.read());
-     if(!recapture){
+     if(!recapture&&!compareFaces){
        const first=await read();
        assert(first.sinceFirstFrame<5000,'Missed the first five visible seconds');
        assert.equal(first.cup,false,'Cup during the opening');
@@ -142,8 +175,13 @@ try{
      await expect.poll(async()=>await camera(page).evaluate(el=>el.__callHeadFramed),{timeout:17000}).toBe(true);
      const opening=await page.evaluate(()=>window.__rbOpening.filter(x=>x.mouth));
      assert(opening.length>0&&opening.every(x=>!x.cup),'Cup during the opening sequence');
+     if(compareFaces){
+       await page.evaluate(()=>window.__rbFixture.neutral());
+       await expect.poll(async()=>{const p=await read();return !p.cup&&p.mouth?.source==='idle'&&Math.abs(p.orbit?.yaw??0)<1},{timeout:12000}).toBe(true);
+       await capture(page,cast,'front',{source:'live neutral front'});
+     }
      if(!recapture){
-       for(const [tag,name] of [['a','aa'],['o','O'],['m','PP']]){
+       for(const [tag,name] of (compareFaces?[['a','aa']]:[['a','aa'],['o','O'],['m','PP']])){
          await page.evaluate(v=>window.__rbFixture.speech(v),name);
          await expect.poll(async()=>(await read()).mouth?.viseme,{timeout:10000}).toBe(name);
          const probe=await read();
@@ -159,6 +197,7 @@ try{
          return f.mood==='happy'&&f.mouth?.source==='idle'&&!f.cup?f.smile:0;
        },{timeout:17000}).toBeGreaterThan(.30);
        await capture(page,cast,'smile',{source:'real happy reaction'});
+       if(!compareFaces){
        await page.evaluate(()=>window.__rbFixture.neutral());
        await swipe(page,255,460,134,460);
        await expect.poll(async()=>(await read()).orbit?.yaw,{timeout:12000}).toBeGreaterThan(30);
@@ -171,6 +210,7 @@ try{
        await expect.poll(async()=>(await read()).orbit?.pitch,{timeout:12000}).toBeLessThan(-12);
        assert(Math.abs((await read()).eye[0])<.28,'Face left the portrait center after the second swipe');
        await capture(page,cast,'camera-swipe',{source:'second native touch swipe',...await read()});
+       }
      }
      assert.deepEqual(errors,[]);
      suite[cast]={models,openingReadings:opening.length,maxOpeningSampleMs:Math.round(Math.max(...opening.map(x=>x.sinceFirstFrame)))};

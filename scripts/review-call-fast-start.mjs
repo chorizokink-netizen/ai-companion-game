@@ -9,13 +9,18 @@ import sharp from 'sharp';
 const out=process.env.FAST_START_OUT??'status/review/fast-start';
 const dist=resolve(process.env.FAST_START_DIST??'dist');
 const reports=[];
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.glb':'model/gltf-binary','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.mp3':'audio/mpeg'};
-let throttle=true, offline=false, queue=0, fail=0, failed=0, models=[];
+const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.wav':'audio/wav','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.wasm':'application/wasm','.glb':'model/gltf-binary','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.mp3':'audio/mpeg'};
+let throttle=true, offline=false, queue=0, fail=0, failed=0, models=[],voiceRequests=[];
 const server=createServer(async(req,res)=>{
  if(offline){res.destroy();return;}
  const url=new URL(req.url,'http://127.0.0.1');
  const path=url.pathname.slice(1)||'index.html';
  const model=/-rb\.glb$/u.test(path);
+ // Voice inference runs in separate CI. Detect any heavy transfer before 3D;
+ // don't stream the post-frame engine download between test scenarios.
+ if(/^voice\/(?:.*\.onnx|ort-.*\.wasm)$/u.test(path)){
+   voiceRequests.push(Date.now());res.writeHead(503);res.end();return;
+ }
  try{
    assert(!path.includes('..'));
    if(model){
@@ -89,19 +94,23 @@ async function answer(page,{params='?avatar=rb',wait=true,firstPersona,rocketbox
    await page.getByRole('button',{name:'Мені є 18',exact:true}).tap();
    await page.locator('button[data-persona='+firstPersona+']').tap();
  }
- if(rocketbox)await expect(screen(page).locator('.incoming-photo')).toHaveAttribute('src',/posters\/rocketbox\//u);
+ if(rocketbox)await expect(screen(page).locator('.incoming-photo')).toHaveAttribute('src',/posters\/rocketbox\//u,{timeout:16000});
  // Mark from the actual real touch-handler (not the automation command),
  // wait for the renderer’s first completed draw, never count a poster.
  await screen(page).getByRole('button',{name:'Відповісти',exact:true}).tap({force:true,timeout:10000});
  if(wait)await expect(avatar(page)).toBeVisible({timeout:50000});
- if(wait&&rocketbox)await expect(page.locator('.talking-head .call-portrait-fade')).toHaveAttribute('src',/posters\/rocketbox\//u);
+ if(wait&&rocketbox)await expect(page.locator('.talking-head .call-portrait-fade')).toHaveAttribute('src',/posters\/rocketbox\//u,{timeout:16000});
  const timing=await page.evaluate(()=>{
    const answer=performance.getEntriesByName('tykho:incoming-answer').at(-1);
    const frame=performance.getEntriesByName('tykho:avatar-first-frame').at(-1);
    const request=performance.getEntriesByType('resource').find(x=>/-rb\.glb\?/u.test(x.name));
    const warm=performance.getEntriesByName('tykho:rocketbox-warm-start')[0];
+   const mark=name=>performance.getEntriesByName(name).at(-1)?.startTime;
+   const decoder=performance.getEntriesByType('resource').filter(entry=>/basis_transcoder-/.test(entry.name));
    return {manual:answer?.detail?.manual,answerMs:answer?.startTime,faceMs:frame?.startTime,
-     sentBeforeAnswer:warm?.startTime<answer?.startTime,networkStartMs:request?.startTime,warmStartMs:warm?.startTime,
+     sentBeforeAnswer:warm?.startTime<answer?.startTime,networkStartMs:request?.startTime,networkEndMs:request?.responseEnd,warmStartMs:warm?.startTime,
+     bytesMs:mark('tykho:avatar-bytes-ready'),parseMs:mark('tykho:avatar-parse-ready'),
+     decoderEndMs:decoder.length?Math.max(...decoder.map(entry=>entry.responseEnd)):undefined,
      poster:!!document.querySelector('.video-call-picture img')};
  });
  assert(timing.manual,'Auto-answer is not a valid click benchmark');
@@ -112,29 +121,40 @@ async function answer(page,{params='?avatar=rb',wait=true,firstPersona,rocketbox
 }
 try{
  await mkdir(out,{recursive:true});
- for(const [profile,gender] of [['iPhone 13','female'],['iPhone SE','male']]){
+ const matrix=process.env.FAST_START_FULL_MATRIX
+   ?[['iPhone 13','female'],['iPhone 13','male'],['iPhone SE','female'],['iPhone SE','male']]
+   :[['iPhone 13','female'],['iPhone SE','male']];
+ for(const [profile,gender] of matrix){
+   const evidenceTag=process.env.FAST_START_FULL_MATRIX?profile.toLowerCase().replaceAll(' ','-')+'-'+gender:gender;
    const {context,page}=await setup(profile,gender);
    const cases={};
-   throttle=true;queue=0;models=[];
+   throttle=true;queue=0;models=[];voiceRequests=[];
    cases.cold=await answer(page);
+   if(!remote){
+     const faceWall=await page.evaluate(()=>performance.timeOrigin+performance.getEntriesByName('tykho:avatar-first-frame').at(-1).startTime);
+     assert(!voiceRequests.some(at=>at<faceWall-20),'Heavy voice download started before the first face');
+   }
+   throttle=false;
    cases.cold.viewport=page.viewportSize();
    assert.deepEqual(cases.cold.viewport,devices[profile].screen??devices[profile].viewport);
    console.log(profile,'cold',JSON.stringify(cases.cold),models);
-   await shot(page,gender+'-cold');
-   throttle=false;
-   await expect.poll(()=>page.evaluate(async()=>{
+   await shot(page,evidenceTag+'-cold');
+   await expect.poll(()=>page.evaluate(async requireBasis=>{
      if(!navigator.serviceWorker.controller)return false;
      const keys=await caches.keys();
      for(const cache of keys.filter(k=>k.startsWith('tykho-release:'))){
-       if((await (await caches.open(cache)).keys()).some(r=>/-rb\.glb\?v=/u.test(r.url)))return true;
+       const paths=(await (await caches.open(cache)).keys()).map(r=>r.url);
+       if(!paths.some(path=>/-rb\.glb\?v=/u.test(path)))continue;
+       if(requireBasis&&!['js','wasm'].every(ext=>paths.some(path=>/basis_transcoder-/.test(path)&&path.endsWith('.'+ext))))continue;
+       return true;
      }return false;
-   }),{timeout:100000,intervals:[200,400,700]}).toBe(true);
+   },Boolean(process.env.FAST_START_REQUIRE_BASIS)),{timeout:100000,intervals:[200,400,700]}).toBe(true);
    assert(models.length>=1||remote);
    throttle=true;queue=0;models=[];
    cases.warm=await answer(page);
    console.log(profile,'warm',JSON.stringify(cases.warm),models);
    assert.equal(models.length,0,'Warm launch did not use Cache Storage');
-   await shot(page,gender+'-warm');
+   await shot(page,evidenceTag+'-warm');
    if(!remote){
      // Abruptly drop every request at the origin rather than WebKit's
      // Playwright offline emulation, which can suppress the worker itself.

@@ -550,8 +550,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      browserFact:target.browserMemory?loadLocalFact():null,lastActivity:performance.now(),lastPrompt:-Infinity,promptCount:0,quiet:false,humanSpeaking:false};
    controller.current?.accept({microphone:false});
    if(!isCallMuted(outputRef.current)){
-     prefetchLocalGreeting(avatar.gender,language,night);
-     if(audioAllowed.current)warmLocalPiper(avatar.gender,language);
+     prefetchLocalGreeting(avatar.gender,language,night,{engine:!rocketbox});
+     if(!rocketbox&&audioAllowed.current)warmLocalPiper(avatar.gender,language);
    }
    closeControls();setDiagnostics(false);cornerTap.current={at:-Infinity,count:0};cornerPointer.current=null;orbit.current=createCallOrbit();
    captionRef.current=null;setCaption(null);setInput('');setCameraError(false);setCamera('off');

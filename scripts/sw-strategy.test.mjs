@@ -90,3 +90,12 @@ test('voice assets are cached lazily and can be served without the network',asyn
   assert.equal(requests.length,1);
   assert.equal(get('voice/not-in-release.onnx').response,undefined);
 });
+
+test('an uncached offline voice asset fails without a rejected fetch event or cache entry',async()=>{
+  const {storage,get}=fixture({network:async()=>{throw Error('offline')}});
+  const path='voice/test.onnx';
+  const {response,done}=get(path);
+  assert.equal((await response).status,503);
+  await done;
+  assert.equal(storage.has(root+path),false);
+});
