@@ -1,0 +1,51 @@
+{
+  "checkedAgainstExactPhotoMain": "b4b59a981a6f85995bdd1fdec13ea807b15bc5b7",
+  "candidateSourceCommit": "35d6c437f810caeeb53961d19dde07471a20884f",
+  "variantSelection": "Same minified Video bundle on both engines and arms; test iframe sets __tykhoDisableReactionPrime=true only for baseline.",
+  "fixture": "Full Vite production app-to-Video route with same local shell, main JS, CSS, Video JS, Piper and service workers. Signed previously published media reused only through the supported build switch.",
+  "build": "Vite 6.3.6 production build, included Video esbuild 0.25.12 entry target safari17, and NEURAL_PREVIEW_REUSE_MEDIA from same signed Pages mirror. public, assets-src, and store Git tree IDs exact.",
+  "exactGitTrees": {
+    "public": "bd785a02d7183d03e1fa714a99cb407e8cba34d0",
+    "assets-src": "639217e182e41a47b653fc08bf475718489ed05f",
+    "store": "daf9eeee1065578fc353f50642a09085292beb53"
+  },
+  "crossEngineFixtureSha256": {
+    "index.html": "5dff83a125ee35c9e544784ae7ff06ee84ed831baa6f119dbed80906b0c89bd3",
+    "assets/main-DGflIYQo.js": "6f103a5cf7003cf336ea3146ce5057cc2d29e7a2324934b82a79b3b5aa3e25fb",
+    "sw.js": "58cbe8907734b4a5abf02478d9dfcdc4b818b08627089342c45400ad9dd2783e",
+    "video-mode/index.html": "36b722d9e73aa9702fa20ebfad8b64670bde23bbefae518f96f85e0b753b951b",
+    "video-mode/preview.css": "822af9402e9ce3da846f38f89ab301d76b1b5464419141aea7aabef97b983224",
+    "video-mode/preview.js": "7f939dc54622235e8963373ca3d954f5e6eec225d737329c2848b0eda1666b6a",
+    "video-mode/local-piper.worker.js": "83e5e233d048a5cea178115a6899c49e47758a4e36439826c0e7d4e5e8ac319c",
+    "video-mode/offline.js": "aa3864bb60fc092a21e903e8f6334b6d0669dd61cf0aafb1fbae20e1446c7107"
+  },
+  "crossEngineSignedReactionMediaSha256": {
+    "video-mode/media-r5/neural-packs/v4/mira-1/manifest.json": "4b4dd73dfe87c1940e72055367d28a3f6f27e80381eab1c0c9a4b57b685ac2a6",
+    "video-mode/media-r5/neural-packs/v4/mira-1/state-empathy.mp4": "2162302c40118f53d8ac0fd6a325ce71915ce09ee111c9e183628c80146752af",
+    "video-mode/media-r5/neural-packs/v4/mira-1/state-smile.mp4": "515ceba21af9b3297cde0e51200dadb94d4d1568205b0ebfdcd29485eaaafcf7",
+    "video-mode/media-r5/neural-packs/v4/mira-1/state-farewell.mp4": "8c504cb13173373ff9c3a4d00cc93bd302234a8e69c4b6dd6b80c650fb8de02f",
+    "video-mode/media-r5/neural-packs/v4/marko-1/manifest.json": "59cc18886fb02efa0f7766e6dbd782136f524b0606af02c4ffc9d565b439529f",
+    "video-mode/media-r5/neural-packs/v4/marko-1/state-empathy.mp4": "efdda389786b70407680f4292e23da0a6197483240ee3fad615822a4d08b2f1c",
+    "video-mode/media-r5/neural-packs/v4/marko-1/state-smile.mp4": "1d71e241f1f18d1493a65d80104d8bd9d446a010d347408a5cc28d4e6c7262c4",
+    "video-mode/media-r5/neural-packs/v4/marko-1/state-farewell.mp4": "9e9f418d414bc87497d76761dc4ecb9aa50a7425db8730e7901e13ae15ce5328"
+  },
+  "sourceSha256": {
+    "preview/neural/entry.js": "4e1bb0acec9ec36549c3b4b1637fcaed143cf2fa5e341f3ca42af1f269c23213",
+    "preview/neural/photos-v3.js": "1f1a7ae8842369e90b0d0e4d50695ef90af3babfd0439bfca8921298c29b568f",
+    "src/call-video-handheld.js": "8c1ccd0e77707bcff3f99379cffe97a6d106755878af3764f7a954df5b836bf5",
+    "src/ai/neural-pack-player.js": "195097e817583392202fb80b3eb9c0a62a1aad495c37f814fe88ea40e823c860",
+    "src/ai/neural-reaction-observer.js": "a40b86d587ab852eed985dca5a42886e66695a2d9888cd827b1376900acc51c7",
+    "src/ai/neural-voice-clock.js": "7c20491294dc7c25a0ca4210eb531fc041ea0afb61d188c48104e7f516d94cf9",
+    "preview/neural/voice-v3.js": "4cd3dda088a1bf10ea80bb8c49b424acd7a855cdcb4e78c4d7a102fe79541973",
+    "scripts/review-production-reaction.mjs": "70b78e4acb49c88eac47e466236dcadbbd45b6363ad0ee32cc15404b4c682d32",
+    "scripts/analyze-production-reaction.mjs": "b6be7a58316c88bc10a96717298975c1fb509e62519963a73e70642eaa181dd6"
+  },
+  "limitations": "Synthetic input via real app UI and emulator browser profiles, not microphone/speakers or physical Safari; first voice dispatch is not audible PCM. Static mirror only supplies undistributed fixture assets.",
+  "webkitRuntime": {
+    "binary": "Playwright WPE WebKit distribution revision 2336",
+    "miniBrowserSha256": "deee549ad18d8ee5c4a44d78f846bd62fe90959b3e115f0cd33d681897db592e",
+    "driver": "Playwright 1.55.1",
+    "rawVersion": "26.0; this is the driver constant returned by WKBrowser.version(), not independently detected engine version",
+    "device": "iPhone 13 Playwright device profile"
+  }
+}

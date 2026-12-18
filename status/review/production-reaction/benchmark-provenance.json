@@ -1,0 +1,82 @@
+{
+  "checkedAgainstMain": "236004090b07b372565e7fb1ed195e6f76f7892a",
+  "engineFixture": "Actual opt-in Video iframe against a loopback mirror of signed GitHub Pages assets",
+  "compiledPreviewSha256": "104913bdc91f2ba2e728d605a0b034aedddda417935b1e47b4ec00260f3cedb3",
+  "sourceSha256": {
+    "preview/neural/entry.js": "5fdca7ca200ddc3d617860c70f8d05d629fae5c206059ea611f5314673fb5530",
+    "src/ai/neural-pack-player.js": "195097e817583392202fb80b3eb9c0a62a1aad495c37f814fe88ea40e823c860",
+    "src/ai/neural-reaction-observer.js": "a40b86d587ab852eed985dca5a42886e66695a2d9888cd827b1376900acc51c7",
+    "src/ai/neural-voice-clock.js": "7c20491294dc7c25a0ca4210eb531fc041ea0afb61d188c48104e7f516d94cf9",
+    "preview/neural/voice-v3.js": "4cd3dda088a1bf10ea80bb8c49b424acd7a855cdcb4e78c4d7a102fe79541973",
+    "scripts/review-production-reaction.mjs": "70b78e4acb49c88eac47e466236dcadbbd45b6363ad0ee32cc15404b4c682d32"
+  },
+  "variantSelection": "Same compiled bundle; the fixture opts out of prepareSilent only in baseline. Both modes observe actual first visible, fully opaque, first voice dispatch, and return to visible listen.",
+  "mirrorAssetsSha256": {
+    "mira-1": {
+      "manifestSha256": "4b4dd73dfe87c1940e72055367d28a3f6f27e80381eab1c0c9a4b57b685ac2a6",
+      "states": {
+        "empathy": {
+          "file": "state-empathy.mp4",
+          "bytes": 412215,
+          "sha256": "2162302c40118f53d8ac0fd6a325ce71915ce09ee111c9e183628c80146752af",
+          "durationMs": 2040
+        },
+        "smile": {
+          "file": "state-smile.mp4",
+          "bytes": 302556,
+          "sha256": "515ceba21af9b3297cde0e51200dadb94d4d1568205b0ebfdcd29485eaaafcf7",
+          "durationMs": 2040
+        },
+        "farewell": {
+          "file": "state-farewell.mp4",
+          "bytes": 519931,
+          "sha256": "8c504cb13173373ff9c3a4d00cc93bd302234a8e69c4b6dd6b80c650fb8de02f",
+          "durationMs": 2320
+        }
+      }
+    },
+    "marko-1": {
+      "manifestSha256": "59cc18886fb02efa0f7766e6dbd782136f524b0606af02c4ffc9d565b439529f",
+      "states": {
+        "empathy": {
+          "file": "state-empathy.mp4",
+          "bytes": 394633,
+          "sha256": "efdda389786b70407680f4292e23da0a6197483240ee3fad615822a4d08b2f1c",
+          "durationMs": 2040
+        },
+        "smile": {
+          "file": "state-smile.mp4",
+          "bytes": 295716,
+          "sha256": "1d71e241f1f18d1493a65d80104d8bd9d446a010d347408a5cc28d4e6c7262c4",
+          "durationMs": 2040
+        },
+        "farewell": {
+          "file": "state-farewell.mp4",
+          "bytes": 530299,
+          "sha256": "9e9f418d414bc87497d76761dc4ecb9aa50a7425db8730e7901e13ae15ce5328",
+          "durationMs": 2320
+        }
+      }
+    }
+  },
+  "crossEngineAssetCheck": "Both the Windows Chromium mirror and Linux WPE WebKit mirror returned these identical manifest digests and six bit-identical verified reaction MP4 payloads.",
+  "previewBuild": {
+    "esbuild": "0.25.12",
+    "entry": "preview/neural/entry.js",
+    "bundle": true,
+    "format": "esm",
+    "target": "safari17",
+    "minify": true,
+    "define": {
+      "import.meta.env.BASE_URL": "\"./\""
+    }
+  },
+  "crossEngineStaticFixtureCheck": "Both engines used the same public Pages shell, main app JavaScript, Video HTML/CSS and Piper worker, checked locally by SHA-256.",
+  "staticFixtureSha256": {
+    "index.html": "097d88cd509da8a5449fa5ebfed523eeb9e5fb8203bfa52cc9e9d68b8dead175",
+    "assets/main-Csh1SAWW.js": "b50b693595a565c84ec8eb670292c310da5b3ec5c2a1246482dcd1b076695218",
+    "video-mode/index.html": "36b722d9e73aa9702fa20ebfad8b64670bde23bbefae518f96f85e0b753b951b",
+    "video-mode/preview.css": "822af9402e9ce3da846f38f89ab301d76b1b5464419141aea7aabef97b983224",
+    "video-mode/local-piper.worker.js": "83e5e233d048a5cea178115a6899c49e47758a4e36439826c0e7d4e5e8ac319c"
+  }
+}

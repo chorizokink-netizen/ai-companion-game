@@ -1,5 +1,6 @@
 import {loadNeuralManifest,neuralPackRevision} from '../../src/ai/neural-pack-v1.js';
 import {createNeuralPackPlayer} from '../../src/ai/neural-pack-player.js';
+import {observeNeuralReaction} from '../../src/ai/neural-reaction-observer.js';
 import {connectNeural,parseNeuralPairing} from '../../src/ai/neural-stream.js';
 import {voiceContext,primeVoiceContext} from '../../src/ai/speech-level.js';
 import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
@@ -195,17 +196,22 @@ function display(s,clip,options){
     const onAbort=()=>done(false);
     const done=value=>{s.abort.signal.removeEventListener('abort',onAbort);resolve(value);};
     s.abort.signal.addEventListener('abort',onAbort,{once:true});
-    if(!s.player.show(clip,{...options,signal:s.abort.signal,onStart:video=>{options.onStart?.(video);if(options.loop)done(true);},onEnd:()=>done(true),onFail:()=>done(false)}))done(false);
+    if(!s.player.show(clip,{...options,signal:s.abort.signal,onStart:(video,info)=>{options.onStart?.(video,info);if(options.loop)done(true);},onEnd:()=>done(true),onFail:()=>done(false)}))done(false);
   });
 }
-async function startState(s,key,loop=true){
-  const media=s.data?.assets[key];if(!media||session!==s)return false;
+async function startState(s,key,loop=true,probe=null,warmReaction=false){
+  const media=s.data?.assets[key];if(!media||session!==s){probe?.fail();return false;}
   try{
-    if($('call').dataset.clip===key&&!frontVideo()?.paused&&frontVideo()?.loop)return true;
+    const front=frontVideo();
+    if($('call').dataset.clip===key&&!front?.paused&&front?.loop){probe?.media(front);return true;}
     const clip=await clipReady(s,media);
-    if(session!==s)return false;
-    return display(s,clip,{loop,onStart(video){video.playbackRate=1;}});
-  }catch{return false;}
+    if(session!==s){probe?.cancel();return false;}
+    const shown=display(s,clip,{loop,warmReaction,onStart(video,info){video.playbackRate=1;probe?.media(video,info);}});
+    if(!probe)return shown;
+    const ok=await shown;
+    if(!ok)probe.fail();
+    return ok;
+  }catch{probe?.fail();return false;}
 }
 function syncCaption(){
   $('caption').hidden=$('call').dataset.screen!=='active'||(!session?.forceCaption&&gameOutput&&!captionsOn(gameOutput));
@@ -301,11 +307,38 @@ async function remoteSay(s,text){
     stream.dataset.ready='false';return true;
   }finally{clearTimeout(timeout);s.abort.signal.removeEventListener('abort',off);s.remote=null;s.remoteId=null;}
 }
+// Watch the app's existing voice-start signal. Warm only an already selected,
+// signed silent reaction, after real speech begins; never await the work.
+function reactionTurn(s,key){
+  const media=s.data?.assets[key],data=s.data,node=$('call');
+  let voiceAt=null,audioState=null,closed=false,timer;
+  const startedAt=performance.now();
+  const enabled=globalThis.__tykhoDisableReactionPrime!==true&&!navigator.connection?.saveData;
+  if(!media||media.source!=='leonid-v4'||(!enabled&&typeof globalThis.__tykhoReactionProbe!=='function'))return null;
+  const eligible=()=>!closed&&session===s&&s.data===data&&!s.abort.signal.aborted&&!gamePaused&&!document.hidden&&!photos.isOpen()&&node.dataset.screen==='active';
+  const observer=new MutationObserver(()=>{
+    const state=node.dataset.audio;
+    if(voiceAt!==null||(state!=='playing'&&state!=='muted'))return;
+    voiceAt=performance.now();audioState=state;observer.disconnect();
+    if(enabled&&eligible())timer=setTimeout(()=>{
+      if(!eligible())return;
+      void clipReady(s,media).then(clip=>{if(eligible())s.player.prepareSilent(clip,{signal:s.abort.signal});}).catch(()=>{});
+    },0);
+  });
+  const close=()=>{closed=true;observer.disconnect();clearTimeout(timer);s.abort.signal.removeEventListener('abort',close);};
+  observer.observe(node,{attributes:true,attributeFilter:['data-audio']});
+  s.abort.signal.addEventListener('abort',close,{once:true});
+  return {close,enabled,details:()=>({firstSpeechDispatchMs:voiceAt===null?null:voiceAt-startedAt,audioState})};
+}
 async function speak(s,result){
   const text=result?.text;
   if(s.playing||session!==s||!text)return;
   s.playing=true;$('say').querySelector('button').disabled=true;
   const choosePack=data=>selectPreviewDialogueClip(data,text)?.clip;
+  const mood=result.reaction?.mood;
+  const reaction=result.intent==='goodbye'?'farewell':mood==='happy'?'smile':mood==='sad'?'empathy':null;
+  const eligibleReaction=Boolean(reaction&&result.intent!=='greeting'&&!result.blocked);
+  const turn=eligibleReaction?reactionTurn(s,reaction):null;
   try{
     if(result.blocked==='crisis'||result.blocked==='underage'){
       caption(text,{force:true});if(result.blocked==='underage')s.mic.stop();return;
@@ -337,10 +370,13 @@ async function speak(s,result){
   }finally{
     // Never use a silent motion asset in place of speech. Once the actual
     // recorded/Piper/PC audio finishes, use a short same-face reaction.
-    const mood=result.reaction?.mood;
-    const reaction=result.intent==='goodbye'?'farewell':mood==='happy'?'smile':mood==='sad'?'empathy':null;
-    if(session===s&&reaction&&result.intent!=='greeting'&&!result.blocked&&s.data?.assets[reaction]?.source==='leonid-v4'){
-      if(await startState(s,reaction))await new Promise(resolve=>{
+    turn?.close();
+    if(session===s&&eligibleReaction&&s.data?.assets[reaction]?.source==='leonid-v4'){
+      const notify=globalThis.__tykhoReactionProbe;
+      const probe=observeNeuralReaction({
+        notify:typeof notify==='function'?row=>notify({...row,...turn?.details()}):null,portrait:s.id,clip:reaction,
+        signal:s.abort.signal,isCurrent:()=>session===s&&!gamePaused&&!photos.isOpen()&&$('call').dataset.screen==='active'});
+      if(await startState(s,reaction,true,probe,turn?.enabled===true&&!document.hidden&&!gamePaused&&!photos.isOpen()))await new Promise(resolve=>{
         const finish=()=>{clearTimeout(timer);s.abort.signal.removeEventListener('abort',finish);resolve();};
         const timer=setTimeout(finish,700);
         if(s.abort.signal.aborted)finish();else s.abort.signal.addEventListener('abort',finish,{once:true});
