@@ -1,0 +1,594 @@
+{
+  "mira-1": {
+    "quiet-laugh": {
+      "bytes": 645822,
+      "sha256": "2cad40b585303c53481eca747b6706f44ce7c2a3fe33a9ae5b2b3ef6af49d1b6",
+      "durationMs": 2600,
+      "frames": 65,
+      "endpointDecodedMatch": true,
+      "bilateralEyeQA": {
+        "previous": {
+          "meanDifference": 0.01382185359530906,
+          "p90Difference": 0.024955334941603163,
+          "minPerEye": [
+            0.15577509615475504,
+            0.1325590659320819
+          ],
+          "peakFrameApertures": [
+            0.15733958681471807,
+            0.1325590659320819
+          ]
+        },
+        "updated": {
+          "meanDifference": 0.006571694105375735,
+          "p90Difference": 0.014393300470647324,
+          "minPerEye": [
+            0.18847626166093598,
+            0.17385612320658483
+          ],
+          "peakFrameApertures": [
+            0.19559655036702844,
+            0.17934889729029177
+          ]
+        },
+        "mouthOpeningP90": 0.05541369625897124,
+        "frames": 65,
+        "maxRGBDeltaAtPeak": 50
+      }
+    },
+    "night-listen": {
+      "bytes": 566570,
+      "sha256": "5bcdba227e11c57d46cce2ae4ce1c5a0682dd7ca74b433a405a762c5dfb98ad9",
+      "durationMs": 6800,
+      "frames": 170,
+      "endpointDecodedMatch": true,
+      "regionalLumaQA": {
+        "room": {
+          "day": 174.7,
+          "v5": 96.7,
+          "v5b": 37.9
+        },
+        "face": {
+          "day": 147.1,
+          "v5": 102.7,
+          "v5b": 92.0
+        }
+      },
+      "topBackgroundLumaBeforeAfter": [
+        105.1,
+        37.2
+      ]
+    },
+    "night-smile": {
+      "bytes": 321885,
+      "sha256": "a04ec65230b5b6699cccdf5d88de27980712ff2f1b850e8e31ff24d94feabdd2",
+      "durationMs": 2040,
+      "frames": 51,
+      "endpointDecodedMatch": true,
+      "regionalLumaQA": {
+        "room": {
+          "day": 174.7,
+          "v5": 96.2,
+          "v5b": 37.9
+        },
+        "face": {
+          "day": 144.3,
+          "v5": 99.8,
+          "v5b": 90.2
+        }
+      },
+      "topBackgroundLumaBeforeAfter": [
+        105.2,
+        37.3
+      ]
+    }
+  },
+  "mira-2": {
+    "quiet-laugh": {
+      "bytes": 968020,
+      "sha256": "6a2e413ad841f2f17dbff80dbd9cad839c291fc2bd29de143952ffc659e59512",
+      "durationMs": 2600,
+      "frames": 65,
+      "endpointDecodedMatch": true,
+      "bilateralEyeQA": {
+        "previous": {
+          "meanDifference": 0.023512865071856914,
+          "p90Difference": 0.03839397811025295,
+          "minPerEye": [
+            0.14218808318457055,
+            0.11833485302380649
+          ],
+          "peakFrameApertures": [
+            0.14218808318457055,
+            0.11850130501037948
+          ]
+        },
+        "updated": {
+          "meanDifference": 0.005128006571385965,
+          "p90Difference": 0.010331331328391318,
+          "minPerEye": [
+            0.1855572793981272,
+            0.16984963103544384
+          ],
+          "peakFrameApertures": [
+            0.18719121620262347,
+            0.18378254663129057
+          ]
+        },
+        "mouthOpeningP90": 0.07896951089656443,
+        "frames": 65,
+        "maxRGBDeltaAtPeak": 67
+      }
+    },
+    "night-listen": {
+      "bytes": 821525,
+      "sha256": "e1a3727b67da015f1f6f01afc4bc58466abd280c93095d975104d5aad6ccca5e",
+      "durationMs": 6800,
+      "frames": 170,
+      "endpointDecodedMatch": true,
+      "regionalLumaQA": {
+        "window": {
+          "day": 186.3,
+          "v5": 122.2,
+          "v5b": 19.3
+        },
+        "room": {
+          "day": 128.8,
+          "v5": 68.2,
+          "v5b": 27.8
+        },
+        "face": {
+          "day": 150.9,
+          "v5": 103.4,
+          "v5b": 104.6
+        }
+      },
+      "topBackgroundLumaBeforeAfter": [
+        105.3,
+        37.6
+      ],
+      "windowSampleRGBxy": [
+        56,
+        389
+      ],
+      "windowLumaBeforeAfter": [
+        107.2,
+        17.8
+      ]
+    },
+    "night-smile": {
+      "bytes": 437325,
+      "sha256": "e02ae6becf422f912d9b0a4fada44cd56477bf190e68d43a805e60696ed65d50",
+      "durationMs": 2040,
+      "frames": 51,
+      "endpointDecodedMatch": true,
+      "regionalLumaQA": {
+        "window": {
+          "day": 185.6,
+          "v5": 121.8,
+          "v5b": 18.9
+        },
+        "room": {
+          "day": 128.3,
+          "v5": 68.0,
+          "v5b": 27.8
+        },
+        "face": {
+          "day": 144.2,
+          "v5": 98.8,
+          "v5b": 103.0
+        }
+      },
+      "topBackgroundLumaBeforeAfter": [
+        105.5,
+        37.7
+      ],
+      "windowSampleRGBxy": [
+        56,
+        389
+      ],
+      "windowLumaBeforeAfter": [
+        106.4,
+        17.6
+      ]
+    }
+  },
+  "mira-3": {
+    "quiet-laugh": {
+      "bytes": 493328,
+      "sha256": "08c8a1fa563e72f2090078bd768b12fdc359c0177c8f356de5c83bc680de997c",
+      "durationMs": 2600,
+      "frames": 65,
+      "endpointDecodedMatch": true,
+      "bilateralEyeQA": {
+        "previous": {
+          "meanDifference": 0.009965553553698513,
+          "p90Difference": 0.02321865402445796,
+          "minPerEye": [
+            0.16983718031571382,
+            0.14234143214790046
+          ],
+          "peakFrameApertures": [
+            0.16983718031571382,
+            0.14234143214790046
+          ]
+        },
+        "updated": {
+          "meanDifference": 0.006409355457948991,
+          "p90Difference": 0.01665023258929434,
+          "minPerEye": [
+            0.18708916168891526,
+            0.1630082869259232
+          ],
+          "peakFrameApertures": [
+            0.18708916168891526,
+            0.1630082869259232
+          ]
+        },
+        "mouthOpeningP90": 0.0758651994343051,
+        "frames": 65,
+        "maxRGBDeltaAtPeak": 46
+      }
+    },
+    "night-listen": {
+      "bytes": 420441,
+      "sha256": "403aec85c0ec3e1bf53a9b92ea6cff07ae28e2c46f3da97f809d08bd098d96d4",
+      "durationMs": 6800,
+      "frames": 170,
+      "endpointDecodedMatch": true,
+      "regionalLumaQA": {
+        "window": {
+          "day": 198.6,
+          "v5": 107.2,
+          "v5b": 16.9
+        },
+        "room": {
+          "day": 163.3,
+          "v5": 108.3,
+          "v5b": 45.8
+        },
+        "face": {
+          "day": 139.2,
+          "v5": 98.7,
+          "v5b": 90.3
+        }
+      },
+      "topBackgroundLumaBeforeAfter": [
+        95.3,
+        28.4
+      ],
+      "windowSampleRGBxy": [
+        662,
+        220
+      ],
+      "windowLumaBeforeAfter": [
+        101.6,
+        16.5
+      ]
+    },
+    "night-smile": {
+      "bytes": 247004,
+      "sha256": "ef505cd1a6c2296d94fdb3d773dbcb92a27f126cd6dd660e5d72e101097b3f98",
+      "durationMs": 2040,
+      "frames": 51,
+      "endpointDecodedMatch": true,
+      "regionalLumaQA": {
+        "window": {
+          "day": 198.5,
+          "v5": 107.2,
+          "v5b": 16.9
+        },
+        "room": {
+          "day": 163.2,
+          "v5": 108.3,
+          "v5b": 45.8
+        },
+        "face": {
+          "day": 136.1,
+          "v5": 96.6,
+          "v5b": 89.0
+        }
+      },
+      "topBackgroundLumaBeforeAfter": [
+        95.3,
+        28.4
+      ],
+      "windowSampleRGBxy": [
+        662,
+        220
+      ],
+      "windowLumaBeforeAfter": [
+        101.5,
+        16.5
+      ]
+    }
+  },
+  "marko-1": {
+    "quiet-laugh": {
+      "bytes": 521663,
+      "sha256": "b4510622c616cff14dec1a2a535ec013c52a50ac243fb58141fb18cee8b6c783",
+      "durationMs": 2600,
+      "frames": 65,
+      "endpointDecodedMatch": true,
+      "bilateralEyeQA": {
+        "previous": {
+          "meanDifference": 0.01004374316477001,
+          "p90Difference": 0.01625701783106359,
+          "minPerEye": [
+            0.14624101615808777,
+            0.15061467392436562
+          ],
+          "peakFrameApertures": [
+            0.14624101615808777,
+            0.15137817611224016
+          ]
+        },
+        "updated": {
+          "meanDifference": 0.00688420537574439,
+          "p90Difference": 0.014550558360868621,
+          "minPerEye": [
+            0.18877638812292505,
+            0.18080122887906022
+          ],
+          "peakFrameApertures": [
+            0.20155937301160043,
+            0.18321773057467472
+          ]
+        },
+        "mouthOpeningP90": 0.07517214356153415,
+        "frames": 65,
+        "maxRGBDeltaAtPeak": 50
+      }
+    },
+    "night-listen": {
+      "bytes": 472290,
+      "sha256": "837d90a4deec97a3e589b5e39443a1d0d34f49f767dc410a27f3c7fb4b6cd1a2",
+      "durationMs": 6800,
+      "frames": 170,
+      "endpointDecodedMatch": true,
+      "regionalLumaQA": {
+        "room": {
+          "day": 31.4,
+          "v5": 16.4,
+          "v5b": 5.0
+        },
+        "face": {
+          "day": 131.5,
+          "v5": 91.1,
+          "v5b": 98.0
+        },
+        "lamp": {
+          "day": 216.3,
+          "v5": 151.4,
+          "v5b": 174.1
+        }
+      },
+      "topBackgroundLumaBeforeAfter": [
+        74.5,
+        26.1
+      ]
+    },
+    "night-smile": {
+      "bytes": 235267,
+      "sha256": "c063a86462d55311f60056947912b3585ee06ca6923bec82ddab46ea90a1cc56",
+      "durationMs": 2040,
+      "frames": 51,
+      "endpointDecodedMatch": true,
+      "regionalLumaQA": {
+        "room": {
+          "day": 31.0,
+          "v5": 16.4,
+          "v5b": 5.0
+        },
+        "face": {
+          "day": 127.8,
+          "v5": 89.3,
+          "v5b": 96.3
+        },
+        "lamp": {
+          "day": 216.0,
+          "v5": 151.4,
+          "v5b": 172.6
+        }
+      },
+      "topBackgroundLumaBeforeAfter": [
+        74.7,
+        26.2
+      ]
+    }
+  },
+  "marko-2": {
+    "quiet-laugh": {
+      "bytes": 812580,
+      "sha256": "81476f3a412b8a1defb6ea6386aca5fd75939f9dc657a0408c1b8c74d4c2e4fa",
+      "durationMs": 2600,
+      "frames": 65,
+      "endpointDecodedMatch": true,
+      "bilateralEyeQA": {
+        "previous": {
+          "meanDifference": 0.014597858379669933,
+          "p90Difference": 0.027297408587848015,
+          "minPerEye": [
+            0.1511013394242563,
+            0.12360966810869523
+          ],
+          "peakFrameApertures": [
+            0.1511013394242563,
+            0.12360966810869523
+          ]
+        },
+        "updated": {
+          "meanDifference": 0.002553894861311643,
+          "p90Difference": 0.004906162882074688,
+          "minPerEye": [
+            0.18201964439138082,
+            0.17442630059184686
+          ],
+          "peakFrameApertures": [
+            0.19076412957742905,
+            0.1878583912439399
+          ]
+        },
+        "mouthOpeningP90": 0.08655434427175306,
+        "frames": 65,
+        "maxRGBDeltaAtPeak": 59
+      }
+    },
+    "night-listen": {
+      "bytes": 676411,
+      "sha256": "3b1cdde156fbaec4109b8d8131c8be5e14901ed0572fce38dcd5d844f6a4af57",
+      "durationMs": 6800,
+      "frames": 170,
+      "endpointDecodedMatch": true,
+      "regionalLumaQA": {
+        "window": {
+          "day": 163.6,
+          "v5": 93.2,
+          "v5b": 14.9
+        },
+        "room": {
+          "day": 62.3,
+          "v5": 42.3,
+          "v5b": 18.0
+        },
+        "face": {
+          "day": 126.3,
+          "v5": 86.8,
+          "v5b": 78.5
+        }
+      },
+      "topBackgroundLumaBeforeAfter": [
+        91.7,
+        30.7
+      ],
+      "windowSampleRGBxy": [
+        87,
+        212
+      ],
+      "windowLumaBeforeAfter": [
+        79.3,
+        12.8
+      ]
+    },
+    "night-smile": {
+      "bytes": 383904,
+      "sha256": "bf9a514b956246e2cad2b78785b136fee3b8a7d78b795bdd55ca76d1781592d7",
+      "durationMs": 2040,
+      "frames": 51,
+      "endpointDecodedMatch": true,
+      "regionalLumaQA": {
+        "window": {
+          "day": 163.7,
+          "v5": 93.3,
+          "v5b": 14.9
+        },
+        "room": {
+          "day": 62.3,
+          "v5": 42.3,
+          "v5b": 17.9
+        },
+        "face": {
+          "day": 115.9,
+          "v5": 81.1,
+          "v5b": 75.7
+        }
+      },
+      "topBackgroundLumaBeforeAfter": [
+        91.7,
+        30.6
+      ],
+      "windowSampleRGBxy": [
+        87,
+        212
+      ],
+      "windowLumaBeforeAfter": [
+        79.1,
+        12.3
+      ]
+    }
+  },
+  "marko-3": {
+    "quiet-laugh": {
+      "bytes": 537929,
+      "sha256": "d76426a7ac7f1449fee1b8492abdcbdea08da6835b79b996542f6c3dce8848bd",
+      "durationMs": 2600,
+      "frames": 65,
+      "endpointDecodedMatch": true,
+      "bilateralEyeQA": {
+        "previous": {
+          "meanDifference": 0.00809550911181098,
+          "p90Difference": 0.013662636364071905,
+          "minPerEye": [
+            0.1700762528884419,
+            0.15517964261867423
+          ],
+          "peakFrameApertures": [
+            0.17474178192960127,
+            0.16221358788141407
+          ]
+        },
+        "updated": {
+          "meanDifference": 0.002703039632991552,
+          "p90Difference": 0.0046592515600798355,
+          "minPerEye": [
+            0.18667395424610175,
+            0.18594961460388054
+          ],
+          "peakFrameApertures": [
+            0.19250333638094386,
+            0.19007856268001416
+          ]
+        },
+        "mouthOpeningP90": 0.07457996538209592,
+        "frames": 65,
+        "maxRGBDeltaAtPeak": 36
+      }
+    },
+    "night-listen": {
+      "bytes": 465879,
+      "sha256": "8b1519ea7fb633d9592262bb8720d3fc2c3f9ed0674951fd8aa18ab143927622",
+      "durationMs": 6800,
+      "frames": 170,
+      "endpointDecodedMatch": true,
+      "regionalLumaQA": {
+        "room": {
+          "day": 109.4,
+          "v5": 70.5,
+          "v5b": 32.9
+        },
+        "face": {
+          "day": 127.4,
+          "v5": 90.8,
+          "v5b": 82.3
+        }
+      },
+      "topBackgroundLumaBeforeAfter": [
+        101.6,
+        36.0
+      ]
+    },
+    "night-smile": {
+      "bytes": 268388,
+      "sha256": "e15bb300eccc3ae066bc101dbd07146c1d685c463555993a881d4ab84282c6fc",
+      "durationMs": 2040,
+      "frames": 51,
+      "endpointDecodedMatch": true,
+      "regionalLumaQA": {
+        "room": {
+          "day": 109.5,
+          "v5": 70.7,
+          "v5b": 34.0
+        },
+        "face": {
+          "day": 124.2,
+          "v5": 88.6,
+          "v5b": 80.2
+        }
+      },
+      "topBackgroundLumaBeforeAfter": [
+        101.6,
+        36.0
+      ]
+    }
+  }
+}

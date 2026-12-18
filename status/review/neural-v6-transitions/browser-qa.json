@@ -1,0 +1,9 @@
+{
+  "browser": "Chromium 143 headless, WebGL2; actual Inal video input",
+  "rgbMeanAbsoluteErrorVsCPUReference": 0.0107,
+  "rgbP99AbsoluteError": 1.0,
+  "meanInputRGB": 112.22,
+  "meanOutputRGB": 43.73,
+  "portrait": "marko-2",
+  "videoFile": "say-good.mp4"
+}

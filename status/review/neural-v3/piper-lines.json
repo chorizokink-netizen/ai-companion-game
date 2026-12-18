@@ -1,0 +1,50 @@
+{
+  "voice": "uk_UA-ukrainian_tts-medium-q8",
+  "sourceRevision": "614fc090ceb399b07c52e6c9e4c8cc6523a44b9f",
+  "weightSHA256": "1d7666f9c25c6494838edbdf3a98552eaa8cf90978dbb9b042f5bfc5d87606e0",
+  "engine": "Piper/ONNX Runtime CPU",
+  "format": "mono PCM S16LE 16000 Hz",
+  "licenseSource": "../../../public/voice/README.md",
+  "lines": {
+    "mira-hello": {
+      "text": "Привіт, як добре, що ти тут!",
+      "speakerId": 0,
+      "speaker": "Lada",
+      "seconds": 2.0587,
+      "synthesisAndEncodeSeconds": 0.263,
+      "nativeSeconds": 1.9273,
+      "atempo": 1.0,
+      "sha256": "3c55d30e871e62e0de0cbfc351da87207889aea6c4d6304dfb814b9a9b82c87b"
+    },
+    "mira-goodbye": {
+      "text": "До зустрічі, бережи себе.",
+      "speakerId": 0,
+      "speaker": "Lada",
+      "seconds": 2.0043,
+      "synthesisAndEncodeSeconds": 0.32,
+      "nativeSeconds": 1.8692,
+      "atempo": 1.0,
+      "sha256": "c93d0a4bf7b60e30ef0ce28675ea786c900fc5001b2f12d0e27d8f2f92e99132"
+    },
+    "marko-hello": {
+      "text": "Привіт, добре, що ти подзвонив.",
+      "speakerId": 1,
+      "speaker": "Mykyta",
+      "seconds": 2.3681,
+      "synthesisAndEncodeSeconds": 0.377,
+      "nativeSeconds": 2.6122,
+      "atempo": 1.17669,
+      "sha256": "79e5bf8ef73cf5c499bbbe948a1a98f1dbb26a0309cb15dd44aecc166a982c62"
+    },
+    "marko-goodbye": {
+      "text": "До зустрічі, гарного вечора.",
+      "speakerId": 1,
+      "speaker": "Mykyta",
+      "seconds": 2.3639,
+      "synthesisAndEncodeSeconds": 0.31,
+      "nativeSeconds": 2.5078,
+      "atempo": 1.12962,
+      "sha256": "66d3aea8794f3120be2985efab49dd43efdd8fe39c496ef108486a17ba0cb634"
+    }
+  }
+}

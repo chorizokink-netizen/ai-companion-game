@@ -1,0 +1,348 @@
+{
+  "v2Source": "https://github.com/chorizokink-netizen/ai-companion-game/tree/5282235298838b854aff108bc28665bb1ebf5a5a/status/review/neural-v2",
+  "method": "Same-identity high-/mid-band restoration via optical flow and confidence gating; no pretrained model",
+  "software": {
+    "opencv": "4.12.0.88",
+    "ffmpeg": "7.1.6",
+    "cpu": "AMD EPYC 9V45",
+    "python": "3.12"
+  },
+  "results": [
+    {
+      "source": "mira-1.mp4",
+      "reference": "mira-1.jpg",
+      "asset": "mira-1-720.mp4",
+      "resolution": [
+        720,
+        1280
+      ],
+      "frames": 270,
+      "fpsPlayback": "25/1",
+      "wallSeconds": 14.8248,
+      "processingSeconds": 13.4138,
+      "processingFPS": 20.13,
+      "endToEndFPS": 18.21,
+      "durationSeconds": 10.8,
+      "threads": 2,
+      "bytes": 844197,
+      "gain": 0.63,
+      "crf": 21,
+      "averageReferenceConfidence": 0.9434,
+      "avgTrackedShift360Px": 0.8607,
+      "sourceSHA256": "8cf8493a3b59f4e7f56b58aa4be38ba722d2224d3905297248dc14a5d8e1c688",
+      "referenceSHA256": "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+      "outputSHA256": "8ee7518f879bc887901096b66c847860fb4df01d47e07ce9512fc255cc5178ac",
+      "qa": {
+        "asset": "mira-1-720.mp4",
+        "origin": "mira-1.mp4",
+        "resolution": [
+          720,
+          1280
+        ],
+        "frames": 270,
+        "duration": 10.8,
+        "byteIdenticalDecodedAudio": true,
+        "faceLumaMAE": 2.534,
+        "addedTemporalDeltaFaceLumaP95": 1.497,
+        "addedTemporalDeltaFaceLumaMax": 1.692,
+        "overallTemporalDeltaRatioMedian": 1.037,
+        "eyeBandHighFreqRatioMedian": 1.219,
+        "mouthBandHighFreqRatioMedian": 1.164
+      }
+    },
+    {
+      "source": "mira-2.mp4",
+      "reference": "mira-2.jpg",
+      "asset": "mira-2-720.mp4",
+      "resolution": [
+        720,
+        1280
+      ],
+      "frames": 270,
+      "fpsPlayback": "25/1",
+      "wallSeconds": 24.7502,
+      "processingSeconds": 22.0561,
+      "processingFPS": 12.24,
+      "endToEndFPS": 10.91,
+      "durationSeconds": 10.8,
+      "threads": 2,
+      "bytes": 1087930,
+      "gain": 0.63,
+      "crf": 21,
+      "averageReferenceConfidence": 0.9462,
+      "avgTrackedShift360Px": 0.8852,
+      "sourceSHA256": "8821af0ce79ca58d1cf58bb1157c334f1a1958e43749af14fb27a6b76a67b80b",
+      "referenceSHA256": "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+      "outputSHA256": "35870904947dc491f2d1296e852bd044472a06b7f3ec9e1ab9b74e9d971b8f3c",
+      "qa": {
+        "asset": "mira-2-720.mp4",
+        "origin": "mira-2.mp4",
+        "resolution": [
+          720,
+          1280
+        ],
+        "frames": 270,
+        "duration": 10.8,
+        "byteIdenticalDecodedAudio": true,
+        "faceLumaMAE": 2.638,
+        "addedTemporalDeltaFaceLumaP95": 1.88,
+        "addedTemporalDeltaFaceLumaMax": 2.069,
+        "overallTemporalDeltaRatioMedian": 1.074,
+        "eyeBandHighFreqRatioMedian": 1.278,
+        "mouthBandHighFreqRatioMedian": 1.201
+      }
+    },
+    {
+      "source": "mira-3.mp4",
+      "reference": "mira-3.jpg",
+      "asset": "mira-3-720.mp4",
+      "resolution": [
+        720,
+        1280
+      ],
+      "frames": 270,
+      "fpsPlayback": "25/1",
+      "wallSeconds": 20.7534,
+      "processingSeconds": 19.1393,
+      "processingFPS": 14.11,
+      "endToEndFPS": 13.01,
+      "durationSeconds": 10.8,
+      "threads": 2,
+      "bytes": 785556,
+      "gain": 0.63,
+      "crf": 21,
+      "averageReferenceConfidence": 0.954,
+      "avgTrackedShift360Px": 0.8121,
+      "sourceSHA256": "06b5209be7ff17a12bd9b8a9d8abc56f49b4aef96634f65039c042628113adc4",
+      "referenceSHA256": "9124d2b1c5bfa069fb164f8eebffb51e92172bc44b03959195ee64598506afdc",
+      "outputSHA256": "7379a465855ad446b35a6b3e96be1de838945e4a34b5d331f4a6ff20fcfac273",
+      "qa": {
+        "asset": "mira-3-720.mp4",
+        "origin": "mira-3.mp4",
+        "resolution": [
+          720,
+          1280
+        ],
+        "frames": 270,
+        "duration": 10.8,
+        "byteIdenticalDecodedAudio": true,
+        "faceLumaMAE": 2.47,
+        "addedTemporalDeltaFaceLumaP95": 1.453,
+        "addedTemporalDeltaFaceLumaMax": 1.575,
+        "overallTemporalDeltaRatioMedian": 1.019,
+        "eyeBandHighFreqRatioMedian": 1.228,
+        "mouthBandHighFreqRatioMedian": 1.156
+      }
+    },
+    {
+      "source": "marko-1.mp4",
+      "reference": "marko-1.jpg",
+      "asset": "marko-1-720.mp4",
+      "resolution": [
+        720,
+        1280
+      ],
+      "frames": 289,
+      "fpsPlayback": "25/1",
+      "wallSeconds": 24.9308,
+      "processingSeconds": 23.036,
+      "processingFPS": 12.55,
+      "endToEndFPS": 11.59,
+      "durationSeconds": 11.56,
+      "threads": 2,
+      "bytes": 870737,
+      "gain": 0.63,
+      "crf": 21,
+      "averageReferenceConfidence": 0.9548,
+      "avgTrackedShift360Px": 0.7789,
+      "sourceSHA256": "aea44b92d5269b819b703d971c040d7ef7211eb26995f0a10652e0290fff5b53",
+      "referenceSHA256": "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+      "outputSHA256": "362817ac2276ed52357f4d46bcf2dde60d9cefd717cd75bc3f9136b9dbdd9402",
+      "qa": {
+        "asset": "marko-1-720.mp4",
+        "origin": "marko-1.mp4",
+        "resolution": [
+          720,
+          1280
+        ],
+        "frames": 289,
+        "duration": 11.56,
+        "byteIdenticalDecodedAudio": true,
+        "faceLumaMAE": 2.633,
+        "addedTemporalDeltaFaceLumaP95": 1.538,
+        "addedTemporalDeltaFaceLumaMax": 1.859,
+        "overallTemporalDeltaRatioMedian": 1.055,
+        "eyeBandHighFreqRatioMedian": 1.246,
+        "mouthBandHighFreqRatioMedian": 1.255
+      }
+    },
+    {
+      "source": "marko-2.mp4",
+      "reference": "marko-2.jpg",
+      "asset": "marko-2-720.mp4",
+      "resolution": [
+        720,
+        1280
+      ],
+      "frames": 289,
+      "fpsPlayback": "25/1",
+      "wallSeconds": 20.9996,
+      "processingSeconds": 19.4777,
+      "processingFPS": 14.84,
+      "endToEndFPS": 13.76,
+      "durationSeconds": 11.56,
+      "threads": 2,
+      "bytes": 987664,
+      "gain": 0.63,
+      "crf": 21,
+      "averageReferenceConfidence": 0.9537,
+      "avgTrackedShift360Px": 0.6597,
+      "sourceSHA256": "a2b6afdf05f0ed19ac44a9bc8660253889c5463886f0c6795dcaef0507683091",
+      "referenceSHA256": "4b20fdfa55a673928658e40762775a832155b33410a26c24891d854660dcc70a",
+      "outputSHA256": "3fb4fd07c7b61c12612c05e13934e341827bcaffc9d22db8cdde049233184c70",
+      "qa": {
+        "asset": "marko-2-720.mp4",
+        "origin": "marko-2.mp4",
+        "resolution": [
+          720,
+          1280
+        ],
+        "frames": 289,
+        "duration": 11.56,
+        "byteIdenticalDecodedAudio": true,
+        "faceLumaMAE": 2.611,
+        "addedTemporalDeltaFaceLumaP95": 1.57,
+        "addedTemporalDeltaFaceLumaMax": 1.893,
+        "overallTemporalDeltaRatioMedian": 1.047,
+        "eyeBandHighFreqRatioMedian": 1.235,
+        "mouthBandHighFreqRatioMedian": 1.237
+      }
+    },
+    {
+      "source": "marko-3.mp4",
+      "reference": "marko-3.jpg",
+      "asset": "marko-3-720.mp4",
+      "resolution": [
+        720,
+        1280
+      ],
+      "frames": 289,
+      "fpsPlayback": "25/1",
+      "wallSeconds": 21.6463,
+      "processingSeconds": 19.6775,
+      "processingFPS": 14.69,
+      "endToEndFPS": 13.35,
+      "durationSeconds": 11.56,
+      "threads": 2,
+      "bytes": 858098,
+      "gain": 0.63,
+      "crf": 21,
+      "averageReferenceConfidence": 0.9487,
+      "avgTrackedShift360Px": 0.7452,
+      "sourceSHA256": "d834a6ddbfb611978768dd6cd8b8cf7fbd5543ae733b2e87c3f8e1ef639f83d6",
+      "referenceSHA256": "557451942058b67251c5994ea8446ffcd18877542f064b828447b35144c6d723",
+      "outputSHA256": "43cd5eb8225593e00e56f48516c6ed7e35074cd3c42d7e7f50ec6fcd9d207dc3",
+      "qa": {
+        "asset": "marko-3-720.mp4",
+        "origin": "marko-3.mp4",
+        "resolution": [
+          720,
+          1280
+        ],
+        "frames": 289,
+        "duration": 11.56,
+        "byteIdenticalDecodedAudio": true,
+        "faceLumaMAE": 2.589,
+        "addedTemporalDeltaFaceLumaP95": 1.31,
+        "addedTemporalDeltaFaceLumaMax": 1.607,
+        "overallTemporalDeltaRatioMedian": 1.032,
+        "eyeBandHighFreqRatioMedian": 1.228,
+        "mouthBandHighFreqRatioMedian": 1.218
+      }
+    },
+    {
+      "source": "mira-1.mp4",
+      "reference": "mira-1.jpg",
+      "asset": "mira-1-1080.mp4",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "frames": 270,
+      "fpsPlayback": "25/1",
+      "wallSeconds": 22.2798,
+      "processingSeconds": 19.5006,
+      "processingFPS": 13.85,
+      "endToEndFPS": 12.12,
+      "durationSeconds": 10.8,
+      "threads": 2,
+      "bytes": 1622573,
+      "gain": 0.63,
+      "crf": 21,
+      "averageReferenceConfidence": 0.9434,
+      "avgTrackedShift360Px": 0.8607,
+      "sourceSHA256": "8cf8493a3b59f4e7f56b58aa4be38ba722d2224d3905297248dc14a5d8e1c688",
+      "referenceSHA256": "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+      "outputSHA256": "b690f37aa2405ab3e25995764dbd1f140f0dd98f72e8d47e591f4d9f5ba3a5ca",
+      "qa": {
+        "asset": "mira-1-1080.mp4",
+        "origin": "mira-1.mp4",
+        "resolution": [
+          1080,
+          1920
+        ],
+        "frames": 270,
+        "duration": 10.8,
+        "byteIdenticalDecodedAudio": true,
+        "faceLumaMAE": 2.62,
+        "addedTemporalDeltaFaceLumaP95": 1.541,
+        "addedTemporalDeltaFaceLumaMax": 1.744,
+        "overallTemporalDeltaRatioMedian": 1.089,
+        "eyeBandHighFreqRatioMedian": 1.293,
+        "mouthBandHighFreqRatioMedian": 1.19
+      }
+    },
+    {
+      "source": "marko-1.mp4",
+      "reference": "marko-1.jpg",
+      "asset": "marko-1-1080.mp4",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "frames": 289,
+      "fpsPlayback": "25/1",
+      "wallSeconds": 25.1399,
+      "processingSeconds": 22.2226,
+      "processingFPS": 13.0,
+      "endToEndFPS": 11.5,
+      "durationSeconds": 11.56,
+      "threads": 2,
+      "bytes": 1739963,
+      "gain": 0.63,
+      "crf": 21,
+      "averageReferenceConfidence": 0.9548,
+      "avgTrackedShift360Px": 0.7789,
+      "sourceSHA256": "aea44b92d5269b819b703d971c040d7ef7211eb26995f0a10652e0290fff5b53",
+      "referenceSHA256": "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+      "outputSHA256": "d65650a734b6bee86ff0767e6b13721d7c258c3fa39b0d5c93f699eba96b0aa7",
+      "qa": {
+        "asset": "marko-1-1080.mp4",
+        "origin": "marko-1.mp4",
+        "resolution": [
+          1080,
+          1920
+        ],
+        "frames": 289,
+        "duration": 11.56,
+        "byteIdenticalDecodedAudio": true,
+        "faceLumaMAE": 2.737,
+        "addedTemporalDeltaFaceLumaP95": 1.681,
+        "addedTemporalDeltaFaceLumaMax": 1.93,
+        "overallTemporalDeltaRatioMedian": 1.124,
+        "eyeBandHighFreqRatioMedian": 1.341,
+        "mouthBandHighFreqRatioMedian": 1.393
+      }
+    }
+  ]
+}

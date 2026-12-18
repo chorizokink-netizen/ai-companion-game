@@ -1,0 +1,146 @@
+{
+  "scriptedLines": {
+    "mira": "Привіт! Як добре, що ти зателефонував. Я щойно зробила чай і сіла біля вікна. Тут тихо, можна нікуди не поспішати. Розкажи, як минув твій день?",
+    "mark": "Привіт! Радий тебе бачити. Я щойно зробив чай. Тут тихо, можна нікуди не поспішати. Як минув твій день?"
+  },
+  "clips": [
+    {
+      "id": "mira-1",
+      "seconds": 10.8,
+      "encodeSeconds": 6.235,
+      "videoFrames": 270,
+      "faceDetectedFrames": 270,
+      "resolution": [
+        360,
+        640
+      ],
+      "fps": 25,
+      "speechFrameSeconds": 5.72,
+      "maxJawOpen": 0.373,
+      "blinkFrameSeconds": 6.12,
+      "maxBilateralBlink": 0.704,
+      "turnFrameSeconds": 1.08,
+      "maxYawDeltaDegrees": 3.83,
+      "faceHeightFractionMedian": 0.239,
+      "minBorderMean8Bit": 118.5,
+      "audioCorrelation": 0.99973,
+      "audioLagSamples48kHz": 0,
+      "sha256": "8cf8493a3b59f4e7f56b58aa4be38ba722d2224d3905297248dc14a5d8e1c688"
+    },
+    {
+      "id": "marko-1",
+      "seconds": 11.56,
+      "encodeSeconds": 6.989,
+      "videoFrames": 289,
+      "faceDetectedFrames": 289,
+      "resolution": [
+        360,
+        640
+      ],
+      "fps": 25,
+      "speechFrameSeconds": 5.52,
+      "maxJawOpen": 0.373,
+      "blinkFrameSeconds": 6.16,
+      "maxBilateralBlink": 0.583,
+      "turnFrameSeconds": 0.84,
+      "maxYawDeltaDegrees": 3.71,
+      "faceHeightFractionMedian": 0.242,
+      "minBorderMean8Bit": 65.6,
+      "audioCorrelation": 0.99975,
+      "audioLagSamples48kHz": 0,
+      "sha256": "aea44b92d5269b819b703d971c040d7ef7211eb26995f0a10652e0290fff5b53"
+    },
+    {
+      "id": "mira-2",
+      "seconds": 10.8,
+      "encodeSeconds": 6.532,
+      "videoFrames": 270,
+      "faceDetectedFrames": 270,
+      "resolution": [
+        360,
+        640
+      ],
+      "fps": 25,
+      "speechFrameSeconds": 5.72,
+      "maxJawOpen": 0.299,
+      "blinkFrameSeconds": 6.12,
+      "maxBilateralBlink": 0.56,
+      "turnFrameSeconds": 7.48,
+      "maxYawDeltaDegrees": 3.61,
+      "faceHeightFractionMedian": 0.236,
+      "minBorderMean8Bit": 62.1,
+      "audioCorrelation": 0.99973,
+      "audioLagSamples48kHz": 0,
+      "sha256": "8821af0ce79ca58d1cf58bb1157c334f1a1958e43749af14fb27a6b76a67b80b"
+    },
+    {
+      "id": "marko-2",
+      "seconds": 11.56,
+      "encodeSeconds": 6.846,
+      "videoFrames": 289,
+      "faceDetectedFrames": 289,
+      "resolution": [
+        360,
+        640
+      ],
+      "fps": 25,
+      "speechFrameSeconds": 5.48,
+      "maxJawOpen": 0.235,
+      "blinkFrameSeconds": 2.64,
+      "maxBilateralBlink": 0.584,
+      "turnFrameSeconds": 3.12,
+      "maxYawDeltaDegrees": 3.62,
+      "faceHeightFractionMedian": 0.224,
+      "minBorderMean8Bit": 85.7,
+      "audioCorrelation": 0.99975,
+      "audioLagSamples48kHz": 0,
+      "sha256": "a2b6afdf05f0ed19ac44a9bc8660253889c5463886f0c6795dcaef0507683091"
+    },
+    {
+      "id": "mira-3",
+      "seconds": 10.8,
+      "encodeSeconds": 6.233,
+      "videoFrames": 270,
+      "faceDetectedFrames": 270,
+      "resolution": [
+        360,
+        640
+      ],
+      "fps": 25,
+      "speechFrameSeconds": 5.72,
+      "maxJawOpen": 0.377,
+      "blinkFrameSeconds": 2.6,
+      "maxBilateralBlink": 0.675,
+      "turnFrameSeconds": 9.6,
+      "maxYawDeltaDegrees": 3.58,
+      "faceHeightFractionMedian": 0.227,
+      "minBorderMean8Bit": 90.0,
+      "audioCorrelation": 0.99973,
+      "audioLagSamples48kHz": 0,
+      "sha256": "06b5209be7ff17a12bd9b8a9d8abc56f49b4aef96634f65039c042628113adc4"
+    },
+    {
+      "id": "marko-3",
+      "seconds": 11.56,
+      "encodeSeconds": 6.879,
+      "videoFrames": 289,
+      "faceDetectedFrames": 289,
+      "resolution": [
+        360,
+        640
+      ],
+      "fps": 25,
+      "speechFrameSeconds": 5.48,
+      "maxJawOpen": 0.442,
+      "blinkFrameSeconds": 6.16,
+      "maxBilateralBlink": 0.495,
+      "turnFrameSeconds": 9.56,
+      "maxYawDeltaDegrees": 3.83,
+      "faceHeightFractionMedian": 0.229,
+      "minBorderMean8Bit": 65.8,
+      "audioCorrelation": 0.99975,
+      "audioLagSamples48kHz": 0,
+      "sha256": "d834a6ddbfb611978768dd6cd8b8cf7fbd5543ae733b2e87c3f8e1ef639f83d6"
+    }
+  ]
+}
