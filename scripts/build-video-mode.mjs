@@ -20,28 +20,43 @@ await cp('public/voice',join(output,'voice'),{recursive:true,filter:f=>!f.endsWi
 const tasks=[],packs=[];
 const media=(...args)=>exec('ffmpeg',['-hide_banner','-loglevel','error','-y','-threads','2','-filter_threads','1',...args],{maxBuffer:1_000_000});
 const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+const paintedStates={listen:'listen',think:'think',smile:'smile',empathy:'empathy',greet:'hello',farewell:'goodbye'};
+const leonidFaces=new Set(['mira-1','marko-1']);
 const existingMedia=process.env.NEURAL_PREVIEW_REUSE_MEDIA;
 if(existingMedia){
- await cp(join(existingMedia,'media-r4'),join(output,'media-r4'),{recursive:true});
+ await cp(join(existingMedia,'media-r5'),join(output,'media-r5'),{recursive:true});
  await cp(join(existingMedia,'portraits'),join(output,'portraits'),{recursive:true});
  shell.push(...ids.map(id=>'portraits/'+id+'.webp'));
 }else{
 for(const version of [1,2,4])for(const id of ids){
  const root=join('assets-src','neural-video','neural-packs','v'+version,id);
- const dir=join(output,'media-r4','neural-packs','v'+version,id);
+ const dir=join(output,'media-r5','neural-packs','v'+version,id);
  const manifest=JSON.parse(await readFile(join(root,'manifest.json')));
  await mkdir(dir,{recursive:true});
  const clips=[...Object.values(manifest.assets),...manifest.phrases];
  for(const p of clips)tasks.push(async()=>{
-   const src=join(root,p.file), dst=join(dir,p.file);
+   let src=join(root,p.file);const dst=join(dir,p.file);
    if(version===4){
      const authored=await readFile(src);
      if(authored.length!==p.bytes||digest(authored)!==p.sha256)throw Error('Invalid v4 source: '+id+'/'+p.file);
    }
-   // Convert the untagged limited BT.601-derived source just like the
-   // approved preview; retain the timing of the authored frames.
-   const editList=version===4?['-ignore_editlist','1']:[];
-   await media(...editList,'-i',src,'-map','0:v:0','-an',
+   const state=Object.keys(manifest.assets).find(key=>manifest.assets[key]===p);
+   const leonid=version===4&&leonidFaces.has(id)&&Object.hasOwn(paintedStates,state);
+   if(leonid){
+     src=join('status','review','neural-v4','clips',id+'-'+paintedStates[state]+'.mp4');
+     const {stdout}=await exec('ffprobe',['-v','error','-show_streams','-show_format','-of','json',src]);
+     const info=JSON.parse(stdout),[track]=info.streams;
+     if(info.streams.length!==1||track?.codec_name!=='h264'||track.width!==720||track.height!==1280||
+        !Number.isFinite(Number(info.format.duration)))throw Error('Invalid silent Leonid state: '+src);
+     p.durationMs=Math.round(Number(info.format.duration)*1000);
+     p.source='leonid-v4';
+     p.voiced=false;
+   }
+   // Convert only Inal’s untagged limited BT.601-derived source. Leonid’s
+   // authored state colors and motion are preserved without re-encoding.
+   const editList=version===4&&!leonid?['-ignore_editlist','1']:[];
+   if(leonid)await cp(src,dst);
+   else await media(...editList,'-i',src,'-map','0:v:0','-an',
      '-vf','colorspace=ispace=bt470bg:irange=tv:iprimaries=bt709:itrc=iec61966-2-1:all=bt709:range=tv:format=yuv420p,eq=contrast=1.05:saturation=1.07:brightness=-0.004,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709',
      '-c:v','libx264','-preset','veryfast','-crf','22','-threads','2','-pix_fmt','yuv420p',
      '-x264-params','colorprim=bt709:transfer=bt709:colormatrix=bt709',

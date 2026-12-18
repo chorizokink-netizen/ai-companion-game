@@ -51,8 +51,8 @@
   "phrases": [
     {
       "file": "say-hello.mp4",
-      "bytes": 81264,
-      "sha256": "00a9a694ab4fcca05e7bc6daee9e267230407b5dbe80c0a6ec9570da5e0dda2f",
+      "bytes": 64022,
+      "sha256": "828f79ab02075ef086f743cfea8e8eacffa08c3ef7da7a614f9ab04461d5ca41",
       "durationMs": 960,
       "voiced": true,
       "id": "hello",
@@ -210,8 +210,8 @@
     },
     {
       "file": "say-okay.mp4",
-      "bytes": 137678,
-      "sha256": "386fe36f6b4d75d84a08ed066b0bce635ba4a67fd64551e949097882abdc2185",
+      "bytes": 106237,
+      "sha256": "1cb000ca8f76f5b95a4a8d54e8b332b194fe7b8c69d54e8d832ee082ae5ceca2",
       "durationMs": 1040,
       "voiced": true,
       "id": "okay",
@@ -691,8 +691,8 @@
       "mood": "sad",
       "voiceStyle": "sad",
       "gesture": "nod",
-      "bytes": 502914,
-      "sha256": "e686277f92bff6522e010a6c7aa2eacebdfdb16829eb994403d9090441895ba5",
+      "bytes": 476821,
+      "sha256": "d590d85e18337f2566118075659b1a8a559ab7c3cb4b247f746b749358da996e",
       "durationMs": 5040,
       "voiced": true
     },
@@ -895,8 +895,8 @@
       "mood": "thinking",
       "voiceStyle": "question",
       "gesture": "shrug",
-      "bytes": 406941,
-      "sha256": "ff97793477a6d6006db0b66841ecd4b82dff62af9a115256e2d4ff8ea76034e3",
+      "bytes": 386931,
+      "sha256": "46ab11049ee82c9a1403ae9ffbe7858709055ded600f7e54127f66b53fc6d7ad",
       "durationMs": 4280,
       "voiced": true
     }

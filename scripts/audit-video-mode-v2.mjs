@@ -17,9 +17,11 @@ async function size(dir){
 const portraits=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
 const counts={}, lines=new Set();
 for(const id of portraits){
-  const dir=join(video,'media-r4','neural-packs','v4',id);
+  const dir=join(video,'media-r5','neural-packs','v4',id);
   const bytes=await readFile(join(dir,'manifest.json'));
   const pack=readNeuralManifest(JSON.parse(bytes),id,new URL('https://example.test/'),4,bytes.length);
+  const leonid=Object.values(pack.assets).filter(x=>x.source==='leonid-v4');
+  assert.equal(leonid.length,id.endsWith('-1')?6:0);
   const extra=pack.phrases.filter(x=>x.tier==='background');
   assert.equal(extra.length,30);
   for(const clip of [...Object.values(pack.assets),...pack.phrases]){

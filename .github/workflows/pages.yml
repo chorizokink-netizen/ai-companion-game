@@ -244,7 +244,7 @@ jobs:
           test "$(cat dist/verified-release-tree.txt)" = "$(git rev-parse 'HEAD^{tree}')"
           test -f dist/index.html
           test -f dist/video-mode/index.html
-          test -f dist/video-mode/media-r4/neural-packs/v4/mira-1/manifest.json
+          test -f dist/video-mode/media-r5/neural-packs/v4/mira-1/manifest.json
           test -f dist/preview/neural/index.html
           rm dist/verified-release-tree.txt
       - uses: actions/upload-pages-artifact@v4

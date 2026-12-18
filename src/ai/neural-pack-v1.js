@@ -50,7 +50,9 @@ export function readNeuralManifest(data,id,root,version=1,manifestBytes=0){
      !Array.isArray(data.phrases)||data.phrases.length<1||data.phrases.length>(version===4?53:30)||(version===4&&data.phrases.length!==53))throw Error('Bad neural manifest');
   const assets=Object.fromEntries(modes.map(key=>{
     if(version===4&&data.assets?.[key]?.tier!==undefined)throw Error('Bad neural state tier');
-    return [key,{...clip(data.assets?.[key],root),id:key}];
+    const asset=data.assets?.[key];
+    const visual=version===4&&['mira-1','marko-1'].includes(id)&&asset?.source==='leonid-v4'&&asset.voiced===false;
+    return [key,{...clip(asset,root),id:key,...(visual?{source:'leonid-v4'}:{})}];
   }));
   const phrases=data.phrases.map((raw,index)=>{
     if(typeof raw?.id!=='string'||!/^[a-z][a-z0-9-]{0,40}$/.test(raw.id)||!shortText(raw.text)||

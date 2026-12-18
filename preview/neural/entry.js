@@ -19,8 +19,8 @@ const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
 const game=embeddedGame();
 const names=id=>(id.startsWith('mira')?'Міра':'Марко')+(game.enabled?'':' '+id.at(-1));
 const poster=id=>new URL('portraits/'+id+'.webp',base).href;
-const storageKey='tykho-preview:neural-media-graded-r4:'+base.pathname;
-const mediaBase=new URL('./media-r4/',base);
+const storageKey='tykho-preview:neural-media-graded-r5:'+base.pathname;
+const mediaBase=new URL('./media-r5/',base);
 let session,pair,pendingPairCode,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
 const ntext=text=>text.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const micLabels={off:'Мікрофон вимкнено',starting:'Браузер запитує доступ до мікрофона…',listening:'Мікрофон увімкнено · українська',denied:'Немає доступу до мікрофона. Дозволь його в браузері або натисни «Написати».',unsupported:'Цей браузер не підтримує голосове розпізнавання. Натисни «Написати».',unavailable:'Голосове розпізнавання недоступне. Спробуй ще раз або натисни «Написати».'};
@@ -137,7 +137,7 @@ function cacheSelected(s,data,first){
     }
     if(isCurrent()&&!incomplete){
       s.cached=true;$('call').dataset.cache='ready';
-      if(!s.peer)status(packStatus(data));
+      if(!s.peer&&!s.connecting)status(packStatus(data));
     }
   })();
 }
@@ -287,6 +287,17 @@ async function speak(s,result){
   }catch{
     if(session===s){caption(text);status('Голос ще недоступний · субтитри працюють');}
   }finally{
+    // Never use a silent motion asset in place of speech. Once the actual
+    // recorded/Piper/PC audio finishes, use a short same-face reaction.
+    const mood=result.reaction?.mood;
+    const reaction=result.intent==='goodbye'?'farewell':mood==='happy'?'smile':mood==='sad'?'empathy':null;
+    if(session===s&&reaction&&result.intent!=='greeting'&&!result.blocked&&s.data?.assets[reaction]?.source==='leonid-v4'){
+      if(await startState(s,reaction))await new Promise(resolve=>{
+        const finish=()=>{clearTimeout(timer);s.abort.signal.removeEventListener('abort',finish);resolve();};
+        const timer=setTimeout(finish,700);
+        if(s.abort.signal.aborted)finish();else s.abort.signal.addEventListener('abort',finish,{once:true});
+      });
+    }
     s.playing=false;s.quietUntil=performance.now()+350;
     if(session===s){$('say').querySelector('button').disabled=false;$('call').dataset.audio='idle';void startState(s,'listen');}
   }
@@ -296,6 +307,7 @@ function stop(){
   s.ring?.();s.mic?.stop();s.abort.abort();s.markFirstFrame?.();s.peer?.close();s.player.reset();
   for(const p of s.blobs.values())void p.then(v=>URL.revokeObjectURL(v.url),()=>{});
   stream.dataset.ready='false';stream.pause();stream.srcObject=null;
+  delete $('call').dataset.motionSource;
   delete $('call').dataset.cache;delete $('call').dataset.firstFrame;delete $('call').dataset.clip;delete $('call').dataset.audio;
   for(const key of ['pack','packVersion','reply','voiceCache','thinkStarted','voiceStarted'])delete $('call').dataset[key];
   $('mouth-motion').hidden=true;caption('');
@@ -334,6 +346,7 @@ function choose(id){
     if(session!==s)return;
     $('call').dataset.firstFrame||=String(Math.round(performance.now()-s.answeredAt));
     $('call').dataset.clip=clip.id;
+    $('call').dataset.motionSource=clip.source??'inal';
     s.markFirstFrame();
   }});
   session=s;$('poster').src=poster(id);$('ring-name').textContent=$('call-name').textContent=names(id);
@@ -356,6 +369,7 @@ if(!game.enabled)for(const id of ids){
 }
 async function gameOpeningLoop(s){
   if(!game.enabled)return true;
+  if(s.data?.assets.greet.source==='leonid-v4'&&await startState(s,'greet'))return session===s;
   if(await startState(s,'listen'))return session===s;
   if(session!==s)return false;
   for(const revision of [2,1].filter(n=>n<s.data?.version)){

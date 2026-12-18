@@ -36,5 +36,21 @@
       "returnTo3D": true
     }
   ],
-  "packFailureFallback": true
+  "packFailureFallback": true,
+  "leonid": [
+    {
+      "device": "iPhone 13",
+      "face": "mira-1",
+      "silentGreetingBeforeSpeech": true,
+      "silentListening": true,
+      "warmCacheRevisionBypassed": true
+    },
+    {
+      "device": "iPhone SE",
+      "face": "marko-1",
+      "silentGreetingBeforeSpeech": true,
+      "silentListening": true,
+      "warmCacheRevisionBypassed": true
+    }
+  ]
 }

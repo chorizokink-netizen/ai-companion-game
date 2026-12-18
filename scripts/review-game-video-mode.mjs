@@ -14,7 +14,7 @@ let blockPacks=false;
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://127.0.0.1');
  if(!url.pathname.startsWith(prefix)){res.writeHead(404).end();return}
- if(blockPacks&&url.pathname.startsWith(prefix+'video-mode/media-r4/')&&url.pathname.endsWith('/manifest.json')){setTimeout(()=>res.writeHead(503).end(),350);return;}
+ if(blockPacks&&url.pathname.startsWith(prefix+'video-mode/media-r5/')&&url.pathname.endsWith('/manifest.json')){setTimeout(()=>res.writeHead(503).end(),350);return;}
  const name=url.pathname.slice(prefix.length)+(url.pathname.endsWith('/')?'index.html':'');
  try{const data=await readFile(path.join(root,name));res.writeHead(200,{'content-type':types[path.extname(name)]??'application/octet-stream'}).end(data);}
  catch{res.writeHead(404).end();}
@@ -23,7 +23,7 @@ await new Promise(r=>server.listen(Number(process.env.VIDEO_MODE_LOCAL_PORT??0),
 const url=process.env.VIDEO_MODE_URL??'http://127.0.0.1:'+server.address().port+prefix;
 const rtcTest=process.env.VIDEO_MODE_RTC_TEST==='1';
 const browser=rtcTest
- ?await chromium.launch({executablePath:process.env.VIDEO_MODE_CHROMIUM??undefined,args:['--no-sandbox']})
+ ?await chromium.launch({executablePath:process.env.VIDEO_MODE_CHROMIUM??undefined,args:['--no-sandbox','--allow-loopback-in-peer-connection','--disable-features=WebRtcHideLocalIpsWithMdns']})
  :await webkit.launch(process.env.VIDEO_MODE_WEBKIT_EXECUTABLE?{executablePath:process.env.VIDEO_MODE_WEBKIT_EXECUTABLE}:{});
 const evidence={engine:browser.version(),physicalDevice:false,recognition:'browser API fixture, no real microphone',testedEntry:live?url:prefix,profiles:[]};
 const sel={frame:'iframe[data-call-video-frame]',video:'button[data-call-video-option="video"]',three:'button[data-call-video-option="3d"]',face:id=>'select[data-call-video-face="'+id+'"]'};
@@ -117,6 +117,50 @@ async function loopback(){
  await shot(page,'chromium-loopback-stub');
  await context.close();
 }
+async function leonidStates(device,gender,face){
+ const context=await profile(device,12), page=await context.newPage(), requests=[];
+ await context.addInitScript(({gender,face})=>{
+   if(location.pathname.endsWith('/video-mode/')){
+     window.motionSeen=[];
+     new MutationObserver(()=>{
+       const call=document.querySelector('#call');
+       if(call?.dataset.motionSource==='leonid-v4')window.motionSeen.push(call.dataset.clip);
+     }).observe(document,{subtree:true,attributes:true,attributeFilter:['data-clip','data-motion-source']});
+     return;
+   }
+   localStorage.setItem('tykho:age','true');
+   localStorage.setItem('tykho:avatar',JSON.stringify({gender}));
+   localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'',male:'',[gender]:face}}));
+ },{gender,face});
+ await page.goto(new URL('?video=0',url).href);
+ await await3D(page);
+ // Simulate an existing 3D/PWA user with a stale, pre-upgrade cache.
+ const oldCache=await page.evaluate(async({face,base})=>{
+  const scope=new URL('video-mode/',base);
+  const old=await caches.open('tykho-preview:neural-media-graded-r2:'+scope.pathname);
+  const stale=new URL('media-r2/neural-packs/v4/'+face+'/manifest.json',scope);
+  await old.put(stale,new Response('stale pre-upgrade entry'));
+  return (await old.match(stale)).ok;
+ },{face,base:url});
+ expect(oldCache).toBe(true);
+ page.on('request',req=>{if(req.url().includes('/video-mode/media-'))requests.push(req.url());});
+ await page.goto(new URL('?video=1',url).href);
+ const f=installedFrame(page), c=f.locator('#call');
+ await expect(c).toHaveAttribute('data-screen','incoming');await expect(c).toHaveAttribute('data-portrait',face);
+ await f.getByRole('button',{name:'Відповісти'}).tap();
+ await expect(c).toHaveAttribute('data-pack-version','4');
+ await expect(c).toHaveAttribute('data-audio','playing',{timeout:20000});
+ await expect.poll(()=>f.locator('body').evaluate(()=>window.motionSeen.includes('greet'))).toBe(true);
+ await expect(c).toHaveAttribute('data-clip','listen',{timeout:18000});
+ await expect(c).toHaveAttribute('data-motion-source','leonid-v4');
+ expect(requests.some(r=>r.includes('/media-r5/neural-packs/v4/'+face))).toBe(true);
+ expect(requests.some(r=>r.includes('/media-r2/'))).toBe(false);
+ await shot(page,face+'-leonid-v4-listen');
+ evidence.leonid??=[];
+ evidence.leonid.push({device,face,silentGreetingBeforeSpeech:true,silentListening:true,warmCacheRevisionBypassed:true});
+ await context.close();
+}
+
 try{
  if(rtcTest){
   await loopback();
@@ -244,6 +288,8 @@ try{
    blockPacks=false;
  }
  await small.close();
+ await leonidStates('iPhone 13','female','mira-1');
+ await leonidStates('iPhone SE','male','marko-1');
  await writeFile(path.join(out,'browser.json'),JSON.stringify(evidence,null,2)+'\n');
  console.log(JSON.stringify(evidence));
  }
