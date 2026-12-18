@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {selectPreviewDialogueClip} from './preview-missing-lines-match.mjs';
-const m=JSON.parse(readFileSync(new URL('../../public/neural-packs/v2/mira-1/manifest.json',import.meta.url),'utf8'));
+const m=JSON.parse(readFileSync(new URL('../../assets-src/neural-video/neural-packs/v2/mira-1/manifest.json',import.meta.url),'utf8'));
 test('normalizes punctuation and stresses without dropping a question',()=>{
   const result=selectPreviewDialogueClip(m,'  Приві́т !!');
   assert.equal(result.kind,'exact');
