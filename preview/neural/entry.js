@@ -405,7 +405,9 @@ async function speak(s,result){
     const voiced=await playPreviewPiper({text,cast:s.dialogue.gender,voiceStyle:result.reaction?.voiceStyle,
       signal:s.abort.signal,base,level:()=>voiceLevel(s),
       think:()=>startState(s,'think',true),listen:()=>startState(s,'listen',true),
-      caption,canvas:$('mouth-motion'),getVideo:frontVideo,portrait:s.id,onGain:set=>s.gain=set,
+      // The visible photograph is the turn's primary visual. Keep the real
+      // acknowledgment audio, but don't repeatedly copy frames from its video.
+      caption,canvas:result.renderedPhoto===true?null:$('mouth-motion'),getVideo:frontVideo,portrait:s.id,onGain:set=>s.gain=set,
       onVoice:()=>{if(session===s){$('call').dataset.audio=modeMuted?'muted':'playing';$('call').dataset.voiceStarted||=String(performance.now());}}
     });
     if(!voiced&&session===s)caption(text);
@@ -540,8 +542,9 @@ async function reply(s,text){
   if(!s.dialogue.check(text)&&photos.handles(text)){
     s.photoBusy=true;
     try{
-      const answer=await photos.request(s,text);
-      if(answer&&session===s)await speak(s,{text:answer,intent:'photo'});
+      let renderedPhoto=false;
+      const answer=await photos.request(s,text,{onShown:()=>{renderedPhoto=true;}});
+      if(answer&&session===s)await speak(s,{text:answer,intent:'photo',renderedPhoto});
     }finally{s.photoBusy=false;}
     return;
   }

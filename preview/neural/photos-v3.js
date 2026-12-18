@@ -206,7 +206,7 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
   dialog.addEventListener('close',()=>{if(!dialog.open&&viewer!==null)closed();});
   dialog.addEventListener('click',event=>{if(event.target===dialog&&viewer==='history')close();});
 
-  async function request(s,text){
+  async function request(s,text,{onShown}={}){
     if(getSession()!==s)return null;
     if(wantsPhotoHistory(text)){open('history');return null;}
     const intent=callPhotoIntent(text);
@@ -230,7 +230,7 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
       if(!valid())return null;
       const shot={id:++serial,key:intent.key,...result.credit,src};
       src=null;last=now();items.push(shot);
-      hideMenu();archiveLabel();showPeek(shot,loaded);result.onShown?.();
+      hideMenu();archiveLabel();showPeek(shot,loaded);result.onShown?.();onShown?.();
       return line(intent.key);
     }catch{return valid()&&intent.ask?line('fail'):null;}
     finally{

@@ -37,7 +37,7 @@ export async function preparePreviewVoice(base,signal){
 
 const points={'mira-1':[87,122,19,10],'mira-2':[91,112,19,11],'mira-3':[90,111,19,10],'marko-1':[94,120,19,10],'marko-2':[91,120,19,10],'marko-3':[89,115,19,10]};
 export function mouthLayer(canvas,getVideo,id,sample,signal){
-  if(!points[id]||matchMedia('(prefers-reduced-motion: reduce)').matches)return ()=>{};
+  if(!canvas||!points[id]||matchMedia('(prefers-reduced-motion: reduce)').matches)return ()=>{};
   const ctx=canvas.getContext('2d');
   if(!ctx)return ()=>{};
   let frame=0,stopped=false,level=0,last=0;
