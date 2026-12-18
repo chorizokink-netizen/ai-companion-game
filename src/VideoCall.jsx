@@ -307,10 +307,10 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    return packedPlayer.current.show(clip,{loop:id==='listen',onEnd(){
      if(id!=='farewell'&&call.current)showPackState('listen');
    },onFail({started,blocked}){
-     if(pack.version===2&&!blocked){
+     if(pack.version>1&&!blocked){
        const session=packSession.current;
-       void session?.lower().then(sd=>{
-         if(sd&&packSession.current===session&&!packSpeech.current&&(call.current||id==='farewell'))showPackState(id);
+       void session?.lower(pack.version).then(previous=>{
+         if(previous&&packSession.current===session&&!packSpeech.current&&(call.current||id==='farewell'))showPackState(id);
        });
        return;
      }
@@ -355,16 +355,16 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        setStreamTalking(true);
        onStart?.();
      },onEnd:()=>item.end(),onFail({started,blocked}){
-       if(pack?.version!==2||!session||blocked){item.end({replay:!started});return;}
-       // Reuse the same phrase in SD if the HD decoder failed before any
-       // voiced frame. On mid-clip failure never repeat audio already heard.
-       const downgrade=session.lower();
+       if(!(pack?.version>1)||!session||blocked){item.end({replay:!started});return;}
+       // Reuse the same phrase from a previous pack only if audio has not
+       // started. During a spoken failure, lower for the next turn instead.
+       const downgrade=session.lower(pack.version);
        item.end({restore:false,handoff:!started});
-       void downgrade.then(sd=>{
+       void downgrade.then(previous=>{
          if(packSession.current!==session||generation.current!==turn||signal?.aborted)return;
-         if(started){if(sd&&call.current&&!packSpeech.current)showPackState('listen');return;}
+         if(started){if(previous&&call.current&&!packSpeech.current)showPackState('listen');return;}
          if(!audioAllowed.current||isCallMuted(outputRef.current)){onEnd?.();return;}
-         const alternative=sd?.phrases.find(phrase=>phrase.id===match.clip.id&&phrase.text===match.clip.text);
+         const alternative=previous?.phrases.find(phrase=>phrase.id===match.clip.id&&phrase.text===match.clip.text);
          if(!alternative||!routePackedSpeech({clip:alternative,exact:match.exact},text,{signal,onStart,onEnd,onFallback}))onFallback?.();
        });
      }
@@ -1275,7 +1275,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      onEmpty(){packVisual.current='';if(mounted.current)setPackFrame('');},
    });
    packedPlayer.current=player;
-   let current=true,revision=0,sdJob;
+   let current=true,revision=0,targetVersion=Infinity,lowerJob;
    const accept=pack=>{
      packData.current=pack;setPackVersion(pack.version);setPackStatus('ready');
      const expected=++revision;
@@ -1284,19 +1284,27 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      });
      return pack;
    };
-   const session={lower(){
-     if(!current)return Promise.resolve(null);
-     if(packData.current?.version===1)return Promise.resolve(packData.current);
-     if(!sdJob){
+   const session={lower(failedVersion){
+     if(!current||failedVersion<=1)return Promise.resolve(null);
+     if(packData.current&&packData.current.version<failedVersion)return Promise.resolve(packData.current);
+     const below=failedVersion-1;
+     if(!lowerJob||below<targetVersion){
+       targetVersion=below;
        setPackStatus('loading');
        packData.current=null;
-       ++revision;
-       sdJob=loadBestNeuralManifest(portraitId,{version:1}).then(pack=>current?accept(pack):null,()=>{
-         if(current){packData.current=null;setPackVersion(null);setPackStatus('unavailable');player.reset();}
-         return null;
+       const expected=++revision;
+       lowerJob=loadBestNeuralManifest(portraitId,{version:below}).then(pack=>{
+         if(!current)return null;
+         if(expected!==revision)return lowerJob;
+         return accept(pack);
+       },()=>{
+         if(current&&expected===revision){
+           packData.current=null;setPackVersion(null);setPackStatus('unavailable');player.reset();
+         }
+         return current&&expected!==revision?lowerJob:null;
        });
      }
-     return sdJob;
+     return lowerJob;
    }};
    packSession.current=session;
    setPackStatus('loading');setPackVersion(null);setPack3D(false);packReaction.current=null;

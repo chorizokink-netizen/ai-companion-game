@@ -1,0 +1,29 @@
+{
+  "totalBytes": 31266564,
+  "seconds": 441.75,
+  "v3AacPacketCopyExact": 138,
+  "noBlackAndPpmAudit": 138,
+  "silentCopiedExactly": 36,
+  "minPcmCorrelation": 0.98889,
+  "maxAacVsPcmLagMs": 0.0,
+  "minTailRmsPadMs": 310.0,
+  "maxTailRmsPadMs": 585.0,
+  "maxDecodedOnsetMs": 230,
+  "onsetRepairs": 6,
+  "voicedFrames": 5559,
+  "conditioningSpans": 246,
+  "screenedGuideFrames": 281,
+  "acceptedBilabialGuideFrames": 98,
+  "acceptedRoundedGuideFrames": 182,
+  "acceptedFramesPerLetter": {
+    "м": 48,
+    "у": 57,
+    "б": 40,
+    "о": 125,
+    "п": 10
+  },
+  "medianAcceptedBilabialGapReductionPx360": 2.494,
+  "medianAcceptedRoundedWidthReductionPx360": 0.37,
+  "subFrameOrUncertainSpans": 56,
+  "scope": "Landmark movements only for accepted modifications; not independently verified pronunciation classification."
+}

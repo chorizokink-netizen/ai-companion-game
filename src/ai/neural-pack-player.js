@@ -61,9 +61,14 @@ export function createNeuralPackPlayer(nodes,{onFrame,onEmpty,timeoutMs=2200}={}
     };
     task.failed=error=>{
       if(!valid())return;
-      const started=active===task;
+      const presented=active===task;
+      // Playback can deliver audio before rVFC exposes the first video
+      // frame. Once audible playback began a fallback must not replay it.
+      const audioBegan=audible&&!video.muted&&(task.playResolved||
+        video.currentSrc===clip.url&&video.currentTime>0);
+      const started=presented||audioBegan;
       task.cancel();
-      if(started){
+      if(presented){
         video.dataset.ready='false';front=-1;onEmpty?.();
       }
       onFail?.(error?.name==='NotAllowedError'?{started,blocked:true}:{started});
@@ -102,6 +107,7 @@ export function createNeuralPackPlayer(nodes,{onFrame,onEmpty,timeoutMs=2200}={}
     }
     function present(){
       if(pending!==task)return;
+      task.playResolved=true;
       if(typeof video.requestVideoFrameCallback==='function'){
         task.frame=video.requestVideoFrameCallback(ready);
         // Some WebKit releases don't call rVFC until a transparent media

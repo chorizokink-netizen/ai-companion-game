@@ -84,18 +84,20 @@ test('prefetches only the requested portrait once, using the SW acknowledgement'
  assert.equal(await prefetchNeuralPack('mira-9',{navigator:nav}),false);
 });
 
-test('requests v2 normally and reads v1 only when HD packaging is unavailable or SD is explicit',async()=>{
- const sd=data(),hd={...data(),version:2,width:720,height:1280};
- const routes=(match,fetches)=>async url=>{
-   const revision=url.pathname.includes('/v2/')?2:1;
+test('requests v3 by default then descends at each missing revision, with HD and SD overrides',async()=>{
+ const sd=data(),hd={...data(),version:2,width:720,height:1280},v3={...hd,version:3};
+ const routes=(available,fetches)=>async url=>{
+   const revision=Number(/v([123])\//.exec(url.pathname)[1]);
    fetches.push(revision);
-   return revision===2&&!match?new Response(null,{status:404}):new Response(JSON.stringify(revision===2?hd:sd));
+   return available.includes(revision)?new Response(JSON.stringify([sd,hd,v3][revision-1])):new Response(null,{status:404});
  };
  const path='/game/';
- assert.equal(neuralPackRevision('?video=neural'),2);
+ assert.equal(neuralPackRevision('?video=neural'),3);
+ assert.equal(neuralPackRevision('?video=neural&pack=hd'),2);
  assert.equal(neuralPackRevision('?video=neural&pack=sd'),1);
  for(const [suffix,available,version,expected] of [
-   ['hd',true,2,[2]],['missing',false,2,[2,1]],['sd',true,1,[1]],
+   ['v3',[1,2,3],3,[3]],['missing-v3',[1,2],3,[3,2]],['cached-v1-only',[1],3,[3,2,1]],
+   ['pinned-hd',[1,2,3],2,[2]],['pinned-sd',[1,2,3],1,[1]],
  ]){
    const fetches=[];
    const result=await loadBestNeuralManifest('mira-1',{base:path,origin:'https://'+suffix+'.example/',
@@ -117,4 +119,17 @@ test('v2 prefetch never activates an old V1-only worker handler',async()=>{
  const warm=await prefetchNeuralPack('mira-1',{version:2,navigator:nav,timeoutMs:1000});
  assert.equal(warm,true);
  assert.deepEqual(messages,[{type:'NEURAL_PACK_PREFETCH_V2',portraitId:'mira-1'}]);
+});
+
+test('v3 prefetch uses its own wire request rather than loading older packs implicitly',async()=>{
+ const worker=new EventTarget();
+ const messages=[];
+ worker.controller={postMessage(message,[port]){
+   messages.push(message);
+   port.postMessage({...message,ok:true,bytes:5000});port.close();
+ }};
+ const nav={serviceWorker:worker};
+ const warm=await prefetchNeuralPack('mira-1',{version:3,navigator:nav,timeoutMs:1000});
+ assert.equal(warm,true);
+ assert.deepEqual(messages,[{type:'NEURAL_PACK_PREFETCH_V3',portraitId:'mira-1'}]);
 });

@@ -9,10 +9,10 @@ const roles=['listen','think','smile','empathy','greet','farewell'];
 const scope='/ai-companion-game/';
 const dist=resolve(process.argv[2]??'dist');
 const output=resolve(process.argv[3]??'status/review/neural-pack/browser.json');
-const revision=process.argv[4]??'v2';
-assert(['v1','v2'].includes(revision),'Pass v1 or v2 as the third positional argument');
+const revision=process.argv[4]??'v3';
+assert(['v1','v2','v3'].includes(revision),'Pass v1, v2 or v3 as the third positional argument');
 const packVersion=Number(revision.slice(1));
-const expectedDimensions=packVersion===2?[720,1280]:[360,640];
+const expectedDimensions=packVersion>1?[720,1280]:[360,640];
 const content={'.html':'text/html','.js':'application/javascript','.json':'application/json','.mp4':'video/mp4',
   '.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.wasm':'application/wasm',
   '.svg':'image/svg+xml','.css':'text/css','.mjs':'text/javascript','.wav':'audio/wav','.mp3':'audio/mpeg'};
@@ -108,7 +108,7 @@ try{
         },{id,path,version:packVersion,listen:manifest.assets.listen.file});
         assert.equal(cold.warm.ok,true);
         assert.equal(cold.warm.alreadyCached,false);
-        if(packVersion===2)assert(cold.warm.bytes<=8_000_000);
+        if(packVersion>1)assert(cold.warm.bytes<=8_000_000);
         const count=packReads-startReads;
         deny=true;
         const before=packReads;
@@ -170,7 +170,7 @@ try{
       });
       const button=name=>page.getByRole('button',{name,exact:true});
       try{
-        await page.goto(origin+scope+'?video=neural&portrait='+id+(packVersion===1?'&pack=sd':''),{waitUntil:'domcontentloaded'});
+        await page.goto(origin+scope+'?video=neural&portrait='+id+(packVersion===1?'&pack=sd':packVersion===2?'&pack=hd':''),{waitUntil:'domcontentloaded'});
         await button('Мені є 18').tap();
         await button(name).tap();
         const active=page.locator('main[data-call-screen=active]');

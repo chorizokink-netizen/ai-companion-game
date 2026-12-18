@@ -1,0 +1,62 @@
+{
+  "thresholdMaxMs": 300,
+  "firstActiveRmsDefinition": "First 5ms block above max(0.00075 FS, 1.5% peak RMS); model-normalized AAC decoded",
+  "method": "Re-render only anomalous lead-silence utterances; low sustained gate retains 35ms original PCM before detected lead and shifts measured token spans by removed samples. Silent states untouched.",
+  "maxMs": 230,
+  "replacements": [
+    {
+      "portraitId": "mira-1",
+      "file": "say-intro-night.mp4",
+      "beforeStartMs": 660,
+      "afterStartMs": 200,
+      "oldSha256": "fb71604a9836af479c8db2c8cc3a6b4e1529e3f5404614708235ba52b5afae67",
+      "newSha256": "7f6c7372100378dd32ac08a989bbe3f4311f4addfee759bf890fa86dc70c2630",
+      "removedLeadingSamples48k": 0
+    },
+    {
+      "portraitId": "marko-1",
+      "file": "say-together.mp4",
+      "beforeStartMs": 1080,
+      "afterStartMs": 195,
+      "oldSha256": "622dd6c9774a0e7fec4561478953c41be5dd0f1d46e84be2e5d36e88f32de8fe",
+      "newSha256": "3a8832c8b4ad50d903b72dae1842bdd8499ce2a6e487d2900204273fcd5ae0f1",
+      "removedLeadingSamples48k": 480
+    },
+    {
+      "portraitId": "marko-2",
+      "file": "say-of-course.mp4",
+      "beforeStartMs": 720,
+      "afterStartMs": 190,
+      "oldSha256": "ac304ca0d0a127ab17714bab9a3aa9ff696345faf14e9fe362d3b68c84fd605d",
+      "newSha256": "6c281cf8485ccc2eb46cd74642cdf1a72e348a468a80a80fb3362475fd305cb9",
+      "removedLeadingSamples48k": 720
+    },
+    {
+      "portraitId": "mira-3",
+      "file": "say-yes.mp4",
+      "beforeStartMs": 335,
+      "afterStartMs": 190,
+      "oldSha256": "96a83ca757b6ed311115c2a1fbb3dfadebb26754b64cdd49b28b6283be3234d9",
+      "newSha256": "658cb5852a4a9ff592b8d0ce4fa04e7e3485fc3655077a7349bc9161288282cc",
+      "removedLeadingSamples48k": 0
+    },
+    {
+      "portraitId": "mira-3",
+      "file": "say-great.mp4",
+      "beforeStartMs": 315,
+      "afterStartMs": 205,
+      "oldSha256": "bc19211f41d4f60c88591c3af081dc77d0ec0d99b3dfc09a9fd0f6a19339f0a3",
+      "newSha256": "cc734ab5d9914776276d4150c29088e22a27b93ce208857021954e09e33f6582",
+      "removedLeadingSamples48k": 480
+    },
+    {
+      "portraitId": "marko-3",
+      "file": "say-understand.mp4",
+      "beforeStartMs": 810,
+      "afterStartMs": 205,
+      "oldSha256": "4ac6e9ddd874c208635da6538f6d1906dc94883768956cf49e1b168cac91a576",
+      "newSha256": "338d30d023fd790845135c10e9c19b104ad64d50808e87dbd8d9cd8574560a8c",
+      "removedLeadingSamples48k": 240
+    }
+  ]
+}

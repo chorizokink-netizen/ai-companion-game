@@ -1,0 +1,5463 @@
+{
+  "sampleRate": 48000,
+  "meaning": "VITS conditioning-token spans in the final 48k leading-pad timeline, not independent ground truth",
+  "portraits": {
+    "mira-1": {
+      "hello": {
+        "text": "Привіт!",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 9909,
+            "endSample48k": 10466
+          }
+        ],
+        "guidedFrames": {}
+      },
+      "hi": {
+        "text": "Вітаю!",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "aha": {
+        "text": "Ага.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "yes": {
+        "text": "Так.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "no": {
+        "text": "Ні.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "understand": {
+        "text": "Розумію.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 16596,
+            "endSample48k": 17711
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 26070,
+            "endSample48k": 26627
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 27742,
+            "endSample48k": 32758
+          }
+        ],
+        "guidedFrames": {
+          "14": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.74390625,
+            "status": "accepted",
+            "beforeGapPx": 7.263,
+            "afterGapPx": 5.961,
+            "beforeWidthPx": 42.273,
+            "afterWidthPx": 42.076,
+            "boundedDisplacementPx": 1.376
+          },
+          "15": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.934,
+            "afterGapPx": 4.499,
+            "beforeWidthPx": 42.524,
+            "afterWidthPx": 42.336,
+            "boundedDisplacementPx": 1.85
+          },
+          "16": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.752,
+            "afterGapPx": 4.148,
+            "beforeWidthPx": 42.96,
+            "afterWidthPx": 42.278,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "listening": {
+        "text": "Я слухаю.",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 29414,
+            "endSample48k": 31643
+          }
+        ],
+        "guidedFrames": {
+          "15": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.91828125,
+            "status": "accepted",
+            "beforeGapPx": 8.323,
+            "afterGapPx": 8.193,
+            "beforeWidthPx": 41.675,
+            "afterWidthPx": 41.151,
+            "boundedDisplacementPx": 1.286
+          },
+          "16": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.6489843750000001,
+            "status": "accepted",
+            "beforeGapPx": 9.446,
+            "afterGapPx": 9.449,
+            "beforeWidthPx": 41.678,
+            "afterWidthPx": 41.336,
+            "boundedDisplacementPx": 0.909
+          }
+        }
+      },
+      "how-are-you": {
+        "text": "Як ти?",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "how-day": {
+        "text": "Як минув день?",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 23841,
+            "endSample48k": 26070
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 34987,
+            "endSample48k": 35544
+          }
+        ],
+        "guidedFrames": {
+          "12": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.786796875,
+            "status": "accepted",
+            "beforeGapPx": 7.014,
+            "afterGapPx": 5.477,
+            "beforeWidthPx": 42.891,
+            "afterWidthPx": 42.905,
+            "boundedDisplacementPx": 1.456
+          },
+          "13": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.78046875,
+            "status": "accepted",
+            "beforeGapPx": 6.406,
+            "afterGapPx": 4.844,
+            "beforeWidthPx": 43.477,
+            "afterWidthPx": 43.225,
+            "boundedDisplacementPx": 1.444
+          }
+        }
+      },
+      "thank-you": {
+        "text": "Дякую.",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 22169,
+            "endSample48k": 23284
+          }
+        ],
+        "guidedFrames": {
+          "11": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.6124218750000001,
+            "status": "accepted",
+            "beforeGapPx": 8.819,
+            "afterGapPx": 8.842,
+            "beforeWidthPx": 42.463,
+            "afterWidthPx": 42.158,
+            "boundedDisplacementPx": 0.857
+          }
+        }
+      },
+      "please": {
+        "text": "Будь ласка.",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 11581,
+            "endSample48k": 13810
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 14367,
+            "endSample48k": 16039
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.283,
+            "afterGapPx": 2.15,
+            "beforeWidthPx": 42.139,
+            "afterWidthPx": 42.239,
+            "boundedDisplacementPx": 1.85
+          },
+          "7": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.698203125,
+            "status": "accepted",
+            "beforeGapPx": 5.987,
+            "afterGapPx": 5.846,
+            "beforeWidthPx": 42.203,
+            "afterWidthPx": 41.871,
+            "boundedDisplacementPx": 0.977
+          }
+        }
+      },
+      "okay": {
+        "text": "Гаразд.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "of-course": {
+        "text": "Звісно.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 31086,
+            "endSample48k": 31643
+          }
+        ],
+        "guidedFrames": {}
+      },
+      "good": {
+        "text": "Добре.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 16596,
+            "endSample48k": 18826
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 19940,
+            "endSample48k": 22727
+          }
+        ],
+        "guidedFrames": {
+          "9": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.834,
+            "afterGapPx": 6.619,
+            "beforeWidthPx": 41.029,
+            "afterWidthPx": 40.523,
+            "boundedDisplacementPx": 1.4
+          },
+          "11": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.447,
+            "afterGapPx": 2.561,
+            "beforeWidthPx": 42.24,
+            "afterWidthPx": 41.814,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "great": {
+        "text": "Чудово!",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 12696,
+            "endSample48k": 15482
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 19940,
+            "endSample48k": 23284
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 32200,
+            "endSample48k": 33315
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.5231250000000001,
+            "status": "accepted",
+            "beforeGapPx": 6.555,
+            "afterGapPx": 6.509,
+            "beforeWidthPx": 42.178,
+            "afterWidthPx": 41.989,
+            "boundedDisplacementPx": 0.732
+          },
+          "7": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.489,
+            "afterGapPx": 6.433,
+            "beforeWidthPx": 41.816,
+            "afterWidthPx": 41.219,
+            "boundedDisplacementPx": 1.4
+          },
+          "10": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.8296875000000001,
+            "status": "accepted",
+            "beforeGapPx": 8.585,
+            "afterGapPx": 8.614,
+            "beforeWidthPx": 43.367,
+            "afterWidthPx": 42.882,
+            "boundedDisplacementPx": 1.162
+          },
+          "11": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 10.129,
+            "afterGapPx": 9.865,
+            "beforeWidthPx": 43.766,
+            "afterWidthPx": 43.305,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "sorry": {
+        "text": "Мені шкода.",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 11024,
+            "endSample48k": 13253
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 37216,
+            "endSample48k": 42231
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.629,
+            "afterGapPx": 2.404,
+            "beforeWidthPx": 43.26,
+            "afterWidthPx": 43.677,
+            "boundedDisplacementPx": 1.85
+          },
+          "19": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.8325000000000001,
+            "status": "accepted",
+            "beforeGapPx": 8.706,
+            "afterGapPx": 8.71,
+            "beforeWidthPx": 41.222,
+            "afterWidthPx": 40.831,
+            "boundedDisplacementPx": 1.166
+          },
+          "20": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.411,
+            "afterGapPx": 8.426,
+            "beforeWidthPx": 41.307,
+            "afterWidthPx": 40.86,
+            "boundedDisplacementPx": 1.4
+          },
+          "21": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.593,
+            "afterGapPx": 8.485,
+            "beforeWidthPx": 41.742,
+            "afterWidthPx": 41.084,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "hard-day": {
+        "text": "Це був важкий день.",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 16039,
+            "endSample48k": 17711
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 18826,
+            "endSample48k": 22169
+          }
+        ],
+        "guidedFrames": {
+          "8": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.8725781250000001,
+            "status": "accepted",
+            "beforeGapPx": 6.375,
+            "afterGapPx": 4.441,
+            "beforeWidthPx": 43.951,
+            "afterWidthPx": 43.902,
+            "boundedDisplacementPx": 1.614
+          },
+          "10": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.769,
+            "afterGapPx": 6.66,
+            "beforeWidthPx": 42.989,
+            "afterWidthPx": 42.343,
+            "boundedDisplacementPx": 1.4
+          },
+          "11": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.7375781250000001,
+            "status": "accepted",
+            "beforeGapPx": 7.968,
+            "afterGapPx": 7.718,
+            "beforeWidthPx": 43.235,
+            "afterWidthPx": 42.826,
+            "boundedDisplacementPx": 1.033
+          }
+        }
+      },
+      "together": {
+        "text": "Можемо поговорити.",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 11024,
+            "endSample48k": 12696
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 16596,
+            "endSample48k": 17711
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 24398,
+            "endSample48k": 26070
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 27185,
+            "endSample48k": 28857
+          },
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 32758,
+            "endSample48k": 33315
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 34987,
+            "endSample48k": 35544
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 40559,
+            "endSample48k": 42231
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 46132,
+            "endSample48k": 52262
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.8268750000000001,
+            "status": "accepted",
+            "beforeGapPx": 5.148,
+            "afterGapPx": 2.338,
+            "beforeWidthPx": 42.175,
+            "afterWidthPx": 42.189,
+            "boundedDisplacementPx": 1.53
+          },
+          "13": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.78046875,
+            "status": "accepted",
+            "beforeGapPx": 6.825,
+            "afterGapPx": 5.359,
+            "beforeWidthPx": 42.576,
+            "afterWidthPx": 42.581,
+            "boundedDisplacementPx": 1.444
+          },
+          "14": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.728,
+            "afterGapPx": 5.647,
+            "beforeWidthPx": 42.136,
+            "afterWidthPx": 41.787,
+            "boundedDisplacementPx": 1.4
+          },
+          "21": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.3,
+            "afterGapPx": 7.201,
+            "beforeWidthPx": 42.449,
+            "afterWidthPx": 41.785,
+            "boundedDisplacementPx": 1.4
+          },
+          "24": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.399,
+            "afterGapPx": 7.176,
+            "beforeWidthPx": 41.683,
+            "afterWidthPx": 41.131,
+            "boundedDisplacementPx": 1.4
+          },
+          "25": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.957,
+            "afterGapPx": 6.991,
+            "beforeWidthPx": 41.479,
+            "afterWidthPx": 40.987,
+            "boundedDisplacementPx": 1.4
+          },
+          "26": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.697,
+            "afterGapPx": 6.479,
+            "beforeWidthPx": 41.407,
+            "afterWidthPx": 40.643,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "see-you": {
+        "text": "До зустрічі!",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 14925,
+            "endSample48k": 17711
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 24956,
+            "endSample48k": 25513
+          }
+        ],
+        "guidedFrames": {
+          "8": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.227,
+            "afterGapPx": 8.307,
+            "beforeWidthPx": 43.114,
+            "afterWidthPx": 42.655,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "bye": {
+        "text": "Бувай!",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 11024,
+            "endSample48k": 12696
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 16596,
+            "endSample48k": 18268
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.8268750000000001,
+            "status": "accepted",
+            "beforeGapPx": 6.42,
+            "afterGapPx": 4.926,
+            "beforeWidthPx": 42.842,
+            "afterWidthPx": 43.187,
+            "boundedDisplacementPx": 1.53
+          },
+          "9": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.6946875,
+            "status": "accepted",
+            "beforeGapPx": 8.145,
+            "afterGapPx": 8.062,
+            "beforeWidthPx": 43.178,
+            "afterWidthPx": 42.871,
+            "boundedDisplacementPx": 0.973
+          }
+        }
+      },
+      "good-night": {
+        "text": "На добраніч.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 20497,
+            "endSample48k": 21055
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 23841,
+            "endSample48k": 27185
+          }
+        ],
+        "guidedFrames": {
+          "13": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.358,
+            "afterGapPx": 5.693,
+            "beforeWidthPx": 42.143,
+            "afterWidthPx": 41.913,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "intro-day": {
+        "text": "Привіт! Як до тебе звертатися?",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 9352,
+            "endSample48k": 9909
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 72605,
+            "endSample48k": 74834
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 82079,
+            "endSample48k": 84308
+          }
+        ],
+        "guidedFrames": {
+          "38": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.484,
+            "afterGapPx": 8.339,
+            "beforeWidthPx": 43.589,
+            "afterWidthPx": 43.058,
+            "boundedDisplacementPx": 1.4
+          },
+          "43": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 9.122,
+            "afterGapPx": 7.37,
+            "beforeWidthPx": 45.054,
+            "afterWidthPx": 44.635,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "intro-night": {
+        "text": "Не спиться? Як до тебе звертатися?",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 23284,
+            "endSample48k": 23841
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 107714,
+            "endSample48k": 108828
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 116073,
+            "endSample48k": 118859
+          }
+        ],
+        "guidedFrames": {
+          "56": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.78328125,
+            "status": "accepted",
+            "beforeGapPx": 10.118,
+            "afterGapPx": 10.105,
+            "beforeWidthPx": 44.925,
+            "afterWidthPx": 44.411,
+            "boundedDisplacementPx": 1.097
+          },
+          "60": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.736171875,
+            "status": "accepted",
+            "beforeGapPx": 9.554,
+            "afterGapPx": 8.3,
+            "beforeWidthPx": 44.509,
+            "afterWidthPx": 44.113,
+            "boundedDisplacementPx": 1.362
+          }
+        }
+      }
+    },
+    "marko-1": {
+      "hello": {
+        "text": "Привіт!",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 9909,
+            "endSample48k": 11024
+          }
+        ],
+        "guidedFrames": {
+          "5": {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "strength": 0.783984375,
+            "status": "accepted",
+            "beforeGapPx": 6.72,
+            "afterGapPx": 4.764,
+            "beforeWidthPx": 42.958,
+            "afterWidthPx": 43.036,
+            "boundedDisplacementPx": 1.45
+          }
+        }
+      },
+      "hi": {
+        "text": "Вітаю!",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "aha": {
+        "text": "Ага.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "yes": {
+        "text": "Так.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "no": {
+        "text": "Ні.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "understand": {
+        "text": "Розумію.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 16039,
+            "endSample48k": 20497
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 27185,
+            "endSample48k": 28299
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 32200,
+            "endSample48k": 35544
+          }
+        ],
+        "guidedFrames": {
+          "8": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.8725781250000001,
+            "status": "accepted",
+            "beforeGapPx": 6.735,
+            "afterGapPx": 6.585,
+            "beforeWidthPx": 40.439,
+            "afterWidthPx": 40.275,
+            "boundedDisplacementPx": 1.222
+          },
+          "9": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.592,
+            "afterGapPx": 6.54,
+            "beforeWidthPx": 40.335,
+            "afterWidthPx": 40.109,
+            "boundedDisplacementPx": 1.4
+          },
+          "10": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.911953125,
+            "status": "accepted",
+            "beforeGapPx": 6.672,
+            "afterGapPx": 6.57,
+            "beforeWidthPx": 40.321,
+            "afterWidthPx": 40.069,
+            "boundedDisplacementPx": 1.277
+          },
+          "14": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.78328125,
+            "status": "accepted",
+            "beforeGapPx": 4.042,
+            "afterGapPx": 3.884,
+            "beforeWidthPx": 39.782,
+            "afterWidthPx": 39.551,
+            "boundedDisplacementPx": 1.097
+          },
+          "17": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.35,
+            "afterGapPx": 1.257,
+            "beforeWidthPx": 39.45,
+            "afterWidthPx": 39.549,
+            "boundedDisplacementPx": 1.85
+          },
+          "18": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.691875,
+            "status": "accepted",
+            "beforeGapPx": 5.775,
+            "afterGapPx": 3.502,
+            "beforeWidthPx": 40.1,
+            "afterWidthPx": 40.033,
+            "boundedDisplacementPx": 1.28
+          }
+        }
+      },
+      "listening": {
+        "text": "Я слухаю.",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 36659,
+            "endSample48k": 37773
+          }
+        ],
+        "guidedFrames": {
+          "19": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.78328125,
+            "status": "accepted",
+            "beforeGapPx": 6.194,
+            "afterGapPx": 6.23,
+            "beforeWidthPx": 40.986,
+            "afterWidthPx": 40.845,
+            "boundedDisplacementPx": 1.097
+          }
+        }
+      },
+      "how-are-you": {
+        "text": "Як ти?",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "how-day": {
+        "text": "Як минув день?",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 27742,
+            "endSample48k": 30528
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 38888,
+            "endSample48k": 42231
+          }
+        ],
+        "guidedFrames": {
+          "14": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.74390625,
+            "status": "accepted",
+            "beforeGapPx": 5.529,
+            "afterGapPx": 2.788,
+            "beforeWidthPx": 41.625,
+            "afterWidthPx": 41.821,
+            "boundedDisplacementPx": 1.376
+          },
+          "15": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.264,
+            "afterGapPx": 1.804,
+            "beforeWidthPx": 41.789,
+            "afterWidthPx": 42.256,
+            "boundedDisplacementPx": 1.85
+          },
+          "20": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.732,
+            "afterGapPx": 6.636,
+            "beforeWidthPx": 42.021,
+            "afterWidthPx": 41.438,
+            "boundedDisplacementPx": 1.4
+          },
+          "21": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.878,
+            "afterGapPx": 6.767,
+            "beforeWidthPx": 41.9,
+            "afterWidthPx": 41.397,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "thank-you": {
+        "text": "Дякую.",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 29971,
+            "endSample48k": 32200
+          }
+        ],
+        "guidedFrames": {
+          "15": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.526640625,
+            "status": "accepted",
+            "beforeGapPx": 6.769,
+            "afterGapPx": 6.584,
+            "beforeWidthPx": 42.099,
+            "afterWidthPx": 41.974,
+            "boundedDisplacementPx": 0.737
+          },
+          "16": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.667,
+            "afterGapPx": 7.579,
+            "beforeWidthPx": 42.821,
+            "afterWidthPx": 42.401,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "please": {
+        "text": "Будь ласка.",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 12696,
+            "endSample48k": 14925
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 17711,
+            "endSample48k": 21612
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.5231250000000001,
+            "status": "accepted",
+            "beforeGapPx": 5.669,
+            "afterGapPx": 4.367,
+            "beforeWidthPx": 41.524,
+            "afterWidthPx": 41.75,
+            "boundedDisplacementPx": 0.968
+          },
+          "9": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.697,
+            "afterGapPx": 6.404,
+            "beforeWidthPx": 39.761,
+            "afterWidthPx": 39.306,
+            "boundedDisplacementPx": 1.4
+          },
+          "10": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.9,
+            "afterGapPx": 6.67,
+            "beforeWidthPx": 39.846,
+            "afterWidthPx": 39.45,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "okay": {
+        "text": "Гаразд.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "of-course": {
+        "text": "Звісно.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 38888,
+            "endSample48k": 41674
+          }
+        ],
+        "guidedFrames": {
+          "20": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.231,
+            "afterGapPx": 5.121,
+            "beforeWidthPx": 37.976,
+            "afterWidthPx": 37.598,
+            "boundedDisplacementPx": 1.4
+          },
+          "21": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.9520312500000001,
+            "status": "accepted",
+            "beforeGapPx": 5.965,
+            "afterGapPx": 5.71,
+            "beforeWidthPx": 38.63,
+            "afterWidthPx": 38.19,
+            "boundedDisplacementPx": 1.333
+          }
+        }
+      },
+      "good": {
+        "text": "Добре.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 17711,
+            "endSample48k": 23841
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 24956,
+            "endSample48k": 27742
+          }
+        ],
+        "guidedFrames": {
+          "9": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.73,
+            "afterGapPx": 6.512,
+            "beforeWidthPx": 39.827,
+            "afterWidthPx": 39.392,
+            "boundedDisplacementPx": 1.4
+          },
+          "10": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.162,
+            "afterGapPx": 6.989,
+            "beforeWidthPx": 39.263,
+            "afterWidthPx": 38.756,
+            "boundedDisplacementPx": 1.4
+          },
+          "11": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.209,
+            "afterGapPx": 7.01,
+            "beforeWidthPx": 39.351,
+            "afterWidthPx": 39.026,
+            "boundedDisplacementPx": 1.4
+          },
+          "12": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.563203125,
+            "status": "accepted",
+            "beforeGapPx": 6.317,
+            "afterGapPx": 6.256,
+            "beforeWidthPx": 39.667,
+            "afterWidthPx": 39.621,
+            "boundedDisplacementPx": 0.788
+          },
+          "13": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.502,
+            "afterGapPx": 1.74,
+            "beforeWidthPx": 40.067,
+            "afterWidthPx": 39.892,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "great": {
+        "text": "Чудово!",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 11581,
+            "endSample48k": 14367
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 19383,
+            "endSample48k": 23284
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 33315,
+            "endSample48k": 38330
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.289,
+            "afterGapPx": 6.066,
+            "beforeWidthPx": 40.67,
+            "afterWidthPx": 40.213,
+            "boundedDisplacementPx": 1.4
+          },
+          "7": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.651796875,
+            "status": "accepted",
+            "beforeGapPx": 6.72,
+            "afterGapPx": 6.517,
+            "beforeWidthPx": 40.708,
+            "afterWidthPx": 40.41,
+            "boundedDisplacementPx": 0.913
+          },
+          "10": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.163,
+            "afterGapPx": 6.916,
+            "beforeWidthPx": 41.167,
+            "afterWidthPx": 40.796,
+            "boundedDisplacementPx": 1.4
+          },
+          "11": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.267,
+            "afterGapPx": 7.139,
+            "beforeWidthPx": 41.525,
+            "afterWidthPx": 41.111,
+            "boundedDisplacementPx": 1.4
+          },
+          "17": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.8753906250000001,
+            "status": "accepted",
+            "beforeGapPx": 10.158,
+            "afterGapPx": 9.906,
+            "beforeWidthPx": 41.981,
+            "afterWidthPx": 41.59,
+            "boundedDisplacementPx": 1.226
+          },
+          "18": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 10.383,
+            "afterGapPx": 10.273,
+            "beforeWidthPx": 42.517,
+            "afterWidthPx": 42.008,
+            "boundedDisplacementPx": 1.4
+          },
+          "19": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 10.311,
+            "afterGapPx": 10.127,
+            "beforeWidthPx": 42.667,
+            "afterWidthPx": 42.148,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "sorry": {
+        "text": "Мені шкода.",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 10466,
+            "endSample48k": 13810
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 38330,
+            "endSample48k": 42789
+          }
+        ],
+        "guidedFrames": {
+          "5": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.74109375,
+            "status": "accepted",
+            "beforeGapPx": 5.656,
+            "afterGapPx": 3.201,
+            "beforeWidthPx": 42.75,
+            "afterWidthPx": 42.967,
+            "boundedDisplacementPx": 1.371
+          },
+          "6": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.702,
+            "afterGapPx": 2.78,
+            "beforeWidthPx": 42.513,
+            "afterWidthPx": 42.498,
+            "boundedDisplacementPx": 1.85
+          },
+          "20": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.241,
+            "afterGapPx": 7.252,
+            "beforeWidthPx": 40.322,
+            "afterWidthPx": 39.817,
+            "boundedDisplacementPx": 1.4
+          },
+          "21": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.32,
+            "afterGapPx": 7.3,
+            "beforeWidthPx": 40.628,
+            "afterWidthPx": 40.306,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "hard-day": {
+        "text": "Це був важкий день.",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 18268,
+            "endSample48k": 20497
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 24956,
+            "endSample48k": 26070
+          }
+        ],
+        "guidedFrames": {
+          "10": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.911953125,
+            "status": "accepted",
+            "beforeGapPx": 5.098,
+            "afterGapPx": 2.242,
+            "beforeWidthPx": 41.726,
+            "afterWidthPx": 41.886,
+            "boundedDisplacementPx": 1.687
+          },
+          "13": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.78046875,
+            "status": "accepted",
+            "beforeGapPx": 5.579,
+            "afterGapPx": 5.53,
+            "beforeWidthPx": 41.063,
+            "afterWidthPx": 40.825,
+            "boundedDisplacementPx": 1.093
+          }
+        }
+      },
+      "together": {
+        "text": "Можемо поговорити.",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 11658,
+            "endSample48k": 14445
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 16674,
+            "endSample48k": 17231
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 28934,
+            "endSample48k": 31720
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 35064,
+            "endSample48k": 35621
+          },
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 40079,
+            "endSample48k": 42309
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 44538,
+            "endSample48k": 46210
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 51225,
+            "endSample48k": 54011
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 56798,
+            "endSample48k": 58470
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.908,
+            "afterGapPx": 2.767,
+            "beforeWidthPx": 41.838,
+            "afterWidthPx": 41.859,
+            "boundedDisplacementPx": 1.85
+          },
+          "7": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.706640625,
+            "status": "accepted",
+            "beforeGapPx": 6.479,
+            "afterGapPx": 4.786,
+            "beforeWidthPx": 41.201,
+            "afterWidthPx": 41.447,
+            "boundedDisplacementPx": 1.307
+          },
+          "15": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.545,
+            "afterGapPx": 3.958,
+            "beforeWidthPx": 39.981,
+            "afterWidthPx": 40.209,
+            "boundedDisplacementPx": 1.85
+          },
+          "16": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.7031250000000001,
+            "status": "accepted",
+            "beforeGapPx": 5.825,
+            "afterGapPx": 3.404,
+            "beforeWidthPx": 40.087,
+            "afterWidthPx": 40.213,
+            "boundedDisplacementPx": 1.301
+          },
+          "21": {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.308,
+            "afterGapPx": 2.044,
+            "beforeWidthPx": 41.017,
+            "afterWidthPx": 41.365,
+            "boundedDisplacementPx": 1.85
+          },
+          "23": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.102,
+            "afterGapPx": 7.103,
+            "beforeWidthPx": 40.905,
+            "afterWidthPx": 40.61,
+            "boundedDisplacementPx": 1.4
+          },
+          "27": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.584,
+            "afterGapPx": 5.496,
+            "beforeWidthPx": 42.601,
+            "afterWidthPx": 42.225,
+            "boundedDisplacementPx": 1.4
+          },
+          "29": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.56390625,
+            "status": "accepted",
+            "beforeGapPx": 6.075,
+            "afterGapPx": 6.022,
+            "beforeWidthPx": 42.453,
+            "afterWidthPx": 42.159,
+            "boundedDisplacementPx": 0.789
+          },
+          "30": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.6117187500000001,
+            "status": "accepted",
+            "beforeGapPx": 5.66,
+            "afterGapPx": 5.589,
+            "beforeWidthPx": 42.363,
+            "afterWidthPx": 42.169,
+            "boundedDisplacementPx": 0.856
+          }
+        }
+      },
+      "see-you": {
+        "text": "До зустрічі!",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 19940,
+            "endSample48k": 21055
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 27742,
+            "endSample48k": 28857
+          }
+        ],
+        "guidedFrames": {
+          "10": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.783984375,
+            "status": "accepted",
+            "beforeGapPx": 7.195,
+            "afterGapPx": 7.161,
+            "beforeWidthPx": 41.973,
+            "afterWidthPx": 41.691,
+            "boundedDisplacementPx": 1.098
+          },
+          "14": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.74390625,
+            "status": "accepted",
+            "beforeGapPx": 6.055,
+            "afterGapPx": 5.86,
+            "beforeWidthPx": 43.943,
+            "afterWidthPx": 43.807,
+            "boundedDisplacementPx": 1.041
+          }
+        }
+      },
+      "bye": {
+        "text": "Бувай!",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 12138,
+            "endSample48k": 14367
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 15482,
+            "endSample48k": 19383
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.91546875,
+            "status": "accepted",
+            "beforeGapPx": 6.38,
+            "afterGapPx": 4.031,
+            "beforeWidthPx": 43.565,
+            "afterWidthPx": 43.293,
+            "boundedDisplacementPx": 1.694
+          },
+          "8": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.177,
+            "afterGapPx": 8.035,
+            "beforeWidthPx": 43.004,
+            "afterWidthPx": 42.592,
+            "boundedDisplacementPx": 1.4
+          },
+          "9": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.143,
+            "afterGapPx": 7.976,
+            "beforeWidthPx": 42.735,
+            "afterWidthPx": 42.309,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "good-night": {
+        "text": "На добраніч.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 27185,
+            "endSample48k": 27742
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 29971,
+            "endSample48k": 33315
+          }
+        ],
+        "guidedFrames": {
+          "16": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.964,
+            "afterGapPx": 2.653,
+            "beforeWidthPx": 38.818,
+            "afterWidthPx": 38.914,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "intro-day": {
+        "text": "Привіт! Я Марко, а тебе як звати?",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 11581,
+            "endSample48k": 12138
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 77063,
+            "endSample48k": 79293
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 93224,
+            "endSample48k": 98797
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 136135,
+            "endSample48k": 138921
+          }
+        ],
+        "guidedFrames": {
+          "40": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 4.032,
+            "afterGapPx": 0.608,
+            "beforeWidthPx": 43.39,
+            "afterWidthPx": 43.232,
+            "boundedDisplacementPx": 1.533
+          },
+          "48": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.601875,
+            "status": "accepted",
+            "beforeGapPx": 5.964,
+            "afterGapPx": 6.003,
+            "beforeWidthPx": 40.964,
+            "afterWidthPx": 40.807,
+            "boundedDisplacementPx": 0.843
+          },
+          "49": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.705,
+            "afterGapPx": 5.696,
+            "beforeWidthPx": 40.583,
+            "afterWidthPx": 40.141,
+            "boundedDisplacementPx": 1.4
+          },
+          "50": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.162,
+            "afterGapPx": 6.139,
+            "beforeWidthPx": 40.239,
+            "afterWidthPx": 40.099,
+            "boundedDisplacementPx": 1.4
+          },
+          "51": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.616640625,
+            "status": "accepted",
+            "beforeGapPx": 6.317,
+            "afterGapPx": 6.249,
+            "beforeWidthPx": 41.007,
+            "afterWidthPx": 40.806,
+            "boundedDisplacementPx": 0.863
+          },
+          "71": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.911,
+            "afterGapPx": 2.758,
+            "beforeWidthPx": 42.22,
+            "afterWidthPx": 42.345,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "intro-night": {
+        "text": "Не спиться? Я Марко, а тебе як звати?",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 31643,
+            "endSample48k": 32758
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 98797,
+            "endSample48k": 100469
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 115516,
+            "endSample48k": 120531
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 152296,
+            "endSample48k": 155640
+          }
+        ],
+        "guidedFrames": {
+          "16": {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "strength": 0.701015625,
+            "status": "accepted",
+            "beforeGapPx": 4.937,
+            "afterGapPx": 2.61,
+            "beforeWidthPx": 42.302,
+            "afterWidthPx": 42.397,
+            "boundedDisplacementPx": 1.297
+          },
+          "51": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.733359375,
+            "status": "accepted",
+            "beforeGapPx": 4.8,
+            "afterGapPx": 1.956,
+            "beforeWidthPx": 40.918,
+            "afterWidthPx": 40.61,
+            "boundedDisplacementPx": 1.357
+          },
+          "60": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.066,
+            "afterGapPx": 6.02,
+            "beforeWidthPx": 39.982,
+            "afterWidthPx": 39.587,
+            "boundedDisplacementPx": 1.4
+          },
+          "61": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.512,
+            "afterGapPx": 6.473,
+            "beforeWidthPx": 39.442,
+            "afterWidthPx": 39.279,
+            "boundedDisplacementPx": 1.4
+          },
+          "62": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.755,
+            "afterGapPx": 6.676,
+            "beforeWidthPx": 39.224,
+            "afterWidthPx": 38.802,
+            "boundedDisplacementPx": 1.4
+          },
+          "79": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.9168750000000001,
+            "status": "accepted",
+            "beforeGapPx": 6.456,
+            "afterGapPx": 3.433,
+            "beforeWidthPx": 40.449,
+            "afterWidthPx": 40.772,
+            "boundedDisplacementPx": 1.696
+          }
+        }
+      }
+    },
+    "mira-2": {
+      "hello": {
+        "text": "Привіт!",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 9909,
+            "endSample48k": 10466
+          }
+        ],
+        "guidedFrames": {}
+      },
+      "hi": {
+        "text": "Вітаю!",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "aha": {
+        "text": "Ага.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "yes": {
+        "text": "Так.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "no": {
+        "text": "Ні.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "understand": {
+        "text": "Розумію.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 13810,
+            "endSample48k": 15482
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 22169,
+            "endSample48k": 23284
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 25513,
+            "endSample48k": 28857
+          }
+        ],
+        "guidedFrames": {
+          "7": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.896,
+            "afterGapPx": 6.836,
+            "beforeWidthPx": 43.954,
+            "afterWidthPx": 43.491,
+            "boundedDisplacementPx": 1.4
+          },
+          "11": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.6124218750000001,
+            "status": "accepted",
+            "beforeGapPx": 7.494,
+            "afterGapPx": 7.394,
+            "beforeWidthPx": 44.824,
+            "afterWidthPx": 44.402,
+            "boundedDisplacementPx": 0.857
+          },
+          "13": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.9611718750000001,
+            "status": "accepted",
+            "beforeGapPx": 6.309,
+            "afterGapPx": 3.882,
+            "beforeWidthPx": 44.613,
+            "afterWidthPx": 44.277,
+            "boundedDisplacementPx": 1.778
+          },
+          "14": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.251,
+            "afterGapPx": 2.498,
+            "beforeWidthPx": 44.652,
+            "afterWidthPx": 44.374,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "listening": {
+        "text": "Я слухаю.",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 27185,
+            "endSample48k": 29414
+          }
+        ],
+        "guidedFrames": {
+          "14": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.636,
+            "afterGapPx": 7.383,
+            "beforeWidthPx": 44.124,
+            "afterWidthPx": 43.397,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "how-are-you": {
+        "text": "Як ти?",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "how-day": {
+        "text": "Як минув день?",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 23841,
+            "endSample48k": 24398
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 33315,
+            "endSample48k": 33872
+          }
+        ],
+        "guidedFrames": {}
+      },
+      "thank-you": {
+        "text": "Дякую.",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 28299,
+            "endSample48k": 29971
+          }
+        ],
+        "guidedFrames": {
+          "15": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.823359375,
+            "status": "accepted",
+            "beforeGapPx": 5.832,
+            "afterGapPx": 5.641,
+            "beforeWidthPx": 43.475,
+            "afterWidthPx": 43.195,
+            "boundedDisplacementPx": 1.153
+          }
+        }
+      },
+      "please": {
+        "text": "Будь ласка.",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 11581,
+            "endSample48k": 12138
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 13810,
+            "endSample48k": 15482
+          }
+        ],
+        "guidedFrames": {
+          "7": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 4.968,
+            "afterGapPx": 5.146,
+            "beforeWidthPx": 44.332,
+            "afterWidthPx": 43.879,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "okay": {
+        "text": "Гаразд.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "of-course": {
+        "text": "Звісно.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 30528,
+            "endSample48k": 31643
+          }
+        ],
+        "guidedFrames": {
+          "16": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.6489843750000001,
+            "status": "accepted",
+            "beforeGapPx": 6.477,
+            "afterGapPx": 6.389,
+            "beforeWidthPx": 44.709,
+            "afterWidthPx": 44.31,
+            "boundedDisplacementPx": 0.909
+          }
+        }
+      },
+      "good": {
+        "text": "Добре.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 13810,
+            "endSample48k": 18826
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 19940,
+            "endSample48k": 22727
+          }
+        ],
+        "guidedFrames": {
+          "7": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.464,
+            "afterGapPx": 5.381,
+            "beforeWidthPx": 43.907,
+            "afterWidthPx": 43.453,
+            "boundedDisplacementPx": 1.4
+          },
+          "8": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.668,
+            "afterGapPx": 5.56,
+            "beforeWidthPx": 43.743,
+            "afterWidthPx": 43.105,
+            "boundedDisplacementPx": 1.4
+          },
+          "9": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.737,
+            "afterGapPx": 5.569,
+            "beforeWidthPx": 43.471,
+            "afterWidthPx": 42.93,
+            "boundedDisplacementPx": 1.4
+          },
+          "11": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.69,
+            "afterGapPx": 2.16,
+            "beforeWidthPx": 44.115,
+            "afterWidthPx": 44.38,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "great": {
+        "text": "Чудово!",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 10466,
+            "endSample48k": 11024
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 17711,
+            "endSample48k": 21612
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 27185,
+            "endSample48k": 28299
+          }
+        ],
+        "guidedFrames": {
+          "9": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.575,
+            "afterGapPx": 8.38,
+            "beforeWidthPx": 44.875,
+            "afterWidthPx": 44.211,
+            "boundedDisplacementPx": 1.4
+          },
+          "10": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.999,
+            "afterGapPx": 8.785,
+            "beforeWidthPx": 45.004,
+            "afterWidthPx": 44.285,
+            "boundedDisplacementPx": 1.4
+          },
+          "14": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.78328125,
+            "status": "accepted",
+            "beforeGapPx": 6.553,
+            "afterGapPx": 6.487,
+            "beforeWidthPx": 44.551,
+            "afterWidthPx": 44.081,
+            "boundedDisplacementPx": 1.097
+          }
+        }
+      },
+      "sorry": {
+        "text": "Мені шкода.",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 9909,
+            "endSample48k": 12138
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 33872,
+            "endSample48k": 35544
+          }
+        ],
+        "guidedFrames": {
+          "5": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 3.872,
+            "afterGapPx": 1.562,
+            "beforeWidthPx": 45.068,
+            "afterWidthPx": 45.189,
+            "boundedDisplacementPx": 1.459
+          },
+          "18": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.691875,
+            "status": "accepted",
+            "beforeGapPx": 6.915,
+            "afterGapPx": 6.705,
+            "beforeWidthPx": 43.578,
+            "afterWidthPx": 43.35,
+            "boundedDisplacementPx": 0.969
+          }
+        }
+      },
+      "hard-day": {
+        "text": "Це був важкий день.",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 18268,
+            "endSample48k": 18826
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 20497,
+            "endSample48k": 21055
+          }
+        ],
+        "guidedFrames": {}
+      },
+      "together": {
+        "text": "Можемо поговорити.",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 11581,
+            "endSample48k": 12138
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 12696,
+            "endSample48k": 14367
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 22727,
+            "endSample48k": 24398
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 26627,
+            "endSample48k": 27185
+          },
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 30528,
+            "endSample48k": 31643
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 32200,
+            "endSample48k": 32758
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 37216,
+            "endSample48k": 38330
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 45018,
+            "endSample48k": 45575
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.5231250000000001,
+            "status": "accepted",
+            "beforeGapPx": 4.144,
+            "afterGapPx": 4.016,
+            "beforeWidthPx": 43.952,
+            "afterWidthPx": 43.673,
+            "boundedDisplacementPx": 0.732
+          },
+          "7": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.651796875,
+            "status": "accepted",
+            "beforeGapPx": 5.534,
+            "afterGapPx": 5.416,
+            "beforeWidthPx": 43.535,
+            "afterWidthPx": 43.333,
+            "boundedDisplacementPx": 0.913
+          },
+          "12": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.95484375,
+            "status": "accepted",
+            "beforeGapPx": 7.37,
+            "afterGapPx": 5.739,
+            "beforeWidthPx": 45.259,
+            "afterWidthPx": 44.979,
+            "boundedDisplacementPx": 1.766
+          },
+          "16": {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "strength": 0.6489843750000001,
+            "status": "accepted",
+            "beforeGapPx": 6.335,
+            "afterGapPx": 5.483,
+            "beforeWidthPx": 45.803,
+            "afterWidthPx": 45.933,
+            "boundedDisplacementPx": 1.201
+          },
+          "19": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.78328125,
+            "status": "accepted",
+            "beforeGapPx": 7.894,
+            "afterGapPx": 7.892,
+            "beforeWidthPx": 46.026,
+            "afterWidthPx": 45.685,
+            "boundedDisplacementPx": 1.097
+          }
+        }
+      },
+      "see-you": {
+        "text": "До зустрічі!",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 14367,
+            "endSample48k": 14925
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 22727,
+            "endSample48k": 23841
+          }
+        ],
+        "guidedFrames": {
+          "12": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.563203125,
+            "status": "accepted",
+            "beforeGapPx": 8.195,
+            "afterGapPx": 7.966,
+            "beforeWidthPx": 45.809,
+            "afterWidthPx": 45.381,
+            "boundedDisplacementPx": 0.788
+          }
+        }
+      },
+      "bye": {
+        "text": "Бувай!",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 12138,
+            "endSample48k": 14925
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 19383,
+            "endSample48k": 19940
+          }
+        ],
+        "guidedFrames": {
+          "7": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.421,
+            "afterGapPx": 2.655,
+            "beforeWidthPx": 45.077,
+            "afterWidthPx": 44.889,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "good-night": {
+        "text": "На добраніч.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 22727,
+            "endSample48k": 23284
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 24398,
+            "endSample48k": 27185
+          }
+        ],
+        "guidedFrames": {
+          "13": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.852,
+            "afterGapPx": 2.694,
+            "beforeWidthPx": 43.645,
+            "afterWidthPx": 43.937,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "intro-day": {
+        "text": "Привіт! Як до тебе звертатися?",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 9909,
+            "endSample48k": 10466
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 73720,
+            "endSample48k": 75949
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 83193,
+            "endSample48k": 85423
+          }
+        ],
+        "guidedFrames": {
+          "38": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.815625,
+            "status": "accepted",
+            "beforeGapPx": 7.749,
+            "afterGapPx": 7.732,
+            "beforeWidthPx": 45.147,
+            "afterWidthPx": 44.586,
+            "boundedDisplacementPx": 1.142
+          },
+          "39": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.7516406250000001,
+            "status": "accepted",
+            "beforeGapPx": 8.266,
+            "afterGapPx": 8.134,
+            "beforeWidthPx": 45.267,
+            "afterWidthPx": 44.796,
+            "boundedDisplacementPx": 1.052
+          },
+          "44": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.663046875,
+            "status": "accepted",
+            "beforeGapPx": 7.737,
+            "afterGapPx": 6.5,
+            "beforeWidthPx": 45.523,
+            "afterWidthPx": 45.081,
+            "boundedDisplacementPx": 1.227
+          }
+        }
+      },
+      "intro-night": {
+        "text": "Не спиться? Як до тебе звертатися?",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 24398,
+            "endSample48k": 24956
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 79850,
+            "endSample48k": 80964
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 87652,
+            "endSample48k": 89324
+          }
+        ],
+        "guidedFrames": {
+          "41": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.5554687500000001,
+            "status": "accepted",
+            "beforeGapPx": 7.905,
+            "afterGapPx": 7.723,
+            "beforeWidthPx": 45.286,
+            "afterWidthPx": 45.008,
+            "boundedDisplacementPx": 0.778
+          },
+          "46": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.7059375000000001,
+            "status": "accepted",
+            "beforeGapPx": 7.361,
+            "afterGapPx": 5.887,
+            "beforeWidthPx": 45.786,
+            "afterWidthPx": 45.274,
+            "boundedDisplacementPx": 1.306
+          }
+        }
+      }
+    },
+    "marko-2": {
+      "hello": {
+        "text": "Привіт!",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 11024,
+            "endSample48k": 11581
+          }
+        ],
+        "guidedFrames": {}
+      },
+      "hi": {
+        "text": "Вітаю!",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "aha": {
+        "text": "Ага.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "yes": {
+        "text": "Так.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "no": {
+        "text": "Ні.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "understand": {
+        "text": "Розумію.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 14925,
+            "endSample48k": 17154
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 24398,
+            "endSample48k": 26070
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 27185,
+            "endSample48k": 31086
+          }
+        ],
+        "guidedFrames": {
+          "8": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.934,
+            "afterGapPx": 5.843,
+            "beforeWidthPx": 42.688,
+            "afterWidthPx": 42.469,
+            "boundedDisplacementPx": 1.4
+          },
+          "13": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.78046875,
+            "status": "accepted",
+            "beforeGapPx": 3.786,
+            "afterGapPx": 3.442,
+            "beforeWidthPx": 43.484,
+            "afterWidthPx": 43.258,
+            "boundedDisplacementPx": 1.093
+          },
+          "14": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 1.705,
+            "afterGapPx": 1.075,
+            "beforeWidthPx": 43.977,
+            "afterWidthPx": 44.193,
+            "boundedDisplacementPx": 0.462
+          },
+          "15": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 2.565,
+            "afterGapPx": 0.823,
+            "beforeWidthPx": 44.086,
+            "afterWidthPx": 44.332,
+            "boundedDisplacementPx": 0.858
+          }
+        }
+      },
+      "listening": {
+        "text": "Я слухаю.",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 35544,
+            "endSample48k": 38330
+          }
+        ],
+        "guidedFrames": {
+          "18": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.6581250000000001,
+            "status": "accepted",
+            "beforeGapPx": 5.27,
+            "afterGapPx": 5.148,
+            "beforeWidthPx": 43.688,
+            "afterWidthPx": 43.475,
+            "boundedDisplacementPx": 0.921
+          },
+          "19": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.707,
+            "afterGapPx": 5.532,
+            "beforeWidthPx": 43.721,
+            "afterWidthPx": 43.387,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "how-are-you": {
+        "text": "Як ти?",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "how-day": {
+        "text": "Як минув день?",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 27185,
+            "endSample48k": 28299
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 35544,
+            "endSample48k": 37773
+          }
+        ],
+        "guidedFrames": {
+          "14": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.78328125,
+            "status": "accepted",
+            "beforeGapPx": 4.853,
+            "afterGapPx": 1.245,
+            "beforeWidthPx": 44.268,
+            "afterWidthPx": 44.866,
+            "boundedDisplacementPx": 1.449
+          },
+          "18": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.6581250000000001,
+            "status": "accepted",
+            "beforeGapPx": 6.661,
+            "afterGapPx": 6.587,
+            "beforeWidthPx": 44.539,
+            "afterWidthPx": 44.428,
+            "boundedDisplacementPx": 0.921
+          },
+          "19": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.909140625,
+            "status": "accepted",
+            "beforeGapPx": 6.5,
+            "afterGapPx": 6.431,
+            "beforeWidthPx": 44.574,
+            "afterWidthPx": 44.272,
+            "boundedDisplacementPx": 1.273
+          }
+        }
+      },
+      "thank-you": {
+        "text": "Дякую.",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 29971,
+            "endSample48k": 30528
+          }
+        ],
+        "guidedFrames": {}
+      },
+      "please": {
+        "text": "Будь ласка.",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 11024,
+            "endSample48k": 14367
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 16596,
+            "endSample48k": 18826
+          }
+        ],
+        "guidedFrames": {
+          "7": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.651796875,
+            "status": "accepted",
+            "beforeGapPx": 4.814,
+            "afterGapPx": 2.308,
+            "beforeWidthPx": 44.262,
+            "afterWidthPx": 44.341,
+            "boundedDisplacementPx": 1.206
+          },
+          "9": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.942,
+            "afterGapPx": 5.704,
+            "beforeWidthPx": 43.762,
+            "afterWidthPx": 43.488,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "okay": {
+        "text": "Гаразд.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "of-course": {
+        "text": "Звісно.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 39282,
+            "endSample48k": 39839
+          }
+        ],
+        "guidedFrames": {}
+      },
+      "good": {
+        "text": "Добре.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 18268,
+            "endSample48k": 21055
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 23841,
+            "endSample48k": 26627
+          }
+        ],
+        "guidedFrames": {
+          "9": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.6553125000000001,
+            "status": "accepted",
+            "beforeGapPx": 6.987,
+            "afterGapPx": 6.819,
+            "beforeWidthPx": 41.603,
+            "afterWidthPx": 41.538,
+            "boundedDisplacementPx": 0.917
+          },
+          "10": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.981,
+            "afterGapPx": 6.83,
+            "beforeWidthPx": 41.147,
+            "afterWidthPx": 40.918,
+            "boundedDisplacementPx": 1.4
+          },
+          "13": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.129,
+            "afterGapPx": 1.489,
+            "beforeWidthPx": 42.915,
+            "afterWidthPx": 43.418,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "great": {
+        "text": "Чудово!",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 11024,
+            "endSample48k": 12696
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 19383,
+            "endSample48k": 21612
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 29414,
+            "endSample48k": 34987
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.8268750000000001,
+            "status": "accepted",
+            "beforeGapPx": 7.203,
+            "afterGapPx": 6.965,
+            "beforeWidthPx": 42.671,
+            "afterWidthPx": 42.336,
+            "boundedDisplacementPx": 1.158
+          },
+          "10": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.309,
+            "afterGapPx": 8.191,
+            "beforeWidthPx": 42.583,
+            "afterWidthPx": 42.241,
+            "boundedDisplacementPx": 1.4
+          },
+          "15": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.91828125,
+            "status": "accepted",
+            "beforeGapPx": 7.084,
+            "afterGapPx": 6.982,
+            "beforeWidthPx": 42.239,
+            "afterWidthPx": 42.058,
+            "boundedDisplacementPx": 1.286
+          },
+          "16": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.817,
+            "afterGapPx": 7.778,
+            "beforeWidthPx": 42.332,
+            "afterWidthPx": 42.001,
+            "boundedDisplacementPx": 1.4
+          },
+          "17": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.211,
+            "afterGapPx": 6.96,
+            "beforeWidthPx": 42.316,
+            "afterWidthPx": 41.974,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "sorry": {
+        "text": "Мені шкода.",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 11581,
+            "endSample48k": 14367
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 40559,
+            "endSample48k": 42231
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 3.791,
+            "afterGapPx": 0.57,
+            "beforeWidthPx": 44.347,
+            "afterWidthPx": 44.744,
+            "boundedDisplacementPx": 1.422
+          },
+          "7": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.651796875,
+            "status": "accepted",
+            "beforeGapPx": 4.752,
+            "afterGapPx": 2.278,
+            "beforeWidthPx": 43.853,
+            "afterWidthPx": 43.807,
+            "boundedDisplacementPx": 1.206
+          },
+          "21": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.563,
+            "afterGapPx": 8.283,
+            "beforeWidthPx": 42.02,
+            "afterWidthPx": 41.812,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "hard-day": {
+        "text": "Це був важкий день.",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 19383,
+            "endSample48k": 20497
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 23284,
+            "endSample48k": 23841
+          }
+        ],
+        "guidedFrames": {
+          "10": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.78328125,
+            "status": "accepted",
+            "beforeGapPx": 4.239,
+            "afterGapPx": 1.887,
+            "beforeWidthPx": 43.361,
+            "afterWidthPx": 43.406,
+            "boundedDisplacementPx": 1.275
+          }
+        }
+      },
+      "together": {
+        "text": "Можемо поговорити.",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 12138,
+            "endSample48k": 14925
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 17711,
+            "endSample48k": 19383
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 28857,
+            "endSample48k": 31086
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 32758,
+            "endSample48k": 34987
+          },
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 37773,
+            "endSample48k": 40002
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 41674,
+            "endSample48k": 45018
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 48919,
+            "endSample48k": 50033
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 57278,
+            "endSample48k": 59507
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.91546875,
+            "status": "accepted",
+            "beforeGapPx": 2.82,
+            "afterGapPx": 0.634,
+            "beforeWidthPx": 43.371,
+            "afterWidthPx": 43.718,
+            "boundedDisplacementPx": 0.893
+          },
+          "7": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 4.135,
+            "afterGapPx": 0.772,
+            "beforeWidthPx": 43.381,
+            "afterWidthPx": 43.728,
+            "boundedDisplacementPx": 1.58
+          },
+          "9": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.895,
+            "afterGapPx": 6.696,
+            "beforeWidthPx": 41.85,
+            "afterWidthPx": 41.693,
+            "boundedDisplacementPx": 1.4
+          },
+          "15": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 3.775,
+            "afterGapPx": 0.887,
+            "beforeWidthPx": 43.383,
+            "afterWidthPx": 43.697,
+            "boundedDisplacementPx": 1.414
+          },
+          "17": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 3.291,
+            "afterGapPx": 3.154,
+            "beforeWidthPx": 42.999,
+            "afterWidthPx": 42.673,
+            "boundedDisplacementPx": 1.4
+          },
+          "20": {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 3.385,
+            "afterGapPx": 0.982,
+            "beforeWidthPx": 43.479,
+            "afterWidthPx": 43.772,
+            "boundedDisplacementPx": 1.235
+          },
+          "22": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 4.22,
+            "afterGapPx": 4.135,
+            "beforeWidthPx": 42.479,
+            "afterWidthPx": 42.267,
+            "boundedDisplacementPx": 1.4
+          },
+          "23": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.6032812500000001,
+            "status": "accepted",
+            "beforeGapPx": 4.886,
+            "afterGapPx": 4.815,
+            "beforeWidthPx": 42.455,
+            "afterWidthPx": 42.311,
+            "boundedDisplacementPx": 0.845
+          },
+          "25": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.703828125,
+            "status": "accepted",
+            "beforeGapPx": 3.852,
+            "afterGapPx": 3.638,
+            "beforeWidthPx": 42.68,
+            "afterWidthPx": 42.607,
+            "boundedDisplacementPx": 0.985
+          },
+          "30": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 3.987,
+            "afterGapPx": 3.857,
+            "beforeWidthPx": 43.266,
+            "afterWidthPx": 43.06,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "see-you": {
+        "text": "До зустрічі!",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 19383,
+            "endSample48k": 21612
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 27185,
+            "endSample48k": 29971
+          }
+        ],
+        "guidedFrames": {
+          "10": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.533,
+            "afterGapPx": 6.447,
+            "beforeWidthPx": 44.112,
+            "afterWidthPx": 43.733,
+            "boundedDisplacementPx": 1.4
+          },
+          "14": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 4.83,
+            "afterGapPx": 4.827,
+            "beforeWidthPx": 43.454,
+            "afterWidthPx": 43.247,
+            "boundedDisplacementPx": 1.4
+          },
+          "15": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.823359375,
+            "status": "accepted",
+            "beforeGapPx": 4.999,
+            "afterGapPx": 4.963,
+            "beforeWidthPx": 43.581,
+            "afterWidthPx": 43.293,
+            "boundedDisplacementPx": 1.153
+          }
+        }
+      },
+      "bye": {
+        "text": "Бувай!",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 12696,
+            "endSample48k": 16039
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 18826,
+            "endSample48k": 19383
+          }
+        ],
+        "guidedFrames": {
+          "7": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 4.668,
+            "afterGapPx": 0.596,
+            "beforeWidthPx": 44.681,
+            "afterWidthPx": 44.946,
+            "boundedDisplacementPx": 1.825
+          }
+        }
+      },
+      "good-night": {
+        "text": "На добраніч.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 26070,
+            "endSample48k": 28299
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 29971,
+            "endSample48k": 33315
+          }
+        ],
+        "guidedFrames": {
+          "13": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.56953125,
+            "status": "accepted",
+            "beforeGapPx": 4.957,
+            "afterGapPx": 4.902,
+            "beforeWidthPx": 42.882,
+            "afterWidthPx": 42.781,
+            "boundedDisplacementPx": 0.797
+          },
+          "14": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.997734375,
+            "status": "accepted",
+            "beforeGapPx": 4.811,
+            "afterGapPx": 4.51,
+            "beforeWidthPx": 41.907,
+            "afterWidthPx": 41.834,
+            "boundedDisplacementPx": 1.397
+          },
+          "16": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.106,
+            "afterGapPx": 1.833,
+            "beforeWidthPx": 42.245,
+            "afterWidthPx": 42.559,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "intro-day": {
+        "text": "Привіт! Я Марко, а тебе як звати?",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 9909,
+            "endSample48k": 10466
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 69819,
+            "endSample48k": 71491
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 85980,
+            "endSample48k": 90438
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 119417,
+            "endSample48k": 122203
+          }
+        ],
+        "guidedFrames": {
+          "36": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.8585156250000001,
+            "status": "accepted",
+            "beforeGapPx": 5.987,
+            "afterGapPx": 2.831,
+            "beforeWidthPx": 45.079,
+            "afterWidthPx": 45.136,
+            "boundedDisplacementPx": 1.588
+          },
+          "45": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.587,
+            "afterGapPx": 7.411,
+            "beforeWidthPx": 43.259,
+            "afterWidthPx": 42.951,
+            "boundedDisplacementPx": 1.4
+          },
+          "46": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.858,
+            "afterGapPx": 7.706,
+            "beforeWidthPx": 43.97,
+            "afterWidthPx": 43.584,
+            "boundedDisplacementPx": 1.4
+          },
+          "63": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.873984375,
+            "status": "accepted",
+            "beforeGapPx": 2.382,
+            "afterGapPx": 0.995,
+            "beforeWidthPx": 46.104,
+            "afterWidthPx": 46.219,
+            "boundedDisplacementPx": 0.676
+          }
+        }
+      },
+      "intro-night": {
+        "text": "Не спиться? Я Марко, а тебе як звати?",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 28857,
+            "endSample48k": 31643
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 93782,
+            "endSample48k": 94339
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 108271,
+            "endSample48k": 112172
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 135020,
+            "endSample48k": 137807
+          }
+        ],
+        "guidedFrames": {
+          "15": {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.014,
+            "afterGapPx": 1.088,
+            "beforeWidthPx": 44.633,
+            "afterWidthPx": 44.862,
+            "boundedDisplacementPx": 1.85
+          },
+          "56": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.8219531250000001,
+            "status": "accepted",
+            "beforeGapPx": 7.382,
+            "afterGapPx": 7.223,
+            "beforeWidthPx": 42.898,
+            "afterWidthPx": 42.843,
+            "boundedDisplacementPx": 1.151
+          },
+          "57": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.754,
+            "afterGapPx": 7.512,
+            "beforeWidthPx": 42.721,
+            "afterWidthPx": 42.599,
+            "boundedDisplacementPx": 1.4
+          },
+          "58": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.5709375,
+            "status": "accepted",
+            "beforeGapPx": 7.793,
+            "afterGapPx": 7.665,
+            "beforeWidthPx": 42.782,
+            "afterWidthPx": 42.62,
+            "boundedDisplacementPx": 0.799
+          },
+          "70": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.9140625000000001,
+            "status": "accepted",
+            "beforeGapPx": 4.204,
+            "afterGapPx": 1.246,
+            "beforeWidthPx": 43.727,
+            "afterWidthPx": 43.966,
+            "boundedDisplacementPx": 1.473
+          }
+        }
+      }
+    },
+    "mira-3": {
+      "hello": {
+        "text": "Привіт!",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 11024,
+            "endSample48k": 11581
+          }
+        ],
+        "guidedFrames": {}
+      },
+      "hi": {
+        "text": "Вітаю!",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "aha": {
+        "text": "Ага.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "yes": {
+        "text": "Так.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "no": {
+        "text": "Ні.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "understand": {
+        "text": "Розумію.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 13253,
+            "endSample48k": 14925
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 23841,
+            "endSample48k": 24398
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 27185,
+            "endSample48k": 31086
+          }
+        ],
+        "guidedFrames": {
+          "7": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.631,
+            "afterGapPx": 6.454,
+            "beforeWidthPx": 41.523,
+            "afterWidthPx": 41.016,
+            "boundedDisplacementPx": 1.4
+          },
+          "14": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.155,
+            "afterGapPx": 4.337,
+            "beforeWidthPx": 40.839,
+            "afterWidthPx": 41.019,
+            "boundedDisplacementPx": 1.85
+          },
+          "15": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.174,
+            "afterGapPx": 3.911,
+            "beforeWidthPx": 41.268,
+            "afterWidthPx": 41.894,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "listening": {
+        "text": "Я слухаю.",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 28857,
+            "endSample48k": 31643
+          }
+        ],
+        "guidedFrames": {
+          "15": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.009,
+            "afterGapPx": 7.807,
+            "beforeWidthPx": 41.249,
+            "afterWidthPx": 40.812,
+            "boundedDisplacementPx": 1.4
+          },
+          "16": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.6489843750000001,
+            "status": "accepted",
+            "beforeGapPx": 8.361,
+            "afterGapPx": 8.278,
+            "beforeWidthPx": 41.218,
+            "afterWidthPx": 40.973,
+            "boundedDisplacementPx": 0.909
+          }
+        }
+      },
+      "how-are-you": {
+        "text": "Як ти?",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "how-day": {
+        "text": "Як минув день?",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 26627,
+            "endSample48k": 27185
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 36101,
+            "endSample48k": 36659
+          }
+        ],
+        "guidedFrames": {}
+      },
+      "thank-you": {
+        "text": "Дякую.",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 29971,
+            "endSample48k": 33315
+          }
+        ],
+        "guidedFrames": {
+          "15": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.526640625,
+            "status": "accepted",
+            "beforeGapPx": 6.486,
+            "afterGapPx": 6.395,
+            "beforeWidthPx": 41.806,
+            "afterWidthPx": 41.422,
+            "boundedDisplacementPx": 0.737
+          },
+          "16": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.762,
+            "afterGapPx": 6.618,
+            "beforeWidthPx": 41.796,
+            "afterWidthPx": 41.076,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "please": {
+        "text": "Будь ласка.",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 12138,
+            "endSample48k": 14367
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 15482,
+            "endSample48k": 17711
+          }
+        ],
+        "guidedFrames": {
+          "7": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.651796875,
+            "status": "accepted",
+            "beforeGapPx": 5.938,
+            "afterGapPx": 4.581,
+            "beforeWidthPx": 42.173,
+            "afterWidthPx": 42.621,
+            "boundedDisplacementPx": 1.206
+          },
+          "8": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.099,
+            "afterGapPx": 5.949,
+            "beforeWidthPx": 41.648,
+            "afterWidthPx": 41.257,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "okay": {
+        "text": "Гаразд.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "of-course": {
+        "text": "Звісно.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 40002,
+            "endSample48k": 41674
+          }
+        ],
+        "guidedFrames": {
+          "21": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.9520312500000001,
+            "status": "accepted",
+            "beforeGapPx": 8.217,
+            "afterGapPx": 8.032,
+            "beforeWidthPx": 40.824,
+            "afterWidthPx": 40.177,
+            "boundedDisplacementPx": 1.333
+          }
+        }
+      },
+      "good": {
+        "text": "Добре.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 16596,
+            "endSample48k": 18826
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 21612,
+            "endSample48k": 24956
+          }
+        ],
+        "guidedFrames": {
+          "9": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.017,
+            "afterGapPx": 6.756,
+            "beforeWidthPx": 39.852,
+            "afterWidthPx": 39.158,
+            "boundedDisplacementPx": 1.4
+          },
+          "11": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.022,
+            "afterGapPx": 3.449,
+            "beforeWidthPx": 40.132,
+            "afterWidthPx": 40.317,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "great": {
+        "text": "Чудово!",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 15559,
+            "endSample48k": 18903
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 28377,
+            "endSample48k": 31163
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 37293,
+            "endSample48k": 38965
+          }
+        ],
+        "guidedFrames": {
+          "8": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.065,
+            "afterGapPx": 7.832,
+            "beforeWidthPx": 42.648,
+            "afterWidthPx": 42.021,
+            "boundedDisplacementPx": 1.4
+          },
+          "9": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.363,
+            "afterGapPx": 8.117,
+            "beforeWidthPx": 42.259,
+            "afterWidthPx": 41.492,
+            "boundedDisplacementPx": 1.4
+          },
+          "15": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.27,
+            "afterGapPx": 7.049,
+            "beforeWidthPx": 41.791,
+            "afterWidthPx": 41.173,
+            "boundedDisplacementPx": 1.4
+          },
+          "19": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.7783593750000001,
+            "status": "accepted",
+            "beforeGapPx": 8.424,
+            "afterGapPx": 8.392,
+            "beforeWidthPx": 43.078,
+            "afterWidthPx": 42.51,
+            "boundedDisplacementPx": 1.09
+          }
+        }
+      },
+      "sorry": {
+        "text": "Мені шкода.",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 12138,
+            "endSample48k": 13810
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 34429,
+            "endSample48k": 39445
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.91546875,
+            "status": "accepted",
+            "beforeGapPx": 5.433,
+            "afterGapPx": 2.725,
+            "beforeWidthPx": 42.252,
+            "afterWidthPx": 42.516,
+            "boundedDisplacementPx": 1.694
+          },
+          "18": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.735,
+            "afterGapPx": 7.392,
+            "beforeWidthPx": 40.07,
+            "afterWidthPx": 39.715,
+            "boundedDisplacementPx": 1.4
+          },
+          "19": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.561,
+            "afterGapPx": 8.314,
+            "beforeWidthPx": 40.591,
+            "afterWidthPx": 40.147,
+            "boundedDisplacementPx": 1.4
+          },
+          "20": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.7347656250000001,
+            "status": "accepted",
+            "beforeGapPx": 8.186,
+            "afterGapPx": 7.988,
+            "beforeWidthPx": 41.285,
+            "afterWidthPx": 40.854,
+            "boundedDisplacementPx": 1.029
+          }
+        }
+      },
+      "hard-day": {
+        "text": "Це був важкий день.",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 18826,
+            "endSample48k": 19940
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 20497,
+            "endSample48k": 24398
+          }
+        ],
+        "guidedFrames": {
+          "10": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.5203125000000001,
+            "status": "accepted",
+            "beforeGapPx": 5.857,
+            "afterGapPx": 4.379,
+            "beforeWidthPx": 42.764,
+            "afterWidthPx": 43.174,
+            "boundedDisplacementPx": 0.963
+          },
+          "11": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.595,
+            "afterGapPx": 6.587,
+            "beforeWidthPx": 42.54,
+            "afterWidthPx": 41.883,
+            "boundedDisplacementPx": 1.4
+          },
+          "12": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.95484375,
+            "status": "accepted",
+            "beforeGapPx": 7.472,
+            "afterGapPx": 7.311,
+            "beforeWidthPx": 41.994,
+            "afterWidthPx": 41.635,
+            "boundedDisplacementPx": 1.337
+          }
+        }
+      },
+      "together": {
+        "text": "Можемо поговорити.",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 11024,
+            "endSample48k": 12138
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 13810,
+            "endSample48k": 16039
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 22169,
+            "endSample48k": 24956
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 26627,
+            "endSample48k": 27742
+          },
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 30528,
+            "endSample48k": 31643
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 33315,
+            "endSample48k": 34429
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 40559,
+            "endSample48k": 41674
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 46690,
+            "endSample48k": 50590
+          }
+        ],
+        "guidedFrames": {
+          "7": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.538,
+            "afterGapPx": 6.418,
+            "beforeWidthPx": 41.413,
+            "afterWidthPx": 40.817,
+            "boundedDisplacementPx": 1.4
+          },
+          "11": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.6124218750000001,
+            "status": "accepted",
+            "beforeGapPx": 7.199,
+            "afterGapPx": 6.039,
+            "beforeWidthPx": 42.54,
+            "afterWidthPx": 42.731,
+            "boundedDisplacementPx": 1.133
+          },
+          "12": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.243,
+            "afterGapPx": 2.991,
+            "beforeWidthPx": 42.272,
+            "afterWidthPx": 42.305,
+            "boundedDisplacementPx": 1.85
+          },
+          "14": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.6060937500000001,
+            "status": "accepted",
+            "beforeGapPx": 5.201,
+            "afterGapPx": 5.15,
+            "beforeWidthPx": 42.099,
+            "afterWidthPx": 41.923,
+            "boundedDisplacementPx": 0.849
+          },
+          "16": {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "strength": 0.6489843750000001,
+            "status": "accepted",
+            "beforeGapPx": 5.768,
+            "afterGapPx": 4.221,
+            "beforeWidthPx": 42.181,
+            "afterWidthPx": 42.58,
+            "boundedDisplacementPx": 1.201
+          },
+          "17": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.78328125,
+            "status": "accepted",
+            "beforeGapPx": 6.324,
+            "afterGapPx": 6.249,
+            "beforeWidthPx": 42.116,
+            "afterWidthPx": 41.869,
+            "boundedDisplacementPx": 1.097
+          },
+          "21": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.783984375,
+            "status": "accepted",
+            "beforeGapPx": 7.492,
+            "afterGapPx": 7.384,
+            "beforeWidthPx": 42.422,
+            "afterWidthPx": 42.086,
+            "boundedDisplacementPx": 1.098
+          },
+          "24": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.92109375,
+            "status": "accepted",
+            "beforeGapPx": 6.239,
+            "afterGapPx": 6.373,
+            "beforeWidthPx": 41.281,
+            "afterWidthPx": 40.712,
+            "boundedDisplacementPx": 1.29
+          },
+          "25": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.481,
+            "afterGapPx": 6.375,
+            "beforeWidthPx": 40.914,
+            "afterWidthPx": 40.245,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "see-you": {
+        "text": "До зустрічі!",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 13810,
+            "endSample48k": 17154
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 24398,
+            "endSample48k": 25513
+          }
+        ],
+        "guidedFrames": {
+          "7": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 9.01,
+            "afterGapPx": 8.944,
+            "beforeWidthPx": 43.271,
+            "afterWidthPx": 42.678,
+            "boundedDisplacementPx": 1.4
+          },
+          "8": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 9.27,
+            "afterGapPx": 9.204,
+            "beforeWidthPx": 43.082,
+            "afterWidthPx": 42.589,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "bye": {
+        "text": "Бувай!",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 9909,
+            "endSample48k": 12696
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 17154,
+            "endSample48k": 19940
+          }
+        ],
+        "guidedFrames": {
+          "5": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.262,
+            "afterGapPx": 2.779,
+            "beforeWidthPx": 41.822,
+            "afterWidthPx": 41.996,
+            "boundedDisplacementPx": 1.85
+          },
+          "9": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.436,
+            "afterGapPx": 8.391,
+            "beforeWidthPx": 41.964,
+            "afterWidthPx": 41.463,
+            "boundedDisplacementPx": 1.4
+          },
+          "10": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.5203125000000001,
+            "status": "accepted",
+            "beforeGapPx": 9.074,
+            "afterGapPx": 8.983,
+            "beforeWidthPx": 42.211,
+            "afterWidthPx": 41.971,
+            "boundedDisplacementPx": 0.728
+          }
+        }
+      },
+      "good-night": {
+        "text": "На добраніч.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 24398,
+            "endSample48k": 26070
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 27742,
+            "endSample48k": 30528
+          }
+        ],
+        "guidedFrames": {
+          "13": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.78046875,
+            "status": "accepted",
+            "beforeGapPx": 6.904,
+            "afterGapPx": 6.805,
+            "beforeWidthPx": 41.383,
+            "afterWidthPx": 40.852,
+            "boundedDisplacementPx": 1.093
+          },
+          "15": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.094,
+            "afterGapPx": 4.951,
+            "beforeWidthPx": 41.226,
+            "afterWidthPx": 41.371,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "intro-day": {
+        "text": "Привіт! Як до тебе звертатися?",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 11024,
+            "endSample48k": 11581
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 69819,
+            "endSample48k": 70933
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 78735,
+            "endSample48k": 81522
+          }
+        ],
+        "guidedFrames": {
+          "36": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.78328125,
+            "status": "accepted",
+            "beforeGapPx": 9.577,
+            "afterGapPx": 9.581,
+            "beforeWidthPx": 43.75,
+            "afterWidthPx": 43.261,
+            "boundedDisplacementPx": 1.097
+          },
+          "41": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.9,
+            "afterGapPx": 5.639,
+            "beforeWidthPx": 43.905,
+            "afterWidthPx": 43.493,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "intro-night": {
+        "text": "Не спиться? Як до тебе звертатися?",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 27742,
+            "endSample48k": 29414
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 88766,
+            "endSample48k": 90438
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 100469,
+            "endSample48k": 102698
+          }
+        ],
+        "guidedFrames": {
+          "14": {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "strength": 0.74390625,
+            "status": "accepted",
+            "beforeGapPx": 5.207,
+            "afterGapPx": 3.034,
+            "beforeWidthPx": 42.722,
+            "afterWidthPx": 43.044,
+            "boundedDisplacementPx": 1.376
+          },
+          "46": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 9.789,
+            "afterGapPx": 9.538,
+            "beforeWidthPx": 44.201,
+            "afterWidthPx": 43.387,
+            "boundedDisplacementPx": 1.4
+          },
+          "52": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.907734375,
+            "status": "accepted",
+            "beforeGapPx": 6.498,
+            "afterGapPx": 5.024,
+            "beforeWidthPx": 42.568,
+            "afterWidthPx": 42.465,
+            "boundedDisplacementPx": 1.679
+          }
+        }
+      }
+    },
+    "marko-3": {
+      "hello": {
+        "text": "Привіт!",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 11581,
+            "endSample48k": 12138
+          }
+        ],
+        "guidedFrames": {}
+      },
+      "hi": {
+        "text": "Вітаю!",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "aha": {
+        "text": "Ага.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "yes": {
+        "text": "Так.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "no": {
+        "text": "Ні.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "understand": {
+        "text": "Розумію.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 16356,
+            "endSample48k": 21372
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 29731,
+            "endSample48k": 31960
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 34189,
+            "endSample48k": 36419
+          }
+        ],
+        "guidedFrames": {
+          "8": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.6496875000000001,
+            "status": "accepted",
+            "beforeGapPx": 6.914,
+            "afterGapPx": 6.906,
+            "beforeWidthPx": 39.881,
+            "afterWidthPx": 39.692,
+            "boundedDisplacementPx": 0.91
+          },
+          "9": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.14,
+            "afterGapPx": 7.162,
+            "beforeWidthPx": 39.539,
+            "afterWidthPx": 39.322,
+            "boundedDisplacementPx": 1.4
+          },
+          "10": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.353,
+            "afterGapPx": 7.288,
+            "beforeWidthPx": 39.397,
+            "afterWidthPx": 39.068,
+            "boundedDisplacementPx": 1.4
+          },
+          "15": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.695390625,
+            "status": "rejected-opposite-or-tiny"
+          },
+          "16": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.8718750000000001,
+            "status": "accepted",
+            "beforeGapPx": 6.909,
+            "afterGapPx": 6.76,
+            "beforeWidthPx": 37.625,
+            "afterWidthPx": 37.529,
+            "boundedDisplacementPx": 1.221
+          },
+          "18": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.443,
+            "afterGapPx": 3.455,
+            "beforeWidthPx": 38.697,
+            "afterWidthPx": 39.079,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "listening": {
+        "text": "Я слухаю.",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 36659,
+            "endSample48k": 39445
+          }
+        ],
+        "guidedFrames": {
+          "19": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.822,
+            "afterGapPx": 7.76,
+            "beforeWidthPx": 39.262,
+            "afterWidthPx": 38.769,
+            "boundedDisplacementPx": 1.4
+          },
+          "20": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.7347656250000001,
+            "status": "accepted",
+            "beforeGapPx": 7.798,
+            "afterGapPx": 7.774,
+            "beforeWidthPx": 38.882,
+            "afterWidthPx": 38.479,
+            "boundedDisplacementPx": 1.029
+          }
+        }
+      },
+      "how-are-you": {
+        "text": "Як ти?",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "how-day": {
+        "text": "Як минув день?",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 32200,
+            "endSample48k": 34987
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 44460,
+            "endSample48k": 46690
+          }
+        ],
+        "guidedFrames": {
+          "17": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.475,
+            "afterGapPx": 3.122,
+            "beforeWidthPx": 38.202,
+            "afterWidthPx": 39.002,
+            "boundedDisplacementPx": 1.85
+          },
+          "23": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 11.775,
+            "afterGapPx": 11.786,
+            "beforeWidthPx": 39.904,
+            "afterWidthPx": 39.421,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "thank-you": {
+        "text": "Дякую.",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 33872,
+            "endSample48k": 35544
+          }
+        ],
+        "guidedFrames": {
+          "18": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.691875,
+            "status": "accepted",
+            "beforeGapPx": 10.199,
+            "afterGapPx": 10.15,
+            "beforeWidthPx": 40.74,
+            "afterWidthPx": 40.411,
+            "boundedDisplacementPx": 0.969
+          }
+        }
+      },
+      "please": {
+        "text": "Будь ласка.",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 11581,
+            "endSample48k": 13810
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 20497,
+            "endSample48k": 21612
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.704,
+            "afterGapPx": 4.284,
+            "beforeWidthPx": 40.409,
+            "afterWidthPx": 40.977,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "okay": {
+        "text": "Гаразд.",
+        "events": [],
+        "guidedFrames": {}
+      },
+      "of-course": {
+        "text": "Звісно.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 46690,
+            "endSample48k": 48361
+          }
+        ],
+        "guidedFrames": {
+          "24": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.92109375,
+            "status": "accepted",
+            "beforeGapPx": 5.171,
+            "afterGapPx": 4.975,
+            "beforeWidthPx": 38.466,
+            "afterWidthPx": 38.176,
+            "boundedDisplacementPx": 1.29
+          }
+        }
+      },
+      "good": {
+        "text": "Добре.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 17711,
+            "endSample48k": 20497
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 23284,
+            "endSample48k": 26627
+          }
+        ],
+        "guidedFrames": {
+          "9": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 9.438,
+            "afterGapPx": 9.396,
+            "beforeWidthPx": 39.46,
+            "afterWidthPx": 38.892,
+            "boundedDisplacementPx": 1.4
+          },
+          "10": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.911953125,
+            "status": "accepted",
+            "beforeGapPx": 9.068,
+            "afterGapPx": 9.004,
+            "beforeWidthPx": 39.095,
+            "afterWidthPx": 38.729,
+            "boundedDisplacementPx": 1.277
+          },
+          "13": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.199,
+            "afterGapPx": 1.435,
+            "beforeWidthPx": 39.943,
+            "afterWidthPx": 40.734,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "great": {
+        "text": "Чудово!",
+        "events": [
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 12138,
+            "endSample48k": 16039
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 22169,
+            "endSample48k": 24956
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 34429,
+            "endSample48k": 39445
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.91546875,
+            "status": "accepted",
+            "beforeGapPx": 8.16,
+            "afterGapPx": 7.898,
+            "beforeWidthPx": 38.919,
+            "afterWidthPx": 38.549,
+            "boundedDisplacementPx": 1.282
+          },
+          "7": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.341,
+            "afterGapPx": 8.167,
+            "beforeWidthPx": 38.779,
+            "afterWidthPx": 38.304,
+            "boundedDisplacementPx": 1.4
+          },
+          "11": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.6124218750000001,
+            "status": "accepted",
+            "beforeGapPx": 10.759,
+            "afterGapPx": 10.65,
+            "beforeWidthPx": 40.034,
+            "afterWidthPx": 39.791,
+            "boundedDisplacementPx": 0.857
+          },
+          "12": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 10.202,
+            "afterGapPx": 10.209,
+            "beforeWidthPx": 39.941,
+            "afterWidthPx": 39.414,
+            "boundedDisplacementPx": 1.4
+          },
+          "18": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 11.145,
+            "afterGapPx": 11.24,
+            "beforeWidthPx": 39.844,
+            "afterWidthPx": 39.308,
+            "boundedDisplacementPx": 1.4
+          },
+          "19": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 12.8,
+            "afterGapPx": 12.575,
+            "beforeWidthPx": 40.182,
+            "afterWidthPx": 39.759,
+            "boundedDisplacementPx": 1.4
+          },
+          "20": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.7347656250000001,
+            "status": "accepted",
+            "beforeGapPx": 13.229,
+            "afterGapPx": 13.096,
+            "beforeWidthPx": 40.192,
+            "afterWidthPx": 39.9,
+            "boundedDisplacementPx": 1.029
+          }
+        }
+      },
+      "sorry": {
+        "text": "Мені шкода.",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 10466,
+            "endSample48k": 14925
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 45018,
+            "endSample48k": 45575
+          }
+        ],
+        "guidedFrames": {
+          "5": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.74109375,
+            "status": "accepted",
+            "beforeGapPx": 5.397,
+            "afterGapPx": 3.553,
+            "beforeWidthPx": 41.551,
+            "afterWidthPx": 41.978,
+            "boundedDisplacementPx": 1.371
+          },
+          "6": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.575,
+            "afterGapPx": 2.381,
+            "beforeWidthPx": 41.33,
+            "afterWidthPx": 41.862,
+            "boundedDisplacementPx": 1.85
+          },
+          "7": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.805,
+            "afterGapPx": 4.061,
+            "beforeWidthPx": 40.295,
+            "afterWidthPx": 40.679,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "hard-day": {
+        "text": "Це був важкий день.",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 18826,
+            "endSample48k": 19940
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 23284,
+            "endSample48k": 23841
+          }
+        ],
+        "guidedFrames": {
+          "10": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 0.5203125000000001,
+            "status": "accepted",
+            "beforeGapPx": 5.705,
+            "afterGapPx": 4.238,
+            "beforeWidthPx": 40.402,
+            "afterWidthPx": 40.973,
+            "boundedDisplacementPx": 0.963
+          }
+        }
+      },
+      "together": {
+        "text": "Можемо поговорити.",
+        "events": [
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 11024,
+            "endSample48k": 16039
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 20497,
+            "endSample48k": 21055
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 29971,
+            "endSample48k": 32758
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 33315,
+            "endSample48k": 36659
+          },
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 39445,
+            "endSample48k": 42231
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 45018,
+            "endSample48k": 47247
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 50033,
+            "endSample48k": 56721
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 61179,
+            "endSample48k": 63408
+          }
+        ],
+        "guidedFrames": {
+          "6": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.415,
+            "afterGapPx": 5.056,
+            "beforeWidthPx": 40.538,
+            "afterWidthPx": 41.411,
+            "boundedDisplacementPx": 1.85
+          },
+          "7": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.924,
+            "afterGapPx": 5.45,
+            "beforeWidthPx": 40.227,
+            "afterWidthPx": 40.782,
+            "boundedDisplacementPx": 1.85
+          },
+          "15": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 0.526640625,
+            "status": "accepted",
+            "beforeGapPx": 5.978,
+            "afterGapPx": 3.864,
+            "beforeWidthPx": 39.174,
+            "afterWidthPx": 39.693,
+            "boundedDisplacementPx": 0.974
+          },
+          "16": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.502,
+            "afterGapPx": 1.584,
+            "beforeWidthPx": 39.585,
+            "afterWidthPx": 40.449,
+            "boundedDisplacementPx": 1.85
+          },
+          "17": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.8753906250000001,
+            "status": "accepted",
+            "beforeGapPx": 5.627,
+            "afterGapPx": 5.523,
+            "beforeWidthPx": 39.567,
+            "afterWidthPx": 39.188,
+            "boundedDisplacementPx": 1.226
+          },
+          "18": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.704,
+            "afterGapPx": 5.602,
+            "beforeWidthPx": 39.105,
+            "afterWidthPx": 38.761,
+            "boundedDisplacementPx": 1.4
+          },
+          "20": {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "strength": 0.6152343750000001,
+            "status": "accepted",
+            "beforeGapPx": 5.582,
+            "afterGapPx": 2.515,
+            "beforeWidthPx": 39.342,
+            "afterWidthPx": 39.622,
+            "boundedDisplacementPx": 1.138
+          },
+          "23": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.74671875,
+            "status": "accepted",
+            "beforeGapPx": 7.388,
+            "afterGapPx": 7.192,
+            "beforeWidthPx": 39.4,
+            "afterWidthPx": 39.169,
+            "boundedDisplacementPx": 1.045
+          },
+          "24": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.820546875,
+            "status": "accepted",
+            "beforeGapPx": 8.078,
+            "afterGapPx": 8.092,
+            "beforeWidthPx": 39.583,
+            "afterWidthPx": 39.357,
+            "boundedDisplacementPx": 1.149
+          },
+          "26": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.53,
+            "afterGapPx": 7.402,
+            "beforeWidthPx": 40.039,
+            "afterWidthPx": 39.716,
+            "boundedDisplacementPx": 1.4
+          },
+          "27": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.654,
+            "afterGapPx": 8.527,
+            "beforeWidthPx": 39.866,
+            "afterWidthPx": 39.371,
+            "boundedDisplacementPx": 1.4
+          },
+          "28": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 8.822,
+            "afterGapPx": 8.742,
+            "beforeWidthPx": 39.892,
+            "afterWidthPx": 39.258,
+            "boundedDisplacementPx": 1.4
+          },
+          "29": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.7319531250000001,
+            "status": "accepted",
+            "beforeGapPx": 7.896,
+            "afterGapPx": 7.68,
+            "beforeWidthPx": 39.439,
+            "afterWidthPx": 38.894,
+            "boundedDisplacementPx": 1.025
+          },
+          "32": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.393,
+            "afterGapPx": 7.376,
+            "beforeWidthPx": 39.11,
+            "afterWidthPx": 38.746,
+            "boundedDisplacementPx": 1.4
+          }
+        }
+      },
+      "see-you": {
+        "text": "До зустрічі!",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 18826,
+            "endSample48k": 19940
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 31643,
+            "endSample48k": 32200
+          }
+        ],
+        "guidedFrames": {
+          "10": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.5203125000000001,
+            "status": "accepted",
+            "beforeGapPx": 7.084,
+            "afterGapPx": 7.047,
+            "beforeWidthPx": 39.985,
+            "afterWidthPx": 39.909,
+            "boundedDisplacementPx": 0.728
+          }
+        }
+      },
+      "bye": {
+        "text": "Бувай!",
+        "events": [
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 9909,
+            "endSample48k": 15482
+          },
+          {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "startSample48k": 19383,
+            "endSample48k": 22169
+          }
+        ],
+        "guidedFrames": {
+          "7": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.541,
+            "afterGapPx": 4.551,
+            "beforeWidthPx": 41.095,
+            "afterWidthPx": 41.555,
+            "boundedDisplacementPx": 1.85
+          },
+          "10": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 10.367,
+            "afterGapPx": 10.295,
+            "beforeWidthPx": 40.237,
+            "afterWidthPx": 39.804,
+            "boundedDisplacementPx": 1.4
+          },
+          "11": {
+            "symbol": "у",
+            "kind": "rounded-vowel",
+            "strength": 0.7375781250000001,
+            "status": "accepted",
+            "beforeGapPx": 9.818,
+            "afterGapPx": 9.782,
+            "beforeWidthPx": 41.058,
+            "afterWidthPx": 40.786,
+            "boundedDisplacementPx": 1.033
+          }
+        }
+      },
+      "good-night": {
+        "text": "На добраніч.",
+        "events": [
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 29414,
+            "endSample48k": 29971
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 31086,
+            "endSample48k": 34987
+          }
+        ],
+        "guidedFrames": {
+          "17": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.771,
+            "afterGapPx": 3.266,
+            "beforeWidthPx": 36.763,
+            "afterWidthPx": 37.296,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "intro-day": {
+        "text": "Привіт! Я Марко, а тебе як звати?",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 11024,
+            "endSample48k": 12138
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 78735,
+            "endSample48k": 79293
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 94896,
+            "endSample48k": 98797
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 125547,
+            "endSample48k": 129448
+          }
+        ],
+        "guidedFrames": {
+          "49": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.77625,
+            "status": "accepted",
+            "beforeGapPx": 6.901,
+            "afterGapPx": 6.795,
+            "beforeWidthPx": 39.768,
+            "afterWidthPx": 39.444,
+            "boundedDisplacementPx": 1.087
+          },
+          "50": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 7.579,
+            "afterGapPx": 7.468,
+            "beforeWidthPx": 39.847,
+            "afterWidthPx": 39.541,
+            "boundedDisplacementPx": 1.4
+          },
+          "51": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 0.616640625,
+            "status": "accepted",
+            "beforeGapPx": 7.811,
+            "afterGapPx": 7.805,
+            "beforeWidthPx": 39.798,
+            "afterWidthPx": 39.573,
+            "boundedDisplacementPx": 0.863
+          },
+          "66": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.971,
+            "afterGapPx": 2.955,
+            "beforeWidthPx": 41.633,
+            "afterWidthPx": 42.079,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      },
+      "intro-night": {
+        "text": "Не спиться? Я Марко, а тебе як звати?",
+        "events": [
+          {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "startSample48k": 27185,
+            "endSample48k": 30528
+          },
+          {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "startSample48k": 95454,
+            "endSample48k": 97683
+          },
+          {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "startSample48k": 115516,
+            "endSample48k": 120531
+          },
+          {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "startSample48k": 148952,
+            "endSample48k": 152853
+          }
+        ],
+        "guidedFrames": {
+          "14": {
+            "symbol": "п",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.343,
+            "afterGapPx": 1.369,
+            "beforeWidthPx": 41.529,
+            "afterWidthPx": 42.336,
+            "boundedDisplacementPx": 1.85
+          },
+          "50": {
+            "symbol": "м",
+            "kind": "bilabial-nasal",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 4.534,
+            "afterGapPx": 1.356,
+            "beforeWidthPx": 40.136,
+            "afterWidthPx": 40.818,
+            "boundedDisplacementPx": 1.763
+          },
+          "60": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.293,
+            "afterGapPx": 6.153,
+            "beforeWidthPx": 38.509,
+            "afterWidthPx": 38.207,
+            "boundedDisplacementPx": 1.4
+          },
+          "61": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.622,
+            "afterGapPx": 6.461,
+            "beforeWidthPx": 38.815,
+            "afterWidthPx": 38.476,
+            "boundedDisplacementPx": 1.4
+          },
+          "62": {
+            "symbol": "о",
+            "kind": "rounded-vowel",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 6.66,
+            "afterGapPx": 6.508,
+            "beforeWidthPx": 38.905,
+            "afterWidthPx": 38.54,
+            "boundedDisplacementPx": 1.4
+          },
+          "78": {
+            "symbol": "б",
+            "kind": "bilabial-stop",
+            "strength": 1.0,
+            "status": "accepted",
+            "beforeGapPx": 5.845,
+            "afterGapPx": 1.526,
+            "beforeWidthPx": 40.032,
+            "afterWidthPx": 40.925,
+            "boundedDisplacementPx": 1.85
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-const versions={1:{width:360,height:640,limit:10*1024*1024},2:{width:720,height:1280,limit:8_000_000}};
+const versions={1:{width:360,height:640,limit:10*1024*1024},2:{width:720,height:1280,limit:8_000_000},3:{width:720,height:1280,limit:8_000_000}};
 const packPath=version=>'neural-packs/v'+version+'/';
 const messageFor=version=>'NEURAL_PACK_PREFETCH_V'+version;
 const modes=['listen','think','smile','empathy','greet','farewell'];
@@ -27,7 +27,8 @@ export function neuralPortraitFor(gender,search=globalThis.location?.search){
   return override&&portraitId.test(override)&&override.startsWith(prefix+'-')?override:prefix+'-1';
 }
 export function neuralPackRevision(search=globalThis.location?.search){
-  return new URLSearchParams(search??'').get('pack')==='sd'?1:2;
+  const quality=new URLSearchParams(search??'').get('pack');
+  return quality==='sd'?1:quality==='hd'?2:3;
 }
 function locationFor(id,version,base=import.meta.env?.BASE_URL??'/',origin=globalThis.location?.href){
   if(!portraitId.test(id)||!Object.hasOwn(versions,version))throw Error('Unknown portrait pack');
@@ -55,7 +56,7 @@ export function readNeuralManifest(data,id,root,version=1,manifestBytes=0){
   });
   const list=[...Object.values(assets),...phrases];
   if(new Set(list.map(x=>x.file)).size!==list.length||new Set(phrases.map(x=>x.id)).size!==phrases.length||
-     list.reduce((sum,x)=>sum+x.bytes,version===2?manifestBytes:0)>shape.limit)throw Error('Bad neural pack size');
+     list.reduce((sum,x)=>sum+x.bytes,version>1?manifestBytes:0)>shape.limit)throw Error('Bad neural pack size');
   return {version,portraitId:id,actor:data.actor,width:data.width,height:data.height,assets,phrases};
 }
 export function loadNeuralManifest(id,options={}){
@@ -75,11 +76,11 @@ export function loadNeuralManifest(id,options={}){
   return task;
 }
 export async function loadBestNeuralManifest(id,options={}){
-  const version=options.version??neuralPackRevision();
-  try{return await loadNeuralManifest(id,{...options,version});}
-  catch(error){
-    if(version!==2)throw error;
-    return loadNeuralManifest(id,{...options,version:1});
+  const newest=options.version??neuralPackRevision();
+  if(!Number.isInteger(newest)||!Object.hasOwn(versions,newest))throw Error('Unknown portrait pack revision');
+  for(let version=newest;version>=1;version--){
+    try{return await loadNeuralManifest(id,{...options,version});}
+    catch(error){if(version===1)throw error;}
   }
 }
 export function forgetNeuralManifest(id,version=1){
@@ -87,8 +88,8 @@ export function forgetNeuralManifest(id,version=1){
 }
 export function prefetchNeuralPack(id,{version=1,navigator:nav=globalThis.navigator,Channel=globalThis.MessageChannel,timeoutMs=90_000}={}){
   if(!portraitId.test(id)||!Object.hasOwn(versions,version)||!nav?.serviceWorker||typeof Channel!=='function'||nav.connection?.saveData)return Promise.resolve(false);
-  // A v2 message uses a distinct wire type: a previous active worker cannot
-  // mistake it for v1 and warm an unwanted SD pack during a release update.
+  // Each revision has a distinct wire type: an older active worker cannot
+  // preload a different revision during a release update.
   const key=version+':'+id,type=messageFor(version);
   if(pendingPrefetch.has(key))return pendingPrefetch.get(key);
   const workers=nav.serviceWorker;

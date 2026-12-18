@@ -72,3 +72,19 @@ test('decode failure or interruption does not replace the good frame',async()=>{
   assert.equal(back.dataset.ready,'false');
   player.reset();
 });
+
+test('audible playback before the first painted frame marks failure as started',async()=>{
+  const front=new Video(),back=new Video();
+  const player=createNeuralPackPlayer([front,back]);
+  player.show(asset('listen'),{loop:true});
+  await Promise.resolve();
+  front.frame();
+  const failure=new Promise(resolve=>player.show(asset('hello'),{audible:true,onFail:resolve}));
+  // play() succeeded but rVFC is still queued; an audible start can't be replayed.
+  await Promise.resolve();
+  back.dispatchEvent(new Event('error'));
+  assert.deepEqual(await failure,{started:true});
+  assert.equal(front.dataset.ready,'true');
+  assert.equal(back.dataset.ready,'false');
+  player.reset();
+});

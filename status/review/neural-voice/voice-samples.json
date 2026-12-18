@@ -1,0 +1,120 @@
+{
+  "scope": "six exact v3 packaged MP4 clips, one intro-day per portrait; F0 and active duration are not identifiers or age estimates",
+  "method": "48kHz decoded AAC; 10 ms RMS activity; 48 ms YIN-like F0 windows on resampled 12kHz waveform. Technical audio/video timestamp differences are not perceptual lip-sync.",
+  "clips": [
+    {
+      "portraitId": "mira-1",
+      "actor": "mira",
+      "phrase": "Привіт! Як до тебе звертатися?",
+      "sourceFile": "say-intro-day.mp4",
+      "sha256": "ed773f3006bca3d7e6022e140ab5e239b9b9202b45154dbe1f2eb8b3bbc5f124",
+      "f0MedianHz": 291.7,
+      "f0IqrHz": [
+        277.2,
+        340.4
+      ],
+      "voicedAnalysisWindows": 111,
+      "activeSpanMs": 2510,
+      "tailBelowThresholdMs": 403,
+      "peakDbfs": -1.7,
+      "audioVideoStartMs": 0.0,
+      "decodedAudioMinusVideoEndMs": 13.333,
+      "audioTimestampGapMs": 0.0
+    },
+    {
+      "portraitId": "mira-2",
+      "actor": "mira",
+      "phrase": "Привіт! Як до тебе звертатися?",
+      "sourceFile": "say-intro-day.mp4",
+      "sha256": "6899d5a7a1b41927bca2872ef02daff3dceb59932b9a1e8a36f68dd97cf8eacc",
+      "f0MedianHz": 320.1,
+      "f0IqrHz": [
+        275.1,
+        374.0
+      ],
+      "voicedAnalysisWindows": 121,
+      "activeSpanMs": 2470,
+      "tailBelowThresholdMs": 466,
+      "peakDbfs": -1.9,
+      "audioVideoStartMs": 0.0,
+      "decodedAudioMinusVideoEndMs": 16.0,
+      "audioTimestampGapMs": 0.0
+    },
+    {
+      "portraitId": "mira-3",
+      "actor": "mira",
+      "phrase": "Привіт! Як до тебе звертатися?",
+      "sourceFile": "say-intro-day.mp4",
+      "sha256": "8afd5730dc50418bbceb3d2eb65304d4263e9c451fdf6bc75f6ae940fd976256",
+      "f0MedianHz": 314.0,
+      "f0IqrHz": [
+        290.4,
+        360.8
+      ],
+      "voicedAnalysisWindows": 142,
+      "activeSpanMs": 2540,
+      "tailBelowThresholdMs": 611,
+      "peakDbfs": -1.7,
+      "audioVideoStartMs": 0.0,
+      "decodedAudioMinusVideoEndMs": 10.667,
+      "audioTimestampGapMs": 0.0
+    },
+    {
+      "portraitId": "marko-1",
+      "actor": "mark",
+      "phrase": "Привіт! Я Марко, а тебе як звати?",
+      "sourceFile": "say-intro-day.mp4",
+      "sha256": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "f0MedianHz": 132.6,
+      "f0IqrHz": [
+        122.5,
+        140.0
+      ],
+      "voicedAnalysisWindows": 112,
+      "activeSpanMs": 3680,
+      "tailBelowThresholdMs": 549,
+      "peakDbfs": -1.7,
+      "audioVideoStartMs": 0.0,
+      "decodedAudioMinusVideoEndMs": 18.667,
+      "audioTimestampGapMs": 0.0
+    },
+    {
+      "portraitId": "marko-2",
+      "actor": "mark",
+      "phrase": "Привіт! Я Марко, а тебе як звати?",
+      "sourceFile": "say-intro-day.mp4",
+      "sha256": "0d9def80fb2d993ef03e8b27582abab5fc7b6c346f1b94f8c2440b354a9a2aa1",
+      "f0MedianHz": 132.9,
+      "f0IqrHz": [
+        125.1,
+        157.4
+      ],
+      "voicedAnalysisWindows": 108,
+      "activeSpanMs": 3370,
+      "tailBelowThresholdMs": 483,
+      "peakDbfs": -1.7,
+      "audioVideoStartMs": 0.0,
+      "decodedAudioMinusVideoEndMs": 13.333,
+      "audioTimestampGapMs": 0.0
+    },
+    {
+      "portraitId": "marko-3",
+      "actor": "mark",
+      "phrase": "Привіт! Я Марко, а тебе як звати?",
+      "sourceFile": "say-intro-day.mp4",
+      "sha256": "1089a082f7ae798ca55c26ed32488e4313de2952aa1b22097831b8b7840f6f77",
+      "f0MedianHz": 128.2,
+      "f0IqrHz": [
+        116.5,
+        139.0
+      ],
+      "voicedAnalysisWindows": 129,
+      "activeSpanMs": 3680,
+      "tailBelowThresholdMs": 473,
+      "peakDbfs": -1.8,
+      "audioVideoStartMs": 0.0,
+      "decodedAudioMinusVideoEndMs": 13.333,
+      "audioTimestampGapMs": 0.0
+    }
+  ]
+}

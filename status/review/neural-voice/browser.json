@@ -1,0 +1,287 @@
+{
+  "scope": "WebKit 26.0 linux, phone profiles, local HTTP; no physical iPhone Wi-Fi or mobile network timings",
+  "results": [
+    {
+      "phone": "iPhone 13",
+      "id": "mira-1",
+      "packVersion": 3,
+      "bytes": 4905089,
+      "coldFirstFrameMs": 359,
+      "coldPackReadyMs": 274,
+      "warmListenMs": 80,
+      "warmPhraseMs": 81,
+      "coldPackRequests": 31,
+      "offlineOriginRequests": 0,
+      "cachedRange": "bytes 0-1/353607",
+      "dimensions": [
+        720,
+        1280
+      ]
+    },
+    {
+      "phone": "iPhone 13",
+      "id": "mira-2",
+      "packVersion": 3,
+      "bytes": 4927678,
+      "coldFirstFrameMs": 94,
+      "coldPackReadyMs": 166,
+      "warmListenMs": 63,
+      "warmPhraseMs": 81,
+      "coldPackRequests": 31,
+      "offlineOriginRequests": 0,
+      "cachedRange": "bytes 0-1/359544",
+      "dimensions": [
+        720,
+        1280
+      ]
+    },
+    {
+      "phone": "iPhone 13",
+      "id": "mira-3",
+      "packVersion": 3,
+      "bytes": 4599352,
+      "coldFirstFrameMs": 91,
+      "coldPackReadyMs": 246,
+      "warmListenMs": 75,
+      "warmPhraseMs": 67,
+      "coldPackRequests": 31,
+      "offlineOriginRequests": 0,
+      "cachedRange": "bytes 0-1/349314",
+      "dimensions": [
+        720,
+        1280
+      ]
+    },
+    {
+      "phone": "iPhone 13",
+      "id": "marko-1",
+      "packVersion": 3,
+      "bytes": 5342980,
+      "coldFirstFrameMs": 74,
+      "coldPackReadyMs": 177,
+      "warmListenMs": 63,
+      "warmPhraseMs": 65,
+      "coldPackRequests": 31,
+      "offlineOriginRequests": 0,
+      "cachedRange": "bytes 0-1/347799",
+      "dimensions": [
+        720,
+        1280
+      ]
+    },
+    {
+      "phone": "iPhone 13",
+      "id": "marko-2",
+      "packVersion": 3,
+      "bytes": 5697228,
+      "coldFirstFrameMs": 110,
+      "coldPackReadyMs": 180,
+      "warmListenMs": 51,
+      "warmPhraseMs": 68,
+      "coldPackRequests": 31,
+      "offlineOriginRequests": 0,
+      "cachedRange": "bytes 0-1/360769",
+      "dimensions": [
+        720,
+        1280
+      ]
+    },
+    {
+      "phone": "iPhone 13",
+      "id": "marko-3",
+      "packVersion": 3,
+      "bytes": 5794237,
+      "coldFirstFrameMs": 115,
+      "coldPackReadyMs": 206,
+      "warmListenMs": 69,
+      "warmPhraseMs": 81,
+      "coldPackRequests": 31,
+      "offlineOriginRequests": 0,
+      "cachedRange": "bytes 0-1/362029",
+      "dimensions": [
+        720,
+        1280
+      ]
+    },
+    {
+      "phone": "iPhone SE (3rd gen)",
+      "id": "mira-1",
+      "packVersion": 3,
+      "bytes": 4905089,
+      "coldFirstFrameMs": 336,
+      "coldPackReadyMs": 305,
+      "warmListenMs": 67,
+      "warmPhraseMs": 79,
+      "coldPackRequests": 31,
+      "offlineOriginRequests": 0,
+      "cachedRange": "bytes 0-1/353607",
+      "dimensions": [
+        720,
+        1280
+      ]
+    },
+    {
+      "phone": "iPhone SE (3rd gen)",
+      "id": "mira-2",
+      "packVersion": 3,
+      "bytes": 4927678,
+      "coldFirstFrameMs": 71,
+      "coldPackReadyMs": 121,
+      "warmListenMs": 107,
+      "warmPhraseMs": 76,
+      "coldPackRequests": 31,
+      "offlineOriginRequests": 0,
+      "cachedRange": "bytes 0-1/359544",
+      "dimensions": [
+        720,
+        1280
+      ]
+    },
+    {
+      "phone": "iPhone SE (3rd gen)",
+      "id": "mira-3",
+      "packVersion": 3,
+      "bytes": 4599352,
+      "coldFirstFrameMs": 71,
+      "coldPackReadyMs": 125,
+      "warmListenMs": 61,
+      "warmPhraseMs": 64,
+      "coldPackRequests": 31,
+      "offlineOriginRequests": 0,
+      "cachedRange": "bytes 0-1/349314",
+      "dimensions": [
+        720,
+        1280
+      ]
+    },
+    {
+      "phone": "iPhone SE (3rd gen)",
+      "id": "marko-1",
+      "packVersion": 3,
+      "bytes": 5342980,
+      "coldFirstFrameMs": 77,
+      "coldPackReadyMs": 136,
+      "warmListenMs": 53,
+      "warmPhraseMs": 67,
+      "coldPackRequests": 31,
+      "offlineOriginRequests": 0,
+      "cachedRange": "bytes 0-1/347799",
+      "dimensions": [
+        720,
+        1280
+      ]
+    },
+    {
+      "phone": "iPhone SE (3rd gen)",
+      "id": "marko-2",
+      "packVersion": 3,
+      "bytes": 5697228,
+      "coldFirstFrameMs": 95,
+      "coldPackReadyMs": 138,
+      "warmListenMs": 58,
+      "warmPhraseMs": 64,
+      "coldPackRequests": 31,
+      "offlineOriginRequests": 0,
+      "cachedRange": "bytes 0-1/360769",
+      "dimensions": [
+        720,
+        1280
+      ]
+    },
+    {
+      "phone": "iPhone SE (3rd gen)",
+      "id": "marko-3",
+      "packVersion": 3,
+      "bytes": 5794237,
+      "coldFirstFrameMs": 76,
+      "coldPackReadyMs": 131,
+      "warmListenMs": 54,
+      "warmPhraseMs": 63,
+      "coldPackRequests": 31,
+      "offlineOriginRequests": 0,
+      "cachedRange": "bytes 0-1/362029",
+      "dimensions": [
+        720,
+        1280
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "phone": "iPhone 13",
+      "id": "mira-1",
+      "revision": 3,
+      "incoming": true,
+      "warmCompletedWhileRinging": true,
+      "activeCallToFirstFrameMs": 688,
+      "muted": false,
+      "width": 720,
+      "height": 1280,
+      "previousFrameHeld": true,
+      "priorPaused": true,
+      "activeDissolve": true,
+      "readyState": 4,
+      "audioTracks": 1,
+      "clip": "intro-day",
+      "returnedTo": "listen",
+      "offlineOriginRequests": 0
+    },
+    {
+      "phone": "iPhone 13",
+      "id": "marko-1",
+      "revision": 3,
+      "incoming": true,
+      "warmCompletedWhileRinging": true,
+      "activeCallToFirstFrameMs": 665,
+      "muted": false,
+      "width": 720,
+      "height": 1280,
+      "previousFrameHeld": true,
+      "priorPaused": true,
+      "activeDissolve": true,
+      "readyState": 4,
+      "audioTracks": 1,
+      "clip": "intro-day",
+      "returnedTo": "listen",
+      "offlineOriginRequests": 0
+    },
+    {
+      "phone": "iPhone SE (3rd gen)",
+      "id": "mira-1",
+      "revision": 3,
+      "incoming": true,
+      "warmCompletedWhileRinging": true,
+      "activeCallToFirstFrameMs": 728,
+      "muted": false,
+      "width": 720,
+      "height": 1280,
+      "previousFrameHeld": true,
+      "priorPaused": true,
+      "activeDissolve": true,
+      "readyState": 4,
+      "audioTracks": 1,
+      "clip": "intro-day",
+      "returnedTo": "listen",
+      "offlineOriginRequests": 0
+    },
+    {
+      "phone": "iPhone SE (3rd gen)",
+      "id": "marko-1",
+      "revision": 3,
+      "incoming": true,
+      "warmCompletedWhileRinging": true,
+      "activeCallToFirstFrameMs": 672,
+      "muted": false,
+      "width": 720,
+      "height": 1280,
+      "previousFrameHeld": true,
+      "priorPaused": true,
+      "activeDissolve": true,
+      "readyState": 4,
+      "audioTracks": 1,
+      "clip": "intro-day",
+      "returnedTo": "listen",
+      "offlineOriginRequests": 0
+    }
+  ]
+}

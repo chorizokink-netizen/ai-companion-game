@@ -1,29 +1,30 @@
 /* Inlined into the classic service worker; not a separate network dependency. */
+const neuralPackVersions=[1,2,3];
 const neuralPackPath=version=>'neural-packs/v'+version+'/';
 const neuralCachePrefix='tykho-neural-pack:'+root.pathname+':';
-const neuralPackLimit=version=>version===2?8_000_000:10*1024*1024;
+const neuralPackLimit=version=>version>1?8_000_000:10*1024*1024;
 const neuralClipLimit=2*1024*1024;
 const neuralManifestLimit=48*1024;
 const neuralCacheSlots=2;
 const neuralStates=['listen','think','greet','smile','empathy','farewell'];
 const neuralPackId=/^(?:mira|marko)-[1-3]$/;
-const neuralPackCatalog=version=>version===1?(release.neuralPackHashes??{}):(release.neuralPackHashesV2??{});
+const neuralPackCatalog=version=>[release.neuralPackHashes,release.neuralPackHashesV2,release.neuralPackHashesV3][version-1]??{};
 const neuralCacheName=(id,version=1)=>neuralCachePrefix+'v'+version+':'+id+':'+neuralPackCatalog(version)[id];
-const neuralAllowed=(id,version=1)=>[1,2].includes(version)&&typeof id==='string'&&neuralPackId.test(id)&&Object.hasOwn(neuralPackCatalog(version),id);
+const neuralAllowed=(id,version=1)=>neuralPackVersions.includes(version)&&typeof id==='string'&&neuralPackId.test(id)&&Object.hasOwn(neuralPackCatalog(version),id);
 const neuralPath=(id,file,version=1)=>absolute(neuralPackPath(version)+id+'/'+file);
-const neuralCompleteKey=id=>neuralPath(id,'__verified__',2);
+const neuralCompleteKey=(id,version)=>neuralPath(id,'__verified__',version);
 const neuralJobs=new Map(), neuralClipJobs=new Map();
 let neuralTail=Promise.resolve();
 
 function validateNeuralManifest(data,id,version=1,manifestBytes=0){
-  const actor=id.startsWith('mira-')?'mira':'mark', [width,height]=version===2?[720,1280]:[360,640];
+  const actor=id.startsWith('mira-')?'mira':'mark', [width,height]=version>1?[720,1280]:[360,640];
   if(data?.version!==version||data.portraitId!==id||data.actor!==actor||
      data.width!==width||data.height!==height||
      !Array.isArray(data.phrases)||data.phrases.length<20||data.phrases.length>30||
      !data.assets||Object.keys(data.assets).length!==neuralStates.length)
     throw Error('Unsupported portrait pack manifest');
   const files=new Set(), phraseIds=new Set();
-  let total=version===2?manifestBytes:0;
+  let total=version>1?manifestBytes:0;
   const entries=[...neuralStates.map(state=>data.assets[state]),...data.phrases];
   for(const [index,entry] of entries.entries()){
     if(!entry||!/^[-a-z0-9]{1,48}\.mp4$/.test(entry.file??'')||files.has(entry.file)||
@@ -68,25 +69,25 @@ async function verifiedNeuralBytes(url,{limit,hash,size,signal,mime}){
   return bytes;
 }
 
-async function trimNeuralPackCaches(keep,sdSibling){
-  const known=new Map([1,2].flatMap(version=>Object.keys(neuralPackCatalog(version))
+async function trimNeuralPackCaches(keep,siblings=[]){
+  const known=new Map(neuralPackVersions.flatMap(version=>Object.keys(neuralPackCatalog(version))
     .filter(id=>neuralAllowed(id,version)).map(id=>[neuralCacheName(id,version),{id,version}])));
   const others=[];
   for(const key of await caches.keys()){
     if(!key.startsWith(neuralCachePrefix)||key===keep)continue;
     const record=known.get(key);
     if(!record){await caches.delete(key);continue;}
-    if(record.version===2){
+    if(record.version>1){
       const cache=await caches.open(key);
-      if(!await cache.match(neuralCompleteKey(record.id))){await caches.delete(key);continue;}
+      if(!await cache.match(neuralCompleteKey(record.id,record.version))){await caches.delete(key);continue;}
     }
     others.push(key);
   }
-  // The staged pack is not an eviction trigger. Keep the matching SD safety net
-  // if its HD replacement is sound but a particular device cannot decode it.
-  if(sdSibling&&others.includes(sdSibling)){
-    others.splice(others.indexOf(sdSibling),1);
-    others.push(sdSibling);
+  // Evict only after a complete promotion. Prefer the selected portrait's
+  // closest older verified revision (v2, then v1 when promoting v3).
+  for(const key of siblings){
+    const index=others.indexOf(key);
+    if(index>=0){others.splice(index,1);others.push(key);}
   }
   while(others.length>neuralCacheSlots-(keep?1:0))await caches.delete(others.shift());
 }
@@ -96,9 +97,10 @@ async function fillNeuralPack(id,version=1){
   const cache=await caches.open(cacheKey);
   const manifestUrl=neuralPath(id,'manifest.json',version);
   const commit=async()=>{
-    if(version===2)await cache.put(neuralCompleteKey(id),new Response('1'));
-    const sibling=version===2&&neuralAllowed(id,1)?neuralCacheName(id,1):null;
-    await trimNeuralPackCaches(cacheKey,sibling);
+    if(version>1)await cache.put(neuralCompleteKey(id,version),new Response('1'));
+    const siblings=neuralPackVersions.filter(older=>older<version&&neuralAllowed(id,older))
+      .map(older=>neuralCacheName(id,older));
+    await trimNeuralPackCaches(cacheKey,siblings);
   };
   const complete=await cache.match(manifestUrl);
   const signal=AbortSignal.timeout(90_000);
@@ -108,7 +110,7 @@ async function fillNeuralPack(id,version=1){
   const {entries,total}=validateNeuralManifest(JSON.parse(new TextDecoder().decode(bytes)),id,version,bytes.byteLength);
   const existing=new Set((await cache.keys()).map(request=>request.url));
   if(complete&&entries.every(entry=>existing.has(neuralPath(id,entry.file,version)))){
-    if(version===2&&!existing.has(neuralCompleteKey(id)))await commit();
+    if(version>1&&!existing.has(neuralCompleteKey(id,version)))await commit();
     return {ok:true,bytes:total,alreadyCached:true};
   }
   // Keep the manifest offline once parsed. It lets a caller use a verified
@@ -141,21 +143,21 @@ async function fillNeuralPack(id,version=1){
 }
 
 function queueNeuralPack(id,version=1){
-  // Backward clients used one argument. Accept only the two actual path versions.
+  // Backward clients used one argument. Accept only cataloged path versions.
   if(!neuralAllowed(id,version))return Promise.resolve({ok:false,bytes:0,error:'unsupported'});
   const cacheKey=neuralCacheName(id,version);
   if(neuralJobs.has(cacheKey))return neuralJobs.get(cacheKey);
   const next=neuralTail.then(async()=>{
     try{return await fillNeuralPack(id,version)}
     catch{
-      // Failed HD never evicts a verified v1 or becomes an upgrade target.
+      // Failed HD never evicts an older verified pack or becomes an upgrade target.
       // A partial legacy v1 remains resumable only when it fits the old slot cap.
       try{
         const keys=(await caches.keys()).filter(key=>key.startsWith(neuralCachePrefix));
         if(version===1&&keys.length>neuralCacheSlots)await caches.delete(cacheKey);
-        if(version===2&&await caches.has(cacheKey)){
+        if(version>1&&await caches.has(cacheKey)){
           const cache=await caches.open(cacheKey);
-          if(!await cache.match(neuralCompleteKey(id)))await caches.delete(cacheKey);
+          if(!await cache.match(neuralCompleteKey(id,version)))await caches.delete(cacheKey);
         }
       }catch{/* Quota and cache backend errors are recoverable online. */}
       return {ok:false,bytes:0,error:'unavailable'};

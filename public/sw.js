@@ -181,8 +181,9 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
 })()));
 
 self.addEventListener('message', event => {
-  if(event.data?.type==='NEURAL_PACK_PREFETCH_V1'||event.data?.type==='NEURAL_PACK_PREFETCH_V2'){
-    const {type,portraitId}=event.data,version=type.endsWith('_V2')?2:1,port=event.ports[0];
+  const packType=/^NEURAL_PACK_PREFETCH_V([123])$/.exec(event.data?.type??'');
+  if(packType){
+    const {type,portraitId}=event.data,version=Number(packType[1]),port=event.ports[0];
     if(!port||!event.source?.url||!inScope(new URL(event.source.url)))return;
     if(!neuralAllowed(portraitId,version)){
       port.postMessage({type,portraitId,ok:false,bytes:0,error:'unsupported'});
@@ -224,7 +225,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || !inScope(url)) return;
   const path = url.pathname.slice(root.pathname.length);
-  const neural=/^neural-packs\/v([12])\/((?:mira|marko)-[1-3])\/(?:manifest\.json|[-a-z0-9]{1,48}\.mp4)$/.exec(path);
+  const neural=/^neural-packs\/v([123])\/((?:mira|marko)-[1-3])\/(?:manifest\.json|[-a-z0-9]{1,48}\.mp4)$/.exec(path);
   if(neural&&!url.search&&neuralAllowed(neural[2],Number(neural[1]))){
     event.respondWith(neuralCachedResponse(event.request,neural[2],Number(neural[1])));
     return;
