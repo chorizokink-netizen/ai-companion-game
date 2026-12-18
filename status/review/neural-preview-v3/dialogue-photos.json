@@ -1,0 +1,34 @@
+{
+  "webKit": "26.0",
+  "physicalDevice": false,
+  "voice": "real Piper ONNX WASM; typed stimuli to avoid requiring a Web Speech service",
+  "checks": [
+    {
+      "exact": "Привіт! Як до тебе звертатися?"
+    },
+    {
+      "near": "Як ти?"
+    },
+    {
+      "newFact": "О, Барсик! Як ви познайомилися?"
+    },
+    {
+      "photo": "neural selfie"
+    },
+    {
+      "offlineReload": true,
+      "recall": "Твого улюбленця звати Барсик.",
+      "thinkToVoiceMs": 1346,
+      "motion": {
+        "moving": true,
+        "loop": true
+      }
+    },
+    {
+      "photo": "credited local cup while offline"
+    },
+    {
+      "cleared": true
+    }
+  ]
+}
