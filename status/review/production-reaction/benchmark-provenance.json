@@ -1,0 +1,14 @@
+{
+  "checkedAgainstMain": "236004090b07b372565e7fb1ed195e6f76f7892a",
+  "engineFixture": "Actual opt-in Video iframe against a loopback mirror of signed GitHub Pages assets",
+  "compiledPreviewSha256": "104913bdc91f2ba2e728d605a0b034aedddda417935b1e47b4ec00260f3cedb3",
+  "sourceSha256": {
+    "preview/neural/entry.js": "5fdca7ca200ddc3d617860c70f8d05d629fae5c206059ea611f5314673fb5530",
+    "src/ai/neural-pack-player.js": "195097e817583392202fb80b3eb9c0a62a1aad495c37f814fe88ea40e823c860",
+    "src/ai/neural-reaction-observer.js": "a40b86d587ab852eed985dca5a42886e66695a2d9888cd827b1376900acc51c7",
+    "src/ai/neural-voice-clock.js": "7c20491294dc7c25a0ca4210eb531fc041ea0afb61d188c48104e7f516d94cf9",
+    "preview/neural/voice-v3.js": "4cd3dda088a1bf10ea80bb8c49b424acd7a855cdcb4e78c4d7a102fe79541973",
+    "scripts/review-production-reaction.mjs": "70b78e4acb49c88eac47e466236dcadbbd45b6363ad0ee32cc15404b4c682d32"
+  },
+  "variantSelection": "Same compiled bundle; the fixture opts out of prepareSilent only in baseline. Both modes observe actual first visible, fully opaque, first voice dispatch, and return to visible listen."
+}
