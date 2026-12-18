@@ -1,0 +1,124 @@
+{
+  "engine": "WebKit 26.0",
+  "physicalDevice": false,
+  "base": "b4b59a981a6f85995bdd1fdec13ea807b15bc5b7",
+  "code": "ffa2579321a46fba9b03abb56dc63250bd972e06",
+  "bundledCandidate": {
+    "preview.js": "ec3bbae88b6d98badbb769bf5d080227c0a4bbefc3d4caafc2308a2b8707e313",
+    "offline.js": "f78b1f7f93305d3d359cb5b008607c68be9fe00d196ce607cb4046919f0fced6"
+  },
+  "checkedStaticFiles": 36,
+  "staticBytes": 2090752,
+  "genericOpens": 12,
+  "warmedOfflineGenericOpens": 2,
+  "profiles": [
+    {
+      "profile": "iPhone 13",
+      "portrait": "mira-1",
+      "scenario": "named-uk",
+      "phrase": "Покажи селфі в бібліотеці",
+      "genericNext": "park",
+      "scene": "library",
+      "sha256": "f06031452e0b35f0425ad53f45a9c2d6b6e3334870d53f9c7c19479b6318f5e7"
+    },
+    {
+      "profile": "iPhone 13",
+      "portrait": "mira-1",
+      "scenario": "named-en",
+      "phrase": "Take a selfie by the window",
+      "genericNext": "kitchen",
+      "scene": "window",
+      "sha256": "eea4847a6fe4144bd4bb44acc929f044785620ae752b5b45572ac88e05c96489"
+    },
+    {
+      "profile": "iPhone 13",
+      "portrait": "mira-1",
+      "scenario": "named-pl",
+      "phrase": "Pokaż selfie w parku",
+      "genericNext": "street",
+      "scene": "park",
+      "sha256": "d820fc41f7ffa130eca0fa776758fa771970e5b9bdb520c0cb13eefec42af560"
+    },
+    {
+      "profile": "iPhone 13",
+      "portrait": "mira-1",
+      "scenario": "alternatives-uk-skip-unrequested",
+      "phrase": "Скинь селфі з парку або біля вікна",
+      "genericNext": "library",
+      "scene": "window",
+      "sha256": "eea4847a6fe4144bd4bb44acc929f044785620ae752b5b45572ac88e05c96489"
+    },
+    {
+      "profile": "iPhone 13",
+      "portrait": "mira-1",
+      "scenario": "exclusion-en-skip-next",
+      "phrase": "Send me a selfie not in the street",
+      "genericNext": "street",
+      "scene": "cafe",
+      "sha256": "d48ec621efae44684ebcac2ceb99abec7b11af2ba746e3d0a04b9c0605382778"
+    },
+    {
+      "profile": "iPhone 13",
+      "portrait": "mira-1",
+      "scenario": "positive-and-exclusion-pl-skip-next",
+      "phrase": "Pokaż selfie nie w parku, tylko w bibliotece",
+      "genericNext": "park",
+      "scene": "library",
+      "sha256": "f06031452e0b35f0425ad53f45a9c2d6b6e3334870d53f9c7c19479b6318f5e7"
+    },
+    {
+      "profile": "iPhone SE",
+      "portrait": "marko-3",
+      "scenario": "named-uk",
+      "phrase": "Покажи селфі в бібліотеці",
+      "genericNext": "park",
+      "scene": "library",
+      "sha256": "4298d8f116623a9b11c8ff1093b41f232f548a89072c0fb7b06c663c0bc2d4de"
+    },
+    {
+      "profile": "iPhone SE",
+      "portrait": "marko-3",
+      "scenario": "named-en",
+      "phrase": "Take a selfie by the window",
+      "genericNext": "kitchen",
+      "scene": "window",
+      "sha256": "0ec1cf7428db2c7ed9b1451c8834761545746c5ffc7ceaae36c6003f01749e7d"
+    },
+    {
+      "profile": "iPhone SE",
+      "portrait": "marko-3",
+      "scenario": "named-pl",
+      "phrase": "Pokaż selfie w parku",
+      "genericNext": "street",
+      "scene": "park",
+      "sha256": "08245ad529de8e262b78a40a88c6d45acc50c138fba39686e8362532ad600e2f"
+    },
+    {
+      "profile": "iPhone SE",
+      "portrait": "marko-3",
+      "scenario": "alternatives-uk-skip-unrequested",
+      "phrase": "Скинь селфі з парку або біля вікна",
+      "genericNext": "library",
+      "scene": "window",
+      "sha256": "0ec1cf7428db2c7ed9b1451c8834761545746c5ffc7ceaae36c6003f01749e7d"
+    },
+    {
+      "profile": "iPhone SE",
+      "portrait": "marko-3",
+      "scenario": "exclusion-en-skip-next",
+      "phrase": "Send me a selfie not in the street",
+      "genericNext": "street",
+      "scene": "cafe",
+      "sha256": "805a40dc660b98eba80ff4cf50b47691c04af4716808c62aba0f8558583e8dac"
+    },
+    {
+      "profile": "iPhone SE",
+      "portrait": "marko-3",
+      "scenario": "positive-and-exclusion-pl-skip-next",
+      "phrase": "Pokaż selfie nie w parku, tylko w bibliotece",
+      "genericNext": "park",
+      "scene": "library",
+      "sha256": "4298d8f116623a9b11c8ff1093b41f232f548a89072c0fb7b06c663c0bc2d4de"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
   async function profile(device,id,reducedMotion='no-preference'){
     const gender=id.startsWith('mira')?'female':'male';
     const context=await browser.newContext({...devices[device],locale:'uk-UA',reducedMotion});
-    await context.addInitScript(({id,gender})=>{
+    await context.addInitScript(({id,gender,reaction})=>{
       if(location.pathname.endsWith('/video-mode/')){
         Date.prototype.getHours=()=>12;
         class Mic {start(){this.onstart?.();}abort(){}}
@@ -31,12 +31,16 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
         const now=performance.now.bind(performance);
         window.advancePhotoCooldown=()=>{offset+=180_000;};
         Object.defineProperty(performance,'now',{value:()=>now()+offset});
+        // Opt-in regression observation of the real production reaction player.
+        if(!reaction)return;
+        window.reactionSmoke=[];
+        window.__tykhoReactionProbe=row=>window.reactionSmoke.push(row);
         return;
       }
       localStorage.setItem('tykho:age','true');
       localStorage.setItem('tykho:avatar',JSON.stringify({gender}));
       localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'mira-1',male:'marko-3'}}));
-    },{id,gender});
+    },{id,gender,reaction:process.env.HANDHELD_VERIFY_LOCATION_REACTION==='1'});
     const page=await context.newPage(),requested=new Set();
     page.on('request',req=>requested.add(req.url()));
     const frame=page.frameLocator('iframe[data-call-video-frame]');
@@ -55,10 +59,10 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
       await expect(page.locator(toggle)).toBeVisible();
     };
     const close=()=>page.locator('[data-call-video-settings]').getByRole('button',{name:'Закрити',exact:true}).tap();
-    const self=async()=>{
+    const self=async(line='Скинь селфі')=>{
       await frame.locator('#surface').tap();
       await frame.getByRole('button',{name:'Написати',exact:true}).tap();
-      await frame.getByRole('textbox',{name:'Твоя репліка'}).fill('Скинь селфі');
+      await frame.getByRole('textbox',{name:'Твоя репліка'}).fill(line);
       await frame.getByRole('button',{name:'Надіслати',exact:true}).tap();
       await expect(frame.locator(img)).toBeVisible({timeout:15000});
       const asset=await frame.locator(img).evaluate(async node=>{
@@ -143,6 +147,54 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
         await frame.locator('#call').evaluate(()=>window.advancePhotoCooldown());
       }
       expect(new Set(result.shots).size).toBe(expected.length);
+      if(process.env.HANDHELD_VERIFY_LOCATION==='1'){
+        result.locationSelections=[];
+        const cases=[
+          ['Покажи селфі в бібліотеці','library'],
+          ['Take a selfie by the window','window'],
+          ['Pokaż selfie w parku','park'],
+          // Every remaining case must skip the default next frame. This
+          // catches a controller that ignores the location and just rotates.
+          ['Скинь селфі з парку або біля вікна','window'],
+          ['Send me a selfie not in the street','cafe'],
+          ['Pokaż selfie nie w parku, tylko w bibliotece','library'],
+        ];
+        for(const [request,scene] of cases){
+          const index=files.findIndex(file=>file.endsWith('/'+scene+'.jpg'));
+          expect(index).toBeGreaterThanOrEqual(0);
+          const digest=await self(request);
+          expect(digest).toBe(expected[index]);
+          result.locationSelections.push({scene,sha256:digest});
+          await frame.getByRole('button',{name:'Закрити фото',exact:true}).tap();
+          await expect(frame.locator('#caption')).toContainText('Ось',{timeout:30000});
+          await expect(call).toHaveAttribute('data-audio','idle',{timeout:30000});
+          await call.evaluate(()=>window.advancePhotoCooldown());
+        }
+      }
+      if(process.env.HANDHELD_VERIFY_LOCATION_REACTION==='1'&&id==='mira-1'){
+        result.reactionsAfterPhotos=[];
+        const reactions=[
+          ['Мені сумно, я сьогодні дуже втомилася','empathy'],
+          ['Нарешті вдалося! У мене чудова новина!','smile'],
+        ];
+        for(const [text,clip] of reactions){
+          await expect(call).toHaveAttribute('data-audio','idle',{timeout:25000});
+          await expect(call).toHaveAttribute('data-clip','listen',{timeout:25000});
+          await expect(call).toHaveAttribute('data-motion-source','leonid-v4');
+          const start=await call.evaluate(()=>window.reactionSmoke.length);
+          await frame.locator('#surface').tap();
+          await frame.getByRole('button',{name:'Написати',exact:true}).tap();
+          await frame.getByRole('textbox',{name:'Твоя репліка'}).fill(text);
+          await frame.getByRole('button',{name:'Надіслати',exact:true}).tap();
+          await expect.poll(()=>call.evaluate(()=>window.reactionSmoke.length),{timeout:25000}).toBeGreaterThan(start);
+          const mark=await call.evaluate((_,i)=>window.reactionSmoke[i],start);
+          expect(mark).toMatchObject({portrait:id,clip,status:'visible',warmedFrame:true});
+          expect(Number.isFinite(mark.ms)).toBe(true);
+          await expect(call).toHaveAttribute('data-clip','listen',{timeout:25000});
+          await expect(call.locator('video.film[data-front=true][data-ready=true]')).toBeVisible();
+          result.reactionsAfterPhotos.push({clip,ms:mark.ms,warmedFrame:mark.warmedFrame,returnedToListen:true});
+        }
+      }
       return result;
     }finally{await context.close();}
   }

@@ -6,7 +6,7 @@ const commons=Object.freeze({
  moon:'File:Full Moon Luc Viatour.jpg',
  forest:'File:Waterfall in autumn (Unsplash).jpg',
 });
-const photoAsk=/(?<!\p{L})(?:покажи(?: мені)?|скинь|надішли|пришли|(?:можеш|можна) (?:скинути|надіслати|показати|зробити)|зроби (?:фото|знімок)|show me|send (?:me )?(?:a )?(?:photo|picture)|take (?:a )?selfie|pokaż|wyślij)(?!\p{L})/iu;
+const photoAsk=/(?<!\p{L})(?:покажи(?: мені)?|скинь|надішли|пришли|(?:можеш|можна) (?:скинути|надіслати|показати|зробити)|зроби (?:фото|знімок)|show me|send (?:me )?(?:a )?(?:photo|picture|selfie)|take (?:a )?selfie|pokaż|wyślij)(?!\p{L})/iu;
 export const wantsPhotoHistory=input=>/^(?:покажи|відкрий) (?:мені )?(?:історію фото|фото (?:цього )?дзвінка)[.!? ]*$/iu.test(String(input??'').trim());
 const photoNoun=/(?<!\p{L})(?:фото|селфі|знімок|photo|picture|selfie|zdjęcie)(?!\p{L})/iu;
 export function callPhotoIntent(input){
@@ -29,7 +29,7 @@ export function callPhotoIntent(input){
  if(/^(?:що (?:у |в )?тебе на (?:вечерю|обід)|що готуєш|what are you cooking)/iu.test(text))return {key:'dinner',ask,life:true};
  if(/^(?:що (?:ти )?(?:зараз )?читаєш|what are you reading|co czytasz)/iu.test(text))return {key:'book',ask,life:true};
  if(/^(?:що (?:ти )?(?:зараз )?робиш|чим (?:ти )?займаєшся|what are you doing|co robisz|покажи[.!? ]*$)/iu.test(text))return {key:'selfie',ask};
- if(ask&&/^(?:(?:будь ласка[ ,]+)?(?:скинь|надішли|пришли|покажи|зроби|(?:можеш|можна) (?:скинути|надіслати|показати|зробити))(?: мені)? (?:своє |якесь |одне )?(?:фото|селфі|знімок)|(?:send (?:me )?|show me )(?:a )?(?:photo|picture)|(?:pokaż|wyślij) (?:mi )?zdjęcie)[,.!? ]*(?: будь ласка[.!]?)?$/iu.test(text))return {key:'selfie',ask};
+ if(ask&&/^(?:(?:будь ласка[ ,]+)?(?:скинь|надішли|пришли|покажи|зроби|(?:можеш|можна) (?:скинути|надіслати|показати|зробити))(?: мені)? (?:своє |якесь |одне )?(?:фото|селфі|знімок)|(?:send (?:me )?|show me )(?:a )?(?:photo|picture|selfie)|(?:pokaż|wyślij) (?:mi )?zdjęcie)[,.!? ]*(?: будь ласка[.!]?)?$/iu.test(text))return {key:'selfie',ask};
  if(ask&&photoNoun.test(text))return {key:'unsupported',ask};
  return null;
 }
