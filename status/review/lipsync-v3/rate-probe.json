@@ -1,0 +1,10 @@
+[
+  {
+    "portrait": "marko-3",
+    "bytes": 10228255,
+    "speechClips": 53,
+    "targetVideoBps": 276000,
+    "exactAac": true,
+    "probe": false
+  }
+]

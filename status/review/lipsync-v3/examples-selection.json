@@ -1,0 +1,26 @@
+{
+  "candidate": "lead-p120",
+  "calibrationShortlist": [
+    {
+      "label": "lead-p120",
+      "lead": 120
+    },
+    {
+      "label": "hi-down",
+      "lead": 40,
+      "crop": 0.88,
+      "bbox_shift": 0.045,
+      "mask": "core",
+      "local_detail": 0.55
+    },
+    {
+      "label": "shape-down",
+      "lead": -80,
+      "crop": 0.96,
+      "bbox_shift": 0.09,
+      "mask": "tight",
+      "local_detail": 0.65
+    }
+  ],
+  "rule": "Rank the preregistered shortlist by measured 20-clip phoneme agreement for the review, not guaranteed performance outside this corpus."
+}

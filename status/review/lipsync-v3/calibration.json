@@ -1,0 +1,6438 @@
+{
+  "summary": {
+    "current": {
+      "evaluated": 10,
+      "expected": 10,
+      "matches": 52,
+      "events": 106,
+      "byPhone": {
+        "п": {
+          "match": 3,
+          "n": 7
+        },
+        "а": {
+          "match": 29,
+          "n": 32
+        },
+        "о": {
+          "match": 6,
+          "n": 26
+        },
+        "б": {
+          "match": 7,
+          "n": 13
+        },
+        "м": {
+          "match": 5,
+          "n": 11
+        },
+        "у": {
+          "match": 2,
+          "n": 17
+        }
+      },
+      "byPortrait": {
+        "mira-1": {
+          "match": 17,
+          "n": 51
+        },
+        "marko-1": {
+          "match": 35,
+          "n": 55
+        }
+      },
+      "matchRate": 0.49056603773584906,
+      "mouthEdgeRms": 72.4245,
+      "brightLowChromaEdgeRms": null,
+      "skinTemporalHpP95": 1.7693
+    },
+    "v2": {
+      "evaluated": 10,
+      "expected": 10,
+      "matches": 68,
+      "events": 106,
+      "byPhone": {
+        "п": {
+          "match": 5,
+          "n": 7
+        },
+        "а": {
+          "match": 26,
+          "n": 32
+        },
+        "о": {
+          "match": 17,
+          "n": 26
+        },
+        "б": {
+          "match": 8,
+          "n": 13
+        },
+        "м": {
+          "match": 9,
+          "n": 11
+        },
+        "у": {
+          "match": 3,
+          "n": 17
+        }
+      },
+      "byPortrait": {
+        "mira-1": {
+          "match": 28,
+          "n": 51
+        },
+        "marko-1": {
+          "match": 40,
+          "n": 55
+        }
+      },
+      "matchRate": 0.6415094339622641,
+      "mouthEdgeRms": 59.6185,
+      "brightLowChromaEdgeRms": null,
+      "skinTemporalHpP95": 1.7053
+    },
+    "hi-center": {
+      "evaluated": 10,
+      "expected": 10,
+      "matches": 48,
+      "events": 106,
+      "byPhone": {
+        "п": {
+          "match": 1,
+          "n": 7
+        },
+        "а": {
+          "match": 14,
+          "n": 32
+        },
+        "о": {
+          "match": 17,
+          "n": 26
+        },
+        "б": {
+          "match": 4,
+          "n": 13
+        },
+        "м": {
+          "match": 3,
+          "n": 11
+        },
+        "у": {
+          "match": 9,
+          "n": 17
+        }
+      },
+      "byPortrait": {
+        "mira-1": {
+          "match": 16,
+          "n": 51
+        },
+        "marko-1": {
+          "match": 32,
+          "n": 55
+        }
+      },
+      "matchRate": 0.4528301886792453,
+      "mouthEdgeRms": 51.1901,
+      "brightLowChromaEdgeRms": null,
+      "skinTemporalHpP95": 1.6968
+    },
+    "hi-down": {
+      "evaluated": 10,
+      "expected": 10,
+      "matches": 64,
+      "events": 106,
+      "byPhone": {
+        "п": {
+          "match": 6,
+          "n": 7
+        },
+        "а": {
+          "match": 24,
+          "n": 32
+        },
+        "о": {
+          "match": 10,
+          "n": 26
+        },
+        "б": {
+          "match": 12,
+          "n": 13
+        },
+        "м": {
+          "match": 11,
+          "n": 11
+        },
+        "у": {
+          "match": 1,
+          "n": 17
+        }
+      },
+      "byPortrait": {
+        "mira-1": {
+          "match": 31,
+          "n": 51
+        },
+        "marko-1": {
+          "match": 33,
+          "n": 55
+        }
+      },
+      "matchRate": 0.6037735849056604,
+      "mouthEdgeRms": 60.0633,
+      "brightLowChromaEdgeRms": null,
+      "skinTemporalHpP95": 1.6866
+    },
+    "hi-up": {
+      "evaluated": 10,
+      "expected": 10,
+      "matches": 52,
+      "events": 106,
+      "byPhone": {
+        "п": {
+          "match": 1,
+          "n": 7
+        },
+        "а": {
+          "match": 16,
+          "n": 32
+        },
+        "о": {
+          "match": 19,
+          "n": 26
+        },
+        "б": {
+          "match": 4,
+          "n": 13
+        },
+        "м": {
+          "match": 2,
+          "n": 11
+        },
+        "у": {
+          "match": 10,
+          "n": 17
+        }
+      },
+      "byPortrait": {
+        "mira-1": {
+          "match": 21,
+          "n": 51
+        },
+        "marko-1": {
+          "match": 31,
+          "n": 55
+        }
+      },
+      "matchRate": 0.49056603773584906,
+      "mouthEdgeRms": 49.6016,
+      "brightLowChromaEdgeRms": null,
+      "skinTemporalHpP95": 1.7009
+    },
+    "lead-m120": {
+      "evaluated": 10,
+      "expected": 10,
+      "matches": 64,
+      "events": 106,
+      "byPhone": {
+        "п": {
+          "match": 4,
+          "n": 7
+        },
+        "а": {
+          "match": 20,
+          "n": 32
+        },
+        "о": {
+          "match": 20,
+          "n": 26
+        },
+        "б": {
+          "match": 5,
+          "n": 13
+        },
+        "м": {
+          "match": 6,
+          "n": 11
+        },
+        "у": {
+          "match": 9,
+          "n": 17
+        }
+      },
+      "byPortrait": {
+        "mira-1": {
+          "match": 28,
+          "n": 51
+        },
+        "marko-1": {
+          "match": 36,
+          "n": 55
+        }
+      },
+      "matchRate": 0.6037735849056604,
+      "mouthEdgeRms": 58.66,
+      "brightLowChromaEdgeRms": null,
+      "skinTemporalHpP95": 1.7046
+    },
+    "lead-m40": {
+      "evaluated": 10,
+      "expected": 10,
+      "matches": 72,
+      "events": 106,
+      "byPhone": {
+        "п": {
+          "match": 4,
+          "n": 7
+        },
+        "а": {
+          "match": 28,
+          "n": 32
+        },
+        "о": {
+          "match": 20,
+          "n": 26
+        },
+        "б": {
+          "match": 9,
+          "n": 13
+        },
+        "м": {
+          "match": 6,
+          "n": 11
+        },
+        "у": {
+          "match": 5,
+          "n": 17
+        }
+      },
+      "byPortrait": {
+        "mira-1": {
+          "match": 27,
+          "n": 51
+        },
+        "marko-1": {
+          "match": 45,
+          "n": 55
+        }
+      },
+      "matchRate": 0.6792452830188679,
+      "mouthEdgeRms": 59.0231,
+      "brightLowChromaEdgeRms": null,
+      "skinTemporalHpP95": 1.6882
+    },
+    "lead-m80": {
+      "evaluated": 10,
+      "expected": 10,
+      "matches": 68,
+      "events": 106,
+      "byPhone": {
+        "п": {
+          "match": 4,
+          "n": 7
+        },
+        "а": {
+          "match": 24,
+          "n": 32
+        },
+        "о": {
+          "match": 20,
+          "n": 26
+        },
+        "б": {
+          "match": 7,
+          "n": 13
+        },
+        "м": {
+          "match": 6,
+          "n": 11
+        },
+        "у": {
+          "match": 7,
+          "n": 17
+        }
+      },
+      "byPortrait": {
+        "mira-1": {
+          "match": 27,
+          "n": 51
+        },
+        "marko-1": {
+          "match": 41,
+          "n": 55
+        }
+      },
+      "matchRate": 0.6415094339622641,
+      "mouthEdgeRms": 59.5067,
+      "brightLowChromaEdgeRms": null,
+      "skinTemporalHpP95": 1.6988
+    },
+    "lead-p120": {
+      "evaluated": 10,
+      "expected": 10,
+      "matches": 76,
+      "events": 106,
+      "byPhone": {
+        "п": {
+          "match": 6,
+          "n": 7
+        },
+        "а": {
+          "match": 27,
+          "n": 32
+        },
+        "о": {
+          "match": 17,
+          "n": 26
+        },
+        "б": {
+          "match": 12,
+          "n": 13
+        },
+        "м": {
+          "match": 9,
+          "n": 11
+        },
+        "у": {
+          "match": 5,
+          "n": 17
+        }
+      },
+      "byPortrait": {
+        "mira-1": {
+          "match": 39,
+          "n": 51
+        },
+        "marko-1": {
+          "match": 37,
+          "n": 55
+        }
+      },
+      "matchRate": 0.7169811320754716,
+      "mouthEdgeRms": 60.2989,
+      "brightLowChromaEdgeRms": null,
+      "skinTemporalHpP95": 1.7012
+    },
+    "lead-p40": {
+      "evaluated": 10,
+      "expected": 10,
+      "matches": 66,
+      "events": 106,
+      "byPhone": {
+        "п": {
+          "match": 4,
+          "n": 7
+        },
+        "а": {
+          "match": 27,
+          "n": 32
+        },
+        "о": {
+          "match": 13,
+          "n": 26
+        },
+        "б": {
+          "match": 10,
+          "n": 13
+        },
+        "м": {
+          "match": 9,
+          "n": 11
+        },
+        "у": {
+          "match": 3,
+          "n": 17
+        }
+      },
+      "byPortrait": {
+        "mira-1": {
+          "match": 35,
+          "n": 51
+        },
+        "marko-1": {
+          "match": 31,
+          "n": 55
+        }
+      },
+      "matchRate": 0.6226415094339622,
+      "mouthEdgeRms": 59.599,
+      "brightLowChromaEdgeRms": null,
+      "skinTemporalHpP95": 1.7052
+    },
+    "lead-p80": {
+      "evaluated": 10,
+      "expected": 10,
+      "matches": 76,
+      "events": 106,
+      "byPhone": {
+        "п": {
+          "match": 6,
+          "n": 7
+        },
+        "а": {
+          "match": 29,
+          "n": 32
+        },
+        "о": {
+          "match": 16,
+          "n": 26
+        },
+        "б": {
+          "match": 12,
+          "n": 13
+        },
+        "м": {
+          "match": 10,
+          "n": 11
+        },
+        "у": {
+          "match": 3,
+          "n": 17
+        }
+      },
+      "byPortrait": {
+        "mira-1": {
+          "match": 38,
+          "n": 51
+        },
+        "marko-1": {
+          "match": 38,
+          "n": 55
+        }
+      },
+      "matchRate": 0.7169811320754716,
+      "mouthEdgeRms": 59.9104,
+      "brightLowChromaEdgeRms": null,
+      "skinTemporalHpP95": 1.7052
+    },
+    "shape-down": {
+      "evaluated": 10,
+      "expected": 10,
+      "matches": 62,
+      "events": 106,
+      "byPhone": {
+        "п": {
+          "match": 4,
+          "n": 7
+        },
+        "а": {
+          "match": 26,
+          "n": 32
+        },
+        "о": {
+          "match": 17,
+          "n": 26
+        },
+        "б": {
+          "match": 6,
+          "n": 13
+        },
+        "м": {
+          "match": 5,
+          "n": 11
+        },
+        "у": {
+          "match": 4,
+          "n": 17
+        }
+      },
+      "byPortrait": {
+        "mira-1": {
+          "match": 29,
+          "n": 51
+        },
+        "marko-1": {
+          "match": 33,
+          "n": 55
+        }
+      },
+      "matchRate": 0.5849056603773585,
+      "mouthEdgeRms": 63.0566,
+      "brightLowChromaEdgeRms": null,
+      "skinTemporalHpP95": 1.6919
+    }
+  },
+  "clips": [
+    {
+      "model": "current",
+      "portraitId": "mira-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+      "targetEvents": 6,
+      "matchCount": 5,
+      "denominator": 6,
+      "perPhone": {
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 3,
+          "n": 3
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        10,
+        13,
+        20,
+        24
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+      "mouthEdgeRms": 71.8836,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.788
+    },
+    {
+      "model": "v2",
+      "portraitId": "mira-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+      "targetEvents": 6,
+      "matchCount": 4,
+      "denominator": 6,
+      "perPhone": {
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 2,
+          "n": 3
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        10,
+        13,
+        20,
+        24
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "f96f0717f495391e0e7a360349700ff4b0cd126c302e4832a4418aed43d752bb",
+      "mouthEdgeRms": 54.9774,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7517
+    },
+    {
+      "model": "hi-center",
+      "portraitId": "mira-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+      "targetEvents": 6,
+      "matchCount": 0,
+      "denominator": 6,
+      "perPhone": {
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 0,
+          "n": 3
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        10,
+        13,
+        20,
+        24
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "b4e87852c7044faae10e7533d7551bce290b2fa5fdfc9709cd84707c6077f1dc",
+      "mouthEdgeRms": 47.3211,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7559
+    },
+    {
+      "model": "hi-down",
+      "portraitId": "mira-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+      "targetEvents": 6,
+      "matchCount": 5,
+      "denominator": 6,
+      "perPhone": {
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 3,
+          "n": 3
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        10,
+        13,
+        20,
+        24
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "c7d65a2cbe2d6bd0fdd4c57136e8e113506f7787cc757fd2a026714c10549123",
+      "mouthEdgeRms": 62.0205,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7615
+    },
+    {
+      "model": "hi-up",
+      "portraitId": "mira-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+      "targetEvents": 6,
+      "matchCount": 1,
+      "denominator": 6,
+      "perPhone": {
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 0,
+          "n": 3
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        10,
+        13,
+        20,
+        24
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "a9404bc69ef6de602f1cfa40ad99c7e3f9ac09271e7e305a995852fe8c7bccc9",
+      "mouthEdgeRms": 44.1122,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7571
+    },
+    {
+      "model": "lead-m120",
+      "portraitId": "mira-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+      "targetEvents": 6,
+      "matchCount": 3,
+      "denominator": 6,
+      "perPhone": {
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 3
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        10,
+        13,
+        20,
+        24
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "7eece9f8cf733ad107877759f8dfdf2090bbe96beea8e957331e42f694441e46",
+      "mouthEdgeRms": 54.3499,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7584
+    },
+    {
+      "model": "lead-m40",
+      "portraitId": "mira-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+      "targetEvents": 6,
+      "matchCount": 4,
+      "denominator": 6,
+      "perPhone": {
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 2,
+          "n": 3
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        10,
+        13,
+        20,
+        24
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "4fe5ebbc5a5f3b6394ed0d2a61486e4e4ec129da04701bbebad4f7e6696a6552",
+      "mouthEdgeRms": 54.4328,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7629
+    },
+    {
+      "model": "lead-m80",
+      "portraitId": "mira-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+      "targetEvents": 6,
+      "matchCount": 4,
+      "denominator": 6,
+      "perPhone": {
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 2,
+          "n": 3
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        10,
+        13,
+        20,
+        24
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "29c35fbb00fd6c464ec893e85a5ab3f400f440fcd03d3199cdda176d78c8be4a",
+      "mouthEdgeRms": 54.9074,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7582
+    },
+    {
+      "model": "lead-p120",
+      "portraitId": "mira-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+      "targetEvents": 6,
+      "matchCount": 6,
+      "denominator": 6,
+      "perPhone": {
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 3,
+          "n": 3
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        10,
+        13,
+        20,
+        24
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "2d1a760483c16649855b7f6a2ce085efd84f3d335e3ca694739299a088ef4991",
+      "mouthEdgeRms": 56.2879,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7611
+    },
+    {
+      "model": "lead-p40",
+      "portraitId": "mira-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+      "targetEvents": 6,
+      "matchCount": 5,
+      "denominator": 6,
+      "perPhone": {
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 3,
+          "n": 3
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        10,
+        13,
+        20,
+        24
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "511d5b4dbb12c50ce77c19053f132ca0d16882f50bd6a8e0f4b175f4b562f456",
+      "mouthEdgeRms": 56.5235,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7495
+    },
+    {
+      "model": "lead-p80",
+      "portraitId": "mira-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+      "targetEvents": 6,
+      "matchCount": 5,
+      "denominator": 6,
+      "perPhone": {
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 3,
+          "n": 3
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        10,
+        13,
+        20,
+        24
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "c60986c0775a196d5f8f2cc2332a08a2498c9a931e193e5a5d8524570662fbc4",
+      "mouthEdgeRms": 56.9576,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7566
+    },
+    {
+      "model": "shape-down",
+      "portraitId": "mira-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+      "targetEvents": 6,
+      "matchCount": 5,
+      "denominator": 6,
+      "perPhone": {
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 3,
+          "n": 3
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        10,
+        13,
+        20,
+        24
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "df6bb8bcea659bb4ec47d370e4f1e842b0af14a5534a0f7afdf6d090d38afca5",
+      "mouthEdgeRms": 66.1732,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7517
+    },
+    {
+      "model": "current",
+      "portraitId": "mira-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+      "targetEvents": 3,
+      "matchCount": 3,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+      "mouthEdgeRms": 64.2891,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6357
+    },
+    {
+      "model": "v2",
+      "portraitId": "mira-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+      "targetEvents": 3,
+      "matchCount": 1,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "526b59b42b1b44378e782844364491272448eaf835709290cee3a1a84307ca17",
+      "mouthEdgeRms": 46.5528,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6262
+    },
+    {
+      "model": "hi-center",
+      "portraitId": "mira-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+      "targetEvents": 3,
+      "matchCount": 0,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "90e6cc4b41d0dcb8ae4447eeb4ec17c349248a7d843941e89811b14ebdd27c11",
+      "mouthEdgeRms": 48.1506,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6422
+    },
+    {
+      "model": "hi-down",
+      "portraitId": "mira-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+      "targetEvents": 3,
+      "matchCount": 1,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "9b37cbf1577c973b7425ba77280178a1a6dc6dc683976e6ad817e2bb2a385604",
+      "mouthEdgeRms": 51.7884,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6371
+    },
+    {
+      "model": "hi-up",
+      "portraitId": "mira-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+      "targetEvents": 3,
+      "matchCount": 1,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "7e32ae4ba0333d1e36f084e9cb0e0239f3bcdbb5006255b01ed92776e081aad4",
+      "mouthEdgeRms": 46.3164,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.651
+    },
+    {
+      "model": "lead-m120",
+      "portraitId": "mira-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+      "targetEvents": 3,
+      "matchCount": 1,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "e65565248b06e4c502a6e5f70710a4199f9e961b6edae59748416e2cb5fbb649",
+      "mouthEdgeRms": 48.0401,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6355
+    },
+    {
+      "model": "lead-m40",
+      "portraitId": "mira-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+      "targetEvents": 3,
+      "matchCount": 2,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "dbda7ce79bbb1514f0c4a9a2440c574768c6e6cb026109152bf38ddfe07c14ff",
+      "mouthEdgeRms": 45.9911,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6273
+    },
+    {
+      "model": "lead-m80",
+      "portraitId": "mira-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+      "targetEvents": 3,
+      "matchCount": 1,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "b797b8254c5d1a7acedbead3e4aeeb99563b17ec37db3030863ba7185c268c8b",
+      "mouthEdgeRms": 46.929,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6275
+    },
+    {
+      "model": "lead-p120",
+      "portraitId": "mira-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+      "targetEvents": 3,
+      "matchCount": 2,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "9fdf74844e7834ac14da3cade291758d81e79499a4f81232327ed4a4ef1bccd8",
+      "mouthEdgeRms": 49.5384,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6316
+    },
+    {
+      "model": "lead-p40",
+      "portraitId": "mira-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+      "targetEvents": 3,
+      "matchCount": 2,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "20bb3442fcf99e00d986e9d743bafc05718e140cd317460653ee1ee8fb911e55",
+      "mouthEdgeRms": 46.9685,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6464
+    },
+    {
+      "model": "lead-p80",
+      "portraitId": "mira-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+      "targetEvents": 3,
+      "matchCount": 2,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "1bbb5a94ea48034466dd11a1be049eccc0592dfa72ce6547971f36c32580c8ee",
+      "mouthEdgeRms": 49.4977,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6289
+    },
+    {
+      "model": "shape-down",
+      "portraitId": "mira-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+      "targetEvents": 3,
+      "matchCount": 2,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "6b3e16ea1db9071d088e7c45b58d10ee3b41804ab9d153be49dadc037779bada",
+      "mouthEdgeRms": 57.0237,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6459
+    },
+    {
+      "model": "current",
+      "portraitId": "mira-1",
+      "id": "rich-mira-general-01",
+      "file": "say-rich-mira-general-01.mp4",
+      "baselineSHA": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+      "targetEvents": 6,
+      "matchCount": 2,
+      "denominator": 6,
+      "perPhone": {
+        "о": {
+          "match": 0,
+          "n": 2
+        },
+        "а": {
+          "match": 2,
+          "n": 3
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        11,
+        18,
+        21,
+        24,
+        27
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+      "mouthEdgeRms": 61.7475,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.8207
+    },
+    {
+      "model": "v2",
+      "portraitId": "mira-1",
+      "id": "rich-mira-general-01",
+      "file": "say-rich-mira-general-01.mp4",
+      "baselineSHA": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+      "targetEvents": 6,
+      "matchCount": 4,
+      "denominator": 6,
+      "perPhone": {
+        "о": {
+          "match": 2,
+          "n": 2
+        },
+        "а": {
+          "match": 2,
+          "n": 3
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        11,
+        18,
+        21,
+        24,
+        27
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "2ae8937044a21b654b0ea7ac9fcf05a5ba92df1283c8b2c2d9ac06eeb96fcb98",
+      "mouthEdgeRms": 56.4918,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7629
+    },
+    {
+      "model": "hi-center",
+      "portraitId": "mira-1",
+      "id": "rich-mira-general-01",
+      "file": "say-rich-mira-general-01.mp4",
+      "baselineSHA": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+      "targetEvents": 6,
+      "matchCount": 3,
+      "denominator": 6,
+      "perPhone": {
+        "о": {
+          "match": 2,
+          "n": 2
+        },
+        "а": {
+          "match": 1,
+          "n": 3
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        11,
+        18,
+        21,
+        24,
+        27
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "b72bd3cb352505afd4be97e1279a0f9de475e7d2dfb1a664d5e4d498177795ab",
+      "mouthEdgeRms": 48.8102,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7671
+    },
+    {
+      "model": "hi-down",
+      "portraitId": "mira-1",
+      "id": "rich-mira-general-01",
+      "file": "say-rich-mira-general-01.mp4",
+      "baselineSHA": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+      "targetEvents": 6,
+      "matchCount": 3,
+      "denominator": 6,
+      "perPhone": {
+        "о": {
+          "match": 1,
+          "n": 2
+        },
+        "а": {
+          "match": 2,
+          "n": 3
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        11,
+        18,
+        21,
+        24,
+        27
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "6e6cd552f61f2ab702b9a94247b453be2757796b6b0ad62b116de1cc45042f01",
+      "mouthEdgeRms": 60.9809,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7654
+    },
+    {
+      "model": "hi-up",
+      "portraitId": "mira-1",
+      "id": "rich-mira-general-01",
+      "file": "say-rich-mira-general-01.mp4",
+      "baselineSHA": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+      "targetEvents": 6,
+      "matchCount": 3,
+      "denominator": 6,
+      "perPhone": {
+        "о": {
+          "match": 2,
+          "n": 2
+        },
+        "а": {
+          "match": 1,
+          "n": 3
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        11,
+        18,
+        21,
+        24,
+        27
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "bc7e554ad8190fe32843fee78f4063684646ed401dd77a707d4e57c991c63961",
+      "mouthEdgeRms": 49.7193,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7629
+    },
+    {
+      "model": "lead-m120",
+      "portraitId": "mira-1",
+      "id": "rich-mira-general-01",
+      "file": "say-rich-mira-general-01.mp4",
+      "baselineSHA": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+      "targetEvents": 6,
+      "matchCount": 3,
+      "denominator": 6,
+      "perPhone": {
+        "о": {
+          "match": 1,
+          "n": 2
+        },
+        "а": {
+          "match": 2,
+          "n": 3
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        11,
+        18,
+        21,
+        24,
+        27
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "383f4c6203f5143c1520f5fe740bf492c958fe6b5d7bad1edda4caec02618ca7",
+      "mouthEdgeRms": 55.4628,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7727
+    },
+    {
+      "model": "lead-m40",
+      "portraitId": "mira-1",
+      "id": "rich-mira-general-01",
+      "file": "say-rich-mira-general-01.mp4",
+      "baselineSHA": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+      "targetEvents": 6,
+      "matchCount": 5,
+      "denominator": 6,
+      "perPhone": {
+        "о": {
+          "match": 2,
+          "n": 2
+        },
+        "а": {
+          "match": 3,
+          "n": 3
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        11,
+        18,
+        21,
+        24,
+        27
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "60f36ddab09af2416aa078bb695371f030ce775f54e86dcb7d8deee643f69a8f",
+      "mouthEdgeRms": 55.4458,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7628
+    },
+    {
+      "model": "lead-m80",
+      "portraitId": "mira-1",
+      "id": "rich-mira-general-01",
+      "file": "say-rich-mira-general-01.mp4",
+      "baselineSHA": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+      "targetEvents": 6,
+      "matchCount": 4,
+      "denominator": 6,
+      "perPhone": {
+        "о": {
+          "match": 2,
+          "n": 2
+        },
+        "а": {
+          "match": 2,
+          "n": 3
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        11,
+        18,
+        21,
+        24,
+        27
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "afe36f9ec5f7262cce8235c4bfcbad1c10c61a522c2937221a319145b5d44af7",
+      "mouthEdgeRms": 56.1327,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7658
+    },
+    {
+      "model": "lead-p120",
+      "portraitId": "mira-1",
+      "id": "rich-mira-general-01",
+      "file": "say-rich-mira-general-01.mp4",
+      "baselineSHA": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+      "targetEvents": 6,
+      "matchCount": 5,
+      "denominator": 6,
+      "perPhone": {
+        "о": {
+          "match": 1,
+          "n": 2
+        },
+        "а": {
+          "match": 3,
+          "n": 3
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        11,
+        18,
+        21,
+        24,
+        27
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "7b53d07db5105c3c8ea3466eb5276f20b9a312f0c04e446cd40735a98be97ec4",
+      "mouthEdgeRms": 57.6386,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7567
+    },
+    {
+      "model": "lead-p40",
+      "portraitId": "mira-1",
+      "id": "rich-mira-general-01",
+      "file": "say-rich-mira-general-01.mp4",
+      "baselineSHA": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+      "targetEvents": 6,
+      "matchCount": 4,
+      "denominator": 6,
+      "perPhone": {
+        "о": {
+          "match": 2,
+          "n": 2
+        },
+        "а": {
+          "match": 2,
+          "n": 3
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        11,
+        18,
+        21,
+        24,
+        27
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "984edbe28b7e003400cf783d130da931377b3dee93be30c1089a2b7966c41f8e",
+      "mouthEdgeRms": 56.7283,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7649
+    },
+    {
+      "model": "lead-p80",
+      "portraitId": "mira-1",
+      "id": "rich-mira-general-01",
+      "file": "say-rich-mira-general-01.mp4",
+      "baselineSHA": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+      "targetEvents": 6,
+      "matchCount": 6,
+      "denominator": 6,
+      "perPhone": {
+        "о": {
+          "match": 2,
+          "n": 2
+        },
+        "а": {
+          "match": 3,
+          "n": 3
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        11,
+        18,
+        21,
+        24,
+        27
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "c73a9979d00c4599cd6321c9cf1b39f8fa98b6d85ee66b2b9815a663085a6ebe",
+      "mouthEdgeRms": 56.3849,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.763
+    },
+    {
+      "model": "shape-down",
+      "portraitId": "mira-1",
+      "id": "rich-mira-general-01",
+      "file": "say-rich-mira-general-01.mp4",
+      "baselineSHA": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+      "targetEvents": 6,
+      "matchCount": 4,
+      "denominator": 6,
+      "perPhone": {
+        "о": {
+          "match": 2,
+          "n": 2
+        },
+        "а": {
+          "match": 2,
+          "n": 3
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        11,
+        18,
+        21,
+        24,
+        27
+      ],
+      "scoredCandidateEvents": 6,
+      "artifactSha256": "73f6ccebb7e2393d3934f3dfbcfb0a8d476eaaadf840c68dc7bad94ade28c393",
+      "mouthEdgeRms": 62.6769,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7719
+    },
+    {
+      "model": "current",
+      "portraitId": "mira-1",
+      "id": "rich-mira-goodbye-01",
+      "file": "say-rich-mira-goodbye-01.mp4",
+      "baselineSHA": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+      "targetEvents": 16,
+      "matchCount": 3,
+      "denominator": 16,
+      "perPhone": {
+        "а": {
+          "match": 3,
+          "n": 4
+        },
+        "у": {
+          "match": 0,
+          "n": 4
+        },
+        "о": {
+          "match": 0,
+          "n": 4
+        },
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "б": {
+          "match": 0,
+          "n": 2
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        18,
+        21,
+        28,
+        30,
+        31,
+        35,
+        36,
+        41
+      ],
+      "scoredCandidateEvents": 16,
+      "artifactSha256": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+      "mouthEdgeRms": 63.0456,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7149
+    },
+    {
+      "model": "v2",
+      "portraitId": "mira-1",
+      "id": "rich-mira-goodbye-01",
+      "file": "say-rich-mira-goodbye-01.mp4",
+      "baselineSHA": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+      "targetEvents": 16,
+      "matchCount": 8,
+      "denominator": 16,
+      "perPhone": {
+        "а": {
+          "match": 4,
+          "n": 4
+        },
+        "у": {
+          "match": 1,
+          "n": 4
+        },
+        "о": {
+          "match": 1,
+          "n": 4
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        18,
+        21,
+        28,
+        30,
+        31,
+        35,
+        36,
+        41
+      ],
+      "scoredCandidateEvents": 16,
+      "artifactSha256": "fe043cb7f22b140ac4c9428c3e3a49eeab69e43a9b47de7c20907e2b90865c95",
+      "mouthEdgeRms": 51.1607,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7071
+    },
+    {
+      "model": "hi-center",
+      "portraitId": "mira-1",
+      "id": "rich-mira-goodbye-01",
+      "file": "say-rich-mira-goodbye-01.mp4",
+      "baselineSHA": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+      "targetEvents": 16,
+      "matchCount": 7,
+      "denominator": 16,
+      "perPhone": {
+        "а": {
+          "match": 1,
+          "n": 4
+        },
+        "у": {
+          "match": 1,
+          "n": 4
+        },
+        "о": {
+          "match": 3,
+          "n": 4
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        18,
+        21,
+        28,
+        30,
+        31,
+        35,
+        36,
+        41
+      ],
+      "scoredCandidateEvents": 16,
+      "artifactSha256": "693068c78f129dc05e01f155eb01646a1708907397ac7a9d1baf4bbd9c775949",
+      "mouthEdgeRms": 48.3375,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7123
+    },
+    {
+      "model": "hi-down",
+      "portraitId": "mira-1",
+      "id": "rich-mira-goodbye-01",
+      "file": "say-rich-mira-goodbye-01.mp4",
+      "baselineSHA": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+      "targetEvents": 16,
+      "matchCount": 10,
+      "denominator": 16,
+      "perPhone": {
+        "а": {
+          "match": 3,
+          "n": 4
+        },
+        "у": {
+          "match": 1,
+          "n": 4
+        },
+        "о": {
+          "match": 2,
+          "n": 4
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        18,
+        21,
+        28,
+        30,
+        31,
+        35,
+        36,
+        41
+      ],
+      "scoredCandidateEvents": 16,
+      "artifactSha256": "f52ddbb7c65a1e02e3b97e772a7c8d7a3254aeb7d01c51e32a6e4a902db7eaa6",
+      "mouthEdgeRms": 60.001,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6906
+    },
+    {
+      "model": "hi-up",
+      "portraitId": "mira-1",
+      "id": "rich-mira-goodbye-01",
+      "file": "say-rich-mira-goodbye-01.mp4",
+      "baselineSHA": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+      "targetEvents": 16,
+      "matchCount": 8,
+      "denominator": 16,
+      "perPhone": {
+        "а": {
+          "match": 2,
+          "n": 4
+        },
+        "у": {
+          "match": 1,
+          "n": 4
+        },
+        "о": {
+          "match": 3,
+          "n": 4
+        },
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        18,
+        21,
+        28,
+        30,
+        31,
+        35,
+        36,
+        41
+      ],
+      "scoredCandidateEvents": 16,
+      "artifactSha256": "42612ad2bd339ac1fde10186c3d21913cd0083a4c80ea9b4a92f196a2ab8e28e",
+      "mouthEdgeRms": 47.7035,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.714
+    },
+    {
+      "model": "lead-m120",
+      "portraitId": "mira-1",
+      "id": "rich-mira-goodbye-01",
+      "file": "say-rich-mira-goodbye-01.mp4",
+      "baselineSHA": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+      "targetEvents": 16,
+      "matchCount": 10,
+      "denominator": 16,
+      "perPhone": {
+        "а": {
+          "match": 3,
+          "n": 4
+        },
+        "у": {
+          "match": 3,
+          "n": 4
+        },
+        "о": {
+          "match": 2,
+          "n": 4
+        },
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        18,
+        21,
+        28,
+        30,
+        31,
+        35,
+        36,
+        41
+      ],
+      "scoredCandidateEvents": 16,
+      "artifactSha256": "4ced292078f9899ced7fc3d7cb994040ef98c0399af66234f07e6f33827bd782",
+      "mouthEdgeRms": 50.6239,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7033
+    },
+    {
+      "model": "lead-m40",
+      "portraitId": "mira-1",
+      "id": "rich-mira-goodbye-01",
+      "file": "say-rich-mira-goodbye-01.mp4",
+      "baselineSHA": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+      "targetEvents": 16,
+      "matchCount": 7,
+      "denominator": 16,
+      "perPhone": {
+        "а": {
+          "match": 4,
+          "n": 4
+        },
+        "у": {
+          "match": 1,
+          "n": 4
+        },
+        "о": {
+          "match": 1,
+          "n": 4
+        },
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        18,
+        21,
+        28,
+        30,
+        31,
+        35,
+        36,
+        41
+      ],
+      "scoredCandidateEvents": 16,
+      "artifactSha256": "4a210dbeea6fc124058b236a12bdce0499f5cfddc1d52c3fb7fa34feb68a15d8",
+      "mouthEdgeRms": 51.0763,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6957
+    },
+    {
+      "model": "lead-m80",
+      "portraitId": "mira-1",
+      "id": "rich-mira-goodbye-01",
+      "file": "say-rich-mira-goodbye-01.mp4",
+      "baselineSHA": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+      "targetEvents": 16,
+      "matchCount": 8,
+      "denominator": 16,
+      "perPhone": {
+        "а": {
+          "match": 4,
+          "n": 4
+        },
+        "у": {
+          "match": 2,
+          "n": 4
+        },
+        "о": {
+          "match": 1,
+          "n": 4
+        },
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        18,
+        21,
+        28,
+        30,
+        31,
+        35,
+        36,
+        41
+      ],
+      "scoredCandidateEvents": 16,
+      "artifactSha256": "fb61ad7113f0af41bef8d9ec46fac718fc3f3498b50bb81abf084a196aa28052",
+      "mouthEdgeRms": 50.6392,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7221
+    },
+    {
+      "model": "lead-p120",
+      "portraitId": "mira-1",
+      "id": "rich-mira-goodbye-01",
+      "file": "say-rich-mira-goodbye-01.mp4",
+      "baselineSHA": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+      "targetEvents": 16,
+      "matchCount": 12,
+      "denominator": 16,
+      "perPhone": {
+        "а": {
+          "match": 4,
+          "n": 4
+        },
+        "у": {
+          "match": 2,
+          "n": 4
+        },
+        "о": {
+          "match": 2,
+          "n": 4
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        18,
+        21,
+        28,
+        30,
+        31,
+        35,
+        36,
+        41
+      ],
+      "scoredCandidateEvents": 16,
+      "artifactSha256": "f6d16261b60011bc8c7082378025f7accfaa4fd6f40de6f4980dc1467363e803",
+      "mouthEdgeRms": 50.1715,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7073
+    },
+    {
+      "model": "lead-p40",
+      "portraitId": "mira-1",
+      "id": "rich-mira-goodbye-01",
+      "file": "say-rich-mira-goodbye-01.mp4",
+      "baselineSHA": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+      "targetEvents": 16,
+      "matchCount": 11,
+      "denominator": 16,
+      "perPhone": {
+        "а": {
+          "match": 4,
+          "n": 4
+        },
+        "у": {
+          "match": 2,
+          "n": 4
+        },
+        "о": {
+          "match": 1,
+          "n": 4
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        18,
+        21,
+        28,
+        30,
+        31,
+        35,
+        36,
+        41
+      ],
+      "scoredCandidateEvents": 16,
+      "artifactSha256": "a15698966bb70372a4b9293b1baef4fbb7f37f07887d88132fa358e11f0c7140",
+      "mouthEdgeRms": 50.355,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7057
+    },
+    {
+      "model": "lead-p80",
+      "portraitId": "mira-1",
+      "id": "rich-mira-goodbye-01",
+      "file": "say-rich-mira-goodbye-01.mp4",
+      "baselineSHA": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+      "targetEvents": 16,
+      "matchCount": 11,
+      "denominator": 16,
+      "perPhone": {
+        "а": {
+          "match": 4,
+          "n": 4
+        },
+        "у": {
+          "match": 1,
+          "n": 4
+        },
+        "о": {
+          "match": 2,
+          "n": 4
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        18,
+        21,
+        28,
+        30,
+        31,
+        35,
+        36,
+        41
+      ],
+      "scoredCandidateEvents": 16,
+      "artifactSha256": "abe993b4dc4dea71c90f606229a710a450b0f02ff5ab876f6d6f72333d194bed",
+      "mouthEdgeRms": 50.0727,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.713
+    },
+    {
+      "model": "shape-down",
+      "portraitId": "mira-1",
+      "id": "rich-mira-goodbye-01",
+      "file": "say-rich-mira-goodbye-01.mp4",
+      "baselineSHA": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+      "targetEvents": 16,
+      "matchCount": 7,
+      "denominator": 16,
+      "perPhone": {
+        "а": {
+          "match": 3,
+          "n": 4
+        },
+        "у": {
+          "match": 0,
+          "n": 4
+        },
+        "о": {
+          "match": 1,
+          "n": 4
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        18,
+        21,
+        28,
+        30,
+        31,
+        35,
+        36,
+        41
+      ],
+      "scoredCandidateEvents": 16,
+      "artifactSha256": "1ce8e4cd9a60dcc05a6231a1f2cb9afe150a2725d58cfd8723afa5c8be4d92f4",
+      "mouthEdgeRms": 64.4287,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7434
+    },
+    {
+      "model": "current",
+      "portraitId": "mira-1",
+      "id": "rich-mira-sadness-01",
+      "file": "say-rich-mira-sadness-01.mp4",
+      "baselineSHA": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+      "targetEvents": 20,
+      "matchCount": 4,
+      "denominator": 20,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 4
+        },
+        "о": {
+          "match": 0,
+          "n": 8
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "у": {
+          "match": 0,
+          "n": 3
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8,
+        11,
+        13,
+        14,
+        17,
+        20,
+        21,
+        23,
+        25,
+        29,
+        30,
+        31,
+        32,
+        38,
+        39,
+        41,
+        43,
+        44
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+      "mouthEdgeRms": 61.5087,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6315
+    },
+    {
+      "model": "v2",
+      "portraitId": "mira-1",
+      "id": "rich-mira-sadness-01",
+      "file": "say-rich-mira-sadness-01.mp4",
+      "baselineSHA": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+      "targetEvents": 20,
+      "matchCount": 11,
+      "denominator": 20,
+      "perPhone": {
+        "м": {
+          "match": 2,
+          "n": 4
+        },
+        "о": {
+          "match": 5,
+          "n": 8
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "у": {
+          "match": 1,
+          "n": 3
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8,
+        11,
+        13,
+        14,
+        17,
+        20,
+        21,
+        23,
+        25,
+        29,
+        30,
+        31,
+        32,
+        38,
+        39,
+        41,
+        43,
+        44
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "bbe0f2647cef288a2fa34a7d49e4d55be4c53662ffb57cc06b22845104a222ef",
+      "mouthEdgeRms": 49.2227,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6082
+    },
+    {
+      "model": "hi-center",
+      "portraitId": "mira-1",
+      "id": "rich-mira-sadness-01",
+      "file": "say-rich-mira-sadness-01.mp4",
+      "baselineSHA": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+      "targetEvents": 20,
+      "matchCount": 6,
+      "denominator": 20,
+      "perPhone": {
+        "м": {
+          "match": 0,
+          "n": 4
+        },
+        "о": {
+          "match": 4,
+          "n": 8
+        },
+        "а": {
+          "match": 0,
+          "n": 2
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "у": {
+          "match": 1,
+          "n": 3
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8,
+        11,
+        13,
+        14,
+        17,
+        20,
+        21,
+        23,
+        25,
+        29,
+        30,
+        31,
+        32,
+        38,
+        39,
+        41,
+        43,
+        44
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "30096e2d1262d7caa5df496a4330f410e15f7ba2544b14cf4d2e523e7e7080c9",
+      "mouthEdgeRms": 46.9549,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6119
+    },
+    {
+      "model": "hi-down",
+      "portraitId": "mira-1",
+      "id": "rich-mira-sadness-01",
+      "file": "say-rich-mira-sadness-01.mp4",
+      "baselineSHA": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+      "targetEvents": 20,
+      "matchCount": 12,
+      "denominator": 20,
+      "perPhone": {
+        "м": {
+          "match": 4,
+          "n": 4
+        },
+        "о": {
+          "match": 4,
+          "n": 8
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        },
+        "б": {
+          "match": 2,
+          "n": 2
+        },
+        "у": {
+          "match": 0,
+          "n": 3
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8,
+        11,
+        13,
+        14,
+        17,
+        20,
+        21,
+        23,
+        25,
+        29,
+        30,
+        31,
+        32,
+        38,
+        39,
+        41,
+        43,
+        44
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "b722578dca2b87b7dfa535b5a6e5088f1616276767b0d37327e0736cecfb3b69",
+      "mouthEdgeRms": 56.4049,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6022
+    },
+    {
+      "model": "hi-up",
+      "portraitId": "mira-1",
+      "id": "rich-mira-sadness-01",
+      "file": "say-rich-mira-sadness-01.mp4",
+      "baselineSHA": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+      "targetEvents": 20,
+      "matchCount": 8,
+      "denominator": 20,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 4
+        },
+        "о": {
+          "match": 5,
+          "n": 8
+        },
+        "а": {
+          "match": 0,
+          "n": 2
+        },
+        "б": {
+          "match": 0,
+          "n": 2
+        },
+        "у": {
+          "match": 2,
+          "n": 3
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8,
+        11,
+        13,
+        14,
+        17,
+        20,
+        21,
+        23,
+        25,
+        29,
+        30,
+        31,
+        32,
+        38,
+        39,
+        41,
+        43,
+        44
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "fa827eb8b89cd4985e494533b0d370f96366511528eaa79814616889f8cc7292",
+      "mouthEdgeRms": 47.1758,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6146
+    },
+    {
+      "model": "lead-m120",
+      "portraitId": "mira-1",
+      "id": "rich-mira-sadness-01",
+      "file": "say-rich-mira-sadness-01.mp4",
+      "baselineSHA": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+      "targetEvents": 20,
+      "matchCount": 11,
+      "denominator": 20,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 4
+        },
+        "о": {
+          "match": 6,
+          "n": 8
+        },
+        "а": {
+          "match": 1,
+          "n": 2
+        },
+        "б": {
+          "match": 0,
+          "n": 2
+        },
+        "у": {
+          "match": 3,
+          "n": 3
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8,
+        11,
+        13,
+        14,
+        17,
+        20,
+        21,
+        23,
+        25,
+        29,
+        30,
+        31,
+        32,
+        38,
+        39,
+        41,
+        43,
+        44
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "b4f10f873651e8cd2cae5f2e57fbcd7420ca1e5994d4ac10581bfdc1c8e84a53",
+      "mouthEdgeRms": 49.3326,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6198
+    },
+    {
+      "model": "lead-m40",
+      "portraitId": "mira-1",
+      "id": "rich-mira-sadness-01",
+      "file": "say-rich-mira-sadness-01.mp4",
+      "baselineSHA": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+      "targetEvents": 20,
+      "matchCount": 9,
+      "denominator": 20,
+      "perPhone": {
+        "м": {
+          "match": 0,
+          "n": 4
+        },
+        "о": {
+          "match": 5,
+          "n": 8
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "у": {
+          "match": 1,
+          "n": 3
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8,
+        11,
+        13,
+        14,
+        17,
+        20,
+        21,
+        23,
+        25,
+        29,
+        30,
+        31,
+        32,
+        38,
+        39,
+        41,
+        43,
+        44
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "fe0010543b6d2125f146cc94af9903cc634ee36f12c91b5a5b4e084eef4c0c9a",
+      "mouthEdgeRms": 49.7313,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6191
+    },
+    {
+      "model": "lead-m80",
+      "portraitId": "mira-1",
+      "id": "rich-mira-sadness-01",
+      "file": "say-rich-mira-sadness-01.mp4",
+      "baselineSHA": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+      "targetEvents": 20,
+      "matchCount": 10,
+      "denominator": 20,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 4
+        },
+        "о": {
+          "match": 6,
+          "n": 8
+        },
+        "а": {
+          "match": 1,
+          "n": 2
+        },
+        "б": {
+          "match": 0,
+          "n": 2
+        },
+        "у": {
+          "match": 2,
+          "n": 3
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8,
+        11,
+        13,
+        14,
+        17,
+        20,
+        21,
+        23,
+        25,
+        29,
+        30,
+        31,
+        32,
+        38,
+        39,
+        41,
+        43,
+        44
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "d693b519e564e2e5fe5897a46faf186da5271c6cce7efa5c076695cee59e2960",
+      "mouthEdgeRms": 49.6479,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.612
+    },
+    {
+      "model": "lead-p120",
+      "portraitId": "mira-1",
+      "id": "rich-mira-sadness-01",
+      "file": "say-rich-mira-sadness-01.mp4",
+      "baselineSHA": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+      "targetEvents": 20,
+      "matchCount": 14,
+      "denominator": 20,
+      "perPhone": {
+        "м": {
+          "match": 4,
+          "n": 4
+        },
+        "о": {
+          "match": 5,
+          "n": 8
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        },
+        "б": {
+          "match": 2,
+          "n": 2
+        },
+        "у": {
+          "match": 0,
+          "n": 3
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8,
+        11,
+        13,
+        14,
+        17,
+        20,
+        21,
+        23,
+        25,
+        29,
+        30,
+        31,
+        32,
+        38,
+        39,
+        41,
+        43,
+        44
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "28690cf2be21779a7d2c79892f0b5a01f252e48eb69f4c7994e1bce46e4e1d0e",
+      "mouthEdgeRms": 49.6211,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6153
+    },
+    {
+      "model": "lead-p40",
+      "portraitId": "mira-1",
+      "id": "rich-mira-sadness-01",
+      "file": "say-rich-mira-sadness-01.mp4",
+      "baselineSHA": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+      "targetEvents": 20,
+      "matchCount": 13,
+      "denominator": 20,
+      "perPhone": {
+        "м": {
+          "match": 4,
+          "n": 4
+        },
+        "о": {
+          "match": 4,
+          "n": 8
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        },
+        "б": {
+          "match": 2,
+          "n": 2
+        },
+        "у": {
+          "match": 1,
+          "n": 3
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8,
+        11,
+        13,
+        14,
+        17,
+        20,
+        21,
+        23,
+        25,
+        29,
+        30,
+        31,
+        32,
+        38,
+        39,
+        41,
+        43,
+        44
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "439d6a4a0b70d3ea31eda20c6f5c502f643b34db36cedcf65a2501bda0e8f233",
+      "mouthEdgeRms": 49.4731,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.5991
+    },
+    {
+      "model": "lead-p80",
+      "portraitId": "mira-1",
+      "id": "rich-mira-sadness-01",
+      "file": "say-rich-mira-sadness-01.mp4",
+      "baselineSHA": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+      "targetEvents": 20,
+      "matchCount": 14,
+      "denominator": 20,
+      "perPhone": {
+        "м": {
+          "match": 4,
+          "n": 4
+        },
+        "о": {
+          "match": 5,
+          "n": 8
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        },
+        "б": {
+          "match": 2,
+          "n": 2
+        },
+        "у": {
+          "match": 0,
+          "n": 3
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8,
+        11,
+        13,
+        14,
+        17,
+        20,
+        21,
+        23,
+        25,
+        29,
+        30,
+        31,
+        32,
+        38,
+        39,
+        41,
+        43,
+        44
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "2944b0584a46ac2f49b6a88e3a8674458167b09db9dcdf4b02e96a6b24ede384",
+      "mouthEdgeRms": 49.5976,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6116
+    },
+    {
+      "model": "shape-down",
+      "portraitId": "mira-1",
+      "id": "rich-mira-sadness-01",
+      "file": "say-rich-mira-sadness-01.mp4",
+      "baselineSHA": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+      "targetEvents": 20,
+      "matchCount": 11,
+      "denominator": 20,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 4
+        },
+        "о": {
+          "match": 6,
+          "n": 8
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "у": {
+          "match": 1,
+          "n": 3
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8,
+        11,
+        13,
+        14,
+        17,
+        20,
+        21,
+        23,
+        25,
+        29,
+        30,
+        31,
+        32,
+        38,
+        39,
+        41,
+        43,
+        44
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "d39e70a70937cfdf46d38cb978e5a7b2bb3571a350de4ad4b770bf8083d47b8c",
+      "mouthEdgeRms": 59.0343,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.5975
+    },
+    {
+      "model": "current",
+      "portraitId": "marko-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "targetEvents": 9,
+      "matchCount": 6,
+      "denominator": 9,
+      "perPhone": {
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 4,
+          "n": 5
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        8,
+        9,
+        12,
+        13,
+        16,
+        19,
+        23
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "mouthEdgeRms": 75.8732,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.8284
+    },
+    {
+      "model": "v2",
+      "portraitId": "marko-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "targetEvents": 9,
+      "matchCount": 7,
+      "denominator": 9,
+      "perPhone": {
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 3,
+          "n": 5
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        8,
+        9,
+        12,
+        13,
+        16,
+        19,
+        23
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "bf247cc1ff1a0a758f457bb72a8136f0f8f8211f231547e70c76423953cd6c9a",
+      "mouthEdgeRms": 68.9716,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6762
+    },
+    {
+      "model": "hi-center",
+      "portraitId": "marko-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "targetEvents": 9,
+      "matchCount": 2,
+      "denominator": 9,
+      "perPhone": {
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 2,
+          "n": 5
+        },
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        8,
+        9,
+        12,
+        13,
+        16,
+        19,
+        23
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "9a5421e381573499ff66a0ad641cd0170652a8fdeeb82860d401b833ab26a788",
+      "mouthEdgeRms": 58.266,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.679
+    },
+    {
+      "model": "hi-down",
+      "portraitId": "marko-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "targetEvents": 9,
+      "matchCount": 6,
+      "denominator": 9,
+      "perPhone": {
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 3,
+          "n": 5
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        8,
+        9,
+        12,
+        13,
+        16,
+        19,
+        23
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "492ab9c4098a1f04e58609e382bbe8894b7911d069f201a60addee9874888522",
+      "mouthEdgeRms": 62.9118,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6671
+    },
+    {
+      "model": "hi-up",
+      "portraitId": "marko-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "targetEvents": 9,
+      "matchCount": 3,
+      "denominator": 9,
+      "perPhone": {
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 3,
+          "n": 5
+        },
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        8,
+        9,
+        12,
+        13,
+        16,
+        19,
+        23
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "f9ac6d46d82c48c09a98851ff699dbd5f86e048d15aad1b2ca64a852732ff0dc",
+      "mouthEdgeRms": 58.8294,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6479
+    },
+    {
+      "model": "lead-m120",
+      "portraitId": "marko-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "targetEvents": 9,
+      "matchCount": 5,
+      "denominator": 9,
+      "perPhone": {
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 3,
+          "n": 5
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        8,
+        9,
+        12,
+        13,
+        16,
+        19,
+        23
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "07bf5a91d444229ec276161bd9ac47c18a47f960885492b02a3be2d276ced709",
+      "mouthEdgeRms": 68.2257,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7058
+    },
+    {
+      "model": "lead-m40",
+      "portraitId": "marko-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "targetEvents": 9,
+      "matchCount": 6,
+      "denominator": 9,
+      "perPhone": {
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 3,
+          "n": 5
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        8,
+        9,
+        12,
+        13,
+        16,
+        19,
+        23
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "b693479b1b6a1248cb06d6aba2e68ee6c21bad287914d781576b13f85a71c588",
+      "mouthEdgeRms": 69.0106,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6667
+    },
+    {
+      "model": "lead-m80",
+      "portraitId": "marko-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "targetEvents": 9,
+      "matchCount": 6,
+      "denominator": 9,
+      "perPhone": {
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 3,
+          "n": 5
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        8,
+        9,
+        12,
+        13,
+        16,
+        19,
+        23
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "e8db2f5e2dd68df93d4bbac5da25c6da8553c1e1c8354baafae4289d0dfc3a53",
+      "mouthEdgeRms": 68.5137,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6891
+    },
+    {
+      "model": "lead-p120",
+      "portraitId": "marko-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "targetEvents": 9,
+      "matchCount": 6,
+      "denominator": 9,
+      "perPhone": {
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 4,
+          "n": 5
+        },
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        8,
+        9,
+        12,
+        13,
+        16,
+        19,
+        23
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "c5ed58b77035b8615843c1bd9385b50929356a259c691669438ec66500e2dd79",
+      "mouthEdgeRms": 68.9794,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6762
+    },
+    {
+      "model": "lead-p40",
+      "portraitId": "marko-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "targetEvents": 9,
+      "matchCount": 6,
+      "denominator": 9,
+      "perPhone": {
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 3,
+          "n": 5
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        8,
+        9,
+        12,
+        13,
+        16,
+        19,
+        23
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "dda49a5aa1d6ecf6cecd507f918c83ae7a3d15d005ef36a64656072cb6a71102",
+      "mouthEdgeRms": 69.3901,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6838
+    },
+    {
+      "model": "lead-p80",
+      "portraitId": "marko-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "targetEvents": 9,
+      "matchCount": 7,
+      "denominator": 9,
+      "perPhone": {
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 4,
+          "n": 5
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        8,
+        9,
+        12,
+        13,
+        16,
+        19,
+        23
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "b0a51276d18e06e2719625c6e2f00dae1042fa8c522737f367ef2b58b984211c",
+      "mouthEdgeRms": 69.1946,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6852
+    },
+    {
+      "model": "shape-down",
+      "portraitId": "marko-1",
+      "id": "intro-day",
+      "file": "say-intro-day.mp4",
+      "baselineSHA": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "targetEvents": 9,
+      "matchCount": 3,
+      "denominator": 9,
+      "perPhone": {
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 3,
+          "n": 5
+        },
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        7,
+        8,
+        9,
+        12,
+        13,
+        16,
+        19,
+        23
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "14d58d7f5c52c3170d17dd9c5c96a5e1b23a113bc9653e2bc696e90ec6f59fac",
+      "mouthEdgeRms": 66.8134,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6956
+    },
+    {
+      "model": "current",
+      "portraitId": "marko-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+      "targetEvents": 3,
+      "matchCount": 3,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+      "mouthEdgeRms": 73.6399,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 2.0522
+    },
+    {
+      "model": "v2",
+      "portraitId": "marko-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+      "targetEvents": 3,
+      "matchCount": 3,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "013ed6f8e54a0720eb0b68b07e6cb2f673933928a2836e098b07ab1acf481bc2",
+      "mouthEdgeRms": 64.1942,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.842
+    },
+    {
+      "model": "hi-center",
+      "portraitId": "marko-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+      "targetEvents": 3,
+      "matchCount": 3,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "816c75b68bf5c722e533412287588ff13733039f9413589a0748542f5d95346c",
+      "mouthEdgeRms": 53.57,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.859
+    },
+    {
+      "model": "hi-down",
+      "portraitId": "marko-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+      "targetEvents": 3,
+      "matchCount": 2,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "cf762f6f6da0b2cd9513d1653ae9b15184a5d82787d7d5fc6056d9a0b8d2bad9",
+      "mouthEdgeRms": 59.6954,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.8589
+    },
+    {
+      "model": "hi-up",
+      "portraitId": "marko-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+      "targetEvents": 3,
+      "matchCount": 1,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "cd36051f2eae13f98eb56abdb3996ba6680a2d1605a7f92be995efd29dc55f3e",
+      "mouthEdgeRms": 49.4839,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.9008
+    },
+    {
+      "model": "lead-m120",
+      "portraitId": "marko-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+      "targetEvents": 3,
+      "matchCount": 3,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "8fdec6af497382b7d9f465fda340dd94adb30b4a6295d4fc6f76b2d8e87b92cc",
+      "mouthEdgeRms": 61.8571,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.8726
+    },
+    {
+      "model": "lead-m40",
+      "portraitId": "marko-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+      "targetEvents": 3,
+      "matchCount": 3,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "bb85c1dc00ec010a13b3152f1a2dfff01bcadfb061865365a130d967275786b3",
+      "mouthEdgeRms": 62.6004,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.9135
+    },
+    {
+      "model": "lead-m80",
+      "portraitId": "marko-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+      "targetEvents": 3,
+      "matchCount": 3,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "c4a3df817f910736de9ea9763bff6119151f72692e3fe8f809bfc8edd11985bc",
+      "mouthEdgeRms": 63.2795,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.8871
+    },
+    {
+      "model": "lead-p120",
+      "portraitId": "marko-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+      "targetEvents": 3,
+      "matchCount": 1,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "f348eb7b21c5c199f9003bdc6f23560a1c97ceeda61cc07e3ac7e3f6486aeea4",
+      "mouthEdgeRms": 65.3809,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.8758
+    },
+    {
+      "model": "lead-p40",
+      "portraitId": "marko-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+      "targetEvents": 3,
+      "matchCount": 2,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "b3e2fa34b6dab11475ec0de7141a9414c03755274494987512663f116fd42ed0",
+      "mouthEdgeRms": 64.0838,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.8667
+    },
+    {
+      "model": "lead-p80",
+      "portraitId": "marko-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+      "targetEvents": 3,
+      "matchCount": 1,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "о": {
+          "match": 0,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "451a8da5b1707879ab0f3acf2fe4d62a4c10af32622bd6fa094c761dba2602c3",
+      "mouthEdgeRms": 64.4699,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.8995
+    },
+    {
+      "model": "shape-down",
+      "portraitId": "marko-1",
+      "id": "sorry",
+      "file": "say-sorry.mp4",
+      "baselineSHA": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+      "targetEvents": 3,
+      "matchCount": 3,
+      "denominator": 3,
+      "perPhone": {
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "о": {
+          "match": 1,
+          "n": 1
+        },
+        "а": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        6,
+        8
+      ],
+      "scoredCandidateEvents": 3,
+      "artifactSha256": "30a42865a9929447435dcca86bd35cbd3ecdf3670f85a4eea8ec5e625b091f19",
+      "mouthEdgeRms": 62.5005,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.8543
+    },
+    {
+      "model": "current",
+      "portraitId": "marko-1",
+      "id": "rich-marko-general-01",
+      "file": "say-rich-marko-general-01.mp4",
+      "baselineSHA": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+      "targetEvents": 9,
+      "matchCount": 3,
+      "denominator": 9,
+      "perPhone": {
+        "о": {
+          "match": 0,
+          "n": 3
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 0,
+          "n": 3
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        12,
+        14,
+        20,
+        22
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+      "mouthEdgeRms": 72.9653,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.762
+    },
+    {
+      "model": "v2",
+      "portraitId": "marko-1",
+      "id": "rich-marko-general-01",
+      "file": "say-rich-marko-general-01.mp4",
+      "baselineSHA": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+      "targetEvents": 9,
+      "matchCount": 6,
+      "denominator": 9,
+      "perPhone": {
+        "о": {
+          "match": 3,
+          "n": 3
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 0,
+          "n": 3
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        12,
+        14,
+        20,
+        22
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "7bdf0196b25ead0c753e5df132d2bedcd49f537b87b16fb8b661c8f3cb861a05",
+      "mouthEdgeRms": 63.3067,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6644
+    },
+    {
+      "model": "hi-center",
+      "portraitId": "marko-1",
+      "id": "rich-marko-general-01",
+      "file": "say-rich-marko-general-01.mp4",
+      "baselineSHA": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+      "targetEvents": 9,
+      "matchCount": 6,
+      "denominator": 9,
+      "perPhone": {
+        "о": {
+          "match": 3,
+          "n": 3
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        },
+        "у": {
+          "match": 2,
+          "n": 3
+        },
+        "а": {
+          "match": 1,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        12,
+        14,
+        20,
+        22
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "8b9a0ad8b3bbb938aa1331ae70a02a2f4563549ec720c0aa9253e970180ec8d7",
+      "mouthEdgeRms": 54.7698,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6405
+    },
+    {
+      "model": "hi-down",
+      "portraitId": "marko-1",
+      "id": "rich-marko-general-01",
+      "file": "say-rich-marko-general-01.mp4",
+      "baselineSHA": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+      "targetEvents": 9,
+      "matchCount": 4,
+      "denominator": 9,
+      "perPhone": {
+        "о": {
+          "match": 1,
+          "n": 3
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 0,
+          "n": 3
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        12,
+        14,
+        20,
+        22
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "70361c6eb3b4d3cc26bd3a62d6e1702d2d251baed0d72ce3dfec4c2117f2dfac",
+      "mouthEdgeRms": 60.8963,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6531
+    },
+    {
+      "model": "hi-up",
+      "portraitId": "marko-1",
+      "id": "rich-marko-general-01",
+      "file": "say-rich-marko-general-01.mp4",
+      "baselineSHA": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+      "targetEvents": 9,
+      "matchCount": 5,
+      "denominator": 9,
+      "perPhone": {
+        "о": {
+          "match": 2,
+          "n": 3
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        },
+        "у": {
+          "match": 2,
+          "n": 3
+        },
+        "а": {
+          "match": 1,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        12,
+        14,
+        20,
+        22
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "aad3fbf0a1c13123696a60a56f036ff216e614192b05e0831cda05b19fb8f75d",
+      "mouthEdgeRms": 52.085,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6388
+    },
+    {
+      "model": "lead-m120",
+      "portraitId": "marko-1",
+      "id": "rich-marko-general-01",
+      "file": "say-rich-marko-general-01.mp4",
+      "baselineSHA": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+      "targetEvents": 9,
+      "matchCount": 6,
+      "denominator": 9,
+      "perPhone": {
+        "о": {
+          "match": 3,
+          "n": 3
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        },
+        "у": {
+          "match": 2,
+          "n": 3
+        },
+        "а": {
+          "match": 1,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        12,
+        14,
+        20,
+        22
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "0319e187c5e7a58fc885fc991f9e07fddd288f2fc04dc02233e3bf11ca000da3",
+      "mouthEdgeRms": 63.2095,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6824
+    },
+    {
+      "model": "lead-m40",
+      "portraitId": "marko-1",
+      "id": "rich-marko-general-01",
+      "file": "say-rich-marko-general-01.mp4",
+      "baselineSHA": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+      "targetEvents": 9,
+      "matchCount": 6,
+      "denominator": 9,
+      "perPhone": {
+        "о": {
+          "match": 3,
+          "n": 3
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 0,
+          "n": 3
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        12,
+        14,
+        20,
+        22
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "c43c0f6aef3385638e8081626b9c00d22a1310896220f6a0e71551c1025ca886",
+      "mouthEdgeRms": 63.2005,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6732
+    },
+    {
+      "model": "lead-m80",
+      "portraitId": "marko-1",
+      "id": "rich-marko-general-01",
+      "file": "say-rich-marko-general-01.mp4",
+      "baselineSHA": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+      "targetEvents": 9,
+      "matchCount": 4,
+      "denominator": 9,
+      "perPhone": {
+        "о": {
+          "match": 2,
+          "n": 3
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 0,
+          "n": 3
+        },
+        "а": {
+          "match": 1,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        12,
+        14,
+        20,
+        22
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "8c48a221ffd51394d6375d5e7adfb3bc84d406dc4247cb5b508a62bcb069f63a",
+      "mouthEdgeRms": 63.0749,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6499
+    },
+    {
+      "model": "lead-p120",
+      "portraitId": "marko-1",
+      "id": "rich-marko-general-01",
+      "file": "say-rich-marko-general-01.mp4",
+      "baselineSHA": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+      "targetEvents": 9,
+      "matchCount": 7,
+      "denominator": 9,
+      "perPhone": {
+        "о": {
+          "match": 2,
+          "n": 3
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 2,
+          "n": 3
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        12,
+        14,
+        20,
+        22
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "221ff7369817a790f2fe16cb1df0e39ff65a8ba612908ece61deb338d33d2f4c",
+      "mouthEdgeRms": 63.0878,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6783
+    },
+    {
+      "model": "lead-p40",
+      "portraitId": "marko-1",
+      "id": "rich-marko-general-01",
+      "file": "say-rich-marko-general-01.mp4",
+      "baselineSHA": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+      "targetEvents": 9,
+      "matchCount": 4,
+      "denominator": 9,
+      "perPhone": {
+        "о": {
+          "match": 1,
+          "n": 3
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 0,
+          "n": 3
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        12,
+        14,
+        20,
+        22
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "93561da8f83e57a0761b3452a7a8d79629195ed803a910036f844cff5d7b3e84",
+      "mouthEdgeRms": 63.4906,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6615
+    },
+    {
+      "model": "lead-p80",
+      "portraitId": "marko-1",
+      "id": "rich-marko-general-01",
+      "file": "say-rich-marko-general-01.mp4",
+      "baselineSHA": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+      "targetEvents": 9,
+      "matchCount": 7,
+      "denominator": 9,
+      "perPhone": {
+        "о": {
+          "match": 2,
+          "n": 3
+        },
+        "б": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 2,
+          "n": 3
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        12,
+        14,
+        20,
+        22
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "97518f3cf2fe78c6c78651c613bf5acb88d4fb79a7f6511ec7f65931ede1b582",
+      "mouthEdgeRms": 63.3949,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6876
+    },
+    {
+      "model": "shape-down",
+      "portraitId": "marko-1",
+      "id": "rich-marko-general-01",
+      "file": "say-rich-marko-general-01.mp4",
+      "baselineSHA": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+      "targetEvents": 9,
+      "matchCount": 4,
+      "denominator": 9,
+      "perPhone": {
+        "о": {
+          "match": 1,
+          "n": 3
+        },
+        "б": {
+          "match": 0,
+          "n": 1
+        },
+        "у": {
+          "match": 1,
+          "n": 3
+        },
+        "а": {
+          "match": 2,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        12,
+        14,
+        20,
+        22
+      ],
+      "scoredCandidateEvents": 9,
+      "artifactSha256": "b00201f965ba9c5a2bfebeac3b21479b93969b6da6b34625afc54c61aa68454c",
+      "mouthEdgeRms": 61.7342,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6519
+    },
+    {
+      "model": "current",
+      "portraitId": "marko-1",
+      "id": "rich-marko-goodbye-01",
+      "file": "say-rich-marko-goodbye-01.mp4",
+      "baselineSHA": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+      "targetEvents": 20,
+      "matchCount": 10,
+      "denominator": 20,
+      "perPhone": {
+        "б": {
+          "match": 2,
+          "n": 3
+        },
+        "у": {
+          "match": 2,
+          "n": 6
+        },
+        "а": {
+          "match": 5,
+          "n": 5
+        },
+        "м": {
+          "match": 0,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 2
+        },
+        "о": {
+          "match": 0,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        1,
+        3,
+        8,
+        12,
+        13,
+        15,
+        19,
+        22,
+        28,
+        29,
+        32,
+        36,
+        38,
+        43,
+        45,
+        49,
+        51,
+        56,
+        61
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+      "mouthEdgeRms": 73.8804,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7767
+    },
+    {
+      "model": "v2",
+      "portraitId": "marko-1",
+      "id": "rich-marko-goodbye-01",
+      "file": "say-rich-marko-goodbye-01.mp4",
+      "baselineSHA": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+      "targetEvents": 20,
+      "matchCount": 13,
+      "denominator": 20,
+      "perPhone": {
+        "б": {
+          "match": 3,
+          "n": 3
+        },
+        "у": {
+          "match": 1,
+          "n": 6
+        },
+        "а": {
+          "match": 5,
+          "n": 5
+        },
+        "м": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 2,
+          "n": 2
+        },
+        "о": {
+          "match": 0,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        1,
+        3,
+        8,
+        12,
+        13,
+        15,
+        19,
+        22,
+        28,
+        29,
+        32,
+        36,
+        38,
+        43,
+        45,
+        49,
+        51,
+        56,
+        61
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "68940ec0da03c6ab80bbf1ffdb7992a40876a0e6dda9b64f217e68ace7f01427",
+      "mouthEdgeRms": 62.7452,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7035
+    },
+    {
+      "model": "hi-center",
+      "portraitId": "marko-1",
+      "id": "rich-marko-goodbye-01",
+      "file": "say-rich-marko-goodbye-01.mp4",
+      "baselineSHA": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+      "targetEvents": 20,
+      "matchCount": 12,
+      "denominator": 20,
+      "perPhone": {
+        "б": {
+          "match": 1,
+          "n": 3
+        },
+        "у": {
+          "match": 4,
+          "n": 6
+        },
+        "а": {
+          "match": 4,
+          "n": 5
+        },
+        "м": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 2
+        },
+        "о": {
+          "match": 1,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        1,
+        3,
+        8,
+        12,
+        13,
+        15,
+        19,
+        22,
+        28,
+        29,
+        32,
+        36,
+        38,
+        43,
+        45,
+        49,
+        51,
+        56,
+        61
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "63a46516ef574b5b044797f877e7c3554f55e2fb70bde36d2768c505b8708b23",
+      "mouthEdgeRms": 55.4232,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6832
+    },
+    {
+      "model": "hi-down",
+      "portraitId": "marko-1",
+      "id": "rich-marko-goodbye-01",
+      "file": "say-rich-marko-goodbye-01.mp4",
+      "baselineSHA": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+      "targetEvents": 20,
+      "matchCount": 10,
+      "denominator": 20,
+      "perPhone": {
+        "б": {
+          "match": 3,
+          "n": 3
+        },
+        "у": {
+          "match": 0,
+          "n": 6
+        },
+        "а": {
+          "match": 3,
+          "n": 5
+        },
+        "м": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 2,
+          "n": 2
+        },
+        "о": {
+          "match": 0,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        1,
+        3,
+        8,
+        12,
+        13,
+        15,
+        19,
+        22,
+        28,
+        29,
+        32,
+        36,
+        38,
+        43,
+        45,
+        49,
+        51,
+        56,
+        61
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "8f4839fa166e131dc79e16505356f269f74fda7461c764b4dcf4e8981a63b6bb",
+      "mouthEdgeRms": 60.1256,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6898
+    },
+    {
+      "model": "hi-up",
+      "portraitId": "marko-1",
+      "id": "rich-marko-goodbye-01",
+      "file": "say-rich-marko-goodbye-01.mp4",
+      "baselineSHA": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+      "targetEvents": 20,
+      "matchCount": 12,
+      "denominator": 20,
+      "perPhone": {
+        "б": {
+          "match": 1,
+          "n": 3
+        },
+        "у": {
+          "match": 4,
+          "n": 6
+        },
+        "а": {
+          "match": 4,
+          "n": 5
+        },
+        "м": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 0,
+          "n": 2
+        },
+        "о": {
+          "match": 2,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        1,
+        3,
+        8,
+        12,
+        13,
+        15,
+        19,
+        22,
+        28,
+        29,
+        32,
+        36,
+        38,
+        43,
+        45,
+        49,
+        51,
+        56,
+        61
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "d0c01eb210b9d16b1484ef22e71236478707aab27cc2d23d0f598f57101a1368",
+      "mouthEdgeRms": 53.0306,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7015
+    },
+    {
+      "model": "lead-m120",
+      "portraitId": "marko-1",
+      "id": "rich-marko-goodbye-01",
+      "file": "say-rich-marko-goodbye-01.mp4",
+      "baselineSHA": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+      "targetEvents": 20,
+      "matchCount": 12,
+      "denominator": 20,
+      "perPhone": {
+        "б": {
+          "match": 2,
+          "n": 3
+        },
+        "у": {
+          "match": 1,
+          "n": 6
+        },
+        "а": {
+          "match": 4,
+          "n": 5
+        },
+        "м": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 2,
+          "n": 2
+        },
+        "о": {
+          "match": 1,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        1,
+        3,
+        8,
+        12,
+        13,
+        15,
+        19,
+        22,
+        28,
+        29,
+        32,
+        36,
+        38,
+        43,
+        45,
+        49,
+        51,
+        56,
+        61
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "9d86a7fdd21b565529c065e56d13ec5f613adbdebbb86fe3e5666a776b8c4594",
+      "mouthEdgeRms": 63.0295,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6972
+    },
+    {
+      "model": "lead-m40",
+      "portraitId": "marko-1",
+      "id": "rich-marko-goodbye-01",
+      "file": "say-rich-marko-goodbye-01.mp4",
+      "baselineSHA": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+      "targetEvents": 20,
+      "matchCount": 16,
+      "denominator": 20,
+      "perPhone": {
+        "б": {
+          "match": 3,
+          "n": 3
+        },
+        "у": {
+          "match": 2,
+          "n": 6
+        },
+        "а": {
+          "match": 5,
+          "n": 5
+        },
+        "м": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 2,
+          "n": 2
+        },
+        "о": {
+          "match": 2,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        1,
+        3,
+        8,
+        12,
+        13,
+        15,
+        19,
+        22,
+        28,
+        29,
+        32,
+        36,
+        38,
+        43,
+        45,
+        49,
+        51,
+        56,
+        61
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "d8d4c4f468eaed5b370c4c6be6c367151c3f2e771bb683721ef122bf7d8aeb6b",
+      "mouthEdgeRms": 62.7084,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6807
+    },
+    {
+      "model": "lead-m80",
+      "portraitId": "marko-1",
+      "id": "rich-marko-goodbye-01",
+      "file": "say-rich-marko-goodbye-01.mp4",
+      "baselineSHA": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+      "targetEvents": 20,
+      "matchCount": 15,
+      "denominator": 20,
+      "perPhone": {
+        "б": {
+          "match": 2,
+          "n": 3
+        },
+        "у": {
+          "match": 2,
+          "n": 6
+        },
+        "а": {
+          "match": 5,
+          "n": 5
+        },
+        "м": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 2,
+          "n": 2
+        },
+        "о": {
+          "match": 2,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        1,
+        3,
+        8,
+        12,
+        13,
+        15,
+        19,
+        22,
+        28,
+        29,
+        32,
+        36,
+        38,
+        43,
+        45,
+        49,
+        51,
+        56,
+        61
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "bc75fe529384e33692096fa5c85647d513603f9ffc95c91b0dbd0cba07785f0e",
+      "mouthEdgeRms": 62.8808,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6914
+    },
+    {
+      "model": "lead-p120",
+      "portraitId": "marko-1",
+      "id": "rich-marko-goodbye-01",
+      "file": "say-rich-marko-goodbye-01.mp4",
+      "baselineSHA": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+      "targetEvents": 20,
+      "matchCount": 13,
+      "denominator": 20,
+      "perPhone": {
+        "б": {
+          "match": 3,
+          "n": 3
+        },
+        "у": {
+          "match": 1,
+          "n": 6
+        },
+        "а": {
+          "match": 4,
+          "n": 5
+        },
+        "м": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 2,
+          "n": 2
+        },
+        "о": {
+          "match": 1,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        1,
+        3,
+        8,
+        12,
+        13,
+        15,
+        19,
+        22,
+        28,
+        29,
+        32,
+        36,
+        38,
+        43,
+        45,
+        49,
+        51,
+        56,
+        61
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "fa3aca7b7f837c15f8b71dc3c440c05e419af5a835173401532982da21a06ad5",
+      "mouthEdgeRms": 62.9591,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6979
+    },
+    {
+      "model": "lead-p40",
+      "portraitId": "marko-1",
+      "id": "rich-marko-goodbye-01",
+      "file": "say-rich-marko-goodbye-01.mp4",
+      "baselineSHA": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+      "targetEvents": 20,
+      "matchCount": 10,
+      "denominator": 20,
+      "perPhone": {
+        "б": {
+          "match": 3,
+          "n": 3
+        },
+        "у": {
+          "match": 0,
+          "n": 6
+        },
+        "а": {
+          "match": 4,
+          "n": 5
+        },
+        "м": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 2,
+          "n": 2
+        },
+        "о": {
+          "match": 0,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        1,
+        3,
+        8,
+        12,
+        13,
+        15,
+        19,
+        22,
+        28,
+        29,
+        32,
+        36,
+        38,
+        43,
+        45,
+        49,
+        51,
+        56,
+        61
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "89ad5c01d6cea3530a01142f2181507e12f1215b37c0ec7243aa76f825c0b796",
+      "mouthEdgeRms": 62.4697,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7048
+    },
+    {
+      "model": "lead-p80",
+      "portraitId": "marko-1",
+      "id": "rich-marko-goodbye-01",
+      "file": "say-rich-marko-goodbye-01.mp4",
+      "baselineSHA": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+      "targetEvents": 20,
+      "matchCount": 11,
+      "denominator": 20,
+      "perPhone": {
+        "б": {
+          "match": 3,
+          "n": 3
+        },
+        "у": {
+          "match": 0,
+          "n": 6
+        },
+        "а": {
+          "match": 3,
+          "n": 5
+        },
+        "м": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 2,
+          "n": 2
+        },
+        "о": {
+          "match": 1,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        1,
+        3,
+        8,
+        12,
+        13,
+        15,
+        19,
+        22,
+        28,
+        29,
+        32,
+        36,
+        38,
+        43,
+        45,
+        49,
+        51,
+        56,
+        61
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "8499c455d5af5c6424a0128018e0644244afd815262bc330730f790dabf399f9",
+      "mouthEdgeRms": 62.8631,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7072
+    },
+    {
+      "model": "shape-down",
+      "portraitId": "marko-1",
+      "id": "rich-marko-goodbye-01",
+      "file": "say-rich-marko-goodbye-01.mp4",
+      "baselineSHA": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+      "targetEvents": 20,
+      "matchCount": 11,
+      "denominator": 20,
+      "perPhone": {
+        "б": {
+          "match": 2,
+          "n": 3
+        },
+        "у": {
+          "match": 2,
+          "n": 6
+        },
+        "а": {
+          "match": 4,
+          "n": 5
+        },
+        "м": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 2
+        },
+        "о": {
+          "match": 1,
+          "n": 2
+        }
+      },
+      "scoredOrdinals": [
+        0,
+        1,
+        3,
+        8,
+        12,
+        13,
+        15,
+        19,
+        22,
+        28,
+        29,
+        32,
+        36,
+        38,
+        43,
+        45,
+        49,
+        51,
+        56,
+        61
+      ],
+      "scoredCandidateEvents": 20,
+      "artifactSha256": "e874d25a4c49bd5ca12615e97dc1922f868876851ec74033c74e22543921ee41",
+      "mouthEdgeRms": 63.4362,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6883
+    },
+    {
+      "model": "current",
+      "portraitId": "marko-1",
+      "id": "rich-marko-sadness-01",
+      "file": "say-rich-marko-sadness-01.mp4",
+      "baselineSHA": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+      "targetEvents": 14,
+      "matchCount": 13,
+      "denominator": 14,
+      "perPhone": {
+        "о": {
+          "match": 3,
+          "n": 3
+        },
+        "а": {
+          "match": 6,
+          "n": 6
+        },
+        "б": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        4,
+        7,
+        9,
+        10,
+        13,
+        15,
+        18,
+        22,
+        25,
+        28,
+        31,
+        32,
+        41
+      ],
+      "scoredCandidateEvents": 14,
+      "artifactSha256": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+      "mouthEdgeRms": 75.919,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7354
+    },
+    {
+      "model": "v2",
+      "portraitId": "marko-1",
+      "id": "rich-marko-sadness-01",
+      "file": "say-rich-marko-sadness-01.mp4",
+      "baselineSHA": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+      "targetEvents": 14,
+      "matchCount": 11,
+      "denominator": 14,
+      "perPhone": {
+        "о": {
+          "match": 3,
+          "n": 3
+        },
+        "а": {
+          "match": 5,
+          "n": 6
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        4,
+        7,
+        9,
+        10,
+        13,
+        15,
+        18,
+        22,
+        25,
+        28,
+        31,
+        32,
+        41
+      ],
+      "scoredCandidateEvents": 14,
+      "artifactSha256": "66c3f73af68c3aa57c145b61cbc14733030e58278e96f7c6484751a08ab13d21",
+      "mouthEdgeRms": 64.567,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7076
+    },
+    {
+      "model": "hi-center",
+      "portraitId": "marko-1",
+      "id": "rich-marko-sadness-01",
+      "file": "say-rich-marko-sadness-01.mp4",
+      "baselineSHA": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+      "targetEvents": 14,
+      "matchCount": 9,
+      "denominator": 14,
+      "perPhone": {
+        "о": {
+          "match": 3,
+          "n": 3
+        },
+        "а": {
+          "match": 4,
+          "n": 6
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "у": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        4,
+        7,
+        9,
+        10,
+        13,
+        15,
+        18,
+        22,
+        25,
+        28,
+        31,
+        32,
+        41
+      ],
+      "scoredCandidateEvents": 14,
+      "artifactSha256": "2f37c28383d58f78d49d4d4d4064faca2469e11903fc09c36304e5b512f575f6",
+      "mouthEdgeRms": 55.4424,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7104
+    },
+    {
+      "model": "hi-down",
+      "portraitId": "marko-1",
+      "id": "rich-marko-sadness-01",
+      "file": "say-rich-marko-sadness-01.mp4",
+      "baselineSHA": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+      "targetEvents": 14,
+      "matchCount": 11,
+      "denominator": 14,
+      "perPhone": {
+        "о": {
+          "match": 2,
+          "n": 3
+        },
+        "а": {
+          "match": 5,
+          "n": 6
+        },
+        "б": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        4,
+        7,
+        9,
+        10,
+        13,
+        15,
+        18,
+        22,
+        25,
+        28,
+        31,
+        32,
+        41
+      ],
+      "scoredCandidateEvents": 14,
+      "artifactSha256": "caaf2117677f62dd57da14d9fd538e38253c63500b1f33abcae819fb08ee1b8f",
+      "mouthEdgeRms": 58.8632,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6835
+    },
+    {
+      "model": "hi-up",
+      "portraitId": "marko-1",
+      "id": "rich-marko-sadness-01",
+      "file": "say-rich-marko-sadness-01.mp4",
+      "baselineSHA": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+      "targetEvents": 14,
+      "matchCount": 10,
+      "denominator": 14,
+      "perPhone": {
+        "о": {
+          "match": 3,
+          "n": 3
+        },
+        "а": {
+          "match": 5,
+          "n": 6
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "м": {
+          "match": 0,
+          "n": 1
+        },
+        "у": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        4,
+        7,
+        9,
+        10,
+        13,
+        15,
+        18,
+        22,
+        25,
+        28,
+        31,
+        32,
+        41
+      ],
+      "scoredCandidateEvents": 14,
+      "artifactSha256": "cafa94d76219b93e2c74910c9d33735943abe6a03de56eb3cd5122bb8681df25",
+      "mouthEdgeRms": 56.9594,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7003
+    },
+    {
+      "model": "lead-m120",
+      "portraitId": "marko-1",
+      "id": "rich-marko-sadness-01",
+      "file": "say-rich-marko-sadness-01.mp4",
+      "baselineSHA": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+      "targetEvents": 14,
+      "matchCount": 10,
+      "denominator": 14,
+      "perPhone": {
+        "о": {
+          "match": 3,
+          "n": 3
+        },
+        "а": {
+          "match": 4,
+          "n": 6
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        4,
+        7,
+        9,
+        10,
+        13,
+        15,
+        18,
+        22,
+        25,
+        28,
+        31,
+        32,
+        41
+      ],
+      "scoredCandidateEvents": 14,
+      "artifactSha256": "68852f99fe4eb4cb100bd3fd11799104d642446dbe3850cf5826a2e3368e629e",
+      "mouthEdgeRms": 64.8447,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.723
+    },
+    {
+      "model": "lead-m40",
+      "portraitId": "marko-1",
+      "id": "rich-marko-sadness-01",
+      "file": "say-rich-marko-sadness-01.mp4",
+      "baselineSHA": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+      "targetEvents": 14,
+      "matchCount": 14,
+      "denominator": 14,
+      "perPhone": {
+        "о": {
+          "match": 3,
+          "n": 3
+        },
+        "а": {
+          "match": 6,
+          "n": 6
+        },
+        "б": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        4,
+        7,
+        9,
+        10,
+        13,
+        15,
+        18,
+        22,
+        25,
+        28,
+        31,
+        32,
+        41
+      ],
+      "scoredCandidateEvents": 14,
+      "artifactSha256": "6fef6c1e9484b85227817ee90e61c2579945d0358e3778b5b18d231a340ece1e",
+      "mouthEdgeRms": 64.9748,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7053
+    },
+    {
+      "model": "lead-m80",
+      "portraitId": "marko-1",
+      "id": "rich-marko-sadness-01",
+      "file": "say-rich-marko-sadness-01.mp4",
+      "baselineSHA": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+      "targetEvents": 14,
+      "matchCount": 13,
+      "denominator": 14,
+      "perPhone": {
+        "о": {
+          "match": 3,
+          "n": 3
+        },
+        "а": {
+          "match": 5,
+          "n": 6
+        },
+        "б": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 1,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        4,
+        7,
+        9,
+        10,
+        13,
+        15,
+        18,
+        22,
+        25,
+        28,
+        31,
+        32,
+        41
+      ],
+      "scoredCandidateEvents": 14,
+      "artifactSha256": "dffb90e8f0a0b95451708b280d267f118a5d939029589a8e49e01031af590656",
+      "mouthEdgeRms": 64.9968,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7062
+    },
+    {
+      "model": "lead-p120",
+      "portraitId": "marko-1",
+      "id": "rich-marko-sadness-01",
+      "file": "say-rich-marko-sadness-01.mp4",
+      "baselineSHA": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+      "targetEvents": 14,
+      "matchCount": 10,
+      "denominator": 14,
+      "perPhone": {
+        "о": {
+          "match": 3,
+          "n": 3
+        },
+        "а": {
+          "match": 4,
+          "n": 6
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        4,
+        7,
+        9,
+        10,
+        13,
+        15,
+        18,
+        22,
+        25,
+        28,
+        31,
+        32,
+        41
+      ],
+      "scoredCandidateEvents": 14,
+      "artifactSha256": "0a9083bac2d2e1f2cd76a40bbb2a968120f9fc4b9e6679dac8736a1bec8975c3",
+      "mouthEdgeRms": 64.9888,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7046
+    },
+    {
+      "model": "lead-p40",
+      "portraitId": "marko-1",
+      "id": "rich-marko-sadness-01",
+      "file": "say-rich-marko-sadness-01.mp4",
+      "baselineSHA": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+      "targetEvents": 14,
+      "matchCount": 9,
+      "denominator": 14,
+      "perPhone": {
+        "о": {
+          "match": 2,
+          "n": 3
+        },
+        "а": {
+          "match": 5,
+          "n": 6
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 0,
+          "n": 1
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        4,
+        7,
+        9,
+        10,
+        13,
+        15,
+        18,
+        22,
+        25,
+        28,
+        31,
+        32,
+        41
+      ],
+      "scoredCandidateEvents": 14,
+      "artifactSha256": "6943711550d83aa870bccbff2e29cab60c3f9b60dd25b164912a680928eb0f26",
+      "mouthEdgeRms": 64.1087,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7175
+    },
+    {
+      "model": "lead-p80",
+      "portraitId": "marko-1",
+      "id": "rich-marko-sadness-01",
+      "file": "say-rich-marko-sadness-01.mp4",
+      "baselineSHA": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+      "targetEvents": 14,
+      "matchCount": 12,
+      "denominator": 14,
+      "perPhone": {
+        "о": {
+          "match": 3,
+          "n": 3
+        },
+        "а": {
+          "match": 6,
+          "n": 6
+        },
+        "б": {
+          "match": 1,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        4,
+        7,
+        9,
+        10,
+        13,
+        15,
+        18,
+        22,
+        25,
+        28,
+        31,
+        32,
+        41
+      ],
+      "scoredCandidateEvents": 14,
+      "artifactSha256": "6041139b9761c7858be503453b76aedbbd624359e0915c30f78663d79ec22fc8",
+      "mouthEdgeRms": 64.6827,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.7031
+    },
+    {
+      "model": "shape-down",
+      "portraitId": "marko-1",
+      "id": "rich-marko-sadness-01",
+      "file": "say-rich-marko-sadness-01.mp4",
+      "baselineSHA": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+      "targetEvents": 14,
+      "matchCount": 12,
+      "denominator": 14,
+      "perPhone": {
+        "о": {
+          "match": 3,
+          "n": 3
+        },
+        "а": {
+          "match": 5,
+          "n": 6
+        },
+        "б": {
+          "match": 2,
+          "n": 2
+        },
+        "п": {
+          "match": 1,
+          "n": 1
+        },
+        "м": {
+          "match": 1,
+          "n": 1
+        },
+        "у": {
+          "match": 0,
+          "n": 1
+        }
+      },
+      "scoredOrdinals": [
+        2,
+        4,
+        7,
+        9,
+        10,
+        13,
+        15,
+        18,
+        22,
+        25,
+        28,
+        31,
+        32,
+        41
+      ],
+      "scoredCandidateEvents": 14,
+      "artifactSha256": "5c2ebed11f11542d4693002ef799ebc6b04db1fde3bd35e4398af6337380837e",
+      "mouthEdgeRms": 63.9965,
+      "brightLowChromaEdgeRms": null,
+      "brightLowChromaFrames": 0,
+      "skinTemporalHpP95": 1.6869
+    }
+  ]
+}
