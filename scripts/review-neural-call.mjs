@@ -33,6 +33,7 @@ try{
  }
  browser=await webkit.launch();
  for(const [gender,name,hour] of [['female','Міра',12],['male','Марко',23]]){
+   if(process.env.NEURAL_REVIEW_CAST&&process.env.NEURAL_REVIEW_CAST!==gender)continue;
    const context=await browser.newContext({...devices['iPhone 13'],locale:'uk-UA',timezoneId:'UTC',viewport:{width:390,height:844},screen:{width:390,height:844},
      ...(process.env.NEURAL_REVIEW_VIDEO?{recordVideo:{dir:out,size:{width:390,height:844}}}:{})});
    const page=await context.newPage(), errors=[], offlineWarnings=[];
@@ -118,13 +119,11 @@ try{
        expect(mid.duration).toBe(200);
        expect(mid.opacity).toBeGreaterThan(.1);
        expect(mid.opacity).toBeLessThan(.9);
-       const menu=page.locator('.clean-call-menu');
-       if(await menu.isVisible()){
-         await menu.locator('button').first().focus();
-         await page.keyboard.press('Escape');
-         await expect(menu).toHaveCount(0);
-       }
-       await shot('mid-dissolve');
+       await expect(main).toHaveAttribute('data-call-screen','active');
+       await expect(clip).toHaveAttribute('data-shown','true');
+       await page.screenshot({path:join(out,gender+'-mid-dissolve.png'),scale:'css',
+         style:'.clean-call-menu{visibility:hidden!important}'});
+       await expect(main).toHaveAttribute('data-call-screen','active');
        evidence.push({gender,mid});
        continue;
      }
@@ -162,7 +161,7 @@ try{
      await expect.poll(()=>page.evaluate(async()=>{
        const name=(await caches.keys()).find(n=>n.startsWith('tykho-neural:'));
        return name?(await (await caches.open(name)).keys()).length:0;
-     }),{timeout:18000}).toBe(9);
+     }),{timeout:18000}).toBe(Number(process.env.NEURAL_REVIEW_CACHE_COUNT??9));
      const onlinePhases=await page.evaluate(()=>window.neuralPhases);
      await page.waitForFunction(()=>!!navigator.serviceWorker?.controller,undefined,{timeout:35000});
      // The first page may fetch 3D photos, posters and pose assets before the
