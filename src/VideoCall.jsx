@@ -538,7 +538,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    // Keep text available when muted. No private speech is sent without pairing.
    if(!audioAllowed.current||isCallMuted(outputRef.current))return;
    const fallback=()=>speakLocal(text,lang,{waitFor,allowNeural:false});
-   if(allowNeural&&waitFor){
+   // Keep the original Rocketbox waitFor on the controller: Piper must
+   // start producing PCM while the old cached acknowledgment is playing.
+   if(neuralEnabled&&allowNeural&&waitFor){
      const owner=call.current, turn=generation.current;
      void waitFor.then(()=>{if(call.current===owner&&generation.current===turn)speakLocal(text,lang);});
      return;
