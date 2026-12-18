@@ -2,7 +2,7 @@ import {createCallTurnQueue} from '../../src/ai/call-turn-queue.js';
 
 export function previewMic({onState,onWords,shouldIgnore,host=window}){
   let current, retry, wanted=false, interruptions=0;
-  const clock={now:()=>performance.now(),setTimeout,clearTimeout};
+  const clock={now:()=>performance.now(),setTimeout:(fn,ms)=>setTimeout(fn,ms),clearTimeout:id=>clearTimeout(id)};
   const queue=createCallTurnQueue(clock,text=>{if(wanted&&!shouldIgnore(text))onWords(text);});
   function detach(){
     clearTimeout(retry);queue.clear();
