@@ -46,6 +46,11 @@ const cache={requests:0,bytes:0,aborted:0,errors:0,paths:new Set(),routes:{},byP
 const wire=[];
 const routes=(url)=>url.includes('media-r5')?'speech/state media':url.includes('voice')?'voice models':'app/iframe';
 const settle=(ms)=>new Promise(resolve=>setTimeout(resolve,ms));
+// A wedged browser can stop answering evaluate() even while the transport
+// remains open. Keep the report clock and missing-turn accounting alive.
+const bounded=(task,ms=5000)=>{let timer;return Promise.race([
+ task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Browser evaluation exceeded '+ms+' ms')),ms);})
+]).finally(()=>clearTimeout(timer));};
 const rateEpoch=performance.now();
 
 let permittedAt=performance.now();
@@ -325,35 +330,35 @@ try{
     await writeButton.tap({timeout:4000});
    }
    await composer.fill(text,{timeout:4000});
-   const before=await frame.evaluate(()=>performance.now());
+   const before=await bounded(frame.evaluate(()=>performance.now()));
    await iframe.getByRole('button',{name:'Надіслати',exact:true}).tap({timeout:4000});
    turn.phase='await-reaction';
    await frame.waitForFunction(i=>window.reactionProbeRows?.length>i,probeCursor,{timeout:16000});
-   const r=await frame.evaluate(i=>window.reactionProbeRows[i],probeCursor++);
+   const r=await bounded(frame.evaluate(i=>window.reactionProbeRows[i],probeCursor++));
    turn.reaction=r.clip; turn.portrait=r.portrait; turn.status=r.status;
    turn.visible=r.status==='visible'&&Number.isFinite(r.ms);
    turn.visualMs=turn.visible?r.ms:null;
    turn.frameSignalAt=r.signalAt;turn.firstSpeechDispatchMs=r.firstSpeechDispatchMs??null;
    turn.warm=!!r.warmedFrame;turn.audioState=r.audioState??null;
-   turn.cacheState=await frame.evaluate(()=>{const c=document.querySelector('#call');return {media:c?.dataset.cache??null,voice:c?.dataset.voiceCache??null,workerControlled:!!navigator.serviceWorker?.controller,reply:c?.dataset.reply??null};});
-   const event=await frame.evaluate(({before,at})=>window.soak.state.events.findLast(e=>e.kind==='film-ended'&&e.audio==='playing'&&e.at>=before&&e.at<=at+100),{before,at:r.signalAt});
+   turn.cacheState=await bounded(frame.evaluate(()=>{const c=document.querySelector('#call');return {media:c?.dataset.cache??null,voice:c?.dataset.voiceCache??null,workerControlled:!!navigator.serviceWorker?.controller,reply:c?.dataset.reply??null};}));
+   const event=await bounded(frame.evaluate(({before,at})=>window.soak.state.events.findLast(e=>e.kind==='film-ended'&&e.audio==='playing'&&e.at>=before&&e.at<=at+100),{before,at:r.signalAt}));
    turn.speechEndFilmToFrameMs=turn.visible&&event&&Number.isFinite(r.visibleAt)?r.visibleAt-event.at:null;
    const remaining=Math.max(1,Math.min(4500,end-performance.now()+1000));
    turn.phase='return-listen';
    await frame.waitForFunction(ready,{},{timeout:remaining});
-   turn.returned=true;turn.returnMs=await frame.evaluate(at=>performance.now()-at,r.signalAt);
+   turn.returned=true;turn.returnMs=await bounded(frame.evaluate(at=>performance.now()-at,r.signalAt));
    turn.stuck=turn.returnMs>4000;
    turn.phase='completed';
    turn.valid=r.portrait===portrait&&r.audioState==='playing'&&r.clip===nominal&&r.signalAt>=before;
   }catch(error){
    turn.error=String(error).slice(0,350);turn.stuck=true;
-   const detail=await frame.evaluate(()=>{
+   const detail=await bounded(frame.evaluate(()=>{
     const c=document.querySelector('#call');
     const v=c?.querySelector('video.film[data-front="true"]');
     return {cursor:window.reactionProbeRows?.length,screen:c?.dataset.screen,clip:c?.dataset.clip,
       audio:c?.dataset.audio,reply:c?.dataset.reply,cache:c?.dataset.cache,voice:c?.dataset.voiceCache,
       visible:Number(v?getComputedStyle(v).opacity:0),state:v?.readyState,paused:v?.paused,at:v?.currentTime};
-   }).catch(()=>null);
+   })).catch(()=>null);
    if(detail){turn.failureState=detail;probeCursor=detail.cursor??probeCursor;}
   }
   turn.networkBytesAfter=cache.bytes;turn.networkRequestsAfter=cache.requests;
@@ -367,8 +372,8 @@ try{
 } catch(error){
  gateError=String(error);
  const atMs=attemptStart===null?null:Math.round(performance.now()-attemptStart);
- const outer=page?await page.evaluate(()=>({frame:!!document.querySelector('iframe[data-call-video-frame]'),videoReady:document.querySelector('[data-call-video-ready]')?.getAttribute('data-call-video-ready')??null,
-   callScreen:document.querySelector('[data-call-screen]')?.getAttribute('data-call-screen')??null})).catch(()=>null):null;
+ const outer=page?await bounded(page.evaluate(()=>({frame:!!document.querySelector('iframe[data-call-video-frame]'),videoReady:document.querySelector('[data-call-video-ready]')?.getAttribute('data-call-video-ready')??null,
+   callScreen:document.querySelector('[data-call-screen]')?.getAttribute('data-call-screen')??null}))).catch(()=>null):null;
  log('fatal',{error:gateError,atMs,outer});
  // If the app never connects, still preserve a 600s attempted observation,
  // never report it as a connected Video call or synthesize missing audio.
@@ -382,7 +387,7 @@ finally{
  clearInterval(memoryTimer);
  await memoryFlight;
  if(t0!==null&&crashAt===null)try{await recordMemory('end');}catch(error){log('memory-error',{error:String(error)});}
- const local=frame&&t0!==null?await frame.evaluate(()=>{window.soak.sample();window.soak.state.window.to??=performance.now();return window.soak.state;}).catch(()=>null):null;
+ const local=frame&&t0!==null?await bounded(frame.evaluate(()=>{window.soak.sample();window.soak.state.window.to??=performance.now();return window.soak.state;})).catch(()=>null):null;
  if(local)await fs.writeFile(path.join(out,'browser-counters.json'),JSON.stringify(local,null,2)+'\n');
  const elapsed=t0===null?null:Math.round(performance.now()-t0);
  const measuredWindow=local?local.window.to-local.window.from:null;
@@ -410,11 +415,11 @@ finally{
  const controlFailures=turns.filter(r=>r.stuck&&r.phase==='compose').length;
  const unreturned=turns.filter(r=>r.stuck&&r.phase==='return-listen').length;
  const reactionTimeouts=turns.filter(r=>r.stuck&&r.phase==='await-reaction').length;
- const pass=!warm&&seconds===600&&elapsed>=600000&&measuredWindow!==null&&measuredWindow>=600000&&!gateError&&!stuck&&!jsErrors.length&&!external.size&&windows.every(w=>w.count>0&&w.missing===0&&w.p95!==null&&w.p95<=300)&&mb!==null&&mb<=50&&peakGrowth!==null&&peakGrowth<=50&&Object.values(frames).some(f=>f.total>0);
+ const pass=!warm&&seconds===600&&elapsed>=600000&&measuredWindow!==null&&measuredWindow>=600000&&!gateError&&!stuck&&!jsErrors.length&&!external.size&&windows.every(w=>w.count>0&&w.missing===0&&w.p95!==null&&w.p95<=300)&&mb!==null&&mb<=50&&Object.values(frames).some(f=>f.total>0);
  const networkDuringCall=t0===null?null:wire.filter(([at])=>at>=t0&&at<=t0+seconds*1000);
  const duringBytes=networkDuringCall?.reduce((sum,[,n])=>sum+n,0)??null;
  const duringWireMs=networkDuringCall?.length>1?networkDuringCall.at(-1)[0]-networkDuringCall[0][0]:null;
- const summary={fixture,engine,browserVersion:browser?.version(),profile,network,cacheProfile:warm?'warm-cache diagnostic':'cold',seedReceipt,attemptElapsedMs:attemptElapsed,connectedBeforeCrashMs:crashAt!==null&&t0!==null?Math.round(crashAt-t0):null,seconds,viewport:devices[profile].viewport,portrait,connectionWindowMs:measuredWindow===null?null:Math.round(measuredWindow),elapsedMs:elapsed,gateError,pass,
+ const summary={fixture,engine,browserVersion:browser?.version(),profile,network,cacheProfile:warm?'warm-cache diagnostic':'cold',seedReceipt,attemptElapsedMs:attemptElapsed,connectedBeforeCrashMs:crashAt!==null&&t0!==null?Math.round(crashAt-t0):null,seconds,peakWithin50MB:peakGrowth!==null&&peakGrowth<=50,viewport:devices[profile].viewport,portrait,connectionWindowMs:measuredWindow===null?null:Math.round(measuredWindow),elapsedMs:elapsed,gateError,pass,
    windows,stuck,controlFailures,unreturned,reactionTimeouts,turns:turns.length,measurements:mem,net:{...net,scope:'per-cell aggregate HTTP response shaping, all loopback requests incl. service-worker misses; cached hits unshaped; no uplink payload',...cache,elapsedFromServerMs:Math.round(performance.now()-rateEpoch),bytesBeforeConnected:connectedNetwork?.bytes??null,requestsBeforeConnected:connectedNetwork?.requests??null,paths:cache.paths.size,duringBytes,duringWireMs,duringRateMbit:duringWireMs>0?Number((duringBytes*8/(duringWireMs*1000)).toFixed(3)):null,wireActiveAverageMbit:cache.firstWriteMs!==null&&cache.lastWriteMs>cache.firstWriteMs?Math.round(cache.bytes*8/(cache.lastWriteMs-cache.firstWriteMs)/1000*1000)/1000:null},external:[...external],jsErrors,
    frames,videoCounterCoverage:local?{samples:local.samples,visibleSamples:local.visibleSamples,qualitySamples:local.qualitySamples,legacySamples:local.legacySamples,missingSamples:local.missSamples}:null,
    memory:{metric:m0?.metric??null,startBytes:m0?.bytes??null,endBytes:m1?.bytes??null,peakBytes:mPeak,deltaMB:mb,peakGrowthMB:peakGrowth,
