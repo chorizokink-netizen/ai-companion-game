@@ -1,5 +1,7 @@
 {
-  "stockSource": "untouched #114 exact public Pages shell/media fixture; sampled candidate media and executable exact local digests",
+  "stockSource": "authenticated current public Pages shell/media fixture; sampled candidate media and executable exact local digests",
+  "stockBase": "92d4635ccaddb83cda7e0bb04a10a48c4567a193",
+  "stockArtifactRun": 50335046918,
   "browser": "webkit",
   "previewSha": "c91846dd37cf4581b1fac0adbcf4e3a496aa3e45fe6d7bfaf32108ce5b6724e6",
   "version": "26.0",
@@ -147,8 +149,6 @@
         "status": 200
       },
       "audio": {
-        "n": 0,
-        "h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 503
       },
       "returnedToListen": true
