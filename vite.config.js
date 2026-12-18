@@ -7,6 +7,8 @@ import {readFileSync} from 'node:fs';
 import {copyFile, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {dirname,posix,resolve} from 'node:path';
 import {createRequire} from 'node:module';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
 import {CALL_BRAIN_BACKENDS} from './src/ai/call-brain-model.mjs';
 import {splitRuntimeGrooms} from './scripts/split-runtime-grooms.mjs';
 import {makeBootPosters} from './scripts/boot-posters.mjs';
@@ -301,6 +303,18 @@ function offlineRelease() {
     }
   };
 }
+// The opt-in surface has its own entry, service worker and cache scope.
+// Build it for production without putting a single media asset in the 3D shell.
+function buildVideoMode(){
+  let config;
+  return {name:'tykho-video-mode',apply:'build',configResolved(value){config=value;},
+    async closeBundle(){
+      if(config.mode!=='production')return;
+      const script=resolve(config.root,'scripts/build-video-mode.mjs');
+      const target=resolve(config.root,config.build.outDir,'video-mode');
+      await promisify(execFile)(process.execPath,[script,target],{cwd:config.root,maxBuffer:2_000_000});
+    }};
+}
 // Add renderer switches at build time without forking TalkingHead's
 // animation, cameras, audio, or viseme implementation.
 function talkingHeadRendererOptions(){
@@ -321,7 +335,7 @@ function talkingHeadRendererOptions(){
 }
 // The public JSON is authoritative; embed it to avoid a call-start request.
 const roomLighting=JSON.parse(readFileSync(new URL('./public/backgrounds/lighting.json',import.meta.url),'utf8'));
-export default defineConfig({base:'./',define:{__CALL_BACKGROUND_LIGHTING__:JSON.stringify(roomLighting)},plugins:[talkingHeadRendererOptions(),react(),offlineRelease()],
+export default defineConfig({base:'./',define:{__CALL_BACKGROUND_LIGHTING__:JSON.stringify(roomLighting)},plugins:[talkingHeadRendererOptions(),react(),offlineRelease(),buildVideoMode()],
   worker:{format:'es',rollupOptions:{output:{inlineDynamicImports:true,assetFileNames(asset){
     // ORT embeds a fallback URL to this same binary. Reuse its lazy runtime
     // path instead of quietly adding a second 21 MB file to the PWA shell.

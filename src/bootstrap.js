@@ -4,6 +4,7 @@ import {registerPwa} from './pwa.js';
 import {isNightCall} from './night-call.js';
 import {callOptions,isCallMuted,readCallOutput} from './call-experience.js';
 import {isIPhoneHomeScreen} from './incoming-call.js';
+import {callVideoPortrait,callVideoStorage,readCallVideoOverride,readCallVideoPrefs,webCallVideoAvailable} from './call-video-mode.js';
 
 const copy={
   uk:['Як на пристрої','Мова інтерфейсу','ПЕРЕД ТИМ ЯК УВІЙТИ','Тихий вечір починається тут.','Відеорозмова з віртуальним компаньйоном. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.','Мені є 18','Мені немає 18','Гру можна відкрити, лише якщо тобі є 18 років.','Завантажуємо 3D-сцену','Оновлено','Не вдалося завантажити гру. Онови сторінку.'],
@@ -34,9 +35,10 @@ async function start(){
   const previous=read('avatar',null);
   const {rocketbox,language}=callOptions(location.search);
   const saved=previous?{gender:previous.gender==='male'?'male':'female',hair:previous.gender==='male'?'crop':'bob',outfit:'sport',rocketbox}:null;
+  const videoChosen=!!(saved&&language==='uk'&&webCallVideoAvailable()&&callVideoPortrait(readCallVideoPrefs(callVideoStorage()),readCallVideoOverride(location.search),saved.gender));
   // Start the worker before React, selection and Answer, after age consent.
   // Rocketbox gets the cold network first; the worker can still use a cached graph.
-  if(isIPhoneHomeScreen()&&!isCallMuted(readCallOutput(window.localStorage)))
+  if(!videoChosen&&isIPhoneHomeScreen()&&!isCallMuted(readCallOutput(window.localStorage)))
     void import('./ai/local-piper.js').then(voice=>voice.prepareIncomingPiper(saved?.gender,language,{cacheOnly:rocketbox}),()=>{});
   const portrait=$('entry-portrait');
   const posterAvatar=saved??{rocketbox};
@@ -44,10 +46,10 @@ async function start(){
   const src=saved?savedWardrobePortrait(saved):portraitSource(posterAvatar);
   portrait.style.backgroundImage=posterBackdrop(src,posterAvatar).style?.backgroundImage??'';
   portrait.src=src;
-  preloadSelection(saved);
+  if(!videoChosen)preloadSelection(saved);
   stopPwa();
   // Start evaluating the engine in parallel with React for returning callers.
-  if(saved)void import('./TalkingHeadScene.jsx').then(scene=>scene.warmCallAvatar(saved.gender,rocketbox),()=>{});
+  if(saved&&!videoChosen)void import('./TalkingHeadScene.jsx').then(scene=>scene.warmCallAvatar(saved.gender,rocketbox),()=>{});
   try{const entry=await import('./main.jsx');performance.mark('tykho:main-ready');entry.mountGame()}
   catch{const status=$('entry-loading');status.dataset.failed='';status.textContent=c[10]}
 }

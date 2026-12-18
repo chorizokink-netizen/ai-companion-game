@@ -14,6 +14,8 @@ import {callOptions,isCallMuted,readCallOutput} from './call-experience.js';
 import {translate} from './ui/copy.js';
 import {personaFor} from '../shared/persona.mjs';
 import {VideoCall} from './VideoCall.jsx';
+import {CallVideoOptions,CallVideoSettings,EmbeddedVideoCall} from './CallVideoMode.jsx';
+import {callVideoPortrait,callVideoStorage,callVideoUrl,readCallVideoOverride,readCallVideoPrefs,saveCallVideoPrefs,validVideoFace,wantsCallVideo,webCallVideoAvailable} from './call-video-mode.js';
 import {IncomingCall} from './IncomingCall.jsx';
 import {declineLine,isIPhoneHomeScreen} from './incoming-call.js';
 import miraDecline from './media/mira-decline-uk.mp3?url&no-inline';
@@ -31,7 +33,14 @@ function selected(gender,language,rocketbox){
 }
 function App(){
  const prefs=preferences(read('preferences',{}));
- const {language:lang,rocketbox}=callOptions(location.search);
+ const {language:lang,rocketbox:defaultRocketbox}=callOptions(location.search);
+ const videoAvailable=lang==='uk'&&webCallVideoAvailable();
+ const [videoPrefs,setVideoPrefs]=useState(()=>videoAvailable?readCallVideoPrefs(callVideoStorage()):null);
+ const [videoOverride,setVideoOverride]=useState(()=>readCallVideoOverride(location.search));
+ const [videoBlocked,setVideoBlocked]=useState(false);
+ const [videoSettings,setVideoSettings]=useState(false);
+ const videoOn=videoAvailable&&wantsCallVideo(videoPrefs,videoOverride);
+ const rocketbox=defaultRocketbox||videoOn;
  const saved=read('avatar',null);
  const [gender,setGender]=useState(()=>['female','male'].includes(saved?.gender)?saved.gender:null);
  const [denied,setDenied]=useState(()=>read('ageDenied',false));
@@ -40,6 +49,39 @@ function App(){
  const [incoming,setIncoming]=useState(isIPhoneHomeScreen);
  const [declined,setDeclined]=useState(null);
  const declineAudio=useRef(null);
+ const showVideoSettings=useCallback(()=>setVideoSettings(true),[]);
+ const closeVideoSettings=useCallback(()=>setVideoSettings(false),[]);
+ const fallbackToRocketbox=useCallback(()=>{
+   setVideoBlocked(true);setIncoming(false);setVideoSettings(false);
+ },[]);
+ const face=videoOn?callVideoPortrait(videoPrefs,videoOverride,gender,videoBlocked):'';
+ const frameUrl=face?callVideoUrl(face,import.meta.env.BASE_URL,document.baseURI,location.origin):null;
+ useEffect(()=>{
+   // A bad or unsupported URL must never strand a chosen face or sync it to
+   // another origin. Without the user's explicit choice no URL is attempted.
+   if(face&&!frameUrl)fallbackToRocketbox();
+ },[face,frameUrl?.href,fallbackToRocketbox]);
+ function changeVideoMode(enabled){
+   setVideoPrefs(previous=>saveCallVideoPrefs(callVideoStorage(),{...previous,enabled}));
+   if(videoOverride!==null){
+     // Apply this explicit UI action over an old launch override without
+     // navigation or clearing unrelated query parameters and fragments.
+     const url=new URL(location.href);
+     url.searchParams.delete('video');
+     try{history.replaceState(history.state,'',url);}catch{}
+     setVideoOverride(null);
+   }
+   setVideoBlocked(false);
+   if(!enabled){setIncoming(false);setVideoSettings(false);}
+ }
+ function chooseVideoFace(sex,value){
+   if(sex===gender&&face&&!validVideoFace(sex,value))setIncoming(false);
+   setVideoPrefs(previous=>saveCallVideoPrefs(callVideoStorage(),
+     {...previous,faces:{...previous.faces,[sex]:validVideoFace(sex,value)}}));
+ }
+ const videoOptions=videoAvailable?<CallVideoOptions lang={lang} prefs={videoPrefs} enabled={videoOn} gender={gender} blocked={videoBlocked}
+   onMode={changeVideoMode} onFace={chooseVideoFace}/>:null;
+
  const stopDecline=useCallback(()=>{
    const audio=declineAudio.current;declineAudio.current=null;
    audio?.pause();
@@ -94,7 +136,13 @@ function App(){
          <img src={portraitSource(avatar)} alt=""/><span>{avatar.name}<ArrowRight size={17} aria-hidden="true"/></span>
        </button>})}
      </div>
-   </main>:incoming?<IncomingCall avatar={selected(gender,lang,rocketbox)} language={lang} onAnswer={answer} onReject={reject}/>:<VideoCall avatar={selected(gender,lang,rocketbox)} Room={Room} rocketbox={rocketbox} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio} initialDecline={declined} stopDecline={stopDecline}/>}
+   </main>:frameUrl?<EmbeddedVideoCall key={frameUrl.href} url={frameUrl} poster={portraitSource(selected(gender,lang,rocketbox))} lang={lang}
+     onFallback={fallbackToRocketbox} onSettings={showVideoSettings} paused={videoSettings}/>:incoming?<IncomingCall avatar={selected(gender,lang,rocketbox)} language={lang} onAnswer={answer} onReject={reject}/>:<VideoCall avatar={selected(gender,lang,rocketbox)} Room={Room} rocketbox={rocketbox} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio} initialDecline={declined} stopDecline={stopDecline}
+     videoOptions={videoOptions}/>}
+   {videoSettings&&<CallVideoSettings open={videoSettings} lang={lang} gender={gender} onClose={closeVideoSettings}
+     onCompanion={value=>{if(value!==gender&&['female','male'].includes(value)){setIncoming(false);choose(value);}}}>
+     {videoOptions}
+   </CallVideoSettings>}
    {notice&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
  </>;
 }
