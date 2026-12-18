@@ -56,6 +56,22 @@ async function buildNeuralVersion(out,version){
   })));
 }
 
+// Only reviewed, exact v4 starter replacements may differ from their v3 source.
+const lipAuditPath=new URL('../status/review/lipsync-audit/paired-clips.json',import.meta.url);
+const clipHash=/^[a-f0-9]{64}$/;
+export function v4AuditedStarterMatch(portraitId,older,newer,verdict){
+  if(!(older&&newer&&older.file===newer.file&&older.id===newer.id&&older.text===newer.text&&
+       older.durationMs===newer.durationMs&&JSON.stringify(older.tags)===JSON.stringify(newer.tags)))return false;
+  if(older.bytes===newer.bytes&&older.sha256===newer.sha256)return true;
+  return !!(verdict&&verdict.portraitId===portraitId&&verdict.id===older.id&&
+    verdict.result==='replaced'&&verdict.aacExact===true&&verdict.pairedControlOK===true&&
+    verdict.passThreshold===true&&Number.isFinite(verdict.candidateScore)&&verdict.candidateScore>=.8&&
+    verdict.candidateScore<=1&&Number.isSafeInteger(verdict.scored)&&verdict.scored>0&&
+    verdict.candidateScored===verdict.scored&&clipHash.test(older.sha256)&&clipHash.test(newer.sha256)&&
+    verdict.baselineHash===older.sha256&&verdict.candidateHash===newer.sha256&&
+    Array.isArray(older.tags));
+}
+
 export async function buildNeuralPacks(out){
   const [v1,v2,v3,v4]=await Promise.all([1,2,3,4].map(version=>buildNeuralVersion(out,version)));
   await Promise.all(portraits.filter(id=>v2[id]&&v3[id]).map(async id=>{
@@ -65,6 +81,16 @@ export async function buildNeuralPacks(out){
     guard(prior.size===current.size&&[...prior].every(([clip,text])=>current.get(clip)===text),
       'v3 must preserve the phrase IDs and exact v2 text for '+id);
   }));
+  const replacements=Object.keys(v4).length
+    ? JSON.parse(await readFile(lipAuditPath,'utf8').catch(error=>{if(error.code==='ENOENT')return '[]';throw error}))
+    : [];
+  guard(Array.isArray(replacements),'invalid lip audit');
+  const verdicts=new Map();
+  for(const verdict of replacements)if(verdict?.result==='replaced'){
+    const k=verdict.portraitId+'/'+verdict.id;
+    guard(!verdicts.has(k),'duplicate lip audit clip '+k);
+    verdicts.set(k,verdict);
+  }
   await Promise.all(portraits.filter(id=>v4[id]).map(async id=>{
     guard(v3[id],'v4 requires the verified v3 starter for '+id);
     const read=async version=>JSON.parse(await readFile(resolve(out,'neural-packs/v'+version,id,'manifest.json'),'utf8'));
@@ -73,8 +99,8 @@ export async function buildNeuralPacks(out){
       older.id===newer.id&&older.text===newer.text&&JSON.stringify(older.tags)===JSON.stringify(newer.tags)&&
       older.durationMs===newer.durationMs;
     guard(prior.phrases.length===23&&states.every(key=>same(prior.assets[key],current.assets[key]))&&
-      prior.phrases.every((entry,index)=>same(entry,current.phrases[index])),
-      'v4 must preserve the order, text and media of the v3 starter for '+id);
+      prior.phrases.every((entry,index)=>v4AuditedStarterMatch(id,entry,current.phrases[index],verdicts.get(id+'/'+entry.id))),
+      'v4 must preserve the order, text and unaudited media of the v3 starter for '+id);
   }));
   return {v1,v2,v3,v4};
 }

@@ -1,0 +1,443 @@
+{
+  "mode": "applied",
+  "allClips": 354,
+  "baseline": {
+    "silent": 36,
+    "retry": 279,
+    "pass": 33,
+    "not-scored": 6
+  },
+  "final": {
+    "silent": 36,
+    "pass": 97,
+    "not-scored": 6,
+    "retry": 215
+  },
+  "candidateResults": {
+    "not-retried": 75,
+    "replaced": 64,
+    "kept-original": 215
+  },
+  "budgetWithValidatedCandidates": {
+    "marko-1": {
+      "startupBytes": 5237529,
+      "totalBytes": 21566517
+    },
+    "marko-2": {
+      "startupBytes": 5577613,
+      "totalBytes": 21713065
+    },
+    "marko-3": {
+      "startupBytes": 5574678,
+      "totalBytes": 23466174
+    },
+    "mira-1": {
+      "startupBytes": 4688057,
+      "totalBytes": 16247960
+    },
+    "mira-2": {
+      "startupBytes": 4895434,
+      "totalBytes": 16074519
+    },
+    "mira-3": {
+      "startupBytes": 4283164,
+      "totalBytes": 16018939
+    }
+  },
+  "byPortraitBefore": {
+    "mira-1": {
+      "м": {
+        "target": 56,
+        "scored": 56,
+        "matched": 8
+      },
+      "п": {
+        "target": 34,
+        "scored": 34,
+        "matched": 4
+      },
+      "б": {
+        "target": 42,
+        "scored": 42,
+        "matched": 10
+      },
+      "о": {
+        "target": 164,
+        "scored": 164,
+        "matched": 6
+      },
+      "у": {
+        "target": 81,
+        "scored": 81,
+        "matched": 3
+      },
+      "а": {
+        "target": 163,
+        "scored": 163,
+        "matched": 137
+      }
+    },
+    "mira-2": {
+      "м": {
+        "target": 56,
+        "scored": 56,
+        "matched": 14
+      },
+      "п": {
+        "target": 34,
+        "scored": 34,
+        "matched": 4
+      },
+      "б": {
+        "target": 42,
+        "scored": 42,
+        "matched": 12
+      },
+      "о": {
+        "target": 164,
+        "scored": 164,
+        "matched": 7
+      },
+      "у": {
+        "target": 81,
+        "scored": 81,
+        "matched": 0
+      },
+      "а": {
+        "target": 163,
+        "scored": 163,
+        "matched": 109
+      }
+    },
+    "mira-3": {
+      "м": {
+        "target": 56,
+        "scored": 56,
+        "matched": 17
+      },
+      "п": {
+        "target": 34,
+        "scored": 34,
+        "matched": 16
+      },
+      "б": {
+        "target": 42,
+        "scored": 42,
+        "matched": 19
+      },
+      "о": {
+        "target": 164,
+        "scored": 164,
+        "matched": 6
+      },
+      "у": {
+        "target": 81,
+        "scored": 81,
+        "matched": 1
+      },
+      "а": {
+        "target": 163,
+        "scored": 163,
+        "matched": 138
+      }
+    },
+    "marko-1": {
+      "м": {
+        "target": 53,
+        "scored": 53,
+        "matched": 34
+      },
+      "п": {
+        "target": 50,
+        "scored": 50,
+        "matched": 32
+      },
+      "б": {
+        "target": 44,
+        "scored": 44,
+        "matched": 31
+      },
+      "о": {
+        "target": 178,
+        "scored": 178,
+        "matched": 54
+      },
+      "у": {
+        "target": 102,
+        "scored": 102,
+        "matched": 28
+      },
+      "а": {
+        "target": 193,
+        "scored": 193,
+        "matched": 139
+      }
+    },
+    "marko-2": {
+      "м": {
+        "target": 53,
+        "scored": 53,
+        "matched": 45
+      },
+      "п": {
+        "target": 50,
+        "scored": 50,
+        "matched": 45
+      },
+      "б": {
+        "target": 44,
+        "scored": 44,
+        "matched": 37
+      },
+      "о": {
+        "target": 178,
+        "scored": 178,
+        "matched": 17
+      },
+      "у": {
+        "target": 102,
+        "scored": 102,
+        "matched": 8
+      },
+      "а": {
+        "target": 193,
+        "scored": 193,
+        "matched": 131
+      }
+    },
+    "marko-3": {
+      "м": {
+        "target": 53,
+        "scored": 53,
+        "matched": 24
+      },
+      "п": {
+        "target": 50,
+        "scored": 50,
+        "matched": 26
+      },
+      "б": {
+        "target": 44,
+        "scored": 44,
+        "matched": 28
+      },
+      "о": {
+        "target": 178,
+        "scored": 178,
+        "matched": 32
+      },
+      "у": {
+        "target": 102,
+        "scored": 102,
+        "matched": 18
+      },
+      "а": {
+        "target": 193,
+        "scored": 193,
+        "matched": 157
+      }
+    }
+  },
+  "byPortraitAfter": {
+    "mira-1": {
+      "м": {
+        "target": 56,
+        "scored": 56,
+        "matched": 15
+      },
+      "п": {
+        "target": 34,
+        "scored": 34,
+        "matched": 9
+      },
+      "б": {
+        "target": 42,
+        "scored": 42,
+        "matched": 18
+      },
+      "о": {
+        "target": 164,
+        "scored": 164,
+        "matched": 18
+      },
+      "у": {
+        "target": 81,
+        "scored": 81,
+        "matched": 12
+      },
+      "а": {
+        "target": 163,
+        "scored": 163,
+        "matched": 138
+      }
+    },
+    "mira-2": {
+      "м": {
+        "target": 56,
+        "scored": 56,
+        "matched": 18
+      },
+      "п": {
+        "target": 34,
+        "scored": 34,
+        "matched": 5
+      },
+      "б": {
+        "target": 42,
+        "scored": 42,
+        "matched": 12
+      },
+      "о": {
+        "target": 164,
+        "scored": 164,
+        "matched": 11
+      },
+      "у": {
+        "target": 81,
+        "scored": 81,
+        "matched": 3
+      },
+      "а": {
+        "target": 163,
+        "scored": 163,
+        "matched": 116
+      }
+    },
+    "mira-3": {
+      "м": {
+        "target": 56,
+        "scored": 56,
+        "matched": 21
+      },
+      "п": {
+        "target": 34,
+        "scored": 34,
+        "matched": 21
+      },
+      "б": {
+        "target": 42,
+        "scored": 42,
+        "matched": 26
+      },
+      "о": {
+        "target": 164,
+        "scored": 164,
+        "matched": 28
+      },
+      "у": {
+        "target": 81,
+        "scored": 81,
+        "matched": 16
+      },
+      "а": {
+        "target": 163,
+        "scored": 163,
+        "matched": 142
+      }
+    },
+    "marko-1": {
+      "м": {
+        "target": 53,
+        "scored": 53,
+        "matched": 38
+      },
+      "п": {
+        "target": 50,
+        "scored": 50,
+        "matched": 39
+      },
+      "б": {
+        "target": 44,
+        "scored": 44,
+        "matched": 33
+      },
+      "о": {
+        "target": 178,
+        "scored": 178,
+        "matched": 80
+      },
+      "у": {
+        "target": 102,
+        "scored": 102,
+        "matched": 39
+      },
+      "а": {
+        "target": 193,
+        "scored": 193,
+        "matched": 165
+      }
+    },
+    "marko-2": {
+      "м": {
+        "target": 53,
+        "scored": 53,
+        "matched": 46
+      },
+      "п": {
+        "target": 50,
+        "scored": 50,
+        "matched": 46
+      },
+      "б": {
+        "target": 44,
+        "scored": 44,
+        "matched": 38
+      },
+      "о": {
+        "target": 178,
+        "scored": 178,
+        "matched": 30
+      },
+      "у": {
+        "target": 102,
+        "scored": 102,
+        "matched": 23
+      },
+      "а": {
+        "target": 193,
+        "scored": 193,
+        "matched": 139
+      }
+    },
+    "marko-3": {
+      "м": {
+        "target": 53,
+        "scored": 53,
+        "matched": 24
+      },
+      "п": {
+        "target": 50,
+        "scored": 50,
+        "matched": 27
+      },
+      "б": {
+        "target": 44,
+        "scored": 44,
+        "matched": 31
+      },
+      "о": {
+        "target": 178,
+        "scored": 178,
+        "matched": 38
+      },
+      "у": {
+        "target": 102,
+        "scored": 102,
+        "matched": 24
+      },
+      "а": {
+        "target": 193,
+        "scored": 193,
+        "matched": 165
+      }
+    }
+  },
+  "mfaVoicedClips": 318,
+  "targetCount": 3480,
+  "baselineMatched": 1397,
+  "baselineScored": 3480,
+  "finalMatched": 1654,
+  "finalScored": 3480,
+  "controlMatched": 552,
+  "controlScored": 3480
+}
