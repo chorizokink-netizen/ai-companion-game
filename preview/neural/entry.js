@@ -113,11 +113,17 @@ async function gameSelfie(s,signal){
     if(signal?.aborted||session!==s)return null;
     try{
       const response=await cached(selfieUrl(files[index]),{signal});
-      const blob=await response.blob();
-      if(blob.type!=='image/jpeg'||blob.size<1024||blob.size>videoSelfieMaxBytes)continue;
+      if(response.headers.get('content-type')?.split(';',1)[0]!=='image/jpeg')continue;
+      // WebKit can read a cached Response as bytes offline, but may reject
+      // I/O on the Blob backed by its cache. Only the small offline stills
+      // take this byte path; online thumbnails still use object URLs.
+      const bytes=navigator.onLine===false?new Uint8Array(await response.arrayBuffer()):null;
+      const blob=bytes?null:await response.blob();
+      const size=bytes?.length??blob.size;
+      if(size<1024||size>videoSelfieMaxBytes||(blob&&blob.type!=='image/jpeg'))continue;
       if(signal?.aborted||session!==s)return null;
       lastSelfies.set(s.id,index);
-      return blob;
+      return bytes?{bytes}:{blob};
     }catch{}
   }
   return null;

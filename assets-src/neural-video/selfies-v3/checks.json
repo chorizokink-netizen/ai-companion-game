@@ -1,0 +1,86 @@
+{
+  "version": 3,
+  "metric": "OpenCV SFace cosine",
+  "referenceFiles": {
+    "mira-1": "4dd746778ec70f8e1c6633fd21b52699df515c51fb749378c082e000515f253e",
+    "mira-2": "d06cd0cc65700a16ab01478105afda9e436079ccb2a91099d857a92ce6668b20",
+    "mira-3": "487614b69c1dc1f381bd188ec24b89d2c3e56f9c106f019c711be5161645f742",
+    "marko-1": "0e8856aad1b266c3a8043fba4482ba178431391dfd4ec497a9687943f3901ebc",
+    "marko-2": "cdd03ed132f718eece8957a573c546127f8f90d01e036f10368fd6c325b56294",
+    "marko-3": "6939e157fcb7a2cdbae9ecafa7b7a0795a6dc90b467962d58baf421541cf783e"
+  },
+  "files": {
+    "selfies-v3/mira-1/park.jpg": {
+      "cosine": 0.85641837,
+      "closestOther": 0.47929937,
+      "bytes": 59289,
+      "sha256": "d820fc41f7ffa130eca0fa776758fa771970e5b9bdb520c0cb13eefec42af560"
+    },
+    "selfies-v3/mira-1/library.jpg": {
+      "cosine": 0.86241263,
+      "closestOther": 0.52834398,
+      "bytes": 58355,
+      "sha256": "f06031452e0b35f0425ad53f45a9c2d6b6e3334870d53f9c7c19479b6318f5e7"
+    },
+    "selfies-v3/mira-2/park.jpg": {
+      "cosine": 0.84850931,
+      "closestOther": 0.41421852,
+      "bytes": 59048,
+      "sha256": "4d6fd3cef4aa80bdcfed1b6dc08e9c1051e88c45c04fa9fdd9a82e3967251e33"
+    },
+    "selfies-v3/mira-2/library.jpg": {
+      "cosine": 0.86270982,
+      "closestOther": 0.42824131,
+      "bytes": 58807,
+      "sha256": "9eb447654de9f7625e61aca162372c6ab5eaffd3ea6db4429c59c16aebedbf6f"
+    },
+    "selfies-v3/mira-3/park.jpg": {
+      "cosine": 0.74965316,
+      "closestOther": 0.53268695,
+      "bytes": 59637,
+      "sha256": "c15f26f01b2d1fb3f08dee9595c23de5c91e06485f37a364da5eb0eeea60fc2b"
+    },
+    "selfies-v3/mira-3/library.jpg": {
+      "cosine": 0.78988153,
+      "closestOther": 0.47480097,
+      "bytes": 59919,
+      "sha256": "3655ac3f25a436aaf0d682d9c6085faceaeb735e37020f5370b0777ac85e33cc"
+    },
+    "selfies-v3/marko-1/park.jpg": {
+      "cosine": 0.82796651,
+      "closestOther": 0.42179766,
+      "bytes": 59636,
+      "sha256": "8e47111d95b53a965f3dcd34fc4cef208ee6d7bdf27cd2a6731dbe344875de47"
+    },
+    "selfies-v3/marko-1/library.jpg": {
+      "cosine": 0.75276685,
+      "closestOther": 0.45953795,
+      "bytes": 57804,
+      "sha256": "debe15328fdf61d000a58737c54ace4cbb7fec2c300891aaced777989e79d14a"
+    },
+    "selfies-v3/marko-2/park.jpg": {
+      "cosine": 0.78994554,
+      "closestOther": 0.37541455,
+      "bytes": 59347,
+      "sha256": "f62a780b0abb41ccb9e0811ea49e17841190be170e5745056845584e04f63336"
+    },
+    "selfies-v3/marko-2/library.jpg": {
+      "cosine": 0.80920583,
+      "closestOther": 0.4108628,
+      "bytes": 58365,
+      "sha256": "b9cbd65df04cded33d1e2045b493d10c7263f5ac292fa51afc7802e4eb5d47a0"
+    },
+    "selfies-v3/marko-3/park.jpg": {
+      "cosine": 0.83800244,
+      "closestOther": 0.44465896,
+      "bytes": 59993,
+      "sha256": "08245ad529de8e262b78a40a88c6d45acc50c138fba39686e8362532ad600e2f"
+    },
+    "selfies-v3/marko-3/library.jpg": {
+      "cosine": 0.79330277,
+      "closestOther": 0.36231619,
+      "bytes": 58010,
+      "sha256": "4298d8f116623a9b11c8ff1093b41f232f548a89072c0fb7b06c663c0bc2d4de"
+    }
+  }
+}

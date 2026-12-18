@@ -23,8 +23,10 @@ const server=http.createServer(async(req,res)=>{
 await new Promise(r=>server.listen(Number(process.env.VIDEO_MODE_LOCAL_PORT??0),'127.0.0.1',r));
 const url=process.env.VIDEO_MODE_URL??'http://127.0.0.1:'+server.address().port+prefix;
 const rtcTest=process.env.VIDEO_MODE_RTC_TEST==='1';
-const browser=rtcTest
- ?await chromium.launch({executablePath:process.env.VIDEO_MODE_CHROMIUM??undefined,args:['--no-sandbox','--allow-loopback-in-peer-connection','--disable-features=WebRtcHideLocalIpsWithMdns']})
+const browser=rtcTest||process.env.VIDEO_MODE_BROWSER==='chromium'
+ ?await chromium.launch({executablePath:process.env.VIDEO_MODE_CHROMIUM??undefined,args:[
+   '--no-sandbox',...(rtcTest?['--allow-loopback-in-peer-connection','--disable-features=WebRtcHideLocalIpsWithMdns']:[]),
+ ]})
  :await webkit.launch(process.env.VIDEO_MODE_WEBKIT_EXECUTABLE?{executablePath:process.env.VIDEO_MODE_WEBKIT_EXECUTABLE}:{});
 const evidence={engine:browser.version(),physicalDevice:false,recognition:'browser API fixture, no real microphone',testedEntry:live?url:prefix,profiles:[]};
 const sel={frame:'iframe[data-call-video-frame]',video:'button[data-call-video-option="video"]',three:'button[data-call-video-option="3d"]',face:id=>'select[data-call-video-face="'+id+'"]'};
