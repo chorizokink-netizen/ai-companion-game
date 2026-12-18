@@ -226,8 +226,8 @@
     },
     {
       "file": "say-of-course.mp4",
-      "bytes": 56612,
-      "sha256": "ce64cbf335c27be60cf292d9689cc25b51788797866d3f846d2ec77831a4c2c0",
+      "bytes": 56647,
+      "sha256": "fb31509768da4be58d797575788c822e2cd89b8df94eafe081a6c1327d70d062",
       "durationMs": 1120,
       "voiced": true,
       "id": "of-course",
@@ -255,8 +255,8 @@
     },
     {
       "file": "say-great.mp4",
-      "bytes": 53549,
-      "sha256": "c2dac3e3c331fe393f7ec233c3ecec898148061a785a0d88f4241afb40d39332",
+      "bytes": 53555,
+      "sha256": "46b355594d36e2421a8c5a2562d7836717601ebeccd532a8a54e3eeb4109406b",
       "durationMs": 1040,
       "voiced": true,
       "id": "great",
