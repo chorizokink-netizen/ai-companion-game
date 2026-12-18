@@ -1,6 +1,6 @@
 # Нейровідео v4 · міміка у відеодзвінку
 
-Перший перегляд: **mira-1** і **marko-1**. Це ті самі портрети Inal; нові кліпи не замінюють файли v2/v3. Решта портретів поки без змін.
+Готові всі шість портретів. Для Міри 2–3 та Марка 2–3 використано ті самі криві виразу й налаштування рендеру, що й для схвалених Міри 1 та Марка 1. Оригінали Inal і файли v2/v3 не змінено.
 
 | Стан | Міра 1 | Марко 1 | Відмінність |
 |---|---|---|---|
@@ -16,6 +16,20 @@
 **Порівняння v3 / v4:** [Міра 1](sheets/mira-1-v3-v4.webp) · [Марко 1](sheets/marko-1-v3-v4.webp)
 
 Усі MP4: 720×1280, H.264, 25 FPS, без аудіо. Привітання і прощання тут невербальні: кивок замість помаху, бо LivePortrait анімує обличчя, а не кисті. Нижче від обличчя під час слухання додано тільки ледь помітний циклічний рух тканини. Контрольні метрики руху, розміри й час кожного кліпу: [metrics.json](metrics.json).
+
+
+## Ще чотири портрети
+
+| Портрет | Аркуш станів | Кадри в часі | MP4 |
+|---|---|---|---|
+| Міра 2 | [6 станів](sheets/mira-2.webp) | [рух](sheets/mira-2-motion.webp) | [Слухає](clips/mira-2-listen.mp4) · [Думає](clips/mira-2-think.mp4) · [Усмішка](clips/mira-2-smile.mp4) · [Співчуття](clips/mira-2-empathy.mp4) · [Привітання](clips/mira-2-hello.mp4) · [Прощання](clips/mira-2-goodbye.mp4) |
+| Міра 3 | [6 станів](sheets/mira-3.webp) | [рух](sheets/mira-3-motion.webp) | [Слухає](clips/mira-3-listen.mp4) · [Думає](clips/mira-3-think.mp4) · [Усмішка](clips/mira-3-smile.mp4) · [Співчуття](clips/mira-3-empathy.mp4) · [Привітання](clips/mira-3-hello.mp4) · [Прощання](clips/mira-3-goodbye.mp4) |
+| Марко 2 | [6 станів](sheets/marko-2.webp) | [рух](sheets/marko-2-motion.webp) | [Слухає](clips/marko-2-listen.mp4) · [Думає](clips/marko-2-think.mp4) · [Усмішка](clips/marko-2-smile.mp4) · [Співчуття](clips/marko-2-empathy.mp4) · [Привітання](clips/marko-2-hello.mp4) · [Прощання](clips/marko-2-goodbye.mp4) |
+| Марко 3 | [6 станів](sheets/marko-3.webp) | [рух](sheets/marko-3-motion.webp) | [Слухає](clips/marko-3-listen.mp4) · [Думає](clips/marko-3-think.mp4) · [Усмішка](clips/marko-3-smile.mp4) · [Співчуття](clips/marko-3-empathy.mp4) · [Привітання](clips/marko-3-hello.mp4) · [Прощання](clips/marko-3-goodbye.mp4) |
+
+Павлу для інтеграції після [PR #105](https://github.com/chorizokink-netizen/ai-companion-game/pull/105): [карта 24 тихих кліпів](video-mode-assets.json) містить назви цільових файлів, тривалість, розмір і SHA-256; озвучені фрази Inal не замінюються.
+
+Діагностика в [metrics.json](metrics.json): геометричні заміри брів доповнюють оцінку виразу там, де автоматичний бал MediaPipe не досягає порога; контрольні кадри перевірено окремо.
 
 ## Як зроблено
 

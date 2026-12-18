@@ -1,0 +1,207 @@
+{
+  "width": 720,
+  "height": 1280,
+  "fps": 25,
+  "portraits": {
+    "mira-2": {
+      "listen": {
+        "file": "state-listen.mp4",
+        "reviewSource": "clips/mira-2-listen.mp4",
+        "bytes": 1343608,
+        "sha256": "be7b333aef55556bc8ee701d934a7cd6417913260a2dc15d95a78670d4445c36",
+        "durationMs": 6800,
+        "voiced": false
+      },
+      "think": {
+        "file": "state-think.mp4",
+        "reviewSource": "clips/mira-2-think.mp4",
+        "bytes": 506596,
+        "sha256": "97bf5acc6f07a075ae50e190e0f758f9e1e97f17b4614c8d7d7c620762ccfe37",
+        "durationMs": 1680,
+        "voiced": false
+      },
+      "smile": {
+        "file": "state-smile.mp4",
+        "reviewSource": "clips/mira-2-smile.mp4",
+        "bytes": 411148,
+        "sha256": "d7b7ec1a9f8c9d550e8c5e2b454b162a18338a9a3911382c732d2a8514d44e59",
+        "durationMs": 2040,
+        "voiced": false
+      },
+      "empathy": {
+        "file": "state-empathy.mp4",
+        "reviewSource": "clips/mira-2-empathy.mp4",
+        "bytes": 591586,
+        "sha256": "630ffced78e148fb38c4e6be746b7f39c385881990bddd2cf1614404ac766159",
+        "durationMs": 2040,
+        "voiced": false
+      },
+      "greet": {
+        "file": "state-greet.mp4",
+        "reviewSource": "clips/mira-2-hello.mp4",
+        "bytes": 620914,
+        "sha256": "5a808edf7c38da185d13214282db31af82032600fd96e4db336fd36408eccc49",
+        "durationMs": 2280,
+        "voiced": false
+      },
+      "farewell": {
+        "file": "state-farewell.mp4",
+        "reviewSource": "clips/mira-2-goodbye.mp4",
+        "bytes": 779653,
+        "sha256": "b7338d7021d344703abe3a57ee12971ecc8914befd144e2a631282bb05355c4e",
+        "durationMs": 2320,
+        "voiced": false
+      }
+    },
+    "mira-3": {
+      "listen": {
+        "file": "state-listen.mp4",
+        "reviewSource": "clips/mira-3-listen.mp4",
+        "bytes": 737362,
+        "sha256": "b9b49a4646669fc39610797c2616c7d582f1e140f3f1deb18685ce632e77a20d",
+        "durationMs": 6800,
+        "voiced": false
+      },
+      "think": {
+        "file": "state-think.mp4",
+        "reviewSource": "clips/mira-3-think.mp4",
+        "bytes": 320490,
+        "sha256": "eac25e1293e7369e46eeaa214d78d1ab33e62dcb6440f4a911cde8e976f0eee1",
+        "durationMs": 1680,
+        "voiced": false
+      },
+      "smile": {
+        "file": "state-smile.mp4",
+        "reviewSource": "clips/mira-3-smile.mp4",
+        "bytes": 256769,
+        "sha256": "4913f313bfc5dbc24bc99bf6758c762fa641bff6859ad912a7572098033f8675",
+        "durationMs": 2040,
+        "voiced": false
+      },
+      "empathy": {
+        "file": "state-empathy.mp4",
+        "reviewSource": "clips/mira-3-empathy.mp4",
+        "bytes": 366231,
+        "sha256": "90fa2132173bd846f2158b9e934bd6f70b860b0894b65a0252b4d246c781c405",
+        "durationMs": 2040,
+        "voiced": false
+      },
+      "greet": {
+        "file": "state-greet.mp4",
+        "reviewSource": "clips/mira-3-hello.mp4",
+        "bytes": 374497,
+        "sha256": "6565516c0d805ac5e09b4f76c20fce72bd756e8ea7d4b9faa89fba9550fd4b9e",
+        "durationMs": 2280,
+        "voiced": false
+      },
+      "farewell": {
+        "file": "state-farewell.mp4",
+        "reviewSource": "clips/mira-3-goodbye.mp4",
+        "bytes": 475844,
+        "sha256": "c016ed3da7748d87d38d6c2e8873bb2f5d0c948bee320bbbfea79bde434d0082",
+        "durationMs": 2320,
+        "voiced": false
+      }
+    },
+    "marko-2": {
+      "listen": {
+        "file": "state-listen.mp4",
+        "reviewSource": "clips/marko-2-listen.mp4",
+        "bytes": 1091466,
+        "sha256": "922efc66ef8af5313c1656115da1594ae236c5117e455cf9f49551711e178741",
+        "durationMs": 6800,
+        "voiced": false
+      },
+      "think": {
+        "file": "state-think.mp4",
+        "reviewSource": "clips/marko-2-think.mp4",
+        "bytes": 425747,
+        "sha256": "a5d6c89534d0333d13173300050027872d08894e14a6d6d5c1b6084932b8eca7",
+        "durationMs": 1680,
+        "voiced": false
+      },
+      "smile": {
+        "file": "state-smile.mp4",
+        "reviewSource": "clips/marko-2-smile.mp4",
+        "bytes": 374803,
+        "sha256": "5325537ce9a9a78f703c6dac13486c4cd148aa0ef37c04732534c7c4a0cf8e74",
+        "durationMs": 2040,
+        "voiced": false
+      },
+      "empathy": {
+        "file": "state-empathy.mp4",
+        "reviewSource": "clips/marko-2-empathy.mp4",
+        "bytes": 454457,
+        "sha256": "7aa83bb6fdf0ac07965ef4bddafa9590705c49867b176255c09fe3d525d1e90b",
+        "durationMs": 2040,
+        "voiced": false
+      },
+      "greet": {
+        "file": "state-greet.mp4",
+        "reviewSource": "clips/marko-2-hello.mp4",
+        "bytes": 517726,
+        "sha256": "6357ac45d9e7a0893ba12031763102ab977c6f32b3c7a158be915a520ad14a9c",
+        "durationMs": 2280,
+        "voiced": false
+      },
+      "farewell": {
+        "file": "state-farewell.mp4",
+        "reviewSource": "clips/marko-2-goodbye.mp4",
+        "bytes": 580130,
+        "sha256": "8502a2786f79fe637b11485e4c79c1d7aab22d01754be2a4ee267064bdc7a5b4",
+        "durationMs": 2320,
+        "voiced": false
+      }
+    },
+    "marko-3": {
+      "listen": {
+        "file": "state-listen.mp4",
+        "reviewSource": "clips/marko-3-listen.mp4",
+        "bytes": 838418,
+        "sha256": "4d70894d489d504eb7ac2f6e0141630d779bed8cf7f754f4981eae4711ed5045",
+        "durationMs": 6800,
+        "voiced": false
+      },
+      "think": {
+        "file": "state-think.mp4",
+        "reviewSource": "clips/marko-3-think.mp4",
+        "bytes": 352186,
+        "sha256": "fea6112f6f90a16583df599d9652503b5e7d1829af920322ec02e7d18ddd2180",
+        "durationMs": 1680,
+        "voiced": false
+      },
+      "smile": {
+        "file": "state-smile.mp4",
+        "reviewSource": "clips/marko-3-smile.mp4",
+        "bytes": 302946,
+        "sha256": "ad7198e1c8a85f31c9ba48a7119c5fb5c0a8d2d84580a881412ac8efe700def7",
+        "durationMs": 2040,
+        "voiced": false
+      },
+      "empathy": {
+        "file": "state-empathy.mp4",
+        "reviewSource": "clips/marko-3-empathy.mp4",
+        "bytes": 374946,
+        "sha256": "758b267861f4e45d1a102d972819d1ad0b5bb71b1203668c67fb61586df6e071",
+        "durationMs": 2040,
+        "voiced": false
+      },
+      "greet": {
+        "file": "state-greet.mp4",
+        "reviewSource": "clips/marko-3-hello.mp4",
+        "bytes": 425833,
+        "sha256": "918d7eaf2a747aaa6d3d01d338e778a78e5fef28977e94688aadc727ac9259a7",
+        "durationMs": 2280,
+        "voiced": false
+      },
+      "farewell": {
+        "file": "state-farewell.mp4",
+        "reviewSource": "clips/marko-3-goodbye.mp4",
+        "bytes": 491385,
+        "sha256": "193afe9052dd04eb8fb1ba2c7a4923b10f2166c5598286382addfee71fedeaff",
+        "durationMs": 2320,
+        "voiced": false
+      }
+    }
+  }
+}
