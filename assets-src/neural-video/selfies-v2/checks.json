@@ -1,0 +1,182 @@
+{
+  "version": 2,
+  "metric": "OpenCV SFace cosine",
+  "referenceFiles": {
+    "mira-1": "4dd746778ec70f8e1c6633fd21b52699df515c51fb749378c082e000515f253e",
+    "mira-2": "d06cd0cc65700a16ab01478105afda9e436079ccb2a91099d857a92ce6668b20",
+    "mira-3": "487614b69c1dc1f381bd188ec24b89d2c3e56f9c106f019c711be5161645f742",
+    "marko-1": "0e8856aad1b266c3a8043fba4482ba178431391dfd4ec497a9687943f3901ebc",
+    "marko-2": "cdd03ed132f718eece8957a573c546127f8f90d01e036f10368fd6c325b56294",
+    "marko-3": "6939e157fcb7a2cdbae9ecafa7b7a0795a6dc90b467962d58baf421541cf783e"
+  },
+  "files": {
+    "selfies-v2/mira-1/kitchen.jpg": {
+      "cosine": 0.73437613,
+      "closestOther": 0.38991842,
+      "bytes": 55837,
+      "sha256": "5ca569cf5cd7505ddcb18029fe9817567473627d687f3f4272f0f5dc297bae8a",
+      "seed": 818832
+    },
+    "selfies-v2/mira-1/window.jpg": {
+      "cosine": 0.60745478,
+      "closestOther": 0.33869454,
+      "bytes": 56257,
+      "sha256": "eea4847a6fe4144bd4bb44acc929f044785620ae752b5b45572ac88e05c96489",
+      "seed": 817644
+    },
+    "selfies-v2/mira-1/street.jpg": {
+      "cosine": 0.71923578,
+      "closestOther": 0.38739821,
+      "bytes": 57508,
+      "sha256": "656f7affafdd3f5d6a1a7c8fcd4f5e89d9522dc316d089401fe2e543f785954c",
+      "seed": 817603
+    },
+    "selfies-v2/mira-1/cafe.jpg": {
+      "cosine": 0.70220917,
+      "closestOther": 0.37381938,
+      "bytes": 56876,
+      "sha256": "d48ec621efae44684ebcac2ceb99abec7b11af2ba746e3d0a04b9c0605382778",
+      "seed": 814819
+    },
+    "selfies-v2/mira-2/kitchen.jpg": {
+      "cosine": 0.72453457,
+      "closestOther": 0.3359755,
+      "bytes": 55371,
+      "sha256": "452c56b97538409e0a5e3d4f410f11e3b8e373c6e5f398b1317eb5d6164255bc",
+      "seed": 818838
+    },
+    "selfies-v2/mira-2/window.jpg": {
+      "cosine": 0.60678196,
+      "closestOther": 0.32795885,
+      "bytes": 59215,
+      "sha256": "440984b7c59087fd6997d967ef6db3b340ab494b9b1b0d68216e551c1c4e2f15",
+      "seed": 1150
+    },
+    "selfies-v2/mira-2/street.jpg": {
+      "cosine": 0.66236109,
+      "closestOther": 0.38131094,
+      "bytes": 58337,
+      "sha256": "8a37efc3a7cb2bb5ef4beeca90c72829c82c264b24c6ecafe4ca2e43958703c3",
+      "seed": 817702
+    },
+    "selfies-v2/mira-2/cafe.jpg": {
+      "cosine": 0.61604536,
+      "closestOther": 0.32548207,
+      "bytes": 59162,
+      "sha256": "cb50bd530f483e6a63076efe786de3d9414b00f0e01210760f9e66e96e57251a",
+      "seed": 1350
+    },
+    "selfies-v2/mira-3/kitchen.jpg": {
+      "cosine": 0.62026137,
+      "closestOther": 0.37895408,
+      "bytes": 58638,
+      "sha256": "f2cec68c64d0066169445f536753be81a7753d4f71d4042ad4c65b2759ec44b9",
+      "seed": 818754
+    },
+    "selfies-v2/mira-3/window.jpg": {
+      "cosine": 0.64153039,
+      "closestOther": 0.38910794,
+      "bytes": 59327,
+      "sha256": "6210b45e850513aa05ce4e3713d3498ff2dbb341cc321350356cc149d08d69ea",
+      "seed": 930000
+    },
+    "selfies-v2/mira-3/street.jpg": {
+      "cosine": 0.61763358,
+      "closestOther": 0.39683753,
+      "bytes": 59710,
+      "sha256": "a7cd45efa087d27126a0ee76acdc78bade04d8c56fd77f7bd98f49dd4b045c44",
+      "seed": 817618
+    },
+    "selfies-v2/mira-3/cafe.jpg": {
+      "cosine": 0.63624763,
+      "closestOther": 0.40578672,
+      "bytes": 58867,
+      "sha256": "00b5c98b745697cea76ab492a196848e6454fb801aa33c034e01db5fa7cd6ef0",
+      "seed": 1381
+    },
+    "selfies-v2/marko-1/kitchen.jpg": {
+      "cosine": 0.717197,
+      "closestOther": 0.41780269,
+      "bytes": 56084,
+      "sha256": "316710e9e8c8b8066595890c415c2780e1505badc0e320b0916f7d723c8b3b56",
+      "seed": 820076
+    },
+    "selfies-v2/marko-1/window.jpg": {
+      "cosine": 0.67485571,
+      "closestOther": 0.38147745,
+      "bytes": 59116,
+      "sha256": "c984d8406dede7780a5f08920aed1b639841bf32d1a74eec8e70c524cfa86fd0",
+      "seed": 818903
+    },
+    "selfies-v2/marko-1/street.jpg": {
+      "cosine": 0.62839484,
+      "closestOther": 0.39119381,
+      "bytes": 58288,
+      "sha256": "b98a3b1e43d83061df46819ec0282b38b9e30137bbae4da905a23a436a724576",
+      "seed": 818861
+    },
+    "selfies-v2/marko-1/cafe.jpg": {
+      "cosine": 0.75376076,
+      "closestOther": 0.33456942,
+      "bytes": 58139,
+      "sha256": "1c283938724d612e49c4359dfe8e6b97c45f1825c68bce240ecabf77e7438765",
+      "seed": 815720
+    },
+    "selfies-v2/marko-2/kitchen.jpg": {
+      "cosine": 0.69789577,
+      "closestOther": 0.39622626,
+      "bytes": 55685,
+      "sha256": "83e9bb310f46040c778a4efeae5b9f4ec8cc3ae44debc1c2843d076331657f1e",
+      "seed": 820086
+    },
+    "selfies-v2/marko-2/window.jpg": {
+      "cosine": 0.60397631,
+      "closestOther": 0.36465591,
+      "bytes": 57376,
+      "sha256": "766bb1bfe2753c68a28874de65d0fa80e7b7fed59dc63c9792d59434a0edd9e4",
+      "seed": 1243
+    },
+    "selfies-v2/marko-2/street.jpg": {
+      "cosine": 0.69487107,
+      "closestOther": 0.47063929,
+      "bytes": 59387,
+      "sha256": "1d22ef06a6f6d30d44012646992f1d629e607e721c4a881dce26ed614ac35dc1",
+      "seed": 819065
+    },
+    "selfies-v2/marko-2/cafe.jpg": {
+      "cosine": 0.61304331,
+      "closestOther": 0.33498788,
+      "bytes": 57193,
+      "sha256": "61d6539998ba1f062a2476b75e004c3d0f42f5369ce254db3c56df447356f1af",
+      "seed": 815826
+    },
+    "selfies-v2/marko-3/kitchen.jpg": {
+      "cosine": 0.67683887,
+      "closestOther": 0.41128287,
+      "bytes": 55305,
+      "sha256": "fc9b3161e2ff1726995930e80128d22b03be0272523ae4326f65c169fa524ed4",
+      "seed": 820095
+    },
+    "selfies-v2/marko-3/window.jpg": {
+      "cosine": 0.60692102,
+      "closestOther": 0.45508692,
+      "bytes": 55678,
+      "sha256": "0ec1cf7428db2c7ed9b1451c8834761545746c5ffc7ceaae36c6003f01749e7d",
+      "seed": 1274
+    },
+    "selfies-v2/marko-3/street.jpg": {
+      "cosine": 0.64534134,
+      "closestOther": 0.36850396,
+      "bytes": 57843,
+      "sha256": "9045c1f916f9bb5e1c3cd22bc60da00be4bcb62ba0822a7aed68ba5c9fc50da8",
+      "seed": 819072
+    },
+    "selfies-v2/marko-3/cafe.jpg": {
+      "cosine": 0.72762293,
+      "closestOther": 0.38683048,
+      "bytes": 57343,
+      "sha256": "805a40dc660b98eba80ff4cf50b47691c04af4716808c62aba0f8558583e8dac",
+      "seed": 815739
+    }
+  }
+}
