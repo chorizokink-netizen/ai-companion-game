@@ -1,5 +1,7 @@
 # Production Video mode · separate reaction baseline
 
+For release review after #110, use the [revalidated production-route runs](after-photo-main/README.md). The figures below are the earlier pre-photo measurements.
+
 This is an isolated opt-in Video-mode candidate, not a deployed production change. It does not import the V8 status-review player or change which clips, voice channels, portraits or fallback are selected.
 
 The built game opens the same-origin `video-mode/` iframe only after Video has been explicitly selected. Its prebuilt player uses the signed pack and has its own double-buffered CSS swaps. The existing silent reaction is dispatched after the actual speech path (cached, Piper or paired PC) finishes; preserving that placement is essential. The signed Leonid reaction states are currently used on Mira-1 and Marko-1 only. Other faces and the default 3D call are not treated as missing samples.

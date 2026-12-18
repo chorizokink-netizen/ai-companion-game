@@ -1,0 +1,157 @@
+{
+  "pairedRunsPerVariantPerEngine": 50,
+  "samples": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "device": "Playwright iPhone 13 profile",
+      "assetSource": "GitHub Pages static mirror",
+      "before": {
+        "first": {
+          "n": 50,
+          "p50": 95.4,
+          "p95": 119.6,
+          "max": 134.2,
+          "notMeasured": 0
+        },
+        "fullyOpaque": {
+          "n": 50,
+          "p50": 254.8,
+          "p95": 284.1,
+          "max": 288.6,
+          "notMeasured": 0
+        },
+        "returnToListen": {
+          "n": 50,
+          "p50": 821.5,
+          "p95": 855.9,
+          "max": 873.1,
+          "notMeasured": 0
+        },
+        "firstSpeechDispatch": {
+          "n": 50,
+          "p50": 741.6,
+          "p95": 1558.5,
+          "max": 2139,
+          "notMeasured": 0
+        },
+        "within300": 50,
+        "shown": 50,
+        "warmedDecodedFrames": 0
+      },
+      "after": {
+        "first": {
+          "n": 50,
+          "p50": 41.4,
+          "p95": 50.3,
+          "max": 90.3,
+          "notMeasured": 0
+        },
+        "fullyOpaque": {
+          "n": 50,
+          "p50": 208.6,
+          "p95": 234,
+          "max": 254,
+          "notMeasured": 0
+        },
+        "returnToListen": {
+          "n": 50,
+          "p50": 760.5,
+          "p95": 793.5,
+          "max": 801.6,
+          "notMeasured": 0
+        },
+        "firstSpeechDispatch": {
+          "n": 50,
+          "p50": 735.3,
+          "p95": 1215.8,
+          "max": 1269.4,
+          "notMeasured": 0
+        },
+        "within300": 50,
+        "shown": 50,
+        "warmedDecodedFrames": 49
+      },
+      "audioDispatchP95ChangeMs": -342.7,
+      "visualTargetMet": true,
+      "allReturned": true,
+      "disclaimer": "Audio dispatch is not physical audible PCM. Signed static mirror, real Video/iframe app route, no physical iPhone test."
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "device": "Playwright iPhone 13 profile",
+      "assetSource": "GitHub Pages static mirror",
+      "before": {
+        "first": {
+          "n": 50,
+          "p50": 166,
+          "p95": 285,
+          "max": 459,
+          "notMeasured": 0
+        },
+        "fullyOpaque": {
+          "n": 50,
+          "p50": 312,
+          "p95": 426,
+          "max": 618,
+          "notMeasured": 0
+        },
+        "returnToListen": {
+          "n": 50,
+          "p50": 873,
+          "p95": 1098,
+          "max": 1183,
+          "notMeasured": 0
+        },
+        "firstSpeechDispatch": {
+          "n": 50,
+          "p50": 638,
+          "p95": 1264,
+          "max": 1439,
+          "notMeasured": 0
+        },
+        "within300": 48,
+        "shown": 50,
+        "warmedDecodedFrames": 0
+      },
+      "after": {
+        "first": {
+          "n": 50,
+          "p50": 60,
+          "p95": 99,
+          "max": 224,
+          "notMeasured": 0
+        },
+        "fullyOpaque": {
+          "n": 50,
+          "p50": 203,
+          "p95": 212,
+          "max": 224,
+          "notMeasured": 0
+        },
+        "returnToListen": {
+          "n": 50,
+          "p50": 744,
+          "p95": 971,
+          "max": 1124,
+          "notMeasured": 0
+        },
+        "firstSpeechDispatch": {
+          "n": 50,
+          "p50": 603,
+          "p95": 1019,
+          "max": 1094,
+          "notMeasured": 0
+        },
+        "within300": 50,
+        "shown": 50,
+        "warmedDecodedFrames": 50
+      },
+      "audioDispatchP95ChangeMs": -245,
+      "visualTargetMet": true,
+      "allReturned": true,
+      "disclaimer": "Audio dispatch is not physical audible PCM. Signed static mirror, real Video/iframe app route, no physical iPhone test."
+    }
+  ]
+}
