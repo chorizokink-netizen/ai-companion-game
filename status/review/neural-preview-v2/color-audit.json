@@ -1,0 +1,36 @@
+{
+  "count": 174,
+  "source": "Inal PR #102, 93b6e523; v2 pack",
+  "matrix": "limited Rec.709, explicit matrix/primaries/transfer",
+  "matchingSDandHDAACFiles": 138,
+  "frames": [
+    {
+      "id": "mira-1",
+      "timestampSeconds": 0.4,
+      "before": {
+        "lumaP05": 26,
+        "lumaP95": 215.97,
+        "meanChromaSpread": 31.27
+      },
+      "after": {
+        "lumaP05": 4.75,
+        "lumaP95": 211.26,
+        "meanChromaSpread": 33.93
+      }
+    },
+    {
+      "id": "marko-2",
+      "timestampSeconds": 0.4,
+      "before": {
+        "lumaP05": 40,
+        "lumaP95": 169.37,
+        "meanChromaSpread": 21.13
+      },
+      "after": {
+        "lumaP05": 28.01,
+        "lumaP95": 165.46,
+        "meanChromaSpread": 23.43
+      }
+    }
+  ]
+}
