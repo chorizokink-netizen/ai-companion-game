@@ -1,0 +1,122 @@
+[
+  {
+    "portrait": "mira-1",
+    "phrase": "understand",
+    "frameMs": [
+      280,
+      440,
+      600,
+      800
+    ],
+    "beforeSha256": "40a0a3ddc0913dc909e74d6ecad6f9e02d7ed76c14bf6cc7b78667a3cea7a33a",
+    "afterSha256": "3862a1c297e6f4c3e813507f214ed2507a9650c9f55fd75a3fccd4e5c1d1550c"
+  },
+  {
+    "portrait": "mira-1",
+    "phrase": "good-night",
+    "frameMs": [
+      320,
+      520,
+      720,
+      920
+    ],
+    "beforeSha256": "ffee5fb76061b72b2bfdd0692b827d514210f269a39f09d8bd055d1b55dc9c4c",
+    "afterSha256": "16433bf6fcc99c35decc51805ba934d835d8d4b3ff4ec537799571f8d78538a0"
+  },
+  {
+    "portrait": "mira-1",
+    "phrase": "rich-mira-food-01",
+    "frameMs": [
+      600,
+      1400,
+      2160,
+      2960
+    ],
+    "beforeSha256": "864ab66c1771496046dba9db18becbe3f289cc069e6b201a076aece1d4e5220d",
+    "afterSha256": "b2d3c557b4b177c7971707828ad047071d83664f63d49dbdb8ca7b47f470734f"
+  },
+  {
+    "portrait": "mira-1",
+    "phrase": "rich-mira-persona-01",
+    "frameMs": [
+      800,
+      1960,
+      3160,
+      4360
+    ],
+    "beforeSha256": "2140d758853cf84ac227ef4b6a3f133e410e76fc6712069bda60954c18a0fe58",
+    "afterSha256": "efc51524f8e2512f892391985ac34d141249e189b8ec0d9f8cc46499b70ca1cb"
+  },
+  {
+    "portrait": "mira-1",
+    "phrase": "rich-mira-work-02",
+    "frameMs": [
+      640,
+      1520,
+      2400,
+      3280
+    ],
+    "beforeSha256": "9484864e9698b779d03208c00c13209c06159f57b08474ba409f1e540b33f1ee",
+    "afterSha256": "19494f353bff67053bc8806bdeef1a7c4bda84bb8a6fd04e97380b26f71b25f2"
+  },
+  {
+    "portrait": "marko-1",
+    "phrase": "understand",
+    "frameMs": [
+      320,
+      520,
+      720,
+      920
+    ],
+    "beforeSha256": "b1073fcf4ca3371b0b79ec965146022910168f249e6a8cf9898b4503a1d41d57",
+    "afterSha256": "2516b8c1b86e78d12e98e40cd7f3446f370f137398630a5baff0c76ff1a84bfb"
+  },
+  {
+    "portrait": "marko-1",
+    "phrase": "good-night",
+    "frameMs": [
+      320,
+      560,
+      840,
+      1080
+    ],
+    "beforeSha256": "8a7e4e33779f92ae45790444ef8f94872359033b93c1f71c9a8cd118587f848e",
+    "afterSha256": "8b361160fc4d097eb4ab986d860d0b23484e36aa6619ea955401c71ea39532ae"
+  },
+  {
+    "portrait": "marko-1",
+    "phrase": "rich-marko-food-01",
+    "frameMs": [
+      880,
+      2240,
+      3560,
+      4920
+    ],
+    "beforeSha256": "16874beb54098f6c1b8b7d29f20d6c4a27aa05a18f521cacb6c28e73f51076aa",
+    "afterSha256": "3a52eb835acb040a8c115b51f120f3137d278b116723d02a6a8f7fd1634d8967"
+  },
+  {
+    "portrait": "marko-1",
+    "phrase": "rich-marko-persona-01",
+    "frameMs": [
+      960,
+      2440,
+      3920,
+      5400
+    ],
+    "beforeSha256": "bdd21fed813babb55c3b0fe69f33ecc8791b59eea1b0a47d259924a9ac858e4e",
+    "afterSha256": "1c1f72282ea98fd1a8beb880b70e3e39da9c6a60269cab9c1832eaded58d41db"
+  },
+  {
+    "portrait": "marko-1",
+    "phrase": "rich-marko-work-02",
+    "frameMs": [
+      840,
+      2160,
+      3480,
+      4800
+    ],
+    "beforeSha256": "b4de2e4fa16420b5d5251bd1a2e6cabd5f618ec46f18d071053bf1a68c1211b2",
+    "afterSha256": "50407a4998e1d57ce94669223346d8f5ddee3e686090f4a03e26d25926c56d8a"
+  }
+]
