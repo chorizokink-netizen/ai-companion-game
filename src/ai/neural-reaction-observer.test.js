@@ -23,8 +23,9 @@ test('probe is off by default and ignores an already-aborted call',()=>{
 test('decoded footage is not counted until visible CSS and a later paint opportunity',()=>{
  const t=setup();t.trace.media(t.video);t.tick();assert.equal(t.values.length,0);
  t.css.opacity='0.24';t.tick();assert.equal(t.values.length,0);
- t.tick();
- assert.deepEqual(t.values,[{portrait:'mira-1',clip:'smile',status:'visible',signalAt:100,decodedAt:100,visibleAt:148,ms:48}]);
+ t.tick();assert.equal(t.values.length,0);
+ t.css.opacity='1';t.tick();
+ assert.deepEqual(t.values,[{portrait:'mira-1',clip:'smile',status:'visible',signalAt:100,decodedAt:100,visibleAt:148,fullAt:164,warmedFrame:false,ms:48,fullMs:64}]);
 });
 
 test('abort removes the animation frame and cannot leak a measurement into the next call',()=>{
