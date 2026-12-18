@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   checks:
-    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '2d30815be822791bbf792707a3017c290dfba296') }}
+    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '736c9e553d5c130700ca52fdd423e4a4b27e96c6') }}
     name: Build, tests and WebKit iPhone 13
     runs-on: ubuntu-24.04
     timeout-minutes: 18
@@ -92,14 +92,18 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/checkout@v6
         with:
-          ref: b53fc3f7fbadc1bb6ad88ad2b93c3e1d8123e364
+          ref: 49d6bd91d10a16786516e67a8094f1a51a3f8a39
           path: .neural-preview-source
           persist-credentials: false
           sparse-checkout: |
             preview/neural
             public/neural-packs
+            public/photos-v2
+            public/voice
             scripts
             src
+            server
+            shared
       - name: Add only the nested neural preview to the Pages artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
@@ -117,7 +121,7 @@ jobs:
 
   preview_rollout:
     name: Update only the verified neural preview
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '2d30815be822791bbf792707a3017c290dfba296' }}
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '736c9e553d5c130700ca52fdd423e4a4b27e96c6' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -131,7 +135,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 50200360416
+          run-id: 50203314188
           name: github-pages
           path: ${{ runner.temp }}/published-game
       - name: Preserve the production site and remove only the old preview
@@ -147,14 +151,16 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 50202713108
+          run-id: 50205021657
           name: neural-preview-site
           path: dist/preview/neural
       - name: Validate the isolated publish tree
         run: |
-          grep -q 'data-neural-preview="2"' dist/preview/neural/index.html
+          grep -q 'data-neural-preview="3"' dist/preview/neural/index.html
           test -f dist/preview/neural/media-r2/neural-packs/v2/mira-1/manifest.json
           test -f dist/preview/neural/offline.js
+          test -f dist/preview/neural/local-piper.worker.js
+          test -f dist/preview/neural/voice/uk_UA-ukrainian_tts-medium-q8.onnx
           (cd dist && sha256sum --check "$RUNNER_TEMP/root.sha")
       - uses: actions/upload-pages-artifact@v4
         with:
