@@ -12,6 +12,12 @@ function ukrainianVoice(engine){
   }catch{return undefined;}
 }
 
+export function previewBrowserVoiceAvailable(host=globalThis){
+  try{
+    const engine=host.speechSynthesis;
+    return !!(engine&&host.SpeechSynthesisUtterance&&!engine.speaking&&!engine.pending&&ukrainianVoice(engine));
+  }catch{return false;}
+}
 const primedEngines=new WeakSet();
 export function primePreviewBrowserVoice(host=globalThis){
   // iOS WebKit clears its speech-start gesture restriction inside speak(),
@@ -89,8 +95,9 @@ export function playPreviewBrowserVoice(text,{host=globalThis,signal,level,onSta
 // Treat "Piper ready" as the beginning of playable audio, not merely a model
 // fetch or a queued/decode-pending chunk. Both paths must claim the same gate.
 export function previewVoiceStartGate({signal,playBrowser,stopPiper,deadline=PIPER_BROWSER_DEADLINE_MS,
+  grace=0,canWaitForPiper=()=>false,onGrace,
   now=()=>performance.now(),schedule=setTimeout,unschedule=clearTimeout}={}){
-  const due=now()+deadline;
+  let due=now()+deadline,extended=false;
   let owner='waiting',timer,done;
   const outcome=new Promise(resolve=>{done=resolve;});
   function cleanup(){unschedule(timer);signal?.removeEventListener('abort',close);}
@@ -101,6 +108,10 @@ export function previewVoiceStartGate({signal,playBrowser,stopPiper,deadline=PIP
   function browser(){
     if(owner!=='waiting')return;
     if(signal?.aborted){close();return;}
+    if(!extended&&grace>0&&canWaitForPiper()){
+      extended=true;due=now()+grace;unschedule(timer);
+      timer=schedule(browser,grace);onGrace?.();return;
+    }
     owner='browser';cleanup();
     try{stopPiper?.();Promise.resolve(playBrowser()).then(done,()=>done(denied));}
     catch{done(denied);}
@@ -111,7 +122,7 @@ export function previewVoiceStartGate({signal,playBrowser,stopPiper,deadline=PIP
     outcome, close,
     startPiper(start){
       if(owner!=='waiting'||signal?.aborted)return null;
-      if(now()>=due){browser();return null;}
+      if(now()>=due){browser();if(owner!=='waiting')return null;}
       const audible=start();
       if(audible){owner='piper';cleanup();done(denied);}
       return audible;

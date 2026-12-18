@@ -116,3 +116,29 @@ test('priming never sends text to a remote voice or interrupts an existing utter
   primePreviewBrowserVoice(remote.host);primePreviewBrowserVoice(busy.host);
   assert.deepEqual(remote.calls,[]);assert.deepEqual(busy.calls,[]);
 });
+
+test('when no local voice can take over, give known-cached Piper one bounded grace interval',async()=>{
+  let t=0,browser=0,aborted=0,grace=0,fire;
+  const gate=previewVoiceStartGate({now:()=>t,grace:2500,canWaitForPiper:()=>true,onGrace:()=>grace++,
+    schedule:fn=>{fire=fn;return 1},unschedule(){},
+    playBrowser:()=>{browser++;return {started:false,finished:false}},stopPiper:()=>aborted++});
+  t=1500;fire(); assert.equal(grace,1); assert.equal(browser,0); assert.equal(aborted,0);
+  t=1525; assert.deepEqual(gate.startPiper(()=>({started:true})),{started:true});
+  t=4000;fire(); assert.equal(browser,0); assert.equal(aborted,0);
+  assert.deepEqual(await gate.outcome,{started:false,finished:false});
+});
+
+test('unsupported warm path cannot extend twice and abort blocks both engines during grace',async()=>{
+  for(const abort of [true,false]){
+    let t=0,browser=0,aborted=0,fire;
+    const controller=new AbortController();
+    const gate=previewVoiceStartGate({signal:controller.signal,now:()=>t,grace:2500,canWaitForPiper:()=>true,
+      schedule:fn=>{fire=fn;return 1},unschedule(){},
+      playBrowser:()=>{browser++;return {started:false,finished:false}},stopPiper:()=>aborted++});
+    t=1500;fire();
+    if(abort)controller.abort();
+    t=4000;fire();
+    assert.equal(browser,abort?0:1);assert.equal(aborted,abort?0:1);
+    assert.deepEqual(await gate.outcome,{started:false,finished:false});
+  }
+});

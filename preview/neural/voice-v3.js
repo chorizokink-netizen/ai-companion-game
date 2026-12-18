@@ -2,7 +2,7 @@ import {streamLocalPiper} from '../../src/ai/local-piper.js';
 import {voiceContext} from '../../src/ai/speech-level.js';
 import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
 import {createPreviewPiperLease} from '../../src/ai/piper-preview-lease.mjs';
-import {playPreviewBrowserVoice,previewVoiceStartGate,whileVoiceActive} from './browser-voice.mjs';
+import {playPreviewBrowserVoice,previewBrowserVoiceAvailable,previewVoiceStartGate,whileVoiceActive} from './browser-voice.mjs';
 
 const callLeases=new WeakMap();
 function leaseFor(signal){
@@ -18,6 +18,7 @@ function leaseFor(signal){
 
 const files=['uk_UA-ukrainian_tts-medium-q8.onnx','uk_UA-ukrainian_tts-medium.onnx.json','ort-wasm-simd-threaded.wasm','ort-wasm-simd-threaded.mjs'];
 let readiness;
+let voiceFilesReady=false;
 export async function preparePreviewVoice(base,signal,{until=signal}={}){
   if(!readiness)readiness=(async()=>{
     const store=await caches.open('tykho-preview:voice-v3:'+base.pathname);
@@ -28,8 +29,8 @@ export async function preparePreviewVoice(base,signal,{until=signal}={}){
       if(!response.ok||(response.headers.get('Content-Type')??'').includes('text/html'))throw Error('Missing local voice asset');
       await store.put(url,response);
     }));
-    return true;
-  })().catch(error=>{readiness=null;throw error;});
+    voiceFilesReady=true;return true;
+  })().catch(error=>{readiness=null;voiceFilesReady=false;throw error;});
   await readiness;
   if(signal?.aborted||until?.aborted)return false;
   leaseFor(signal)?.prepare(base.href);
@@ -91,7 +92,9 @@ export async function playPreviewPiper({text,cast,voiceStyle,signal,base,level,t
   const ping=()=>{wake?.();wake=null;};
   const cleanup=()=>{pending.length=0;current?.cancel();ping();};
   activeSignal.addEventListener('abort',cleanup,{once:true});
-  const gate=previewVoiceStartGate({signal,stopPiper:()=>{turnAbort.abort();closeMouth();restVisual();},
+  const gate=previewVoiceStartGate({signal,grace:2500,
+    canWaitForPiper:()=>voiceFilesReady&&level().volume>0&&!previewBrowserVoiceAvailable(),
+    onGrace:()=>caption(text,{force:true}),stopPiper:()=>{turnAbort.abort();closeMouth();restVisual();},
     playBrowser:()=>{
       // Keep listening steady; native speech has no audio clock for mouth motion.
       caption(text,{force:true});
