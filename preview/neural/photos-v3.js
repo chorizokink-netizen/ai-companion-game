@@ -2,7 +2,7 @@ import {
   callPhotoIntent, fetchCommonsPhoto, fetchLifePhoto, loadPhoto, photoEligible,
   photoLine, photoName, PHOTO_PEEK_MS, wantsPhotoHistory,
 } from '../../src/call-photos.js';
-import {selfiePlaceRequest} from '../../src/call-video-handheld.js';
+import {continuitySelfieRequest} from '../../src/call-selfie-continuity.js';
 
 const label={archive:'Фото дзвінка',close:'Закрити фото',open:'Відкрити фото',swipe:'Свайпни вниз, щоб закрити',empty:'Фото з’явиться тут, коли співрозмовник щось надішле.'};
 const title=photo=>photoName(photo.key,'uk')??'Фото';
@@ -119,9 +119,11 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
     return details;
   }
   function appendCredit(where,photo,linked=false){const el=credit(photo,linked);if(el)where.append(el);}
-  function image(photo,withAlt=true){
-    const pic=make('img');pic.alt=withAlt?title(photo):'';pic.draggable=false;
-    pic.referrerPolicy='no-referrer';pic.src=photo.src;pic.onerror=()=>remove(photo.id);return pic;
+  function image(photo,withAlt=true,loaded=null){
+    const pic=loaded??make('img');pic.alt=withAlt?title(photo):'';pic.draggable=false;
+    pic.referrerPolicy='no-referrer';pic.onerror=()=>remove(photo.id);
+    if(!loaded)pic.src=photo.src;
+    return pic;
   }
   function remove(id){
     const photo=items.find(item=>item.id===id);
@@ -137,10 +139,10 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
     clearTimeout(timer);peek=null;panel.hidden=true;panel.replaceChildren();
     delete panel.dataset.callPhotoPeek;
   }
-  function showPeek(photo){
+  function showPeek(photo,loaded){
     hidePeek();peek=photo;
     const tile=button('',()=>open(photo.id),label.open+': '+title(photo));
-    tile.append(image(photo));panel.replaceChildren(tile);appendCredit(panel,photo);
+    tile.append(image(photo,true,loaded));panel.replaceChildren(tile);appendCredit(panel,photo);
     panel.dataset.callPhotoPeek=photo.key;
     panel.hidden=false;timer=setTimeout(hidePeek,PHOTO_PEEK_MS);
   }
@@ -204,7 +206,7 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
   dialog.addEventListener('close',()=>{if(!dialog.open&&viewer!==null)closed();});
   dialog.addEventListener('click',event=>{if(event.target===dialog&&viewer==='history')close();});
 
-  async function request(s,text){
+  async function request(s,text,{onShown}={}){
     if(getSession()!==s)return null;
     if(wantsPhotoHistory(text)){open('history');return null;}
     const intent=callPhotoIntent(text);
@@ -219,16 +221,16 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
     try{
       const result=intent.life?await fetchLifePhoto(intent.key,signal)
         :intent.remote?await fetchCommonsPhoto(intent.key,signal)
-        :getSelfie?await getSelfie(s,signal,selfiePlaceRequest(text)):{blob:await captureNeuralSelfie(getVideo,selfieSerial++,signal)};
+        :getSelfie?await getSelfie(s,signal,continuitySelfieRequest(text)):{blob:await captureNeuralSelfie(getVideo,selfieSerial++,signal)};
       if(!valid())return null;
       if(!result?.blob&&!result?.bytes)return intent.ask?line('fail'):null;
       src=result.bytes?cachedSelfieImage(result.bytes):URL.createObjectURL(result.blob);
       const timeout=AbortSignal.timeout(2500);
-      await loadPhoto(src,signal?AbortSignal.any([signal,timeout]):timeout);
+      const loaded=await loadPhoto(src,signal?AbortSignal.any([signal,timeout]):timeout);
       if(!valid())return null;
       const shot={id:++serial,key:intent.key,...result.credit,src};
       src=null;last=now();items.push(shot);
-      hideMenu();archiveLabel();showPeek(shot);
+      hideMenu();archiveLabel();showPeek(shot,loaded);result.onShown?.();onShown?.();
       return line(intent.key);
     }catch{return valid()&&intent.ask?line('fail'):null;}
     finally{

@@ -1,0 +1,33 @@
+{
+  "engine": "webkit",
+  "browser": "26.0",
+  "bundleSha": "1bc8c0102bd671c63b467264c97dd0f22b552dc55a093ac303ea31690a0520bf",
+  "physicalDevice": false,
+  "experiments": "cache quota rejection and delayed stale response are isolated fault injections; do not use as latency",
+  "rows": [
+    {
+      "device": "iPhone 13",
+      "id": "mira-1",
+      "quotaRejection": true,
+      "quotaSha": "25d37599cf8223e00b2f780f5348b5c4bb4d6e279a4f6f854c0bebaec23e3747",
+      "oldJpegUrlRevoked": true,
+      "pendingSubmitSuppressed": true,
+      "canceledRequestCreatedNoUrl": true,
+      "resetDaySha": "e3c4333555568d92280c6aecca797ae12e010252f7cdf7b2c99251850ff4ade6",
+      "offlineReopenSha": "e4ff033631b30d98f765b5b7be8b56e7c97165e667d48188196d7833abae0dbe",
+      "nativeFormSubmissions": 6
+    },
+    {
+      "device": "iPhone SE",
+      "id": "marko-3",
+      "quotaRejection": true,
+      "quotaSha": "37fffd07e38ddbda707a436264c347f89716bedc2cdb679e900554ad3bf90f30",
+      "oldJpegUrlRevoked": true,
+      "pendingSubmitSuppressed": true,
+      "canceledRequestCreatedNoUrl": true,
+      "resetDaySha": "dfc748044773b650865eff84ad0b707a6f3da9510235d6b98efa19853e2cc1b0",
+      "offlineReopenSha": "b39b6a43f2deaa748cad4d3128aa6e0a477ced4710657c4a64440b9ca142638a",
+      "nativeFormSubmissions": 6
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import {readdir,readFile,stat} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {videoSelfieFiles,videoSelfieMaxBytes,videoSelfieScenes} from '../src/call-video-handheld.js';
+import {continuitySelfieFiles} from '../src/call-selfie-continuity.js';
 import {readNeuralManifest} from '../src/ai/neural-pack-v1.js';
 
 const root=resolve(process.argv[2]??'dist'), video=join(root,'video-mode');
@@ -33,7 +34,7 @@ for(const id of portraits){
     if(clip.text)assert((await stat(join(dir,clip.file.replace(/\.mp4$/,'.m4a')))).size>=1024);
     if(clip.tier==='background')lines.add(clip.text);
   }
-  for(const file of videoSelfieFiles(id)){
+  for(const file of [...videoSelfieFiles(id),...continuitySelfieFiles(id)]){
     const body=await readFile(join(video,file));
     assert(body.length>1024&&body.length<=videoSelfieMaxBytes&&body[0]===255&&body[1]===216,'Invalid video selfie: '+file);
     const digest=createHash('sha256').update(body).digest('hex');
@@ -44,7 +45,7 @@ for(const id of portraits){
   counts[id]=await size(dir);
 }
 assert.equal(lines.size,60);
-const expectedSelfies=portraits.length*videoSelfieScenes.length;
+const expectedSelfies=portraits.length*videoSelfieScenes.length+portraits.flatMap(id=>continuitySelfieFiles(id)).length;
 assert.equal(selfieHashes.size,expectedSelfies);
 assert(selfieBytes<=expectedSelfies*videoSelfieMaxBytes,'Video selfie payload too large');
 assert(!(await readdir(root)).some(path=>path==='neural-packs'||/^selfies-v\d+$/.test(path)),'Video media do not belong in the 3D root');

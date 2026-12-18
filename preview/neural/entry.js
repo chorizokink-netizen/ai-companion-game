@@ -13,7 +13,8 @@ import {startIncomingRing} from '../../src/incoming-call.js';
 import {isNightCall} from '../../src/night-call.js';
 import {captionsOn,isCallMuted,readCallOutput,saveCallOutput} from '../../src/call-experience.js';
 import {embeddedGame} from './game-embed.js';
-import {orderedVideoSelfies,readVideoHandheld,videoHandheldKey,videoSelfieFiles,videoSelfieMaxBytes} from '../../src/call-video-handheld.js';
+import {readVideoHandheld,videoHandheldKey,videoSelfieMaxBytes} from '../../src/call-video-handheld.js';
+import {continuitySelfieFiles,orderedContinuitySelfies} from '../../src/call-selfie-continuity.js';
 import {callVideoStorage} from '../../src/call-video-mode.js';
 import {verifiedV3Meta,readVerifiedV3Speech,verifiedV3Clip} from './verified-v3-speech.js';
 
@@ -63,7 +64,6 @@ const service=navigator.serviceWorker?.register('./offline.js',{updateViaCache:'
 const videos=[...document.querySelectorAll('video.film:not(#stream)')];
 const stream=$('stream');
 const callMedia=$('call');
-const lastSelfies=new Map();
 function syncHandheld(){
   callMedia.dataset.videoHandheld=readVideoHandheld(callVideoStorage())?'on':'off';
   callMedia.dataset.cameraPaused=String(document.hidden||gamePaused);
@@ -110,32 +110,57 @@ async function cached(url,{type,bytes,hash,signal}={}){
   return r;
 }
 const selfieUrl=path=>new URL(path,base).href;
+async function readSelfieBytes(file,signal){
+  const url=selfieUrl(file);
+  const store=await cache();
+  let response=await store?.match(url);
+  const fromNetwork=!response;
+  if(fromNetwork){
+    if(navigator.onLine===false)return null;
+    const timeout=AbortSignal.timeout(6000);
+    response=await fetch(url,{credentials:'same-origin',redirect:'error',
+      signal:signal?AbortSignal.any([signal,timeout]):timeout});
+  }
+  if(response.status!==200||response.headers.get('content-type')?.split(';',1)[0]!=='image/jpeg')return null;
+  const length=Number(response.headers.get('content-length'));
+  if(length>videoSelfieMaxBytes)return null;
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  if(bytes.length<1024||bytes.length>videoSelfieMaxBytes||signal?.aborted)return null;
+  // A foreground request should not wait for a disk write. Clone the
+  // validated small bytes, not a live network response stream.
+  if(fromNetwork)void store?.put(url,new Response(bytes,{headers:{'content-type':'image/jpeg'}})).catch(()=>{});
+  return bytes;
+}
 async function gameSelfie(s,signal,placeRequest=null){
-  const files=videoSelfieFiles(s.id);
-  for(const index of orderedVideoSelfies(s.id,lastSelfies.get(s.id)??-1,placeRequest)){
+  for(const next of orderedContinuitySelfies(s.id,s.selfie,placeRequest)){
     if(signal?.aborted||session!==s)return null;
     try{
-      const response=await cached(selfieUrl(files[index]),{signal});
-      if(response.headers.get('content-type')?.split(';',1)[0]!=='image/jpeg')continue;
-      // WebKit can read a cached Response as bytes offline, but may reject
-      // I/O on the Blob backed by its cache. Only the small offline stills
-      // take this byte path; online thumbnails still use object URLs.
-      const bytes=navigator.onLine===false?new Uint8Array(await response.arrayBuffer()):null;
-      const blob=bytes?null:await response.blob();
-      const size=bytes?.length??blob.size;
-      if(size<1024||size>videoSelfieMaxBytes||(blob&&blob.type!=='image/jpeg'))continue;
+      const jpeg=await readSelfieBytes(next.file,signal);
+      if(!jpeg)continue;
+      // WebKit rejects some offline Blob URLs from CacheStorage. Give the
+      // renderer bytes offline, an in-memory object URL online.
+      const bytes=navigator.onLine===false?jpeg:null;
+      const blob=bytes?null:new Blob([jpeg],{type:'image/jpeg'});
       if(signal?.aborted||session!==s)return null;
-      lastSelfies.set(s.id,index);
-      return bytes?{bytes}:{blob};
+      const onShown=()=>{
+        if(session!==s||signal?.aborted)return;
+        s.selfie={time:next.time,scene:next.scene};
+        void warmSelfies(s,next.time);
+      };
+      return {bytes,blob,onShown};
     }catch{}
   }
   return null;
 }
-async function warmSelfies(s){
-  if(!game.enabled||navigator.connection?.saveData)return;
+async function warmSelfies(s,time=s.selfie.time){
+  if(!game.enabled||navigator.connection?.saveData||s.selfieWarmTimes.has(time))return;
+  s.selfieWarmTimes.add(time);
   await s.firstFrame;
-  for(const file of videoSelfieFiles(s.id)){
-    if(session!==s||s.abort.signal.aborted)return;
+  for(const file of continuitySelfieFiles(s.id,time)){
+    if(session!==s||s.abort.signal.aborted||s.selfie.time!==time){
+      s.selfieWarmTimes.delete(time);
+      return;
+    }
     await cached(selfieUrl(file),{signal:s.abort.signal}).catch(()=>{});
   }
 }
@@ -380,7 +405,9 @@ async function speak(s,result){
     const voiced=await playPreviewPiper({text,cast:s.dialogue.gender,voiceStyle:result.reaction?.voiceStyle,
       signal:s.abort.signal,base,level:()=>voiceLevel(s),
       think:()=>startState(s,'think',true),listen:()=>startState(s,'listen',true),
-      caption,canvas:$('mouth-motion'),getVideo:frontVideo,portrait:s.id,onGain:set=>s.gain=set,
+      // The visible photograph is the turn's primary visual. Keep the real
+      // acknowledgment audio, but don't repeatedly copy frames from its video.
+      caption,canvas:result.renderedPhoto===true?null:$('mouth-motion'),getVideo:frontVideo,portrait:s.id,onGain:set=>s.gain=set,
       onVoice:()=>{if(session===s){$('call').dataset.audio=modeMuted?'muted':'playing';$('call').dataset.voiceStarted||=String(performance.now());}}
     });
     if(!voiced&&session===s)caption(text);
@@ -443,7 +470,7 @@ function choose(id){
   stop();photos.reset();primeVoiceContext();
   const hour=new Date().getHours();
   const micSuspensions=new Set([...document.hidden?['hidden']:[],...gamePaused?['parent']:[]]);
-  const s={id,abort:new AbortController(),blobs:new Map(),audio:new Map(),night:isNightCall(hour),micSuspensions,dialogue:previewDialogue(id,{game:game.enabled})};
+  const s={id,abort:new AbortController(),blobs:new Map(),audio:new Map(),night:isNightCall(hour),selfie:{time:isNightCall(hour)?'dusk':'day',scene:null},selfieWarmTimes:new Set(),micSuspensions,dialogue:previewDialogue(id,{game:game.enabled})};
   s.firstFrame=new Promise(resolve=>{s.markFirstFrame=resolve;});
   s.player=createNeuralPackPlayer(videos,{onFrame(clip){
     if(session!==s)return;
@@ -515,8 +542,9 @@ async function reply(s,text){
   if(!s.dialogue.check(text)&&photos.handles(text)){
     s.photoBusy=true;
     try{
-      const answer=await photos.request(s,text);
-      if(answer&&session===s)await speak(s,{text:answer,intent:'photo'});
+      let renderedPhoto=false;
+      const answer=await photos.request(s,text,{onShown:()=>{renderedPhoto=true;}});
+      if(answer&&session===s)await speak(s,{text:answer,intent:'photo',renderedPhoto});
     }finally{s.photoBusy=false;}
     return;
   }
