@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  neuralCacheRequested,neuralPortraitFor,neuralPackMessage,pickNeuralClip,
+  loadBestNeuralManifest,neuralCacheRequested,neuralPackRevision,neuralPortraitFor,neuralPackMessage,pickNeuralClip,
   prefetchNeuralPack,readNeuralManifest,
 } from './neural-pack-v1.js';
 
@@ -82,4 +82,39 @@ test('prefetches only the requested portrait once, using the SW acknowledgement'
  assert.equal(await first,true);
  assert.equal(times,1);
  assert.equal(await prefetchNeuralPack('mira-9',{navigator:nav}),false);
+});
+
+test('requests v2 normally and reads v1 only when HD packaging is unavailable or SD is explicit',async()=>{
+ const sd=data(),hd={...data(),version:2,width:720,height:1280};
+ const routes=(match,fetches)=>async url=>{
+   const revision=url.pathname.includes('/v2/')?2:1;
+   fetches.push(revision);
+   return revision===2&&!match?new Response(null,{status:404}):new Response(JSON.stringify(revision===2?hd:sd));
+ };
+ const path='/game/';
+ assert.equal(neuralPackRevision('?video=neural'),2);
+ assert.equal(neuralPackRevision('?video=neural&pack=sd'),1);
+ for(const [suffix,available,version,expected] of [
+   ['hd',true,2,[2]],['missing',false,2,[2,1]],['sd',true,1,[1]],
+ ]){
+   const fetches=[];
+   const result=await loadBestNeuralManifest('mira-1',{base:path,origin:'https://'+suffix+'.example/',
+     version,fetcher:routes(available,fetches)});
+   assert.deepEqual(fetches,expected);
+   assert.equal(result.version,expected.at(-1));
+   assert.match(result.assets.listen.url,new RegExp('/v'+result.version+'/mira-1/listen\\.mp4$'));
+ }
+});
+
+test('v2 prefetch never activates an old V1-only worker handler',async()=>{
+ const worker=new EventTarget();
+ const messages=[];
+ worker.controller={postMessage(message,[port]){
+   messages.push(message);
+   port.postMessage({...message,ok:true,bytes:5000});port.close();
+ }};
+ const nav={serviceWorker:worker};
+ const warm=await prefetchNeuralPack('mira-1',{version:2,navigator:nav,timeoutMs:1000});
+ assert.equal(warm,true);
+ assert.deepEqual(messages,[{type:'NEURAL_PACK_PREFETCH_V2',portraitId:'mira-1'}]);
 });

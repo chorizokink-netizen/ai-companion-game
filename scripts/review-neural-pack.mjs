@@ -9,6 +9,10 @@ const roles=['listen','think','smile','empathy','greet','farewell'];
 const scope='/ai-companion-game/';
 const dist=resolve(process.argv[2]??'dist');
 const output=resolve(process.argv[3]??'status/review/neural-pack/browser.json');
+const revision=process.argv[4]??'v2';
+assert(['v1','v2'].includes(revision),'Pass v1 or v2 as the third positional argument');
+const packVersion=Number(revision.slice(1));
+const expectedDimensions=packVersion===2?[720,1280]:[360,640];
 const content={'.html':'text/html','.js':'application/javascript','.json':'application/json','.mp4':'video/mp4',
   '.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.wasm':'application/wasm',
   '.svg':'image/svg+xml','.css':'text/css','.mjs':'text/javascript','.wav':'audio/wav','.mp3':'audio/mpeg'};
@@ -62,11 +66,11 @@ try{
         navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true});
         setTimeout(()=>fail(Error('No service worker controller')),18000);
       });
-      window.warmPortrait=portraitId=>new Promise((resolve,reject)=>{
+      window.warmPortrait=(portraitId,version)=>new Promise((resolve,reject)=>{
         const mc=new MessageChannel(),begin=performance.now();
         const timer=setTimeout(()=>reject(Error('Warm timeout for '+portraitId)),95000);
         mc.port1.onmessage=event=>{clearTimeout(timer);mc.port1.close();resolve({...event.data,ms:performance.now()-begin})};
-        navigator.serviceWorker.controller.postMessage({type:'NEURAL_PACK_PREFETCH_V1',portraitId},[mc.port2]);
+        navigator.serviceWorker.controller.postMessage({type:'NEURAL_PACK_PREFETCH_V'+version,portraitId},[mc.port2]);
       });
       window.readFrame=(url,mode)=>new Promise((resolve,reject)=>{
         const v=document.querySelector('video');
@@ -92,28 +96,31 @@ try{
     });
     try {
       for(const id of ids){
-        const manifest=JSON.parse(await readFile(resolve(dist,'neural-packs/v1',id,'manifest.json'),'utf8'));
-        const path='neural-packs/v1/'+id+'/';
+        const manifest=JSON.parse(await readFile(resolve(dist,'neural-packs',revision,id,'manifest.json'),'utf8'));
+        assert.equal(manifest.version,packVersion);
+        assert.deepEqual([manifest.width,manifest.height],expectedDimensions);
+        const path='neural-packs/'+revision+'/'+id+'/';
         const startReads=packReads;
-        const cold=await page.evaluate(async ({id,path,listen})=>{
-          const warming=window.warmPortrait(id);
+        const cold=await page.evaluate(async ({id,path,listen,version})=>{
+          const warming=window.warmPortrait(id,version);
           const first=await window.readFrame(path+listen,'cold-localhost');
           return {first,warm:await warming};
-        },{id,path,listen:manifest.assets.listen.file});
+        },{id,path,version:packVersion,listen:manifest.assets.listen.file});
         assert.equal(cold.warm.ok,true);
         assert.equal(cold.warm.alreadyCached,false);
+        if(packVersion===2)assert(cold.warm.bytes<=8_000_000);
         const count=packReads-startReads;
         deny=true;
         const before=packReads;
-        const hot=await page.evaluate(async ({id,path,listen,phrase,states})=>{
-          const control=await window.warmPortrait(id);
+        const hot=await page.evaluate(async ({id,path,listen,phrase,states,version})=>{
+          const control=await window.warmPortrait(id,version);
           const partial=await fetch(path+listen,{headers:{Range:'bytes=0-1'}});
           const first=[];
           first.push(await window.readFrame(path+listen,'offline-listen'));
           first.push(await window.readFrame(path+phrase,'offline-phrase'));
           for(const clip of states) await window.readFrame(path+clip,'offline-state');
           return {control,partial:{status:partial.status,range:partial.headers.get('content-range'),size:(await partial.arrayBuffer()).byteLength},first};
-        },{id,path,listen:manifest.assets.listen.file,phrase:manifest.phrases[0].file,
+        },{id,path,version:packVersion,listen:manifest.assets.listen.file,phrase:manifest.phrases[0].file,
           states:roles.slice(1).map(role=>manifest.assets[role].file)});
         deny=false;
         assert.equal(packReads-before,0,'offline playback unexpectedly reached the origin');
@@ -127,7 +134,7 @@ try{
           assert(frame.lit>.6);
         }
         const round=v=>Math.round(v*10)/10;
-        rows.push({phone,id,bytes:cold.warm.bytes,
+        rows.push({phone,id,packVersion,bytes:cold.warm.bytes,
           coldFirstFrameMs:round(cold.first.ms),coldPackReadyMs:round(cold.warm.ms),
           warmListenMs:round(hot.first[0].ms),warmPhraseMs:round(hot.first[1].ms),coldPackRequests:count,
           offlineOriginRequests:packReads-before,cachedRange:hot.partial.range,dimensions:[manifest.width,manifest.height]});
@@ -163,7 +170,7 @@ try{
       });
       const button=name=>page.getByRole('button',{name,exact:true});
       try{
-        await page.goto(origin+scope+'?video=neural&portrait='+id,{waitUntil:'domcontentloaded'});
+        await page.goto(origin+scope+'?video=neural&portrait='+id+(packVersion===1?'&pack=sd':''),{waitUntil:'domcontentloaded'});
         await button('Мені є 18').tap();
         await button(name).tap();
         const active=page.locator('main[data-call-screen=active]');
@@ -177,9 +184,10 @@ try{
         const transition=await page.evaluate(()=>{
           const active=document.querySelector('[data-neural-pack-video][data-front=true]');
           const warm=performance.getEntriesByName('tykho:neural-pack-prefetched')[0]?.startTime;
+          const revision=Number(document.querySelector('main')?.dataset.neuralPackVersion);
           const frame=performance.getEntriesByName('tykho:neural-pack-first-frame')[0]?.startTime;
           const {incoming,active:callStart}=globalThis.__packCallTimes;
-          return {incoming:Number.isFinite(incoming),warmCompletedWhileRinging:warm<=callStart,
+          return {revision,incoming:Number.isFinite(incoming),warmCompletedWhileRinging:warm<=callStart,
             activeCallToFirstFrameMs:Number.isFinite(frame)&&Number.isFinite(callStart)?Math.round(frame-callStart):null,muted:active?.muted,width:active?.videoWidth,height:active?.videoHeight,
             ...globalThis.__packIntroTransition,readyState:active?.readyState,
             audioTracks:active?.audioTracks?.length??null};
@@ -187,7 +195,8 @@ try{
         assert(transition.incoming);
         assert.equal(transition.muted,false);
         assert(transition.readyState>=2);
-        assert.deepEqual([transition.width,transition.height],[360,640]);
+        assert.equal(transition.revision,packVersion);
+        assert.deepEqual([transition.width,transition.height],expectedDimensions);
         assert.equal(transition.previousFrameHeld,true,JSON.stringify(transition));
         assert.equal(transition.priorPaused,true,JSON.stringify(transition));
         await page.waitForFunction(()=>document.querySelector('main')?.dataset.neuralPackClip==='listen',null,{timeout:8000});

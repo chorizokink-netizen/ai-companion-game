@@ -2,23 +2,57 @@ import {build} from 'esbuild';
 import {createHash} from 'node:crypto';
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
-import {execFileSync} from 'node:child_process';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+const exec=promisify(execFile), digest=data=>createHash('sha256').update(data).digest('hex');
 const output=resolve(process.argv[2]??'dist/preview/neural');
 await mkdir(join(output,'portraits'),{recursive:true});
-await cp('public/neural-packs',join(output,'neural-packs'),{recursive:true});
 await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,define:{'import.meta.env.BASE_URL':'"./"'},outfile:join(output,'preview.js')});
 const shell=['index.html','preview.css','preview.js'];
 for(const name of shell.slice(0,2))await cp('preview/neural/'+name,join(output,name));
-const media=(...args)=>execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-y',...args],{stdio:['ignore','ignore','pipe']});
-for(const id of ['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3']){
- const dir=join(output,'neural-packs','v1',id);
- const manifest=JSON.parse(await readFile(join(dir,'manifest.json')));
- const poster='portraits/'+id+'.webp';
- media('-i',join(dir,manifest.assets.listen.file),'-frames:v','1','-vf','scale=360:640','-c:v','libwebp','-quality','85',join(output,poster));
- shell.push(poster);
- for(const p of manifest.phrases){
-   const file=join(dir,p.file);
-   media('-i',file,'-vn','-map','0:a:0','-c:a','copy','-movflags','+faststart',file.replace(/\.mp4$/,'.m4a'));
+const tasks=[],packs=[];
+const media=(...args)=>exec('ffmpeg',['-hide_banner','-loglevel','error','-y','-threads','2','-filter_threads','1',...args],{maxBuffer:1_000_000});
+const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+for(const version of [1,2])for(const id of ids){
+ const root=join('public','neural-packs','v'+version,id);
+ const dir=join(output,'media-r2','neural-packs','v'+version,id);
+ const manifest=JSON.parse(await readFile(join(root,'manifest.json')));
+ await mkdir(dir,{recursive:true});
+ const clips=[...Object.values(manifest.assets),...manifest.phrases];
+ for(const p of clips)tasks.push(async()=>{
+   const src=join(root,p.file), dst=join(dir,p.file);
+   // Convert the untagged RGB-authored, limited BT.601-derived source,
+   // then explicitly tag both the container and H.264 VUI as Rec.709.
+   await media('-i',src,'-map','0:v:0','-an',
+     '-vf','colorspace=ispace=bt470bg:irange=tv:iprimaries=bt709:itrc=iec61966-2-1:all=bt709:range=tv:format=yuv420p,eq=contrast=1.05:saturation=1.07:brightness=-0.004,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709',
+     '-c:v','libx264','-preset','veryfast','-crf','22','-threads','2','-pix_fmt','yuv420p',
+     '-x264-params','colorprim=bt709:transfer=bt709:colormatrix=bt709',
+     '-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',
+     '-movflags','+faststart',dst);
+   const bytes=await readFile(dst);
+   p.bytes=bytes.length;p.sha256=digest(bytes);
+   if(p.bytes>2*1024*1024)throw Error('Preview clip exceeds cap: '+p.file);
+   // The Inal audit proves the HD AAC packet-for-packet equal to SD.
+   // Extract from SD: FFmpeg's MP4 demuxer can drop the HD edit-list samples.
+   if(p.text){
+     const audio=dst.replace(/\.mp4$/,'.m4a');
+     await media('-i',join('public','neural-packs','v1',id,p.file),'-vn','-map','0:a:0','-c:a','copy','-movflags','+faststart',audio);
+     if((await readFile(audio)).length<1024)throw Error('Missing AAC: '+p.file);
+   }
+ });
+ packs.push({manifest,clips,dir,id});
+}
+const workers=Number(process.env.NEURAL_BUILD_JOBS??4);
+await Promise.all(Array.from({length:Math.max(1,Math.min(8,workers))},async()=>{while(tasks.length)await tasks.shift()();}));
+for(const {manifest,clips,dir,id} of packs){
+ const data=JSON.stringify(manifest,null,2)+'\n';
+ const payload=clips.reduce((n,clip)=>n+clip.bytes,Buffer.byteLength(data));
+ if(payload>(manifest.version===2?8_000_000:10*1024*1024))throw Error('Preview pack exceeds cap: '+id+' '+payload);
+ await writeFile(join(dir,'manifest.json'),data);
+ if(manifest.version===2){
+   const poster='portraits/'+id+'.webp';
+   await media('-i',join(dir,manifest.assets.listen.file),'-frames:v','1','-vf','scale=360:640','-c:v','libwebp','-quality','85',join(output,poster));
+   shell.push(poster);
  }
 }
 const hash=createHash('sha256');

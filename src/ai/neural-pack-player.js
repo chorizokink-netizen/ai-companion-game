@@ -9,7 +9,7 @@ export function createNeuralPackPlayer(nodes,{onFrame,onEmpty,timeoutMs=2200}={}
   }
   function clear(task){
     if(!task)return;
-    clearTimeout(task.timer);clearTimeout(task.probe);
+    clearTimeout(task.timer);clearTimeout(task.probe);clearTimeout(task.tail);
     const video=nodes[task.index];
     video.removeEventListener('ended',task.ended);
     video.removeEventListener('error',task.failed);
@@ -59,14 +59,14 @@ export function createNeuralPackPlayer(nodes,{onFrame,onEmpty,timeoutMs=2200}={}
       if(active===task)active=null;
       if(pending===task)pending=null;
     };
-    task.failed=()=>{
+    task.failed=error=>{
       if(!valid())return;
       const started=active===task;
       task.cancel();
       if(started){
         video.dataset.ready='false';front=-1;onEmpty?.();
       }
-      onFail?.({started});
+      onFail?.(error?.name==='NotAllowedError'?{started,blocked:true}:{started});
     };
     task.ended=()=>{
       if(active!==task||loop)return;
@@ -86,6 +86,16 @@ export function createNeuralPackPlayer(nodes,{onFrame,onEmpty,timeoutMs=2200}={}
         nodes[previous].dataset.front='false';
         under=previous;
         cover=setTimeout(settleCover,220);
+      }
+      // A stalled fragmented stream sometimes never emits 'ended'. Return
+      // control after its real/signed duration plus grace; never replay it.
+      const duration=Number.isFinite(video.duration)?video.duration*1000:clip.durationMs;
+      if(!loop&&Number.isFinite(duration)&&duration>0){
+        const left=Math.max(0,duration-video.currentTime*1000);
+        task.tail=setTimeout(()=>{
+          if(active!==task)return;
+          video.pause();task.ended();
+        },Math.min(15_000,left)+950);
       }
       onFrame?.(clip);
       onStart?.(video);

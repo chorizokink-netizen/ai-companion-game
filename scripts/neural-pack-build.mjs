@@ -7,8 +7,8 @@ const states=['listen','think','greet','smile','empathy','farewell'];
 const digest=data=>createHash('sha256').update(data).digest('hex');
 const guard=(ok,message)=>{if(!ok)throw Error('Neural pack: '+message)};
 
-export async function buildNeuralPacks(out){
-  const base=resolve(out,'neural-packs/v1');
+async function buildNeuralVersion(out,version){
+  const base=resolve(out,'neural-packs/v'+version);
   const files=await readdir(base).catch(error=>{if(error.code==='ENOENT')return [];throw error});
   if(!files.length)return {};
   guard(portraits.every(id=>files.includes(id)),'all six portrait folders are required');
@@ -16,13 +16,17 @@ export async function buildNeuralPacks(out){
     const folder=resolve(base,id),manifest=await readFile(resolve(folder,'manifest.json'));
     guard(manifest.length<=48*1024,'manifest exceeds limit for '+id);
     const data=JSON.parse(manifest);
-    guard(data.version===1&&data.portraitId===id&&data.actor===(id.startsWith('mira')?'mira':'mark')&&
-      ((data.width===360&&data.height===640)||(data.width===720&&data.height===1280))&&
+    const [width,height]=version===2?[720,1280]:[360,640];
+    guard(data.version===version&&data.portraitId===id&&data.actor===(id.startsWith('mira')?'mira':'mark')&&
+      data.width===width&&data.height===height&&
       Array.isArray(data.phrases)&&data.phrases.length>=20&&data.phrases.length<=30&&
       data.assets&&Object.keys(data.assets).length===states.length,'invalid manifest for '+id);
     const entries=[...states.map(state=>data.assets[state]),...data.phrases];
     const seen=new Set(),phraseIds=new Set();
-    let size=0;
+    // HD cap is decimal bytes and includes the signed manifest itself.
+    const limit=version===2?8_000_000:10*1024*1024;
+    const size=entries.reduce((bytes,entry)=>bytes+(Number.isSafeInteger(entry?.bytes)?entry.bytes:0),version===2?manifest.length:0);
+    guard(size<=limit,'v'+version+' pack exceeds storage budget for '+id);
     for(const [i,entry] of entries.entries()){
       guard(entry&&/^[-a-z0-9]{1,48}\.mp4$/.test(entry.file)&&!seen.has(entry.file)&&
         Number.isSafeInteger(entry.bytes)&&entry.bytes>=24&&entry.bytes<=2*1024*1024&&
@@ -35,7 +39,6 @@ export async function buildNeuralPacks(out){
           'invalid phrase for '+id);
         phraseIds.add(entry.id);
       }
-      size+=entry.bytes;
       const path=resolve(folder,entry.file);
       const info=await stat(path);
       guard(info.isFile()&&info.size===entry.bytes,'byte length mismatch for '+id+'/'+entry.file);
@@ -43,7 +46,11 @@ export async function buildNeuralPacks(out){
       guard(digest(bytes)===entry.sha256&&bytes.toString('ascii',4,8)==='ftyp'&&bytes.includes(Buffer.from('moof')),
         'wrong SHA-256 or non-fragmented MP4 for '+id+'/'+entry.file);
     }
-    guard(size<=10*1024*1024,'pack exceeds storage budget for '+id);
     return [id,digest(manifest)];
   })));
+}
+
+export async function buildNeuralPacks(out){
+  const [v1,v2]=await Promise.all([buildNeuralVersion(out,1),buildNeuralVersion(out,2)]);
+  return {v1,v2};
 }

@@ -3,15 +3,16 @@ import path from 'node:path';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {devices,webkit,expect} from '@playwright/test';
 import sharp from 'sharp';
-const out=path.resolve(process.env.NEURAL_PREVIEW_REVIEW??'status/review/neural-preview');
+const out=path.resolve(process.env.NEURAL_PREVIEW_REVIEW??'status/review/neural-preview-v2');
 await mkdir(out,{recursive:true});
 const prefix='/ai-companion-game/';
 const root=path.resolve(process.env.NEURAL_PREVIEW_DIST??'dist');
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.mp4':'video/mp4','.m4a':'audio/mp4','.wasm':'application/wasm'};
-let cut=false,cuts=0;
+let cut=false,cuts=0,blockHD=false;
 const server=http.createServer(async(req,res)=>{
   if(cut){cuts++;res.destroy();return;}
   const url=new URL(req.url,'http://127.0.0.1');
+  if(blockHD&&url.pathname.includes('/media-r2/neural-packs/v2/')){res.writeHead(404).end();return;}
   if(!url.pathname.startsWith(prefix)){res.writeHead(404).end();return}
   const name=url.pathname.slice(prefix.length)+(url.pathname.endsWith('/')?'index.html':'');
   try{const data=await readFile(path.join(root,name));res.writeHead(200,{'content-type':types[path.extname(name)]??'application/octet-stream'}).end(data);}
@@ -39,6 +40,20 @@ try{
   page.on('pageerror',error=>errors.push(String(error)));
   await page.addInitScript(hour=>{
     Date.prototype.getHours=()=>hour;
+    // Browser-profile automation cannot supply physical mic permission or a
+    // dictation service. Exercise the real preview adapter through its API.
+    let starts=0,stops=0,run;
+    const fake=class{
+      start(){run=this;starts++;queueMicrotask(()=>this.onstart?.());}
+      abort(){stops++;}
+    };
+    Object.defineProperty(window,'SpeechRecognition',{value:fake});
+    Object.defineProperty(window,'webkitSpeechRecognition',{value:fake});
+    window.micFixture={
+      info:()=>({starts,stops,lang:run?.lang,continuous:run?.continuous}),
+      say(text){const item=[{transcript:text}];item.isFinal=true;run.onresult?.({resultIndex:0,results:[item]});},
+      deny(){run.onerror?.({error:'not-allowed'});}
+    };
     // Confirm actual decoded PCM reaches an active Web Audio source.
     const C=window.AudioBufferSourceNode?.prototype;
     window.audioStarts=[];
@@ -85,6 +100,12 @@ try{
     await expect(screen).toHaveAttribute('data-clip',hour===12?'intro-day':'intro-night',{timeout:14000});
     const first=Number(await screen.getAttribute('data-first-frame'));
     await expect(screen).toHaveAttribute('data-audio','playing');
+    await expect(screen).toHaveAttribute('data-pack','hd');
+    await expect(screen).toHaveAttribute('data-mic','listening');
+    await expect(page.locator('#controls')).toBeHidden();
+    await expect(page.locator('#say')).toBeHidden();
+    const dimensions=await page.locator('.film[data-front=true]').first().evaluate(v=>[v.videoWidth,v.videoHeight]);
+    expect(dimensions).toEqual([720,1280]);
     await expect(page.locator('#caption')).toContainText(hour===12?'Привіт!':'Не спиться?');
     const audio=await page.evaluate(()=>window.audioStarts.at(-1));
     expect(audio.running).toBe(true);expect(audio.rms).toBeGreaterThan(.015);expect(audio.rate).toBeCloseTo(hour===12?1:.9,2);
@@ -94,7 +115,35 @@ try{
     const transitions=await page.evaluate(()=>window.dissolves.splice(0));
     expect(transitions.some(x=>x.duration===200&&x.backOpacity===1&&x.ready>=2&&x.frontWidth>0)).toBe(true);
     result.push({profile,id,firstFrameMs:first,voice:audio,transitions:transitions.length,screenshotMeanLuma:luma});
+    if(screenshot){
+      const fixture=await page.evaluate(()=>window.micFixture.info());
+      expect(fixture.lang).toBe('uk-UA');expect(fixture.continuous).toBe(true);
+      await page.waitForTimeout(380);
+      await page.evaluate(()=>window.micFixture.say('Дякую'));
+      await expect(page.locator('#caption')).toHaveText('Будь ласка.');
+      await expect(screen).toHaveAttribute('data-clip','please');
+      await expect(page.locator('#controls')).toBeHidden();
+      await page.locator('#surface').click();
+      await expect(page.locator('#controls')).toBeVisible();
+      await expect(page.locator('#say')).toBeHidden();
+      const elapsed=await page.evaluate(()=>{const start=performance.now();return new Promise(resolve=>{
+        const el=document.querySelector('#controls');
+        new MutationObserver((_,observer)=>{if(el.hidden){observer.disconnect();resolve(performance.now()-start)}}).observe(el,{attributes:true,attributeFilter:['hidden']});
+      });});
+      expect(elapsed).toBeGreaterThan(2650);expect(elapsed).toBeLessThan(3250);
+      result.at(-1).autoHideMs=Math.round(elapsed);
+      await page.locator('#surface').click();
+      await page.evaluate(()=>window.micFixture.deny());
+      await expect(page.locator('#mic-state')).toContainText('Немає доступу');
+      await page.getByRole('button',{name:'Написати',exact:true}).click();
+      await expect(page.locator('#say')).toBeVisible();
+      await expect(page.locator('#controls')).toBeHidden();
+      await page.getByRole('button',{name:'Закрити поле'}).click();
+      await expect(page.locator('#say')).toBeHidden();
+    }
+    await page.locator('#surface').click();
     await page.getByRole('button',{name:'Інше обличчя'}).click();
+    await expect(page.locator('#choose')).toBeVisible();
   }
   if(!live){
     await page.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/preview/neural/offline.js'));
@@ -109,7 +158,19 @@ try{
   }
   expect(errors).toEqual([]);
   await context.close();
+  if(!live&&profile==='iphone13'){
+    blockHD=true;
+    const fallback=await browser.newPage({...devices['iPhone 13']});
+    await fallback.goto(url);
+    await fallback.locator('[data-face="mira-1"]').click();
+    await fallback.getByRole('button',{name:'Відповісти'}).click();
+    await expect(fallback.locator('#call')).toHaveAttribute('data-pack','sd');
+    await expect(fallback.locator('#call')).toHaveAttribute('data-audio','playing');
+    expect(await fallback.locator('.film[data-front=true]').first().evaluate(v=>v.videoWidth)).toBe(360);
+    await fallback.close();
+    blockHD=false;
+  }
  }
- await writeFile(path.join(out,'browser.json'),JSON.stringify({url:live?url:prefix+'preview/neural/',engine:browser.version(),physicalDevice:false,offlineSocketCut:!live,cuts,results:result},null,2)+'\n');
+ await writeFile(path.join(out,'browser.json'),JSON.stringify({url:live?url:prefix+'preview/neural/',engine:browser.version(),physicalDevice:false,microphone:'browser API test double',sdFallback:!live,offlineSocketCut:!live,cuts,results:result},null,2)+'\n');
  console.log(JSON.stringify({profiles:2,calls:result.length,firstFrameMs:result.map(x=>x.firstFrameMs),offline:!live}));
 }finally{await browser.close();server.close();}

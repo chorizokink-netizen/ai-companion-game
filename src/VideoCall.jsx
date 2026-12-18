@@ -29,7 +29,7 @@ import {rocketboxTopAt, rocketboxTopKeys, rocketboxTopLabel, validRocketboxTop, 
 import {fallbackPortrait,portraitSource,posterBackdrop,wardrobePortrait} from './call-poster.js';
 import {createCallOrbit} from './call-orbit.js';
 import {createNeuralPackPlayer} from './ai/neural-pack-player.js';
-import {loadNeuralManifest,neuralCacheRequested,neuralPortraitFor,pickNeuralClip,prefetchNeuralPack,saveNeuralCacheMode} from './ai/neural-pack-v1.js';
+import {loadBestNeuralManifest,neuralCacheRequested,neuralPortraitFor,pickNeuralClip,prefetchNeuralPack,saveNeuralCacheMode} from './ai/neural-pack-v1.js';
 import {connectNeural,getNeuralPairing,keepNeuralPairing,neuralCrop,parseNeuralPairing} from './ai/neural-stream.js';
 import {handheldRoom,handheldRoomLine,wantsRoomTour} from './call-handheld.js';
 import {personaFor} from '../shared/persona.mjs';
@@ -180,9 +180,10 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const [neuralFrame,setNeuralFrame]=useState(''),[neuralAudioBlocked,setNeuralAudioBlocked]=useState(false);
  const [packEnabled,setPackEnabled]=useState(()=>neuralCacheRequested());
  const [packFrame,setPackFrame]=useState(''),[packStatus,setPackStatus]=useState('off');
+ const [packVersion,setPackVersion]=useState(null);
  const [pack3D,setPack3D]=useState(false),[livePackSpeech,setLivePackSpeech]=useState(false);
  const packA=useRef(null),packB=useRef(null),packedPlayer=useRef(null),packData=useRef(null);
- const packSpeech=useRef(null),packReaction=useRef(null),packVisual=useRef('');
+ const packSpeech=useRef(null),packReaction=useRef(null),packVisual=useRef(''),packSession=useRef(null);
  const portraitId=neuralPortraitFor(avatar.gender);
  const packLabels=packCopy[language]??packCopy.uk;
  const [pairing,setPairing]=useState(false),[pairError,setPairError]=useState(false);
@@ -301,11 +302,18 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    item.abort.abort();item.end({restore});
  }
  function showPackState(id){
-   const clip=packData.current?.assets[id];
+   const pack=packData.current,clip=pack?.assets[id];
    if(!clip||!packedPlayer.current||packSpeech.current)return false;
    return packedPlayer.current.show(clip,{loop:id==='listen',onEnd(){
      if(id!=='farewell'&&call.current)showPackState('listen');
-   },onFail({started}){
+   },onFail({started,blocked}){
+     if(pack.version===2&&!blocked){
+       const session=packSession.current;
+       void session?.lower().then(sd=>{
+         if(sd&&packSession.current===session&&!packSpeech.current&&(call.current||id==='farewell'))showPackState(id);
+       });
+       return;
+     }
      if(id==='listen'){if(!packVisual.current||started)setPackStatus('unavailable');}
      else if(call.current)showPackState('listen');
    }});
@@ -316,8 +324,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    stopNeuralSpeech({remote:true});
    const abort=new AbortController();
    const item={abort,caption:null,started:false};
+   const session=packSession.current,pack=packData.current,turn=generation.current;
    const cancelled=()=>{abort.abort();item.end();};
-   item.end=({restore=true,replay=false}={})=>{
+   item.end=({restore=true,replay=false,handoff=false}={})=>{
      if(packSpeech.current!==item)return;
      packSpeech.current=null;
      signal?.removeEventListener('abort',cancelled);
@@ -327,7 +336,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        if(mounted.current){captionEnd(item.caption);setStreamTalking(false);}
      }
      if(restore&&call.current&&mounted.current)showPackState('listen');
-     if(replay)onFallback?.();else onEnd?.();
+     if(!handoff){if(replay)onFallback?.();else onEnd?.();}
    };
    packSpeech.current=item;
    setPack3D(false);
@@ -345,8 +354,19 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        item.caption.durationMs=video.duration*1000||match.clip.durationMs;
        setStreamTalking(true);
        onStart?.();
-     },onEnd:()=>item.end(),onFail({started}){
-       item.end({replay:!started});
+     },onEnd:()=>item.end(),onFail({started,blocked}){
+       if(pack?.version!==2||!session||blocked){item.end({replay:!started});return;}
+       // Reuse the same phrase in SD if the HD decoder failed before any
+       // voiced frame. On mid-clip failure never repeat audio already heard.
+       const downgrade=session.lower();
+       item.end({restore:false,handoff:!started});
+       void downgrade.then(sd=>{
+         if(packSession.current!==session||generation.current!==turn||signal?.aborted)return;
+         if(started){if(sd&&call.current&&!packSpeech.current)showPackState('listen');return;}
+         if(!audioAllowed.current||isCallMuted(outputRef.current)){onEnd?.();return;}
+         const alternative=sd?.phrases.find(phrase=>phrase.id===match.clip.id&&phrase.text===match.clip.text);
+         if(!alternative||!routePackedSpeech({clip:alternative,exact:match.exact},text,{signal,onStart,onEnd,onFallback}))onFallback?.();
+       });
      }
    });
    if(!started){
@@ -1249,23 +1269,44 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    if(!packActive||!packA.current||!packB.current)return;
    const player=createNeuralPackPlayer([packA.current,packB.current],{
      onFrame(clip){
-       if(!packVisual.current)performance.mark('tykho:neural-pack-first-frame',{detail:{portraitId,clip:clip.id}});
+       if(!packVisual.current)performance.mark('tykho:neural-pack-first-frame',{detail:{portraitId,version:packData.current?.version,clip:clip.id}});
        packVisual.current=clip.id;setPackFrame(clip.id);
      },
      onEmpty(){packVisual.current='';if(mounted.current)setPackFrame('');},
    });
    packedPlayer.current=player;
-   let current=true;
-   setPackStatus('loading');setPack3D(false);packReaction.current=null;
-   void prefetchNeuralPack(portraitId).then(cached=>{if(current&&cached)setPackStatus('cached');});
-   void loadNeuralManifest(portraitId).then(data=>{
+   let current=true,revision=0,sdJob;
+   const accept=pack=>{
+     packData.current=pack;setPackVersion(pack.version);setPackStatus('ready');
+     const expected=++revision;
+     void prefetchNeuralPack(portraitId,{version:pack.version}).then(cached=>{
+       if(current&&cached&&revision===expected)setPackStatus('cached');
+     });
+     return pack;
+   };
+   const session={lower(){
+     if(!current)return Promise.resolve(null);
+     if(packData.current?.version===1)return Promise.resolve(packData.current);
+     if(!sdJob){
+       setPackStatus('loading');
+       packData.current=null;
+       ++revision;
+       sdJob=loadBestNeuralManifest(portraitId,{version:1}).then(pack=>current?accept(pack):null,()=>{
+         if(current){packData.current=null;setPackVersion(null);setPackStatus('unavailable');player.reset();}
+         return null;
+       });
+     }
+     return sdJob;
+   }};
+   packSession.current=session;
+   setPackStatus('loading');setPackVersion(null);setPack3D(false);packReaction.current=null;
+   void loadBestNeuralManifest(portraitId).then(data=>{
      if(!current)return;
-     packData.current=data;
-     setPackStatus(status=>status==='cached'?status:'ready');
+     accept(data);
      if(!packSpeech.current&&call.current)showPackState('greet');
    },()=>{if(current)setPackStatus('unavailable');});
    return ()=>{
-     current=false;packData.current=null;packedPlayer.current=null;
+     current=false;packData.current=null;packSession.current=null;packedPlayer.current=null;
      stopPackedSpeech({restore:false});player.reset();
    };
  },[packActive,portraitId]);
@@ -1347,7 +1388,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const controlsLabel={uk:'Керування дзвінком',pl:'Sterowanie połączeniem',en:'Call controls'}[language]??'Call controls';
  const textLabel={uk:'Написати повідомлення',pl:'Napisz wiadomość',en:'Write a message'}[language]??'Write a message';
  const closeSettings=()=>{setSettings(false);requestAnimationFrame(()=>settingsButton.current?.focus({preventScroll:true}))};
- return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} data-call-light={isNightCall(roomHour)?'night':'normal'} data-neural-state={neuralState} data-neural-mode={neuralMedia?.mode} data-neural-pack={packActive?packStatus:undefined} data-neural-portrait={packActive?portraitId:undefined} data-neural-pack-clip={packVisible?packFrame:undefined} data-neural-first-frame={neuralFrame||undefined} aria-label={t('Відеодзвінок')}>
+ return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} data-call-light={isNightCall(roomHour)?'night':'normal'} data-neural-state={neuralState} data-neural-mode={neuralMedia?.mode} data-neural-pack={packActive?packStatus:undefined} data-neural-portrait={packActive?portraitId:undefined} data-neural-pack-version={packActive?packVersion??undefined:undefined} data-neural-pack-clip={packVisible?packFrame:undefined} data-neural-first-frame={neuralFrame||undefined} aria-label={t('Відеодзвінок')}>
    <div className="video-call-picture" ref={picture}>
     {!liveVisible&&!packVisible&&((screen==='active'||farewell)?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} hairstyle={rocketbox?null:choice} onHairStatus={onHairStatus} room={room} roomHour={roomHour} onRoomStatus={onRoomStatus} rocketbox={rocketbox}/></Suspense></SceneGuard>:fallback)}
     {packActive&&<div className="neural-pack-layer" data-visible={packVisible} aria-hidden="true">
