@@ -1,0 +1,362 @@
+[
+  {
+    "portrait": "mira-1",
+    "id": "understand",
+    "frames": 31,
+    "patchedFrames": 30,
+    "sourceSha": "40a0a3ddc0913dc909e74d6ecad6f9e02d7ed76c14bf6cc7b78667a3cea7a33a",
+    "sha256": "777c26959b83425b7806f28c7836b8b2ace137e94e8bdfb4c6d7948a9963fc68",
+    "bytes": 119173,
+    "generationMs": 10046.9,
+    "peakCudaReservedMiB": 4708.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "mira-1",
+    "id": "intro-day",
+    "frames": 77,
+    "patchedFrames": 75,
+    "sourceSha": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+    "sha256": "9f34aa7146bdaae05359bbc60ec540fbc5527c2eae1cb0dbb3b2dbb7838c1c99",
+    "bytes": 286809,
+    "generationMs": 21789.7,
+    "peakCudaReservedMiB": 4728.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "mira-1",
+    "id": "sorry",
+    "frames": 38,
+    "patchedFrames": 38,
+    "sourceSha": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+    "sha256": "00bc5c8064757f4abbb5b2359b2c952f3dd149a521d8c58ab30ada1917827de5",
+    "bytes": 121843,
+    "generationMs": 10060.5,
+    "peakCudaReservedMiB": 4728.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "mira-1",
+    "id": "good-night",
+    "frames": 36,
+    "patchedFrames": 35,
+    "sourceSha": "ffee5fb76061b72b2bfdd0692b827d514210f269a39f09d8bd055d1b55dc9c4c",
+    "sha256": "12b72bc98f7676328dda1be53f9f575afee2afccd09383fce36ef917f864b741",
+    "bytes": 125352,
+    "generationMs": 9318.8,
+    "peakCudaReservedMiB": 4728.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "mira-1",
+    "id": "rich-mira-general-01",
+    "frames": 89,
+    "patchedFrames": 87,
+    "sourceSha": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+    "sha256": "c6ce2e2d2ffab7c84842eec9dc53b27957a64be502d3a744357c5f537961e4b0",
+    "bytes": 305103,
+    "generationMs": 32241.5,
+    "peakCudaReservedMiB": 4734.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "mira-1",
+    "id": "rich-mira-food-01",
+    "frames": 96,
+    "patchedFrames": 95,
+    "sourceSha": "864ab66c1771496046dba9db18becbe3f289cc069e6b201a076aece1d4e5220d",
+    "sha256": "561047796116b3d24f63aa169fd6f61c4c930bc15b26aa472dcda70181dd7569",
+    "bytes": 326357,
+    "generationMs": 24286.1,
+    "peakCudaReservedMiB": 4736.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "mira-1",
+    "id": "rich-mira-goodbye-01",
+    "frames": 104,
+    "patchedFrames": 99,
+    "sourceSha": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+    "sha256": "7781365cbb829a1b481e5ed7d36e62040d97577e502d27572e4d9c2d8fa2fe56",
+    "bytes": 387312,
+    "generationMs": 26508.2,
+    "peakCudaReservedMiB": 4738.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "mira-1",
+    "id": "rich-mira-persona-01",
+    "frames": 137,
+    "patchedFrames": 137,
+    "sourceSha": "2140d758853cf84ac227ef4b6a3f133e410e76fc6712069bda60954c18a0fe58",
+    "sha256": "62530d7491d2a9cbfb2f2991a009d3447277f56b391138cb764639c5df26c375",
+    "bytes": 493199,
+    "generationMs": 34672.5,
+    "peakCudaReservedMiB": 4750.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "mira-1",
+    "id": "rich-mira-sadness-01",
+    "frames": 114,
+    "patchedFrames": 113,
+    "sourceSha": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+    "sha256": "9664dcbed579d6208715b45e0aaf10c2409eb4a56b8f523f70fad10f1c64d8fb",
+    "bytes": 402907,
+    "generationMs": 28815.1,
+    "peakCudaReservedMiB": 4750.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "mira-1",
+    "id": "rich-mira-work-02",
+    "frames": 107,
+    "patchedFrames": 107,
+    "sourceSha": "9484864e9698b779d03208c00c13209c06159f57b08474ba409f1e540b33f1ee",
+    "sha256": "c76c53862c8ef4abee72f8758165fcd460f4d34387e90ac7d720d2215e3f5fdd",
+    "bytes": 393928,
+    "generationMs": 27268.6,
+    "peakCudaReservedMiB": 4750.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "marko-1",
+    "id": "intro-day",
+    "frames": 111,
+    "patchedFrames": 111,
+    "sourceSha": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+    "sha256": "f8768e2991a58028596cbe1cbf3f9c1e128709061bd859a28bad2ac516dbab56",
+    "bytes": 402500,
+    "generationMs": 28076.4,
+    "peakCudaReservedMiB": 4750.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "marko-1",
+    "id": "understand",
+    "frames": 38,
+    "patchedFrames": 38,
+    "sourceSha": "b1073fcf4ca3371b0b79ec965146022910168f249e6a8cf9898b4503a1d41d57",
+    "sha256": "114ae67914b2e5e166e81bc3a3de988d14c4fa5372d116c7acaa8138a22cbae2",
+    "bytes": 121965,
+    "generationMs": 10022.1,
+    "peakCudaReservedMiB": 4750.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "marko-1",
+    "id": "sorry",
+    "frames": 42,
+    "patchedFrames": 42,
+    "sourceSha": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+    "sha256": "e5afa7c6982a2b13ab46e4fa7cc8253044574cb89bdcbc549947a564b7cabf50",
+    "bytes": 127376,
+    "generationMs": 10809.4,
+    "peakCudaReservedMiB": 4750.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "marko-1",
+    "id": "good-night",
+    "frames": 41,
+    "patchedFrames": 41,
+    "sourceSha": "8a7e4e33779f92ae45790444ef8f94872359033b93c1f71c9a8cd118587f848e",
+    "sha256": "fc4198133ab680b09e36a0ba7799ba2643810f3da6c6ddf942bb754e376d935e",
+    "bytes": 124392,
+    "generationMs": 10797.1,
+    "peakCudaReservedMiB": 4750.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "marko-1",
+    "id": "rich-marko-general-01",
+    "frames": 90,
+    "patchedFrames": 90,
+    "sourceSha": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+    "sha256": "73a427aed8f3a0924dc1a56da130bad7ec3f402d9b013a2efaf9d56249d7693b",
+    "bytes": 308522,
+    "generationMs": 22867.1,
+    "peakCudaReservedMiB": 4750.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "marko-1",
+    "id": "rich-marko-food-01",
+    "frames": 160,
+    "patchedFrames": 160,
+    "sourceSha": "16874beb54098f6c1b8b7d29f20d6c4a27aa05a18f521cacb6c28e73f51076aa",
+    "sha256": "75518162af4c61543ab0a12fac47ca04b880b5b7bf71d212cc49ae30337afc96",
+    "bytes": 605452,
+    "generationMs": 40779.9,
+    "peakCudaReservedMiB": 4820.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "marko-1",
+    "id": "rich-marko-goodbye-01",
+    "frames": 199,
+    "patchedFrames": 198,
+    "sourceSha": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+    "sha256": "1ec752c4868dee36c7129f9b775f2f1dae98a47155cec35b0bb4b6f19edc9eba",
+    "bytes": 751838,
+    "generationMs": 50506.6,
+    "peakCudaReservedMiB": 5064.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "marko-1",
+    "id": "rich-marko-persona-01",
+    "frames": 171,
+    "patchedFrames": 171,
+    "sourceSha": "bdd21fed813babb55c3b0fe69f33ecc8791b59eea1b0a47d259924a9ac858e4e",
+    "sha256": "fac8e684c44241ccbf4b4e65d03c4b25376da4e1f02975a1fd153d0cd3ef24c5",
+    "bytes": 636407,
+    "generationMs": 43034.2,
+    "peakCudaReservedMiB": 5064.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "marko-1",
+    "id": "rich-marko-sadness-01",
+    "frames": 146,
+    "patchedFrames": 146,
+    "sourceSha": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+    "sha256": "40dcaae6bf78f0cc978f5e64b419cbfb5fd57a7d0de6d439c0987ae3891b5156",
+    "bytes": 542495,
+    "generationMs": 37010.4,
+    "peakCudaReservedMiB": 5064.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  },
+  {
+    "portrait": "marko-1",
+    "id": "rich-marko-work-02",
+    "frames": 154,
+    "patchedFrames": 154,
+    "sourceSha": "b4de2e4fa16420b5d5251bd1a2e6cabd5f618ec46f18d071053bf1a68c1211b2",
+    "sha256": "45cd5fc2f42399348188d35efcd8e1bf5e5707cad4a40e84c89b08574d6323a5",
+    "bytes": 594881,
+    "generationMs": 39270.2,
+    "peakCudaReservedMiB": 5064.0,
+    "audioExact": true,
+    "settings": {
+      "size": 256,
+      "steps": 6,
+      "context": 4,
+      "seed": 420
+    }
+  }
+]

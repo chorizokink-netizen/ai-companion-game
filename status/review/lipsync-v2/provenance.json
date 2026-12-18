@@ -1,0 +1,7 @@
+{
+  "latent": {"sha256":"6440b49a7ccceff56cdc001f5f17605216337f5bbd66fa360139768926e23f51","repo":"ByteDance/LatentSync-1.5","revision":"32a20d29aead0498e3e885e90dbbe8027da1b61b","license":"OpenRAIL++ (benchmark only)"},
+  "whisper": {"sha256":"65147644a518d12f04e32d6f3b26facc3f8dd46e5390956a9424a650c0ce22b9"},
+  "vae": {"sha256":"a1d993488569e928462932c8c38a0760b874d166399b14414135bd9c42df5815"},
+  "landmarker": {"sha256":"64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"},
+  "source": {"repo":"bytedance/LatentSync","revision":"a229c3948406bc2cf6eaf4873e662e70c6a04746","license":"Apache-2.0"}
+}

@@ -1,0 +1,349 @@
+{
+  "base": "968e394e5beb6fdbd04a83bb4cffa091547f57c8",
+  "clips": [
+    {
+      "file": "say-intro-day.mp4",
+      "bytes": 286483,
+      "sha256": "f7725d5b358593967ca6d4acecf29b5429b04eb807f68546ce5470245389a965",
+      "durationMs": 3080,
+      "voiced": true,
+      "id": "intro-day",
+      "text": "Привіт! Як до тебе звертатися?",
+      "tags": [
+        "greet",
+        "question",
+        "вітання",
+        "знайомство",
+        "імʼя"
+      ],
+      "portraitId": "mira-1"
+    },
+    {
+      "file": "say-understand.mp4",
+      "bytes": 146960,
+      "sha256": "40a0a3ddc0913dc909e74d6ecad6f9e02d7ed76c14bf6cc7b78667a3cea7a33a",
+      "durationMs": 1240,
+      "voiced": true,
+      "id": "understand",
+      "text": "Розумію.",
+      "tags": [
+        "ack",
+        "empathy",
+        "розуміння",
+        "розумію"
+      ],
+      "portraitId": "mira-1"
+    },
+    {
+      "file": "say-sorry.mp4",
+      "bytes": 122848,
+      "sha256": "85bc6a2b47529f3e2fca6a1dc21729de8f350124fc217a6b50c72366becf5245",
+      "durationMs": 1520,
+      "voiced": true,
+      "id": "sorry",
+      "text": "Мені шкода.",
+      "tags": [
+        "empathy",
+        "співчуття",
+        "шкода"
+      ],
+      "portraitId": "mira-1"
+    },
+    {
+      "file": "say-good-night.mp4",
+      "bytes": 150446,
+      "sha256": "ffee5fb76061b72b2bfdd0692b827d514210f269a39f09d8bd055d1b55dc9c4c",
+      "durationMs": 1440,
+      "voiced": true,
+      "id": "good-night",
+      "text": "На добраніч.",
+      "tags": [
+        "farewell",
+        "night",
+        "ніч",
+        "добраніч"
+      ],
+      "portraitId": "mira-1"
+    },
+    {
+      "id": "rich-mira-general-01",
+      "text": "Що в цій історії для тебе найважливіше?",
+      "file": "say-rich-mira-general-01.mp4",
+      "tags": [
+        "general"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 1,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "bytes": 307909,
+      "sha256": "4790c41ea74a9dbbf9dbe227ec64781fd3f87f4116b74b14f70ebb6419d9e5e1",
+      "durationMs": 3560,
+      "voiced": true,
+      "portraitId": "mira-1"
+    },
+    {
+      "id": "rich-mira-food-01",
+      "text": "Тобі зараз хочеться чогось ситного чи просто смачного?",
+      "file": "say-rich-mira-food-01.mp4",
+      "tags": [
+        "food"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 5,
+      "mood": "surprised",
+      "voiceStyle": "warm",
+      "gesture": "nod",
+      "bytes": 321439,
+      "sha256": "864ab66c1771496046dba9db18becbe3f289cc069e6b201a076aece1d4e5220d",
+      "durationMs": 3840,
+      "voiced": true,
+      "portraitId": "mira-1"
+    },
+    {
+      "id": "rich-mira-goodbye-01",
+      "text": "Дякую за розмову. Нехай далі в тебе буде спокійно.",
+      "file": "say-rich-mira-goodbye-01.mp4",
+      "tags": [
+        "goodbye"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 2,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "wave",
+      "bytes": 387258,
+      "sha256": "a172eefc72bda650f45a120f799554e460d1959f8ffa1c77867e7b688e072e00",
+      "durationMs": 4160,
+      "voiced": true,
+      "portraitId": "mira-1"
+    },
+    {
+      "id": "rich-mira-persona-01",
+      "text": "Я Міра, співрозмовниця в цій грі. Можу вислухати й поговорити з тобою.",
+      "file": "say-rich-mira-persona-01.mp4",
+      "tags": [
+        "persona"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 7,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "bytes": 491577,
+      "sha256": "2140d758853cf84ac227ef4b6a3f133e410e76fc6712069bda60954c18a0fe58",
+      "durationMs": 5480,
+      "voiced": true,
+      "portraitId": "mira-1"
+    },
+    {
+      "id": "rich-mira-sadness-01",
+      "text": "Мені шкода, що тобі так сумно. Хочеш побути з цим у розмові?",
+      "file": "say-rich-mira-sadness-01.mp4",
+      "tags": [
+        "sadness"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 11,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "bytes": 403633,
+      "sha256": "0421e56fd1c62a89006a2151ae45185aa90209862e98f9c00148272f65c9e6a8",
+      "durationMs": 4560,
+      "voiced": true,
+      "portraitId": "mira-1"
+    },
+    {
+      "id": "rich-mira-work-02",
+      "text": "Ти хочеш розібрати справу по кроках чи просто виговоритися?",
+      "file": "say-rich-mira-work-02.mp4",
+      "tags": [
+        "work"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 29,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "bytes": 396514,
+      "sha256": "9484864e9698b779d03208c00c13209c06159f57b08474ba409f1e540b33f1ee",
+      "durationMs": 4280,
+      "voiced": true,
+      "portraitId": "mira-1"
+    },
+    {
+      "file": "say-intro-day.mp4",
+      "bytes": 451009,
+      "sha256": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "durationMs": 4440,
+      "voiced": true,
+      "id": "intro-day",
+      "text": "Привіт! Я Марко, а тебе як звати?",
+      "tags": [
+        "greet",
+        "question",
+        "вітання",
+        "знайомство",
+        "імʼя"
+      ],
+      "portraitId": "marko-1"
+    },
+    {
+      "file": "say-understand.mp4",
+      "bytes": 146145,
+      "sha256": "b1073fcf4ca3371b0b79ec965146022910168f249e6a8cf9898b4503a1d41d57",
+      "durationMs": 1520,
+      "voiced": true,
+      "id": "understand",
+      "text": "Розумію.",
+      "tags": [
+        "ack",
+        "empathy",
+        "розуміння",
+        "розумію"
+      ],
+      "portraitId": "marko-1"
+    },
+    {
+      "file": "say-sorry.mp4",
+      "bytes": 148366,
+      "sha256": "46712b9cb52780f31454f26c94431b4e12f1f787c523e9762cf05a226dd1add9",
+      "durationMs": 1680,
+      "voiced": true,
+      "id": "sorry",
+      "text": "Мені шкода.",
+      "tags": [
+        "empathy",
+        "співчуття",
+        "шкода"
+      ],
+      "portraitId": "marko-1"
+    },
+    {
+      "file": "say-good-night.mp4",
+      "bytes": 145744,
+      "sha256": "8a7e4e33779f92ae45790444ef8f94872359033b93c1f71c9a8cd118587f848e",
+      "durationMs": 1640,
+      "voiced": true,
+      "id": "good-night",
+      "text": "На добраніч.",
+      "tags": [
+        "farewell",
+        "night",
+        "ніч",
+        "добраніч"
+      ],
+      "portraitId": "marko-1"
+    },
+    {
+      "id": "rich-marko-general-01",
+      "text": "Що було далі? Тут уже цікаво.",
+      "file": "say-rich-marko-general-01.mp4",
+      "tags": [
+        "general"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 1,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "bytes": 302853,
+      "sha256": "f1c959c016b2da96b052f923e5d857477108e4a125978fdb8ec85b56d3bf31e0",
+      "durationMs": 3600,
+      "voiced": true,
+      "portraitId": "marko-1"
+    },
+    {
+      "id": "rich-marko-food-01",
+      "text": "Ти зараз обираєш, що поїсти, чи вже розповідаєш мені про щось смачне?",
+      "file": "say-rich-marko-food-01.mp4",
+      "tags": [
+        "food"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 6,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "bytes": 581045,
+      "sha256": "16874beb54098f6c1b8b7d29f20d6c4a27aa05a18f521cacb6c28e73f51076aa",
+      "durationMs": 6400,
+      "voiced": true,
+      "portraitId": "marko-1"
+    },
+    {
+      "id": "rich-marko-goodbye-01",
+      "text": "Бувай, не затримую. Нехай далі все буде без сюрпризів, якщо вони не приємні.",
+      "file": "say-rich-marko-goodbye-01.mp4",
+      "tags": [
+        "goodbye"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 2,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "wave",
+      "bytes": 715207,
+      "sha256": "56f68429ad8eac467168fbaf327bedcc8b3776b5512efc51638b5abdee8e0c54",
+      "durationMs": 7960,
+      "voiced": true,
+      "portraitId": "marko-1"
+    },
+    {
+      "id": "rich-marko-persona-01",
+      "text": "Я Марко, персонаж дзвінка. У жодному сусідньому під’їзді мене шукати не треба.",
+      "file": "say-rich-marko-persona-01.mp4",
+      "tags": [
+        "persona"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 8,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "bytes": 609596,
+      "sha256": "bdd21fed813babb55c3b0fe69f33ecc8791b59eea1b0a47d259924a9ac858e4e",
+      "durationMs": 6840,
+      "voiced": true,
+      "portraitId": "marko-1"
+    },
+    {
+      "id": "rich-marko-sadness-01",
+      "text": "Шкода, що тобі зараз так. Не підбиратиму веселих гасел.",
+      "file": "say-rich-marko-sadness-01.mp4",
+      "tags": [
+        "sadness"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 12,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "bytes": 521906,
+      "sha256": "8f0ab72a595b5fbec202b21490bbecc5765af532ab43868d8bfc3763b9e3a989",
+      "durationMs": 5840,
+      "voiced": true,
+      "portraitId": "marko-1"
+    },
+    {
+      "id": "rich-marko-work-02",
+      "text": "Можемо розділити справу на «терміново» і «хтось просто любить це слово».",
+      "file": "say-rich-marko-work-02.mp4",
+      "tags": [
+        "work"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 30,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "bytes": 571016,
+      "sha256": "b4de2e4fa16420b5d5251bd1a2e6cabd5f618ec46f18d071053bf1a68c1211b2",
+      "durationMs": 6160,
+      "voiced": true,
+      "portraitId": "marko-1"
+    }
+  ]
+}

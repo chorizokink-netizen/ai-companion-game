@@ -1,0 +1,56 @@
+[
+  {
+    "portrait": "marko-1",
+    "speechClips": 53,
+    "stateClips": 6,
+    "speechBytes": 20277882,
+    "stateBytes": 1261724,
+    "manifestBytes": 26911,
+    "fullBytes": 21566517
+  },
+  {
+    "portrait": "marko-2",
+    "speechClips": 53,
+    "stateClips": 6,
+    "speechBytes": 20314107,
+    "stateBytes": 1372052,
+    "manifestBytes": 26906,
+    "fullBytes": 21713065
+  },
+  {
+    "portrait": "marko-3",
+    "speechClips": 53,
+    "stateClips": 6,
+    "speechBytes": 22090768,
+    "stateBytes": 1348501,
+    "manifestBytes": 26905,
+    "fullBytes": 23466174
+  },
+  {
+    "portrait": "mira-1",
+    "speechClips": 53,
+    "stateClips": 6,
+    "speechBytes": 14885248,
+    "stateBytes": 1336257,
+    "manifestBytes": 26455,
+    "fullBytes": 16247960
+  },
+  {
+    "portrait": "mira-2",
+    "speechClips": 53,
+    "stateClips": 6,
+    "speechBytes": 14678229,
+    "stateBytes": 1369838,
+    "manifestBytes": 26452,
+    "fullBytes": 16074519
+  },
+  {
+    "portrait": "mira-3",
+    "speechClips": 53,
+    "stateClips": 6,
+    "speechBytes": 14744390,
+    "stateBytes": 1248095,
+    "manifestBytes": 26454,
+    "fullBytes": 16018939
+  }
+]

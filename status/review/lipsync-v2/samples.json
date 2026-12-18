@@ -1,0 +1,72 @@
+[
+  {
+    "label": "MuseTalk, marko-1: intro-day",
+    "path": "clips/musetalk-marko-1-intro-day.mp4",
+    "frames": 111,
+    "sha256": "28ae0ecb703a1a5d6bc8878c971418b9efd8a9f548717bbd9e1ec60397117c24",
+    "bytes": 487852
+  },
+  {
+    "label": "MuseTalk, marko-1: rich-marko-persona-01",
+    "path": "clips/musetalk-marko-1-rich-marko-persona-01.mp4",
+    "frames": 171,
+    "sha256": "bd1a46f299324a19adf489ffb9263c178bca0104545c9d310134795e5acfe68c",
+    "bytes": 739128
+  },
+  {
+    "label": "MuseTalk, mira-1: intro-day",
+    "path": "clips/musetalk-mira-1-intro-day.mp4",
+    "frames": 77,
+    "sha256": "091e4d21d3fbbcb336440b345f332cf084ae8758d5ffe89aa22c60fd129e74ad",
+    "bytes": 334994
+  },
+  {
+    "label": "MuseTalk, mira-1: rich-mira-persona-01",
+    "path": "clips/musetalk-mira-1-rich-mira-persona-01.mp4",
+    "frames": 137,
+    "sha256": "7e3b7a18b283733ec5b99b3a4a3202ab263b6ea27e67b51ffcd411c4b1cd9993",
+    "bytes": 595955
+  },
+  {
+    "label": "EchoMimic, marko-1: intro-day",
+    "path": "clips/echomimic-marko-1-intro-day.mp4",
+    "frames": 111,
+    "sha256": "d4538ba53f30cac46b336e0ab15f5f2075212bd4b35dcc86422dbdc1a2d458ef",
+    "bytes": 494382
+  },
+  {
+    "label": "EchoMimic, marko-1: rich-marko-persona-01",
+    "path": "clips/echomimic-marko-1-rich-marko-persona-01.mp4",
+    "frames": 171,
+    "sha256": "d126176b4cd7dd24111312bfa67f8d29407643cd84ab991e3da3198ed4acf477",
+    "bytes": 744703
+  },
+  {
+    "label": "EchoMimic, mira-1: intro-day",
+    "path": "clips/echomimic-mira-1-intro-day.mp4",
+    "frames": 77,
+    "sha256": "77b5d0330a8b0fc15549f090492d247b1b6c1cd8a0828a101827e6adf53452af",
+    "bytes": 338604
+  },
+  {
+    "label": "EchoMimic, mira-1: rich-mira-persona-01",
+    "path": "clips/echomimic-mira-1-rich-mira-persona-01.mp4",
+    "frames": 137,
+    "sha256": "7772d789e08b94ec4fe2161f5ee571a43b969a425d797785735f3883d685f751",
+    "bytes": 596628
+  },
+  {
+    "label": "LatentSync, marko-1: intro-day",
+    "path": "clips/latentsync-marko-1-intro-day.mp4",
+    "frames": 111,
+    "sha256": "53f8b49bf732a967c4c9dce296d379b69a9a6aa8ee0d57c346adec1b88b7f30d",
+    "bytes": 487252
+  },
+  {
+    "label": "LatentSync, mira-1: intro-day",
+    "path": "clips/latentsync-mira-1-intro-day.mp4",
+    "frames": 77,
+    "sha256": "7c719c1871e1bc095d18e5178d2d491772e61bc05770b0ef44b2a3086a22e869",
+    "bytes": 335822
+  }
+]
