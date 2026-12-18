@@ -1,4 +1,6 @@
 import {createPiperSession,synthesizePiper,PIPER_RUNTIME,PIPER_STEM,PIPER_MODEL} from './piper-wasm.mjs';
+import {createPiperHeapMeter} from './piper-heap-meter.mjs';
+const heapMeter=createPiperHeapMeter();
 import {piperSegments} from './piper-chunks.mjs';
 import {choosePiperStyle,piperStyle,piperSegmentStyle,readPiperStyle} from './piper-style.mjs';
 import {normalizePiperUkrainian,accentPiperUkrainian} from './piper-uk-text.mjs';
@@ -23,7 +25,7 @@ function isVoiceCache(base,voiceCache){
     /^[a-f0-9]{20}$/.test(voiceCache.slice(prefix.length));
 }
 
-async function prepareEngine(baseUrl,voiceCache,cacheOnly){
+async function prepareEngine(baseUrl,voiceCache,cacheOnly,trackHeap){
   if(cacheOnly){
     // Share Rocketbox's asset budget: only prime when the entire heavy bundle is local.
     const {base,root}=piperAssetRoot(baseUrl);
@@ -32,10 +34,10 @@ async function prepareEngine(baseUrl,voiceCache,cacheOnly){
     const files=[PIPER_MODEL,PIPER_STEM+'.onnx.json',PIPER_RUNTIME+'.wasm',PIPER_RUNTIME+'.mjs'];
     if(!(await Promise.all(files.map(file=>cache.match(new URL(file,root))))).every(response=>response?.ok))return;
   }
-  await loadEngine(baseUrl,voiceCache);
+  await loadEngine(baseUrl,voiceCache,trackHeap);
 }
 
-function downloadAssets(baseUrl,voiceCache){
+function downloadAssets(baseUrl,voiceCache,previewAssets=false){
   const {base,root}=piperAssetRoot(baseUrl);
   if(downloadPromise&&assetRoot!==root)throw new Error('Ukrainian audio asset location changed');
   if(!downloadPromise){
@@ -44,14 +46,16 @@ function downloadAssets(baseUrl,voiceCache){
     // On the very first visit the call can appear before the SW takes control.
     // Fill its versioned cache directly for fixed model URLs in this case.
     const unclaimed=isVoiceCache(base,voiceCache)&&!self.navigator.serviceWorker?.controller;
-    const cache=unclaimed&&self.caches?self.caches.open(voiceCache).catch(()=>null):Promise.resolve(null);
+    const previewKey=previewAssets&&base.pathname.endsWith('/video-mode/')?'tykho-preview:voice-v3:'+base.pathname:null;
+    const cacheName=previewKey??(unclaimed?voiceCache:null);
+    const cache=cacheName&&self.caches?self.caches.open(cacheName).catch(()=>null):Promise.resolve(null);
     const reader=async (name,cacheMode='default')=>{
       const request=new Request(asset(name),{mode:'same-origin',redirect:'error',cache:cacheMode});
       const storage=await cache;
       const hit=await storage?.match(request).catch(()=>null);
       if(hit?.ok)return hit;
       const response=await fetch(request);
-      if(storage&&response.status===200&&!(response.headers.get('content-type')??'').includes('text/html'))
+      if(storage&&!previewKey&&response.status===200&&!(response.headers.get('content-type')??'').includes('text/html'))
         void storage.put(request,response.clone()).catch(()=>{});
       return response;
     };
@@ -79,10 +83,12 @@ function downloadAssets(baseUrl,voiceCache){
   return downloadPromise;
 }
 
-function loadEngine(baseUrl,voiceCache){
+function loadEngine(baseUrl,voiceCache,trackHeap=false){
   if(enginePromise)return enginePromise;
-  enginePromise=downloadAssets(baseUrl,voiceCache).then(async({persistModule,...assets})=>{
-    const engine=await createPiperSession(assets);
+  enginePromise=downloadAssets(baseUrl,voiceCache,trackHeap).then(async({persistModule,...assets})=>{
+    const tracking=trackHeap&&heapMeter.start();
+    let engine;
+    try{engine=await createPiperSession(assets);}finally{if(tracking)heapMeter.stop();}
     persistModule();
     downloadPromise=null;
     return engine;
@@ -94,7 +100,7 @@ self.onmessage=({data})=>{
   const {id,type,gender,text,baseUrl,voiceCache,cacheOnly}=data??{};
   if(type==='prepare'){
     // The session has one shared graph and does not need a selected speaker.
-    void prepareEngine(baseUrl,voiceCache,cacheOnly===true).catch(()=>{});
+    void prepareEngine(baseUrl,voiceCache,cacheOnly===true,data.previewTrackHeap===true).catch(()=>{});
     return;
   }
   if(type==='prefetch'){
@@ -115,7 +121,7 @@ self.onmessage=({data})=>{
   queue=queue.then(async()=>{
     try{
       if(job.cancelled)return;
-      const engine=await loadEngine(baseUrl,voiceCache);
+      const engine=await loadEngine(baseUrl,voiceCache,data.previewTrackHeap===true);
       if(job.cancelled)return;
       if(type==='warm'){
         if(!probed.has(gender)){
@@ -138,7 +144,7 @@ self.onmessage=({data})=>{
         // Give the worker a turn to process a newer cancel message.
         await new Promise(resolve=>setTimeout(resolve,0));
       }
-      if(!job.cancelled)self.postMessage({id,ok:true});
+      if(!job.cancelled)self.postMessage({id,ok:true,heapBytes:data.previewTrackHeap===true?heapMeter.bytes():null});
     }catch(error){
       if(!job.cancelled)self.postMessage({id,ok:false,error:String(error?.message??'Ukrainian voice unavailable').slice(0,200)});
     }finally{pending.delete(id)}
