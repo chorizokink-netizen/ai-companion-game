@@ -1,0 +1,56 @@
+{
+  "engine": "26.0",
+  "physicalDevice": false,
+  "recognition": "browser API fixture, no real microphone",
+  "testedEntry": "/ai-companion-game/",
+  "profiles": [
+    {
+      "device": "iPhone 13",
+      "zeroOptionalRequestsAtDefault": true,
+      "explicitSettings": true,
+      "face": "mira-2",
+      "pixels": [
+        720,
+        1280
+      ],
+      "photo": true,
+      "sharedGameMemory": true,
+      "queryOverrides": true,
+      "parentStillGame": true,
+      "forgedParentMessageIgnored": true,
+      "packVersion": 4,
+      "menuOnlyPairing": true,
+      "newCachedReply": true,
+      "noBackgroundClipsWhileRinging": true
+    },
+    {
+      "device": "iPhone SE",
+      "started3DEvenWithFlagAndNoFace": true,
+      "face": "marko-3",
+      "nightCaption": true,
+      "pixels": [
+        720,
+        1280
+      ],
+      "micPausesInSettings": true,
+      "returnTo3D": true
+    }
+  ],
+  "packFailureFallback": true,
+  "leonid": [
+    {
+      "device": "iPhone 13",
+      "face": "mira-1",
+      "silentGreetingBeforeSpeech": true,
+      "silentListening": true,
+      "warmCacheRevisionBypassed": true
+    },
+    {
+      "device": "iPhone SE",
+      "face": "marko-1",
+      "silentGreetingBeforeSpeech": true,
+      "silentListening": true,
+      "warmCacheRevisionBypassed": true
+    }
+  ]
+}

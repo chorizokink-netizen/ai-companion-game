@@ -1,0 +1,20 @@
+{
+  "engine": "159.0.8154.112",
+  "physicalDevice": false,
+  "recognition": "browser API fixture, no real microphone",
+  "testedEntry": "/ai-companion-game/",
+  "profiles": [],
+  "pc": {
+    "kind": "localhost aiortc deterministic fixture",
+    "stream": {
+      "width": 288,
+      "height": 384,
+      "audio": 1,
+      "video": 1,
+      "decodedFrames": 84
+    },
+    "menuExplicit": true,
+    "qrNotSent": true,
+    "recvonly": true
+  }
+}

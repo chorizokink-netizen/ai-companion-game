@@ -1,0 +1,85 @@
+{
+  "browser": "Linux WPE WebKit / Playwright iPhone 13 profile",
+  "hardware": false,
+  "evidence": [
+    {
+      "gender": "female",
+      "hour": 12,
+      "speed": 1,
+      "transition": "0.2s",
+      "dissolve": {
+        "duration": 200,
+        "opacities": [
+          0,
+          1
+        ]
+      },
+      "dissolveSamples": [],
+      "onlinePhases": [
+        {
+          "value": "3d",
+          "at": 1721
+        },
+        {
+          "value": "listen",
+          "at": 2567
+        },
+        {
+          "value": "speak",
+          "at": 5693.000000000001
+        },
+        {
+          "value": "listen",
+          "at": 8631
+        },
+        {
+          "value": "think",
+          "at": 10839
+        },
+        {
+          "value": "3d",
+          "at": 11651
+        },
+        {
+          "value": "think",
+          "at": 12430
+        },
+        {
+          "value": "listen",
+          "at": 12727
+        },
+        {
+          "value": "3d",
+          "at": 13737
+        }
+      ],
+      "offline": true,
+      "offlinePhases": [
+        {
+          "value": "3d",
+          "at": 286.00000000000006
+        },
+        {
+          "value": "listen",
+          "at": 973
+        },
+        {
+          "value": "speak",
+          "at": 1784
+        },
+        {
+          "value": "listen",
+          "at": 4748
+        },
+        {
+          "value": "off",
+          "at": 6674
+        }
+      ],
+      "photo": true,
+      "crop": true,
+      "errors": [],
+      "offlineWarnings": []
+    }
+  ]
+}

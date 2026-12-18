@@ -1,0 +1,1543 @@
+{
+  "format": "fragmented MP4 with H.264/YUV420p and AAC mono (voiced clips only)",
+  "width": 360,
+  "height": 640,
+  "fps": 25,
+  "maxPackBytes": 8388608,
+  "packages": [
+    {
+      "portraitId": "mira-1",
+      "actor": "mira",
+      "clips": {
+        "state-listen.mp4": {
+          "frames": 96,
+          "seamRgbMAE": 1.454,
+          "edgeToReferenceRgbMAE": 1.824,
+          "minFrameLuma": 153.83
+        },
+        "state-think.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.384,
+          "edgeToReferenceRgbMAE": 1.874,
+          "minFrameLuma": 153.63
+        },
+        "state-smile.mp4": {
+          "frames": 51,
+          "seamRgbMAE": 1.495,
+          "edgeToReferenceRgbMAE": 1.951,
+          "minFrameLuma": 153.82
+        },
+        "state-empathy.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.387,
+          "edgeToReferenceRgbMAE": 1.87,
+          "minFrameLuma": 153.63
+        },
+        "state-greet.mp4": {
+          "frames": 45,
+          "seamRgbMAE": 1.438,
+          "edgeToReferenceRgbMAE": 1.829,
+          "minFrameLuma": 153.82
+        },
+        "state-farewell.mp4": {
+          "frames": 49,
+          "seamRgbMAE": 1.445,
+          "edgeToReferenceRgbMAE": 1.838,
+          "minFrameLuma": 153.87
+        },
+        "say-hello.mp4": {
+          "frames": 23,
+          "seamRgbMAE": 0.745,
+          "edgeToReferenceRgbMAE": 1.908,
+          "minFrameLuma": 154.01,
+          "audioDurationMs": 920.0,
+          "pcmCorrelation": 0.9988,
+          "pcmLagMs": 0.0
+        },
+        "say-hi.mp4": {
+          "frames": 31,
+          "seamRgbMAE": 1.458,
+          "edgeToReferenceRgbMAE": 1.936,
+          "minFrameLuma": 153.82,
+          "audioDurationMs": 1240.0,
+          "pcmCorrelation": 0.99924,
+          "pcmLagMs": 0.0
+        },
+        "say-aha.mp4": {
+          "frames": 21,
+          "seamRgbMAE": 0.752,
+          "edgeToReferenceRgbMAE": 1.918,
+          "minFrameLuma": 153.99,
+          "audioDurationMs": 840.0,
+          "pcmCorrelation": 0.99978,
+          "pcmLagMs": 0.0
+        },
+        "say-yes.mp4": {
+          "frames": 21,
+          "seamRgbMAE": 0.736,
+          "edgeToReferenceRgbMAE": 1.901,
+          "minFrameLuma": 154.0,
+          "audioDurationMs": 840.0,
+          "pcmCorrelation": 0.99967,
+          "pcmLagMs": 0.0
+        },
+        "say-no.mp4": {
+          "frames": 22,
+          "seamRgbMAE": 0.746,
+          "edgeToReferenceRgbMAE": 1.916,
+          "minFrameLuma": 154.02,
+          "audioDurationMs": 880.0,
+          "pcmCorrelation": 0.99993,
+          "pcmLagMs": 0.0
+        },
+        "say-understand.mp4": {
+          "frames": 30,
+          "seamRgbMAE": 1.399,
+          "edgeToReferenceRgbMAE": 1.922,
+          "minFrameLuma": 153.85,
+          "audioDurationMs": 1200.0,
+          "pcmCorrelation": 0.99957,
+          "pcmLagMs": 0.0
+        },
+        "say-listening.mp4": {
+          "frames": 33,
+          "seamRgbMAE": 1.492,
+          "edgeToReferenceRgbMAE": 1.891,
+          "minFrameLuma": 153.84,
+          "audioDurationMs": 1320.0,
+          "pcmCorrelation": 0.99937,
+          "pcmLagMs": 0.0
+        },
+        "say-how-are-you.mp4": {
+          "frames": 30,
+          "seamRgbMAE": 1.401,
+          "edgeToReferenceRgbMAE": 1.929,
+          "minFrameLuma": 153.84,
+          "audioDurationMs": 1200.0,
+          "pcmCorrelation": 0.99934,
+          "pcmLagMs": 0.0
+        },
+        "say-how-day.mp4": {
+          "frames": 37,
+          "seamRgbMAE": 1.488,
+          "edgeToReferenceRgbMAE": 1.875,
+          "minFrameLuma": 153.83,
+          "audioDurationMs": 1480.0,
+          "pcmCorrelation": 0.99933,
+          "pcmLagMs": 0.0
+        },
+        "say-thank-you.mp4": {
+          "frames": 27,
+          "seamRgbMAE": 1.387,
+          "edgeToReferenceRgbMAE": 1.86,
+          "minFrameLuma": 154.0,
+          "audioDurationMs": 1080.0,
+          "pcmCorrelation": 0.99955,
+          "pcmLagMs": 0.0
+        },
+        "say-please.mp4": {
+          "frames": 29,
+          "seamRgbMAE": 1.132,
+          "edgeToReferenceRgbMAE": 1.959,
+          "minFrameLuma": 153.93,
+          "audioDurationMs": 1160.0,
+          "pcmCorrelation": 0.99937,
+          "pcmLagMs": 0.0
+        },
+        "say-okay.mp4": {
+          "frames": 27,
+          "seamRgbMAE": 1.374,
+          "edgeToReferenceRgbMAE": 1.865,
+          "minFrameLuma": 154.03,
+          "audioDurationMs": 1080.0,
+          "pcmCorrelation": 0.9997,
+          "pcmLagMs": 0.0
+        },
+        "say-of-course.mp4": {
+          "frames": 30,
+          "seamRgbMAE": 1.397,
+          "edgeToReferenceRgbMAE": 1.927,
+          "minFrameLuma": 153.85,
+          "audioDurationMs": 1200.0,
+          "pcmCorrelation": 0.99852,
+          "pcmLagMs": 0.0
+        },
+        "say-good.mp4": {
+          "frames": 24,
+          "seamRgbMAE": 0.76,
+          "edgeToReferenceRgbMAE": 1.923,
+          "minFrameLuma": 154.03,
+          "audioDurationMs": 960.0,
+          "pcmCorrelation": 0.99974,
+          "pcmLagMs": 0.0
+        },
+        "say-great.mp4": {
+          "frames": 28,
+          "seamRgbMAE": 1.398,
+          "edgeToReferenceRgbMAE": 1.966,
+          "minFrameLuma": 153.99,
+          "audioDurationMs": 1120.0,
+          "pcmCorrelation": 0.99902,
+          "pcmLagMs": 0.0
+        },
+        "say-sorry.mp4": {
+          "frames": 36,
+          "seamRgbMAE": 1.474,
+          "edgeToReferenceRgbMAE": 1.884,
+          "minFrameLuma": 153.82,
+          "audioDurationMs": 1440.0,
+          "pcmCorrelation": 0.99939,
+          "pcmLagMs": 0.0
+        },
+        "say-hard-day.mp4": {
+          "frames": 41,
+          "seamRgbMAE": 1.491,
+          "edgeToReferenceRgbMAE": 1.874,
+          "minFrameLuma": 153.83,
+          "audioDurationMs": 1640.0,
+          "pcmCorrelation": 0.99942,
+          "pcmLagMs": 0.0
+        },
+        "say-together.mp4": {
+          "frames": 44,
+          "seamRgbMAE": 1.473,
+          "edgeToReferenceRgbMAE": 1.866,
+          "minFrameLuma": 153.83,
+          "audioDurationMs": 1760.0,
+          "pcmCorrelation": 0.9994,
+          "pcmLagMs": 0.0
+        },
+        "say-see-you.mp4": {
+          "frames": 37,
+          "seamRgbMAE": 1.485,
+          "edgeToReferenceRgbMAE": 1.88,
+          "minFrameLuma": 153.82,
+          "audioDurationMs": 1480.0,
+          "pcmCorrelation": 0.99836,
+          "pcmLagMs": 0.0
+        },
+        "say-bye.mp4": {
+          "frames": 26,
+          "seamRgbMAE": 1.501,
+          "edgeToReferenceRgbMAE": 1.957,
+          "minFrameLuma": 154.0,
+          "audioDurationMs": 1040.0,
+          "pcmCorrelation": 0.99967,
+          "pcmLagMs": 0.0
+        },
+        "say-good-night.mp4": {
+          "frames": 34,
+          "seamRgbMAE": 1.481,
+          "edgeToReferenceRgbMAE": 1.897,
+          "minFrameLuma": 153.84,
+          "audioDurationMs": 1360.0,
+          "pcmCorrelation": 0.99954,
+          "pcmLagMs": 0.0
+        },
+        "say-intro-day.mp4": {
+          "frames": 71,
+          "seamRgbMAE": 1.479,
+          "edgeToReferenceRgbMAE": 1.868,
+          "minFrameLuma": 153.82,
+          "audioDurationMs": 2840.0,
+          "pcmCorrelation": 0.99926,
+          "pcmLagMs": 0.0
+        },
+        "say-intro-night.mp4": {
+          "frames": 82,
+          "seamRgbMAE": 1.484,
+          "edgeToReferenceRgbMAE": 1.928,
+          "minFrameLuma": 153.82,
+          "audioDurationMs": 3280.0,
+          "pcmCorrelation": 0.99907,
+          "pcmLagMs": 0.0
+        }
+      },
+      "minimumStateMidpointRgbMAE": 1.6295,
+      "bytes": 3214743,
+      "listenLoopSeamRgbMAE": 1.454,
+      "states": 6,
+      "voicedPhrases": 23,
+      "buildSeconds": 29.33
+    },
+    {
+      "portraitId": "marko-1",
+      "actor": "mark",
+      "clips": {
+        "state-listen.mp4": {
+          "frames": 96,
+          "seamRgbMAE": 1.55,
+          "edgeToReferenceRgbMAE": 1.736,
+          "minFrameLuma": 78.58
+        },
+        "state-think.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.464,
+          "edgeToReferenceRgbMAE": 1.778,
+          "minFrameLuma": 78.69
+        },
+        "state-smile.mp4": {
+          "frames": 51,
+          "seamRgbMAE": 1.628,
+          "edgeToReferenceRgbMAE": 1.922,
+          "minFrameLuma": 78.45
+        },
+        "state-empathy.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.456,
+          "edgeToReferenceRgbMAE": 1.78,
+          "minFrameLuma": 78.59
+        },
+        "state-greet.mp4": {
+          "frames": 45,
+          "seamRgbMAE": 1.536,
+          "edgeToReferenceRgbMAE": 1.727,
+          "minFrameLuma": 78.61
+        },
+        "state-farewell.mp4": {
+          "frames": 49,
+          "seamRgbMAE": 1.557,
+          "edgeToReferenceRgbMAE": 1.756,
+          "minFrameLuma": 78.26
+        },
+        "say-hello.mp4": {
+          "frames": 27,
+          "seamRgbMAE": 1.461,
+          "edgeToReferenceRgbMAE": 1.835,
+          "minFrameLuma": 78.82,
+          "audioDurationMs": 1080.0,
+          "pcmCorrelation": 0.99941,
+          "pcmLagMs": 0.0
+        },
+        "say-hi.mp4": {
+          "frames": 36,
+          "seamRgbMAE": 1.605,
+          "edgeToReferenceRgbMAE": 1.788,
+          "minFrameLuma": 78.71,
+          "audioDurationMs": 1440.0,
+          "pcmCorrelation": 0.9988,
+          "pcmLagMs": 0.0
+        },
+        "say-aha.mp4": {
+          "frames": 31,
+          "seamRgbMAE": 1.535,
+          "edgeToReferenceRgbMAE": 1.833,
+          "minFrameLuma": 78.72,
+          "audioDurationMs": 1240.0,
+          "pcmCorrelation": 0.99925,
+          "pcmLagMs": 0.0
+        },
+        "say-yes.mp4": {
+          "frames": 21,
+          "seamRgbMAE": 0.818,
+          "edgeToReferenceRgbMAE": 1.822,
+          "minFrameLuma": 78.85,
+          "audioDurationMs": 840.0,
+          "pcmCorrelation": 0.99989,
+          "pcmLagMs": 0.0
+        },
+        "say-no.mp4": {
+          "frames": 33,
+          "seamRgbMAE": 1.583,
+          "edgeToReferenceRgbMAE": 1.795,
+          "minFrameLuma": 78.71,
+          "audioDurationMs": 1320.0,
+          "pcmCorrelation": 0.99956,
+          "pcmLagMs": 0.0
+        },
+        "say-understand.mp4": {
+          "frames": 38,
+          "seamRgbMAE": 1.592,
+          "edgeToReferenceRgbMAE": 1.787,
+          "minFrameLuma": 78.67,
+          "audioDurationMs": 1520.0,
+          "pcmCorrelation": 0.99861,
+          "pcmLagMs": 0.0
+        },
+        "say-listening.mp4": {
+          "frames": 39,
+          "seamRgbMAE": 1.57,
+          "edgeToReferenceRgbMAE": 1.777,
+          "minFrameLuma": 78.66,
+          "audioDurationMs": 1560.0,
+          "pcmCorrelation": 0.99786,
+          "pcmLagMs": 0.0
+        },
+        "say-how-are-you.mp4": {
+          "frames": 32,
+          "seamRgbMAE": 1.56,
+          "edgeToReferenceRgbMAE": 1.816,
+          "minFrameLuma": 78.77,
+          "audioDurationMs": 1280.0,
+          "pcmCorrelation": 0.99909,
+          "pcmLagMs": 0.0
+        },
+        "say-how-day.mp4": {
+          "frames": 47,
+          "seamRgbMAE": 1.605,
+          "edgeToReferenceRgbMAE": 1.787,
+          "minFrameLuma": 78.6,
+          "audioDurationMs": 1880.0,
+          "pcmCorrelation": 0.99908,
+          "pcmLagMs": 0.0
+        },
+        "say-thank-you.mp4": {
+          "frames": 32,
+          "seamRgbMAE": 1.558,
+          "edgeToReferenceRgbMAE": 1.816,
+          "minFrameLuma": 78.74,
+          "audioDurationMs": 1280.0,
+          "pcmCorrelation": 0.9998,
+          "pcmLagMs": 0.0
+        },
+        "say-please.mp4": {
+          "frames": 40,
+          "seamRgbMAE": 1.565,
+          "edgeToReferenceRgbMAE": 1.745,
+          "minFrameLuma": 78.6,
+          "audioDurationMs": 1600.0,
+          "pcmCorrelation": 0.99508,
+          "pcmLagMs": 0.0
+        },
+        "say-okay.mp4": {
+          "frames": 30,
+          "seamRgbMAE": 1.485,
+          "edgeToReferenceRgbMAE": 1.86,
+          "minFrameLuma": 78.76,
+          "audioDurationMs": 1200.0,
+          "pcmCorrelation": 0.99899,
+          "pcmLagMs": 0.0
+        },
+        "say-of-course.mp4": {
+          "frames": 35,
+          "seamRgbMAE": 1.584,
+          "edgeToReferenceRgbMAE": 1.796,
+          "minFrameLuma": 78.7,
+          "audioDurationMs": 1400.0,
+          "pcmCorrelation": 0.99337,
+          "pcmLagMs": 0.0
+        },
+        "say-good.mp4": {
+          "frames": 32,
+          "seamRgbMAE": 1.548,
+          "edgeToReferenceRgbMAE": 1.801,
+          "minFrameLuma": 78.73,
+          "audioDurationMs": 1280.0,
+          "pcmCorrelation": 0.99953,
+          "pcmLagMs": 0.0
+        },
+        "say-great.mp4": {
+          "frames": 32,
+          "seamRgbMAE": 1.565,
+          "edgeToReferenceRgbMAE": 1.816,
+          "minFrameLuma": 78.76,
+          "audioDurationMs": 1280.0,
+          "pcmCorrelation": 0.99955,
+          "pcmLagMs": 0.0
+        },
+        "say-sorry.mp4": {
+          "frames": 41,
+          "seamRgbMAE": 1.576,
+          "edgeToReferenceRgbMAE": 1.761,
+          "minFrameLuma": 78.59,
+          "audioDurationMs": 1640.0,
+          "pcmCorrelation": 0.99841,
+          "pcmLagMs": 0.0
+        },
+        "say-hard-day.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.551,
+          "edgeToReferenceRgbMAE": 1.836,
+          "minFrameLuma": 78.62,
+          "audioDurationMs": 2240.0,
+          "pcmCorrelation": 0.99948,
+          "pcmLagMs": 0.0
+        },
+        "say-together.mp4": {
+          "frames": 51,
+          "seamRgbMAE": 1.627,
+          "edgeToReferenceRgbMAE": 1.922,
+          "minFrameLuma": 78.65,
+          "audioDurationMs": 2040.0,
+          "pcmCorrelation": 0.99965,
+          "pcmLagMs": 0.0
+        },
+        "say-see-you.mp4": {
+          "frames": 44,
+          "seamRgbMAE": 1.572,
+          "edgeToReferenceRgbMAE": 1.764,
+          "minFrameLuma": 78.62,
+          "audioDurationMs": 1760.0,
+          "pcmCorrelation": 0.99664,
+          "pcmLagMs": 0.0
+        },
+        "say-bye.mp4": {
+          "frames": 29,
+          "seamRgbMAE": 1.293,
+          "edgeToReferenceRgbMAE": 1.892,
+          "minFrameLuma": 78.79,
+          "audioDurationMs": 1160.0,
+          "pcmCorrelation": 0.99927,
+          "pcmLagMs": 0.0
+        },
+        "say-good-night.mp4": {
+          "frames": 38,
+          "seamRgbMAE": 1.6,
+          "edgeToReferenceRgbMAE": 1.792,
+          "minFrameLuma": 78.66,
+          "audioDurationMs": 1520.0,
+          "pcmCorrelation": 0.99903,
+          "pcmLagMs": 0.0
+        },
+        "say-intro-day.mp4": {
+          "frames": 103,
+          "seamRgbMAE": 1.467,
+          "edgeToReferenceRgbMAE": 1.922,
+          "minFrameLuma": 78.61,
+          "audioDurationMs": 4120.0,
+          "pcmCorrelation": 0.99919,
+          "pcmLagMs": 0.0
+        },
+        "say-intro-night.mp4": {
+          "frames": 117,
+          "seamRgbMAE": 1.608,
+          "edgeToReferenceRgbMAE": 1.791,
+          "minFrameLuma": 78.59,
+          "audioDurationMs": 4680.0,
+          "pcmCorrelation": 0.99897,
+          "pcmLagMs": 0.0
+        }
+      },
+      "minimumStateMidpointRgbMAE": 1.5422,
+      "bytes": 3093557,
+      "listenLoopSeamRgbMAE": 1.55,
+      "states": 6,
+      "voicedPhrases": 23,
+      "buildSeconds": 33.54
+    },
+    {
+      "portraitId": "mira-2",
+      "actor": "mira",
+      "clips": {
+        "state-listen.mp4": {
+          "frames": 96,
+          "seamRgbMAE": 1.674,
+          "edgeToReferenceRgbMAE": 1.809,
+          "minFrameLuma": 100.59
+        },
+        "state-think.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.586,
+          "edgeToReferenceRgbMAE": 1.842,
+          "minFrameLuma": 100.65
+        },
+        "state-smile.mp4": {
+          "frames": 51,
+          "seamRgbMAE": 1.739,
+          "edgeToReferenceRgbMAE": 2.018,
+          "minFrameLuma": 100.5
+        },
+        "state-empathy.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.594,
+          "edgeToReferenceRgbMAE": 1.848,
+          "minFrameLuma": 100.57
+        },
+        "state-greet.mp4": {
+          "frames": 45,
+          "seamRgbMAE": 1.653,
+          "edgeToReferenceRgbMAE": 1.776,
+          "minFrameLuma": 100.55
+        },
+        "state-farewell.mp4": {
+          "frames": 49,
+          "seamRgbMAE": 1.694,
+          "edgeToReferenceRgbMAE": 1.826,
+          "minFrameLuma": 100.54
+        },
+        "say-hello.mp4": {
+          "frames": 23,
+          "seamRgbMAE": 0.868,
+          "edgeToReferenceRgbMAE": 1.937,
+          "minFrameLuma": 100.8,
+          "audioDurationMs": 920.0,
+          "pcmCorrelation": 0.9988,
+          "pcmLagMs": 0.0
+        },
+        "say-hi.mp4": {
+          "frames": 31,
+          "seamRgbMAE": 1.667,
+          "edgeToReferenceRgbMAE": 1.901,
+          "minFrameLuma": 100.65,
+          "audioDurationMs": 1240.0,
+          "pcmCorrelation": 0.99924,
+          "pcmLagMs": 0.0
+        },
+        "say-aha.mp4": {
+          "frames": 21,
+          "seamRgbMAE": 0.876,
+          "edgeToReferenceRgbMAE": 1.922,
+          "minFrameLuma": 100.75,
+          "audioDurationMs": 840.0,
+          "pcmCorrelation": 0.99978,
+          "pcmLagMs": 0.0
+        },
+        "say-yes.mp4": {
+          "frames": 21,
+          "seamRgbMAE": 0.836,
+          "edgeToReferenceRgbMAE": 1.92,
+          "minFrameLuma": 100.78,
+          "audioDurationMs": 840.0,
+          "pcmCorrelation": 0.99967,
+          "pcmLagMs": 0.0
+        },
+        "say-no.mp4": {
+          "frames": 22,
+          "seamRgbMAE": 0.849,
+          "edgeToReferenceRgbMAE": 1.927,
+          "minFrameLuma": 100.79,
+          "audioDurationMs": 880.0,
+          "pcmCorrelation": 0.99993,
+          "pcmLagMs": 0.0
+        },
+        "say-understand.mp4": {
+          "frames": 30,
+          "seamRgbMAE": 1.607,
+          "edgeToReferenceRgbMAE": 1.926,
+          "minFrameLuma": 100.64,
+          "audioDurationMs": 1200.0,
+          "pcmCorrelation": 0.99957,
+          "pcmLagMs": 0.0
+        },
+        "say-listening.mp4": {
+          "frames": 33,
+          "seamRgbMAE": 1.681,
+          "edgeToReferenceRgbMAE": 1.873,
+          "minFrameLuma": 100.63,
+          "audioDurationMs": 1320.0,
+          "pcmCorrelation": 0.99937,
+          "pcmLagMs": 0.0
+        },
+        "say-how-are-you.mp4": {
+          "frames": 30,
+          "seamRgbMAE": 1.597,
+          "edgeToReferenceRgbMAE": 1.932,
+          "minFrameLuma": 100.66,
+          "audioDurationMs": 1200.0,
+          "pcmCorrelation": 0.99934,
+          "pcmLagMs": 0.0
+        },
+        "say-how-day.mp4": {
+          "frames": 37,
+          "seamRgbMAE": 1.697,
+          "edgeToReferenceRgbMAE": 1.843,
+          "minFrameLuma": 100.63,
+          "audioDurationMs": 1480.0,
+          "pcmCorrelation": 0.99933,
+          "pcmLagMs": 0.0
+        },
+        "say-thank-you.mp4": {
+          "frames": 27,
+          "seamRgbMAE": 1.603,
+          "edgeToReferenceRgbMAE": 1.922,
+          "minFrameLuma": 100.78,
+          "audioDurationMs": 1080.0,
+          "pcmCorrelation": 0.99955,
+          "pcmLagMs": 0.0
+        },
+        "say-please.mp4": {
+          "frames": 29,
+          "seamRgbMAE": 1.187,
+          "edgeToReferenceRgbMAE": 1.964,
+          "minFrameLuma": 100.72,
+          "audioDurationMs": 1160.0,
+          "pcmCorrelation": 0.99937,
+          "pcmLagMs": 0.0
+        },
+        "say-okay.mp4": {
+          "frames": 27,
+          "seamRgbMAE": 1.595,
+          "edgeToReferenceRgbMAE": 1.917,
+          "minFrameLuma": 100.78,
+          "audioDurationMs": 1080.0,
+          "pcmCorrelation": 0.9997,
+          "pcmLagMs": 0.0
+        },
+        "say-of-course.mp4": {
+          "frames": 30,
+          "seamRgbMAE": 1.594,
+          "edgeToReferenceRgbMAE": 1.92,
+          "minFrameLuma": 100.64,
+          "audioDurationMs": 1200.0,
+          "pcmCorrelation": 0.99852,
+          "pcmLagMs": 0.0
+        },
+        "say-good.mp4": {
+          "frames": 24,
+          "seamRgbMAE": 0.878,
+          "edgeToReferenceRgbMAE": 1.927,
+          "minFrameLuma": 100.81,
+          "audioDurationMs": 960.0,
+          "pcmCorrelation": 0.99974,
+          "pcmLagMs": 0.0
+        },
+        "say-great.mp4": {
+          "frames": 28,
+          "seamRgbMAE": 1.617,
+          "edgeToReferenceRgbMAE": 1.998,
+          "minFrameLuma": 100.8,
+          "audioDurationMs": 1120.0,
+          "pcmCorrelation": 0.99902,
+          "pcmLagMs": 0.0
+        },
+        "say-sorry.mp4": {
+          "frames": 36,
+          "seamRgbMAE": 1.688,
+          "edgeToReferenceRgbMAE": 1.851,
+          "minFrameLuma": 100.62,
+          "audioDurationMs": 1440.0,
+          "pcmCorrelation": 0.99939,
+          "pcmLagMs": 0.0
+        },
+        "say-hard-day.mp4": {
+          "frames": 41,
+          "seamRgbMAE": 1.682,
+          "edgeToReferenceRgbMAE": 1.833,
+          "minFrameLuma": 100.62,
+          "audioDurationMs": 1640.0,
+          "pcmCorrelation": 0.99942,
+          "pcmLagMs": 0.0
+        },
+        "say-together.mp4": {
+          "frames": 44,
+          "seamRgbMAE": 1.716,
+          "edgeToReferenceRgbMAE": 1.847,
+          "minFrameLuma": 100.61,
+          "audioDurationMs": 1760.0,
+          "pcmCorrelation": 0.9994,
+          "pcmLagMs": 0.0
+        },
+        "say-see-you.mp4": {
+          "frames": 37,
+          "seamRgbMAE": 1.68,
+          "edgeToReferenceRgbMAE": 1.835,
+          "minFrameLuma": 100.62,
+          "audioDurationMs": 1480.0,
+          "pcmCorrelation": 0.99836,
+          "pcmLagMs": 0.0
+        },
+        "say-bye.mp4": {
+          "frames": 26,
+          "seamRgbMAE": 1.736,
+          "edgeToReferenceRgbMAE": 2.027,
+          "minFrameLuma": 100.78,
+          "audioDurationMs": 1040.0,
+          "pcmCorrelation": 0.99967,
+          "pcmLagMs": 0.0
+        },
+        "say-good-night.mp4": {
+          "frames": 34,
+          "seamRgbMAE": 1.682,
+          "edgeToReferenceRgbMAE": 1.872,
+          "minFrameLuma": 100.64,
+          "audioDurationMs": 1360.0,
+          "pcmCorrelation": 0.99954,
+          "pcmLagMs": 0.0
+        },
+        "say-intro-day.mp4": {
+          "frames": 71,
+          "seamRgbMAE": 1.696,
+          "edgeToReferenceRgbMAE": 1.822,
+          "minFrameLuma": 100.6,
+          "audioDurationMs": 2840.0,
+          "pcmCorrelation": 0.99926,
+          "pcmLagMs": 0.0
+        },
+        "say-intro-night.mp4": {
+          "frames": 82,
+          "seamRgbMAE": 1.679,
+          "edgeToReferenceRgbMAE": 1.9,
+          "minFrameLuma": 100.62,
+          "audioDurationMs": 3280.0,
+          "pcmCorrelation": 0.99907,
+          "pcmLagMs": 0.0
+        }
+      },
+      "minimumStateMidpointRgbMAE": 1.6649,
+      "bytes": 3756676,
+      "listenLoopSeamRgbMAE": 1.674,
+      "states": 6,
+      "voicedPhrases": 23,
+      "buildSeconds": 30.92
+    },
+    {
+      "portraitId": "marko-2",
+      "actor": "mark",
+      "clips": {
+        "state-listen.mp4": {
+          "frames": 96,
+          "seamRgbMAE": 1.508,
+          "edgeToReferenceRgbMAE": 2.015,
+          "minFrameLuma": 110.63
+        },
+        "state-think.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.451,
+          "edgeToReferenceRgbMAE": 2.057,
+          "minFrameLuma": 110.51
+        },
+        "state-smile.mp4": {
+          "frames": 51,
+          "seamRgbMAE": 1.547,
+          "edgeToReferenceRgbMAE": 1.986,
+          "minFrameLuma": 110.59
+        },
+        "state-empathy.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.448,
+          "edgeToReferenceRgbMAE": 2.054,
+          "minFrameLuma": 110.41
+        },
+        "state-greet.mp4": {
+          "frames": 45,
+          "seamRgbMAE": 1.484,
+          "edgeToReferenceRgbMAE": 2.01,
+          "minFrameLuma": 110.64
+        },
+        "state-farewell.mp4": {
+          "frames": 49,
+          "seamRgbMAE": 1.523,
+          "edgeToReferenceRgbMAE": 2.026,
+          "minFrameLuma": 110.47
+        },
+        "say-hello.mp4": {
+          "frames": 27,
+          "seamRgbMAE": 1.417,
+          "edgeToReferenceRgbMAE": 1.953,
+          "minFrameLuma": 110.85,
+          "audioDurationMs": 1080.0,
+          "pcmCorrelation": 0.99941,
+          "pcmLagMs": 0.0
+        },
+        "say-hi.mp4": {
+          "frames": 36,
+          "seamRgbMAE": 1.567,
+          "edgeToReferenceRgbMAE": 2.088,
+          "minFrameLuma": 110.66,
+          "audioDurationMs": 1440.0,
+          "pcmCorrelation": 0.9988,
+          "pcmLagMs": 0.0
+        },
+        "say-aha.mp4": {
+          "frames": 31,
+          "seamRgbMAE": 1.524,
+          "edgeToReferenceRgbMAE": 2.134,
+          "minFrameLuma": 110.65,
+          "audioDurationMs": 1240.0,
+          "pcmCorrelation": 0.99925,
+          "pcmLagMs": 0.0
+        },
+        "say-yes.mp4": {
+          "frames": 21,
+          "seamRgbMAE": 0.822,
+          "edgeToReferenceRgbMAE": 2.096,
+          "minFrameLuma": 110.85,
+          "audioDurationMs": 840.0,
+          "pcmCorrelation": 0.99989,
+          "pcmLagMs": 0.0
+        },
+        "say-no.mp4": {
+          "frames": 33,
+          "seamRgbMAE": 1.552,
+          "edgeToReferenceRgbMAE": 2.087,
+          "minFrameLuma": 110.65,
+          "audioDurationMs": 1320.0,
+          "pcmCorrelation": 0.99956,
+          "pcmLagMs": 0.0
+        },
+        "say-understand.mp4": {
+          "frames": 38,
+          "seamRgbMAE": 1.549,
+          "edgeToReferenceRgbMAE": 2.083,
+          "minFrameLuma": 110.65,
+          "audioDurationMs": 1520.0,
+          "pcmCorrelation": 0.99861,
+          "pcmLagMs": 0.0
+        },
+        "say-listening.mp4": {
+          "frames": 39,
+          "seamRgbMAE": 1.56,
+          "edgeToReferenceRgbMAE": 2.073,
+          "minFrameLuma": 110.64,
+          "audioDurationMs": 1560.0,
+          "pcmCorrelation": 0.99786,
+          "pcmLagMs": 0.0
+        },
+        "say-how-are-you.mp4": {
+          "frames": 32,
+          "seamRgbMAE": 1.541,
+          "edgeToReferenceRgbMAE": 2.113,
+          "minFrameLuma": 110.68,
+          "audioDurationMs": 1280.0,
+          "pcmCorrelation": 0.99909,
+          "pcmLagMs": 0.0
+        },
+        "say-how-day.mp4": {
+          "frames": 47,
+          "seamRgbMAE": 1.556,
+          "edgeToReferenceRgbMAE": 2.084,
+          "minFrameLuma": 110.64,
+          "audioDurationMs": 1880.0,
+          "pcmCorrelation": 0.99908,
+          "pcmLagMs": 0.0
+        },
+        "say-thank-you.mp4": {
+          "frames": 32,
+          "seamRgbMAE": 1.531,
+          "edgeToReferenceRgbMAE": 2.105,
+          "minFrameLuma": 110.65,
+          "audioDurationMs": 1280.0,
+          "pcmCorrelation": 0.9998,
+          "pcmLagMs": 0.0
+        },
+        "say-please.mp4": {
+          "frames": 40,
+          "seamRgbMAE": 1.542,
+          "edgeToReferenceRgbMAE": 2.068,
+          "minFrameLuma": 110.64,
+          "audioDurationMs": 1600.0,
+          "pcmCorrelation": 0.99508,
+          "pcmLagMs": 0.0
+        },
+        "say-okay.mp4": {
+          "frames": 30,
+          "seamRgbMAE": 1.471,
+          "edgeToReferenceRgbMAE": 2.132,
+          "minFrameLuma": 110.66,
+          "audioDurationMs": 1200.0,
+          "pcmCorrelation": 0.99899,
+          "pcmLagMs": 0.0
+        },
+        "say-of-course.mp4": {
+          "frames": 35,
+          "seamRgbMAE": 1.559,
+          "edgeToReferenceRgbMAE": 2.092,
+          "minFrameLuma": 110.65,
+          "audioDurationMs": 1400.0,
+          "pcmCorrelation": 0.99337,
+          "pcmLagMs": 0.0
+        },
+        "say-good.mp4": {
+          "frames": 32,
+          "seamRgbMAE": 1.534,
+          "edgeToReferenceRgbMAE": 2.089,
+          "minFrameLuma": 110.66,
+          "audioDurationMs": 1280.0,
+          "pcmCorrelation": 0.99953,
+          "pcmLagMs": 0.0
+        },
+        "say-great.mp4": {
+          "frames": 32,
+          "seamRgbMAE": 1.526,
+          "edgeToReferenceRgbMAE": 2.1,
+          "minFrameLuma": 110.67,
+          "audioDurationMs": 1280.0,
+          "pcmCorrelation": 0.99955,
+          "pcmLagMs": 0.0
+        },
+        "say-sorry.mp4": {
+          "frames": 41,
+          "seamRgbMAE": 1.543,
+          "edgeToReferenceRgbMAE": 2.058,
+          "minFrameLuma": 110.61,
+          "audioDurationMs": 1640.0,
+          "pcmCorrelation": 0.99841,
+          "pcmLagMs": 0.0
+        },
+        "say-hard-day.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.516,
+          "edgeToReferenceRgbMAE": 2.121,
+          "minFrameLuma": 110.65,
+          "audioDurationMs": 2240.0,
+          "pcmCorrelation": 0.99948,
+          "pcmLagMs": 0.0
+        },
+        "say-together.mp4": {
+          "frames": 51,
+          "seamRgbMAE": 1.57,
+          "edgeToReferenceRgbMAE": 1.986,
+          "minFrameLuma": 110.64,
+          "audioDurationMs": 2040.0,
+          "pcmCorrelation": 0.99965,
+          "pcmLagMs": 0.0
+        },
+        "say-see-you.mp4": {
+          "frames": 44,
+          "seamRgbMAE": 1.544,
+          "edgeToReferenceRgbMAE": 2.068,
+          "minFrameLuma": 110.64,
+          "audioDurationMs": 1760.0,
+          "pcmCorrelation": 0.99664,
+          "pcmLagMs": 0.0
+        },
+        "say-bye.mp4": {
+          "frames": 29,
+          "seamRgbMAE": 1.285,
+          "edgeToReferenceRgbMAE": 2.145,
+          "minFrameLuma": 110.81,
+          "audioDurationMs": 1160.0,
+          "pcmCorrelation": 0.99927,
+          "pcmLagMs": 0.0
+        },
+        "say-good-night.mp4": {
+          "frames": 38,
+          "seamRgbMAE": 1.564,
+          "edgeToReferenceRgbMAE": 2.089,
+          "minFrameLuma": 110.65,
+          "audioDurationMs": 1520.0,
+          "pcmCorrelation": 0.99903,
+          "pcmLagMs": 0.0
+        },
+        "say-intro-day.mp4": {
+          "frames": 103,
+          "seamRgbMAE": 1.491,
+          "edgeToReferenceRgbMAE": 2.123,
+          "minFrameLuma": 110.64,
+          "audioDurationMs": 4120.0,
+          "pcmCorrelation": 0.99919,
+          "pcmLagMs": 0.0
+        },
+        "say-intro-night.mp4": {
+          "frames": 117,
+          "seamRgbMAE": 1.554,
+          "edgeToReferenceRgbMAE": 2.061,
+          "minFrameLuma": 110.65,
+          "audioDurationMs": 4680.0,
+          "pcmCorrelation": 0.99897,
+          "pcmLagMs": 0.0
+        }
+      },
+      "minimumStateMidpointRgbMAE": 1.5519,
+      "bytes": 4420868,
+      "listenLoopSeamRgbMAE": 1.508,
+      "states": 6,
+      "voicedPhrases": 23,
+      "buildSeconds": 35.35
+    },
+    {
+      "portraitId": "mira-3",
+      "actor": "mira",
+      "clips": {
+        "state-listen.mp4": {
+          "frames": 96,
+          "seamRgbMAE": 1.345,
+          "edgeToReferenceRgbMAE": 1.669,
+          "minFrameLuma": 119.06
+        },
+        "state-think.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.245,
+          "edgeToReferenceRgbMAE": 1.688,
+          "minFrameLuma": 118.9
+        },
+        "state-smile.mp4": {
+          "frames": 51,
+          "seamRgbMAE": 1.407,
+          "edgeToReferenceRgbMAE": 1.814,
+          "minFrameLuma": 119.05
+        },
+        "state-empathy.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.24,
+          "edgeToReferenceRgbMAE": 1.693,
+          "minFrameLuma": 118.84
+        },
+        "state-greet.mp4": {
+          "frames": 45,
+          "seamRgbMAE": 1.324,
+          "edgeToReferenceRgbMAE": 1.661,
+          "minFrameLuma": 119.05
+        },
+        "state-farewell.mp4": {
+          "frames": 49,
+          "seamRgbMAE": 1.35,
+          "edgeToReferenceRgbMAE": 1.684,
+          "minFrameLuma": 119.02
+        },
+        "say-hello.mp4": {
+          "frames": 23,
+          "seamRgbMAE": 0.624,
+          "edgeToReferenceRgbMAE": 1.728,
+          "minFrameLuma": 119.21,
+          "audioDurationMs": 920.0,
+          "pcmCorrelation": 0.9988,
+          "pcmLagMs": 0.0
+        },
+        "say-hi.mp4": {
+          "frames": 31,
+          "seamRgbMAE": 1.284,
+          "edgeToReferenceRgbMAE": 1.71,
+          "minFrameLuma": 119.06,
+          "audioDurationMs": 1240.0,
+          "pcmCorrelation": 0.99924,
+          "pcmLagMs": 0.0
+        },
+        "say-aha.mp4": {
+          "frames": 21,
+          "seamRgbMAE": 0.632,
+          "edgeToReferenceRgbMAE": 1.738,
+          "minFrameLuma": 119.2,
+          "audioDurationMs": 840.0,
+          "pcmCorrelation": 0.99978,
+          "pcmLagMs": 0.0
+        },
+        "say-yes.mp4": {
+          "frames": 21,
+          "seamRgbMAE": 0.625,
+          "edgeToReferenceRgbMAE": 1.73,
+          "minFrameLuma": 119.23,
+          "audioDurationMs": 840.0,
+          "pcmCorrelation": 0.99967,
+          "pcmLagMs": 0.0
+        },
+        "say-no.mp4": {
+          "frames": 22,
+          "seamRgbMAE": 0.637,
+          "edgeToReferenceRgbMAE": 1.74,
+          "minFrameLuma": 119.23,
+          "audioDurationMs": 880.0,
+          "pcmCorrelation": 0.99993,
+          "pcmLagMs": 0.0
+        },
+        "say-understand.mp4": {
+          "frames": 30,
+          "seamRgbMAE": 1.267,
+          "edgeToReferenceRgbMAE": 1.724,
+          "minFrameLuma": 119.07,
+          "audioDurationMs": 1200.0,
+          "pcmCorrelation": 0.99957,
+          "pcmLagMs": 0.0
+        },
+        "say-listening.mp4": {
+          "frames": 33,
+          "seamRgbMAE": 1.35,
+          "edgeToReferenceRgbMAE": 1.726,
+          "minFrameLuma": 119.05,
+          "audioDurationMs": 1320.0,
+          "pcmCorrelation": 0.99937,
+          "pcmLagMs": 0.0
+        },
+        "say-how-are-you.mp4": {
+          "frames": 30,
+          "seamRgbMAE": 1.285,
+          "edgeToReferenceRgbMAE": 1.735,
+          "minFrameLuma": 119.08,
+          "audioDurationMs": 1200.0,
+          "pcmCorrelation": 0.99934,
+          "pcmLagMs": 0.0
+        },
+        "say-how-day.mp4": {
+          "frames": 37,
+          "seamRgbMAE": 1.374,
+          "edgeToReferenceRgbMAE": 1.712,
+          "minFrameLuma": 119.05,
+          "audioDurationMs": 1480.0,
+          "pcmCorrelation": 0.99933,
+          "pcmLagMs": 0.0
+        },
+        "say-thank-you.mp4": {
+          "frames": 27,
+          "seamRgbMAE": 1.29,
+          "edgeToReferenceRgbMAE": 1.746,
+          "minFrameLuma": 119.21,
+          "audioDurationMs": 1080.0,
+          "pcmCorrelation": 0.99955,
+          "pcmLagMs": 0.0
+        },
+        "say-please.mp4": {
+          "frames": 29,
+          "seamRgbMAE": 1.137,
+          "edgeToReferenceRgbMAE": 1.766,
+          "minFrameLuma": 119.1,
+          "audioDurationMs": 1160.0,
+          "pcmCorrelation": 0.99937,
+          "pcmLagMs": 0.0
+        },
+        "say-okay.mp4": {
+          "frames": 27,
+          "seamRgbMAE": 1.294,
+          "edgeToReferenceRgbMAE": 1.756,
+          "minFrameLuma": 119.23,
+          "audioDurationMs": 1080.0,
+          "pcmCorrelation": 0.9997,
+          "pcmLagMs": 0.0
+        },
+        "say-of-course.mp4": {
+          "frames": 30,
+          "seamRgbMAE": 1.273,
+          "edgeToReferenceRgbMAE": 1.736,
+          "minFrameLuma": 119.07,
+          "audioDurationMs": 1200.0,
+          "pcmCorrelation": 0.99852,
+          "pcmLagMs": 0.0
+        },
+        "say-good.mp4": {
+          "frames": 24,
+          "seamRgbMAE": 0.65,
+          "edgeToReferenceRgbMAE": 1.74,
+          "minFrameLuma": 119.22,
+          "audioDurationMs": 960.0,
+          "pcmCorrelation": 0.99974,
+          "pcmLagMs": 0.0
+        },
+        "say-great.mp4": {
+          "frames": 28,
+          "seamRgbMAE": 1.298,
+          "edgeToReferenceRgbMAE": 1.8,
+          "minFrameLuma": 119.2,
+          "audioDurationMs": 1120.0,
+          "pcmCorrelation": 0.99902,
+          "pcmLagMs": 0.0
+        },
+        "say-sorry.mp4": {
+          "frames": 36,
+          "seamRgbMAE": 1.35,
+          "edgeToReferenceRgbMAE": 1.697,
+          "minFrameLuma": 119.02,
+          "audioDurationMs": 1440.0,
+          "pcmCorrelation": 0.99939,
+          "pcmLagMs": 0.0
+        },
+        "say-hard-day.mp4": {
+          "frames": 41,
+          "seamRgbMAE": 1.342,
+          "edgeToReferenceRgbMAE": 1.681,
+          "minFrameLuma": 119.03,
+          "audioDurationMs": 1640.0,
+          "pcmCorrelation": 0.99942,
+          "pcmLagMs": 0.0
+        },
+        "say-together.mp4": {
+          "frames": 44,
+          "seamRgbMAE": 1.358,
+          "edgeToReferenceRgbMAE": 1.689,
+          "minFrameLuma": 119.03,
+          "audioDurationMs": 1760.0,
+          "pcmCorrelation": 0.9994,
+          "pcmLagMs": 0.0
+        },
+        "say-see-you.mp4": {
+          "frames": 37,
+          "seamRgbMAE": 1.361,
+          "edgeToReferenceRgbMAE": 1.702,
+          "minFrameLuma": 119.04,
+          "audioDurationMs": 1480.0,
+          "pcmCorrelation": 0.99836,
+          "pcmLagMs": 0.0
+        },
+        "say-bye.mp4": {
+          "frames": 26,
+          "seamRgbMAE": 1.413,
+          "edgeToReferenceRgbMAE": 1.814,
+          "minFrameLuma": 119.19,
+          "audioDurationMs": 1040.0,
+          "pcmCorrelation": 0.99967,
+          "pcmLagMs": 0.0
+        },
+        "say-good-night.mp4": {
+          "frames": 34,
+          "seamRgbMAE": 1.348,
+          "edgeToReferenceRgbMAE": 1.729,
+          "minFrameLuma": 119.04,
+          "audioDurationMs": 1360.0,
+          "pcmCorrelation": 0.99954,
+          "pcmLagMs": 0.0
+        },
+        "say-intro-day.mp4": {
+          "frames": 71,
+          "seamRgbMAE": 1.355,
+          "edgeToReferenceRgbMAE": 1.674,
+          "minFrameLuma": 119.04,
+          "audioDurationMs": 2840.0,
+          "pcmCorrelation": 0.99926,
+          "pcmLagMs": 0.0
+        },
+        "say-intro-night.mp4": {
+          "frames": 82,
+          "seamRgbMAE": 1.325,
+          "edgeToReferenceRgbMAE": 1.731,
+          "minFrameLuma": 119.06,
+          "audioDurationMs": 3280.0,
+          "pcmCorrelation": 0.99907,
+          "pcmLagMs": 0.0
+        }
+      },
+      "minimumStateMidpointRgbMAE": 1.4134,
+      "bytes": 2466873,
+      "listenLoopSeamRgbMAE": 1.345,
+      "states": 6,
+      "voicedPhrases": 23,
+      "buildSeconds": 28.75
+    },
+    {
+      "portraitId": "marko-3",
+      "actor": "mark",
+      "clips": {
+        "state-listen.mp4": {
+          "frames": 96,
+          "seamRgbMAE": 1.312,
+          "edgeToReferenceRgbMAE": 1.613,
+          "minFrameLuma": 93.47
+        },
+        "state-think.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.234,
+          "edgeToReferenceRgbMAE": 1.632,
+          "minFrameLuma": 93.5
+        },
+        "state-smile.mp4": {
+          "frames": 51,
+          "seamRgbMAE": 1.307,
+          "edgeToReferenceRgbMAE": 1.651,
+          "minFrameLuma": 93.49
+        },
+        "state-empathy.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.231,
+          "edgeToReferenceRgbMAE": 1.631,
+          "minFrameLuma": 93.18
+        },
+        "state-greet.mp4": {
+          "frames": 45,
+          "seamRgbMAE": 1.279,
+          "edgeToReferenceRgbMAE": 1.596,
+          "minFrameLuma": 93.48
+        },
+        "state-farewell.mp4": {
+          "frames": 49,
+          "seamRgbMAE": 1.269,
+          "edgeToReferenceRgbMAE": 1.605,
+          "minFrameLuma": 93.46
+        },
+        "say-hello.mp4": {
+          "frames": 27,
+          "seamRgbMAE": 1.215,
+          "edgeToReferenceRgbMAE": 1.597,
+          "minFrameLuma": 93.67,
+          "audioDurationMs": 1080.0,
+          "pcmCorrelation": 0.99941,
+          "pcmLagMs": 0.0
+        },
+        "say-hi.mp4": {
+          "frames": 36,
+          "seamRgbMAE": 1.322,
+          "edgeToReferenceRgbMAE": 1.632,
+          "minFrameLuma": 93.51,
+          "audioDurationMs": 1440.0,
+          "pcmCorrelation": 0.9988,
+          "pcmLagMs": 0.0
+        },
+        "say-aha.mp4": {
+          "frames": 31,
+          "seamRgbMAE": 1.286,
+          "edgeToReferenceRgbMAE": 1.683,
+          "minFrameLuma": 93.49,
+          "audioDurationMs": 1240.0,
+          "pcmCorrelation": 0.99925,
+          "pcmLagMs": 0.0
+        },
+        "say-yes.mp4": {
+          "frames": 21,
+          "seamRgbMAE": 0.722,
+          "edgeToReferenceRgbMAE": 1.671,
+          "minFrameLuma": 93.67,
+          "audioDurationMs": 840.0,
+          "pcmCorrelation": 0.99989,
+          "pcmLagMs": 0.0
+        },
+        "say-no.mp4": {
+          "frames": 33,
+          "seamRgbMAE": 1.331,
+          "edgeToReferenceRgbMAE": 1.68,
+          "minFrameLuma": 93.51,
+          "audioDurationMs": 1320.0,
+          "pcmCorrelation": 0.99956,
+          "pcmLagMs": 0.0
+        },
+        "say-understand.mp4": {
+          "frames": 38,
+          "seamRgbMAE": 1.318,
+          "edgeToReferenceRgbMAE": 1.623,
+          "minFrameLuma": 93.51,
+          "audioDurationMs": 1520.0,
+          "pcmCorrelation": 0.99861,
+          "pcmLagMs": 0.0
+        },
+        "say-listening.mp4": {
+          "frames": 39,
+          "seamRgbMAE": 1.307,
+          "edgeToReferenceRgbMAE": 1.615,
+          "minFrameLuma": 93.51,
+          "audioDurationMs": 1560.0,
+          "pcmCorrelation": 0.99786,
+          "pcmLagMs": 0.0
+        },
+        "say-how-are-you.mp4": {
+          "frames": 32,
+          "seamRgbMAE": 1.316,
+          "edgeToReferenceRgbMAE": 1.681,
+          "minFrameLuma": 93.52,
+          "audioDurationMs": 1280.0,
+          "pcmCorrelation": 0.99909,
+          "pcmLagMs": 0.0
+        },
+        "say-how-day.mp4": {
+          "frames": 47,
+          "seamRgbMAE": 1.327,
+          "edgeToReferenceRgbMAE": 1.633,
+          "minFrameLuma": 93.47,
+          "audioDurationMs": 1880.0,
+          "pcmCorrelation": 0.99908,
+          "pcmLagMs": 0.0
+        },
+        "say-thank-you.mp4": {
+          "frames": 32,
+          "seamRgbMAE": 1.303,
+          "edgeToReferenceRgbMAE": 1.674,
+          "minFrameLuma": 93.51,
+          "audioDurationMs": 1280.0,
+          "pcmCorrelation": 0.9998,
+          "pcmLagMs": 0.0
+        },
+        "say-please.mp4": {
+          "frames": 40,
+          "seamRgbMAE": 1.326,
+          "edgeToReferenceRgbMAE": 1.628,
+          "minFrameLuma": 93.5,
+          "audioDurationMs": 1600.0,
+          "pcmCorrelation": 0.99508,
+          "pcmLagMs": 0.0
+        },
+        "say-okay.mp4": {
+          "frames": 30,
+          "seamRgbMAE": 1.247,
+          "edgeToReferenceRgbMAE": 1.709,
+          "minFrameLuma": 93.52,
+          "audioDurationMs": 1200.0,
+          "pcmCorrelation": 0.99899,
+          "pcmLagMs": 0.0
+        },
+        "say-of-course.mp4": {
+          "frames": 35,
+          "seamRgbMAE": 1.323,
+          "edgeToReferenceRgbMAE": 1.644,
+          "minFrameLuma": 93.52,
+          "audioDurationMs": 1400.0,
+          "pcmCorrelation": 0.99337,
+          "pcmLagMs": 0.0
+        },
+        "say-good.mp4": {
+          "frames": 32,
+          "seamRgbMAE": 1.298,
+          "edgeToReferenceRgbMAE": 1.675,
+          "minFrameLuma": 93.52,
+          "audioDurationMs": 1280.0,
+          "pcmCorrelation": 0.99953,
+          "pcmLagMs": 0.0
+        },
+        "say-great.mp4": {
+          "frames": 32,
+          "seamRgbMAE": 1.295,
+          "edgeToReferenceRgbMAE": 1.67,
+          "minFrameLuma": 93.5,
+          "audioDurationMs": 1280.0,
+          "pcmCorrelation": 0.99955,
+          "pcmLagMs": 0.0
+        },
+        "say-sorry.mp4": {
+          "frames": 41,
+          "seamRgbMAE": 1.313,
+          "edgeToReferenceRgbMAE": 1.627,
+          "minFrameLuma": 93.47,
+          "audioDurationMs": 1640.0,
+          "pcmCorrelation": 0.99841,
+          "pcmLagMs": 0.0
+        },
+        "say-hard-day.mp4": {
+          "frames": 56,
+          "seamRgbMAE": 1.285,
+          "edgeToReferenceRgbMAE": 1.704,
+          "minFrameLuma": 93.49,
+          "audioDurationMs": 2240.0,
+          "pcmCorrelation": 0.99948,
+          "pcmLagMs": 0.0
+        },
+        "say-together.mp4": {
+          "frames": 51,
+          "seamRgbMAE": 1.317,
+          "edgeToReferenceRgbMAE": 1.651,
+          "minFrameLuma": 93.5,
+          "audioDurationMs": 2040.0,
+          "pcmCorrelation": 0.99965,
+          "pcmLagMs": 0.0
+        },
+        "say-see-you.mp4": {
+          "frames": 44,
+          "seamRgbMAE": 1.33,
+          "edgeToReferenceRgbMAE": 1.639,
+          "minFrameLuma": 93.48,
+          "audioDurationMs": 1760.0,
+          "pcmCorrelation": 0.99664,
+          "pcmLagMs": 0.0
+        },
+        "say-bye.mp4": {
+          "frames": 29,
+          "seamRgbMAE": 1.1,
+          "edgeToReferenceRgbMAE": 1.706,
+          "minFrameLuma": 93.64,
+          "audioDurationMs": 1160.0,
+          "pcmCorrelation": 0.99927,
+          "pcmLagMs": 0.0
+        },
+        "say-good-night.mp4": {
+          "frames": 38,
+          "seamRgbMAE": 1.333,
+          "edgeToReferenceRgbMAE": 1.65,
+          "minFrameLuma": 93.5,
+          "audioDurationMs": 1520.0,
+          "pcmCorrelation": 0.99903,
+          "pcmLagMs": 0.0
+        },
+        "say-intro-day.mp4": {
+          "frames": 103,
+          "seamRgbMAE": 1.247,
+          "edgeToReferenceRgbMAE": 1.714,
+          "minFrameLuma": 93.49,
+          "audioDurationMs": 4120.0,
+          "pcmCorrelation": 0.99919,
+          "pcmLagMs": 0.0
+        },
+        "say-intro-night.mp4": {
+          "frames": 117,
+          "seamRgbMAE": 1.335,
+          "edgeToReferenceRgbMAE": 1.652,
+          "minFrameLuma": 93.49,
+          "audioDurationMs": 4680.0,
+          "pcmCorrelation": 0.99897,
+          "pcmLagMs": 0.0
+        }
+      },
+      "minimumStateMidpointRgbMAE": 1.3466,
+      "bytes": 3123201,
+      "listenLoopSeamRgbMAE": 1.312,
+      "states": 6,
+      "voicedPhrases": 23,
+      "buildSeconds": 33.31
+    }
+  ],
+  "loopEndpointNote": "Both render endpoints blend to a shared source pose, then independent decoded endpoints are compared.",
+  "renderer": "NVIDIA GeForce RTX 4060",
+  "tensorrt": "11.5.0.63",
+  "totalBuildSeconds": 205.67
+}
