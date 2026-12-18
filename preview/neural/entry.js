@@ -1,5 +1,6 @@
 import {loadNeuralManifest,neuralPackRevision} from '../../src/ai/neural-pack-v1.js';
 import {createNeuralPackPlayer} from '../../src/ai/neural-pack-player.js';
+import {observeNeuralReaction} from '../../src/ai/neural-reaction-observer.js';
 import {connectNeural,parseNeuralPairing} from '../../src/ai/neural-stream.js';
 import {voiceContext,primeVoiceContext} from '../../src/ai/speech-level.js';
 import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
@@ -198,14 +199,19 @@ function display(s,clip,options){
     if(!s.player.show(clip,{...options,signal:s.abort.signal,onStart:video=>{options.onStart?.(video);if(options.loop)done(true);},onEnd:()=>done(true),onFail:()=>done(false)}))done(false);
   });
 }
-async function startState(s,key,loop=true){
-  const media=s.data?.assets[key];if(!media||session!==s)return false;
+async function startState(s,key,loop=true,probe=null){
+  const media=s.data?.assets[key];if(!media||session!==s){probe?.fail();return false;}
   try{
-    if($('call').dataset.clip===key&&!frontVideo()?.paused&&frontVideo()?.loop)return true;
+    const front=frontVideo();
+    if($('call').dataset.clip===key&&!front?.paused&&front?.loop){probe?.media(front);return true;}
     const clip=await clipReady(s,media);
-    if(session!==s)return false;
-    return display(s,clip,{loop,onStart(video){video.playbackRate=1;}});
-  }catch{return false;}
+    if(session!==s){probe?.cancel();return false;}
+    const shown=display(s,clip,{loop,onStart(video){video.playbackRate=1;probe?.media(video);}});
+    if(!probe)return shown;
+    const ok=await shown;
+    if(!ok)probe.fail();
+    return ok;
+  }catch{probe?.fail();return false;}
 }
 function syncCaption(){
   $('caption').hidden=$('call').dataset.screen!=='active'||(!session?.forceCaption&&gameOutput&&!captionsOn(gameOutput));
@@ -340,7 +346,9 @@ async function speak(s,result){
     const mood=result.reaction?.mood;
     const reaction=result.intent==='goodbye'?'farewell':mood==='happy'?'smile':mood==='sad'?'empathy':null;
     if(session===s&&reaction&&result.intent!=='greeting'&&!result.blocked&&s.data?.assets[reaction]?.source==='leonid-v4'){
-      if(await startState(s,reaction))await new Promise(resolve=>{
+      const probe=observeNeuralReaction({notify:globalThis.__tykhoReactionProbe,portrait:s.id,clip:reaction,
+        signal:s.abort.signal,isCurrent:()=>session===s&&!gamePaused&&!photos.isOpen()&&$('call').dataset.screen==='active'});
+      if(await startState(s,reaction,true,probe))await new Promise(resolve=>{
         const finish=()=>{clearTimeout(timer);s.abort.signal.removeEventListener('abort',finish);resolve();};
         const timer=setTimeout(finish,700);
         if(s.abort.signal.aborted)finish();else s.abort.signal.addEventListener('abort',finish,{once:true});
