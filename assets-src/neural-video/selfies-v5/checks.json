@@ -1,0 +1,2385 @@
+{
+  "version": 5,
+  "metric": "OpenCV SFace cosine",
+  "referenceFiles": {
+    "mira-1": "4dd746778ec70f8e1c6633fd21b52699df515c51fb749378c082e000515f253e",
+    "mira-2": "d06cd0cc65700a16ab01478105afda9e436079ccb2a91099d857a92ce6668b20",
+    "mira-3": "487614b69c1dc1f381bd188ec24b89d2c3e56f9c106f019c711be5161645f742",
+    "marko-1": "0e8856aad1b266c3a8043fba4482ba178431391dfd4ec497a9687943f3901ebc",
+    "marko-2": "cdd03ed132f718eece8957a573c546127f8f90d01e036f10368fd6c325b56294",
+    "marko-3": "6939e157fcb7a2cdbae9ecafa7b7a0795a6dc90b467962d58baf421541cf783e"
+  },
+  "looks": {
+    "mira-1": {
+      "outfit": "ivory ribbed crewneck sweater",
+      "hair": "center-part straight dark shoulder-length hair down"
+    },
+    "mira-2": {
+      "outfit": "dark teal crewneck long-sleeve top",
+      "hair": "side-part, dark loose shoulder-length curls"
+    },
+    "mira-3": {
+      "outfit": "dusty rose long-sleeve crewneck",
+      "hair": "center-part, loose black chin-to-shoulder bob"
+    },
+    "marko-1": {
+      "outfit": "plain navy crewneck T-shirt",
+      "hair": "tousled short brown hair and stubble"
+    },
+    "marko-2": {
+      "outfit": "warm heather-brown ribbed crewneck",
+      "hair": "swept short black hair and close stubble"
+    },
+    "marko-3": {
+      "outfit": "plain dark forest-green crewneck",
+      "hair": "brushed short brown hair and light stubble"
+    }
+  },
+  "sources": {
+    "mira-1/day": [
+      "3ee879c1889979c7cde344e976ee1bc3c045a0f499a4656427a2e1ca07df9055"
+    ],
+    "mira-1/dusk": [
+      "7da65a7f35069b223af4ae97596f1ef6f7dc0f0625ca34644d0c0b88463692c6",
+      "89f8fe420319e978b2bff8a69186be6dd559d5493e9dacb0b68f8595ba74b19b"
+    ],
+    "mira-2/day": [
+      "a7e6a30cb1a451f853f45dfe1e0a349baa24d634c0d6a9879ec0cc213411ac75"
+    ],
+    "mira-2/dusk": [
+      "183a2163fc3360862422ced8b405ae1e5a43c027871dbbaed7741d3b36fcf9f5"
+    ],
+    "mira-3/day": [
+      "ea54a8c853286ae56f84fbc7d70dbb42d2df63289f548a6fa7607befd9ae1f42"
+    ],
+    "mira-3/dusk": [
+      "a8b8751b652d6a8772d6f67dfe3652572b15e1c30b714597ab545b10d4244ecb",
+      "fe09bfef23aad48b06608585878aef321c32fdf4d685cba25d3a5bdaa9d96417"
+    ],
+    "marko-1/day": [
+      "15d72d41a8f19ad0d5150e86f6c53addc2e34f9428d608aa6a3dd64de9f8c492",
+      "5718ec0d32f82f523f19c6339794f46cc5e86a3ef5cb14152fc7b9fb57f4ec06"
+    ],
+    "marko-1/dusk": [
+      "278eca957962b1501edc677cb00623ea24beac03974f17c906e433f8fdd4682d"
+    ],
+    "marko-2/day": [
+      "5a7c89d815ad4bf8d0318dabfa242b94879cb5c594c35626526c09253eb03a9a"
+    ],
+    "marko-2/dusk": [
+      "868b4ae5221cb8d4fe3a91731cf2332fb7fae64078e977238ce00dde5c78d60e"
+    ],
+    "marko-3/day": [
+      "52b54a0a883c1b4f080dd71f4a3f05b46c50ad176330c8f40bc37b4649d34fc4"
+    ],
+    "marko-3/dusk": [
+      "77d91bba013fe910e2cf9d4c554ae87df0911f176d6f0b4d43447134091df53e"
+    ]
+  },
+  "files": {
+    "selfies-v5/mira-1/day-cafe.jpg": {
+      "bytes": 43932,
+      "sha256": "53dc5c619e4a225e678000ed0bf09c829d9b966023b774296237e78e2728089a",
+      "cosine": 0.84877753,
+      "closestOther": 0.49442089,
+      "look": "mira-1",
+      "time": "day",
+      "scene": "cafe",
+      "sourceSha256": "3ee879c1889979c7cde344e976ee1bc3c045a0f499a4656427a2e1ca07df9055",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5102437734603882,
+        "eyesY": 0.27838364243507385,
+        "roll": -3.94585560927016,
+        "width": 0.3425304591655731
+      },
+      "crop": [
+        3,
+        3,
+        381,
+        509
+      ],
+      "atlasCell": 0
+    },
+    "selfies-v5/mira-1/day-office.jpg": {
+      "bytes": 44401,
+      "sha256": "4a9ba052c9bc48f0e10c18a80eb4c5fe1a8efd910336b164314a6ead29a184c5",
+      "cosine": 0.86990386,
+      "closestOther": 0.46896574,
+      "look": "mira-1",
+      "time": "day",
+      "scene": "office",
+      "sourceSha256": "3ee879c1889979c7cde344e976ee1bc3c045a0f499a4656427a2e1ca07df9055",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5624410510063171,
+        "eyesY": 0.27500471472740173,
+        "roll": 4.05391931960812,
+        "width": 0.3499559462070465
+      },
+      "crop": [
+        387,
+        3,
+        765,
+        509
+      ],
+      "atlasCell": 1
+    },
+    "selfies-v5/mira-1/day-gym.jpg": {
+      "bytes": 44879,
+      "sha256": "618ac385932c2204e2f474d658a83ee50b8ff9510ed5b39d8acaea15ce2e4adf",
+      "cosine": 0.89354074,
+      "closestOther": 0.52479398,
+      "look": "mira-1",
+      "time": "day",
+      "scene": "gym",
+      "sourceSha256": "3ee879c1889979c7cde344e976ee1bc3c045a0f499a4656427a2e1ca07df9055",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5363605618476868,
+        "eyesY": 0.27148786187171936,
+        "roll": -8.26898160089402,
+        "width": 0.3327522277832031
+      },
+      "crop": [
+        771,
+        3,
+        1149,
+        509
+      ],
+      "atlasCell": 2
+    },
+    "selfies-v5/mira-1/day-street.jpg": {
+      "bytes": 44084,
+      "sha256": "d7afa25ceffca52638617d0d6c1241593d819e3c61bfabeca0600899ab4b743f",
+      "cosine": 0.79243624,
+      "closestOther": 0.47696945,
+      "look": "mira-1",
+      "time": "day",
+      "scene": "street",
+      "sourceSha256": "3ee879c1889979c7cde344e976ee1bc3c045a0f499a4656427a2e1ca07df9055",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.566321074962616,
+        "eyesY": 0.25965970754623413,
+        "roll": -8.117208568464886,
+        "width": 0.34157389402389526
+      },
+      "crop": [
+        1155,
+        3,
+        1533,
+        509
+      ],
+      "atlasCell": 3
+    },
+    "selfies-v5/mira-1/day-park.jpg": {
+      "bytes": 44894,
+      "sha256": "e144907e45494687e6045098f976a88d59422b6cbcdd3e0dc5079ad391d30284",
+      "cosine": 0.8140893,
+      "closestOther": 0.50611973,
+      "look": "mira-1",
+      "time": "day",
+      "scene": "park",
+      "sourceSha256": "3ee879c1889979c7cde344e976ee1bc3c045a0f499a4656427a2e1ca07df9055",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.57733553647995,
+        "eyesY": 0.2578507959842682,
+        "roll": -11.699911070178638,
+        "width": 0.3553869128227234
+      },
+      "crop": [
+        3,
+        515,
+        381,
+        1021
+      ],
+      "atlasCell": 4
+    },
+    "selfies-v5/mira-1/day-library.jpg": {
+      "bytes": 44668,
+      "sha256": "e3c4333555568d92280c6aecca797ae12e010252f7cdf7b2c99251850ff4ade6",
+      "cosine": 0.87648666,
+      "closestOther": 0.53202999,
+      "look": "mira-1",
+      "time": "day",
+      "scene": "library",
+      "sourceSha256": "3ee879c1889979c7cde344e976ee1bc3c045a0f499a4656427a2e1ca07df9055",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5308118462562561,
+        "eyesY": 0.2835848927497864,
+        "roll": 5.119413551369075,
+        "width": 0.3550490736961365
+      },
+      "crop": [
+        387,
+        515,
+        765,
+        1021
+      ],
+      "atlasCell": 5
+    },
+    "selfies-v5/mira-1/day-kitchen.jpg": {
+      "bytes": 44269,
+      "sha256": "cd00b911204a68e2e265922add8fa56f6a8bc26b96c3cf1dbeb4b50131b7cd8c",
+      "cosine": 0.83291751,
+      "closestOther": 0.51848841,
+      "look": "mira-1",
+      "time": "day",
+      "scene": "kitchen",
+      "sourceSha256": "3ee879c1889979c7cde344e976ee1bc3c045a0f499a4656427a2e1ca07df9055",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.532274067401886,
+        "eyesY": 0.26742738485336304,
+        "roll": -11.350137395397242,
+        "width": 0.3502710163593292
+      },
+      "crop": [
+        771,
+        515,
+        1149,
+        1021
+      ],
+      "atlasCell": 6
+    },
+    "selfies-v5/mira-1/day-window.jpg": {
+      "bytes": 44559,
+      "sha256": "a59998b1f96cbdad4b49686f644eafb29e9ae64c17ad8fceda0e15dc91b5f242",
+      "cosine": 0.85971069,
+      "closestOther": 0.48149934,
+      "look": "mira-1",
+      "time": "day",
+      "scene": "window",
+      "sourceSha256": "3ee879c1889979c7cde344e976ee1bc3c045a0f499a4656427a2e1ca07df9055",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5295243859291077,
+        "eyesY": 0.2655507028102875,
+        "roll": -6.042084348878289,
+        "width": 0.33371442556381226
+      },
+      "crop": [
+        1155,
+        515,
+        1533,
+        1021
+      ],
+      "atlasCell": 7
+    },
+    "selfies-v5/mira-1/dusk-cafe.jpg": {
+      "bytes": 44738,
+      "sha256": "ca3d61badc3dd833bc8f0d0707b949083a18b8c820bc4a9cb9bd27fe5b7322ae",
+      "cosine": 0.79196483,
+      "closestOther": 0.49942249,
+      "look": "mira-1",
+      "time": "dusk",
+      "scene": "cafe",
+      "sourceSha256": "7da65a7f35069b223af4ae97596f1ef6f7dc0f0625ca34644d0c0b88463692c6",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5824732184410095,
+        "eyesY": 0.29588598012924194,
+        "roll": -12.428916825664471,
+        "width": 0.323455810546875
+      },
+      "crop": [
+        1155,
+        3,
+        1533,
+        509
+      ],
+      "atlasCell": 3
+    },
+    "selfies-v5/mira-1/dusk-office.jpg": {
+      "bytes": 43484,
+      "sha256": "e4ff033631b30d98f765b5b7be8b56e7c97165e667d48188196d7833abae0dbe",
+      "cosine": 0.87181687,
+      "closestOther": 0.48116821,
+      "look": "mira-1",
+      "time": "dusk",
+      "scene": "office",
+      "sourceSha256": "89f8fe420319e978b2bff8a69186be6dd559d5493e9dacb0b68f8595ba74b19b",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5057134032249451,
+        "eyesY": 0.32923412322998047,
+        "roll": -5.644465382733928,
+        "width": 0.34623396396636963
+      },
+      "crop": [
+        387,
+        3,
+        765,
+        509
+      ],
+      "atlasCell": 1
+    },
+    "selfies-v5/mira-1/dusk-gym.jpg": {
+      "bytes": 44392,
+      "sha256": "0208421d0e43ef1474216295eb5eefe5419a21e76b43f9dee9c685620ffb19a9",
+      "cosine": 0.7651521,
+      "closestOther": 0.53858376,
+      "look": "mira-1",
+      "time": "dusk",
+      "scene": "gym",
+      "sourceSha256": "89f8fe420319e978b2bff8a69186be6dd559d5493e9dacb0b68f8595ba74b19b",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5338029861450195,
+        "eyesY": 0.31392303109169006,
+        "roll": -10.42763563069939,
+        "width": 0.3386329710483551
+      },
+      "crop": [
+        771,
+        3,
+        1149,
+        509
+      ],
+      "atlasCell": 2
+    },
+    "selfies-v5/mira-1/dusk-street.jpg": {
+      "bytes": 44456,
+      "sha256": "25d37599cf8223e00b2f780f5348b5c4bb4d6e279a4f6f854c0bebaec23e3747",
+      "cosine": 0.83547688,
+      "closestOther": 0.4902496,
+      "look": "mira-1",
+      "time": "dusk",
+      "scene": "street",
+      "sourceSha256": "89f8fe420319e978b2bff8a69186be6dd559d5493e9dacb0b68f8595ba74b19b",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5241047739982605,
+        "eyesY": 0.30702656507492065,
+        "roll": -5.451661936015994,
+        "width": 0.33554786443710327
+      },
+      "crop": [
+        1155,
+        3,
+        1533,
+        509
+      ],
+      "atlasCell": 3
+    },
+    "selfies-v5/mira-1/dusk-park.jpg": {
+      "bytes": 44238,
+      "sha256": "64238fb1f18cb133e812e5ef1da36e0d111846822ea4fb5f891d886b11db8f9f",
+      "cosine": 0.85956919,
+      "closestOther": 0.48130327,
+      "look": "mira-1",
+      "time": "dusk",
+      "scene": "park",
+      "sourceSha256": "89f8fe420319e978b2bff8a69186be6dd559d5493e9dacb0b68f8595ba74b19b",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5415831208229065,
+        "eyesY": 0.3058030605316162,
+        "roll": -8.687962735015564,
+        "width": 0.34763240814208984
+      },
+      "crop": [
+        3,
+        515,
+        381,
+        1021
+      ],
+      "atlasCell": 4
+    },
+    "selfies-v5/mira-1/dusk-library.jpg": {
+      "bytes": 44535,
+      "sha256": "89de62b93d5f29feda0d94702122d11f7aa0afdcbd069deb33d9f70fb8014612",
+      "cosine": 0.85020983,
+      "closestOther": 0.54717505,
+      "look": "mira-1",
+      "time": "dusk",
+      "scene": "library",
+      "sourceSha256": "89f8fe420319e978b2bff8a69186be6dd559d5493e9dacb0b68f8595ba74b19b",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5235782861709595,
+        "eyesY": 0.31354060769081116,
+        "roll": -10.96280223028389,
+        "width": 0.34164583683013916
+      },
+      "crop": [
+        387,
+        515,
+        765,
+        1021
+      ],
+      "atlasCell": 5
+    },
+    "selfies-v5/mira-1/dusk-kitchen.jpg": {
+      "bytes": 44857,
+      "sha256": "ac05c00ad4a4ad029af840f7d1c703ea5d2355774abfaec95d2d3c12c5bff160",
+      "cosine": 0.83938962,
+      "closestOther": 0.45756155,
+      "look": "mira-1",
+      "time": "dusk",
+      "scene": "kitchen",
+      "sourceSha256": "89f8fe420319e978b2bff8a69186be6dd559d5493e9dacb0b68f8595ba74b19b",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5227150917053223,
+        "eyesY": 0.32462701201438904,
+        "roll": -0.983152208502907,
+        "width": 0.3344249129295349
+      },
+      "crop": [
+        771,
+        515,
+        1149,
+        1021
+      ],
+      "atlasCell": 6
+    },
+    "selfies-v5/mira-1/dusk-window.jpg": {
+      "bytes": 44962,
+      "sha256": "dac16ad20b2684d1761b346450e06c9ac34d3a275b712898f58bea1716b283fa",
+      "cosine": 0.85322297,
+      "closestOther": 0.47464156,
+      "look": "mira-1",
+      "time": "dusk",
+      "scene": "window",
+      "sourceSha256": "89f8fe420319e978b2bff8a69186be6dd559d5493e9dacb0b68f8595ba74b19b",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5762425661087036,
+        "eyesY": 0.3351573050022125,
+        "roll": -13.681572843182257,
+        "width": 0.38279053568840027
+      },
+      "crop": [
+        1155,
+        515,
+        1533,
+        1021
+      ],
+      "atlasCell": 7
+    },
+    "selfies-v5/mira-2/day-cafe.jpg": {
+      "bytes": 44740,
+      "sha256": "73cf7d015f1811dad76f2d1ffe632f27db4e7a0035223a00e13e4a41a58ee6fe",
+      "cosine": 0.85386384,
+      "closestOther": 0.36649472,
+      "look": "mira-2",
+      "time": "day",
+      "scene": "cafe",
+      "sourceSha256": "a7e6a30cb1a451f853f45dfe1e0a349baa24d634c0d6a9879ec0cc213411ac75",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5273250341415405,
+        "eyesY": 0.27684929966926575,
+        "roll": -6.053614257824095,
+        "width": 0.3508032262325287
+      },
+      "crop": [
+        3,
+        3,
+        381,
+        509
+      ],
+      "atlasCell": 0
+    },
+    "selfies-v5/mira-2/day-office.jpg": {
+      "bytes": 44305,
+      "sha256": "eddf248fd4d9e3bd6bf36bbd640d31ea27e4bdeb5e0b9447fa5b53cb0c3cc3e2",
+      "cosine": 0.79417884,
+      "closestOther": 0.3659896,
+      "look": "mira-2",
+      "time": "day",
+      "scene": "office",
+      "sourceSha256": "a7e6a30cb1a451f853f45dfe1e0a349baa24d634c0d6a9879ec0cc213411ac75",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5141550898551941,
+        "eyesY": 0.2692583203315735,
+        "roll": -7.25320562600158,
+        "width": 0.37137290835380554
+      },
+      "crop": [
+        387,
+        3,
+        765,
+        509
+      ],
+      "atlasCell": 1
+    },
+    "selfies-v5/mira-2/day-gym.jpg": {
+      "bytes": 44446,
+      "sha256": "0bd678d97e326b0999721fb68439df2742525f1120a6fe507a805ceab38546b6",
+      "cosine": 0.82133114,
+      "closestOther": 0.36699188,
+      "look": "mira-2",
+      "time": "day",
+      "scene": "gym",
+      "sourceSha256": "a7e6a30cb1a451f853f45dfe1e0a349baa24d634c0d6a9879ec0cc213411ac75",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5202400088310242,
+        "eyesY": 0.2792512774467468,
+        "roll": -4.784328026750333,
+        "width": 0.3594324290752411
+      },
+      "crop": [
+        771,
+        3,
+        1149,
+        509
+      ],
+      "atlasCell": 2
+    },
+    "selfies-v5/mira-2/day-street.jpg": {
+      "bytes": 44387,
+      "sha256": "8555ec66a71ef885dc3034bee7db8c854e7489e74ed7c635eb42ac6d9b4dde77",
+      "cosine": 0.79249287,
+      "closestOther": 0.42806685,
+      "look": "mira-2",
+      "time": "day",
+      "scene": "street",
+      "sourceSha256": "a7e6a30cb1a451f853f45dfe1e0a349baa24d634c0d6a9879ec0cc213411ac75",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5450818538665771,
+        "eyesY": 0.2863500714302063,
+        "roll": -7.737664590302914,
+        "width": 0.3793131113052368
+      },
+      "crop": [
+        1155,
+        3,
+        1533,
+        509
+      ],
+      "atlasCell": 3
+    },
+    "selfies-v5/mira-2/day-park.jpg": {
+      "bytes": 44831,
+      "sha256": "c63464d3cf9601dccaae8dc73d5c8f9ff9d55b8bc996e5ea1828e73f027f89ef",
+      "cosine": 0.80550063,
+      "closestOther": 0.37498307,
+      "look": "mira-2",
+      "time": "day",
+      "scene": "park",
+      "sourceSha256": "a7e6a30cb1a451f853f45dfe1e0a349baa24d634c0d6a9879ec0cc213411ac75",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5400497913360596,
+        "eyesY": 0.2826845645904541,
+        "roll": -7.360876026331509,
+        "width": 0.37735602259635925
+      },
+      "crop": [
+        3,
+        515,
+        381,
+        1021
+      ],
+      "atlasCell": 4
+    },
+    "selfies-v5/mira-2/day-library.jpg": {
+      "bytes": 44355,
+      "sha256": "9d8ec842c7fdc8a21834efd8352aa17e9a0556c299c27094ceae9710584f40cb",
+      "cosine": 0.8381753,
+      "closestOther": 0.38594338,
+      "look": "mira-2",
+      "time": "day",
+      "scene": "library",
+      "sourceSha256": "a7e6a30cb1a451f853f45dfe1e0a349baa24d634c0d6a9879ec0cc213411ac75",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5317283272743225,
+        "eyesY": 0.2792316973209381,
+        "roll": -5.885082329082268,
+        "width": 0.37628430128097534
+      },
+      "crop": [
+        387,
+        515,
+        765,
+        1021
+      ],
+      "atlasCell": 5
+    },
+    "selfies-v5/mira-2/day-kitchen.jpg": {
+      "bytes": 44941,
+      "sha256": "72e093cd7c186853c6d5b39a2934f23f36860033db78bc1a612a531317a45b42",
+      "cosine": 0.82431263,
+      "closestOther": 0.37136889,
+      "look": "mira-2",
+      "time": "day",
+      "scene": "kitchen",
+      "sourceSha256": "a7e6a30cb1a451f853f45dfe1e0a349baa24d634c0d6a9879ec0cc213411ac75",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5292468070983887,
+        "eyesY": 0.2778473496437073,
+        "roll": -9.649067646076848,
+        "width": 0.39110592007637024
+      },
+      "crop": [
+        771,
+        515,
+        1149,
+        1021
+      ],
+      "atlasCell": 6
+    },
+    "selfies-v5/mira-2/day-window.jpg": {
+      "bytes": 44771,
+      "sha256": "d4bf7d9616803d0fd99ce6ed676f66dcdf485a6ce6826978256bafd2fb05c421",
+      "cosine": 0.8565017,
+      "closestOther": 0.3906951,
+      "look": "mira-2",
+      "time": "day",
+      "scene": "window",
+      "sourceSha256": "a7e6a30cb1a451f853f45dfe1e0a349baa24d634c0d6a9879ec0cc213411ac75",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5573718547821045,
+        "eyesY": 0.27060389518737793,
+        "roll": -8.914292435797542,
+        "width": 0.37435653805732727
+      },
+      "crop": [
+        1155,
+        515,
+        1533,
+        1021
+      ],
+      "atlasCell": 7
+    },
+    "selfies-v5/mira-2/dusk-cafe.jpg": {
+      "bytes": 44966,
+      "sha256": "db8bb16691fab4cffd7adec5d47910b99a043b052421d403c021e2e1a3f06bbb",
+      "cosine": 0.8800742,
+      "closestOther": 0.44095433,
+      "look": "mira-2",
+      "time": "dusk",
+      "scene": "cafe",
+      "sourceSha256": "183a2163fc3360862422ced8b405ae1e5a43c027871dbbaed7741d3b36fcf9f5",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5467729568481445,
+        "eyesY": 0.2995240092277527,
+        "roll": -5.784533591974291,
+        "width": 0.3533325493335724
+      },
+      "crop": [
+        3,
+        3,
+        381,
+        509
+      ],
+      "atlasCell": 0
+    },
+    "selfies-v5/mira-2/dusk-office.jpg": {
+      "bytes": 43816,
+      "sha256": "1a88bde75a6f7cd821f56747ec33c8c8a16a5cc29bd5455f06931837342fc5f6",
+      "cosine": 0.7863512,
+      "closestOther": 0.43528026,
+      "look": "mira-2",
+      "time": "dusk",
+      "scene": "office",
+      "sourceSha256": "183a2163fc3360862422ced8b405ae1e5a43c027871dbbaed7741d3b36fcf9f5",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5808877944946289,
+        "eyesY": 0.30506905913352966,
+        "roll": -12.326514705089858,
+        "width": 0.3751671016216278
+      },
+      "crop": [
+        387,
+        3,
+        765,
+        509
+      ],
+      "atlasCell": 1
+    },
+    "selfies-v5/mira-2/dusk-gym.jpg": {
+      "bytes": 44725,
+      "sha256": "2ecd8e0002ea57983c0a88ebe957a726084a5d62085fa680ac132e57173e9a29",
+      "cosine": 0.87650257,
+      "closestOther": 0.46825677,
+      "look": "mira-2",
+      "time": "dusk",
+      "scene": "gym",
+      "sourceSha256": "183a2163fc3360862422ced8b405ae1e5a43c027871dbbaed7741d3b36fcf9f5",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5020298361778259,
+        "eyesY": 0.3024614453315735,
+        "roll": -7.840447219006882,
+        "width": 0.33274954557418823
+      },
+      "crop": [
+        771,
+        3,
+        1149,
+        509
+      ],
+      "atlasCell": 2
+    },
+    "selfies-v5/mira-2/dusk-street.jpg": {
+      "bytes": 44282,
+      "sha256": "d079ddf2aaafaf111788ff846e5e7cb84440794621bbff4fba922e7868630e42",
+      "cosine": 0.81938773,
+      "closestOther": 0.45214257,
+      "look": "mira-2",
+      "time": "dusk",
+      "scene": "street",
+      "sourceSha256": "183a2163fc3360862422ced8b405ae1e5a43c027871dbbaed7741d3b36fcf9f5",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5217227339744568,
+        "eyesY": 0.30258312821388245,
+        "roll": -10.09554084225151,
+        "width": 0.3724079430103302
+      },
+      "crop": [
+        1155,
+        3,
+        1533,
+        509
+      ],
+      "atlasCell": 3
+    },
+    "selfies-v5/mira-2/dusk-park.jpg": {
+      "bytes": 44765,
+      "sha256": "b2d6bd9db0d784f1fc4d354e45519595f9a316f6ba6956772cab6d5fba6c37fc",
+      "cosine": 0.76543736,
+      "closestOther": 0.46085209,
+      "look": "mira-2",
+      "time": "dusk",
+      "scene": "park",
+      "sourceSha256": "183a2163fc3360862422ced8b405ae1e5a43c027871dbbaed7741d3b36fcf9f5",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5266782641410828,
+        "eyesY": 0.2787412106990814,
+        "roll": -5.839434646108305,
+        "width": 0.34916743636131287
+      },
+      "crop": [
+        3,
+        515,
+        381,
+        1021
+      ],
+      "atlasCell": 4
+    },
+    "selfies-v5/mira-2/dusk-library.jpg": {
+      "bytes": 44669,
+      "sha256": "fd67f6fb857fd4c8de0900c648533c0a7101c71e6470570af87f6c8ce8b62e82",
+      "cosine": 0.79724842,
+      "closestOther": 0.46149641,
+      "look": "mira-2",
+      "time": "dusk",
+      "scene": "library",
+      "sourceSha256": "183a2163fc3360862422ced8b405ae1e5a43c027871dbbaed7741d3b36fcf9f5",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5483925938606262,
+        "eyesY": 0.2900090217590332,
+        "roll": -12.162899285880853,
+        "width": 0.3929896652698517
+      },
+      "crop": [
+        387,
+        515,
+        765,
+        1021
+      ],
+      "atlasCell": 5
+    },
+    "selfies-v5/mira-2/dusk-kitchen.jpg": {
+      "bytes": 44149,
+      "sha256": "fa53a7e605199e37f3cab876bd92327c75858397ea348db4c375bc2662aa2522",
+      "cosine": 0.7965827,
+      "closestOther": 0.40869808,
+      "look": "mira-2",
+      "time": "dusk",
+      "scene": "kitchen",
+      "sourceSha256": "183a2163fc3360862422ced8b405ae1e5a43c027871dbbaed7741d3b36fcf9f5",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5264085531234741,
+        "eyesY": 0.28519248962402344,
+        "roll": -5.454426518047316,
+        "width": 0.3664846420288086
+      },
+      "crop": [
+        771,
+        515,
+        1149,
+        1021
+      ],
+      "atlasCell": 6
+    },
+    "selfies-v5/mira-2/dusk-window.jpg": {
+      "bytes": 44598,
+      "sha256": "0b6221880406ead65a4e3320e331814540c533f8093c94e7ce85b525dd8c5ed2",
+      "cosine": 0.70415747,
+      "closestOther": 0.41119754,
+      "look": "mira-2",
+      "time": "dusk",
+      "scene": "window",
+      "sourceSha256": "183a2163fc3360862422ced8b405ae1e5a43c027871dbbaed7741d3b36fcf9f5",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5466333031654358,
+        "eyesY": 0.2818050980567932,
+        "roll": -9.477061747756862,
+        "width": 0.35596761107444763
+      },
+      "crop": [
+        1155,
+        515,
+        1533,
+        1021
+      ],
+      "atlasCell": 7
+    },
+    "selfies-v5/mira-3/day-cafe.jpg": {
+      "bytes": 44392,
+      "sha256": "6c498c3d80972e06af70ec3125bb19594b277d40f83d68beb2d688eda7a35197",
+      "cosine": 0.79848856,
+      "closestOther": 0.5004729,
+      "look": "mira-3",
+      "time": "day",
+      "scene": "cafe",
+      "sourceSha256": "ea54a8c853286ae56f84fbc7d70dbb42d2df63289f548a6fa7607befd9ae1f42",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5228581428527832,
+        "eyesY": 0.293081670999527,
+        "roll": -5.85641032170476,
+        "width": 0.3376399278640747
+      },
+      "crop": [
+        3,
+        3,
+        381,
+        509
+      ],
+      "atlasCell": 0
+    },
+    "selfies-v5/mira-3/day-office.jpg": {
+      "bytes": 43944,
+      "sha256": "5ecc3b9c5a52288720fbdde1c4c78a72ba5c69fc0834ce67525128e8af236530",
+      "cosine": 0.75479317,
+      "closestOther": 0.52676582,
+      "look": "mira-3",
+      "time": "day",
+      "scene": "office",
+      "sourceSha256": "ea54a8c853286ae56f84fbc7d70dbb42d2df63289f548a6fa7607befd9ae1f42",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5688831210136414,
+        "eyesY": 0.2930522561073303,
+        "roll": -10.708442809399154,
+        "width": 0.3454483449459076
+      },
+      "crop": [
+        387,
+        3,
+        765,
+        509
+      ],
+      "atlasCell": 1
+    },
+    "selfies-v5/mira-3/day-gym.jpg": {
+      "bytes": 44013,
+      "sha256": "7721efc7e408884f8f892136f00fd27fab0135ec6832acdd689c71f213e29519",
+      "cosine": 0.77781093,
+      "closestOther": 0.42628947,
+      "look": "mira-3",
+      "time": "day",
+      "scene": "gym",
+      "sourceSha256": "ea54a8c853286ae56f84fbc7d70dbb42d2df63289f548a6fa7607befd9ae1f42",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5246249437332153,
+        "eyesY": 0.2973060607910156,
+        "roll": -5.906457999707822,
+        "width": 0.33355119824409485
+      },
+      "crop": [
+        771,
+        3,
+        1149,
+        509
+      ],
+      "atlasCell": 2
+    },
+    "selfies-v5/mira-3/day-street.jpg": {
+      "bytes": 44754,
+      "sha256": "55faefdd7a7c3f2e768a527a3c5de5dd4af490b5d9fc3859c9cf16c3c6025a7c",
+      "cosine": 0.69091523,
+      "closestOther": 0.43924314,
+      "look": "mira-3",
+      "time": "day",
+      "scene": "street",
+      "sourceSha256": "ea54a8c853286ae56f84fbc7d70dbb42d2df63289f548a6fa7607befd9ae1f42",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5808704495429993,
+        "eyesY": 0.28400808572769165,
+        "roll": -12.08223011445602,
+        "width": 0.3644050061702728
+      },
+      "crop": [
+        1155,
+        3,
+        1533,
+        509
+      ],
+      "atlasCell": 3
+    },
+    "selfies-v5/mira-3/day-park.jpg": {
+      "bytes": 44251,
+      "sha256": "08286246d4299d26e444ab342b9799f074f2e5a5b1136c1dd2735ff355630b0c",
+      "cosine": 0.65714061,
+      "closestOther": 0.46314433,
+      "look": "mira-3",
+      "time": "day",
+      "scene": "park",
+      "sourceSha256": "ea54a8c853286ae56f84fbc7d70dbb42d2df63289f548a6fa7607befd9ae1f42",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5450426936149597,
+        "eyesY": 0.28112179040908813,
+        "roll": -8.473733992967821,
+        "width": 0.3738376796245575
+      },
+      "crop": [
+        3,
+        515,
+        381,
+        1021
+      ],
+      "atlasCell": 4
+    },
+    "selfies-v5/mira-3/day-library.jpg": {
+      "bytes": 44408,
+      "sha256": "6c877b2a041f193e067468b13fdb7d8a1c355c671493e5c92a020f76c738cb2c",
+      "cosine": 0.73039114,
+      "closestOther": 0.48419741,
+      "look": "mira-3",
+      "time": "day",
+      "scene": "library",
+      "sourceSha256": "ea54a8c853286ae56f84fbc7d70dbb42d2df63289f548a6fa7607befd9ae1f42",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5824111700057983,
+        "eyesY": 0.30073481798171997,
+        "roll": -11.794207980412622,
+        "width": 0.3565865457057953
+      },
+      "crop": [
+        387,
+        515,
+        765,
+        1021
+      ],
+      "atlasCell": 5
+    },
+    "selfies-v5/mira-3/day-kitchen.jpg": {
+      "bytes": 44516,
+      "sha256": "3b66667867339de7123ac6d2146c801e6d6516876aeabe76a4868e7495c0a6a3",
+      "cosine": 0.71207845,
+      "closestOther": 0.44962946,
+      "look": "mira-3",
+      "time": "day",
+      "scene": "kitchen",
+      "sourceSha256": "ea54a8c853286ae56f84fbc7d70dbb42d2df63289f548a6fa7607befd9ae1f42",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5493710041046143,
+        "eyesY": 0.30508214235305786,
+        "roll": -6.755350944533514,
+        "width": 0.3560705780982971
+      },
+      "crop": [
+        771,
+        515,
+        1149,
+        1021
+      ],
+      "atlasCell": 6
+    },
+    "selfies-v5/mira-3/day-window.jpg": {
+      "bytes": 44110,
+      "sha256": "2e4d5ce4fcb643ad89abfabffddeacc425abe002494b89f13f70d57dfd6f656a",
+      "cosine": 0.74219143,
+      "closestOther": 0.49445269,
+      "look": "mira-3",
+      "time": "day",
+      "scene": "window",
+      "sourceSha256": "ea54a8c853286ae56f84fbc7d70dbb42d2df63289f548a6fa7607befd9ae1f42",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.613267719745636,
+        "eyesY": 0.2826877236366272,
+        "roll": -6.360500358963493,
+        "width": 0.3474023640155792
+      },
+      "crop": [
+        1155,
+        515,
+        1533,
+        1021
+      ],
+      "atlasCell": 7
+    },
+    "selfies-v5/mira-3/dusk-cafe.jpg": {
+      "bytes": 44428,
+      "sha256": "9404eed9062bd6b2c952126bebac0d0fce225c0c0ce5dae5971188d214b36804",
+      "cosine": 0.75778008,
+      "closestOther": 0.49375331,
+      "look": "mira-3",
+      "time": "dusk",
+      "scene": "cafe",
+      "sourceSha256": "fe09bfef23aad48b06608585878aef321c32fdf4d685cba25d3a5bdaa9d96417",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5487118363380432,
+        "eyesY": 0.32693395018577576,
+        "roll": -8.863082191950923,
+        "width": 0.33410927653312683
+      },
+      "crop": [
+        3,
+        3,
+        381,
+        509
+      ],
+      "atlasCell": 0
+    },
+    "selfies-v5/mira-3/dusk-office.jpg": {
+      "bytes": 43798,
+      "sha256": "cf3596f801c34bdd716cbcfc7243d0db91ca8bc2c26fafcef029b4c9bdcc65a8",
+      "cosine": 0.74852127,
+      "closestOther": 0.47058609,
+      "look": "mira-3",
+      "time": "dusk",
+      "scene": "office",
+      "sourceSha256": "fe09bfef23aad48b06608585878aef321c32fdf4d685cba25d3a5bdaa9d96417",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5432091355323792,
+        "eyesY": 0.3251916766166687,
+        "roll": -8.161946843653245,
+        "width": 0.3421115577220917
+      },
+      "crop": [
+        387,
+        3,
+        765,
+        509
+      ],
+      "atlasCell": 1
+    },
+    "selfies-v5/mira-3/dusk-gym.jpg": {
+      "bytes": 44873,
+      "sha256": "5c4696ab3908793b8c3b84d342120760bd6fb5bb49080ec2f7c690d71597566b",
+      "cosine": 0.68869388,
+      "closestOther": 0.47900149,
+      "look": "mira-3",
+      "time": "dusk",
+      "scene": "gym",
+      "sourceSha256": "a8b8751b652d6a8772d6f67dfe3652572b15e1c30b714597ab545b10d4244ecb",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5113590955734253,
+        "eyesY": 0.3303665518760681,
+        "roll": -8.569509893083806,
+        "width": 0.3899007737636566
+      },
+      "crop": [
+        3,
+        3,
+        381,
+        509
+      ],
+      "atlasCell": 0
+    },
+    "selfies-v5/mira-3/dusk-street.jpg": {
+      "bytes": 44161,
+      "sha256": "045c0fe29119d2b52488a5fd12261210cb4697ce80589e6976e18c6d49578381",
+      "cosine": 0.73016059,
+      "closestOther": 0.49205479,
+      "look": "mira-3",
+      "time": "dusk",
+      "scene": "street",
+      "sourceSha256": "fe09bfef23aad48b06608585878aef321c32fdf4d685cba25d3a5bdaa9d96417",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5221130847930908,
+        "eyesY": 0.326953262090683,
+        "roll": -9.127014733402254,
+        "width": 0.3592071235179901
+      },
+      "crop": [
+        1155,
+        3,
+        1533,
+        509
+      ],
+      "atlasCell": 3
+    },
+    "selfies-v5/mira-3/dusk-park.jpg": {
+      "bytes": 44655,
+      "sha256": "ca92540f938cad9d0def7dcaa16365e23daebce0f2cb7335cb20e5a4694861b6",
+      "cosine": 0.72867137,
+      "closestOther": 0.54729402,
+      "look": "mira-3",
+      "time": "dusk",
+      "scene": "park",
+      "sourceSha256": "fe09bfef23aad48b06608585878aef321c32fdf4d685cba25d3a5bdaa9d96417",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5650108456611633,
+        "eyesY": 0.2695809006690979,
+        "roll": -10.248703156458406,
+        "width": 0.346891313791275
+      },
+      "crop": [
+        3,
+        515,
+        381,
+        1021
+      ],
+      "atlasCell": 4
+    },
+    "selfies-v5/mira-3/dusk-library.jpg": {
+      "bytes": 43862,
+      "sha256": "a1028e078f7c563933722e16f54837810b51e5675993b6e74d9b1c7b7c844a17",
+      "cosine": 0.74651468,
+      "closestOther": 0.52647567,
+      "look": "mira-3",
+      "time": "dusk",
+      "scene": "library",
+      "sourceSha256": "fe09bfef23aad48b06608585878aef321c32fdf4d685cba25d3a5bdaa9d96417",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.55238276720047,
+        "eyesY": 0.29323509335517883,
+        "roll": -11.973475666275757,
+        "width": 0.34207361936569214
+      },
+      "crop": [
+        387,
+        515,
+        765,
+        1021
+      ],
+      "atlasCell": 5
+    },
+    "selfies-v5/mira-3/dusk-kitchen.jpg": {
+      "bytes": 44184,
+      "sha256": "c70ba12b380f21f3c9ff2efcfe7269c2a1826a1b69e350ede05c2fbdd7fb133f",
+      "cosine": 0.72195995,
+      "closestOther": 0.4490709,
+      "look": "mira-3",
+      "time": "dusk",
+      "scene": "kitchen",
+      "sourceSha256": "fe09bfef23aad48b06608585878aef321c32fdf4d685cba25d3a5bdaa9d96417",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5520699620246887,
+        "eyesY": 0.28365758061408997,
+        "roll": -9.609426190908534,
+        "width": 0.36840593814849854
+      },
+      "crop": [
+        771,
+        515,
+        1149,
+        1021
+      ],
+      "atlasCell": 6
+    },
+    "selfies-v5/mira-3/dusk-window.jpg": {
+      "bytes": 44624,
+      "sha256": "28d3564b431da8e77e2fe973963244bc76e3066b711ec2dc1d0694cd475a78d4",
+      "cosine": 0.75206351,
+      "closestOther": 0.54577571,
+      "look": "mira-3",
+      "time": "dusk",
+      "scene": "window",
+      "sourceSha256": "fe09bfef23aad48b06608585878aef321c32fdf4d685cba25d3a5bdaa9d96417",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5226099491119385,
+        "eyesY": 0.28571170568466187,
+        "roll": -9.503206547837074,
+        "width": 0.3783280551433563
+      },
+      "crop": [
+        1155,
+        515,
+        1533,
+        1021
+      ],
+      "atlasCell": 7
+    },
+    "selfies-v5/marko-1/day-cafe.jpg": {
+      "bytes": 58869,
+      "sha256": "b9d92b90488da4c5c848ddf8226b91f84dfaad496857ed3d2108499de00ebc8d",
+      "cosine": 0.81970274,
+      "closestOther": 0.37792763,
+      "look": "marko-1",
+      "time": "day",
+      "scene": "cafe",
+      "sourceSha256": "5718ec0d32f82f523f19c6339794f46cc5e86a3ef5cb14152fc7b9fb57f4ec06",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5962400436401367,
+        "eyesY": 0.2883751392364502,
+        "roll": -8.219803600733417,
+        "width": 0.2936934530735016
+      },
+      "crop": [
+        3,
+        3,
+        381,
+        509
+      ],
+      "atlasCell": 0
+    },
+    "selfies-v5/marko-1/day-office.jpg": {
+      "bytes": 59666,
+      "sha256": "b7c65c1a09833eda52e60b252e621b54462a203b8b088eff30685ec2029676ff",
+      "cosine": 0.77065367,
+      "closestOther": 0.35109812,
+      "look": "marko-1",
+      "time": "day",
+      "scene": "office",
+      "sourceSha256": "5718ec0d32f82f523f19c6339794f46cc5e86a3ef5cb14152fc7b9fb57f4ec06",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.523884654045105,
+        "eyesY": 0.2331589013338089,
+        "roll": -5.082126094541955,
+        "width": 0.28622469305992126
+      },
+      "crop": [
+        387,
+        3,
+        765,
+        509
+      ],
+      "atlasCell": 1
+    },
+    "selfies-v5/marko-1/day-gym.jpg": {
+      "bytes": 58874,
+      "sha256": "ab4544a07f6d4a5b5b0ae65c4d39d7e6a1c25367473212a4bf72f76ad0bdb0c1",
+      "cosine": 0.83910263,
+      "closestOther": 0.35754237,
+      "look": "marko-1",
+      "time": "day",
+      "scene": "gym",
+      "sourceSha256": "5718ec0d32f82f523f19c6339794f46cc5e86a3ef5cb14152fc7b9fb57f4ec06",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5250809192657471,
+        "eyesY": 0.2915363907814026,
+        "roll": -4.900034449840427,
+        "width": 0.36462464928627014
+      },
+      "crop": [
+        824,
+        12,
+        1089,
+        365
+      ],
+      "atlasCell": 2
+    },
+    "selfies-v5/marko-1/day-street.jpg": {
+      "bytes": 44287,
+      "sha256": "69bd4b86d3efd0b95ae1fd7526a9a9ce8dfc082a94515cc40ed394ace22f409a",
+      "cosine": 0.74869215,
+      "closestOther": 0.31529805,
+      "look": "marko-1",
+      "time": "day",
+      "scene": "street",
+      "sourceSha256": "15d72d41a8f19ad0d5150e86f6c53addc2e34f9428d608aa6a3dd64de9f8c492",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5174079537391663,
+        "eyesY": 0.2556631565093994,
+        "roll": -16.492299739594106,
+        "width": 0.3538273870944977
+      },
+      "crop": [
+        387,
+        3,
+        765,
+        509
+      ],
+      "atlasCell": 1
+    },
+    "selfies-v5/marko-1/day-park.jpg": {
+      "bytes": 59734,
+      "sha256": "8153f856b5a35e47f469f23dcc0011261fe5ca22407c2652e6cc2dd9cf40d4ef",
+      "cosine": 0.85216594,
+      "closestOther": 0.35586965,
+      "look": "marko-1",
+      "time": "day",
+      "scene": "park",
+      "sourceSha256": "5718ec0d32f82f523f19c6339794f46cc5e86a3ef5cb14152fc7b9fb57f4ec06",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5505568385124207,
+        "eyesY": 0.25937479734420776,
+        "roll": -5.25712206344941,
+        "width": 0.3209853172302246
+      },
+      "crop": [
+        3,
+        515,
+        381,
+        1021
+      ],
+      "atlasCell": 4
+    },
+    "selfies-v5/marko-1/day-library.jpg": {
+      "bytes": 58751,
+      "sha256": "346d9dd7da114cf2bfb0bfbe1ac82f3f0091f2a623ee7ed6cfef367b2584263e",
+      "cosine": 0.8180393,
+      "closestOther": 0.3349427,
+      "look": "marko-1",
+      "time": "day",
+      "scene": "library",
+      "sourceSha256": "5718ec0d32f82f523f19c6339794f46cc5e86a3ef5cb14152fc7b9fb57f4ec06",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5597554445266724,
+        "eyesY": 0.2714827060699463,
+        "roll": 2.2154228679509687,
+        "width": 0.3117613196372986
+      },
+      "crop": [
+        387,
+        515,
+        765,
+        1021
+      ],
+      "atlasCell": 5
+    },
+    "selfies-v5/marko-1/day-kitchen.jpg": {
+      "bytes": 58996,
+      "sha256": "870d290a59d4a26ddd37d6711c104f425b86329bc8fddc3fc1460bf0962fad8b",
+      "cosine": 0.86428314,
+      "closestOther": 0.35981333,
+      "look": "marko-1",
+      "time": "day",
+      "scene": "kitchen",
+      "sourceSha256": "5718ec0d32f82f523f19c6339794f46cc5e86a3ef5cb14152fc7b9fb57f4ec06",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5014491677284241,
+        "eyesY": 0.2562311589717865,
+        "roll": -8.879250134717811,
+        "width": 0.31168267130851746
+      },
+      "crop": [
+        771,
+        515,
+        1149,
+        1021
+      ],
+      "atlasCell": 6
+    },
+    "selfies-v5/marko-1/day-window.jpg": {
+      "bytes": 43599,
+      "sha256": "08334e461f2a2622ed00f9e5742fe0c99c08dd7301b5d316ed1ff946ce23d330",
+      "cosine": 0.73126519,
+      "closestOther": 0.35431433,
+      "look": "marko-1",
+      "time": "day",
+      "scene": "window",
+      "sourceSha256": "15d72d41a8f19ad0d5150e86f6c53addc2e34f9428d608aa6a3dd64de9f8c492",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.6111944317817688,
+        "eyesY": 0.286539763212204,
+        "roll": -9.598589619537808,
+        "width": 0.38073092699050903
+      },
+      "crop": [
+        3,
+        515,
+        381,
+        1021
+      ],
+      "atlasCell": 4
+    },
+    "selfies-v5/marko-1/dusk-cafe.jpg": {
+      "bytes": 44755,
+      "sha256": "7b0d10594802a317dbed92f9bbecaab7119a9ec5f0790b7d57db02222b24b957",
+      "cosine": 0.75049436,
+      "closestOther": 0.36374208,
+      "look": "marko-1",
+      "time": "dusk",
+      "scene": "cafe",
+      "sourceSha256": "278eca957962b1501edc677cb00623ea24beac03974f17c906e433f8fdd4682d",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5838892459869385,
+        "eyesY": 0.3043328523635864,
+        "roll": -15.093854072467396,
+        "width": 0.3158515393733978
+      },
+      "crop": [
+        3,
+        3,
+        381,
+        509
+      ],
+      "atlasCell": 0
+    },
+    "selfies-v5/marko-1/dusk-office.jpg": {
+      "bytes": 44334,
+      "sha256": "e68560e53cba4480c9047897724ca0d1441b001746ac0da6212059fdd6c44a80",
+      "cosine": 0.7576251,
+      "closestOther": 0.38785654,
+      "look": "marko-1",
+      "time": "dusk",
+      "scene": "office",
+      "sourceSha256": "278eca957962b1501edc677cb00623ea24beac03974f17c906e433f8fdd4682d",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5006058216094971,
+        "eyesY": 0.31121569871902466,
+        "roll": -9.404370997964953,
+        "width": 0.3315803110599518
+      },
+      "crop": [
+        387,
+        3,
+        765,
+        509
+      ],
+      "atlasCell": 1
+    },
+    "selfies-v5/marko-1/dusk-gym.jpg": {
+      "bytes": 44038,
+      "sha256": "2e73acc5420de9d22b8c9135ee578cebf295102b39d3d3b51f02d416093a45a7",
+      "cosine": 0.72141212,
+      "closestOther": 0.36970925,
+      "look": "marko-1",
+      "time": "dusk",
+      "scene": "gym",
+      "sourceSha256": "278eca957962b1501edc677cb00623ea24beac03974f17c906e433f8fdd4682d",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5057268738746643,
+        "eyesY": 0.30545908212661743,
+        "roll": -9.751168231563367,
+        "width": 0.32407882809638977
+      },
+      "crop": [
+        771,
+        3,
+        1149,
+        509
+      ],
+      "atlasCell": 2
+    },
+    "selfies-v5/marko-1/dusk-street.jpg": {
+      "bytes": 44840,
+      "sha256": "345b0407cbedda8f8e4b5e67833493f9d55bb01e7d0bcbec6b894aba64e3768f",
+      "cosine": 0.68068391,
+      "closestOther": 0.34302294,
+      "look": "marko-1",
+      "time": "dusk",
+      "scene": "street",
+      "sourceSha256": "278eca957962b1501edc677cb00623ea24beac03974f17c906e433f8fdd4682d",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5495672821998596,
+        "eyesY": 0.3150721490383148,
+        "roll": -8.462733558689244,
+        "width": 0.32994547486305237
+      },
+      "crop": [
+        1155,
+        3,
+        1533,
+        509
+      ],
+      "atlasCell": 3
+    },
+    "selfies-v5/marko-1/dusk-park.jpg": {
+      "bytes": 44743,
+      "sha256": "1cfc3147dca7fb91c9e8720ddfeded53de2b8aa01d13200eb1e6f58c58eae781",
+      "cosine": 0.72736996,
+      "closestOther": 0.35831201,
+      "look": "marko-1",
+      "time": "dusk",
+      "scene": "park",
+      "sourceSha256": "278eca957962b1501edc677cb00623ea24beac03974f17c906e433f8fdd4682d",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.548814058303833,
+        "eyesY": 0.30518674850463867,
+        "roll": -7.731678958449904,
+        "width": 0.3315929174423218
+      },
+      "crop": [
+        3,
+        515,
+        381,
+        1021
+      ],
+      "atlasCell": 4
+    },
+    "selfies-v5/marko-1/dusk-library.jpg": {
+      "bytes": 44444,
+      "sha256": "c495e398e763564ae3d6bf22346415ff539bbcba355a8c5734f5345fb9fc2996",
+      "cosine": 0.74737298,
+      "closestOther": 0.35267544,
+      "look": "marko-1",
+      "time": "dusk",
+      "scene": "library",
+      "sourceSha256": "278eca957962b1501edc677cb00623ea24beac03974f17c906e433f8fdd4682d",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.49697691202163696,
+        "eyesY": 0.30135899782180786,
+        "roll": -14.379686603597024,
+        "width": 0.31256037950515747
+      },
+      "crop": [
+        387,
+        515,
+        765,
+        1021
+      ],
+      "atlasCell": 5
+    },
+    "selfies-v5/marko-1/dusk-kitchen.jpg": {
+      "bytes": 44852,
+      "sha256": "abad9a0ba9f7e636c70432a01b585377090d067113663775db38ae29e51b077d",
+      "cosine": 0.77586275,
+      "closestOther": 0.3585701,
+      "look": "marko-1",
+      "time": "dusk",
+      "scene": "kitchen",
+      "sourceSha256": "278eca957962b1501edc677cb00623ea24beac03974f17c906e433f8fdd4682d",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.4951384961605072,
+        "eyesY": 0.2969595789909363,
+        "roll": -16.500781485057157,
+        "width": 0.3342953622341156
+      },
+      "crop": [
+        771,
+        515,
+        1149,
+        1021
+      ],
+      "atlasCell": 6
+    },
+    "selfies-v5/marko-1/dusk-window.jpg": {
+      "bytes": 44694,
+      "sha256": "63bd36d5b9b4a774c3a6b255f23988735d694ff5b2de39324849d3b3557eceb0",
+      "cosine": 0.74400592,
+      "closestOther": 0.31759673,
+      "look": "marko-1",
+      "time": "dusk",
+      "scene": "window",
+      "sourceSha256": "278eca957962b1501edc677cb00623ea24beac03974f17c906e433f8fdd4682d",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.517732560634613,
+        "eyesY": 0.3075920343399048,
+        "roll": -10.923501944884043,
+        "width": 0.33590418100357056
+      },
+      "crop": [
+        1155,
+        515,
+        1533,
+        1021
+      ],
+      "atlasCell": 7
+    },
+    "selfies-v5/marko-2/day-cafe.jpg": {
+      "bytes": 44546,
+      "sha256": "6e6f512cc54617ee3019bd35c3c944f7f70fd243a77cdd258388596792bc85db",
+      "cosine": 0.81275439,
+      "closestOther": 0.33374456,
+      "look": "marko-2",
+      "time": "day",
+      "scene": "cafe",
+      "sourceSha256": "5a7c89d815ad4bf8d0318dabfa242b94879cb5c594c35626526c09253eb03a9a",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5162560343742371,
+        "eyesY": 0.30343031883239746,
+        "roll": -4.002484857167003,
+        "width": 0.35099947452545166
+      },
+      "crop": [
+        3,
+        3,
+        381,
+        509
+      ],
+      "atlasCell": 0
+    },
+    "selfies-v5/marko-2/day-office.jpg": {
+      "bytes": 44793,
+      "sha256": "522cce2026105e1d778b7157c97a2e7021e1a79d43972cbbf3cf4c74647ea450",
+      "cosine": 0.73632401,
+      "closestOther": 0.34215176,
+      "look": "marko-2",
+      "time": "day",
+      "scene": "office",
+      "sourceSha256": "5a7c89d815ad4bf8d0318dabfa242b94879cb5c594c35626526c09253eb03a9a",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.4466650187969208,
+        "eyesY": 0.32052984833717346,
+        "roll": -8.093213897869063,
+        "width": 0.3764905035495758
+      },
+      "crop": [
+        387,
+        3,
+        765,
+        509
+      ],
+      "atlasCell": 1
+    },
+    "selfies-v5/marko-2/day-gym.jpg": {
+      "bytes": 44786,
+      "sha256": "b8d7a51f01cac156240af63c91e57d22cbf211bd0ed8e2dd364b02f80d6e7cb1",
+      "cosine": 0.76600391,
+      "closestOther": 0.37558386,
+      "look": "marko-2",
+      "time": "day",
+      "scene": "gym",
+      "sourceSha256": "5a7c89d815ad4bf8d0318dabfa242b94879cb5c594c35626526c09253eb03a9a",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.524600625038147,
+        "eyesY": 0.3367766737937927,
+        "roll": -4.102654608436139,
+        "width": 0.366390198469162
+      },
+      "crop": [
+        771,
+        3,
+        1149,
+        509
+      ],
+      "atlasCell": 2
+    },
+    "selfies-v5/marko-2/day-street.jpg": {
+      "bytes": 44509,
+      "sha256": "94ddf5f3a5bf4c86dd6c580b71214c617931353485f17d558c0ce4591b178ff5",
+      "cosine": 0.73853779,
+      "closestOther": 0.43392408,
+      "look": "marko-2",
+      "time": "day",
+      "scene": "street",
+      "sourceSha256": "5a7c89d815ad4bf8d0318dabfa242b94879cb5c594c35626526c09253eb03a9a",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5101969838142395,
+        "eyesY": 0.31660157442092896,
+        "roll": -8.06272128014431,
+        "width": 0.3497883677482605
+      },
+      "crop": [
+        1155,
+        3,
+        1533,
+        509
+      ],
+      "atlasCell": 3
+    },
+    "selfies-v5/marko-2/day-park.jpg": {
+      "bytes": 44376,
+      "sha256": "d238261f79ff8476011d127d05bb0a2099c59acad4685f4953bfb552385b4d9a",
+      "cosine": 0.8284055,
+      "closestOther": 0.41312891,
+      "look": "marko-2",
+      "time": "day",
+      "scene": "park",
+      "sourceSha256": "5a7c89d815ad4bf8d0318dabfa242b94879cb5c594c35626526c09253eb03a9a",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.505122184753418,
+        "eyesY": 0.3150748312473297,
+        "roll": -7.100733561873225,
+        "width": 0.3451203405857086
+      },
+      "crop": [
+        3,
+        515,
+        381,
+        1021
+      ],
+      "atlasCell": 4
+    },
+    "selfies-v5/marko-2/day-library.jpg": {
+      "bytes": 44800,
+      "sha256": "c712276f604f5be16e7d4659817c85496d504d2ae336bdd658e7d262f3ca1723",
+      "cosine": 0.74016333,
+      "closestOther": 0.39014894,
+      "look": "marko-2",
+      "time": "day",
+      "scene": "library",
+      "sourceSha256": "5a7c89d815ad4bf8d0318dabfa242b94879cb5c594c35626526c09253eb03a9a",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5382758378982544,
+        "eyesY": 0.29265525937080383,
+        "roll": -1.411398323989327,
+        "width": 0.3435356914997101
+      },
+      "crop": [
+        387,
+        515,
+        765,
+        1021
+      ],
+      "atlasCell": 5
+    },
+    "selfies-v5/marko-2/day-kitchen.jpg": {
+      "bytes": 44626,
+      "sha256": "bae61032b9234ae18c991e2d8dc560e818f0afc8f969f56780f3dcc303a33f24",
+      "cosine": 0.81914812,
+      "closestOther": 0.43841404,
+      "look": "marko-2",
+      "time": "day",
+      "scene": "kitchen",
+      "sourceSha256": "5a7c89d815ad4bf8d0318dabfa242b94879cb5c594c35626526c09253eb03a9a",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5142650008201599,
+        "eyesY": 0.2875184118747711,
+        "roll": -9.88139443778285,
+        "width": 0.35269811749458313
+      },
+      "crop": [
+        771,
+        515,
+        1149,
+        1021
+      ],
+      "atlasCell": 6
+    },
+    "selfies-v5/marko-2/day-window.jpg": {
+      "bytes": 44845,
+      "sha256": "1f876472ebf71775a926d7f71b6517895c312bfeeda762f8e111b5dc5abecd15",
+      "cosine": 0.70846105,
+      "closestOther": 0.32170123,
+      "look": "marko-2",
+      "time": "day",
+      "scene": "window",
+      "sourceSha256": "5a7c89d815ad4bf8d0318dabfa242b94879cb5c594c35626526c09253eb03a9a",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5004467368125916,
+        "eyesY": 0.29513484239578247,
+        "roll": -16.62719836311948,
+        "width": 0.3670049011707306
+      },
+      "crop": [
+        1155,
+        515,
+        1533,
+        1021
+      ],
+      "atlasCell": 7
+    },
+    "selfies-v5/marko-2/dusk-cafe.jpg": {
+      "bytes": 44482,
+      "sha256": "b02d0f794d64f51e86ee9912681dc6cda8c146cd12c149f741c852bddd31904c",
+      "cosine": 0.81852919,
+      "closestOther": 0.41382325,
+      "look": "marko-2",
+      "time": "dusk",
+      "scene": "cafe",
+      "sourceSha256": "868b4ae5221cb8d4fe3a91731cf2332fb7fae64078e977238ce00dde5c78d60e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5570828914642334,
+        "eyesY": 0.31957823038101196,
+        "roll": -4.976038353945093,
+        "width": 0.3523809611797333
+      },
+      "crop": [
+        3,
+        3,
+        381,
+        509
+      ],
+      "atlasCell": 0
+    },
+    "selfies-v5/marko-2/dusk-office.jpg": {
+      "bytes": 44887,
+      "sha256": "5e53c0b79917852e3d599a7c6dc23d2a60fbcdb10d8776f33bdf262c735b5581",
+      "cosine": 0.75097859,
+      "closestOther": 0.47343084,
+      "look": "marko-2",
+      "time": "dusk",
+      "scene": "office",
+      "sourceSha256": "868b4ae5221cb8d4fe3a91731cf2332fb7fae64078e977238ce00dde5c78d60e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5774338841438293,
+        "eyesY": 0.34040123224258423,
+        "roll": 6.86413164613754,
+        "width": 0.3487282693386078
+      },
+      "crop": [
+        387,
+        3,
+        765,
+        509
+      ],
+      "atlasCell": 1
+    },
+    "selfies-v5/marko-2/dusk-gym.jpg": {
+      "bytes": 44727,
+      "sha256": "7b5bd8d1884441574a22bd312fd5a762aae2756b9972f7703dd6fd332dabf568",
+      "cosine": 0.8613472,
+      "closestOther": 0.40133491,
+      "look": "marko-2",
+      "time": "dusk",
+      "scene": "gym",
+      "sourceSha256": "868b4ae5221cb8d4fe3a91731cf2332fb7fae64078e977238ce00dde5c78d60e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.4885985255241394,
+        "eyesY": 0.3220328688621521,
+        "roll": -9.366979397729983,
+        "width": 0.3255068063735962
+      },
+      "crop": [
+        771,
+        3,
+        1149,
+        509
+      ],
+      "atlasCell": 2
+    },
+    "selfies-v5/marko-2/dusk-street.jpg": {
+      "bytes": 44672,
+      "sha256": "69a041379bdf47cfccc7224579fe76394cc69ec3374c63c28a709da83f19f9e2",
+      "cosine": 0.75490689,
+      "closestOther": 0.41559681,
+      "look": "marko-2",
+      "time": "dusk",
+      "scene": "street",
+      "sourceSha256": "868b4ae5221cb8d4fe3a91731cf2332fb7fae64078e977238ce00dde5c78d60e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5784787535667419,
+        "eyesY": 0.33385220170021057,
+        "roll": 4.593201350412037,
+        "width": 0.3446110785007477
+      },
+      "crop": [
+        1155,
+        3,
+        1533,
+        509
+      ],
+      "atlasCell": 3
+    },
+    "selfies-v5/marko-2/dusk-park.jpg": {
+      "bytes": 44512,
+      "sha256": "14967fe296fd4d2132672f09beb86b2b17c12fbefbbddf2445bb66a6c054f3ce",
+      "cosine": 0.83660924,
+      "closestOther": 0.3847096,
+      "look": "marko-2",
+      "time": "dusk",
+      "scene": "park",
+      "sourceSha256": "868b4ae5221cb8d4fe3a91731cf2332fb7fae64078e977238ce00dde5c78d60e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5583528876304626,
+        "eyesY": 0.3044264316558838,
+        "roll": -4.737383218312395,
+        "width": 0.3637980818748474
+      },
+      "crop": [
+        3,
+        515,
+        381,
+        1021
+      ],
+      "atlasCell": 4
+    },
+    "selfies-v5/marko-2/dusk-library.jpg": {
+      "bytes": 44668,
+      "sha256": "d7478abfa6a673ff882b84451e4136953ebe9b0448db17a7fe143716a7d97024",
+      "cosine": 0.75567937,
+      "closestOther": 0.37786496,
+      "look": "marko-2",
+      "time": "dusk",
+      "scene": "library",
+      "sourceSha256": "868b4ae5221cb8d4fe3a91731cf2332fb7fae64078e977238ce00dde5c78d60e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5928723812103271,
+        "eyesY": 0.30440086126327515,
+        "roll": -1.4321479369149033,
+        "width": 0.3642433285713196
+      },
+      "crop": [
+        387,
+        515,
+        765,
+        1021
+      ],
+      "atlasCell": 5
+    },
+    "selfies-v5/marko-2/dusk-kitchen.jpg": {
+      "bytes": 44721,
+      "sha256": "c9a136777f87e3718b35659ff1fbcdf32ac6b712dcca49909ec3ef489ad5f80a",
+      "cosine": 0.79893577,
+      "closestOther": 0.43303019,
+      "look": "marko-2",
+      "time": "dusk",
+      "scene": "kitchen",
+      "sourceSha256": "868b4ae5221cb8d4fe3a91731cf2332fb7fae64078e977238ce00dde5c78d60e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5088366866111755,
+        "eyesY": 0.28376302123069763,
+        "roll": -4.7988989772875525,
+        "width": 0.3496507704257965
+      },
+      "crop": [
+        771,
+        515,
+        1149,
+        1021
+      ],
+      "atlasCell": 6
+    },
+    "selfies-v5/marko-2/dusk-window.jpg": {
+      "bytes": 44696,
+      "sha256": "02ae63502a073d605fd1da3f87a6573206e3381d41657f9aeb3da3c40ca92276",
+      "cosine": 0.80843407,
+      "closestOther": 0.46528086,
+      "look": "marko-2",
+      "time": "dusk",
+      "scene": "window",
+      "sourceSha256": "868b4ae5221cb8d4fe3a91731cf2332fb7fae64078e977238ce00dde5c78d60e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.6239152550697327,
+        "eyesY": 0.2901577949523926,
+        "roll": 4.151988883757447,
+        "width": 0.37945663928985596
+      },
+      "crop": [
+        1155,
+        515,
+        1533,
+        1021
+      ],
+      "atlasCell": 7
+    },
+    "selfies-v5/marko-3/day-cafe.jpg": {
+      "bytes": 44474,
+      "sha256": "c2ce3e65c1a7b14e077c67095b1783c78a69e42a6a40b97dc3418e78386a98e3",
+      "cosine": 0.83045149,
+      "closestOther": 0.42807251,
+      "look": "marko-3",
+      "time": "day",
+      "scene": "cafe",
+      "sourceSha256": "52b54a0a883c1b4f080dd71f4a3f05b46c50ad176330c8f40bc37b4649d34fc4",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.4772433340549469,
+        "eyesY": 0.3261789381504059,
+        "roll": -5.409901516736133,
+        "width": 0.3750579059123993
+      },
+      "crop": [
+        3,
+        3,
+        381,
+        509
+      ],
+      "atlasCell": 0
+    },
+    "selfies-v5/marko-3/day-office.jpg": {
+      "bytes": 44730,
+      "sha256": "f916d9ab2bf1f8bd14f038743b92a720760e417ec0b547386b411167bc93c9a4",
+      "cosine": 0.87067801,
+      "closestOther": 0.39262527,
+      "look": "marko-3",
+      "time": "day",
+      "scene": "office",
+      "sourceSha256": "52b54a0a883c1b4f080dd71f4a3f05b46c50ad176330c8f40bc37b4649d34fc4",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.4919206500053406,
+        "eyesY": 0.34342533349990845,
+        "roll": -11.934725541963395,
+        "width": 0.3720322549343109
+      },
+      "crop": [
+        387,
+        3,
+        765,
+        509
+      ],
+      "atlasCell": 1
+    },
+    "selfies-v5/marko-3/day-gym.jpg": {
+      "bytes": 43832,
+      "sha256": "8d3cb6695ae04049a38002c8d9fb1a2ade96399562bc22f6b4ef86a727eec12c",
+      "cosine": 0.83246171,
+      "closestOther": 0.42826173,
+      "look": "marko-3",
+      "time": "day",
+      "scene": "gym",
+      "sourceSha256": "52b54a0a883c1b4f080dd71f4a3f05b46c50ad176330c8f40bc37b4649d34fc4",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.47984325885772705,
+        "eyesY": 0.32345128059387207,
+        "roll": -6.366353861317975,
+        "width": 0.3557126224040985
+      },
+      "crop": [
+        771,
+        3,
+        1149,
+        509
+      ],
+      "atlasCell": 2
+    },
+    "selfies-v5/marko-3/day-street.jpg": {
+      "bytes": 44357,
+      "sha256": "4782af255032d366771328ab99b22d8934edd12faba4d11cd1c347f54f31840c",
+      "cosine": 0.82838386,
+      "closestOther": 0.38518164,
+      "look": "marko-3",
+      "time": "day",
+      "scene": "street",
+      "sourceSha256": "52b54a0a883c1b4f080dd71f4a3f05b46c50ad176330c8f40bc37b4649d34fc4",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.45911434292793274,
+        "eyesY": 0.33794793486595154,
+        "roll": -9.421299595096347,
+        "width": 0.37632423639297485
+      },
+      "crop": [
+        1155,
+        3,
+        1533,
+        509
+      ],
+      "atlasCell": 3
+    },
+    "selfies-v5/marko-3/day-park.jpg": {
+      "bytes": 44460,
+      "sha256": "fc45ea148ebd17830b627c36476ff5449d17ce8db6722a9025ac510925dd9de3",
+      "cosine": 0.79089379,
+      "closestOther": 0.44762442,
+      "look": "marko-3",
+      "time": "day",
+      "scene": "park",
+      "sourceSha256": "52b54a0a883c1b4f080dd71f4a3f05b46c50ad176330c8f40bc37b4649d34fc4",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.47916269302368164,
+        "eyesY": 0.30609655380249023,
+        "roll": -8.12711889176214,
+        "width": 0.36206144094467163
+      },
+      "crop": [
+        3,
+        515,
+        381,
+        1021
+      ],
+      "atlasCell": 4
+    },
+    "selfies-v5/marko-3/day-library.jpg": {
+      "bytes": 44856,
+      "sha256": "dfc748044773b650865eff84ad0b707a6f3da9510235d6b98efa19853e2cc1b0",
+      "cosine": 0.74960554,
+      "closestOther": 0.47017696,
+      "look": "marko-3",
+      "time": "day",
+      "scene": "library",
+      "sourceSha256": "52b54a0a883c1b4f080dd71f4a3f05b46c50ad176330c8f40bc37b4649d34fc4",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5200608372688293,
+        "eyesY": 0.32794857025146484,
+        "roll": 3.278032365452565,
+        "width": 0.38086065649986267
+      },
+      "crop": [
+        387,
+        515,
+        765,
+        1021
+      ],
+      "atlasCell": 5
+    },
+    "selfies-v5/marko-3/day-kitchen.jpg": {
+      "bytes": 43824,
+      "sha256": "6bd290ccdad59db623b47ca9ca4f02c4840aae738cedfcbfa49501d34ac19976",
+      "cosine": 0.76432633,
+      "closestOther": 0.46545175,
+      "look": "marko-3",
+      "time": "day",
+      "scene": "kitchen",
+      "sourceSha256": "52b54a0a883c1b4f080dd71f4a3f05b46c50ad176330c8f40bc37b4649d34fc4",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5094674825668335,
+        "eyesY": 0.30463650822639465,
+        "roll": -7.896244011899613,
+        "width": 0.3860321342945099
+      },
+      "crop": [
+        771,
+        515,
+        1149,
+        1021
+      ],
+      "atlasCell": 6
+    },
+    "selfies-v5/marko-3/day-window.jpg": {
+      "bytes": 44308,
+      "sha256": "60ef5e924e203d2652e0c463f780410ebe85fff39db1ea45ce2b0f66e5072da3",
+      "cosine": 0.82417333,
+      "closestOther": 0.46958032,
+      "look": "marko-3",
+      "time": "day",
+      "scene": "window",
+      "sourceSha256": "52b54a0a883c1b4f080dd71f4a3f05b46c50ad176330c8f40bc37b4649d34fc4",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.48173001408576965,
+        "eyesY": 0.31185227632522583,
+        "roll": -6.963191476017861,
+        "width": 0.37665194272994995
+      },
+      "crop": [
+        1155,
+        515,
+        1533,
+        1021
+      ],
+      "atlasCell": 7
+    },
+    "selfies-v5/marko-3/dusk-cafe.jpg": {
+      "bytes": 44673,
+      "sha256": "26c2578ea73c418c5a2668565041a2f610f9560bfbad618d16186dfc26445a94",
+      "cosine": 0.80020678,
+      "closestOther": 0.51061934,
+      "look": "marko-3",
+      "time": "dusk",
+      "scene": "cafe",
+      "sourceSha256": "77d91bba013fe910e2cf9d4c554ae87df0911f176d6f0b4d43447134091df53e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.4825795590877533,
+        "eyesY": 0.35164251923561096,
+        "roll": -2.8585863824959596,
+        "width": 0.4124614894390106
+      },
+      "crop": [
+        3,
+        3,
+        381,
+        509
+      ],
+      "atlasCell": 0
+    },
+    "selfies-v5/marko-3/dusk-office.jpg": {
+      "bytes": 44246,
+      "sha256": "b39b6a43f2deaa748cad4d3128aa6e0a477ced4710657c4a64440b9ca142638a",
+      "cosine": 0.77505994,
+      "closestOther": 0.4316667,
+      "look": "marko-3",
+      "time": "dusk",
+      "scene": "office",
+      "sourceSha256": "77d91bba013fe910e2cf9d4c554ae87df0911f176d6f0b4d43447134091df53e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5490666627883911,
+        "eyesY": 0.3359324336051941,
+        "roll": -4.555264618412776,
+        "width": 0.3695482611656189
+      },
+      "crop": [
+        387,
+        3,
+        765,
+        509
+      ],
+      "atlasCell": 1
+    },
+    "selfies-v5/marko-3/dusk-gym.jpg": {
+      "bytes": 43716,
+      "sha256": "6a66a4b372cf45a9672371261c3c30de5bf63715dab215e8ffcf1a608bc55999",
+      "cosine": 0.78934115,
+      "closestOther": 0.43797716,
+      "look": "marko-3",
+      "time": "dusk",
+      "scene": "gym",
+      "sourceSha256": "77d91bba013fe910e2cf9d4c554ae87df0911f176d6f0b4d43447134091df53e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.49559682607650757,
+        "eyesY": 0.3500339090824127,
+        "roll": -6.888986598663302,
+        "width": 0.3646264970302582
+      },
+      "crop": [
+        771,
+        3,
+        1149,
+        509
+      ],
+      "atlasCell": 2
+    },
+    "selfies-v5/marko-3/dusk-street.jpg": {
+      "bytes": 43776,
+      "sha256": "37fffd07e38ddbda707a436264c347f89716bedc2cdb679e900554ad3bf90f30",
+      "cosine": 0.75585663,
+      "closestOther": 0.44956422,
+      "look": "marko-3",
+      "time": "dusk",
+      "scene": "street",
+      "sourceSha256": "77d91bba013fe910e2cf9d4c554ae87df0911f176d6f0b4d43447134091df53e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5364936590194702,
+        "eyesY": 0.34473180770874023,
+        "roll": 0.13117914129247937,
+        "width": 0.3881227374076843
+      },
+      "crop": [
+        1155,
+        3,
+        1533,
+        509
+      ],
+      "atlasCell": 3
+    },
+    "selfies-v5/marko-3/dusk-park.jpg": {
+      "bytes": 44875,
+      "sha256": "657c285d188e86c998aa43c9780f0fa22064819bcce1184126d567ed3315dee6",
+      "cosine": 0.81340003,
+      "closestOther": 0.42457876,
+      "look": "marko-3",
+      "time": "dusk",
+      "scene": "park",
+      "sourceSha256": "77d91bba013fe910e2cf9d4c554ae87df0911f176d6f0b4d43447134091df53e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.50201016664505,
+        "eyesY": 0.325679212808609,
+        "roll": -6.904994105805156,
+        "width": 0.35619547963142395
+      },
+      "crop": [
+        3,
+        515,
+        381,
+        1021
+      ],
+      "atlasCell": 4
+    },
+    "selfies-v5/marko-3/dusk-library.jpg": {
+      "bytes": 44818,
+      "sha256": "0ef51df18ef46452525ad499e88ae53f31c8a24802dd4b131fdc3c2dd26d75e8",
+      "cosine": 0.76689982,
+      "closestOther": 0.47601426,
+      "look": "marko-3",
+      "time": "dusk",
+      "scene": "library",
+      "sourceSha256": "77d91bba013fe910e2cf9d4c554ae87df0911f176d6f0b4d43447134091df53e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5024772882461548,
+        "eyesY": 0.30824190378189087,
+        "roll": -10.198818429400035,
+        "width": 0.36118263006210327
+      },
+      "crop": [
+        387,
+        515,
+        765,
+        1021
+      ],
+      "atlasCell": 5
+    },
+    "selfies-v5/marko-3/dusk-kitchen.jpg": {
+      "bytes": 43725,
+      "sha256": "c82fe5b5e3707df1d91ed5c5a9f95911bedc87e6d2947ff12b2051e6c5644203",
+      "cosine": 0.77798533,
+      "closestOther": 0.43753374,
+      "look": "marko-3",
+      "time": "dusk",
+      "scene": "kitchen",
+      "sourceSha256": "77d91bba013fe910e2cf9d4c554ae87df0911f176d6f0b4d43447134091df53e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5013583898544312,
+        "eyesY": 0.3146633505821228,
+        "roll": -9.918240405840608,
+        "width": 0.35514914989471436
+      },
+      "crop": [
+        771,
+        515,
+        1149,
+        1021
+      ],
+      "atlasCell": 6
+    },
+    "selfies-v5/marko-3/dusk-window.jpg": {
+      "bytes": 43442,
+      "sha256": "1bf80b541b5dec9520c2dd78495f2cfe161aa8388ea36e9e3bfad7205160f909",
+      "cosine": 0.79523331,
+      "closestOther": 0.44277486,
+      "look": "marko-3",
+      "time": "dusk",
+      "scene": "window",
+      "sourceSha256": "77d91bba013fe910e2cf9d4c554ae87df0911f176d6f0b4d43447134091df53e",
+      "visualContinuity": true,
+      "framing": {
+        "eyesX": 0.5143693685531616,
+        "eyesY": 0.3257952332496643,
+        "roll": -6.280797730754571,
+        "width": 0.3682805299758911
+      },
+      "crop": [
+        1155,
+        515,
+        1533,
+        1021
+      ],
+      "atlasCell": 7
+    }
+  }
+}

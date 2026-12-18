@@ -21,7 +21,7 @@ def compress(pic):
     for quality in range(94,35,-1):
         output = BytesIO()
         pic.save(output, 'JPEG', quality=quality, subsampling=2, optimize=True)
-        if output.tell() <= 60_000:
+        if output.tell() <= 45_000:
             return output.getvalue()
     raise ValueError('JPEG could not fit')
 

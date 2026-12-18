@@ -8,12 +8,14 @@ import path from 'node:path';
 import {createReadStream} from 'node:fs';
 import {readFile,mkdir,stat,writeFile,appendFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {chromium,webkit,devices} from '@playwright/test';
+import {pathToFileURL} from 'node:url';
+const {chromium,webkit,devices}=await import(process.env.SELFIE_PLAYWRIGHT_MODULE
+  ?pathToFileURL(path.resolve(process.env.SELFIE_PLAYWRIGHT_MODULE)).href:'@playwright/test');
 
 const prefix='/ai-companion-game/';
 const root=path.resolve(process.env.SELFIE_DIST??'dist');
 const output=path.resolve(process.env.SELFIE_OUTPUT??'artifacts/selfie-continuity');
-const proof=JSON.parse(await readFile('assets-src/neural-video/selfies-v5/checks.json','utf8'));
+const proof=JSON.parse(await readFile(process.env.SELFIE_PROOF_PATH??'assets-src/neural-video/selfies-v5/checks.json','utf8'));
 const allIds=Object.keys(proof.looks);
 const selectedIds=process.env.SELFIE_PORTRAITS?.split(',')??allIds;
 const profiles=process.env.SELFIE_PROFILES?.split(',')??['iPhone 13','iPhone SE'];
