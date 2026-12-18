@@ -1,0 +1,141 @@
+{
+  "engine": "26.0",
+  "physicalDevice": false,
+  "entry": "http://127.0.0.1:43849/ai-companion-game/",
+  "profiles": [
+    {
+      "device": "iPhone 13",
+      "portrait": "mira-1",
+      "shots": [
+        "ea1f16b27a304e6533c518fa410cebcf787be5dab869d81d28de5bd90944d9da",
+        "825be1b77c7e4962a35168979cc5195c58c08f610ec43f56376d4a5dea173c50",
+        "2ec61a4faa43988dc6cc9bb2f3b33a8796a012ed6677fd3776d388fa1f14107b"
+      ],
+      "togglePersists": true
+    },
+    {
+      "device": "iPhone SE",
+      "portrait": "marko-3",
+      "shots": [
+        "dea7e1420460354fabb859ffe341c74f89988feac1bf9f2dbd55d53cae545e15",
+        "85b2baa27267787ff1040d8c167dcebe0c7e04ce6c8e0a61eca5c9584694f5c5",
+        "b4a3572d6695e79224d0610e716674708cad17196bb03b461b0a074c9e9c5b18"
+      ],
+      "togglePersists": true
+    },
+    {
+      "device": "iPhone SE",
+      "portrait": "marko-3",
+      "shots": [],
+      "reducedMotionStatic": true
+    }
+  ],
+  "allSelfies": {
+    "mira-1": [
+      {
+        "file": "selfies-v1/mira-1/smile.jpg",
+        "bytes": 34769,
+        "sha256": "ea1f16b27a304e6533c518fa410cebcf787be5dab869d81d28de5bd90944d9da"
+      },
+      {
+        "file": "selfies-v1/mira-1/hello.jpg",
+        "bytes": 35144,
+        "sha256": "825be1b77c7e4962a35168979cc5195c58c08f610ec43f56376d4a5dea173c50"
+      },
+      {
+        "file": "selfies-v1/mira-1/soft.jpg",
+        "bytes": 34609,
+        "sha256": "2ec61a4faa43988dc6cc9bb2f3b33a8796a012ed6677fd3776d388fa1f14107b"
+      }
+    ],
+    "mira-2": [
+      {
+        "file": "selfies-v1/mira-2/smile.jpg",
+        "bytes": 27987,
+        "sha256": "65be3c8ed65f9eb407f9f93db928ce63826b5add4c5f34861ad4bc7f3b437499"
+      },
+      {
+        "file": "selfies-v1/mira-2/hello.jpg",
+        "bytes": 29270,
+        "sha256": "061353baf40d1be1c0a20c53d41bba7c7bb941495b61ac9ae0e3f1e13fcb9bb2"
+      },
+      {
+        "file": "selfies-v1/mira-2/soft.jpg",
+        "bytes": 26897,
+        "sha256": "baefa076b8c8c8ea83b4b3830a0bafb88986b453ba263940ca129d9a411b64d8"
+      }
+    ],
+    "mira-3": [
+      {
+        "file": "selfies-v1/mira-3/smile.jpg",
+        "bytes": 21022,
+        "sha256": "20af9a1d3692a0a1035f68287aef17b8cba5867e0babad0f8e81a0f0f63e7f78"
+      },
+      {
+        "file": "selfies-v1/mira-3/hello.jpg",
+        "bytes": 21917,
+        "sha256": "31abd2b386d8984ddb2163d8417ab942a241a0e1df7315f2840ae5e6ce5018df"
+      },
+      {
+        "file": "selfies-v1/mira-3/soft.jpg",
+        "bytes": 20741,
+        "sha256": "0cc33f35a4796650cabf942f3e30718a8908993dc7a6357f123087077c179897"
+      }
+    ],
+    "marko-1": [
+      {
+        "file": "selfies-v1/marko-1/smile.jpg",
+        "bytes": 30265,
+        "sha256": "89e3ee756cf8f3b5aa79e09ea56a0c34827bc07f4da34c9199a738dbb96910c6"
+      },
+      {
+        "file": "selfies-v1/marko-1/hello.jpg",
+        "bytes": 29926,
+        "sha256": "4d7c217ea778c6a97b7e1de9138f2587a89dfce691a7fabd5be9361c1dd004d2"
+      },
+      {
+        "file": "selfies-v1/marko-1/soft.jpg",
+        "bytes": 27743,
+        "sha256": "56db10de37625de8086447e741e506e4ce247b7d184df738381f87afcf34474d"
+      }
+    ],
+    "marko-2": [
+      {
+        "file": "selfies-v1/marko-2/smile.jpg",
+        "bytes": 29593,
+        "sha256": "6d72dc9d3314906bebb135eedec83f1186515d729907a44fdd683b8b86912807"
+      },
+      {
+        "file": "selfies-v1/marko-2/hello.jpg",
+        "bytes": 29993,
+        "sha256": "964a423a3f6f528a3e289e754694d45f7a24ca990725e0741666ffbf127f2190"
+      },
+      {
+        "file": "selfies-v1/marko-2/soft.jpg",
+        "bytes": 29599,
+        "sha256": "58794bbdba27c521259cdaec6d5c2a1a8d71b45ab7de5b74366d41a1a4b6b933"
+      }
+    ],
+    "marko-3": [
+      {
+        "file": "selfies-v1/marko-3/smile.jpg",
+        "bytes": 23929,
+        "sha256": "dea7e1420460354fabb859ffe341c74f89988feac1bf9f2dbd55d53cae545e15"
+      },
+      {
+        "file": "selfies-v1/marko-3/hello.jpg",
+        "bytes": 25279,
+        "sha256": "85b2baa27267787ff1040d8c167dcebe0c7e04ce6c8e0a61eca5c9584694f5c5"
+      },
+      {
+        "file": "selfies-v1/marko-3/soft.jpg",
+        "bytes": 23464,
+        "sha256": "b4a3572d6695e79224d0610e716674708cad17196bb03b461b0a074c9e9c5b18"
+      }
+    ]
+  },
+  "recording": {
+    "seconds": 5,
+    "source": "WebKit iPhone 13, normal speed, CSS clock placed at the start of a rare regrip"
+  }
+}

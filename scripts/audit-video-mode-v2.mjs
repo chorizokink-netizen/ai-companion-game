@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readdir,readFile,stat} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
+import {videoSelfieFiles} from '../src/call-video-handheld.js';
 import {readNeuralManifest} from '../src/ai/neural-pack-v1.js';
 
 const root=resolve(process.argv[2]??'dist'), video=join(root,'video-mode');
@@ -15,7 +16,8 @@ async function size(dir){
   return bytes;
 }
 const portraits=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
-const counts={}, lines=new Set();
+const counts={}, lines=new Set(), selfieHashes=new Set();
+let selfieBytes=0;
 for(const id of portraits){
   const dir=join(video,'media-r5','neural-packs','v4',id);
   const bytes=await readFile(join(dir,'manifest.json'));
@@ -31,12 +33,22 @@ for(const id of portraits){
     if(clip.text)assert((await stat(join(dir,clip.file.replace(/\.mp4$/,'.m4a')))).size>=1024);
     if(clip.tier==='background')lines.add(clip.text);
   }
+  for(const file of videoSelfieFiles(id)){
+    const body=await readFile(join(video,file));
+    assert(body.length>1024&&body.length<140_000&&body[0]===255&&body[1]===216,'Invalid video selfie: '+file);
+    const digest=createHash('sha256').update(body).digest('hex');
+    assert(!selfieHashes.has(digest),'Duplicate still: '+file);
+    selfieHashes.add(digest);
+    selfieBytes+=body.length;
+  }
   counts[id]=await size(dir);
 }
 assert.equal(lines.size,60);
-assert(!(await readdir(root)).includes('neural-packs'),'Video packs do not belong in the 3D root');
+assert.equal(selfieHashes.size,18);
+assert(selfieBytes<1_200_000,'Video selfie payload too large');
+assert(!(await readdir(root)).some(path=>path==='neural-packs'||path==='selfies-v1'),'Video media do not belong in the 3D root');
 const sw=await readFile(join(root,'sw.js'),'utf8');
-assert(!/video-mode\/(?:media|index)|neural-packs\/v4/.test(sw),'The 3D worker must not precache v4');
+assert(!/video-mode\/(?:media|index|selfies)|neural-packs\/v4/.test(sw),'The 3D worker must not precache v4');
 const bytes=await size(root), videoBytes=await size(video);
 assert(bytes<480_000_000,'Pages release exceeds the internal static budget');
-console.log(JSON.stringify({bytes,videoBytes,packBytes:counts,newLines:lines.size,newClips:portraits.length*30},null,2));
+console.log(JSON.stringify({bytes,videoBytes,packBytes:counts,newLines:lines.size,newClips:portraits.length*30,selfies:selfieHashes.size,selfieBytes},null,2));

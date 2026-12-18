@@ -3,13 +3,14 @@ import path from 'node:path';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {chromium,devices,webkit,expect} from '@playwright/test';
 import sharp from 'sharp';
+import {recordVideoHandheld,reviewVideoHandheld} from './review-video-handheld.mjs';
 
 const prefix='/ai-companion-game/';
 const root=path.resolve(process.env.VIDEO_MODE_DIST??'dist');
 const out=path.resolve(process.env.VIDEO_MODE_REVIEW??'status/review/video-mode-v2');
 const live=!!process.env.VIDEO_MODE_URL;
 await mkdir(out,{recursive:true});
-const types={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.glb':'model/gltf-binary','.mp4':'video/mp4','.m4a':'audio/mp4','.wav':'audio/wav','.wasm':'application/wasm','.onnx':'application/octet-stream','.webmanifest':'application/manifest+json'};
+const types={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpeg':'image/jpeg','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.glb':'model/gltf-binary','.mp4':'video/mp4','.m4a':'audio/mp4','.wav':'audio/wav','.wasm':'application/wasm','.onnx':'application/octet-stream','.webmanifest':'application/manifest+json'};
 let blockPacks=false;
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://127.0.0.1');
@@ -162,7 +163,11 @@ async function leonidStates(device,gender,face){
 }
 
 try{
- if(rtcTest){
+ if(process.env.HANDHELD_RECORD_ONLY==='1'){
+   console.log(JSON.stringify(await recordVideoHandheld(browser,url)));
+ }else if(process.env.HANDHELD_ONLY==='1'){
+   await reviewVideoHandheld(browser,url,{record:process.env.HANDHELD_RECORD==='1'});
+ }else if(rtcTest){
   await loopback();
   await writeFile(path.join(out,'pc-browser.json'),JSON.stringify(evidence,null,2)+'\n');
   console.log(JSON.stringify(evidence));
@@ -292,5 +297,6 @@ try{
  await leonidStates('iPhone SE','male','marko-1');
  await writeFile(path.join(out,'browser.json'),JSON.stringify(evidence,null,2)+'\n');
  console.log(JSON.stringify(evidence));
+ await reviewVideoHandheld(browser,url,{record:process.env.HANDHELD_RECORD==='1'});
  }
 }finally{await browser.close();server.close();}

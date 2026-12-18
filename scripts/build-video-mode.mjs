@@ -4,6 +4,7 @@ import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
+import {buildVideoSelfies} from './build-video-selfies.mjs';
 const exec=promisify(execFile), digest=data=>createHash('sha256').update(data).digest('hex');
 const output=resolve(process.argv[2]??'dist/video-mode');
 await mkdir(join(output,'portraits'),{recursive:true});
@@ -11,7 +12,7 @@ await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',ta
 await build({entryPoints:['src/ai/local-piper.worker.js'],bundle:true,format:'esm',target:'safari17',minify:true,outfile:join(output,'local-piper.worker.js')});
 const shell=['index.html','preview.css','preview.js','local-piper.worker.js'];
 await cp('preview/neural/index.html',join(output,'index.html'));
-const css=await Promise.all(['preview/neural/preview.css','src/call-photos.css','preview/neural/photos-v3.css'].map(f=>readFile(f,'utf8')));
+const css=await Promise.all(['preview/neural/preview.css','preview/neural/handheld-v1.css','src/call-photos.css','preview/neural/photos-v3.css'].map(f=>readFile(f,'utf8')));
 await writeFile(join(output,'preview.css'),css.join('\n'));
 await cp('public/photos-v2',join(output,'photos-v2'),{recursive:true});
 await cp('assets-src/neural-video/REAL-ESRGAN-LICENSE.txt',join(output,'REAL-ESRGAN-LICENSE.txt'));
@@ -92,6 +93,7 @@ for(const {manifest,clips,dir,id} of packs){
  }
 }
 }
+await buildVideoSelfies(output,ids);
 const hash=createHash('sha256');
 for(const name of shell)hash.update(await readFile(join(output,name)));
 const sw=(await readFile('preview/neural/offline-template.js','utf8')).replace('__BUILD__',hash.digest('hex').slice(0,16)).replace('__SHELL__',JSON.stringify(shell));

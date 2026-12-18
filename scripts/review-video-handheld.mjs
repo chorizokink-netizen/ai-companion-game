@@ -1,0 +1,185 @@
+import {devices,expect} from '@playwright/test';
+import {createHash} from 'node:crypto';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import path from 'node:path';
+import sharp from 'sharp';
+import {videoSelfieFiles} from '../src/call-video-handheld.js';
+
+const ffmpeg=promisify(execFile), hash=buffer=>createHash('sha256').update(buffer).digest('hex');
+const faces=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+const toggle='input[data-call-video-handheld]';
+const img='[data-call-photo-peek="selfie"] img';
+const key='tykho:video-handheld-v1';
+
+export async function reviewVideoHandheld(browser,url,{record=false}={}){
+  const out=path.resolve(process.env.HANDHELD_REVIEW??'status/review/video-handheld');
+  await mkdir(out,{recursive:true});
+  const summary={engine:browser.version(),physicalDevice:false,entry:url,profiles:[],allSelfies:{}};
+  const shots=async (page,name)=>sharp(await page.screenshot()).resize({width:390}).webp({quality:79}).toFile(path.join(out,name+'.webp'));
+  async function profile(device,id,reducedMotion='no-preference'){
+    const gender=id.startsWith('mira')?'female':'male';
+    const context=await browser.newContext({...devices[device],locale:'uk-UA',reducedMotion});
+    await context.addInitScript(({id,gender})=>{
+      if(location.pathname.endsWith('/video-mode/')){
+        Date.prototype.getHours=()=>12;
+        class Mic {start(){this.onstart?.();}abort(){}}
+        Object.defineProperty(window,'SpeechRecognition',{value:Mic});
+        Object.defineProperty(window,'webkitSpeechRecognition',{value:Mic});
+        let offset=0;
+        const now=performance.now.bind(performance);
+        window.advancePhotoCooldown=()=>{offset+=180_000;};
+        Object.defineProperty(performance,'now',{value:()=>now()+offset});
+        return;
+      }
+      localStorage.setItem('tykho:age','true');
+      localStorage.setItem('tykho:avatar',JSON.stringify({gender}));
+      localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'mira-1',male:'marko-3'}}));
+    },{id,gender});
+    const page=await context.newPage(),requested=new Set();
+    page.on('request',req=>requested.add(req.url()));
+    const frame=page.frameLocator('iframe[data-call-video-frame]');
+    const call=frame.locator('#call'), drift=frame.locator('#video-camera-drift'),shift=frame.locator('#video-camera-shift');
+    const active=async()=>{
+      await frame.getByRole('button',{name:'Відповісти'}).tap();
+      await expect(call).toHaveAttribute('data-first-frame',/\d+/,{timeout:25000});
+      await expect(call).toHaveAttribute('data-audio','idle',{timeout:25000});
+      // Greeting captions clear on the next turn; the settings and motion
+      // screenshots intentionally preserve the real call UI.
+    };
+    const mode=()=>drift.evaluate(n=>getComputedStyle(n).animationName);
+    const settings=async()=>{
+      await frame.locator('#surface').tap();
+      await frame.getByRole('button',{name:'Налаштування гри',exact:true}).tap();
+      await expect(page.locator(toggle)).toBeVisible();
+    };
+    const close=()=>page.locator('[data-call-video-settings]').getByRole('button',{name:'Закрити',exact:true}).tap();
+    const self=async()=>{
+      await frame.locator('#surface').tap();
+      await frame.getByRole('button',{name:'Написати',exact:true}).tap();
+      await frame.getByRole('textbox',{name:'Твоя репліка'}).fill('Скинь селфі');
+      await frame.getByRole('button',{name:'Надіслати',exact:true}).tap();
+      await expect(frame.locator(img)).toBeVisible({timeout:15000});
+      const asset=await frame.locator(img).evaluate(async node=>{
+        await node.decode();
+        return {w:node.naturalWidth,h:node.naturalHeight,body:[...new Uint8Array(await (await fetch(node.src)).arrayBuffer())]};
+      });
+      expect([asset.w,asset.h]).toEqual([480,640]);
+      await frame.getByRole('button',{name:'Відкрити фото: Селфі',exact:true}).tap();
+      const expanded=frame.locator('dialog[open].preview-photo-dialog img');
+      await expect(expanded).toBeVisible();
+      await expanded.evaluate(async node=>{
+        await node.decode();
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      });
+      return hash(Buffer.from(asset.body));
+    };
+    const result={device,portrait:id,shots:[]};
+    try{
+      await page.goto(new URL('?video=1',url).href,{timeout:45000});
+      await expect(call).toHaveAttribute('data-screen','incoming');
+      expect([...requested].some(uri=>uri.includes('/selfies-v1/'))).toBe(false);
+      await active();
+      if(reducedMotion==='reduce'){
+        expect(await mode()).toBe('none');
+        expect(await shift.evaluate(n=>getComputedStyle(n).transform)).toBe('none');
+        result.reducedMotionStatic=true;
+        return result;
+      }
+      await expect.poll(mode).toBe('video-breath');
+      const transform=()=>drift.evaluate(node=>getComputedStyle(node).transform);
+      const initial=await transform();
+      await expect.poll(transform).not.toBe(initial);
+      expect(await frame.locator('#controls').isVisible()).toBe(false);
+      await shots(page,id+'-call');
+      await settings();
+      await expect(page.locator(toggle)).toBeChecked();
+      await page.locator(toggle).uncheck();
+      await shots(page,id+'-settings');
+      await close();
+      await expect.poll(mode).toBe('none');
+      await expect.poll(()=>shift.evaluate(n=>getComputedStyle(n).transform)).toBe('none');
+      expect(await page.evaluate(k=>localStorage.getItem(k),key)).toBe('off');
+      await page.reload({waitUntil:'domcontentloaded'});
+      await active();
+      expect(await mode()).toBe('none');
+      await settings();await page.locator(toggle).check();await close();
+      await expect.poll(mode).toBe('video-breath');
+      result.togglePersists=true;
+
+      const expected=[];
+      for(const file of videoSelfieFiles(id)){
+        const asset=await page.request.get(new URL('video-mode/'+file,url).href);
+        expect(asset.ok()).toBe(true);
+        expected.push(hash(await asset.body()));
+      }
+      for(let index=0;index<3;index++){
+        const stamp=await self();
+        expect(stamp).toBe(expected[index]);
+        result.shots.push(stamp);
+        await shots(page,id+'-selfie-'+(index+1));
+        await frame.getByRole('button',{name:'Закрити фото',exact:true}).tap();
+        // Wait until the spoken photo caption has finished before a new request.
+        await expect(frame.locator('#say button[type=submit]')).toBeEnabled({timeout:30000});
+        await expect(call).toHaveAttribute('data-audio','idle',{timeout:30000});
+        await frame.locator('#call').evaluate(()=>window.advancePhotoCooldown());
+      }
+      expect(new Set(result.shots).size).toBe(3);
+      return result;
+    }finally{await context.close();}
+  }
+
+  summary.profiles.push(await profile('iPhone 13','mira-1'),await profile('iPhone SE','marko-3'));
+  summary.profiles.push(await profile('iPhone SE','marko-3','reduce'));
+
+  const hashes=new Set(),tiles=[];
+  const assetContext=await browser.newContext();
+  try{for(const id of faces){
+    const data=[];
+    for(const [i,file] of videoSelfieFiles(id).entries()){
+      const asset=await assetContext.request.get(new URL('video-mode/'+file,url).href);
+      expect(asset.ok()).toBe(true);
+      const body=await asset.body(), meta=await sharp(body).metadata(),digest=hash(body);
+      expect([meta.format,meta.width,meta.height]).toEqual(['jpeg',480,640]);
+      expect(hashes.has(digest)).toBe(false);hashes.add(digest);
+      data.push({file,bytes:body.length,sha256:digest});
+      tiles.push({input:await sharp(body).resize(144,192).toBuffer(),left:i*144,top:(faces.indexOf(id))*192});
+    }
+    summary.allSelfies[id]=data;
+  }}finally{await assetContext.close();}
+  await sharp({create:{width:432,height:1152,channels:3,background:'#191716'}}).composite(tiles).webp({quality:80}).toFile(path.join(out,'six-portraits.webp'));
+
+  if(record)summary.recording=await recordVideoHandheld(browser,url,out);
+  await writeFile(path.join(out,'browser.json'),JSON.stringify(summary,null,2)+'\n');
+  console.log('video handheld: '+JSON.stringify(summary.profiles));
+  return summary;
+}
+
+export async function recordVideoHandheld(browser,url,out=path.resolve(process.env.HANDHELD_REVIEW??'status/review/video-handheld')){
+  await mkdir(out,{recursive:true});
+  const context=await browser.newContext({...devices['iPhone 13'],viewport:{width:390,height:844},recordVideo:{dir:path.join(out,'raw'),size:{width:320,height:692}}});
+  await context.addInitScript(()=>{
+    if(location.pathname.endsWith('/video-mode/')){Date.prototype.getHours=()=>12;return;}
+    localStorage.setItem('tykho:age','true');
+    localStorage.setItem('tykho:avatar',JSON.stringify({gender:'female'}));
+    localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'mira-1'}}));
+  });
+  let raw;
+  const page=await context.newPage();
+  try{
+    await page.goto(new URL('?video=1',url).href);
+    const f=page.frameLocator('iframe[data-call-video-frame]');
+    await f.getByRole('button',{name:'Відповісти'}).tap();
+    await expect(f.locator('#call')).toHaveAttribute('data-audio','idle',{timeout:25000});
+    await expect(f.locator('#call')).toHaveAttribute('data-clip','listen',{timeout:15000});
+    await f.locator('#video-camera-shift').evaluate(n=>{n.getAnimations()[0].currentTime=13_500;});
+    await page.waitForTimeout(5700);
+    raw=await page.video().path();
+  }finally{await context.close();}
+  const {stdout}=await ffmpeg('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',raw]);
+  const start=Math.max(0,Number(stdout.trim())-5.45);
+  await ffmpeg('ffmpeg',['-hide_banner','-loglevel','error','-y','-ss',String(start),'-i',raw,'-t','5',
+    '-an','-vf','fps=24,scale=300:-2','-c:v','libvpx-vp9','-b:v','0','-crf','35','-pix_fmt','yuv420p',path.join(out,'handheld-5s.webm')]);
+  return {seconds:5,source:'WebKit iPhone 13, normal speed, CSS clock placed at the start of a rare regrip'};
+}

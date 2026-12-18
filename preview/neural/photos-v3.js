@@ -71,7 +71,7 @@ export async function captureNeuralSelfie(getVideo,index=0,signal){
   }catch{return null;}
 }
 
-export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVideo}){
+export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVideo,getSelfie}){
   let items=[],peek=null,viewer=null,timer,serial=0,selfieSerial=0,pending=null,last=-Infinity,swipe,previousFocus;
   const panel=make('figure','call-photo-peek preview-photo-peek');
   panel.hidden=true;
@@ -208,7 +208,7 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
     try{
       const result=intent.life?await fetchLifePhoto(intent.key,signal)
         :intent.remote?await fetchCommonsPhoto(intent.key,signal)
-        :{blob:await captureNeuralSelfie(getVideo,selfieSerial++,signal)};
+        :{blob:await (getSelfie?getSelfie(s,signal):captureNeuralSelfie(getVideo,selfieSerial++,signal))};
       if(!valid())return null;
       if(!result?.blob)return intent.ask?line('fail'):null;
       src=URL.createObjectURL(result.blob);
