@@ -7,6 +7,7 @@ import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
 import {previewMic} from './recognition.js';
 import {previewDialogue} from './dialogue-v3.js';
 import {preparePreviewVoice,playPreviewPiper} from './voice-v3.js';
+import {primePreviewBrowserVoice} from './browser-voice.mjs';
 import {createPreviewPhotos} from './photos-v3.js';
 import {selectPreviewDialogueClip} from './preview-missing-lines-match.mjs';
 import {startIncomingRing} from '../../src/incoming-call.js';
@@ -219,21 +220,22 @@ function cacheSelected(s,data,first){
 }
 function display(s,clip,options){
   return new Promise(resolve=>{
-    if(session!==s||s.abort.signal.aborted)return resolve(false);
+    const signal=options.signal??s.abort.signal;
+    if(session!==s||signal.aborted)return resolve(false);
     const onAbort=()=>done(false);
-    const done=value=>{s.abort.signal.removeEventListener('abort',onAbort);resolve(value);};
-    s.abort.signal.addEventListener('abort',onAbort,{once:true});
-    if(!s.player.show(clip,{...options,signal:s.abort.signal,onStart:(video,info)=>{options.onStart?.(video,info);if(options.loop)done(true);},onEnd:()=>done(true),onFail:()=>done(false)}))done(false);
+    const done=value=>{signal.removeEventListener('abort',onAbort);resolve(value);};
+    signal.addEventListener('abort',onAbort,{once:true});
+    if(!s.player.show(clip,{...options,signal,onStart:(video,info)=>{options.onStart?.(video,info);if(options.loop)done(true);},onEnd:()=>done(true),onFail:()=>done(false)}))done(false);
   });
 }
-async function startState(s,key,loop=true,probe=null,warmReaction=false){
-  const media=s.data?.assets[key];if(!media||session!==s){probe?.fail();return false;}
+async function startState(s,key,loop=true,probe=null,warmReaction=false,signal=s.abort.signal){
+  const media=s.data?.assets[key];if(!media||session!==s||signal.aborted){probe?.fail();return false;}
   try{
     const front=frontVideo();
     if($('call').dataset.clip===key&&!front?.paused&&front?.loop){probe?.media(front);return true;}
     const clip=await clipReady(s,media);
-    if(session!==s){probe?.cancel();return false;}
-    const shown=display(s,clip,{loop,warmReaction,onStart(video,info){video.playbackRate=1;probe?.media(video,info);}});
+    if(session!==s||signal.aborted){probe?.cancel();return false;}
+    const shown=display(s,clip,{loop,warmReaction,signal,onStart(video,info){video.playbackRate=1;probe?.media(video,info);}});
     if(!probe)return shown;
     const ok=await shown;
     if(!ok)probe.fail();
@@ -281,19 +283,22 @@ function setMute(muted){
 async function localSay(s,phrase){
   const signal=phrase.revision==='v3'?AbortSignal.any([s.abort.signal,AbortSignal.timeout(1800)]):undefined;
   let [clip,audio]=await Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
-  let voice,started=false;
+  let voice,started=false,playedVoice=false,outputOff=false;
   let ok;
   try{ok=await display(s,clip,{onStart(video){
     if(session!==s)return;
     stream.dataset.ready='false';
     const level=voiceLevel(s);video.playbackRate=level.rateScale;
+    outputOff=level.volume===0;
     voice=startNeuralVoice(audio,{...level,onLevel:set=>{s.gain=set;},clearSourceBuffer:true});
-    $('call').dataset.audio=voice&&!modeMuted?'playing':'muted';
+    playedVoice=!!voice&&!outputOff;
+    $('call').dataset.audio=playedVoice?'playing':outputOff?'muted':'unavailable';
     $('call').dataset.speechRevision=phrase.revision??'r5';
-    $('call').dataset.reply='cached';started=true;caption(phrase.text);
+    $('call').dataset.reply=playedVoice||outputOff?'cached':'cached-unavailable';started=true;caption(phrase.text);
   }});}finally{voice?.cancel();voice=null;audio=null;s.gain=null;s.audio.delete(phrase.url);}
-  // Do not play a fallback a second time after audible speech already began.
-  return ok||(phrase.revision==='v3'&&started);
+  // A muting decision is respected; a silent decoder failure is not speech.
+  // Never replay a second voice after recorded PCM already began.
+  return playedVoice||(outputOff&&started&&(ok||phrase.revision==='v3'));
 }
 async function startPeer(s){
   if(!pair||s.peer||s.connecting||session!==s)return;
@@ -404,13 +409,12 @@ async function speak(s,result){
     $('call').dataset.reply='piper';$('call').dataset.thinkStarted=String(performance.now());
     const voiced=await playPreviewPiper({text,cast:s.dialogue.gender,voiceStyle:result.reaction?.voiceStyle,
       signal:s.abort.signal,base,level:()=>voiceLevel(s),
-      think:()=>startState(s,'think',true),listen:()=>startState(s,'listen',true),
-      // The visible photograph is the turn's primary visual. Keep the real
-      // acknowledgment audio, but don't repeatedly copy frames from its video.
+      think:signal=>startState(s,'think',true,null,false,signal),listen:()=>startState(s,'listen',true),
+      // A shown selfie does not need frame copies to animate the mouth.
       caption,canvas:result.renderedPhoto===true?null:$('mouth-motion'),getVideo:frontVideo,portrait:s.id,onGain:set=>s.gain=set,
-      onVoice:()=>{if(session===s){$('call').dataset.audio=modeMuted?'muted':'playing';$('call').dataset.voiceStarted||=String(performance.now());}}
+      onVoice:source=>{if(session===s){$('call').dataset.reply=source;$('call').dataset.audio=voiceLevel(s).volume>0?'playing':'muted';$('call').dataset.voiceStarted||=String(performance.now());}}
     });
-    if(!voiced&&session===s)caption(text);
+    if(!voiced&&session===s){$('call').dataset.reply='captions';caption(text,{force:true});status('Голос ще недоступний · субтитри працюють');}
   }catch{
     if(session===s){caption(text);status('Голос ще недоступний · субтитри працюють');}
   }finally{
@@ -525,7 +529,7 @@ async function gameOpeningLoop(s){
 }
 $('answer').onclick=()=>{
   const s=session;if(!s)return;
-  s.ring?.();primeVoiceContext();s.answeredAt=performance.now();
+  s.ring?.();primeVoiceContext();primePreviewBrowserVoice();s.answeredAt=performance.now();
   setScreen('active');status(s.cached?packStatus(s.data):'Офлайн-кліпи');
   if(s.micSuspensions.size)s.resumeMic=true;else s.mic.start();
   void s.ready.then(async()=>{
@@ -554,7 +558,7 @@ async function reply(s,text){
 $('say').onsubmit=e=>{
   e.preventDefault();const s=session,input=e.target.querySelector('input'),text=input.value.trim();
   if(!s?.data||!text||s.playing)return;
-  primeVoiceContext();if(!modeMuted&&stream.srcObject)setMute(false);
+  primeVoiceContext();primePreviewBrowserVoice();if(!modeMuted&&stream.srcObject)setMute(false);
   input.value='';composer(false);reply(s,text);
 };
 for(const id of ['reject','end'])$(id).onclick=()=>{photos.dismiss();stop();setScreen('ended');};

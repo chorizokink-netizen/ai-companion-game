@@ -2,6 +2,7 @@ import {streamLocalPiper} from '../../src/ai/local-piper.js';
 import {voiceContext} from '../../src/ai/speech-level.js';
 import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
 import {createPreviewPiperLease} from '../../src/ai/piper-preview-lease.mjs';
+import {playPreviewBrowserVoice,previewBrowserVoiceAvailable,previewVoiceStartGate,whileVoiceActive} from './browser-voice.mjs';
 
 const callLeases=new WeakMap();
 function leaseFor(signal){
@@ -17,7 +18,8 @@ function leaseFor(signal){
 
 const files=['uk_UA-ukrainian_tts-medium-q8.onnx','uk_UA-ukrainian_tts-medium.onnx.json','ort-wasm-simd-threaded.wasm','ort-wasm-simd-threaded.mjs'];
 let readiness;
-export async function preparePreviewVoice(base,signal){
+let voiceFilesReady=false;
+export async function preparePreviewVoice(base,signal,{until=signal}={}){
   if(!readiness)readiness=(async()=>{
     const store=await caches.open('tykho-preview:voice-v3:'+base.pathname);
     await Promise.all(files.map(async file=>{
@@ -27,10 +29,10 @@ export async function preparePreviewVoice(base,signal){
       if(!response.ok||(response.headers.get('Content-Type')??'').includes('text/html'))throw Error('Missing local voice asset');
       await store.put(url,response);
     }));
-    return true;
-  })().catch(error=>{readiness=null;throw error;});
+    voiceFilesReady=true;return true;
+  })().catch(error=>{readiness=null;voiceFilesReady=false;throw error;});
   await readiness;
-  if(signal?.aborted)return false;
+  if(signal?.aborted||until?.aborted)return false;
   leaseFor(signal)?.prepare(base.href);
   return true;
 }
@@ -81,51 +83,67 @@ function wait(ms,signal){
   });
 }
 export async function playPreviewPiper({text,cast,voiceStyle,signal,base,level,think,listen,caption,canvas,getVideo,portrait,onGain,onVoice}){
-  let pending=[],wake,done=false,fail,current,buffer,receipt;
+  let pending=[],wake,done=false,current,buffer,receipt,closeMouth=()=>{};
   const lease=leaseFor(signal),turnAbort=new AbortController();
   const activeSignal=AbortSignal.any([signal,turnAbort.signal]);
+  const thinkAbort=new AbortController();
+  const thinkSignal=AbortSignal.any([signal,thinkAbort.signal]);
+  const restVisual=()=>{thinkAbort.abort();if(!signal.aborted)void Promise.resolve(listen()).catch(()=>{});};
   const ping=()=>{wake?.();wake=null;};
+  const cleanup=()=>{pending.length=0;current?.cancel();ping();};
+  activeSignal.addEventListener('abort',cleanup,{once:true});
+  const gate=previewVoiceStartGate({signal,grace:2500,
+    canWaitForPiper:()=>voiceFilesReady&&level().volume>0&&!previewBrowserVoiceAvailable(),
+    onGrace:()=>caption(text,{force:true}),stopPiper:()=>{turnAbort.abort();closeMouth();restVisual();},
+    playBrowser:()=>{
+      // Keep listening steady; native speech has no audio clock for mouth motion.
+      caption(text,{force:true});
+      return playPreviewBrowserVoice(text,{signal,level,onStart:()=>onVoice('browser'),onLevel:onGain});
+    }});
   const synth=(async()=>{
-    if(!await preparePreviewVoice(base,signal)||activeSignal.aborted)return;
+    if(!await preparePreviewVoice(base,signal,{until:activeSignal})||activeSignal.aborted)return;
     receipt=await streamLocalPiper(text,cast,activeSignal,packet=>{if(!activeSignal.aborted)pending.push(packet);ping();},
       {voiceStyle,previewLease:lease});
-  })().catch(error=>{fail=error;}).finally(()=>{done=true;ping();});
-  const cleanup=()=>{pending.length=0;current?.cancel();ping();};
-  signal.addEventListener('abort',cleanup,{once:true});
-  const started=performance.now();
-  void think();
-  await wait(Math.max(0,500-(performance.now()-started)),signal);
-  const view=signal.aborted?Promise.resolve(false):listen();
-  const closeMouth=mouthLayer(canvas,getVideo,portrait,()=>{
-    if(!current||!buffer||!level().volume)return 0;
-    const pcm=buffer.getChannelData(0),start=Math.floor(current.clock()*buffer.sampleRate);
-    let sum=0,n=0;
-    for(let i=start;i<Math.min(pcm.length,start+720);i+=12){sum+=pcm[i]*pcm[i];n++;}
-    return Math.max(0,Math.min(1,(Math.sqrt(sum/(n||1))-.013)*5));
-  },signal);
-  let voiced=false;
+  })().catch(()=>{}).finally(()=>{done=true;ping();});
+  // Keep the normal thinking visual, but disown any late clip before either
+  // voice output begins.
+  if(!signal.aborted)void Promise.resolve(think(thinkSignal)).catch(()=>{});
+  let piper=false;
   try{
-    while(!signal.aborted){
+    while(!activeSignal.aborted){
       if(!pending.length){if(done)break;await new Promise(r=>wake=r);continue;}
       const packet=pending.shift();
       const decoded=voiceContext().decodeAudioData(packet.wave);
       packet.wave=null;
-      buffer=await decoded;
-      if(signal.aborted)break;
-      if(!voiced){await view;if(signal.aborted)break;caption(text);}
-      await new Promise(resolve=>{
-        current=startNeuralVoice(buffer,{...level(),onEnd:resolve,onLevel:onGain,clearSourceBuffer:!!lease});
-        if(current){voiced=true;onVoice();}else resolve();
+      buffer=await whileVoiceActive(decoded,activeSignal);
+      if(!buffer||activeSignal.aborted)break;
+      const played=await new Promise(resolve=>{
+        const begin=()=>startNeuralVoice(buffer,{...level(),onEnd:()=>resolve(!!current),onLevel:onGain,clearSourceBuffer:!!lease});
+        current=piper?begin():gate.startPiper(begin);
+        if(!current){resolve(false);return;}
+        if(!piper){
+          piper=true;restVisual();caption(text);onVoice('piper');
+          closeMouth=mouthLayer(canvas,getVideo,portrait,()=>{
+            if(!current||!buffer||!level().volume)return 0;
+            const pcm=buffer.getChannelData(0),start=Math.floor(current.clock()*buffer.sampleRate);
+            let sum=0,n=0;
+            for(let i=start;i<Math.min(pcm.length,start+720);i+=12){sum+=pcm[i]*pcm[i];n++;}
+            return Math.max(0,Math.min(1,(Math.sqrt(sum/(n||1))-.013)*5));
+          },signal);
+        }
       });
-      current=null;buffer=null;onGain(null);
-      if(packet.gap>0&&pending.length)await wait(packet.gap,signal);
+      current=null;buffer=null;if(piper)onGain(null);
+      if(!played){if(piper)turnAbort.abort();break;}
+      if(packet.gap>0&&pending.length)await wait(packet.gap,activeSignal);
     }
-    await synth;
-    if(fail&&!voiced)throw fail;
-    return voiced;
+    if(piper){if(!activeSignal.aborted)await synth;return true;}
+    return (await gate.outcome).finished;
+  }catch(error){
+    if(piper)throw error;
+    return (await gate.outcome).finished;
   }finally{
-    turnAbort.abort();pending.length=0;
-    closeMouth();signal.removeEventListener('abort',cleanup);current?.cancel();current=null;buffer=null;onGain(null);
-    if(voiced&&!signal.aborted)lease?.afterPlayback(receipt);
+    gate.close();turnAbort.abort();thinkAbort.abort();pending.length=0;
+    closeMouth();activeSignal.removeEventListener('abort',cleanup);current?.cancel();current=null;buffer=null;onGain(null);
+    if(piper&&!signal.aborted)lease?.afterPlayback(receipt);
   }
 }
