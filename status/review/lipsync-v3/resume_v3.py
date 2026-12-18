@@ -103,7 +103,7 @@ def process(a):
     profile0=read(w/'six-v3-config.json')
     if len(profile0)!=1 or profile0[0].get('label') is not None:
         raise ValueError('Expected exactly one frozen finalist')
-    profile={**profile0[0],'profile':'tight'}
+    profile={'crop':1.0,'bbox_shift':0.0,'mask':'tight','local_detail':0.0,**profile0[0],'profile':'tight'}
     if profile['lead']!=120:
         raise ValueError('Unexpected conditioning offset')
     if read(w/'report-v3/examples-selection.json').get('candidate')!='lead-p120':

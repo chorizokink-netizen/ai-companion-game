@@ -41,3 +41,5 @@
 - [mira-3-intro-day](clips/mira-3-intro-day.mp4)
 
 Ролики мають спільний оригінальний звук, ліворуч HD v4, праворуч тюнінг. Кожен портрет наведено в одному ролику. Контрольні ролики не є встановленими кліпами гри.
+
+[CPU V3: mouth crops and paired audit](cpu-exact/README.md)

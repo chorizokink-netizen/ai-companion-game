@@ -16,5 +16,8 @@ if ($active.Count) { throw 'Existing render or audit subprocess is active' }
 $args0 = @('-u',"$root\resume_v3.py",'--work',$root,'--repo',$repo,'--musetalk',"$root\MuseTalk",
     '--weights',"$root\models",'--deps',"$root\muse-deps",'--landmarker',$landmarker,'--out',"$root\speech-v3-resume")
 if ($InventoryOnly) { $args0 += '--inventory-only' }
+$ErrorActionPreference = 'Continue'
 & $python @args0
-if ($LASTEXITCODE -ne 0) { throw "Resume failed (exit $LASTEXITCODE)" }
+$nativeCode = $LASTEXITCODE
+$ErrorActionPreference = 'Stop'
+if ($nativeCode -ne 0) { throw "Resume failed (exit $nativeCode)" }
