@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   checks:
+    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '2d30815be822791bbf792707a3017c290dfba296') }}
     name: Build, tests and WebKit iPhone 13
     runs-on: ubuntu-24.04
     timeout-minutes: 18
@@ -87,31 +88,11 @@ jobs:
             artifacts/iphone13-smoke.png
             artifacts/fps-iphone-*.json
           if-no-files-found: warn
-      # For the initial preview-only rollout, retain every byte of the already
-      # published game, rather than replacing it with a fresh build.
-      - name: Download the exact currently published game
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '0559a3353404af26c6198c7c67abd515cc2457a9' }}
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50179496090
-          name: github-pages
-          path: ${{ runner.temp }}/published-game
-      - name: Preserve the published game for the preview-only rollout
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '0559a3353404af26c6198c7c67abd515cc2457a9' }}
-        run: |
-          echo '51fa58b933d99efc72f320482680b5de63de4982061913346722b809b1affcea  index.html' > "$RUNNER_TEMP/root.sha"
-          echo '1b6d39004de9a171bb9146f365832fa307e34393fe4633fc997e93df3a5d39c9  sw.js' >> "$RUNNER_TEMP/root.sha"
-          mkdir "$RUNNER_TEMP/game-root"
-          tar --extract --file "$RUNNER_TEMP/published-game/artifact.tar" --directory "$RUNNER_TEMP/game-root" --no-same-owner --no-same-permissions
-          (cd "$RUNNER_TEMP/game-root" && sha256sum --check "$RUNNER_TEMP/root.sha")
-          mv dist "$RUNNER_TEMP/rebuilt-game"
-          mv "$RUNNER_TEMP/game-root" dist
       - name: Check out the pinned neural preview
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/checkout@v6
         with:
-          ref: 037f892a6c46467e23ed57bf27cc76ac26caa3d4
+          ref: b53fc3f7fbadc1bb6ad88ad2b93c3e1d8123e364
           path: .neural-preview-source
           persist-credentials: false
           sparse-checkout: |
@@ -134,9 +115,54 @@ jobs:
         with:
           path: ./dist
 
+  preview_rollout:
+    name: Update only the verified neural preview
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '2d30815be822791bbf792707a3017c290dfba296' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Require this rollout to change only the workflow
+        run: test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/pages.yml'
+      - name: Download the already published Pages tree
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50200360416
+          name: github-pages
+          path: ${{ runner.temp }}/published-game
+      - name: Preserve the production site and remove only the old preview
+        run: |
+          echo '51fa58b933d99efc72f320482680b5de63de4982061913346722b809b1affcea  index.html' > "$RUNNER_TEMP/root.sha"
+          echo '1b6d39004de9a171bb9146f365832fa307e34393fe4633fc997e93df3a5d39c9  sw.js' >> "$RUNNER_TEMP/root.sha"
+          mkdir dist
+          tar --extract --file "$RUNNER_TEMP/published-game/artifact.tar" --directory dist --no-same-owner --no-same-permissions
+          (cd dist && sha256sum --check "$RUNNER_TEMP/root.sha")
+          test -f dist/preview/neural/index.html
+          mv dist/preview/neural "$RUNNER_TEMP/old-neural-preview"
+      - name: Install the exact preview artifact that passed browser QA
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50202713108
+          name: neural-preview-site
+          path: dist/preview/neural
+      - name: Validate the isolated publish tree
+        run: |
+          grep -q 'data-neural-preview="2"' dist/preview/neural/index.html
+          test -f dist/preview/neural/media-r2/neural-packs/v2/mira-1/manifest.json
+          test -f dist/preview/neural/offline.js
+          (cd dist && sha256sum --check "$RUNNER_TEMP/root.sha")
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./dist
+
   deploy:
-    needs: checks
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.checks.result == 'success'
+    needs: [checks, preview_rollout]
+    if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' && (needs.checks.result == 'success' || needs.preview_rollout.result == 'success') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
