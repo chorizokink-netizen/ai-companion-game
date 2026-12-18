@@ -1,0 +1,153 @@
+{
+  "engine": "webkit",
+  "version": "26.5",
+  "device": "Playwright iPhone 13 profile",
+  "count": 100,
+  "batching": "Використано однакові фази й незмінений режим v7 для контролю; для Міри-2 кожна спроба до та після мала окремий процес WebKit.",
+  "summary": {
+    "before": {
+      "latencyMs": {
+        "n": 50,
+        "p50": 850,
+        "p95": null,
+        "max": null,
+        "notMeasured": 10
+      },
+      "fullMs": {
+        "n": 50,
+        "p50": 850,
+        "p95": null,
+        "max": null,
+        "notMeasured": 10
+      },
+      "gateMs": {
+        "n": 50,
+        "p50": 811,
+        "p95": null,
+        "max": null,
+        "notMeasured": 10
+      },
+      "seekMs": {
+        "n": 50,
+        "p50": 1,
+        "p95": null,
+        "max": null,
+        "notMeasured": 10
+      },
+      "decodeDrawMs": {
+        "n": 50,
+        "p50": 30,
+        "p95": null,
+        "max": null,
+        "notMeasured": 10
+      },
+      "paintMs": {
+        "n": 50,
+        "p50": 15,
+        "p95": null,
+        "max": null,
+        "notMeasured": 10
+      },
+      "bridge": 0,
+      "warmed": 0,
+      "prePresented": 0,
+      "withNetwork": 0,
+      "predecoded": 40,
+      "worst": {
+        "portrait": "mira-2",
+        "trial": 1,
+        "phase": 1.36,
+        "variant": "before",
+        "light": "day",
+        "status": "painted",
+        "setupAttempt": 1,
+        "latencyMs": 51760,
+        "fullMs": 51760,
+        "gateMs": 1244,
+        "seekMs": 50408,
+        "decodeDrawMs": 11,
+        "paintMs": 97,
+        "readyStateAtRequest": 4,
+        "readyStateAtPlay": 4,
+        "mediaTime": 0.08,
+        "bridge": false,
+        "warmed": false,
+        "presentedPaused": false,
+        "reactionRequestsBefore": 2,
+        "reactionRequestsInWindow": 0
+      }
+    },
+    "after": {
+      "latencyMs": {
+        "n": 50,
+        "p50": 173,
+        "p95": 225,
+        "max": 357,
+        "notMeasured": 0
+      },
+      "fullMs": {
+        "n": 50,
+        "p50": 274,
+        "p95": 451,
+        "max": 554,
+        "notMeasured": 0
+      },
+      "gateMs": {
+        "n": 50,
+        "p50": 155,
+        "p95": 184,
+        "max": 203,
+        "notMeasured": 0
+      },
+      "seekMs": {
+        "n": 50,
+        "p50": 0,
+        "p95": 4,
+        "max": 11,
+        "notMeasured": 0
+      },
+      "decodeDrawMs": {
+        "n": 50,
+        "p50": 0,
+        "p95": 1,
+        "max": 4,
+        "notMeasured": 0
+      },
+      "paintMs": {
+        "n": 50,
+        "p50": 18,
+        "p95": 48,
+        "max": 183,
+        "notMeasured": 0
+      },
+      "bridge": 36,
+      "warmed": 50,
+      "prePresented": 50,
+      "withNetwork": 0,
+      "predecoded": 50,
+      "worst": {
+        "portrait": "mira-1",
+        "trial": 5,
+        "phase": 14.4,
+        "variant": "after",
+        "light": "day",
+        "status": "painted",
+        "setupAttempt": 1,
+        "latencyMs": 357,
+        "fullMs": 358,
+        "gateMs": 174,
+        "seekMs": 0,
+        "decodeDrawMs": 0,
+        "paintMs": 183,
+        "readyStateAtRequest": 4,
+        "readyStateAtPlay": 4,
+        "mediaTime": 0,
+        "bridge": true,
+        "warmed": true,
+        "presentedPaused": true,
+        "reactionRequestsBefore": 2,
+        "reactionRequestsInWindow": 0
+      }
+    }
+  }
+}

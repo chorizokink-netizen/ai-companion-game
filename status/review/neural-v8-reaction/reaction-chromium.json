@@ -1,0 +1,152 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.110",
+  "device": "Playwright iPhone 13 profile",
+  "count": 100,
+  "summary": {
+    "before": {
+      "latencyMs": {
+        "n": 50,
+        "p50": 234.5,
+        "p95": 1907.199999999255,
+        "max": 2412.0999999996275,
+        "notMeasured": 0
+      },
+      "fullMs": {
+        "n": 50,
+        "p50": 234.5,
+        "p95": 1907.199999999255,
+        "max": 2412.0999999996275,
+        "notMeasured": 0
+      },
+      "gateMs": {
+        "n": 50,
+        "p50": 210,
+        "p95": 1857.5999999996275,
+        "max": 2378.5,
+        "notMeasured": 0
+      },
+      "seekMs": {
+        "n": 50,
+        "p50": 0.10000000149011612,
+        "p95": 0.30000000074505806,
+        "max": 0.30000000074505806,
+        "notMeasured": 0
+      },
+      "decodeDrawMs": {
+        "n": 50,
+        "p50": 27.59999999962747,
+        "p95": 47,
+        "max": 49.100000001490116,
+        "notMeasured": 0
+      },
+      "paintMs": {
+        "n": 50,
+        "p50": 0.7000000011175871,
+        "p95": 1,
+        "max": 1.1000000014901161,
+        "notMeasured": 0
+      },
+      "bridge": 0,
+      "warmed": 0,
+      "prePresented": 0,
+      "withNetwork": 0,
+      "predecoded": 50,
+      "worst": {
+        "portrait": "marko-1",
+        "trial": 4,
+        "phase": 6.572,
+        "variant": "before",
+        "light": "day",
+        "status": "painted",
+        "setupAttempt": 1,
+        "latencyMs": 2412.0999999996275,
+        "fullMs": 2412.0999999996275,
+        "gateMs": 2378.5,
+        "seekMs": 0.2999999988824129,
+        "decodeDrawMs": 32.70000000111759,
+        "paintMs": 0.599999999627471,
+        "readyStateAtRequest": 4,
+        "readyStateAtPlay": 4,
+        "mediaTime": 0.04,
+        "bridge": false,
+        "warmed": false,
+        "presentedPaused": false,
+        "reactionRequestsBefore": 1,
+        "reactionRequestsInWindow": 0
+      }
+    },
+    "after": {
+      "latencyMs": {
+        "n": 50,
+        "p50": 162.5,
+        "p95": 171.80000000074506,
+        "max": 171.90000000037253,
+        "notMeasured": 0
+      },
+      "fullMs": {
+        "n": 50,
+        "p50": 219.39999999850988,
+        "p95": 238.80000000074506,
+        "max": 247.09999999962747,
+        "notMeasured": 0
+      },
+      "gateMs": {
+        "n": 50,
+        "p50": 154,
+        "p95": 160.2000000011176,
+        "max": 161.7999999988824,
+        "notMeasured": 0
+      },
+      "seekMs": {
+        "n": 50,
+        "p50": 0.09999999962747097,
+        "p95": 0.19999999925494194,
+        "max": 0.3999999985098839,
+        "notMeasured": 0
+      },
+      "decodeDrawMs": {
+        "n": 50,
+        "p50": 0,
+        "p95": 0.10000000149011612,
+        "max": 0.10000000149011612,
+        "notMeasured": 0
+      },
+      "paintMs": {
+        "n": 50,
+        "p50": 7.800000000745058,
+        "p95": 17,
+        "max": 17.40000000037253,
+        "notMeasured": 0
+      },
+      "bridge": 31,
+      "warmed": 50,
+      "prePresented": 50,
+      "withNetwork": 0,
+      "predecoded": 50,
+      "worst": {
+        "portrait": "marko-2",
+        "trial": 7,
+        "phase": 41.855999999999995,
+        "variant": "after",
+        "light": "day",
+        "status": "painted",
+        "setupAttempt": 1,
+        "latencyMs": 171.90000000037253,
+        "fullMs": 171.80000000074506,
+        "gateMs": 156.59999999962747,
+        "seekMs": 0.09999999962747097,
+        "decodeDrawMs": 0,
+        "paintMs": 15.200000001117587,
+        "readyStateAtRequest": 4,
+        "readyStateAtPlay": 4,
+        "mediaTime": 0,
+        "bridge": false,
+        "warmed": true,
+        "presentedPaused": true,
+        "reactionRequestsBefore": 1,
+        "reactionRequestsInWindow": 0
+      }
+    }
+  }
+}

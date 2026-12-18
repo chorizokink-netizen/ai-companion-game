@@ -1,5 +1,6 @@
 import {makeIdleMotion,neutralMotion} from "../../../src/ai/neural-idle-motion.mjs";
 import {makeIdleCompositor} from "../../../src/ai/neural-idle-compositor.mjs";
+import {makeIdleReactionLayers} from "../../../src/ai/neural-idle-reaction-layers.mjs";
 import {makeIdleStatePlayer} from "../../../src/ai/neural-idle-state-player.mjs";
 import {fetchGainImage} from "../neural-v6-transitions/night-field.mjs";
 
@@ -54,18 +55,29 @@ function speakForFixture(){
 async function rig(enableMotion,label,{bench=false}={}){
  const videos={listen:silentVideo(videoURLs.listen,true),reaction:silentVideo(videoURLs.reaction),speech:silentVideo(videoURLs.speech)};
  await Promise.all(Object.values(videos).map(videoReady));
- const c=canvas();const compositor=makeIdleCompositor(c,quality,gainImage);
+ const fastReaction=!qs.has("legacy");
+ const c=canvas(),stage=document.createElement("div");
+ stage.style.cssText="position:absolute;inset:0;isolation:isolate";
+ stage.append(c);
+ const compositor=fastReaction?(()=>{
+  // Keep the exact preloaded/decoded video element in the display pipeline.
+  // Its opacity changes only after the state player observes a ready frame.
+  const b=videos.reaction, talk=canvas();stage.append(b,talk);
+  b.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none";
+  talk.style.cssText="position:absolute;inset:0;pointer-events:none;opacity:0";
+  return makeIdleReactionLayers(c,b,quality,gainImage,undefined,{speechCanvas:talk,speechVideo:videos.speech});
+ })():makeIdleCompositor(c,quality,gainImage);
  if(!compositor)throw Error("WebGL2 required for tested compositor");
  const windows=safe.variants[portrait+"/"+lighting].inclusiveSafeFrameRanges;
  const closures=blinks.clips[portrait+"-"+suffix+".mp4"].measuredClosureFrameIndices;
- const player=makeIdleStatePlayer({videos,compositor,seed,ranges:windows,closures,night,enableMotion,
+ const player=makeIdleStatePlayer({videos,compositor,seed,ranges:windows,closures,night,enableMotion,fastReaction,
   setState(kind){
    if(label==="v7")status.textContent=({listen:"Слухає",reaction:"Реакція",speech:"Говорить"})[kind];
    if(kind==="speech"&&!bench)speakForFixture();
   },
   onPaint(e){events.push({label,portrait,lighting,...e});}
  });
- return {c, player, videos,close(){player.stop();for(const video of Object.values(videos))video.remove();}};
+ return {stage, player, videos,close(){player.stop();compositor.close();for(const video of Object.values(videos))video.remove();}};
 }
 
 let call=null, callJob=null;
@@ -73,7 +85,7 @@ connect.onclick=async()=>{
  connect.disabled=true;const called=performance.now();
  try{
   if(!qs.has("bench"))await setupAudio();
-  call=await rig(true,"v7",{bench:qs.has("bench")});mount.replaceChildren(call.c);
+  call=await rig(true,"v7",{bench:qs.has("bench")});mount.replaceChildren(call.stage);
   await call.player.start(called);reply.disabled=false;
  }catch(e){window.__error=String(e);connect.disabled=false;status.textContent=String(e);}
 };
@@ -87,7 +99,19 @@ async function seek(v,t){
 }
 window.preview={
  events, ready:true,
- async phase(t){await seek(call.videos.listen,t);},
+ async phase(t){
+  const v=call.videos.listen;
+  if(!qs.has("framePhase"))return seek(v,t);
+  // WPE occasionally never sends seeked for a short jump while a second
+  // (priming) decoder is starting. Let short jumps play naturally first.
+  if(t>v.currentTime&&t-v.currentTime<2.2){
+   while(v.currentTime<t)await new Promise(r=>requestAnimationFrame(r));
+   return;
+  }
+  v.pause();
+  await seek(v,t);
+  await v.play();
+ },
  async waitReply(){return callJob;},
  async sheet(){
   const v=silentVideo(listenURL);
