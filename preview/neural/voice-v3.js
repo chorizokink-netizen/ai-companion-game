@@ -1,12 +1,24 @@
-import {streamLocalPiper,prepareIncomingPiper} from '../../src/ai/local-piper.js';
+import {streamLocalPiper} from '../../src/ai/local-piper.js';
 import {voiceContext} from '../../src/ai/speech-level.js';
 import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
+import {createPreviewPiperLease} from '../../src/ai/piper-preview-lease.mjs';
+
+const callLeases=new WeakMap();
+function leaseFor(signal){
+  if(!signal||signal.aborted)return null;
+  let lease=callLeases.get(signal);
+  if(!lease){
+    lease=createPreviewPiperLease({signal,isOnline:()=>navigator.onLine!==false,
+      makeWorker:()=>new Worker(new URL('./local-piper.worker.js',import.meta.url),{type:'module'})});
+    callLeases.set(signal,lease);
+  }
+  return lease;
+}
 
 const files=['uk_UA-ukrainian_tts-medium-q8.onnx','uk_UA-ukrainian_tts-medium.onnx.json','ort-wasm-simd-threaded.wasm','ort-wasm-simd-threaded.mjs'];
 let readiness;
-export function preparePreviewVoice(base){
-  if(readiness)return readiness;
-  readiness=(async()=>{
+export async function preparePreviewVoice(base,signal){
+  if(!readiness)readiness=(async()=>{
     const store=await caches.open('tykho-preview:voice-v3:'+base.pathname);
     await Promise.all(files.map(async file=>{
       const url=new URL('voice/'+file,base);
@@ -15,10 +27,12 @@ export function preparePreviewVoice(base){
       if(!response.ok||(response.headers.get('Content-Type')??'').includes('text/html'))throw Error('Missing local voice asset');
       await store.put(url,response);
     }));
-    prepareIncomingPiper('','uk');
     return true;
   })().catch(error=>{readiness=null;throw error;});
-  return readiness;
+  await readiness;
+  if(signal?.aborted)return false;
+  leaseFor(signal)?.prepare(base.href);
+  return true;
 }
 
 const points={'mira-1':[87,122,19,10],'mira-2':[91,112,19,11],'mira-3':[90,111,19,10],'marko-1':[94,120,19,10],'marko-2':[91,120,19,10],'marko-3':[89,115,19,10]};
@@ -67,14 +81,16 @@ function wait(ms,signal){
   });
 }
 export async function playPreviewPiper({text,cast,voiceStyle,signal,base,level,think,listen,caption,canvas,getVideo,portrait,onGain,onVoice}){
-  let pending=[],wake,done=false,fail,current,buffer;
+  let pending=[],wake,done=false,fail,current,buffer,receipt;
+  const lease=leaseFor(signal),turnAbort=new AbortController();
+  const activeSignal=AbortSignal.any([signal,turnAbort.signal]);
   const ping=()=>{wake?.();wake=null;};
   const synth=(async()=>{
-    await preparePreviewVoice(base);
-    if(signal.aborted)return;
-    await streamLocalPiper(text,cast,signal,packet=>{pending.push(packet);ping();},{voiceStyle});
+    if(!await preparePreviewVoice(base,signal)||activeSignal.aborted)return;
+    receipt=await streamLocalPiper(text,cast,activeSignal,packet=>{if(!activeSignal.aborted)pending.push(packet);ping();},
+      {voiceStyle,previewLease:lease});
   })().catch(error=>{fail=error;}).finally(()=>{done=true;ping();});
-  const cleanup=()=>{current?.cancel();ping();};
+  const cleanup=()=>{pending.length=0;current?.cancel();ping();};
   signal.addEventListener('abort',cleanup,{once:true});
   const started=performance.now();
   void think();
@@ -92,11 +108,13 @@ export async function playPreviewPiper({text,cast,voiceStyle,signal,base,level,t
     while(!signal.aborted){
       if(!pending.length){if(done)break;await new Promise(r=>wake=r);continue;}
       const packet=pending.shift();
-      buffer=await voiceContext().decodeAudioData(packet.wave);
+      const decoded=voiceContext().decodeAudioData(packet.wave);
+      packet.wave=null;
+      buffer=await decoded;
       if(signal.aborted)break;
       if(!voiced){await view;if(signal.aborted)break;caption(text);}
       await new Promise(resolve=>{
-        current=startNeuralVoice(buffer,{...level(),onEnd:resolve,onLevel:onGain});
+        current=startNeuralVoice(buffer,{...level(),onEnd:resolve,onLevel:onGain,clearSourceBuffer:!!lease});
         if(current){voiced=true;onVoice();}else resolve();
       });
       current=null;buffer=null;onGain(null);
@@ -105,5 +123,9 @@ export async function playPreviewPiper({text,cast,voiceStyle,signal,base,level,t
     await synth;
     if(fail&&!voiced)throw fail;
     return voiced;
-  }finally{closeMouth();signal.removeEventListener('abort',cleanup);current?.cancel();onGain(null);}
+  }finally{
+    turnAbort.abort();pending.length=0;
+    closeMouth();signal.removeEventListener('abort',cleanup);current?.cancel();current=null;buffer=null;onGain(null);
+    if(voiced&&!signal.aborted)lease?.afterPlayback(receipt);
+  }
 }
