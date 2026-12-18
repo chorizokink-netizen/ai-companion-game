@@ -1,12 +1,12 @@
 import http from 'node:http';
 import path from 'node:path';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
-import {devices,webkit,expect} from '@playwright/test';
+import {chromium,devices,webkit,expect} from '@playwright/test';
 import sharp from 'sharp';
 
 const prefix='/ai-companion-game/';
 const root=path.resolve(process.env.VIDEO_MODE_DIST??'dist');
-const out=path.resolve(process.env.VIDEO_MODE_REVIEW??'status/review/video-mode');
+const out=path.resolve(process.env.VIDEO_MODE_REVIEW??'status/review/video-mode-v2');
 const live=!!process.env.VIDEO_MODE_URL;
 await mkdir(out,{recursive:true});
 const types={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.glb':'model/gltf-binary','.mp4':'video/mp4','.m4a':'audio/mp4','.wav':'audio/wav','.wasm':'application/wasm','.onnx':'application/octet-stream','.webmanifest':'application/manifest+json'};
@@ -14,14 +14,17 @@ let blockPacks=false;
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://127.0.0.1');
  if(!url.pathname.startsWith(prefix)){res.writeHead(404).end();return}
- if(blockPacks&&url.pathname.startsWith(prefix+'video-mode/media-r2/')&&url.pathname.endsWith('/manifest.json')){setTimeout(()=>res.writeHead(503).end(),350);return;}
+ if(blockPacks&&url.pathname.startsWith(prefix+'video-mode/media-r4/')&&url.pathname.endsWith('/manifest.json')){setTimeout(()=>res.writeHead(503).end(),350);return;}
  const name=url.pathname.slice(prefix.length)+(url.pathname.endsWith('/')?'index.html':'');
  try{const data=await readFile(path.join(root,name));res.writeHead(200,{'content-type':types[path.extname(name)]??'application/octet-stream'}).end(data);}
  catch{res.writeHead(404).end();}
 });
-await new Promise(r=>server.listen(0,'127.0.0.1',r));
+await new Promise(r=>server.listen(Number(process.env.VIDEO_MODE_LOCAL_PORT??0),'127.0.0.1',r));
 const url=process.env.VIDEO_MODE_URL??'http://127.0.0.1:'+server.address().port+prefix;
-const browser=await webkit.launch(process.env.VIDEO_MODE_WEBKIT_EXECUTABLE?{executablePath:process.env.VIDEO_MODE_WEBKIT_EXECUTABLE}:{});
+const rtcTest=process.env.VIDEO_MODE_RTC_TEST==='1';
+const browser=rtcTest
+ ?await chromium.launch({executablePath:process.env.VIDEO_MODE_CHROMIUM??undefined,args:['--no-sandbox']})
+ :await webkit.launch(process.env.VIDEO_MODE_WEBKIT_EXECUTABLE?{executablePath:process.env.VIDEO_MODE_WEBKIT_EXECUTABLE}:{});
 const evidence={engine:browser.version(),physicalDevice:false,recognition:'browser API fixture, no real microphone',testedEntry:live?url:prefix,profiles:[]};
 const sel={frame:'iframe[data-call-video-frame]',video:'button[data-call-video-option="video"]',three:'button[data-call-video-option="3d"]',face:id=>'select[data-call-video-face="'+id+'"]'};
 async function shot(page,id){await sharp(await page.screenshot()).resize({width:585}).webp({quality:79}).toFile(path.join(out,id+'.webp'));}
@@ -64,7 +67,62 @@ async function profile(device,hour){
  return context;
 }
 
+async function loopback(){
+ const endpoint=process.env.VIDEO_MODE_RTC_ENDPOINT??'http://127.0.0.1:8765';
+ const token=process.env.NEURAL_TOKEN;
+ if(!token||!endpoint.startsWith('http://127.0.0.1:')||live)throw Error('Use an isolated local stream fixture only');
+ const context=await profile('iPhone 13',12), page=await context.newPage(), requests=[];
+ const code=Buffer.from(JSON.stringify({v:1,url:endpoint,token})).toString('base64url');
+ page.on('request',req=>{
+  if(req.url().startsWith(endpoint+'/api/neural/'))requests.push({route:new URL(req.url()).pathname,path:req.postDataJSON()});
+ });
+ await context.addInitScript(()=>{
+  if(location.pathname.endsWith('/video-mode/'))return;
+  localStorage.setItem('tykho:age','true');
+  localStorage.setItem('tykho:avatar',JSON.stringify({gender:'female'}));
+  localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'mira-2',male:''}}));
+ });
+ const pairing=new URL('?video=1',url);
+ pairing.hash='neural='+code;
+ try{await page.goto(pairing.href);}catch{throw Error('Local game did not open');}
+ const frame=installedFrame(page),call=frame.locator('#call');
+ await expect(call).toHaveAttribute('data-screen','incoming');
+ await expect.poll(()=>new URL(page.url()).hash==='').toBe(true);
+ await frame.getByRole('button',{name:'Відповісти'}).tap();
+ await expect(call).toHaveAttribute('data-pack-version','4');
+ await expect(call).toHaveAttribute('data-audio','playing',{timeout:20000});
+ await expect(frame.locator('#pc')).toBeHidden();
+ await frame.locator('#surface').tap();
+ await frame.locator('#pc').tap();
+ await expect(frame.locator('#pairing')).toBeVisible();
+ expect((await frame.getByLabel('Код із ПК').inputValue())===code).toBe(true);
+ expect(requests.length).toBe(0);
+ await frame.getByRole('button',{name:'Під’єднати',exact:true}).tap();
+ await expect(frame.locator('#state')).toContainText('тестовий режим',{timeout:15000});
+ await expect(call).toHaveAttribute('data-audio','idle',{timeout:16000});
+ await type(frame,'Мене звати Олена.');
+ await expect(frame.locator('#stream')).toHaveAttribute('data-ready','true',{timeout:16000});
+ await expect(frame.locator('#caption')).toContainText('Олено');
+ const stream=await frame.locator('#stream').evaluate(video=>({
+   width:video.videoWidth,height:video.videoHeight,audio:video.srcObject.getAudioTracks().length,
+   video:video.srcObject.getVideoTracks().length,decodedFrames:video.getVideoPlaybackQuality()?.totalVideoFrames,
+ }));
+ expect(stream.audio).toBe(1);expect(stream.video).toBe(1);expect(stream.width).toBeGreaterThan(0);
+ const offer=requests.find(r=>r.route.endsWith('/offer'))?.path;
+ const send=requests.find(r=>r.route.endsWith('/speak'))?.path;
+ expect(offer.character).toBe('mira');
+ expect(offer.sdp.match(/^a=recvonly\s*$/gm)?.length).toBe(2);
+ expect(Object.keys(send).sort()).toEqual(['character','language','sessionId','text','utteranceId']);
+ evidence.pc={kind:'localhost aiortc deterministic fixture',stream,menuExplicit:true,qrNotSent:true,recvonly:true};
+ await shot(page,'chromium-loopback-stub');
+ await context.close();
+}
 try{
+ if(rtcTest){
+  await loopback();
+  await writeFile(path.join(out,'pc-browser.json'),JSON.stringify(evidence,null,2)+'\n');
+  console.log(JSON.stringify(evidence));
+ }else{
  const context=await profile('iPhone 13',12), page=await context.newPage(), requests=[];
  page.on('request',req=>{if(new URL(req.url()).pathname.includes('/video-mode/'))requests.push(req.url());});
  await page.goto(url);
@@ -86,11 +144,16 @@ try{
  await expect(call).toHaveAttribute('data-portrait','mira-2');
  await expect(call).toHaveAttribute('data-screen','incoming');
  await shot(page,'iphone13-incoming');
+ // Give incoming warmup a chance; no rich background clips can load here.
+ await page.waitForTimeout(600);
+ expect(requests.some(uri=>uri.includes('/say-rich-'))).toBe(false);
  // An identical message from the outer window cannot invoke the iframe-only fallback.
  await page.evaluate(()=>window.postMessage({type:'tykho:video-fallback'},location.origin));
  await expect(page.locator(sel.frame)).toBeVisible();
  await frame.getByRole('button',{name:'Відповісти'}).tap();
  await expect(call).toHaveAttribute('data-pack','hd',{timeout:18000});
+ await expect(call).toHaveAttribute('data-pack-version','4');
+ await expect(frame.locator('#pc')).toBeHidden();
  await expect(call).toHaveAttribute('data-audio','playing',{timeout:20000});
  await expect(frame.locator('#caption')).toContainText('Привіт');
  const px=await frame.locator('.film[data-front=true]').first().evaluate(v=>[v.videoWidth,v.videoHeight]);
@@ -98,6 +161,20 @@ try{
  expect(new URL(page.url()).pathname).toBe(prefix);
  await shot(page,'iphone13-video-day');
  await expect(call).toHaveAttribute('data-clip','listen',{timeout:20000});
+ await expect(call).toHaveAttribute('data-audio','idle',{timeout:20000});
+ await frame.locator('#surface').tap();
+ await expect(frame.locator('#pc')).toBeVisible();
+ await frame.locator('#pc').tap();
+ await expect(frame.locator('#pairing')).toBeVisible();
+ await frame.getByLabel('Код із ПК').fill('bad-code');
+ await frame.getByRole('button',{name:'Під’єднати',exact:true}).tap();
+ await expect(frame.locator('#pair-error')).toContainText('Невірний код');
+ await shot(page,'iphone13-pc-menu-pairing');
+ await frame.getByRole('button',{name:'Скасувати',exact:true}).tap();
+ await type(frame,'Я втомилася.');
+ await expect(call).toHaveAttribute('data-reply','cached',{timeout:20000});
+ await expect(call).toHaveAttribute('data-clip','rich-mira-tired-01');
+ await shot(page,'iphone13-v4-cached-line');
  await expect(call).toHaveAttribute('data-audio','idle',{timeout:20000});
  await type(frame,'Скинь фото');
  const selfie=frame.locator('[data-call-photo-peek=selfie]');
@@ -115,7 +192,7 @@ try{
  await await3D(page);
  await page.goto(new URL('?video=1',url).href);
  await expect(installedFrame(page).locator('#call')).toHaveAttribute('data-portrait','mira-2',{timeout:20000});
- evidence.profiles.push({device:'iPhone 13',zeroOptionalRequestsAtDefault:true,explicitSettings:true,face:'mira-2',pixels:px,photo:true,sharedGameMemory:true,queryOverrides:true,parentStillGame:true,forgedParentMessageIgnored:true});
+ evidence.profiles.push({device:'iPhone 13',zeroOptionalRequestsAtDefault:true,explicitSettings:true,face:'mira-2',pixels:px,photo:true,sharedGameMemory:true,queryOverrides:true,parentStillGame:true,forgedParentMessageIgnored:true,packVersion:4,menuOnlyPairing:true,newCachedReply:true,noBackgroundClipsWhileRinging:true});
  await context.close();
 
  const small=await profile('iPhone SE',23), se=await small.newPage();
@@ -129,6 +206,7 @@ try{
  await sf.getByRole('button',{name:'Відповісти'}).tap();
  await expect(sc).toHaveAttribute('data-audio','playing',{timeout:20000});
  await expect(sf.locator('#caption')).toContainText('Не спиться?');
+ await expect(sc).toHaveAttribute('data-pack-version','4');
  const nightSize=await sf.locator('.film[data-front=true]').first().evaluate(v=>[v.videoWidth,v.videoHeight]);
  expect(nightSize).toEqual([720,1280]);
  await shot(se,'iphonese-video-night');
@@ -168,4 +246,5 @@ try{
  await small.close();
  await writeFile(path.join(out,'browser.json'),JSON.stringify(evidence,null,2)+'\n');
  console.log(JSON.stringify(evidence));
+ }
 }finally{await browser.close();server.close();}

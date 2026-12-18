@@ -1,0 +1,22 @@
+{
+  "browser": "Linux WPE WebKit / Playwright iPhone 13 profile",
+  "hardware": false,
+  "evidence": [
+    {
+      "gender": "female",
+      "mid": {
+        "time": 100,
+        "duration": 200,
+        "opacity": 0.5
+      }
+    },
+    {
+      "gender": "male",
+      "mid": {
+        "time": 100,
+        "duration": 200,
+        "opacity": 0.5
+      }
+    }
+  ]
+}

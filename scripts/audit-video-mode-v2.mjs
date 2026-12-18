@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {readdir,readFile,stat} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import {readNeuralManifest} from '../src/ai/neural-pack-v1.js';
+
+const root=resolve(process.argv[2]??'dist'), video=join(root,'video-mode');
+async function size(dir){
+  let bytes=0;
+  for(const entry of await readdir(dir,{withFileTypes:true})){
+    const path=join(dir,entry.name);
+    assert(!entry.isSymbolicLink(),'Pages must not include symlinks: '+path);
+    bytes+=entry.isDirectory()?await size(path):(await stat(path)).size;
+  }
+  return bytes;
+}
+const portraits=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+const counts={}, lines=new Set();
+for(const id of portraits){
+  const dir=join(video,'media-r4','neural-packs','v4',id);
+  const bytes=await readFile(join(dir,'manifest.json'));
+  const pack=readNeuralManifest(JSON.parse(bytes),id,new URL('https://example.test/'),4,bytes.length);
+  const extra=pack.phrases.filter(x=>x.tier==='background');
+  assert.equal(extra.length,30);
+  for(const clip of [...Object.values(pack.assets),...pack.phrases]){
+    const body=await readFile(join(dir,clip.file));
+    assert.equal(body.length,clip.bytes);
+    assert.equal(createHash('sha256').update(body).digest('hex'),clip.sha256);
+    if(clip.text)assert((await stat(join(dir,clip.file.replace(/\.mp4$/,'.m4a')))).size>=1024);
+    if(clip.tier==='background')lines.add(clip.text);
+  }
+  counts[id]=await size(dir);
+}
+assert.equal(lines.size,60);
+assert(!(await readdir(root)).includes('neural-packs'),'Video packs do not belong in the 3D root');
+const sw=await readFile(join(root,'sw.js'),'utf8');
+assert(!/video-mode\/(?:media|index)|neural-packs\/v4/.test(sw),'The 3D worker must not precache v4');
+const bytes=await size(root), videoBytes=await size(video);
+assert(bytes<480_000_000,'Pages release exceeds the internal static budget');
+console.log(JSON.stringify({bytes,videoBytes,packBytes:counts,newLines:lines.size,newClips:portraits.length*30},null,2));

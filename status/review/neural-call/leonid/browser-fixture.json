@@ -1,0 +1,164 @@
+{
+  "browser": "Linux WPE WebKit / Playwright iPhone 13 profile",
+  "hardware": false,
+  "evidence": [
+    {
+      "gender": "female",
+      "hour": 12,
+      "speed": 1,
+      "transition": "0.2s",
+      "dissolve": {
+        "duration": 200,
+        "opacities": [
+          0,
+          1
+        ]
+      },
+      "dissolveSamples": [],
+      "onlinePhases": [
+        {
+          "value": "3d",
+          "at": 1954
+        },
+        {
+          "value": "listen",
+          "at": 2536
+        },
+        {
+          "value": "speak",
+          "at": 5568.000000000001
+        },
+        {
+          "value": "listen",
+          "at": 8362
+        },
+        {
+          "value": "think",
+          "at": 10524
+        },
+        {
+          "value": "3d",
+          "at": 11312
+        },
+        {
+          "value": "think",
+          "at": 12007
+        },
+        {
+          "value": "listen",
+          "at": 12419
+        },
+        {
+          "value": "3d",
+          "at": 13824
+        }
+      ],
+      "offline": true,
+      "offlinePhases": [
+        {
+          "value": "3d",
+          "at": 408.00000000000006
+        },
+        {
+          "value": "listen",
+          "at": 996
+        },
+        {
+          "value": "speak",
+          "at": 1955
+        },
+        {
+          "value": "listen",
+          "at": 4922
+        },
+        {
+          "value": "off",
+          "at": 5743
+        }
+      ],
+      "photo": true,
+      "crop": true,
+      "errors": [],
+      "offlineWarnings": []
+    },
+    {
+      "gender": "male",
+      "hour": 23,
+      "speed": 0.9,
+      "transition": "0.2s",
+      "dissolve": {
+        "duration": 200,
+        "opacities": [
+          0,
+          1
+        ]
+      },
+      "dissolveSamples": [],
+      "onlinePhases": [
+        {
+          "value": "3d",
+          "at": 1775.0000000000002
+        },
+        {
+          "value": "listen",
+          "at": 2517
+        },
+        {
+          "value": "speak",
+          "at": 6073
+        },
+        {
+          "value": "listen",
+          "at": 10671
+        },
+        {
+          "value": "think",
+          "at": 13142
+        },
+        {
+          "value": "3d",
+          "at": 13944
+        },
+        {
+          "value": "think",
+          "at": 14830
+        },
+        {
+          "value": "listen",
+          "at": 15359
+        },
+        {
+          "value": "3d",
+          "at": 17189
+        }
+      ],
+      "offline": true,
+      "offlinePhases": [
+        {
+          "value": "3d",
+          "at": 249
+        },
+        {
+          "value": "listen",
+          "at": 680
+        },
+        {
+          "value": "speak",
+          "at": 1524
+        },
+        {
+          "value": "listen",
+          "at": 6949
+        },
+        {
+          "value": "off",
+          "at": 7943.000000000001
+        }
+      ],
+      "photo": true,
+      "crop": true,
+      "errors": [],
+      "offlineWarnings": []
+    }
+  ]
+}

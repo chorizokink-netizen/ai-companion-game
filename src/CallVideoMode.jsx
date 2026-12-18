@@ -73,7 +73,16 @@ export function EmbeddedVideoCall({url,poster,lang,onFallback,onSettings,paused=
     const receive=event=>{
       if(finished.current)return;
       const type=callVideoMessage(event,frame.current?.contentWindow,url.origin);
-      if(type==='ready'){clearTimeout(timer.current);setReady(true);}
+      if(type==='ready'){
+        clearTimeout(timer.current);setReady(true);
+        // Keep a QR code out of requests, persistent storage, and the iframe
+        // URL. The child stages it and connects only after menu confirmation.
+        const token=location.hash.match(/^#neural=([A-Za-z0-9_-]{24,1536})$/)?.[1];
+        if(token){
+          history.replaceState(history.state,'',location.pathname+location.search);
+          frame.current?.contentWindow?.postMessage({type:'tykho:video-pair-code',code:token},url.origin);
+        }
+      }
       else if(type==='settings')onSettings();
       else if(type==='fallback')fallback();
     };

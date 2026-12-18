@@ -1,0 +1,62 @@
+{
+  "audio": "Piper ONNX on CPU",
+  "video": "generated lip-sync stub",
+  "runs": [
+    {
+      "run": "final-browser-smoke",
+      "browser": "26.0",
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "network": "local",
+      "fallback": "Rocketbox, same call",
+      "media": {
+        "width": 288,
+        "height": 384,
+        "transport": {
+          "audio": {
+            "bytes": 78,
+            "decodedFrames": null
+          },
+          "video": {
+            "bytes": 10095,
+            "decodedFrames": 12
+          }
+        }
+      },
+      "readyMsIncludingAgeGate": 3819,
+      "remoteUtterance": true,
+      "serverSynthesisToPreparedFrameMs": 266,
+      "serverSynthesisToEmittedFrameMs": 361,
+      "signalingRequestToRenderedMarkerMs": 450,
+      "initiallyOffline": "Rocketbox, no successful pairing"
+    },
+    {
+      "run": "independent-integration-smoke",
+      "browser": "26.0",
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "network": "local",
+      "fallback": "Rocketbox, same call",
+      "media": {
+        "width": 288,
+        "height": 384,
+        "transport": {
+          "audio": {
+            "bytes": 90,
+            "decodedFrames": null
+          },
+          "video": {
+            "bytes": 10598,
+            "decodedFrames": 14
+          }
+        }
+      },
+      "readyMsIncludingAgeGate": 3887,
+      "remoteUtterance": true,
+      "serverSynthesisToPreparedFrameMs": 532,
+      "serverSynthesisToEmittedFrameMs": 620,
+      "signalingRequestToRenderedMarkerMs": 910,
+      "initiallyOffline": "Rocketbox, no successful pairing"
+    }
+  ]
+}
