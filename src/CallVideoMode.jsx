@@ -1,7 +1,8 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {X} from 'lucide-react';
-import {videoFaces,callVideoMessage,syncVideoPause} from './call-video-mode.js';
+import {videoFaces,callVideoMessage,callVideoStorage,syncVideoPause} from './call-video-mode.js';
 import {readCallOutput,saveCallOutput} from './call-experience.js';
+import {readVideoHandheld,saveVideoHandheld} from './call-video-handheld.js';
 import './call-video-mode.css';
 
 const copy={
@@ -12,6 +13,8 @@ const words=lang=>copy[lang]??copy.uk;
 
 export function CallVideoOptions({lang,prefs,enabled,gender,blocked,onMode,onFace}){
   const l=words(lang);
+  const storage=callVideoStorage();
+  const [handheld,setHandheld]=useState(()=>readVideoHandheld(storage));
   const missing=enabled&&!prefs.faces[gender];
   return <fieldset className="call-video-options" data-call-video-options>
     <legend>{l.mode}</legend>
@@ -25,6 +28,12 @@ export function CallVideoOptions({lang,prefs,enabled,gender,blocked,onMode,onFac
         {videoFaces[sex].map((face,index)=><option value={face} key={face}>{l[sex==='female'?'mira':'marko']} {index+1}</option>)}
       </select></label>)}
     </div>
+    <label className="call-video-handheld-option">
+      <input type="checkbox" data-call-video-handheld checked={handheld} onChange={event=>{
+        const next=event.target.checked;saveVideoHandheld(storage,next);setHandheld(next);
+      }}/>
+      {lang==='en'?'Handheld motion (video only)':'Рух камери з руки (лише відео)'}
+    </label>
     {missing&&<p role="status">{l.missing}</p>}
     {enabled&&blocked&&<><p role="status">{l.failed}</p><button className="call-video-retry" type="button" data-call-video-retry onClick={()=>onMode(true)}>{l.retry}</button></>}
   </fieldset>;

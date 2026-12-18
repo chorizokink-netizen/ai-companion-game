@@ -12,6 +12,8 @@ import {startIncomingRing} from '../../src/incoming-call.js';
 import {isNightCall} from '../../src/night-call.js';
 import {captionsOn,isCallMuted,readCallOutput,saveCallOutput} from '../../src/call-experience.js';
 import {embeddedGame} from './game-embed.js';
+import {readVideoHandheld,selfieOrder,videoHandheldKey,videoSelfieFiles} from '../../src/call-video-handheld.js';
+import {callVideoStorage} from '../../src/call-video-mode.js';
 
 const $=id=>document.getElementById(id);
 const base=new URL('./',location.href);
@@ -57,9 +59,25 @@ if(!game.enabled&&location.hash.startsWith('#neural=')){
 const service=navigator.serviceWorker?.register('./offline.js',{updateViaCache:'none'}).catch(()=>null);
 const videos=[...document.querySelectorAll('video.film:not(#stream)')];
 const stream=$('stream');
+const callMedia=$('call');
+const lastSelfies=new Map();
+function syncHandheld(){
+  callMedia.dataset.videoHandheld=readVideoHandheld(callVideoStorage())?'on':'off';
+  callMedia.dataset.cameraPaused=String(document.hidden||gamePaused);
+}
+if(game.enabled){
+  const shift=document.createElement('div'),drift=document.createElement('div');
+  shift.id='video-camera-shift';drift.id='video-camera-drift';
+  shift.setAttribute('aria-hidden','true');
+  callMedia.prepend(shift);shift.append(drift);
+  drift.append($('poster'),...videos,stream,$('mouth-motion'));
+  syncHandheld();
+  addEventListener('storage',event=>{if(event.key===videoHandheldKey||event.key===null)syncHandheld();});
+}
+
 const frontVideo=()=>videos.find(v=>v.dataset.front==='true'&&v.dataset.ready==='true');
 const photos=createPreviewPhotos({call:$('call'),menu:document.querySelector('#controls .bottom'),
-  hideMenu:()=>menu(false),getSession:()=>session,getVideo:()=>stream.dataset.ready==='true'?stream:frontVideo()});
+  hideMenu:()=>menu(false),getSession:()=>session,getVideo:()=>stream.dataset.ready==='true'?stream:frontVideo(),getSelfie:game.enabled?gameSelfie:null});
 photos.bindLongPress($('surface'),text=>{if(session){primeVoiceContext();void reply(session,text);}});
 function status(text){$('state').textContent=text;}
 function setScreen(screen){
@@ -87,6 +105,30 @@ async function cached(url,{type,bytes,hash,signal}={}){
   }
   await store?.put(url,r.clone()).catch(()=>{});
   return r;
+}
+const selfieUrl=path=>new URL(path,base).href;
+async function gameSelfie(s,signal){
+  const files=videoSelfieFiles(s.id);
+  for(const index of selfieOrder(files.length,lastSelfies.get(s.id)??-1)){
+    if(signal?.aborted||session!==s)return null;
+    try{
+      const response=await cached(selfieUrl(files[index]),{signal});
+      const blob=await response.blob();
+      if(blob.type!=='image/jpeg'||blob.size<1024||blob.size>140_000)continue;
+      if(signal?.aborted||session!==s)return null;
+      lastSelfies.set(s.id,index);
+      return blob;
+    }catch{}
+  }
+  return null;
+}
+async function warmSelfies(s){
+  if(!game.enabled||navigator.connection?.saveData)return;
+  await s.firstFrame;
+  for(const file of videoSelfieFiles(s.id)){
+    if(session!==s||s.abort.signal.aborted)return;
+    await cached(selfieUrl(file),{signal:s.abort.signal}).catch(()=>{});
+  }
 }
 function clipReady(s,clip){
   if(!s.blobs.has(clip.url)){
@@ -349,7 +391,7 @@ function choose(id){
     $('call').dataset.motionSource=clip.source??'inal';
     s.markFirstFrame();
   }});
-  session=s;$('poster').src=poster(id);$('ring-name').textContent=$('call-name').textContent=names(id);
+  session=s;void warmSelfies(s);$('poster').src=poster(id);$('ring-name').textContent=$('call-name').textContent=names(id);
   $('call').dataset.portrait=id;$('call').dataset.callLight=s.night?'night':'normal';setScreen('incoming');
   s.ring=startIncomingRing();
   s.mic=previewMic({onState:micState,onWords:text=>reply(s,text),shouldIgnore:text=>s.playing||s.photoBusy||photos.isOpen()||$('memory-panel').open||performance.now()<(s.quietUntil??0)||!$('say').hidden||$('pairing').open||Boolean(text&&s.lastSpoken&&ntext(text)===ntext(s.lastSpoken))});
@@ -456,7 +498,7 @@ function suspendMic(reason,suspend){
     s.resumeMic=false;s.mic.start();
   }
 }
-document.addEventListener('visibilitychange',()=>suspendMic('hidden',document.hidden));
+document.addEventListener('visibilitychange',()=>{suspendMic('hidden',document.hidden);if(game.enabled)syncHandheld();});
 if(game.enabled)addEventListener('message',event=>{
   if(event.origin!==location.origin||event.source!==window.parent)return;
   if(event.data?.type==='tykho:video-pair-code'){
@@ -466,7 +508,7 @@ if(game.enabled)addEventListener('message',event=>{
   if(event.data?.type==='tykho:video-pause')gamePaused=true;
   else if(event.data?.type==='tykho:video-resume'){gamePaused=false;syncGameOutput();}
   else return;
-  suspendMic('parent',gamePaused);
+  syncHandheld();suspendMic('parent',gamePaused);
 });
 addEventListener('pagehide',()=>{stop();photos.reset();});
 addEventListener('pageshow',e=>{
