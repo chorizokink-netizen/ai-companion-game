@@ -149,7 +149,7 @@ def main():
     if args.report:
         args.report.parent.mkdir(parents=True,exist_ok=True)
         with args.report.open('w',newline='') as handle:
-            table=csv.writer(handle)
+            table=csv.writer(handle,lineterminator="\n")
             table.writerow(['portrait','photos','minCosine','meanCosine','maxBytes'])
             for portrait in refs:
                 rows=[proof for proof in approved.values() if proof['look']==portrait]

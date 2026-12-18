@@ -119,9 +119,11 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
     return details;
   }
   function appendCredit(where,photo,linked=false){const el=credit(photo,linked);if(el)where.append(el);}
-  function image(photo,withAlt=true){
-    const pic=make('img');pic.alt=withAlt?title(photo):'';pic.draggable=false;
-    pic.referrerPolicy='no-referrer';pic.src=photo.src;pic.onerror=()=>remove(photo.id);return pic;
+  function image(photo,withAlt=true,loaded=null){
+    const pic=loaded??make('img');pic.alt=withAlt?title(photo):'';pic.draggable=false;
+    pic.referrerPolicy='no-referrer';pic.onerror=()=>remove(photo.id);
+    if(!loaded)pic.src=photo.src;
+    return pic;
   }
   function remove(id){
     const photo=items.find(item=>item.id===id);
@@ -137,10 +139,10 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
     clearTimeout(timer);peek=null;panel.hidden=true;panel.replaceChildren();
     delete panel.dataset.callPhotoPeek;
   }
-  function showPeek(photo){
+  function showPeek(photo,loaded){
     hidePeek();peek=photo;
     const tile=button('',()=>open(photo.id),label.open+': '+title(photo));
-    tile.append(image(photo));panel.replaceChildren(tile);appendCredit(panel,photo);
+    tile.append(image(photo,true,loaded));panel.replaceChildren(tile);appendCredit(panel,photo);
     panel.dataset.callPhotoPeek=photo.key;
     panel.hidden=false;timer=setTimeout(hidePeek,PHOTO_PEEK_MS);
   }
@@ -224,11 +226,11 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
       if(!result?.blob&&!result?.bytes)return intent.ask?line('fail'):null;
       src=result.bytes?cachedSelfieImage(result.bytes):URL.createObjectURL(result.blob);
       const timeout=AbortSignal.timeout(2500);
-      await loadPhoto(src,signal?AbortSignal.any([signal,timeout]):timeout);
+      const loaded=await loadPhoto(src,signal?AbortSignal.any([signal,timeout]):timeout);
       if(!valid())return null;
       const shot={id:++serial,key:intent.key,...result.credit,src};
       src=null;last=now();items.push(shot);
-      hideMenu();archiveLabel();showPeek(shot);result.onShown?.();
+      hideMenu();archiveLabel();showPeek(shot,loaded);result.onShown?.();
       return line(intent.key);
     }catch{return valid()&&intent.ask?line('fail'):null;}
     finally{

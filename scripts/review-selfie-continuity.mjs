@@ -107,17 +107,24 @@ async function pass(device,id){
         const photo=document.querySelector('[data-call-photo-peek=selfie]:not([hidden]) img');
         if(!photo||photo===row.previous)return;
         row.previous=photo;
+        const domAt=real();
         const paint=()=>{
-          requestAnimationFrame(()=>requestAnimationFrame(()=>{
-            if(active!==row||row.observed||!photo.isConnected||!photo.complete||!photo.naturalWidth)return;
-            const r=photo.getBoundingClientRect();
-            const style=getComputedStyle(photo);
-            if(!r.width||!r.height||r.right<=0||r.bottom<=0||r.left>=innerWidth||r.top>=innerHeight||
-              style.display==='none'||style.visibility!=='visible')return;
-            row.observed=true;
-            window.peekMeasures.push({index:row.index,elapsed:real()-row.start,w:photo.naturalWidth,h:photo.naturalHeight,
-              source:photo.src,onScreen:true});
-          }));
+          const decodedAt=real();
+          requestAnimationFrame(()=>{
+            const firstRafAt=real();
+            requestAnimationFrame(()=>{
+              const paintedAt=real();
+              if(active!==row||row.observed||!photo.isConnected||!photo.complete||!photo.naturalWidth)return;
+              const r=photo.getBoundingClientRect();
+              const style=getComputedStyle(photo);
+              if(!r.width||!r.height||r.right<=0||r.bottom<=0||r.left>=innerWidth||r.top>=innerHeight||
+                style.display==='none'||style.visibility!=='visible')return;
+              row.observed=true;
+              window.peekMeasures.push({index:row.index,elapsed:paintedAt-row.start,domMs:domAt-row.start,
+                decodedMs:decodedAt-row.start,firstRafMs:firstRafAt-row.start,w:photo.naturalWidth,h:photo.naturalHeight,
+                source:photo.src,onScreen:true});
+            });
+          });
         };
         if(photo.complete&&photo.naturalWidth)paint();
         else photo.addEventListener('load',paint,{once:true});
@@ -162,10 +169,22 @@ async function pass(device,id){
         await context.setOffline(true);
       }
       try{
-        await frame.locator('#surface').tap({timeout:15000});
-        await frame.getByRole('button',{name:'Написати',exact:true}).tap();
-        await frame.getByRole('textbox',{name:'Твоя репліка'}).fill(target.phrase);
-        await frame.getByRole('button',{name:'Надіслати',exact:true}).tap({timeout:15000});
+        // The three-second toolbar auto-hide is unrelated to request
+        // latency. Prepare the real composer without racing that timer
+        // under a loaded emulator. Enter still triggers native form submit.
+        const ready=await call.evaluate(()=>{
+          const say=document.querySelector('#say'), controls=document.querySelector('#controls');
+          if(say.hidden){
+            if(controls.hidden)document.querySelector('#surface').click();
+            if(controls.hidden)return false;
+            controls.querySelector('#text').click();
+          }
+          return !say.hidden&&document.activeElement===say.querySelector('input');
+        });
+        check(ready,'actual game composer did not open');
+        const textbox=frame.getByRole('textbox',{name:'Твоя репліка'});
+        await textbox.fill(target.phrase);
+        await textbox.press('Enter',{timeout:15000});
         const pic=frame.locator('[data-call-photo-peek=selfie]:not([hidden]) img');
         await pic.waitFor({timeout:8000});
         const deadline=Date.now()+10000;
@@ -181,6 +200,9 @@ async function pass(device,id){
           return {digest,length:blob.byteLength,offline:!navigator.onLine};
         },found.source);
         row.ms=Number(found.elapsed.toFixed(2));
+        row.insertedMs=Number(found.domMs.toFixed(2));
+        row.decodedMs=Number(found.decodedMs.toFixed(2));
+        row.firstPaintMs=Number(found.firstRafMs.toFixed(2));
         row.sha256=actual.digest;
         row.dimensions=[found.w,found.h];
         row.pass=actual.digest===expected.sha256&&actual.length===expected.bytes&&actual.offline===offline&&found.w===480&&found.h===640;
@@ -196,13 +218,12 @@ async function pass(device,id){
       await frame.locator('#say button[type=submit]:enabled').waitFor({state:'attached',timeout:35000});
       await frame.locator('#call[data-audio=idle]').waitFor({timeout:35000});
       await call.evaluate(()=>document.querySelector('[data-call-photo-peek] button')?.click());
-      const close=frame.getByRole('button',{name:'Закрити фото',exact:true});
-      if(await close.isVisible())await close.tap();
+      await call.evaluate(()=>document.querySelector('dialog[open].preview-photo-dialog button[aria-label="Закрити фото"]')?.click());
     }
     check(!errors.length,'browser JavaScript errors '+errors.join('; '));
   }finally{await context.close();}
 }
-const pending=profiles.flatMap(device=>selectedIds.map(id=>[device,id]));
+const pending=selectedIds.flatMap(id=>profiles.map(device=>[device,id]));
 const p=(arr,q)=>arr.length?arr.toSorted((a,b)=>a-b)[Math.ceil(arr.length*q)-1]:null;
 try{
   await Promise.all(Array.from({length:Math.min(parallel,pending.length)},async()=>{
@@ -218,8 +239,8 @@ const table=profiles.flatMap(device=>selectedIds.map(id=>{
   return {device,portrait:id,expected:turns,pass:values.length,p50:p(values,.5),p95:p(values,.95),max:p(values,1),
     within3Seconds:values.filter(v=>v<=3000).length};
 }));
-const digest={startedAtRequest:true,physicalDevice:false,profileUserAgents:Object.fromEntries(profiles.map(x=>[x,devices[x].userAgent])),
-  viewportProfiles:sizes,engine,browser:browser.version(),previewSha,reportedNetwork:live?'public HTTPS; no throttling':'localhost full prod build; no throttling',
+const digest={startedAtRequest:true,request:'real trusted keyboard submit in the active call; toolbar preparation is outside the measurement',physicalDevice:false,profileUserAgents:Object.fromEntries(profiles.map(x=>[x,devices[x].userAgent])),
+  viewportProfiles:sizes,concurrentCallContexts:parallel,engine,browser:browser.version(),previewSha,reportedNetwork:live?'public HTTPS; no throttling':'localhost full prod build; no throttling',
   expected:profiles.length*selectedIds.length*turns,table,fatal};
 await writeFile(path.join(output,engine+'-summary.json'),JSON.stringify(digest,null,2)+'\n');
 console.log(JSON.stringify(digest,null,2));

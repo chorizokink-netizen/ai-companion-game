@@ -108,19 +108,37 @@ async function cached(url,{type,bytes,hash,signal}={}){
   return r;
 }
 const selfieUrl=path=>new URL(path,base).href;
+async function readSelfieBytes(file,signal){
+  const url=selfieUrl(file);
+  const store=await cache();
+  let response=await store?.match(url);
+  const fromNetwork=!response;
+  if(fromNetwork){
+    if(navigator.onLine===false)return null;
+    const timeout=AbortSignal.timeout(6000);
+    response=await fetch(url,{credentials:'same-origin',redirect:'error',
+      signal:signal?AbortSignal.any([signal,timeout]):timeout});
+  }
+  if(response.status!==200||response.headers.get('content-type')?.split(';',1)[0]!=='image/jpeg')return null;
+  const length=Number(response.headers.get('content-length'));
+  if(length>videoSelfieMaxBytes)return null;
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  if(bytes.length<1024||bytes.length>videoSelfieMaxBytes||signal?.aborted)return null;
+  // A foreground request should not wait for a disk write. Clone the
+  // validated small bytes, not a live network response stream.
+  if(fromNetwork)void store?.put(url,new Response(bytes,{headers:{'content-type':'image/jpeg'}})).catch(()=>{});
+  return bytes;
+}
 async function gameSelfie(s,signal,placeRequest=null){
   for(const next of orderedContinuitySelfies(s.id,s.selfie,placeRequest)){
     if(signal?.aborted||session!==s)return null;
     try{
-      const response=await cached(selfieUrl(next.file),{signal});
-      if(response.headers.get('content-type')?.split(';',1)[0]!=='image/jpeg')continue;
-      // WebKit can read a cached Response as bytes offline, but may reject
-      // I/O on the Blob backed by its cache. Only the small offline stills
-      // take this byte path; online thumbnails still use object URLs.
-      const bytes=navigator.onLine===false?new Uint8Array(await response.arrayBuffer()):null;
-      const blob=bytes?null:await response.blob();
-      const size=bytes?.length??blob.size;
-      if(size<1024||size>videoSelfieMaxBytes||(blob&&blob.type!=='image/jpeg'))continue;
+      const jpeg=await readSelfieBytes(next.file,signal);
+      if(!jpeg)continue;
+      // WebKit rejects some offline Blob URLs from CacheStorage. Give the
+      // renderer bytes offline, an in-memory object URL online.
+      const bytes=navigator.onLine===false?jpeg:null;
+      const blob=bytes?null:new Blob([jpeg],{type:'image/jpeg'});
       if(signal?.aborted||session!==s)return null;
       const onShown=()=>{
         if(session!==s||signal?.aborted)return;
