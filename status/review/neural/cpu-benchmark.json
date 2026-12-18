@@ -1,0 +1,145 @@
+{
+  "engine": "Ampixa TalkingHead via audio.cpp v0.9.8-mr3-acemusic",
+  "mode": "full-utterance CPU demo (not GPU or live inference)",
+  "targetHardwareTested": false,
+  "environment": {
+    "cpu": "AMD EPYC 9V45 cloud instance",
+    "threads": 4,
+    "concurrencyNote": "Processes sometimes overlapped with another render and browser tests; single runs, not a standardized benchmark."
+  },
+  "model": {
+    "repository": "audio-cpp/TalkingHead-GGUF",
+    "revision": "fbf257f22b6d3ea3715eb1ba75a66b9ec255341e",
+    "file": "talkinghead-realtime-f16.gguf",
+    "sha256": "3e4820d531cbbdef210793e4f1e3102372f3299c0bb6633cccad02ff6f6a5219"
+  },
+  "releaseArchiveSha256": "297a5177a19edf9345af5409877c0c91f0b239650959b23fb4ca5ffb6be33b9e",
+  "runs": {
+    "mira-neutral": {
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Woman_1.jpg",
+        "credit": "Owlsmcgee / StyleGAN",
+        "status": "fictional, marked public domain on Commons",
+        "sha256": "5da95df121c02cddb92bbe4b34bd7a0328915e83596f56e49bd8a7e759e21647"
+      },
+      "piper": {
+        "source": "public/voice/greeting-female-day.wav",
+        "excerptSeconds": 2.45,
+        "pcmRate": 16000,
+        "sha256": "c7757ae843d3d711515031bc60511aedf87ae7da345b4029626e8a662cd850e7",
+        "decodedAudioCorrelation": 0.99986,
+        "decodedAudioLagSamples": 0
+      },
+      "controls": {
+        "emotion": "neutral",
+        "headMotion": 0.63,
+        "gesture": {
+          "type": "look_right",
+          "t": 1.1,
+          "dur": 0.8,
+          "amp": 8
+        }
+      },
+      "cpu": {
+        "rawFrames": 62,
+        "elapsedSeconds": 233.505,
+        "rawFramesPerWallSecond": 0.266,
+        "realTimeFactor": 95.31,
+        "includes": "cold CLI loading, neural inference, RGB export, excludes FFmpeg encoding"
+      },
+      "output": {
+        "file": "mira-neutral-cpu.mp4",
+        "sha256": "cb61a71d7f4979b39c93ba7e26777211a556b22660a39b19f4dc4dd2b7bdbf2e",
+        "encodedFrames": 61,
+        "videoFps": 25,
+        "width": 390,
+        "height": 844,
+        "audioSeconds": 2.45
+      }
+    },
+    "marko": {
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Man_2.jpg",
+        "credit": "Owlsmcgee / StyleGAN",
+        "status": "fictional, marked public domain on Commons",
+        "sha256": "b5903dc2cac8fc75b03894f3f4ace66037b2d146eaa7e6b3ea0b263aef153301"
+      },
+      "piper": {
+        "source": "public/voice/greeting-male-day.wav",
+        "excerptSeconds": 2.45,
+        "pcmRate": 16000,
+        "sha256": "a2bad0d1d15b992344d010b32b3e9a0ba39adf9f718cbeec76dcfefe169f9125",
+        "decodedAudioCorrelation": 0.99976,
+        "decodedAudioLagSamples": 0
+      },
+      "controls": {
+        "emotion": "neutral",
+        "headMotion": 0.63,
+        "gesture": {
+          "type": "nod",
+          "t": 0.95,
+          "dur": 0.7,
+          "amp": 5
+        }
+      },
+      "cpu": {
+        "rawFrames": 62,
+        "elapsedSeconds": 235.684,
+        "rawFramesPerWallSecond": 0.263,
+        "realTimeFactor": 96.2,
+        "includes": "cold CLI loading, neural inference, RGB export, excludes FFmpeg encoding"
+      },
+      "output": {
+        "file": "marko-cpu.mp4",
+        "sha256": "b8670d8bf0d38122674700dbd2ce02a956e57c991ef18c56bb7ab1fbdfe4d627",
+        "encodedFrames": 61,
+        "videoFps": 25,
+        "width": 390,
+        "height": 844,
+        "audioSeconds": 2.45
+      }
+    },
+    "mira": {
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:This_Person_Does_Not_Exist_example.jpg",
+        "credit": "StyleGAN2 / Wikimedia Commons",
+        "status": "fictional, marked public domain on Commons",
+        "sha256": "1f2584e6085eb38cccb3c73d787faecb3d106699fb99910aa719cefe1feada89"
+      },
+      "piper": {
+        "source": "public/voice/greeting-female-day.wav",
+        "excerptSeconds": 2.45,
+        "pcmRate": 16000,
+        "sha256": "c7757ae843d3d711515031bc60511aedf87ae7da345b4029626e8a662cd850e7",
+        "decodedAudioCorrelation": 0.99986,
+        "decodedAudioLagSamples": 0
+      },
+      "controls": {
+        "emotion": "happy",
+        "headMotion": 0.63,
+        "gesture": {
+          "type": "look_right",
+          "t": 1.1,
+          "dur": 0.8,
+          "amp": 6
+        }
+      },
+      "cpu": {
+        "rawFrames": 62,
+        "elapsedSeconds": 196.876,
+        "rawFramesPerWallSecond": 0.315,
+        "realTimeFactor": 80.36,
+        "includes": "cold CLI loading, neural inference, RGB export, excludes FFmpeg encoding"
+      },
+      "output": {
+        "file": "mira-cpu.mp4",
+        "sha256": "9b644fbdb8a986b9c8c57144879f5a937b02f47e1cc00ee0c5a20cc594b85a37",
+        "encodedFrames": 61,
+        "videoFps": 25,
+        "width": 390,
+        "height": 844,
+        "audioSeconds": 2.45
+      }
+    }
+  }
+}

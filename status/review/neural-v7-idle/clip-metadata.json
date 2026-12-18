@@ -1,0 +1,26 @@
+{
+  "mira-1-day": {
+    "file": "mira-1-day-20s.mp4",
+    "duration": 20.0,
+    "frames": 500,
+    "daylight": "day",
+    "cutFrame": 266,
+    "speechFirstFrame": 318,
+    "audioPeak": 0.827,
+    "sha256": "cea4d411c8dae9c09b7d0f76bbc49ab76fa2e4ff9a7d616434a09025faf96e7f",
+    "bytes": 515733,
+    "sourceSpeechSha256": "5c5aec4c44f7ba626f73947fa632fd73741d51aad1998e890cc2bfa8e25e3ef9"
+  },
+  "marko-2-night": {
+    "file": "marko-2-night-20s.mp4",
+    "duration": 20.0,
+    "frames": 500,
+    "daylight": "night",
+    "cutFrame": 191,
+    "speechFirstFrame": 243,
+    "audioPeak": 0.7946,
+    "sha256": "8ad7cdc76a718ec428f6f72e60413eaa0dc459557e29de5d4d9c5971c297018b",
+    "bytes": 400813,
+    "sourceSpeechSha256": "3ca67b34c49fe3d3e6704e08d78859c281ce24fce815e1c15c706b2248961b1d"
+  }
+}

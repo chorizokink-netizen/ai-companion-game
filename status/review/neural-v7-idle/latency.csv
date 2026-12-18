@@ -1,0 +1,7 @@
+portrait,cold_listen_ms,reaction_min_ms,reaction_median_ms,reaction_max_ms,speech_min_ms,speech_median_ms,speech_max_ms,listen_return_min_ms,listen_return_median_ms,listen_return_max_ms
+mira-1,457,1151.5,1394.7,2022.5,66.6,82.6,104.8,172.1,442.3,453.6
+mira-2,476,364.1,430.9,1565.9,67.4,88.7,103.9,498.7,526.4,899.9
+mira-3,234.2,273.5,1917.1,1983.4,74.8,85.4,117.7,127.2,340.6,698.8
+marko-1,256.1,176.2,648.4,653.0,73.2,84.9,91.8,234.7,520.8,703.9
+marko-2,270.3,266.1,297.7,1123.7,69.3,73.8,90.1,284.6,403.5,581.7
+marko-3,232.1,208.1,254.7,625.2,65.6,76.0,90.6,200.6,573.8,578.0

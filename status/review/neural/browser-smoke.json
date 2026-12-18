@@ -1,0 +1,95 @@
+{
+  "browser": "Playwright WebKit WPE, iPhone 13 viewport profile",
+  "fixture": "Local TLS, H.264/AAC synthetic transport, not neural animation",
+  "cast": "Mira",
+  "idleState": {
+    "width": 240,
+    "currentTime": 0.167183361,
+    "muted": true
+  },
+  "clip": {
+    "width": 240,
+    "currentTime": 0.073756861,
+    "muted": true,
+    "volume": 0,
+    "audioTracks": [
+      true
+    ]
+  },
+  "visual": true,
+  "failedBack": true,
+  "voiceClock": 4,
+  "errors": [],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/sessions",
+      "body": {
+        "avatar": "mira"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/sessions/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/audio",
+      "body": "RIFF WAVE"
+    }
+  ],
+  "responses": [
+    {
+      "status": 201,
+      "path": "/sessions"
+    },
+    {
+      "status": 200,
+      "path": "/sessions/:id"
+    },
+    {
+      "status": 200,
+      "path": "/idle.m3u8"
+    },
+    {
+      "status": 200,
+      "path": "/idle0.ts"
+    },
+    {
+      "status": 200,
+      "path": "/idle1.ts"
+    },
+    {
+      "status": 200,
+      "path": "/idle2.ts"
+    },
+    {
+      "status": 201,
+      "path": "/sessions/:id/audio"
+    },
+    {
+      "status": 200,
+      "path": "/reply.m3u8"
+    },
+    {
+      "status": 200,
+      "path": "/idle0.ts"
+    },
+    {
+      "status": 200,
+      "path": "/idle1.ts"
+    },
+    {
+      "status": 200,
+      "path": "/idle2.ts"
+    }
+  ],
+  "test": "Built-game entry point: configure, redial, render idle, type a reply, decode speech, take TLS listener down, confirm the visible Rocketbox fallback",
+  "clientPatchSHA256": "9c8a96613f3aa853d478cf37cabbe4f58dbaee8abd83ce1fb15288472ffd4b6b",
+  "tlsSocketActuallyClosed": true,
+  "networkErrorObserved": "Connection refused",
+  "allNeuralLayersHiddenAfterLoss": true,
+  "localWavClockMarkObservedDuringReply": true,
+  "physicalIPhoneAndRealNeuralLatencyNotMeasured": true,
+  "notes": "H.264/AAC synthetic fixture verifies the browser integration only. Servo/unit tests verify matching PCM offset and the guard for late frames."
+}

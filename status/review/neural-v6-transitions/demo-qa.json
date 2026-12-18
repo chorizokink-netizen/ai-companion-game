@@ -1,0 +1,126 @@
+{
+  "mira-1-day-10s.mp4": {
+    "durationMs": 10000,
+    "cutFrames": [
+      75,
+      140,
+      180
+    ],
+    "cutTimesSeconds": [
+      3.0,
+      5.6,
+      7.2
+    ],
+    "states": [
+      "listen",
+      "quiet-laugh",
+      "say-how-day",
+      "listen"
+    ],
+    "assetSource": "inputs/inal-v4/mira-1/say-how-day.mp4",
+    "observedCuts": [
+      {
+        "pose_deg": 0.95767,
+        "eye_pos_pct_IOD": 3.57866,
+        "gaze_pct_eye_width": 0.44958,
+        "y_face_8bit": 2.97196,
+        "y_frame_8bit": 1.59677,
+        "center_pct_frame": 0.5627,
+        "yaw_signed_deg": 0.05345,
+        "pitch_signed_deg": 0.94456,
+        "roll_signed_deg": 0.14859,
+        "blink_delta": 0.01674,
+        "severity": 0.89467
+      },
+      {
+        "pose_deg": 0.10339,
+        "eye_pos_pct_IOD": 1.90177,
+        "gaze_pct_eye_width": 1.95918,
+        "y_face_8bit": 0.9059,
+        "y_frame_8bit": 1.13951,
+        "center_pct_frame": 0.20682,
+        "yaw_signed_deg": -0.01862,
+        "pitch_signed_deg": -0.08285,
+        "roll_signed_deg": -0.05899,
+        "blink_delta": 0.01362,
+        "severity": 0.47544
+      },
+      {
+        "pose_deg": 0.22756,
+        "eye_pos_pct_IOD": 1.45117,
+        "gaze_pct_eye_width": 1.01327,
+        "y_face_8bit": 0.16038,
+        "y_frame_8bit": 0.38335,
+        "center_pct_frame": 0.15107,
+        "yaw_signed_deg": 0.09549,
+        "pitch_signed_deg": -0.19318,
+        "roll_signed_deg": 0.07313,
+        "blink_delta": 0.02807,
+        "severity": 0.36279
+      }
+    ],
+    "speechAudio": "unaltered source samples in demo; main/production not overwritten"
+  },
+  "marko-2-night-10s.mp4": {
+    "durationMs": 10000,
+    "cutFrames": [
+      65,
+      126,
+      159
+    ],
+    "cutTimesSeconds": [
+      2.6,
+      5.04,
+      6.36
+    ],
+    "states": [
+      "listen",
+      "surprise",
+      "say-good",
+      "listen"
+    ],
+    "assetSource": "inputs/inal-v4/marko-2/say-good.mp4",
+    "observedCuts": [
+      {
+        "pose_deg": 0.17337,
+        "eye_pos_pct_IOD": 0.24405,
+        "gaze_pct_eye_width": 0.4275,
+        "y_face_8bit": 1.01969,
+        "y_frame_8bit": 0.97151,
+        "center_pct_frame": 0.02467,
+        "yaw_signed_deg": -0.13418,
+        "pitch_signed_deg": 0.10326,
+        "roll_signed_deg": -0.03727,
+        "blink_delta": 0.00912,
+        "severity": 0.10197
+      },
+      {
+        "pose_deg": 0.26153,
+        "eye_pos_pct_IOD": 1.81429,
+        "gaze_pct_eye_width": 1.15352,
+        "y_face_8bit": 0.81278,
+        "y_frame_8bit": 0.1069,
+        "center_pct_frame": 0.23631,
+        "yaw_signed_deg": 0.1112,
+        "pitch_signed_deg": -0.12157,
+        "roll_signed_deg": -0.2031,
+        "blink_delta": 0.0083,
+        "severity": 0.45357
+      },
+      {
+        "pose_deg": 0.24306,
+        "eye_pos_pct_IOD": 1.30966,
+        "gaze_pct_eye_width": 0.8653,
+        "y_face_8bit": 1.41032,
+        "y_frame_8bit": 0.83319,
+        "center_pct_frame": 0.16336,
+        "yaw_signed_deg": -0.0662,
+        "pitch_signed_deg": -0.22843,
+        "roll_signed_deg": 0.05017,
+        "blink_delta": 0.01617,
+        "severity": 0.32741
+      }
+    ],
+    "speechAudio": "unaltered source samples in demo; main/production not overwritten"
+  }
+}

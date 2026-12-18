@@ -1,0 +1,2009 @@
+{
+  "clipSet": "Neural-v6 independent listener blink cadences",
+  "clips": {
+    "mira-1-listen.mp4": {
+      "portrait": "mira-1",
+      "light": "day",
+      "file": "mira-1-listen.mp4",
+      "durationMs": 60000,
+      "width": 720,
+      "height": 1280,
+      "fps": 25,
+      "silent": true,
+      "plannedBlinkFrames": [
+        23,
+        162,
+        259,
+        365,
+        466,
+        523,
+        643,
+        730,
+        833,
+        963,
+        1069,
+        1147,
+        1274,
+        1389,
+        1451
+      ],
+      "plannedCyclicGapMs": [
+        5560,
+        3880,
+        4240,
+        4040,
+        2280,
+        4800,
+        3480,
+        4120,
+        5200,
+        4240,
+        3120,
+        5080,
+        4600,
+        2480,
+        2880
+      ],
+      "source": "neural-v5/v4clips/mira-1-listen.mp4",
+      "sourceFirstFrameSha256YUV": "58ac8924e4f6403d7cf2e07214ce893b5f2bbde9ac0fb2c05193021053c068f4",
+      "decodedFirstAndLastFrameSha256YUV": "c549a1453f0184a6c88403e414bd5dc730f43895cea96f51c482c13f58531f2d",
+      "decodedEndpointYMeanErrorVsSourceFirst": 0.8896,
+      "fileSha256": "40e6eeb59b36b88c04422335dc4eee44bda620f0c795f5b1fd587d2a50dd19cb",
+      "bytes": 1489698,
+      "elapsedSeconds": 4.1,
+      "measuredBlinkCount": 15,
+      "measuredBlinksPer60sec": 15,
+      "measuredClosureFrameIndices": [
+        23,
+        161,
+        259,
+        365,
+        465,
+        523,
+        643,
+        730,
+        833,
+        963,
+        1068,
+        1147,
+        1274,
+        1388,
+        1451
+      ],
+      "measuredCyclicGapMs": [
+        5520,
+        3920,
+        4240,
+        4000,
+        2320,
+        4800,
+        3480,
+        4120,
+        5200,
+        4200,
+        3160,
+        5080,
+        4560,
+        2520,
+        2880
+      ],
+      "minGapMs": 2320,
+      "maxGapMs": 5520,
+      "minBilateralApertureReductionPercent": 81.3,
+      "bilateralApertureReductionPercent": [
+        [
+          86.6,
+          83.9
+        ],
+        [
+          88.4,
+          81.8
+        ],
+        [
+          90.1,
+          88.4
+        ],
+        [
+          86.4,
+          82.9
+        ],
+        [
+          87.6,
+          83.4
+        ],
+        [
+          90.1,
+          87.4
+        ],
+        [
+          86.5,
+          85.1
+        ],
+        [
+          86.3,
+          81.3
+        ],
+        [
+          90.9,
+          87.8
+        ],
+        [
+          89.7,
+          85.7
+        ],
+        [
+          86.3,
+          82.2
+        ],
+        [
+          91.3,
+          88.3
+        ],
+        [
+          88.6,
+          83.5
+        ],
+        [
+          84.8,
+          83.0
+        ],
+        [
+          90.3,
+          87.3
+        ]
+      ],
+      "framesEvaluated": 1500,
+      "decodedEyeTemplateRMSEp95": 1.21,
+      "method": "All decoded eye crops matched to the native source frame aperture templates; both eyelids independently confirmed at each closure with Face Landmarker."
+    },
+    "mira-1-night-listen.mp4": {
+      "portrait": "mira-1",
+      "light": "night",
+      "file": "mira-1-night-listen.mp4",
+      "durationMs": 60000,
+      "width": 720,
+      "height": 1280,
+      "fps": 25,
+      "silent": true,
+      "plannedBlinkFrames": [
+        33,
+        114,
+        172,
+        244,
+        355,
+        426,
+        499,
+        595,
+        676,
+        766,
+        872,
+        950,
+        1043,
+        1140,
+        1200,
+        1287,
+        1380,
+        1459
+      ],
+      "plannedCyclicGapMs": [
+        3240,
+        2320,
+        2880,
+        4440,
+        2840,
+        2920,
+        3840,
+        3240,
+        3600,
+        4240,
+        3120,
+        3720,
+        3880,
+        2400,
+        3480,
+        3720,
+        3160,
+        2960
+      ],
+      "source": "neural-v5c/publish/clips/mira-1-night-listen.mp4",
+      "sourceFirstFrameSha256YUV": "46d6cf41ddbed3698ffa0b4beed8b4234ae9c673f5f84f2ef0338ae1bea8182f",
+      "decodedFirstAndLastFrameSha256YUV": "bb5156ac00d5e154d6c36326ad6866d8c3b60885fabcf69fe8153c23e79c7def",
+      "decodedEndpointYMeanErrorVsSourceFirst": 0.7998,
+      "fileSha256": "d7879d90bd3b2096e73ec638272d420013e0382e83a315f32427a557a004bab6",
+      "bytes": 966743,
+      "elapsedSeconds": 4.1,
+      "measuredBlinkCount": 18,
+      "measuredBlinksPer60sec": 18,
+      "measuredClosureFrameIndices": [
+        33,
+        114,
+        172,
+        244,
+        354,
+        426,
+        499,
+        595,
+        676,
+        766,
+        871,
+        950,
+        1043,
+        1140,
+        1200,
+        1287,
+        1379,
+        1459
+      ],
+      "measuredCyclicGapMs": [
+        3240,
+        2320,
+        2880,
+        4400,
+        2880,
+        2920,
+        3840,
+        3240,
+        3600,
+        4200,
+        3160,
+        3720,
+        3880,
+        2400,
+        3480,
+        3680,
+        3200,
+        2960
+      ],
+      "minGapMs": 2320,
+      "maxGapMs": 4400,
+      "minBilateralApertureReductionPercent": 82.6,
+      "bilateralApertureReductionPercent": [
+        [
+          95.2,
+          92.2
+        ],
+        [
+          90.1,
+          89.6
+        ],
+        [
+          90.2,
+          93.3
+        ],
+        [
+          93.2,
+          92.1
+        ],
+        [
+          91.5,
+          87.6
+        ],
+        [
+          88.0,
+          90.9
+        ],
+        [
+          93.7,
+          94.7
+        ],
+        [
+          88.7,
+          82.6
+        ],
+        [
+          92.5,
+          92.1
+        ],
+        [
+          90.7,
+          92.0
+        ],
+        [
+          89.2,
+          87.3
+        ],
+        [
+          89.1,
+          90.4
+        ],
+        [
+          93.5,
+          91.3
+        ],
+        [
+          85.3,
+          85.3
+        ],
+        [
+          89.9,
+          92.9
+        ],
+        [
+          88.4,
+          91.0
+        ],
+        [
+          89.9,
+          84.6
+        ],
+        [
+          89.5,
+          89.1
+        ]
+      ],
+      "framesEvaluated": 1500,
+      "decodedEyeTemplateRMSEp95": 1.169,
+      "method": "All decoded eye crops matched to the native source frame aperture templates; both eyelids independently confirmed at each closure with Face Landmarker."
+    },
+    "mira-2-listen.mp4": {
+      "portrait": "mira-2",
+      "light": "day",
+      "file": "mira-2-listen.mp4",
+      "durationMs": 60000,
+      "width": 720,
+      "height": 1280,
+      "fps": 25,
+      "silent": true,
+      "plannedBlinkFrames": [
+        45,
+        141,
+        219,
+        307,
+        387,
+        457,
+        543,
+        647,
+        708,
+        806,
+        909,
+        966,
+        1051,
+        1152,
+        1212,
+        1316,
+        1398,
+        1454
+      ],
+      "plannedCyclicGapMs": [
+        3840,
+        3120,
+        3520,
+        3200,
+        2800,
+        3440,
+        4160,
+        2440,
+        3920,
+        4120,
+        2280,
+        3400,
+        4040,
+        2400,
+        4160,
+        3280,
+        2240,
+        3640
+      ],
+      "source": "neural-v5/v4clips/mira-2-listen.mp4",
+      "sourceFirstFrameSha256YUV": "dbfb7961fd328e79a99ddec49f970ccb2baf7068b3035cc2724df9c0dfb15e9d",
+      "decodedFirstAndLastFrameSha256YUV": "4d19c28bc16c56237837499f6030e4e1389f1a5ba0915b7c5e19ea854a08a38b",
+      "decodedEndpointYMeanErrorVsSourceFirst": 1.0541,
+      "fileSha256": "548906fc6995d5c4be94e93cdef36ec9de9b656a269c439424b53e3a4d4785ea",
+      "bytes": 2324678,
+      "elapsedSeconds": 4.4,
+      "measuredBlinkCount": 18,
+      "measuredBlinksPer60sec": 18,
+      "measuredClosureFrameIndices": [
+        45,
+        140,
+        219,
+        307,
+        387,
+        457,
+        543,
+        647,
+        708,
+        806,
+        909,
+        966,
+        1051,
+        1152,
+        1212,
+        1316,
+        1398,
+        1454
+      ],
+      "measuredCyclicGapMs": [
+        3800,
+        3160,
+        3520,
+        3200,
+        2800,
+        3440,
+        4160,
+        2440,
+        3920,
+        4120,
+        2280,
+        3400,
+        4040,
+        2400,
+        4160,
+        3280,
+        2240,
+        3640
+      ],
+      "minGapMs": 2240,
+      "maxGapMs": 4160,
+      "minBilateralApertureReductionPercent": 86.2,
+      "bilateralApertureReductionPercent": [
+        [
+          94.6,
+          97.1
+        ],
+        [
+          87.5,
+          99.7
+        ],
+        [
+          98.0,
+          96.1
+        ],
+        [
+          95.5,
+          95.4
+        ],
+        [
+          89.8,
+          99.5
+        ],
+        [
+          99.2,
+          93.3
+        ],
+        [
+          95.1,
+          95.3
+        ],
+        [
+          88.4,
+          99.7
+        ],
+        [
+          97.1,
+          98.3
+        ],
+        [
+          96.2,
+          95.6
+        ],
+        [
+          86.2,
+          98.7
+        ],
+        [
+          97.0,
+          95.7
+        ],
+        [
+          94.8,
+          95.5
+        ],
+        [
+          88.4,
+          98.9
+        ],
+        [
+          98.4,
+          96.0
+        ],
+        [
+          95.1,
+          95.3
+        ],
+        [
+          88.2,
+          99.1
+        ],
+        [
+          96.1,
+          96.5
+        ]
+      ],
+      "framesEvaluated": 1500,
+      "decodedEyeTemplateRMSEp95": 1.218,
+      "method": "All decoded eye crops matched to the native source frame aperture templates; both eyelids independently confirmed at each closure with Face Landmarker."
+    },
+    "mira-2-night-listen.mp4": {
+      "portrait": "mira-2",
+      "light": "night",
+      "file": "mira-2-night-listen.mp4",
+      "durationMs": 60000,
+      "width": 720,
+      "height": 1280,
+      "fps": 25,
+      "silent": true,
+      "plannedBlinkFrames": [
+        49,
+        189,
+        277,
+        400,
+        503,
+        573,
+        664,
+        776,
+        845,
+        931,
+        1042,
+        1136,
+        1261,
+        1387,
+        1456
+      ],
+      "plannedCyclicGapMs": [
+        5600,
+        3520,
+        4920,
+        4120,
+        2800,
+        3640,
+        4480,
+        2760,
+        3440,
+        4440,
+        3760,
+        5000,
+        5040,
+        2760,
+        3720
+      ],
+      "source": "neural-v5c/publish/clips/mira-2-night-listen.mp4",
+      "sourceFirstFrameSha256YUV": "96481738dbab2d358c35cf3881cbc091d8e5ff5d3a612201a1749a30f8d4eadf",
+      "decodedFirstAndLastFrameSha256YUV": "abb93e4f9763c087d82a73abb48639fc411611ff293fdcfb750c69c77a7ba65e",
+      "decodedEndpointYMeanErrorVsSourceFirst": 0.9535,
+      "fileSha256": "8a5501e4c14314b59c373b619c737543d0ebf4571b4632a6c26dc3d64be85189",
+      "bytes": 1206581,
+      "elapsedSeconds": 3.4,
+      "measuredBlinkCount": 15,
+      "measuredBlinksPer60sec": 15,
+      "measuredClosureFrameIndices": [
+        49,
+        189,
+        277,
+        400,
+        503,
+        573,
+        664,
+        776,
+        845,
+        931,
+        1042,
+        1136,
+        1261,
+        1386,
+        1456
+      ],
+      "measuredCyclicGapMs": [
+        5600,
+        3520,
+        4920,
+        4120,
+        2800,
+        3640,
+        4480,
+        2760,
+        3440,
+        4440,
+        3760,
+        5000,
+        5000,
+        2800,
+        3720
+      ],
+      "minGapMs": 2760,
+      "maxGapMs": 5600,
+      "minBilateralApertureReductionPercent": 86.1,
+      "bilateralApertureReductionPercent": [
+        [
+          94.2,
+          95.7
+        ],
+        [
+          89.5,
+          95.6
+        ],
+        [
+          96.5,
+          100.0
+        ],
+        [
+          95.9,
+          97.6
+        ],
+        [
+          92.1,
+          97.8
+        ],
+        [
+          99.0,
+          96.1
+        ],
+        [
+          96.4,
+          96.9
+        ],
+        [
+          94.2,
+          99.8
+        ],
+        [
+          98.0,
+          98.5
+        ],
+        [
+          96.0,
+          96.6
+        ],
+        [
+          86.1,
+          92.4
+        ],
+        [
+          99.6,
+          99.7
+        ],
+        [
+          96.0,
+          94.7
+        ],
+        [
+          87.2,
+          97.1
+        ],
+        [
+          97.9,
+          97.6
+        ]
+      ],
+      "framesEvaluated": 1500,
+      "decodedEyeTemplateRMSEp95": 1.202,
+      "method": "All decoded eye crops matched to the native source frame aperture templates; both eyelids independently confirmed at each closure with Face Landmarker."
+    },
+    "mira-3-listen.mp4": {
+      "portrait": "mira-3",
+      "light": "day",
+      "file": "mira-3-listen.mp4",
+      "durationMs": 60000,
+      "width": 720,
+      "height": 1280,
+      "fps": 25,
+      "silent": true,
+      "plannedBlinkFrames": [
+        38,
+        176,
+        256,
+        351,
+        473,
+        564,
+        680,
+        779,
+        873,
+        997,
+        1091,
+        1154,
+        1259,
+        1357,
+        1428
+      ],
+      "plannedCyclicGapMs": [
+        5520,
+        3200,
+        3800,
+        4880,
+        3640,
+        4640,
+        3960,
+        3760,
+        4960,
+        3760,
+        2520,
+        4200,
+        3920,
+        2840,
+        4400
+      ],
+      "source": "neural-v5/v4clips/mira-3-listen.mp4",
+      "sourceFirstFrameSha256YUV": "0ce57787ea35accd3dbae6a267d18b13e2648d43d9c029c2d9290c9a8bf9162a",
+      "decodedFirstAndLastFrameSha256YUV": "37beab27355a64518fa4b6ee17c932c1ba40a38e39b518a4836f12320280f292",
+      "decodedEndpointYMeanErrorVsSourceFirst": 0.8151,
+      "fileSha256": "daa7f47cd8c3e9bd166d669d71e6ef387901cd83f66db1dbe7cfa09584da3b06",
+      "bytes": 1064310,
+      "elapsedSeconds": 3.5,
+      "measuredBlinkCount": 15,
+      "measuredBlinksPer60sec": 15,
+      "measuredClosureFrameIndices": [
+        38,
+        176,
+        256,
+        351,
+        472,
+        564,
+        680,
+        778,
+        873,
+        997,
+        1090,
+        1154,
+        1259,
+        1357,
+        1428
+      ],
+      "measuredCyclicGapMs": [
+        5520,
+        3200,
+        3800,
+        4840,
+        3680,
+        4640,
+        3920,
+        3800,
+        4960,
+        3720,
+        2560,
+        4200,
+        3920,
+        2840,
+        4400
+      ],
+      "minGapMs": 2560,
+      "maxGapMs": 5520,
+      "minBilateralApertureReductionPercent": 87.7,
+      "bilateralApertureReductionPercent": [
+        [
+          97.1,
+          97.2
+        ],
+        [
+          97.9,
+          90.3
+        ],
+        [
+          99.1,
+          96.2
+        ],
+        [
+          97.7,
+          97.3
+        ],
+        [
+          96.0,
+          87.7
+        ],
+        [
+          99.1,
+          96.4
+        ],
+        [
+          99.1,
+          95.0
+        ],
+        [
+          96.9,
+          88.3
+        ],
+        [
+          99.4,
+          93.4
+        ],
+        [
+          98.6,
+          95.4
+        ],
+        [
+          96.0,
+          89.4
+        ],
+        [
+          99.0,
+          94.5
+        ],
+        [
+          98.6,
+          97.1
+        ],
+        [
+          95.1,
+          89.1
+        ],
+        [
+          99.1,
+          93.2
+        ]
+      ],
+      "framesEvaluated": 1500,
+      "decodedEyeTemplateRMSEp95": 1.202,
+      "method": "All decoded eye crops matched to the native source frame aperture templates; both eyelids independently confirmed at each closure with Face Landmarker."
+    },
+    "mira-3-night-listen.mp4": {
+      "portrait": "mira-3",
+      "light": "night",
+      "file": "mira-3-night-listen.mp4",
+      "durationMs": 60000,
+      "width": 720,
+      "height": 1280,
+      "fps": 25,
+      "silent": true,
+      "plannedBlinkFrames": [
+        43,
+        140,
+        215,
+        302,
+        381,
+        456,
+        561,
+        656,
+        713,
+        782,
+        883,
+        953,
+        1047,
+        1151,
+        1212,
+        1297,
+        1382,
+        1451
+      ],
+      "plannedCyclicGapMs": [
+        3880,
+        3000,
+        3480,
+        3160,
+        3000,
+        4200,
+        3800,
+        2280,
+        2760,
+        4040,
+        2800,
+        3760,
+        4160,
+        2440,
+        3400,
+        3400,
+        2760,
+        3680
+      ],
+      "source": "neural-v5c/publish/clips/mira-3-night-listen.mp4",
+      "sourceFirstFrameSha256YUV": "310e9470c6b4ce01ab75269e66bb952984537b70feec9f8a6e7ac39b03a34b79",
+      "decodedFirstAndLastFrameSha256YUV": "1ae59baf3756e81861966a8fe9601f27538fdfa960c74293941e7e11016b1c41",
+      "decodedEndpointYMeanErrorVsSourceFirst": 0.748,
+      "fileSha256": "ad760499efefc36c06165867149bd9a780a81625930d6fbc23cb24f7632caae4",
+      "bytes": 652563,
+      "elapsedSeconds": 3.1,
+      "measuredBlinkCount": 18,
+      "measuredBlinksPer60sec": 18,
+      "measuredClosureFrameIndices": [
+        43,
+        140,
+        215,
+        302,
+        380,
+        456,
+        561,
+        655,
+        713,
+        782,
+        883,
+        953,
+        1047,
+        1151,
+        1212,
+        1297,
+        1381,
+        1451
+      ],
+      "measuredCyclicGapMs": [
+        3880,
+        3000,
+        3480,
+        3120,
+        3040,
+        4200,
+        3760,
+        2320,
+        2760,
+        4040,
+        2800,
+        3760,
+        4160,
+        2440,
+        3400,
+        3360,
+        2800,
+        3680
+      ],
+      "minGapMs": 2320,
+      "maxGapMs": 4200,
+      "minBilateralApertureReductionPercent": 90.1,
+      "bilateralApertureReductionPercent": [
+        [
+          96.6,
+          95.9
+        ],
+        [
+          97.9,
+          90.3
+        ],
+        [
+          94.1,
+          95.3
+        ],
+        [
+          94.9,
+          95.1
+        ],
+        [
+          99.5,
+          92.6
+        ],
+        [
+          95.4,
+          95.4
+        ],
+        [
+          94.5,
+          96.4
+        ],
+        [
+          99.8,
+          94.1
+        ],
+        [
+          97.0,
+          94.2
+        ],
+        [
+          94.1,
+          95.2
+        ],
+        [
+          97.5,
+          93.1
+        ],
+        [
+          98.2,
+          92.0
+        ],
+        [
+          96.7,
+          90.1
+        ],
+        [
+          99.5,
+          94.7
+        ],
+        [
+          98.7,
+          92.9
+        ],
+        [
+          95.2,
+          94.6
+        ],
+        [
+          99.7,
+          90.9
+        ],
+        [
+          94.7,
+          97.5
+        ]
+      ],
+      "framesEvaluated": 1500,
+      "decodedEyeTemplateRMSEp95": 1.142,
+      "method": "All decoded eye crops matched to the native source frame aperture templates; both eyelids independently confirmed at each closure with Face Landmarker."
+    },
+    "marko-1-listen.mp4": {
+      "portrait": "marko-1",
+      "light": "day",
+      "file": "marko-1-listen.mp4",
+      "durationMs": 60000,
+      "width": 720,
+      "height": 1280,
+      "fps": 25,
+      "silent": true,
+      "plannedBlinkFrames": [
+        53,
+        153,
+        225,
+        323,
+        405,
+        467,
+        547,
+        653,
+        729,
+        813,
+        916,
+        979,
+        1065,
+        1160,
+        1235,
+        1330,
+        1422,
+        1479
+      ],
+      "plannedCyclicGapMs": [
+        4000,
+        2880,
+        3920,
+        3280,
+        2480,
+        3200,
+        4240,
+        3040,
+        3360,
+        4120,
+        2520,
+        3440,
+        3800,
+        3000,
+        3800,
+        3680,
+        2280,
+        2960
+      ],
+      "source": "neural-v5/v4clips/marko-1-listen.mp4",
+      "sourceFirstFrameSha256YUV": "9e8ad3c9a6ad01fbaa13b26f92f2dc295b8f50144c0579c7086c29b23e9ef778",
+      "decodedFirstAndLastFrameSha256YUV": "dc0186b57b9552088244d48d2fcac45ea43f311d0ca3f74e907f9bbf0f1ab3ad",
+      "decodedEndpointYMeanErrorVsSourceFirst": 0.7859,
+      "fileSha256": "ded10ab2989ca55c53ef1d1cc10b79b4750a85eb636713f078282fb056f49933",
+      "bytes": 1253078,
+      "elapsedSeconds": 9.8,
+      "measuredBlinkCount": 18,
+      "measuredBlinksPer60sec": 18,
+      "measuredClosureFrameIndices": [
+        53,
+        152,
+        225,
+        323,
+        404,
+        467,
+        547,
+        653,
+        729,
+        813,
+        916,
+        979,
+        1065,
+        1159,
+        1235,
+        1330,
+        1421,
+        1479
+      ],
+      "measuredCyclicGapMs": [
+        3960,
+        2920,
+        3920,
+        3240,
+        2520,
+        3200,
+        4240,
+        3040,
+        3360,
+        4120,
+        2520,
+        3440,
+        3760,
+        3040,
+        3800,
+        3640,
+        2320,
+        2960
+      ],
+      "minGapMs": 2320,
+      "maxGapMs": 4240,
+      "minBilateralApertureReductionPercent": 67.5,
+      "bilateralApertureReductionPercent": [
+        [
+          93.2,
+          87.0
+        ],
+        [
+          78.7,
+          74.3
+        ],
+        [
+          91.7,
+          90.9
+        ],
+        [
+          94.0,
+          90.5
+        ],
+        [
+          77.9,
+          73.1
+        ],
+        [
+          94.4,
+          90.7
+        ],
+        [
+          90.9,
+          88.5
+        ],
+        [
+          80.8,
+          74.8
+        ],
+        [
+          92.7,
+          90.0
+        ],
+        [
+          90.9,
+          89.6
+        ],
+        [
+          78.3,
+          67.5
+        ],
+        [
+          93.8,
+          89.1
+        ],
+        [
+          94.0,
+          90.6
+        ],
+        [
+          78.3,
+          71.6
+        ],
+        [
+          95.4,
+          91.2
+        ],
+        [
+          95.5,
+          91.7
+        ],
+        [
+          76.5,
+          68.3
+        ],
+        [
+          93.4,
+          90.2
+        ]
+      ],
+      "framesEvaluated": 1500,
+      "decodedEyeTemplateRMSEp95": 1.214,
+      "method": "All decoded eye crops matched to the native source frame aperture templates; both eyelids independently confirmed at each closure with Face Landmarker."
+    },
+    "marko-1-night-listen.mp4": {
+      "portrait": "marko-1",
+      "light": "night",
+      "file": "marko-1-night-listen.mp4",
+      "durationMs": 60000,
+      "width": 720,
+      "height": 1280,
+      "fps": 25,
+      "silent": true,
+      "plannedBlinkFrames": [
+        64,
+        200,
+        305,
+        443,
+        530,
+        592,
+        714,
+        798,
+        904,
+        1016,
+        1159,
+        1235,
+        1308,
+        1410,
+        1469
+      ],
+      "plannedCyclicGapMs": [
+        5440,
+        4200,
+        5520,
+        3480,
+        2480,
+        4880,
+        3360,
+        4240,
+        4480,
+        5720,
+        3040,
+        2920,
+        4080,
+        2360,
+        3800
+      ],
+      "source": "neural-v5c/publish/clips/marko-1-night-listen.mp4",
+      "sourceFirstFrameSha256YUV": "8f3f8a04366f3d3d009d4616e919c8a71544a7579838df3c8c02b0b3b24a1013",
+      "decodedFirstAndLastFrameSha256YUV": "79bd4f1c86230efe62fd8cba222299288976928adafbee0adf07c7a9e71e3179",
+      "decodedEndpointYMeanErrorVsSourceFirst": 0.5737,
+      "fileSha256": "18975a30970e3ba184b509b099ede100b04a4992b6053062a7cbe7cc415584da",
+      "bytes": 668611,
+      "elapsedSeconds": 9.5,
+      "measuredBlinkCount": 15,
+      "measuredBlinksPer60sec": 15,
+      "measuredClosureFrameIndices": [
+        64,
+        200,
+        305,
+        443,
+        529,
+        592,
+        714,
+        797,
+        904,
+        1016,
+        1159,
+        1235,
+        1308,
+        1410,
+        1469
+      ],
+      "measuredCyclicGapMs": [
+        5440,
+        4200,
+        5520,
+        3440,
+        2520,
+        4880,
+        3320,
+        4280,
+        4480,
+        5720,
+        3040,
+        2920,
+        4080,
+        2360,
+        3800
+      ],
+      "minGapMs": 2360,
+      "maxGapMs": 5720,
+      "minBilateralApertureReductionPercent": 67.0,
+      "bilateralApertureReductionPercent": [
+        [
+          94.3,
+          88.4
+        ],
+        [
+          83.0,
+          77.0
+        ],
+        [
+          90.2,
+          90.1
+        ],
+        [
+          95.4,
+          87.6
+        ],
+        [
+          74.9,
+          67.8
+        ],
+        [
+          93.4,
+          89.2
+        ],
+        [
+          92.2,
+          87.6
+        ],
+        [
+          78.1,
+          70.7
+        ],
+        [
+          91.8,
+          87.5
+        ],
+        [
+          94.0,
+          88.0
+        ],
+        [
+          73.4,
+          67.0
+        ],
+        [
+          92.4,
+          91.1
+        ],
+        [
+          91.2,
+          84.9
+        ],
+        [
+          83.0,
+          78.1
+        ],
+        [
+          93.7,
+          91.2
+        ]
+      ],
+      "framesEvaluated": 1500,
+      "decodedEyeTemplateRMSEp95": 1.159,
+      "method": "All decoded eye crops matched to the native source frame aperture templates; both eyelids independently confirmed at each closure with Face Landmarker."
+    },
+    "marko-2-listen.mp4": {
+      "portrait": "marko-2",
+      "light": "day",
+      "file": "marko-2-listen.mp4",
+      "durationMs": 60000,
+      "width": 720,
+      "height": 1280,
+      "fps": 25,
+      "silent": true,
+      "plannedBlinkFrames": [
+        28,
+        129,
+        207,
+        310,
+        418,
+        500,
+        606,
+        710,
+        801,
+        918,
+        1044,
+        1126,
+        1266,
+        1359,
+        1426
+      ],
+      "plannedCyclicGapMs": [
+        4040,
+        3120,
+        4120,
+        4320,
+        3280,
+        4240,
+        4160,
+        3640,
+        4680,
+        5040,
+        3280,
+        5600,
+        3720,
+        2680,
+        4080
+      ],
+      "source": "neural-v5/v4clips/marko-2-listen.mp4",
+      "sourceFirstFrameSha256YUV": "743c89f876a12ae8de910bcf30a93d29d3e6eb544dd38f805a01f3a9c9336f5b",
+      "decodedFirstAndLastFrameSha256YUV": "a60648e30dd464c8e0b17a8a839112fa124379282bad1a4817db953bbcff91f4",
+      "decodedEndpointYMeanErrorVsSourceFirst": 1.0429,
+      "fileSha256": "f2d008332a00988725e5f33234b383a37e2bb7b7d7f3c84d4afd6d4017302c08",
+      "bytes": 2034833,
+      "elapsedSeconds": 10.2,
+      "measuredBlinkCount": 15,
+      "measuredBlinksPer60sec": 15,
+      "measuredClosureFrameIndices": [
+        28,
+        129,
+        207,
+        310,
+        418,
+        500,
+        606,
+        710,
+        801,
+        918,
+        1044,
+        1126,
+        1266,
+        1359,
+        1426
+      ],
+      "measuredCyclicGapMs": [
+        4040,
+        3120,
+        4120,
+        4320,
+        3280,
+        4240,
+        4160,
+        3640,
+        4680,
+        5040,
+        3280,
+        5600,
+        3720,
+        2680,
+        4080
+      ],
+      "minGapMs": 2680,
+      "maxGapMs": 5600,
+      "minBilateralApertureReductionPercent": 64.2,
+      "bilateralApertureReductionPercent": [
+        [
+          75.5,
+          87.3
+        ],
+        [
+          64.2,
+          72.3
+        ],
+        [
+          75.7,
+          91.1
+        ],
+        [
+          77.5,
+          86.9
+        ],
+        [
+          65.5,
+          75.1
+        ],
+        [
+          80.5,
+          90.8
+        ],
+        [
+          80.0,
+          89.3
+        ],
+        [
+          68.1,
+          77.2
+        ],
+        [
+          80.8,
+          89.6
+        ],
+        [
+          78.6,
+          86.2
+        ],
+        [
+          66.7,
+          73.5
+        ],
+        [
+          77.3,
+          90.1
+        ],
+        [
+          78.6,
+          90.0
+        ],
+        [
+          69.3,
+          77.2
+        ],
+        [
+          76.3,
+          90.9
+        ]
+      ],
+      "framesEvaluated": 1500,
+      "decodedEyeTemplateRMSEp95": 1.194,
+      "method": "All decoded eye crops matched to the native source frame aperture templates; both eyelids independently confirmed at each closure with Face Landmarker."
+    },
+    "marko-2-night-listen.mp4": {
+      "portrait": "marko-2",
+      "light": "night",
+      "file": "marko-2-night-listen.mp4",
+      "durationMs": 60000,
+      "width": 720,
+      "height": 1280,
+      "fps": 25,
+      "silent": true,
+      "plannedBlinkFrames": [
+        26,
+        105,
+        174,
+        256,
+        357,
+        424,
+        499,
+        606,
+        686,
+        771,
+        880,
+        938,
+        1035,
+        1135,
+        1200,
+        1275,
+        1364,
+        1440
+      ],
+      "plannedCyclicGapMs": [
+        3160,
+        2760,
+        3280,
+        4040,
+        2680,
+        3000,
+        4280,
+        3200,
+        3400,
+        4360,
+        2320,
+        3880,
+        4000,
+        2600,
+        3000,
+        3560,
+        3040,
+        3440
+      ],
+      "source": "neural-v5c/publish/clips/marko-2-night-listen.mp4",
+      "sourceFirstFrameSha256YUV": "c94d2cdf262d24b6f9e14585c97157019134a91289e557a339e5f9ddb6c078ba",
+      "decodedFirstAndLastFrameSha256YUV": "d21e5f7e5cdc6b39bb2b0abf8c015410469a5da70bc2ef444a50a894f8070dc6",
+      "decodedEndpointYMeanErrorVsSourceFirst": 0.9114,
+      "fileSha256": "cfe0a6b953ea860377f6845f4cde6c5dfdf4e6a5b39077dc50a29c97149586df",
+      "bytes": 1172789,
+      "elapsedSeconds": 13.3,
+      "measuredBlinkCount": 18,
+      "measuredBlinksPer60sec": 18,
+      "measuredClosureFrameIndices": [
+        26,
+        104,
+        174,
+        256,
+        356,
+        424,
+        499,
+        606,
+        686,
+        771,
+        880,
+        938,
+        1035,
+        1135,
+        1200,
+        1275,
+        1364,
+        1440
+      ],
+      "measuredCyclicGapMs": [
+        3120,
+        2800,
+        3280,
+        4000,
+        2720,
+        3000,
+        4280,
+        3200,
+        3400,
+        4360,
+        2320,
+        3880,
+        4000,
+        2600,
+        3000,
+        3560,
+        3040,
+        3440
+      ],
+      "minGapMs": 2320,
+      "maxGapMs": 4360,
+      "minBilateralApertureReductionPercent": 60.8,
+      "bilateralApertureReductionPercent": [
+        [
+          77.3,
+          84.2
+        ],
+        [
+          60.8,
+          70.9
+        ],
+        [
+          79.2,
+          85.7
+        ],
+        [
+          76.8,
+          83.0
+        ],
+        [
+          63.3,
+          74.4
+        ],
+        [
+          75.4,
+          81.9
+        ],
+        [
+          77.6,
+          79.4
+        ],
+        [
+          64.8,
+          69.4
+        ],
+        [
+          81.6,
+          87.3
+        ],
+        [
+          73.1,
+          78.5
+        ],
+        [
+          62.7,
+          74.7
+        ],
+        [
+          76.6,
+          86.8
+        ],
+        [
+          77.6,
+          83.9
+        ],
+        [
+          66.5,
+          74.8
+        ],
+        [
+          72.2,
+          82.8
+        ],
+        [
+          78.8,
+          86.6
+        ],
+        [
+          61.4,
+          72.5
+        ],
+        [
+          79.1,
+          84.4
+        ]
+      ],
+      "framesEvaluated": 1500,
+      "decodedEyeTemplateRMSEp95": 1.191,
+      "method": "All decoded eye crops matched to the native source frame aperture templates; both eyelids independently confirmed at each closure with Face Landmarker."
+    },
+    "marko-3-listen.mp4": {
+      "portrait": "marko-3",
+      "light": "day",
+      "file": "marko-3-listen.mp4",
+      "durationMs": 60000,
+      "width": 720,
+      "height": 1280,
+      "fps": 25,
+      "silent": true,
+      "plannedBlinkFrames": [
+        58,
+        140,
+        209,
+        306,
+        417,
+        490,
+        574,
+        653,
+        709,
+        813,
+        915,
+        972,
+        1073,
+        1174,
+        1236,
+        1313,
+        1406,
+        1468
+      ],
+      "plannedCyclicGapMs": [
+        3280,
+        2760,
+        3880,
+        4440,
+        2920,
+        3360,
+        3160,
+        2240,
+        4160,
+        4080,
+        2280,
+        4040,
+        4040,
+        2480,
+        3080,
+        3720,
+        2480,
+        3600
+      ],
+      "source": "neural-v5/v4clips/marko-3-listen.mp4",
+      "sourceFirstFrameSha256YUV": "293243d25418cb8fb392e98af8dc05b5701138dc9c00a832637c484d160b93dd",
+      "decodedFirstAndLastFrameSha256YUV": "46dd5fbe4a127324d22ec625161ba55fdd798812fb3469c2e4042455392484da",
+      "decodedEndpointYMeanErrorVsSourceFirst": 0.7888,
+      "fileSha256": "d9bd96ef7b9bcf03b533a34f969d7b9badc110068f1e251e84eca2a2792acd7c",
+      "bytes": 1301715,
+      "elapsedSeconds": 14.1,
+      "measuredBlinkCount": 18,
+      "measuredBlinksPer60sec": 18,
+      "measuredClosureFrameIndices": [
+        58,
+        140,
+        209,
+        306,
+        417,
+        490,
+        574,
+        653,
+        709,
+        813,
+        914,
+        972,
+        1073,
+        1174,
+        1236,
+        1313,
+        1406,
+        1468
+      ],
+      "measuredCyclicGapMs": [
+        3280,
+        2760,
+        3880,
+        4440,
+        2920,
+        3360,
+        3160,
+        2240,
+        4160,
+        4040,
+        2320,
+        4040,
+        4040,
+        2480,
+        3080,
+        3720,
+        2480,
+        3600
+      ],
+      "minGapMs": 2240,
+      "maxGapMs": 4440,
+      "minBilateralApertureReductionPercent": 64.5,
+      "bilateralApertureReductionPercent": [
+        [
+          81.4,
+          82.2
+        ],
+        [
+          67.4,
+          78.4
+        ],
+        [
+          81.3,
+          81.1
+        ],
+        [
+          80.6,
+          81.6
+        ],
+        [
+          65.5,
+          75.3
+        ],
+        [
+          87.3,
+          87.4
+        ],
+        [
+          81.0,
+          82.9
+        ],
+        [
+          66.4,
+          75.2
+        ],
+        [
+          83.3,
+          83.5
+        ],
+        [
+          78.3,
+          79.2
+        ],
+        [
+          66.6,
+          73.3
+        ],
+        [
+          82.6,
+          83.9
+        ],
+        [
+          81.1,
+          81.8
+        ],
+        [
+          66.5,
+          74.5
+        ],
+        [
+          81.3,
+          82.6
+        ],
+        [
+          78.2,
+          80.6
+        ],
+        [
+          64.5,
+          74.6
+        ],
+        [
+          83.4,
+          86.3
+        ]
+      ],
+      "framesEvaluated": 1500,
+      "decodedEyeTemplateRMSEp95": 1.212,
+      "method": "All decoded eye crops matched to the native source frame aperture templates; both eyelids independently confirmed at each closure with Face Landmarker."
+    },
+    "marko-3-night-listen.mp4": {
+      "portrait": "marko-3",
+      "light": "night",
+      "file": "marko-3-night-listen.mp4",
+      "durationMs": 60000,
+      "width": 720,
+      "height": 1280,
+      "fps": 25,
+      "silent": true,
+      "plannedBlinkFrames": [
+        34,
+        145,
+        224,
+        316,
+        415,
+        502,
+        597,
+        697,
+        761,
+        855,
+        997,
+        1102,
+        1214,
+        1333,
+        1436
+      ],
+      "plannedCyclicGapMs": [
+        4440,
+        3160,
+        3680,
+        3960,
+        3480,
+        3800,
+        4000,
+        2560,
+        3760,
+        5680,
+        4200,
+        4480,
+        4760,
+        4120,
+        3920
+      ],
+      "source": "neural-v5c/publish/clips/marko-3-night-listen.mp4",
+      "sourceFirstFrameSha256YUV": "d091fb72239ba4c8bf68093a7174b843abf1af0a314f0f57fcd2f79cba9ab030",
+      "decodedFirstAndLastFrameSha256YUV": "74b7cc7c736224911a0327d5db4c757395b29e13a1aac61fab34803554025538",
+      "decodedEndpointYMeanErrorVsSourceFirst": 0.7433,
+      "fileSha256": "22d86bd8c02013fb1eae85a5015218d7894908b82277b1c9469f2d473511a928",
+      "bytes": 646294,
+      "elapsedSeconds": 13.4,
+      "measuredBlinkCount": 15,
+      "measuredBlinksPer60sec": 15,
+      "measuredClosureFrameIndices": [
+        34,
+        145,
+        224,
+        316,
+        414,
+        502,
+        597,
+        696,
+        761,
+        855,
+        996,
+        1102,
+        1214,
+        1332,
+        1436
+      ],
+      "measuredCyclicGapMs": [
+        4440,
+        3160,
+        3680,
+        3920,
+        3520,
+        3800,
+        3960,
+        2600,
+        3760,
+        5640,
+        4240,
+        4480,
+        4720,
+        4160,
+        3920
+      ],
+      "minGapMs": 2600,
+      "maxGapMs": 5640,
+      "minBilateralApertureReductionPercent": 73.0,
+      "bilateralApertureReductionPercent": [
+        [
+          91.2,
+          82.8
+        ],
+        [
+          77.9,
+          73.2
+        ],
+        [
+          92.5,
+          88.5
+        ],
+        [
+          94.6,
+          86.5
+        ],
+        [
+          78.2,
+          73.6
+        ],
+        [
+          90.7,
+          88.3
+        ],
+        [
+          85.6,
+          80.6
+        ],
+        [
+          75.5,
+          78.0
+        ],
+        [
+          94.5,
+          84.2
+        ],
+        [
+          88.6,
+          81.2
+        ],
+        [
+          73.0,
+          75.3
+        ],
+        [
+          92.2,
+          87.0
+        ],
+        [
+          86.9,
+          81.9
+        ],
+        [
+          77.6,
+          75.7
+        ],
+        [
+          93.9,
+          87.4
+        ]
+      ],
+      "framesEvaluated": 1500,
+      "decodedEyeTemplateRMSEp95": 1.15,
+      "method": "All decoded eye crops matched to the native source frame aperture templates; both eyelids independently confirmed at each closure with Face Landmarker."
+    }
+  }
+}

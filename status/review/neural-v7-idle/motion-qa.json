@@ -1,0 +1,143 @@
+{
+  "method": "180 seconds per portrait on the 25 fps timebase; 2 second segment (50 frames) sliding by one frame, each of 5 motion values quantized to 0.01; duplicates under 30 seconds; exact compositor values, not analysis of visible head-pose angle in source.",
+  "portraits": {
+    "mira-1": {
+      "seed": 3054716240,
+      "seconds": 180,
+      "checkedMotionSegments": 4451,
+      "duplicateUnder30s": 0,
+      "bounds": {
+        "rollDeg": 1.0755765552410894,
+        "headX": 2.080737908429191,
+        "shoulderY": 2.883445293066302,
+        "gazeX": 1.6282702159741893,
+        "gazeY": 0.39761646842351184
+      },
+      "forbidden": {
+        "day": {
+          "nearBlinkPhasesExcluded": 165,
+          "nearBlinkPhasesAllowed": 0
+        },
+        "night": {
+          "nearBlinkPhasesExcluded": 198,
+          "nearBlinkPhasesAllowed": 0
+        }
+      }
+    },
+    "mira-2": {
+      "seed": 3105049097,
+      "seconds": 180,
+      "checkedMotionSegments": 4451,
+      "duplicateUnder30s": 0,
+      "bounds": {
+        "rollDeg": 1.1358915311217612,
+        "headX": 2.05888548094269,
+        "shoulderY": 2.875378147372991,
+        "gazeX": 1.59448291484965,
+        "gazeY": 0.4526761664729565
+      },
+      "forbidden": {
+        "day": {
+          "nearBlinkPhasesExcluded": 198,
+          "nearBlinkPhasesAllowed": 0
+        },
+        "night": {
+          "nearBlinkPhasesExcluded": 165,
+          "nearBlinkPhasesAllowed": 0
+        }
+      }
+    },
+    "mira-3": {
+      "seed": 3088271478,
+      "seconds": 180,
+      "checkedMotionSegments": 4451,
+      "duplicateUnder30s": 0,
+      "bounds": {
+        "rollDeg": 1.0430023725249438,
+        "headX": 2.0992473838758166,
+        "shoulderY": 2.897800990576746,
+        "gazeX": 1.6060733291041105,
+        "gazeY": 0.4395215383195318
+      },
+      "forbidden": {
+        "day": {
+          "nearBlinkPhasesExcluded": 165,
+          "nearBlinkPhasesAllowed": 0
+        },
+        "night": {
+          "nearBlinkPhasesExcluded": 198,
+          "nearBlinkPhasesAllowed": 0
+        }
+      }
+    },
+    "marko-1": {
+      "seed": 1508195459,
+      "seconds": 180,
+      "checkedMotionSegments": 4451,
+      "duplicateUnder30s": 0,
+      "bounds": {
+        "rollDeg": 1.1473900622260125,
+        "headX": 2.017939929142867,
+        "shoulderY": 2.8904813054528264,
+        "gazeX": 1.641807747070561,
+        "gazeY": 0.4045770953223109
+      },
+      "forbidden": {
+        "day": {
+          "nearBlinkPhasesExcluded": 198,
+          "nearBlinkPhasesAllowed": 0
+        },
+        "night": {
+          "nearBlinkPhasesExcluded": 165,
+          "nearBlinkPhasesAllowed": 0
+        }
+      }
+    },
+    "marko-2": {
+      "seed": 1524973078,
+      "seconds": 180,
+      "checkedMotionSegments": 4451,
+      "duplicateUnder30s": 0,
+      "bounds": {
+        "rollDeg": 1.1260499998462044,
+        "headX": 2.047603375111539,
+        "shoulderY": 2.8976594043326753,
+        "gazeX": 1.5997409324767067,
+        "gazeY": 0.4059481479926035
+      },
+      "forbidden": {
+        "day": {
+          "nearBlinkPhasesExcluded": 165,
+          "nearBlinkPhasesAllowed": 0
+        },
+        "night": {
+          "nearBlinkPhasesExcluded": 198,
+          "nearBlinkPhasesAllowed": 0
+        }
+      }
+    },
+    "marko-3": {
+      "seed": 1541750697,
+      "seconds": 180,
+      "checkedMotionSegments": 4451,
+      "duplicateUnder30s": 0,
+      "bounds": {
+        "rollDeg": 1.1349975993251367,
+        "headX": 2.0668093552927527,
+        "shoulderY": 2.8929337670952155,
+        "gazeX": 1.6222787387575954,
+        "gazeY": 0.3850475959456526
+      },
+      "forbidden": {
+        "day": {
+          "nearBlinkPhasesExcluded": 198,
+          "nearBlinkPhasesAllowed": 0
+        },
+        "night": {
+          "nearBlinkPhasesExcluded": 165,
+          "nearBlinkPhasesAllowed": 0
+        }
+      }
+    }
+  }
+}

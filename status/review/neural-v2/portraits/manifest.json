@@ -1,0 +1,11 @@
+{
+    "version":  1,
+    "portraits":  {
+                      "mira-1":  "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+                      "mira-2":  "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+                      "mira-3":  "9124d2b1c5bfa069fb164f8eebffb51e92172bc44b03959195ee64598506afdc",
+                      "marko-1":  "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+                      "marko-2":  "4b20fdfa55a673928658e40762775a832155b33410a26c24891d854660dcc70a",
+                      "marko-3":  "557451942058b67251c5994ea8446ffcd18877542f064b828447b35144c6d723"
+                  }
+}

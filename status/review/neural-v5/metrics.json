@@ -1,0 +1,5438 @@
+{
+  "mira-1-quiet-laugh": {
+    "id": "mira-1",
+    "state": "quiet-laugh",
+    "sourceSHA256": "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+    "frames": 65,
+    "uniquePoses": 20,
+    "neuralAnchors": 24,
+    "cpuWallSeconds": 226.89,
+    "sha256": "6b04958f89e729639d249bc0a0e479ec01f6ec39773d4896ee2e1bff290053eb",
+    "bytes": 661621,
+    "durationMs": 2600,
+    "selected": {
+      "mouth": 0.08143,
+      "smile": 0.81593,
+      "blink": 0.35629,
+      "cheek": 0.0,
+      "brow": 0.04079,
+      "roll": -2.66852,
+      "pitch": 6.52484,
+      "yaw": 0.02094,
+      "gazeX": -0.0106,
+      "gazeY": -0.05344,
+      "eyeOpen": 0.13602
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00018,
+        "p05": 0.00067,
+        "median": 0.01136,
+        "p95": 0.07764,
+        "max": 0.08216
+      },
+      "smile": {
+        "min": 9e-05,
+        "p05": 0.00012,
+        "median": 0.64981,
+        "p95": 0.80504,
+        "max": 0.81924
+      },
+      "blink": {
+        "min": 0.0379,
+        "p05": 0.04229,
+        "median": 0.25871,
+        "p95": 0.3567,
+        "max": 0.371
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.02451,
+        "p05": 0.02715,
+        "median": 0.04128,
+        "p95": 0.04701,
+        "max": 0.05072
+      },
+      "roll": {
+        "min": -2.69465,
+        "p05": -2.66817,
+        "median": -2.36934,
+        "p95": -0.06009,
+        "max": -0.00379
+      },
+      "pitch": {
+        "min": 5.19357,
+        "p05": 5.27649,
+        "median": 5.79167,
+        "p95": 6.56651,
+        "max": 6.6632
+      },
+      "yaw": {
+        "min": -0.38048,
+        "p05": -0.35944,
+        "median": -0.07696,
+        "p95": 0.11142,
+        "max": 0.20456
+      },
+      "gazeX": {
+        "min": -0.01396,
+        "p05": -0.01111,
+        "median": -0.00599,
+        "p95": 0.00476,
+        "max": 0.00565
+      },
+      "gazeY": {
+        "min": -0.09776,
+        "p05": -0.09645,
+        "median": -0.07525,
+        "p95": -0.05216,
+        "max": -0.04987
+      },
+      "eyeOpen": {
+        "min": 0.13105,
+        "p05": 0.13655,
+        "median": 0.23069,
+        "p95": 0.36392,
+        "max": 0.3671
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 2.86773
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "smile": true
+    }
+  },
+  "mira-1-surprise": {
+    "id": "mira-1",
+    "state": "surprise",
+    "sourceSHA256": "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+    "frames": 61,
+    "uniquePoses": 15,
+    "neuralAnchors": 21,
+    "cpuWallSeconds": 148.68,
+    "sha256": "28f6616d20f4cd85bb2e96b8ec324da06cbe376514b8b1e59c684fb82e0f83b6",
+    "bytes": 481580,
+    "durationMs": 2440,
+    "selected": {
+      "mouth": 0.22823,
+      "smile": 1e-05,
+      "blink": 0.00315,
+      "cheek": 0.0,
+      "brow": 0.06537,
+      "roll": 0.27887,
+      "pitch": 6.00877,
+      "yaw": -0.39392,
+      "gazeX": 0.01024,
+      "gazeY": -0.03898,
+      "eyeOpen": 0.43113
+    },
+    "stats": {
+      "mouth": {
+        "min": 6e-05,
+        "p05": 0.00099,
+        "median": 0.00798,
+        "p95": 0.22854,
+        "max": 0.22886
+      },
+      "smile": {
+        "min": 1e-05,
+        "p05": 1e-05,
+        "median": 9e-05,
+        "p95": 0.00017,
+        "max": 0.00018
+      },
+      "blink": {
+        "min": 0.0031,
+        "p05": 0.00315,
+        "median": 0.02973,
+        "p95": 0.13744,
+        "max": 0.1749
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.03,
+        "p05": 0.03061,
+        "median": 0.04649,
+        "p95": 0.06814,
+        "max": 0.06964
+      },
+      "roll": {
+        "min": -0.09231,
+        "p05": -0.08727,
+        "median": 0.00208,
+        "p95": 0.27966,
+        "max": 0.28555
+      },
+      "pitch": {
+        "min": 5.64883,
+        "p05": 5.67714,
+        "median": 6.02262,
+        "p95": 6.88284,
+        "max": 6.95849
+      },
+      "yaw": {
+        "min": -0.57102,
+        "p05": -0.53483,
+        "median": -0.39009,
+        "p95": -0.05585,
+        "max": 0.18956
+      },
+      "gazeX": {
+        "min": -0.00181,
+        "p05": 0.00339,
+        "median": 0.00696,
+        "p95": 0.01033,
+        "max": 0.0104
+      },
+      "gazeY": {
+        "min": -0.09686,
+        "p05": -0.09682,
+        "median": -0.0817,
+        "p95": -0.03816,
+        "max": -0.03753
+      },
+      "eyeOpen": {
+        "min": 0.29622,
+        "p05": 0.31674,
+        "median": 0.37716,
+        "p95": 0.43142,
+        "max": 0.43173
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 1.35462
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "surprise": true
+    }
+  },
+  "mira-1-nod-yes": {
+    "id": "mira-1",
+    "state": "nod-yes",
+    "sourceSHA256": "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+    "frames": 60,
+    "uniquePoses": 18,
+    "neuralAnchors": 22,
+    "cpuWallSeconds": 178.69,
+    "sha256": "3b2c79dc1a5065045e4f5a8af36054710821f0f472368737cd3d24b584c3bff0",
+    "bytes": 560304,
+    "durationMs": 2400,
+    "selected": {
+      "mouth": 0.00152,
+      "smile": 0.00128,
+      "blink": 0.21282,
+      "cheek": 0.0,
+      "brow": 0.04757,
+      "roll": -0.23642,
+      "pitch": 3.11513,
+      "yaw": -0.41648,
+      "gazeX": 0.00386,
+      "gazeY": -0.09807,
+      "eyeOpen": 0.28028
+    },
+    "stats": {
+      "mouth": {
+        "min": 1e-05,
+        "p05": 0.0001,
+        "median": 0.00156,
+        "p95": 0.00419,
+        "max": 0.00613
+      },
+      "smile": {
+        "min": 0.0001,
+        "p05": 0.00012,
+        "median": 0.00032,
+        "p95": 0.0039,
+        "max": 0.00778
+      },
+      "blink": {
+        "min": 0.04459,
+        "p05": 0.04663,
+        "median": 0.04928,
+        "p95": 0.21413,
+        "max": 0.28705
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.0212,
+        "p05": 0.02386,
+        "median": 0.02915,
+        "p95": 0.05109,
+        "max": 0.05976
+      },
+      "roll": {
+        "min": -0.34542,
+        "p05": -0.23487,
+        "median": -0.08641,
+        "p95": -0.01886,
+        "max": 0.01168
+      },
+      "pitch": {
+        "min": 0.31349,
+        "p05": 0.86699,
+        "median": 5.77109,
+        "p95": 7.31802,
+        "max": 7.4307
+      },
+      "yaw": {
+        "min": -0.47788,
+        "p05": -0.4422,
+        "median": -0.31724,
+        "p95": -0.07832,
+        "max": 0.2042
+      },
+      "gazeX": {
+        "min": -0.0057,
+        "p05": -0.00521,
+        "median": 0.00478,
+        "p95": 0.00584,
+        "max": 0.00713
+      },
+      "gazeY": {
+        "min": -0.0995,
+        "p05": -0.09762,
+        "median": -0.09422,
+        "p95": -0.0889,
+        "max": -0.08224
+      },
+      "eyeOpen": {
+        "min": 0.23935,
+        "p05": 0.27933,
+        "median": 0.36016,
+        "p95": 0.36555,
+        "max": 0.36612
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 6.03946
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "pitch": true
+    }
+  },
+  "mira-1-shake-no": {
+    "id": "mira-1",
+    "state": "shake-no",
+    "sourceSHA256": "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+    "frames": 60,
+    "uniquePoses": 19,
+    "neuralAnchors": 22,
+    "cpuWallSeconds": 188.0,
+    "sha256": "4e38679cf7b1e09e9dc2f0e98ab9f84b2daffb5237b8a06c76b2a0b2bc503930",
+    "bytes": 665693,
+    "durationMs": 2400,
+    "selected": {
+      "mouth": 0.0042,
+      "smile": 8e-05,
+      "blink": 0.07408,
+      "cheek": 0.0,
+      "brow": 0.01768,
+      "roll": 0.69117,
+      "pitch": 3.98134,
+      "yaw": -8.53302,
+      "gazeX": -0.05947,
+      "gazeY": -0.09202,
+      "eyeOpen": 0.33606
+    },
+    "stats": {
+      "mouth": {
+        "min": 1e-05,
+        "p05": 4e-05,
+        "median": 0.00062,
+        "p95": 0.00424,
+        "max": 0.00504
+      },
+      "smile": {
+        "min": 3e-05,
+        "p05": 4e-05,
+        "median": 0.0001,
+        "p95": 0.00015,
+        "max": 0.00015
+      },
+      "blink": {
+        "min": 0.04544,
+        "p05": 0.04721,
+        "median": 0.08684,
+        "p95": 0.19349,
+        "max": 0.20132
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.01697,
+        "p05": 0.01767,
+        "median": 0.02918,
+        "p95": 0.04586,
+        "max": 0.06017
+      },
+      "roll": {
+        "min": -0.76854,
+        "p05": -0.72131,
+        "median": -0.0916,
+        "p95": 0.6831,
+        "max": 0.7711
+      },
+      "pitch": {
+        "min": 2.70733,
+        "p05": 2.76525,
+        "median": 5.05369,
+        "p95": 5.83413,
+        "max": 5.90474
+      },
+      "yaw": {
+        "min": -8.9089,
+        "p05": -8.26967,
+        "median": -0.52072,
+        "p95": 9.90545,
+        "max": 10.25098
+      },
+      "gazeX": {
+        "min": -0.06608,
+        "p05": -0.05718,
+        "median": 0.00343,
+        "p95": 0.0552,
+        "max": 0.06269
+      },
+      "gazeY": {
+        "min": -0.1019,
+        "p05": -0.10123,
+        "median": -0.09417,
+        "p95": -0.0752,
+        "max": -0.07371
+      },
+      "eyeOpen": {
+        "min": 0.2864,
+        "p05": 0.28898,
+        "median": 0.33702,
+        "p95": 0.36466,
+        "max": 0.36506
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 9.27005
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "yawLeftRight": true
+    }
+  },
+  "mira-1-look-aside": {
+    "id": "mira-1",
+    "state": "look-aside",
+    "sourceSHA256": "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+    "frames": 66,
+    "uniquePoses": 12,
+    "neuralAnchors": 24,
+    "cpuWallSeconds": 121.63,
+    "sha256": "010f7963889a0c6bb44a68ae9f0b2079cc766fd99a81d9e43e4992b0c22f72ea",
+    "bytes": 547427,
+    "durationMs": 2640,
+    "selected": {
+      "mouth": 0.00303,
+      "smile": 0.0001,
+      "blink": 0.01707,
+      "cheek": 0.0,
+      "brow": 0.01657,
+      "roll": 0.81587,
+      "pitch": 6.5676,
+      "yaw": -10.91953,
+      "gazeX": 0.10079,
+      "gazeY": -0.08107,
+      "eyeOpen": 0.38787
+    },
+    "stats": {
+      "mouth": {
+        "min": 4e-05,
+        "p05": 0.00033,
+        "median": 0.00249,
+        "p95": 0.00482,
+        "max": 0.00563
+      },
+      "smile": {
+        "min": 7e-05,
+        "p05": 9e-05,
+        "median": 0.0001,
+        "p95": 0.00017,
+        "max": 0.0002
+      },
+      "blink": {
+        "min": 0.01699,
+        "p05": 0.01701,
+        "median": 0.02357,
+        "p95": 0.11702,
+        "max": 0.18394
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.0136,
+        "p05": 0.01489,
+        "median": 0.01671,
+        "p95": 0.0381,
+        "max": 0.05008
+      },
+      "roll": {
+        "min": -0.27438,
+        "p05": -0.14231,
+        "median": 0.48659,
+        "p95": 0.81725,
+        "max": 0.82943
+      },
+      "pitch": {
+        "min": 5.42312,
+        "p05": 5.63845,
+        "median": 6.38639,
+        "p95": 6.57427,
+        "max": 6.60077
+      },
+      "yaw": {
+        "min": -10.92906,
+        "p05": -10.92433,
+        "median": -7.9289,
+        "p95": -0.07278,
+        "max": 0.26816
+      },
+      "gazeX": {
+        "min": -0.00248,
+        "p05": 0.00158,
+        "median": 0.09967,
+        "p95": 0.15466,
+        "max": 0.17958
+      },
+      "gazeY": {
+        "min": -0.09687,
+        "p05": -0.09563,
+        "median": -0.09008,
+        "p95": -0.08105,
+        "max": -0.08105
+      },
+      "eyeOpen": {
+        "min": 0.28888,
+        "p05": 0.31722,
+        "median": 0.38016,
+        "p95": 0.38835,
+        "max": 0.38864
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 7.10788
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "headAndEyes": true
+    }
+  },
+  "mira-1-late-yawn": {
+    "id": "mira-1",
+    "state": "late-yawn",
+    "sourceSHA256": "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+    "frames": 86,
+    "uniquePoses": 27,
+    "neuralAnchors": 31,
+    "cpuWallSeconds": 273.49,
+    "sha256": "177f6462a1df44c67db0ca1334c5e14a4a20d1596fcdea2b391f8ab06fe88f47",
+    "bytes": 701244,
+    "durationMs": 3440,
+    "selected": {
+      "mouth": 0.44819,
+      "smile": 0.00011,
+      "blink": 0.58889,
+      "cheek": 0.0,
+      "brow": 0.10471,
+      "roll": 4.47266,
+      "pitch": 5.58573,
+      "yaw": 0.20488,
+      "gazeX": -0.0099,
+      "gazeY": 0.00066,
+      "eyeOpen": 0.07702
+    },
+    "stats": {
+      "mouth": {
+        "min": 4e-05,
+        "p05": 0.00011,
+        "median": 0.00987,
+        "p95": 0.44812,
+        "max": 0.44849
+      },
+      "smile": {
+        "min": 2e-05,
+        "p05": 3e-05,
+        "median": 0.00014,
+        "p95": 0.00036,
+        "max": 0.00047
+      },
+      "blink": {
+        "min": 0.05151,
+        "p05": 0.05202,
+        "median": 0.27007,
+        "p95": 0.5708,
+        "max": 0.60448
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.03098,
+        "p05": 0.03141,
+        "median": 0.0723,
+        "p95": 0.15082,
+        "max": 0.15851
+      },
+      "roll": {
+        "min": -0.0829,
+        "p05": -0.05561,
+        "median": 2.70775,
+        "p95": 4.47348,
+        "max": 4.49186
+      },
+      "pitch": {
+        "min": 2.80746,
+        "p05": 2.99412,
+        "median": 5.56595,
+        "p95": 5.94327,
+        "max": 5.9703
+      },
+      "yaw": {
+        "min": -0.38559,
+        "p05": -0.27425,
+        "median": -0.08218,
+        "p95": 0.30357,
+        "max": 0.3788
+      },
+      "gazeX": {
+        "min": -0.01805,
+        "p05": -0.01609,
+        "median": -0.00535,
+        "p95": 0.00639,
+        "max": 0.00767
+      },
+      "gazeY": {
+        "min": -0.09714,
+        "p05": -0.09679,
+        "median": -0.07834,
+        "p95": -0.00283,
+        "max": 0.00089
+      },
+      "eyeOpen": {
+        "min": 0.07031,
+        "p05": 0.0869,
+        "median": 0.25719,
+        "p95": 0.36258,
+        "max": 0.36286
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 2.99722
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "jawAndEyes": true
+    }
+  },
+  "mira-1-night-listen": {
+    "id": "mira-1",
+    "state": "night-listen",
+    "frames": 170,
+    "cpuWallSeconds": 8.52,
+    "sha256": "00b9fcea04d272288d1290536ef610f3f9e510f4b6604c55603577a37f9afa11",
+    "bytes": 667727,
+    "durationMs": 6800,
+    "selected": {
+      "mouth": 0.00231,
+      "smile": 0.00013,
+      "blink": 0.03964,
+      "cheek": 0.0,
+      "brow": 0.0296,
+      "roll": -0.18522,
+      "pitch": 2.49528,
+      "yaw": -0.09825,
+      "gazeX": 0.00473,
+      "gazeY": -0.09474,
+      "eyeOpen": 0.36996
+    },
+    "stats": {
+      "mouth": {
+        "min": 4e-05,
+        "p05": 0.00019,
+        "median": 0.00136,
+        "p95": 0.00216,
+        "max": 0.00299
+      },
+      "smile": {
+        "min": 5e-05,
+        "p05": 0.00013,
+        "median": 0.00017,
+        "p95": 0.00024,
+        "max": 0.00035
+      },
+      "blink": {
+        "min": 0.03045,
+        "p05": 0.03607,
+        "median": 0.04629,
+        "p95": 0.33823,
+        "max": 0.67451
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.02022,
+        "p05": 0.02291,
+        "median": 0.02812,
+        "p95": 0.03364,
+        "max": 0.06695
+      },
+      "roll": {
+        "min": -0.27061,
+        "p05": -0.18554,
+        "median": -0.10268,
+        "p95": -0.05782,
+        "max": 0.01925
+      },
+      "pitch": {
+        "min": 2.48309,
+        "p05": 2.66688,
+        "median": 5.47961,
+        "p95": 5.76055,
+        "max": 5.76678
+      },
+      "yaw": {
+        "min": -0.25435,
+        "p05": -0.17947,
+        "median": -0.09806,
+        "p95": 0.06606,
+        "max": 0.33294
+      },
+      "gazeX": {
+        "min": -0.02106,
+        "p05": -0.00884,
+        "median": 0.00482,
+        "p95": 0.00591,
+        "max": 0.0064
+      },
+      "gazeY": {
+        "min": -0.09634,
+        "p05": -0.09515,
+        "median": -0.09042,
+        "p95": -0.05847,
+        "max": -0.00126
+      },
+      "eyeOpen": {
+        "min": 0.0385,
+        "p05": 0.21701,
+        "median": 0.36593,
+        "p95": 0.3765,
+        "max": 0.3803
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 1.31772
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "closedMouth": true
+    }
+  },
+  "mira-1-night-smile": {
+    "id": "mira-1",
+    "state": "night-smile",
+    "frames": 51,
+    "cpuWallSeconds": 3.1,
+    "sha256": "12db9b858f9032d81f4055b9d41ef1a5dc5f05841f56aa31debbf847b6e86902",
+    "bytes": 357412,
+    "durationMs": 2040,
+    "selected": {
+      "mouth": 0.02823,
+      "smile": 0.76899,
+      "blink": 0.20774,
+      "cheek": 0.0,
+      "brow": 0.04152,
+      "roll": 0.24557,
+      "pitch": 7.77938,
+      "yaw": 0.48213,
+      "gazeX": -0.00618,
+      "gazeY": -0.08112,
+      "eyeOpen": 0.25385
+    },
+    "stats": {
+      "mouth": {
+        "min": 1e-05,
+        "p05": 0.00021,
+        "median": 0.0249,
+        "p95": 0.03004,
+        "max": 0.03019
+      },
+      "smile": {
+        "min": 0.00414,
+        "p05": 0.00621,
+        "median": 0.76365,
+        "p95": 0.77242,
+        "max": 0.77256
+      },
+      "blink": {
+        "min": 0.06985,
+        "p05": 0.0844,
+        "median": 0.20284,
+        "p95": 0.21186,
+        "max": 0.2119
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.04042,
+        "p05": 0.04088,
+        "median": 0.0436,
+        "p95": 0.05881,
+        "max": 0.06049
+      },
+      "roll": {
+        "min": -0.01102,
+        "p05": 0.00843,
+        "median": 0.24354,
+        "p95": 0.2523,
+        "max": 0.2611
+      },
+      "pitch": {
+        "min": 4.92896,
+        "p05": 5.00255,
+        "median": 7.71519,
+        "p95": 7.85647,
+        "max": 7.85731
+      },
+      "yaw": {
+        "min": 0.16449,
+        "p05": 0.23894,
+        "median": 0.47508,
+        "p95": 0.48315,
+        "max": 0.59716
+      },
+      "gazeX": {
+        "min": -0.0076,
+        "p05": -0.00748,
+        "median": -0.00582,
+        "p95": -0.00083,
+        "max": -0.00056
+      },
+      "gazeY": {
+        "min": -0.09149,
+        "p05": -0.09117,
+        "median": -0.08158,
+        "p95": -0.07936,
+        "max": -0.07928
+      },
+      "eyeOpen": {
+        "min": 0.25175,
+        "p05": 0.2518,
+        "median": 0.2555,
+        "p95": 0.33727,
+        "max": 0.33836
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 0.62455
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "quietSmile": true
+    }
+  },
+  "mira-2-quiet-laugh": {
+    "id": "mira-2",
+    "state": "quiet-laugh",
+    "sourceSHA256": "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+    "frames": 65,
+    "uniquePoses": 20,
+    "neuralAnchors": 24,
+    "cpuWallSeconds": 198.31,
+    "sha256": "803a192edc8258483592804e86d9d6219f59d4991f3d40de5d5c49f1ed343320",
+    "bytes": 994349,
+    "durationMs": 2600,
+    "selected": {
+      "mouth": 0.0764,
+      "smile": 0.84057,
+      "blink": 0.34483,
+      "cheek": 0.0,
+      "brow": 0.01818,
+      "roll": -1.80387,
+      "pitch": 1.73974,
+      "yaw": 0.98419,
+      "gazeX": -0.01329,
+      "gazeY": -0.03858,
+      "eyeOpen": 0.14165
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00107,
+        "p05": 0.00134,
+        "median": 0.01368,
+        "p95": 0.06553,
+        "max": 0.07752
+      },
+      "smile": {
+        "min": 0.00028,
+        "p05": 0.00077,
+        "median": 0.70424,
+        "p95": 0.83807,
+        "max": 0.84324
+      },
+      "blink": {
+        "min": 0.0232,
+        "p05": 0.04354,
+        "median": 0.2622,
+        "p95": 0.3563,
+        "max": 0.36414
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00559,
+        "p05": 0.00637,
+        "median": 0.01486,
+        "p95": 0.01747,
+        "max": 0.01827
+      },
+      "roll": {
+        "min": -1.86613,
+        "p05": -1.85209,
+        "median": -1.56936,
+        "p95": 0.44944,
+        "max": 0.9382
+      },
+      "pitch": {
+        "min": 0.74299,
+        "p05": 0.81865,
+        "median": 1.36318,
+        "p95": 1.72086,
+        "max": 1.8489
+      },
+      "yaw": {
+        "min": 0.30555,
+        "p05": 0.31938,
+        "median": 0.87256,
+        "p95": 0.98861,
+        "max": 1.01552
+      },
+      "gazeX": {
+        "min": -0.01874,
+        "p05": -0.01648,
+        "median": -0.00717,
+        "p95": 0.00312,
+        "max": 0.00533
+      },
+      "gazeY": {
+        "min": -0.09059,
+        "p05": -0.08864,
+        "median": -0.06861,
+        "p95": -0.03748,
+        "max": -0.03401
+      },
+      "eyeOpen": {
+        "min": 0.13215,
+        "p05": 0.13936,
+        "median": 0.24882,
+        "p95": 0.36688,
+        "max": 0.37338
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 3.2208
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "smile": true
+    }
+  },
+  "mira-2-surprise": {
+    "id": "mira-2",
+    "state": "surprise",
+    "sourceSHA256": "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+    "frames": 61,
+    "uniquePoses": 15,
+    "neuralAnchors": 21,
+    "cpuWallSeconds": 152.42,
+    "sha256": "da6f8f017faccb8ca21fe5536dc641680ecab965c0f8eed8075eeb22e2268970",
+    "bytes": 691779,
+    "durationMs": 2440,
+    "selected": {
+      "mouth": 0.21894,
+      "smile": 1e-05,
+      "blink": 0.00139,
+      "cheek": 0.0,
+      "brow": 0.04075,
+      "roll": 0.71439,
+      "pitch": 1.16804,
+      "yaw": 0.54511,
+      "gazeX": 0.00509,
+      "gazeY": -0.03659,
+      "eyeOpen": 0.47147
+    },
+    "stats": {
+      "mouth": {
+        "min": 3e-05,
+        "p05": 0.00015,
+        "median": 0.00645,
+        "p95": 0.21894,
+        "max": 0.21938
+      },
+      "smile": {
+        "min": 1e-05,
+        "p05": 1e-05,
+        "median": 0.00034,
+        "p95": 0.00086,
+        "max": 0.00087
+      },
+      "blink": {
+        "min": 0.0013,
+        "p05": 0.00134,
+        "median": 0.0258,
+        "p95": 0.18962,
+        "max": 0.25574
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.006,
+        "p05": 0.00666,
+        "median": 0.00909,
+        "p95": 0.04075,
+        "max": 0.04098
+      },
+      "roll": {
+        "min": 0.2344,
+        "p05": 0.23995,
+        "median": 0.41617,
+        "p95": 0.71732,
+        "max": 0.85024
+      },
+      "pitch": {
+        "min": 1.10707,
+        "p05": 1.13169,
+        "median": 1.36818,
+        "p95": 2.17843,
+        "max": 2.24829
+      },
+      "yaw": {
+        "min": 0.10965,
+        "p05": 0.22047,
+        "median": 0.40476,
+        "p95": 0.56421,
+        "max": 0.59631
+      },
+      "gazeX": {
+        "min": -0.00483,
+        "p05": -0.00421,
+        "median": -0.00055,
+        "p95": 0.00521,
+        "max": 0.00897
+      },
+      "gazeY": {
+        "min": -0.0921,
+        "p05": -0.09106,
+        "median": -0.07967,
+        "p95": -0.03552,
+        "max": -0.03473
+      },
+      "eyeOpen": {
+        "min": 0.28407,
+        "p05": 0.30476,
+        "median": 0.38084,
+        "p95": 0.47426,
+        "max": 0.47559
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 1.60771
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "surprise": true
+    }
+  },
+  "mira-2-nod-yes": {
+    "id": "mira-2",
+    "state": "nod-yes",
+    "sourceSHA256": "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+    "frames": 60,
+    "uniquePoses": 18,
+    "neuralAnchors": 22,
+    "cpuWallSeconds": 181.3,
+    "sha256": "7a3e4dc9fbc67e87ffef121f95da93ababe2f875f3681c316b106181b3d23d25",
+    "bytes": 845137,
+    "durationMs": 2400,
+    "selected": {
+      "mouth": 0.00625,
+      "smile": 0.00437,
+      "blink": 0.24789,
+      "cheek": 0.0,
+      "brow": 0.00547,
+      "roll": 0.71,
+      "pitch": -1.51874,
+      "yaw": 0.52758,
+      "gazeX": -0.00175,
+      "gazeY": -0.08253,
+      "eyeOpen": 0.26881
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00061,
+        "p05": 0.00075,
+        "median": 0.00264,
+        "p95": 0.0073,
+        "max": 0.00998
+      },
+      "smile": {
+        "min": 0.00028,
+        "p05": 0.00084,
+        "median": 0.0014,
+        "p95": 0.00887,
+        "max": 0.01157
+      },
+      "blink": {
+        "min": 0.02109,
+        "p05": 0.02915,
+        "median": 0.05498,
+        "p95": 0.2665,
+        "max": 0.34002
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00451,
+        "p05": 0.00524,
+        "median": 0.00666,
+        "p95": 0.009,
+        "max": 0.01361
+      },
+      "roll": {
+        "min": 0.1683,
+        "p05": 0.1828,
+        "median": 0.30727,
+        "p95": 0.91593,
+        "max": 0.99363
+      },
+      "pitch": {
+        "min": -4.07353,
+        "p05": -3.6798,
+        "median": 1.30005,
+        "p95": 2.4976,
+        "max": 2.54903
+      },
+      "yaw": {
+        "min": 0.09343,
+        "p05": 0.21822,
+        "median": 0.29896,
+        "p95": 0.59764,
+        "max": 0.72783
+      },
+      "gazeX": {
+        "min": -0.01483,
+        "p05": -0.01147,
+        "median": 0.00068,
+        "p95": 0.00302,
+        "max": 0.00795
+      },
+      "gazeY": {
+        "min": -0.09078,
+        "p05": -0.08975,
+        "median": -0.08671,
+        "p95": -0.07821,
+        "max": -0.06664
+      },
+      "eyeOpen": {
+        "min": 0.22182,
+        "p05": 0.26807,
+        "median": 0.36454,
+        "p95": 0.38233,
+        "max": 0.40401
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 7.18209
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "pitch": true
+    }
+  },
+  "mira-2-shake-no": {
+    "id": "mira-2",
+    "state": "shake-no",
+    "sourceSHA256": "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+    "frames": 60,
+    "uniquePoses": 19,
+    "neuralAnchors": 22,
+    "cpuWallSeconds": 191.24,
+    "sha256": "1d821d9a8ac931e8ff4a4da74507fef0b99748daa05610de83bdbba0e7924ca3",
+    "bytes": 947821,
+    "durationMs": 2400,
+    "selected": {
+      "mouth": 0.00293,
+      "smile": 0.00067,
+      "blink": 0.08435,
+      "cheek": 0.0,
+      "brow": 0.00653,
+      "roll": 1.48952,
+      "pitch": -0.73836,
+      "yaw": -7.70105,
+      "gazeX": -0.04422,
+      "gazeY": -0.08373,
+      "eyeOpen": 0.33122
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00139,
+        "p05": 0.00142,
+        "median": 0.00275,
+        "p95": 0.00415,
+        "max": 0.00458
+      },
+      "smile": {
+        "min": 5e-05,
+        "p05": 7e-05,
+        "median": 0.00053,
+        "p95": 0.00102,
+        "max": 0.00127
+      },
+      "blink": {
+        "min": 0.02122,
+        "p05": 0.0404,
+        "median": 0.09619,
+        "p95": 0.27265,
+        "max": 0.28091
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00444,
+        "p05": 0.00494,
+        "median": 0.00782,
+        "p95": 0.01057,
+        "max": 0.01764
+      },
+      "roll": {
+        "min": 0.19351,
+        "p05": 0.19811,
+        "median": 0.43612,
+        "p95": 1.46385,
+        "max": 1.58459
+      },
+      "pitch": {
+        "min": -1.42745,
+        "p05": -1.35877,
+        "median": 0.84231,
+        "p95": 1.60947,
+        "max": 2.01045
+      },
+      "yaw": {
+        "min": -8.19086,
+        "p05": -7.55226,
+        "median": 0.08158,
+        "p95": 10.2117,
+        "max": 10.64884
+      },
+      "gazeX": {
+        "min": -0.04683,
+        "p05": -0.03517,
+        "median": -0.00359,
+        "p95": 0.03692,
+        "max": 0.04369
+      },
+      "gazeY": {
+        "min": -0.09086,
+        "p05": -0.09016,
+        "median": -0.08516,
+        "p95": -0.07066,
+        "max": -0.06961
+      },
+      "eyeOpen": {
+        "min": 0.27433,
+        "p05": 0.27824,
+        "median": 0.33864,
+        "p95": 0.37029,
+        "max": 0.37784
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 10.08387
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "yawLeftRight": true
+    }
+  },
+  "mira-2-look-aside": {
+    "id": "mira-2",
+    "state": "look-aside",
+    "sourceSHA256": "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+    "frames": 66,
+    "uniquePoses": 12,
+    "neuralAnchors": 24,
+    "cpuWallSeconds": 119.96,
+    "sha256": "3bc17035b38a0d757950976c99d4b0378df23383d3df391a70065bd9329f6a96",
+    "bytes": 837281,
+    "durationMs": 2640,
+    "selected": {
+      "mouth": 0.00386,
+      "smile": 8e-05,
+      "blink": 0.03775,
+      "cheek": 0.0,
+      "brow": 0.00323,
+      "roll": 0.23167,
+      "pitch": 1.05859,
+      "yaw": 13.51091,
+      "gazeX": -0.09413,
+      "gazeY": -0.07638,
+      "eyeOpen": 0.37673
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00096,
+        "p05": 0.00097,
+        "median": 0.00385,
+        "p95": 0.00486,
+        "max": 0.00543
+      },
+      "smile": {
+        "min": 5e-05,
+        "p05": 6e-05,
+        "median": 9e-05,
+        "p95": 0.00088,
+        "max": 0.00092
+      },
+      "blink": {
+        "min": 0.02269,
+        "p05": 0.03616,
+        "median": 0.04007,
+        "p95": 0.19623,
+        "max": 0.28016
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00249,
+        "p05": 0.00306,
+        "median": 0.0033,
+        "p95": 0.00818,
+        "max": 0.01439
+      },
+      "roll": {
+        "min": 0.14287,
+        "p05": 0.19232,
+        "median": 0.24329,
+        "p95": 0.68699,
+        "max": 0.86773
+      },
+      "pitch": {
+        "min": 0.64987,
+        "p05": 0.84091,
+        "median": 1.06278,
+        "p95": 1.57246,
+        "max": 1.91463
+      },
+      "yaw": {
+        "min": 0.33397,
+        "p05": 0.34202,
+        "median": 9.08908,
+        "p95": 13.52316,
+        "max": 13.52698
+      },
+      "gazeX": {
+        "min": -0.13023,
+        "p05": -0.09799,
+        "median": -0.08844,
+        "p95": 0.00237,
+        "max": 0.00277
+      },
+      "gazeY": {
+        "min": -0.09007,
+        "p05": -0.08924,
+        "median": -0.07762,
+        "p95": -0.07574,
+        "max": -0.07535
+      },
+      "eyeOpen": {
+        "min": 0.28067,
+        "p05": 0.30938,
+        "median": 0.37379,
+        "p95": 0.37751,
+        "max": 0.37857
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 8.12349
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "headAndEyes": true
+    }
+  },
+  "mira-2-late-yawn": {
+    "id": "mira-2",
+    "state": "late-yawn",
+    "sourceSHA256": "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+    "frames": 86,
+    "uniquePoses": 27,
+    "neuralAnchors": 31,
+    "cpuWallSeconds": 267.66,
+    "sha256": "0d2157593e56070da6bc3e7f9e766c69a95dc70da06f38fd327a21f6f3c9ea15",
+    "bytes": 1071427,
+    "durationMs": 3440,
+    "selected": {
+      "mouth": 0.42861,
+      "smile": 0.00028,
+      "blink": 0.64247,
+      "cheek": 0.0,
+      "brow": 0.03709,
+      "roll": 4.94853,
+      "pitch": 1.24706,
+      "yaw": 1.1171,
+      "gazeX": -0.00523,
+      "gazeY": 0.02579,
+      "eyeOpen": 0.05082
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00021,
+        "p05": 0.00051,
+        "median": 0.0317,
+        "p95": 0.42857,
+        "max": 0.42886
+      },
+      "smile": {
+        "min": 9e-05,
+        "p05": 0.00011,
+        "median": 0.00066,
+        "p95": 0.00129,
+        "max": 0.00143
+      },
+      "blink": {
+        "min": 0.02323,
+        "p05": 0.0461,
+        "median": 0.30238,
+        "p95": 0.63417,
+        "max": 0.6583
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00551,
+        "p05": 0.00626,
+        "median": 0.0222,
+        "p95": 0.06018,
+        "max": 0.06787
+      },
+      "roll": {
+        "min": 0.26177,
+        "p05": 0.29173,
+        "median": 3.63653,
+        "p95": 4.93823,
+        "max": 4.94917
+      },
+      "pitch": {
+        "min": -1.85736,
+        "p05": -1.7423,
+        "median": 0.92954,
+        "p95": 1.51954,
+        "max": 1.9773
+      },
+      "yaw": {
+        "min": 0.29244,
+        "p05": 0.31745,
+        "median": 0.4624,
+        "p95": 1.09268,
+        "max": 1.11716
+      },
+      "gazeX": {
+        "min": -0.01716,
+        "p05": -0.01585,
+        "median": -0.00418,
+        "p95": 0.00237,
+        "max": 0.00645
+      },
+      "gazeY": {
+        "min": -0.09328,
+        "p05": -0.09169,
+        "median": -0.07182,
+        "p95": 0.02194,
+        "max": 0.02733
+      },
+      "eyeOpen": {
+        "min": 0.04386,
+        "p05": 0.05791,
+        "median": 0.26507,
+        "p95": 0.36639,
+        "max": 0.37363
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 3.4047
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "jawAndEyes": true
+    }
+  },
+  "mira-2-night-listen": {
+    "id": "mira-2",
+    "state": "night-listen",
+    "frames": 170,
+    "cpuWallSeconds": 8.12,
+    "sha256": "7b89573110bfdaea10d52ba9a6142b9ea6a1d47a56ad4b8756d18408498c81ef",
+    "bytes": 943915,
+    "durationMs": 6800,
+    "selected": {
+      "mouth": 0.00507,
+      "smile": 0.00037,
+      "blink": 0.06078,
+      "cheek": 0.0,
+      "brow": 0.00486,
+      "roll": 0.46274,
+      "pitch": -2.15888,
+      "yaw": 0.22614,
+      "gazeX": -0.00161,
+      "gazeY": -0.08776,
+      "eyeOpen": 0.36271
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00124,
+        "p05": 0.00145,
+        "median": 0.00184,
+        "p95": 0.00481,
+        "max": 0.0069
+      },
+      "smile": {
+        "min": 0.00036,
+        "p05": 0.00037,
+        "median": 0.00071,
+        "p95": 0.001,
+        "max": 0.00187
+      },
+      "blink": {
+        "min": 0.01982,
+        "p05": 0.03133,
+        "median": 0.053,
+        "p95": 0.3825,
+        "max": 0.69853
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.0045,
+        "p05": 0.00489,
+        "median": 0.00707,
+        "p95": 0.01138,
+        "max": 0.02328
+      },
+      "roll": {
+        "min": 0.156,
+        "p05": 0.15869,
+        "median": 0.27456,
+        "p95": 0.4847,
+        "max": 0.76085
+      },
+      "pitch": {
+        "min": -2.21382,
+        "p05": -1.99094,
+        "median": 1.19446,
+        "p95": 1.31924,
+        "max": 1.70932
+      },
+      "yaw": {
+        "min": 0.11093,
+        "p05": 0.22495,
+        "median": 0.32262,
+        "p95": 0.43104,
+        "max": 0.60766
+      },
+      "gazeX": {
+        "min": -0.01308,
+        "p05": -0.01055,
+        "median": -0.00357,
+        "p95": -0.0014,
+        "max": 0.00853
+      },
+      "gazeY": {
+        "min": -0.09069,
+        "p05": -0.08892,
+        "median": -0.08674,
+        "p95": -0.04023,
+        "max": 0.02646
+      },
+      "eyeOpen": {
+        "min": 0.01596,
+        "p05": 0.18909,
+        "median": 0.36649,
+        "p95": 0.37401,
+        "max": 0.38004
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 1.64509
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "closedMouth": true
+    }
+  },
+  "mira-2-night-smile": {
+    "id": "mira-2",
+    "state": "night-smile",
+    "frames": 51,
+    "cpuWallSeconds": 2.65,
+    "sha256": "7d2d9d398c055fbf5ece305e34d71982d27f5d4c3d20abb8ae99761287ef3613",
+    "bytes": 488861,
+    "durationMs": 2040,
+    "selected": {
+      "mouth": 0.00659,
+      "smile": 0.87108,
+      "blink": 0.18954,
+      "cheek": 0.0,
+      "brow": 0.01249,
+      "roll": 1.21805,
+      "pitch": 3.5001,
+      "yaw": 1.20645,
+      "gazeX": -0.00913,
+      "gazeY": -0.06765,
+      "eyeOpen": 0.27151
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00017,
+        "p05": 0.00048,
+        "median": 0.00593,
+        "p95": 0.00672,
+        "max": 0.00673
+      },
+      "smile": {
+        "min": 0.02408,
+        "p05": 0.05202,
+        "median": 0.86584,
+        "p95": 0.87254,
+        "max": 0.87259
+      },
+      "blink": {
+        "min": 0.0475,
+        "p05": 0.07837,
+        "median": 0.18565,
+        "p95": 0.19112,
+        "max": 0.19115
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00484,
+        "p05": 0.00544,
+        "median": 0.01226,
+        "p95": 0.01304,
+        "max": 0.01307
+      },
+      "roll": {
+        "min": 0.49741,
+        "p05": 0.57366,
+        "median": 1.20467,
+        "p95": 1.21797,
+        "max": 1.2196
+      },
+      "pitch": {
+        "min": 1.01013,
+        "p05": 1.2017,
+        "median": 3.43365,
+        "p95": 3.51171,
+        "max": 3.52777
+      },
+      "yaw": {
+        "min": 0.37538,
+        "p05": 0.40578,
+        "median": 1.19341,
+        "p95": 1.21106,
+        "max": 1.21221
+      },
+      "gazeX": {
+        "min": -0.01068,
+        "p05": -0.01054,
+        "median": -0.00902,
+        "p95": -0.00164,
+        "max": 0.00244
+      },
+      "gazeY": {
+        "min": -0.0867,
+        "p05": -0.08576,
+        "median": -0.06862,
+        "p95": -0.06581,
+        "max": -0.06566
+      },
+      "eyeOpen": {
+        "min": 0.26923,
+        "p05": 0.26938,
+        "median": 0.27397,
+        "p95": 0.34713,
+        "max": 0.3513
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 0.71412
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "quietSmile": true
+    }
+  },
+  "mira-3-quiet-laugh": {
+    "id": "mira-3",
+    "state": "quiet-laugh",
+    "sourceSHA256": "9124d2b1c5bfa069fb164f8eebffb51e92172bc44b03959195ee64598506afdc",
+    "frames": 65,
+    "uniquePoses": 20,
+    "neuralAnchors": 24,
+    "cpuWallSeconds": 205.24,
+    "sha256": "9a2c8e1ad806fbace211d14534d1587a378d22b244c1149ab8b667279bc7b88b",
+    "bytes": 502874,
+    "durationMs": 2600,
+    "selected": {
+      "mouth": 0.09085,
+      "smile": 0.75749,
+      "blink": 0.37102,
+      "cheek": 0.0,
+      "brow": 0.01163,
+      "roll": -1.30243,
+      "pitch": 6.32351,
+      "yaw": -0.4154,
+      "gazeX": 0.00877,
+      "gazeY": -0.05044,
+      "eyeOpen": 0.14385
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00019,
+        "p05": 0.00052,
+        "median": 0.04285,
+        "p95": 0.08476,
+        "max": 0.09157
+      },
+      "smile": {
+        "min": 0.00019,
+        "p05": 0.0002,
+        "median": 0.60543,
+        "p95": 0.75293,
+        "max": 0.75749
+      },
+      "blink": {
+        "min": 0.04717,
+        "p05": 0.0483,
+        "median": 0.25243,
+        "p95": 0.3911,
+        "max": 0.39718
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00485,
+        "p05": 0.0052,
+        "median": 0.01231,
+        "p95": 0.01524,
+        "max": 0.01844
+      },
+      "roll": {
+        "min": -1.417,
+        "p05": -1.36925,
+        "median": -0.99222,
+        "p95": 1.59543,
+        "max": 1.65497
+      },
+      "pitch": {
+        "min": 5.22314,
+        "p05": 5.28234,
+        "median": 5.98657,
+        "p95": 6.84428,
+        "max": 6.88025
+      },
+      "yaw": {
+        "min": -0.80409,
+        "p05": -0.78208,
+        "median": -0.5994,
+        "p95": -0.41082,
+        "max": -0.32752
+      },
+      "gazeX": {
+        "min": 0.00717,
+        "p05": 0.00853,
+        "median": 0.01532,
+        "p95": 0.02279,
+        "max": 0.02297
+      },
+      "gazeY": {
+        "min": -0.10721,
+        "p05": -0.09507,
+        "median": -0.07796,
+        "p95": -0.05039,
+        "max": -0.04928
+      },
+      "eyeOpen": {
+        "min": 0.13529,
+        "p05": 0.13899,
+        "median": 0.24133,
+        "p95": 0.36002,
+        "max": 0.36263
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 2.41688
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "smile": true
+    }
+  },
+  "mira-3-surprise": {
+    "id": "mira-3",
+    "state": "surprise",
+    "sourceSHA256": "9124d2b1c5bfa069fb164f8eebffb51e92172bc44b03959195ee64598506afdc",
+    "frames": 61,
+    "uniquePoses": 15,
+    "neuralAnchors": 21,
+    "cpuWallSeconds": 157.22,
+    "sha256": "ab212d0c2670bde5fb9d64bce7f99291ea22912198654e3392eb92d692340fca",
+    "bytes": 388836,
+    "durationMs": 2440,
+    "selected": {
+      "mouth": 0.24469,
+      "smile": 1e-05,
+      "blink": 0.00262,
+      "cheek": 0.0,
+      "brow": 0.01425,
+      "roll": 1.93619,
+      "pitch": 6.92908,
+      "yaw": -0.60899,
+      "gazeX": 0.00539,
+      "gazeY": -0.0382,
+      "eyeOpen": 0.43805
+    },
+    "stats": {
+      "mouth": {
+        "min": 9e-05,
+        "p05": 0.00038,
+        "median": 0.01095,
+        "p95": 0.2449,
+        "max": 0.24536
+      },
+      "smile": {
+        "min": 0.0,
+        "p05": 1e-05,
+        "median": 7e-05,
+        "p95": 0.00025,
+        "max": 0.00027
+      },
+      "blink": {
+        "min": 0.0026,
+        "p05": 0.00261,
+        "median": 0.0328,
+        "p95": 0.1465,
+        "max": 0.20181
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00515,
+        "p05": 0.00567,
+        "median": 0.00756,
+        "p95": 0.01429,
+        "max": 0.02248
+      },
+      "roll": {
+        "min": 1.45694,
+        "p05": 1.4802,
+        "median": 1.67533,
+        "p95": 1.93745,
+        "max": 1.94146
+      },
+      "pitch": {
+        "min": 6.409,
+        "p05": 6.63888,
+        "median": 6.94564,
+        "p95": 7.58914,
+        "max": 7.84266
+      },
+      "yaw": {
+        "min": -0.77,
+        "p05": -0.72938,
+        "median": -0.60891,
+        "p95": -0.48815,
+        "max": -0.32155
+      },
+      "gazeX": {
+        "min": 0.00494,
+        "p05": 0.00512,
+        "median": 0.01597,
+        "p95": 0.02043,
+        "max": 0.02099
+      },
+      "gazeY": {
+        "min": -0.10565,
+        "p05": -0.09441,
+        "median": -0.08155,
+        "p95": -0.03811,
+        "max": -0.03807
+      },
+      "eyeOpen": {
+        "min": 0.28391,
+        "p05": 0.30402,
+        "median": 0.36887,
+        "p95": 0.4419,
+        "max": 0.44588
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 1.2896
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "surprise": true
+    }
+  },
+  "mira-3-nod-yes": {
+    "id": "mira-3",
+    "state": "nod-yes",
+    "sourceSHA256": "9124d2b1c5bfa069fb164f8eebffb51e92172bc44b03959195ee64598506afdc",
+    "frames": 60,
+    "uniquePoses": 18,
+    "neuralAnchors": 22,
+    "cpuWallSeconds": 190.95,
+    "sha256": "40d353195d54c0878c2a32f7dd56172c33b352e7d672cdbc202162e42cc93678",
+    "bytes": 454798,
+    "durationMs": 2400,
+    "selected": {
+      "mouth": 0.00381,
+      "smile": 0.00224,
+      "blink": 0.19705,
+      "cheek": 0.0,
+      "brow": 0.00813,
+      "roll": 1.45548,
+      "pitch": 3.44553,
+      "yaw": -0.93839,
+      "gazeX": 0.02245,
+      "gazeY": -0.09692,
+      "eyeOpen": 0.28444
+    },
+    "stats": {
+      "mouth": {
+        "min": 1e-05,
+        "p05": 0.00016,
+        "median": 0.00232,
+        "p95": 0.00616,
+        "max": 0.00624
+      },
+      "smile": {
+        "min": 0.00017,
+        "p05": 0.00018,
+        "median": 0.00046,
+        "p95": 0.00308,
+        "max": 0.00438
+      },
+      "blink": {
+        "min": 0.03086,
+        "p05": 0.04597,
+        "median": 0.05019,
+        "p95": 0.23376,
+        "max": 0.32196
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00469,
+        "p05": 0.00507,
+        "median": 0.00575,
+        "p95": 0.00866,
+        "max": 0.02708
+      },
+      "roll": {
+        "min": 1.22026,
+        "p05": 1.30267,
+        "median": 1.45401,
+        "p95": 1.58554,
+        "max": 1.60402
+      },
+      "pitch": {
+        "min": 0.79214,
+        "p05": 1.20554,
+        "median": 6.8044,
+        "p95": 8.43764,
+        "max": 8.62725
+      },
+      "yaw": {
+        "min": -1.09289,
+        "p05": -0.94052,
+        "median": -0.6393,
+        "p95": -0.42439,
+        "max": -0.32119
+      },
+      "gazeX": {
+        "min": 0.00678,
+        "p05": 0.01552,
+        "median": 0.02055,
+        "p95": 0.02324,
+        "max": 0.02341
+      },
+      "gazeY": {
+        "min": -0.10425,
+        "p05": -0.09642,
+        "median": -0.08918,
+        "p95": -0.08515,
+        "max": -0.08497
+      },
+      "eyeOpen": {
+        "min": 0.22516,
+        "p05": 0.27061,
+        "median": 0.35779,
+        "p95": 0.36527,
+        "max": 0.37643
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 5.41414
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "pitch": true
+    }
+  },
+  "mira-3-shake-no": {
+    "id": "mira-3",
+    "state": "shake-no",
+    "sourceSHA256": "9124d2b1c5bfa069fb164f8eebffb51e92172bc44b03959195ee64598506afdc",
+    "frames": 60,
+    "uniquePoses": 19,
+    "neuralAnchors": 22,
+    "cpuWallSeconds": 197.57,
+    "sha256": "afb08095c1cb00861e7dbaea9fbb99c028f7d4f08196e5e0674759e7b2980899",
+    "bytes": 545945,
+    "durationMs": 2400,
+    "selected": {
+      "mouth": 0.00105,
+      "smile": 0.00018,
+      "blink": 0.08767,
+      "cheek": 0.0,
+      "brow": 0.00715,
+      "roll": 2.10118,
+      "pitch": 5.12823,
+      "yaw": -8.70693,
+      "gazeX": -0.03219,
+      "gazeY": -0.09533,
+      "eyeOpen": 0.33277
+    },
+    "stats": {
+      "mouth": {
+        "min": 9e-05,
+        "p05": 0.0003,
+        "median": 0.00237,
+        "p95": 0.00406,
+        "max": 0.00526
+      },
+      "smile": {
+        "min": 4e-05,
+        "p05": 5e-05,
+        "median": 0.00011,
+        "p95": 0.00023,
+        "max": 0.00029
+      },
+      "blink": {
+        "min": 0.04061,
+        "p05": 0.04672,
+        "median": 0.09765,
+        "p95": 0.20941,
+        "max": 0.21466
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00531,
+        "p05": 0.00554,
+        "median": 0.00687,
+        "p95": 0.00969,
+        "max": 0.02209
+      },
+      "roll": {
+        "min": 0.9433,
+        "p05": 1.00832,
+        "median": 1.55486,
+        "p95": 2.10486,
+        "max": 2.18973
+      },
+      "pitch": {
+        "min": 3.87359,
+        "p05": 3.9295,
+        "median": 5.60119,
+        "p95": 6.92668,
+        "max": 6.9817
+      },
+      "yaw": {
+        "min": -9.24331,
+        "p05": -8.47972,
+        "median": -0.97379,
+        "p95": 8.39134,
+        "max": 8.74377
+      },
+      "gazeX": {
+        "min": -0.03567,
+        "p05": -0.0224,
+        "median": 0.01777,
+        "p95": 0.06582,
+        "max": 0.07665
+      },
+      "gazeY": {
+        "min": -0.10413,
+        "p05": -0.09909,
+        "median": -0.09058,
+        "p95": -0.07426,
+        "max": -0.07312
+      },
+      "eyeOpen": {
+        "min": 0.27752,
+        "p05": 0.28016,
+        "median": 0.33531,
+        "p95": 0.36304,
+        "max": 0.36536
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 8.59925
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "yawLeftRight": true
+    }
+  },
+  "mira-3-look-aside": {
+    "id": "mira-3",
+    "state": "look-aside",
+    "sourceSHA256": "9124d2b1c5bfa069fb164f8eebffb51e92172bc44b03959195ee64598506afdc",
+    "frames": 66,
+    "uniquePoses": 12,
+    "neuralAnchors": 24,
+    "cpuWallSeconds": 127.03,
+    "sha256": "e73e0addbfe4f22fde44516375d4a830d7933cb3a3bb56f89ca78a8fcf6673d7",
+    "bytes": 486250,
+    "durationMs": 2640,
+    "selected": {
+      "mouth": 0.00109,
+      "smile": 5e-05,
+      "blink": 0.03462,
+      "cheek": 0.0,
+      "brow": 0.00684,
+      "roll": 0.9522,
+      "pitch": 6.18556,
+      "yaw": 11.18948,
+      "gazeX": -0.07474,
+      "gazeY": -0.07482,
+      "eyeOpen": 0.36468
+    },
+    "stats": {
+      "mouth": {
+        "min": 5e-05,
+        "p05": 0.00041,
+        "median": 0.00111,
+        "p95": 0.00302,
+        "max": 0.00397
+      },
+      "smile": {
+        "min": 5e-05,
+        "p05": 5e-05,
+        "median": 8e-05,
+        "p95": 0.00027,
+        "max": 0.00032
+      },
+      "blink": {
+        "min": 0.033,
+        "p05": 0.03349,
+        "median": 0.0476,
+        "p95": 0.15279,
+        "max": 0.23942
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00368,
+        "p05": 0.00401,
+        "median": 0.00655,
+        "p95": 0.00769,
+        "max": 0.02233
+      },
+      "roll": {
+        "min": 0.95149,
+        "p05": 0.95162,
+        "median": 1.17668,
+        "p95": 1.65396,
+        "max": 1.71292
+      },
+      "pitch": {
+        "min": 6.10995,
+        "p05": 6.14487,
+        "median": 6.46376,
+        "p95": 6.99913,
+        "max": 7.14634
+      },
+      "yaw": {
+        "min": -0.63599,
+        "p05": -0.58841,
+        "median": 7.73201,
+        "p95": 11.19794,
+        "max": 11.27311
+      },
+      "gazeX": {
+        "min": -0.12534,
+        "p05": -0.09485,
+        "median": -0.07303,
+        "p95": 0.02369,
+        "max": 0.02399
+      },
+      "gazeY": {
+        "min": -0.10635,
+        "p05": -0.09605,
+        "median": -0.08263,
+        "p95": -0.07445,
+        "max": -0.07434
+      },
+      "eyeOpen": {
+        "min": 0.27484,
+        "p05": 0.30414,
+        "median": 0.36054,
+        "p95": 0.36519,
+        "max": 0.36776
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 6.55111
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "headAndEyes": true
+    }
+  },
+  "mira-3-late-yawn": {
+    "id": "mira-3",
+    "state": "late-yawn",
+    "sourceSHA256": "9124d2b1c5bfa069fb164f8eebffb51e92172bc44b03959195ee64598506afdc",
+    "frames": 86,
+    "uniquePoses": 27,
+    "neuralAnchors": 31,
+    "cpuWallSeconds": 280.36,
+    "sha256": "08bbbbae20e6f93971d724e20266b53fcd7989939ef601128acc010fba36d828",
+    "bytes": 569418,
+    "durationMs": 3440,
+    "selected": {
+      "mouth": 0.46283,
+      "smile": 0.00047,
+      "blink": 0.6644,
+      "cheek": 0.0,
+      "brow": 0.01978,
+      "roll": 5.66555,
+      "pitch": 6.21677,
+      "yaw": -0.32809,
+      "gazeX": -0.00232,
+      "gazeY": 0.01875,
+      "eyeOpen": 0.03873
+    },
+    "stats": {
+      "mouth": {
+        "min": 1e-05,
+        "p05": 0.0002,
+        "median": 0.01884,
+        "p95": 0.46224,
+        "max": 0.46299
+      },
+      "smile": {
+        "min": 5e-05,
+        "p05": 6e-05,
+        "median": 0.00026,
+        "p95": 0.00061,
+        "max": 0.00075
+      },
+      "blink": {
+        "min": 0.04744,
+        "p05": 0.05113,
+        "median": 0.26975,
+        "p95": 0.64654,
+        "max": 0.67881
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00552,
+        "p05": 0.00555,
+        "median": 0.01738,
+        "p95": 0.0272,
+        "max": 0.02883
+      },
+      "roll": {
+        "min": 1.4878,
+        "p05": 1.50789,
+        "median": 4.27242,
+        "p95": 5.70838,
+        "max": 5.79832
+      },
+      "pitch": {
+        "min": 3.93366,
+        "p05": 4.0938,
+        "median": 6.20629,
+        "p95": 6.886,
+        "max": 6.90813
+      },
+      "yaw": {
+        "min": -0.82371,
+        "p05": -0.78134,
+        "median": -0.32993,
+        "p95": -0.07455,
+        "max": -0.03525
+      },
+      "gazeX": {
+        "min": -0.00476,
+        "p05": -0.00422,
+        "median": 0.01121,
+        "p95": 0.02357,
+        "max": 0.0238
+      },
+      "gazeY": {
+        "min": -0.10589,
+        "p05": -0.0929,
+        "median": -0.07537,
+        "p95": 0.01524,
+        "max": 0.0202
+      },
+      "eyeOpen": {
+        "min": 0.02987,
+        "p05": 0.04582,
+        "median": 0.25941,
+        "p95": 0.35962,
+        "max": 0.3622
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 2.56526
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "jawAndEyes": true
+    }
+  },
+  "mira-3-night-listen": {
+    "id": "mira-3",
+    "state": "night-listen",
+    "frames": 170,
+    "cpuWallSeconds": 8.23,
+    "sha256": "cbf506f9be9d6a39047cbd4f0268cc419f9a5b0f8b93223ea06bf59dab22257c",
+    "bytes": 505242,
+    "durationMs": 6800,
+    "selected": {
+      "mouth": 0.00069,
+      "smile": 0.00024,
+      "blink": 0.03964,
+      "cheek": 0.0,
+      "brow": 0.00509,
+      "roll": 1.46063,
+      "pitch": 3.74428,
+      "yaw": -0.59566,
+      "gazeX": 0.01391,
+      "gazeY": -0.08766,
+      "eyeOpen": 0.36829
+    },
+    "stats": {
+      "mouth": {
+        "min": 4e-05,
+        "p05": 0.00039,
+        "median": 0.00195,
+        "p95": 0.00282,
+        "max": 0.003
+      },
+      "smile": {
+        "min": 0.00017,
+        "p05": 0.00017,
+        "median": 0.00021,
+        "p95": 0.0003,
+        "max": 0.00048
+      },
+      "blink": {
+        "min": 0.02524,
+        "p05": 0.03272,
+        "median": 0.04156,
+        "p95": 0.38706,
+        "max": 0.7377
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00413,
+        "p05": 0.00508,
+        "median": 0.0061,
+        "p95": 0.00812,
+        "max": 0.02589
+      },
+      "roll": {
+        "min": 1.26252,
+        "p05": 1.36073,
+        "median": 1.47446,
+        "p95": 1.55105,
+        "max": 1.60703
+      },
+      "pitch": {
+        "min": 3.71246,
+        "p05": 3.93286,
+        "median": 6.7032,
+        "p95": 7.11995,
+        "max": 7.12514
+      },
+      "yaw": {
+        "min": -0.71964,
+        "p05": -0.66755,
+        "median": -0.54238,
+        "p95": -0.46125,
+        "max": -0.39183
+      },
+      "gazeX": {
+        "min": -0.00465,
+        "p05": 0.00586,
+        "median": 0.01659,
+        "p95": 0.02034,
+        "max": 0.02039
+      },
+      "gazeY": {
+        "min": -0.10185,
+        "p05": -0.08917,
+        "median": -0.08387,
+        "p95": -0.03931,
+        "max": 0.01809
+      },
+      "eyeOpen": {
+        "min": 0.00516,
+        "p05": 0.18268,
+        "median": 0.36029,
+        "p95": 0.3717,
+        "max": 0.37655
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 1.25449
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "closedMouth": true
+    }
+  },
+  "mira-3-night-smile": {
+    "id": "mira-3",
+    "state": "night-smile",
+    "frames": 51,
+    "cpuWallSeconds": 3.09,
+    "sha256": "c43aaac6a67ac78c4c31ecc6e13a10d6cedefb8669426fc898aa3ed845e643a3",
+    "bytes": 282246,
+    "durationMs": 2040,
+    "selected": {
+      "mouth": 0.06707,
+      "smile": 0.79276,
+      "blink": 0.18494,
+      "cheek": 0.0,
+      "brow": 0.02637,
+      "roll": 1.90828,
+      "pitch": 8.12293,
+      "yaw": -0.06125,
+      "gazeX": 0.01452,
+      "gazeY": -0.08752,
+      "eyeOpen": 0.26048
+    },
+    "stats": {
+      "mouth": {
+        "min": 8e-05,
+        "p05": 0.00044,
+        "median": 0.06374,
+        "p95": 0.0677,
+        "max": 0.06773
+      },
+      "smile": {
+        "min": 0.01152,
+        "p05": 0.01303,
+        "median": 0.78362,
+        "p95": 0.79275,
+        "max": 0.79285
+      },
+      "blink": {
+        "min": 0.07491,
+        "p05": 0.0839,
+        "median": 0.18233,
+        "p95": 0.18568,
+        "max": 0.18593
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00898,
+        "p05": 0.00919,
+        "median": 0.02535,
+        "p95": 0.02855,
+        "max": 0.04889
+      },
+      "roll": {
+        "min": 1.51064,
+        "p05": 1.51415,
+        "median": 1.86222,
+        "p95": 1.91603,
+        "max": 1.91646
+      },
+      "pitch": {
+        "min": 6.27244,
+        "p05": 6.36018,
+        "median": 8.1193,
+        "p95": 8.2214,
+        "max": 8.24499
+      },
+      "yaw": {
+        "min": -0.48212,
+        "p05": -0.4328,
+        "median": -0.12161,
+        "p95": -0.04446,
+        "max": -0.04314
+      },
+      "gazeX": {
+        "min": 0.0106,
+        "p05": 0.01157,
+        "median": 0.01393,
+        "p95": 0.01471,
+        "max": 0.01503
+      },
+      "gazeY": {
+        "min": -0.10892,
+        "p05": -0.10152,
+        "median": -0.08818,
+        "p95": -0.0868,
+        "max": -0.08676
+      },
+      "eyeOpen": {
+        "min": 0.25799,
+        "p05": 0.25814,
+        "median": 0.26341,
+        "p95": 0.33716,
+        "max": 0.33871
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 0.51613
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "quietSmile": true
+    }
+  },
+  "marko-1-quiet-laugh": {
+    "id": "marko-1",
+    "state": "quiet-laugh",
+    "sourceSHA256": "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+    "frames": 65,
+    "uniquePoses": 20,
+    "neuralAnchors": 24,
+    "cpuWallSeconds": 225.83,
+    "sha256": "51fc28743c92bb6da56c04b2630afe111513b63d8097654d22ea88d6ce8593bf",
+    "bytes": 530763,
+    "durationMs": 2600,
+    "selected": {
+      "mouth": 0.09186,
+      "smile": 0.78638,
+      "blink": 0.37481,
+      "cheek": 0.0,
+      "brow": 0.04095,
+      "roll": -1.71699,
+      "pitch": 4.8572,
+      "yaw": 0.99458,
+      "gazeX": 0.0027,
+      "gazeY": -0.06242,
+      "eyeOpen": 0.13598
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00101,
+        "p05": 0.00139,
+        "median": 0.01088,
+        "p95": 0.08466,
+        "max": 0.09186
+      },
+      "smile": {
+        "min": 0.00011,
+        "p05": 0.00011,
+        "median": 0.61433,
+        "p95": 0.78092,
+        "max": 0.78989
+      },
+      "blink": {
+        "min": 0.10268,
+        "p05": 0.12904,
+        "median": 0.3113,
+        "p95": 0.39855,
+        "max": 0.40368
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00473,
+        "p05": 0.00541,
+        "median": 0.02922,
+        "p95": 0.04468,
+        "max": 0.04975
+      },
+      "roll": {
+        "min": -1.87557,
+        "p05": -1.85125,
+        "median": -1.57047,
+        "p95": 1.00904,
+        "max": 1.03652
+      },
+      "pitch": {
+        "min": 3.33843,
+        "p05": 3.40456,
+        "median": 4.44286,
+        "p95": 5.08029,
+        "max": 5.11932
+      },
+      "yaw": {
+        "min": 0.68048,
+        "p05": 0.74076,
+        "median": 0.89577,
+        "p95": 1.01411,
+        "max": 1.1535
+      },
+      "gazeX": {
+        "min": -0.00324,
+        "p05": -0.00133,
+        "median": 0.00659,
+        "p95": 0.0146,
+        "max": 0.01576
+      },
+      "gazeY": {
+        "min": -0.09366,
+        "p05": -0.09233,
+        "median": -0.08109,
+        "p95": -0.05811,
+        "max": -0.05684
+      },
+      "eyeOpen": {
+        "min": 0.11749,
+        "p05": 0.12873,
+        "median": 0.20838,
+        "p95": 0.32855,
+        "max": 0.33394
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 3.11548
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "smile": true
+    }
+  },
+  "marko-1-surprise": {
+    "id": "marko-1",
+    "state": "surprise",
+    "sourceSHA256": "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+    "frames": 61,
+    "uniquePoses": 15,
+    "neuralAnchors": 21,
+    "cpuWallSeconds": 148.12,
+    "sha256": "fc262b469d91f3d20c454cd2aceb095b2c3cb45e20bf16b4f4c1dbebe253a236",
+    "bytes": 400654,
+    "durationMs": 2440,
+    "selected": {
+      "mouth": 0.2026,
+      "smile": 2e-05,
+      "blink": 0.00818,
+      "cheek": 0.0,
+      "brow": 0.05575,
+      "roll": 1.2075,
+      "pitch": 5.8517,
+      "yaw": 0.9658,
+      "gazeX": 0.01781,
+      "gazeY": -0.03492,
+      "eyeOpen": 0.4175
+    },
+    "stats": {
+      "mouth": {
+        "min": 2e-05,
+        "p05": 0.00088,
+        "median": 0.0037,
+        "p95": 0.2032,
+        "max": 0.20453
+      },
+      "smile": {
+        "min": 2e-05,
+        "p05": 2e-05,
+        "median": 9e-05,
+        "p95": 0.00014,
+        "max": 0.00014
+      },
+      "blink": {
+        "min": 0.00792,
+        "p05": 0.00803,
+        "median": 0.10184,
+        "p95": 0.20324,
+        "max": 0.21831
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00463,
+        "p05": 0.00476,
+        "median": 0.00956,
+        "p95": 0.05609,
+        "max": 0.05621
+      },
+      "roll": {
+        "min": 0.93951,
+        "p05": 0.95419,
+        "median": 1.08338,
+        "p95": 1.21435,
+        "max": 1.23236
+      },
+      "pitch": {
+        "min": 4.46785,
+        "p05": 4.63706,
+        "median": 5.48497,
+        "p95": 5.95443,
+        "max": 5.98429
+      },
+      "yaw": {
+        "min": 0.77421,
+        "p05": 0.77662,
+        "median": 0.92816,
+        "p95": 1.06309,
+        "max": 1.1176
+      },
+      "gazeX": {
+        "min": 0.00433,
+        "p05": 0.00917,
+        "median": 0.01679,
+        "p95": 0.01875,
+        "max": 0.01933
+      },
+      "gazeY": {
+        "min": -0.09111,
+        "p05": -0.0896,
+        "median": -0.08198,
+        "p95": -0.03468,
+        "max": -0.03452
+      },
+      "eyeOpen": {
+        "min": 0.27749,
+        "p05": 0.28637,
+        "median": 0.3453,
+        "p95": 0.41971,
+        "max": 0.42085
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 1.50907
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "surprise": true
+    }
+  },
+  "marko-1-nod-yes": {
+    "id": "marko-1",
+    "state": "nod-yes",
+    "sourceSHA256": "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+    "frames": 60,
+    "uniquePoses": 18,
+    "neuralAnchors": 22,
+    "cpuWallSeconds": 178.9,
+    "sha256": "6ccb994709d0b1e72e81b1bae346c364b88a10d6dc15c8ce4fdb548df46a56da",
+    "bytes": 483225,
+    "durationMs": 2400,
+    "selected": {
+      "mouth": 0.00569,
+      "smile": 0.00132,
+      "blink": 0.24563,
+      "cheek": 0.0,
+      "brow": 0.01811,
+      "roll": 0.90242,
+      "pitch": 1.00412,
+      "yaw": 0.66195,
+      "gazeX": 0.01095,
+      "gazeY": -0.07808,
+      "eyeOpen": 0.26163
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00023,
+        "p05": 0.00096,
+        "median": 0.00228,
+        "p95": 0.00671,
+        "max": 0.00772
+      },
+      "smile": {
+        "min": 0.00012,
+        "p05": 0.00012,
+        "median": 0.00036,
+        "p95": 0.0041,
+        "max": 0.00602
+      },
+      "blink": {
+        "min": 0.09746,
+        "p05": 0.12627,
+        "median": 0.13561,
+        "p95": 0.27796,
+        "max": 0.32998
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.0044,
+        "p05": 0.00468,
+        "median": 0.00613,
+        "p95": 0.01603,
+        "max": 0.02356
+      },
+      "roll": {
+        "min": 0.80432,
+        "p05": 0.8383,
+        "median": 1.01662,
+        "p95": 1.15966,
+        "max": 1.21732
+      },
+      "pitch": {
+        "min": -2.02982,
+        "p05": -1.28647,
+        "median": 4.79327,
+        "p95": 6.26626,
+        "max": 6.31028
+      },
+      "yaw": {
+        "min": 0.64969,
+        "p05": 0.67443,
+        "median": 0.87191,
+        "p95": 0.95387,
+        "max": 1.05557
+      },
+      "gazeX": {
+        "min": 0.00492,
+        "p05": 0.00854,
+        "median": 0.01374,
+        "p95": 0.01543,
+        "max": 0.01582
+      },
+      "gazeY": {
+        "min": -0.10304,
+        "p05": -0.1012,
+        "median": -0.09233,
+        "p95": -0.08712,
+        "max": -0.07808
+      },
+      "eyeOpen": {
+        "min": 0.21608,
+        "p05": 0.26051,
+        "median": 0.33053,
+        "p95": 0.33526,
+        "max": 0.33898
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 7.2841
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "pitch": true
+    }
+  },
+  "marko-1-shake-no": {
+    "id": "marko-1",
+    "state": "shake-no",
+    "sourceSHA256": "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+    "frames": 60,
+    "uniquePoses": 19,
+    "neuralAnchors": 22,
+    "cpuWallSeconds": 187.63,
+    "sha256": "c51f1e0cf1339eecbb074e90e6a150aea8e7c462c33e85e82ecd704fe2d6d0fa",
+    "bytes": 611211,
+    "durationMs": 2400,
+    "selected": {
+      "mouth": 0.00338,
+      "smile": 0.00017,
+      "blink": 0.15783,
+      "cheek": 0.0,
+      "brow": 0.00529,
+      "roll": 1.55995,
+      "pitch": 3.12381,
+      "yaw": -7.8526,
+      "gazeX": -0.03591,
+      "gazeY": -0.09832,
+      "eyeOpen": 0.31937
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00122,
+        "p05": 0.00168,
+        "median": 0.00331,
+        "p95": 0.00477,
+        "max": 0.00497
+      },
+      "smile": {
+        "min": 1e-05,
+        "p05": 2e-05,
+        "median": 0.00012,
+        "p95": 0.00021,
+        "max": 0.00024
+      },
+      "blink": {
+        "min": 0.10003,
+        "p05": 0.12687,
+        "median": 0.16898,
+        "p95": 0.26866,
+        "max": 0.28323
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00414,
+        "p05": 0.00444,
+        "median": 0.00667,
+        "p95": 0.0126,
+        "max": 0.01852
+      },
+      "roll": {
+        "min": 0.14419,
+        "p05": 0.19881,
+        "median": 0.94867,
+        "p95": 1.50733,
+        "max": 1.61794
+      },
+      "pitch": {
+        "min": 1.78539,
+        "p05": 1.9547,
+        "median": 4.4031,
+        "p95": 5.02949,
+        "max": 5.04877
+      },
+      "yaw": {
+        "min": -8.25789,
+        "p05": -7.55661,
+        "median": 0.54604,
+        "p95": 9.44035,
+        "max": 9.6361
+      },
+      "gazeX": {
+        "min": -0.05254,
+        "p05": -0.04278,
+        "median": 0.00995,
+        "p95": 0.1093,
+        "max": 0.12315
+      },
+      "gazeY": {
+        "min": -0.10228,
+        "p05": -0.09733,
+        "median": -0.09008,
+        "p95": -0.07246,
+        "max": -0.07156
+      },
+      "eyeOpen": {
+        "min": 0.25558,
+        "p05": 0.26164,
+        "median": 0.31238,
+        "p95": 0.32923,
+        "max": 0.3349
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 9.04668
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "yawLeftRight": true
+    }
+  },
+  "marko-1-look-aside": {
+    "id": "marko-1",
+    "state": "look-aside",
+    "sourceSHA256": "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+    "frames": 66,
+    "uniquePoses": 12,
+    "neuralAnchors": 24,
+    "cpuWallSeconds": 121.0,
+    "sha256": "5390f834b8fe536e5b30aa5efa6d5f415450e9cb0b8092ff26f81dabe6c613de",
+    "bytes": 518091,
+    "durationMs": 2640,
+    "selected": {
+      "mouth": 0.00126,
+      "smile": 4e-05,
+      "blink": 0.10688,
+      "cheek": 0.0,
+      "brow": 0.00685,
+      "roll": -0.21159,
+      "pitch": 4.23696,
+      "yaw": 11.43907,
+      "gazeX": -0.093,
+      "gazeY": -0.08658,
+      "eyeOpen": 0.33297
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00011,
+        "p05": 0.0004,
+        "median": 0.00125,
+        "p95": 0.00261,
+        "max": 0.00344
+      },
+      "smile": {
+        "min": 4e-05,
+        "p05": 4e-05,
+        "median": 6e-05,
+        "p95": 0.00016,
+        "max": 0.00022
+      },
+      "blink": {
+        "min": 0.10507,
+        "p05": 0.10665,
+        "median": 0.1143,
+        "p95": 0.2076,
+        "max": 0.2692
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00298,
+        "p05": 0.00318,
+        "median": 0.00598,
+        "p95": 0.00698,
+        "max": 0.0099
+      },
+      "roll": {
+        "min": -0.31812,
+        "p05": -0.23783,
+        "median": 0.29967,
+        "p95": 1.03956,
+        "max": 1.04781
+      },
+      "pitch": {
+        "min": 4.16399,
+        "p05": 4.21174,
+        "median": 4.2902,
+        "p95": 4.93547,
+        "max": 4.96303
+      },
+      "yaw": {
+        "min": 0.79398,
+        "p05": 0.87296,
+        "median": 8.42443,
+        "p95": 11.43953,
+        "max": 11.44126
+      },
+      "gazeX": {
+        "min": -0.15344,
+        "p05": -0.12802,
+        "median": -0.09272,
+        "p95": 0.01733,
+        "max": 0.02069
+      },
+      "gazeY": {
+        "min": -0.09584,
+        "p05": -0.0925,
+        "median": -0.08788,
+        "p95": -0.08653,
+        "max": -0.08645
+      },
+      "eyeOpen": {
+        "min": 0.26039,
+        "p05": 0.28181,
+        "median": 0.33067,
+        "p95": 0.33311,
+        "max": 0.33556
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 7.56737
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "headAndEyes": true
+    }
+  },
+  "marko-1-late-yawn": {
+    "id": "marko-1",
+    "state": "late-yawn",
+    "sourceSHA256": "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+    "frames": 86,
+    "uniquePoses": 27,
+    "neuralAnchors": 31,
+    "cpuWallSeconds": 269.22,
+    "sha256": "70d1c2ba4d6a13bde4036403f11c2691228a85eb89f518581fcd4a4a08daa815",
+    "bytes": 553509,
+    "durationMs": 3440,
+    "selected": {
+      "mouth": 0.43201,
+      "smile": 7e-05,
+      "blink": 0.63734,
+      "cheek": 0.0,
+      "brow": 0.0396,
+      "roll": 4.56909,
+      "pitch": 3.7718,
+      "yaw": 1.01138,
+      "gazeX": 0.00937,
+      "gazeY": -0.00969,
+      "eyeOpen": 0.0563
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00049,
+        "p05": 0.00054,
+        "median": 0.01384,
+        "p95": 0.43149,
+        "max": 0.43228
+      },
+      "smile": {
+        "min": 3e-05,
+        "p05": 4e-05,
+        "median": 0.00011,
+        "p95": 0.00025,
+        "max": 0.00035
+      },
+      "blink": {
+        "min": 0.10084,
+        "p05": 0.13065,
+        "median": 0.30762,
+        "p95": 0.61328,
+        "max": 0.65428
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00481,
+        "p05": 0.00504,
+        "median": 0.01694,
+        "p95": 0.05311,
+        "max": 0.06266
+      },
+      "roll": {
+        "min": 0.98948,
+        "p05": 1.00549,
+        "median": 3.71556,
+        "p95": 4.8666,
+        "max": 4.99428
+      },
+      "pitch": {
+        "min": 1.4662,
+        "p05": 1.56909,
+        "median": 3.77079,
+        "p95": 4.86936,
+        "max": 4.90347
+      },
+      "yaw": {
+        "min": 0.67793,
+        "p05": 0.72882,
+        "median": 1.00026,
+        "p95": 1.23464,
+        "max": 1.31522
+      },
+      "gazeX": {
+        "min": 0.00215,
+        "p05": 0.00406,
+        "median": 0.01502,
+        "p95": 0.02521,
+        "max": 0.02709
+      },
+      "gazeY": {
+        "min": -0.09373,
+        "p05": -0.09265,
+        "median": -0.07986,
+        "p95": -0.01286,
+        "max": -0.00936
+      },
+      "eyeOpen": {
+        "min": 0.0487,
+        "p05": 0.06939,
+        "median": 0.22444,
+        "p95": 0.32946,
+        "max": 0.33765
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 3.46574
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "jawAndEyes": true
+    }
+  },
+  "marko-1-night-listen": {
+    "id": "marko-1",
+    "state": "night-listen",
+    "frames": 170,
+    "cpuWallSeconds": 7.98,
+    "sha256": "b501fc41c709f3d751b4681767001b9aa50a0de41404b9cc4a6f09b4abfd0bf0",
+    "bytes": 554573,
+    "durationMs": 6800,
+    "selected": {
+      "mouth": 0.0007,
+      "smile": 0.00021,
+      "blink": 0.13341,
+      "cheek": 0.0,
+      "brow": 0.00459,
+      "roll": 1.0907,
+      "pitch": 1.70926,
+      "yaw": 0.78936,
+      "gazeX": 0.00941,
+      "gazeY": -0.09309,
+      "eyeOpen": 0.33673
+    },
+    "stats": {
+      "mouth": {
+        "min": 8e-05,
+        "p05": 0.0003,
+        "median": 0.0029,
+        "p95": 0.004,
+        "max": 0.00636
+      },
+      "smile": {
+        "min": 7e-05,
+        "p05": 0.00012,
+        "median": 0.00014,
+        "p95": 0.00029,
+        "max": 0.00035
+      },
+      "blink": {
+        "min": 0.08887,
+        "p05": 0.1161,
+        "median": 0.13385,
+        "p95": 0.38161,
+        "max": 0.68588
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00355,
+        "p05": 0.00451,
+        "median": 0.00575,
+        "p95": 0.00938,
+        "max": 0.01225
+      },
+      "roll": {
+        "min": 0.80341,
+        "p05": 0.90564,
+        "median": 1.03142,
+        "p95": 1.15133,
+        "max": 1.19876
+      },
+      "pitch": {
+        "min": 1.70926,
+        "p05": 1.93809,
+        "median": 4.64497,
+        "p95": 4.78426,
+        "max": 4.79855
+      },
+      "yaw": {
+        "min": 0.71063,
+        "p05": 0.72373,
+        "median": 0.82258,
+        "p95": 0.92133,
+        "max": 0.94625
+      },
+      "gazeX": {
+        "min": -0.00548,
+        "p05": 0.00279,
+        "median": 0.01231,
+        "p95": 0.01647,
+        "max": 0.0168
+      },
+      "gazeY": {
+        "min": -0.09753,
+        "p05": -0.09663,
+        "median": -0.08943,
+        "p95": -0.06909,
+        "max": -0.02376
+      },
+      "eyeOpen": {
+        "min": 0.01691,
+        "p05": 0.19246,
+        "median": 0.32857,
+        "p95": 0.34112,
+        "max": 0.34765
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 1.48928
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "closedMouth": true
+    }
+  },
+  "marko-1-night-smile": {
+    "id": "marko-1",
+    "state": "night-smile",
+    "frames": 51,
+    "cpuWallSeconds": 2.5,
+    "sha256": "fcd05370bab29a507832fcdc803576dfc72954838f812b0af131b01a06a8cd5e",
+    "bytes": 273494,
+    "durationMs": 2040,
+    "selected": {
+      "mouth": 0.00828,
+      "smile": 0.77087,
+      "blink": 0.25813,
+      "cheek": 0.0,
+      "brow": 0.01211,
+      "roll": 1.00416,
+      "pitch": 6.62157,
+      "yaw": 1.09638,
+      "gazeX": 0.01527,
+      "gazeY": -0.07681,
+      "eyeOpen": 0.2211
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00037,
+        "p05": 0.00075,
+        "median": 0.00761,
+        "p95": 0.00829,
+        "max": 0.0083
+      },
+      "smile": {
+        "min": 0.01893,
+        "p05": 0.02084,
+        "median": 0.76107,
+        "p95": 0.7746,
+        "max": 0.77501
+      },
+      "blink": {
+        "min": 0.13397,
+        "p05": 0.14239,
+        "median": 0.2547,
+        "p95": 0.26152,
+        "max": 0.26186
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00457,
+        "p05": 0.00507,
+        "median": 0.01191,
+        "p95": 0.01261,
+        "max": 0.01264
+      },
+      "roll": {
+        "min": 0.76001,
+        "p05": 0.88312,
+        "median": 1.00146,
+        "p95": 1.03012,
+        "max": 1.05384
+      },
+      "pitch": {
+        "min": 4.48514,
+        "p05": 4.67816,
+        "median": 6.56172,
+        "p95": 6.69438,
+        "max": 6.69653
+      },
+      "yaw": {
+        "min": 0.81208,
+        "p05": 0.86127,
+        "median": 1.08956,
+        "p95": 1.12365,
+        "max": 1.1446
+      },
+      "gazeX": {
+        "min": 0.01143,
+        "p05": 0.01214,
+        "median": 0.01421,
+        "p95": 0.01527,
+        "max": 0.01534
+      },
+      "gazeY": {
+        "min": -0.07969,
+        "p05": -0.0794,
+        "median": -0.0764,
+        "p95": -0.07454,
+        "max": -0.07161
+      },
+      "eyeOpen": {
+        "min": 0.21904,
+        "p05": 0.2191,
+        "median": 0.22445,
+        "p95": 0.31307,
+        "max": 0.31702
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 0.67924
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "quietSmile": true
+    }
+  },
+  "marko-2-quiet-laugh": {
+    "id": "marko-2",
+    "state": "quiet-laugh",
+    "sourceSHA256": "4b20fdfa55a673928658e40762775a832155b33410a26c24891d854660dcc70a",
+    "frames": 65,
+    "uniquePoses": 20,
+    "neuralAnchors": 24,
+    "cpuWallSeconds": 198.33,
+    "sha256": "2006ab80b66a7152d55fb74558cace45705a6f1c582457b7496c22bd6a1f2a81",
+    "bytes": 836946,
+    "durationMs": 2600,
+    "selected": {
+      "mouth": 0.10587,
+      "smile": 0.76387,
+      "blink": 0.31066,
+      "cheek": 0.0,
+      "brow": 0.00235,
+      "roll": -2.01059,
+      "pitch": 4.14272,
+      "yaw": 0.69191,
+      "gazeX": -0.02592,
+      "gazeY": -0.05834,
+      "eyeOpen": 0.15405
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00017,
+        "p05": 0.00054,
+        "median": 0.04152,
+        "p95": 0.0973,
+        "max": 0.10587
+      },
+      "smile": {
+        "min": 0.00404,
+        "p05": 0.00448,
+        "median": 0.65745,
+        "p95": 0.76306,
+        "max": 0.76499
+      },
+      "blink": {
+        "min": 0.10156,
+        "p05": 0.11665,
+        "median": 0.29418,
+        "p95": 0.32167,
+        "max": 0.32627
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00079,
+        "p05": 0.00083,
+        "median": 0.00145,
+        "p95": 0.00244,
+        "max": 0.00253
+      },
+      "roll": {
+        "min": -2.16631,
+        "p05": -2.14866,
+        "median": -1.84028,
+        "p95": 0.66832,
+        "max": 0.68455
+      },
+      "pitch": {
+        "min": 3.14143,
+        "p05": 3.2781,
+        "median": 3.96031,
+        "p95": 4.74094,
+        "max": 4.85198
+      },
+      "yaw": {
+        "min": 0.5062,
+        "p05": 0.54503,
+        "median": 0.69191,
+        "p95": 0.84578,
+        "max": 0.87205
+      },
+      "gazeX": {
+        "min": -0.03284,
+        "p05": -0.0302,
+        "median": -0.02583,
+        "p95": 0.00932,
+        "max": 0.00963
+      },
+      "gazeY": {
+        "min": -0.09722,
+        "p05": -0.09611,
+        "median": -0.07148,
+        "p95": -0.0592,
+        "max": -0.05834
+      },
+      "eyeOpen": {
+        "min": 0.14254,
+        "p05": 0.1494,
+        "median": 0.2036,
+        "p95": 0.3208,
+        "max": 0.32244
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 3.70835
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "smile": true
+    }
+  },
+  "marko-2-surprise": {
+    "id": "marko-2",
+    "state": "surprise",
+    "sourceSHA256": "4b20fdfa55a673928658e40762775a832155b33410a26c24891d854660dcc70a",
+    "frames": 61,
+    "uniquePoses": 15,
+    "neuralAnchors": 21,
+    "cpuWallSeconds": 153.24,
+    "sha256": "56cb2c5b208a6c55e3e5e5148ea04de0d3cbb96e7631fe447a81c4d2c2fef8ac",
+    "bytes": 610366,
+    "durationMs": 2440,
+    "selected": {
+      "mouth": 0.2367,
+      "smile": 0.0002,
+      "blink": 0.00833,
+      "cheek": 0.0,
+      "brow": 0.0107,
+      "roll": 0.70654,
+      "pitch": 4.92678,
+      "yaw": 0.49618,
+      "gazeX": 0.01219,
+      "gazeY": -0.03525,
+      "eyeOpen": 0.40001
+    },
+    "stats": {
+      "mouth": {
+        "min": 3e-05,
+        "p05": 0.00053,
+        "median": 0.00689,
+        "p95": 0.23662,
+        "max": 0.23681
+      },
+      "smile": {
+        "min": 0.0002,
+        "p05": 0.0002,
+        "median": 0.00166,
+        "p95": 0.00434,
+        "max": 0.00542
+      },
+      "blink": {
+        "min": 0.006,
+        "p05": 0.00678,
+        "median": 0.09347,
+        "p95": 0.19674,
+        "max": 0.22556
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00075,
+        "p05": 0.00082,
+        "median": 0.0014,
+        "p95": 0.01088,
+        "max": 0.01106
+      },
+      "roll": {
+        "min": 0.33807,
+        "p05": 0.45725,
+        "median": 0.671,
+        "p95": 0.7332,
+        "max": 0.74597
+      },
+      "pitch": {
+        "min": 3.69494,
+        "p05": 4.34264,
+        "median": 4.91634,
+        "p95": 5.26557,
+        "max": 5.35035
+      },
+      "yaw": {
+        "min": 0.47923,
+        "p05": 0.4857,
+        "median": 0.62182,
+        "p95": 0.6946,
+        "max": 0.79397
+      },
+      "gazeX": {
+        "min": -0.00789,
+        "p05": -0.00228,
+        "median": 0.00783,
+        "p95": 0.01296,
+        "max": 0.01397
+      },
+      "gazeY": {
+        "min": -0.09494,
+        "p05": -0.0941,
+        "median": -0.0829,
+        "p95": -0.03517,
+        "max": -0.03498
+      },
+      "eyeOpen": {
+        "min": 0.27294,
+        "p05": 0.28467,
+        "median": 0.33565,
+        "p95": 0.41181,
+        "max": 0.41867
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 1.47443
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "surprise": true
+    }
+  },
+  "marko-2-nod-yes": {
+    "id": "marko-2",
+    "state": "nod-yes",
+    "sourceSHA256": "4b20fdfa55a673928658e40762775a832155b33410a26c24891d854660dcc70a",
+    "frames": 60,
+    "uniquePoses": 18,
+    "neuralAnchors": 22,
+    "cpuWallSeconds": 183.02,
+    "sha256": "81c27c1ca8b4790e738c1939583ddc00592f8e567327fcf5616c978d45149261",
+    "bytes": 733661,
+    "durationMs": 2400,
+    "selected": {
+      "mouth": 0.00524,
+      "smile": 0.0188,
+      "blink": 0.28987,
+      "cheek": 0.0,
+      "brow": 0.00189,
+      "roll": 0.38996,
+      "pitch": 0.64885,
+      "yaw": 0.42601,
+      "gazeX": -0.00402,
+      "gazeY": -0.08065,
+      "eyeOpen": 0.24185
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00048,
+        "p05": 0.001,
+        "median": 0.00262,
+        "p95": 0.0097,
+        "max": 0.01336
+      },
+      "smile": {
+        "min": 0.00305,
+        "p05": 0.00335,
+        "median": 0.00948,
+        "p95": 0.06051,
+        "max": 0.07691
+      },
+      "blink": {
+        "min": 0.11227,
+        "p05": 0.11825,
+        "median": 0.12703,
+        "p95": 0.29065,
+        "max": 0.34902
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00069,
+        "p05": 0.00072,
+        "median": 0.00096,
+        "p95": 0.00191,
+        "max": 0.0029
+      },
+      "roll": {
+        "min": 0.37441,
+        "p05": 0.40386,
+        "median": 0.57848,
+        "p95": 0.70724,
+        "max": 0.71194
+      },
+      "pitch": {
+        "min": -1.89134,
+        "p05": -1.26132,
+        "median": 4.40285,
+        "p95": 5.74153,
+        "max": 5.7783
+      },
+      "yaw": {
+        "min": 0.42364,
+        "p05": 0.48579,
+        "median": 0.58569,
+        "p95": 0.72716,
+        "max": 0.83639
+      },
+      "gazeX": {
+        "min": -0.02318,
+        "p05": -0.02084,
+        "median": 0.00117,
+        "p95": 0.00688,
+        "max": 0.00716
+      },
+      "gazeY": {
+        "min": -0.10708,
+        "p05": -0.09925,
+        "median": -0.09222,
+        "p95": -0.08442,
+        "max": -0.07576
+      },
+      "eyeOpen": {
+        "min": 0.21085,
+        "p05": 0.24446,
+        "median": 0.3214,
+        "p95": 0.32749,
+        "max": 0.33674
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 7.24503
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "pitch": true
+    }
+  },
+  "marko-2-shake-no": {
+    "id": "marko-2",
+    "state": "shake-no",
+    "sourceSHA256": "4b20fdfa55a673928658e40762775a832155b33410a26c24891d854660dcc70a",
+    "frames": 60,
+    "uniquePoses": 19,
+    "neuralAnchors": 22,
+    "cpuWallSeconds": 196.15,
+    "sha256": "357fbd49a571f7951e78c09b8f305cc1d3c4af1e62de459cf4ada1b5da86bcaf",
+    "bytes": 773375,
+    "durationMs": 2400,
+    "selected": {
+      "mouth": 0.00085,
+      "smile": 0.00066,
+      "blink": 0.14333,
+      "cheek": 0.0,
+      "brow": 0.00129,
+      "roll": 1.24581,
+      "pitch": 2.49993,
+      "yaw": -7.04811,
+      "gazeX": -0.04983,
+      "gazeY": -0.09339,
+      "eyeOpen": 0.30734
+    },
+    "stats": {
+      "mouth": {
+        "min": 2e-05,
+        "p05": 0.00019,
+        "median": 0.00156,
+        "p95": 0.00312,
+        "max": 0.00333
+      },
+      "smile": {
+        "min": 0.00052,
+        "p05": 0.00069,
+        "median": 0.00219,
+        "p95": 0.00511,
+        "max": 0.00693
+      },
+      "blink": {
+        "min": 0.10944,
+        "p05": 0.12032,
+        "median": 0.16436,
+        "p95": 0.26045,
+        "max": 0.26758
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00075,
+        "p05": 0.00084,
+        "median": 0.00115,
+        "p95": 0.00188,
+        "max": 0.00211
+      },
+      "roll": {
+        "min": -0.2307,
+        "p05": -0.10616,
+        "median": 0.6203,
+        "p95": 1.24598,
+        "max": 1.29732
+      },
+      "pitch": {
+        "min": 1.39135,
+        "p05": 1.47473,
+        "median": 3.59254,
+        "p95": 4.59076,
+        "max": 4.63563
+      },
+      "yaw": {
+        "min": -7.56152,
+        "p05": -6.949,
+        "median": 0.31067,
+        "p95": 9.19131,
+        "max": 9.23031
+      },
+      "gazeX": {
+        "min": -0.0711,
+        "p05": -0.05046,
+        "median": -0.00183,
+        "p95": 0.07035,
+        "max": 0.08301
+      },
+      "gazeY": {
+        "min": -0.10345,
+        "p05": -0.10246,
+        "median": -0.09142,
+        "p95": -0.068,
+        "max": -0.06762
+      },
+      "eyeOpen": {
+        "min": 0.25654,
+        "p05": 0.2612,
+        "median": 0.30061,
+        "p95": 0.32021,
+        "max": 0.32099
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 9.84315
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "yawLeftRight": true
+    }
+  },
+  "marko-2-look-aside": {
+    "id": "marko-2",
+    "state": "look-aside",
+    "sourceSHA256": "4b20fdfa55a673928658e40762775a832155b33410a26c24891d854660dcc70a",
+    "frames": 66,
+    "uniquePoses": 12,
+    "neuralAnchors": 24,
+    "cpuWallSeconds": 119.82,
+    "sha256": "b0c3d6eb8458d55fd1ba5866733423ff5e0b76dad792bc2aaf925c88497d425c",
+    "bytes": 675209,
+    "durationMs": 2640,
+    "selected": {
+      "mouth": 0.00429,
+      "smile": 0.00056,
+      "blink": 0.0344,
+      "cheek": 0.0,
+      "brow": 0.00146,
+      "roll": 1.68611,
+      "pitch": 4.17232,
+      "yaw": -9.65906,
+      "gazeX": 0.13629,
+      "gazeY": -0.07268,
+      "eyeOpen": 0.37229
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00083,
+        "p05": 0.0014,
+        "median": 0.00423,
+        "p95": 0.00538,
+        "max": 0.00624
+      },
+      "smile": {
+        "min": 0.00038,
+        "p05": 0.00048,
+        "median": 0.00068,
+        "p95": 0.00516,
+        "max": 0.0056
+      },
+      "blink": {
+        "min": 0.03426,
+        "p05": 0.0343,
+        "median": 0.05578,
+        "p95": 0.18475,
+        "max": 0.24183
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00076,
+        "p05": 0.00082,
+        "median": 0.00143,
+        "p95": 0.00161,
+        "max": 0.00205
+      },
+      "roll": {
+        "min": 0.42879,
+        "p05": 0.50829,
+        "median": 1.48248,
+        "p95": 1.71357,
+        "max": 1.77408
+      },
+      "pitch": {
+        "min": 3.78306,
+        "p05": 4.0321,
+        "median": 4.20049,
+        "p95": 4.61373,
+        "max": 4.71221
+      },
+      "yaw": {
+        "min": -9.66692,
+        "p05": -9.66608,
+        "median": -6.19366,
+        "p95": 0.62293,
+        "max": 0.74704
+      },
+      "gazeX": {
+        "min": -0.01916,
+        "p05": -0.00481,
+        "median": 0.13556,
+        "p95": 0.17783,
+        "max": 0.20812
+      },
+      "gazeY": {
+        "min": -0.09762,
+        "p05": -0.09375,
+        "median": -0.07574,
+        "p95": -0.0725,
+        "max": -0.07146
+      },
+      "eyeOpen": {
+        "min": 0.25774,
+        "p05": 0.28108,
+        "median": 0.35321,
+        "p95": 0.37226,
+        "max": 0.3723
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 7.64221
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "headAndEyes": true
+    }
+  },
+  "marko-2-late-yawn": {
+    "id": "marko-2",
+    "state": "late-yawn",
+    "sourceSHA256": "4b20fdfa55a673928658e40762775a832155b33410a26c24891d854660dcc70a",
+    "frames": 86,
+    "uniquePoses": 27,
+    "neuralAnchors": 31,
+    "cpuWallSeconds": 271.04,
+    "sha256": "24d32ae644ce99177b6f6df7f5a6e885040c4bee4697ed848ead711490d14bca",
+    "bytes": 893178,
+    "durationMs": 3440,
+    "selected": {
+      "mouth": 0.47574,
+      "smile": 0.00048,
+      "blink": 0.52797,
+      "cheek": 0.0,
+      "brow": 0.01315,
+      "roll": 4.3032,
+      "pitch": 3.2859,
+      "yaw": 0.47876,
+      "gazeX": -0.02333,
+      "gazeY": -0.01132,
+      "eyeOpen": 0.08279
+    },
+    "stats": {
+      "mouth": {
+        "min": 5e-05,
+        "p05": 0.00154,
+        "median": 0.04054,
+        "p95": 0.47569,
+        "max": 0.47651
+      },
+      "smile": {
+        "min": 0.00032,
+        "p05": 0.00034,
+        "median": 0.00323,
+        "p95": 0.00846,
+        "max": 0.00904
+      },
+      "blink": {
+        "min": 0.11765,
+        "p05": 0.12306,
+        "median": 0.28898,
+        "p95": 0.50986,
+        "max": 0.54136
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00074,
+        "p05": 0.0008,
+        "median": 0.00448,
+        "p95": 0.01296,
+        "max": 0.01338
+      },
+      "roll": {
+        "min": 0.36969,
+        "p05": 0.50814,
+        "median": 3.1647,
+        "p95": 4.43117,
+        "max": 4.46583
+      },
+      "pitch": {
+        "min": 1.63105,
+        "p05": 1.76967,
+        "median": 3.43029,
+        "p95": 4.5088,
+        "max": 4.5366
+      },
+      "yaw": {
+        "min": 0.39344,
+        "p05": 0.47728,
+        "median": 0.61579,
+        "p95": 0.96255,
+        "max": 1.04638
+      },
+      "gazeX": {
+        "min": -0.02642,
+        "p05": -0.02328,
+        "median": -0.00393,
+        "p95": 0.0109,
+        "max": 0.01112
+      },
+      "gazeY": {
+        "min": -0.09906,
+        "p05": -0.09757,
+        "median": -0.07391,
+        "p95": -0.01443,
+        "max": -0.01086
+      },
+      "eyeOpen": {
+        "min": 0.0763,
+        "p05": 0.09286,
+        "median": 0.24251,
+        "p95": 0.32117,
+        "max": 0.32213
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 3.59411
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "jawAndEyes": true
+    }
+  },
+  "marko-2-night-listen": {
+    "id": "marko-2",
+    "state": "night-listen",
+    "frames": 170,
+    "cpuWallSeconds": 8.2,
+    "sha256": "5abbbbcacb17fd931c7ad625b4e47c301883a4e08e7545b451c053922197115e",
+    "bytes": 842409,
+    "durationMs": 6800,
+    "selected": {
+      "mouth": 5e-05,
+      "smile": 0.00403,
+      "blink": 0.12417,
+      "cheek": 0.0,
+      "brow": 0.00118,
+      "roll": 0.45282,
+      "pitch": 1.90328,
+      "yaw": 0.46709,
+      "gazeX": -0.00229,
+      "gazeY": -0.09291,
+      "eyeOpen": 0.32613
+    },
+    "stats": {
+      "mouth": {
+        "min": 2e-05,
+        "p05": 9e-05,
+        "median": 0.00153,
+        "p95": 0.00238,
+        "max": 0.00532
+      },
+      "smile": {
+        "min": 0.00196,
+        "p05": 0.00196,
+        "median": 0.00244,
+        "p95": 0.00469,
+        "max": 0.00563
+      },
+      "blink": {
+        "min": 0.11131,
+        "p05": 0.11639,
+        "median": 0.12639,
+        "p95": 0.37613,
+        "max": 0.62626
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00059,
+        "p05": 0.00068,
+        "median": 0.00088,
+        "p95": 0.0012,
+        "max": 0.00145
+      },
+      "roll": {
+        "min": 0.2713,
+        "p05": 0.45066,
+        "median": 0.63131,
+        "p95": 0.72511,
+        "max": 0.73238
+      },
+      "pitch": {
+        "min": 1.89898,
+        "p05": 2.02514,
+        "median": 4.25655,
+        "p95": 4.40119,
+        "max": 4.41861
+      },
+      "yaw": {
+        "min": 0.26497,
+        "p05": 0.34272,
+        "median": 0.51041,
+        "p95": 0.61246,
+        "max": 0.6295
+      },
+      "gazeX": {
+        "min": -0.02478,
+        "p05": -0.01512,
+        "median": 0.00261,
+        "p95": 0.00688,
+        "max": 0.00705
+      },
+      "gazeY": {
+        "min": -0.09874,
+        "p05": -0.09436,
+        "median": -0.09011,
+        "p95": -0.06224,
+        "max": -0.01659
+      },
+      "eyeOpen": {
+        "min": 0.05721,
+        "p05": 0.19213,
+        "median": 0.32166,
+        "p95": 0.32919,
+        "max": 0.33503
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 1.45466
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "closedMouth": true
+    }
+  },
+  "marko-2-night-smile": {
+    "id": "marko-2",
+    "state": "night-smile",
+    "frames": 51,
+    "cpuWallSeconds": 2.51,
+    "sha256": "c50338efea972c038eca2dd055c7be82f24e3bc334a2ec28c13a96853c9916b8",
+    "bytes": 448881,
+    "durationMs": 2040,
+    "selected": {
+      "mouth": 0.02908,
+      "smile": 0.77101,
+      "blink": 0.27658,
+      "cheek": 0.0,
+      "brow": 0.00107,
+      "roll": 0.62929,
+      "pitch": 6.1175,
+      "yaw": 0.42338,
+      "gazeX": -0.00663,
+      "gazeY": -0.07783,
+      "eyeOpen": 0.21615
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00025,
+        "p05": 0.00155,
+        "median": 0.02383,
+        "p95": 0.03102,
+        "max": 0.03126
+      },
+      "smile": {
+        "min": 0.14184,
+        "p05": 0.18455,
+        "median": 0.7646,
+        "p95": 0.77095,
+        "max": 0.77105
+      },
+      "blink": {
+        "min": 0.14663,
+        "p05": 0.16502,
+        "median": 0.27433,
+        "p95": 0.27856,
+        "max": 0.27864
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00055,
+        "p05": 0.0006,
+        "median": 0.00105,
+        "p95": 0.00109,
+        "max": 0.00109
+      },
+      "roll": {
+        "min": 0.42469,
+        "p05": 0.58528,
+        "median": 0.63667,
+        "p95": 0.70689,
+        "max": 0.71678
+      },
+      "pitch": {
+        "min": 3.67083,
+        "p05": 3.92837,
+        "median": 6.05671,
+        "p95": 6.16784,
+        "max": 6.17181
+      },
+      "yaw": {
+        "min": 0.4215,
+        "p05": 0.42316,
+        "median": 0.46644,
+        "p95": 0.733,
+        "max": 0.76184
+      },
+      "gazeX": {
+        "min": -0.0072,
+        "p05": -0.00713,
+        "median": -0.00661,
+        "p95": -0.00179,
+        "max": -0.0015
+      },
+      "gazeY": {
+        "min": -0.08709,
+        "p05": -0.0867,
+        "median": -0.07816,
+        "p95": -0.07647,
+        "max": -0.07639
+      },
+      "eyeOpen": {
+        "min": 0.21393,
+        "p05": 0.21407,
+        "median": 0.21923,
+        "p95": 0.2945,
+        "max": 0.29529
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 0.65962
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "quietSmile": true
+    }
+  },
+  "marko-3-quiet-laugh": {
+    "id": "marko-3",
+    "state": "quiet-laugh",
+    "sourceSHA256": "557451942058b67251c5994ea8446ffcd18877542f064b828447b35144c6d723",
+    "frames": 65,
+    "uniquePoses": 20,
+    "neuralAnchors": 24,
+    "cpuWallSeconds": 201.48,
+    "sha256": "e0584b14ddf8122c80fc479b50bdf0cab80b0126363992a85104a99b4b6b6c08",
+    "bytes": 547112,
+    "durationMs": 2600,
+    "selected": {
+      "mouth": 0.09263,
+      "smile": 0.72877,
+      "blink": 0.32516,
+      "cheek": 0.0,
+      "brow": 0.00533,
+      "roll": -1.61594,
+      "pitch": 9.86984,
+      "yaw": 0.63077,
+      "gazeX": -0.01311,
+      "gazeY": -0.06367,
+      "eyeOpen": 0.14941
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.0005,
+        "p05": 0.00093,
+        "median": 0.01435,
+        "p95": 0.08198,
+        "max": 0.09563
+      },
+      "smile": {
+        "min": 0.0001,
+        "p05": 0.00012,
+        "median": 0.54824,
+        "p95": 0.71689,
+        "max": 0.73512
+      },
+      "blink": {
+        "min": 0.06757,
+        "p05": 0.07984,
+        "median": 0.25324,
+        "p95": 0.32359,
+        "max": 0.32542
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00084,
+        "p05": 0.00122,
+        "median": 0.0039,
+        "p95": 0.00578,
+        "max": 0.00597
+      },
+      "roll": {
+        "min": -1.73186,
+        "p05": -1.70509,
+        "median": -1.38807,
+        "p95": 1.24889,
+        "max": 1.27241
+      },
+      "pitch": {
+        "min": 8.69884,
+        "p05": 8.77428,
+        "median": 9.27421,
+        "p95": 9.75493,
+        "max": 9.89844
+      },
+      "yaw": {
+        "min": 0.33216,
+        "p05": 0.38272,
+        "median": 0.64801,
+        "p95": 0.80411,
+        "max": 0.84513
+      },
+      "gazeX": {
+        "min": -0.01408,
+        "p05": -0.01307,
+        "median": 9e-05,
+        "p95": 0.00585,
+        "max": 0.00789
+      },
+      "gazeY": {
+        "min": -0.09384,
+        "p05": -0.09296,
+        "median": -0.08033,
+        "p95": -0.06551,
+        "max": -0.06367
+      },
+      "eyeOpen": {
+        "min": 0.14427,
+        "p05": 0.1497,
+        "median": 0.21354,
+        "p95": 0.32715,
+        "max": 0.33326
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 2.89511
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "smile": true
+    }
+  },
+  "marko-3-surprise": {
+    "id": "marko-3",
+    "state": "surprise",
+    "sourceSHA256": "557451942058b67251c5994ea8446ffcd18877542f064b828447b35144c6d723",
+    "frames": 61,
+    "uniquePoses": 15,
+    "neuralAnchors": 21,
+    "cpuWallSeconds": 155.49,
+    "sha256": "7b5674f48c369373e401f0997554abecdfb0510f70c3130e4bc6fc1f12b9ee38",
+    "bytes": 424740,
+    "durationMs": 2440,
+    "selected": {
+      "mouth": 0.1864,
+      "smile": 3e-05,
+      "blink": 0.00581,
+      "cheek": 0.0,
+      "brow": 0.00691,
+      "roll": 1.13637,
+      "pitch": 9.63223,
+      "yaw": 0.43483,
+      "gazeX": 0.00276,
+      "gazeY": -0.04112,
+      "eyeOpen": 0.38984
+    },
+    "stats": {
+      "mouth": {
+        "min": 8e-05,
+        "p05": 0.00017,
+        "median": 0.0048,
+        "p95": 0.18735,
+        "max": 0.18748
+      },
+      "smile": {
+        "min": 2e-05,
+        "p05": 2e-05,
+        "median": 9e-05,
+        "p95": 0.00016,
+        "max": 0.00021
+      },
+      "blink": {
+        "min": 0.00489,
+        "p05": 0.00562,
+        "median": 0.06613,
+        "p95": 0.15548,
+        "max": 0.17395
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00074,
+        "p05": 0.00106,
+        "median": 0.00239,
+        "p95": 0.00768,
+        "max": 0.00851
+      },
+      "roll": {
+        "min": 1.02536,
+        "p05": 1.10239,
+        "median": 1.15286,
+        "p95": 1.20678,
+        "max": 1.22254
+      },
+      "pitch": {
+        "min": 8.88615,
+        "p05": 9.32023,
+        "median": 9.63102,
+        "p95": 10.12956,
+        "max": 10.28384
+      },
+      "yaw": {
+        "min": 0.3588,
+        "p05": 0.36271,
+        "median": 0.45587,
+        "p95": 0.55233,
+        "max": 0.63511
+      },
+      "gazeX": {
+        "min": -0.00285,
+        "p05": -0.00231,
+        "median": 0.00169,
+        "p95": 0.00351,
+        "max": 0.00386
+      },
+      "gazeY": {
+        "min": -0.08509,
+        "p05": -0.08466,
+        "median": -0.07801,
+        "p95": -0.04089,
+        "max": -0.04069
+      },
+      "eyeOpen": {
+        "min": 0.26135,
+        "p05": 0.27372,
+        "median": 0.33191,
+        "p95": 0.39593,
+        "max": 0.40361
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 1.42486
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "surprise": true
+    }
+  },
+  "marko-3-nod-yes": {
+    "id": "marko-3",
+    "state": "nod-yes",
+    "sourceSHA256": "557451942058b67251c5994ea8446ffcd18877542f064b828447b35144c6d723",
+    "frames": 60,
+    "uniquePoses": 18,
+    "neuralAnchors": 22,
+    "cpuWallSeconds": 189.68,
+    "sha256": "c0e6003c5324aeacdad8d88ae2a70023dbf3032636acf54f3a5a95e2b1118ee1",
+    "bytes": 497999,
+    "durationMs": 2400,
+    "selected": {
+      "mouth": 0.00412,
+      "smile": 0.00383,
+      "blink": 0.2136,
+      "cheek": 0.0,
+      "brow": 0.00321,
+      "roll": 0.97025,
+      "pitch": 6.04373,
+      "yaw": 0.41936,
+      "gazeX": 0.00092,
+      "gazeY": -0.08936,
+      "eyeOpen": 0.24933
+    },
+    "stats": {
+      "mouth": {
+        "min": 5e-05,
+        "p05": 0.00055,
+        "median": 0.00217,
+        "p95": 0.00458,
+        "max": 0.00556
+      },
+      "smile": {
+        "min": 0.00011,
+        "p05": 0.00012,
+        "median": 0.00041,
+        "p95": 0.00755,
+        "max": 0.00824
+      },
+      "blink": {
+        "min": 0.07059,
+        "p05": 0.08009,
+        "median": 0.09324,
+        "p95": 0.21418,
+        "max": 0.26483
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00082,
+        "p05": 0.00112,
+        "median": 0.00184,
+        "p95": 0.00339,
+        "max": 0.00423
+      },
+      "roll": {
+        "min": 0.82879,
+        "p05": 0.87439,
+        "median": 1.17421,
+        "p95": 1.25448,
+        "max": 1.25839
+      },
+      "pitch": {
+        "min": 3.53607,
+        "p05": 3.89953,
+        "median": 9.36934,
+        "p95": 10.64288,
+        "max": 10.69695
+      },
+      "yaw": {
+        "min": 0.23502,
+        "p05": 0.29931,
+        "median": 0.4222,
+        "p95": 0.61267,
+        "max": 0.78656
+      },
+      "gazeX": {
+        "min": -0.00578,
+        "p05": -0.00511,
+        "median": -0.00113,
+        "p95": 0.00092,
+        "max": 0.00563
+      },
+      "gazeY": {
+        "min": -0.10577,
+        "p05": -0.10085,
+        "median": -0.08667,
+        "p95": -0.08364,
+        "max": -0.08193
+      },
+      "eyeOpen": {
+        "min": 0.22574,
+        "p05": 0.2495,
+        "median": 0.31969,
+        "p95": 0.32722,
+        "max": 0.33044
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 6.75169
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "pitch": true
+    }
+  },
+  "marko-3-shake-no": {
+    "id": "marko-3",
+    "state": "shake-no",
+    "sourceSHA256": "557451942058b67251c5994ea8446ffcd18877542f064b828447b35144c6d723",
+    "frames": 60,
+    "uniquePoses": 19,
+    "neuralAnchors": 22,
+    "cpuWallSeconds": 199.51,
+    "sha256": "16112d2a7b773eb2319ace080481a56d54fb6a638ce0189a71167b9dc3318d8a",
+    "bytes": 560423,
+    "durationMs": 2400,
+    "selected": {
+      "mouth": 0.004,
+      "smile": 4e-05,
+      "blink": 0.12948,
+      "cheek": 0.0,
+      "brow": 0.00083,
+      "roll": 1.49862,
+      "pitch": 7.48051,
+      "yaw": -7.79097,
+      "gazeX": -0.03322,
+      "gazeY": -0.09714,
+      "eyeOpen": 0.31096
+    },
+    "stats": {
+      "mouth": {
+        "min": 1e-05,
+        "p05": 0.00017,
+        "median": 0.00279,
+        "p95": 0.00511,
+        "max": 0.00586
+      },
+      "smile": {
+        "min": 2e-05,
+        "p05": 2e-05,
+        "median": 8e-05,
+        "p95": 0.00021,
+        "max": 0.00026
+      },
+      "blink": {
+        "min": 0.06763,
+        "p05": 0.08224,
+        "median": 0.12114,
+        "p95": 0.18904,
+        "max": 0.19715
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00076,
+        "p05": 0.00083,
+        "median": 0.00154,
+        "p95": 0.00301,
+        "max": 0.004
+      },
+      "roll": {
+        "min": 0.3578,
+        "p05": 0.45175,
+        "median": 1.09531,
+        "p95": 1.5337,
+        "max": 1.63875
+      },
+      "pitch": {
+        "min": 5.51873,
+        "p05": 5.70939,
+        "median": 8.18621,
+        "p95": 9.64685,
+        "max": 9.68213
+      },
+      "yaw": {
+        "min": -8.44054,
+        "p05": -7.58422,
+        "median": 0.09841,
+        "p95": 9.13178,
+        "max": 9.52112
+      },
+      "gazeX": {
+        "min": -0.0589,
+        "p05": -0.03878,
+        "median": -0.00073,
+        "p95": 0.04485,
+        "max": 0.05473
+      },
+      "gazeY": {
+        "min": -0.10776,
+        "p05": -0.1056,
+        "median": -0.08698,
+        "p95": -0.07559,
+        "max": -0.0744
+      },
+      "eyeOpen": {
+        "min": 0.25301,
+        "p05": 0.26318,
+        "median": 0.3083,
+        "p95": 0.32511,
+        "max": 0.32951
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 8.25061
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "yawLeftRight": true
+    }
+  },
+  "marko-3-look-aside": {
+    "id": "marko-3",
+    "state": "look-aside",
+    "sourceSHA256": "557451942058b67251c5994ea8446ffcd18877542f064b828447b35144c6d723",
+    "frames": 66,
+    "uniquePoses": 12,
+    "neuralAnchors": 24,
+    "cpuWallSeconds": 126.26,
+    "sha256": "ff861ac6cbe12ef63e67c50094c10f3877033affbf30de5558ad0de18adda1e0",
+    "bytes": 501859,
+    "durationMs": 2640,
+    "selected": {
+      "mouth": 0.00271,
+      "smile": 7e-05,
+      "blink": 0.07285,
+      "cheek": 0.0,
+      "brow": 0.00085,
+      "roll": 0.01985,
+      "pitch": 7.92652,
+      "yaw": 11.99455,
+      "gazeX": -0.08737,
+      "gazeY": -0.08009,
+      "eyeOpen": 0.33892
+    },
+    "stats": {
+      "mouth": {
+        "min": 3e-05,
+        "p05": 0.00014,
+        "median": 0.00269,
+        "p95": 0.00346,
+        "max": 0.00506
+      },
+      "smile": {
+        "min": 4e-05,
+        "p05": 5e-05,
+        "median": 7e-05,
+        "p95": 0.00014,
+        "max": 0.00022
+      },
+      "blink": {
+        "min": 0.06478,
+        "p05": 0.06968,
+        "median": 0.0732,
+        "p95": 0.17528,
+        "max": 0.21659
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00057,
+        "p05": 0.00063,
+        "median": 0.00085,
+        "p95": 0.00188,
+        "max": 0.00191
+      },
+      "roll": {
+        "min": -0.00325,
+        "p05": 0.00471,
+        "median": 0.59794,
+        "p95": 1.26591,
+        "max": 1.27116
+      },
+      "pitch": {
+        "min": 7.82244,
+        "p05": 7.8509,
+        "median": 8.25057,
+        "p95": 9.51015,
+        "max": 9.52137
+      },
+      "yaw": {
+        "min": 0.41761,
+        "p05": 0.4346,
+        "median": 8.44144,
+        "p95": 12.00256,
+        "max": 12.01837
+      },
+      "gazeX": {
+        "min": -0.14291,
+        "p05": -0.11404,
+        "median": -0.08727,
+        "p95": 0.00076,
+        "max": 0.00413
+      },
+      "gazeY": {
+        "min": -0.09081,
+        "p05": -0.08997,
+        "median": -0.08264,
+        "p95": -0.08004,
+        "max": -0.07955
+      },
+      "eyeOpen": {
+        "min": 0.25737,
+        "p05": 0.27499,
+        "median": 0.33445,
+        "p95": 0.33978,
+        "max": 0.34431
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 6.64669
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "headAndEyes": true
+    }
+  },
+  "marko-3-late-yawn": {
+    "id": "marko-3",
+    "state": "late-yawn",
+    "sourceSHA256": "557451942058b67251c5994ea8446ffcd18877542f064b828447b35144c6d723",
+    "frames": 86,
+    "uniquePoses": 27,
+    "neuralAnchors": 31,
+    "cpuWallSeconds": 277.98,
+    "sha256": "70909eccee134e65b0a8ce7d8f6ef620a3e93b71fb2df5fbb87064750b3967f6",
+    "bytes": 590411,
+    "durationMs": 3440,
+    "selected": {
+      "mouth": 0.44417,
+      "smile": 0.00016,
+      "blink": 0.46292,
+      "cheek": 0.0,
+      "brow": 0.00541,
+      "roll": 4.80566,
+      "pitch": 8.36935,
+      "yaw": 0.86349,
+      "gazeX": -0.02433,
+      "gazeY": -0.01967,
+      "eyeOpen": 0.12173
+    },
+    "stats": {
+      "mouth": {
+        "min": 5e-05,
+        "p05": 0.00065,
+        "median": 0.00925,
+        "p95": 0.44328,
+        "max": 0.4445
+      },
+      "smile": {
+        "min": 5e-05,
+        "p05": 7e-05,
+        "median": 0.00015,
+        "p95": 0.00035,
+        "max": 0.00038
+      },
+      "blink": {
+        "min": 0.06551,
+        "p05": 0.07976,
+        "median": 0.23017,
+        "p95": 0.43019,
+        "max": 0.47355
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00081,
+        "p05": 0.0012,
+        "median": 0.00405,
+        "p95": 0.00634,
+        "max": 0.0072
+      },
+      "roll": {
+        "min": 0.98951,
+        "p05": 1.14677,
+        "median": 3.78554,
+        "p95": 4.9835,
+        "max": 5.11109
+      },
+      "pitch": {
+        "min": 6.32481,
+        "p05": 6.38893,
+        "median": 8.36934,
+        "p95": 9.57552,
+        "max": 9.60338
+      },
+      "yaw": {
+        "min": 0.2066,
+        "p05": 0.27989,
+        "median": 0.73025,
+        "p95": 1.02954,
+        "max": 1.095
+      },
+      "gazeX": {
+        "min": -0.0257,
+        "p05": -0.01939,
+        "median": 0.00173,
+        "p95": 0.01149,
+        "max": 0.01288
+      },
+      "gazeY": {
+        "min": -0.09284,
+        "p05": -0.09037,
+        "median": -0.07713,
+        "p95": -0.02225,
+        "max": -0.01941
+      },
+      "eyeOpen": {
+        "min": 0.11713,
+        "p05": 0.13508,
+        "median": 0.24683,
+        "p95": 0.32597,
+        "max": 0.3319
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 3.2449
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "jawAndEyes": true
+    }
+  },
+  "marko-3-night-listen": {
+    "id": "marko-3",
+    "state": "night-listen",
+    "frames": 170,
+    "cpuWallSeconds": 7.81,
+    "sha256": "fa96b2f983c3eb04cd42f336bdd4e2fe09a608984d5b4cc6c9f56c4f5ff6bb88",
+    "bytes": 575998,
+    "durationMs": 6800,
+    "selected": {
+      "mouth": 0.00147,
+      "smile": 0.00012,
+      "blink": 0.10428,
+      "cheek": 0.0,
+      "brow": 0.00108,
+      "roll": 1.20929,
+      "pitch": 6.24547,
+      "yaw": 0.43671,
+      "gazeX": -0.00721,
+      "gazeY": -0.0911,
+      "eyeOpen": 0.32155
+    },
+    "stats": {
+      "mouth": {
+        "min": 1e-05,
+        "p05": 0.00012,
+        "median": 0.00202,
+        "p95": 0.00349,
+        "max": 0.00369
+      },
+      "smile": {
+        "min": 7e-05,
+        "p05": 7e-05,
+        "median": 9e-05,
+        "p95": 0.00015,
+        "max": 0.00019
+      },
+      "blink": {
+        "min": 0.07075,
+        "p05": 0.08351,
+        "median": 0.10335,
+        "p95": 0.31006,
+        "max": 0.58766
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00084,
+        "p05": 0.00096,
+        "median": 0.00119,
+        "p95": 0.00224,
+        "max": 0.00316
+      },
+      "roll": {
+        "min": 0.81377,
+        "p05": 0.96696,
+        "median": 1.1201,
+        "p95": 1.23403,
+        "max": 1.26165
+      },
+      "pitch": {
+        "min": 6.22045,
+        "p05": 6.39998,
+        "median": 9.25566,
+        "p95": 9.44206,
+        "max": 9.45072
+      },
+      "yaw": {
+        "min": 0.2755,
+        "p05": 0.30587,
+        "median": 0.35724,
+        "p95": 0.5081,
+        "max": 0.82409
+      },
+      "gazeX": {
+        "min": -0.03082,
+        "p05": -0.01744,
+        "median": -0.00745,
+        "p95": -0.004,
+        "max": -0.00069
+      },
+      "gazeY": {
+        "min": -0.09367,
+        "p05": -0.09175,
+        "median": -0.08385,
+        "p95": -0.05962,
+        "max": -0.01635
+      },
+      "eyeOpen": {
+        "min": 0.03273,
+        "p05": 0.19751,
+        "median": 0.31572,
+        "p95": 0.32905,
+        "max": 0.33302
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 1.33326
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "closedMouth": true
+    }
+  },
+  "marko-3-night-smile": {
+    "id": "marko-3",
+    "state": "night-smile",
+    "frames": 51,
+    "cpuWallSeconds": 2.78,
+    "sha256": "e49dcdcca78d65e88ea5b9d1f28402e5a81037b841cd6cd7b26f9a8dbf913824",
+    "bytes": 311680,
+    "durationMs": 2040,
+    "selected": {
+      "mouth": 0.00511,
+      "smile": 0.63448,
+      "blink": 0.26407,
+      "cheek": 0.0,
+      "brow": 0.00168,
+      "roll": 1.18003,
+      "pitch": 11.95945,
+      "yaw": 0.67093,
+      "gazeX": 0.01098,
+      "gazeY": -0.07846,
+      "eyeOpen": 0.19931
+    },
+    "stats": {
+      "mouth": {
+        "min": 0.00043,
+        "p05": 0.00095,
+        "median": 0.00486,
+        "p95": 0.00518,
+        "max": 0.00519
+      },
+      "smile": {
+        "min": 0.01678,
+        "p05": 0.01892,
+        "median": 0.62481,
+        "p95": 0.63815,
+        "max": 0.63875
+      },
+      "blink": {
+        "min": 0.11412,
+        "p05": 0.12463,
+        "median": 0.25879,
+        "p95": 0.26902,
+        "max": 0.26939
+      },
+      "cheek": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "brow": {
+        "min": 0.00061,
+        "p05": 0.00083,
+        "median": 0.00167,
+        "p95": 0.00172,
+        "max": 0.00173
+      },
+      "roll": {
+        "min": 1.00134,
+        "p05": 1.10523,
+        "median": 1.1737,
+        "p95": 1.23714,
+        "max": 1.24869
+      },
+      "pitch": {
+        "min": 9.27866,
+        "p05": 9.39638,
+        "median": 11.90675,
+        "p95": 11.96207,
+        "max": 11.96232
+      },
+      "yaw": {
+        "min": 0.3294,
+        "p05": 0.40699,
+        "median": 0.65951,
+        "p95": 0.67687,
+        "max": 0.67912
+      },
+      "gazeX": {
+        "min": -0.00306,
+        "p05": -0.00276,
+        "median": 0.01086,
+        "p95": 0.01241,
+        "max": 0.01271
+      },
+      "gazeY": {
+        "min": -0.08335,
+        "p05": -0.08299,
+        "median": -0.07858,
+        "p95": -0.07741,
+        "max": -0.07728
+      },
+      "eyeOpen": {
+        "min": 0.19738,
+        "p05": 0.19743,
+        "median": 0.20309,
+        "p95": 0.30207,
+        "max": 0.30772
+      }
+    },
+    "seam": {
+      "lastToFirstRGBMAE": 0.0,
+      "adjacentRGBP95": 0.59019
+    },
+    "voiced": false,
+    "loop": true,
+    "checks": {
+      "loop": true,
+      "quietSmile": true
+    }
+  }
+}

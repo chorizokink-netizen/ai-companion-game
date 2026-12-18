@@ -1,0 +1,508 @@
+{
+  "version": "v5",
+  "spec": {
+    "width": 720,
+    "height": 1280,
+    "fps": 25,
+    "codec": "h264",
+    "audio": false
+  },
+  "portraits": {
+    "mira-1": {
+      "quietLaugh": {
+        "file": "mira-1-quiet-laugh.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-1-quiet-laugh.mp4",
+        "bytes": 661621,
+        "durationMs": 2600,
+        "sha256": "6b04958f89e729639d249bc0a0e479ec01f6ec39773d4896ee2e1bff290053eb",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "surprise": {
+        "file": "mira-1-surprise.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-1-surprise.mp4",
+        "bytes": 481580,
+        "durationMs": 2440,
+        "sha256": "28f6616d20f4cd85bb2e96b8ec324da06cbe376514b8b1e59c684fb82e0f83b6",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "nodYes": {
+        "file": "mira-1-nod-yes.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-1-nod-yes.mp4",
+        "bytes": 560304,
+        "durationMs": 2400,
+        "sha256": "3b2c79dc1a5065045e4f5a8af36054710821f0f472368737cd3d24b584c3bff0",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "shakeNo": {
+        "file": "mira-1-shake-no.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-1-shake-no.mp4",
+        "bytes": 665693,
+        "durationMs": 2400,
+        "sha256": "4e38679cf7b1e09e9dc2f0e98ab9f84b2daffb5237b8a06c76b2a0b2bc503930",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "lookAside": {
+        "file": "mira-1-look-aside.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-1-look-aside.mp4",
+        "bytes": 547427,
+        "durationMs": 2640,
+        "sha256": "010f7963889a0c6bb44a68ae9f0b2079cc766fd99a81d9e43e4992b0c22f72ea",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "lateYawn": {
+        "file": "mira-1-late-yawn.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-1-late-yawn.mp4",
+        "bytes": 701244,
+        "durationMs": 3440,
+        "sha256": "177f6462a1df44c67db0ca1334c5e14a4a20d1596fcdea2b391f8ab06fe88f47",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "nightListen": {
+        "file": "mira-1-night-listen.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-1-night-listen.mp4",
+        "bytes": 667727,
+        "durationMs": 6800,
+        "sha256": "00b9fcea04d272288d1290536ef610f3f9e510f4b6604c55603577a37f9afa11",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": true
+      },
+      "nightSmile": {
+        "file": "mira-1-night-smile.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-1-night-smile.mp4",
+        "bytes": 357412,
+        "durationMs": 2040,
+        "sha256": "12db9b858f9032d81f4055b9d41ef1a5dc5f05841f56aa31debbf847b6e86902",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      }
+    },
+    "mira-2": {
+      "quietLaugh": {
+        "file": "mira-2-quiet-laugh.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-2-quiet-laugh.mp4",
+        "bytes": 994349,
+        "durationMs": 2600,
+        "sha256": "803a192edc8258483592804e86d9d6219f59d4991f3d40de5d5c49f1ed343320",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "surprise": {
+        "file": "mira-2-surprise.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-2-surprise.mp4",
+        "bytes": 691779,
+        "durationMs": 2440,
+        "sha256": "da6f8f017faccb8ca21fe5536dc641680ecab965c0f8eed8075eeb22e2268970",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "nodYes": {
+        "file": "mira-2-nod-yes.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-2-nod-yes.mp4",
+        "bytes": 845137,
+        "durationMs": 2400,
+        "sha256": "7a3e4dc9fbc67e87ffef121f95da93ababe2f875f3681c316b106181b3d23d25",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "shakeNo": {
+        "file": "mira-2-shake-no.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-2-shake-no.mp4",
+        "bytes": 947821,
+        "durationMs": 2400,
+        "sha256": "1d821d9a8ac931e8ff4a4da74507fef0b99748daa05610de83bdbba0e7924ca3",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "lookAside": {
+        "file": "mira-2-look-aside.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-2-look-aside.mp4",
+        "bytes": 837281,
+        "durationMs": 2640,
+        "sha256": "3bc17035b38a0d757950976c99d4b0378df23383d3df391a70065bd9329f6a96",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "lateYawn": {
+        "file": "mira-2-late-yawn.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-2-late-yawn.mp4",
+        "bytes": 1071427,
+        "durationMs": 3440,
+        "sha256": "0d2157593e56070da6bc3e7f9e766c69a95dc70da06f38fd327a21f6f3c9ea15",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "nightListen": {
+        "file": "mira-2-night-listen.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-2-night-listen.mp4",
+        "bytes": 943915,
+        "durationMs": 6800,
+        "sha256": "7b89573110bfdaea10d52ba9a6142b9ea6a1d47a56ad4b8756d18408498c81ef",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": true
+      },
+      "nightSmile": {
+        "file": "mira-2-night-smile.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-2-night-smile.mp4",
+        "bytes": 488861,
+        "durationMs": 2040,
+        "sha256": "7d2d9d398c055fbf5ece305e34d71982d27f5d4c3d20abb8ae99761287ef3613",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      }
+    },
+    "mira-3": {
+      "quietLaugh": {
+        "file": "mira-3-quiet-laugh.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-3-quiet-laugh.mp4",
+        "bytes": 502874,
+        "durationMs": 2600,
+        "sha256": "9a2c8e1ad806fbace211d14534d1587a378d22b244c1149ab8b667279bc7b88b",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "surprise": {
+        "file": "mira-3-surprise.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-3-surprise.mp4",
+        "bytes": 388836,
+        "durationMs": 2440,
+        "sha256": "ab212d0c2670bde5fb9d64bce7f99291ea22912198654e3392eb92d692340fca",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "nodYes": {
+        "file": "mira-3-nod-yes.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-3-nod-yes.mp4",
+        "bytes": 454798,
+        "durationMs": 2400,
+        "sha256": "40d353195d54c0878c2a32f7dd56172c33b352e7d672cdbc202162e42cc93678",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "shakeNo": {
+        "file": "mira-3-shake-no.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-3-shake-no.mp4",
+        "bytes": 545945,
+        "durationMs": 2400,
+        "sha256": "afb08095c1cb00861e7dbaea9fbb99c028f7d4f08196e5e0674759e7b2980899",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "lookAside": {
+        "file": "mira-3-look-aside.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-3-look-aside.mp4",
+        "bytes": 486250,
+        "durationMs": 2640,
+        "sha256": "e73e0addbfe4f22fde44516375d4a830d7933cb3a3bb56f89ca78a8fcf6673d7",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "lateYawn": {
+        "file": "mira-3-late-yawn.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-3-late-yawn.mp4",
+        "bytes": 569418,
+        "durationMs": 3440,
+        "sha256": "08bbbbae20e6f93971d724e20266b53fcd7989939ef601128acc010fba36d828",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "nightListen": {
+        "file": "mira-3-night-listen.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-3-night-listen.mp4",
+        "bytes": 505242,
+        "durationMs": 6800,
+        "sha256": "cbf506f9be9d6a39047cbd4f0268cc419f9a5b0f8b93223ea06bf59dab22257c",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": true
+      },
+      "nightSmile": {
+        "file": "mira-3-night-smile.mp4",
+        "reviewSource": "status/review/neural-v5/clips/mira-3-night-smile.mp4",
+        "bytes": 282246,
+        "durationMs": 2040,
+        "sha256": "c43aaac6a67ac78c4c31ecc6e13a10d6cedefb8669426fc898aa3ed845e643a3",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      }
+    },
+    "marko-1": {
+      "quietLaugh": {
+        "file": "marko-1-quiet-laugh.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-1-quiet-laugh.mp4",
+        "bytes": 530763,
+        "durationMs": 2600,
+        "sha256": "51fc28743c92bb6da56c04b2630afe111513b63d8097654d22ea88d6ce8593bf",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "surprise": {
+        "file": "marko-1-surprise.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-1-surprise.mp4",
+        "bytes": 400654,
+        "durationMs": 2440,
+        "sha256": "fc262b469d91f3d20c454cd2aceb095b2c3cb45e20bf16b4f4c1dbebe253a236",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "nodYes": {
+        "file": "marko-1-nod-yes.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-1-nod-yes.mp4",
+        "bytes": 483225,
+        "durationMs": 2400,
+        "sha256": "6ccb994709d0b1e72e81b1bae346c364b88a10d6dc15c8ce4fdb548df46a56da",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "shakeNo": {
+        "file": "marko-1-shake-no.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-1-shake-no.mp4",
+        "bytes": 611211,
+        "durationMs": 2400,
+        "sha256": "c51f1e0cf1339eecbb074e90e6a150aea8e7c462c33e85e82ecd704fe2d6d0fa",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "lookAside": {
+        "file": "marko-1-look-aside.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-1-look-aside.mp4",
+        "bytes": 518091,
+        "durationMs": 2640,
+        "sha256": "5390f834b8fe536e5b30aa5efa6d5f415450e9cb0b8092ff26f81dabe6c613de",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "lateYawn": {
+        "file": "marko-1-late-yawn.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-1-late-yawn.mp4",
+        "bytes": 553509,
+        "durationMs": 3440,
+        "sha256": "70d1c2ba4d6a13bde4036403f11c2691228a85eb89f518581fcd4a4a08daa815",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "nightListen": {
+        "file": "marko-1-night-listen.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-1-night-listen.mp4",
+        "bytes": 554573,
+        "durationMs": 6800,
+        "sha256": "b501fc41c709f3d751b4681767001b9aa50a0de41404b9cc4a6f09b4abfd0bf0",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": true
+      },
+      "nightSmile": {
+        "file": "marko-1-night-smile.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-1-night-smile.mp4",
+        "bytes": 273494,
+        "durationMs": 2040,
+        "sha256": "fcd05370bab29a507832fcdc803576dfc72954838f812b0af131b01a06a8cd5e",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      }
+    },
+    "marko-2": {
+      "quietLaugh": {
+        "file": "marko-2-quiet-laugh.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-2-quiet-laugh.mp4",
+        "bytes": 836946,
+        "durationMs": 2600,
+        "sha256": "2006ab80b66a7152d55fb74558cace45705a6f1c582457b7496c22bd6a1f2a81",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "surprise": {
+        "file": "marko-2-surprise.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-2-surprise.mp4",
+        "bytes": 610366,
+        "durationMs": 2440,
+        "sha256": "56cb2c5b208a6c55e3e5e5148ea04de0d3cbb96e7631fe447a81c4d2c2fef8ac",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "nodYes": {
+        "file": "marko-2-nod-yes.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-2-nod-yes.mp4",
+        "bytes": 733661,
+        "durationMs": 2400,
+        "sha256": "81c27c1ca8b4790e738c1939583ddc00592f8e567327fcf5616c978d45149261",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "shakeNo": {
+        "file": "marko-2-shake-no.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-2-shake-no.mp4",
+        "bytes": 773375,
+        "durationMs": 2400,
+        "sha256": "357fbd49a571f7951e78c09b8f305cc1d3c4af1e62de459cf4ada1b5da86bcaf",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "lookAside": {
+        "file": "marko-2-look-aside.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-2-look-aside.mp4",
+        "bytes": 675209,
+        "durationMs": 2640,
+        "sha256": "b0c3d6eb8458d55fd1ba5866733423ff5e0b76dad792bc2aaf925c88497d425c",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "lateYawn": {
+        "file": "marko-2-late-yawn.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-2-late-yawn.mp4",
+        "bytes": 893178,
+        "durationMs": 3440,
+        "sha256": "24d32ae644ce99177b6f6df7f5a6e885040c4bee4697ed848ead711490d14bca",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "nightListen": {
+        "file": "marko-2-night-listen.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-2-night-listen.mp4",
+        "bytes": 842409,
+        "durationMs": 6800,
+        "sha256": "5abbbbcacb17fd931c7ad625b4e47c301883a4e08e7545b451c053922197115e",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": true
+      },
+      "nightSmile": {
+        "file": "marko-2-night-smile.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-2-night-smile.mp4",
+        "bytes": 448881,
+        "durationMs": 2040,
+        "sha256": "c50338efea972c038eca2dd055c7be82f24e3bc334a2ec28c13a96853c9916b8",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      }
+    },
+    "marko-3": {
+      "quietLaugh": {
+        "file": "marko-3-quiet-laugh.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-3-quiet-laugh.mp4",
+        "bytes": 547112,
+        "durationMs": 2600,
+        "sha256": "e0584b14ddf8122c80fc479b50bdf0cab80b0126363992a85104a99b4b6b6c08",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "surprise": {
+        "file": "marko-3-surprise.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-3-surprise.mp4",
+        "bytes": 424740,
+        "durationMs": 2440,
+        "sha256": "7b5674f48c369373e401f0997554abecdfb0510f70c3130e4bc6fc1f12b9ee38",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "nodYes": {
+        "file": "marko-3-nod-yes.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-3-nod-yes.mp4",
+        "bytes": 497999,
+        "durationMs": 2400,
+        "sha256": "c0e6003c5324aeacdad8d88ae2a70023dbf3032636acf54f3a5a95e2b1118ee1",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "shakeNo": {
+        "file": "marko-3-shake-no.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-3-shake-no.mp4",
+        "bytes": 560423,
+        "durationMs": 2400,
+        "sha256": "16112d2a7b773eb2319ace080481a56d54fb6a638ce0189a71167b9dc3318d8a",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "lookAside": {
+        "file": "marko-3-look-aside.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-3-look-aside.mp4",
+        "bytes": 501859,
+        "durationMs": 2640,
+        "sha256": "ff861ac6cbe12ef63e67c50094c10f3877033affbf30de5558ad0de18adda1e0",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "lateYawn": {
+        "file": "marko-3-late-yawn.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-3-late-yawn.mp4",
+        "bytes": 590411,
+        "durationMs": 3440,
+        "sha256": "70909eccee134e65b0a8ce7d8f6ef620a3e93b71fb2df5fbb87064750b3967f6",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      },
+      "nightListen": {
+        "file": "marko-3-night-listen.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-3-night-listen.mp4",
+        "bytes": 575998,
+        "durationMs": 6800,
+        "sha256": "fa96b2f983c3eb04cd42f336bdd4e2fe09a608984d5b4cc6c9f56c4f5ff6bb88",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": true
+      },
+      "nightSmile": {
+        "file": "marko-3-night-smile.mp4",
+        "reviewSource": "status/review/neural-v5/clips/marko-3-night-smile.mp4",
+        "bytes": 311680,
+        "durationMs": 2040,
+        "sha256": "e49dcdcca78d65e88ea5b9d1f28402e5a81037b841cd6cd7b26f9a8dbf913824",
+        "voiced": false,
+        "loopSeamVerified": true,
+        "runtimeLoop": false
+      }
+    }
+  },
+  "notIncluded": [
+    "hairAdjust",
+    "teaSip"
+  ]
+}

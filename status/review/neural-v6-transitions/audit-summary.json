@@ -1,0 +1,86 @@
+{
+  "physicalClips": 468,
+  "directedSamePortraitPairs": 36504,
+  "beforeVisible": 5328,
+  "afterVisible": 0,
+  "thresholds": {
+    "pose_deg": 4.0,
+    "eye_pos_pct_IOD": 4.0,
+    "gaze_pct_eye_width": 7.5,
+    "y_face_8bit": 10.0,
+    "y_frame_8bit": 10.0,
+    "center_pct_frame": 2.0
+  },
+  "pairCounts": {
+    "marko-1": {
+      "pairs": 6084,
+      "beforeVisible": 888,
+      "afterVisible": 0,
+      "maxBefore": 5.8201,
+      "maxAfter": 0.66925
+    },
+    "marko-2": {
+      "pairs": 6084,
+      "beforeVisible": 888,
+      "afterVisible": 0,
+      "maxBefore": 7.38251,
+      "maxAfter": 0.70442
+    },
+    "marko-3": {
+      "pairs": 6084,
+      "beforeVisible": 888,
+      "afterVisible": 0,
+      "maxBefore": 6.74342,
+      "maxAfter": 0.6653
+    },
+    "mira-1": {
+      "pairs": 6084,
+      "beforeVisible": 888,
+      "afterVisible": 0,
+      "maxBefore": 9.25654,
+      "maxAfter": 0.648
+    },
+    "mira-2": {
+      "pairs": 6084,
+      "beforeVisible": 888,
+      "afterVisible": 0,
+      "maxBefore": 6.14818,
+      "maxAfter": 0.74933
+    },
+    "mira-3": {
+      "pairs": 6084,
+      "beforeVisible": 888,
+      "afterVisible": 0,
+      "maxBefore": 7.31099,
+      "maxAfter": 0.71912
+    }
+  },
+  "sources": {
+    "v4": {
+      "count": 36,
+      "commit": "800d481da148028a4e0746067b84167f87c2f200"
+    },
+    "v5": {
+      "count": 48,
+      "commit": "800d481da148028a4e0746067b84167f87c2f200"
+    },
+    "v5b": {
+      "count": 18,
+      "commit": "800d481da148028a4e0746067b84167f87c2f200"
+    },
+    "v5c": {
+      "count": 12,
+      "commit": "800d481da148028a4e0746067b84167f87c2f200"
+    },
+    "inal-v4": {
+      "count": 318,
+      "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7"
+    },
+    "live-v4": {
+      "count": 36,
+      "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7"
+    }
+  },
+  "normalizedChecksAcrossDayNight": 73008,
+  "maxAfterSeverityAcrossDayNight": 0.76053
+}

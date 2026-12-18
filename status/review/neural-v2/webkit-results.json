@@ -1,0 +1,194 @@
+[
+  {
+    "phone": "iPhone 13",
+    "id": "mira-1",
+    "width": 360,
+    "height": 640,
+    "seconds": 10.8,
+    "box": [
+      390,
+      664
+    ],
+    "viewport": [
+      390,
+      664
+    ],
+    "objectFit": "cover"
+  },
+  {
+    "phone": "iPhone 13",
+    "id": "mira-2",
+    "width": 360,
+    "height": 640,
+    "seconds": 10.8,
+    "box": [
+      390,
+      664
+    ],
+    "viewport": [
+      390,
+      664
+    ],
+    "objectFit": "cover"
+  },
+  {
+    "phone": "iPhone 13",
+    "id": "mira-3",
+    "width": 360,
+    "height": 640,
+    "seconds": 10.8,
+    "box": [
+      390,
+      664
+    ],
+    "viewport": [
+      390,
+      664
+    ],
+    "objectFit": "cover"
+  },
+  {
+    "phone": "iPhone 13",
+    "id": "marko-1",
+    "width": 360,
+    "height": 640,
+    "seconds": 11.56,
+    "box": [
+      390,
+      664
+    ],
+    "viewport": [
+      390,
+      664
+    ],
+    "objectFit": "cover"
+  },
+  {
+    "phone": "iPhone 13",
+    "id": "marko-2",
+    "width": 360,
+    "height": 640,
+    "seconds": 11.56,
+    "box": [
+      390,
+      664
+    ],
+    "viewport": [
+      390,
+      664
+    ],
+    "objectFit": "cover"
+  },
+  {
+    "phone": "iPhone 13",
+    "id": "marko-3",
+    "width": 360,
+    "height": 640,
+    "seconds": 11.56,
+    "box": [
+      390,
+      664
+    ],
+    "viewport": [
+      390,
+      664
+    ],
+    "objectFit": "cover"
+  },
+  {
+    "phone": "iPhone SE (3rd gen)",
+    "id": "mira-1",
+    "width": 360,
+    "height": 640,
+    "seconds": 10.8,
+    "box": [
+      375,
+      667
+    ],
+    "viewport": [
+      375,
+      667
+    ],
+    "objectFit": "cover"
+  },
+  {
+    "phone": "iPhone SE (3rd gen)",
+    "id": "mira-2",
+    "width": 360,
+    "height": 640,
+    "seconds": 10.8,
+    "box": [
+      375,
+      667
+    ],
+    "viewport": [
+      375,
+      667
+    ],
+    "objectFit": "cover"
+  },
+  {
+    "phone": "iPhone SE (3rd gen)",
+    "id": "mira-3",
+    "width": 360,
+    "height": 640,
+    "seconds": 10.8,
+    "box": [
+      375,
+      667
+    ],
+    "viewport": [
+      375,
+      667
+    ],
+    "objectFit": "cover"
+  },
+  {
+    "phone": "iPhone SE (3rd gen)",
+    "id": "marko-1",
+    "width": 360,
+    "height": 640,
+    "seconds": 11.56,
+    "box": [
+      375,
+      667
+    ],
+    "viewport": [
+      375,
+      667
+    ],
+    "objectFit": "cover"
+  },
+  {
+    "phone": "iPhone SE (3rd gen)",
+    "id": "marko-2",
+    "width": 360,
+    "height": 640,
+    "seconds": 11.56,
+    "box": [
+      375,
+      667
+    ],
+    "viewport": [
+      375,
+      667
+    ],
+    "objectFit": "cover"
+  },
+  {
+    "phone": "iPhone SE (3rd gen)",
+    "id": "marko-3",
+    "width": 360,
+    "height": 640,
+    "seconds": 11.56,
+    "box": [
+      375,
+      667
+    ],
+    "viewport": [
+      375,
+      667
+    ],
+    "objectFit": "cover"
+  }
+]

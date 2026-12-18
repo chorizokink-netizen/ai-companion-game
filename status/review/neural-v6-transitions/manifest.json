@@ -1,0 +1,443 @@
+{
+  "version": "v6-transitions",
+  "releaseType": "review-and-runtime-handoff-only",
+  "baseReviewCommit": "800d481da148028a4e0746067b84167f87c2f200",
+  "audioSourceCommit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+  "parameters": {
+    "width": 720,
+    "height": 1280,
+    "fps": 25,
+    "nightLocalWindow": "22:00–05:59",
+    "underCurrentCallLighting": true,
+    "lightBridgeFrames": 12
+  },
+  "policy": {
+    "keepLightLatchedForCall": true,
+    "applyFieldOnlyToDayEncodedAssetsInNightCall": true,
+    "prewarmAndConfirmNextFirstFrameBeforeSwitch": true,
+    "letReactionsRunToNeutralEnd": true,
+    "letVoicedFinish": true,
+    "listenCutsUseFrameWindows": true,
+    "noMorphOrFrameCrossfade": true,
+    "voicesUnchanged": true,
+    "legacyNightAliases": "Resolve old night-listen to v6 nightListen; old night-smile to accepted v5c nightSmile. No gain on these baked assets.",
+    "fallback": "If the shared WebGL field cannot initialize, use a single day palette for the whole call; never alternate lit and unlit clips."
+  },
+  "tools": {
+    "nightFieldModule": "status/review/neural-v6-transitions/night-field.mjs",
+    "playbackGuardModule": "status/review/neural-v6-transitions/playback-guard.mjs",
+    "safeListeningWindows": "status/review/neural-v6-transitions/safe-listen-cut-windows.json"
+  },
+  "portraits": {
+    "mira-1": {
+      "listen": {
+        "file": "listening/mira-1-listen.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/listening/mira-1-listen.mp4",
+        "bytes": 1489698,
+        "sha256": "40e6eeb59b36b88c04422335dc4eee44bda620f0c795f5b1fd587d2a50dd19cb",
+        "durationMs": 60000,
+        "bakedLight": "day",
+        "voiced": false,
+        "runtimeLoop": true,
+        "frameWindowKey": "mira-1/day",
+        "blinksPer60sec": 15
+      },
+      "nightListen": {
+        "file": "listening/mira-1-night-listen.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/listening/mira-1-night-listen.mp4",
+        "bytes": 966743,
+        "sha256": "d7879d90bd3b2096e73ec638272d420013e0382e83a315f32427a557a004bab6",
+        "durationMs": 60000,
+        "bakedLight": "night",
+        "voiced": false,
+        "runtimeLoop": true,
+        "frameWindowKey": "mira-1/night",
+        "blinksPer60sec": 18
+      },
+      "nightGain": {
+        "file": "gain/mira-1.png",
+        "reviewSource": "status/review/neural-v6-transitions/gain/mira-1.png",
+        "bytes": 398392,
+        "sha256": "890ec7abfeddda82bd3187be58b4a1522afc21e3f9a6089cf614d41b4c72ede8"
+      },
+      "nightSmile": {
+        "reviewSource": "status/review/neural-v5c/clips/mira-1-night-smile.mp4",
+        "bakedLight": "night",
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "quietLaugh": {
+        "reviewSource": "status/review/neural-v5b/clips/mira-1-quiet-laugh.mp4",
+        "bakedLight": "day",
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "dayToNight": {
+        "file": "light-bridges/mira-1-day-to-night.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/light-bridges/mira-1-day-to-night.mp4",
+        "bytes": 426125,
+        "sha256": "930d66065263fd0ef04c9cd983fbbbf92f741b8d2d0eba779932d8807381612e",
+        "durationMs": 480,
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "nightToDay": {
+        "file": "light-bridges/mira-1-night-to-day.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/light-bridges/mira-1-night-to-day.mp4",
+        "bytes": 391242,
+        "sha256": "36653fa1f4f5f2ec6cc3d6182be542f0e3b06cbf87231c116bf1bc6c34e69d1c",
+        "durationMs": 480,
+        "voiced": false,
+        "runtimeLoop": false
+      }
+    },
+    "mira-2": {
+      "listen": {
+        "file": "listening/mira-2-listen.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/listening/mira-2-listen.mp4",
+        "bytes": 2324678,
+        "sha256": "548906fc6995d5c4be94e93cdef36ec9de9b656a269c439424b53e3a4d4785ea",
+        "durationMs": 60000,
+        "bakedLight": "day",
+        "voiced": false,
+        "runtimeLoop": true,
+        "frameWindowKey": "mira-2/day",
+        "blinksPer60sec": 18
+      },
+      "nightListen": {
+        "file": "listening/mira-2-night-listen.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/listening/mira-2-night-listen.mp4",
+        "bytes": 1206581,
+        "sha256": "8a5501e4c14314b59c373b619c737543d0ebf4571b4632a6c26dc3d64be85189",
+        "durationMs": 60000,
+        "bakedLight": "night",
+        "voiced": false,
+        "runtimeLoop": true,
+        "frameWindowKey": "mira-2/night",
+        "blinksPer60sec": 15
+      },
+      "nightGain": {
+        "file": "gain/mira-2.png",
+        "reviewSource": "status/review/neural-v6-transitions/gain/mira-2.png",
+        "bytes": 427116,
+        "sha256": "9967b8ea159d3165d0493f0ab24358820e5796c49acbac5d5c9a10ee9b354bd7"
+      },
+      "nightSmile": {
+        "reviewSource": "status/review/neural-v5c/clips/mira-2-night-smile.mp4",
+        "bakedLight": "night",
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "quietLaugh": {
+        "reviewSource": "status/review/neural-v5b/clips/mira-2-quiet-laugh.mp4",
+        "bakedLight": "day",
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "dayToNight": {
+        "file": "light-bridges/mira-2-day-to-night.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/light-bridges/mira-2-day-to-night.mp4",
+        "bytes": 465573,
+        "sha256": "6ae16184ad2fce80db84fee4a84c7c015d92425df6b1bf82509e88b9cd3d3555",
+        "durationMs": 480,
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "nightToDay": {
+        "file": "light-bridges/mira-2-night-to-day.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/light-bridges/mira-2-night-to-day.mp4",
+        "bytes": 517952,
+        "sha256": "52ec46f529113107498b90e6d6d1f4708c77b776a97db1e78191f02290ae1b68",
+        "durationMs": 480,
+        "voiced": false,
+        "runtimeLoop": false
+      }
+    },
+    "mira-3": {
+      "listen": {
+        "file": "listening/mira-3-listen.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/listening/mira-3-listen.mp4",
+        "bytes": 1064310,
+        "sha256": "daa7f47cd8c3e9bd166d669d71e6ef387901cd83f66db1dbe7cfa09584da3b06",
+        "durationMs": 60000,
+        "bakedLight": "day",
+        "voiced": false,
+        "runtimeLoop": true,
+        "frameWindowKey": "mira-3/day",
+        "blinksPer60sec": 15
+      },
+      "nightListen": {
+        "file": "listening/mira-3-night-listen.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/listening/mira-3-night-listen.mp4",
+        "bytes": 652563,
+        "sha256": "ad760499efefc36c06165867149bd9a780a81625930d6fbc23cb24f7632caae4",
+        "durationMs": 60000,
+        "bakedLight": "night",
+        "voiced": false,
+        "runtimeLoop": true,
+        "frameWindowKey": "mira-3/night",
+        "blinksPer60sec": 18
+      },
+      "nightGain": {
+        "file": "gain/mira-3.png",
+        "reviewSource": "status/review/neural-v6-transitions/gain/mira-3.png",
+        "bytes": 432684,
+        "sha256": "884e78b725c3b4a9a4727af269013ec073c178565631dc7af672ee2760684dfa"
+      },
+      "nightSmile": {
+        "reviewSource": "status/review/neural-v5c/clips/mira-3-night-smile.mp4",
+        "bakedLight": "night",
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "quietLaugh": {
+        "reviewSource": "status/review/neural-v5b/clips/mira-3-quiet-laugh.mp4",
+        "bakedLight": "day",
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "dayToNight": {
+        "file": "light-bridges/mira-3-day-to-night.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/light-bridges/mira-3-day-to-night.mp4",
+        "bytes": 349639,
+        "sha256": "c9b1ea0df0c7b0a33e5ebbb4e42d58db57d5deb389fa127351154f1f8f24998a",
+        "durationMs": 480,
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "nightToDay": {
+        "file": "light-bridges/mira-3-night-to-day.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/light-bridges/mira-3-night-to-day.mp4",
+        "bytes": 330402,
+        "sha256": "f5683e69d478ca084fc6271f9f160e7957b3eee3c1589e86519650b7624ec858",
+        "durationMs": 480,
+        "voiced": false,
+        "runtimeLoop": false
+      }
+    },
+    "marko-1": {
+      "listen": {
+        "file": "listening/marko-1-listen.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/listening/marko-1-listen.mp4",
+        "bytes": 1253078,
+        "sha256": "ded10ab2989ca55c53ef1d1cc10b79b4750a85eb636713f078282fb056f49933",
+        "durationMs": 60000,
+        "bakedLight": "day",
+        "voiced": false,
+        "runtimeLoop": true,
+        "frameWindowKey": "marko-1/day",
+        "blinksPer60sec": 18
+      },
+      "nightListen": {
+        "file": "listening/marko-1-night-listen.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/listening/marko-1-night-listen.mp4",
+        "bytes": 668611,
+        "sha256": "18975a30970e3ba184b509b099ede100b04a4992b6053062a7cbe7cc415584da",
+        "durationMs": 60000,
+        "bakedLight": "night",
+        "voiced": false,
+        "runtimeLoop": true,
+        "frameWindowKey": "marko-1/night",
+        "blinksPer60sec": 15
+      },
+      "nightGain": {
+        "file": "gain/marko-1.png",
+        "reviewSource": "status/review/neural-v6-transitions/gain/marko-1.png",
+        "bytes": 400662,
+        "sha256": "33c803fa9f0d0407df309af9bc12ded7cb434d04c33efbc91283ea2623e85910"
+      },
+      "nightSmile": {
+        "reviewSource": "status/review/neural-v5c/clips/marko-1-night-smile.mp4",
+        "bakedLight": "night",
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "quietLaugh": {
+        "reviewSource": "status/review/neural-v5b/clips/marko-1-quiet-laugh.mp4",
+        "bakedLight": "day",
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "dayToNight": {
+        "file": "light-bridges/marko-1-day-to-night.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/light-bridges/marko-1-day-to-night.mp4",
+        "bytes": 291995,
+        "sha256": "10fe9e5565c61068d59838b840007c9de8590055abda5644a1a5d4c18b56e386",
+        "durationMs": 480,
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "nightToDay": {
+        "file": "light-bridges/marko-1-night-to-day.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/light-bridges/marko-1-night-to-day.mp4",
+        "bytes": 281705,
+        "sha256": "9897d7fed8d4a5ba1b1c0e46b10695e0a49e4c110d69446d85e4b4be86728457",
+        "durationMs": 480,
+        "voiced": false,
+        "runtimeLoop": false
+      }
+    },
+    "marko-2": {
+      "listen": {
+        "file": "listening/marko-2-listen.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/listening/marko-2-listen.mp4",
+        "bytes": 2034833,
+        "sha256": "f2d008332a00988725e5f33234b383a37e2bb7b7d7f3c84d4afd6d4017302c08",
+        "durationMs": 60000,
+        "bakedLight": "day",
+        "voiced": false,
+        "runtimeLoop": true,
+        "frameWindowKey": "marko-2/day",
+        "blinksPer60sec": 15
+      },
+      "nightListen": {
+        "file": "listening/marko-2-night-listen.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/listening/marko-2-night-listen.mp4",
+        "bytes": 1172789,
+        "sha256": "cfe0a6b953ea860377f6845f4cde6c5dfdf4e6a5b39077dc50a29c97149586df",
+        "durationMs": 60000,
+        "bakedLight": "night",
+        "voiced": false,
+        "runtimeLoop": true,
+        "frameWindowKey": "marko-2/night",
+        "blinksPer60sec": 18
+      },
+      "nightGain": {
+        "file": "gain/marko-2.png",
+        "reviewSource": "status/review/neural-v6-transitions/gain/marko-2.png",
+        "bytes": 436454,
+        "sha256": "56566cb42ddc1d48399f1de45b8b0061d1376ca22ce11d89e856368e4f952464"
+      },
+      "nightSmile": {
+        "reviewSource": "status/review/neural-v5c/clips/marko-2-night-smile.mp4",
+        "bakedLight": "night",
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "quietLaugh": {
+        "reviewSource": "status/review/neural-v5b/clips/marko-2-quiet-laugh.mp4",
+        "bakedLight": "day",
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "dayToNight": {
+        "file": "light-bridges/marko-2-day-to-night.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/light-bridges/marko-2-day-to-night.mp4",
+        "bytes": 506164,
+        "sha256": "69176f222c3b976692d49bf646abf0d0dc6307ecfc49133b5913adb744204f12",
+        "durationMs": 480,
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "nightToDay": {
+        "file": "light-bridges/marko-2-night-to-day.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/light-bridges/marko-2-night-to-day.mp4",
+        "bytes": 480978,
+        "sha256": "045918d73c6366e4ae850f843a90b70b0b3ac6675a4305632edb2ebb859d1aa0",
+        "durationMs": 480,
+        "voiced": false,
+        "runtimeLoop": false
+      }
+    },
+    "marko-3": {
+      "listen": {
+        "file": "listening/marko-3-listen.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/listening/marko-3-listen.mp4",
+        "bytes": 1301715,
+        "sha256": "d9bd96ef7b9bcf03b533a34f969d7b9badc110068f1e251e84eca2a2792acd7c",
+        "durationMs": 60000,
+        "bakedLight": "day",
+        "voiced": false,
+        "runtimeLoop": true,
+        "frameWindowKey": "marko-3/day",
+        "blinksPer60sec": 18
+      },
+      "nightListen": {
+        "file": "listening/marko-3-night-listen.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/listening/marko-3-night-listen.mp4",
+        "bytes": 646294,
+        "sha256": "22d86bd8c02013fb1eae85a5015218d7894908b82277b1c9469f2d473511a928",
+        "durationMs": 60000,
+        "bakedLight": "night",
+        "voiced": false,
+        "runtimeLoop": true,
+        "frameWindowKey": "marko-3/night",
+        "blinksPer60sec": 15
+      },
+      "nightGain": {
+        "file": "gain/marko-3.png",
+        "reviewSource": "status/review/neural-v6-transitions/gain/marko-3.png",
+        "bytes": 388456,
+        "sha256": "a76b3996f89913718946a8bb45c8e8a70ea6456762870d2ae4523af1052fc494"
+      },
+      "nightSmile": {
+        "reviewSource": "status/review/neural-v5c/clips/marko-3-night-smile.mp4",
+        "bakedLight": "night",
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "quietLaugh": {
+        "reviewSource": "status/review/neural-v5b/clips/marko-3-quiet-laugh.mp4",
+        "bakedLight": "day",
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "dayToNight": {
+        "file": "light-bridges/marko-3-day-to-night.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/light-bridges/marko-3-day-to-night.mp4",
+        "bytes": 298664,
+        "sha256": "ef9cad9090a3812f8bc0084895c8411bf2ccb3083e6f1b15abda9410b87ee6bd",
+        "durationMs": 480,
+        "voiced": false,
+        "runtimeLoop": false
+      },
+      "nightToDay": {
+        "file": "light-bridges/marko-3-night-to-day.mp4",
+        "reviewSource": "status/review/neural-v6-transitions/light-bridges/marko-3-night-to-day.mp4",
+        "bytes": 291666,
+        "sha256": "a2e7d4533aab37832a06262ac4a78322036de561baaed1182948dcba5a67e16c",
+        "durationMs": 480,
+        "voiced": false,
+        "runtimeLoop": false
+      }
+    }
+  },
+  "demos": [
+    {
+      "file": "demos/marko-2-night-10s.mp4",
+      "reviewSource": "status/review/neural-v6-transitions/demos/marko-2-night-10s.mp4",
+      "bytes": 593018,
+      "sha256": "164e6c09b912658c0476fbaeffb036960ff62380f5528020eb3f372e87ae04fb",
+      "durationMs": 10000,
+      "cutTimesSeconds": [
+        2.6,
+        5.04,
+        6.36
+      ],
+      "states": [
+        "listen",
+        "surprise",
+        "say-good",
+        "listen"
+      ]
+    },
+    {
+      "file": "demos/mira-1-day-10s.mp4",
+      "reviewSource": "status/review/neural-v6-transitions/demos/mira-1-day-10s.mp4",
+      "bytes": 1014400,
+      "sha256": "e585e89414be589c3049f404d9e7e0faa7f0bd176038bcfe27b8b453b78e73de",
+      "durationMs": 10000,
+      "cutTimesSeconds": [
+        3.0,
+        5.6,
+        7.2
+      ],
+      "states": [
+        "listen",
+        "quiet-laugh",
+        "say-how-day",
+        "listen"
+      ]
+    }
+  ]
+}
