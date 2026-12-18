@@ -18,11 +18,16 @@ const mime={html:'text/html',js:'application/javascript',mjs:'application/javasc
   jpg:'image/jpeg',webp:'image/webp',png:'image/png',svg:'image/svg+xml',mp4:'video/mp4',m4a:'audio/mp4',
   wav:'audio/wav',wasm:'application/wasm',glb:'model/gltf-binary',webmanifest:'application/manifest+json'};
 const prefix='/ai-companion-game/';
+const holds=new Map();
 const server=http.createServer(async(req,res)=>{
   const uri=new URL(req.url,'http://127.0.0.1');
   if(!uri.pathname.startsWith(prefix)||uri.pathname.includes('..'))return res.writeHead(404).end();
-  const file=path.join(root,uri.pathname.slice(prefix.length)+(uri.pathname.endsWith('/')?'index.html':''));
+  const rel=uri.pathname.slice(prefix.length)+(uri.pathname.endsWith('/')?'index.html':'');
+  const file=path.join(root,rel);
+  const gate=holds.get(rel);
   try{
+    if(gate){gate.arrive(rel);await gate.release;}
+    if(res.destroyed)return;
     const info=await stat(file);
     res.writeHead(200,{'content-type':mime[file.slice(file.lastIndexOf('.')+1)]??'application/octet-stream',
       'content-length':info.size,'cache-control':'no-store'});
@@ -85,11 +90,9 @@ async function verify(device,id){
   const quota='selfies-v5/'+id+'/dusk-street.jpg';
   const offlineFile='selfies-v5/'+id+'/dusk-office.jpg';
   let allowStale=false,otherForeground=false;
-  await context.route('**/video-mode/'+stalled,async route=>{
-    signalRequest(new URL(route.request().url()).pathname);
-    await release;
-    try{await route.continue();}catch{} // The terminated session may already have canceled it.
-  });
+  // Delay the actual HTTP resource at the server, not a Playwright route:
+  // WebKit's installed service worker can make routes miss real fetches.
+  holds.set('video-mode/'+stalled,{arrive:signalRequest,release});
   const shaResp=page.waitForResponse(r=>new URL(r.url()).pathname===prefix+'video-mode/preview.js',{timeout:45000});
   shaResp.catch(()=>{});
   async function answer(){
@@ -151,7 +154,13 @@ async function verify(device,id){
     expect(before.active.includes(original.url),'URL not tracked');
     await say('Покажи селфі біля вікна ввечері');
     let t;
-    await Promise.race([requested,new Promise((_,reject)=>{t=setTimeout(()=>reject(Error('Expected held photo network request')),8000);})]).finally(()=>clearTimeout(t));
+    try{
+      await Promise.race([requested,new Promise((_,reject)=>{t=setTimeout(()=>reject(Error('Expected held photo request at HTTP server')),9500);})]);
+    }catch(error){
+      const current=await call.evaluate(()=>({test:window.qa.state(),caption:document.querySelector('#caption').textContent,
+        visible:document.querySelector('[data-call-photo-peek=selfie]')?.outerHTML.slice(0,120),audio:document.querySelector('#call').dataset.audio}));
+      throw Error(String(error)+' '+JSON.stringify(current));
+    }finally{clearTimeout(t);}
     allowStale=true;
     await say('Скинь селфі в спортзалі ввечері');
     await call.evaluate(()=>{
@@ -191,12 +200,14 @@ async function verify(device,id){
       await iframe.getByRole('button',{name:'Відкрити фото: Селфі',exact:true}).tap();
       const opened=await exact(offlineFile,true);
       expect(opened.exactSha===offline.exactSha,'offline viewer bytes differ');
+      const count=await call.evaluate(()=>window.qa.state().nativeSubmits);
+      expect(count===quotaState.nativeSubmits+1,'offline request was not a native submit');
       result.rows.push({device,id,quotaRejection:true,quotaSha:underQuota.exactSha,
         oldJpegUrlRevoked:true,pendingSubmitSuppressed:true,canceledRequestCreatedNoUrl:true,
-        resetDaySha:daylight.exactSha,offlineReopenSha:opened.exactSha,nativeFormSubmissions:quotaState.nativeSubmits+1});
+        resetDaySha:daylight.exactSha,offlineReopenSha:opened.exactSha,nativeFormSubmissions:count});
     }finally{await context.setOffline(false);}
     expect(errors.length===0,'Unexpected JavaScript errors '+errors.join('; '));
-  }finally{allowBody(); await context.close();}
+  }finally{allowBody(); holds.delete('video-mode/'+stalled);await context.close();}
 }
 try{
   for(const [device,id] of [['iPhone 13','mira-1'],['iPhone SE','marko-3']])await verify(device,id);
