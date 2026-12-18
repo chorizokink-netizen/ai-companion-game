@@ -62,8 +62,10 @@ async def main(actual, ampixa=False):
         env["NEURAL_ADAPTER"] = "ampixa_adapter:create"
         env["NEURAL_PIPER_MODEL"] = str(HERE / "models/piper/uk_UA-ukrainian_tts-medium-q8.onnx")
         env["NEURAL_PIPER_CONFIG"] = str(HERE / "models/piper/uk_UA-ukrainian_tts-medium.onnx.json")
-        if "NEURAL_VIDEO_HEIGHT" in os.environ:
-            env["NEURAL_VIDEO_HEIGHT"] = os.environ["NEURAL_VIDEO_HEIGHT"]
+        from portrait_pack import ENV_IDS, ENV_PACK
+        for key in ("NEURAL_VIDEO_HEIGHT", ENV_PACK, *ENV_IDS.values()):
+            if key in os.environ:
+                env[key] = os.environ[key]
     if not actual:
         env["NEURAL_TEST_TONE"] = "1"
     server = await asyncio.create_subprocess_exec(
@@ -95,6 +97,15 @@ async def main(actual, ampixa=False):
             async with session.get(root + "/health", headers={"Origin": "https://invalid.example"}) as reply:
                 assert reply.status == 403 and "Access-Control-Allow-Origin" not in reply.headers
             results = []
+            expected = {}
+            if ampixa:
+                from io import BytesIO
+                from PIL import Image
+                from portrait_pack import load_selected_portraits
+                ids = {actor: env[var] for actor, var in ENV_IDS.items() if env.get(var)}
+                for actor, (name, data) in load_selected_portraits(env.get(ENV_PACK), ids).items():
+                    with Image.open(BytesIO(data)) as still:
+                        expected[actor] = name, np.asarray(still.resize((90, 160), Image.Resampling.BOX), dtype=np.int16)
             for character in ("mira", "mark"):
                 peer = RTCPeerConnection(configuration=RTCConfiguration(iceServers=[]))
                 peers.append(peer)
@@ -120,6 +131,13 @@ async def main(actual, ampixa=False):
                                 rgb = frame.to_ndarray(format="rgb24")
                                 if ampixa:
                                     y, x = rgb.shape[:2]
+                                    if x * 16 == y * 9:
+                                        hits["videoSize"] = [x, y]
+                                    if character in expected and "portraitError" not in hits:
+                                        # Verify the received idle image is the requested portrait,
+                                        # not just that somebody's face stream decoded.
+                                        sample = np.asarray(Image.fromarray(rgb).resize((90, 160), Image.Resampling.BOX), dtype=np.int16)
+                                        hits["portraitError"] = float(np.mean(np.abs(sample - expected[character][1])))
                                     small = rgb[y//5:3*y//5:2, x//4:3*x//4:2].astype(np.int16)
                                     if len(idle_frames) < 6:
                                         idle_frames.append(small)
@@ -152,6 +170,10 @@ async def main(actual, ampixa=False):
                 await peer.setRemoteDescription(RTCSessionDescription(sdp=payload["sdp"], type=payload["type"]))
                 await until(lambda: peer.connectionState == "connected" and channel.readyState == "open")
                 await until(lambda: "idleVideo" in hits and "idleAudio" in hits)
+                if ampixa:
+                    assert hits.get("videoSize"), "Ampixa WebRTC frame is not 9:16"
+                    if character in expected:
+                        assert hits.get("portraitError", 255) < 12, "WebRTC did not show the requested portrait"
                 uid = secrets.token_urlsafe(12)
                 sent = hits["sent"] = time.monotonic()
                 phrase = "Привіт, як ти сьогодні?" if character == "mira" else "Радий чути тебе сьогодні."
@@ -175,6 +197,9 @@ async def main(actual, ampixa=False):
                 await until(lambda: "idleVideo" in hits and "idleAudio" in hits)
                 results.append({
                     "character": character, "durationMs": accepted["durationMs"],
+                    **({"videoSize": hits["videoSize"]} if ampixa else {}),
+                    **({"portraitId": expected[character][0], "portraitMeanPixelError":
+                        round(hits["portraitError"], 2)} if character in expected else {}),
                     "synthesisToPreparedFrameMs": accepted["synthesisToFirstFrameMs"],
                     "synthesisToServerFirstFrameMs": measured["synthesisToFirstFrameMs"],
                     "requestToDecodedFirstFrameMs": round((hits["visibleSpeech"] - sent) * 1000),

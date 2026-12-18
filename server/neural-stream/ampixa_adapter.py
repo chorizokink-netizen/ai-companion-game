@@ -14,6 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
+from portrait_pack import ENV_IDS, ENV_PACK, load_selected_portraits
+
 HERE = Path(__file__).resolve().parent
 FPS, SR, HOP = 25, 16000, 640
 CHUNK, LEFT, RIGHT = 12, 4, 2
@@ -32,7 +34,13 @@ def windows(frames):
 
 
 class Adapter:
-    def __init__(self):
+    def __init__(self, *, portrait_pack=None, portrait_ids=None):
+        if portrait_ids is None:
+            portrait_ids = {char: os.environ[var] for char, var in ENV_IDS.items() if os.environ.get(var)}
+        if portrait_pack is None:
+            portrait_pack = os.environ.get(ENV_PACK)
+        selected = load_selected_portraits(portrait_pack, portrait_ids)
+        self.selected_portraits = set(selected)
         # No implicit Hugging Face downloads at runtime.
         os.environ.setdefault("AMPIXA_TH_WEIGHTS", str(HERE / "models" / "ampixa"))
         from ampixa_talkinghead.avatar import Avatar
@@ -59,21 +67,27 @@ class Adapter:
         from tempfile import TemporaryDirectory
         with TemporaryDirectory(prefix="tykho-face-") as tmp:
             for char, (fname, sha) in PORTRAITS.items():
-                portrait = HERE / "portraits" / fname
-                data = portrait.read_bytes()
-                if hashlib.sha256(data).hexdigest() != sha:
-                    raise RuntimeError(f"Bundled {fname} portrait did not match its SHA-256")
+                custom = char in selected
+                if custom:
+                    image_id, data = selected[char]
+                    fname = image_id + ".jpg"
+                else:
+                    portrait = HERE / "portraits" / fname
+                    data = portrait.read_bytes()
+                    if hashlib.sha256(data).hexdigest() != sha:
+                        raise RuntimeError(f"Bundled {fname} portrait did not match its SHA-256")
                 frame = cv2.imdecode(np.frombuffer(data, dtype=np.uint8), cv2.IMREAD_COLOR)
                 if frame is None:
-                    raise RuntimeError(f"Invalid bundled {fname} portrait")
-                h, w = frame.shape[:2]
-                crop_w = min(w, h * 9 // 16)
-                left = (w - crop_w) // 2
-                portrait_crop = frame[:, left:left + crop_w]
+                    raise RuntimeError(f"Invalid {fname} portrait")
+                if not custom:
+                    h, w = frame.shape[:2]
+                    crop_w = min(w, h * 9 // 16)
+                    left = (w - crop_w) // 2
+                    frame = frame[:, left:left + crop_w]
                 size = (height * 9 // 16, height)
                 preview = Path(tmp) / (char + ".png")
-                if not cv2.imwrite(str(preview), cv2.resize(portrait_crop, size, interpolation=cv2.INTER_AREA)):
-                    raise RuntimeError("Cannot prepare the bundled portrait")
+                if not cv2.imwrite(str(preview), cv2.resize(frame, size, interpolation=cv2.INTER_AREA)):
+                    raise RuntimeError(f"Cannot prepare {fname}")
                 face = Avatar(preview, renderer="realtime", network_backend="onnx")
                 if not face.info["is_image_flag"]:
                     raise ValueError("Ampixa requires a single portrait")
@@ -114,9 +128,14 @@ class Adapter:
             face._motion = OneStepMotion(face._onnx_networks(), lambda: noise)
         ms = MotionStitch(face._onnx_networks().stitch)
         ctrl = dict(kw["overall_ctrl_info"], pose_gain=.68)
+        # Stabilize blink timing and add a subtle turn only for the opt-in stills.
+        selected = character in self.selected_portraits
+        blink = kw["delta_eye_arr"]
+        if selected and blink is not None:
+            blink = blink * 1.85
         ms.setup(N_d=kw["N_d"], use_d_keys=kw["use_d_keys"], relative_d=kw["relative_d"],
-                 drive_eye=kw["drive_eye"], delta_eye_arr=kw["delta_eye_arr"],
-                 delta_eye_open_n=kw["delta_eye_open_n"], fade_out_keys=tuple(kw["fade_out_keys"]),
+                 drive_eye=kw["drive_eye"], delta_eye_arr=blink,
+                 delta_eye_open_n=[59, 73, 67] if selected else kw["delta_eye_open_n"], fade_out_keys=tuple(kw["fade_out_keys"]),
                  fade_type=kw["fade_type"], flag_stitching=kw["flag_stitching"],
                  is_image_flag=True, x_s_info=src, d0=None, ch_info=kw["ch_info"],
                  overall_ctrl_info=ctrl)
@@ -142,7 +161,14 @@ class Adapter:
             i = start
             while i < end:
                 size = min(1 if first and start == 0 else self.renderer.batch, end - i)
-                points = [ms(src, motion[j - lo]) for j in range(i, i + size)]
+                points = []
+                for j in range(i, i + size):
+                    if selected:
+                        edge = min(1.0, j / 12, (n - 1 - j) / 12)
+                        yaw = 3.5 * edge * math.sin(2 * math.pi * j / 105)
+                        points.append(ms(src, motion[j - lo], delta_yaw=yaw))
+                    else:
+                        points.append(ms(src, motion[j - lo]))
                 imgs = self.renderer([features] * size,
                     np.concatenate([k[0] for k in points]).astype(np.float32),
                     np.concatenate([k[1] for k in points]).astype(np.float32))
