@@ -15,7 +15,8 @@ function manifest(id,version=1){
   const [width,height]=version>1?[720,1280]:[360,640];
   return {version,portraitId:id,actor:id.startsWith('mira')?'mira':'mark',width,height,
     assets:Object.fromEntries(['listen','think','greet','smile','empathy','farewell'].map(state=>[state,part(state)])),
-    phrases:Array.from({length:20},(_,i)=>({id:'phrase-'+i,text:'Привіт '+i,tags:[],...part('phrase-'+i)}))};
+    phrases:Array.from({length:version===4?53:20},(_,i)=>({id:'phrase-'+i,text:'Привіт '+i,tags:[],...part('phrase-'+i),
+      ...(version===4&&i>=23?{tier:'background'}:{})}))};
 }
 function mocks({alter=null}={}){
   const store=new Map(),fetches=[];
@@ -29,16 +30,16 @@ function mocks({alter=null}={}){
         keys:async()=>[...entries.keys()].map(url=>new Request(url)),entries};
     }
   };
-  const manifestBytes=Object.fromEntries([1,2,3].map(version=>[
+  const manifestBytes=Object.fromEntries([1,2,3,4].map(version=>[
     version,Object.fromEntries(ids.map(id=>[id,encoder.encode(JSON.stringify(manifest(id,version)))]))
   ]));
   const hashes=version=>Object.fromEntries(ids.map(id=>[id,hash(manifestBytes[version][id])]));
-  const release={neuralPackHashes:hashes(1),neuralPackHashesV2:hashes(2),neuralPackHashesV3:hashes(3)};
+  const release={neuralPackHashes:hashes(1),neuralPackHashesV2:hashes(2),neuralPackHashesV3:hashes(3),neuralPackHashesV4:hashes(4)};
   const fetch=async request=>{
     const url=new URL(typeof request==='string'?request:request.url);
     fetches.push(url.pathname);
     if(alter){const reply=alter(url);if(reply)return reply}
-    const [,version,id,file]=/v([123])\/([^/]+)\/([^/]+)$/.exec(url.pathname)??[];
+    const [,version,id,file]=/v([1-4])\/([^/]+)\/([^/]+)$/.exec(url.pathname)??[];
     if(file==='manifest.json')return new Response(manifestBytes[version][id],{headers:{'content-type':'application/json'}});
     return new Response(bytes,{headers:{'content-type':'video/mp4'}});
   };
@@ -187,4 +188,63 @@ test('v3 requires 720x1280 and includes manifest bytes in its ceiling',()=>{
   const declared=all.reduce((total,entry)=>total+entry.bytes,0);
   assert.equal(api.validateNeuralManifest(hd,'mira-1',3,8_000_000-declared).total,8_000_000);
   assert.throws(()=>api.validateNeuralManifest(hd,'mira-1',3,8_000_001-declared));
+});
+
+test('v4 warms exactly its signed starter before explicit deferred caching then plays extra clips offline',async()=>{
+ const {api,caches,fetches,manifestBytes}=mocks();
+ await api.queueNeuralPack('mira-1',3);
+ const starter=await api.queueNeuralPack('mira-1',4);
+ assert.equal(starter.bytes,29*42+manifestBytes[4]['mira-1'].byteLength);
+ assert.equal(fetches.filter(path=>path.includes('/v4/')).length,30);
+ assert(!fetches.some(path=>path.endsWith('/v4/mira-1/phrase-23.mp4')));
+ const first=api.queueNeuralPack('mira-1',4,true);
+ assert.equal(first,api.queueNeuralPack('mira-1',4,true));
+ const background=await first;
+ assert.equal(background.bytes,30*42);
+ assert.equal(background.ok,true);
+ assert.equal(fetches.filter(path=>path.includes('/v4/')).length,60);
+ const before=fetches.length;
+ const target=new URL('neural-packs/v4/mira-1/phrase-52.mp4',base);
+ const response=await api.neuralCachedResponse(new Request(target,{headers:{Range:'bytes=-2'}}),'mira-1',4);
+ assert.equal(response.status,206);
+ assert.equal(response.headers.get('content-range'),'bytes 40-41/42');
+ assert.deepEqual(new Uint8Array(await response.arrayBuffer()),bytes.slice(-2));
+ assert.equal((await api.queueNeuralPack('mira-1',4,true)).alreadyCached,true);
+ assert.equal(before,fetches.length);
+ assert(await caches.has(api.neuralCacheName('mira-1',3)));
+});
+
+test('a stalled or corrupt deferred clip does not block or invalidate either verified starter',async()=>{
+ let release;
+ const held=new Promise(resolve=>{release=resolve});
+ let began;
+ const begun=new Promise(resolve=>{began=resolve});
+ const {api,caches}=mocks({alter:url=>{
+   if(url.pathname.endsWith('/v4/mira-1/phrase-23.mp4')){
+     began(); return held;
+   }
+ }});
+ assert.equal((await api.queueNeuralPack('mira-1',4)).ok,true);
+ const deferred=api.queueNeuralPack('mira-1',4,true);
+ await begun;
+ const other=await api.queueNeuralPack('mira-2',4);
+ assert.equal(other.ok,true);
+ release(new Response(bytes.map(b=>255-b),{headers:{'content-type':'video/mp4'}}));
+ assert.equal((await deferred).ok,false);
+ assert.equal((await api.queueNeuralPack('mira-1',4)).alreadyCached,true);
+ assert(await caches.has(api.neuralCacheName('mira-2',4)));
+});
+
+test('v4 counts only priority data for the exact 12 MB startup ceiling',()=>{
+ const {api}=mocks();
+ const v4=manifest('mira-1',4);
+ const entries=[...Object.values(v4.assets),...v4.phrases];
+ for(const entry of entries.slice(-5))entry.bytes=2_000_000;
+ const priority=entries.filter(entry=>!entry.tier).reduce((sum,entry)=>sum+entry.bytes,0);
+ const accepted=api.validateNeuralManifest(v4,'mira-1',4,12_000_000-priority);
+ assert.equal(accepted.priorityBytes,12_000_000);
+ assert(accepted.total>12_000_000);
+ assert.throws(()=>api.validateNeuralManifest(v4,'mira-1',4,12_000_001-priority),/startup/);
+ v4.phrases[0].tier='background';
+ assert.throws(()=>api.validateNeuralManifest(v4,'mira-1',4),/tier/);
 });

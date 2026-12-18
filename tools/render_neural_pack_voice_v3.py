@@ -173,12 +173,42 @@ def main():
     parser.add_argument("--portraits",type=Path,required=True,help="Selected, SHA-pinned portrait-source manifest")
     parser.add_argument("--source",type=Path,default=ROOT/"public/neural-packs/v2")
     parser.add_argument("--out",type=Path,default=ROOT/"public/neural-packs/v3")
+    parser.add_argument("--missing-lines",type=Path,help="Render a v4 extension from Pavel's pinned Git JSON; use v3 as --source")
+    parser.add_argument("--source-revision",help="Pinned Git commit containing the missing-lines JSON")
+    parser.add_argument("--resume",action="store_true",help="Reuse fully audited v4 portraits from this exact source and render")
     parser.add_argument("--report",type=Path,default=ROOT/"status/review/neural-pack-v3/render-audit.json")
     parser.add_argument("--alignment",type=Path,default=ROOT/"status/review/neural-pack-v3/piper-conditioning-timing.json")
     parser.add_argument("--portrait",action="append",choices=IDS)
     parser.add_argument("--phrase",action="append",choices=tuple(PHRASE_EMOTION),help="Only with --calibrate: export selected phrases for safe repair")
     parser.add_argument("--calibrate",action="store_true",help="Render only intro-day and together; no manifest is published")
     args=parser.parse_args()
+    if args.missing_lines and (args.calibrate or not args.source_revision):
+        parser.error("--missing-lines needs --source-revision and cannot use --calibrate")
+    extension = None
+    if args.missing_lines:
+        raw = args.missing_lines.read_bytes()
+        source_lines = json.loads(raw)
+        rows = source_lines["lines"]
+        import re
+        if source_lines["language"] != "uk-UA" or source_lines["lineCount"] != len(rows) or len(rows) != 60:
+            raise ValueError("Expected 60 ranked Ukrainian replies")
+        if not re.fullmatch(r"[a-f0-9]{40}",args.source_revision) or len({e["id"] for e in rows}) != 60:
+            raise ValueError("Expected pinned commit and unique reply IDs")
+        extension = {p:[] for p in IDS}
+        for e in rows:
+            persona=e["persona"]
+            if persona not in ("mira","marko") or sorted(e["portraitIds"]) != [f"{persona}-{i}" for i in range(1,4)]:
+                raise ValueError("Unexpected cross-persona line assignment")
+            if e["actor"] != ("mira" if persona=="mira" else "mark") or e["piper"]["speakerId"] != PROFILES[e["portraitIds"][0]]["sid"]:
+                raise ValueError("Unexpected character or Piper assignment")
+            if not re.fullmatch(r"[a-z][a-z0-9-]{0,40}",e["id"]) or not 1<=len(e["text"])<=160:
+                raise ValueError("Unexpected phrase ID or transcript length")
+            for p in e["portraitIds"]:
+                extension[p].append(e)
+        if any(sorted(e["rankWithinPersona"] for e in q)!=list(range(1,31)) for q in extension.values()):
+            raise ValueError("Expected ranks 1–30 for every portrait")
+    elif args.resume:
+        parser.error("--resume is supported only in v4 mode")
     if args.phrase and not args.calibrate:
         parser.error("--phrase requires isolated --calibrate")
     if args.source.resolve()==args.out.resolve() or (args.calibrate and args.out.resolve()==(ROOT/"public/neural-packs/v3").resolve()):
@@ -201,6 +231,17 @@ def main():
         "audioScope":"No tail trim; exact-duration pre-render pitch shift; AAC PCM and HD SD packet copy audited; technical stream clocks not perceptual lip alignment"}
     align={"sampleRate":RATE,"meaning":"VITS conditioning-token spans in the final 48k leading-pad timeline, not independent ground truth",
            "portraits":{}}
+    if extension is not None:
+        report["source"]={"revision":args.source_revision,"path":"status/review/neural-preview/missing-lines.json","sha256":sha(raw)}
+        report["description"]="v4: exact v3 core; 180 persona-assigned replies via verified Piper and Ampixa, stabilized HD, identical AAC remux"
+        align["source"]=report["source"]
+        if args.resume and args.report.exists() and args.alignment.exists():
+            previous=json.loads(args.report.read_bytes())
+            saved_align=json.loads(args.alignment.read_bytes())
+            if previous.get("source")!=report["source"] or saved_align.get("source")!=report["source"]:
+                raise ValueError("Resume source mismatch")
+            report["packages"]=previous["packages"]
+            align["portraits"]=saved_align["portraits"]
     try:
         for i in range(1,4):
             pair={"mira":f"mira-{i}","mark":f"marko-{i}"}
@@ -214,14 +255,33 @@ def main():
                 t=time.perf_counter()
                 source=args.source/ident
                 old=json.loads((source/"manifest.json").read_bytes())
-                if (old["version"],old["portraitId"],old["width"],old["height"],len(old["assets"]),len(old["phrases"]))!=(2,ident,720,1280,6,23):
-                    raise ValueError(f"{ident}: unexpected v2 pack")
+                source_version=3 if extension is not None else 2
+                if (old["version"],old["portraitId"],old["width"],old["height"],len(old["assets"]),len(old["phrases"]))!=(source_version,ident,720,1280,6,23):
+                    raise ValueError(f"{ident}: unexpected source pack")
                 out=args.out/ident
                 if (out/"manifest.json").exists():
+                    if args.resume and any(x["portraitId"]==ident for x in report["packages"]):
+                        manifest=json.loads((out/"manifest.json").read_bytes())
+                        for entry in list(manifest["assets"].values())+manifest["phrases"]:
+                            checked_asset(out,entry)
+                        if manifest["version"]!=4 or len(manifest["phrases"])!=53:
+                            raise ValueError(f"{out}: invalid v4 resume shape")
+                        print("REUSED",ident,flush=True)
+                        continue
                     raise ValueError(f"{out}: existing destination; choose a fresh --out")
                 out.mkdir(parents=True,exist_ok=True)
                 profile=PROFILES[ident]
-                fresh={**old,"version":3,"voiceProfile":profile,"phrases":[]}
+                fresh={**old,"version":4 if extension is not None else 3,"voiceProfile":profile,"phrases":[]}
+                entries=old["phrases"]
+                if extension is not None:
+                    fresh["phrases"]=list(entries)
+                    for e in entries:
+                        shutil.copyfile(checked_asset(source,e),out/e["file"])
+                        checked_asset(out,e)
+                    entries=[{"id":e["id"],"text":e["text"],"file":f'say-{e["id"]}.mp4',
+                        "tags":[e["intent"]],"tier":"background","rankWithinPersona":e["rankWithinPersona"],
+                        "mood":e["mood"],"voiceStyle":e["voiceStyle"],"gesture":e["gesture"]}
+                        for e in sorted(extension[ident],key=lambda e:e["rankWithinPersona"])]
                 acc={"portraitId":ident,"voiceProfile":profile,"clips":{}}
                 align["portraits"][ident]={}
                 if not args.calibrate:
@@ -232,12 +292,13 @@ def main():
                     # Region comes from canonical v1 listening clip (same portrait
                     # and same render pose), not from altered HD edge contrast.
                     reg,keep,boxes=roi_from_reference(ROOT/"public/neural-packs/v1"/ident/old["assets"]["listen"]["file"],guide.landmarker)
-                    for e in old["phrases"]:
+                    for e in entries:
                         p=e["id"]
                         if args.calibrate and p not in (args.phrase or {"intro-day","together"}):
                             continue
-                        checked_asset(source,e)
-                        for attempt in range(3):
+                        if extension is None:
+                            checked_asset(source,e)
+                        for attempt in range(5):
                             pcm,events,voice=aligned.utterance(e["text"],ident)
                             if voice["firstActiveRmsMs"] <= 280:
                                 break
@@ -247,7 +308,10 @@ def main():
                         jobs,sub=mouth_jobs(events,pcm)
                         n=len(pcm)//STEP
                         history={}; idx=-1
-                        motion={"emotion":PHRASE_EMOTION.get(p,"neutral"),"yaw":1.2,"pitch":1.5,"roll":.6,"cycles":1}
+                        emotion=PHRASE_EMOTION.get(p,"neutral")
+                        if extension is not None:
+                            emotion={"sad":"sad","happy":"happy","surprised":"surprise"}.get(e["mood"],"neutral")
+                        motion={"emotion":emotion,"yaw":1.2,"pitch":1.5,"roll":.6,"cycles":1}
                         def drive():
                             for idx,frame in enumerate(adapter.render(pcm,RATE,actor,FPS,motion_profile=motion)):
                                 if idx in jobs:
@@ -261,11 +325,12 @@ def main():
                         if abs(sd_qa["pcmLagMs"])>40:
                             raise ValueError(f"{ident}/{p}: exceeded 40ms technical PCM timing offset")
                         entry={**e,**sd_entry}
-                        result,hd_qa=render_clip(sd,out/e["file"],entry,reg,keep,boxes,ultr,1,"nvenc",p=="intro-day")
+                        codec="nvenc-tight" if extension is not None else "nvenc"
+                        result,hd_qa=render_clip(sd,out/e["file"],entry,reg,keep,boxes,ultr,1,codec,p=="intro-day" or (extension is not None and e["rankWithinPersona"]==1))
                         result={**e,**result}
                         fresh["phrases"].append(result)
                         accepted=[v for v in history.values() if v["status"]=="accepted"]
-                        acc["clips"][p]={"sourceHDv2Sha256":e["sha256"],"voice":voice,"sdAudit":sd_qa,"hdAudit":hd_qa,
+                        acc["clips"][p]={"sourceHDv2Sha256":e.get("sha256"),"voice":voice,"sdAudit":sd_qa,"hdAudit":hd_qa,
                                          "targetEvents":len(events),"trackedFrames":len(history),
                                          "acceptedBilabialFrames":sum(x["kind"].startswith("bilabial") for x in accepted),
                                          "acceptedRoundedFrames":sum(x["kind"]=="rounded-vowel" for x in accepted),
@@ -276,7 +341,13 @@ def main():
                 if not args.calibrate:
                     owned.extend(out/e["file"] for e in fresh["assets"].values())
                 total=sum(x.stat().st_size for x in owned)+len(json_bytes(fresh))
-                if total>8_000_000:
+                if extension is not None:
+                    primary=sum(e["bytes"] for e in list(fresh["assets"].values())+fresh["phrases"] if e.get("tier")!="background")+len(json_bytes(fresh))
+                    if primary>12_000_000 or total>32_000_000 or len(fresh["phrases"])!=53:
+                        raise ValueError(f"{ident}: bad v4 pack size/shape (primary={primary}, total={total})")
+                    acc["startupBytes"]=primary
+                    acc["backgroundBytes"]=total-primary
+                elif total>8_000_000:
                     raise ValueError(f"{ident}: v3 pack over 8 MB: {total}")
                 acc["bytes"]=total
                 acc["seconds"]=round(time.perf_counter()-t,2)

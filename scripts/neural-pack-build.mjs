@@ -19,14 +19,20 @@ async function buildNeuralVersion(out,version){
     const [width,height]=version>1?[720,1280]:[360,640];
     guard(data.version===version&&data.portraitId===id&&data.actor===(id.startsWith('mira')?'mira':'mark')&&
       data.width===width&&data.height===height&&
-      Array.isArray(data.phrases)&&data.phrases.length>=20&&data.phrases.length<=30&&
+      Array.isArray(data.phrases)&&data.phrases.length>=20&&data.phrases.length<=(version===4?53:30)&&(version!==4||data.phrases.length===53)&&
       data.assets&&Object.keys(data.assets).length===states.length,'invalid manifest for '+id);
     const entries=[...states.map(state=>data.assets[state]),...data.phrases];
     const seen=new Set(),phraseIds=new Set();
     // HD cap is decimal bytes and includes the signed manifest itself.
-    const limit=version>1?8_000_000:10*1024*1024;
+    const limit=version===4?32_000_000:version>1?8_000_000:10*1024*1024;
     const size=entries.reduce((bytes,entry)=>bytes+(Number.isSafeInteger(entry?.bytes)?entry.bytes:0),version>1?manifest.length:0);
     guard(size<=limit,'v'+version+' pack exceeds storage budget for '+id);
+    if(version===4){
+      guard(entries.every((entry,index)=>index<states.length+23?entry?.tier===undefined:entry?.tier==='background'),
+        'invalid v4 startup/background layout for '+id);
+      guard(entries.slice(0,states.length+23).reduce((sum,entry)=>sum+(entry?.bytes??0),manifest.length)<=12_000_000,
+        'v4 startup exceeds storage budget for '+id);
+    }
     for(const [i,entry] of entries.entries()){
       guard(entry&&/^[-a-z0-9]{1,48}\.mp4$/.test(entry.file)&&!seen.has(entry.file)&&
         Number.isSafeInteger(entry.bytes)&&entry.bytes>=24&&entry.bytes<=2*1024*1024&&
@@ -51,7 +57,7 @@ async function buildNeuralVersion(out,version){
 }
 
 export async function buildNeuralPacks(out){
-  const [v1,v2,v3]=await Promise.all([1,2,3].map(version=>buildNeuralVersion(out,version)));
+  const [v1,v2,v3,v4]=await Promise.all([1,2,3,4].map(version=>buildNeuralVersion(out,version)));
   await Promise.all(portraits.filter(id=>v2[id]&&v3[id]).map(async id=>{
     const phrases=async version=>new Map(JSON.parse(await readFile(resolve(out,'neural-packs/v'+version,id,'manifest.json'),'utf8'))
       .phrases.map(({id,text})=>[id,text]));
@@ -59,5 +65,16 @@ export async function buildNeuralPacks(out){
     guard(prior.size===current.size&&[...prior].every(([clip,text])=>current.get(clip)===text),
       'v3 must preserve the phrase IDs and exact v2 text for '+id);
   }));
-  return {v1,v2,v3};
+  await Promise.all(portraits.filter(id=>v4[id]).map(async id=>{
+    guard(v3[id],'v4 requires the verified v3 starter for '+id);
+    const read=async version=>JSON.parse(await readFile(resolve(out,'neural-packs/v'+version,id,'manifest.json'),'utf8'));
+    const [prior,current]=await Promise.all([read(3),read(4)]);
+    const same=(older,newer)=>older.file===newer?.file&&older.bytes===newer.bytes&&older.sha256===newer.sha256&&
+      older.id===newer.id&&older.text===newer.text&&JSON.stringify(older.tags)===JSON.stringify(newer.tags)&&
+      older.durationMs===newer.durationMs;
+    guard(prior.phrases.length===23&&states.every(key=>same(prior.assets[key],current.assets[key]))&&
+      prior.phrases.every((entry,index)=>same(entry,current.phrases[index])),
+      'v4 must preserve the order, text and media of the v3 starter for '+id);
+  }));
+  return {v1,v2,v3,v4};
 }

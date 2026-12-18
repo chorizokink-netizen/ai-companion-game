@@ -10,7 +10,7 @@ const scope='/ai-companion-game/';
 const dist=resolve(process.argv[2]??'dist');
 const output=resolve(process.argv[3]??'status/review/neural-pack/browser.json');
 const revision=process.argv[4]??'v3';
-assert(['v1','v2','v3'].includes(revision),'Pass v1, v2 or v3 as the third positional argument');
+assert(['v1','v2','v3','v4'].includes(revision),'Pass v1, v2, v3 or v4 as the third positional argument');
 const packVersion=Number(revision.slice(1));
 const expectedDimensions=packVersion>1?[720,1280]:[360,640];
 const content={'.html':'text/html','.js':'application/javascript','.json':'application/json','.mp4':'video/mp4',
@@ -20,6 +20,7 @@ const probe=`<!doctype html><meta name="viewport" content="width=device-width,in
 <style>body{margin:0;background:#f0f}video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style>
 <video muted playsinline></video>`;
 let deny=false, packReads=0, denied=0;
+const packPaths=[];
 const server=createServer(async (req,res)=>{
   try{
     const url=new URL(req.url,'http://localhost'),path=decodeURIComponent(url.pathname);
@@ -29,7 +30,7 @@ const server=createServer(async (req,res)=>{
     const file=resolve(dist,relative||'index.html');
     if(!file.startsWith(dist+sep))return res.writeHead(404).end();
     if(relative.startsWith('neural-packs/')){
-      packReads++;
+      packReads++;packPaths.push(relative);
       if(deny){denied++;return res.writeHead(503).end()}
     }
     const body=await readFile(file),type=content[extname(file)]??'application/octet-stream';
@@ -66,11 +67,11 @@ try{
         navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true});
         setTimeout(()=>fail(Error('No service worker controller')),18000);
       });
-      window.warmPortrait=(portraitId,version)=>new Promise((resolve,reject)=>{
+      window.warmPortrait=(portraitId,version,background=false)=>new Promise((resolve,reject)=>{
         const mc=new MessageChannel(),begin=performance.now();
         const timer=setTimeout(()=>reject(Error('Warm timeout for '+portraitId)),95000);
         mc.port1.onmessage=event=>{clearTimeout(timer);mc.port1.close();resolve({...event.data,ms:performance.now()-begin})};
-        navigator.serviceWorker.controller.postMessage({type:'NEURAL_PACK_PREFETCH_V'+version,portraitId},[mc.port2]);
+        navigator.serviceWorker.controller.postMessage({type:'NEURAL_PACK_PREFETCH_V'+version+(background?'_BACKGROUND':''),portraitId},[mc.port2]);
       });
       window.readFrame=(url,mode)=>new Promise((resolve,reject)=>{
         const v=document.querySelector('video');
@@ -108,19 +109,31 @@ try{
         },{id,path,version:packVersion,listen:manifest.assets.listen.file});
         assert.equal(cold.warm.ok,true);
         assert.equal(cold.warm.alreadyCached,false);
-        if(packVersion>1)assert(cold.warm.bytes<=8_000_000);
+        if(packVersion>1)assert(cold.warm.bytes<=(packVersion===4?12_000_000:8_000_000));
+        const deferred=packVersion===4?manifest.phrases.filter(clip=>clip.tier==='background'):[];
+        if(packVersion===4)assert.equal(deferred.length,30);
+        const sawDeferred=()=>packPaths.slice(startReads).some(item=>deferred.some(clip=>item===path+clip.file));
+        assert.equal(sawDeferred(),false,'deferred video requested while warming startup');
         const count=packReads-startReads;
+        const background=deferred.length?await page.evaluate(({id,version})=>
+          window.warmPortrait(id,version,true),{id,version:packVersion}):null;
+        if(background){
+          assert.equal(background.ok,true);
+          assert.equal(background.bytes,deferred.reduce((total,clip)=>total+clip.bytes,0));
+          assert.equal(sawDeferred(),true);
+        }
         deny=true;
         const before=packReads;
-        const hot=await page.evaluate(async ({id,path,listen,phrase,states,version})=>{
+        const hot=await page.evaluate(async ({id,path,listen,phrase,extra,states,version})=>{
           const control=await window.warmPortrait(id,version);
           const partial=await fetch(path+listen,{headers:{Range:'bytes=0-1'}});
           const first=[];
           first.push(await window.readFrame(path+listen,'offline-listen'));
           first.push(await window.readFrame(path+phrase,'offline-phrase'));
+          if(extra)first.push(await window.readFrame(path+extra,'offline-background-phrase'));
           for(const clip of states) await window.readFrame(path+clip,'offline-state');
           return {control,partial:{status:partial.status,range:partial.headers.get('content-range'),size:(await partial.arrayBuffer()).byteLength},first};
-        },{id,path,version:packVersion,listen:manifest.assets.listen.file,phrase:manifest.phrases[0].file,
+        },{id,path,version:packVersion,listen:manifest.assets.listen.file,phrase:manifest.phrases[0].file,extra:deferred.at(-1)?.file,
           states:roles.slice(1).map(role=>manifest.assets[role].file)});
         deny=false;
         assert.equal(packReads-before,0,'offline playback unexpectedly reached the origin');
@@ -137,7 +150,10 @@ try{
         rows.push({phone,id,packVersion,bytes:cold.warm.bytes,
           coldFirstFrameMs:round(cold.first.ms),coldPackReadyMs:round(cold.warm.ms),
           warmListenMs:round(hot.first[0].ms),warmPhraseMs:round(hot.first[1].ms),coldPackRequests:count,
-          offlineOriginRequests:packReads-before,cachedRange:hot.partial.range,dimensions:[manifest.width,manifest.height]});
+          offlineOriginRequests:packReads-before,cachedRange:hot.partial.range,dimensions:[manifest.width,manifest.height],
+          ...(background?{deferredBytes:background.bytes,deferredReadinessMs:round(background.ms),
+            cacheOnlyDeferredFirstFrameMs:round(hot.first[2].ms),deferredCount:deferred.length}:{}),
+        });
         console.log(rows.at(-1));
       }
     }finally{await context.close();deny=false}
@@ -170,13 +186,14 @@ try{
       });
       const button=name=>page.getByRole('button',{name,exact:true});
       try{
-        await page.goto(origin+scope+'?video=neural&portrait='+id+(packVersion===1?'&pack=sd':packVersion===2?'&pack=hd':''),{waitUntil:'domcontentloaded'});
+        await page.goto(origin+scope+'?video=neural&portrait='+id+(packVersion===1?'&pack=sd':packVersion===2?'&pack=hd':packVersion===3?'&pack=voice':''),{waitUntil:'domcontentloaded'});
         await button('Мені є 18').tap();
         await button(name).tap();
         const active=page.locator('main[data-call-screen=active]');
         await active.waitFor({timeout:15000});
         await page.waitForFunction(()=>performance.getEntriesByName('tykho:neural-pack-prefetched').length>0,null,{timeout:20000});
         await page.waitForFunction(()=>['listen','greet','smile'].includes(document.querySelector('main')?.dataset.neuralPackClip),null,{timeout:12000});
+        if(packVersion===4)await page.waitForFunction(()=>performance.getEntriesByName('tykho:neural-pack-background-prefetched').length>0,null,{timeout:30000});
         deny=true;
         const before=packReads;
         await button('Керування дзвінком').tap();
@@ -186,8 +203,12 @@ try{
           const warm=performance.getEntriesByName('tykho:neural-pack-prefetched')[0]?.startTime;
           const revision=Number(document.querySelector('main')?.dataset.neuralPackVersion);
           const frame=performance.getEntriesByName('tykho:neural-pack-first-frame')[0]?.startTime;
+          const deferred=performance.getEntriesByName('tykho:neural-pack-background-prefetched')[0]?.startTime;
+          const deferredRequest=performance.getEntriesByName('tykho:neural-pack-background-requested')[0]?.startTime;
           const {incoming,active:callStart}=globalThis.__packCallTimes;
           return {revision,incoming:Number.isFinite(incoming),warmCompletedWhileRinging:warm<=callStart,
+            deferredRequestedAfterFirstFrame:Number.isFinite(deferredRequest)?deferredRequest>=frame:null,
+            deferredCompleteAfterFirstFrame:Number.isFinite(deferred)?deferred>=frame:null,
             activeCallToFirstFrameMs:Number.isFinite(frame)&&Number.isFinite(callStart)?Math.round(frame-callStart):null,muted:active?.muted,width:active?.videoWidth,height:active?.videoHeight,
             ...globalThis.__packIntroTransition,readyState:active?.readyState,
             audioTracks:active?.audioTracks?.length??null};
@@ -196,6 +217,10 @@ try{
         assert.equal(transition.muted,false);
         assert(transition.readyState>=2);
         assert.equal(transition.revision,packVersion);
+        if(packVersion===4){
+          assert.equal(transition.deferredRequestedAfterFirstFrame,true);
+          assert.equal(transition.deferredCompleteAfterFirstFrame,true);
+        }
         assert.deepEqual([transition.width,transition.height],expectedDimensions);
         assert.equal(transition.previousFrameHeld,true,JSON.stringify(transition));
         assert.equal(transition.priorPaused,true,JSON.stringify(transition));

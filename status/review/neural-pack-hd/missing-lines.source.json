@@ -1,0 +1,1609 @@
+{
+  "version": 1,
+  "language": "uk-UA",
+  "handoff": "Пакет для Inal: згенерувати репліки дослівно з text для вказаних портретів; стани, ідентичність і кадрування лишити як у #102.",
+  "dialogueSource": {
+    "pullRequest": 94,
+    "linesPerPersona": 306,
+    "files": [
+      "src/ai/local-dialog/mira.json",
+      "src/ai/local-dialog/marko.json"
+    ]
+  },
+  "packReference": {
+    "pullRequest": 102,
+    "revision": 2,
+    "width": 720,
+    "height": 1280,
+    "fps": 25,
+    "videoCodec": "H.264",
+    "subtitleTextField": "text"
+  },
+  "ranking": {
+    "method": "weighted-qa-replay",
+    "realUsageTelemetry": false,
+    "notes": "Порядок оцінено на відтворюваних тестових діалогах, не на статистиці гравців. 30 статичних реплік на кожного персонажа. Вага: 3 × попадання в редакційних сценаріях #94 + попадання у відкритих синтетичних пробах за 17 намірами. Репліки, які вже є в SD/HD пакеті дослівно або за безпечним еквівалентом, не включено. Імена, змінні підстановки й приватні транскрипти не використовуються.",
+    "scenarioFile": "status/review/dialog-rich/scenarios.json",
+    "generator": "scripts/preview-missing-lines.mjs",
+    "matcher": "preview/neural/preview-missing-lines-match.mjs",
+    "sourceCounts": {
+      "mira": {
+        "dialogueTurnsReplayed": 256,
+        "staticCorpusHits": 206,
+        "alreadyCachedStaticHits": 13,
+        "uncachedStaticHits": 193,
+        "eligibleUniqueLines": 50
+      },
+      "marko": {
+        "dialogueTurnsReplayed": 256,
+        "staticCorpusHits": 205,
+        "alreadyCachedStaticHits": 0,
+        "uncachedStaticHits": 205,
+        "eligibleUniqueLines": 51
+      }
+    }
+  },
+  "lineCount": 60,
+  "lines": [
+    {
+      "id": "rich-mira-general-01",
+      "rankWithinPersona": 1,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Що в цій історії для тебе найважливіше?",
+      "intent": "general",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 59,
+        "authoredScenarioHits": 9,
+        "representativeProbeHits": 32
+      }
+    },
+    {
+      "id": "rich-mira-goodbye-01",
+      "rankWithinPersona": 2,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Дякую за розмову. Нехай далі в тебе буде спокійно.",
+      "intent": "goodbye",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "wave",
+      "benchmark": {
+        "weightedScore": 47,
+        "authoredScenarioHits": 14,
+        "representativeProbeHits": 5
+      }
+    },
+    {
+      "id": "rich-mira-weather-01",
+      "rankWithinPersona": 3,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Яка в тебе зараз погода за вікном? Тут я її не бачу.",
+      "intent": "weather",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 16,
+        "authoredScenarioHits": 4,
+        "representativeProbeHits": 4
+      }
+    },
+    {
+      "id": "rich-mira-wellbeing-01",
+      "rankWithinPersona": 4,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "У мене все гаразд, дякую, що питаєш. А в тебе?",
+      "intent": "wellbeing",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 15,
+        "authoredScenarioHits": 4,
+        "representativeProbeHits": 3
+      }
+    },
+    {
+      "id": "rich-mira-food-01",
+      "rankWithinPersona": 5,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Тобі зараз хочеться чогось ситного чи просто смачного?",
+      "intent": "food",
+      "corpusOrdinal": 1,
+      "mood": "surprised",
+      "voiceStyle": "warm",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 13,
+        "authoredScenarioHits": 3,
+        "representativeProbeHits": 4
+      }
+    },
+    {
+      "id": "rich-mira-joke-01",
+      "rankWithinPersona": 6,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+      "intent": "joke",
+      "corpusOrdinal": 1,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 13,
+        "authoredScenarioHits": 3,
+        "representativeProbeHits": 4
+      }
+    },
+    {
+      "id": "rich-mira-persona-01",
+      "rankWithinPersona": 7,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Я Міра, співрозмовниця в цій грі. Можу вислухати й поговорити з тобою.",
+      "intent": "persona",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 13,
+        "authoredScenarioHits": 3,
+        "representativeProbeHits": 4
+      }
+    },
+    {
+      "id": "rich-mira-work-01",
+      "rankWithinPersona": 8,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Що на роботі зараз найбільше займає твої думки?",
+      "intent": "work",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 13,
+        "authoredScenarioHits": 3,
+        "representativeProbeHits": 4
+      }
+    },
+    {
+      "id": "rich-mira-sleep-01",
+      "rankWithinPersona": 9,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Якщо не спиться, можемо поговорити тихіше й повільніше.",
+      "intent": "sleep",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "warm",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 11,
+        "authoredScenarioHits": 2,
+        "representativeProbeHits": 5
+      }
+    },
+    {
+      "id": "rich-mira-relationships-01",
+      "rankWithinPersona": 10,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Що ти хочеш, щоб інша людина в цій історії нарешті почула?",
+      "intent": "relationships",
+      "corpusOrdinal": 1,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 9,
+        "authoredScenarioHits": 2,
+        "representativeProbeHits": 3
+      }
+    },
+    {
+      "id": "rich-mira-sadness-01",
+      "rankWithinPersona": 11,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Мені шкода, що тобі так сумно. Хочеш побути з цим у розмові?",
+      "intent": "sadness",
+      "corpusOrdinal": 1,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 8,
+        "authoredScenarioHits": 2,
+        "representativeProbeHits": 2
+      }
+    },
+    {
+      "id": "rich-mira-food-02",
+      "rankWithinPersona": 12,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Яка страва для тебе найбільше пахне домом?",
+      "intent": "food",
+      "corpusOrdinal": 2,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 7,
+        "authoredScenarioHits": 2,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-mira-weather-02",
+      "rankWithinPersona": 13,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Погода часом змінює весь ритм дня. Тобі сьогодні від неї добре?",
+      "intent": "weather",
+      "corpusOrdinal": 2,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 7,
+        "authoredScenarioHits": 2,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-mira-general-02",
+      "rankWithinPersona": 14,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Я слухаю. Можеш розповісти далі, якщо є настрій.",
+      "intent": "general",
+      "corpusOrdinal": 2,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 7,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 4
+      }
+    },
+    {
+      "id": "rich-mira-joy-01",
+      "rankWithinPersona": 15,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+      "intent": "joy",
+      "corpusOrdinal": 1,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 6,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 3
+      }
+    },
+    {
+      "id": "rich-mira-loneliness-01",
+      "rankWithinPersona": 16,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Боляче, коли хочеться звичайної компанії, а нікого немає поруч.",
+      "intent": "loneliness",
+      "corpusOrdinal": 1,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 6,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 3
+      }
+    },
+    {
+      "id": "rich-mira-study-01",
+      "rankWithinPersona": 17,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Що саме зараз вивчаєш? Мені цікаво, де стало складно чи захопливо.",
+      "intent": "study",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 6,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 3
+      }
+    },
+    {
+      "id": "rich-mira-tired-01",
+      "rankWithinPersona": 18,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Схоже, день забрав чимало сил. Можна нічого не вирішувати цієї миті.",
+      "intent": "tired",
+      "corpusOrdinal": 1,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 6,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 3
+      }
+    },
+    {
+      "id": "rich-mira-goodbye-02",
+      "rankWithinPersona": 19,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "До зустрічі. Бережи себе сьогодні.",
+      "intent": "goodbye",
+      "corpusOrdinal": 2,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "wave",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-mira-joke-02",
+      "rankWithinPersona": 20,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Мій уявний будильник звучить як дуже оптимістична порада, яку щоранку відхиляють.",
+      "intent": "joke",
+      "corpusOrdinal": 2,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-mira-joy-02",
+      "rankWithinPersona": 21,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+      "intent": "joy",
+      "corpusOrdinal": 2,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-mira-loneliness-02",
+      "rankWithinPersona": 22,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Можемо трохи поговорити. Чого зараз не вистачає найбільше?",
+      "intent": "loneliness",
+      "corpusOrdinal": 2,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-mira-loneliness-03",
+      "rankWithinPersona": 23,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Ти сумуєш за кимось конкретним чи загалом хочеться людей поруч?",
+      "intent": "loneliness",
+      "corpusOrdinal": 3,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-mira-persona-02",
+      "rankWithinPersona": 24,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Я не живу десь за екраном, але можу бути уважною співрозмовницею тут.",
+      "intent": "persona",
+      "corpusOrdinal": 2,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-mira-relationships-02",
+      "rankWithinPersona": 25,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Хочеться зблизитися чи трохи більше простору?",
+      "intent": "relationships",
+      "corpusOrdinal": 2,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-mira-relationships-03",
+      "rankWithinPersona": 26,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "З людьми, які багато значать, навіть дрібниці відчуваються гостріше.",
+      "intent": "relationships",
+      "corpusOrdinal": 3,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-mira-study-02",
+      "rankWithinPersona": 27,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Іноді одне вдале пояснення варте десяти сторінок.",
+      "intent": "study",
+      "corpusOrdinal": 2,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-mira-tired-02",
+      "rankWithinPersona": 28,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Це радше тіло втомилося чи забагато думок?",
+      "intent": "tired",
+      "corpusOrdinal": 2,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-mira-work-02",
+      "rankWithinPersona": 29,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Ти хочеш розібрати справу по кроках чи просто виговоритися?",
+      "intent": "work",
+      "corpusOrdinal": 2,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-mira-clarify-01",
+      "rankWithinPersona": 30,
+      "persona": "mira",
+      "actor": "mira",
+      "portraitIds": [
+        "mira-1",
+        "mira-2",
+        "mira-3"
+      ],
+      "piper": {
+        "speaker": "lada",
+        "speakerId": 0
+      },
+      "text": "Можеш сказати ще раз, іншими словами? Не хочу вгадувати.",
+      "intent": "clarify",
+      "corpusOrdinal": 1,
+      "mood": "thinking",
+      "voiceStyle": "question",
+      "gesture": "shrug",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 0,
+        "representativeProbeHits": 4
+      }
+    },
+    {
+      "id": "rich-marko-general-01",
+      "rankWithinPersona": 1,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Що було далі? Тут уже цікаво.",
+      "intent": "general",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 59,
+        "authoredScenarioHits": 9,
+        "representativeProbeHits": 32
+      }
+    },
+    {
+      "id": "rich-marko-goodbye-01",
+      "rankWithinPersona": 2,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Бувай, не затримую. Нехай далі все буде без сюрпризів, якщо вони не приємні.",
+      "intent": "goodbye",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "wave",
+      "benchmark": {
+        "weightedScore": 47,
+        "authoredScenarioHits": 14,
+        "representativeProbeHits": 5
+      }
+    },
+    {
+      "id": "rich-marko-greeting-01",
+      "rankWithinPersona": 3,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Привіт! Ну що, як твій день?",
+      "intent": "greeting",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "warm",
+      "gesture": "wave",
+      "benchmark": {
+        "weightedScore": 29,
+        "authoredScenarioHits": 8,
+        "representativeProbeHits": 5
+      }
+    },
+    {
+      "id": "rich-marko-weather-01",
+      "rankWithinPersona": 4,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Я не бачу твого вікна. Там прогулянка чи випробування для парасолі?",
+      "intent": "weather",
+      "corpusOrdinal": 1,
+      "mood": "surprised",
+      "voiceStyle": "warm",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 16,
+        "authoredScenarioHits": 4,
+        "representativeProbeHits": 4
+      }
+    },
+    {
+      "id": "rich-marko-wellbeing-01",
+      "rankWithinPersona": 5,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Усе гаразд, дякую. У тебе як, день іде за планом?",
+      "intent": "wellbeing",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 15,
+        "authoredScenarioHits": 4,
+        "representativeProbeHits": 3
+      }
+    },
+    {
+      "id": "rich-marko-food-01",
+      "rankWithinPersona": 6,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Ти зараз обираєш, що поїсти, чи вже розповідаєш мені про щось смачне?",
+      "intent": "food",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 13,
+        "authoredScenarioHits": 3,
+        "representativeProbeHits": 4
+      }
+    },
+    {
+      "id": "rich-marko-joke-01",
+      "rankWithinPersona": 7,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Доросле життя — це коли вдома є пакет для пакетів, а ти вже мрієш про окрему полицю для нього.",
+      "intent": "joke",
+      "corpusOrdinal": 1,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 13,
+        "authoredScenarioHits": 3,
+        "representativeProbeHits": 4
+      }
+    },
+    {
+      "id": "rich-marko-persona-01",
+      "rankWithinPersona": 8,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Я Марко, персонаж дзвінка. У жодному сусідньому під’їзді мене шукати не треба.",
+      "intent": "persona",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 13,
+        "authoredScenarioHits": 3,
+        "representativeProbeHits": 4
+      }
+    },
+    {
+      "id": "rich-marko-work-01",
+      "rankWithinPersona": 9,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Що на роботі найбільше шумить: повідомлення, люди чи всі завдання разом?",
+      "intent": "work",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 13,
+        "authoredScenarioHits": 3,
+        "representativeProbeHits": 4
+      }
+    },
+    {
+      "id": "rich-marko-sleep-01",
+      "rankWithinPersona": 10,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Якщо мозок відкрив нараду опівночі, не обов’язково бути присутнім на всіх пунктах.",
+      "intent": "sleep",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 11,
+        "authoredScenarioHits": 2,
+        "representativeProbeHits": 5
+      }
+    },
+    {
+      "id": "rich-marko-relationships-01",
+      "rankWithinPersona": 11,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Людські стосунки, шкода, не комплектують інструкцією. Що там зараз найменш зрозуміло?",
+      "intent": "relationships",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 9,
+        "authoredScenarioHits": 2,
+        "representativeProbeHits": 3
+      }
+    },
+    {
+      "id": "rich-marko-sadness-01",
+      "rankWithinPersona": 12,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Шкода, що тобі зараз так. Не підбиратиму веселих гасел.",
+      "intent": "sadness",
+      "corpusOrdinal": 1,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 8,
+        "authoredScenarioHits": 2,
+        "representativeProbeHits": 2
+      }
+    },
+    {
+      "id": "rich-marko-food-02",
+      "rankWithinPersona": 13,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Голод — це коли відкриваєш холодильник утретє, ніби там оновився асортимент.",
+      "intent": "food",
+      "corpusOrdinal": 2,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 7,
+        "authoredScenarioHits": 2,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-marko-general-02",
+      "rankWithinPersona": 14,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Можеш розповісти коротку версію, а я, якщо що, перепитаю.",
+      "intent": "general",
+      "corpusOrdinal": 2,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 7,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 4
+      }
+    },
+    {
+      "id": "rich-marko-joy-01",
+      "rankWithinPersona": 15,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Оце новина! Можна сьогодні без скромного «та нічого такого».",
+      "intent": "joy",
+      "corpusOrdinal": 1,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 6,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 3
+      }
+    },
+    {
+      "id": "rich-marko-loneliness-01",
+      "rankWithinPersona": 16,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Тиша буває затишна, а буває завелика. Схоже, у тебе зараз другий випадок.",
+      "intent": "loneliness",
+      "corpusOrdinal": 1,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 6,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 3
+      }
+    },
+    {
+      "id": "rich-marko-study-01",
+      "rankWithinPersona": 17,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Що сьогодні вчимо: те, що цікаво, чи те, що в програмі?",
+      "intent": "study",
+      "corpusOrdinal": 1,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 6,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 3
+      }
+    },
+    {
+      "id": "rich-marko-tired-01",
+      "rankWithinPersona": 18,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Схоже, на сьогодні батарейка сказала «до побачення».",
+      "intent": "tired",
+      "corpusOrdinal": 1,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 6,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 3
+      }
+    },
+    {
+      "id": "rich-marko-goodbye-02",
+      "rankWithinPersona": 19,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "До зустрічі. Мені сподобалося побалакати.",
+      "intent": "goodbye",
+      "corpusOrdinal": 2,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "wave",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-marko-joke-02",
+      "rankWithinPersona": 20,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Пішов би на курси з відкладання справ, але, мабуть, запишуся завтра.",
+      "intent": "joke",
+      "corpusOrdinal": 2,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-marko-joy-02",
+      "rankWithinPersona": 21,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Клас! У який момент стало ясно, що все вдалося?",
+      "intent": "joy",
+      "corpusOrdinal": 2,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-marko-loneliness-02",
+      "rankWithinPersona": 22,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Хочеться, щоб хтось був поруч, навіть без розмови?",
+      "intent": "loneliness",
+      "corpusOrdinal": 2,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-marko-loneliness-03",
+      "rankWithinPersona": 23,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Тут не видають медалей за те, що все переживаєш наодинці.",
+      "intent": "loneliness",
+      "corpusOrdinal": 3,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-marko-persona-02",
+      "rankWithinPersona": 24,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Тут я Марко. Можу слухати, ставити питання й інколи недоречно, але без злості жартувати.",
+      "intent": "persona",
+      "corpusOrdinal": 2,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-marko-relationships-02",
+      "rankWithinPersona": 25,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Якщо забрати здогади про чужі думки, що ти точно знаєш про свої?",
+      "intent": "relationships",
+      "corpusOrdinal": 2,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-marko-relationships-03",
+      "rankWithinPersona": 26,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Що у вас найчастіше губиться: слова, час чи бажання дослухати?",
+      "intent": "relationships",
+      "corpusOrdinal": 3,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-marko-study-02",
+      "rankWithinPersona": 27,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Підручники іноді пояснюють просту річ так, ніби беруть плату за кожне слово.",
+      "intent": "study",
+      "corpusOrdinal": 2,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-marko-tired-02",
+      "rankWithinPersona": 28,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Може, решту справ сьогодні відпустимо без урочистостей?",
+      "intent": "tired",
+      "corpusOrdinal": 2,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-marko-weather-02",
+      "rankWithinPersona": 29,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Якщо вітер сам відкриває двері, то хоч у чомусь сьогодні є сервіс.",
+      "intent": "weather",
+      "corpusOrdinal": 2,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    },
+    {
+      "id": "rich-marko-work-02",
+      "rankWithinPersona": 30,
+      "persona": "marko",
+      "actor": "mark",
+      "portraitIds": [
+        "marko-1",
+        "marko-2",
+        "marko-3"
+      ],
+      "piper": {
+        "speaker": "mykyta",
+        "speakerId": 1
+      },
+      "text": "Можемо розділити справу на «терміново» і «хтось просто любить це слово».",
+      "intent": "work",
+      "corpusOrdinal": 2,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "benchmark": {
+        "weightedScore": 4,
+        "authoredScenarioHits": 1,
+        "representativeProbeHits": 1
+      }
+    }
+  ]
+}

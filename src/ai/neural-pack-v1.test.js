@@ -84,19 +84,20 @@ test('prefetches only the requested portrait once, using the SW acknowledgement'
  assert.equal(await prefetchNeuralPack('mira-9',{navigator:nav}),false);
 });
 
-test('requests v3 by default then descends at each missing revision, with HD and SD overrides',async()=>{
- const sd=data(),hd={...data(),version:2,width:720,height:1280},v3={...hd,version:3};
+test('requests v4 by default then descends at each missing revision, with voice, HD and SD overrides',async()=>{
+ const sd=data(),hd={...data(),version:2,width:720,height:1280},v3={...hd,version:3},v4=extendedData();
  const routes=(available,fetches)=>async url=>{
-   const revision=Number(/v([123])\//.exec(url.pathname)[1]);
+   const revision=Number(/v([1-4])\//.exec(url.pathname)[1]);
    fetches.push(revision);
-   return available.includes(revision)?new Response(JSON.stringify([sd,hd,v3][revision-1])):new Response(null,{status:404});
+   return available.includes(revision)?new Response(JSON.stringify([sd,hd,v3,v4][revision-1])):new Response(null,{status:404});
  };
  const path='/game/';
- assert.equal(neuralPackRevision('?video=neural'),3);
+ assert.equal(neuralPackRevision('?video=neural'),4);
+ assert.equal(neuralPackRevision('?video=neural&pack=voice'),3);
  assert.equal(neuralPackRevision('?video=neural&pack=hd'),2);
  assert.equal(neuralPackRevision('?video=neural&pack=sd'),1);
  for(const [suffix,available,version,expected] of [
-   ['v3',[1,2,3],3,[3]],['missing-v3',[1,2],3,[3,2]],['cached-v1-only',[1],3,[3,2,1]],
+   ['v4',[1,2,3,4],4,[4]],['missing-v4',[1,2,3],4,[4,3]],['cached-v1-only',[1],4,[4,3,2,1]],
    ['pinned-hd',[1,2,3],2,[2]],['pinned-sd',[1,2,3],1,[1]],
  ]){
    const fetches=[];
@@ -132,4 +133,40 @@ test('v3 prefetch uses its own wire request rather than loading older packs impl
  const warm=await prefetchNeuralPack('mira-1',{version:3,navigator:nav,timeoutMs:1000});
  assert.equal(warm,true);
  assert.deepEqual(messages,[{type:'NEURAL_PACK_PREFETCH_V3',portraitId:'mira-1'}]);
+});
+
+function extendedData(){
+ const base=data();
+ return {...base,version:4,width:720,height:1280,phrases:Array.from({length:53},(_,index)=>({
+   ...clip('phrase-'+index+'.mp4'),id:'phrase-'+index,text:index===23?'Радий тебе бачити!':'Привіт '+index,tags:[],
+   ...(index>=23?{tier:'background'}:{})
+ }))};
+}
+
+test('v4 selects the added talk clip and bounds the distinct startup tier',()=>{
+ const version4=extendedData(), uri=path.replace('/v1/', '/v4/');
+ const parse=()=>readNeuralManifest(version4,'mira-1',uri,4,20_000);
+ assert.equal(pickNeuralClip(parse(),'  РАДИЙ тебе бачити…  ','uk').clip.tier,'background');
+ assert.equal(pickNeuralClip(parse(),'Я сьогодні радий тебе бачити знову.','uk',{near:true}),null);
+ assert.equal(parse().phrases[22].tier,undefined);
+ const priority=[...Object.values(version4.assets),...version4.phrases.slice(0,23)];
+ for(const entry of priority.slice(0,6))entry.bytes=1_999_700;
+ assert.throws(parse,/startup/);
+ for(const entry of priority.slice(0,6))entry.bytes=1000;
+ delete version4.phrases[23].tier;
+ assert.throws(parse,/tier/);
+});
+
+test('v4 issues independent wire requests for starter and deferred downloads',async()=>{
+ const worker=new EventTarget(),messages=[];
+ worker.controller={postMessage(message,[port]){
+   messages.push(message.type);
+   port.postMessage({...message,ok:true,bytes:5000});port.close();
+ }};
+ const nav={serviceWorker:worker};
+ const warm=await prefetchNeuralPack('mira-1',{version:4,navigator:nav,timeoutMs:1000});
+ const deferred=await prefetchNeuralPack('mira-1',{version:4,background:true,navigator:nav,timeoutMs:1000});
+ assert.equal(warm,true); assert.equal(deferred,true);
+ assert.equal(await prefetchNeuralPack('mira-1',{version:3,background:true,navigator:nav}),false);
+ assert.deepEqual(messages,['NEURAL_PACK_PREFETCH_V4','NEURAL_PACK_PREFETCH_V4_BACKGROUND']);
 });

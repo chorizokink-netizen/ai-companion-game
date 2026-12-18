@@ -355,7 +355,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        setStreamTalking(true);
        onStart?.();
      },onEnd:()=>item.end(),onFail({started,blocked}){
-       if(!(pack?.version>1)||!session||blocked){item.end({replay:!started});return;}
+       // A deferred phrase can be absent offline without invalidating the
+       // verified startup videos. Use the existing live/3D speech fallback.
+       if(match.clip.tier==='background'||!(pack?.version>1)||!session||blocked){item.end({replay:!started});return;}
        // Reuse the same phrase from a previous pack only if audio has not
        // started. During a spoken failure, lower for the next turn instead.
        const downgrade=session.lower(pack.version);
@@ -1267,10 +1269,16 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const liveVisible=neuralState==='ready'&&!pack3D&&(!packVisible||livePackSpeech);
  useEffect(()=>{
    if(!packActive||!packA.current||!packB.current)return;
+   let backgroundStarted=false;
    const player=createNeuralPackPlayer([packA.current,packB.current],{
      onFrame(clip){
        if(!packVisual.current)performance.mark('tykho:neural-pack-first-frame',{detail:{portraitId,version:packData.current?.version,clip:clip.id}});
        packVisual.current=clip.id;setPackFrame(clip.id);
+       if(clip.tier!=='background'&&!backgroundStarted&&call.current&&packData.current?.version===4){
+         backgroundStarted=true;
+         performance.mark('tykho:neural-pack-background-requested',{detail:{portraitId,version:4}});
+         void prefetchNeuralPack(portraitId,{version:4,background:true});
+       }
      },
      onEmpty(){packVisual.current='';if(mounted.current)setPackFrame('');},
    });
