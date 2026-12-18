@@ -148,6 +148,14 @@ html[data-web-keyboard] .video-call-header{display:none}
 .neural-call-layer>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .neural-call-layer>video[data-shown]{opacity:0;transition:opacity 200ms ease-in-out}
 .neural-call-layer>video[data-shown=true]{opacity:1}
+.neural-call-layer>video[data-neural-speech][data-shown=true]{transition:none}
+@media(prefers-reduced-motion:no-preference){
+ .neural-call-layer[data-neural-layer=listen]>video[data-neural-listen]{animation:neural-breath 5.2s ease-in-out infinite}
+}
+@keyframes neural-breath{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:translateY(.12%) scale(1.004)}
+}
 .video-call[data-call-light=night] :is(.neural-call-layer,.neural-call-video){filter:brightness(.77) saturate(.83)}
 @media(prefers-reduced-motion:reduce){
  .neural-call-layer,.neural-call-video,.neural-call-layer>video[data-shown]{transition:none}

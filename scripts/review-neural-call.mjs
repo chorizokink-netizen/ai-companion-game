@@ -7,8 +7,22 @@ import {devices,expect,webkit} from '@playwright/test';
 const out=resolve(process.env.NEURAL_REVIEW_OUT??'status/review/neural-call');
 const root=process.env.REVIEW_URL??'http://127.0.0.1:4173/ai-companion-game/';
 const url=new URL('?video=neural',root).href;
-const server=process.env.REVIEW_URL?null:spawn(process.execPath,['scripts/review-server.mjs'],{stdio:'inherit'});
+const server=process.env.REVIEW_URL?null:spawn(process.execPath,['scripts/review-server.mjs'],{stdio:['inherit','inherit','inherit','ipc']});
 const evidence=[];
+function network(context,offline){
+ if(!server)return context.setOffline(offline);
+ // WPE can fail at browser-process navigation with setOffline(), before a
+ // SW sees the request. Cut the production preview socket instead.
+ return new Promise((ok,fail)=>{
+   const timeout=setTimeout(()=>{server.off('message',onMessage);fail(Error('Review server did not switch network'));},3000);
+   function onMessage(value){
+     if(value?.type!=='review-network-state'||value.value!==offline)return;
+     clearTimeout(timeout);server.off('message',onMessage);ok();
+   }
+   server.on('message',onMessage);
+   server.send({type:'simulate-network-offline',value:offline});
+ });
+}
 let browser;
 await mkdir(out,{recursive:true});
 try{
@@ -27,6 +41,27 @@ try{
      Date.prototype.getHours=()=>hour;
      // Optional capture timeline stays test-side; no app debug switches.
      window.neuralPhases=[];
+     window.neuralDissolve=[];
+     window.neuralAnimations=[];
+     const animate=Element.prototype.animate;
+     Element.prototype.animate=function(...args){
+       const animation=animate.apply(this,args);
+       if(this.hasAttribute('data-neural-speech')){
+         const effect=animation.effect;
+         window.neuralAnimations.push({duration:effect.getTiming().duration,
+           opacities:effect.getKeyframes().map(frame=>Number(frame.opacity))});
+       }
+       return animation;
+     };
+     const frames=()=>{
+       const video=document.querySelector('[data-neural-speech][data-shown=true]');
+       if(video&&window.neuralDissolve.length<30){
+         const opacity=Number(getComputedStyle(video).opacity);
+         if(opacity>0&&opacity<1)window.neuralDissolve.push({at:performance.now(),opacity});
+       }
+       requestAnimationFrame(frames);
+     };
+     requestAnimationFrame(frames);
      const track=()=>{
        const value=document.querySelector('main')?.getAttribute('data-neural-call-phase');
        if(value&&value!==window.neuralPhases.at(-1)?.value)window.neuralPhases.push({value,at:performance.now()});
@@ -66,6 +101,9 @@ try{
      const montage=await page.evaluate(()=>getComputedStyle(document.querySelector('.neural-call-layer')).transitionDuration);
      expect(montage).toBe('0.2s');
      await shot('speak');await phase('listen');
+     const dissolveSamples=await page.evaluate(()=>window.neuralDissolve);
+     const dissolve=await page.evaluate(()=>window.neuralAnimations[0]);
+     expect(dissolve).toEqual({duration:200,opacities:[0,1]});
      await expect(page.locator('[data-avatar-ready=true] canvas')).toBeVisible({timeout:25_000});
      const before=await page.locator('.neural-call-layer').evaluate(node=>node.style.transform);
      await page.mouse.move(165,300);await page.mouse.down();await page.mouse.move(280,350,{steps:10});await page.mouse.up();
@@ -73,7 +111,8 @@ try{
      await say('Не знаю, що мені робити.');
      await expect.poll(()=>page.evaluate(()=>window.neuralPhases.some(x=>x.value==='think'))).toBe(true);
      await expect.poll(()=>page.evaluate(()=>window.neuralPhases.filter(x=>x.value==='3d').length),{timeout:8000}).toBeGreaterThan(1);
-     await phase('listen');
+     // A second typed request intentionally interrupts slow cold Piper;
+     // verifying the visible Rocketbox phase does not depend on voice speed.
      await say('скинь фото');
      const card=page.locator('[data-call-photo-peek=selfie]');
      await expect(card).toBeVisible({timeout:9000});await phase('listen');await shot('photo');
@@ -89,9 +128,21 @@ try{
        const name=(await caches.keys()).find(n=>n.startsWith('tykho-neural:'));
        return name?(await (await caches.open(name)).keys()).length:0;
      }),{timeout:18000}).toBe(9);
-     await page.evaluate(()=>navigator.serviceWorker.ready);
-     await context.setOffline(true);
-     await page.reload({waitUntil:'domcontentloaded'});
+     const onlinePhases=await page.evaluate(()=>window.neuralPhases);
+     await page.waitForFunction(()=>!!navigator.serviceWorker?.controller,undefined,{timeout:35000});
+     // The first page may fetch 3D photos, posters and pose assets before the
+     // service worker claims it. Warm that existing fallback as well.
+     const warmUrl=new URL(url);warmUrl.searchParams.set('review-warm-fallback','1');
+     await page.goto(warmUrl.href,{waitUntil:'domcontentloaded'});
+     await phase('listen');
+     await expect(page.locator('[data-avatar-ready=true] canvas')).toBeVisible({timeout:25_000});
+     await page.waitForFunction(async()=>!!navigator.serviceWorker?.controller&&
+       await caches.match(new URL('neural-call/r1/'+document.querySelector('[data-call-companion]').dataset.callCompanion+
+        '-farewell.mp4',document.baseURI).href),undefined,{timeout:15000});
+     await network(context,true);
+     const offlineUrl=new URL(url);offlineUrl.searchParams.set('review-cold-js','1');
+     await page.goto(offlineUrl.href,{waitUntil:'domcontentloaded'});
+     expect(await page.evaluate(async()=>fetch('not-in-cache.test').then(()=>false,()=>true))).toBe(true);
      await phase('listen');await surface.tap();await phase('speak');
      await shot('offline');await phase('listen');
      await controls('Завершити дзвінок');
@@ -99,7 +150,7 @@ try{
      const phases=await page.evaluate(()=>window.neuralPhases);
      await expect(page.locator('[data-neural-speech=farewell][data-shown=true]')).toBeAttached({timeout:6000});
      expect(errors).toEqual([]);
-     evidence.push({gender,hour,speed,transition:montage,offline:true,phases,photo:true,crop:true,errors});
+     evidence.push({gender,hour,speed,transition:montage,dissolve,dissolveSamples,onlinePhases,offline:true,offlinePhases:phases,photo:true,crop:true,errors});
    }catch(error){
      await shot('test-failure').catch(()=>{});
      console.error('Neural review state',gender,await main.getAttribute('data-neural-call-phase').catch(()=>null),
@@ -108,6 +159,7 @@ try{
    }finally{
      const video=page.video();
      await context.close();
+     if(server)await network(context,false);
      if(video)console.log(gender,'video:',await video.path());
    }
  }

@@ -39,7 +39,7 @@ export function NeuralCallLayer({gender,phase,item,crop,onReady}){
  },[phase,sources]);
  const show=loaded&&['listen','think','speak'].includes(phase);
  return <div className="neural-call-layer" ref={crop} data-visible={show} data-neural-layer={phase} aria-hidden="true">
-   {sources?.listen&&<video ref={listener} src={sources.listen} muted playsInline loop preload="auto"
+   {sources?.listen&&<video ref={listener} src={sources.listen} data-neural-listen muted playsInline loop preload="auto"
      onLoadedData={()=>{setLoaded(true);onReady(true)}} onError={()=>{setLoaded(false);onReady(false)}}/>}
    {sources?.think&&<video ref={thinker} src={sources.think} muted playsInline loop preload="auto" data-neural-think
      onLoadedData={()=>setThinking(true)} onError={()=>setThinking(false)} data-shown={thinking&&phase==='think'}/>}

@@ -337,6 +337,10 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
          if(!clock){item.fail();return;}
        }
        item.started=true;
+       // Some WebKit builds play before the first style paint. An explicit
+       // entry animation guarantees the previous face is under the dissolve.
+       if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+         video.animate?.([{opacity:0},{opacity:1}],{duration:neuralStateMs,easing:'ease-in-out'});
        if(mounted.current)setLocalNeuralItem({...item});
        controller.current?.beginExternal(text);
        item.caption=captionBegin(text);
@@ -1297,8 +1301,10 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    active:screen==='active'&&neuralEnabled,
    playing:!!localNeuralItem?.started,
    remote:neuralState==='ready'&&((streamTalking&&!!neuralSpeech.current?.started)||(!localNeuralReady&&!plainSpeech&&!waiting&&phase!=='speaking')),
-   thinking:waiting||!!neuralSpeech.current&&!neuralSpeech.current.started,
-   fallback:plainSpeech||(!neuralSpeech.current&&phase==='speaking'&&!localNeuralItem?.started),
+   thinking:!photoPeek&&(waiting||!!neuralSpeech.current&&!neuralSpeech.current.started),
+   // A local preview card belongs to the currently visible call, even when
+   // its brief unrecorded photo comment uses the ordinary voice underneath.
+   fallback:!photoPeek&&photoViewer===null&&(plainSpeech||(!neuralSpeech.current&&phase==='speaking'&&!localNeuralItem?.started)),
    ready:localNeuralReady,
  });
  remoteShown.current=localPhase==='stream';
