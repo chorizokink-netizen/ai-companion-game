@@ -1,0 +1,4214 @@
+[
+  {
+    "version": "v4",
+    "who": "marko-1",
+    "filename": "marko-1-empathy.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-1-empathy.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "7600b4227e84ce6a282e71e23521e4df741a75ac",
+    "bytes": 394633
+  },
+  {
+    "version": "v4",
+    "who": "marko-1",
+    "filename": "marko-1-goodbye.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-1-goodbye.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "72eba1c1782ebb768bb970817b13b196fa45f9e9",
+    "bytes": 530299
+  },
+  {
+    "version": "v4",
+    "who": "marko-1",
+    "filename": "marko-1-hello.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-1-hello.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "afdb8bebb0f0f84a5bf1f4232c8f2b9671c56aa3",
+    "bytes": 457258
+  },
+  {
+    "version": "v4",
+    "who": "marko-1",
+    "filename": "marko-1-listen.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-1-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "3201cf74b10b4a0b7cff91474069019e6fa539b3",
+    "bytes": 778285
+  },
+  {
+    "version": "v4",
+    "who": "marko-1",
+    "filename": "marko-1-smile.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-1-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "20642adf5a3dc4657023dadd9042df482a4b57aa",
+    "bytes": 295716
+  },
+  {
+    "version": "v4",
+    "who": "marko-1",
+    "filename": "marko-1-think.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-1-think.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "27490d9783fd8a99b307ef94699e7d146edc7e09",
+    "bytes": 357478
+  },
+  {
+    "version": "v4",
+    "who": "marko-2",
+    "filename": "marko-2-empathy.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-2-empathy.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "7eed0822a64534978d3b3aa7a92e5ef1d35c5d4d",
+    "bytes": 454457
+  },
+  {
+    "version": "v4",
+    "who": "marko-2",
+    "filename": "marko-2-goodbye.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-2-goodbye.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "69b44c354e15a17422ff79fb29ea0b7db2660585",
+    "bytes": 580130
+  },
+  {
+    "version": "v4",
+    "who": "marko-2",
+    "filename": "marko-2-hello.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-2-hello.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "019f178811c417a4eeb667e34b83b04d8d35b501",
+    "bytes": 517726
+  },
+  {
+    "version": "v4",
+    "who": "marko-2",
+    "filename": "marko-2-listen.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-2-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "43a88e2157a4d0b0a3ba422aad2eec99c4e6874a",
+    "bytes": 1091466
+  },
+  {
+    "version": "v4",
+    "who": "marko-2",
+    "filename": "marko-2-smile.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-2-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "01c66d5791b796815dcd33f584081389d4138cde",
+    "bytes": 374803
+  },
+  {
+    "version": "v4",
+    "who": "marko-2",
+    "filename": "marko-2-think.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-2-think.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "8e17fe76379fe11c818c43f55db39b585e1d2be4",
+    "bytes": 425747
+  },
+  {
+    "version": "v4",
+    "who": "marko-3",
+    "filename": "marko-3-empathy.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-3-empathy.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "15b94896023286be6413b3636f09cd1b73fdae87",
+    "bytes": 374946
+  },
+  {
+    "version": "v4",
+    "who": "marko-3",
+    "filename": "marko-3-goodbye.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-3-goodbye.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "b133e01c55986a3a338c6e6fea5413bef7589b51",
+    "bytes": 491385
+  },
+  {
+    "version": "v4",
+    "who": "marko-3",
+    "filename": "marko-3-hello.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-3-hello.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "330f4f15e86c55e76b29cf161c7fe9dbc91bf94c",
+    "bytes": 425833
+  },
+  {
+    "version": "v4",
+    "who": "marko-3",
+    "filename": "marko-3-listen.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-3-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "2776da438d245ae6a3e0bc35c0acc7dc77b3f0aa",
+    "bytes": 838418
+  },
+  {
+    "version": "v4",
+    "who": "marko-3",
+    "filename": "marko-3-smile.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-3-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "8536857535d64656adfbea42767e4b2e4ec1fe76",
+    "bytes": 302946
+  },
+  {
+    "version": "v4",
+    "who": "marko-3",
+    "filename": "marko-3-think.mp4",
+    "remotePath": "status/review/neural-v4/clips/marko-3-think.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "bb92b9ce8d457d002f9b905411d891f473f8a7ab",
+    "bytes": 352186
+  },
+  {
+    "version": "v4",
+    "who": "mira-1",
+    "filename": "mira-1-empathy.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-1-empathy.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "b2e39b4076e26dc54dccfe500ad48f3fc27b94e0",
+    "bytes": 412215
+  },
+  {
+    "version": "v4",
+    "who": "mira-1",
+    "filename": "mira-1-goodbye.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-1-goodbye.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "a1584e22083e879a9e725fab885a713743a9de77",
+    "bytes": 519931
+  },
+  {
+    "version": "v4",
+    "who": "mira-1",
+    "filename": "mira-1-hello.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-1-hello.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "5ed99f204aa11a4d99865a7d31c00b6de09110cc",
+    "bytes": 430435
+  },
+  {
+    "version": "v4",
+    "who": "mira-1",
+    "filename": "mira-1-listen.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-1-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "cdab5519f2a8b7d59cffbaac5529be68b4074f32",
+    "bytes": 887568
+  },
+  {
+    "version": "v4",
+    "who": "mira-1",
+    "filename": "mira-1-smile.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-1-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "2e7fcaa25abed4e424a56ab398f06a00cc782a45",
+    "bytes": 302556
+  },
+  {
+    "version": "v4",
+    "who": "mira-1",
+    "filename": "mira-1-think.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-1-think.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "f07fc6146c2fe1f30ffc33ff71e7a727abfd67f4",
+    "bytes": 365321
+  },
+  {
+    "version": "v4",
+    "who": "mira-2",
+    "filename": "mira-2-empathy.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-2-empathy.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "0902f59840fe1db16037e7e4db56a19bd1228973",
+    "bytes": 591586
+  },
+  {
+    "version": "v4",
+    "who": "mira-2",
+    "filename": "mira-2-goodbye.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-2-goodbye.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "a61e2a0ef5a7d2e84ad7cd51efa0de0f7dd63784",
+    "bytes": 779653
+  },
+  {
+    "version": "v4",
+    "who": "mira-2",
+    "filename": "mira-2-hello.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-2-hello.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "a219eb84d0fd6f17d3d4ad2c7bdf0d7fda35b67b",
+    "bytes": 620914
+  },
+  {
+    "version": "v4",
+    "who": "mira-2",
+    "filename": "mira-2-listen.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-2-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "41b3a6281a3bb7b607bd8ac9430cec4b36df6224",
+    "bytes": 1343608
+  },
+  {
+    "version": "v4",
+    "who": "mira-2",
+    "filename": "mira-2-smile.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-2-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "f1d74674bcad2686fbd5701ddd21c378e6ec1e1d",
+    "bytes": 411148
+  },
+  {
+    "version": "v4",
+    "who": "mira-2",
+    "filename": "mira-2-think.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-2-think.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "121dd511fd6ef56e9eac0c664dcf80921479cd75",
+    "bytes": 506596
+  },
+  {
+    "version": "v4",
+    "who": "mira-3",
+    "filename": "mira-3-empathy.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-3-empathy.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "cc317f8bff1007fbcf3e64e8b8d3fe264bd3fd6d",
+    "bytes": 366231
+  },
+  {
+    "version": "v4",
+    "who": "mira-3",
+    "filename": "mira-3-goodbye.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-3-goodbye.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "003604424682fb3ef071ab99b7bad5ee90dcb1f0",
+    "bytes": 475844
+  },
+  {
+    "version": "v4",
+    "who": "mira-3",
+    "filename": "mira-3-hello.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-3-hello.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "59305716a26c0d8a7f7f19f5c85ebc661018a958",
+    "bytes": 374497
+  },
+  {
+    "version": "v4",
+    "who": "mira-3",
+    "filename": "mira-3-listen.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-3-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "3a87531dd71a67ff61952f0bb3f66bb1d429f673",
+    "bytes": 737362
+  },
+  {
+    "version": "v4",
+    "who": "mira-3",
+    "filename": "mira-3-smile.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-3-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "dd01d2e67c0287bea2806dd46f0c40b04a76bdcc",
+    "bytes": 256769
+  },
+  {
+    "version": "v4",
+    "who": "mira-3",
+    "filename": "mira-3-think.mp4",
+    "remotePath": "status/review/neural-v4/clips/mira-3-think.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "76c6ac0f0867e1561cab1a87c717dc2b3de1b848",
+    "bytes": 320490
+  },
+  {
+    "version": "v5",
+    "who": "marko-1",
+    "filename": "marko-1-late-yawn.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-1-late-yawn.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "a7db2923f8fa415c8400948e7232604f3f653d98",
+    "bytes": 553509
+  },
+  {
+    "version": "v5",
+    "who": "marko-1",
+    "filename": "marko-1-look-aside.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-1-look-aside.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "ed959f7a8c3155f0f192f83bf193ec8aa49f5575",
+    "bytes": 518091
+  },
+  {
+    "version": "v5",
+    "who": "marko-1",
+    "filename": "marko-1-night-listen.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-1-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "e8d7fc441313ffd5485908ef9dd875d30396841e",
+    "bytes": 554573
+  },
+  {
+    "version": "v5",
+    "who": "marko-1",
+    "filename": "marko-1-night-smile.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-1-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "bf60b0782aa343c2c739b44d7d91608873c296c6",
+    "bytes": 273494
+  },
+  {
+    "version": "v5",
+    "who": "marko-1",
+    "filename": "marko-1-nod-yes.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-1-nod-yes.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "b8da789acab74508ad6c6370b146a847c717c5fb",
+    "bytes": 483225
+  },
+  {
+    "version": "v5",
+    "who": "marko-1",
+    "filename": "marko-1-quiet-laugh.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-1-quiet-laugh.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "60ac9bba9b73799c5ca67f472cfedb37894d0ce2",
+    "bytes": 530763
+  },
+  {
+    "version": "v5",
+    "who": "marko-1",
+    "filename": "marko-1-shake-no.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-1-shake-no.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "46ff0a725aaefb0bd3f4552a3669417194759657",
+    "bytes": 611211
+  },
+  {
+    "version": "v5",
+    "who": "marko-1",
+    "filename": "marko-1-surprise.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-1-surprise.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "f620e06eede45a6433617f254e932efee4042473",
+    "bytes": 400654
+  },
+  {
+    "version": "v5",
+    "who": "marko-2",
+    "filename": "marko-2-late-yawn.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-2-late-yawn.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "bfb6599b1a2bc845dc3aacb75d61154d3535281a",
+    "bytes": 893178
+  },
+  {
+    "version": "v5",
+    "who": "marko-2",
+    "filename": "marko-2-look-aside.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-2-look-aside.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "dc201e2ae6a764e99c3060edf15713c6a9983078",
+    "bytes": 675209
+  },
+  {
+    "version": "v5",
+    "who": "marko-2",
+    "filename": "marko-2-night-listen.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-2-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "52591c1ccd01f5264adc3731f45f9bf8a25b7272",
+    "bytes": 842409
+  },
+  {
+    "version": "v5",
+    "who": "marko-2",
+    "filename": "marko-2-night-smile.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-2-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "641ad27acf64450657482d23cad81a196c223424",
+    "bytes": 448881
+  },
+  {
+    "version": "v5",
+    "who": "marko-2",
+    "filename": "marko-2-nod-yes.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-2-nod-yes.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "a0be681d73c77d24f6fdbecec17e81ff0a57bd00",
+    "bytes": 733661
+  },
+  {
+    "version": "v5",
+    "who": "marko-2",
+    "filename": "marko-2-quiet-laugh.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-2-quiet-laugh.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "7375af1afaab2b5ba4d364b7e294b402b5b9b511",
+    "bytes": 836946
+  },
+  {
+    "version": "v5",
+    "who": "marko-2",
+    "filename": "marko-2-shake-no.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-2-shake-no.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "8f9e707ca953e3b5241d53087bcb9cacce2a4ef5",
+    "bytes": 773375
+  },
+  {
+    "version": "v5",
+    "who": "marko-2",
+    "filename": "marko-2-surprise.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-2-surprise.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "a2c51d954452015fd2c1f156aa09b3bb1d1287cd",
+    "bytes": 610366
+  },
+  {
+    "version": "v5",
+    "who": "marko-3",
+    "filename": "marko-3-late-yawn.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-3-late-yawn.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "3eed9f0be92c07a42f74feba4162187a4551db0c",
+    "bytes": 590411
+  },
+  {
+    "version": "v5",
+    "who": "marko-3",
+    "filename": "marko-3-look-aside.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-3-look-aside.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "896de1b5b8a5b2c3c9f3a34daa469d68e8bae133",
+    "bytes": 501859
+  },
+  {
+    "version": "v5",
+    "who": "marko-3",
+    "filename": "marko-3-night-listen.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-3-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "06e479c19b507be5e7d2bc6de2c2037324884449",
+    "bytes": 575998
+  },
+  {
+    "version": "v5",
+    "who": "marko-3",
+    "filename": "marko-3-night-smile.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-3-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "a3e1164d036316b3983e35595b67e65ec2fbb3bf",
+    "bytes": 311680
+  },
+  {
+    "version": "v5",
+    "who": "marko-3",
+    "filename": "marko-3-nod-yes.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-3-nod-yes.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "b9941070ad9fa2d4e46da60ee175709fd15a5e62",
+    "bytes": 497999
+  },
+  {
+    "version": "v5",
+    "who": "marko-3",
+    "filename": "marko-3-quiet-laugh.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-3-quiet-laugh.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "230e807a1f4af982eda9859aadfa20583a45c7c1",
+    "bytes": 547112
+  },
+  {
+    "version": "v5",
+    "who": "marko-3",
+    "filename": "marko-3-shake-no.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-3-shake-no.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "111a2b9a41d0f94990eda736b1d9212390e40945",
+    "bytes": 560423
+  },
+  {
+    "version": "v5",
+    "who": "marko-3",
+    "filename": "marko-3-surprise.mp4",
+    "remotePath": "status/review/neural-v5/clips/marko-3-surprise.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "c7a8bec3b1b8b678bfa5677a2e36bb28b424ff07",
+    "bytes": 424740
+  },
+  {
+    "version": "v5",
+    "who": "mira-1",
+    "filename": "mira-1-late-yawn.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-1-late-yawn.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "09fba03aa26654334913f380b7e6009db2b84146",
+    "bytes": 701244
+  },
+  {
+    "version": "v5",
+    "who": "mira-1",
+    "filename": "mira-1-look-aside.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-1-look-aside.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "9ae87e02fda670347bc371b1627d230da0fea356",
+    "bytes": 547427
+  },
+  {
+    "version": "v5",
+    "who": "mira-1",
+    "filename": "mira-1-night-listen.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-1-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "0cb3f19c4bfa45a9bab160b538547a043e21b9d4",
+    "bytes": 667727
+  },
+  {
+    "version": "v5",
+    "who": "mira-1",
+    "filename": "mira-1-night-smile.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-1-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "a97eac45c05c120264dde7944f62622a6df56216",
+    "bytes": 357412
+  },
+  {
+    "version": "v5",
+    "who": "mira-1",
+    "filename": "mira-1-nod-yes.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-1-nod-yes.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "f7cdc6c8617faee15a3be57f488edc1e8ecb9b48",
+    "bytes": 560304
+  },
+  {
+    "version": "v5",
+    "who": "mira-1",
+    "filename": "mira-1-quiet-laugh.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-1-quiet-laugh.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "cee400b948d857a136f81bda176471242b56e571",
+    "bytes": 661621
+  },
+  {
+    "version": "v5",
+    "who": "mira-1",
+    "filename": "mira-1-shake-no.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-1-shake-no.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "05c38160edfa8ecbc000e2c4061ac3a6daa08a61",
+    "bytes": 665693
+  },
+  {
+    "version": "v5",
+    "who": "mira-1",
+    "filename": "mira-1-surprise.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-1-surprise.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "bbe53bdc7307b683ad0f410b6e25cbc60b1c82f1",
+    "bytes": 481580
+  },
+  {
+    "version": "v5",
+    "who": "mira-2",
+    "filename": "mira-2-late-yawn.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-2-late-yawn.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "f591f3cf1d9d0a9dba6ec1353d3912a9583155f8",
+    "bytes": 1071427
+  },
+  {
+    "version": "v5",
+    "who": "mira-2",
+    "filename": "mira-2-look-aside.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-2-look-aside.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "f8cf64caf37047d160b806b590d04fa52a941290",
+    "bytes": 837281
+  },
+  {
+    "version": "v5",
+    "who": "mira-2",
+    "filename": "mira-2-night-listen.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-2-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "9707b837f48b165f157cce19fcf7aa7dc967a4fa",
+    "bytes": 943915
+  },
+  {
+    "version": "v5",
+    "who": "mira-2",
+    "filename": "mira-2-night-smile.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-2-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "d53a7136980c6a53f097d9c6f7b4b4cc82240118",
+    "bytes": 488861
+  },
+  {
+    "version": "v5",
+    "who": "mira-2",
+    "filename": "mira-2-nod-yes.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-2-nod-yes.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "ba2f0befd03c4ad7bd852f00449d22089c6f31bb",
+    "bytes": 845137
+  },
+  {
+    "version": "v5",
+    "who": "mira-2",
+    "filename": "mira-2-quiet-laugh.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-2-quiet-laugh.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "d5dac2add7ecad63567896006ce42b3ef809c5e1",
+    "bytes": 994349
+  },
+  {
+    "version": "v5",
+    "who": "mira-2",
+    "filename": "mira-2-shake-no.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-2-shake-no.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "90d19ddc4075ff8f8091eaf65961e536da461895",
+    "bytes": 947821
+  },
+  {
+    "version": "v5",
+    "who": "mira-2",
+    "filename": "mira-2-surprise.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-2-surprise.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "2823731d5ce5f2fa567a188c54917a587c802cd3",
+    "bytes": 691779
+  },
+  {
+    "version": "v5",
+    "who": "mira-3",
+    "filename": "mira-3-late-yawn.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-3-late-yawn.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "dddbaf2921218d722b43483b4d5a5c3e42937668",
+    "bytes": 569418
+  },
+  {
+    "version": "v5",
+    "who": "mira-3",
+    "filename": "mira-3-look-aside.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-3-look-aside.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "f3a4cddb96dd9dd9dc6180395081d9f0c5586ad3",
+    "bytes": 486250
+  },
+  {
+    "version": "v5",
+    "who": "mira-3",
+    "filename": "mira-3-night-listen.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-3-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "50dce2610bd77968f74b2470fe9dfb2f3864a259",
+    "bytes": 505242
+  },
+  {
+    "version": "v5",
+    "who": "mira-3",
+    "filename": "mira-3-night-smile.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-3-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "4b3246c033d43449ac289a4c71b598285dbb933e",
+    "bytes": 282246
+  },
+  {
+    "version": "v5",
+    "who": "mira-3",
+    "filename": "mira-3-nod-yes.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-3-nod-yes.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "13e30bdec2e9e9839b69a11d35d0a681b473eea4",
+    "bytes": 454798
+  },
+  {
+    "version": "v5",
+    "who": "mira-3",
+    "filename": "mira-3-quiet-laugh.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-3-quiet-laugh.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "eeec76fc4a54dbd479aa8f8750f71135e738c02a",
+    "bytes": 502874
+  },
+  {
+    "version": "v5",
+    "who": "mira-3",
+    "filename": "mira-3-shake-no.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-3-shake-no.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "f9c65b609306c7a28ed77d3cce18875ebb98fe89",
+    "bytes": 545945
+  },
+  {
+    "version": "v5",
+    "who": "mira-3",
+    "filename": "mira-3-surprise.mp4",
+    "remotePath": "status/review/neural-v5/clips/mira-3-surprise.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "0dec1f0f25629f572c6942969ef66506b50972ab",
+    "bytes": 388836
+  },
+  {
+    "version": "v5b",
+    "who": "marko-1",
+    "filename": "marko-1-night-listen.mp4",
+    "remotePath": "status/review/neural-v5b/clips/marko-1-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "d3e1f3932d3b72f1e1e6794b6e83ff9d0d28553f",
+    "bytes": 472290
+  },
+  {
+    "version": "v5b",
+    "who": "marko-1",
+    "filename": "marko-1-night-smile.mp4",
+    "remotePath": "status/review/neural-v5b/clips/marko-1-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "af4c887fd4210c31dee7fb752848ce6128d9520f",
+    "bytes": 235267
+  },
+  {
+    "version": "v5b",
+    "who": "marko-1",
+    "filename": "marko-1-quiet-laugh.mp4",
+    "remotePath": "status/review/neural-v5b/clips/marko-1-quiet-laugh.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "088336300c5135e773adb8070796bb0be6a22ecb",
+    "bytes": 521663
+  },
+  {
+    "version": "v5b",
+    "who": "marko-2",
+    "filename": "marko-2-night-listen.mp4",
+    "remotePath": "status/review/neural-v5b/clips/marko-2-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "7a64065d0865038bda18686172ce26782ccf0909",
+    "bytes": 676411
+  },
+  {
+    "version": "v5b",
+    "who": "marko-2",
+    "filename": "marko-2-night-smile.mp4",
+    "remotePath": "status/review/neural-v5b/clips/marko-2-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "54119d3f09ac21695eefa56f952431b0f481cb60",
+    "bytes": 383904
+  },
+  {
+    "version": "v5b",
+    "who": "marko-2",
+    "filename": "marko-2-quiet-laugh.mp4",
+    "remotePath": "status/review/neural-v5b/clips/marko-2-quiet-laugh.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "a10be7b79ce2e17ea960008e205ea50afe0dfac0",
+    "bytes": 812580
+  },
+  {
+    "version": "v5b",
+    "who": "marko-3",
+    "filename": "marko-3-night-listen.mp4",
+    "remotePath": "status/review/neural-v5b/clips/marko-3-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "a0e7ebc05372a51960e6ab289a64f50432810333",
+    "bytes": 465879
+  },
+  {
+    "version": "v5b",
+    "who": "marko-3",
+    "filename": "marko-3-night-smile.mp4",
+    "remotePath": "status/review/neural-v5b/clips/marko-3-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "d4ebbbea53f42da6a6540ff6625cf855df952053",
+    "bytes": 268388
+  },
+  {
+    "version": "v5b",
+    "who": "marko-3",
+    "filename": "marko-3-quiet-laugh.mp4",
+    "remotePath": "status/review/neural-v5b/clips/marko-3-quiet-laugh.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "0a9261dd0fe1b60810969f61da819d4fd983a416",
+    "bytes": 537929
+  },
+  {
+    "version": "v5b",
+    "who": "mira-1",
+    "filename": "mira-1-night-listen.mp4",
+    "remotePath": "status/review/neural-v5b/clips/mira-1-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "6e946c13b2a1fea4dc1f176ece501d285734f2c5",
+    "bytes": 566570
+  },
+  {
+    "version": "v5b",
+    "who": "mira-1",
+    "filename": "mira-1-night-smile.mp4",
+    "remotePath": "status/review/neural-v5b/clips/mira-1-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "d6710f97e97b23eb9c131d1a4686611968e64560",
+    "bytes": 321885
+  },
+  {
+    "version": "v5b",
+    "who": "mira-1",
+    "filename": "mira-1-quiet-laugh.mp4",
+    "remotePath": "status/review/neural-v5b/clips/mira-1-quiet-laugh.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "1023d1ec935e2357eb3231fec5af78111c098b0f",
+    "bytes": 645822
+  },
+  {
+    "version": "v5b",
+    "who": "mira-2",
+    "filename": "mira-2-night-listen.mp4",
+    "remotePath": "status/review/neural-v5b/clips/mira-2-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "a81a15fb2ec1541a9ce08c14355c214b6130e670",
+    "bytes": 821525
+  },
+  {
+    "version": "v5b",
+    "who": "mira-2",
+    "filename": "mira-2-night-smile.mp4",
+    "remotePath": "status/review/neural-v5b/clips/mira-2-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "6bd4e5d27721363c6dfac1a236b081bc1fbd44df",
+    "bytes": 437325
+  },
+  {
+    "version": "v5b",
+    "who": "mira-2",
+    "filename": "mira-2-quiet-laugh.mp4",
+    "remotePath": "status/review/neural-v5b/clips/mira-2-quiet-laugh.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "c5ef78cd6f9fd5c6df07a06b77b3dba2f06a5140",
+    "bytes": 968020
+  },
+  {
+    "version": "v5b",
+    "who": "mira-3",
+    "filename": "mira-3-night-listen.mp4",
+    "remotePath": "status/review/neural-v5b/clips/mira-3-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "613db2d783a128515bacc6b7ab9b37deff15f48d",
+    "bytes": 420441
+  },
+  {
+    "version": "v5b",
+    "who": "mira-3",
+    "filename": "mira-3-night-smile.mp4",
+    "remotePath": "status/review/neural-v5b/clips/mira-3-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "517ff6e6cd0209559280199db0a71b6fa7d57fb2",
+    "bytes": 247004
+  },
+  {
+    "version": "v5b",
+    "who": "mira-3",
+    "filename": "mira-3-quiet-laugh.mp4",
+    "remotePath": "status/review/neural-v5b/clips/mira-3-quiet-laugh.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "1784f081ac06133349af14f07dc9e52866fcd44c",
+    "bytes": 493328
+  },
+  {
+    "version": "v5c",
+    "who": "marko-1",
+    "filename": "marko-1-night-listen.mp4",
+    "remotePath": "status/review/neural-v5c/clips/marko-1-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "55bce18a2e0aa1ac0b8d8fe2c15f1bce7be47f07",
+    "bytes": 402243
+  },
+  {
+    "version": "v5c",
+    "who": "marko-1",
+    "filename": "marko-1-night-smile.mp4",
+    "remotePath": "status/review/neural-v5c/clips/marko-1-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "8c60466cdf729e824a6266befb373ec916a3c832",
+    "bytes": 202068
+  },
+  {
+    "version": "v5c",
+    "who": "marko-2",
+    "filename": "marko-2-night-listen.mp4",
+    "remotePath": "status/review/neural-v5c/clips/marko-2-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "e5a1292887f6e5c7cb50d479e85855d62abba2e2",
+    "bytes": 582903
+  },
+  {
+    "version": "v5c",
+    "who": "marko-2",
+    "filename": "marko-2-night-smile.mp4",
+    "remotePath": "status/review/neural-v5c/clips/marko-2-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "f7d7d3eb11db23457b46d25682bb1a606fb5b308",
+    "bytes": 352000
+  },
+  {
+    "version": "v5c",
+    "who": "marko-3",
+    "filename": "marko-3-night-listen.mp4",
+    "remotePath": "status/review/neural-v5c/clips/marko-3-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "b536c54e5cbffb63dfa67a059e8d693a09bdd933",
+    "bytes": 387917
+  },
+  {
+    "version": "v5c",
+    "who": "marko-3",
+    "filename": "marko-3-night-smile.mp4",
+    "remotePath": "status/review/neural-v5c/clips/marko-3-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "c9d1a48f158f1570cd4b66a916721b39bb045962",
+    "bytes": 228982
+  },
+  {
+    "version": "v5c",
+    "who": "mira-1",
+    "filename": "mira-1-night-listen.mp4",
+    "remotePath": "status/review/neural-v5c/clips/mira-1-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "8774771c014679db2fed7ec8f28424cd2a0706df",
+    "bytes": 489849
+  },
+  {
+    "version": "v5c",
+    "who": "mira-1",
+    "filename": "mira-1-night-smile.mp4",
+    "remotePath": "status/review/neural-v5c/clips/mira-1-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "e1d52cda8b097c29590d557ab07abb67dc0a40b0",
+    "bytes": 290337
+  },
+  {
+    "version": "v5c",
+    "who": "mira-2",
+    "filename": "mira-2-night-listen.mp4",
+    "remotePath": "status/review/neural-v5c/clips/mira-2-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "0bdfa5c333ce65f15d1bd80651e1ec3edbf521a5",
+    "bytes": 662861
+  },
+  {
+    "version": "v5c",
+    "who": "mira-2",
+    "filename": "mira-2-night-smile.mp4",
+    "remotePath": "status/review/neural-v5c/clips/mira-2-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "91c13b2114be3b57e8a540cb4ef13a048cff8247",
+    "bytes": 388722
+  },
+  {
+    "version": "v5c",
+    "who": "mira-3",
+    "filename": "mira-3-night-listen.mp4",
+    "remotePath": "status/review/neural-v5c/clips/mira-3-night-listen.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "63c48b48a2f4987431e7b26ffdc9a0bc9d130025",
+    "bytes": 371084
+  },
+  {
+    "version": "v5c",
+    "who": "mira-3",
+    "filename": "mira-3-night-smile.mp4",
+    "remotePath": "status/review/neural-v5c/clips/mira-3-night-smile.mp4",
+    "commit": "800d481da148028a4e0746067b84167f87c2f200",
+    "gitblob": "e0cda0607b7b15df2c1a628891148007978d5934",
+    "bytes": 213426
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-aha.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-aha.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "028634f8ef9bf4fc40a0c3999648a8a97dd3439e",
+    "bytes": 128426
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-bye.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-bye.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "a6aa812a9781596280595e696b42278a0d8c1572",
+    "bytes": 135003
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-good-night.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-good-night.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "690b5e38da121a563ddcd22a8afd0d4bc957a1c0",
+    "bytes": 145744
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-good.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-good.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "baedc8f3c4277e3b88a05bfdf6af9abb9b5a67e0",
+    "bytes": 135552
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-great.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-great.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "32cd980ba0f75c6a6a9e4823edcf6c9cd6b26cf2",
+    "bytes": 138586
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-hard-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-hard-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "561b949320ced823eeb0119ec29cb5ac964497d8",
+    "bytes": 226425
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-hello.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-hello.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "7441706b1a3f2ee1d7aea68771a892d0dbf57004",
+    "bytes": 106144
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-hi.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-hi.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "f7699db105b650792ff30873af98da7a0533384e",
+    "bytes": 142145
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-how-are-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-how-are-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "d3d9301129c5836c58320657f54bd739257f6a08",
+    "bytes": 138258
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-how-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-how-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9cf556d8af5f98063b6dda990cb0cca46b40a5d5",
+    "bytes": 158959
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-intro-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-intro-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9a792dd1787e542f144f99b75b0cca4e1c1da043",
+    "bytes": 451009
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-intro-night.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-intro-night.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "43502d3be6490352658aeb58b692078932844843",
+    "bytes": 488887
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-listening.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-listening.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1c54b2653858d85fdba190c531a9d15cc5110763",
+    "bytes": 153668
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-no.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-no.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b9ff0bacb7f6be1c037335007364d87ffcb6e64d",
+    "bytes": 122292
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-of-course.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-of-course.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "0a0e1a13f298584431d708f70268f9853cfe7908",
+    "bytes": 114803
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-okay.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-okay.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "dcd190b18d87f125987f4c8ccff1847ce02f884b",
+    "bytes": 108872
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-please.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-please.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "ea138a1d0ccf5ec764b9a26e6a92eea4493e2461",
+    "bytes": 146815
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-food-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-food-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "7caf84550a894d06d26f2e61c467f391f62ba1de",
+    "bytes": 581045
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-food-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-food-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "60b99cc32981f7cfd2578bdad2151d78f44a9218",
+    "bytes": 677604
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-general-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-general-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "7f08851b798b13ce5967a761dd66f7833f3964a4",
+    "bytes": 302853
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-general-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-general-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "73eaeb0d536631f3ca258f1c449d26c2f5b07517",
+    "bytes": 502672
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-goodbye-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-goodbye-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "99f2493281b9a9a49a1e0d5018bd8f023471f797",
+    "bytes": 715207
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-goodbye-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-goodbye-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "49f9f0dcb27b571af848df66a39120496f922c96",
+    "bytes": 406142
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-greeting-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-greeting-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "d7c66ee5002cf62867dedd88140155909c6519fc",
+    "bytes": 310183
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-joke-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-joke-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "7b37bfc851321aaef7e43fb90b5a12497b63654f",
+    "bytes": 764581
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-joke-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-joke-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "deb2d8d78d3a2188157e9be0ba675090af9c8711",
+    "bytes": 523615
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-joy-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-joy-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "4ceeb813422604fe86607f8633e38ba69df5de3e",
+    "bytes": 508738
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-joy-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-joy-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "ec5d7b4255cb861d17c1db76c05636ac386a1185",
+    "bytes": 480639
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-loneliness-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-loneliness-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "4aafe8a4f73646ed10d793834b1c1d5a1dcf1665",
+    "bytes": 670809
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-loneliness-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-loneliness-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "6810d7b9a737d2402ec89a5af45f4ddceb0ebb8d",
+    "bytes": 388995
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-loneliness-03.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-loneliness-03.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "7498c1b47f7bd262983e1da0ecc5769d95b29a28",
+    "bytes": 430798
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-persona-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-persona-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "c0098c38d229ee2ced56d403be0aa6f706365cc7",
+    "bytes": 609596
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-persona-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-persona-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "a22dcc0ec310b9be9ab57c9ac19a9e58b9418cc8",
+    "bytes": 759246
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-relationships-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-relationships-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "3fd25fb67ccb4247338b7863e86be9397565e5de",
+    "bytes": 770810
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-relationships-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-relationships-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "28a57fcded6983c1aae64a99a6482af71371e046",
+    "bytes": 525636
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-relationships-03.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-relationships-03.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1e625d066270b884950805e92904d9eb852f3cf4",
+    "bytes": 500487
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-sadness-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-sadness-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "0dde533477d001434242c6e81186bc6c991d24e2",
+    "bytes": 521906
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-sleep-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-sleep-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "7e3692eac96314b7549af7c603ba16be940b8c39",
+    "bytes": 670531
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-study-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-study-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "41a31450d76f4a710d55d9687f46413aeeb8579f",
+    "bytes": 472845
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-study-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-study-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5a96dbdf31a0e5663401606d69bfda84677b1b70",
+    "bytes": 666507
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-tired-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-tired-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "97e9b6d5d19de41f580ec5b8f397744105a63a0c",
+    "bytes": 412532
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-tired-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-tired-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "0ef475a74b5f1325d8558e99dbf80eeb0e68dcc5",
+    "bytes": 403980
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-weather-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-weather-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b58df4abf904323b4a78390397ad51957f101394",
+    "bytes": 578330
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-weather-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-weather-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "3255d7b1ecc87a13ebbad0cbb4e19a9289b19560",
+    "bytes": 588570
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-wellbeing-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-wellbeing-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "6c2a8d6a78759fab96a65970b29c240928adc70c",
+    "bytes": 490859
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-work-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-work-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "7a487b34db9640088f6a43620eaa19f62361601f",
+    "bytes": 522256
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-rich-marko-work-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-rich-marko-work-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "f585644b7bbea15f858e01ede177c97a2de07b31",
+    "bytes": 571016
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-see-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-see-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1ab70da682cc18443510690fef5fe9d6aba116f3",
+    "bytes": 156870
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-sorry.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-sorry.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "2bd5933d194334626944cf7f6ab26cf663774f40",
+    "bytes": 148366
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-thank-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-thank-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "968f064f176ed3241f2a5406cf4f6c5c1c6f3861",
+    "bytes": 143989
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-together.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-together.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "3fb8e04699937ae0942209d6655518e971c02e06",
+    "bytes": 189051
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-understand.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-understand.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "8aae69ad62b7c37898f9c4fa4ee13d1540588f51",
+    "bytes": 146145
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-1",
+    "filename": "say-yes.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/say-yes.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "edc593142112ca5585165893bc2de8f979f79836",
+    "bytes": 122885
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-1",
+    "filename": "state-empathy.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/state-empathy.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "677f7e9ad3ddd564ccac937042b1770b9c6840d1",
+    "bytes": 208981
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-1",
+    "filename": "state-farewell.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/state-farewell.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "4f7d799d4509ac9663795d5d06f3c2533da5463c",
+    "bytes": 159601
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-1",
+    "filename": "state-greet.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/state-greet.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "7fdce744b58b10f611919bd1b493ad8719b43987",
+    "bytes": 141918
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-1",
+    "filename": "state-listen.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/state-listen.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b86e7044bebb39966f2a97a1c0ef987e750dec16",
+    "bytes": 347799
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-1",
+    "filename": "state-smile.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/state-smile.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "67d0b093c099ebe157472b96bd33002e9efa430c",
+    "bytes": 195458
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-1",
+    "filename": "state-think.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-1/state-think.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1e4a0684e495b717b87ec2689a9721a545634988",
+    "bytes": 207967
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-aha.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-aha.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "144acce875400c3d1b13f6d61af67a91ba00a32d",
+    "bytes": 117976
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-bye.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-bye.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "8854b444162d62658eb44c8b63094db38f0fe97c",
+    "bytes": 154069
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-good-night.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-good-night.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "71573ff27970a0a562cd066886303422e7deb7e3",
+    "bytes": 158067
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-good.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-good.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "15d36fb55832abd6f4b8edfc43842d82df831412",
+    "bytes": 155091
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-great.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-great.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "045ceed37efc18038ceb572e21a10a18b1db0e1d",
+    "bytes": 151831
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-hard-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-hard-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "7db66145940f5b82649bc42e1ae907f77c1a5124",
+    "bytes": 243560
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-hello.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-hello.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "ebc9d46b9480143a1c529320a0ed2371e2992bf8",
+    "bytes": 140606
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-hi.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-hi.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9fecb6d17c1c3a4e1dfbbc828fbe1bd7e1ea6603",
+    "bytes": 124698
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-how-are-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-how-are-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "e6f81958da37d77f58e903a03dad788d6be46a71",
+    "bytes": 151428
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-how-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-how-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "2d940fbf9da8e9f643faea2ad3e1a92145ece3df",
+    "bytes": 162359
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-intro-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-intro-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b210b0316de7e81eb9813ae8d25556e3bf736333",
+    "bytes": 469269
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-intro-night.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-intro-night.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "12dbc0cbd31a1b0738c41471f17215eaa20c6fd4",
+    "bytes": 485838
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-listening.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-listening.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "0100c32abe4f8add19d1a4c0550c1a3c770343cd",
+    "bytes": 161564
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-no.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-no.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "e0d01c5dbbe27841b88e35f0246ad7cdad19e453",
+    "bytes": 140730
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-of-course.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-of-course.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "0517befe53b0c60f264d4f1ab635ee85bc644b25",
+    "bytes": 155006
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-okay.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-okay.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "46436364606cbd2c50b643df8cefa6cf2dd9e2a7",
+    "bytes": 153071
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-please.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-please.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "0ef658950b55246c90e7d94ddbf5ed6087b5ce93",
+    "bytes": 126258
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-food-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-food-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "25a3beb1266c12f52180ebcd1a0f6cb67f16691a",
+    "bytes": 612877
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-food-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-food-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "bd0a0d9d2310206fddff4279e1340327d02409cb",
+    "bytes": 619827
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-general-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-general-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "31b517f87105096f9619b1381c8e6771365a898c",
+    "bytes": 306565
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-general-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-general-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "21fa6c03bbf507ff433ea07e7071c69eb9fdaeab",
+    "bytes": 516595
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-goodbye-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-goodbye-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1f3102f179825ba0a8f54712a180951391fb0cd5",
+    "bytes": 711571
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-goodbye-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-goodbye-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "0837e596b3f8548a51802dc9bef3201d558f182d",
+    "bytes": 409974
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-greeting-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-greeting-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "2c6d7b71a608a022a66a3c889fcecb4772d119f8",
+    "bytes": 297696
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-joke-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-joke-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "6860a48c5048844e128abb1a6baac3ca957648b7",
+    "bytes": 748486
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-joke-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-joke-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "fcb3b12a6eb8a63e6f98c938bdf04d894583cb11",
+    "bytes": 516696
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-joy-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-joy-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "848a229bccd50f39de6723f4068a1be4e7c95759",
+    "bytes": 516518
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-joy-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-joy-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1cc50fb00e250bd5223e7b2c232e4ce55dfa6cf9",
+    "bytes": 415233
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-loneliness-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-loneliness-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "e3b8f98f05db697fbc59b7be05f38a462a58d899",
+    "bytes": 688317
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-loneliness-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-loneliness-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "bcb212134c85cca98dce12fd500746f62d7d49c7",
+    "bytes": 396595
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-loneliness-03.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-loneliness-03.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "0c62eda4e4e30550e597d48fa0aaf44875c2ef2f",
+    "bytes": 432635
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-persona-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-persona-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "6ea90fc2d544ea1d17127d55dc63a630e23dbd2b",
+    "bytes": 704659
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-persona-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-persona-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "8995b13c3cd939b0becbaa263afc2ea753e7ad64",
+    "bytes": 802877
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-relationships-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-relationships-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1df771629bf60a5435ddd152c8594da3fe08baab",
+    "bytes": 736369
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-relationships-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-relationships-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "da0dfd221fba57e88e3eb96c4b382ba74af564ae",
+    "bytes": 521103
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-relationships-03.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-relationships-03.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "bdf377fd78a066ea0bc7c86fb7f1db914d1bb0e4",
+    "bytes": 503213
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-sadness-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-sadness-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "07df3dc72a574133de48feed49011e11f520f448",
+    "bytes": 510756
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-sleep-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-sleep-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "4a33a4d3ba91781f972bb095367c0805ac202549",
+    "bytes": 704944
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-study-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-study-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "77e4bb69a372128b5eb783d1adf09fa1126d24a1",
+    "bytes": 414111
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-study-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-study-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "bbc5d655190d63eb01166b1fa8ee43727270a775",
+    "bytes": 616592
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-tired-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-tired-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "644c59445fa17102c1aa81463ceda98a6340e548",
+    "bytes": 407964
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-tired-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-tired-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "fc211a90cd1222f98adc5b19b55f92ec553dccea",
+    "bytes": 410419
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-weather-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-weather-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "cc14f8a0f7d9df003c5f2a3c3902d980b28f750f",
+    "bytes": 535030
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-weather-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-weather-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "19b1f60a12af4090f1b4693a9e5281baf67e0473",
+    "bytes": 594594
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-wellbeing-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-wellbeing-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1b08fc4187b83174fff793b81a60116b09197715",
+    "bytes": 443862
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-work-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-work-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b9587723e60d143a68f18f4beff53f07bf3f1bae",
+    "bytes": 520330
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-rich-marko-work-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-rich-marko-work-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "c8790a65d229d8aa09c66dcfdce91b1b4c19e68c",
+    "bytes": 519044
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-see-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-see-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "fdf8c36bf9a1a432f45cd9e761ad163bc2f5b926",
+    "bytes": 132063
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-sorry.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-sorry.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "ba66571635b34fb2bbdbbe37cc36fcfc241a7915",
+    "bytes": 164523
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-thank-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-thank-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "fc1b3473ce513a3cca124066dea5e4f839bc8121",
+    "bytes": 155654
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-together.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-together.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "85c8116f3feae4e19e2efdfb8ef4e4fb5820a44f",
+    "bytes": 234376
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-understand.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-understand.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "ad97e1eaa7dedb7de83a5178684a5e7972970f25",
+    "bytes": 156481
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-2",
+    "filename": "say-yes.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/say-yes.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "8e440a23e2bfc3f66c7207d554f5400602bf27d7",
+    "bytes": 84137
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-2",
+    "filename": "state-empathy.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/state-empathy.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "49dc5ba014a2550f64458b3404c1df2c06601f01",
+    "bytes": 226875
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-2",
+    "filename": "state-farewell.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/state-farewell.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "7c7301d4a775d98e8acd5176c46b78aa96017131",
+    "bytes": 167215
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-2",
+    "filename": "state-greet.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/state-greet.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1c1bc5bb8238fdc02236288ef0bd6d9a24094647",
+    "bytes": 156402
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-2",
+    "filename": "state-listen.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/state-listen.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "e98484951d78e3508bdeefd005d4775723b00cc7",
+    "bytes": 360769
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-2",
+    "filename": "state-smile.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/state-smile.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "304c6310fc1c79a9c29f09b2a96873c146c742e1",
+    "bytes": 231347
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-2",
+    "filename": "state-think.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-2/state-think.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "cdb108b6f4a3cdd0018cc6e3f31a81e02b4b2801",
+    "bytes": 229444
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-aha.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-aha.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "ef303db52ca49ad0bacd12cf4a169f01a0cb08da",
+    "bytes": 140405
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-bye.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-bye.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "4246ccce4ba5de71e95f8911018e268467d7f097",
+    "bytes": 151111
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-good-night.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-good-night.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "20d8b7428256d5137d9b1988976ad40799f5a451",
+    "bytes": 134203
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-good.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-good.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5fd02549179695bbc44728f041fbf90c3d83ea4a",
+    "bytes": 155679
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-great.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-great.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5643bda7ca6dba69a5ca3f98d4a7545b8503c05c",
+    "bytes": 152517
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-hard-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-hard-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b2bedbed513ffb52108a597ff5c266602950eb3b",
+    "bytes": 223051
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-hello.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-hello.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "869bda3f66b23991b0dc5a44c7d5569b2649be31",
+    "bytes": 152554
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-hi.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-hi.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "bed5186f657817d5718d3bcac2433211166585d3",
+    "bytes": 124431
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-how-are-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-how-are-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "aed420fe35b6331b3c48a31dabef11de7d7b5add",
+    "bytes": 155887
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-how-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-how-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "f749fbd9b06697eee0e50b5fd74e19b8d0c029b8",
+    "bytes": 226788
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-intro-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-intro-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "d50914bb61bc38f2dc3fc323089ba5cd3d27d907",
+    "bytes": 479370
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-intro-night.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-intro-night.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1444e66d3d235f98b8519e7e36cfd25e684839d4",
+    "bytes": 436579
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-listening.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-listening.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9677307ef33a701ae165f1fa58a4a54e03cb3c44",
+    "bytes": 165958
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-no.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-no.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "2124d2e20f8afffd985e0cf72f038fb15a3cc846",
+    "bytes": 139090
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-of-course.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-of-course.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5d5586e67ad31f92f0b4013c6a375281ab7b1743",
+    "bytes": 157658
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-okay.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-okay.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "94082e69aeee0079ce1e0a583e081fae36cf94fa",
+    "bytes": 119264
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-please.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-please.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "fb7b919f3c6e474687a4adab0b693dc4c2f01866",
+    "bytes": 126298
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-food-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-food-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1a70cee6ccab8854cffa32612e8c7484f4f81ba1",
+    "bytes": 690895
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-food-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-food-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9ed520e41b2ad8100a8b8786dcd9a1a869945cd8",
+    "bytes": 725622
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-general-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-general-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "24237236ef7e1399be852e34862a8fff676a6f29",
+    "bytes": 316859
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-general-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-general-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "bb0f25f961c767b58d6f9f4be5a942c19b490cbb",
+    "bytes": 541506
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-goodbye-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-goodbye-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "da93dcfd202335148cedf10c0d3220706e62d389",
+    "bytes": 792525
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-goodbye-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-goodbye-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "e0113d4eb7ce1f398b9e4db0f78057160744587d",
+    "bytes": 433511
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-greeting-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-greeting-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b7345eb98615632163aebedb4876c2a034745010",
+    "bytes": 314769
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-joke-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-joke-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "3783fe37c298d5a20bf3524f61d972b976899055",
+    "bytes": 801186
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-joke-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-joke-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "6a5fd77150259b576c723136e0c2f56e5940832e",
+    "bytes": 586841
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-joy-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-joy-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b282943700176c233e93186874292ad17095c479",
+    "bytes": 582405
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-joy-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-joy-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "48dfd1caf50a0d0dce2f06eec1985a4c21a73adf",
+    "bytes": 502503
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-loneliness-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-loneliness-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "7b4eec9d1296909f3ae7bf7c5318bbd026edfb2c",
+    "bytes": 786095
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-loneliness-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-loneliness-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5e983739f9a43e1fdb6c1b1608e3fbed7ce7f917",
+    "bytes": 410139
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-loneliness-03.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-loneliness-03.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "c1916bec4f6577d57a23e284a51aa228cfa59700",
+    "bytes": 510475
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-persona-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-persona-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "8765d94669988356df251307c3bd0d9baca0e25d",
+    "bytes": 804817
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-persona-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-persona-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "ea8f3ca128a7e5bf866f52f43468e71134cdd973",
+    "bytes": 826221
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-relationships-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-relationships-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "2512f9815113a7938ff6003213d3c1b9281dd08f",
+    "bytes": 835730
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-relationships-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-relationships-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "a6eb75c7f123a1df7bf71a50a81a3f1377ebee4a",
+    "bytes": 595901
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-relationships-03.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-relationships-03.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5e6440732ca745e2bb82376926d4fe4fe9bd42fc",
+    "bytes": 590315
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-sadness-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-sadness-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "abc8c3b5107b3013972ed03780db8262fb607302",
+    "bytes": 548338
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-sleep-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-sleep-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "aa7695ef2b6cf6b5e68a244e0b16df17387c8ae5",
+    "bytes": 729099
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-study-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-study-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "6cf411bd71c0fedda8a6545fc4a062ac4eeebb77",
+    "bytes": 488186
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-study-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-study-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5b83ff3c4c5017cd4bf079892b6abff5250cb0c1",
+    "bytes": 704497
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-tired-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-tired-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "55226a70d86a1aaba211aa22bf3c0657d0cfd0a1",
+    "bytes": 433101
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-tired-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-tired-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "ed6d81ad95070edb7072a68e00cbfc1edc5428a4",
+    "bytes": 427722
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-weather-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-weather-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "04454bd62a3a92d4443c486fdf6618d977aea609",
+    "bytes": 620415
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-weather-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-weather-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "0bcd4a17ec8c756e15d1bb4a388a8dc83e050f1c",
+    "bytes": 608070
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-wellbeing-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-wellbeing-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "da85f4078f39851626824b025edce3051ebbe6e7",
+    "bytes": 536372
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-work-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-work-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "0212d6cabf0c84568611e5eeb399419d56eb23b9",
+    "bytes": 598130
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-rich-marko-work-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-rich-marko-work-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "777e34454732c6627bc1981fd8144f2a950f5515",
+    "bytes": 549251
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-see-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-see-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "2bb19aa6acb4520e787c884076b040e0b18cd715",
+    "bytes": 174820
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-sorry.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-sorry.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "20c05d8a68175836250120aec60de81275baee27",
+    "bytes": 167276
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-thank-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-thank-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "dfed24b8ef94230410d0c27116dc5225c50b7d87",
+    "bytes": 123640
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-together.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-together.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "763e0553d919c4877edafed0b7afd51e2e9bb53f",
+    "bytes": 243746
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-understand.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-understand.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "fb650324141fb733e1f34dc96544984a7ac5de20",
+    "bytes": 161312
+  },
+  {
+    "version": "inal-v4",
+    "who": "marko-3",
+    "filename": "say-yes.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/say-yes.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "e5c0b77e278f62dea513d9031a40444fec887bd0",
+    "bytes": 87635
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-3",
+    "filename": "state-empathy.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/state-empathy.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1d613f5f301b1944b17ec96a6e85b70cdf905b07",
+    "bytes": 220581
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-3",
+    "filename": "state-farewell.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/state-farewell.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "efd180fd2b480ec3a2d290d4aa3eed3b17a44f3a",
+    "bytes": 171250
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-3",
+    "filename": "state-greet.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/state-greet.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "e5cd2e36525edf1ccc699b6c60a39c00b8efa9d6",
+    "bytes": 158431
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-3",
+    "filename": "state-listen.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/state-listen.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "284f5b1a5b19f2ccefb08213572aeccb15aec7d3",
+    "bytes": 362029
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-3",
+    "filename": "state-smile.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/state-smile.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "ac1fa265de320854fdb13e91c73c5b0c2d6d5427",
+    "bytes": 213505
+  },
+  {
+    "version": "live-v4",
+    "who": "marko-3",
+    "filename": "state-think.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/marko-3/state-think.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "cf5332d11d6e2a3d2edda57157e68d79591aa3de",
+    "bytes": 222705
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-aha.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-aha.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "c85f62247db6c3af48ffe9e79ac440f7a612c19a",
+    "bytes": 75784
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-bye.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-bye.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "4964de520a62651771204e80724d6557b7870deb",
+    "bytes": 134555
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-good-night.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-good-night.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5d4b3c21d470972cf1cfe552f8877f60ee1f9882",
+    "bytes": 150446
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-good.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-good.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "8868c1b15c3a635006b7d99c27b59fe4d2e97dea",
+    "bytes": 106987
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-great.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-great.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9c26cd52ae5884dcd6a0011484e5e374c98c4f19",
+    "bytes": 138670
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-hard-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-hard-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "6abede715f8ccc0d6accd632af975c6e18eaf0dc",
+    "bytes": 158061
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-hello.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-hello.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9741926adcad42a0da7107270c696021729a975e",
+    "bytes": 67098
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-hi.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-hi.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "c0214fb0efd69a73fac51ad95a2b426a3d3a1ca5",
+    "bytes": 116435
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-how-are-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-how-are-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "441be3436a5309881281d2e6462e0917a9e924ed",
+    "bytes": 137218
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-how-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-how-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "429083883b075c4222cb866e1b53034c5d7db6a6",
+    "bytes": 155432
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-intro-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-intro-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "7ad81cf3df874edc4840848430566d9427dae950",
+    "bytes": 286483
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-intro-night.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-intro-night.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "50cf41f6f25de8974c3f798429560bf02b057b95",
+    "bytes": 388637
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-listening.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-listening.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "ddd116db0c04e1a88c2a8393fe576106078f7e42",
+    "bytes": 150642
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-no.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-no.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "e3971ee642c0aea332fa0ad4c61917c96fc7d189",
+    "bytes": 84442
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-of-course.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-of-course.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5f9f62c6de8aebae906bba1408d9ca9f3d7efc1a",
+    "bytes": 139075
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-okay.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-okay.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "6e6e0dcc6867d1fff116b11f4c86f756f27b353c",
+    "bytes": 136090
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-please.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-please.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b0437559e91644f4a996a3bdcb1942d1f1cb6aae",
+    "bytes": 152928
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-clarify-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-clarify-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "aff38e078bd54af60dac8750de0035e33b265c83",
+    "bytes": 398513
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-food-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-food-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "bd3b27a5b816e71c6e93d20a99c92a6cb850ca3f",
+    "bytes": 321439
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-food-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-food-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5aa97cd384fba059eb9e209cd1d58ab37879a9b9",
+    "bytes": 283002
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-general-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-general-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "c7b575c48c9056fa9be7d2e748f05fbfba920536",
+    "bytes": 307909
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-general-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-general-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5132a3f253ca4002b0f93a272212d4a9111c7bd5",
+    "bytes": 386358
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-goodbye-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-goodbye-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b1ff4712e9fb0d633ff48effbd7c7ffb680225d9",
+    "bytes": 387258
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-goodbye-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-goodbye-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b597dc34268acd1b307831d3827718346b19d087",
+    "bytes": 289561
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-joke-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-joke-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5bf569f2c54a8e80ef047773e578793f197d7677",
+    "bytes": 409849
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-joke-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-joke-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "da02d68af0814fa6f4ab3b5f4e2e2b91423c22e2",
+    "bytes": 498303
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-joy-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-joy-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "f0929b3331c75344c0c182e05b53975a1bce156d",
+    "bytes": 386726
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-joy-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-joy-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "d37014db0b672594cfeaddf345c08634fe17f95f",
+    "bytes": 392608
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-loneliness-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-loneliness-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "99114f6c058c2b9e59aade6229afb663e24444b2",
+    "bytes": 401457
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-loneliness-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-loneliness-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "67240706843c5e7a08817be107cf159e132deac8",
+    "bytes": 402448
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-loneliness-03.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-loneliness-03.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "6de08d99fedef0824bc4ae39b63b84175ffa42aa",
+    "bytes": 383898
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-persona-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-persona-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "c6aa3e0f19ffe3e3831a346199f465259900d12e",
+    "bytes": 491577
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-persona-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-persona-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "cd4177d5b615003657bcf0fc84b6a482061f7e18",
+    "bytes": 477411
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-relationships-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-relationships-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "71badd7eea391c47e7c2dd42a47a593b902a8d32",
+    "bytes": 391898
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-relationships-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-relationships-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "18b8d4c6c2696126b68ea9ff9f59ce7284594423",
+    "bytes": 306822
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-relationships-03.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-relationships-03.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "debe1e122a906c0809026cc06ecdfdad5493f047",
+    "bytes": 422783
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-sadness-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-sadness-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "e71543062cff10d20e6348d939ad53a041d188c8",
+    "bytes": 403633
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-sleep-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-sleep-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1a8c174bf86fb6ca9295aef857a0f4f913028ee9",
+    "bytes": 394095
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-study-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-study-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "04fc5e7b25926b2fb560b3b0057cc3830ba1a0bb",
+    "bytes": 491162
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-study-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-study-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "ae72442531a0d8b3eb2be01edfc38522aeae6c2a",
+    "bytes": 318519
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-tired-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-tired-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "2618ab6610e8d0dfa26ebc47f46ca15c78aedc64",
+    "bytes": 494813
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-tired-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-tired-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "2c0198bb4d5b35c15aa1fe3a7c0effcca8781a47",
+    "bytes": 230035
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-weather-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-weather-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "dd3681fe3da6d2e1cefe03f85ee010d8d023cbc6",
+    "bytes": 391849
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-weather-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-weather-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "91f0881778bf40a01159d545cbdeb336a0d308ea",
+    "bytes": 406415
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-wellbeing-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-wellbeing-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "d973736a50599f9a0aec0e22672c5546596d1ae2",
+    "bytes": 384026
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-work-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-work-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1346f8fc3011a3b8bd8d6c0e8e33e0079569d6d2",
+    "bytes": 309022
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-rich-mira-work-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-rich-mira-work-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "3a3e55cbc8e147de66281309110b66cb4251fd63",
+    "bytes": 396514
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-see-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-see-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "46dec0de975b7b562320dc00e2a9b89f262cffc7",
+    "bytes": 122967
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-sorry.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-sorry.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5e21b64c615a6b2600f2220bccc0dc06526280f1",
+    "bytes": 122848
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-thank-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-thank-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "fdfb37fd21853737a2029677f2758a9318deacb3",
+    "bytes": 107979
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-together.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-together.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1553f7f2924c29b570f4f5fc086ebb1a1b40ee73",
+    "bytes": 171005
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-understand.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-understand.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "6f43ff7fed153aacbf20d9977aa8b2e5a45d456c",
+    "bytes": 146960
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-1",
+    "filename": "say-yes.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/say-yes.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "8ef7b10965cefcbce7d7b08124fbdd1a07dd9f2b",
+    "bytes": 74603
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-1",
+    "filename": "state-empathy.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/state-empathy.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "bc2646895457ead1546e7c9db338116a91969abf",
+    "bytes": 225929
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-1",
+    "filename": "state-farewell.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/state-farewell.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "e3cdcdeeb48e653d02e7c9657141f7c7caae7d72",
+    "bytes": 165565
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-1",
+    "filename": "state-greet.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/state-greet.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "f7ffb95b0f6fefdd9cd0f0cdad5fa351303bcb01",
+    "bytes": 148882
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-1",
+    "filename": "state-listen.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/state-listen.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "21481e3389d9afaf1ffdc41d3b1845a4a492fdd8",
+    "bytes": 353607
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-1",
+    "filename": "state-smile.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/state-smile.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "133bf3bdb1c898adab0a8e40fea8e032c9e2b580",
+    "bytes": 219396
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-1",
+    "filename": "state-think.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-1/state-think.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "c34d4a4de94283d1ccd6ad9434e5f298bdb10e68",
+    "bytes": 222878
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-aha.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-aha.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "daeb10db3159b08508d588b1e09640aacf9d8b78",
+    "bytes": 77219
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-bye.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-bye.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "54f063316689202946f0563fe28a13db32ffa2ca",
+    "bytes": 134626
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-good-night.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-good-night.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9fd87e7f8b7b3921c38db266d03da35448d355c0",
+    "bytes": 155838
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-good.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-good.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "f6d8ca4e34f9f5a58725342143454a2d985eddd1",
+    "bytes": 137881
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-great.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-great.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "d4676992a0adc83cb6b9d491883a30b4b8e09260",
+    "bytes": 136382
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-hard-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-hard-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9b17e1e903804fcb8698580279305a313587f0b6",
+    "bytes": 158730
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-hello.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-hello.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "3b20f2a8c5b6d89a1bd9bc075b56a8dc3ed48218",
+    "bytes": 64022
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-hi.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-hi.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "ddde8434fdbbeb4c991d1a76d3baeea5ec673960",
+    "bytes": 148409
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-how-are-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-how-are-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "89ebd5a172e65a4564b99bdafc7693b83aa98de9",
+    "bytes": 135734
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-how-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-how-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "8574fed94c675eb47aef7239f3b47b7dfb4402b4",
+    "bytes": 161242
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-intro-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-intro-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "c4d6f59d55a6f3b898f582946a01983db74d9fc4",
+    "bytes": 351408
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-intro-night.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-intro-night.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "85b65e6bb095840166ec24a45f2deae64cdff3fb",
+    "bytes": 360725
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-listening.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-listening.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "24ec5c08166fc2dc30828404908cc4ee3bab0b1f",
+    "bytes": 155876
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-no.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-no.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b81194bb68e2332e91cb288940d60cb3119db01b",
+    "bytes": 77513
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-of-course.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-of-course.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "d0d888da30646936f4922d97ec296e9626d88717",
+    "bytes": 135931
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-okay.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-okay.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "caec7f2bf6a620961fd72b36804c5b7eba89e07b",
+    "bytes": 106237
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-please.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-please.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "fe843811950241281114c2f4c3c770cbde7bbb02",
+    "bytes": 151841
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-clarify-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-clarify-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5aa5b506368bd0effe6d051f6f2353c02f937e48",
+    "bytes": 386931
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-food-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-food-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "0e3538d0d6e3a65adafbf3bd362172bc8d4b5c82",
+    "bytes": 309661
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-food-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-food-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "2aab32bdd195f909bfe947982b54aee1c47c5b67",
+    "bytes": 243919
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-general-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-general-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "a34c324a131578470cbffe52b722dcf09f79c432",
+    "bytes": 296307
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-general-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-general-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "6c6ec927a336ce6228555d8f9fa1356e33fe1efa",
+    "bytes": 399357
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-goodbye-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-goodbye-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "a857033bbe7254d546449b52a4cba772a9805dc0",
+    "bytes": 322671
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-goodbye-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-goodbye-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "c0405c6a7cd0d65987a6f636cedc274acd877567",
+    "bytes": 294904
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-joke-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-joke-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "2b9bb00e31b02c5f84b8afd59d814978b00f9ac2",
+    "bytes": 410965
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-joke-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-joke-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "6be4c03254457829f224867b67c33e877945a207",
+    "bytes": 513578
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-joy-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-joy-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "d09b98ca04567e231049c294bbc6a4f218c13c58",
+    "bytes": 404715
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-joy-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-joy-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1700a8588c81dbae5e962979bc72decbca20c7e0",
+    "bytes": 347563
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-loneliness-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-loneliness-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "3604fb9ebd5d2e741b4171a684c1c509b707015f",
+    "bytes": 410832
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-loneliness-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-loneliness-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9f36ef5c08fb6fc8c8d266748b28cc4d98f51a91",
+    "bytes": 413649
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-loneliness-03.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-loneliness-03.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "f6b2815fd9f234d0f9efdb44b1194309f96d6069",
+    "bytes": 400268
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-persona-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-persona-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5ae45c6e6678a885b7c8afc7a817214bbc00402b",
+    "bytes": 445300
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-persona-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-persona-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "039557d968bbb1d8c9968ce01a20b702821c2b41",
+    "bytes": 416069
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-relationships-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-relationships-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9562f330ec393878cb5c20315b4809b52eb0bc81",
+    "bytes": 398151
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-relationships-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-relationships-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "ae3cc5d0c0675e1cb5e7d87f3003ca08422ac9b6",
+    "bytes": 300651
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-relationships-03.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-relationships-03.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "59e33ab4d55704f0cdcde2f4b03c3cbb69078a0e",
+    "bytes": 414474
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-sadness-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-sadness-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "63c739dacd01514a40046e6f1e69fb9f12de2111",
+    "bytes": 411066
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-sleep-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-sleep-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "ceca480b080e298256a4e17f67b62cdebb5b8cef",
+    "bytes": 345658
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-study-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-study-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "c64dc0e4f0dde060acd9114d7c1a9b69a7c1a664",
+    "bytes": 438969
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-study-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-study-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "adccdc2ad340d54e4d1318d9d72b354e989cdc96",
+    "bytes": 311915
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-tired-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-tired-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "03f8f45a5d8ac3fc4b15638c25895c3bda1bdfc4",
+    "bytes": 476821
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-tired-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-tired-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "4c2369988364067c0b70aa8b4cddb10205fcf9ab",
+    "bytes": 229082
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-weather-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-weather-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "0d61e29192506f452d2e856a19cf56bff866dfb9",
+    "bytes": 398975
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-weather-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-weather-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "6cbbaf90a70f4eb25af5e6e2b120b4f7072b7797",
+    "bytes": 411324
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-wellbeing-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-wellbeing-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b86db1e92f60a59b1257635a41a22a6a9761aa49",
+    "bytes": 313710
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-work-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-work-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "6b507584ea4a4e8bd7a14277a3af2d0210ed7316",
+    "bytes": 309753
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-rich-mira-work-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-rich-mira-work-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b1ae5ecfeb036f707bfc7aa24016a6ef88c99925",
+    "bytes": 401847
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-see-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-see-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "a310453dd106f8d96ad7efaa584852823d6aa301",
+    "bytes": 158141
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-sorry.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-sorry.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "30078fcaf5ac950f50c9f3420c61da7d6ab372f9",
+    "bytes": 156078
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-thank-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-thank-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9b34419c1d0b71cf77394e67f97294fd7049e919",
+    "bytes": 145826
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-together.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-together.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b89fb90a00d924fff3813d4a2e1bfc3786f42ef9",
+    "bytes": 165047
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-understand.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-understand.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5a3877ee708d2c35d541ae6ba8a72de03e7b8e65",
+    "bytes": 143933
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-2",
+    "filename": "say-yes.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/say-yes.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "03ba078acd378afd1c9ed88ef2fe5a38c765dcbc",
+    "bytes": 80505
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-2",
+    "filename": "state-empathy.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/state-empathy.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "d0e0054b1c827e06bb7597fcc578fe55280cafc3",
+    "bytes": 231479
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-2",
+    "filename": "state-farewell.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/state-farewell.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "33cb4b0152e3613614b5f2d49031be73292b2bd3",
+    "bytes": 169124
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-2",
+    "filename": "state-greet.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/state-greet.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "2e6c57c2e7eb0f68b4c6b1e07250c3408350fc03",
+    "bytes": 155319
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-2",
+    "filename": "state-listen.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/state-listen.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "a8e8886649c08860d7427aaf874b840fb143ae39",
+    "bytes": 359544
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-2",
+    "filename": "state-smile.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/state-smile.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9d33b76f15102c5ffc88dbecf244c2aeb456b807",
+    "bytes": 227034
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-2",
+    "filename": "state-think.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-2/state-think.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "919ab879aab881f370d9dbd3e768121085abccee",
+    "bytes": 227338
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-aha.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-aha.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "aa80a049c507b879aae2038e1dc902ba7dc81b05",
+    "bytes": 76284
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-bye.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-bye.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "daf848f51bbf9f096b04aa508da481aa4c4b3b02",
+    "bytes": 95497
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-good-night.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-good-night.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "e690552bdf6e4a7b8cf5f74df3f3b1135bd33860",
+    "bytes": 140063
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-good.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-good.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "f88995e6d06dad0bc4f63bde67184f787916ff87",
+    "bytes": 123724
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-great.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-great.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "eaa0c52824db6b6c2e373d857fb7bb2caa5fda93",
+    "bytes": 101065
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-hard-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-hard-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "760a1855fd656ae7a2b27c5939daa62dfbdc7672",
+    "bytes": 152165
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-hello.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-hello.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "68b17e278a7581f5cb60e73c9539d6fcb101e763",
+    "bytes": 98684
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-hi.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-hi.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "cb5f1cf77ad9bfa8b98e54fab34d4cf7ca6947ea",
+    "bytes": 101746
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-how-are-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-how-are-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "29c1f2821e5fd10018138b2fd8b3008865fc646d",
+    "bytes": 126730
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-how-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-how-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "62968407270e32709b98ba8375fa8320b0f21845",
+    "bytes": 141612
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-intro-day.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-intro-day.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "bb7afe4731201d5f9d455896cdfc544942c6409d",
+    "bytes": 288933
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-intro-night.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-intro-night.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9e8c3090a3b3da0e8eda5397b369db00188bf131",
+    "bytes": 350295
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-listening.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-listening.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9f037f03398efe0866bc76a8ea185240e05bd7c8",
+    "bytes": 137610
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-no.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-no.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "9a42b86eb734effd75615c91bc46ef2ee4c3c639",
+    "bytes": 72241
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-of-course.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-of-course.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "975a9178f02ea4a7493dbf29db44fe73dbe438a9",
+    "bytes": 104454
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-okay.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-okay.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "430bfcbbf39ce978c93e94df9117a27319028f71",
+    "bytes": 123548
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-please.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-please.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "81c26d51d186343266973f9bcab8854fa656fa4d",
+    "bytes": 104989
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-clarify-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-clarify-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "1cfb69e20dc10f829b12a99036e9893a1d1b0cea",
+    "bytes": 417461
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-food-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-food-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "023c757d19075a69bb24034520a60213c0bdad02",
+    "bytes": 313536
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-food-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-food-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "879a92977feb4d90235e450c1e575a0c3c4667b5",
+    "bytes": 280678
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-general-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-general-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "56cfbb0bcdd8be07bfb51b01bbb9411e10d12aa8",
+    "bytes": 288292
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-general-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-general-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "f18064250bf7894e2620e169da380888a1f07b53",
+    "bytes": 392304
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-goodbye-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-goodbye-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "851ce1e2069154880d40afece0664c0de596dde6",
+    "bytes": 378569
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-goodbye-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-goodbye-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "262a58c4b72a0206e3f0a4b8cfe11476af8396d2",
+    "bytes": 292147
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-joke-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-joke-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "32d04db222d6c3c498dbfec3eeb2f5165242dee0",
+    "bytes": 427149
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-joke-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-joke-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b2b46b40aba313815da2ebb976783c989f0507cf",
+    "bytes": 581866
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-joy-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-joy-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "f11f3337e35df72deeaf94b230515f6aac1c0217",
+    "bytes": 406517
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-joy-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-joy-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "8301be8879a4024102b2db022eac8a7388419fce",
+    "bytes": 391347
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-loneliness-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-loneliness-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "28239739646e8d623b2d04393b679d6df1bc55bc",
+    "bytes": 473609
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-loneliness-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-loneliness-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "641216d277438efbf81aa7ca221f220c1765ea0c",
+    "bytes": 404259
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-loneliness-03.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-loneliness-03.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "d0bb83a925cb88d9981b8ba91a979eed5452f368",
+    "bytes": 386290
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-persona-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-persona-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "8e27d47d5c61c5d11bb7f869bb843d0c979696a3",
+    "bytes": 496740
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-persona-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-persona-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "2b474086898b859e6ce97622fbeccf4d8002160c",
+    "bytes": 415787
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-relationships-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-relationships-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "a90053d60d3ae77892b09a4a12de8518c9cd2945",
+    "bytes": 395196
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-relationships-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-relationships-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "5673bd6aae3ca64dbe14999ff0d3b2ab558dc63c",
+    "bytes": 292503
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-relationships-03.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-relationships-03.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "e3d35633b9652169f22e12112ec40953f9acd433",
+    "bytes": 475759
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-sadness-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-sadness-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "2f3bc38de59cb61e6d9b28c955341b4cfb49afee",
+    "bytes": 429091
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-sleep-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-sleep-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "a14440efbf206244b8d5ffaf5aa5178340604134",
+    "bytes": 385830
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-study-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-study-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "429347b39a41623a90f18d555711bd7232692e93",
+    "bytes": 517033
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-study-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-study-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "4ac66892232bab5334d04b8eb91924d07ce239b7",
+    "bytes": 332131
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-tired-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-tired-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "c5b4ef8b2c4ba6641953134a15a9d3bbf4fb92f4",
+    "bytes": 505838
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-tired-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-tired-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "47f7caaf8b1d37707c93540f71687968637b6f69",
+    "bytes": 240209
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-weather-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-weather-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "20d0813d6e6e5a0e7524633ee603fbaa093b112b",
+    "bytes": 388608
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-weather-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-weather-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "44ae63d9ec0af8acf0b25385d6f4339af468f509",
+    "bytes": 402797
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-wellbeing-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-wellbeing-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "cfaa842da5740da72cc80d26ff995154a0b98829",
+    "bytes": 335366
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-work-01.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-work-01.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "15f36af4895ca55ae5f4d60ecaa7cd49304c4b46",
+    "bytes": 294734
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-rich-mira-work-02.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-rich-mira-work-02.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "e7ebfeb12272d96bd12e7d7ae5e34cf053255a81",
+    "bytes": 394129
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-see-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-see-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "74a92716413e83b7e33389f4661e9d85baec087e",
+    "bytes": 108548
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-sorry.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-sorry.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "636bd52ab48e27c6800ce0d1712d133601bb0011",
+    "bytes": 104090
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-thank-you.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-thank-you.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "d157152ea8b5044058780fb10b95ed71b65835bf",
+    "bytes": 102704
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-together.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-together.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "024fc724da2d4ba6c70d01fdc825d4b549f26895",
+    "bytes": 153607
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-understand.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-understand.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "b693c56efcd5fc18a45dfb9bf9c8f4945969dda5",
+    "bytes": 129432
+  },
+  {
+    "version": "inal-v4",
+    "who": "mira-3",
+    "filename": "say-yes.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/say-yes.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "0dca303a3ef6e147b48c150a0fdeeb027c4e84ef",
+    "bytes": 70594
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-3",
+    "filename": "state-empathy.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/state-empathy.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "67394f37e8af3337aba34319d78506bb9313f814",
+    "bytes": 206669
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-3",
+    "filename": "state-farewell.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/state-farewell.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "efbe53bcd0972d70c92d155aa3dcef8229647494",
+    "bytes": 154347
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-3",
+    "filename": "state-greet.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/state-greet.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "998b7a6231cc0c3a47eb504d1222d8ea7a28c119",
+    "bytes": 140481
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-3",
+    "filename": "state-listen.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/state-listen.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "0d77e1c5ffccbd9160873aa0f01e1dccb67008d5",
+    "bytes": 349314
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-3",
+    "filename": "state-smile.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/state-smile.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "a50ec984a84ea1bc40001c3def606d9497195ddf",
+    "bytes": 191454
+  },
+  {
+    "version": "live-v4",
+    "who": "mira-3",
+    "filename": "state-think.mp4",
+    "remotePath": "assets-src/neural-video/neural-packs/v4/mira-3/state-think.mp4",
+    "commit": "8e09d404f1205b6b3270d2d41e0356ceb3747fc7",
+    "gitblob": "e689b27e8d87139848226d4e2dded545710b8110",
+    "bytes": 205830
+  }
+]
