@@ -1,0 +1,90 @@
+{
+    "mode":  "Ampixa TensorRT + Piper ONNX",
+    "transport":  "Windows RTX 4060 loopback WebRTC",
+    "results":  [
+                    {
+                        "character":  "mira",
+                        "durationMs":  1624,
+                        "videoSize":  [
+                                          360,
+                                          640
+                                      ],
+                        "portraitId":  "mira-1",
+                        "portraitMeanPixelError":  2.58,
+                        "synthesisToPreparedFrameMs":  141,
+                        "synthesisToServerFirstFrameMs":  219,
+                        "requestToDecodedFirstFrameMs":  219,
+                        "requestToDecodedAudioMs":  297
+                    },
+                    {
+                        "character":  "mark",
+                        "durationMs":  2292,
+                        "videoSize":  [
+                                          360,
+                                          640
+                                      ],
+                        "portraitId":  "marko-1",
+                        "portraitMeanPixelError":  2.44,
+                        "synthesisToPreparedFrameMs":  156,
+                        "synthesisToServerFirstFrameMs":  218,
+                        "requestToDecodedFirstFrameMs":  218,
+                        "requestToDecodedAudioMs":  296
+                    },
+                    {
+                        "character":  "mira",
+                        "durationMs":  1413,
+                        "videoSize":  [
+                                          360,
+                                          640
+                                      ],
+                        "portraitId":  "mira-2",
+                        "portraitMeanPixelError":  2.69,
+                        "synthesisToPreparedFrameMs":  172,
+                        "synthesisToServerFirstFrameMs":  235,
+                        "requestToDecodedFirstFrameMs":  250,
+                        "requestToDecodedAudioMs":  313
+                    },
+                    {
+                        "character":  "mark",
+                        "durationMs":  2292,
+                        "videoSize":  [
+                                          360,
+                                          640
+                                      ],
+                        "portraitId":  "marko-2",
+                        "portraitMeanPixelError":  2.48,
+                        "synthesisToPreparedFrameMs":  156,
+                        "synthesisToServerFirstFrameMs":  234,
+                        "requestToDecodedFirstFrameMs":  234,
+                        "requestToDecodedAudioMs":  313
+                    },
+                    {
+                        "character":  "mira",
+                        "durationMs":  1501,
+                        "videoSize":  [
+                                          360,
+                                          640
+                                      ],
+                        "portraitId":  "mira-3",
+                        "portraitMeanPixelError":  2.34,
+                        "synthesisToPreparedFrameMs":  156,
+                        "synthesisToServerFirstFrameMs":  234,
+                        "requestToDecodedFirstFrameMs":  234,
+                        "requestToDecodedAudioMs":  313
+                    },
+                    {
+                        "character":  "mark",
+                        "durationMs":  2361,
+                        "videoSize":  [
+                                          360,
+                                          640
+                                      ],
+                        "portraitId":  "marko-3",
+                        "portraitMeanPixelError":  2.25,
+                        "synthesisToPreparedFrameMs":  203,
+                        "synthesisToServerFirstFrameMs":  282,
+                        "requestToDecodedFirstFrameMs":  297,
+                        "requestToDecodedAudioMs":  359
+                    }
+                ]
+}
