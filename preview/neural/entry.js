@@ -13,7 +13,7 @@ import {startIncomingRing} from '../../src/incoming-call.js';
 import {isNightCall} from '../../src/night-call.js';
 import {captionsOn,isCallMuted,readCallOutput,saveCallOutput} from '../../src/call-experience.js';
 import {embeddedGame} from './game-embed.js';
-import {readVideoHandheld,selfieOrder,videoHandheldKey,videoSelfieFiles,videoSelfieMaxBytes} from '../../src/call-video-handheld.js';
+import {orderedVideoSelfies,readVideoHandheld,videoHandheldKey,videoSelfieFiles,videoSelfieMaxBytes} from '../../src/call-video-handheld.js';
 import {callVideoStorage} from '../../src/call-video-mode.js';
 
 const $=id=>document.getElementById(id);
@@ -108,9 +108,9 @@ async function cached(url,{type,bytes,hash,signal}={}){
   return r;
 }
 const selfieUrl=path=>new URL(path,base).href;
-async function gameSelfie(s,signal){
+async function gameSelfie(s,signal,placeRequest=null){
   const files=videoSelfieFiles(s.id);
-  for(const index of selfieOrder(files.length,lastSelfies.get(s.id)??-1)){
+  for(const index of orderedVideoSelfies(s.id,lastSelfies.get(s.id)??-1,placeRequest)){
     if(signal?.aborted||session!==s)return null;
     try{
       const response=await cached(selfieUrl(files[index]),{signal});

@@ -55,10 +55,10 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
       await expect(page.locator(toggle)).toBeVisible();
     };
     const close=()=>page.locator('[data-call-video-settings]').getByRole('button',{name:'Закрити',exact:true}).tap();
-    const self=async()=>{
+    const self=async(line='Скинь селфі')=>{
       await frame.locator('#surface').tap();
       await frame.getByRole('button',{name:'Написати',exact:true}).tap();
-      await frame.getByRole('textbox',{name:'Твоя репліка'}).fill('Скинь селфі');
+      await frame.getByRole('textbox',{name:'Твоя репліка'}).fill(line);
       await frame.getByRole('button',{name:'Надіслати',exact:true}).tap();
       await expect(frame.locator(img)).toBeVisible({timeout:15000});
       const asset=await frame.locator(img).evaluate(async node=>{
@@ -143,6 +143,30 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
         await frame.locator('#call').evaluate(()=>window.advancePhotoCooldown());
       }
       expect(new Set(result.shots).size).toBe(expected.length);
+      if(process.env.HANDHELD_VERIFY_LOCATION==='1'){
+        result.locationSelections=[];
+        const cases=[
+          ['Покажи селфі в бібліотеці','library'],
+          ['Take a selfie by the window','window'],
+          ['Pokaż selfie w parku','park'],
+          // Every remaining case must skip the default next frame. This
+          // catches a controller that ignores the location and just rotates.
+          ['Скинь селфі з парку або біля вікна','window'],
+          ['Send me a selfie not in the street','cafe'],
+          ['Pokaż selfie nie w parku, tylko w bibliotece','library'],
+        ];
+        for(const [request,scene] of cases){
+          const index=files.findIndex(file=>file.endsWith('/'+scene+'.jpg'));
+          expect(index).toBeGreaterThanOrEqual(0);
+          const digest=await self(request);
+          expect(digest).toBe(expected[index]);
+          result.locationSelections.push({scene,sha256:digest});
+          await frame.getByRole('button',{name:'Закрити фото',exact:true}).tap();
+          await expect(frame.locator('#caption')).toContainText('Ось',{timeout:30000});
+          await expect(call).toHaveAttribute('data-audio','idle',{timeout:30000});
+          await call.evaluate(()=>window.advancePhotoCooldown());
+        }
+      }
       return result;
     }finally{await context.close();}
   }
