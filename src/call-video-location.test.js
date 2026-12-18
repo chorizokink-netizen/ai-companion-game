@@ -30,8 +30,8 @@ test('targeted fallback never returns a different location; generic rotation sti
   assert.deepEqual(orderedVideoSelfies(id,1,ask('park')),[0]);
   assert.deepEqual(orderedVideoSelfies(id,1,ask('../../park')),[]);
   assert.deepEqual(orderedVideoSelfies('../other',-1,ask('park')),[]);
-  assert.deepEqual(orderedVideoSelfies(id,-1),[0,1,2,3,4,5]);
-  assert.deepEqual(orderedVideoSelfies(id,1),[2,3,4,5,0]);
+  assert.deepEqual(orderedVideoSelfies(id,-1),[0,1,2,3,4,5,6,7,8,9]);
+  assert.deepEqual(orderedVideoSelfies(id,1),[2,3,4,5,6,7,8,9,0]);
 });
 test('requested alternatives stay within scope and negative names are exclusion, not selection',()=>{
   const id='mira-1';
@@ -39,12 +39,12 @@ test('requested alternatives stay within scope and negative names are exclusion,
     ['Скинь селфі з парку або бібліотеки',[0,1]],
     ['Скинь селфі з бібліотеки, не з парку',[1]],
     ['Pokaż selfie nie w bibliotece, tylko w parku',[0]],
-    ['Send me a selfie not in the park',[1,2,3,4,5]],
+    ['Send me a selfie not in the park',[1,2,3,4,5,6,7,8,9]],
   ];
   for(const [example,expected] of routes)assert.deepEqual(orderedVideoSelfies(id,-1,route(example)),expected,example);
   const skips=[
     ['Скинь селфі з парку або біля вікна',0,[3,0]],
-    ['Send me a selfie not in the street',3,[5,0,1,2]],
+    ['Send me a selfie not in the street',3,[5,6,8,9,0,1,2]],
     ['Pokaż selfie nie w parku, tylko w bibliotece',5,[1]],
   ];
   for(const [example,previous,expected] of skips){
@@ -77,4 +77,46 @@ test('all four near-threshold window cases remain present under their original n
     'selfies-v2/mira-1/window.jpg','selfies-v2/mira-2/window.jpg',
   ]);
   assert.ok(flags.every(([,row])=>row.cosine>=.6&&row.cosine>row.closestOther));
+});
+
+
+test('nine localized requests select the new street, office, and gym only',()=>{
+  const examples=[
+    ['Скинь селфі на вечірній вулиці','evening-street',7],
+    ['Take a selfie on the street after dark','evening-street',7],
+    ['Pokaż selfie na wieczornej ulicy','evening-street',7],
+    ['Покажи селфі в офісі','office',8],
+    ['Send a selfie in the office','office',8],
+    ['Pokaż selfie w biurze','office',8],
+    ['Скинь селфі в спортзалі','gym',9],
+    ['Send me a selfie at the gym','gym',9],
+    ['Pokaż selfie na siłowni','gym',9],
+  ];
+  for(const [text,scene,index] of examples){
+    assert.deepEqual(route(text),{include:[scene],exclude:[]},text);
+    assert.deepEqual(orderedVideoSelfies('mira-1',4,route(text)),[index],text);
+  }
+});
+test('specific street qualifiers, preserved café, and permitted alternatives',()=>{
+  const id='marko-3';
+  const ask=(text,i=-1)=>orderedVideoSelfies(id,i,route(text));
+  assert.deepEqual(ask('Pokaż selfie w kawiarni'),[5,6]);
+  assert.deepEqual(ask('Pokaż selfie w kawiarni',5),[6,5]);
+  assert.deepEqual(ask('Pokaż selfie w kawiarni',6),[5,6]);
+  assert.deepEqual(ask('Покажи селфі не на вечірній вулиці'),[0,1,2,3,4,5,6,8,9]);
+  assert.deepEqual(ask('Send a selfie not on the street'),[0,1,2,3,5,6,8,9]);
+  assert.deepEqual(ask('Send a selfie in the street, not on the street after dark'),[4]);
+  assert.deepEqual(ask('Send a selfie on the evening street or at the office'),[7,8]);
+  assert.deepEqual(ask('Pokaż selfie w biurze lub na siłowni, nie w biurze'),[9]);
+});
+test('all twelve V3 photos remain immutable too',()=>{
+  const originalV3=readFileSync(resolve(root,'selfies-v3/checks.json'));
+  assert.equal(sha(originalV3),'b3874f3005355f3688f2a1bd2ea03fed8004b9cfa92167c6269b2ea8fe33ecfd');
+  const files=Object.entries(JSON.parse(originalV3).files);
+  assert.equal(files.length,12);
+  for(const [url,{bytes,sha256}] of files){
+    const jpg=readFileSync(resolve(root,url));
+    assert.equal(jpg.length,bytes,url);
+    assert.equal(sha(jpg),sha256,url);
+  }
 });

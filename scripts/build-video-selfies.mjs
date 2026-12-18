@@ -7,7 +7,7 @@ import {videoSelfieFiles,videoSelfieMaxBytes} from '../src/call-video-handheld.j
 const root='assets-src/neural-video';
 export async function buildVideoSelfies(output,portraits){
   const files=portraits.flatMap(videoSelfieFiles);
-  const revisions=[2,3];
+  const revisions=[...new Set(files.map(file=>Number(file.split('/')[0].slice(9))))];
   const manifests=new Map(await Promise.all(revisions.map(async version=>{
     const folder='selfies-v'+version;
     const manifest=JSON.parse(await readFile(join(root,folder,'checks.json'),'utf8'));
@@ -19,7 +19,8 @@ export async function buildVideoSelfies(output,portraits){
     }
     return [folder,manifest];
   })));
-  if(!portraits.every(id=>manifests.get('selfies-v2').referenceFiles[id]===manifests.get('selfies-v3').referenceFiles[id])){
+  const original=manifests.get('selfies-v2').referenceFiles;
+  if(![...manifests.values()].every(manifest=>portraits.every(id=>manifest.referenceFiles[id]===original[id]))){
     throw Error('New video selfies must use the original portrait references');
   }
   const seen=new Set();

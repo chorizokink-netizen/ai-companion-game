@@ -83,7 +83,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
     try{
       await page.goto(new URL('?video=1',url).href,{timeout:45000});
       await expect(call).toHaveAttribute('data-screen','incoming');
-      expect([...requested].some(uri=>/\/selfies-v[123]\//.test(uri))).toBe(false);
+      expect([...requested].some(uri=>/\/selfies-v\d+\//.test(uri))).toBe(false);
       await active();
       if(reducedMotion==='reduce'){
         expect(await mode()).toBe('none');
@@ -165,6 +165,39 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
           const digest=await self(request);
           expect(digest).toBe(expected[index]);
           result.locationSelections.push({scene,sha256:digest});
+          await frame.getByRole('button',{name:'Закрити фото',exact:true}).tap();
+          await expect(frame.locator('#caption')).toContainText('Ось',{timeout:30000});
+          await expect(call).toHaveAttribute('data-audio','idle',{timeout:30000});
+          await call.evaluate(()=>window.advancePhotoCooldown());
+        }
+      }
+      if(process.env.HANDHELD_VERIFY_NEW_PHOTO_SCENES==='1'){
+        result.newSceneSelections=[];
+        const cases=[
+          ['Покажи селфі на вечірній вулиці','selfies-v4','evening-street',false],
+          ['Pokaż selfie w biurze','selfies-v4','office',false],
+          ['Take a selfie at the gym','selfies-v4','gym',true],
+          ['Покажи селфі в кафе','selfies-v2','cafe',false],
+          ['Pokaż selfie w kawiarni','selfies-v4','cafe',false],
+          ['Send me a selfie at the office, not in the gym','selfies-v4','office',false],
+        ];
+        for(const [request,revision,scene,offline] of cases){
+          const file=revision+'/'+id+'/'+scene+'.jpg',index=files.indexOf(file);
+          expect(index).toBeGreaterThanOrEqual(0);
+          if(offline){
+            await expect.poll(()=>call.evaluate(async(_,file)=>{
+              const url=new URL(file,document.baseURI);
+              return (await caches.match(url))?.ok===true;
+            },file),{timeout:15000}).toBe(true);
+            await context.setOffline(true);
+          }
+          let digest;
+          try{
+            expect(await call.evaluate(()=>navigator.onLine)).toBe(!offline);
+            digest=await self(request);
+          }finally{if(offline)await context.setOffline(false);}
+          expect(digest).toBe(expected[index]);
+          result.newSceneSelections.push({file,sha256:digest,offline});
           await frame.getByRole('button',{name:'Закрити фото',exact:true}).tap();
           await expect(frame.locator('#caption')).toContainText('Ось',{timeout:30000});
           await expect(call).toHaveAttribute('data-audio','idle',{timeout:30000});

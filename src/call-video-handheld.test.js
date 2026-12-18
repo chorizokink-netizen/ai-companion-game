@@ -8,16 +8,17 @@ test('the video-only setting defaults on and persists independently',()=>{
   saveVideoHandheld(storage,true);assert.equal(readVideoHandheld(storage),true);
   assert.equal(readVideoHandheld(null),true);
 });
-test('six safe portrait slots each have six distinct locations and a no-repeat rotation',()=>{
-  assert.deepEqual(videoSelfieScenes,['park','library','kitchen','window','street','cafe']);
+test('six safe portrait slots each have ten distinct photos and a no-repeat rotation',()=>{
+  assert.deepEqual(videoSelfieScenes,['park','library','kitchen','window','street','cafe','cafe-new','evening-street','office','gym']);
   for(const id of ['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3']){
     const files=videoSelfieFiles(id);
-    assert.equal(new Set(files).size,6);
+    assert.equal(new Set(files).size,10);
     assert.deepEqual(files.slice(0,2),['selfies-v3/'+id+'/park.jpg','selfies-v3/'+id+'/library.jpg']);
-    assert.ok(files.slice(2).every(file=>file.startsWith('selfies-v2/'+id+'/')));
-    assert.deepEqual(selfieOrder(files.length,-1),[0,1,2,3,4,5]);
+    assert.ok(files.slice(2,6).every(file=>file.startsWith('selfies-v2/'+id+'/')));
+    assert.deepEqual(files.slice(6),['cafe','evening-street','office','gym'].map(scene=>'selfies-v4/'+id+'/'+scene+'.jpg'));
+    assert.deepEqual(selfieOrder(files.length,-1),Array.from({length:10},(_,i)=>i));
     for(let i=0;i<files.length;i++){
-      assert.deepEqual(selfieOrder(files.length,i),[1,2,3,4,5].map(step=>(i+step)%files.length));
+      assert.deepEqual(selfieOrder(files.length,i),Array.from({length:9},(_,i)=>i+1).map(step=>(i+step)%files.length));
     }
   }
   assert.deepEqual(videoSelfieFiles('../other'),[]);
