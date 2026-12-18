@@ -83,7 +83,7 @@ function offlineRelease() {
       const workerSource=await readFile(workerPath,'utf8');
       const packWorker=await readFile(resolve(root,'scripts/neural-pack-worker.js'),'utf8');
       const worker=workerSource.replace('/* NEURAL_PACK_WORKER */',()=>packWorker);
-      const neuralPackHashes=await buildNeuralPacks(out);
+      const {v1:neuralPackHashes,v2:neuralPackHashesV2}=await buildNeuralPacks(out);
       const manifestPath = resolve(out, 'models/manifest.json');
       const m = JSON.parse(await readFile(manifestPath));
       // Leave the authored PNG and source manifest untouched. Production uses
@@ -296,10 +296,10 @@ function offlineRelease() {
       ].join('')));
       await writeFile(htmlPath,html);
       const release = {
-        id: digest(Buffer.concat([html, manifest, Buffer.from(worker), Buffer.from(artHashes.join('')), Buffer.from(voiceId),Buffer.from(JSON.stringify(brainModel)),Buffer.from(JSON.stringify(neuralPackHashes))])).slice(0,20),
+        id: digest(Buffer.concat([html, manifest, Buffer.from(worker), Buffer.from(artHashes.join('')), Buffer.from(voiceId),Buffer.from(JSON.stringify(brainModel)),Buffer.from(JSON.stringify({v1:neuralPackHashes,v2:neuralPackHashesV2}))])).slice(0,20),
         shellHash: digest(html),
         manifestHash: digest(manifest), manifestUrl,
-        minimalModels, modelHashes, voiceAssets, voiceId, brainModel, neuralPackHashes, buildAssets:cachedAssets, avatars, callModels, rocketboxModels, rocketboxHashes, handheldRoomHashes, callPosters, rocketboxTopTextures
+        minimalModels, modelHashes, voiceAssets, voiceId, brainModel, neuralPackHashes, neuralPackHashesV2, buildAssets:cachedAssets, avatars, callModels, rocketboxModels, rocketboxHashes, handheldRoomHashes, callPosters, rocketboxTopTextures
       };
       await writeFile(workerPath, worker.replace('/* RELEASE */ null', JSON.stringify(release)));
     }

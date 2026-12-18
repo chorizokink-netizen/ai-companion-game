@@ -1,11 +1,12 @@
-const version=1;
-const packPath='neural-packs/v1/';
+const versions={1:{width:360,height:640,limit:10*1024*1024},2:{width:720,height:1280,limit:8_000_000}};
+const packPath=version=>'neural-packs/v'+version+'/';
+const messageFor=version=>'NEURAL_PACK_PREFETCH_V'+version;
 const modes=['listen','think','smile','empathy','greet','farewell'];
 const portraitId=/^(?:mira|marko)-[123]$/;
 const mediaName=/^[a-z0-9][a-z0-9-]{0,55}\.mp4$/;
 const digest=/^[a-f0-9]{64}$/;
 export const neuralCacheSlot='tykho:video-cache-v1';
-export const neuralPackMessage='NEURAL_PACK_PREFETCH_V1';
+export const neuralPackMessage=messageFor(1);
 const safeTag=/^[\p{L}\p{M}][\p{L}\p{M} -]{0,29}$/u;
 const pendingPrefetch=new Map();
 const manifests=new Map();
@@ -25,22 +26,26 @@ export function neuralPortraitFor(gender,search=globalThis.location?.search){
   const override=new URLSearchParams(search??'').get('portrait');
   return override&&portraitId.test(override)&&override.startsWith(prefix+'-')?override:prefix+'-1';
 }
-function locationFor(id,base=import.meta.env?.BASE_URL??'/',origin=globalThis.location?.href){
-  if(!portraitId.test(id))throw Error('Unknown portrait');
-  return new URL(packPath+id+'/',new URL(base,origin));
+export function neuralPackRevision(search=globalThis.location?.search){
+  return new URLSearchParams(search??'').get('pack')==='sd'?1:2;
+}
+function locationFor(id,version,base=import.meta.env?.BASE_URL??'/',origin=globalThis.location?.href){
+  if(!portraitId.test(id)||!Object.hasOwn(versions,version))throw Error('Unknown portrait pack');
+  return new URL(packPath(version)+id+'/',new URL(base,origin));
 }
 const shortText=x=>typeof x==='string'&&x.trim()&&x.length<=160;
 function clip(raw,root){
-  if(!raw||typeof raw.file!=='string'||!mediaName.test(raw.file)||!Number.isSafeInteger(raw.bytes)||raw.bytes<1||raw.bytes>3_000_000||
+  if(!raw||typeof raw.file!=='string'||!mediaName.test(raw.file)||!Number.isSafeInteger(raw.bytes)||raw.bytes<24||raw.bytes>2*1024*1024||
      typeof raw.sha256!=='string'||!digest.test(raw.sha256))throw Error('Bad neural clip');
   const durationMs=Number.isFinite(raw.durationMs)?raw.durationMs:undefined;
   if(durationMs!==undefined&&(durationMs<100||durationMs>15_000))throw Error('Bad neural duration');
   return {file:raw.file,url:new URL(raw.file,root).href,bytes:raw.bytes,sha256:raw.sha256,durationMs};
 }
-export function readNeuralManifest(data,id,root){
-  if(!data||data.version!==version||!portraitId.test(id)||data.portraitId!==id||
+export function readNeuralManifest(data,id,root,version=1,manifestBytes=0){
+  const shape=versions[version];
+  if(!Object.hasOwn(versions,version)||!data||data.version!==version||!portraitId.test(id)||data.portraitId!==id||
      data.actor!==(id.startsWith('marko')?'mark':'mira')||
-     ![[360,640],[720,1280]].some(([w,h])=>data.width===w&&data.height===h)||
+     data.width!==shape.width||data.height!==shape.height||
      !Array.isArray(data.phrases)||data.phrases.length<1||data.phrases.length>30)throw Error('Bad neural manifest');
   const assets=Object.fromEntries(modes.map(key=>[key,{...clip(data.assets?.[key],root),id:key}]));
   const phrases=data.phrases.map(raw=>{
@@ -50,29 +55,42 @@ export function readNeuralManifest(data,id,root){
   });
   const list=[...Object.values(assets),...phrases];
   if(new Set(list.map(x=>x.file)).size!==list.length||new Set(phrases.map(x=>x.id)).size!==phrases.length||
-     list.reduce((sum,x)=>sum+x.bytes,0)>12_000_000)throw Error('Bad neural pack size');
+     list.reduce((sum,x)=>sum+x.bytes,version===2?manifestBytes:0)>shape.limit)throw Error('Bad neural pack size');
   return {version,portraitId:id,actor:data.actor,width:data.width,height:data.height,assets,phrases};
 }
 export function loadNeuralManifest(id,options={}){
-  const root=locationFor(id,options.base,options.origin);
+  const version=options.version??1;
+  const root=locationFor(id,version,options.base,options.origin);
   const key=root.href;
   if(manifests.has(key))return manifests.get(key);
   const task=(async()=>{
     const result=await (options.fetcher??fetch)(new URL('manifest.json',root),{credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(4500)});
     if(!result.ok)throw Error('Neural manifest unavailable');
     const data=await result.text();
-    if(data.length>48_000)throw Error('Neural manifest too large');
-    return readNeuralManifest(JSON.parse(data),id,root);
+    const manifestBytes=new TextEncoder().encode(data).length;
+    if(manifestBytes>48*1024)throw Error('Neural manifest too large');
+    return readNeuralManifest(JSON.parse(data),id,root,version,manifestBytes);
   })().catch(error=>{manifests.delete(key);throw error});
   manifests.set(key,task);
   return task;
 }
-export function forgetNeuralManifest(id){
-  manifests.delete(locationFor(id).href);
+export async function loadBestNeuralManifest(id,options={}){
+  const version=options.version??neuralPackRevision();
+  try{return await loadNeuralManifest(id,{...options,version});}
+  catch(error){
+    if(version!==2)throw error;
+    return loadNeuralManifest(id,{...options,version:1});
+  }
 }
-export function prefetchNeuralPack(id,{navigator:nav=globalThis.navigator,Channel=globalThis.MessageChannel,timeoutMs=45_000}={}){
-  if(!portraitId.test(id)||!nav?.serviceWorker||typeof Channel!=='function'||nav.connection?.saveData)return Promise.resolve(false);
-  if(pendingPrefetch.has(id))return pendingPrefetch.get(id);
+export function forgetNeuralManifest(id,version=1){
+  manifests.delete(locationFor(id,version).href);
+}
+export function prefetchNeuralPack(id,{version=1,navigator:nav=globalThis.navigator,Channel=globalThis.MessageChannel,timeoutMs=90_000}={}){
+  if(!portraitId.test(id)||!Object.hasOwn(versions,version)||!nav?.serviceWorker||typeof Channel!=='function'||nav.connection?.saveData)return Promise.resolve(false);
+  // A v2 message uses a distinct wire type: a previous active worker cannot
+  // mistake it for v1 and warm an unwanted SD pack during a release update.
+  const key=version+':'+id,type=messageFor(version);
+  if(pendingPrefetch.has(key))return pendingPrefetch.get(key);
   const workers=nav.serviceWorker;
   const task=new Promise(resolve=>{
     let timer,port,done=false;
@@ -86,11 +104,11 @@ export function prefetchNeuralPack(id,{navigator:nav=globalThis.navigator,Channe
       const channel=new Channel();
       port=channel.port1;
       port.onmessage=({data})=>{
-        if(data?.type!==neuralPackMessage||data.portraitId!==id)return;
-        if(data.ok)globalThis.performance?.mark?.('tykho:neural-pack-prefetched',{detail:{portraitId:id,bytes:data.bytes??0,alreadyCached:!!data.alreadyCached}});
+        if(data?.type!==type||data.portraitId!==id)return;
+        if(data.ok)globalThis.performance?.mark?.('tykho:neural-pack-prefetched',{detail:{portraitId:id,version,bytes:data.bytes??0,alreadyCached:!!data.alreadyCached}});
         finish(data.ok===true);
       };
-      try{worker.postMessage({type:neuralPackMessage,portraitId:id},[channel.port2]);}
+      try{worker.postMessage({type,portraitId:id},[channel.port2]);}
       catch{channel.port2.close();finish(false);}
     };
     timer=setTimeout(()=>finish(false),timeoutMs);
@@ -105,8 +123,8 @@ export function prefetchNeuralPack(id,{navigator:nav=globalThis.navigator,Channe
         if(!registration&&!done)return workers.register(swUrl.href,{updateViaCache:'none'});
       }).then(send,()=>{});
     }
-  }).finally(()=>pendingPrefetch.delete(id));
-  pendingPrefetch.set(id,task);
+  }).finally(()=>pendingPrefetch.delete(key));
+  pendingPrefetch.set(key,task);
   return task;
 }
 function normalized(text){

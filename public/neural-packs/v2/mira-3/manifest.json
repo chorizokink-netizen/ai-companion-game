@@ -1,0 +1,394 @@
+{
+  "version": 2,
+  "portraitId": "mira-3",
+  "actor": "mira",
+  "width": 720,
+  "height": 1280,
+  "assets": {
+    "listen": {
+      "file": "state-listen.mp4",
+      "bytes": 349314,
+      "sha256": "eeb7d0fc8de29180b04370471596bab93ca110f0600cb60b0cd548cc36a4f893",
+      "durationMs": 3840,
+      "voiced": false
+    },
+    "think": {
+      "file": "state-think.mp4",
+      "bytes": 205830,
+      "sha256": "66db56d532d8e4ff28e1cbeb0d23655e9f6b3af5a64ead04923d5dd2eb4eb5ac",
+      "durationMs": 2240,
+      "voiced": false
+    },
+    "smile": {
+      "file": "state-smile.mp4",
+      "bytes": 191454,
+      "sha256": "a101f9f70d8b27fa6db5a5f41ce4d6414625d9f1561ef4f1d1e08e5ab65b7e79",
+      "durationMs": 2040,
+      "voiced": false
+    },
+    "empathy": {
+      "file": "state-empathy.mp4",
+      "bytes": 206669,
+      "sha256": "46a5c71077e521f95dd98ae4ac730c8d599366f708675052d5c872997010cbd9",
+      "durationMs": 2240,
+      "voiced": false
+    },
+    "greet": {
+      "file": "state-greet.mp4",
+      "bytes": 140481,
+      "sha256": "57bb759f54939f2ff3f03d2bc1271bc2e29b0782ea2b0ae7fcfc3c270d5fb723",
+      "durationMs": 1800,
+      "voiced": false
+    },
+    "farewell": {
+      "file": "state-farewell.mp4",
+      "bytes": 154347,
+      "sha256": "ea7ae41a11211638a1e2d8661499bfc889df34e37999fe7a14ccd91941078fcd",
+      "durationMs": 1960,
+      "voiced": false
+    }
+  },
+  "phrases": [
+    {
+      "file": "say-hello.mp4",
+      "bytes": 74304,
+      "sha256": "0d61ae0cd7b30a020f6013accc8cc221000e2e535ce77f850d2d1e5d10ddd7cd",
+      "durationMs": 920,
+      "voiced": true,
+      "id": "hello",
+      "text": "Привіт!",
+      "tags": [
+        "greet",
+        "вітання",
+        "привіт"
+      ]
+    },
+    {
+      "file": "say-hi.mp4",
+      "bytes": 134243,
+      "sha256": "708011073413354d12945779b2ddf511252ce0b49acd3e3e8262acbbf19b5899",
+      "durationMs": 1240,
+      "voiced": true,
+      "id": "hi",
+      "text": "Вітаю!",
+      "tags": [
+        "greet",
+        "вітання",
+        "вітаю"
+      ]
+    },
+    {
+      "file": "say-aha.mp4",
+      "bytes": 73124,
+      "sha256": "a43b7d1dd7c5f496f3afe737fa94be7e18b1a0a9b58d57ddd9ecd1fa6f3663e3",
+      "durationMs": 840,
+      "voiced": true,
+      "id": "aha",
+      "text": "Ага.",
+      "tags": [
+        "ack",
+        "підтвердження",
+        "ага",
+        "угу"
+      ]
+    },
+    {
+      "file": "say-yes.mp4",
+      "bytes": 75063,
+      "sha256": "0dc89bb3ecef83920cb48338ca99f8b4815746ce2512cfd0fee2c8a7409021de",
+      "durationMs": 840,
+      "voiced": true,
+      "id": "yes",
+      "text": "Так.",
+      "tags": [
+        "agree",
+        "згода",
+        "так"
+      ]
+    },
+    {
+      "file": "say-no.mp4",
+      "bytes": 72387,
+      "sha256": "0a777499eda51aceee366c9d445bc31a075e530aa36cb100adc3e73960216959",
+      "durationMs": 880,
+      "voiced": true,
+      "id": "no",
+      "text": "Ні.",
+      "tags": [
+        "disagree",
+        "незгода",
+        "ні"
+      ]
+    },
+    {
+      "file": "say-understand.mp4",
+      "bytes": 133022,
+      "sha256": "5311399b4515cb60d067d5aa73c2c6249b33b9b49b9c665876b230c94ba40b7f",
+      "durationMs": 1200,
+      "voiced": true,
+      "id": "understand",
+      "text": "Розумію.",
+      "tags": [
+        "ack",
+        "empathy",
+        "розуміння",
+        "розумію"
+      ]
+    },
+    {
+      "file": "say-listening.mp4",
+      "bytes": 136895,
+      "sha256": "6ccef51570863b371c4110e089d5d95e37e632e4100a8c77a6a944912fb6a461",
+      "durationMs": 1320,
+      "voiced": true,
+      "id": "listening",
+      "text": "Я слухаю.",
+      "tags": [
+        "ack",
+        "увага",
+        "слухаю"
+      ]
+    },
+    {
+      "file": "say-how-are-you.mp4",
+      "bytes": 129806,
+      "sha256": "c86b0fb5c6a1a20e88b89f8a76f20de94783a35716e3e8cfc4024144b89f8df7",
+      "durationMs": 1200,
+      "voiced": true,
+      "id": "how-are-you",
+      "text": "Як ти?",
+      "tags": [
+        "question",
+        "самопочуття",
+        "як",
+        "почуваєшся"
+      ]
+    },
+    {
+      "file": "say-how-day.mp4",
+      "bytes": 140053,
+      "sha256": "f785532d8cc2e9a18f686a2b1dc2aa45768b8d7d2238d2d0f50f085de34d08be",
+      "durationMs": 1480,
+      "voiced": true,
+      "id": "how-day",
+      "text": "Як минув день?",
+      "tags": [
+        "question",
+        "день",
+        "минув"
+      ]
+    },
+    {
+      "file": "say-thank-you.mp4",
+      "bytes": 121903,
+      "sha256": "68660680a690a413504a2ffe4aa1e1b3af1358702ada6c0aeedb57aa4e22869d",
+      "durationMs": 1080,
+      "voiced": true,
+      "id": "thank-you",
+      "text": "Дякую.",
+      "tags": [
+        "ack",
+        "подяка",
+        "дякую",
+        "спасибі"
+      ]
+    },
+    {
+      "file": "say-please.mp4",
+      "bytes": 129339,
+      "sha256": "d876bb87c223ffcc321c5ce1abb6498117e1cf17ee0bbfbf8dfe95257fb4139a",
+      "durationMs": 1160,
+      "voiced": true,
+      "id": "please",
+      "text": "Будь ласка.",
+      "tags": [
+        "ack",
+        "ввічливість",
+        "будь",
+        "ласка"
+      ]
+    },
+    {
+      "file": "say-okay.mp4",
+      "bytes": 122129,
+      "sha256": "010b870b9d3b9bc6b72e4811d3254c7beb64813dd2ac0dd1c57b4c6e51840b95",
+      "durationMs": 1080,
+      "voiced": true,
+      "id": "okay",
+      "text": "Гаразд.",
+      "tags": [
+        "agree",
+        "згода",
+        "гаразд",
+        "окей",
+        "добре"
+      ]
+    },
+    {
+      "file": "say-of-course.mp4",
+      "bytes": 129259,
+      "sha256": "dd2a1bccfecc07e3fd6768a6c1aa7e656a971d66bf08d2bb1bb84468488e3d66",
+      "durationMs": 1200,
+      "voiced": true,
+      "id": "of-course",
+      "text": "Звісно.",
+      "tags": [
+        "agree",
+        "згода",
+        "звісно",
+        "авжеж"
+      ]
+    },
+    {
+      "file": "say-good.mp4",
+      "bytes": 73972,
+      "sha256": "f2b8602ddbec3dc757bc09eedc2a5d0794b2d890cc23fa342309c2db9d730196",
+      "durationMs": 960,
+      "voiced": true,
+      "id": "good",
+      "text": "Добре.",
+      "tags": [
+        "agree",
+        "згода",
+        "добре"
+      ]
+    },
+    {
+      "file": "say-great.mp4",
+      "bytes": 122705,
+      "sha256": "ff0e03f32766c3f483478655a39a785d5eb61598b2709cf97dccdc6f8c365603",
+      "durationMs": 1120,
+      "voiced": true,
+      "id": "great",
+      "text": "Чудово!",
+      "tags": [
+        "positive",
+        "радість",
+        "чудово",
+        "супер",
+        "клас"
+      ]
+    },
+    {
+      "file": "say-sorry.mp4",
+      "bytes": 139014,
+      "sha256": "d12801d9387ed23135a26c188dcabc049af52c7daf420a2c9a6770998d63eb57",
+      "durationMs": 1440,
+      "voiced": true,
+      "id": "sorry",
+      "text": "Мені шкода.",
+      "tags": [
+        "empathy",
+        "співчуття",
+        "шкода"
+      ]
+    },
+    {
+      "file": "say-hard-day.mp4",
+      "bytes": 142923,
+      "sha256": "984653ebe420d6c96b2f3246f3b096089821c9f7cf0d1ea89031455603b81a3d",
+      "durationMs": 1640,
+      "voiced": true,
+      "id": "hard-day",
+      "text": "Це був важкий день.",
+      "tags": [
+        "empathy",
+        "співчуття",
+        "важкий",
+        "день"
+      ]
+    },
+    {
+      "file": "say-together.mp4",
+      "bytes": 152207,
+      "sha256": "ce3068a7fb3273ae7aa665b0096fafebf14177794ac35884fd7e57c4e076d32d",
+      "durationMs": 1760,
+      "voiced": true,
+      "id": "together",
+      "text": "Можемо поговорити.",
+      "tags": [
+        "empathy",
+        "увага",
+        "поговорити"
+      ]
+    },
+    {
+      "file": "say-see-you.mp4",
+      "bytes": 137073,
+      "sha256": "31e75156350ee1f66aabe6e14b66c344e3394b228b183c0fcb5b36b6bebee7e9",
+      "durationMs": 1480,
+      "voiced": true,
+      "id": "see-you",
+      "text": "До зустрічі!",
+      "tags": [
+        "farewell",
+        "прощання",
+        "зустрічі",
+        "побачення"
+      ]
+    },
+    {
+      "file": "say-bye.mp4",
+      "bytes": 119727,
+      "sha256": "b1aeadd124908e86213a74130e9836d713e99b5d66165083c7b9a87103546a81",
+      "durationMs": 1040,
+      "voiced": true,
+      "id": "bye",
+      "text": "Бувай!",
+      "tags": [
+        "farewell",
+        "прощання",
+        "бувай",
+        "па"
+      ]
+    },
+    {
+      "file": "say-good-night.mp4",
+      "bytes": 136651,
+      "sha256": "c4e4dd05c6205a41ca3d2c27200520d26b6e8378c954306d60e561236183035a",
+      "durationMs": 1360,
+      "voiced": true,
+      "id": "good-night",
+      "text": "На добраніч.",
+      "tags": [
+        "farewell",
+        "night",
+        "ніч",
+        "добраніч"
+      ]
+    },
+    {
+      "file": "say-intro-day.mp4",
+      "bytes": 261527,
+      "sha256": "703228cd0ba83e93ddd4023c07bc1675cb22f6033b7ad231243eff47768cb24e",
+      "durationMs": 2840,
+      "voiced": true,
+      "id": "intro-day",
+      "text": "Привіт! Як до тебе звертатися?",
+      "tags": [
+        "greet",
+        "question",
+        "вітання",
+        "знайомство",
+        "імʼя"
+      ]
+    },
+    {
+      "file": "say-intro-night.mp4",
+      "bytes": 342589,
+      "sha256": "1a31234c29842e8199e851df18b080199680429368af756ed108cd4cb4567929",
+      "durationMs": 3280,
+      "voiced": true,
+      "id": "intro-night",
+      "text": "Не спиться? Як до тебе звертатися?",
+      "tags": [
+        "greet",
+        "night",
+        "question",
+        "ніч",
+        "знайомство",
+        "імʼя"
+      ]
+    }
+  ]
+}

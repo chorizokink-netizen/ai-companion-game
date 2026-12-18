@@ -1,0 +1,173 @@
+{
+  "method": "paired exact decoded PTS, SD displayed with Lanczos; one source crop per pair, no edits; optical flow estimated on source SD, 30 consecutive center frames, both high-frequency residuals sampled in same 2x crop",
+  "samples": [
+    {
+      "portraitId": "mira-1",
+      "roi": "eyes",
+      "clip": "listen",
+      "frame": 44,
+      "seconds": 1.76,
+      "sdLanczosEdgeRms": 3.578,
+      "hdEdgeRms": 5.46,
+      "motionCompensatedHighPassResidual": {
+        "sdLanczosP95": 0.452,
+        "hdP95": 0.585,
+        "frames": 30
+      }
+    },
+    {
+      "portraitId": "mira-1",
+      "roi": "mouth",
+      "clip": "intro-day",
+      "frame": 27,
+      "seconds": 1.08,
+      "sdLanczosEdgeRms": 3.78,
+      "hdEdgeRms": 5.885,
+      "motionCompensatedHighPassResidual": {
+        "sdLanczosP95": 0.612,
+        "hdP95": 0.707,
+        "frames": 30
+      }
+    },
+    {
+      "portraitId": "mira-2",
+      "roi": "eyes",
+      "clip": "listen",
+      "frame": 48,
+      "seconds": 1.92,
+      "sdLanczosEdgeRms": 4.369,
+      "hdEdgeRms": 6.419,
+      "motionCompensatedHighPassResidual": {
+        "sdLanczosP95": 0.521,
+        "hdP95": 0.653,
+        "frames": 30
+      }
+    },
+    {
+      "portraitId": "mira-2",
+      "roi": "mouth",
+      "clip": "intro-day",
+      "frame": 27,
+      "seconds": 1.08,
+      "sdLanczosEdgeRms": 4.019,
+      "hdEdgeRms": 5.749,
+      "motionCompensatedHighPassResidual": {
+        "sdLanczosP95": 0.664,
+        "hdP95": 0.751,
+        "frames": 30
+      }
+    },
+    {
+      "portraitId": "mira-3",
+      "roi": "eyes",
+      "clip": "listen",
+      "frame": 44,
+      "seconds": 1.76,
+      "sdLanczosEdgeRms": 3.693,
+      "hdEdgeRms": 5.524,
+      "motionCompensatedHighPassResidual": {
+        "sdLanczosP95": 0.469,
+        "hdP95": 0.565,
+        "frames": 30
+      }
+    },
+    {
+      "portraitId": "mira-3",
+      "roi": "mouth",
+      "clip": "intro-day",
+      "frame": 49,
+      "seconds": 1.96,
+      "sdLanczosEdgeRms": 3.996,
+      "hdEdgeRms": 5.986,
+      "motionCompensatedHighPassResidual": {
+        "sdLanczosP95": 0.655,
+        "hdP95": 0.769,
+        "frames": 30
+      }
+    },
+    {
+      "portraitId": "marko-1",
+      "roi": "eyes",
+      "clip": "listen",
+      "frame": 42,
+      "seconds": 1.68,
+      "sdLanczosEdgeRms": 3.831,
+      "hdEdgeRms": 5.854,
+      "motionCompensatedHighPassResidual": {
+        "sdLanczosP95": 0.494,
+        "hdP95": 0.611,
+        "frames": 30
+      }
+    },
+    {
+      "portraitId": "marko-1",
+      "roi": "mouth",
+      "clip": "intro-day",
+      "frame": 35,
+      "seconds": 1.4,
+      "sdLanczosEdgeRms": 4.184,
+      "hdEdgeRms": 6.155,
+      "motionCompensatedHighPassResidual": {
+        "sdLanczosP95": 0.788,
+        "hdP95": 0.885,
+        "frames": 30
+      }
+    },
+    {
+      "portraitId": "marko-2",
+      "roi": "eyes",
+      "clip": "listen",
+      "frame": 46,
+      "seconds": 1.84,
+      "sdLanczosEdgeRms": 4.05,
+      "hdEdgeRms": 6.25,
+      "motionCompensatedHighPassResidual": {
+        "sdLanczosP95": 0.525,
+        "hdP95": 0.642,
+        "frames": 30
+      }
+    },
+    {
+      "portraitId": "marko-2",
+      "roi": "mouth",
+      "clip": "intro-day",
+      "frame": 35,
+      "seconds": 1.4,
+      "sdLanczosEdgeRms": 4.434,
+      "hdEdgeRms": 6.487,
+      "motionCompensatedHighPassResidual": {
+        "sdLanczosP95": 0.786,
+        "hdP95": 0.878,
+        "frames": 30
+      }
+    },
+    {
+      "portraitId": "marko-3",
+      "roi": "eyes",
+      "clip": "listen",
+      "frame": 48,
+      "seconds": 1.92,
+      "sdLanczosEdgeRms": 3.717,
+      "hdEdgeRms": 5.95,
+      "motionCompensatedHighPassResidual": {
+        "sdLanczosP95": 0.469,
+        "hdP95": 0.619,
+        "frames": 30
+      }
+    },
+    {
+      "portraitId": "marko-3",
+      "roi": "mouth",
+      "clip": "intro-day",
+      "frame": 35,
+      "seconds": 1.4,
+      "sdLanczosEdgeRms": 3.952,
+      "hdEdgeRms": 6.336,
+      "motionCompensatedHighPassResidual": {
+        "sdLanczosP95": 0.776,
+        "hdP95": 0.922,
+        "frames": 30
+      }
+    }
+  ]
+}

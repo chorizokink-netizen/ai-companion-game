@@ -1,28 +1,29 @@
 /* Inlined into the classic service worker; not a separate network dependency. */
-const neuralPackPath='neural-packs/v1/';
+const neuralPackPath=version=>'neural-packs/v'+version+'/';
 const neuralCachePrefix='tykho-neural-pack:'+root.pathname+':';
-const neuralPackLimit=10*1024*1024;
+const neuralPackLimit=version=>version===2?8_000_000:10*1024*1024;
 const neuralClipLimit=2*1024*1024;
 const neuralManifestLimit=48*1024;
 const neuralCacheSlots=2;
 const neuralStates=['listen','think','greet','smile','empathy','farewell'];
 const neuralPackId=/^(?:mira|marko)-[1-3]$/;
-const neuralPackCatalog=release.neuralPackHashes??{};
-const neuralCacheName=id=>neuralCachePrefix+'v1:'+id+':'+neuralPackCatalog[id];
-const neuralAllowed=id=>neuralPackId.test(id)&&Object.hasOwn(neuralPackCatalog,id);
-const neuralPath=(id,file)=>absolute(neuralPackPath+id+'/'+file);
+const neuralPackCatalog=version=>version===1?(release.neuralPackHashes??{}):(release.neuralPackHashesV2??{});
+const neuralCacheName=(id,version=1)=>neuralCachePrefix+'v'+version+':'+id+':'+neuralPackCatalog(version)[id];
+const neuralAllowed=(id,version=1)=>[1,2].includes(version)&&typeof id==='string'&&neuralPackId.test(id)&&Object.hasOwn(neuralPackCatalog(version),id);
+const neuralPath=(id,file,version=1)=>absolute(neuralPackPath(version)+id+'/'+file);
+const neuralCompleteKey=id=>neuralPath(id,'__verified__',2);
 const neuralJobs=new Map(), neuralClipJobs=new Map();
 let neuralTail=Promise.resolve();
 
-function validateNeuralManifest(data,id){
-  const actor=id.startsWith('mira-')?'mira':'mark';
-  if(data?.version!==1||data.portraitId!==id||data.actor!==actor||
-     !((data.width===360&&data.height===640)||(data.width===720&&data.height===1280))||
+function validateNeuralManifest(data,id,version=1,manifestBytes=0){
+  const actor=id.startsWith('mira-')?'mira':'mark', [width,height]=version===2?[720,1280]:[360,640];
+  if(data?.version!==version||data.portraitId!==id||data.actor!==actor||
+     data.width!==width||data.height!==height||
      !Array.isArray(data.phrases)||data.phrases.length<20||data.phrases.length>30||
      !data.assets||Object.keys(data.assets).length!==neuralStates.length)
     throw Error('Unsupported portrait pack manifest');
   const files=new Set(), phraseIds=new Set();
-  let total=0;
+  let total=version===2?manifestBytes:0;
   const entries=[...neuralStates.map(state=>data.assets[state]),...data.phrases];
   for(const [index,entry] of entries.entries()){
     if(!entry||!/^[-a-z0-9]{1,48}\.mp4$/.test(entry.file??'')||files.has(entry.file)||
@@ -30,7 +31,7 @@ function validateNeuralManifest(data,id){
        !/^[a-f0-9]{64}$/.test(entry.sha256??''))throw Error('Invalid portrait pack clip');
     files.add(entry.file);
     total+=entry.bytes;
-    if(total>neuralPackLimit)throw Error('Portrait pack exceeds memory budget');
+    if(total>neuralPackLimit(version))throw Error('Portrait pack exceeds memory budget');
     if(index>=neuralStates.length){
       if(!/^[-a-z0-9]{1,48}$/.test(entry.id??'')||phraseIds.has(entry.id)||
          typeof entry.text!=='string'||!entry.text.trim()||entry.text.length>180||
@@ -67,31 +68,49 @@ async function verifiedNeuralBytes(url,{limit,hash,size,signal,mime}){
   return bytes;
 }
 
-async function trimNeuralPackCaches(keep){
-  const known=new Set(Object.keys(neuralPackCatalog).filter(neuralAllowed).map(neuralCacheName));
+async function trimNeuralPackCaches(keep,sdSibling){
+  const known=new Map([1,2].flatMap(version=>Object.keys(neuralPackCatalog(version))
+    .filter(id=>neuralAllowed(id,version)).map(id=>[neuralCacheName(id,version),{id,version}])));
   const others=[];
   for(const key of await caches.keys()){
     if(!key.startsWith(neuralCachePrefix)||key===keep)continue;
-    if(!known.has(key))await caches.delete(key);
-    else others.push(key);
+    const record=known.get(key);
+    if(!record){await caches.delete(key);continue;}
+    if(record.version===2){
+      const cache=await caches.open(key);
+      if(!await cache.match(neuralCompleteKey(record.id))){await caches.delete(key);continue;}
+    }
+    others.push(key);
   }
-  if(keep)while(others.length>=neuralCacheSlots)await caches.delete(others.shift());
+  // The staged pack is not an eviction trigger. Keep the matching SD safety net
+  // if its HD replacement is sound but a particular device cannot decode it.
+  if(sdSibling&&others.includes(sdSibling)){
+    others.splice(others.indexOf(sdSibling),1);
+    others.push(sdSibling);
+  }
+  while(others.length>neuralCacheSlots-(keep?1:0))await caches.delete(others.shift());
 }
 
-async function fillNeuralPack(id){
-  const cacheKey=neuralCacheName(id), cached=await caches.has(cacheKey);
-  if(!cached)await trimNeuralPackCaches(cacheKey);
+async function fillNeuralPack(id,version=1){
+  const cacheKey=neuralCacheName(id,version);
   const cache=await caches.open(cacheKey);
-  const manifestUrl=neuralPath(id,'manifest.json');
+  const manifestUrl=neuralPath(id,'manifest.json',version);
+  const commit=async()=>{
+    if(version===2)await cache.put(neuralCompleteKey(id),new Response('1'));
+    const sibling=version===2&&neuralAllowed(id,1)?neuralCacheName(id,1):null;
+    await trimNeuralPackCaches(cacheKey,sibling);
+  };
   const complete=await cache.match(manifestUrl);
   const signal=AbortSignal.timeout(90_000);
   const bytes=complete?new Uint8Array(await complete.arrayBuffer()):await verifiedNeuralBytes(manifestUrl,{
-    limit:neuralManifestLimit,hash:neuralPackCatalog[id],signal,mime:/^(?:application\/json|text\/plain)\b/i
+    limit:neuralManifestLimit,hash:neuralPackCatalog(version)[id],signal,mime:/^(?:application\/json|text\/plain)\b/i
   });
-  const {entries,total}=validateNeuralManifest(JSON.parse(new TextDecoder().decode(bytes)),id);
+  const {entries,total}=validateNeuralManifest(JSON.parse(new TextDecoder().decode(bytes)),id,version,bytes.byteLength);
   const existing=new Set((await cache.keys()).map(request=>request.url));
-  if(complete&&entries.every(entry=>existing.has(neuralPath(id,entry.file))))
+  if(complete&&entries.every(entry=>existing.has(neuralPath(id,entry.file,version)))){
+    if(version===2&&!existing.has(neuralCompleteKey(id)))await commit();
     return {ok:true,bytes:total,alreadyCached:true};
+  }
   // Keep the manifest offline once parsed. It lets a caller use a verified
   // listening clip while the remaining pack is still warming.
   if(!complete)await cache.put(manifestUrl,new Response(bytes,{
@@ -102,7 +121,7 @@ async function fillNeuralPack(id){
   let index=0;
   const fill=async()=>{
     for(let i;(i=index++)<entries.length;){
-      const {file,bytes:size,sha256}=entries[i],url=neuralPath(id,file);
+      const {file,bytes:size,sha256}=entries[i],url=neuralPath(id,file,version);
       if(existing.has(url))continue;
       const task=(async()=>{
         const body=await verifiedNeuralBytes(url,{limit:size,size,hash:sha256,signal,mime:/^video\/mp4\b/i});
@@ -117,15 +136,33 @@ async function fillNeuralPack(id){
   };
   const fills=await Promise.allSettled([fill(),fill()]);
   if(fills.some(result=>result.status==='rejected'))throw Error('Portrait pack download incomplete');
+  await commit();
   return {ok:true,bytes:total,alreadyCached:false};
 }
 
-function queueNeuralPack(id){
-  if(neuralJobs.has(id))return neuralJobs.get(id);
-  const next=neuralTail.then(()=>fillNeuralPack(id)).catch(()=>({ok:false,bytes:0,error:'unavailable'}))
-    .finally(()=>neuralJobs.delete(id));
+function queueNeuralPack(id,version=1){
+  // Backward clients used one argument. Accept only the two actual path versions.
+  if(!neuralAllowed(id,version))return Promise.resolve({ok:false,bytes:0,error:'unsupported'});
+  const cacheKey=neuralCacheName(id,version);
+  if(neuralJobs.has(cacheKey))return neuralJobs.get(cacheKey);
+  const next=neuralTail.then(async()=>{
+    try{return await fillNeuralPack(id,version)}
+    catch{
+      // Failed HD never evicts a verified v1 or becomes an upgrade target.
+      // A partial legacy v1 remains resumable only when it fits the old slot cap.
+      try{
+        const keys=(await caches.keys()).filter(key=>key.startsWith(neuralCachePrefix));
+        if(version===1&&keys.length>neuralCacheSlots)await caches.delete(cacheKey);
+        if(version===2&&await caches.has(cacheKey)){
+          const cache=await caches.open(cacheKey);
+          if(!await cache.match(neuralCompleteKey(id)))await caches.delete(cacheKey);
+        }
+      }catch{/* Quota and cache backend errors are recoverable online. */}
+      return {ok:false,bytes:0,error:'unavailable'};
+    }
+  }).finally(()=>neuralJobs.delete(cacheKey));
   neuralTail=next;
-  neuralJobs.set(id,next);
+  neuralJobs.set(cacheKey,next);
   return next;
 }
 
@@ -139,12 +176,12 @@ function neuralRange(value,length){
   return [a,Math.min(length-1,b??length-1)];
 }
 
-async function neuralCachedResponse(request,id){
+async function neuralCachedResponse(request,id,version=1){
   try{
     const pending=neuralClipJobs.get(request.url);
     if(pending)await pending.catch(()=>{});
-    if(await caches.has(neuralCacheName(id))){
-      const cache=await caches.open(neuralCacheName(id));
+    if(await caches.has(neuralCacheName(id,version))){
+      const cache=await caches.open(neuralCacheName(id,version));
       const hit=await cache.match(request.url);
       if(hit){
         const range=request.headers.get('range');
