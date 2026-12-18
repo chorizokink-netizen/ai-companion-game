@@ -1,0 +1,61 @@
+{
+  "gates": "passed",
+  "results": [
+    {
+      "engine": "chromium",
+      "before": {
+        "n": 50,
+        "p50": 234.5,
+        "p95": 1907.199999999255,
+        "max": 2412.0999999996275,
+        "notMeasured": 0
+      },
+      "after": {
+        "n": 50,
+        "p50": 162.5,
+        "p95": 171.80000000074506,
+        "max": 171.90000000037253,
+        "notMeasured": 0
+      },
+      "full": {
+        "n": 50,
+        "p50": 219.39999999850988,
+        "p95": 238.80000000074506,
+        "max": 247.09999999962747,
+        "notMeasured": 0
+      },
+      "cycles": 18,
+      "cyclesWithin300": 18,
+      "longestReactionToSpeech": 2140.7999999988824,
+      "longestSpeechToListen": 1391.800000000745
+    },
+    {
+      "engine": "webkit",
+      "before": {
+        "n": 50,
+        "p50": 850,
+        "p95": null,
+        "max": null,
+        "notMeasured": 10
+      },
+      "after": {
+        "n": 50,
+        "p50": 173,
+        "p95": 225,
+        "max": 357,
+        "notMeasured": 0
+      },
+      "full": {
+        "n": 50,
+        "p50": 274,
+        "p95": 451,
+        "max": 554,
+        "notMeasured": 0
+      },
+      "cycles": 18,
+      "cyclesWithin300": 17,
+      "longestReactionToSpeech": 2271,
+      "longestSpeechToListen": 1546
+    }
+  ]
+}

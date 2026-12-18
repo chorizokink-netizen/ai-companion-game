@@ -1,0 +1,150 @@
+{
+  "tests": 18,
+  "engine": "WPE WebKit 26.5, Playwright iPhone 13 profile",
+  "samples": [
+    {
+      "portrait": "marko-1",
+      "reactionMs": 164,
+      "reactionToSpeechMs": 2239,
+      "speechToListenMs": 1123,
+      "speakFrameMs": 203,
+      "resumeFrameMs": 57
+    },
+    {
+      "portrait": "marko-1",
+      "reactionMs": 237,
+      "reactionToSpeechMs": 2091,
+      "speechToListenMs": 1380,
+      "speakFrameMs": 85,
+      "resumeFrameMs": 51
+    },
+    {
+      "portrait": "marko-1",
+      "reactionMs": 171,
+      "reactionToSpeechMs": 2142,
+      "speechToListenMs": 1291,
+      "speakFrameMs": 113,
+      "resumeFrameMs": 33
+    },
+    {
+      "portrait": "marko-2",
+      "reactionMs": 215,
+      "reactionToSpeechMs": 2167,
+      "speechToListenMs": 1011,
+      "speakFrameMs": 163,
+      "resumeFrameMs": 46
+    },
+    {
+      "portrait": "marko-2",
+      "reactionMs": 158,
+      "reactionToSpeechMs": 2186,
+      "speechToListenMs": 1241,
+      "speakFrameMs": 144,
+      "resumeFrameMs": 94
+    },
+    {
+      "portrait": "marko-2",
+      "reactionMs": 224,
+      "reactionToSpeechMs": 2134,
+      "speechToListenMs": 1205,
+      "speakFrameMs": 137,
+      "resumeFrameMs": 62
+    },
+    {
+      "portrait": "marko-3",
+      "reactionMs": 155,
+      "reactionToSpeechMs": 2231,
+      "speechToListenMs": 1258,
+      "speakFrameMs": 196,
+      "resumeFrameMs": 43
+    },
+    {
+      "portrait": "marko-3",
+      "reactionMs": 242,
+      "reactionToSpeechMs": 2112,
+      "speechToListenMs": 1546,
+      "speakFrameMs": 97,
+      "resumeFrameMs": 60
+    },
+    {
+      "portrait": "marko-3",
+      "reactionMs": 449,
+      "reactionToSpeechMs": 2116,
+      "speechToListenMs": 1496,
+      "speakFrameMs": 185,
+      "resumeFrameMs": 27
+    },
+    {
+      "portrait": "mira-1",
+      "reactionMs": 159,
+      "reactionToSpeechMs": 2187,
+      "speechToListenMs": 888,
+      "speakFrameMs": 150,
+      "resumeFrameMs": 26
+    },
+    {
+      "portrait": "mira-1",
+      "reactionMs": 186,
+      "reactionToSpeechMs": 2271,
+      "speechToListenMs": 1184,
+      "speakFrameMs": 249,
+      "resumeFrameMs": 89
+    },
+    {
+      "portrait": "mira-1",
+      "reactionMs": 154,
+      "reactionToSpeechMs": 2171,
+      "speechToListenMs": 1124,
+      "speakFrameMs": 117,
+      "resumeFrameMs": 44
+    },
+    {
+      "portrait": "mira-2",
+      "reactionMs": 185,
+      "reactionToSpeechMs": 2225,
+      "speechToListenMs": 813,
+      "speakFrameMs": 196,
+      "resumeFrameMs": 35
+    },
+    {
+      "portrait": "mira-2",
+      "reactionMs": 164,
+      "reactionToSpeechMs": 2145,
+      "speechToListenMs": 1045,
+      "speakFrameMs": 115,
+      "resumeFrameMs": 30
+    },
+    {
+      "portrait": "mira-2",
+      "reactionMs": 190,
+      "reactionToSpeechMs": 2083,
+      "speechToListenMs": 1052,
+      "speakFrameMs": 78,
+      "resumeFrameMs": 38
+    },
+    {
+      "portrait": "mira-3",
+      "reactionMs": 162,
+      "reactionToSpeechMs": 2205,
+      "speechToListenMs": 1121,
+      "speakFrameMs": 164,
+      "resumeFrameMs": 54
+    },
+    {
+      "portrait": "mira-3",
+      "reactionMs": 221,
+      "reactionToSpeechMs": 2218,
+      "speechToListenMs": 1233,
+      "speakFrameMs": 211,
+      "resumeFrameMs": 47
+    },
+    {
+      "portrait": "mira-3",
+      "reactionMs": 177,
+      "reactionToSpeechMs": 2107,
+      "speechToListenMs": 1285,
+      "speakFrameMs": 85,
+      "resumeFrameMs": 45
+    }
+  ]
+}

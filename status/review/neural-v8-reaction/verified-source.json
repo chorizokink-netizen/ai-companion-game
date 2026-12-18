@@ -1,0 +1,13 @@
+{
+  "base": "6dae541e73c0f55dd330844d30f08a724a2a3779",
+  "sha256": {
+    "src/ai/neural-idle-compositor.mjs": "abb2d412609016188bb003856addcd5efc8ae9a1f3e908f19974b2a4ce3dd65e",
+    "src/ai/neural-idle-motion.mjs": "b50d3441a6a77cdcfaddee68ec0fb7d5ef4785a3c16dfda194c8a57ce9b2ef5e",
+    "src/ai/neural-idle-state-player.mjs": "b705831744ae945f566e4e19801f91b2a7a5f2e1930fe8dc8aba6bb1b1faacf7",
+    "src/ai/neural-idle-reaction-primer.mjs": "326cd264cb9ef0f83e1e450c6ce915e572e067e48320ce94b8e7aee350abc0b8",
+    "src/ai/neural-idle-reaction-layers.mjs": "d09f5201cd101e5b1c819dda594d45b174d8f119365054728571dbf764c106a1",
+    "status/review/neural-v7-idle/preview.mjs": "c0b230717d067a0c80cb699ae960052180f57f217b41c632b76219b3f24f5a20",
+    "status/review/neural-v7-idle/run.mjs": "8389c7f8b825ab2e6fb08d094e07858d182a53f3e6f286e583d7c248e6dd72af",
+    "status/review/neural-v7-idle/anchors.json": "21ac294b958d33e4a59c265b1ba51954912b8124508b774a34fb9f3ebf3b2c72"
+  }
+}
