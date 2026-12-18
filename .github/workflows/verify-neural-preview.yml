@@ -1,0 +1,15 @@
+name: Verify neural preview
+on:
+  push:
+    branches: [neural-preview]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ hashFiles('scripts/build-neural-preview.mjs') != '' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: node --version
