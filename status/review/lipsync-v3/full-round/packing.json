@@ -1,0 +1,50 @@
+[
+  {
+    "portrait": "marko-1",
+    "bytes": 10419175,
+    "speechClips": 53,
+    "targetVideoBps": 296000,
+    "exactAac": true,
+    "probe": false
+  },
+  {
+    "portrait": "marko-2",
+    "bytes": 10407776,
+    "speechClips": 53,
+    "targetVideoBps": 312000,
+    "exactAac": true,
+    "probe": false
+  },
+  {
+    "portrait": "marko-3",
+    "bytes": 10319914,
+    "speechClips": 53,
+    "targetVideoBps": 276000,
+    "exactAac": true,
+    "probe": false
+  },
+  {
+    "portrait": "mira-1",
+    "bytes": 10305342,
+    "speechClips": 53,
+    "targetVideoBps": 424000,
+    "exactAac": true,
+    "probe": false
+  },
+  {
+    "portrait": "mira-2",
+    "bytes": 10235380,
+    "speechClips": 53,
+    "targetVideoBps": 454000,
+    "exactAac": true,
+    "probe": false
+  },
+  {
+    "portrait": "mira-3",
+    "bytes": 10073531,
+    "speechClips": 53,
+    "targetVideoBps": 414000,
+    "exactAac": true,
+    "probe": false
+  }
+]

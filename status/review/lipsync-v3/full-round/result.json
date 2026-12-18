@@ -1,0 +1,180 @@
+{
+  "earlierVerified": 106,
+  "separatelyRendered": 212,
+  "packs": [
+    {
+      "portrait": "marko-1",
+      "bytes": 10419175,
+      "speechClips": 53,
+      "targetVideoBps": 296000,
+      "exactAac": true,
+      "probe": false
+    },
+    {
+      "portrait": "marko-2",
+      "bytes": 10407776,
+      "speechClips": 53,
+      "targetVideoBps": 312000,
+      "exactAac": true,
+      "probe": false
+    },
+    {
+      "portrait": "marko-3",
+      "bytes": 10319914,
+      "speechClips": 53,
+      "targetVideoBps": 276000,
+      "exactAac": true,
+      "probe": false
+    },
+    {
+      "portrait": "mira-1",
+      "bytes": 10305342,
+      "speechClips": 53,
+      "targetVideoBps": 424000,
+      "exactAac": true,
+      "probe": false
+    },
+    {
+      "portrait": "mira-2",
+      "bytes": 10235380,
+      "speechClips": 53,
+      "targetVideoBps": 454000,
+      "exactAac": true,
+      "probe": false
+    },
+    {
+      "portrait": "mira-3",
+      "bytes": 10073531,
+      "speechClips": 53,
+      "targetVideoBps": 414000,
+      "exactAac": true,
+      "probe": false
+    }
+  ],
+  "audit": {
+    "current": {
+      "evaluated": 318,
+      "expected": 318,
+      "matches": 1640,
+      "events": 3480,
+      "byPhone": {
+        "п": {
+          "match": 146,
+          "n": 252
+        },
+        "а": {
+          "match": 866,
+          "n": 1068
+        },
+        "у": {
+          "match": 112,
+          "n": 549
+        },
+        "о": {
+          "match": 198,
+          "n": 1026
+        },
+        "м": {
+          "match": 162,
+          "n": 327
+        },
+        "б": {
+          "match": 156,
+          "n": 258
+        }
+      },
+      "byPortrait": {
+        "mira-1": {
+          "match": 206,
+          "n": 540
+        },
+        "mira-2": {
+          "match": 166,
+          "n": 540
+        },
+        "mira-3": {
+          "match": 251,
+          "n": 540
+        },
+        "marko-1": {
+          "match": 390,
+          "n": 620
+        },
+        "marko-2": {
+          "match": 319,
+          "n": 620
+        },
+        "marko-3": {
+          "match": 308,
+          "n": 620
+        }
+      },
+      "matchRate": 0.47126436781609193,
+      "mouthEdgeRms": 71.9114,
+      "brightLowChromaEdgeRms": 178.1198,
+      "skinTemporalHpP95": 1.7664
+    },
+    "v3-packed": {
+      "evaluated": 318,
+      "expected": 318,
+      "matches": 1940,
+      "events": 3480,
+      "byPhone": {
+        "п": {
+          "match": 166,
+          "n": 252
+        },
+        "а": {
+          "match": 595,
+          "n": 1068
+        },
+        "у": {
+          "match": 265,
+          "n": 549
+        },
+        "о": {
+          "match": 591,
+          "n": 1026
+        },
+        "м": {
+          "match": 191,
+          "n": 327
+        },
+        "б": {
+          "match": 132,
+          "n": 258
+        }
+      },
+      "byPortrait": {
+        "mira-1": {
+          "match": 410,
+          "n": 540
+        },
+        "mira-2": {
+          "match": 257,
+          "n": 540
+        },
+        "mira-3": {
+          "match": 300,
+          "n": 540
+        },
+        "marko-1": {
+          "match": 389,
+          "n": 620
+        },
+        "marko-2": {
+          "match": 298,
+          "n": 620
+        },
+        "marko-3": {
+          "match": 286,
+          "n": 620
+        }
+      },
+      "matchRate": 0.5574712643678161,
+      "mouthEdgeRms": 58.0585,
+      "brightLowChromaEdgeRms": null,
+      "skinTemporalHpP95": 1.6157
+    }
+  }
+}

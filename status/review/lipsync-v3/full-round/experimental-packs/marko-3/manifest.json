@@ -1,0 +1,911 @@
+{
+  "version": 4,
+  "portraitId": "marko-3",
+  "actor": "mark",
+  "width": 720,
+  "height": 1280,
+  "assets": {
+    "listen": {
+      "file": "state-listen.mp4",
+      "bytes": 362029,
+      "sha256": "df0498981b33b051ae2e22deda74ba8e62eee5a23267e095a35870dbe972d7e9",
+      "durationMs": 3840,
+      "voiced": false
+    },
+    "think": {
+      "file": "state-think.mp4",
+      "bytes": 222705,
+      "sha256": "4ba87a96472c271e42313c353a8de5aaaa42cb96db94cb75ac154bd3fa003ab9",
+      "durationMs": 2240,
+      "voiced": false
+    },
+    "smile": {
+      "file": "state-smile.mp4",
+      "bytes": 213505,
+      "sha256": "b8a4e91b8ef62938e0908f9efa449db711f07048e952d8733d5ee327dfaabc4f",
+      "durationMs": 2040,
+      "voiced": false
+    },
+    "empathy": {
+      "file": "state-empathy.mp4",
+      "bytes": 220581,
+      "sha256": "4b341fffa2b2704c0d725aef047b1399e4b4e7e8a4997567d635481ffec6b2c5",
+      "durationMs": 2240,
+      "voiced": false
+    },
+    "greet": {
+      "file": "state-greet.mp4",
+      "bytes": 158431,
+      "sha256": "a7c9cf6c822f0e6055ffcf131e1401f677ea575486aa5ac32df5299b2339840c",
+      "durationMs": 1800,
+      "voiced": false
+    },
+    "farewell": {
+      "file": "state-farewell.mp4",
+      "bytes": 171250,
+      "sha256": "ce62befc1f4361ff4a458e0e6ce6868da1724fc17a75aa1067b2aee6a65b13b3",
+      "durationMs": 1960,
+      "voiced": false
+    }
+  },
+  "phrases": [
+    {
+      "file": "say-hello.mp4",
+      "bytes": 48744,
+      "sha256": "2b83e0825ed5591c5ad72bd2f89f366556747a93f080eb4555b2453b24323045",
+      "durationMs": 1400,
+      "voiced": true,
+      "id": "hello",
+      "text": "Привіт!",
+      "tags": [
+        "greet",
+        "вітання",
+        "привіт"
+      ]
+    },
+    {
+      "file": "say-hi.mp4",
+      "bytes": 53750,
+      "sha256": "f61948c91f175b9122c0e34a54f2a37000ebbad8fabc8ad268d0a747a7b27d10",
+      "durationMs": 1600,
+      "voiced": true,
+      "id": "hi",
+      "text": "Вітаю!",
+      "tags": [
+        "greet",
+        "вітання",
+        "вітаю"
+      ]
+    },
+    {
+      "file": "say-aha.mp4",
+      "bytes": 42558,
+      "sha256": "f17ea1301ae53d30d90b8779ef03ce37b387e64b1f80761a82640bb5e55b9403",
+      "durationMs": 1160,
+      "voiced": true,
+      "id": "aha",
+      "text": "Ага.",
+      "tags": [
+        "ack",
+        "підтвердження",
+        "ага",
+        "угу"
+      ]
+    },
+    {
+      "file": "say-yes.mp4",
+      "bytes": 30328,
+      "sha256": "818e59a515659291030e1601a553f8c1d5d3bdd4824165d2934aa1ab3cb162a8",
+      "durationMs": 1000,
+      "voiced": true,
+      "id": "yes",
+      "text": "Так.",
+      "tags": [
+        "agree",
+        "згода",
+        "так"
+      ]
+    },
+    {
+      "file": "say-no.mp4",
+      "bytes": 41464,
+      "sha256": "95922131274712230e70592c3dcf9982c8dc0d08e682e58c329e23e7ac6de3a5",
+      "durationMs": 1160,
+      "voiced": true,
+      "id": "no",
+      "text": "Ні.",
+      "tags": [
+        "disagree",
+        "незгода",
+        "ні"
+      ]
+    },
+    {
+      "file": "say-understand.mp4",
+      "bytes": 55519,
+      "sha256": "cf7ed7093bb4783b65654976d0ab07c39b0c1cafa407fcf87c11724a97f02882",
+      "durationMs": 1680,
+      "voiced": true,
+      "id": "understand",
+      "text": "Розумію.",
+      "tags": [
+        "ack",
+        "empathy",
+        "розуміння",
+        "розумію"
+      ]
+    },
+    {
+      "file": "say-listening.mp4",
+      "bytes": 57740,
+      "sha256": "03fb46fc3cd526afe3258a8e45688c45e00a4c382cbb5069434d2e878091d67f",
+      "durationMs": 1760,
+      "voiced": true,
+      "id": "listening",
+      "text": "Я слухаю.",
+      "tags": [
+        "ack",
+        "увага",
+        "слухаю"
+      ]
+    },
+    {
+      "file": "say-how-are-you.mp4",
+      "bytes": 50604,
+      "sha256": "d5612037e45dd26e647b3d2209e289bf58e6dff004e73e49eb844eb00468c816",
+      "durationMs": 1480,
+      "voiced": true,
+      "id": "how-are-you",
+      "text": "Як ти?",
+      "tags": [
+        "question",
+        "самопочуття",
+        "як",
+        "почуваєшся"
+      ]
+    },
+    {
+      "file": "say-how-day.mp4",
+      "bytes": 71606,
+      "sha256": "21380433e7f7f665bd5d250ae8881f75eae11c4cd4ef6e910eebff79321503d8",
+      "durationMs": 2040,
+      "voiced": true,
+      "id": "how-day",
+      "text": "Як минув день?",
+      "tags": [
+        "question",
+        "день",
+        "минув"
+      ]
+    },
+    {
+      "file": "say-thank-you.mp4",
+      "bytes": 51455,
+      "sha256": "8e60b7d183da6e20b956213bff7088e9d2f85a14f41309e0e533f6d794670e4d",
+      "durationMs": 1520,
+      "voiced": true,
+      "id": "thank-you",
+      "text": "Дякую.",
+      "tags": [
+        "ack",
+        "подяка",
+        "дякую",
+        "спасибі"
+      ]
+    },
+    {
+      "file": "say-please.mp4",
+      "bytes": 55321,
+      "sha256": "2da7c591f6543a2e36baba5a36e55a11611b1adb926ac6ddff2d81e43e52c49d",
+      "durationMs": 1680,
+      "voiced": true,
+      "id": "please",
+      "text": "Будь ласка.",
+      "tags": [
+        "ack",
+        "ввічливість",
+        "будь",
+        "ласка"
+      ]
+    },
+    {
+      "file": "say-okay.mp4",
+      "bytes": 48481,
+      "sha256": "8dfdc30b35a4c383d82edc04543d152bff99714f366a2b7f06ce9f171e06c0e6",
+      "durationMs": 1400,
+      "voiced": true,
+      "id": "okay",
+      "text": "Гаразд.",
+      "tags": [
+        "agree",
+        "згода",
+        "гаразд",
+        "окей",
+        "добре"
+      ]
+    },
+    {
+      "file": "say-of-course.mp4",
+      "bytes": 53406,
+      "sha256": "187e9fcd61e624b7d748ab1992f0daf8b7dafc874af0e2cdf5ba98d5af2b0a32",
+      "durationMs": 1600,
+      "voiced": true,
+      "id": "of-course",
+      "text": "Звісно.",
+      "tags": [
+        "agree",
+        "згода",
+        "звісно",
+        "авжеж"
+      ]
+    },
+    {
+      "file": "say-good.mp4",
+      "bytes": 49948,
+      "sha256": "0e9bd951314d961d3e9f836f126e2fa915457bf682941094772d759fc5e16218",
+      "durationMs": 1440,
+      "voiced": true,
+      "id": "good",
+      "text": "Добре.",
+      "tags": [
+        "agree",
+        "згода",
+        "добре"
+      ]
+    },
+    {
+      "file": "say-great.mp4",
+      "bytes": 48608,
+      "sha256": "2337d12f973b3ba89e9486cefa54fc7175dafac9bc6afb30dc0dcf3005e79eca",
+      "durationMs": 1360,
+      "voiced": true,
+      "id": "great",
+      "text": "Чудово!",
+      "tags": [
+        "positive",
+        "радість",
+        "чудово",
+        "супер",
+        "клас"
+      ]
+    },
+    {
+      "file": "say-sorry.mp4",
+      "bytes": 59099,
+      "sha256": "6bef633bcace19f3a54e994ec44719ee5829afe1dfd1c07f579d8a53f6de3c66",
+      "durationMs": 1800,
+      "voiced": true,
+      "id": "sorry",
+      "text": "Мені шкода.",
+      "tags": [
+        "empathy",
+        "співчуття",
+        "шкода"
+      ]
+    },
+    {
+      "file": "say-hard-day.mp4",
+      "bytes": 74800,
+      "sha256": "b5c6b7b76ea018c8aa798b763074e39035c3bbf3328e68b4d1e60a638a991ef0",
+      "durationMs": 2080,
+      "voiced": true,
+      "id": "hard-day",
+      "text": "Це був важкий день.",
+      "tags": [
+        "empathy",
+        "співчуття",
+        "важкий",
+        "день"
+      ]
+    },
+    {
+      "file": "say-together.mp4",
+      "bytes": 85066,
+      "sha256": "0a78d08d0647730c7944f6e522aea859a99021d02fc41d8c005e735275d1b338",
+      "durationMs": 2320,
+      "voiced": true,
+      "id": "together",
+      "text": "Можемо поговорити.",
+      "tags": [
+        "empathy",
+        "увага",
+        "поговорити"
+      ]
+    },
+    {
+      "file": "say-see-you.mp4",
+      "bytes": 62002,
+      "sha256": "92f2b82997c183d247ad6e54268441c3fd7a71a387f584996310bcb6ae6a9647",
+      "durationMs": 1920,
+      "voiced": true,
+      "id": "see-you",
+      "text": "До зустрічі!",
+      "tags": [
+        "farewell",
+        "прощання",
+        "зустрічі",
+        "побачення"
+      ]
+    },
+    {
+      "file": "say-bye.mp4",
+      "bytes": 48651,
+      "sha256": "cb5bc875bf6efdb68c3613ae454554dbe97331d74b1f7eeb8e0ba3b64d4f1c89",
+      "durationMs": 1400,
+      "voiced": true,
+      "id": "bye",
+      "text": "Бувай!",
+      "tags": [
+        "farewell",
+        "прощання",
+        "бувай",
+        "па"
+      ]
+    },
+    {
+      "file": "say-good-night.mp4",
+      "bytes": 58594,
+      "sha256": "adf7e8f19fdf72efe9845652b68fd3315c59d8dd58978b8abdb94ce767b962d8",
+      "durationMs": 1800,
+      "voiced": true,
+      "id": "good-night",
+      "text": "На добраніч.",
+      "tags": [
+        "farewell",
+        "night",
+        "ніч",
+        "добраніч"
+      ]
+    },
+    {
+      "file": "say-intro-day.mp4",
+      "bytes": 166356,
+      "sha256": "26e90ef561c3237905200931baa9778643c52d4ef528e83aa3b905ac42da2527",
+      "durationMs": 4360,
+      "voiced": true,
+      "id": "intro-day",
+      "text": "Привіт! Я Марко, а тебе як звати?",
+      "tags": [
+        "greet",
+        "question",
+        "вітання",
+        "знайомство",
+        "імʼя"
+      ]
+    },
+    {
+      "file": "say-intro-night.mp4",
+      "bytes": 178199,
+      "sha256": "5e98881eacb549bb05f26b3e6f719264ca454bb5dfe291fa18c8b4c2f6e9c450",
+      "durationMs": 4760,
+      "voiced": true,
+      "id": "intro-night",
+      "text": "Не спиться? Я Марко, а тебе як звати?",
+      "tags": [
+        "greet",
+        "night",
+        "question",
+        "ніч",
+        "знайомство",
+        "імʼя"
+      ]
+    },
+    {
+      "id": "rich-marko-general-01",
+      "text": "Що було далі? Тут уже цікаво.",
+      "file": "say-rich-marko-general-01.mp4",
+      "tags": [
+        "general"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 1,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "bytes": 134838,
+      "sha256": "daeb7d0b50f29042207439def689d9f2c5f4a27c7a6df9b610690a689b3dfd39",
+      "durationMs": 3680,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-goodbye-01",
+      "text": "Бувай, не затримую. Нехай далі все буде без сюрпризів, якщо вони не приємні.",
+      "file": "say-rich-marko-goodbye-01.mp4",
+      "tags": [
+        "goodbye"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 2,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "wave",
+      "bytes": 327574,
+      "sha256": "0705773555c44fa10acbb66a155b7c07e91c886e9781f899a00dd5ea9e3f622e",
+      "durationMs": 8160,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-greeting-01",
+      "text": "Привіт! Ну що, як твій день?",
+      "file": "say-rich-marko-greeting-01.mp4",
+      "tags": [
+        "greeting"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 3,
+      "mood": "neutral",
+      "voiceStyle": "warm",
+      "gesture": "wave",
+      "bytes": 133730,
+      "sha256": "45107a80a21c4d902433762aaf79ed9a1e70a5c82799afb97942b19878cd0520",
+      "durationMs": 3680,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-weather-01",
+      "text": "Я не бачу твого вікна. Там прогулянка чи випробування для парасолі?",
+      "file": "say-rich-marko-weather-01.mp4",
+      "tags": [
+        "weather"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 4,
+      "mood": "surprised",
+      "voiceStyle": "warm",
+      "gesture": "nod",
+      "bytes": 259401,
+      "sha256": "f042f8bdc1aaf8b823d40e7669e99ff7eb2d9116d7559e4a5eac2b695fe66c89",
+      "durationMs": 6640,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-wellbeing-01",
+      "text": "Усе гаразд, дякую. У тебе як, день іде за планом?",
+      "file": "say-rich-marko-wellbeing-01.mp4",
+      "tags": [
+        "wellbeing"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 5,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "bytes": 224061,
+      "sha256": "b937321a3ecdacb7202893f4e33349a1fea66565a4bce2ba7b72ab21375466c5",
+      "durationMs": 5840,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-food-01",
+      "text": "Ти зараз обираєш, що поїсти, чи вже розповідаєш мені про щось смачне?",
+      "file": "say-rich-marko-food-01.mp4",
+      "tags": [
+        "food"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 6,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "bytes": 284514,
+      "sha256": "84815a5b66915f448acf48e166818787226d17d9ce8b117e4bf77291cbce2697",
+      "durationMs": 7120,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-joke-01",
+      "text": "Доросле життя — це коли вдома є пакет для пакетів, а ти вже мрієш про окрему полицю для нього.",
+      "file": "say-rich-marko-joke-01.mp4",
+      "tags": [
+        "joke"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 7,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "bytes": 334661,
+      "sha256": "f5f5e80aa99a57e6aa079eaffe3b9063f6f3966d2a04177edca830bd99e1ecd2",
+      "durationMs": 8280,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-persona-01",
+      "text": "Я Марко, персонаж дзвінка. У жодному сусідньому під’їзді мене шукати не треба.",
+      "file": "say-rich-marko-persona-01.mp4",
+      "tags": [
+        "persona"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 8,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "bytes": 340495,
+      "sha256": "92fb9e213f3efa4e54434a37c6af52c3cf682705ed9edf449d159734d9dbd67a",
+      "durationMs": 8480,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-work-01",
+      "text": "Що на роботі найбільше шумить: повідомлення, люди чи всі завдання разом?",
+      "file": "say-rich-marko-work-01.mp4",
+      "tags": [
+        "work"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 9,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "bytes": 243820,
+      "sha256": "ac2f63aa1d518599ed9ed91d644dd93e16f3808e00550ab3236f4b9e2f2b097b",
+      "durationMs": 6160,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-sleep-01",
+      "text": "Якщо мозок відкрив нараду опівночі, не обов’язково бути присутнім на всіх пунктах.",
+      "file": "say-rich-marko-sleep-01.mp4",
+      "tags": [
+        "sleep"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 10,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "bytes": 305134,
+      "sha256": "2292dbb2e639f6ed05bb9bfed379b7fead6777bc786edc481cd8c2c1adabfcf1",
+      "durationMs": 7760,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-relationships-01",
+      "text": "Людські стосунки, шкода, не комплектують інструкцією. Що там зараз найменш зрозуміло?",
+      "file": "say-rich-marko-relationships-01.mp4",
+      "tags": [
+        "relationships"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 11,
+      "mood": "neutral",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "bytes": 350375,
+      "sha256": "02ec3cc86795eae381c1fbb12a1a426a98d11555acf38c6e06478b3e53e7e34a",
+      "durationMs": 8840,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-sadness-01",
+      "text": "Шкода, що тобі зараз так. Не підбиратиму веселих гасел.",
+      "file": "say-rich-marko-sadness-01.mp4",
+      "tags": [
+        "sadness"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 12,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "bytes": 227442,
+      "sha256": "15c7de2e46729de0823ac9e5d52cc677bba819f3d6facd28a8648243c54a3ebd",
+      "durationMs": 6000,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-food-02",
+      "text": "Голод — це коли відкриваєш холодильник утретє, ніби там оновився асортимент.",
+      "file": "say-rich-marko-food-02.mp4",
+      "tags": [
+        "food"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 13,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "bytes": 305075,
+      "sha256": "c11d80381750eb8f961b77fd2c4983dd4a659bcd771d1ef16b6b5cd8c8c400ed",
+      "durationMs": 7720,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-general-02",
+      "text": "Можеш розповісти коротку версію, а я, якщо що, перепитаю.",
+      "file": "say-rich-marko-general-02.mp4",
+      "tags": [
+        "general"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 14,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "bytes": 225238,
+      "sha256": "8cb6a445f9f706e05eabaabb5b4dd7a79f70c120d05c9109f47fc363e91463af",
+      "durationMs": 5880,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-joy-01",
+      "text": "Оце новина! Можна сьогодні без скромного «та нічого такого».",
+      "file": "say-rich-marko-joy-01.mp4",
+      "tags": [
+        "joy"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 15,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "bytes": 238088,
+      "sha256": "ef1302096690e06c4d57d5552385d7e402280eaaafaa4c47a7c071f9d8874aaa",
+      "durationMs": 6080,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-loneliness-01",
+      "text": "Тиша буває затишна, а буває завелика. Схоже, у тебе зараз другий випадок.",
+      "file": "say-rich-marko-loneliness-01.mp4",
+      "tags": [
+        "loneliness"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 16,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "bytes": 321125,
+      "sha256": "fd2831b477d504194cd31e9db9d0ce9a454ae644889aa2be767dc88353341614",
+      "durationMs": 8040,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-study-01",
+      "text": "Що сьогодні вчимо: те, що цікаво, чи те, що в програмі?",
+      "file": "say-rich-marko-study-01.mp4",
+      "tags": [
+        "study"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 17,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "bytes": 195035,
+      "sha256": "ce8e65f1192030df7e1f75534f664c4f26b6c4a3ca08782fcf994cda38552a87",
+      "durationMs": 5040,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-tired-01",
+      "text": "Схоже, на сьогодні батарейка сказала «до побачення».",
+      "file": "say-rich-marko-tired-01.mp4",
+      "tags": [
+        "tired"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 18,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "bytes": 181027,
+      "sha256": "5720ac3340d47ea2f4366bb7604cb3008f69bae00ba0bebfe9927d1641154ab1",
+      "durationMs": 4800,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-goodbye-02",
+      "text": "До зустрічі. Мені сподобалося побалакати.",
+      "file": "say-rich-marko-goodbye-02.mp4",
+      "tags": [
+        "goodbye"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 19,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "wave",
+      "bytes": 180986,
+      "sha256": "d8c4f1fca34d5d7d7acc29e435dca01df6c0faf7b4e43625796084849d9e3be5",
+      "durationMs": 4840,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-joke-02",
+      "text": "Пішов би на курси з відкладання справ, але, мабуть, запишуся завтра.",
+      "file": "say-rich-marko-joke-02.mp4",
+      "tags": [
+        "joke"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 20,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "bytes": 241392,
+      "sha256": "4d51a7be7668d278f97ca1a90a8334077b2e8c095f4906f90fe94eaed7daed6f",
+      "durationMs": 6120,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-joy-02",
+      "text": "Клас! У який момент стало ясно, що все вдалося?",
+      "file": "say-rich-marko-joy-02.mp4",
+      "tags": [
+        "joy"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 21,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "bytes": 211760,
+      "sha256": "4689166726d9e0f9a631b67367df0a96bfd9e61375b7a4536f64241dde776580",
+      "durationMs": 5400,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-loneliness-02",
+      "text": "Хочеться, щоб хтось був поруч, навіть без розмови?",
+      "file": "say-rich-marko-loneliness-02.mp4",
+      "tags": [
+        "loneliness"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 22,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "bytes": 174628,
+      "sha256": "df04525ad30581be3a9d93c5bb31f3a325ea5a60e096b8e04da8322359d8f917",
+      "durationMs": 4600,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-loneliness-03",
+      "text": "Тут не видають медалей за те, що все переживаєш наодинці.",
+      "file": "say-rich-marko-loneliness-03.mp4",
+      "tags": [
+        "loneliness"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 23,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "bytes": 217249,
+      "sha256": "126b5834a722ad64d106deac3727fb207de4846c0097ddb3be80839e830b6d8f",
+      "durationMs": 5600,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-persona-02",
+      "text": "Тут я Марко. Можу слухати, ставити питання й інколи недоречно, але без злості жартувати.",
+      "file": "say-rich-marko-persona-02.mp4",
+      "tags": [
+        "persona"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 24,
+      "mood": "happy",
+      "voiceStyle": "happy",
+      "gesture": "nod",
+      "bytes": 348039,
+      "sha256": "2ae8ef7104ff82fdf288e45246c76b165f70e3c190b5478215310b78766f728e",
+      "durationMs": 8800,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-relationships-02",
+      "text": "Якщо забрати здогади про чужі думки, що ти точно знаєш про свої?",
+      "file": "say-rich-marko-relationships-02.mp4",
+      "tags": [
+        "relationships"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 25,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "bytes": 246830,
+      "sha256": "c1c6ceeb3bd26c4ad55783d85d1268d8ed749cfd9df9096ef08cc6a26c5a6ee2",
+      "durationMs": 6240,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-relationships-03",
+      "text": "Що у вас найчастіше губиться: слова, час чи бажання дослухати?",
+      "file": "say-rich-marko-relationships-03.mp4",
+      "tags": [
+        "relationships"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 26,
+      "mood": "neutral",
+      "voiceStyle": "question",
+      "gesture": "nod",
+      "bytes": 237350,
+      "sha256": "cfad1b5050942ca4166b4494481f3ead3d27c502cf948c52767926e5d1076803",
+      "durationMs": 6040,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-study-02",
+      "text": "Підручники іноді пояснюють просту річ так, ніби беруть плату за кожне слово.",
+      "file": "say-rich-marko-study-02.mp4",
+      "tags": [
+        "study"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 27,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "bytes": 296257,
+      "sha256": "e7daeb58e53dd9253774b9afe4242cc1ca5b157ce957ce25fb15fb70fb52d851",
+      "durationMs": 7360,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-tired-02",
+      "text": "Може, решту справ сьогодні відпустимо без урочистостей?",
+      "file": "say-rich-marko-tired-02.mp4",
+      "tags": [
+        "tired"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 28,
+      "mood": "sad",
+      "voiceStyle": "sad",
+      "gesture": "nod",
+      "bytes": 179347,
+      "sha256": "2556cad93b210b9554a0da33fcaba771296a40ff077b669c4989eba428123782",
+      "durationMs": 4800,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-weather-02",
+      "text": "Якщо вітер сам відкриває двері, то хоч у чомусь сьогодні є сервіс.",
+      "file": "say-rich-marko-weather-02.mp4",
+      "tags": [
+        "weather"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 29,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "bytes": 258547,
+      "sha256": "4aac41e03b032186f5eedbd0cc400f138e4f68e5d80a8584a3b47ee9a115dd30",
+      "durationMs": 6600,
+      "voiced": true
+    },
+    {
+      "id": "rich-marko-work-02",
+      "text": "Можемо розділити справу на «терміново» і «хтось просто любить це слово».",
+      "file": "say-rich-marko-work-02.mp4",
+      "tags": [
+        "work"
+      ],
+      "tier": "background",
+      "rankWithinPersona": 30,
+      "mood": "neutral",
+      "voiceStyle": "neutral",
+      "gesture": "nod",
+      "bytes": 228211,
+      "sha256": "5969a68d954acf4a23e76a58eac135288c1d45e8c623c20d50521ef9bc101c20",
+      "durationMs": 6000,
+      "voiced": true
+    }
+  ],
+  "voiceProfile": {
+    "speaker": "Mykyta",
+    "sid": 1,
+    "lengthScale": 1.08,
+    "pitchSemitones": -0.95,
+    "intent": "low, calm"
+  }
+}
