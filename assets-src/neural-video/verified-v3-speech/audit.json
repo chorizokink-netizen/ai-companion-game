@@ -1,6 +1,6 @@
 {
   "score": {
-    "matches": 2503,
+    "matches": 2506,
     "events": 3480,
     "releaseScorePass": true
   },
@@ -331,7 +331,7 @@
       }
     },
     "mira-2": {
-      "totalBytes": 10156090,
+      "totalBytes": 10156131,
       "manifestBytes": 26435,
       "silentStates": 6,
       "speech": {
@@ -410,7 +410,7 @@
         "of-course": {
           "frames": 28,
           "wavePackets": 53,
-          "sha256": "ce64cbf335c27be60cf292d9689cc25b51788797866d3f846d2ec77831a4c2c0",
+          "sha256": "fb31509768da4be58d797575788c822e2cd89b8df94eafe081a6c1327d70d062",
           "sidecarSha256": "cc254e4fa41dcb42174c11d8e74976d7d373f0c604ff5878b441d0032227320c"
         },
         "good": {
@@ -422,7 +422,7 @@
         "great": {
           "frames": 26,
           "wavePackets": 49,
-          "sha256": "c2dac3e3c331fe393f7ec233c3ecec898148061a785a0d88f4241afb40d39332",
+          "sha256": "46b355594d36e2421a8c5a2562d7836717601ebeccd532a8a54e3eeb4109406b",
           "sidecarSha256": "83d75206c813135080e3a8095bf19f236b4fd8485668f4bc671bc8c6809b93a2"
         },
         "sorry": {
