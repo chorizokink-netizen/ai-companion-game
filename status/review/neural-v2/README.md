@@ -27,3 +27,7 @@
 
 - Шість портретів створено OpenAI ImageGen спеціально для цього проєкту, без фото-референсів, відомих людей чи чужих фотостоків. Згідно з [OpenAI Services Agreement, §4.1](https://openai.com/policies/services-agreement/#customer-content), між OpenAI й замовником замовник володіє результатом у межах, дозволених законом. Це не заява про суспільне надбання або ексклюзивність образу.
 - [Ampixa NOTICE](https://github.com/Ampixa/talkinghead/blob/887c7fc0581cd58ec68ab5f3951722befa861109/NOTICE) та [картка ваг із Apache-2.0](https://huggingface.co/ampixa/talkinghead/blob/4b65dd2b5df7c69264302a086d09dd999f26a185/README.md); моделі не вкладено в пул портретів. Голоси: українська [модель Piper](https://github.com/lang-uk/ukrainian-tts), Міра — Лада, Марко — Микита, як у гілці дзвінка.
+
+## Відтворення у профілях телефона
+
+Відтворення всіх шести MP4 перевірено у двох профілях WebKit 26 (iPhone 13 та iPhone SE 3): 12/12 перевірок декодування й повноекранного масштабування ([результати](webkit-results.json)). Це профілі браузера, не фізичні пристрої.
