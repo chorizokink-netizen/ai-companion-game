@@ -1,0 +1,148 @@
+const version=1;
+const packPath='neural-packs/v1/';
+const modes=['listen','think','smile','empathy','greet','farewell'];
+const portraitId=/^(?:mira|marko)-[123]$/;
+const mediaName=/^[a-z0-9][a-z0-9-]{0,55}\.mp4$/;
+const digest=/^[a-f0-9]{64}$/;
+export const neuralCacheSlot='tykho:video-cache-v1';
+export const neuralPackMessage='NEURAL_PACK_PREFETCH_V1';
+const safeTag=/^[\p{L}\p{M}][\p{L}\p{M} -]{0,29}$/u;
+const pendingPrefetch=new Map();
+const manifests=new Map();
+
+export function neuralCacheRequested(search=globalThis.location?.search,storage){
+  const mode=new URLSearchParams(search??'').get('video');
+  if(mode==='neural')return true;
+  if(mode==='3d')return false;
+  try{return (storage??globalThis.localStorage)?.getItem(neuralCacheSlot)==='on'}catch{return false;}
+}
+export function saveNeuralCacheMode(on,storage){
+  try{(storage??globalThis.localStorage)?.setItem(neuralCacheSlot,on?'on':'off')}catch{}
+}
+export function neuralPortraitFor(gender,search=globalThis.location?.search){
+  const prefix=gender==='male'?'marko':'mira';
+  // An explicit preview can select any candidate. Never saves the owner's choice.
+  const override=new URLSearchParams(search??'').get('portrait');
+  return override&&portraitId.test(override)&&override.startsWith(prefix+'-')?override:prefix+'-1';
+}
+function locationFor(id,base=import.meta.env?.BASE_URL??'/',origin=globalThis.location?.href){
+  if(!portraitId.test(id))throw Error('Unknown portrait');
+  return new URL(packPath+id+'/',new URL(base,origin));
+}
+const shortText=x=>typeof x==='string'&&x.trim()&&x.length<=160;
+function clip(raw,root){
+  if(!raw||typeof raw.file!=='string'||!mediaName.test(raw.file)||!Number.isSafeInteger(raw.bytes)||raw.bytes<1||raw.bytes>3_000_000||
+     typeof raw.sha256!=='string'||!digest.test(raw.sha256))throw Error('Bad neural clip');
+  const durationMs=Number.isFinite(raw.durationMs)?raw.durationMs:undefined;
+  if(durationMs!==undefined&&(durationMs<100||durationMs>15_000))throw Error('Bad neural duration');
+  return {file:raw.file,url:new URL(raw.file,root).href,bytes:raw.bytes,sha256:raw.sha256,durationMs};
+}
+export function readNeuralManifest(data,id,root){
+  if(!data||data.version!==version||!portraitId.test(id)||data.portraitId!==id||
+     data.actor!==(id.startsWith('marko')?'mark':'mira')||
+     ![[360,640],[720,1280]].some(([w,h])=>data.width===w&&data.height===h)||
+     !Array.isArray(data.phrases)||data.phrases.length<1||data.phrases.length>30)throw Error('Bad neural manifest');
+  const assets=Object.fromEntries(modes.map(key=>[key,{...clip(data.assets?.[key],root),id:key}]));
+  const phrases=data.phrases.map(raw=>{
+    if(typeof raw?.id!=='string'||!/^[a-z][a-z0-9-]{0,40}$/.test(raw.id)||!shortText(raw.text)||
+       !Array.isArray(raw.tags)||raw.tags.length>16||raw.tags.some(tag=>typeof tag!=='string'||!safeTag.test(tag)))throw Error('Bad neural phrase');
+    return {...clip(raw,root),id:raw.id,text:raw.text,tags:raw.tags};
+  });
+  const list=[...Object.values(assets),...phrases];
+  if(new Set(list.map(x=>x.file)).size!==list.length||new Set(phrases.map(x=>x.id)).size!==phrases.length||
+     list.reduce((sum,x)=>sum+x.bytes,0)>12_000_000)throw Error('Bad neural pack size');
+  return {version,portraitId:id,actor:data.actor,width:data.width,height:data.height,assets,phrases};
+}
+export function loadNeuralManifest(id,options={}){
+  const root=locationFor(id,options.base,options.origin);
+  const key=root.href;
+  if(manifests.has(key))return manifests.get(key);
+  const task=(async()=>{
+    const result=await (options.fetcher??fetch)(new URL('manifest.json',root),{credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(4500)});
+    if(!result.ok)throw Error('Neural manifest unavailable');
+    const data=await result.text();
+    if(data.length>48_000)throw Error('Neural manifest too large');
+    return readNeuralManifest(JSON.parse(data),id,root);
+  })().catch(error=>{manifests.delete(key);throw error});
+  manifests.set(key,task);
+  return task;
+}
+export function forgetNeuralManifest(id){
+  manifests.delete(locationFor(id).href);
+}
+export function prefetchNeuralPack(id,{navigator:nav=globalThis.navigator,Channel=globalThis.MessageChannel,timeoutMs=45_000}={}){
+  if(!portraitId.test(id)||!nav?.serviceWorker||typeof Channel!=='function'||nav.connection?.saveData)return Promise.resolve(false);
+  if(pendingPrefetch.has(id))return pendingPrefetch.get(id);
+  const workers=nav.serviceWorker;
+  const task=new Promise(resolve=>{
+    let timer,port,done=false;
+    const finish=value=>{
+      if(done)return;
+      done=true;clearTimeout(timer);workers.removeEventListener?.('controllerchange',send);port?.close();resolve(value);
+    };
+    const send=()=>{
+      const worker=workers.controller;
+      if(!worker||port||done)return;
+      const channel=new Channel();
+      port=channel.port1;
+      port.onmessage=({data})=>{
+        if(data?.type!==neuralPackMessage||data.portraitId!==id)return;
+        if(data.ok)globalThis.performance?.mark?.('tykho:neural-pack-prefetched',{detail:{portraitId:id,bytes:data.bytes??0,alreadyCached:!!data.alreadyCached}});
+        finish(data.ok===true);
+      };
+      try{worker.postMessage({type:neuralPackMessage,portraitId:id},[channel.port2]);}
+      catch{channel.port2.close();finish(false);}
+    };
+    timer=setTimeout(()=>finish(false),timeoutMs);
+    workers.addEventListener?.('controllerchange',send);
+    send();
+    // The usual PWA update waits for the first 3D frame. In an explicitly
+    // requested cached-video call that frame might never mount, so bootstrap
+    // the same controller while ringing (after consent, production web only).
+    if(!workers.controller&&import.meta.env?.PROD&&!globalThis.Capacitor?.isNativePlatform?.()){
+      const swUrl=new URL('sw.js',new URL(import.meta.env.BASE_URL,globalThis.location.href));
+      void workers.getRegistration(swUrl.href).then(registration=>{
+        if(!registration&&!done)return workers.register(swUrl.href,{updateViaCache:'none'});
+      }).then(send,()=>{});
+    }
+  }).finally(()=>pendingPrefetch.delete(id));
+  pendingPrefetch.set(id,task);
+  return task;
+}
+function normalized(text){
+  return typeof text==='string'?text.normalize('NFC').toLocaleLowerCase('uk')
+    .replace(/['’ʼ]/gu,'’').replace(/[^\p{L}\p{N}’\s]/gu,' ').trim().replace(/\s+/gu,' '):'';
+}
+const semantic=[
+  ['greet',/(?:^| )(?:привіт|вітаю|здоровенькі|добрий день|доброго ранку|добрий вечір)(?: |$)/u],
+  ['empathy',/(?:^| )(?:мені (?:так )?шкода|співчуваю|важкий день|складний день|це важко|тобі важко)(?: |$)/u],
+  ['farewell',/(?:^| )(?:до (?:нової )?зустрічі|прощавай|побачимось|побачимося|бувай|надобраніч|на добраніч)(?: |$)/u],
+  ['positive',/(?:^| )(?:класно|чудово|супер|як гарно|приємно|радий за тебе|рада за тебе)(?: |$)/u],
+];
+const stopWords=new Set('а і й я ти це так на у в до за як щоб мене мені тобі тебе ми з зі із та ну просто дуже ще'.split(' '));
+const negative=s=>s.split(' ').some(word=>['не','ні','ані','ніколи','нехай'].includes(word));
+
+export function pickNeuralClip(manifest,text,lang,{near=false}={}){
+  if(lang!=='uk'||!manifest||!shortText(text))return null;
+  const key=normalized(text);
+  // A repeated question and a statement are not always interchangeable.
+  const question=s=>/\?\s*$/u.test(s);
+  for(const entry of manifest.phrases)
+    if(key===normalized(entry.text)&&question(text)===question(entry.text))return {clip:entry,exact:true};
+  if(!near||negative(key)||question(text))return null;
+  const words=new Set(key.split(' ').filter(x=>x.length>2&&!stopWords.has(x)));
+  const tone=semantic.find(([,regex])=>regex.test(key))?.[0];
+  let best=null,high=0;
+  for(const entry of manifest.phrases){
+    const sample=normalized(entry.text);
+    if(question(entry.text)||negative(sample))continue;
+    const other=new Set(sample.split(' ').filter(x=>x.length>2&&!stopWords.has(x)));
+    const common=[...other].filter(word=>words.has(word)).length;
+    const tag=tone&&entry.tags.includes(tone);
+    const shared=common>=2&&common/Math.max(1,other.size)>=.5;
+    if(!shared&&!tag)continue;
+    const score=(tag?1:0)+(common/Math.max(words.size,other.size,1));
+    if(score>high){high=score;best=entry;}
+  }
+  return best?{clip:best,exact:false}:null;
+}

@@ -1,0 +1,163 @@
+/* Inlined into the classic service worker; not a separate network dependency. */
+const neuralPackPath='neural-packs/v1/';
+const neuralCachePrefix='tykho-neural-pack:'+root.pathname+':';
+const neuralPackLimit=10*1024*1024;
+const neuralClipLimit=2*1024*1024;
+const neuralManifestLimit=48*1024;
+const neuralCacheSlots=2;
+const neuralStates=['listen','think','greet','smile','empathy','farewell'];
+const neuralPackId=/^(?:mira|marko)-[1-3]$/;
+const neuralPackCatalog=release.neuralPackHashes??{};
+const neuralCacheName=id=>neuralCachePrefix+'v1:'+id+':'+neuralPackCatalog[id];
+const neuralAllowed=id=>neuralPackId.test(id)&&Object.hasOwn(neuralPackCatalog,id);
+const neuralPath=(id,file)=>absolute(neuralPackPath+id+'/'+file);
+const neuralJobs=new Map(), neuralClipJobs=new Map();
+let neuralTail=Promise.resolve();
+
+function validateNeuralManifest(data,id){
+  const actor=id.startsWith('mira-')?'mira':'mark';
+  if(data?.version!==1||data.portraitId!==id||data.actor!==actor||
+     !((data.width===360&&data.height===640)||(data.width===720&&data.height===1280))||
+     !Array.isArray(data.phrases)||data.phrases.length<20||data.phrases.length>30||
+     !data.assets||Object.keys(data.assets).length!==neuralStates.length)
+    throw Error('Unsupported portrait pack manifest');
+  const files=new Set(), phraseIds=new Set();
+  let total=0;
+  const entries=[...neuralStates.map(state=>data.assets[state]),...data.phrases];
+  for(const [index,entry] of entries.entries()){
+    if(!entry||!/^[-a-z0-9]{1,48}\.mp4$/.test(entry.file??'')||files.has(entry.file)||
+       !Number.isSafeInteger(entry.bytes)||entry.bytes<24||entry.bytes>neuralClipLimit||
+       !/^[a-f0-9]{64}$/.test(entry.sha256??''))throw Error('Invalid portrait pack clip');
+    files.add(entry.file);
+    total+=entry.bytes;
+    if(total>neuralPackLimit)throw Error('Portrait pack exceeds memory budget');
+    if(index>=neuralStates.length){
+      if(!/^[-a-z0-9]{1,48}$/.test(entry.id??'')||phraseIds.has(entry.id)||
+         typeof entry.text!=='string'||!entry.text.trim()||entry.text.length>180||
+         !Array.isArray(entry.tags)||entry.tags.length>12||
+         entry.tags.some(tag=>typeof tag!=='string'||tag.length>64))throw Error('Invalid portrait pack phrase');
+      phraseIds.add(entry.id);
+    }
+  }
+  return {entries,total};
+}
+
+async function verifiedNeuralBytes(url,{limit,hash,size,signal,mime}){
+  const response=await fetch(url,{cache:'no-store',redirect:'error',signal});
+  if(response.status!==200||!response.body||!mime.test(response.headers.get('content-type')??''))
+    throw Error('Incomplete portrait pack resource');
+  const reader=response.body.getReader(), chunks=[];
+  let length=0;
+  try{
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      length+=value.byteLength;
+      if(length>limit)throw Error('Oversized portrait pack resource');
+      chunks.push(value);
+    }
+  }catch(error){try{await reader.cancel()}catch{} throw error}
+  if(size!==undefined&&size!==length)throw Error('Incomplete portrait pack resource');
+  const bytes=new Uint8Array(length);
+  let offset=0;
+  for(const part of chunks){bytes.set(part,offset);offset+=part.byteLength}
+  const actual=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))]
+    .map(byte=>byte.toString(16).padStart(2,'0')).join('');
+  if(actual!==hash)throw Error('Portrait pack SHA-256 mismatch');
+  return bytes;
+}
+
+async function trimNeuralPackCaches(keep){
+  const known=new Set(Object.keys(neuralPackCatalog).filter(neuralAllowed).map(neuralCacheName));
+  const others=[];
+  for(const key of await caches.keys()){
+    if(!key.startsWith(neuralCachePrefix)||key===keep)continue;
+    if(!known.has(key))await caches.delete(key);
+    else others.push(key);
+  }
+  if(keep)while(others.length>=neuralCacheSlots)await caches.delete(others.shift());
+}
+
+async function fillNeuralPack(id){
+  const cacheKey=neuralCacheName(id), cached=await caches.has(cacheKey);
+  if(!cached)await trimNeuralPackCaches(cacheKey);
+  const cache=await caches.open(cacheKey);
+  const manifestUrl=neuralPath(id,'manifest.json');
+  const complete=await cache.match(manifestUrl);
+  const signal=AbortSignal.timeout(90_000);
+  const bytes=complete?new Uint8Array(await complete.arrayBuffer()):await verifiedNeuralBytes(manifestUrl,{
+    limit:neuralManifestLimit,hash:neuralPackCatalog[id],signal,mime:/^(?:application\/json|text\/plain)\b/i
+  });
+  const {entries,total}=validateNeuralManifest(JSON.parse(new TextDecoder().decode(bytes)),id);
+  const existing=new Set((await cache.keys()).map(request=>request.url));
+  if(complete&&entries.every(entry=>existing.has(neuralPath(id,entry.file))))
+    return {ok:true,bytes:total,alreadyCached:true};
+  // Keep the manifest offline once parsed. It lets a caller use a verified
+  // listening clip while the remaining pack is still warming.
+  if(!complete)await cache.put(manifestUrl,new Response(bytes,{
+    headers:{'content-type':'application/json','content-length':String(bytes.byteLength)}
+  }));
+  // The vital first two states lead the queue. At most two small clips are
+  // downloaded and SHA-256 checked at once, not the whole pack in memory.
+  let index=0;
+  const fill=async()=>{
+    for(let i;(i=index++)<entries.length;){
+      const {file,bytes:size,sha256}=entries[i],url=neuralPath(id,file);
+      if(existing.has(url))continue;
+      const task=(async()=>{
+        const body=await verifiedNeuralBytes(url,{limit:size,size,hash:sha256,signal,mime:/^video\/mp4\b/i});
+        const response=new Response(body,{headers:{
+          'content-type':'video/mp4','content-length':String(size),'accept-ranges':'bytes'
+        }});
+        await cache.put(url,response);
+      })();
+      neuralClipJobs.set(url,task);
+      try{await task}finally{neuralClipJobs.delete(url)}
+    }
+  };
+  const fills=await Promise.allSettled([fill(),fill()]);
+  if(fills.some(result=>result.status==='rejected'))throw Error('Portrait pack download incomplete');
+  return {ok:true,bytes:total,alreadyCached:false};
+}
+
+function queueNeuralPack(id){
+  if(neuralJobs.has(id))return neuralJobs.get(id);
+  const next=neuralTail.then(()=>fillNeuralPack(id)).catch(()=>({ok:false,bytes:0,error:'unavailable'}))
+    .finally(()=>neuralJobs.delete(id));
+  neuralTail=next;
+  neuralJobs.set(id,next);
+  return next;
+}
+
+function neuralRange(value,length){
+  const match=/^bytes=(\d*)-(\d*)$/.exec(value);
+  if(!match||(!match[1]&&!match[2])||length<=0)return null;
+  const a=match[1]?Number(match[1]):null,b=match[2]?Number(match[2]):null;
+  if((a!==null&&!Number.isSafeInteger(a))||(b!==null&&!Number.isSafeInteger(b)))return null;
+  if(a===null)return b>0?[Math.max(0,length-b),length-1]:null;
+  if(a>=length||(b!==null&&b<a))return null;
+  return [a,Math.min(length-1,b??length-1)];
+}
+
+async function neuralCachedResponse(request,id){
+  try{
+    const pending=neuralClipJobs.get(request.url);
+    if(pending)await pending.catch(()=>{});
+    if(await caches.has(neuralCacheName(id))){
+      const cache=await caches.open(neuralCacheName(id));
+      const hit=await cache.match(request.url);
+      if(hit){
+        const range=request.headers.get('range');
+        if(!range)return hit;
+        const size=Number(hit.headers.get('content-length'));
+        const bounds=neuralRange(range,size);
+        if(!bounds)return new Response(null,{status:416,headers:{'content-range':'bytes */'+size}});
+        const [start,end]=bounds;
+        const data=(await hit.blob()).slice(start,end+1,hit.headers.get('content-type'));
+        return new Response(data,{status:206,headers:{'content-type':data.type,'accept-ranges':'bytes',
+          'content-range':'bytes '+start+'-'+end+'/'+size,'content-length':String(data.size)}});
+      }
+    }
+  }catch{/* Cache eviction/quota failure must not block streaming online. */}
+  return fetch(request);
+}

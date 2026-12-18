@@ -6,10 +6,35 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: ${{ hashFiles('scripts/build-neural-preview.mjs') != '' }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: node --version
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
+      - name: Build isolated Pages subpath
+        run: |
+          command -v ffmpeg || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
+          node scripts/build-neural-preview.mjs
+      - name: Run unit tests
+        run: node --test
+      - name: Prepare WebKit
+        run: |
+          for f in /etc/apt/sources.list.d/microsoft-prod.{list,sources}; do
+            if [[ -f "$f" ]]; then sudo mv "$f" "$RUNNER_TEMP/$(basename "$f")"; fi
+          done
+          npx playwright install --with-deps webkit
+      - name: Verify iPhone 13 and SE profiles
+        run: node scripts/review-neural-preview.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neural-preview-webkit
+          path: status/review/neural-preview/

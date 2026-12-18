@@ -1,0 +1,91 @@
+{
+  "ampixaSourceRevision": "887c7fc0581cd58ec68ab5f3951722befa861109",
+  "ampixaWeightsRevision": "4b65dd2b5df7c69264302a086d09dd999f26a185",
+  "ampixaWeightsLicense": "Apache-2.0",
+  "ampixaSource": {
+    "url": "https://codeload.github.com/ampixa/talkinghead/zip/887c7fc0581cd58ec68ab5f3951722befa861109",
+    "bytes": 9740741,
+    "sha256": "ab227766f6b29796e627bbd1a22578b608b831d79b57efa456141f031e2d665e"
+  },
+  "bootstrap": {
+    "python": {
+      "url": "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip",
+      "bytes": 11133606,
+      "sha256": "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3"
+    },
+    "pip": {
+      "url": "https://files.pythonhosted.org/packages/44/3c/d717024885424591d5376220b5e836c2d5293ce2011523c9de23ff7bf068/pip-25.3-py3-none-any.whl",
+      "bytes": 1778622,
+      "sha256": "9655943313a94722b7774661c21049070f6bbb0a1516bf02f7c8d5d9201514cd"
+    }
+  },
+  "ampixa": [
+    {
+      "file": "common/defaults.json",
+      "bytes": 3175,
+      "sha256": "29b34cb72dbfef8278863f91a2b400dcf80a9c77bebcfbe0f04e98933245c530"
+    },
+    {
+      "file": "common/defaults.npz",
+      "bytes": 24830,
+      "sha256": "a3782863b8a9137b609bda20c522c836c1e8a3cdc6d5207a420849cd4e22439f"
+    },
+    {
+      "file": "common/face_landmarker.task",
+      "bytes": 3758596,
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+    },
+    {
+      "file": "onnx/decoder_b4.onnx",
+      "bytes": 31206092,
+      "sha256": "16cc373400a0c3f5e114dee8ab9d08acd14d7ce95bb31ce9b57eefba4d8a9df4"
+    },
+    {
+      "file": "onnx/warp_b1.onnx",
+      "bytes": 25501498,
+      "sha256": "edaec6024525e993ff0f02d20dee9350c272f1754437490b3b3d35f20a02b995"
+    },
+    {
+      "file": "web/appearance.onnx",
+      "bytes": 2759816,
+      "sha256": "c8e773cfde912cf852f7737c3ccf727a9af4c57da5eee8e8a75add11935f2401"
+    },
+    {
+      "file": "web/hubert_body.onnx",
+      "bytes": 35284216,
+      "sha256": "d80ed0c8f61f47567ceddd7a1cb974b55abf5a9d35a789fe1a5aca3043d550d0"
+    },
+    {
+      "file": "web/hubert_out.onnx",
+      "bytes": 1055323,
+      "sha256": "1879b5c379f0de22596f8efd5f5edc89895baf634f2c369f328f621865b2f2a9"
+    },
+    {
+      "file": "web/lmdm.onnx",
+      "bytes": 39069985,
+      "sha256": "faa3d8d777f87c2c378862e26230581951289c8329c01ea8d8b3fcdf95b5ab5c"
+    },
+    {
+      "file": "web/motion_extractor.onnx",
+      "bytes": 32951664,
+      "sha256": "346ad6bf7b8cd83b246db9813674934595c71bb6b895fbb7ee63f72bda5f0d7c"
+    },
+    {
+      "file": "web/stitch.onnx",
+      "bytes": 192562,
+      "sha256": "6a1bca1fb68dce95ab665b071540b20feb46045d84ebd1a7c4c0c6786cc975d3"
+    }
+  ],
+  "piper": [
+    {
+      "file": "uk_UA-ukrainian_tts-medium-q8.onnx",
+      "bytes": 20221344,
+      "sha256": "1d7666f9c25c6494838edbdf3a98552eaa8cf90978dbb9b042f5bfc5d87606e0"
+    },
+    {
+      "file": "uk_UA-ukrainian_tts-medium.onnx.json",
+      "bytes": 2002,
+      "sha256": "4e96e72917ca9b94edc77d6ccfee03a73f450ba2fc1ca93c2e562bc014e5aa55"
+    }
+  ]
+}

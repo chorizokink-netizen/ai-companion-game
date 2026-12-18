@@ -93,6 +93,7 @@ function greetingWave(cast,kind,variant='greeting'){
 
 // Uses the same versioned Cache Storage / service-worker file path as greetings.
 export function loadCallAcknowledgment(cast,id){return greetingWave(gender(cast),id,'ack')}
+export function loadLocalGreeting(cast,id){return greetingWave(gender(cast),id)}
 
 /** Fetch voice assets early, without starting inference before the first frame. */
 export function prefetchLocalGreeting(companion,lang='uk',night=false,{engine=true}={}){
