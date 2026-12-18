@@ -28,6 +28,8 @@ import {callTops,savedTop,saveTop,topGender,topLabels,validTop} from './call-top
 import {rocketboxTopAt, rocketboxTopKeys, rocketboxTopLabel, validRocketboxTop, saveRocketboxTop} from './rocketbox-wardrobe.js';
 import {fallbackPortrait,portraitSource,posterBackdrop,wardrobePortrait} from './call-poster.js';
 import {createCallOrbit} from './call-orbit.js';
+import {createNeuralPackPlayer} from './ai/neural-pack-player.js';
+import {loadNeuralManifest,neuralCacheRequested,neuralPortraitFor,pickNeuralClip,prefetchNeuralPack,saveNeuralCacheMode} from './ai/neural-pack-v1.js';
 import {connectNeural,getNeuralPairing,keepNeuralPairing,neuralCrop,parseNeuralPairing} from './ai/neural-stream.js';
 import {handheldRoom,handheldRoomLine,wantsRoomTour} from './call-handheld.js';
 import {personaFor} from '../shared/persona.mjs';
@@ -106,6 +108,11 @@ const neuralCopy={
  en:['Real video','Code from the PC','Connect','Paste the code or open the QR link. Only the companion’s lines go to the PC, and they may contain details from the conversation. This connection does not send microphone or camera media. Other languages currently use 3D and local speech.','Invalid code. Copy it again from the PC.','Connecting real video…','Real video is unavailable. The call continues in 3D.','Return to 3D','Test video','Video from the PC','Reset video framing','Turn on video sound','Reconnect'],
  pl:['Prawdziwe wideo','Kod z komputera','Połącz','Wklej kod lub otwórz link z QR. Do komputera trafiają tylko wypowiedzi rozmówcy, które mogą zawierać szczegóły rozmowy. Mikrofon i kamera nie są udostępniane przez to połączenie. Inne języki korzystają na razie z 3D i lokalnej mowy.','Nieprawidłowy kod. Skopiuj go ponownie z komputera.','Łączenie…','Wideo jest niedostępne. Rozmowa trwa w 3D.','Wróć do 3D','Wideo testowe','Wideo z komputera','Wyśrodkuj obraz','Włącz dźwięk wideo','Połącz ponownie'],
 };
+const packCopy={
+ uk:['Відео без ПК','Відео збережено на телефоні','Не вдалося завантажити відеопакет.'],
+ pl:['Wideo bez komputera','Wideo zapisane na telefonie','Nie udało się wczytać pakietu wideo.'],
+ en:['Video without the PC','Video saved on the phone','Could not load the video pack.'],
+};
 const wardrobePreview=(gender,key)=>`${import.meta.env.BASE_URL}avatars/wardrobe/${gender==='male'?'marko':'mira'}-${key}.webp`;
 
 export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='auto',onUnderage=noop,onSwitchAvatar,openingAudio=false,initialDecline=null,stopDecline=noop}){
@@ -171,6 +178,13 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const neuralSlot=useRef(null),neuralSpeech=useRef(null),neuralVideo=useRef(null),neuralDialog=useRef(null);
  const [neuralMedia,setNeuralMedia]=useState(null),[neuralState,setNeuralState]=useState('off');
  const [neuralFrame,setNeuralFrame]=useState(''),[neuralAudioBlocked,setNeuralAudioBlocked]=useState(false);
+ const [packEnabled,setPackEnabled]=useState(()=>neuralCacheRequested());
+ const [packFrame,setPackFrame]=useState(''),[packStatus,setPackStatus]=useState('off');
+ const [pack3D,setPack3D]=useState(false),[livePackSpeech,setLivePackSpeech]=useState(false);
+ const packA=useRef(null),packB=useRef(null),packedPlayer=useRef(null),packData=useRef(null);
+ const packSpeech=useRef(null),packReaction=useRef(null),packVisual=useRef('');
+ const portraitId=neuralPortraitFor(avatar.gender);
+ const packLabels=packCopy[language]??packCopy.uk;
  const [pairing,setPairing]=useState(false),[pairError,setPairError]=useState(false);
  const neuralLabels=neuralCopy[language]??neuralCopy.uk;
  const [config,setConfig]=useState(()=>{const url=readUrl();return {url,token:'',remember:rememberOnServer(url),browserMemory:useLocalMemory(),brainMemory:useLocalMemory()&&useBrainMemory()}});
@@ -281,10 +295,93 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      next.silentGreeting(captionRef.current?.text??greeting[language],captionRef.current?.lang??language);
    }
  }
+ function stopPackedSpeech({restore=true}={}){
+   const item=packSpeech.current;
+   if(!item)return;
+   item.abort.abort();item.end({restore});
+ }
+ function showPackState(id){
+   const clip=packData.current?.assets[id];
+   if(!clip||!packedPlayer.current||packSpeech.current)return false;
+   return packedPlayer.current.show(clip,{loop:id==='listen',onEnd(){
+     if(id!=='farewell'&&call.current)showPackState('listen');
+   },onFail({started}){
+     if(id==='listen'){if(!packVisual.current||started)setPackStatus('unavailable');}
+     else if(call.current)showPackState('listen');
+   }});
+ }
+ function routePackedSpeech(match,text,{signal,onStart,onEnd,onFallback}={}){
+   if(!match||!packedPlayer.current||signal?.aborted)return false;
+   stopPackedSpeech({restore:false});
+   stopNeuralSpeech({remote:true});
+   const abort=new AbortController();
+   const item={abort,caption:null,started:false};
+   const cancelled=()=>{abort.abort();item.end();};
+   item.end=({restore=true,replay=false}={})=>{
+     if(packSpeech.current!==item)return;
+     packSpeech.current=null;
+     signal?.removeEventListener('abort',cancelled);
+     if(match.exact)controller.current?.endExternal();
+     if(item.started){
+       markActivity();
+       if(mounted.current){captionEnd(item.caption);setStreamTalking(false);}
+     }
+     if(restore&&call.current&&mounted.current)showPackState('listen');
+     if(replay)onFallback?.();else onEnd?.();
+   };
+   packSpeech.current=item;
+   setPack3D(false);
+   signal?.addEventListener('abort',cancelled,{once:true});
+   const voice=match.exact;
+   // A related clip provides an expressive picture only. Never speak words
+   // different from the generated answer; keep the exact original subtitles.
+   if(voice)controller.current?.beginExternal(text);
+   const started=packedPlayer.current.show(match.clip,{audible:voice,volume:speechProfile().volume,signal:abort.signal,
+     onStart(video){
+       if(packSpeech.current!==item)return;
+       item.started=true;
+       item.caption=captionBegin(text);
+       item.caption.clock=()=>video.currentTime;
+       item.caption.durationMs=video.duration*1000||match.clip.durationMs;
+       setStreamTalking(true);
+       onStart?.();
+     },onEnd:()=>item.end(),onFail({started}){
+       item.end({replay:!started});
+     }
+   });
+   if(!started){
+     if(voice)controller.current?.endExternal();
+     signal?.removeEventListener('abort',cancelled);
+     packSpeech.current=null;
+   }
+   return started;
+ }
+ function routeVideoSpeech(text,lang,opts={}){
+   if(opts.signal?.aborted)return false;
+   if(lang!=='uk')return routeNeuralSpeech(text,lang,opts);
+   const fromPack=()=>packEnabled&&!captionRef.current?.crisis?packData.current:null;
+   const closest=()=>{
+     const match=pickNeuralClip(fromPack(),text,lang,{near:true});
+     return !!match&&!match.exact&&routePackedSpeech(match,text,opts);
+   };
+   const remote=()=>routeNeuralSpeech(text,lang,{...opts,onFallback:()=>{
+     if(!closest())opts.onFallback?.();
+   }})||closest();
+   const match=pickNeuralClip(fromPack(),text,lang);
+   return routePackedSpeech(match,text,{...opts,onFallback:()=>{
+     if(!remote())opts.onFallback?.();
+   }})||remote();
+ }
+ function togglePack(){
+   const on=!packEnabled;
+   saveNeuralCacheMode(on);setPackEnabled(on);
+   if(!on)stopPackedSpeech({restore:false});
+ }
  function syncNeuralAudio(){
    const player=neuralVideo.current;
-   if(!player)return;
    const muted=!audioAllowed.current||isCallMuted(outputRef.current);
+   packedPlayer.current?.level({muted,volume:speechProfile().volume});
+   if(!player)return;
    player.muted=muted;player.volume=outputRef.current.volume/100;
    void player.play().then(()=>{if(player===neuralVideo.current)setNeuralAudioBlocked(false)},()=>{
      if(player!==neuralVideo.current)return;
@@ -363,7 +460,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      if(neuralSpeech.current===item){
        neuralSpeech.current=null;captionEnd(item.caption);
        controller.current?.endExternal();markActivity();
-       if(mounted.current)setStreamTalking(false);
+       if(mounted.current){setStreamTalking(false);setLivePackSpeech(false);}
      }
      if(!handoff)onEnd?.();
    };
@@ -371,7 +468,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      if(item.started||abort.signal.aborted||neuralSpeech.current!==item)return;
      item.started=true;
      item.caption=captionBegin(text);
-     controller.current?.beginExternal(text);setStreamTalking(true);onStart?.();
+     controller.current?.beginExternal(text);setPack3D(false);setLivePackSpeech(true);setStreamTalking(true);onStart?.();
      item.timer=setTimeout(item.end,item.duration+250);
    };
    item.fail=()=>{
@@ -406,7 +503,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const value={...outputRef.current,...next};
    outputRef.current=value;saveCallOutput(window.localStorage,value);setOutput(value);syncNeuralAudio();
    if(isCallMuted(value)){
-     stopNeuralSpeech({remote:true});
+     stopNeuralSpeech({remote:true});stopPackedSpeech();setPack3D(false);
      cancelAck();
      controller.current?.interrupt();head.current?.stop();stopSpeech();stopDecline();
      serverSpeechEnd.current?.();
@@ -451,7 +548,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  function speakLocal(text,lang,{waitFor,allowNeural=true}={}){
    // The existing controller owns speech recognition and echo suppression.
    if(!audioAllowed.current||isCallMuted(outputRef.current))return;
-   if(allowNeural&&routeNeuralSpeech(text,lang,{onFallback:()=>speakLocal(text,lang,{waitFor,allowNeural:false})}))return;
+   if(allowNeural&&routeVideoSpeech(text,lang,{onFallback:()=>speakLocal(text,lang,{waitFor,allowNeural:false})}))return;
+   if(packEnabled)setPack3D(true);
    browserSpeech.current={text,lang,at:null,pendingUntil:performance.now()+1500};
    const item=browserSpeech.current;
    item.faceMood=captionRef.current?.reaction?.opening?undefined:captionRef.current?.reaction?.mood;
@@ -472,14 +570,14 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        head.current?.serverStart(item);
      }
    });
-   if(!spoken)captionBegin(text);
+   if(!spoken){captionBegin(text);setPack3D(false);}
 
  }
  function cancelAck(){ack.current?.play.cancel()}
  function previewAck(phrase,timing){
    const c=call.current;
    if(!c||ack.current||request.current||!audioAllowed.current||isCallMuted(outputRef.current)||
-      document.hidden||callConfig.current.url||neuralSlot.current||c.humanSpeaking||
+      document.hidden||callConfig.current.url||neuralSlot.current||packData.current||c.humanSpeaking||
       messageLanguage(phrase,c.lang||language)!=='uk'||safetyFor(phrase,'uk',safety)||
       richRequestsQuiet(phrase)||['flirt','hostility'].includes(dialogueIntent(phrase)))return;
    const available=readyCallAcknowledgments(avatar.gender);
@@ -509,16 +607,17 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  function speakFromServer(text,lang,opts){
    if(!audioAllowed.current||isCallMuted(outputRef.current))return false;
    if(opts.signal?.aborted)return false;
-   if(neuralSlot.current&&opts.filler)return false;
-   if(opts.allowNeural!==false&&routeNeuralSpeech(text,lang,{
+   if((neuralSlot.current||packData.current)&&opts.filler)return false;
+   if(opts.allowNeural!==false&&routeVideoSpeech(text,lang,{
      ...opts,onFallback:()=>{if(!speakFromServer(text,lang,{...opts,allowNeural:false}))opts.onEnd?.();},
    }))return true;
+   if(packEnabled)setPack3D(true);
    const profile=speechProfile();
    let done=false;
    const finish=()=>{
      if(done)return;
      done=true;
-     if(serverSpeechEnd.current===finish)serverSpeechEnd.current=null;
+     if(serverSpeechEnd.current===finish){serverSpeechEnd.current=null;setPack3D(false);}
      opts.signal?.removeEventListener('abort',finish);
      opts.onEnd?.();
    };
@@ -672,7 +771,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const preview=ack.current;
    const waitFor=preview&&preview.phrase===phrase&&preview.speechEndedAt===speechEndedAt?preview.play.done:undefined;
    if(preview&&!waitFor)cancelAck();
-   stopNeuralSpeech({remote:true});controller.current.interrupt();
+   stopNeuralSpeech({remote:true});stopPackedSpeech();setPack3D(false);controller.current.interrupt();
    visemeRef.current=null;
    const attempt=new AbortController(),id=++generation.current;
    request.current=attempt;setWaiting(true);
@@ -854,7 +953,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      c.previous=line;
      if(!opening)performance.mark(usedBrain?'tykho:brain-turn':'tykho:local-dialogue-turn',{detail:{mood:reaction?.mood,voiceStyle:reaction?.voiceStyle}});
      captionFor(line,lang,{reaction,visible:opening||timing?.source==='text',opening});
-     if(opening&&!head.current&&!neuralSlot.current){
+     if(opening&&!head.current&&!neuralSlot.current&&!packEnabled){
        const deadline=performance.now()+1550;
        while(!head.current&&valid()&&performance.now()<deadline)
          await new Promise(resolve=>setTimeout(resolve,42));
@@ -864,7 +963,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    }finally{
      if(generation.current!==id)return;
      markActivity(c);
-     visemeRef.current=null;if(!ack.current&&!neuralSpeech.current)controller.current?.endExternal?.();if(!neuralSpeech.current)setStreamTalking(false);request.current=null;setWaiting(false);
+     visemeRef.current=null;if(!ack.current&&!neuralSpeech.current&&!packSpeech.current)controller.current?.endExternal?.();if(!neuralSpeech.current&&!packSpeech.current)setStreamTalking(false);request.current=null;setWaiting(false);
      if(queued.current){const next=queued.current;queued.current=null;void sendRef.current(next.phrase,next.opening,next.timing)}
    }
  }
@@ -874,8 +973,10 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    currentStream?.getTracks().forEach(track=>track.stop());
    if(video.current)video.current.srcObject=null;
  }
- function stopCall(){
-   cancelAck();closeNeural();
+ function stopCall({keepPack=false}={}){
+   cancelAck();closeNeural();stopPackedSpeech({restore:false});
+   if(!keepPack)packedPlayer.current?.reset();
+   if(mounted.current)setPack3D(false);
    if(mounted.current)setMicHelp(null);
    stopDecline();clearTimeout(farewellTimer.current);clearTimeout(menuTimer.current);clearTimeout(humanTimer.current);captionTiming.current=null;
    ++generation.current;queued.current=null;request.current?.abort();request.current=null;
@@ -924,6 +1025,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      }
    }
    if(pair.current)startNeural(pair.current);
+   if(packEnabled)showPackState('greet');
    head.current?.greet();
    void sendRef.current(hello[language],true);
  }
@@ -933,8 +1035,12 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    const options=speechProfile(), topic=call.current.farewellSafe?call.current.farewellTopic:null;
    const line=callFarewell(language,avatar.gender,topic);
    const outgoing=rocketbox&&picture.current?.querySelector('[data-avatar-ready="true"]')?head.current:null;
-   stopCall();clearTimeout(photoTimer.current);setPhotoPeek(null);setPhotoViewer(null);setEndNote({duration,line});setHumanCaption('');setSpokenCaption(null);
-   if(outgoing){
+   const cachedFarewell=packEnabled&&packData.current?.assets.farewell&&packedPlayer.current;
+   stopCall({keepPack:!!cachedFarewell});clearTimeout(photoTimer.current);setPhotoPeek(null);setPhotoViewer(null);setEndNote({duration,line});setHumanCaption('');setSpokenCaption(null);
+   if(cachedFarewell&&showPackState('farewell')){
+     setFarewell(true);
+     farewellTimer.current=setTimeout(()=>{setFarewell(false);},3800);
+   }else if(outgoing){
      setFarewell(true);
      outgoing.farewell();
      farewellTimer.current=setTimeout(()=>{outgoing.browserEnd();setFarewell(false);},3200);
@@ -960,8 +1066,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        wasSpeaking=state.speaking;
        const item=browserSpeech.current;
        if(item&&state.speaking&&!item.at){item.at=performance.now();item.caption=captionBegin(item.text);head.current?.browserStart(item.text,item.lang,item.at,item.faceMood)}
-       else if(item?.at&&!state.speaking&&!request.current){captionEnd(item.caption);browserSpeech.current=null;head.current?.browserEnd()}
-       else if(item&&!item.at&&state.error==='speech-unavailable'){browserSpeech.current=null;captionBegin(item.text);}
+       else if(item?.at&&!state.speaking&&!request.current){captionEnd(item.caption);browserSpeech.current=null;setPack3D(false);head.current?.browserEnd()}
+       else if(item&&!item.at&&state.error==='speech-unavailable'){browserSpeech.current=null;setPack3D(false);captionBegin(item.text);}
      },
      canTranscribe:()=>!!speechReady.current?.url,
      transcribe:(wav,{signal})=>{
@@ -975,7 +1081,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      onTurnPreview:(text,timing)=>previewRef.current?.(text,timing),
      onHumanActivity:active=>{const c=call.current;if(c){c.humanSpeaking=active;head.current?.humanActivity(active);markActivity(c)}},
      onInterrupt:()=>{
-       cancelAck();stopNeuralSpeech({remote:true});markActivity();head.current?.cancelRoomTour?.();queued.current=null;request.current?.abort();
+       cancelAck();stopNeuralSpeech({remote:true});stopPackedSpeech();setPack3D(false);markActivity();head.current?.cancelRoomTour?.();queued.current=null;request.current?.abort();
        browserSpeech.current=null;visemeRef.current=null;captionTiming.current=null;
        setSpokenCaption(null);head.current?.stop();
      }
@@ -1020,8 +1126,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    if(screen!=='active')return;
    const timer=setInterval(()=>{
      const c=call.current, state=controller.current?.getState();
-     if(!c||!state?.active||(!c.localActive&&!head.current)||!audioAllowed.current||document.hidden||typing||settings||micHelp||photoViewer!==null||state.speaking||
-        c.humanSpeaking||neuralSpeech.current||(browserSpeech.current&&!browserSpeech.current.at)||controller.current?.hasPendingTurn()||request.current||queued.current)return;
+     if(!c||!state?.active||(!c.localActive&&!head.current&&!packData.current)||!audioAllowed.current||document.hidden||typing||settings||micHelp||photoViewer!==null||state.speaking||
+        c.humanSpeaking||neuralSpeech.current||packSpeech.current||(browserSpeech.current&&!browserSpeech.current.at)||controller.current?.hasPendingTurn()||request.current||queued.current)return;
      const now=performance.now(), lang=c.lang||language;
      const line=nextSilencePrompt(c,now,lang);
      if(!line)return;
@@ -1136,6 +1242,42 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  function typeWithoutMic(){
    setMicHelp(null);setWardrobe(null);setTyping(true);markActivity();showControls(true);
  }
+ const packActive=packEnabled&&language==='uk'&&(screen==='active'||farewell);
+ const packVisible=packActive&&!pack3D&&!!packFrame;
+ const liveVisible=neuralState==='ready'&&!pack3D&&(!packVisible||livePackSpeech);
+ useEffect(()=>{
+   if(!packActive||!packA.current||!packB.current)return;
+   const player=createNeuralPackPlayer([packA.current,packB.current],{
+     onFrame(clip){
+       if(!packVisual.current)performance.mark('tykho:neural-pack-first-frame',{detail:{portraitId,clip:clip.id}});
+       packVisual.current=clip.id;setPackFrame(clip.id);
+     },
+     onEmpty(){packVisual.current='';if(mounted.current)setPackFrame('');},
+   });
+   packedPlayer.current=player;
+   let current=true;
+   setPackStatus('loading');setPack3D(false);packReaction.current=null;
+   void prefetchNeuralPack(portraitId).then(cached=>{if(current&&cached)setPackStatus('cached');});
+   void loadNeuralManifest(portraitId).then(data=>{
+     if(!current)return;
+     packData.current=data;
+     setPackStatus(status=>status==='cached'?status:'ready');
+     if(!packSpeech.current&&call.current)showPackState('greet');
+   },()=>{if(current)setPackStatus('unavailable');});
+   return ()=>{
+     current=false;packData.current=null;packedPlayer.current=null;
+     stopPackedSpeech({restore:false});player.reset();
+   };
+ },[packActive,portraitId]);
+ useEffect(()=>{
+   if(!packActive||!packData.current||packSpeech.current||livePackSpeech||pack3D||!call.current)return;
+   if(waiting){const timer=setTimeout(()=>{if(!packSpeech.current)showPackState('think');},170);return ()=>clearTimeout(timer);}
+   const mood=caption?.reaction?.mood;
+   const direct=mood==='happy'?'smile':mood==='sad'?'empathy':'';
+   if(direct&&!caption?.crisis&&packReaction.current!==caption.reaction.id){
+     packReaction.current=caption.reaction.id;showPackState(direct);
+   }else if(packVisual.current==='think'||!packVisual.current)showPackState('listen');
+ },[packActive,waiting,caption?.reaction?.id,livePackSpeech,pack3D]);
  function typed(e){e.preventDefault();const text=input.trim().slice(0,800);if(!text)return;activateAudio();controller.current?.cancelPendingTurn();void sendRef.current(text,false,{source:'text'});setInput('');setTyping(false);showControls(false)}
  useEffect(()=>{
    const player=neuralVideo.current;
@@ -1145,14 +1287,14 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    return ()=>{player.pause();player.srcObject=null;};
  },[neuralMedia]);
  useEffect(()=>{
-   if(neuralState!=='ready'||!neuralVideo.current)return;
    const player=neuralVideo.current;
+   if((neuralState!=='ready'||!player)&&!packActive)return;
    let frame,previous=performance.now();
    const render=(now)=>{
      const {x,y,scale}=neuralCrop(orbit.current.tick(now-previous));
      previous=now;
      const transform=`translate3d(${x.toFixed(2)}%,${y.toFixed(2)}%,0) scale(${scale.toFixed(4)})`;
-     if(player.style.transform!==transform)player.style.transform=transform;
+     for(const video of [player,packA.current,packB.current])if(video&&video.style.transform!==transform)video.style.transform=transform;
      frame=requestAnimationFrame(render);
    };
    frame=requestAnimationFrame(render);
@@ -1162,7 +1304,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      videoFrame=player.requestVideoFrameCallback(observe);
    };
    let health;
-   if(typeof player.requestVideoFrameCallback==='function'){
+   if(neuralState==='ready'&&typeof player?.requestVideoFrameCallback==='function'){
      videoFrame=player.requestVideoFrameCallback(observe);
      health=setInterval(()=>{
        if(document.hidden){lastVideoFrame=performance.now();return;}
@@ -1171,9 +1313,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    }
    return ()=>{
      cancelAnimationFrame(frame);clearInterval(health);
-     if(videoFrame!==undefined)player.cancelVideoFrameCallback?.(videoFrame);
+     if(videoFrame!==undefined)player?.cancelVideoFrameCallback?.(videoFrame);
    };
- },[neuralState,neuralMedia]);
+ },[neuralState,neuralMedia,packActive]);
  useEffect(()=>{
    const modal=neuralDialog.current;
    if(pairing&&!modal.open)modal.showModal();
@@ -1190,7 +1332,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    activateAudio();closePairing();closeControls();startNeural(next);
  }
  function leaveNeural(){
-   pair.current=null;keepNeuralPairing(null);closeNeural();closePairing();closeControls();
+   pair.current=null;keepNeuralPairing(null);closeNeural();
+   if(packEnabled){saveNeuralCacheMode(false);setPackEnabled(false);stopPackedSpeech({restore:false});}
+   closePairing();closeControls();
  }
  const phase=voice.speaking||streamTalking?'speaking':(voice.listening||voice.microphone)?'listening':'idle';
  const reaction=caption?.reaction;
@@ -1203,10 +1347,14 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const controlsLabel={uk:'Керування дзвінком',pl:'Sterowanie połączeniem',en:'Call controls'}[language]??'Call controls';
  const textLabel={uk:'Написати повідомлення',pl:'Napisz wiadomość',en:'Write a message'}[language]??'Write a message';
  const closeSettings=()=>{setSettings(false);requestAnimationFrame(()=>settingsButton.current?.focus({preventScroll:true}))};
- return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} data-call-light={isNightCall(roomHour)?'night':'normal'} data-neural-state={neuralState} data-neural-mode={neuralMedia?.mode} data-neural-first-frame={neuralFrame||undefined} aria-label={t('Відеодзвінок')}>
+ return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} data-call-light={isNightCall(roomHour)?'night':'normal'} data-neural-state={neuralState} data-neural-mode={neuralMedia?.mode} data-neural-pack={packActive?packStatus:undefined} data-neural-portrait={packActive?portraitId:undefined} data-neural-pack-clip={packVisible?packFrame:undefined} data-neural-first-frame={neuralFrame||undefined} aria-label={t('Відеодзвінок')}>
    <div className="video-call-picture" ref={picture}>
-    {neuralState!=='ready'&&((screen==='active'||farewell)?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} hairstyle={rocketbox?null:choice} onHairStatus={onHairStatus} room={room} roomHour={roomHour} onRoomStatus={onRoomStatus} rocketbox={rocketbox}/></Suspense></SceneGuard>:fallback)}
-    {screen==='active'&&neuralMedia&&<video ref={neuralVideo} data-neural-video className="neural-call-video" data-ready={neuralState==='ready'}
+    {!liveVisible&&!packVisible&&((screen==='active'||farewell)?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} hairstyle={rocketbox?null:choice} onHairStatus={onHairStatus} room={room} roomHour={roomHour} onRoomStatus={onRoomStatus} rocketbox={rocketbox}/></Suspense></SceneGuard>:fallback)}
+    {packActive&&<div className="neural-pack-layer" data-visible={packVisible} aria-hidden="true">
+     <video ref={packA} data-neural-pack-video data-ready="false" className="neural-call-video" playsInline disablePictureInPicture/>
+     <video ref={packB} data-neural-pack-video data-ready="false" className="neural-call-video" playsInline disablePictureInPicture/>
+    </div>}
+    {screen==='active'&&neuralMedia&&<video ref={neuralVideo} data-neural-video className="neural-call-video" data-ready={liveVisible}
       autoPlay playsInline aria-label={neuralMedia.mode==='stub'?neuralLabels[8]:neuralLabels[9]}
       onLoadedData={neuralReady} onPlaying={neuralReady}
       onError={()=>closeNeural('offline')}/>}
@@ -1219,7 +1367,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    <CallPhotos photos={photos} peek={screen==='active'&&!caption?.crisis?photoPeek:null} viewer={photoViewer} lang={language}
     onView={openPhoto} onClose={closePhoto} onError={photoUnloaded}/>
    {screen==='active'?<>
-    {['connecting','offline'].includes(neuralState)&&<span className="sr-call" role="status">{neuralLabels[neuralState==='connecting'?5:6]}</span>}
+    {!packVisible&&['connecting','offline'].includes(neuralState)&&<span className="sr-call" role="status">{neuralLabels[neuralState==='connecting'?5:6]}</span>}
     {diagnostics&&<CallDiagnostics picture={picture}/>}
     {camera==='on'&&<div className="video-call-self"><video ref={video} muted autoPlay playsInline aria-label={t('Локальне зображення твоєї камери')}/></div>}
     {caption?.crisis&&<div className="video-call-crisis" aria-live="assertive" lang={caption.lang}>
@@ -1237,9 +1385,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
         <UserRoundCog size={17} aria-hidden="true"/><span>{cast[0]} {targetName}</span>
        </button>}
        <button type="button" data-neural-pair aria-haspopup="dialog" onClick={()=>{closeControls();setPairError(false);setPairing(true)}}>{neuralLabels[0]}</button>
-       {neuralState==='ready'&&<button type="button" onClick={()=>{orbit.current=createCallOrbit();showControls()}}>{neuralLabels[10]}</button>}
+       {(liveVisible||packVisible)&&<button type="button" onClick={()=>{orbit.current=createCallOrbit();showControls()}}>{neuralLabels[10]}</button>}
        {neuralAudioBlocked&&<button type="button" onClick={syncNeuralAudio}>{neuralLabels[11]}</button>}
-       {neuralState!=='ready'&&<>
+       {!liveVisible&&!packVisible&&<>
        <button type="button" aria-expanded={wardrobe==='tops'} aria-controls={wardrobe==='tops'?'call-wardrobe':undefined} onClick={()=>toggleWardrobe('tops')}>
         <Shirt size={17} aria-hidden="true"/><span>{outfitCopy.title}</span>
        </button>
@@ -1296,6 +1444,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      <form onSubmit={savePairing} key={pairing?'neural-open':'neural-closed'} autoComplete="off">
        <header><h2 id="neural-pair-title">{neuralLabels[0]}</h2><button type="button" aria-label={t('Закрити')} onClick={closePairing}><X size={20} aria-hidden="true"/></button></header>
        <p>{neuralLabels[3]}</p>
+       {language==='uk'&&<button type="button" aria-pressed={packEnabled} data-neural-pack-toggle onClick={togglePack}>{packLabels[0]}</button>}
+       {packEnabled&&['cached','unavailable'].includes(packStatus)&&<p role="status">{packLabels[packStatus==='cached'?1:2]}</p>}
        <label>{neuralLabels[1]}<input name="neuralCode" type="password" maxLength={1900} autoCapitalize="none" autoComplete="off" spellCheck={false} required/></label>
        <button type="submit" className="primary" data-neural-connect>{neuralLabels[2]}</button>
        {pair.current&&<><button type="button" onClick={()=>{if(pair.current)startNeural(pair.current);closePairing()}}>{neuralLabels[12]}</button>

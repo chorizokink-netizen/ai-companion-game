@@ -84,10 +84,11 @@ def fetch(dst, entry, url, *, installing=True):
     transfer(dst, entry, read, installing=installing)
 
 
-def verify_models(root=None):
+def verify_models(root=None, *, piper_root=None):
     """Check the selected Ampixa tree and the installed bundled Piper files, entirely offline."""
     ampixa_root = Path(root) if root is not None else MODELS / "ampixa"
-    for base, manifest_key in ((ampixa_root, "ampixa"), (MODELS / "piper", "piper")):
+    piper_root = Path(piper_root) if piper_root is not None else MODELS / "piper"
+    for base, manifest_key in ((ampixa_root, "ampixa"), (piper_root, "piper")):
         for entry in MANIFEST[manifest_key]:
             path = base / entry["file"]
             if not verify(path, entry):

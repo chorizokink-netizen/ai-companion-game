@@ -12,6 +12,8 @@ const brainRuntimePrefix='tykho-brain-runtime:'+root.pathname+':';
 const brainRuntimeCache=brain=>brainRuntimePrefix+brain.runtimeId;
 const brainDownloads=new Map();
 
+/* NEURAL_PACK_WORKER */
+
 const avatarKey = new URL('.pwa-saved-avatar', root).href;
 const migrationKey = new URL('.pwa-legacy-migrated', root).href;
 const manifestUrl = new URL(release.manifestUrl, root).href;
@@ -174,10 +176,22 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
     if((key.startsWith(brainPrefix)&&!brains.some(brain=>key===brainCacheName(brain)))||
        (key.startsWith(brainRuntimePrefix)&&!brains.some(brain=>key===brainRuntimeCache(brain))))await caches.delete(key);
   }
+  await trimNeuralPackCaches();
   await self.clients.claim();
 })()));
 
 self.addEventListener('message', event => {
+  if(event.data?.type==='NEURAL_PACK_PREFETCH_V1'){
+    const port=event.ports[0],portraitId=event.data.portraitId;
+    if(!port||!event.source?.url||!inScope(new URL(event.source.url)))return;
+    if(!neuralAllowed(portraitId)){
+      port.postMessage({type:'NEURAL_PACK_PREFETCH_V1',portraitId,ok:false,bytes:0,error:'unsupported'});
+      return;
+    }
+    event.waitUntil(queueNeuralPack(portraitId).then(result=>
+      port.postMessage({type:'NEURAL_PACK_PREFETCH_V1',portraitId,...result})));
+    return;
+  }
   if(event.data?.type==='TYKHO_BRAIN_CACHE'){
     const port=event.ports[0];
     const brain=brains.find(model=>event.data.revision===model.id);
@@ -210,6 +224,11 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || !inScope(url)) return;
   const path = url.pathname.slice(root.pathname.length);
+  const neural=/^neural-packs\/v1\/((?:mira|marko)-[1-3])\/(?:manifest\.json|[-a-z0-9]{1,48}\.mp4)$/.exec(path);
+  if(neural&&!url.search&&neuralAllowed(neural[1])){
+    event.respondWith(neuralCachedResponse(event.request,neural[1]));
+    return;
+  }
   const brain=brains.find(model=>path.startsWith(model.prefix));
   if(brain&&!url.search){
     // The local engine can only read previously cached files. Never proxy an

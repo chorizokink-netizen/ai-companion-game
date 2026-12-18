@@ -34,7 +34,7 @@ def windows(frames):
 
 
 class Adapter:
-    def __init__(self, *, portrait_pack=None, portrait_ids=None):
+    def __init__(self, *, portrait_pack=None, portrait_ids=None, installed_piper_root=None):
         if portrait_ids is None:
             portrait_ids = {char: os.environ[var] for char, var in ENV_IDS.items() if os.environ.get(var)}
         if portrait_pack is None:
@@ -51,7 +51,7 @@ class Adapter:
         import tensorrt
 
         from install_neural import verify_models
-        verify_models(Path(os.environ["AMPIXA_TH_WEIGHTS"]))
+        verify_models(Path(os.environ["AMPIXA_TH_WEIGHTS"]), piper_root=installed_piper_root)
         cv2.setNumThreads(1)
         if not torch.cuda.is_available():
             raise RuntimeError("CUDA PyTorch did not find an NVIDIA GPU")
@@ -106,7 +106,7 @@ class Adapter:
     def idle_frame(self, character):
         return self.faces[character].info["img_rgb_lst"][0]
 
-    def render(self, pcm, sample_rate, character, fps):
+    def render(self, pcm, sample_rate, character, fps, *, motion_profile=None):
         from ampixa_talkinghead.avatar import _emotion
         from ampixa_talkinghead.onnx_runtime import OneStepMotion
         from ampixa_talkinghead.ops.motion_stitch import MotionStitch
@@ -128,6 +128,9 @@ class Adapter:
             face._motion = OneStepMotion(face._onnx_networks(), lambda: noise)
         ms = MotionStitch(face._onnx_networks().stitch)
         ctrl = dict(kw["overall_ctrl_info"], pose_gain=.68)
+        # Offline state/phrase rendering can select a bounded expression and pose.
+        # The default WebRTC call path supplies no profile and is unchanged.
+        emotion = _emotion(motion_profile["emotion"] if motion_profile else "neutral", kw["emo"])
         # Stabilize blink timing and add a subtle turn only for the opt-in stills.
         selected = character in self.selected_portraits
         blink = kw["delta_eye_arr"]
@@ -149,7 +152,7 @@ class Adapter:
             t0 = time.perf_counter()
             feats = face._audio_features(audio[lo * HOP:hi * HOP], hi - lo)
             t1 = time.perf_counter()
-            motion = face._motion_seq(feats, _emotion("neutral", kw["emo"]))
+            motion = face._motion_seq(feats, emotion)
             t2 = time.perf_counter()
             for j, prev in enumerate(overlap):
                 if start + j >= end:
@@ -163,7 +166,16 @@ class Adapter:
                 size = min(1 if first and start == 0 else self.renderer.batch, end - i)
                 points = []
                 for j in range(i, i + size):
-                    if selected:
+                    if motion_profile:
+                        phase = j / max(1, n - 1)
+                        # All offsets ease in/out; the exporter matches its clip edges.
+                        bend = math.sin(math.pi * phase) ** 2
+                        nod = bend * math.sin(math.pi * phase * motion_profile["cycles"]) ** 2
+                        points.append(ms(src, motion[j - lo],
+                            delta_yaw=motion_profile["yaw"] * bend,
+                            delta_pitch=motion_profile["pitch"] * nod,
+                            delta_roll=motion_profile["roll"] * bend))
+                    elif selected:
                         edge = min(1.0, j / 12, (n - 1 - j) / 12)
                         yaw = 3.5 * edge * math.sin(2 * math.pi * j / 105)
                         points.append(ms(src, motion[j - lo], delta_yaw=yaw))

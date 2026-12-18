@@ -141,3 +141,10 @@ html[data-web-keyboard] .video-call-header{display:none}
 
 .neural-call-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;pointer-events:none;transform-origin:center}
 .neural-call-video[data-ready=false]{opacity:0}
+.neural-pack-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;isolation:isolate}
+.neural-pack-layer [data-front=true]{z-index:1}
+@media (prefers-reduced-motion:no-preference){
+ .neural-pack-layer [data-ready=true][data-dissolve=true]{animation:neural-pack-dissolve 200ms linear both}
+}
+@keyframes neural-pack-dissolve{from{opacity:0}to{opacity:1}}
+.neural-pack-layer[data-visible=false]{opacity:0}

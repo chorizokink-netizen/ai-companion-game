@@ -1,0 +1,8 @@
+{
+  "scope": "Windows RTX 4060, paired server loopback WebRTC, candidate selection used for test only; no phone and no WAN",
+  "mode": "Ampixa TensorRT + Piper ONNX",
+  "results": [
+    {"portraitId":"mira-2","videoSize":[360,640],"decodedFrameFromRequestMs":235,"decodedAudioFromRequestMs":313,"portraitMeanPixelError":2.69},
+    {"portraitId":"marko-2","videoSize":[360,640],"decodedFrameFromRequestMs":234,"decodedAudioFromRequestMs":312,"portraitMeanPixelError":2.48}
+  ]
+}

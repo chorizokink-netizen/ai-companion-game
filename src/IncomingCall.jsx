@@ -2,6 +2,7 @@ import React,{useEffect,useRef} from 'react';
 import {Phone,PhoneOff,Video} from 'lucide-react';
 import {fallbackPortrait,posterBackdrop,savedWardrobePortrait} from './call-poster.js';
 import {incomingDelayMs,startIncomingRing} from './incoming-call.js';
+import {loadNeuralManifest,neuralCacheRequested,neuralPortraitFor,prefetchNeuralPack} from './ai/neural-pack-v1.js';
 import {isNightCall} from './night-call.js';
 import {callOptions,isCallMuted,readCallOutput} from './call-experience.js';
 import {prefetchLocalGreeting,warmLocalPiper} from './ai/local-piper.js';
@@ -30,6 +31,11 @@ export function IncomingCall({avatar,language,onAnswer,onReject}){
    let ringing=true;
    if(language==='uk'&&!document.hidden)void warmCallBrain({allowDownload:true,wifiOnly:true}).catch(()=>{});
    const {rocketbox}=callOptions(location.search);
+   if(language==='uk'&&!document.hidden&&neuralCacheRequested()){
+     const id=neuralPortraitFor(avatar.gender);
+     void prefetchNeuralPack(id);
+     void loadNeuralManifest(id).catch(()=>{});
+   }
    if(!isCallMuted(readCallOutput(window.localStorage))){
      // Let an observed fast link warm speech during the ring, without
      // starting a cold 20 MB transfer ahead of a slow or unmeasured face.
