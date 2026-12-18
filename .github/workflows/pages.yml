@@ -36,7 +36,15 @@ jobs:
       - name: Run client, shared and server tests
         run: node --test
       - name: Build production website
-        run: npm run build
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            for f in /etc/apt/sources.list.d/microsoft-prod.{list,sources}; do
+              if [[ -f "$f" ]]; then sudo mv "$f" "$RUNNER_TEMP/$(basename "$f")"; fi
+            done
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          npm run build
       - name: Check Rocketbox texture and rig budgets
         run: node scripts/check-rocketbox-light.mjs dist
       - name: Install WebKit
@@ -212,7 +220,12 @@ jobs:
         run: |
           source="$(git rev-parse HEAD^2)"
           git diff --quiet HEAD "$source"
-          run="$(curl --fail-with-body --silent --show-error             -H "Authorization: Bearer $GH_TOKEN"             -H "Accept: application/vnd.github+json"             "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?head_sha=$source&event=pull_request&status=success&per_page=20"             | jq -r --arg sha "$source" --arg repo "$GITHUB_REPOSITORY"                 '[.workflow_runs[]|select(.head_sha==$sha and .head_branch=="call-video-mode" and .head_repository.full_name==$repo)][0].id // empty')"
+          endpoint="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs"
+          runs="$(curl --fail-with-body --silent --show-error --get \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            --data-urlencode "head_sha=$source" --data "event=pull_request" --data "status=success" "$endpoint")"
+          run="$(jq -r --arg sha "$source" --arg repo "$GITHUB_REPOSITORY" \
+            '[.workflow_runs[]|select(.head_sha==$sha and .head_branch=="call-video-mode" and .head_repository.full_name==$repo)][0].id // empty' <<< "$runs")"
           [[ "$run" =~ ^[0-9]+$ ]]
           echo "run=$run" >> "$GITHUB_OUTPUT"
       - name: Download the tested Pages artifact
