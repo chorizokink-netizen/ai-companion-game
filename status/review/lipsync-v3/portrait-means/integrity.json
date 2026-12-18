@@ -1,0 +1,50 @@
+{
+  "base": "5caa747382b8761af66b215c34cacbf7c62d2678",
+  "tree": "bae3f45fbd0dce640ece891883c7ef0f3a052952",
+  "release": "media-r6-v3-1cda246742517a12/",
+  "originalRelease": "media-r6-v3-8b703b6bf11a3836/",
+  "releaseAuditSha256": "1cda246742517a12f8f0c67fe462477ead393173d2b88db1409baa55bc320ab6",
+  "inventorySha256": "b3d7c588787d675c80cb22f1db69601b45efd3457df709db699e305ed5ba9d4c",
+  "verifiedPairs": 318,
+  "untouchedVideo": 316,
+  "unchangedAac": 318,
+  "unchangedSilentStates": 36,
+  "packageBytes": {
+    "marko-1": 11912164,
+    "marko-2": 10346873,
+    "marko-3": 9935196,
+    "mira-1": 11842151,
+    "mira-2": 10139771,
+    "mira-3": 9729157
+  },
+  "matches": 2506,
+  "events": 3480,
+  "changed": [
+    "mira-2/of-course",
+    "mira-2/great"
+  ],
+  "newPreviewSha256": "1a30f0872ccd64531bfab4c8caa28af918b31ab59c35d6a8a43c0752119e772c",
+  "offlineWorkerSha256": "36e056e3cdf2a10b77cb0b31b66e58a5086b3ff0ec79e1703819bff21939ec15",
+  "changedPaths": [
+    {
+      "path": "assets-src/neural-video/verified-v3-speech/audit.json",
+      "before": "8b703b6bf11a3836f05011153a595e69a3ac0765aa3d5e7ae3d146828ac223b0",
+      "after": "1cda246742517a12f8f0c67fe462477ead393173d2b88db1409baa55bc320ab6"
+    },
+    {
+      "path": "assets-src/neural-video/verified-v3-speech/mira-2/manifest.json",
+      "before": "8d032909a98d66af23167f13f9762118915a6eb19142f1bd1567e34b02c9437f",
+      "after": "33dfdd8630becc1355ab4447955f27f3a6e7b0873c5ac662734668ec2fc1b16a"
+    },
+    {
+      "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-great.mp4",
+      "before": "c2dac3e3c331fe393f7ec233c3ecec898148061a785a0d88f4241afb40d39332",
+      "after": "46b355594d36e2421a8c5a2562d7836717601ebeccd532a8a54e3eeb4109406b"
+    },
+    {
+      "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-of-course.mp4",
+      "before": "ce64cbf335c27be60cf292d9689cc25b51788797866d3f846d2ec77831a4c2c0",
+      "after": "fb31509768da4be58d797575788c822e2cd89b8df94eafe081a6c1327d70d062"
+    }
+  ]
+}

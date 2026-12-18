@@ -280,18 +280,18 @@ function setMute(muted){
 }
 async function localSay(s,phrase){
   const signal=phrase.revision==='v3'?AbortSignal.any([s.abort.signal,AbortSignal.timeout(1800)]):undefined;
-  const [clip,audio]=await Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
+  let [clip,audio]=await Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
   let voice,started=false;
-  const ok=await display(s,clip,{onStart(video){
+  let ok;
+  try{ok=await display(s,clip,{onStart(video){
     if(session!==s)return;
     stream.dataset.ready='false';
     const level=voiceLevel(s);video.playbackRate=level.rateScale;
-    voice=startNeuralVoice(audio,{...level,onLevel:set=>{s.gain=set;}});
+    voice=startNeuralVoice(audio,{...level,onLevel:set=>{s.gain=set;},clearSourceBuffer:true});
     $('call').dataset.audio=voice&&!modeMuted?'playing':'muted';
     $('call').dataset.speechRevision=phrase.revision??'r5';
     $('call').dataset.reply='cached';started=true;caption(phrase.text);
-  }});
-  voice?.cancel();s.gain=null;
+  }});}finally{voice?.cancel();voice=null;audio=null;s.gain=null;s.audio.delete(phrase.url);}
   // Do not play a fallback a second time after audible speech already began.
   return ok||(phrase.revision==='v3'&&started);
 }
@@ -530,7 +530,7 @@ $('answer').onclick=()=>{
     if(session!==s||!s.data||!await gameOpeningLoop(s)||session!==s)return;
     void speak(s,s.dialogue.greeting(s.night));
     // Keep the first visible clip ahead of the optional model download.
-    void preparePreviewVoice(base).then(()=>{if(session===s)$('call').dataset.voiceCache='ready';},()=>{});
+    void preparePreviewVoice(base,s.abort.signal).then(ready=>{if(ready&&session===s)$('call').dataset.voiceCache='ready';},()=>{});
   });
   void startPeer(s);
 };

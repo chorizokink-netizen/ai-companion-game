@@ -136,15 +136,21 @@ export function warmLocalPiper(companion,lang='uk'){
   }
 }
 
-export async function streamLocalPiper(text,companion,signal,chunk,{voiceStyle}={}){
+export async function streamLocalPiper(text,companion,signal,chunk,{voiceStyle,previewLease}={}){
   if(signal?.aborted)throw cancelled();
   const cast=gender(companion), normalized=normalizePiperUkrainian(text);
   const kind=greetings[cast].get(text)??commonPiperKind(normalized);
   if(kind){
     let wave;
-    try{wave=await greetingWave(cast,kind)}catch{}
+    const pending=greetingWave(cast,kind);
+    try{wave=await pending}catch{}
+    finally{
+      const key='greeting-'+cast+'-'+kind;
+      if(previewLease&&greetingCache.get(key)===pending)greetingCache.delete(key);
+    }
     if(signal?.aborted)throw cancelled();
     if(wave){chunk({wave,text:normalized,source:'bundled',index:0,style:readPiperStyle(voiceStyle)??choosePiperStyle(normalized),gap:0});return}
   }
+  if(previewLease)return previewLease.synthesize({text,gender:cast,signal,chunk,voiceStyle,baseUrl:baseUrl().href});
   await request('synthesize',cast,text,{signal,chunk,voiceStyle});
 }
