@@ -102,7 +102,7 @@ const outputCopy={
 };
 const wardrobePreview=(gender,key)=>`${import.meta.env.BASE_URL}avatars/wardrobe/${gender==='male'?'marko':'mira'}-${key}.webp`;
 
-export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='auto',onUnderage=noop,onSwitchAvatar,openingAudio=false,initialDecline=null,stopDecline=noop}){
+export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='auto',onUnderage=noop,onSwitchAvatar,openingAudio=false,initialDecline=null,stopDecline=noop,videoOptions}){
  const [hairStyles,setHairStyles]=useState(()=>({female:savedHair('female'),male:savedHair('male')}));
  const [rooms,setRooms]=useState(()=>({female:savedCallRoom('female',rocketbox?handheldRoom('female'):'default'),male:savedCallRoom('male',rocketbox?handheldRoom('male'):'default')}));
  const appliedRooms=useRef({...rooms});
@@ -1008,6 +1008,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const controlsLabel={uk:'Керування дзвінком',pl:'Sterowanie połączeniem',en:'Call controls'}[language]??'Call controls';
  const textLabel={uk:'Написати повідомлення',pl:'Napisz wiadomość',en:'Write a message'}[language]??'Write a message';
  const closeSettings=()=>{setSettings(false);requestAnimationFrame(()=>settingsButton.current?.focus({preventScroll:true}))};
+ const openSettings=()=>{clearTimeout(menuTimer.current);setFormStatus(null);setMemoryStatus(null);setSettings(true)};
  return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} data-call-light={isNightCall(roomHour)?'night':'normal'} aria-label={t('Відеодзвінок')}>
    <div className="video-call-picture" ref={picture}>
     {(screen==='active'||farewell)?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} hairstyle={rocketbox?null:choice} onHairStatus={onHairStatus} room={room} roomHour={roomHour} onRoomStatus={onRoomStatus} rocketbox={rocketbox}/></Suspense></SceneGuard>:fallback}
@@ -1045,6 +1046,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
        <button type="button" aria-expanded={wardrobe==='rooms'} aria-controls={wardrobe==='rooms'?'call-wardrobe':undefined} onClick={()=>toggleWardrobe('rooms')}>
         <PanelsTopLeft size={17} aria-hidden="true"/><span>{roomLabel}</span>
        </button>
+       {rocketbox&&videoOptions&&<button ref={settingsButton} type="button" data-call-settings aria-label={t('Налаштування')} onClick={openSettings}>
+        <Settings2 size={17} aria-hidden="true"/><span>{t('Налаштування')}</span>
+       </button>}
       </div>
       <div className="call-output-settings" onPointerDown={()=>clearTimeout(menuTimer.current)} onPointerUp={showControls}>
        <label><input type="checkbox" checked={captionsOn(output)} disabled={isCallMuted(output)} onChange={e=>{updateOutput({subtitles:e.target.checked});showControls()}}/>{outputLabels[0]}</label>
@@ -1079,7 +1083,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
     </div>}
     </div>
    </>:<>
-     <button ref={settingsButton} type="button" className="video-call-settings-button" aria-label={t('Налаштування')} onClick={()=>{setFormStatus(null);setMemoryStatus(null);setSettings(true)}}><Settings2 size={20} aria-hidden="true"/></button>
+     <button ref={settingsButton} type="button" className="video-call-settings-button" aria-label={t('Налаштування')} onClick={openSettings}><Settings2 size={20} aria-hidden="true"/></button>
      <header className="video-call-header"><h1 tabIndex={-1} ref={title}>{t('Дзвінок завершено')}</h1>{declineCaption&&<p className="decline-caption" role="status">{declineCaption}</p>}{endNote&&<><p className="call-duration">{outputLabels[3]} <time>{endNote.duration}</time></p><p className="call-farewell">{endNote.line}</p></>}</header>
      <div className="video-call-identity" aria-hidden="true"><img src={portrait} alt=""/><span><PhoneOff size={17}/></span></div>
      <div className="video-call-bottom video-call-controls">
@@ -1102,6 +1106,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    <dialog className="video-call-dialog" ref={dialog} onCancel={e=>{e.preventDefault();closeSettings()}} aria-labelledby="call-settings-title">
      <form onSubmit={configure} key={settings?'open':'closed'}>
       <header><h2 id="call-settings-title">{t('Налаштування')}</h2><button type="button" aria-label={t('Закрити')} onClick={closeSettings}><X size={20}/></button></header>
+      {videoOptions}
       <label>{copy[0]}<input name="url" type="url" placeholder="https://…" autoComplete="url" defaultValue={config.url} maxLength={500}/></label>
       <label>{copy[1]}<input name="token" type="password" autoComplete="off" defaultValue={config.token} maxLength={512}/></label>
       <label className="call-memory-choice"><input name="browserMemory" type="checkbox" defaultChecked={config.browserMemory}/>{memoryCopy[0]}</label>

@@ -1,0 +1,428 @@
+import {loadNeuralManifest,neuralPackRevision} from '../../src/ai/neural-pack-v1.js';
+import {createNeuralPackPlayer} from '../../src/ai/neural-pack-player.js';
+import {connectNeural,parseNeuralPairing} from '../../src/ai/neural-stream.js';
+import {voiceContext,primeVoiceContext} from '../../src/ai/speech-level.js';
+import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
+import {previewMic} from './recognition.js';
+import {previewDialogue} from './dialogue-v3.js';
+import {preparePreviewVoice,playPreviewPiper} from './voice-v3.js';
+import {createPreviewPhotos} from './photos-v3.js';
+import {selectPreviewDialogueClip} from './preview-missing-lines-match.mjs';
+import {startIncomingRing} from '../../src/incoming-call.js';
+import {isNightCall} from '../../src/night-call.js';
+import {captionsOn,isCallMuted,readCallOutput,saveCallOutput} from '../../src/call-experience.js';
+import {embeddedGame} from './game-embed.js';
+
+const $=id=>document.getElementById(id);
+const base=new URL('./',location.href);
+const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+const game=embeddedGame();
+const names=id=>(id.startsWith('mira')?'Міра':'Марко')+(game.enabled?'':' '+id.at(-1));
+const poster=id=>new URL('portraits/'+id+'.webp',base).href;
+const storageKey='tykho-preview:neural-media-graded-r2:'+base.pathname;
+const mediaBase=new URL('./media-r2/',base);
+let session,pair,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
+const ntext=text=>text.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const micLabels={off:'Мікрофон вимкнено',starting:'Браузер запитує доступ до мікрофона…',listening:'Мікрофон увімкнено · українська',denied:'Немає доступу до мікрофона. Дозволь його в браузері або натисни «Написати».',unsupported:'Цей браузер не підтримує голосове розпізнавання. Натисни «Написати».',unavailable:'Голосове розпізнавання недоступне. Спробуй ще раз або натисни «Написати».'};
+function micState(state){
+  $('call').dataset.mic=state;
+  $('mic-state').textContent=micLabels[state];
+  const on=state==='listening'||state==='starting';
+  $('mic').setAttribute('aria-pressed',String(on));
+  $('mic').textContent=on?'Вимкнути мікрофон':'Увімкнути мікрофон';
+}
+function menu(show){
+  clearTimeout(menuTimeout);
+  $('controls').hidden=!show;
+  $('surface').setAttribute('aria-expanded',String(show));
+  if(show)menuTimeout=setTimeout(()=>menu(false),3000);
+}
+function composer(show){
+  $('say').hidden=!show;menu(false);
+  if(show)$('say').querySelector('input').focus();else document.activeElement?.blur?.();
+}
+$('surface').onclick=()=>{if(!$('say').hidden){composer(false);return;}menu($('controls').hidden);};
+$('hide').onclick=()=>menu(false);
+$('controls').addEventListener('pointerdown',()=>{if(!$('controls').hidden)menu(true);});
+$('controls').addEventListener('keydown',()=>{if(!$('controls').hidden)menu(true);});
+$('text').onclick=()=>composer(true);
+$('cancel-text').onclick=()=>composer(false);
+$('mic').onclick=()=>{const m=session?.mic;if(m?.enabled())m.stop();else m?.start();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pairing').open){if(!$('say').hidden)composer(false);else menu(false);}}});
+
+if(location.hash.startsWith('#neural=')){
+  pair=parseNeuralPairing(location.hash);
+  history.replaceState(history.state,'',location.pathname+location.search);
+}
+const service=navigator.serviceWorker?.register('./offline.js',{updateViaCache:'none'}).catch(()=>null);
+const videos=[...document.querySelectorAll('video.film:not(#stream)')];
+const stream=$('stream');
+const frontVideo=()=>videos.find(v=>v.dataset.front==='true'&&v.dataset.ready==='true');
+const photos=createPreviewPhotos({call:$('call'),menu:document.querySelector('#controls .bottom'),
+  hideMenu:()=>menu(false),getSession:()=>session,getVideo:()=>stream.dataset.ready==='true'?stream:frontVideo()});
+photos.bindLongPress($('surface'),text=>{if(session){primeVoiceContext();void reply(session,text);}});
+function status(text){$('state').textContent=text;}
+function setScreen(screen){
+  $('choose').hidden=game.enabled||screen!=='pick';$('call').hidden=screen==='pick';
+  $('call').dataset.screen=screen;
+  $('ring').hidden=screen!=='incoming';$('surface').hidden=screen!=='active';
+  syncCaption();$('ended').hidden=screen!=='ended';
+  menu(false);$('say').hidden=true;
+}
+const cache=()=>globalThis.caches?.open(storageKey).catch(()=>null);
+async function cached(url,{type,bytes,hash}={}){
+  const store=await cache();
+  let r=await store?.match(url);
+  if(r)return r;
+  r=await fetch(url,{credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(6000)});
+  if(r.status!==200)throw Error('Missing media');
+  if(bytes){
+    const data=await r.arrayBuffer();
+    if(data.byteLength!==bytes)throw Error('Bad media size');
+    if(hash){
+      const hex=[...new Uint8Array(await crypto.subtle.digest('SHA-256',data))].map(x=>x.toString(16).padStart(2,'0')).join('');
+      if(hex!==hash)throw Error('Bad media checksum');
+    }
+    r=new Response(data,{headers:{'content-type':type}});
+  }
+  await store?.put(url,r.clone()).catch(()=>{});
+  return r;
+}
+function clipReady(s,clip){
+  if(!s.blobs.has(clip.url)){
+    const task=cached(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256}).then(r=>r.blob()).then(blob=>{
+      if(s.abort.signal.aborted)throw Error('Call ended');
+      return {...clip,url:URL.createObjectURL(blob)};
+    }).catch(error=>{s.blobs.delete(clip.url);throw error});
+    s.blobs.set(clip.url,task);
+  }
+  return s.blobs.get(clip.url);
+}
+const audioURL=clip=>new URL(clip.file.replace(/\.mp4$/,'.m4a'),clip.url).href;
+function decodeAudio(raw){
+  let limit;
+  return Promise.race([voiceContext().decodeAudioData(raw),new Promise((_,reject)=>{limit=setTimeout(()=>reject(Error('Audio decode timeout')),2200);})]).finally(()=>clearTimeout(limit));
+}
+function audioReady(s,clip){
+  if(!s.audio.has(clip.url)){
+    s.audio.set(clip.url,cached(audioURL(clip)).then(r=>r.arrayBuffer()).then(decodeAudio)
+      .catch(error=>{s.audio.delete(clip.url);throw error}));
+  }
+  return s.audio.get(clip.url);
+}
+function cacheSelected(s,data,first){
+  const all=[...new Set([first,data.assets.listen,data.assets.think,...Object.values(data.assets),...data.phrases])].filter(Boolean);
+  // Warm the first audible line ahead of the optional remaining phrases.
+  const jobs=all.flatMap(clip=>clip.text?[()=>clipReady(s,clip),()=>cached(audioURL(clip))]:[()=>clipReady(s,clip)]);
+  let incomplete=false;
+  const worker=async()=>{while(jobs.length&&!s.abort.signal.aborted&&s.data===data){await jobs.shift()().catch(()=>{incomplete=true});}};
+  void Promise.all([worker(),worker(),worker()]).then(()=>{
+    if(session===s&&s.data===data&&!incomplete&&!s.peer){
+      s.cached=true;$('call').dataset.cache='ready';status(s.data?.version===2?'HD · офлайн готовий':'SD · офлайн готовий');
+    }
+  });
+}
+function display(s,clip,options){
+  return new Promise(resolve=>{
+    if(session!==s||s.abort.signal.aborted)return resolve(false);
+    const onAbort=()=>done(false);
+    const done=value=>{s.abort.signal.removeEventListener('abort',onAbort);resolve(value);};
+    s.abort.signal.addEventListener('abort',onAbort,{once:true});
+    if(!s.player.show(clip,{...options,signal:s.abort.signal,onStart:video=>{options.onStart?.(video);if(options.loop)done(true);},onEnd:()=>done(true),onFail:()=>done(false)}))done(false);
+  });
+}
+async function startState(s,key,loop=true){
+  const media=s.data?.assets[key];if(!media||session!==s)return false;
+  try{
+    if($('call').dataset.clip===key&&!frontVideo()?.paused&&frontVideo()?.loop)return true;
+    const clip=await clipReady(s,media);
+    if(session!==s)return false;
+    return display(s,clip,{loop,onStart(video){video.playbackRate=1;}});
+  }catch{return false;}
+}
+function syncCaption(){
+  $('caption').hidden=$('call').dataset.screen!=='active'||(!session?.forceCaption&&gameOutput&&!captionsOn(gameOutput));
+}
+function caption(text,{force=false}={}){
+  $('caption').textContent=text;
+  if(session){
+    session.forceCaption=force;
+    if(text)session.lastSpoken=text;
+  }
+  syncCaption();
+}
+function voiceLevel(s){
+  const level=(gameOutput?.volume??100)/100*(s?.night?.8:1);
+  return {volume:modeMuted?0:level,rateScale:s?.night?.9:1};
+}
+function syncOutput(muted=modeMuted){
+  modeMuted=muted;
+  $('mute').setAttribute('aria-pressed',String(muted));
+  $('mute').textContent=muted?'Увімкнути звук':'Вимкнути звук';
+  stream.muted=muted;
+  if(game.enabled)stream.volume=voiceLevel(session).volume;
+  if(!muted&&stream.srcObject)void stream.play().catch(()=>{stream.muted=true;});
+  session?.gain?.(voiceLevel(session).volume);
+  syncCaption();
+}
+function syncGameOutput(){
+  if(!game.authorized)return;
+  gameOutput=readCallOutput(localStorage);
+  syncOutput(isCallMuted(gameOutput));
+}
+function setMute(muted){
+  if(game.authorized){
+    gameOutput={...readCallOutput(localStorage),muted};
+    if(!muted&&gameOutput.volume===0)gameOutput.volume=100;
+    saveCallOutput(localStorage,gameOutput);
+  }
+  syncOutput(muted);
+}
+async function localSay(s,phrase){
+  const [clip,audio]=await Promise.all([clipReady(s,phrase),audioReady(s,phrase)]);
+  let voice;
+  const ok=await display(s,clip,{onStart(video){
+    if(session!==s)return;
+    stream.dataset.ready='false';
+    if(s.night)video.playbackRate=.9;else video.playbackRate=1;
+    voice=startNeuralVoice(audio,{volume:modeMuted?0:s.night?.8:1,rateScale:s.night?.9:1,onLevel:set=>{s.gain=set;}});
+    $('call').dataset.audio=voice&&!modeMuted?'playing':'muted';
+    $('call').dataset.reply='cached';caption(phrase.text);
+  }});
+  voice?.cancel();s.gain=null;return ok;
+}
+async function startPeer(s){
+  if(!pair||s.peer||s.connecting||session!==s)return;
+  s.connecting=true;status('Під’єднуємо ПК…');
+  try{
+    const peer=await connectNeural(pair,s.id.startsWith('mira')?'mira':'mark',{
+      signal:s.abort.signal,
+      onLost(){if(session===s){s.peer=null;stream.dataset.ready='false';s.remote?.(false);status('ПК недоступний · офлайн');}},
+      onFirstFrame({id}){if(s.remoteId===id)s.remote?.(true);},
+      onRenderError(id){if(s.remoteId===id)s.remote?.(false);}
+    });
+    if(session!==s){peer.close();return;}
+    s.peer=peer;stream.srcObject=peer.stream;stream.muted=modeMuted;
+    if(game.enabled)stream.volume=voiceLevel(s).volume;
+    try{await stream.play();}catch{stream.muted=true;await stream.play();}
+    status(peer.mode==='neural'?'ПК під’єднано':'ПК під’єднано · тестовий режим');
+  }catch{if(session===s){s.peer?.close();s.peer=null;stream.dataset.ready='false';status('ПК недоступний · офлайн');}}
+  finally{s.connecting=false;}
+}
+async function remoteSay(s,text){
+  if(!s.peer||session!==s)return false;
+  const id=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+  let timeout,off;
+  s.remoteId=id;
+  const decoded=new Promise(resolve=>{
+    s.remote=resolve;off=()=>resolve(false);
+    timeout=setTimeout(off,2400);s.abort.signal.addEventListener('abort',off,{once:true});
+    });
+  const resultPromise=s.peer.speak(text,'uk',{signal:s.abort.signal,utteranceId:id}).catch(()=>null);
+  try{
+    const result=await Promise.race([resultPromise,decoded.then(ok=>ok?resultPromise:null)]);
+    if(!result||!await decoded||session!==s||stream.readyState<2){void s.peer?.cancel(id).catch(()=>{});return false;}
+    stream.dataset.ready='true';caption(text);$('call').dataset.audio=stream.muted?'muted':'playing';
+    await new Promise(resolve=>{
+      const end=()=>{clearTimeout(timer);s.abort.signal.removeEventListener('abort',end);resolve();};
+      const timer=setTimeout(end,result.durationMs+150);s.abort.signal.addEventListener('abort',end,{once:true});
+    });
+    stream.dataset.ready='false';return true;
+  }finally{clearTimeout(timeout);s.abort.signal.removeEventListener('abort',off);s.remote=null;s.remoteId=null;}
+}
+async function speak(s,result){
+  const text=result?.text;
+  if(s.playing||session!==s||!text)return;
+  s.playing=true;$('say').querySelector('button').disabled=true;
+  const choosePack=data=>selectPreviewDialogueClip(data,text)?.clip;
+  try{
+    if(result.blocked==='crisis'||result.blocked==='underage'){
+      caption(text,{force:true});if(result.blocked==='underage')s.mic.stop();return;
+    }
+    const hit=choosePack(s.data);
+    if(hit){
+      try{if(await localSay(s,hit))return;}catch{}
+      if(s.data?.version===2){
+        try{
+          const sd=await loadPack(s,1);
+          if(session!==s)return;
+          const same=choosePack(sd);
+          if(same&&await localSay(s,same)){s.data=sd;$('call').dataset.pack='sd';cacheSelected(s,sd,same);return;}
+        }catch{}
+      }
+    }
+    if(!result.blocked&&await remoteSay(s,text))return;
+    if(session!==s)return;
+    $('call').dataset.reply='piper';$('call').dataset.thinkStarted=String(performance.now());
+    const voiced=await playPreviewPiper({text,cast:s.dialogue.gender,voiceStyle:result.reaction?.voiceStyle,
+      signal:s.abort.signal,base,level:()=>voiceLevel(s),
+      think:()=>startState(s,'think',true),listen:()=>startState(s,'listen',true),
+      caption,canvas:$('mouth-motion'),getVideo:frontVideo,portrait:s.id,onGain:set=>s.gain=set,
+      onVoice:()=>{if(session===s){$('call').dataset.audio=modeMuted?'muted':'playing';$('call').dataset.voiceStarted||=String(performance.now());}}
+    });
+    if(!voiced&&session===s)caption(text);
+  }catch{
+    if(session===s){caption(text);status('Голос ще недоступний · субтитри працюють');}
+  }finally{
+    s.playing=false;s.quietUntil=performance.now()+350;
+    if(session===s){$('say').querySelector('button').disabled=false;$('call').dataset.audio='idle';void startState(s,'listen');}
+  }
+}
+function stop(){
+  const s=session;session=null;if(!s)return;
+  s.ring?.();s.mic?.stop();s.abort.abort();s.peer?.close();s.player.reset();
+  for(const p of s.blobs.values())void p.then(v=>URL.revokeObjectURL(v.url),()=>{});
+  stream.dataset.ready='false';stream.pause();stream.srcObject=null;
+  delete $('call').dataset.cache;delete $('call').dataset.firstFrame;delete $('call').dataset.clip;delete $('call').dataset.audio;
+  for(const key of ['pack','reply','voiceCache','thinkStarted','voiceStarted'])delete $('call').dataset[key];
+  $('mouth-motion').hidden=true;caption('');
+}
+function gameFallback(s){
+  if(!game.enabled||fallbackSent||(s&&session!==s))return;
+  fallbackSent=true;
+  photos.dismiss();stop();setScreen('ended');
+  game.send('fallback');
+}
+function gameSettings(){
+  composer(false);photos.dismiss();game.send('settings');
+}
+function loadPack(s,version){
+  return loadNeuralManifest(s.id,{version,base:mediaBase.href,fetcher:url=>cached(url.href)});
+}
+function choose(id){
+  stop();photos.reset();primeVoiceContext();
+  const hour=new Date().getHours();
+  const micSuspensions=new Set([...document.hidden?['hidden']:[],...gamePaused?['parent']:[]]);
+  const s={id,abort:new AbortController(),blobs:new Map(),audio:new Map(),night:isNightCall(hour),micSuspensions,dialogue:previewDialogue(id,{game:game.enabled})};
+  s.player=createNeuralPackPlayer(videos,{onFrame(clip){
+    if(session!==s)return;
+    $('call').dataset.firstFrame||=String(Math.round(performance.now()-s.answeredAt));
+    $('call').dataset.clip=clip.id;
+  }});
+  session=s;$('poster').src=poster(id);$('ring-name').textContent=$('call-name').textContent=names(id);
+  $('call').dataset.portrait=id;$('call').dataset.callLight=s.night?'night':'normal';setScreen('incoming');
+  s.ring=startIncomingRing();
+  s.mic=previewMic({onState:micState,onWords:text=>reply(s,text),shouldIgnore:text=>s.playing||s.photoBusy||photos.isOpen()||$('memory-panel').open||performance.now()<(s.quietUntil??0)||!$('say').hidden||$('pairing').open||Boolean(text&&s.lastSpoken&&ntext(text)===ntext(s.lastSpoken))});
+  const preferred=neuralPackRevision();
+  s.ready=loadPack(s,preferred).catch(error=>{if(preferred!==2||session!==s)throw error;return loadPack(s,1);}).then(data=>{
+    if(session!==s)return;
+    s.data=data;$('call').dataset.pack=data.version===2?'hd':'sd';
+    cacheSelected(s,data,data.phrases.find(x=>x.id===(s.night?'intro-night':'intro-day')));
+    return data;
+  }).catch(()=>{if(session===s){status('Пакет ще не завантажився');gameFallback(s);}});
+}
+if(!game.enabled)for(const id of ids){
+  const btn=document.createElement('button');btn.className='face';btn.dataset.face=id;
+  const photo=document.createElement('img');photo.src=poster(id);photo.alt='';
+  const label=document.createElement('span');label.textContent=names(id);
+  btn.append(photo,label);btn.onclick=()=>choose(id);$('faces').append(btn);
+}
+async function gameOpeningLoop(s){
+  if(!game.enabled)return true;
+  if(await startState(s,'listen'))return session===s;
+  if(session!==s)return false;
+  if(s.data?.version===2){
+    try{
+      const data=await loadPack(s,1);
+      if(session!==s)return false;
+      s.data=data;s.cached=false;$('call').dataset.pack='sd';delete $('call').dataset.cache;
+      cacheSelected(s,data,data.phrases.find(x=>x.id===(s.night?'intro-night':'intro-day')));
+      if(await startState(s,'listen'))return session===s;
+    }catch{}
+  }
+  gameFallback(s);return false;
+}
+$('answer').onclick=()=>{
+  const s=session;if(!s)return;
+  s.ring?.();primeVoiceContext();s.answeredAt=performance.now();
+  setScreen('active');status(s.cached?(s.data?.version===2?'HD · офлайн готовий':'SD · офлайн готовий'):'Офлайн-кліпи');
+  if(s.micSuspensions.size)s.resumeMic=true;else s.mic.start();
+  void s.ready.then(async()=>{
+    if(session!==s||!s.data||!await gameOpeningLoop(s)||session!==s)return;
+    void speak(s,s.dialogue.greeting(s.night));
+    // Keep the first visible clip ahead of the optional model download.
+    void preparePreviewVoice(base).then(()=>{if(session===s)$('call').dataset.voiceCache='ready';},()=>{});
+  });
+  void startPeer(s);
+};
+async function reply(s,text){
+  if(session!==s||!s?.data||!text||s.playing||s.photoBusy)return;
+  caption('');
+  if(!s.dialogue.check(text)&&photos.handles(text)){
+    s.photoBusy=true;
+    try{
+      const answer=await photos.request(s,text);
+      if(answer&&session===s)await speak(s,{text:answer,intent:'photo'});
+    }finally{s.photoBusy=false;}
+    return;
+  }
+  $('call').removeAttribute('data-voice-started');
+  void speak(s,s.dialogue.reply(text));
+}
+$('say').onsubmit=e=>{
+  e.preventDefault();const s=session,input=e.target.querySelector('input'),text=input.value.trim();
+  if(!s?.data||!text||s.playing)return;
+  primeVoiceContext();if(!modeMuted&&stream.srcObject)setMute(false);
+  input.value='';composer(false);reply(s,text);
+};
+for(const id of ['reject','end'])$(id).onclick=()=>{photos.dismiss();stop();setScreen('ended');};
+$('back').onclick=()=>{if(game.enabled){gameSettings();return;}stop();photos.reset();setScreen('pick');};
+$('again').onclick=()=>{
+  if(game.enabled){if(game.authorized&&game.face)choose(game.face);return;}
+  stop();photos.reset();setScreen('pick');
+};
+$('game-settings').onclick=gameSettings;
+for(const id of ['game-rockets','game-ended-rockets'])$(id).onclick=()=>gameFallback(session);
+$('memory').onclick=()=>{
+  if(!session)return;
+  menu(false);$('remember').checked=session.dialogue.enabled();$('memory-status').textContent='';$('memory-panel').showModal();
+};
+$('remember').onchange=()=>{session?.dialogue.setMemory($('remember').checked);};
+$('forget').onclick=()=>{session?.dialogue.clear();$('memory-status').textContent='Пам’ять очищено';};
+$('close-memory').onclick=()=>$('memory-panel').close();
+$('mute').onclick=()=>{primeVoiceContext();setMute(!modeMuted);};
+$('pc').onclick=()=>{menu(false);$('pairing').showModal();};$('close').onclick=()=>$('pairing').close();
+$('pair-form').onsubmit=e=>{
+  e.preventDefault();const input=e.target.querySelector('input');const next=parseNeuralPairing(input.value);input.value='';
+  if(!next){$('pair-error').textContent='Невірний код. Скопіюй його з ПК.';return;}
+  pair=next;$('pair-error').textContent='';$('pairing').close();
+  if(session?.peer){session.peer.close();session.peer=null;stream.dataset.ready='false';}
+  if(session)void startPeer(session);
+};
+function suspendMic(reason,suspend){
+  const s=session;
+  if(!s)return;
+  if(suspend){
+    s.micSuspensions.add(reason);
+    if(s.mic.enabled()){s.resumeMic=true;s.mic.stop();}
+  }else if(s.micSuspensions.delete(reason)&&!s.micSuspensions.size&&s.resumeMic&&$('call').dataset.screen==='active'){
+    s.resumeMic=false;s.mic.start();
+  }
+}
+document.addEventListener('visibilitychange',()=>suspendMic('hidden',document.hidden));
+if(game.enabled)addEventListener('message',event=>{
+  if(event.origin!==location.origin||event.source!==window.parent)return;
+  if(event.data?.type==='tykho:video-pause')gamePaused=true;
+  else if(event.data?.type==='tykho:video-resume'){gamePaused=false;syncGameOutput();}
+  else return;
+  suspendMic('parent',gamePaused);
+});
+addEventListener('pagehide',()=>{stop();photos.reset();});
+addEventListener('pageshow',e=>{
+  if(!e.persisted||session)return;
+  if(game.enabled&&game.authorized&&game.face)choose(game.face);
+  else if(!game.enabled)setScreen('pick');
+});
+if(game.enabled){
+  document.documentElement.dataset.videoMode='game';
+  $('choose').hidden=true;
+  $('back').textContent='Налаштування гри';$('again').textContent='Подзвонити знову';
+  for(const id of ['game-settings','game-rockets','game-ended-rockets'])$(id).hidden=false;
+  if(game.authorized&&game.face){
+    syncGameOutput();
+    addEventListener('storage',event=>{if(event.key==='tykho:call-output'||event.key===null)syncGameOutput();});
+    choose(game.face);game.send('ready');
+  }
+  else gameFallback();
+}
+void service;

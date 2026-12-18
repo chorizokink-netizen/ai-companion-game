@@ -1,0 +1,65 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {callVideoMessage,callVideoPortrait,callVideoStorage,callVideoUrl,readCallVideoOverride,readCallVideoPrefs,saveCallVideoPrefs,syncVideoPause,videoFaces,wantsCallVideo,webCallVideoAvailable} from './call-video-mode.js';
+
+test('3D is the fresh default and video needs an explicitly selected matching face',()=>{
+  const fresh=readCallVideoPrefs();
+  assert.equal(wantsCallVideo(fresh,null),false);
+  assert.equal(callVideoPortrait(fresh,true,'female'),'');
+  const valid={enabled:true,faces:{female:'mira-3',male:'marko-1'}};
+  assert.equal(callVideoPortrait(valid,null,'female'),'mira-3');
+  assert.equal(callVideoPortrait(valid,null,'male'),'marko-1');
+  assert.equal(callVideoPortrait(valid,true,'female',true),'');
+  assert.equal(callVideoPortrait(valid,false,'female'),'');
+  assert.equal(callVideoPortrait({enabled:true,faces:{female:'marko-1'}},null,'female'),'');
+  assert.equal(callVideoPortrait(valid,null,'constructor'),'');
+});
+test('query overrides never mutate saved mode; malformed stored values are ignored',()=>{
+  const mem=new Map();
+  const storage={getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v)};
+  const saved=saveCallVideoPrefs(storage,{enabled:true,faces:{female:videoFaces.female[1],male:videoFaces.male[2]}});
+  assert.deepEqual(readCallVideoPrefs(storage),saved);
+  assert.equal(readCallVideoOverride('?video=1'),true);
+  assert.equal(readCallVideoOverride('?video=0'),false);
+  assert.equal(readCallVideoOverride('?video=false'),null);
+  assert.equal(wantsCallVideo(saved,readCallVideoOverride('?video=0')),false);
+  assert.equal(readCallVideoPrefs(storage).enabled,true);
+  assert.deepEqual(saveCallVideoPrefs(storage,{enabled:'1',faces:{female:'marko-1',male:'marko-9'}}),{enabled:false,faces:{female:'',male:''}});
+  assert.equal(callVideoStorage({get localStorage(){throw Error('disabled');}}),null);
+});
+test('video URL stays on the root Pages origin and carries only the chosen face',()=>{
+  const url=callVideoUrl('mira-2','./','https://demo.test/ai-companion-game/?foo=1#secret','https://demo.test');
+  assert.equal(url.href,'https://demo.test/ai-companion-game/video-mode/?game=1&face=mira-2');
+  assert.equal(callVideoUrl('mira-2','https://else.test/','https://demo.test/ai-companion-game/','https://demo.test'),null);
+  assert.equal(callVideoUrl('mira-2','./','https://else.test/','https://demo.test'),null);
+  assert.equal(callVideoUrl('mira-2','./','file:///game/index.html'),null);
+  assert.equal(callVideoUrl('mira-2&secret=1','./','https://demo.test/'),null);
+});
+test('same origin and the exact iframe WindowProxy are both required',()=>{
+  const frame={};const origin='https://demo.test';
+  const event={source:frame,origin,data:{type:'tykho:video-ready'}};
+  assert.equal(callVideoMessage(event,frame,origin),'ready');
+  assert.equal(callVideoMessage({...event,data:{type:'tykho:video-settings'}},frame,origin),'settings');
+  assert.equal(callVideoMessage({...event,data:{type:'tykho:video-fallback'}},frame,origin),'fallback');
+  assert.equal(callVideoMessage({...event,source:{}},frame,origin),null);
+  assert.equal(callVideoMessage({...event,origin:'https://else.test'},frame,origin),null);
+  assert.equal(callVideoMessage({...event,data:{type:'constructor'}},frame,origin),null);
+  assert.equal(callVideoMessage({...event,origin:'null'},frame,'null'),null);
+});
+test('mode is available only in the web build',()=>{
+  assert.equal(webCallVideoAvailable({location:{protocol:'https:'}}),true);
+  assert.equal(webCallVideoAvailable({location:{protocol:'http:'}}),true);
+  assert.equal(webCallVideoAvailable({location:{protocol:'file:'}}),false);
+  assert.equal(webCallVideoAvailable({location:{protocol:'https:'},Capacitor:{isNativePlatform:()=>true}}),false);
+});
+
+test('pause and resume each cross the same-origin bridge exactly once',()=>{
+  const origin='https://demo.test',messages=[];
+  const child={postMessage:(event,target)=>messages.push([event,target])};
+  let paused=false;
+  for(const next of [false,true,true,false,false])paused=syncVideoPause(child,origin,next,paused);
+  assert.equal(paused,false);
+  assert.deepEqual(messages,[[{type:'tykho:video-pause'},origin],[{type:'tykho:video-resume'},origin]]);
+  assert.equal(syncVideoPause(child,'null',true,false),false);
+  assert.equal(messages.length,2);
+});
