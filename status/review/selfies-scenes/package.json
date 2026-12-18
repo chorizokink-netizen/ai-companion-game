@@ -1,0 +1,16 @@
+{
+  "bytes": 302334814,
+  "videoBytes": 175071604,
+  "packBytes": {
+    "mira-1": 17491713,
+    "mira-2": 15166942,
+    "mira-3": 11917369,
+    "marko-1": 17078761,
+    "marko-2": 19327889,
+    "marko-3": 15453895
+  },
+  "newLines": 60,
+  "newClips": 180,
+  "selfies": 60,
+  "selfieBytes": 3513074
+}

@@ -1,0 +1,506 @@
+{
+  "exactBase": "3315df195d2e8a8328472b2e78d953c4555c0341",
+  "candidateBuild": {
+    "preview.js": "17ddc6b0259c1479ff3f84265e9804c9b33e24e059cffabb5268cddfa739436c",
+    "offline.js": "05aac929261ffd64dfd979f84fc6b5a3d6d836f40f34cb8f30791e591b7cf9bc"
+  },
+  "exactOuter": {
+    "index.html": "e36d6d8a75f1f13bb004ac1b8e452df2f822ad6381cecb3bd97b559698a0acff",
+    "sw.js": "b9c2cabbe5cb6f447c81c006b5ac912276429e4f2755f6261d8e31d8013e4528",
+    "assets/TalkingHeadScene-CIoYClfu.js": "3567ce73a61a4b6585ebadbfa1e76141905a8d086fce5e5f21fed8f70e84d1b7",
+    "assets/main-DJCyOeL4.js": "efc454d5830d90fb43ce505c130446e0aab74afa00060e2ce42b00e49270562d",
+    "assets/index-FoEmVfvo.js": "7426eedf6900e4f7177ceb7e9ca2b56a5c577ec808fc1c79f47c74009a19ee98"
+  },
+  "browser": "WPE WebKit mobile emulation",
+  "engine": "26.0",
+  "physicalDevice": false,
+  "releaseMode": "Exact full Vite release (top-level game + opted-in Video iframe), controlled clock and browser speech-input fixture",
+  "profiles": [
+    {
+      "device": "iPhone 13",
+      "portrait": "mira-1",
+      "shots": [
+        "d820fc41f7ffa130eca0fa776758fa771970e5b9bdb520c0cb13eefec42af560",
+        "f06031452e0b35f0425ad53f45a9c2d6b6e3334870d53f9c7c19479b6318f5e7",
+        "5ca569cf5cd7505ddcb18029fe9817567473627d687f3f4272f0f5dc297bae8a",
+        "eea4847a6fe4144bd4bb44acc929f044785620ae752b5b45572ac88e05c96489",
+        "656f7affafdd3f5d6a1a7c8fcd4f5e89d9522dc316d089401fe2e543f785954c",
+        "d48ec621efae44684ebcac2ceb99abec7b11af2ba746e3d0a04b9c0605382778",
+        "87a8211416b3d691962abc3e33053ce14601f697755705e4fd7dba652ca5099a",
+        "4028a35181c1564d3101f5491b197deaebf3ac3553c8c4f52b964ba8456cb413",
+        "44eb0d748bda04ab87fd40cebfde2966557ec7b7d6396486aab9f72fbbdf852a",
+        "d1bd24f9c5734e429828ac84cd7c61bfeac0bd8b19485e853e3ea192d4fc90bd"
+      ],
+      "togglePersists": true,
+      "libraryOffline": true,
+      "locationSelections": [
+        {
+          "scene": "library",
+          "sha256": "f06031452e0b35f0425ad53f45a9c2d6b6e3334870d53f9c7c19479b6318f5e7"
+        },
+        {
+          "scene": "window",
+          "sha256": "eea4847a6fe4144bd4bb44acc929f044785620ae752b5b45572ac88e05c96489"
+        },
+        {
+          "scene": "park",
+          "sha256": "d820fc41f7ffa130eca0fa776758fa771970e5b9bdb520c0cb13eefec42af560"
+        },
+        {
+          "scene": "window",
+          "sha256": "eea4847a6fe4144bd4bb44acc929f044785620ae752b5b45572ac88e05c96489"
+        },
+        {
+          "scene": "cafe",
+          "sha256": "d48ec621efae44684ebcac2ceb99abec7b11af2ba746e3d0a04b9c0605382778"
+        },
+        {
+          "scene": "library",
+          "sha256": "f06031452e0b35f0425ad53f45a9c2d6b6e3334870d53f9c7c19479b6318f5e7"
+        }
+      ],
+      "newSceneSelections": [
+        {
+          "file": "selfies-v4/mira-1/evening-street.jpg",
+          "sha256": "4028a35181c1564d3101f5491b197deaebf3ac3553c8c4f52b964ba8456cb413",
+          "offline": false
+        },
+        {
+          "file": "selfies-v4/mira-1/office.jpg",
+          "sha256": "44eb0d748bda04ab87fd40cebfde2966557ec7b7d6396486aab9f72fbbdf852a",
+          "offline": false
+        },
+        {
+          "file": "selfies-v4/mira-1/gym.jpg",
+          "sha256": "d1bd24f9c5734e429828ac84cd7c61bfeac0bd8b19485e853e3ea192d4fc90bd",
+          "offline": true
+        },
+        {
+          "file": "selfies-v2/mira-1/cafe.jpg",
+          "sha256": "d48ec621efae44684ebcac2ceb99abec7b11af2ba746e3d0a04b9c0605382778",
+          "offline": false
+        },
+        {
+          "file": "selfies-v4/mira-1/cafe.jpg",
+          "sha256": "87a8211416b3d691962abc3e33053ce14601f697755705e4fd7dba652ca5099a",
+          "offline": false
+        },
+        {
+          "file": "selfies-v4/mira-1/office.jpg",
+          "sha256": "44eb0d748bda04ab87fd40cebfde2966557ec7b7d6396486aab9f72fbbdf852a",
+          "offline": false
+        }
+      ],
+      "reactionsAfterPhotos": [
+        {
+          "clip": "empathy",
+          "ms": 112,
+          "warmedFrame": true,
+          "returnedToListen": true
+        },
+        {
+          "clip": "smile",
+          "ms": 37,
+          "warmedFrame": true,
+          "returnedToListen": true
+        }
+      ]
+    },
+    {
+      "device": "iPhone SE",
+      "portrait": "marko-3",
+      "shots": [
+        "08245ad529de8e262b78a40a88c6d45acc50c138fba39686e8362532ad600e2f",
+        "4298d8f116623a9b11c8ff1093b41f232f548a89072c0fb7b06c663c0bc2d4de",
+        "fc9b3161e2ff1726995930e80128d22b03be0272523ae4326f65c169fa524ed4",
+        "0ec1cf7428db2c7ed9b1451c8834761545746c5ffc7ceaae36c6003f01749e7d",
+        "9045c1f916f9bb5e1c3cd22bc60da00be4bcb62ba0822a7aed68ba5c9fc50da8",
+        "805a40dc660b98eba80ff4cf50b47691c04af4716808c62aba0f8558583e8dac",
+        "4989c7d497a1d58e172646989503a1bd77afd6289161c2b5324245df397b8087",
+        "c9faa0c4655297765cf9983eefd4128ba7c60267c39291d49064257f0f441e09",
+        "4ea6e9af480a1c3fa6dc38ef7ecc2e67494a7343da84415e482ca20dc3c09ffb",
+        "55e1a8b1ec9c832ba03a41ec2707a30665109c98df9a77bbb265d914cca3ebe3"
+      ],
+      "togglePersists": true,
+      "libraryOffline": true,
+      "locationSelections": [
+        {
+          "scene": "library",
+          "sha256": "4298d8f116623a9b11c8ff1093b41f232f548a89072c0fb7b06c663c0bc2d4de"
+        },
+        {
+          "scene": "window",
+          "sha256": "0ec1cf7428db2c7ed9b1451c8834761545746c5ffc7ceaae36c6003f01749e7d"
+        },
+        {
+          "scene": "park",
+          "sha256": "08245ad529de8e262b78a40a88c6d45acc50c138fba39686e8362532ad600e2f"
+        },
+        {
+          "scene": "window",
+          "sha256": "0ec1cf7428db2c7ed9b1451c8834761545746c5ffc7ceaae36c6003f01749e7d"
+        },
+        {
+          "scene": "cafe",
+          "sha256": "805a40dc660b98eba80ff4cf50b47691c04af4716808c62aba0f8558583e8dac"
+        },
+        {
+          "scene": "library",
+          "sha256": "4298d8f116623a9b11c8ff1093b41f232f548a89072c0fb7b06c663c0bc2d4de"
+        }
+      ],
+      "newSceneSelections": [
+        {
+          "file": "selfies-v4/marko-3/evening-street.jpg",
+          "sha256": "c9faa0c4655297765cf9983eefd4128ba7c60267c39291d49064257f0f441e09",
+          "offline": false
+        },
+        {
+          "file": "selfies-v4/marko-3/office.jpg",
+          "sha256": "4ea6e9af480a1c3fa6dc38ef7ecc2e67494a7343da84415e482ca20dc3c09ffb",
+          "offline": false
+        },
+        {
+          "file": "selfies-v4/marko-3/gym.jpg",
+          "sha256": "55e1a8b1ec9c832ba03a41ec2707a30665109c98df9a77bbb265d914cca3ebe3",
+          "offline": true
+        },
+        {
+          "file": "selfies-v2/marko-3/cafe.jpg",
+          "sha256": "805a40dc660b98eba80ff4cf50b47691c04af4716808c62aba0f8558583e8dac",
+          "offline": false
+        },
+        {
+          "file": "selfies-v4/marko-3/cafe.jpg",
+          "sha256": "4989c7d497a1d58e172646989503a1bd77afd6289161c2b5324245df397b8087",
+          "offline": false
+        },
+        {
+          "file": "selfies-v4/marko-3/office.jpg",
+          "sha256": "4ea6e9af480a1c3fa6dc38ef7ecc2e67494a7343da84415e482ca20dc3c09ffb",
+          "offline": false
+        }
+      ]
+    },
+    {
+      "device": "iPhone SE",
+      "portrait": "marko-3",
+      "shots": [],
+      "reducedMotionStatic": true
+    }
+  ],
+  "allSelfies": {
+    "mira-1": [
+      {
+        "file": "selfies-v3/mira-1/park.jpg",
+        "bytes": 59289,
+        "sha256": "d820fc41f7ffa130eca0fa776758fa771970e5b9bdb520c0cb13eefec42af560"
+      },
+      {
+        "file": "selfies-v3/mira-1/library.jpg",
+        "bytes": 58355,
+        "sha256": "f06031452e0b35f0425ad53f45a9c2d6b6e3334870d53f9c7c19479b6318f5e7"
+      },
+      {
+        "file": "selfies-v2/mira-1/kitchen.jpg",
+        "bytes": 55837,
+        "sha256": "5ca569cf5cd7505ddcb18029fe9817567473627d687f3f4272f0f5dc297bae8a"
+      },
+      {
+        "file": "selfies-v2/mira-1/window.jpg",
+        "bytes": 56257,
+        "sha256": "eea4847a6fe4144bd4bb44acc929f044785620ae752b5b45572ac88e05c96489"
+      },
+      {
+        "file": "selfies-v2/mira-1/street.jpg",
+        "bytes": 57508,
+        "sha256": "656f7affafdd3f5d6a1a7c8fcd4f5e89d9522dc316d089401fe2e543f785954c"
+      },
+      {
+        "file": "selfies-v2/mira-1/cafe.jpg",
+        "bytes": 56876,
+        "sha256": "d48ec621efae44684ebcac2ceb99abec7b11af2ba746e3d0a04b9c0605382778"
+      },
+      {
+        "file": "selfies-v4/mira-1/cafe.jpg",
+        "bytes": 59001,
+        "sha256": "87a8211416b3d691962abc3e33053ce14601f697755705e4fd7dba652ca5099a"
+      },
+      {
+        "file": "selfies-v4/mira-1/evening-street.jpg",
+        "bytes": 59735,
+        "sha256": "4028a35181c1564d3101f5491b197deaebf3ac3553c8c4f52b964ba8456cb413"
+      },
+      {
+        "file": "selfies-v4/mira-1/office.jpg",
+        "bytes": 59627,
+        "sha256": "44eb0d748bda04ab87fd40cebfde2966557ec7b7d6396486aab9f72fbbdf852a"
+      },
+      {
+        "file": "selfies-v4/mira-1/gym.jpg",
+        "bytes": 58599,
+        "sha256": "d1bd24f9c5734e429828ac84cd7c61bfeac0bd8b19485e853e3ea192d4fc90bd"
+      }
+    ],
+    "mira-2": [
+      {
+        "file": "selfies-v3/mira-2/park.jpg",
+        "bytes": 59048,
+        "sha256": "4d6fd3cef4aa80bdcfed1b6dc08e9c1051e88c45c04fa9fdd9a82e3967251e33"
+      },
+      {
+        "file": "selfies-v3/mira-2/library.jpg",
+        "bytes": 58807,
+        "sha256": "9eb447654de9f7625e61aca162372c6ab5eaffd3ea6db4429c59c16aebedbf6f"
+      },
+      {
+        "file": "selfies-v2/mira-2/kitchen.jpg",
+        "bytes": 55371,
+        "sha256": "452c56b97538409e0a5e3d4f410f11e3b8e373c6e5f398b1317eb5d6164255bc"
+      },
+      {
+        "file": "selfies-v2/mira-2/window.jpg",
+        "bytes": 59215,
+        "sha256": "440984b7c59087fd6997d967ef6db3b340ab494b9b1b0d68216e551c1c4e2f15"
+      },
+      {
+        "file": "selfies-v2/mira-2/street.jpg",
+        "bytes": 58337,
+        "sha256": "8a37efc3a7cb2bb5ef4beeca90c72829c82c264b24c6ecafe4ca2e43958703c3"
+      },
+      {
+        "file": "selfies-v2/mira-2/cafe.jpg",
+        "bytes": 59162,
+        "sha256": "cb50bd530f483e6a63076efe786de3d9414b00f0e01210760f9e66e96e57251a"
+      },
+      {
+        "file": "selfies-v4/mira-2/cafe.jpg",
+        "bytes": 59026,
+        "sha256": "2b6999bdaeb33bcc8b18aef5dff96e66d804ef00f33ad60e47908041201421ed"
+      },
+      {
+        "file": "selfies-v4/mira-2/evening-street.jpg",
+        "bytes": 59098,
+        "sha256": "57525f364c7e3c467f7f3de681aad3abc95481d2ec6c085026aafe59b86bc40a"
+      },
+      {
+        "file": "selfies-v4/mira-2/office.jpg",
+        "bytes": 58714,
+        "sha256": "277704655bffe86335505d463aa6632d6e4418099d7a6fd66d66d5224f3115a8"
+      },
+      {
+        "file": "selfies-v4/mira-2/gym.jpg",
+        "bytes": 58910,
+        "sha256": "f11e1b5079c125f80644171c7a313d94d788b5b017df4384919ec799fbcfe4c8"
+      }
+    ],
+    "mira-3": [
+      {
+        "file": "selfies-v3/mira-3/park.jpg",
+        "bytes": 59637,
+        "sha256": "c15f26f01b2d1fb3f08dee9595c23de5c91e06485f37a364da5eb0eeea60fc2b"
+      },
+      {
+        "file": "selfies-v3/mira-3/library.jpg",
+        "bytes": 59919,
+        "sha256": "3655ac3f25a436aaf0d682d9c6085faceaeb735e37020f5370b0777ac85e33cc"
+      },
+      {
+        "file": "selfies-v2/mira-3/kitchen.jpg",
+        "bytes": 58638,
+        "sha256": "f2cec68c64d0066169445f536753be81a7753d4f71d4042ad4c65b2759ec44b9"
+      },
+      {
+        "file": "selfies-v2/mira-3/window.jpg",
+        "bytes": 59327,
+        "sha256": "6210b45e850513aa05ce4e3713d3498ff2dbb341cc321350356cc149d08d69ea"
+      },
+      {
+        "file": "selfies-v2/mira-3/street.jpg",
+        "bytes": 59710,
+        "sha256": "a7cd45efa087d27126a0ee76acdc78bade04d8c56fd77f7bd98f49dd4b045c44"
+      },
+      {
+        "file": "selfies-v2/mira-3/cafe.jpg",
+        "bytes": 58867,
+        "sha256": "00b5c98b745697cea76ab492a196848e6454fb801aa33c034e01db5fa7cd6ef0"
+      },
+      {
+        "file": "selfies-v4/mira-3/cafe.jpg",
+        "bytes": 59087,
+        "sha256": "b976c7eed2253354a5412549399a6af3dbb57c2bca161ebfe8d775559c5fd0e8"
+      },
+      {
+        "file": "selfies-v4/mira-3/evening-street.jpg",
+        "bytes": 59048,
+        "sha256": "3410568ec2971a22423c753afc3e300fc89d401b03989b4cf7df47432aca711c"
+      },
+      {
+        "file": "selfies-v4/mira-3/office.jpg",
+        "bytes": 59158,
+        "sha256": "fef44a2c309fd2f4c99be52e832d290bff84b21a415464d583b88758d13147b0"
+      },
+      {
+        "file": "selfies-v4/mira-3/gym.jpg",
+        "bytes": 58062,
+        "sha256": "b77051b73a80f8f1d62d86160e8444bc829148fd221db65e3b077de2a1b8ea7d"
+      }
+    ],
+    "marko-1": [
+      {
+        "file": "selfies-v3/marko-1/park.jpg",
+        "bytes": 59636,
+        "sha256": "8e47111d95b53a965f3dcd34fc4cef208ee6d7bdf27cd2a6731dbe344875de47"
+      },
+      {
+        "file": "selfies-v3/marko-1/library.jpg",
+        "bytes": 57804,
+        "sha256": "debe15328fdf61d000a58737c54ace4cbb7fec2c300891aaced777989e79d14a"
+      },
+      {
+        "file": "selfies-v2/marko-1/kitchen.jpg",
+        "bytes": 56084,
+        "sha256": "316710e9e8c8b8066595890c415c2780e1505badc0e320b0916f7d723c8b3b56"
+      },
+      {
+        "file": "selfies-v2/marko-1/window.jpg",
+        "bytes": 59116,
+        "sha256": "c984d8406dede7780a5f08920aed1b639841bf32d1a74eec8e70c524cfa86fd0"
+      },
+      {
+        "file": "selfies-v2/marko-1/street.jpg",
+        "bytes": 58288,
+        "sha256": "b98a3b1e43d83061df46819ec0282b38b9e30137bbae4da905a23a436a724576"
+      },
+      {
+        "file": "selfies-v2/marko-1/cafe.jpg",
+        "bytes": 58139,
+        "sha256": "1c283938724d612e49c4359dfe8e6b97c45f1825c68bce240ecabf77e7438765"
+      },
+      {
+        "file": "selfies-v4/marko-1/cafe.jpg",
+        "bytes": 59599,
+        "sha256": "fcfbf0d3c870e2a281a07af6604d1b17312873ff19ecbb16f277ff06666cf207"
+      },
+      {
+        "file": "selfies-v4/marko-1/evening-street.jpg",
+        "bytes": 59202,
+        "sha256": "b5479fd8bb1c3204a76ffe3192615c2afa4ed36901b2492f92fc5e8c12994895"
+      },
+      {
+        "file": "selfies-v4/marko-1/office.jpg",
+        "bytes": 58807,
+        "sha256": "7bdfbbe4e3d5e14c8cef238858a506038aa9fc5e44668882ce1ac3b8dee76719"
+      },
+      {
+        "file": "selfies-v4/marko-1/gym.jpg",
+        "bytes": 59910,
+        "sha256": "a4a32adb0ad996f149cd099ed21db33a17d942482156ed0c45a5baf54d31da20"
+      }
+    ],
+    "marko-2": [
+      {
+        "file": "selfies-v3/marko-2/park.jpg",
+        "bytes": 59347,
+        "sha256": "f62a780b0abb41ccb9e0811ea49e17841190be170e5745056845584e04f63336"
+      },
+      {
+        "file": "selfies-v3/marko-2/library.jpg",
+        "bytes": 58365,
+        "sha256": "b9cbd65df04cded33d1e2045b493d10c7263f5ac292fa51afc7802e4eb5d47a0"
+      },
+      {
+        "file": "selfies-v2/marko-2/kitchen.jpg",
+        "bytes": 55685,
+        "sha256": "83e9bb310f46040c778a4efeae5b9f4ec8cc3ae44debc1c2843d076331657f1e"
+      },
+      {
+        "file": "selfies-v2/marko-2/window.jpg",
+        "bytes": 57376,
+        "sha256": "766bb1bfe2753c68a28874de65d0fa80e7b7fed59dc63c9792d59434a0edd9e4"
+      },
+      {
+        "file": "selfies-v2/marko-2/street.jpg",
+        "bytes": 59387,
+        "sha256": "1d22ef06a6f6d30d44012646992f1d629e607e721c4a881dce26ed614ac35dc1"
+      },
+      {
+        "file": "selfies-v2/marko-2/cafe.jpg",
+        "bytes": 57193,
+        "sha256": "61d6539998ba1f062a2476b75e004c3d0f42f5369ce254db3c56df447356f1af"
+      },
+      {
+        "file": "selfies-v4/marko-2/cafe.jpg",
+        "bytes": 59885,
+        "sha256": "28d7571e83f76911334d976ec17c9a719db7971fe36680f80e66f100660be487"
+      },
+      {
+        "file": "selfies-v4/marko-2/evening-street.jpg",
+        "bytes": 59417,
+        "sha256": "dc2d7ed944c19f5199e274c5b8c48198148ff7c1c96b39e66bd7d4c6ff75135b"
+      },
+      {
+        "file": "selfies-v4/marko-2/office.jpg",
+        "bytes": 59983,
+        "sha256": "c39496d7bc87ea03e1acb81d11531dbc6e665db26a75ad43d1e5150aa42b4c9f"
+      },
+      {
+        "file": "selfies-v4/marko-2/gym.jpg",
+        "bytes": 59244,
+        "sha256": "cc1c5e2ea6bb58f60ebef4a745970766bbd10d3e87a5e6d9996f26ea8ecc9c1d"
+      }
+    ],
+    "marko-3": [
+      {
+        "file": "selfies-v3/marko-3/park.jpg",
+        "bytes": 59993,
+        "sha256": "08245ad529de8e262b78a40a88c6d45acc50c138fba39686e8362532ad600e2f"
+      },
+      {
+        "file": "selfies-v3/marko-3/library.jpg",
+        "bytes": 58010,
+        "sha256": "4298d8f116623a9b11c8ff1093b41f232f548a89072c0fb7b06c663c0bc2d4de"
+      },
+      {
+        "file": "selfies-v2/marko-3/kitchen.jpg",
+        "bytes": 55305,
+        "sha256": "fc9b3161e2ff1726995930e80128d22b03be0272523ae4326f65c169fa524ed4"
+      },
+      {
+        "file": "selfies-v2/marko-3/window.jpg",
+        "bytes": 55678,
+        "sha256": "0ec1cf7428db2c7ed9b1451c8834761545746c5ffc7ceaae36c6003f01749e7d"
+      },
+      {
+        "file": "selfies-v2/marko-3/street.jpg",
+        "bytes": 57843,
+        "sha256": "9045c1f916f9bb5e1c3cd22bc60da00be4bcb62ba0822a7aed68ba5c9fc50da8"
+      },
+      {
+        "file": "selfies-v2/marko-3/cafe.jpg",
+        "bytes": 57343,
+        "sha256": "805a40dc660b98eba80ff4cf50b47691c04af4716808c62aba0f8558583e8dac"
+      },
+      {
+        "file": "selfies-v4/marko-3/cafe.jpg",
+        "bytes": 59949,
+        "sha256": "4989c7d497a1d58e172646989503a1bd77afd6289161c2b5324245df397b8087"
+      },
+      {
+        "file": "selfies-v4/marko-3/evening-street.jpg",
+        "bytes": 59707,
+        "sha256": "c9faa0c4655297765cf9983eefd4128ba7c60267c39291d49064257f0f441e09"
+      },
+      {
+        "file": "selfies-v4/marko-3/office.jpg",
+        "bytes": 58809,
+        "sha256": "4ea6e9af480a1c3fa6dc38ef7ecc2e67494a7343da84415e482ca20dc3c09ffb"
+      },
+      {
+        "file": "selfies-v4/marko-3/gym.jpg",
+        "bytes": 59745,
+        "sha256": "55e1a8b1ec9c832ba03a41ec2707a30665109c98df9a77bbb265d914cca3ebe3"
+      }
+    ]
+  }
+}
