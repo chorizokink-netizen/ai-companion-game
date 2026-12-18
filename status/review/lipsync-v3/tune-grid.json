@@ -1,0 +1,58 @@
+[
+  {
+    "label": "lead-m120",
+    "lead": -120
+  },
+  {
+    "label": "lead-m80",
+    "lead": -80
+  },
+  {
+    "label": "lead-m40",
+    "lead": -40
+  },
+  {
+    "label": "lead-p40",
+    "lead": 40
+  },
+  {
+    "label": "lead-p80",
+    "lead": 80
+  },
+  {
+    "label": "lead-p120",
+    "lead": 120
+  },
+  {
+    "label": "hi-up",
+    "lead": -80,
+    "crop": 0.88,
+    "bbox_shift": -0.04,
+    "mask": "core",
+    "local_detail": 0.55
+  },
+  {
+    "label": "hi-down",
+    "lead": 40,
+    "crop": 0.88,
+    "bbox_shift": 0.045,
+    "mask": "core",
+    "local_detail": 0.55
+  },
+  {
+    "label": "hi-center",
+    "lead": 0,
+    "crop": 0.82,
+    "bbox_shift": 0,
+    "mask": "core",
+    "local_detail": 0.55
+  },
+  {
+    "label": "shape-down",
+    "lead": -80,
+    "crop": 0.96,
+    "bbox_shift": 0.09,
+    "mask": "tight",
+    "local_detail": 0.65
+  }
+]
