@@ -24,6 +24,16 @@ const button=(text,action,aria=text)=>{
 const now=()=>performance.now();
 const canCapture=video=>Boolean(video&&video.readyState>=2&&video.videoWidth>0&&video.videoHeight>0);
 const cancelled=signal=>signal?.aborted;
+const revoke=src=>{if(src?.startsWith('blob:'))URL.revokeObjectURL(src);};
+
+function cachedSelfieImage(bytes){
+  // Some WebKit builds reject blob: loads while offline even when the exact
+  // JPEG bytes are already cached. This path is only for our verified static
+  // selfies, whose input is capped at 60,000 bytes by gameSelfie.
+  let raw='';
+  for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  return 'data:image/jpeg;base64,'+btoa(raw);
+}
 
 function nextFrame(video,signal){
   if(!video.requestVideoFrameCallback||video.paused||cancelled(signal))return Promise.resolve();
@@ -116,7 +126,7 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
     const photo=items.find(item=>item.id===id);
     if(!photo)return;
     items=items.filter(item=>item.id!==id);
-    URL.revokeObjectURL(photo.src);
+    revoke(photo.src);
     if(peek?.id===id)hidePeek();
     if(viewer===id)close();
     else if(viewer==='history')renderViewer();
@@ -208,10 +218,10 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
     try{
       const result=intent.life?await fetchLifePhoto(intent.key,signal)
         :intent.remote?await fetchCommonsPhoto(intent.key,signal)
-        :{blob:await (getSelfie?getSelfie(s,signal):captureNeuralSelfie(getVideo,selfieSerial++,signal))};
+        :getSelfie?await getSelfie(s,signal):{blob:await captureNeuralSelfie(getVideo,selfieSerial++,signal)};
       if(!valid())return null;
-      if(!result?.blob)return intent.ask?line('fail'):null;
-      src=URL.createObjectURL(result.blob);
+      if(!result?.blob&&!result?.bytes)return intent.ask?line('fail'):null;
+      src=result.bytes?cachedSelfieImage(result.bytes):URL.createObjectURL(result.blob);
       const timeout=AbortSignal.timeout(2500);
       await loadPhoto(src,signal?AbortSignal.any([signal,timeout]):timeout);
       if(!valid())return null;
@@ -221,14 +231,14 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
       return line(intent.key);
     }catch{return valid()&&intent.ask?line('fail'):null;}
     finally{
-      if(src)URL.revokeObjectURL(src);
+      revoke(src);
       if(pending===task)pending=null;
     }
   }
   function dismiss(){hidePeek();close();}
   function reset(){
     pending=null;last=-Infinity;serial=0;
-    dismiss();for(const photo of items)URL.revokeObjectURL(photo.src);
+    dismiss();for(const photo of items)revoke(photo.src);
     items=[];archiveLabel();
   }
   function bindLongPress(surface,onQuick){

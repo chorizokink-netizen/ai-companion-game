@@ -7,14 +7,25 @@ import {videoSelfieFiles,videoSelfieMaxBytes} from '../src/call-video-handheld.j
 const root='assets-src/neural-video';
 export async function buildVideoSelfies(output,portraits){
   const files=portraits.flatMap(videoSelfieFiles);
-  const manifest=JSON.parse(await readFile(join(root,'selfies-v2','checks.json'),'utf8'));
-  if(manifest.version!==2||manifest.metric!=='OpenCV SFace cosine'||Object.keys(manifest.files??{}).length!==files.length){
-    throw Error('Invalid video selfie verification manifest');
+  const revisions=[2,3];
+  const manifests=new Map(await Promise.all(revisions.map(async version=>{
+    const folder='selfies-v'+version;
+    const manifest=JSON.parse(await readFile(join(root,folder,'checks.json'),'utf8'));
+    if(manifest.version!==version||manifest.metric!=='OpenCV SFace cosine'||
+      Object.keys(manifest.files??{}).length!==files.filter(file=>file.startsWith(folder+'/')).length||
+      Object.keys(manifest.referenceFiles??{}).length!==portraits.length||
+      !portraits.every(id=>/^[0-9a-f]{64}$/.test(manifest.referenceFiles[id]??''))){
+      throw Error('Invalid video selfie verification manifest: '+folder);
+    }
+    return [folder,manifest];
+  })));
+  if(!portraits.every(id=>manifests.get('selfies-v2').referenceFiles[id]===manifests.get('selfies-v3').referenceFiles[id])){
+    throw Error('New video selfies must use the original portrait references');
   }
   const seen=new Set();
   for(const file of files){
     const target=join(output,file),body=await readFile(join(root,file));
-    const hash=createHash('sha256').update(body).digest('hex'),proof=manifest.files[file];
+    const hash=createHash('sha256').update(body).digest('hex'),proof=manifests.get(file.split('/')[0])?.files[file];
     const {format,width,height}=await sharp(body).metadata();
     if(!proof||proof.sha256!==hash||proof.bytes!==body.length||seen.has(hash)||
       !Number.isFinite(proof.cosine)||proof.cosine<0.6||proof.cosine>1||

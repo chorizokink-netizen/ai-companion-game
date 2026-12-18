@@ -5,7 +5,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import path from 'node:path';
 import sharp from 'sharp';
-import {videoSelfieFiles,videoSelfieMaxBytes} from '../src/call-video-handheld.js';
+import {videoSelfieFiles,videoSelfieMaxBytes,videoSelfieScenes} from '../src/call-video-handheld.js';
 
 const ffmpeg=promisify(execFile), hash=buffer=>createHash('sha256').update(buffer).digest('hex');
 const faces=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
@@ -79,7 +79,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
     try{
       await page.goto(new URL('?video=1',url).href,{timeout:45000});
       await expect(call).toHaveAttribute('data-screen','incoming');
-      expect([...requested].some(uri=>/\/selfies-v[12]\//.test(uri))).toBe(false);
+      expect([...requested].some(uri=>/\/selfies-v[123]\//.test(uri))).toBe(false);
       await active();
       if(reducedMotion==='reduce'){
         expect(await mode()).toBe('none');
@@ -108,19 +108,36 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
       await expect.poll(mode).toBe('video-breath');
       result.togglePersists=true;
 
-      const expected=[];
-      for(const file of videoSelfieFiles(id)){
+      const expected=[],files=videoSelfieFiles(id);
+      for(const file of files){
         const asset=await page.request.get(new URL('video-mode/'+file,url).href);
         expect(asset.ok()).toBe(true);
         expected.push(hash(await asset.body()));
       }
       for(let index=0;index<expected.length;index++){
-        const stamp=await self();
+        const offline=process.env.HANDHELD_VERIFY_OFFLINE==='1'&&files[index]===`selfies-v3/${id}/library.jpg`;
+        if(offline){
+          await expect.poll(()=>call.evaluate(async(_,file)=>{
+            const url=new URL(file,document.baseURI);
+            return (await caches.match(url))?.ok===true;
+          },files[index]),{timeout:15000}).toBe(true);
+          await context.setOffline(true);
+        }
+        let stamp;
+        try{stamp=await self();}
+        catch(error){
+          console.error('photo review failed',id,files[index],{caption:await frame.locator('#caption').textContent().catch(()=>null)});
+          throw error;
+        }finally{if(offline)await context.setOffline(false);}
         expect(stamp).toBe(expected[index]);
+        if(offline)result.libraryOffline=true;
         result.shots.push(stamp);
         await shots(page,id+'-selfie-'+(index+1));
         await frame.getByRole('button',{name:'Закрити фото',exact:true}).tap();
-        // Wait until the spoken photo caption has finished before a new request.
+        // A peek opens before text-to-speech starts. Wait for the new
+        // caption before idle; otherwise a still-queued caption can race
+        // the next request while the browser is busy or going offline.
+        await expect(frame.locator('#caption')).toContainText('Ось',{timeout:30000});
         await expect(frame.locator('#say button[type=submit]')).toBeEnabled({timeout:30000});
         await expect(call).toHaveAttribute('data-audio','idle',{timeout:30000});
         await frame.locator('#call').evaluate(()=>window.advancePhotoCooldown());
@@ -149,7 +166,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
     }
     summary.allSelfies[id]=data;
   }}finally{await assetContext.close();}
-  await sharp({create:{width:576,height:1152,channels:3,background:'#191716'}}).composite(tiles).webp({quality:80}).toFile(path.join(out,'six-portraits.webp'));
+  await sharp({create:{width:144*videoSelfieScenes.length,height:192*faces.length,channels:3,background:'#191716'}}).composite(tiles).webp({quality:80}).toFile(path.join(out,'six-portraits.webp'));
 
   if(record)summary.recording=await recordVideoHandheld(browser,url,out);
   await writeFile(path.join(out,'browser.json'),JSON.stringify(summary,null,2)+'\n');

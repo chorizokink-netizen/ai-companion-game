@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readdir,readFile,stat} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
-import {videoSelfieFiles,videoSelfieMaxBytes} from '../src/call-video-handheld.js';
+import {videoSelfieFiles,videoSelfieMaxBytes,videoSelfieScenes} from '../src/call-video-handheld.js';
 import {readNeuralManifest} from '../src/ai/neural-pack-v1.js';
 
 const root=resolve(process.argv[2]??'dist'), video=join(root,'video-mode');
@@ -44,9 +44,10 @@ for(const id of portraits){
   counts[id]=await size(dir);
 }
 assert.equal(lines.size,60);
-assert.equal(selfieHashes.size,24);
-assert(selfieBytes<=24*videoSelfieMaxBytes,'Video selfie payload too large');
-assert(!(await readdir(root)).some(path=>path==='neural-packs'||/^selfies-v[12]$/.test(path)),'Video media do not belong in the 3D root');
+const expectedSelfies=portraits.length*videoSelfieScenes.length;
+assert.equal(selfieHashes.size,expectedSelfies);
+assert(selfieBytes<=expectedSelfies*videoSelfieMaxBytes,'Video selfie payload too large');
+assert(!(await readdir(root)).some(path=>path==='neural-packs'||/^selfies-v[123]$/.test(path)),'Video media do not belong in the 3D root');
 const sw=await readFile(join(root,'sw.js'),'utf8');
 assert(!/video-mode\/(?:media|index|selfies)|neural-packs\/v4/.test(sw),'The 3D worker must not precache v4');
 const bytes=await size(root), videoBytes=await size(video);

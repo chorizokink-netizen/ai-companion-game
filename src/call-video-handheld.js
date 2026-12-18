@@ -6,10 +6,13 @@ export function saveVideoHandheld(storage,enabled){
   try{storage?.setItem(videoHandheldKey,enabled?'on':'off');}catch{}
 }
 
-export const videoSelfieScenes=Object.freeze(['kitchen','window','street','cafe']);
+// The two new photographs are offered first. The original verified frames
+// keep their exact URLs so existing offline copies and fallback still work.
+const selfieSceneVersions=Object.freeze({park:3,library:3,kitchen:2,window:2,street:2,cafe:2});
+export const videoSelfieScenes=Object.freeze(Object.keys(selfieSceneVersions));
 export const videoSelfieMaxBytes=60_000;
 export function videoSelfieFiles(portrait){
-  return /^(?:mira|marko)-[1-3]$/u.test(portrait)?videoSelfieScenes.map(scene=>'selfies-v2/'+portrait+'/'+scene+'.jpg'):[];
+  return /^(?:mira|marko)-[1-3]$/u.test(portrait)?videoSelfieScenes.map(scene=>'selfies-v'+selfieSceneVersions[scene]+'/'+portrait+'/'+scene+'.jpg'):[];
 }
 export function selfieOrder(count,previous=-1){
   if(count<1)return [];
