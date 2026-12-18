@@ -1,0 +1,312 @@
+{
+  "productionBase": "9038ddca7f136ad721eacd227e1f53a0346a4ed6",
+  "testedSource": "b51d0c940924326240af8fc49b552e73f332cfed",
+  "compiledCandidate": {
+    "preview.js": "53a6f2df5a549354c4a2335737dbc7e39e7bb6ddcbe7216739e2e48726c82096",
+    "offline.js": "518d00c4a3758c6d1f0748d3965e2562dcdfe93a2f31c27e83f04e12b9647453"
+  },
+  "physicalDevice": false,
+  "publishedBaseline": {
+    "merge": "b4b59a981a6f85995bdd1fdec13ea807b15bc5b7",
+    "unique": 36,
+    "bytes": 2090752
+  },
+  "focusedUnitTestsPassed": 20,
+  "assetChanges": 0,
+  "webkit": {
+    "version": "26.0",
+    "namedOpens": 12,
+    "genericOpens": 12,
+    "warmedOfflineGenericOpens": 2,
+    "profiles": [
+      {
+        "device": "iPhone 13",
+        "portrait": "mira-1",
+        "shots": [
+          "d820fc41f7ffa130eca0fa776758fa771970e5b9bdb520c0cb13eefec42af560",
+          "f06031452e0b35f0425ad53f45a9c2d6b6e3334870d53f9c7c19479b6318f5e7",
+          "5ca569cf5cd7505ddcb18029fe9817567473627d687f3f4272f0f5dc297bae8a",
+          "eea4847a6fe4144bd4bb44acc929f044785620ae752b5b45572ac88e05c96489",
+          "656f7affafdd3f5d6a1a7c8fcd4f5e89d9522dc316d089401fe2e543f785954c",
+          "d48ec621efae44684ebcac2ceb99abec7b11af2ba746e3d0a04b9c0605382778"
+        ],
+        "togglePersists": true,
+        "libraryOffline": true,
+        "locationSelections": [
+          {
+            "scene": "library",
+            "sha256": "f06031452e0b35f0425ad53f45a9c2d6b6e3334870d53f9c7c19479b6318f5e7"
+          },
+          {
+            "scene": "window",
+            "sha256": "eea4847a6fe4144bd4bb44acc929f044785620ae752b5b45572ac88e05c96489"
+          },
+          {
+            "scene": "park",
+            "sha256": "d820fc41f7ffa130eca0fa776758fa771970e5b9bdb520c0cb13eefec42af560"
+          },
+          {
+            "scene": "window",
+            "sha256": "eea4847a6fe4144bd4bb44acc929f044785620ae752b5b45572ac88e05c96489"
+          },
+          {
+            "scene": "cafe",
+            "sha256": "d48ec621efae44684ebcac2ceb99abec7b11af2ba746e3d0a04b9c0605382778"
+          },
+          {
+            "scene": "library",
+            "sha256": "f06031452e0b35f0425ad53f45a9c2d6b6e3334870d53f9c7c19479b6318f5e7"
+          }
+        ],
+        "reactionsAfterPhotos": [
+          {
+            "clip": "empathy",
+            "ms": 38,
+            "warmedFrame": true,
+            "returnedToListen": true
+          },
+          {
+            "clip": "smile",
+            "ms": 40,
+            "warmedFrame": true,
+            "returnedToListen": true
+          }
+        ]
+      },
+      {
+        "device": "iPhone SE",
+        "portrait": "marko-3",
+        "shots": [
+          "08245ad529de8e262b78a40a88c6d45acc50c138fba39686e8362532ad600e2f",
+          "4298d8f116623a9b11c8ff1093b41f232f548a89072c0fb7b06c663c0bc2d4de",
+          "fc9b3161e2ff1726995930e80128d22b03be0272523ae4326f65c169fa524ed4",
+          "0ec1cf7428db2c7ed9b1451c8834761545746c5ffc7ceaae36c6003f01749e7d",
+          "9045c1f916f9bb5e1c3cd22bc60da00be4bcb62ba0822a7aed68ba5c9fc50da8",
+          "805a40dc660b98eba80ff4cf50b47691c04af4716808c62aba0f8558583e8dac"
+        ],
+        "togglePersists": true,
+        "libraryOffline": true,
+        "locationSelections": [
+          {
+            "scene": "library",
+            "sha256": "4298d8f116623a9b11c8ff1093b41f232f548a89072c0fb7b06c663c0bc2d4de"
+          },
+          {
+            "scene": "window",
+            "sha256": "0ec1cf7428db2c7ed9b1451c8834761545746c5ffc7ceaae36c6003f01749e7d"
+          },
+          {
+            "scene": "park",
+            "sha256": "08245ad529de8e262b78a40a88c6d45acc50c138fba39686e8362532ad600e2f"
+          },
+          {
+            "scene": "window",
+            "sha256": "0ec1cf7428db2c7ed9b1451c8834761545746c5ffc7ceaae36c6003f01749e7d"
+          },
+          {
+            "scene": "cafe",
+            "sha256": "805a40dc660b98eba80ff4cf50b47691c04af4716808c62aba0f8558583e8dac"
+          },
+          {
+            "scene": "library",
+            "sha256": "4298d8f116623a9b11c8ff1093b41f232f548a89072c0fb7b06c663c0bc2d4de"
+          }
+        ]
+      }
+    ]
+  },
+  "chromium": {
+    "checkedAt": "2026-12-18T14:03:09.444Z",
+    "engine": "159.0.8154.110",
+    "fixture": "post-#112 candidate preview.js/offline.js only; actual published Pages for outer shell, all photo JPEGs and call media",
+    "physicalDevice": false,
+    "rows": [
+      {
+        "device": "iPhone 13",
+        "id": "mira-1",
+        "scenario": "named-uk",
+        "scene": "library",
+        "size": [
+          480,
+          640
+        ],
+        "sha": "f06031452e0b35f0425ad53f45a9c2d6b6e3334870d53f9c7c19479b6318f5e7",
+        "bytes": 58355,
+        "offline": true,
+        "networkToggled": true
+      },
+      {
+        "device": "iPhone 13",
+        "id": "mira-1",
+        "scenario": "named-en",
+        "scene": "window",
+        "size": [
+          480,
+          640
+        ],
+        "sha": "eea4847a6fe4144bd4bb44acc929f044785620ae752b5b45572ac88e05c96489",
+        "bytes": 56257,
+        "offline": false,
+        "networkToggled": false
+      },
+      {
+        "device": "iPhone 13",
+        "id": "mira-1",
+        "scenario": "named-pl",
+        "scene": "park",
+        "size": [
+          480,
+          640
+        ],
+        "sha": "d820fc41f7ffa130eca0fa776758fa771970e5b9bdb520c0cb13eefec42af560",
+        "bytes": 59289,
+        "offline": false,
+        "networkToggled": false
+      },
+      {
+        "device": "iPhone 13",
+        "id": "mira-1",
+        "scenario": "alternatives-uk-skip-unrequested",
+        "scene": "window",
+        "size": [
+          480,
+          640
+        ],
+        "sha": "eea4847a6fe4144bd4bb44acc929f044785620ae752b5b45572ac88e05c96489",
+        "bytes": 56257,
+        "offline": false,
+        "networkToggled": false
+      },
+      {
+        "device": "iPhone 13",
+        "id": "mira-1",
+        "scenario": "exclusion-en-skip-next",
+        "scene": "cafe",
+        "size": [
+          480,
+          640
+        ],
+        "sha": "d48ec621efae44684ebcac2ceb99abec7b11af2ba746e3d0a04b9c0605382778",
+        "bytes": 56876,
+        "offline": false,
+        "networkToggled": false
+      },
+      {
+        "device": "iPhone 13",
+        "id": "mira-1",
+        "scenario": "positive-and-exclusion-pl-skip-next",
+        "scene": "library",
+        "size": [
+          480,
+          640
+        ],
+        "sha": "f06031452e0b35f0425ad53f45a9c2d6b6e3334870d53f9c7c19479b6318f5e7",
+        "bytes": 58355,
+        "offline": false,
+        "networkToggled": false
+      },
+      {
+        "device": "iPhone SE",
+        "id": "marko-3",
+        "scenario": "named-uk",
+        "scene": "library",
+        "size": [
+          480,
+          640
+        ],
+        "sha": "4298d8f116623a9b11c8ff1093b41f232f548a89072c0fb7b06c663c0bc2d4de",
+        "bytes": 58010,
+        "offline": true,
+        "networkToggled": true
+      },
+      {
+        "device": "iPhone SE",
+        "id": "marko-3",
+        "scenario": "named-en",
+        "scene": "window",
+        "size": [
+          480,
+          640
+        ],
+        "sha": "0ec1cf7428db2c7ed9b1451c8834761545746c5ffc7ceaae36c6003f01749e7d",
+        "bytes": 55678,
+        "offline": false,
+        "networkToggled": false
+      },
+      {
+        "device": "iPhone SE",
+        "id": "marko-3",
+        "scenario": "named-pl",
+        "scene": "park",
+        "size": [
+          480,
+          640
+        ],
+        "sha": "08245ad529de8e262b78a40a88c6d45acc50c138fba39686e8362532ad600e2f",
+        "bytes": 59993,
+        "offline": false,
+        "networkToggled": false
+      },
+      {
+        "device": "iPhone SE",
+        "id": "marko-3",
+        "scenario": "alternatives-uk-skip-unrequested",
+        "scene": "window",
+        "size": [
+          480,
+          640
+        ],
+        "sha": "0ec1cf7428db2c7ed9b1451c8834761545746c5ffc7ceaae36c6003f01749e7d",
+        "bytes": 55678,
+        "offline": false,
+        "networkToggled": false
+      },
+      {
+        "device": "iPhone SE",
+        "id": "marko-3",
+        "scenario": "exclusion-en-skip-next",
+        "scene": "cafe",
+        "size": [
+          480,
+          640
+        ],
+        "sha": "805a40dc660b98eba80ff4cf50b47691c04af4716808c62aba0f8558583e8dac",
+        "bytes": 57343,
+        "offline": false,
+        "networkToggled": false
+      },
+      {
+        "device": "iPhone SE",
+        "id": "marko-3",
+        "scenario": "positive-and-exclusion-pl-skip-next",
+        "scene": "library",
+        "size": [
+          480,
+          640
+        ],
+        "sha": "4298d8f116623a9b11c8ff1093b41f232f548a89072c0fb7b06c663c0bc2d4de",
+        "bytes": 58010,
+        "offline": false,
+        "networkToggled": false
+      }
+    ],
+    "reactionsAfterPhotos": [
+      {
+        "device": "iPhone 13",
+        "id": "mira-1",
+        "clip": "empathy",
+        "ms": 45.69999999925494,
+        "warmedFrame": true,
+        "returnedToListen": true
+      },
+      {
+        "device": "iPhone 13",
+        "id": "mira-1",
+        "clip": "smile",
+        "ms": 61.900000002235174,
+        "warmedFrame": true,
+        "returnedToListen": true
+      }
+    ]
+  }
+}
