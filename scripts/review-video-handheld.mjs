@@ -5,7 +5,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import path from 'node:path';
 import sharp from 'sharp';
-import {videoSelfieFiles} from '../src/call-video-handheld.js';
+import {videoSelfieFiles,videoSelfieMaxBytes} from '../src/call-video-handheld.js';
 
 const ffmpeg=promisify(execFile), hash=buffer=>createHash('sha256').update(buffer).digest('hex');
 const faces=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
@@ -79,7 +79,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
     try{
       await page.goto(new URL('?video=1',url).href,{timeout:45000});
       await expect(call).toHaveAttribute('data-screen','incoming');
-      expect([...requested].some(uri=>uri.includes('/selfies-v1/'))).toBe(false);
+      expect([...requested].some(uri=>/\/selfies-v[12]\//.test(uri))).toBe(false);
       await active();
       if(reducedMotion==='reduce'){
         expect(await mode()).toBe('none');
@@ -114,7 +114,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
         expect(asset.ok()).toBe(true);
         expected.push(hash(await asset.body()));
       }
-      for(let index=0;index<3;index++){
+      for(let index=0;index<expected.length;index++){
         const stamp=await self();
         expect(stamp).toBe(expected[index]);
         result.shots.push(stamp);
@@ -125,7 +125,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
         await expect(call).toHaveAttribute('data-audio','idle',{timeout:30000});
         await frame.locator('#call').evaluate(()=>window.advancePhotoCooldown());
       }
-      expect(new Set(result.shots).size).toBe(3);
+      expect(new Set(result.shots).size).toBe(expected.length);
       return result;
     }finally{await context.close();}
   }
@@ -142,13 +142,14 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
       expect(asset.ok()).toBe(true);
       const body=await asset.body(), meta=await sharp(body).metadata(),digest=hash(body);
       expect([meta.format,meta.width,meta.height]).toEqual(['jpeg',480,640]);
+      expect(body.length).toBeLessThanOrEqual(videoSelfieMaxBytes);
       expect(hashes.has(digest)).toBe(false);hashes.add(digest);
       data.push({file,bytes:body.length,sha256:digest});
       tiles.push({input:await sharp(body).resize(144,192).toBuffer(),left:i*144,top:(faces.indexOf(id))*192});
     }
     summary.allSelfies[id]=data;
   }}finally{await assetContext.close();}
-  await sharp({create:{width:432,height:1152,channels:3,background:'#191716'}}).composite(tiles).webp({quality:80}).toFile(path.join(out,'six-portraits.webp'));
+  await sharp({create:{width:576,height:1152,channels:3,background:'#191716'}}).composite(tiles).webp({quality:80}).toFile(path.join(out,'six-portraits.webp'));
 
   if(record)summary.recording=await recordVideoHandheld(browser,url,out);
   await writeFile(path.join(out,'browser.json'),JSON.stringify(summary,null,2)+'\n');
