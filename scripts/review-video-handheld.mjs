@@ -6,6 +6,7 @@ import {promisify} from 'node:util';
 import path from 'node:path';
 import sharp from 'sharp';
 import {videoSelfieFiles,videoSelfieMaxBytes,videoSelfieScenes} from '../src/call-video-handheld.js';
+import {continuitySelfieFiles} from '../src/call-selfie-continuity.js';
 
 const ffmpeg=promisify(execFile), hash=buffer=>createHash('sha256').update(buffer).digest('hex');
 const faces=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
@@ -112,14 +113,14 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
       await expect.poll(mode).toBe('video-breath');
       result.togglePersists=true;
 
-      const expected=[],files=videoSelfieFiles(id);
+      const expected=[],files=continuitySelfieFiles(id,'day');
       for(const file of files){
         const asset=await page.request.get(new URL('video-mode/'+file,url).href);
         expect(asset.ok()).toBe(true);
         expected.push(hash(await asset.body()));
       }
       for(let index=0;index<expected.length;index++){
-        const offline=process.env.HANDHELD_VERIFY_OFFLINE==='1'&&files[index]===`selfies-v3/${id}/library.jpg`;
+        const offline=process.env.HANDHELD_VERIFY_OFFLINE==='1'&&files[index]===`selfies-v5/${id}/day-library.jpg`;
         if(offline){
           await expect.poll(()=>call.evaluate(async(_,file)=>{
             const url=new URL(file,document.baseURI);
@@ -160,7 +161,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
           ['Pokaż selfie nie w parku, tylko w bibliotece','library'],
         ];
         for(const [request,scene] of cases){
-          const index=files.findIndex(file=>file.endsWith('/'+scene+'.jpg'));
+          const index=files.findIndex(file=>file.endsWith('/day-'+scene+'.jpg'));
           expect(index).toBeGreaterThanOrEqual(0);
           const digest=await self(request);
           expect(digest).toBe(expected[index]);
@@ -174,16 +175,18 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
       if(process.env.HANDHELD_VERIFY_NEW_PHOTO_SCENES==='1'){
         result.newSceneSelections=[];
         const cases=[
-          ['Покажи селфі на вечірній вулиці','selfies-v4','evening-street',false],
-          ['Pokaż selfie w biurze','selfies-v4','office',false],
-          ['Take a selfie at the gym','selfies-v4','gym',true],
-          ['Покажи селфі в кафе','selfies-v2','cafe',false],
-          ['Pokaż selfie w kawiarni','selfies-v4','cafe',false],
-          ['Send me a selfie at the office, not in the gym','selfies-v4','office',false],
+          ['Покажи селфі на вечірній вулиці','dusk-street',false],
+          ['Pokaż selfie w biurze','dusk-office',false],
+          ['Take a selfie at the gym','dusk-gym',true],
+          ['Покажи селфі в кафе','dusk-cafe',false],
+          ['Pokaż selfie w kawiarni za dnia','day-cafe',false],
+          ['Send me a selfie at the office, not in the gym','day-office',false],
         ];
-        for(const [request,revision,scene,offline] of cases){
-          const file=revision+'/'+id+'/'+scene+'.jpg',index=files.indexOf(file);
-          expect(index).toBeGreaterThanOrEqual(0);
+        for(const [request,scene,offline] of cases){
+          const file='selfies-v5/'+id+'/'+scene+'.jpg';
+          const response=await page.request.get(new URL('video-mode/'+file,url));
+          expect(response.ok()).toBe(true);
+          const expectedHash=hash(await response.body());
           if(offline){
             await expect.poll(()=>call.evaluate(async(_,file)=>{
               const url=new URL(file,document.baseURI);
@@ -196,7 +199,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
             expect(await call.evaluate(()=>navigator.onLine)).toBe(!offline);
             digest=await self(request);
           }finally{if(offline)await context.setOffline(false);}
-          expect(digest).toBe(expected[index]);
+          expect(digest).toBe(expectedHash);
           result.newSceneSelections.push({file,sha256:digest,offline});
           await frame.getByRole('button',{name:'Закрити фото',exact:true}).tap();
           await expect(frame.locator('#caption')).toContainText('Ось',{timeout:30000});

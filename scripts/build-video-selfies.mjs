@@ -4,9 +4,11 @@ import {dirname,join} from 'node:path';
 import sharp from 'sharp';
 import {videoSelfieFiles,videoSelfieMaxBytes} from '../src/call-video-handheld.js';
 
+import {continuitySelfieFiles} from '../src/call-selfie-continuity.js';
+
 const root='assets-src/neural-video';
 export async function buildVideoSelfies(output,portraits){
-  const files=portraits.flatMap(videoSelfieFiles);
+  const files=portraits.flatMap(id=>[...videoSelfieFiles(id),...continuitySelfieFiles(id)]);
   const revisions=[...new Set(files.map(file=>Number(file.split('/')[0].slice(9))))];
   const manifests=new Map(await Promise.all(revisions.map(async version=>{
     const folder='selfies-v'+version;
@@ -33,6 +35,12 @@ export async function buildVideoSelfies(output,portraits){
       !Number.isFinite(proof.closestOther)||proof.closestOther>=proof.cosine||
       body.length<1024||body.length>videoSelfieMaxBytes||format!=='jpeg'||width!==480||height!==640){
       throw Error('Invalid video selfie: '+file);
+    }
+    if(file.startsWith('selfies-v5/')){
+      const [,id,name]=file.split('/'),[time,place]=name.slice(0,-4).split('-');
+      const album=manifests.get('selfies-v5');
+      if(proof.look!==id||proof.time!==time||proof.scene!==place||proof.visualContinuity!==true||
+        !album.looks?.[id]?.outfit||!album.looks?.[id]?.hair){throw Error('Missing reviewed selfie continuity: '+file);}
     }
     seen.add(hash);
     await mkdir(dirname(target),{recursive:true});

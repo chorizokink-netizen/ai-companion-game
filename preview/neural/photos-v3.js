@@ -2,7 +2,7 @@ import {
   callPhotoIntent, fetchCommonsPhoto, fetchLifePhoto, loadPhoto, photoEligible,
   photoLine, photoName, PHOTO_PEEK_MS, wantsPhotoHistory,
 } from '../../src/call-photos.js';
-import {selfiePlaceRequest} from '../../src/call-video-handheld.js';
+import {continuitySelfieRequest} from '../../src/call-selfie-continuity.js';
 
 const label={archive:'Фото дзвінка',close:'Закрити фото',open:'Відкрити фото',swipe:'Свайпни вниз, щоб закрити',empty:'Фото з’явиться тут, коли співрозмовник щось надішле.'};
 const title=photo=>photoName(photo.key,'uk')??'Фото';
@@ -219,7 +219,7 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
     try{
       const result=intent.life?await fetchLifePhoto(intent.key,signal)
         :intent.remote?await fetchCommonsPhoto(intent.key,signal)
-        :getSelfie?await getSelfie(s,signal,selfiePlaceRequest(text)):{blob:await captureNeuralSelfie(getVideo,selfieSerial++,signal)};
+        :getSelfie?await getSelfie(s,signal,continuitySelfieRequest(text)):{blob:await captureNeuralSelfie(getVideo,selfieSerial++,signal)};
       if(!valid())return null;
       if(!result?.blob&&!result?.bytes)return intent.ask?line('fail'):null;
       src=result.bytes?cachedSelfieImage(result.bytes):URL.createObjectURL(result.blob);
@@ -228,7 +228,7 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
       if(!valid())return null;
       const shot={id:++serial,key:intent.key,...result.credit,src};
       src=null;last=now();items.push(shot);
-      hideMenu();archiveLabel();showPeek(shot);
+      hideMenu();archiveLabel();showPeek(shot);result.onShown?.();
       return line(intent.key);
     }catch{return valid()&&intent.ask?line('fail'):null;}
     finally{

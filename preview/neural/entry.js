@@ -13,7 +13,8 @@ import {startIncomingRing} from '../../src/incoming-call.js';
 import {isNightCall} from '../../src/night-call.js';
 import {captionsOn,isCallMuted,readCallOutput,saveCallOutput} from '../../src/call-experience.js';
 import {embeddedGame} from './game-embed.js';
-import {orderedVideoSelfies,readVideoHandheld,videoHandheldKey,videoSelfieFiles,videoSelfieMaxBytes} from '../../src/call-video-handheld.js';
+import {readVideoHandheld,videoHandheldKey,videoSelfieMaxBytes} from '../../src/call-video-handheld.js';
+import {continuitySelfieFiles,orderedContinuitySelfies} from '../../src/call-selfie-continuity.js';
 import {callVideoStorage} from '../../src/call-video-mode.js';
 
 const $=id=>document.getElementById(id);
@@ -61,7 +62,6 @@ const service=navigator.serviceWorker?.register('./offline.js',{updateViaCache:'
 const videos=[...document.querySelectorAll('video.film:not(#stream)')];
 const stream=$('stream');
 const callMedia=$('call');
-const lastSelfies=new Map();
 function syncHandheld(){
   callMedia.dataset.videoHandheld=readVideoHandheld(callVideoStorage())?'on':'off';
   callMedia.dataset.cameraPaused=String(document.hidden||gamePaused);
@@ -109,11 +109,10 @@ async function cached(url,{type,bytes,hash,signal}={}){
 }
 const selfieUrl=path=>new URL(path,base).href;
 async function gameSelfie(s,signal,placeRequest=null){
-  const files=videoSelfieFiles(s.id);
-  for(const index of orderedVideoSelfies(s.id,lastSelfies.get(s.id)??-1,placeRequest)){
+  for(const next of orderedContinuitySelfies(s.id,s.selfie,placeRequest)){
     if(signal?.aborted||session!==s)return null;
     try{
-      const response=await cached(selfieUrl(files[index]),{signal});
+      const response=await cached(selfieUrl(next.file),{signal});
       if(response.headers.get('content-type')?.split(';',1)[0]!=='image/jpeg')continue;
       // WebKit can read a cached Response as bytes offline, but may reject
       // I/O on the Blob backed by its cache. Only the small offline stills
@@ -123,17 +122,25 @@ async function gameSelfie(s,signal,placeRequest=null){
       const size=bytes?.length??blob.size;
       if(size<1024||size>videoSelfieMaxBytes||(blob&&blob.type!=='image/jpeg'))continue;
       if(signal?.aborted||session!==s)return null;
-      lastSelfies.set(s.id,index);
-      return bytes?{bytes}:{blob};
+      const onShown=()=>{
+        if(session!==s||signal?.aborted)return;
+        s.selfie={time:next.time,scene:next.scene};
+        void warmSelfies(s,next.time);
+      };
+      return {bytes,blob,onShown};
     }catch{}
   }
   return null;
 }
-async function warmSelfies(s){
-  if(!game.enabled||navigator.connection?.saveData)return;
+async function warmSelfies(s,time=s.selfie.time){
+  if(!game.enabled||navigator.connection?.saveData||s.selfieWarmTimes.has(time))return;
+  s.selfieWarmTimes.add(time);
   await s.firstFrame;
-  for(const file of videoSelfieFiles(s.id)){
-    if(session!==s||s.abort.signal.aborted)return;
+  for(const file of continuitySelfieFiles(s.id,time)){
+    if(session!==s||s.abort.signal.aborted||s.selfie.time!==time){
+      s.selfieWarmTimes.delete(time);
+      return;
+    }
     await cached(selfieUrl(file),{signal:s.abort.signal}).catch(()=>{});
   }
 }
@@ -424,7 +431,7 @@ function choose(id){
   stop();photos.reset();primeVoiceContext();
   const hour=new Date().getHours();
   const micSuspensions=new Set([...document.hidden?['hidden']:[],...gamePaused?['parent']:[]]);
-  const s={id,abort:new AbortController(),blobs:new Map(),audio:new Map(),night:isNightCall(hour),micSuspensions,dialogue:previewDialogue(id,{game:game.enabled})};
+  const s={id,abort:new AbortController(),blobs:new Map(),audio:new Map(),night:isNightCall(hour),selfie:{time:isNightCall(hour)?'dusk':'day',scene:null},selfieWarmTimes:new Set(),micSuspensions,dialogue:previewDialogue(id,{game:game.enabled})};
   s.firstFrame=new Promise(resolve=>{s.markFirstFrame=resolve;});
   s.player=createNeuralPackPlayer(videos,{onFrame(clip){
     if(session!==s)return;
