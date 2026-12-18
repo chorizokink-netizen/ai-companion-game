@@ -1,0 +1,179 @@
+{
+  "publishedBefore": {
+    "indexHtml": "51fa58b933d99efc72f320482680b5de63de4982061913346722b809b1affcea",
+    "serviceWorker": "1b6d39004de9a171bb9146f365832fa307e34393fe4633fc997e93df3a5d39c9"
+  },
+  "localRootBuildMatchesBoth": true,
+  "previewReclaimedNestedScope": true,
+  "rootWorkerScenario": {
+    "url": "/ai-companion-game/preview/neural/",
+    "engine": "26.0",
+    "physicalDevice": false,
+    "offlineSocketCut": true,
+    "cuts": 3,
+    "results": [
+      {
+        "profile": "iphone13",
+        "id": "mira-1",
+        "firstFrameMs": 117,
+        "voice": {
+          "rms": 0.1022612210500705,
+          "duration": 2.837324263038549,
+          "rate": 1,
+          "running": true
+        },
+        "transitions": 3,
+        "screenshotMeanLuma": 137.91
+      },
+      {
+        "profile": "iphone13",
+        "id": "mira-2",
+        "firstFrameMs": 76,
+        "voice": {
+          "rms": 0.1022612210500705,
+          "duration": 2.837324263038549,
+          "rate": 1,
+          "running": true
+        },
+        "transitions": 3,
+        "screenshotMeanLuma": null
+      },
+      {
+        "profile": "iphone13",
+        "id": "mira-3",
+        "firstFrameMs": 112,
+        "voice": {
+          "rms": 0.1022612210500705,
+          "duration": 2.837324263038549,
+          "rate": 1,
+          "running": true
+        },
+        "transitions": 3,
+        "screenshotMeanLuma": null
+      },
+      {
+        "profile": "iphone13",
+        "id": "marko-1",
+        "firstFrameMs": 121,
+        "voice": {
+          "rms": 0.10151383840177375,
+          "duration": 4.117324263038549,
+          "rate": 1,
+          "running": true
+        },
+        "transitions": 3,
+        "screenshotMeanLuma": null
+      },
+      {
+        "profile": "iphone13",
+        "id": "marko-2",
+        "firstFrameMs": 99,
+        "voice": {
+          "rms": 0.10151383840177375,
+          "duration": 4.117324263038549,
+          "rate": 1,
+          "running": true
+        },
+        "transitions": 3,
+        "screenshotMeanLuma": null
+      },
+      {
+        "profile": "iphone13",
+        "id": "marko-3",
+        "firstFrameMs": 108,
+        "voice": {
+          "rms": 0.10151383840177375,
+          "duration": 4.117324263038549,
+          "rate": 1,
+          "running": true
+        },
+        "transitions": 3,
+        "screenshotMeanLuma": null
+      },
+      {
+        "profile": "iphonese",
+        "id": "mira-1",
+        "firstFrameMs": 170,
+        "voice": {
+          "rms": 0.126121027809656,
+          "duration": 3.263990929705215,
+          "rate": 0.8999999761581421,
+          "running": true
+        },
+        "transitions": 3,
+        "screenshotMeanLuma": null
+      },
+      {
+        "profile": "iphonese",
+        "id": "mira-2",
+        "firstFrameMs": 111,
+        "voice": {
+          "rms": 0.126121027809656,
+          "duration": 3.263990929705215,
+          "rate": 0.8999999761581421,
+          "running": true
+        },
+        "transitions": 3,
+        "screenshotMeanLuma": null
+      },
+      {
+        "profile": "iphonese",
+        "id": "mira-3",
+        "firstFrameMs": 105,
+        "voice": {
+          "rms": 0.126121027809656,
+          "duration": 3.263990929705215,
+          "rate": 0.8999999761581421,
+          "running": true
+        },
+        "transitions": 3,
+        "screenshotMeanLuma": null
+      },
+      {
+        "profile": "iphonese",
+        "id": "marko-1",
+        "firstFrameMs": 101,
+        "voice": {
+          "rms": 0.07418148264410768,
+          "duration": 4.671995464852608,
+          "rate": 0.8999999761581421,
+          "running": true
+        },
+        "transitions": 3,
+        "screenshotMeanLuma": null
+      },
+      {
+        "profile": "iphonese",
+        "id": "marko-2",
+        "firstFrameMs": 60,
+        "voice": {
+          "rms": 0.07418148264410768,
+          "duration": 4.671995464852608,
+          "rate": 0.8999999761581421,
+          "running": true
+        },
+        "transitions": 3,
+        "screenshotMeanLuma": 106.26
+      },
+      {
+        "profile": "iphonese",
+        "id": "marko-3",
+        "firstFrameMs": 91,
+        "voice": {
+          "rms": 0.07418148264410768,
+          "duration": 4.671995464852608,
+          "rate": 0.8999999761581421,
+          "running": true
+        },
+        "transitions": 3,
+        "screenshotMeanLuma": null
+      }
+    ]
+  },
+  "chromiumLoopbackStub": {
+    "connected": false,
+    "ice": "gathering until timeout",
+    "signalingRequests": 0,
+    "offlineGreetingWorked": true
+  }
+}
