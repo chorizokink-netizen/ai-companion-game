@@ -1,0 +1,878 @@
+{
+  "warmFieldIsAppliedWithoutSubjectMatte": true,
+  "newModelWeights": false,
+  "uniformTemporalGrainSigmaBeforeH264": 0.84,
+  "uniformFixedGrainSigmaBeforeH264": 0.42,
+  "portraits": {
+    "mira-1": {
+      "night-listen": {
+        "bytes": 489849,
+        "sha256": "d42a706318f485a50c7f6822f585a252eb042fc6780d5a9999b1a07d9347f027",
+        "durationMs": 6800,
+        "frames": 170,
+        "firstLastDecodedIdentical": true,
+        "illumination": {
+          "order": [
+            "day",
+            "v5b",
+            "v5c"
+          ],
+          "cheeksLeftRight": [
+            [
+              161.24,
+              165.78
+            ],
+            [
+              93.68,
+              119.29
+            ],
+            [
+              63.93,
+              111.6
+            ]
+          ],
+          "shouldersLeftRight": [
+            [
+              169.21,
+              194.82
+            ],
+            [
+              79.81,
+              134.0
+            ],
+            [
+              52.91,
+              141.29
+            ]
+          ],
+          "litCheekMinusShadow8bit": 47.7,
+          "litShoulderMinusShadow8bit": 88.4
+        }
+      },
+      "night-smile": {
+        "bytes": 290337,
+        "sha256": "7edd302e2b0213b6f9a0c67cbd75e5d76a9055530b6413afb470c8054f2c8c3d",
+        "durationMs": 2040,
+        "frames": 51,
+        "firstLastDecodedIdentical": true,
+        "illumination": {
+          "order": [
+            "day",
+            "v5b",
+            "v5c"
+          ],
+          "cheeksLeftRight": [
+            [
+              141.17,
+              150.39
+            ],
+            [
+              82.4,
+              108.66
+            ],
+            [
+              55.93,
+              99.18
+            ]
+          ],
+          "shouldersLeftRight": [
+            [
+              168.68,
+              194.18
+            ],
+            [
+              79.45,
+              133.36
+            ],
+            [
+              51.83,
+              141.15
+            ]
+          ],
+          "litCheekMinusShadow8bit": 43.3,
+          "litShoulderMinusShadow8bit": 89.3
+        }
+      },
+      "edgeReview": [
+        {
+          "label": "Волосся · ліворуч",
+          "nativeCrop": [
+            183,
+            202,
+            283,
+            290
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00066
+        },
+        {
+          "label": "Волосся · праворуч",
+          "nativeCrop": [
+            463,
+            202,
+            563,
+            290
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.0019
+        },
+        {
+          "label": "Плече · ліворуч",
+          "nativeCrop": [
+            40,
+            591,
+            140,
+            679
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 3e-05
+        },
+        {
+          "label": "Плече · праворуч",
+          "nativeCrop": [
+            569,
+            591,
+            669,
+            679
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00152
+        }
+      ]
+    },
+    "mira-2": {
+      "night-listen": {
+        "bytes": 662861,
+        "sha256": "b366ea7db50306d76f7fd1fe56da82123d4d6bab7a7c7a16ca18ef33e80c2e9b",
+        "durationMs": 6800,
+        "frames": 170,
+        "firstLastDecodedIdentical": true,
+        "illumination": {
+          "order": [
+            "day",
+            "v5b",
+            "v5c"
+          ],
+          "cheeksLeftRight": [
+            [
+              157.32,
+              171.32
+            ],
+            [
+              127.0,
+              110.74
+            ],
+            [
+              105.61,
+              71.78
+            ]
+          ],
+          "shouldersLeftRight": [
+            [
+              83.82,
+              90.47
+            ],
+            [
+              66.07,
+              45.5
+            ],
+            [
+              55.87,
+              24.37
+            ]
+          ],
+          "litCheekMinusShadow8bit": 33.8,
+          "litShoulderMinusShadow8bit": 31.5,
+          "windowPoint": [
+            56,
+            389
+          ],
+          "windowLuma": [
+            175.37,
+            17.44,
+            21.36
+          ]
+        }
+      },
+      "night-smile": {
+        "bytes": 388722,
+        "sha256": "c82624c09f2a722219c1a8f9250c9e07e18594c10741c5912e3b67a4fe698c73",
+        "durationMs": 2040,
+        "frames": 51,
+        "firstLastDecodedIdentical": true,
+        "illumination": {
+          "order": [
+            "day",
+            "v5b",
+            "v5c"
+          ],
+          "cheeksLeftRight": [
+            [
+              131.97,
+              157.23
+            ],
+            [
+              105.58,
+              102.6
+            ],
+            [
+              86.18,
+              65.78
+            ]
+          ],
+          "shouldersLeftRight": [
+            [
+              83.82,
+              89.47
+            ],
+            [
+              65.64,
+              44.5
+            ],
+            [
+              57.01,
+              23.37
+            ]
+          ],
+          "litCheekMinusShadow8bit": 20.4,
+          "litShoulderMinusShadow8bit": 33.6,
+          "windowPoint": [
+            56,
+            389
+          ],
+          "windowLuma": [
+            174.55,
+            17.87,
+            21.29
+          ]
+        }
+      },
+      "edgeReview": [
+        {
+          "label": "Волосся · ліворуч",
+          "nativeCrop": [
+            167,
+            202,
+            267,
+            290
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00178
+        },
+        {
+          "label": "Волосся · праворуч",
+          "nativeCrop": [
+            493,
+            202,
+            593,
+            290
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00022
+        },
+        {
+          "label": "Плече · ліворуч",
+          "nativeCrop": [
+            1,
+            591,
+            101,
+            679
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00158
+        },
+        {
+          "label": "Плече · праворуч",
+          "nativeCrop": [
+            615,
+            591,
+            715,
+            679
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 3e-05
+        }
+      ]
+    },
+    "mira-3": {
+      "night-listen": {
+        "bytes": 371084,
+        "sha256": "14ca43d34aad0890c31ebd27ed37238311189db165bc811f92e2007b6aa76738",
+        "durationMs": 6800,
+        "frames": 170,
+        "firstLastDecodedIdentical": true,
+        "illumination": {
+          "order": [
+            "day",
+            "v5b",
+            "v5c"
+          ],
+          "cheeksLeftRight": [
+            [
+              135.33,
+              166.9
+            ],
+            [
+              98.18,
+              97.48
+            ],
+            [
+              90.9,
+              65.79
+            ]
+          ],
+          "shouldersLeftRight": [
+            [
+              110.76,
+              112.05
+            ],
+            [
+              80.89,
+              54.5
+            ],
+            [
+              77.9,
+              26.32
+            ]
+          ],
+          "litCheekMinusShadow8bit": 25.1,
+          "litShoulderMinusShadow8bit": 51.6,
+          "windowPoint": [
+            662,
+            220
+          ],
+          "windowLuma": [
+            184.78,
+            16.44,
+            22.28
+          ]
+        }
+      },
+      "night-smile": {
+        "bytes": 213426,
+        "sha256": "f001c791d916f2c61e7e004a1c21607c18757379879140126d3fce1064ea96df",
+        "durationMs": 2040,
+        "frames": 51,
+        "firstLastDecodedIdentical": true,
+        "illumination": {
+          "order": [
+            "day",
+            "v5b",
+            "v5c"
+          ],
+          "cheeksLeftRight": [
+            [
+              124.54,
+              151.04
+            ],
+            [
+              90.32,
+              88.91
+            ],
+            [
+              82.48,
+              59.01
+            ]
+          ],
+          "shouldersLeftRight": [
+            [
+              110.05,
+              111.76
+            ],
+            [
+              80.89,
+              54.5
+            ],
+            [
+              77.9,
+              26.32
+            ]
+          ],
+          "litCheekMinusShadow8bit": 23.5,
+          "litShoulderMinusShadow8bit": 51.6,
+          "windowPoint": [
+            662,
+            220
+          ],
+          "windowLuma": [
+            184.78,
+            16.44,
+            22.14
+          ]
+        }
+      },
+      "edgeReview": [
+        {
+          "label": "Волосся · ліворуч",
+          "nativeCrop": [
+            163,
+            202,
+            263,
+            290
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00182
+        },
+        {
+          "label": "Волосся · праворуч",
+          "nativeCrop": [
+            456,
+            202,
+            556,
+            290
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00077
+        },
+        {
+          "label": "Плече · ліворуч",
+          "nativeCrop": [
+            59,
+            591,
+            159,
+            679
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00149
+        },
+        {
+          "label": "Плече · праворуч",
+          "nativeCrop": [
+            609,
+            591,
+            709,
+            679
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00024
+        }
+      ]
+    },
+    "marko-1": {
+      "night-listen": {
+        "bytes": 402243,
+        "sha256": "818a6cca761c2d3b032685e40a743eb4898a90bf4ba2180f6aedd3ec3e39fc2a",
+        "durationMs": 6800,
+        "frames": 170,
+        "firstLastDecodedIdentical": true,
+        "illumination": {
+          "order": [
+            "day",
+            "v5b",
+            "v5c"
+          ],
+          "cheeksLeftRight": [
+            [
+              162.52,
+              134.61
+            ],
+            [
+              109.13,
+              112.36
+            ],
+            [
+              63.36,
+              84.11
+            ]
+          ],
+          "shouldersLeftRight": [
+            [
+              43.17,
+              45.32
+            ],
+            [
+              22.0,
+              36.5
+            ],
+            [
+              6.72,
+              28.87
+            ]
+          ],
+          "litCheekMinusShadow8bit": 20.8,
+          "litShoulderMinusShadow8bit": 22.2
+        }
+      },
+      "night-smile": {
+        "bytes": 202068,
+        "sha256": "ee2669cc8bca1c82ef47ccd7aa56dd9dd88664c520665a68a9856fcf9dea7baa",
+        "durationMs": 2040,
+        "frames": 51,
+        "firstLastDecodedIdentical": true,
+        "illumination": {
+          "order": [
+            "day",
+            "v5b",
+            "v5c"
+          ],
+          "cheeksLeftRight": [
+            [
+              162.45,
+              130.61
+            ],
+            [
+              109.05,
+              109.26
+            ],
+            [
+              62.93,
+              81.4
+            ]
+          ],
+          "shouldersLeftRight": [
+            [
+              43.17,
+              45.32
+            ],
+            [
+              22.0,
+              36.5
+            ],
+            [
+              6.58,
+              28.72
+            ]
+          ],
+          "litCheekMinusShadow8bit": 18.5,
+          "litShoulderMinusShadow8bit": 22.1
+        }
+      },
+      "edgeReview": [
+        {
+          "label": "Волосся · ліворуч",
+          "nativeCrop": [
+            167,
+            202,
+            267,
+            290
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00033
+        },
+        {
+          "label": "Волосся · праворуч",
+          "nativeCrop": [
+            472,
+            202,
+            572,
+            290
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00184
+        },
+        {
+          "label": "Плече · ліворуч",
+          "nativeCrop": [
+            56,
+            591,
+            156,
+            679
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 4e-05
+        },
+        {
+          "label": "Плече · праворуч",
+          "nativeCrop": [
+            593,
+            591,
+            693,
+            679
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.0014
+        }
+      ]
+    },
+    "marko-2": {
+      "night-listen": {
+        "bytes": 582903,
+        "sha256": "0ea3041da1afb424df7e4eb3caecd34c20281cc00a6e0a1a1b967cdbf2e09069",
+        "durationMs": 6800,
+        "frames": 170,
+        "firstLastDecodedIdentical": true,
+        "illumination": {
+          "order": [
+            "day",
+            "v5b",
+            "v5c"
+          ],
+          "cheeksLeftRight": [
+            [
+              134.95,
+              160.57
+            ],
+            [
+              80.97,
+              117.16
+            ],
+            [
+              46.72,
+              104.18
+            ]
+          ],
+          "shouldersLeftRight": [
+            [
+              92.98,
+              116.55
+            ],
+            [
+              43.26,
+              79.95
+            ],
+            [
+              18.34,
+              83.17
+            ]
+          ],
+          "litCheekMinusShadow8bit": 57.5,
+          "litShoulderMinusShadow8bit": 64.8,
+          "windowPoint": [
+            87,
+            212
+          ],
+          "windowLuma": [
+            143.17,
+            12.0,
+            10.85
+          ]
+        }
+      },
+      "night-smile": {
+        "bytes": 352000,
+        "sha256": "7ea2cf99451b0854214e4b9d83826fbe069568d22485a5f10216eb455dfa773c",
+        "durationMs": 2040,
+        "frames": 51,
+        "firstLastDecodedIdentical": true,
+        "illumination": {
+          "order": [
+            "day",
+            "v5b",
+            "v5c"
+          ],
+          "cheeksLeftRight": [
+            [
+              131.95,
+              152.89
+            ],
+            [
+              78.68,
+              111.81
+            ],
+            [
+              44.37,
+              99.18
+            ]
+          ],
+          "shouldersLeftRight": [
+            [
+              92.12,
+              115.55
+            ],
+            [
+              43.26,
+              79.95
+            ],
+            [
+              18.34,
+              81.17
+            ]
+          ],
+          "litCheekMinusShadow8bit": 54.8,
+          "litShoulderMinusShadow8bit": 62.8,
+          "windowPoint": [
+            87,
+            212
+          ],
+          "windowLuma": [
+            143.17,
+            12.0,
+            10.85
+          ]
+        }
+      },
+      "edgeReview": [
+        {
+          "label": "Волосся · ліворуч",
+          "nativeCrop": [
+            188,
+            202,
+            288,
+            290
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00082
+        },
+        {
+          "label": "Волосся · праворуч",
+          "nativeCrop": [
+            424,
+            202,
+            524,
+            290
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00306
+        },
+        {
+          "label": "Плече · ліворуч",
+          "nativeCrop": [
+            74,
+            591,
+            174,
+            679
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00018
+        },
+        {
+          "label": "Плече · праворуч",
+          "nativeCrop": [
+            548,
+            591,
+            648,
+            679
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00133
+        }
+      ]
+    },
+    "marko-3": {
+      "night-listen": {
+        "bytes": 387917,
+        "sha256": "fe2c46120bf1f4db7bab3da5f6e24307255f5afda024da997b86899b0b361602",
+        "durationMs": 6800,
+        "frames": 170,
+        "firstLastDecodedIdentical": true,
+        "illumination": {
+          "order": [
+            "day",
+            "v5b",
+            "v5c"
+          ],
+          "cheeksLeftRight": [
+            [
+              149.26,
+              166.4
+            ],
+            [
+              104.75,
+              94.05
+            ],
+            [
+              92.19,
+              62.3
+            ]
+          ],
+          "shouldersLeftRight": [
+            [
+              51.73,
+              55.59
+            ],
+            [
+              36.21,
+              25.36
+            ],
+            [
+              31.21,
+              9.57
+            ]
+          ],
+          "litCheekMinusShadow8bit": 29.9,
+          "litShoulderMinusShadow8bit": 21.6
+        }
+      },
+      "night-smile": {
+        "bytes": 228982,
+        "sha256": "bcdee8909e69cd009825631859d71ac6aa2a0053a5b78cdccccd53573792c7ea",
+        "durationMs": 2040,
+        "frames": 51,
+        "firstLastDecodedIdentical": true,
+        "illumination": {
+          "order": [
+            "day",
+            "v5b",
+            "v5c"
+          ],
+          "cheeksLeftRight": [
+            [
+              145.33,
+              157.04
+            ],
+            [
+              101.89,
+              89.62
+            ],
+            [
+              89.19,
+              57.44
+            ]
+          ],
+          "shouldersLeftRight": [
+            [
+              50.73,
+              54.73
+            ],
+            [
+              36.21,
+              25.0
+            ],
+            [
+              31.21,
+              9.57
+            ]
+          ],
+          "litCheekMinusShadow8bit": 31.8,
+          "litShoulderMinusShadow8bit": 21.6
+        }
+      },
+      "edgeReview": [
+        {
+          "label": "Волосся · ліворуч",
+          "nativeCrop": [
+            172,
+            202,
+            272,
+            290
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.0022
+        },
+        {
+          "label": "Волосся · праворуч",
+          "nativeCrop": [
+            442,
+            202,
+            542,
+            290
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00055
+        },
+        {
+          "label": "Плече · ліворуч",
+          "nativeCrop": [
+            40,
+            591,
+            140,
+            679
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 0.00137
+        },
+        {
+          "label": "Плече · праворуч",
+          "nativeCrop": [
+            589,
+            591,
+            689,
+            679
+          ],
+          "zoomPercent": 300,
+          "maxFrameFieldGradientPerPixel": 3e-05
+        }
+      ]
+    }
+  }
+}
