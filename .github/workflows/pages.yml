@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: verify-game-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
@@ -86,6 +87,47 @@ jobs:
             artifacts/iphone13-smoke.png
             artifacts/fps-iphone-*.json
           if-no-files-found: warn
+      # For the initial preview-only rollout, retain every byte of the already
+      # published game, rather than replacing it with a fresh build.
+      - name: Download the exact currently published game
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '0559a3353404af26c6198c7c67abd515cc2457a9' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50179496090
+          name: github-pages
+          path: ${{ runner.temp }}/published-game
+      - name: Preserve the published game for the preview-only rollout
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '0559a3353404af26c6198c7c67abd515cc2457a9' }}
+        run: |
+          echo '51fa58b933d99efc72f320482680b5de63de4982061913346722b809b1affcea  index.html' > "$RUNNER_TEMP/root.sha"
+          echo '1b6d39004de9a171bb9146f365832fa307e34393fe4633fc997e93df3a5d39c9  sw.js' >> "$RUNNER_TEMP/root.sha"
+          mkdir "$RUNNER_TEMP/game-root"
+          tar --extract --file "$RUNNER_TEMP/published-game/artifact.tar" --directory "$RUNNER_TEMP/game-root" --no-same-owner --no-same-permissions
+          (cd "$RUNNER_TEMP/game-root" && sha256sum --check "$RUNNER_TEMP/root.sha")
+          mv dist "$RUNNER_TEMP/rebuilt-game"
+          mv "$RUNNER_TEMP/game-root" dist
+      - name: Check out the pinned neural preview
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@v6
+        with:
+          ref: 037f892a6c46467e23ed57bf27cc76ac26caa3d4
+          path: .neural-preview-source
+          persist-credentials: false
+          sparse-checkout: |
+            preview/neural
+            public/neural-packs
+            scripts
+            src
+      - name: Add only the nested neural preview to the Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          command -v ffmpeg || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
+          OUT="$GITHUB_WORKSPACE/dist/preview/neural"
+          test ! -e "$OUT"
+          ln -s "$GITHUB_WORKSPACE/node_modules" .neural-preview-source/node_modules
+          (cd .neural-preview-source && node scripts/build-neural-preview.mjs "$OUT")
+          test -f "$OUT/index.html"
       - name: Prepare Pages artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
