@@ -1,0 +1,870 @@
+{
+  "timing": {
+    "mira-1": {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "device": "iPhone 13 profile",
+      "who": "mira-1",
+      "light": "day",
+      "phases": [
+        1.36,
+        8.52,
+        25.72
+      ],
+      "events": [
+        {
+          "label": "v7",
+          "portrait": "mira-1",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 627.9000000003725,
+          "painted": 1084.9000000003725,
+          "latencyMs": 457,
+          "decoderTimestamp": 1075.8,
+          "expectedDisplayTime": 1059.1,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-1",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 1631.5,
+          "painted": 3026.2000000001863,
+          "latencyMs": 1394.7000000001863,
+          "decoderTimestamp": 3013.8,
+          "expectedDisplayTime": 3030.4,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-1",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 5033,
+          "painted": 5099.600000000559,
+          "latencyMs": 66.6000000005588,
+          "decoderTimestamp": 5097.2,
+          "expectedDisplayTime": 5113.9,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-1",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 6095.4000000003725,
+          "painted": 6549,
+          "latencyMs": 453.59999999962747,
+          "decoderTimestamp": 6545.8,
+          "expectedDisplayTime": 6562.4,
+          "mediaTime": 3.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-1",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 7675.4000000003725,
+          "painted": 9697.900000000373,
+          "latencyMs": 2022.5,
+          "decoderTimestamp": 9694.5,
+          "expectedDisplayTime": 9711.1,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-1",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 11722,
+          "painted": 11804.600000000559,
+          "latencyMs": 82.6000000005588,
+          "decoderTimestamp": 11802.7,
+          "expectedDisplayTime": 11819.4,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-1",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 12786.600000000559,
+          "painted": 12958.700000000186,
+          "latencyMs": 172.09999999962747,
+          "decoderTimestamp": 12955.4,
+          "expectedDisplayTime": 12972.1,
+          "mediaTime": 10.72
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-1",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 13886.700000000186,
+          "painted": 15038.200000000186,
+          "latencyMs": 1151.5,
+          "decoderTimestamp": 15034.6,
+          "expectedDisplayTime": 15051.3,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-1",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 17051.60000000056,
+          "painted": 17156.400000000373,
+          "latencyMs": 104.79999999981374,
+          "decoderTimestamp": 17154.1,
+          "expectedDisplayTime": 17170.8,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-1",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 18130.800000000745,
+          "painted": 18573.10000000056,
+          "latencyMs": 442.29999999981374,
+          "decoderTimestamp": 18567.9,
+          "expectedDisplayTime": 18567.8,
+          "mediaTime": 27.08
+        }
+      ]
+    },
+    "mira-2": {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "device": "iPhone 13 profile",
+      "who": "mira-2",
+      "light": "day",
+      "phases": [
+        1.36,
+        8.52,
+        25.72
+      ],
+      "events": [
+        {
+          "label": "v7",
+          "portrait": "mira-2",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 2088,
+          "painted": 2564,
+          "latencyMs": 476,
+          "decoderTimestamp": 2560.3,
+          "expectedDisplayTime": 2560.3,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-2",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 3163.9000000003725,
+          "painted": 4729.799999999814,
+          "latencyMs": 1565.8999999994412,
+          "decoderTimestamp": 4727.9,
+          "expectedDisplayTime": 4744.6,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-2",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 6755.799999999814,
+          "painted": 6823.200000000186,
+          "latencyMs": 67.40000000037253,
+          "decoderTimestamp": 6820.5,
+          "expectedDisplayTime": 6837.2,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-2",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 7757.4000000003725,
+          "painted": 8256.099999999627,
+          "latencyMs": 498.69999999925494,
+          "decoderTimestamp": 8253.9,
+          "expectedDisplayTime": 8253.9,
+          "mediaTime": 3.28
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-2",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 9374.799999999814,
+          "painted": 9805.700000000186,
+          "latencyMs": 430.90000000037253,
+          "decoderTimestamp": 9802.6,
+          "expectedDisplayTime": 9819.2,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-2",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 11818.200000000186,
+          "painted": 11906.900000000373,
+          "latencyMs": 88.70000000018626,
+          "decoderTimestamp": 11903.6,
+          "expectedDisplayTime": 11920.3,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-2",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 12867.099999999627,
+          "painted": 13767,
+          "latencyMs": 899.9000000003725,
+          "decoderTimestamp": 13765.3,
+          "expectedDisplayTime": 13782,
+          "mediaTime": 9.12
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-2",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 14568.900000000373,
+          "painted": 14933,
+          "latencyMs": 364.09999999962747,
+          "decoderTimestamp": 14930.5,
+          "expectedDisplayTime": 14947.1,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-2",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 16962.299999999814,
+          "painted": 17066.200000000186,
+          "latencyMs": 103.90000000037253,
+          "decoderTimestamp": 17063.6,
+          "expectedDisplayTime": 17080.3,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-2",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 18001,
+          "painted": 18527.400000000373,
+          "latencyMs": 526.4000000003725,
+          "decoderTimestamp": 18523.8,
+          "expectedDisplayTime": 18540.4,
+          "mediaTime": 26.24
+        }
+      ]
+    },
+    "mira-3": {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "device": "iPhone 13 profile",
+      "who": "mira-3",
+      "light": "day",
+      "phases": [
+        1.36,
+        8.52,
+        25.72
+      ],
+      "events": [
+        {
+          "label": "v7",
+          "portrait": "mira-3",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 178.29999999981374,
+          "painted": 412.5,
+          "latencyMs": 234.20000000018626,
+          "decoderTimestamp": 408.3,
+          "expectedDisplayTime": 408.3,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-3",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 831.4000000003725,
+          "painted": 2814.7999999998137,
+          "latencyMs": 1983.3999999994412,
+          "decoderTimestamp": 2810.9,
+          "expectedDisplayTime": 2827.6,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-3",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 4826.9000000003725,
+          "painted": 4901.700000000186,
+          "latencyMs": 74.79999999981374,
+          "decoderTimestamp": 4898.6,
+          "expectedDisplayTime": 4915.2,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-3",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 6088.799999999814,
+          "painted": 6429.4000000003725,
+          "latencyMs": 340.6000000005588,
+          "decoderTimestamp": 6426.8,
+          "expectedDisplayTime": 6443.4,
+          "mediaTime": 3.6
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-3",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 7340.200000000186,
+          "painted": 9257.299999999814,
+          "latencyMs": 1917.0999999996275,
+          "decoderTimestamp": 9255.8,
+          "expectedDisplayTime": 9255.8,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-3",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 11260.299999999814,
+          "painted": 11345.700000000186,
+          "latencyMs": 85.40000000037253,
+          "decoderTimestamp": 11343.9,
+          "expectedDisplayTime": 11360.6,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-3",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 12516.299999999814,
+          "painted": 12643.5,
+          "latencyMs": 127.20000000018626,
+          "decoderTimestamp": 12641.5,
+          "expectedDisplayTime": 12658.1,
+          "mediaTime": 10.6
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-3",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 13483.5,
+          "painted": 13757,
+          "latencyMs": 273.5,
+          "decoderTimestamp": 13755,
+          "expectedDisplayTime": 13771.7,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-3",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 15768.599999999627,
+          "painted": 15886.299999999814,
+          "latencyMs": 117.70000000018626,
+          "decoderTimestamp": 15883.9,
+          "expectedDisplayTime": 15900.6,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "mira-3",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 17060.400000000373,
+          "painted": 17759.200000000186,
+          "latencyMs": 698.7999999998137,
+          "decoderTimestamp": 17757.4,
+          "expectedDisplayTime": 17757.4,
+          "mediaTime": 26.12
+        }
+      ]
+    },
+    "marko-1": {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "device": "iPhone 13 profile",
+      "who": "marko-1",
+      "light": "day",
+      "phases": [
+        1.36,
+        8.52,
+        25.72
+      ],
+      "events": [
+        {
+          "label": "v7",
+          "portrait": "marko-1",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 178.09999999962747,
+          "painted": 434.20000000018626,
+          "latencyMs": 256.1000000005588,
+          "decoderTimestamp": 431.3,
+          "expectedDisplayTime": 431.3,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-1",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 888,
+          "painted": 1064.2000000001863,
+          "latencyMs": 176.20000000018626,
+          "decoderTimestamp": 1061.6,
+          "expectedDisplayTime": 1078.3,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-1",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 3081.7999999998137,
+          "painted": 3155,
+          "latencyMs": 73.20000000018626,
+          "decoderTimestamp": 3152.6,
+          "expectedDisplayTime": 3169.3,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-1",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 4383.0999999996275,
+          "painted": 4617.799999999814,
+          "latencyMs": 234.70000000018626,
+          "decoderTimestamp": 4616.3,
+          "expectedDisplayTime": 4614.7,
+          "mediaTime": 1.8
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-1",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 5470.200000000186,
+          "painted": 6123.200000000186,
+          "latencyMs": 653,
+          "decoderTimestamp": 6120.4,
+          "expectedDisplayTime": 6120.4,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-1",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 8122.799999999814,
+          "painted": 8214.599999999627,
+          "latencyMs": 91.79999999981374,
+          "decoderTimestamp": 8212.7,
+          "expectedDisplayTime": 8229.4,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-1",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 9429.799999999814,
+          "painted": 10133.700000000186,
+          "latencyMs": 703.9000000003725,
+          "decoderTimestamp": 10130.4,
+          "expectedDisplayTime": 10146.9,
+          "mediaTime": 9.36
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-1",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 10727.099999999627,
+          "painted": 11375.5,
+          "latencyMs": 648.4000000003725,
+          "decoderTimestamp": 11373.4,
+          "expectedDisplayTime": 11390.1,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-1",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 13392,
+          "painted": 13476.899999999441,
+          "latencyMs": 84.8999999994412,
+          "decoderTimestamp": 13474.2,
+          "expectedDisplayTime": 13490.9,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-1",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 14690.5,
+          "painted": 15211.299999999814,
+          "latencyMs": 520.7999999998137,
+          "decoderTimestamp": 15209.3,
+          "expectedDisplayTime": 15226,
+          "mediaTime": 26.52
+        }
+      ]
+    },
+    "marko-2": {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "device": "iPhone 13 profile",
+      "who": "marko-2",
+      "light": "day",
+      "phases": [
+        1.36,
+        8.52,
+        25.72
+      ],
+      "events": [
+        {
+          "label": "v7",
+          "portrait": "marko-2",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 155.70000000018626,
+          "painted": 426,
+          "latencyMs": 270.29999999981374,
+          "decoderTimestamp": 422.4,
+          "expectedDisplayTime": 439.1,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-2",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 741.9000000003725,
+          "painted": 1865.6000000005588,
+          "latencyMs": 1123.7000000001863,
+          "decoderTimestamp": 1862.5,
+          "expectedDisplayTime": 1879.1,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-2",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 3887.7000000001863,
+          "painted": 3957,
+          "latencyMs": 69.29999999981374,
+          "decoderTimestamp": 3953.5,
+          "expectedDisplayTime": 3970.2,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-2",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 5068.5,
+          "painted": 5353.100000000559,
+          "latencyMs": 284.6000000005588,
+          "decoderTimestamp": 5350.3,
+          "expectedDisplayTime": 5367,
+          "mediaTime": 2.68
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-2",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 6277.5,
+          "painted": 6575.200000000186,
+          "latencyMs": 297.70000000018626,
+          "decoderTimestamp": 6572,
+          "expectedDisplayTime": 6571.9,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-2",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 8585.900000000373,
+          "painted": 8676,
+          "latencyMs": 90.09999999962747,
+          "decoderTimestamp": 8673.6,
+          "expectedDisplayTime": 8690.3,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-2",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 9762.5,
+          "painted": 10344.200000000186,
+          "latencyMs": 581.7000000001863,
+          "decoderTimestamp": 10342,
+          "expectedDisplayTime": 10358.8,
+          "mediaTime": 8.96
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-2",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 10922.700000000186,
+          "painted": 11188.799999999814,
+          "latencyMs": 266.09999999962747,
+          "decoderTimestamp": 11186.5,
+          "expectedDisplayTime": 11186.5,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-2",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 13189.400000000373,
+          "painted": 13263.200000000186,
+          "latencyMs": 73.79999999981374,
+          "decoderTimestamp": 13261.1,
+          "expectedDisplayTime": 13277.8,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-2",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 14366,
+          "painted": 14769.5,
+          "latencyMs": 403.5,
+          "decoderTimestamp": 14767.4,
+          "expectedDisplayTime": 14767.4,
+          "mediaTime": 26.16
+        }
+      ]
+    },
+    "marko-3": {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "device": "iPhone 13 profile",
+      "who": "marko-3",
+      "light": "day",
+      "phases": [
+        1.36,
+        8.52,
+        25.72
+      ],
+      "events": [
+        {
+          "label": "v7",
+          "portrait": "marko-3",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 163.8999999994412,
+          "painted": 396,
+          "latencyMs": 232.1000000005588,
+          "decoderTimestamp": 389.7,
+          "expectedDisplayTime": 406.5,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-3",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 747.2999999998137,
+          "painted": 955.3999999994412,
+          "latencyMs": 208.09999999962747,
+          "decoderTimestamp": 953.4,
+          "expectedDisplayTime": 970.1,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-3",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 2968.399999999441,
+          "painted": 3034,
+          "latencyMs": 65.6000000005588,
+          "decoderTimestamp": 3032.6,
+          "expectedDisplayTime": 3049.2,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-3",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 4429.899999999441,
+          "painted": 4630.5,
+          "latencyMs": 200.6000000005588,
+          "decoderTimestamp": 4627.9,
+          "expectedDisplayTime": 4644.6,
+          "mediaTime": 1.8
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-3",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 5510.799999999814,
+          "painted": 5765.5,
+          "latencyMs": 254.70000000018626,
+          "decoderTimestamp": 5764.1,
+          "expectedDisplayTime": 5764.1,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-3",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 7766.899999999441,
+          "painted": 7857.5,
+          "latencyMs": 90.6000000005588,
+          "decoderTimestamp": 7854.3,
+          "expectedDisplayTime": 7870.9,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-3",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 9235.899999999441,
+          "painted": 9809.699999999255,
+          "latencyMs": 573.7999999998137,
+          "decoderTimestamp": 9807.7,
+          "expectedDisplayTime": 9807.7,
+          "mediaTime": 8.92
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-3",
+          "lighting": "day",
+          "kind": "reaction",
+          "requested": 10345.599999999627,
+          "painted": 10970.799999999814,
+          "latencyMs": 625.2000000001863,
+          "decoderTimestamp": 10969.4,
+          "expectedDisplayTime": 10969.5,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-3",
+          "lighting": "day",
+          "kind": "speech",
+          "requested": 12970.299999999814,
+          "painted": 13046.299999999814,
+          "latencyMs": 76,
+          "decoderTimestamp": 13043.8,
+          "expectedDisplayTime": 13060.4,
+          "mediaTime": 0.04
+        },
+        {
+          "label": "v7",
+          "portrait": "marko-3",
+          "lighting": "day",
+          "kind": "listen",
+          "requested": 14426.5,
+          "painted": 15004.5,
+          "latencyMs": 578,
+          "decoderTimestamp": 15001.5,
+          "expectedDisplayTime": 15001.5,
+          "mediaTime": 26.48
+        }
+      ]
+    }
+  },
+  "sheet": {
+    "mira-1": {
+      "time": 29.96,
+      "motion": {
+        "rollDeg": -0.9927159285969405,
+        "headX": -1.5903002315976622,
+        "shoulderY": -1.7383788214834175,
+        "gazeX": 0,
+        "gazeY": 0
+      }
+    },
+    "mira-2": {
+      "time": 20.52,
+      "motion": {
+        "rollDeg": -0.7637615046297189,
+        "headX": 0.3778267450498758,
+        "shoulderY": 2.241004281012984,
+        "gazeX": -0.7637828703434207,
+        "gazeY": -0.12978651670273395
+      }
+    },
+    "mira-3": {
+      "time": 4.8,
+      "motion": {
+        "rollDeg": 0.7566711849150576,
+        "headX": -0.18029638391134922,
+        "shoulderY": -1.904977444220929,
+        "gazeX": -1.4557025427615737,
+        "gazeY": 0.018125083881895987
+      }
+    },
+    "marko-1": {
+      "time": 4,
+      "motion": {
+        "rollDeg": 0.6996493731731226,
+        "headX": -0.8231589441330229,
+        "shoulderY": 1.8131375946130563,
+        "gazeX": 1.641807747070561,
+        "gazeY": 0.26339793766383085
+      }
+    },
+    "marko-2": {
+      "time": 20.32,
+      "motion": {
+        "rollDeg": -0.7654187799143536,
+        "headX": 0.29199067573934406,
+        "shoulderY": 1.7184985671403163,
+        "gazeX": 1.2734235176711006,
+        "gazeY": 0.1877128382602129
+      }
+    },
+    "marko-3": {
+      "time": 14.72,
+      "motion": {
+        "rollDeg": -0.8331197348864444,
+        "headX": -0.20695508293338297,
+        "shoulderY": -1.945223547666768,
+        "gazeX": 1.2176253843562046,
+        "gazeY": 0.09362388597735283
+      }
+    }
+  }
+}
