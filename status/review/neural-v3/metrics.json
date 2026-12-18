@@ -1,0 +1,4017 @@
+{
+  "states": {
+    "mira-1": {
+      "listen": {
+        "id": "mira-1",
+        "state": "listen",
+        "portraitSHA256": "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 7.2,
+          "emotion": "neutral",
+          "head": 0.34,
+          "relative": true,
+          "gestures": [
+            {
+              "t": 3.3,
+              "type": "nod",
+              "dur": 1.3,
+              "amp": 4
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 7.2,
+        "frames": 180,
+        "inferenceSeconds": 453.464,
+        "nativeWallSeconds": 454.563,
+        "nativeBytes": 536992,
+        "threads": 5,
+        "backend": "cpu",
+        "finishLoopCPUSeconds": 2.079,
+        "seam": {
+          "duration": 6.44,
+          "frames": 161,
+          "sourceFrames": [
+            10,
+            180
+          ],
+          "bridgeFrames": 9,
+          "unmatchedPoseMeanLuma": 1.8835,
+          "decodedWrapMeanLuma": 0.4354,
+          "interFrameMeanLumaP95": 1.7213,
+          "torsoMaximumTranslationPx": 2.15,
+          "repeats": {
+            "decodedRepeats": 3,
+            "decodedFrames": 483,
+            "ptsStepSeconds": 0.04,
+            "frameCycleSHAEquality": true,
+            "joinFaceRGBMAE": [
+              0.9122,
+              0.9122
+            ],
+            "medianInternalFaceRGBMAE": 0.1542,
+            "p95InternalFaceRGBMAE": 2.0891
+          }
+        },
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 6.44,
+          "frames": 161,
+          "audio": null,
+          "bytes": 835552,
+          "sha256": "758eca800a96554868e8a83846debebb7b9bc22ee1e04c208a1144ec5c10f17b"
+        },
+        "landmarks": {
+          "file": "mira-1-listen.mp4",
+          "frames": 161,
+          "faceDetectedFrames": 161,
+          "blink": {
+            "min": 0.0347,
+            "max": 0.2979,
+            "median": 0.0412,
+            "peakFrame": 88,
+            "peakSeconds": 3.52
+          },
+          "pitch": {
+            "min": 5.5247,
+            "max": 10.5368,
+            "median": 9.1556,
+            "peakFrame": 136,
+            "peakSeconds": 5.44
+          },
+          "yaw": {
+            "min": -0.3888,
+            "max": 0.232,
+            "median": -0.0982,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0001,
+            "max": 0.0192,
+            "median": 0.0035,
+            "peakFrame": 137,
+            "peakSeconds": 5.48
+          },
+          "brow": {
+            "min": 0.0116,
+            "max": 0.0479,
+            "median": 0.0174,
+            "peakFrame": 88,
+            "peakSeconds": 3.52
+          },
+          "jaw": {
+            "min": 0.0194,
+            "max": 0.0795,
+            "median": 0.0395,
+            "peakFrame": 12,
+            "peakSeconds": 0.48
+          },
+          "chin": {
+            "min": 0.4209,
+            "max": 0.4334,
+            "median": 0.4314,
+            "peakFrame": 74,
+            "peakSeconds": 2.96
+          },
+          "mouthInner": {
+            "min": 0.0052,
+            "max": 0.0078,
+            "median": 0.0068,
+            "peakFrame": 150,
+            "peakSeconds": 6.0
+          }
+        }
+      },
+      "think": {
+        "id": "mira-1",
+        "state": "think",
+        "portraitSHA256": "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.6,
+          "emotion": "neutral",
+          "head": 0.57,
+          "relative": true,
+          "gestures": [
+            {
+              "t": 0.22,
+              "type": "look_up",
+              "dur": 1.23,
+              "amp": 5
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 1.6,
+        "frames": 40,
+        "inferenceSeconds": 81.27,
+        "nativeWallSeconds": 81.749,
+        "nativeBytes": 353233,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.6,
+          "frames": 40,
+          "audio": null,
+          "bytes": 353233,
+          "sha256": "2cee84ef28b549305f07656fd1dd275d203a49b4f9cd795cde94a46e644615b0"
+        },
+        "landmarks": {
+          "file": "mira-1-think-native.mp4",
+          "frames": 40,
+          "faceDetectedFrames": 40,
+          "blink": {
+            "min": 0.037,
+            "max": 0.0859,
+            "median": 0.0549,
+            "peakFrame": 22,
+            "peakSeconds": 0.88
+          },
+          "pitch": {
+            "min": 3.6569,
+            "max": 8.7787,
+            "median": 6.462,
+            "peakFrame": 39,
+            "peakSeconds": 1.56
+          },
+          "yaw": {
+            "min": -0.5505,
+            "max": 0.5313,
+            "median": -0.3367,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0001,
+            "max": 0.0005,
+            "median": 0.0002,
+            "peakFrame": 24,
+            "peakSeconds": 0.96
+          },
+          "brow": {
+            "min": 0.0134,
+            "max": 0.0371,
+            "median": 0.0221,
+            "peakFrame": 26,
+            "peakSeconds": 1.04
+          },
+          "jaw": {
+            "min": 0.0355,
+            "max": 0.1003,
+            "median": 0.0476,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "chin": {
+            "min": 0.416,
+            "max": 0.4327,
+            "median": 0.4244,
+            "peakFrame": 39,
+            "peakSeconds": 1.56
+          },
+          "mouthInner": {
+            "min": 0.0066,
+            "max": 0.0083,
+            "median": 0.0076,
+            "peakFrame": 6,
+            "peakSeconds": 0.24
+          }
+        }
+      },
+      "smile": {
+        "id": "mira-1",
+        "state": "smile",
+        "portraitSHA256": "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.68,
+          "emotion": "happy",
+          "head": 0.33,
+          "relative": false,
+          "gestures": []
+        },
+        "spoken": false,
+        "seconds": 1.68,
+        "frames": 42,
+        "inferenceSeconds": 80.555,
+        "nativeWallSeconds": 81.022,
+        "nativeBytes": 260763,
+        "threads": 8,
+        "backend": "cpu",
+        "smileRefinement": {
+          "processingSeconds": 1.516,
+          "method": "Tracked real-pixel cheek and mouth-corner remap",
+          "preencodeUpperFaceChannelValuesChanged": 0,
+          "maxPreencodeMouthCorePatchMeanAbsDelta": 0.0,
+          "maxOriginal": 0.00024338944058399647,
+          "maxResult": 0.3325563371181488
+        },
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.68,
+          "frames": 42,
+          "audio": null,
+          "bytes": 234568,
+          "sha256": "8e797c86372731f4651bafa59df267e99d02023c88d0ce6b8ecb93be22490f1a"
+        },
+        "landmarks": {
+          "file": "mira-1-smile-final.mp4",
+          "frames": 42,
+          "faceDetectedFrames": 42,
+          "blink": {
+            "min": 0.0392,
+            "max": 0.0536,
+            "median": 0.0484,
+            "peakFrame": 26,
+            "peakSeconds": 1.04
+          },
+          "pitch": {
+            "min": 3.8662,
+            "max": 6.2658,
+            "median": 5.8284,
+            "peakFrame": 31,
+            "peakSeconds": 1.24
+          },
+          "yaw": {
+            "min": -0.6177,
+            "max": 0.2039,
+            "median": -0.5274,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0001,
+            "max": 0.3652,
+            "median": 0.0843,
+            "peakFrame": 32,
+            "peakSeconds": 1.28
+          },
+          "brow": {
+            "min": 0.0103,
+            "max": 0.0229,
+            "median": 0.0177,
+            "peakFrame": 31,
+            "peakSeconds": 1.24
+          },
+          "jaw": {
+            "min": 0.0023,
+            "max": 0.0381,
+            "median": 0.004,
+            "peakFrame": 3,
+            "peakSeconds": 0.12
+          },
+          "chin": {
+            "min": 0.4212,
+            "max": 0.4233,
+            "median": 0.4231,
+            "peakFrame": 33,
+            "peakSeconds": 1.32
+          },
+          "mouthInner": {
+            "min": 0.0106,
+            "max": 0.0116,
+            "median": 0.0114,
+            "peakFrame": 21,
+            "peakSeconds": 0.84
+          }
+        }
+      },
+      "empathy": {
+        "id": "mira-1",
+        "state": "empathy",
+        "portraitSHA256": "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "sad",
+          "head": 0.39,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.25,
+              "type": "tilt",
+              "dur": 1.32,
+              "amp": 3
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 1.72,
+        "frames": 43,
+        "inferenceSeconds": 80.329,
+        "nativeWallSeconds": 80.809,
+        "nativeBytes": 331916,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.72,
+          "frames": 43,
+          "audio": null,
+          "bytes": 331916,
+          "sha256": "15c954b6cc35dbcf0c070929374139b8fa0f0a8fd223fe3592015dcd883b6469"
+        },
+        "landmarks": {
+          "file": "mira-1-empathy-native.mp4",
+          "frames": 43,
+          "faceDetectedFrames": 43,
+          "blink": {
+            "min": 0.0236,
+            "max": 0.0498,
+            "median": 0.0434,
+            "peakFrame": 4,
+            "peakSeconds": 0.16
+          },
+          "pitch": {
+            "min": 2.599,
+            "max": 3.3533,
+            "median": 3.002,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "yaw": {
+            "min": -0.6227,
+            "max": 0.2619,
+            "median": -0.3624,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0,
+            "median": 0.0,
+            "peakFrame": 5,
+            "peakSeconds": 0.2
+          },
+          "brow": {
+            "min": 0.0102,
+            "max": 0.0183,
+            "median": 0.0106,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0136,
+            "max": 0.0281,
+            "median": 0.0163,
+            "peakFrame": 9,
+            "peakSeconds": 0.36
+          },
+          "chin": {
+            "min": 0.4216,
+            "max": 0.4219,
+            "median": 0.4218,
+            "peakFrame": 22,
+            "peakSeconds": 0.88
+          },
+          "mouthInner": {
+            "min": 0.0063,
+            "max": 0.008,
+            "median": 0.0067,
+            "peakFrame": 10,
+            "peakSeconds": 0.4
+          }
+        }
+      },
+      "hello": {
+        "id": "mira-1",
+        "state": "hello",
+        "portraitSHA256": "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "happy",
+          "head": 0.52,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.23,
+              "type": "nod",
+              "dur": 1.15,
+              "amp": 6
+            }
+          ]
+        },
+        "spoken": true,
+        "seconds": 2.04,
+        "frames": 52,
+        "inferenceSeconds": 97.359,
+        "nativeWallSeconds": 97.919,
+        "nativeBytes": 437787,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 2.059,
+          "frames": 51,
+          "audio": "aac",
+          "bytes": 437908,
+          "sha256": "171ead1e058dce787b64bd2000ac03705964dfdc346d05103ac86dfd8e83119c"
+        },
+        "renderedAudioQA": {
+          "decodedAlignmentSamplesAt16kHz": 0,
+          "waveformCorrelation": 0.999859,
+          "sourceSamples": 32940,
+          "decodedSamples": 33792
+        },
+        "landmarks": {
+          "file": "mira-1-hello-native.mp4",
+          "frames": 51,
+          "faceDetectedFrames": 51,
+          "blink": {
+            "min": 0.0275,
+            "max": 0.0945,
+            "median": 0.0339,
+            "peakFrame": 25,
+            "peakSeconds": 1.0
+          },
+          "pitch": {
+            "min": 0.1422,
+            "max": 6.1083,
+            "median": 4.687,
+            "peakFrame": 16,
+            "peakSeconds": 0.64
+          },
+          "yaw": {
+            "min": -0.902,
+            "max": -0.2553,
+            "median": -0.6064,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0003,
+            "median": 0.0001,
+            "peakFrame": 31,
+            "peakSeconds": 1.24
+          },
+          "brow": {
+            "min": 0.0062,
+            "max": 0.0159,
+            "median": 0.0114,
+            "peakFrame": 31,
+            "peakSeconds": 1.24
+          },
+          "jaw": {
+            "min": 0.0305,
+            "max": 0.187,
+            "median": 0.0712,
+            "peakFrame": 18,
+            "peakSeconds": 0.72
+          },
+          "chin": {
+            "min": 0.4111,
+            "max": 0.431,
+            "median": 0.4247,
+            "peakFrame": 17,
+            "peakSeconds": 0.68
+          },
+          "mouthInner": {
+            "min": 0.0093,
+            "max": 0.0176,
+            "median": 0.0139,
+            "peakFrame": 17,
+            "peakSeconds": 0.68
+          }
+        }
+      },
+      "goodbye": {
+        "id": "mira-1",
+        "state": "goodbye",
+        "portraitSHA256": "0ff05f0e7f7481d9de130de6693482ca71e358c34231c201f09b667c4f079f91",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "happy",
+          "head": 0.35,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.3,
+              "type": "double_nod",
+              "dur": 1.23,
+              "amp": 3
+            }
+          ]
+        },
+        "spoken": true,
+        "seconds": 2.0,
+        "frames": 51,
+        "inferenceSeconds": 96.377,
+        "nativeWallSeconds": 96.936,
+        "nativeBytes": 428707,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 2.005,
+          "frames": 50,
+          "audio": "aac",
+          "bytes": 428735,
+          "sha256": "05c4f4437b594b76871759354d67d3f92012ec43523a46daf8ed3f64816f3ffc"
+        },
+        "renderedAudioQA": {
+          "decodedAlignmentSamplesAt16kHz": 0,
+          "waveformCorrelation": 0.9999165,
+          "sourceSamples": 32069,
+          "decodedSamples": 32768
+        },
+        "landmarks": {
+          "file": "mira-1-goodbye-native.mp4",
+          "frames": 50,
+          "faceDetectedFrames": 50,
+          "blink": {
+            "min": 0.0264,
+            "max": 0.0727,
+            "median": 0.0443,
+            "peakFrame": 20,
+            "peakSeconds": 0.8
+          },
+          "pitch": {
+            "min": 0.5314,
+            "max": 5.018,
+            "median": 3.5056,
+            "peakFrame": 41,
+            "peakSeconds": 1.64
+          },
+          "yaw": {
+            "min": -0.6704,
+            "max": 0.0397,
+            "median": -0.3948,
+            "peakFrame": 22,
+            "peakSeconds": 0.88
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0027,
+            "median": 0.0004,
+            "peakFrame": 35,
+            "peakSeconds": 1.4
+          },
+          "brow": {
+            "min": 0.006,
+            "max": 0.0196,
+            "median": 0.0115,
+            "peakFrame": 41,
+            "peakSeconds": 1.64
+          },
+          "jaw": {
+            "min": 0.0077,
+            "max": 0.1612,
+            "median": 0.0365,
+            "peakFrame": 43,
+            "peakSeconds": 1.72
+          },
+          "chin": {
+            "min": 0.4132,
+            "max": 0.429,
+            "median": 0.4225,
+            "peakFrame": 43,
+            "peakSeconds": 1.72
+          },
+          "mouthInner": {
+            "min": 0.004,
+            "max": 0.0208,
+            "median": 0.014,
+            "peakFrame": 37,
+            "peakSeconds": 1.48
+          }
+        }
+      }
+    },
+    "mira-2": {
+      "listen": {
+        "id": "mira-2",
+        "state": "listen",
+        "portraitSHA256": "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 7.2,
+          "emotion": "neutral",
+          "head": 0.34,
+          "relative": true,
+          "gestures": [
+            {
+              "t": 3.3,
+              "type": "nod",
+              "dur": 1.3,
+              "amp": 4
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 7.2,
+        "frames": 180,
+        "inferenceSeconds": 325.683,
+        "nativeWallSeconds": 326.752,
+        "nativeBytes": 762762,
+        "threads": 8,
+        "backend": "cpu",
+        "finishLoopCPUSeconds": 2.491,
+        "seam": {
+          "duration": 6.4,
+          "frames": 160,
+          "sourceFrames": [
+            10,
+            179
+          ],
+          "bridgeFrames": 9,
+          "unmatchedPoseMeanLuma": 2.6968,
+          "decodedWrapMeanLuma": 0.4579,
+          "interFrameMeanLumaP95": 2.1567,
+          "torsoMaximumTranslationPx": 2.15,
+          "repeats": {
+            "decodedRepeats": 3,
+            "decodedFrames": 480,
+            "ptsStepSeconds": 0.04,
+            "frameCycleSHAEquality": true,
+            "joinFaceRGBMAE": [
+              1.0419,
+              1.0419
+            ],
+            "medianInternalFaceRGBMAE": 0.2492,
+            "p95InternalFaceRGBMAE": 3.0079
+          }
+        },
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 6.4,
+          "frames": 160,
+          "audio": null,
+          "bytes": 1085896,
+          "sha256": "563cb24a7ebbb64defc8ae769f31e8a0303d3e3b06bc123ba8ec4aed834237ac"
+        },
+        "landmarks": {
+          "file": "mira-2-listen.mp4",
+          "frames": 160,
+          "faceDetectedFrames": 160,
+          "blink": {
+            "min": 0.0139,
+            "max": 0.224,
+            "median": 0.0297,
+            "peakFrame": 88,
+            "peakSeconds": 3.52
+          },
+          "pitch": {
+            "min": 0.9454,
+            "max": 6.0207,
+            "median": 4.5878,
+            "peakFrame": 136,
+            "peakSeconds": 5.44
+          },
+          "yaw": {
+            "min": -0.3288,
+            "max": 0.2806,
+            "median": -0.0768,
+            "peakFrame": 89,
+            "peakSeconds": 3.56
+          },
+          "smile": {
+            "min": 0.0003,
+            "max": 0.1126,
+            "median": 0.0179,
+            "peakFrame": 148,
+            "peakSeconds": 5.92
+          },
+          "brow": {
+            "min": 0.0066,
+            "max": 0.0158,
+            "median": 0.0112,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0086,
+            "max": 0.041,
+            "median": 0.0211,
+            "peakFrame": 8,
+            "peakSeconds": 0.32
+          },
+          "chin": {
+            "min": 0.4139,
+            "max": 0.4269,
+            "median": 0.4245,
+            "peakFrame": 74,
+            "peakSeconds": 2.96
+          },
+          "mouthInner": {
+            "min": 0.0065,
+            "max": 0.0089,
+            "median": 0.0082,
+            "peakFrame": 159,
+            "peakSeconds": 6.36
+          }
+        }
+      },
+      "think": {
+        "id": "mira-2",
+        "state": "think",
+        "portraitSHA256": "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.6,
+          "emotion": "neutral",
+          "head": 0.57,
+          "relative": true,
+          "gestures": [
+            {
+              "t": 0.22,
+              "type": "look_up",
+              "dur": 1.23,
+              "amp": 5
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 1.6,
+        "frames": 40,
+        "inferenceSeconds": 74.837,
+        "nativeWallSeconds": 75.385,
+        "nativeBytes": 492880,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.6,
+          "frames": 40,
+          "audio": null,
+          "bytes": 492880,
+          "sha256": "0c47ec77a0f28a79bc89b4422b814566da8030a53c87f138bc559632d8a5fa80"
+        },
+        "landmarks": {
+          "file": "mira-2-think-native.mp4",
+          "frames": 40,
+          "faceDetectedFrames": 40,
+          "blink": {
+            "min": 0.0163,
+            "max": 0.0843,
+            "median": 0.0407,
+            "peakFrame": 21,
+            "peakSeconds": 0.84
+          },
+          "pitch": {
+            "min": -1.7102,
+            "max": 4.4255,
+            "median": 1.8193,
+            "peakFrame": 39,
+            "peakSeconds": 1.56
+          },
+          "yaw": {
+            "min": -0.0486,
+            "max": 0.3659,
+            "median": 0.0382,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0001,
+            "max": 0.0014,
+            "median": 0.0004,
+            "peakFrame": 27,
+            "peakSeconds": 1.08
+          },
+          "brow": {
+            "min": 0.0065,
+            "max": 0.0214,
+            "median": 0.0106,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0131,
+            "max": 0.0431,
+            "median": 0.0312,
+            "peakFrame": 18,
+            "peakSeconds": 0.72
+          },
+          "chin": {
+            "min": 0.4087,
+            "max": 0.4257,
+            "median": 0.417,
+            "peakFrame": 39,
+            "peakSeconds": 1.56
+          },
+          "mouthInner": {
+            "min": 0.007,
+            "max": 0.0093,
+            "median": 0.0082,
+            "peakFrame": 18,
+            "peakSeconds": 0.72
+          }
+        }
+      },
+      "smile": {
+        "id": "mira-2",
+        "state": "smile",
+        "portraitSHA256": "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.68,
+          "emotion": "happy",
+          "head": 0.33,
+          "relative": false,
+          "gestures": []
+        },
+        "spoken": false,
+        "seconds": 1.68,
+        "frames": 42,
+        "inferenceSeconds": 79.622,
+        "nativeWallSeconds": 80.026,
+        "nativeBytes": 359064,
+        "threads": 8,
+        "backend": "cpu",
+        "smileRefinement": {
+          "processingSeconds": 1.783,
+          "method": "Tracked real-pixel cheek and mouth-corner remap",
+          "preencodeUpperFaceChannelValuesChanged": 0,
+          "maxPreencodeMouthCorePatchMeanAbsDelta": 0.0,
+          "maxOriginal": 9.165894880425185e-05,
+          "maxResult": 0.10340701043605804
+        },
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.68,
+          "frames": 42,
+          "audio": null,
+          "bytes": 320853,
+          "sha256": "e8c2453d64afe997ede8cb8d246171a4f54db444eada39b02f5ee0d81f2d70dc"
+        },
+        "landmarks": {
+          "file": "mira-2-smile-final.mp4",
+          "frames": 42,
+          "faceDetectedFrames": 42,
+          "blink": {
+            "min": 0.013,
+            "max": 0.0322,
+            "median": 0.0258,
+            "peakFrame": 13,
+            "peakSeconds": 0.52
+          },
+          "pitch": {
+            "min": -0.4673,
+            "max": 1.5745,
+            "median": 1.0335,
+            "peakFrame": 32,
+            "peakSeconds": 1.28
+          },
+          "yaw": {
+            "min": 0.1639,
+            "max": 0.6736,
+            "median": 0.2705,
+            "peakFrame": 1,
+            "peakSeconds": 0.04
+          },
+          "smile": {
+            "min": 0.0001,
+            "max": 0.1659,
+            "median": 0.0357,
+            "peakFrame": 32,
+            "peakSeconds": 1.28
+          },
+          "brow": {
+            "min": 0.0069,
+            "max": 0.0139,
+            "median": 0.0112,
+            "peakFrame": 32,
+            "peakSeconds": 1.28
+          },
+          "jaw": {
+            "min": 0.0012,
+            "max": 0.0137,
+            "median": 0.0018,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "chin": {
+            "min": 0.4144,
+            "max": 0.4173,
+            "median": 0.4172,
+            "peakFrame": 41,
+            "peakSeconds": 1.64
+          },
+          "mouthInner": {
+            "min": 0.0099,
+            "max": 0.0107,
+            "median": 0.0101,
+            "peakFrame": 41,
+            "peakSeconds": 1.64
+          }
+        }
+      },
+      "empathy": {
+        "id": "mira-2",
+        "state": "empathy",
+        "portraitSHA256": "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "sad",
+          "head": 0.39,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.25,
+              "type": "tilt",
+              "dur": 1.32,
+              "amp": 3
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 1.72,
+        "frames": 43,
+        "inferenceSeconds": 78.843,
+        "nativeWallSeconds": 79.312,
+        "nativeBytes": 459708,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.72,
+          "frames": 43,
+          "audio": null,
+          "bytes": 459708,
+          "sha256": "e1524f99aabb42ee9455d08f4c38ab4bf26689f96b52bc8628baf14fca503d70"
+        },
+        "landmarks": {
+          "file": "mira-2-empathy-native.mp4",
+          "frames": 43,
+          "faceDetectedFrames": 43,
+          "blink": {
+            "min": 0.0131,
+            "max": 0.0287,
+            "median": 0.0209,
+            "peakFrame": 13,
+            "peakSeconds": 0.52
+          },
+          "pitch": {
+            "min": -1.493,
+            "max": -0.5742,
+            "median": -1.2796,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "yaw": {
+            "min": 0.2098,
+            "max": 0.8637,
+            "median": 0.4008,
+            "peakFrame": 1,
+            "peakSeconds": 0.04
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0,
+            "median": 0.0,
+            "peakFrame": 2,
+            "peakSeconds": 0.08
+          },
+          "brow": {
+            "min": 0.0043,
+            "max": 0.0098,
+            "median": 0.0064,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.008,
+            "max": 0.0224,
+            "median": 0.0122,
+            "peakFrame": 10,
+            "peakSeconds": 0.4
+          },
+          "chin": {
+            "min": 0.4143,
+            "max": 0.4174,
+            "median": 0.4172,
+            "peakFrame": 22,
+            "peakSeconds": 0.88
+          },
+          "mouthInner": {
+            "min": 0.005,
+            "max": 0.0085,
+            "median": 0.0064,
+            "peakFrame": 10,
+            "peakSeconds": 0.4
+          }
+        }
+      },
+      "hello": {
+        "id": "mira-2",
+        "state": "hello",
+        "portraitSHA256": "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "happy",
+          "head": 0.52,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.23,
+              "type": "nod",
+              "dur": 1.15,
+              "amp": 6
+            }
+          ]
+        },
+        "spoken": true,
+        "seconds": 2.04,
+        "frames": 52,
+        "inferenceSeconds": 96.624,
+        "nativeWallSeconds": 97.181,
+        "nativeBytes": 585804,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 2.059,
+          "frames": 51,
+          "audio": "aac",
+          "bytes": 585925,
+          "sha256": "d59ae8dabe415e2cfd0a3deef4fa7fee435077c9487007d418c360255128332c"
+        },
+        "renderedAudioQA": {
+          "decodedAlignmentSamplesAt16kHz": 0,
+          "waveformCorrelation": 0.999859,
+          "sourceSamples": 32940,
+          "decodedSamples": 33792
+        },
+        "landmarks": {
+          "file": "mira-2-hello-native.mp4",
+          "frames": 51,
+          "faceDetectedFrames": 51,
+          "blink": {
+            "min": 0.0117,
+            "max": 0.0546,
+            "median": 0.0202,
+            "peakFrame": 24,
+            "peakSeconds": 0.96
+          },
+          "pitch": {
+            "min": -4.3405,
+            "max": 2.0048,
+            "median": 0.0152,
+            "peakFrame": 16,
+            "peakSeconds": 0.64
+          },
+          "yaw": {
+            "min": -0.2376,
+            "max": 0.8391,
+            "median": 0.0936,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0002,
+            "median": 0.0,
+            "peakFrame": 14,
+            "peakSeconds": 0.56
+          },
+          "brow": {
+            "min": 0.0056,
+            "max": 0.0184,
+            "median": 0.0091,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0107,
+            "max": 0.107,
+            "median": 0.0305,
+            "peakFrame": 18,
+            "peakSeconds": 0.72
+          },
+          "chin": {
+            "min": 0.4072,
+            "max": 0.4267,
+            "median": 0.4195,
+            "peakFrame": 17,
+            "peakSeconds": 0.68
+          },
+          "mouthInner": {
+            "min": 0.009,
+            "max": 0.0174,
+            "median": 0.0123,
+            "peakFrame": 17,
+            "peakSeconds": 0.68
+          }
+        }
+      },
+      "goodbye": {
+        "id": "mira-2",
+        "state": "goodbye",
+        "portraitSHA256": "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "happy",
+          "head": 0.35,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.3,
+              "type": "double_nod",
+              "dur": 1.23,
+              "amp": 3
+            }
+          ]
+        },
+        "spoken": true,
+        "seconds": 2.0,
+        "frames": 51,
+        "inferenceSeconds": 97.265,
+        "nativeWallSeconds": 98.028,
+        "nativeBytes": 572617,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 2.005,
+          "frames": 50,
+          "audio": "aac",
+          "bytes": 572645,
+          "sha256": "07b87ef3111d13c09258d0d6df5e5155b1484ec68218ea35c282dadccec4e8a3"
+        },
+        "renderedAudioQA": {
+          "decodedAlignmentSamplesAt16kHz": 0,
+          "waveformCorrelation": 0.9999165,
+          "sourceSamples": 32069,
+          "decodedSamples": 32768
+        },
+        "landmarks": {
+          "file": "mira-2-goodbye-native.mp4",
+          "frames": 50,
+          "faceDetectedFrames": 50,
+          "blink": {
+            "min": 0.0137,
+            "max": 0.0569,
+            "median": 0.0281,
+            "peakFrame": 30,
+            "peakSeconds": 1.2
+          },
+          "pitch": {
+            "min": -4.0168,
+            "max": 1.0392,
+            "median": -0.995,
+            "peakFrame": 40,
+            "peakSeconds": 1.6
+          },
+          "yaw": {
+            "min": -0.0395,
+            "max": 0.7718,
+            "median": 0.2687,
+            "peakFrame": 1,
+            "peakSeconds": 0.04
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0017,
+            "median": 0.0001,
+            "peakFrame": 35,
+            "peakSeconds": 1.4
+          },
+          "brow": {
+            "min": 0.0033,
+            "max": 0.0126,
+            "median": 0.0084,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0038,
+            "max": 0.1068,
+            "median": 0.017,
+            "peakFrame": 38,
+            "peakSeconds": 1.52
+          },
+          "chin": {
+            "min": 0.4085,
+            "max": 0.4234,
+            "median": 0.4169,
+            "peakFrame": 42,
+            "peakSeconds": 1.68
+          },
+          "mouthInner": {
+            "min": 0.0036,
+            "max": 0.0201,
+            "median": 0.0126,
+            "peakFrame": 37,
+            "peakSeconds": 1.48
+          }
+        }
+      }
+    },
+    "mira-3": {
+      "listen": {
+        "id": "mira-3",
+        "state": "listen",
+        "portraitSHA256": "9124d2b1c5bfa069fb164f8eebffb51e92172bc44b03959195ee64598506afdc",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 7.2,
+          "emotion": "neutral",
+          "head": 0.34,
+          "relative": true,
+          "gestures": [
+            {
+              "t": 3.3,
+              "type": "nod",
+              "dur": 1.3,
+              "amp": 4
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 7.2,
+        "frames": 180,
+        "inferenceSeconds": 338.326,
+        "nativeWallSeconds": 339.454,
+        "nativeBytes": 493659,
+        "threads": 8,
+        "backend": "cpu",
+        "finishLoopCPUSeconds": 2.423,
+        "seam": {
+          "duration": 6.48,
+          "frames": 162,
+          "sourceFrames": [
+            9,
+            180
+          ],
+          "bridgeFrames": 9,
+          "unmatchedPoseMeanLuma": 1.5322,
+          "decodedWrapMeanLuma": 0.4742,
+          "interFrameMeanLumaP95": 1.6675,
+          "torsoMaximumTranslationPx": 2.15,
+          "repeats": {
+            "decodedRepeats": 3,
+            "decodedFrames": 486,
+            "ptsStepSeconds": 0.04,
+            "frameCycleSHAEquality": true,
+            "joinFaceRGBMAE": [
+              0.9118,
+              0.9118
+            ],
+            "medianInternalFaceRGBMAE": 0.1514,
+            "p95InternalFaceRGBMAE": 2.0669
+          }
+        },
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 6.48,
+          "frames": 162,
+          "audio": null,
+          "bytes": 567394,
+          "sha256": "3637c756583b78dfe0254bd5533a848f42bfc7e8a72207de5fc46ecb59c2f3bf"
+        },
+        "landmarks": {
+          "file": "mira-3-listen.mp4",
+          "frames": 162,
+          "faceDetectedFrames": 162,
+          "blink": {
+            "min": 0.0313,
+            "max": 0.2684,
+            "median": 0.0407,
+            "peakFrame": 89,
+            "peakSeconds": 3.56
+          },
+          "pitch": {
+            "min": 5.8904,
+            "max": 10.951,
+            "median": 9.345,
+            "peakFrame": 137,
+            "peakSeconds": 5.48
+          },
+          "yaw": {
+            "min": -0.9377,
+            "max": -0.5127,
+            "median": -0.701,
+            "peakFrame": 106,
+            "peakSeconds": 4.24
+          },
+          "smile": {
+            "min": 0.0001,
+            "max": 0.0198,
+            "median": 0.0028,
+            "peakFrame": 151,
+            "peakSeconds": 6.04
+          },
+          "brow": {
+            "min": 0.0033,
+            "max": 0.0109,
+            "median": 0.0046,
+            "peakFrame": 91,
+            "peakSeconds": 3.64
+          },
+          "jaw": {
+            "min": 0.0211,
+            "max": 0.1208,
+            "median": 0.0603,
+            "peakFrame": 4,
+            "peakSeconds": 0.16
+          },
+          "chin": {
+            "min": 0.4019,
+            "max": 0.414,
+            "median": 0.4122,
+            "peakFrame": 75,
+            "peakSeconds": 3.0
+          },
+          "mouthInner": {
+            "min": 0.0062,
+            "max": 0.0085,
+            "median": 0.0076,
+            "peakFrame": 1,
+            "peakSeconds": 0.04
+          }
+        }
+      },
+      "think": {
+        "id": "mira-3",
+        "state": "think",
+        "portraitSHA256": "9124d2b1c5bfa069fb164f8eebffb51e92172bc44b03959195ee64598506afdc",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.6,
+          "emotion": "neutral",
+          "head": 0.57,
+          "relative": true,
+          "gestures": [
+            {
+              "t": 0.22,
+              "type": "look_up",
+              "dur": 1.23,
+              "amp": 5
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 1.6,
+        "frames": 40,
+        "inferenceSeconds": 78.521,
+        "nativeWallSeconds": 78.97,
+        "nativeBytes": 310052,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.6,
+          "frames": 40,
+          "audio": null,
+          "bytes": 310052,
+          "sha256": "de1000c482727715668fbd40a3fd1367a4b208e30ec5da58bf217fae1624f4fc"
+        },
+        "landmarks": {
+          "file": "mira-3-think-native.mp4",
+          "frames": 40,
+          "faceDetectedFrames": 40,
+          "blink": {
+            "min": 0.036,
+            "max": 0.0827,
+            "median": 0.0524,
+            "peakFrame": 19,
+            "peakSeconds": 0.76
+          },
+          "pitch": {
+            "min": 3.7116,
+            "max": 8.9522,
+            "median": 6.4896,
+            "peakFrame": 39,
+            "peakSeconds": 1.56
+          },
+          "yaw": {
+            "min": -1.0178,
+            "max": -0.4552,
+            "median": -0.7497,
+            "peakFrame": 1,
+            "peakSeconds": 0.04
+          },
+          "smile": {
+            "min": 0.0001,
+            "max": 0.0004,
+            "median": 0.0001,
+            "peakFrame": 21,
+            "peakSeconds": 0.84
+          },
+          "brow": {
+            "min": 0.0026,
+            "max": 0.0102,
+            "median": 0.0053,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0495,
+            "max": 0.1496,
+            "median": 0.0748,
+            "peakFrame": 9,
+            "peakSeconds": 0.36
+          },
+          "chin": {
+            "min": 0.3972,
+            "max": 0.4132,
+            "median": 0.4053,
+            "peakFrame": 39,
+            "peakSeconds": 1.56
+          },
+          "mouthInner": {
+            "min": 0.0075,
+            "max": 0.0094,
+            "median": 0.0082,
+            "peakFrame": 9,
+            "peakSeconds": 0.36
+          }
+        }
+      },
+      "smile": {
+        "id": "mira-3",
+        "state": "smile",
+        "portraitSHA256": "9124d2b1c5bfa069fb164f8eebffb51e92172bc44b03959195ee64598506afdc",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.68,
+          "emotion": "happy",
+          "head": 0.33,
+          "relative": false,
+          "gestures": []
+        },
+        "spoken": false,
+        "seconds": 1.68,
+        "frames": 42,
+        "inferenceSeconds": 74.911,
+        "nativeWallSeconds": 75.279,
+        "nativeBytes": 227712,
+        "threads": 8,
+        "backend": "cpu",
+        "smileRefinement": {
+          "processingSeconds": 1.133,
+          "method": "Tracked real-pixel cheek and mouth-corner remap",
+          "preencodeUpperFaceChannelValuesChanged": 0,
+          "maxPreencodeMouthCorePatchMeanAbsDelta": 0.0,
+          "maxOriginal": 9.131993283517659e-05,
+          "maxResult": 0.22420164942741394
+        },
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.68,
+          "frames": 42,
+          "audio": null,
+          "bytes": 202366,
+          "sha256": "bf919a73d476d63a3a1f8a1d1e895baacf36e057dc30a6922a86cd5b3241a604"
+        },
+        "landmarks": {
+          "file": "mira-3-smile-final.mp4",
+          "frames": 42,
+          "faceDetectedFrames": 42,
+          "blink": {
+            "min": 0.0415,
+            "max": 0.0714,
+            "median": 0.0662,
+            "peakFrame": 19,
+            "peakSeconds": 0.76
+          },
+          "pitch": {
+            "min": 4.1955,
+            "max": 7.029,
+            "median": 6.6104,
+            "peakFrame": 35,
+            "peakSeconds": 1.4
+          },
+          "yaw": {
+            "min": -1.1749,
+            "max": -0.3605,
+            "median": -1.1092,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.3247,
+            "median": 0.0689,
+            "peakFrame": 32,
+            "peakSeconds": 1.28
+          },
+          "brow": {
+            "min": 0.0033,
+            "max": 0.0055,
+            "median": 0.0045,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0032,
+            "max": 0.042,
+            "median": 0.006,
+            "peakFrame": 4,
+            "peakSeconds": 0.16
+          },
+          "chin": {
+            "min": 0.4035,
+            "max": 0.4047,
+            "median": 0.4044,
+            "peakFrame": 41,
+            "peakSeconds": 1.64
+          },
+          "mouthInner": {
+            "min": 0.0098,
+            "max": 0.0122,
+            "median": 0.0117,
+            "peakFrame": 32,
+            "peakSeconds": 1.28
+          }
+        }
+      },
+      "empathy": {
+        "id": "mira-3",
+        "state": "empathy",
+        "portraitSHA256": "9124d2b1c5bfa069fb164f8eebffb51e92172bc44b03959195ee64598506afdc",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "sad",
+          "head": 0.39,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.25,
+              "type": "tilt",
+              "dur": 1.32,
+              "amp": 3
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 1.72,
+        "frames": 43,
+        "inferenceSeconds": 74.408,
+        "nativeWallSeconds": 74.836,
+        "nativeBytes": 295931,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.72,
+          "frames": 43,
+          "audio": null,
+          "bytes": 295931,
+          "sha256": "8ea4f58b132da8c3071125ded2c0980b295160f6e2253bf0e69caef24528cc1b"
+        },
+        "landmarks": {
+          "file": "mira-3-empathy-native.mp4",
+          "frames": 43,
+          "faceDetectedFrames": 43,
+          "blink": {
+            "min": 0.0314,
+            "max": 0.0591,
+            "median": 0.0481,
+            "peakFrame": 42,
+            "peakSeconds": 1.68
+          },
+          "pitch": {
+            "min": 3.5483,
+            "max": 4.2759,
+            "median": 3.9718,
+            "peakFrame": 42,
+            "peakSeconds": 1.68
+          },
+          "yaw": {
+            "min": -1.3037,
+            "max": -0.384,
+            "median": -0.7573,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0,
+            "median": 0.0,
+            "peakFrame": 9,
+            "peakSeconds": 0.36
+          },
+          "brow": {
+            "min": 0.0022,
+            "max": 0.0048,
+            "median": 0.0027,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0123,
+            "max": 0.0291,
+            "median": 0.0153,
+            "peakFrame": 10,
+            "peakSeconds": 0.4
+          },
+          "chin": {
+            "min": 0.4028,
+            "max": 0.4042,
+            "median": 0.404,
+            "peakFrame": 30,
+            "peakSeconds": 1.2
+          },
+          "mouthInner": {
+            "min": 0.0055,
+            "max": 0.0077,
+            "median": 0.006,
+            "peakFrame": 10,
+            "peakSeconds": 0.4
+          }
+        }
+      },
+      "hello": {
+        "id": "mira-3",
+        "state": "hello",
+        "portraitSHA256": "9124d2b1c5bfa069fb164f8eebffb51e92172bc44b03959195ee64598506afdc",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "happy",
+          "head": 0.52,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.23,
+              "type": "nod",
+              "dur": 1.15,
+              "amp": 6
+            }
+          ]
+        },
+        "spoken": true,
+        "seconds": 2.04,
+        "frames": 52,
+        "inferenceSeconds": 90.57,
+        "nativeWallSeconds": 91.109,
+        "nativeBytes": 387866,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 2.059,
+          "frames": 51,
+          "audio": "aac",
+          "bytes": 387987,
+          "sha256": "5398e4a273bc14df0f9f0a36284d6fbf73c37fd88bd37d2ff5f2f8e8871756f4"
+        },
+        "renderedAudioQA": {
+          "decodedAlignmentSamplesAt16kHz": 0,
+          "waveformCorrelation": 0.999859,
+          "sourceSamples": 32940,
+          "decodedSamples": 33792
+        },
+        "landmarks": {
+          "file": "mira-3-hello-native.mp4",
+          "frames": 51,
+          "faceDetectedFrames": 51,
+          "blink": {
+            "min": 0.0253,
+            "max": 0.0741,
+            "median": 0.0364,
+            "peakFrame": 24,
+            "peakSeconds": 0.96
+          },
+          "pitch": {
+            "min": 0.2438,
+            "max": 7.028,
+            "median": 5.3951,
+            "peakFrame": 16,
+            "peakSeconds": 0.64
+          },
+          "yaw": {
+            "min": -1.2852,
+            "max": -0.4641,
+            "median": -1.0118,
+            "peakFrame": 25,
+            "peakSeconds": 1.0
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0002,
+            "median": 0.0,
+            "peakFrame": 30,
+            "peakSeconds": 1.2
+          },
+          "brow": {
+            "min": 0.0021,
+            "max": 0.0065,
+            "median": 0.0037,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0416,
+            "max": 0.2203,
+            "median": 0.0885,
+            "peakFrame": 18,
+            "peakSeconds": 0.72
+          },
+          "chin": {
+            "min": 0.3935,
+            "max": 0.4121,
+            "median": 0.4058,
+            "peakFrame": 17,
+            "peakSeconds": 0.68
+          },
+          "mouthInner": {
+            "min": 0.0095,
+            "max": 0.0185,
+            "median": 0.0146,
+            "peakFrame": 18,
+            "peakSeconds": 0.72
+          }
+        }
+      },
+      "goodbye": {
+        "id": "mira-3",
+        "state": "goodbye",
+        "portraitSHA256": "9124d2b1c5bfa069fb164f8eebffb51e92172bc44b03959195ee64598506afdc",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "happy",
+          "head": 0.35,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.3,
+              "type": "double_nod",
+              "dur": 1.23,
+              "amp": 3
+            }
+          ]
+        },
+        "spoken": true,
+        "seconds": 2.0,
+        "frames": 51,
+        "inferenceSeconds": 90.765,
+        "nativeWallSeconds": 91.29,
+        "nativeBytes": 374878,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 2.005,
+          "frames": 50,
+          "audio": "aac",
+          "bytes": 374906,
+          "sha256": "f1cc49e9ee535666d497bae44fe6c2c02cd851f3964700a71ce40a962faea4be"
+        },
+        "renderedAudioQA": {
+          "decodedAlignmentSamplesAt16kHz": 0,
+          "waveformCorrelation": 0.9999165,
+          "sourceSamples": 32069,
+          "decodedSamples": 32768
+        },
+        "landmarks": {
+          "file": "mira-3-goodbye-native.mp4",
+          "frames": 50,
+          "faceDetectedFrames": 50,
+          "blink": {
+            "min": 0.0256,
+            "max": 0.0702,
+            "median": 0.0455,
+            "peakFrame": 20,
+            "peakSeconds": 0.8
+          },
+          "pitch": {
+            "min": 1.1146,
+            "max": 5.555,
+            "median": 4.1828,
+            "peakFrame": 41,
+            "peakSeconds": 1.64
+          },
+          "yaw": {
+            "min": -1.0543,
+            "max": -0.4042,
+            "median": -0.8069,
+            "peakFrame": 22,
+            "peakSeconds": 0.88
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0023,
+            "median": 0.0002,
+            "peakFrame": 35,
+            "peakSeconds": 1.4
+          },
+          "brow": {
+            "min": 0.0029,
+            "max": 0.0069,
+            "median": 0.0036,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0104,
+            "max": 0.1969,
+            "median": 0.0498,
+            "peakFrame": 43,
+            "peakSeconds": 1.72
+          },
+          "chin": {
+            "min": 0.3952,
+            "max": 0.41,
+            "median": 0.4044,
+            "peakFrame": 43,
+            "peakSeconds": 1.72
+          },
+          "mouthInner": {
+            "min": 0.0047,
+            "max": 0.021,
+            "median": 0.0141,
+            "peakFrame": 37,
+            "peakSeconds": 1.48
+          }
+        }
+      }
+    },
+    "marko-1": {
+      "listen": {
+        "id": "marko-1",
+        "state": "listen",
+        "portraitSHA256": "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 7.2,
+          "emotion": "neutral",
+          "head": 0.34,
+          "relative": true,
+          "gestures": [
+            {
+              "t": 3.3,
+              "type": "nod",
+              "dur": 1.3,
+              "amp": 4
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 7.2,
+        "frames": 180,
+        "inferenceSeconds": 340.693,
+        "nativeWallSeconds": 341.692,
+        "nativeBytes": 560928,
+        "threads": 8,
+        "backend": "cpu",
+        "finishLoopCPUSeconds": 3.322,
+        "seam": {
+          "duration": 6.36,
+          "frames": 159,
+          "sourceFrames": [
+            10,
+            178
+          ],
+          "bridgeFrames": 9,
+          "unmatchedPoseMeanLuma": 2.6069,
+          "decodedWrapMeanLuma": 0.4737,
+          "interFrameMeanLumaP95": 2.2843,
+          "torsoMaximumTranslationPx": 2.15,
+          "repeats": {
+            "decodedRepeats": 3,
+            "decodedFrames": 477,
+            "ptsStepSeconds": 0.04,
+            "frameCycleSHAEquality": true,
+            "joinFaceRGBMAE": [
+              1.0711,
+              1.0711
+            ],
+            "medianInternalFaceRGBMAE": 0.2545,
+            "p95InternalFaceRGBMAE": 2.8688
+          }
+        },
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 6.36,
+          "frames": 159,
+          "audio": null,
+          "bytes": 509919,
+          "sha256": "d0b217607dbf4372969552a51649e8e067651c8cc45664581dedd07de234dd5b"
+        },
+        "landmarks": {
+          "file": "marko-1-listen.mp4",
+          "frames": 159,
+          "faceDetectedFrames": 159,
+          "blink": {
+            "min": 0.0749,
+            "max": 0.3727,
+            "median": 0.1093,
+            "peakFrame": 88,
+            "peakSeconds": 3.52
+          },
+          "pitch": {
+            "min": 4.9901,
+            "max": 8.7949,
+            "median": 8.0467,
+            "peakFrame": 74,
+            "peakSeconds": 2.96
+          },
+          "yaw": {
+            "min": 0.2359,
+            "max": 0.8072,
+            "median": 0.5603,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0001,
+            "max": 0.0111,
+            "median": 0.0022,
+            "peakFrame": 89,
+            "peakSeconds": 3.56
+          },
+          "brow": {
+            "min": 0.0101,
+            "max": 0.0333,
+            "median": 0.0161,
+            "peakFrame": 78,
+            "peakSeconds": 3.12
+          },
+          "jaw": {
+            "min": 0.0204,
+            "max": 0.079,
+            "median": 0.0503,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "chin": {
+            "min": 0.4454,
+            "max": 0.4607,
+            "median": 0.4579,
+            "peakFrame": 74,
+            "peakSeconds": 2.96
+          },
+          "mouthInner": {
+            "min": 0.003,
+            "max": 0.0072,
+            "median": 0.0057,
+            "peakFrame": 150,
+            "peakSeconds": 6.0
+          }
+        }
+      },
+      "think": {
+        "id": "marko-1",
+        "state": "think",
+        "portraitSHA256": "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.6,
+          "emotion": "neutral",
+          "head": 0.57,
+          "relative": true,
+          "gestures": [
+            {
+              "t": 0.22,
+              "type": "look_up",
+              "dur": 1.23,
+              "amp": 5
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 1.6,
+        "frames": 40,
+        "inferenceSeconds": 76.038,
+        "nativeWallSeconds": 76.499,
+        "nativeBytes": 330839,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.6,
+          "frames": 40,
+          "audio": null,
+          "bytes": 330839,
+          "sha256": "ada088c4883445d1371ee7d37126088e9a0e3d642e75e3128043172396c2e9ec"
+        },
+        "landmarks": {
+          "file": "marko-1-think-native.mp4",
+          "frames": 40,
+          "faceDetectedFrames": 40,
+          "blink": {
+            "min": 0.0891,
+            "max": 0.1533,
+            "median": 0.1288,
+            "peakFrame": 16,
+            "peakSeconds": 0.64
+          },
+          "pitch": {
+            "min": 2.503,
+            "max": 7.8649,
+            "median": 5.5246,
+            "peakFrame": 39,
+            "peakSeconds": 1.56
+          },
+          "yaw": {
+            "min": 0.3012,
+            "max": 1.2673,
+            "median": 0.5488,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0004,
+            "median": 0.0002,
+            "peakFrame": 27,
+            "peakSeconds": 1.08
+          },
+          "brow": {
+            "min": 0.0054,
+            "max": 0.0167,
+            "median": 0.0091,
+            "peakFrame": 6,
+            "peakSeconds": 0.24
+          },
+          "jaw": {
+            "min": 0.0324,
+            "max": 0.0969,
+            "median": 0.0491,
+            "peakFrame": 6,
+            "peakSeconds": 0.24
+          },
+          "chin": {
+            "min": 0.4396,
+            "max": 0.4595,
+            "median": 0.4497,
+            "peakFrame": 39,
+            "peakSeconds": 1.56
+          },
+          "mouthInner": {
+            "min": 0.0038,
+            "max": 0.0069,
+            "median": 0.0054,
+            "peakFrame": 6,
+            "peakSeconds": 0.24
+          }
+        }
+      },
+      "smile": {
+        "id": "marko-1",
+        "state": "smile",
+        "portraitSHA256": "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.68,
+          "emotion": "happy",
+          "head": 0.33,
+          "relative": false,
+          "gestures": []
+        },
+        "spoken": false,
+        "seconds": 1.68,
+        "frames": 42,
+        "inferenceSeconds": 76.749,
+        "nativeWallSeconds": 77.143,
+        "nativeBytes": 226086,
+        "threads": 8,
+        "backend": "cpu",
+        "smileRefinement": {
+          "processingSeconds": 1.853,
+          "method": "Tracked real-pixel cheek and mouth-corner remap",
+          "preencodeUpperFaceChannelValuesChanged": 0,
+          "maxPreencodeMouthCorePatchMeanAbsDelta": 0.0,
+          "maxOriginal": 0.0005741625209338963,
+          "maxResult": 0.06850279867649078
+        },
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.68,
+          "frames": 42,
+          "audio": null,
+          "bytes": 200287,
+          "sha256": "5bbf9e46e0ec032ce68bea32e92216ed724cbb2ffe249e137f867146311bd49a"
+        },
+        "landmarks": {
+          "file": "marko-1-smile-final.mp4",
+          "frames": 42,
+          "faceDetectedFrames": 42,
+          "blink": {
+            "min": 0.091,
+            "max": 0.1481,
+            "median": 0.1355,
+            "peakFrame": 14,
+            "peakSeconds": 0.56
+          },
+          "pitch": {
+            "min": 2.8327,
+            "max": 5.9323,
+            "median": 5.6105,
+            "peakFrame": 36,
+            "peakSeconds": 1.44
+          },
+          "yaw": {
+            "min": 0.3273,
+            "max": 0.8398,
+            "median": 0.3956,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0001,
+            "max": 0.0773,
+            "median": 0.0178,
+            "peakFrame": 32,
+            "peakSeconds": 1.28
+          },
+          "brow": {
+            "min": 0.0033,
+            "max": 0.0061,
+            "median": 0.004,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0115,
+            "max": 0.0712,
+            "median": 0.018,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "chin": {
+            "min": 0.446,
+            "max": 0.4502,
+            "median": 0.4499,
+            "peakFrame": 41,
+            "peakSeconds": 1.64
+          },
+          "mouthInner": {
+            "min": 0.0098,
+            "max": 0.0109,
+            "median": 0.0105,
+            "peakFrame": 22,
+            "peakSeconds": 0.88
+          }
+        }
+      },
+      "empathy": {
+        "id": "marko-1",
+        "state": "empathy",
+        "portraitSHA256": "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "sad",
+          "head": 0.39,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.25,
+              "type": "tilt",
+              "dur": 1.32,
+              "amp": 3
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 1.72,
+        "frames": 43,
+        "inferenceSeconds": 85.954,
+        "nativeWallSeconds": 86.435,
+        "nativeBytes": 295954,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.72,
+          "frames": 43,
+          "audio": null,
+          "bytes": 295954,
+          "sha256": "9327247d2ff8f4ecdf85b9f7c046193321c14d911644593bc3db9a69acdc85a1"
+        },
+        "landmarks": {
+          "file": "marko-1-empathy-native.mp4",
+          "frames": 43,
+          "faceDetectedFrames": 43,
+          "blink": {
+            "min": 0.0803,
+            "max": 0.1423,
+            "median": 0.1232,
+            "peakFrame": 35,
+            "peakSeconds": 1.4
+          },
+          "pitch": {
+            "min": 2.8286,
+            "max": 3.8042,
+            "median": 3.6102,
+            "peakFrame": 42,
+            "peakSeconds": 1.68
+          },
+          "yaw": {
+            "min": 0.5643,
+            "max": 1.3239,
+            "median": 0.7365,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0,
+            "median": 0.0,
+            "peakFrame": 42,
+            "peakSeconds": 1.68
+          },
+          "brow": {
+            "min": 0.0026,
+            "max": 0.0098,
+            "median": 0.0027,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0614,
+            "max": 0.0901,
+            "median": 0.0786,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "chin": {
+            "min": 0.4461,
+            "max": 0.449,
+            "median": 0.4487,
+            "peakFrame": 42,
+            "peakSeconds": 1.68
+          },
+          "mouthInner": {
+            "min": 0.0078,
+            "max": 0.0087,
+            "median": 0.0084,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          }
+        }
+      },
+      "hello": {
+        "id": "marko-1",
+        "state": "hello",
+        "portraitSHA256": "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "happy",
+          "head": 0.52,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.23,
+              "type": "nod",
+              "dur": 1.15,
+              "amp": 6
+            }
+          ]
+        },
+        "spoken": true,
+        "seconds": 2.36,
+        "frames": 60,
+        "inferenceSeconds": 109.118,
+        "nativeWallSeconds": 109.719,
+        "nativeBytes": 453016,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 2.369,
+          "frames": 59,
+          "audio": "aac",
+          "bytes": 453052,
+          "sha256": "39a492d0c3357828521d0448c601514d96c493199ae07279cff506d529c868bb"
+        },
+        "renderedAudioQA": {
+          "decodedAlignmentSamplesAt16kHz": 0,
+          "waveformCorrelation": 0.9999201,
+          "sourceSamples": 37890,
+          "decodedSamples": 38912
+        },
+        "landmarks": {
+          "file": "marko-1-hello-native.mp4",
+          "frames": 59,
+          "faceDetectedFrames": 59,
+          "blink": {
+            "min": 0.0896,
+            "max": 0.1434,
+            "median": 0.1176,
+            "peakFrame": 23,
+            "peakSeconds": 0.92
+          },
+          "pitch": {
+            "min": -1.2533,
+            "max": 6.4717,
+            "median": 5.2806,
+            "peakFrame": 41,
+            "peakSeconds": 1.64
+          },
+          "yaw": {
+            "min": -0.1959,
+            "max": 0.993,
+            "median": 0.1327,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0001,
+            "median": 0.0,
+            "peakFrame": 29,
+            "peakSeconds": 1.16
+          },
+          "brow": {
+            "min": 0.0016,
+            "max": 0.0057,
+            "median": 0.0035,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0238,
+            "max": 0.2006,
+            "median": 0.1189,
+            "peakFrame": 19,
+            "peakSeconds": 0.76
+          },
+          "chin": {
+            "min": 0.4383,
+            "max": 0.4599,
+            "median": 0.4551,
+            "peakFrame": 15,
+            "peakSeconds": 0.6
+          },
+          "mouthInner": {
+            "min": 0.0009,
+            "max": 0.0147,
+            "median": 0.0123,
+            "peakFrame": 19,
+            "peakSeconds": 0.76
+          }
+        }
+      },
+      "goodbye": {
+        "id": "marko-1",
+        "state": "goodbye",
+        "portraitSHA256": "4fbac871fb0ee0b3b9ed049a124006750518a3cf87faf596886500f14a8c436a",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "happy",
+          "head": 0.35,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.3,
+              "type": "double_nod",
+              "dur": 1.23,
+              "amp": 3
+            }
+          ]
+        },
+        "spoken": true,
+        "seconds": 2.36,
+        "frames": 60,
+        "inferenceSeconds": 110.162,
+        "nativeWallSeconds": 110.728,
+        "nativeBytes": 458263,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 2.364,
+          "frames": 59,
+          "audio": "aac",
+          "bytes": 458291,
+          "sha256": "932a0b22d7fe71e5db086649bbabc8ebc0b22aacff4fb97147cffb6e872c6b61"
+        },
+        "renderedAudioQA": {
+          "decodedAlignmentSamplesAt16kHz": 0,
+          "waveformCorrelation": 0.9998789,
+          "sourceSamples": 37822,
+          "decodedSamples": 37888
+        },
+        "landmarks": {
+          "file": "marko-1-goodbye-native.mp4",
+          "frames": 59,
+          "faceDetectedFrames": 59,
+          "blink": {
+            "min": 0.1035,
+            "max": 0.1606,
+            "median": 0.1217,
+            "peakFrame": 39,
+            "peakSeconds": 1.56
+          },
+          "pitch": {
+            "min": -0.6539,
+            "max": 4.2283,
+            "median": 3.4555,
+            "peakFrame": 40,
+            "peakSeconds": 1.6
+          },
+          "yaw": {
+            "min": 0.0932,
+            "max": 0.7824,
+            "median": 0.3052,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0003,
+            "median": 0.0001,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "brow": {
+            "min": 0.0024,
+            "max": 0.0083,
+            "median": 0.0033,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0097,
+            "max": 0.2715,
+            "median": 0.1251,
+            "peakFrame": 51,
+            "peakSeconds": 2.04
+          },
+          "chin": {
+            "min": 0.4417,
+            "max": 0.4588,
+            "median": 0.4508,
+            "peakFrame": 27,
+            "peakSeconds": 1.08
+          },
+          "mouthInner": {
+            "min": -0.0012,
+            "max": 0.0187,
+            "median": 0.0141,
+            "peakFrame": 28,
+            "peakSeconds": 1.12
+          }
+        }
+      }
+    },
+    "marko-2": {
+      "listen": {
+        "id": "marko-2",
+        "state": "listen",
+        "portraitSHA256": "4b20fdfa55a673928658e40762775a832155b33410a26c24891d854660dcc70a",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 7.2,
+          "emotion": "neutral",
+          "head": 0.34,
+          "relative": true,
+          "gestures": [
+            {
+              "t": 3.3,
+              "type": "nod",
+              "dur": 1.3,
+              "amp": 4
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 7.2,
+        "frames": 180,
+        "inferenceSeconds": 335.478,
+        "nativeWallSeconds": 336.415,
+        "nativeBytes": 631048,
+        "threads": 8,
+        "backend": "cpu",
+        "finishLoopCPUSeconds": 3.208,
+        "seam": {
+          "duration": 6.36,
+          "frames": 159,
+          "sourceFrames": [
+            10,
+            178
+          ],
+          "bridgeFrames": 9,
+          "unmatchedPoseMeanLuma": 2.7403,
+          "decodedWrapMeanLuma": 0.5029,
+          "interFrameMeanLumaP95": 2.149,
+          "torsoMaximumTranslationPx": 2.15,
+          "repeats": {
+            "decodedRepeats": 3,
+            "decodedFrames": 477,
+            "ptsStepSeconds": 0.04,
+            "frameCycleSHAEquality": true,
+            "joinFaceRGBMAE": [
+              1.0355,
+              1.0355
+            ],
+            "medianInternalFaceRGBMAE": 0.2345,
+            "p95InternalFaceRGBMAE": 2.8347
+          }
+        },
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 6.36,
+          "frames": 159,
+          "audio": null,
+          "bytes": 1006422,
+          "sha256": "1fc4454c6af2a6d0f5fe4ca8dd398222c34157f5fbee82c7fd16db30fd9fcd1b"
+        },
+        "landmarks": {
+          "file": "marko-2-listen.mp4",
+          "frames": 159,
+          "faceDetectedFrames": 159,
+          "blink": {
+            "min": 0.0878,
+            "max": 0.341,
+            "median": 0.1141,
+            "peakFrame": 88,
+            "peakSeconds": 3.52
+          },
+          "pitch": {
+            "min": 4.1104,
+            "max": 8.2546,
+            "median": 7.4065,
+            "peakFrame": 134,
+            "peakSeconds": 5.36
+          },
+          "yaw": {
+            "min": 0.163,
+            "max": 0.4744,
+            "median": 0.2976,
+            "peakFrame": 95,
+            "peakSeconds": 3.8
+          },
+          "smile": {
+            "min": 0.003,
+            "max": 0.1719,
+            "median": 0.0668,
+            "peakFrame": 134,
+            "peakSeconds": 5.36
+          },
+          "brow": {
+            "min": 0.0008,
+            "max": 0.0017,
+            "median": 0.001,
+            "peakFrame": 79,
+            "peakSeconds": 3.16
+          },
+          "jaw": {
+            "min": 0.0011,
+            "max": 0.0069,
+            "median": 0.0027,
+            "peakFrame": 150,
+            "peakSeconds": 6.0
+          },
+          "chin": {
+            "min": 0.4446,
+            "max": 0.4587,
+            "median": 0.456,
+            "peakFrame": 74,
+            "peakSeconds": 2.96
+          },
+          "mouthInner": {
+            "min": 0.0008,
+            "max": 0.0064,
+            "median": 0.0024,
+            "peakFrame": 150,
+            "peakSeconds": 6.0
+          }
+        }
+      },
+      "think": {
+        "id": "marko-2",
+        "state": "think",
+        "portraitSHA256": "4b20fdfa55a673928658e40762775a832155b33410a26c24891d854660dcc70a",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.6,
+          "emotion": "neutral",
+          "head": 0.57,
+          "relative": true,
+          "gestures": [
+            {
+              "t": 0.22,
+              "type": "look_up",
+              "dur": 1.23,
+              "amp": 5
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 1.6,
+        "frames": 40,
+        "inferenceSeconds": 74.223,
+        "nativeWallSeconds": 74.69,
+        "nativeBytes": 418800,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.6,
+          "frames": 40,
+          "audio": null,
+          "bytes": 418800,
+          "sha256": "bd57d07bef1569ac409c469c01d27475935345b98fe88f80b831e98c0043330b"
+        },
+        "landmarks": {
+          "file": "marko-2-think-native.mp4",
+          "frames": 40,
+          "faceDetectedFrames": 40,
+          "blink": {
+            "min": 0.0878,
+            "max": 0.1668,
+            "median": 0.1364,
+            "peakFrame": 16,
+            "peakSeconds": 0.64
+          },
+          "pitch": {
+            "min": 2.1529,
+            "max": 7.4316,
+            "median": 5.0189,
+            "peakFrame": 39,
+            "peakSeconds": 1.56
+          },
+          "yaw": {
+            "min": 0.3066,
+            "max": 0.7425,
+            "median": 0.4114,
+            "peakFrame": 1,
+            "peakSeconds": 0.04
+          },
+          "smile": {
+            "min": 0.0011,
+            "max": 0.015,
+            "median": 0.0078,
+            "peakFrame": 23,
+            "peakSeconds": 0.92
+          },
+          "brow": {
+            "min": 0.001,
+            "max": 0.0025,
+            "median": 0.0013,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0015,
+            "max": 0.0075,
+            "median": 0.0029,
+            "peakFrame": 6,
+            "peakSeconds": 0.24
+          },
+          "chin": {
+            "min": 0.4389,
+            "max": 0.4577,
+            "median": 0.4482,
+            "peakFrame": 39,
+            "peakSeconds": 1.56
+          },
+          "mouthInner": {
+            "min": 0.0011,
+            "max": 0.0049,
+            "median": 0.003,
+            "peakFrame": 6,
+            "peakSeconds": 0.24
+          }
+        }
+      },
+      "smile": {
+        "id": "marko-2",
+        "state": "smile",
+        "portraitSHA256": "4b20fdfa55a673928658e40762775a832155b33410a26c24891d854660dcc70a",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.68,
+          "emotion": "happy",
+          "head": 0.33,
+          "relative": false,
+          "gestures": []
+        },
+        "spoken": false,
+        "seconds": 1.68,
+        "frames": 42,
+        "inferenceSeconds": 77.072,
+        "nativeWallSeconds": 77.444,
+        "nativeBytes": 315575,
+        "threads": 8,
+        "backend": "cpu",
+        "smileRefinement": {
+          "processingSeconds": 1.671,
+          "method": "Tracked real-pixel cheek and mouth-corner remap",
+          "preencodeUpperFaceChannelValuesChanged": 0,
+          "maxPreencodeMouthCorePatchMeanAbsDelta": 0.0,
+          "maxOriginal": 0.0003656638727989048,
+          "maxResult": 0.14725953340530396
+        },
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.68,
+          "frames": 42,
+          "audio": null,
+          "bytes": 285041,
+          "sha256": "a645e330d3df1f05a151601685b98eff08927adc200dd9969975ba81a7db917c"
+        },
+        "landmarks": {
+          "file": "marko-2-smile-final.mp4",
+          "frames": 42,
+          "faceDetectedFrames": 42,
+          "blink": {
+            "min": 0.1142,
+            "max": 0.1327,
+            "median": 0.1217,
+            "peakFrame": 1,
+            "peakSeconds": 0.04
+          },
+          "pitch": {
+            "min": 2.5409,
+            "max": 4.0181,
+            "median": 3.8229,
+            "peakFrame": 36,
+            "peakSeconds": 1.44
+          },
+          "yaw": {
+            "min": 0.5154,
+            "max": 1.0646,
+            "median": 0.554,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0002,
+            "max": 0.1486,
+            "median": 0.0446,
+            "peakFrame": 31,
+            "peakSeconds": 1.24
+          },
+          "brow": {
+            "min": 0.0005,
+            "max": 0.001,
+            "median": 0.0006,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0021,
+            "max": 0.0165,
+            "median": 0.0036,
+            "peakFrame": 4,
+            "peakSeconds": 0.16
+          },
+          "chin": {
+            "min": 0.4463,
+            "max": 0.4509,
+            "median": 0.4507,
+            "peakFrame": 41,
+            "peakSeconds": 1.64
+          },
+          "mouthInner": {
+            "min": 0.0093,
+            "max": 0.0112,
+            "median": 0.0106,
+            "peakFrame": 22,
+            "peakSeconds": 0.88
+          }
+        }
+      },
+      "empathy": {
+        "id": "marko-2",
+        "state": "empathy",
+        "portraitSHA256": "4b20fdfa55a673928658e40762775a832155b33410a26c24891d854660dcc70a",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "sad",
+          "head": 0.39,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.25,
+              "type": "tilt",
+              "dur": 1.32,
+              "amp": 3
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 1.72,
+        "frames": 43,
+        "inferenceSeconds": 80.002,
+        "nativeWallSeconds": 80.456,
+        "nativeBytes": 379337,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.72,
+          "frames": 43,
+          "audio": null,
+          "bytes": 379337,
+          "sha256": "a70c9f43541fd0f8814169ad33f06f1e104e740ae1379170cf391e1c37d8f445"
+        },
+        "landmarks": {
+          "file": "marko-2-empathy-native.mp4",
+          "frames": 43,
+          "faceDetectedFrames": 43,
+          "blink": {
+            "min": 0.111,
+            "max": 0.1415,
+            "median": 0.1249,
+            "peakFrame": 2,
+            "peakSeconds": 0.08
+          },
+          "pitch": {
+            "min": 2.0606,
+            "max": 2.7419,
+            "median": 2.587,
+            "peakFrame": 33,
+            "peakSeconds": 1.32
+          },
+          "yaw": {
+            "min": 0.8685,
+            "max": 1.0439,
+            "median": 0.9361,
+            "peakFrame": 36,
+            "peakSeconds": 1.44
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0,
+            "median": 0.0,
+            "peakFrame": 1,
+            "peakSeconds": 0.04
+          },
+          "brow": {
+            "min": 0.0004,
+            "max": 0.0008,
+            "median": 0.0004,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0181,
+            "max": 0.0256,
+            "median": 0.022,
+            "peakFrame": 10,
+            "peakSeconds": 0.4
+          },
+          "chin": {
+            "min": 0.4458,
+            "max": 0.4494,
+            "median": 0.4493,
+            "peakFrame": 42,
+            "peakSeconds": 1.68
+          },
+          "mouthInner": {
+            "min": 0.0076,
+            "max": 0.0085,
+            "median": 0.008,
+            "peakFrame": 10,
+            "peakSeconds": 0.4
+          }
+        }
+      },
+      "hello": {
+        "id": "marko-2",
+        "state": "hello",
+        "portraitSHA256": "4b20fdfa55a673928658e40762775a832155b33410a26c24891d854660dcc70a",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "happy",
+          "head": 0.52,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.23,
+              "type": "nod",
+              "dur": 1.15,
+              "amp": 6
+            }
+          ]
+        },
+        "spoken": true,
+        "seconds": 2.36,
+        "frames": 60,
+        "inferenceSeconds": 109.28,
+        "nativeWallSeconds": 109.825,
+        "nativeBytes": 525970,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 2.369,
+          "frames": 59,
+          "audio": "aac",
+          "bytes": 526006,
+          "sha256": "58b5f2d8d0cb7103979a2bffaa14d9207a06acbe441bca5a8822fd77b5c13dca"
+        },
+        "renderedAudioQA": {
+          "decodedAlignmentSamplesAt16kHz": 0,
+          "waveformCorrelation": 0.9999201,
+          "sourceSamples": 37890,
+          "decodedSamples": 38912
+        },
+        "landmarks": {
+          "file": "marko-2-hello-native.mp4",
+          "frames": 59,
+          "faceDetectedFrames": 59,
+          "blink": {
+            "min": 0.057,
+            "max": 0.1689,
+            "median": 0.1195,
+            "peakFrame": 6,
+            "peakSeconds": 0.24
+          },
+          "pitch": {
+            "min": -1.1117,
+            "max": 5.9615,
+            "median": 4.6623,
+            "peakFrame": 40,
+            "peakSeconds": 1.6
+          },
+          "yaw": {
+            "min": -0.0202,
+            "max": 0.6902,
+            "median": 0.2383,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0004,
+            "median": 0.0001,
+            "peakFrame": 13,
+            "peakSeconds": 0.52
+          },
+          "brow": {
+            "min": 0.0003,
+            "max": 0.0047,
+            "median": 0.0006,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0033,
+            "max": 0.0913,
+            "median": 0.0341,
+            "peakFrame": 49,
+            "peakSeconds": 1.96
+          },
+          "chin": {
+            "min": 0.4398,
+            "max": 0.4602,
+            "median": 0.4553,
+            "peakFrame": 15,
+            "peakSeconds": 0.6
+          },
+          "mouthInner": {
+            "min": 0.0001,
+            "max": 0.0147,
+            "median": 0.012,
+            "peakFrame": 11,
+            "peakSeconds": 0.44
+          }
+        }
+      },
+      "goodbye": {
+        "id": "marko-2",
+        "state": "goodbye",
+        "portraitSHA256": "4b20fdfa55a673928658e40762775a832155b33410a26c24891d854660dcc70a",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "happy",
+          "head": 0.35,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.3,
+              "type": "double_nod",
+              "dur": 1.23,
+              "amp": 3
+            }
+          ]
+        },
+        "spoken": true,
+        "seconds": 2.36,
+        "frames": 60,
+        "inferenceSeconds": 107.33,
+        "nativeWallSeconds": 107.91,
+        "nativeBytes": 523154,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 2.364,
+          "frames": 59,
+          "audio": "aac",
+          "bytes": 523182,
+          "sha256": "936ddb850ddfd3b857d5307a6f1c0795d9866b35ec7c9871daff8df881b85770"
+        },
+        "renderedAudioQA": {
+          "decodedAlignmentSamplesAt16kHz": 0,
+          "waveformCorrelation": 0.9998789,
+          "sourceSamples": 37822,
+          "decodedSamples": 37888
+        },
+        "landmarks": {
+          "file": "marko-2-goodbye-native.mp4",
+          "frames": 59,
+          "faceDetectedFrames": 59,
+          "blink": {
+            "min": 0.0839,
+            "max": 0.1615,
+            "median": 0.1284,
+            "peakFrame": 22,
+            "peakSeconds": 0.88
+          },
+          "pitch": {
+            "min": -1.3784,
+            "max": 3.682,
+            "median": 2.8168,
+            "peakFrame": 26,
+            "peakSeconds": 1.04
+          },
+          "yaw": {
+            "min": 0.1671,
+            "max": 0.7768,
+            "median": 0.497,
+            "peakFrame": 41,
+            "peakSeconds": 1.64
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0009,
+            "median": 0.0002,
+            "peakFrame": 21,
+            "peakSeconds": 0.84
+          },
+          "brow": {
+            "min": 0.0003,
+            "max": 0.0011,
+            "median": 0.0006,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0019,
+            "max": 0.1242,
+            "median": 0.0358,
+            "peakFrame": 29,
+            "peakSeconds": 1.16
+          },
+          "chin": {
+            "min": 0.4428,
+            "max": 0.4595,
+            "median": 0.4512,
+            "peakFrame": 27,
+            "peakSeconds": 1.08
+          },
+          "mouthInner": {
+            "min": -0.0014,
+            "max": 0.0178,
+            "median": 0.0135,
+            "peakFrame": 28,
+            "peakSeconds": 1.12
+          }
+        }
+      }
+    },
+    "marko-3": {
+      "listen": {
+        "id": "marko-3",
+        "state": "listen",
+        "portraitSHA256": "557451942058b67251c5994ea8446ffcd18877542f064b828447b35144c6d723",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 7.2,
+          "emotion": "neutral",
+          "head": 0.34,
+          "relative": true,
+          "gestures": [
+            {
+              "t": 3.3,
+              "type": "nod",
+              "dur": 1.3,
+              "amp": 4
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 7.2,
+        "frames": 180,
+        "inferenceSeconds": 326.559,
+        "nativeWallSeconds": 327.611,
+        "nativeBytes": 516713,
+        "threads": 8,
+        "backend": "cpu",
+        "finishLoopCPUSeconds": 3.013,
+        "seam": {
+          "duration": 6.72,
+          "frames": 168,
+          "sourceFrames": [
+            3,
+            180
+          ],
+          "bridgeFrames": 9,
+          "unmatchedPoseMeanLuma": 1.9582,
+          "decodedWrapMeanLuma": 0.5183,
+          "interFrameMeanLumaP95": 1.8373,
+          "torsoMaximumTranslationPx": 2.15,
+          "repeats": {
+            "decodedRepeats": 3,
+            "decodedFrames": 504,
+            "ptsStepSeconds": 0.04,
+            "frameCycleSHAEquality": true,
+            "joinFaceRGBMAE": [
+              0.9388,
+              0.9388
+            ],
+            "medianInternalFaceRGBMAE": 0.1685,
+            "p95InternalFaceRGBMAE": 2.3264
+          }
+        },
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 6.72,
+          "frames": 168,
+          "audio": null,
+          "bytes": 679360,
+          "sha256": "10bfc19098eeb48210579bd0408f0d470e26e4a7177259580512e9f75a39db57"
+        },
+        "landmarks": {
+          "file": "marko-3-listen.mp4",
+          "frames": 168,
+          "faceDetectedFrames": 168,
+          "blink": {
+            "min": 0.051,
+            "max": 0.2803,
+            "median": 0.0795,
+            "peakFrame": 95,
+            "peakSeconds": 3.8
+          },
+          "pitch": {
+            "min": 8.3028,
+            "max": 13.3026,
+            "median": 12.4015,
+            "peakFrame": 81,
+            "peakSeconds": 3.24
+          },
+          "yaw": {
+            "min": 0.0259,
+            "max": 0.4226,
+            "median": 0.2683,
+            "peakFrame": 166,
+            "peakSeconds": 6.64
+          },
+          "smile": {
+            "min": 0.0001,
+            "max": 0.0129,
+            "median": 0.0024,
+            "peakFrame": 101,
+            "peakSeconds": 4.04
+          },
+          "brow": {
+            "min": 0.0013,
+            "max": 0.0037,
+            "median": 0.0024,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0106,
+            "max": 0.0893,
+            "median": 0.0305,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "chin": {
+            "min": 0.4341,
+            "max": 0.4473,
+            "median": 0.445,
+            "peakFrame": 81,
+            "peakSeconds": 3.24
+          },
+          "mouthInner": {
+            "min": 0.0028,
+            "max": 0.008,
+            "median": 0.0045,
+            "peakFrame": 157,
+            "peakSeconds": 6.28
+          }
+        }
+      },
+      "think": {
+        "id": "marko-3",
+        "state": "think",
+        "portraitSHA256": "557451942058b67251c5994ea8446ffcd18877542f064b828447b35144c6d723",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.6,
+          "emotion": "neutral",
+          "head": 0.57,
+          "relative": true,
+          "gestures": [
+            {
+              "t": 0.22,
+              "type": "look_up",
+              "dur": 1.23,
+              "amp": 5
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 1.6,
+        "frames": 40,
+        "inferenceSeconds": 73.029,
+        "nativeWallSeconds": 73.472,
+        "nativeBytes": 335155,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.6,
+          "frames": 40,
+          "audio": null,
+          "bytes": 335155,
+          "sha256": "6946d5d13acba76948bffa3585703a252f122acee27d7fb5607f0d9772841eb8"
+        },
+        "landmarks": {
+          "file": "marko-3-think-native.mp4",
+          "frames": 40,
+          "faceDetectedFrames": 40,
+          "blink": {
+            "min": 0.061,
+            "max": 0.1092,
+            "median": 0.0901,
+            "peakFrame": 25,
+            "peakSeconds": 1.0
+          },
+          "pitch": {
+            "min": 6.3614,
+            "max": 12.3833,
+            "median": 9.1964,
+            "peakFrame": 39,
+            "peakSeconds": 1.56
+          },
+          "yaw": {
+            "min": 0.0579,
+            "max": 0.6159,
+            "median": 0.2757,
+            "peakFrame": 1,
+            "peakSeconds": 0.04
+          },
+          "smile": {
+            "min": 0.0001,
+            "max": 0.0009,
+            "median": 0.0004,
+            "peakFrame": 27,
+            "peakSeconds": 1.08
+          },
+          "brow": {
+            "min": 0.0015,
+            "max": 0.0037,
+            "median": 0.0023,
+            "peakFrame": 31,
+            "peakSeconds": 1.24
+          },
+          "jaw": {
+            "min": 0.0139,
+            "max": 0.0901,
+            "median": 0.0551,
+            "peakFrame": 6,
+            "peakSeconds": 0.24
+          },
+          "chin": {
+            "min": 0.429,
+            "max": 0.446,
+            "median": 0.4375,
+            "peakFrame": 39,
+            "peakSeconds": 1.56
+          },
+          "mouthInner": {
+            "min": 0.0033,
+            "max": 0.0073,
+            "median": 0.0063,
+            "peakFrame": 13,
+            "peakSeconds": 0.52
+          }
+        }
+      },
+      "smile": {
+        "id": "marko-3",
+        "state": "smile",
+        "portraitSHA256": "557451942058b67251c5994ea8446ffcd18877542f064b828447b35144c6d723",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.68,
+          "emotion": "happy",
+          "head": 0.33,
+          "relative": false,
+          "gestures": []
+        },
+        "spoken": false,
+        "seconds": 1.68,
+        "frames": 42,
+        "inferenceSeconds": 74.1,
+        "nativeWallSeconds": 74.474,
+        "nativeBytes": 240886,
+        "threads": 8,
+        "backend": "cpu",
+        "smileRefinement": {
+          "processingSeconds": 1.116,
+          "method": "Tracked real-pixel cheek and mouth-corner remap",
+          "preencodeUpperFaceChannelValuesChanged": 0,
+          "maxPreencodeMouthCorePatchMeanAbsDelta": 0.0,
+          "maxOriginal": 7.023939542705193e-05,
+          "maxResult": 0.09392215311527252
+        },
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.68,
+          "frames": 42,
+          "audio": null,
+          "bytes": 217301,
+          "sha256": "5be4b331f201bef2d4520329665bb77d7a470c668831757e7380d67c9588d223"
+        },
+        "landmarks": {
+          "file": "marko-3-smile-final.mp4",
+          "frames": 42,
+          "faceDetectedFrames": 42,
+          "blink": {
+            "min": 0.0676,
+            "max": 0.0843,
+            "median": 0.0802,
+            "peakFrame": 35,
+            "peakSeconds": 1.4
+          },
+          "pitch": {
+            "min": 7.8251,
+            "max": 10.0627,
+            "median": 9.6414,
+            "peakFrame": 33,
+            "peakSeconds": 1.32
+          },
+          "yaw": {
+            "min": -0.3192,
+            "max": 0.3739,
+            "median": -0.2604,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0551,
+            "median": 0.0106,
+            "peakFrame": 32,
+            "peakSeconds": 1.28
+          },
+          "brow": {
+            "min": 0.0004,
+            "max": 0.0007,
+            "median": 0.0004,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0245,
+            "max": 0.1403,
+            "median": 0.0365,
+            "peakFrame": 6,
+            "peakSeconds": 0.24
+          },
+          "chin": {
+            "min": 0.4359,
+            "max": 0.4375,
+            "median": 0.4375,
+            "peakFrame": 33,
+            "peakSeconds": 1.32
+          },
+          "mouthInner": {
+            "min": 0.0106,
+            "max": 0.0115,
+            "median": 0.0111,
+            "peakFrame": 26,
+            "peakSeconds": 1.04
+          }
+        }
+      },
+      "empathy": {
+        "id": "marko-3",
+        "state": "empathy",
+        "portraitSHA256": "557451942058b67251c5994ea8446ffcd18877542f064b828447b35144c6d723",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "sad",
+          "head": 0.39,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.25,
+              "type": "tilt",
+              "dur": 1.32,
+              "amp": 3
+            }
+          ]
+        },
+        "spoken": false,
+        "seconds": 1.72,
+        "frames": 43,
+        "inferenceSeconds": 76.425,
+        "nativeWallSeconds": 76.847,
+        "nativeBytes": 300760,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 1.72,
+          "frames": 43,
+          "audio": null,
+          "bytes": 300760,
+          "sha256": "186984182041bc0abc1d2ab1b080fd239e55a0233e1e73d74ee078f247c56463"
+        },
+        "landmarks": {
+          "file": "marko-3-empathy-native.mp4",
+          "frames": 43,
+          "faceDetectedFrames": 43,
+          "blink": {
+            "min": 0.0502,
+            "max": 0.0721,
+            "median": 0.063,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "pitch": {
+            "min": 7.1862,
+            "max": 8.1803,
+            "median": 7.8812,
+            "peakFrame": 33,
+            "peakSeconds": 1.32
+          },
+          "yaw": {
+            "min": -0.2132,
+            "max": 0.3133,
+            "median": 0.1881,
+            "peakFrame": 6,
+            "peakSeconds": 0.24
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0,
+            "median": 0.0,
+            "peakFrame": 41,
+            "peakSeconds": 1.64
+          },
+          "brow": {
+            "min": 0.0007,
+            "max": 0.001,
+            "median": 0.0008,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0685,
+            "max": 0.085,
+            "median": 0.0735,
+            "peakFrame": 40,
+            "peakSeconds": 1.6
+          },
+          "chin": {
+            "min": 0.4359,
+            "max": 0.436,
+            "median": 0.4359,
+            "peakFrame": 22,
+            "peakSeconds": 0.88
+          },
+          "mouthInner": {
+            "min": 0.0075,
+            "max": 0.008,
+            "median": 0.0076,
+            "peakFrame": 10,
+            "peakSeconds": 0.4
+          }
+        }
+      },
+      "hello": {
+        "id": "marko-3",
+        "state": "hello",
+        "portraitSHA256": "557451942058b67251c5994ea8446ffcd18877542f064b828447b35144c6d723",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "happy",
+          "head": 0.52,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.23,
+              "type": "nod",
+              "dur": 1.15,
+              "amp": 6
+            }
+          ]
+        },
+        "spoken": true,
+        "seconds": 2.36,
+        "frames": 60,
+        "inferenceSeconds": 106.949,
+        "nativeWallSeconds": 107.538,
+        "nativeBytes": 428989,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 2.369,
+          "frames": 59,
+          "audio": "aac",
+          "bytes": 429025,
+          "sha256": "d91ccdb720a1d82a01c55ef9cdbbdcf0b1a7cdbd29756ba97da32a2ac45218ac"
+        },
+        "renderedAudioQA": {
+          "decodedAlignmentSamplesAt16kHz": 0,
+          "waveformCorrelation": 0.9999201,
+          "sourceSamples": 37890,
+          "decodedSamples": 38912
+        },
+        "landmarks": {
+          "file": "marko-3-hello-native.mp4",
+          "frames": 59,
+          "faceDetectedFrames": 59,
+          "blink": {
+            "min": 0.0489,
+            "max": 0.0975,
+            "median": 0.0609,
+            "peakFrame": 29,
+            "peakSeconds": 1.16
+          },
+          "pitch": {
+            "min": 3.377,
+            "max": 10.9842,
+            "median": 9.491,
+            "peakFrame": 16,
+            "peakSeconds": 0.64
+          },
+          "yaw": {
+            "min": -0.7036,
+            "max": -0.3285,
+            "median": -0.4599,
+            "peakFrame": 28,
+            "peakSeconds": 1.12
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0002,
+            "median": 0.0,
+            "peakFrame": 14,
+            "peakSeconds": 0.56
+          },
+          "brow": {
+            "min": 0.0003,
+            "max": 0.0011,
+            "median": 0.0006,
+            "peakFrame": 45,
+            "peakSeconds": 1.8
+          },
+          "jaw": {
+            "min": 0.015,
+            "max": 0.2229,
+            "median": 0.1559,
+            "peakFrame": 48,
+            "peakSeconds": 1.92
+          },
+          "chin": {
+            "min": 0.4268,
+            "max": 0.446,
+            "median": 0.4411,
+            "peakFrame": 15,
+            "peakSeconds": 0.6
+          },
+          "mouthInner": {
+            "min": 0.001,
+            "max": 0.0147,
+            "median": 0.0124,
+            "peakFrame": 18,
+            "peakSeconds": 0.72
+          }
+        }
+      },
+      "goodbye": {
+        "id": "marko-3",
+        "state": "goodbye",
+        "portraitSHA256": "557451942058b67251c5994ea8446ffcd18877542f064b828447b35144c6d723",
+        "size": [
+          720,
+          1280
+        ],
+        "source": "5282235298838b854aff108bc28665bb1ebf5a5a",
+        "motion": {
+          "duration": 1.72,
+          "emotion": "happy",
+          "head": 0.35,
+          "relative": false,
+          "gestures": [
+            {
+              "t": 0.3,
+              "type": "double_nod",
+              "dur": 1.23,
+              "amp": 3
+            }
+          ]
+        },
+        "spoken": true,
+        "seconds": 2.36,
+        "frames": 60,
+        "inferenceSeconds": 105.335,
+        "nativeWallSeconds": 105.874,
+        "nativeBytes": 432224,
+        "threads": 8,
+        "backend": "cpu",
+        "delivery": {
+          "size": [
+            720,
+            1280
+          ],
+          "seconds": 2.364,
+          "frames": 59,
+          "audio": "aac",
+          "bytes": 432252,
+          "sha256": "afb6ed7fd7e975b5add43bebebea81fa456d2b80d5c0b238cad6fcff7e292ad9"
+        },
+        "renderedAudioQA": {
+          "decodedAlignmentSamplesAt16kHz": 0,
+          "waveformCorrelation": 0.9998789,
+          "sourceSamples": 37822,
+          "decodedSamples": 37888
+        },
+        "landmarks": {
+          "file": "marko-3-goodbye-native.mp4",
+          "frames": 59,
+          "faceDetectedFrames": 59,
+          "blink": {
+            "min": 0.0562,
+            "max": 0.1057,
+            "median": 0.0704,
+            "peakFrame": 22,
+            "peakSeconds": 0.88
+          },
+          "pitch": {
+            "min": 3.453,
+            "max": 9.1166,
+            "median": 8.7023,
+            "peakFrame": 41,
+            "peakSeconds": 1.64
+          },
+          "yaw": {
+            "min": -0.391,
+            "max": -0.04,
+            "median": -0.2739,
+            "peakFrame": 41,
+            "peakSeconds": 1.64
+          },
+          "smile": {
+            "min": 0.0,
+            "max": 0.0004,
+            "median": 0.0001,
+            "peakFrame": 22,
+            "peakSeconds": 0.88
+          },
+          "brow": {
+            "min": 0.0003,
+            "max": 0.0009,
+            "median": 0.0005,
+            "peakFrame": 0,
+            "peakSeconds": 0.0
+          },
+          "jaw": {
+            "min": 0.0084,
+            "max": 0.303,
+            "median": 0.1718,
+            "peakFrame": 29,
+            "peakSeconds": 1.16
+          },
+          "chin": {
+            "min": 0.4305,
+            "max": 0.4463,
+            "median": 0.4389,
+            "peakFrame": 27,
+            "peakSeconds": 1.08
+          },
+          "mouthInner": {
+            "min": -0.001,
+            "max": 0.0197,
+            "median": 0.014,
+            "peakFrame": 28,
+            "peakSeconds": 1.12
+          }
+        }
+      }
+    }
+  },
+  "baselineRTX4060TensorRT360EncodedFramesPerSecond": [
+    41.33,
+    43.32
+  ],
+  "baselineRTX4060TensorRT360ResidentGeneratedFPS": [
+    36.91,
+    43.74
+  ],
+  "baselineRTX4060TensorRT360PiperToServerRGBMs": [
+    157.0,
+    402.3
+  ],
+  "rtx4060V3Measured": false,
+  "stateSummary": {
+    "count": 36,
+    "deliveryTotalBytes": 16059438,
+    "deliveryMinBytes": 200287,
+    "deliveryMaxBytes": 1085896,
+    "cpuNativeWallSecondsMin": 73.472,
+    "cpuNativeWallSecondsMax": 454.563,
+    "cpuInferenceAndNativeEncodeSecondsTotal": 4755.392,
+    "loopPostWallSecondsTotal": 16.536
+  }
+}
