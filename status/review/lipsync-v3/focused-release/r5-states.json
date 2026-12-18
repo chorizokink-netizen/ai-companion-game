@@ -1,0 +1,432 @@
+{
+  "base": "213963a01cbc6d44b769cb7dd023f999670a04e9",
+  "artifactRun": 50321456071,
+  "portraits": {
+    "mira-1": {
+      "manifestSha256": "b9a1950e3decd2eb1845f5d77e5ad9b929b9110b08fe30f9ff7654d1071c5997",
+      "states": {
+        "smile": {
+          "file": "state-smile.mp4",
+          "bytes": 302556,
+          "sha256": "515ceba21af9b3297cde0e51200dadb94d4d1568205b0ebfdcd29485eaaafcf7",
+          "durationMs": 2040,
+          "source": "leonid-v4",
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "empathy": {
+          "file": "state-empathy.mp4",
+          "bytes": 412215,
+          "sha256": "2162302c40118f53d8ac0fd6a325ce71915ce09ee111c9e183628c80146752af",
+          "durationMs": 2040,
+          "source": "leonid-v4",
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "think": {
+          "file": "state-think.mp4",
+          "bytes": 365321,
+          "sha256": "23252862d09a94b2276d8cd3e34ab22c54934a76f00df5b4f95dc5b41453f766",
+          "durationMs": 1680,
+          "source": "leonid-v4",
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "greet": {
+          "file": "state-greet.mp4",
+          "bytes": 430435,
+          "sha256": "aeb2fd93c16fb13cfce2cebad74713ecf2ecdb47c76f2c2f7edcc50ad0f3a752",
+          "durationMs": 2280,
+          "source": "leonid-v4",
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "listen": {
+          "file": "state-listen.mp4",
+          "bytes": 887568,
+          "sha256": "409f9f3832df0cbc90be8f906f5c9b4811244e25fc84521b9332492c3e3e692e",
+          "durationMs": 6800,
+          "source": "leonid-v4",
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "farewell": {
+          "file": "state-farewell.mp4",
+          "bytes": 519931,
+          "sha256": "8c504cb13173373ff9c3a4d00cc93bd302234a8e69c4b6dd6b80c650fb8de02f",
+          "durationMs": 2320,
+          "source": "leonid-v4",
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        }
+      }
+    },
+    "mira-2": {
+      "manifestSha256": "172aaf16b3e1a7870ce741b4e3c46b93eb452c0ddacd131cdf589506905374d1",
+      "states": {
+        "empathy": {
+          "file": "state-empathy.mp4",
+          "bytes": 222943,
+          "sha256": "df7953117ec268667c541be3822179cf941e3540b93012a0cf736b02f8365459",
+          "durationMs": 2240,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "think": {
+          "file": "state-think.mp4",
+          "bytes": 225854,
+          "sha256": "14c90416770dc113f5c8615e496b39976852e7b95bb501a9058fb24fe9790833",
+          "durationMs": 2240,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "smile": {
+          "file": "state-smile.mp4",
+          "bytes": 207769,
+          "sha256": "e2027097ff502f8ed83830f2f6e6777f9d8f933712a040a795d6e5eda062c4b8",
+          "durationMs": 2040,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "farewell": {
+          "file": "state-farewell.mp4",
+          "bytes": 195321,
+          "sha256": "fc5c858c161ab6663de9f5086b01b3c83f07d52ad882cca3ac936de360b1e7a6",
+          "durationMs": 1960,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "listen": {
+          "file": "state-listen.mp4",
+          "bytes": 280789,
+          "sha256": "64a1df38cb650c528ca066e783d2764b57a15aab3376dfea09edd560cf037f53",
+          "durationMs": 3840,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "greet": {
+          "file": "state-greet.mp4",
+          "bytes": 184500,
+          "sha256": "ff0949a3e209ea8580afa02861d5a3995f6eb1fb7868347abed4603868fc7a1b",
+          "durationMs": 1800,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        }
+      }
+    },
+    "mira-3": {
+      "manifestSha256": "b0b77343f88501239b65737b49645641e0d37d5471f82b4c8177384b60d0be97",
+      "states": {
+        "smile": {
+          "file": "state-smile.mp4",
+          "bytes": 148144,
+          "sha256": "edc9a2c6ae7b670f1a31a42bd3906cfe669e1dfd62a44f0d75cf7775feebc097",
+          "durationMs": 2040,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "think": {
+          "file": "state-think.mp4",
+          "bytes": 162782,
+          "sha256": "9d69591bf02bfc648edaa0365d3d5aab36cad5d54e4be6f30816fa2cd9a9bbc7",
+          "durationMs": 2240,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "listen": {
+          "file": "state-listen.mp4",
+          "bytes": 212013,
+          "sha256": "719662d1c76636df208a7f3524e8c4bdd24172b0143b569ff88777b085e45616",
+          "durationMs": 3840,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "empathy": {
+          "file": "state-empathy.mp4",
+          "bytes": 157700,
+          "sha256": "42635bae6dc8ca4ac482ee879a53fab24e442d0bc7ceac97820bbe40069dfd66",
+          "durationMs": 2240,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "farewell": {
+          "file": "state-farewell.mp4",
+          "bytes": 141207,
+          "sha256": "96c656c3f20a910f4d0e1b76815a5d129e97b4cd204cbb5d6be155859aa1f015",
+          "durationMs": 1960,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "greet": {
+          "file": "state-greet.mp4",
+          "bytes": 131688,
+          "sha256": "2303a03d7f174e207b38fbb35b84740216bae1785d46fb25407fedaa6a01830e",
+          "durationMs": 1800,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        }
+      }
+    },
+    "marko-1": {
+      "manifestSha256": "86396b5493b0b882f3b6efdbaea8063d66f99dbd047d9a4204c7e52c48142dfa",
+      "states": {
+        "smile": {
+          "file": "state-smile.mp4",
+          "bytes": 295716,
+          "sha256": "1d71e241f1f18d1493a65d80104d8bd9d446a010d347408a5cc28d4e6c7262c4",
+          "durationMs": 2040,
+          "source": "leonid-v4",
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "think": {
+          "file": "state-think.mp4",
+          "bytes": 357478,
+          "sha256": "e6b7673893966c5d76e51efd3b6866bd1ea832bdf227e0daf41adb7c4f021ec0",
+          "durationMs": 1680,
+          "source": "leonid-v4",
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "farewell": {
+          "file": "state-farewell.mp4",
+          "bytes": 530299,
+          "sha256": "9e9f418d414bc87497d76761dc4ecb9aa50a7425db8730e7901e13ae15ce5328",
+          "durationMs": 2320,
+          "source": "leonid-v4",
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "greet": {
+          "file": "state-greet.mp4",
+          "bytes": 457258,
+          "sha256": "ee42f59f80f78e2b5076b768f13a20d7be9cb09c6078faa7ccb7b96ebc87e61d",
+          "durationMs": 2280,
+          "source": "leonid-v4",
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "empathy": {
+          "file": "state-empathy.mp4",
+          "bytes": 394633,
+          "sha256": "efdda389786b70407680f4292e23da0a6197483240ee3fad615822a4d08b2f1c",
+          "durationMs": 2040,
+          "source": "leonid-v4",
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "listen": {
+          "file": "state-listen.mp4",
+          "bytes": 778285,
+          "sha256": "78af0a4dba2769aebdd147fc756cffbcdd8d33d0636105c57b701dbe1b939baf",
+          "durationMs": 6800,
+          "source": "leonid-v4",
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        }
+      }
+    },
+    "marko-2": {
+      "manifestSha256": "fba61a9a46aaac5b514736395a0d7575b2479481463fd4b7762c64c0081702bc",
+      "states": {
+        "think": {
+          "file": "state-think.mp4",
+          "bytes": 231068,
+          "sha256": "d4ffa9eb7fa1852e56051e0a02b86ccf60973fcf7733c74bed75d1b06cf638e8",
+          "durationMs": 2240,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "greet": {
+          "file": "state-greet.mp4",
+          "bytes": 190634,
+          "sha256": "89140940a5ae99c297e620f4b5a2a877f511cb4a9d2f732505fb88faf0f00a81",
+          "durationMs": 1800,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "listen": {
+          "file": "state-listen.mp4",
+          "bytes": 299896,
+          "sha256": "e800514106481a6c97aedd2f12d1445480b52325851fd6ce66c2b0894c82e248",
+          "durationMs": 3840,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "farewell": {
+          "file": "state-farewell.mp4",
+          "bytes": 203654,
+          "sha256": "beeed63900f289623182f8b3d5940652c83a22ff49847f3c33a9c1ff943761b5",
+          "durationMs": 1960,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "smile": {
+          "file": "state-smile.mp4",
+          "bytes": 215391,
+          "sha256": "580bfcb0bd0b75ef2c947038d7c11df98e32ba74cffd16ce3d13f66cc72083c7",
+          "durationMs": 2040,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "empathy": {
+          "file": "state-empathy.mp4",
+          "bytes": 229147,
+          "sha256": "f7e9b7749f75b51dd7bf1edb0f80e84867c49f9dbef55f4b9435b13453795298",
+          "durationMs": 2240,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        }
+      }
+    },
+    "marko-3": {
+      "manifestSha256": "42d6a2064c9fcc04e0bb3a90a0040fe25f72e14ace3d40f2309847685e7fcfeb",
+      "states": {
+        "think": {
+          "file": "state-think.mp4",
+          "bytes": 171197,
+          "sha256": "d5a8dae8d4d3bf806f08b08d39367398af57fdf6048355a33f616b8ee0382578",
+          "durationMs": 2240,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "listen": {
+          "file": "state-listen.mp4",
+          "bytes": 223683,
+          "sha256": "8a96d0339e5ba01217e7d6063bb20970809608a47f00707756c39e091e5226c5",
+          "durationMs": 3840,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "greet": {
+          "file": "state-greet.mp4",
+          "bytes": 143772,
+          "sha256": "e745485d3e4cea6477b6b279c672cbb24b2940cf39da11106dee66fa91d2afbe",
+          "durationMs": 1800,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "smile": {
+          "file": "state-smile.mp4",
+          "bytes": 161016,
+          "sha256": "24151c934cef90ad632a65fe4a494a21a2c2afb3692555d41bb751b44b0582f2",
+          "durationMs": 2040,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "empathy": {
+          "file": "state-empathy.mp4",
+          "bytes": 167028,
+          "sha256": "14423ca8d17a728aca062aa4d67dafc6d8e2a47b6e5fc7f0b9e90e508b62c476",
+          "durationMs": 2240,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        },
+        "farewell": {
+          "file": "state-farewell.mp4",
+          "bytes": 152448,
+          "sha256": "08b9b93a1e122489c7a73a645d2bb3ddb96534b726100dd4d7d261df2a51062f",
+          "durationMs": 1960,
+          "source": null,
+          "codec": "h264",
+          "width": 720,
+          "height": 1280,
+          "audioStreams": 0
+        }
+      }
+    }
+  }
+}

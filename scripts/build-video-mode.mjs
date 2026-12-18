@@ -5,10 +5,10 @@ import {join,resolve} from 'node:path';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {buildVideoSelfies} from './build-video-selfies.mjs';
+import {planVerifiedV3Speech} from './stage-verified-v3-speech.mjs';
 const exec=promisify(execFile), digest=data=>createHash('sha256').update(data).digest('hex');
 const output=resolve(process.argv[2]??'dist/video-mode');
 await mkdir(join(output,'portraits'),{recursive:true});
-await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,define:{'import.meta.env.BASE_URL':'"./"'},outfile:join(output,'preview.js')});
 await build({entryPoints:['src/ai/local-piper.worker.js'],bundle:true,format:'esm',target:'safari17',minify:true,outfile:join(output,'local-piper.worker.js')});
 const shell=['index.html','preview.css','preview.js','local-piper.worker.js'];
 await cp('preview/neural/index.html',join(output,'index.html'));
@@ -93,6 +93,9 @@ for(const {manifest,clips,dir,id} of packs){
  }
 }
 }
+const speechV3=await planVerifiedV3Speech(output);
+await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,
+  define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3)},outfile:join(output,'preview.js')});
 await buildVideoSelfies(output,ids);
 const hash=createHash('sha256');
 for(const name of shell)hash.update(await readFile(join(output,name)));

@@ -1,0 +1,178 @@
+{
+  "stockSource": "untouched #114 exact public Pages shell/media fixture; sampled candidate media and executable exact local digests",
+  "browser": "webkit",
+  "previewSha": "c91846dd37cf4581b1fac0adbcf4e3a496aa3e45fe6d7bfaf32108ce5b6724e6",
+  "version": "26.0",
+  "physicalDevice": false,
+  "release": "media-r6-v3-8b703b6bf11a3836",
+  "results": [
+    {
+      "device": "iPhone 13",
+      "id": "mira-1",
+      "clip": "rich-mira-tired-01",
+      "expected": "v3",
+      "pixels": [
+        720,
+        1280
+      ],
+      "video": {
+        "n": 266577,
+        "h": "7a273b2db6b1e4c4b696d584c6aabecb43b706f227b502a9cde2380d1eaa7ac4",
+        "status": 200
+      },
+      "audio": {
+        "n": 41506,
+        "h": "6a2bd47502eb485a7955f5d1e6c87264ec939a8d1d421e79eeba7a4152135b3b",
+        "status": 200
+      },
+      "returnedToListen": true
+    },
+    {
+      "device": "iPhone 13",
+      "id": "mira-2",
+      "clip": "rich-mira-tired-01",
+      "expected": "v3",
+      "pixels": [
+        720,
+        1280
+      ],
+      "video": {
+        "n": 259743,
+        "h": "6aed2e9e0e6ce8d8abd8fcd5a134979b0248b6b37482584ca6a99588d2175c9a",
+        "status": 200
+      },
+      "audio": {
+        "n": 37763,
+        "h": "0a19d5ded54fc34ef184de2aff954d68ef5e5f56bd578ef209a0dfb57ef8f08f",
+        "status": 200
+      },
+      "returnedToListen": true
+    },
+    {
+      "device": "iPhone 13",
+      "id": "marko-1",
+      "clip": "rich-marko-tired-01",
+      "expected": "v3",
+      "pixels": [
+        720,
+        1280
+      ],
+      "video": {
+        "n": 154984,
+        "h": "8750cbc1e5b73ee036397f8fbf606e69cd0336067661e1d5f1fc1eb9763d491e",
+        "status": 200
+      },
+      "audio": {
+        "n": 37238,
+        "h": "9e563f78248ad4e58498d0652af8e5341d5c18c64469cdbb8c025ab225c6126f",
+        "status": 200
+      },
+      "returnedToListen": true
+    },
+    {
+      "device": "iPhone SE",
+      "id": "mira-3",
+      "clip": "rich-mira-tired-01",
+      "expected": "v3",
+      "pixels": [
+        720,
+        1280
+      ],
+      "video": {
+        "n": 263524,
+        "h": "8d7ee14c205b92476d74ddcd4689599f2b7ac9a90d33ce9d794a948ac0950c69",
+        "status": 200
+      },
+      "audio": {
+        "n": 44445,
+        "h": "629553586fc0beff0c2c8f24e8565e2ba7e252d28da7ec39040acf3e45208b82",
+        "status": 200
+      },
+      "returnedToListen": true
+    },
+    {
+      "device": "iPhone SE",
+      "id": "marko-2",
+      "clip": "rich-marko-tired-01",
+      "expected": "v3",
+      "pixels": [
+        720,
+        1280
+      ],
+      "video": {
+        "n": 153438,
+        "h": "8bccef41856ba315fb83120bd5718b00be889abb7e5fee074f60b098e11f9378",
+        "status": 200
+      },
+      "audio": {
+        "n": 33694,
+        "h": "b547a2cf101cf561089165c13bb7c4c6e60ae2d2a68acdcfa732de77c044bb97",
+        "status": 200
+      },
+      "returnedToListen": true
+    },
+    {
+      "device": "iPhone SE",
+      "id": "marko-3",
+      "clip": "rich-marko-tired-01",
+      "expected": "v3",
+      "pixels": [
+        720,
+        1280
+      ],
+      "video": {
+        "n": 142814,
+        "h": "07173ff65d70b86cfaf94a2d458674a13b0f56ae7fb08e8129d7065e6b7201bb",
+        "status": 200
+      },
+      "audio": {
+        "n": 37383,
+        "h": "96477d9d8ec23c3fbb0ee52c7a508458c04677fb7316f479b5e213f52945a1b0",
+        "status": 200
+      },
+      "returnedToListen": true
+    },
+    {
+      "device": "iPhone 13",
+      "id": "mira-2",
+      "clip": "rich-mira-tired-01",
+      "expected": "r5",
+      "pixels": [
+        720,
+        1280
+      ],
+      "video": {
+        "n": 259743,
+        "h": "6aed2e9e0e6ce8d8abd8fcd5a134979b0248b6b37482584ca6a99588d2175c9a",
+        "status": 200
+      },
+      "audio": {
+        "n": 0,
+        "h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 503
+      },
+      "returnedToListen": true
+    },
+    {
+      "device": "iPhone SE",
+      "id": "marko-3",
+      "clip": "rich-marko-tired-01",
+      "expected": "r5",
+      "pixels": [
+        720,
+        1280
+      ],
+      "video": {
+        "n": 142814,
+        "h": "07173ff65d70b86cfaf94a2d458674a13b0f56ae7fb08e8129d7065e6b7201bb",
+        "status": 200
+      },
+      "audio": {
+        "n": 0,
+        "h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 503
+      },
+      "returnedToListen": true
+    }
+  ]
+}

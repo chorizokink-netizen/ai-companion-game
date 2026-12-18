@@ -15,6 +15,7 @@ import {captionsOn,isCallMuted,readCallOutput,saveCallOutput} from '../../src/ca
 import {embeddedGame} from './game-embed.js';
 import {orderedVideoSelfies,readVideoHandheld,videoHandheldKey,videoSelfieFiles,videoSelfieMaxBytes} from '../../src/call-video-handheld.js';
 import {callVideoStorage} from '../../src/call-video-mode.js';
+import {verifiedV3Meta,readVerifiedV3Speech,verifiedV3Clip} from './verified-v3-speech.js';
 
 const $=id=>document.getElementById(id);
 const base=new URL('./',location.href);
@@ -24,6 +25,7 @@ const names=id=>(id.startsWith('mira')?'Міра':'Марко')+(game.enabled?''
 const poster=id=>new URL('portraits/'+id+'.webp',base).href;
 const storageKey='tykho-preview:neural-media-graded-r5:'+base.pathname;
 const mediaBase=new URL('./media-r5/',base);
+const verifiedV3Release=typeof __VERIFIED_V3_RELEASE__==='undefined'?null:__VERIFIED_V3_RELEASE__;
 let session,pair,pendingPairCode,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
 const ntext=text=>text.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const micLabels={off:'Мікрофон вимкнено',starting:'Браузер запитує доступ до мікрофона…',listening:'Мікрофон увімкнено · українська',denied:'Немає доступу до мікрофона. Дозволь його в браузері або натисни «Написати».',unsupported:'Цей браузер не підтримує голосове розпізнавання. Натисни «Написати».',unavailable:'Голосове розпізнавання недоступне. Спробуй ще раз або натисни «Написати».'};
@@ -137,9 +139,9 @@ async function warmSelfies(s){
     await cached(selfieUrl(file),{signal:s.abort.signal}).catch(()=>{});
   }
 }
-function clipReady(s,clip){
+function clipReady(s,clip,signal){
   if(!s.blobs.has(clip.url)){
-    const task=cached(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256}).then(r=>r.blob()).then(blob=>{
+    const task=cached(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal}).then(r=>r.blob()).then(blob=>{
       if(s.abort.signal.aborted)throw Error('Call ended');
       return {...clip,url:URL.createObjectURL(blob)};
     }).catch(error=>{s.blobs.delete(clip.url);throw error});
@@ -152,9 +154,9 @@ function decodeAudio(raw){
   let limit;
   return Promise.race([voiceContext().decodeAudioData(raw),new Promise((_,reject)=>{limit=setTimeout(()=>reject(Error('Audio decode timeout')),2200);})]).finally(()=>clearTimeout(limit));
 }
-function audioReady(s,clip){
+function audioReady(s,clip,signal){
   if(!s.audio.has(clip.url)){
-    s.audio.set(clip.url,cached(audioURL(clip)).then(r=>r.arrayBuffer()).then(decodeAudio)
+    s.audio.set(clip.url,cached(clip.audio?.url??audioURL(clip),{...clip.audio,signal}).then(r=>r.arrayBuffer()).then(decodeAudio)
       .catch(error=>{s.audio.delete(clip.url);throw error}));
   }
   return s.audio.get(clip.url);
@@ -252,17 +254,21 @@ function setMute(muted){
   syncOutput(muted);
 }
 async function localSay(s,phrase){
-  const [clip,audio]=await Promise.all([clipReady(s,phrase),audioReady(s,phrase)]);
-  let voice;
+  const signal=phrase.revision==='v3'?AbortSignal.any([s.abort.signal,AbortSignal.timeout(1800)]):undefined;
+  const [clip,audio]=await Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
+  let voice,started=false;
   const ok=await display(s,clip,{onStart(video){
     if(session!==s)return;
     stream.dataset.ready='false';
     const level=voiceLevel(s);video.playbackRate=level.rateScale;
     voice=startNeuralVoice(audio,{...level,onLevel:set=>{s.gain=set;}});
     $('call').dataset.audio=voice&&!modeMuted?'playing':'muted';
-    $('call').dataset.reply='cached';caption(phrase.text);
+    $('call').dataset.speechRevision=phrase.revision??'r5';
+    $('call').dataset.reply='cached';started=true;caption(phrase.text);
   }});
-  voice?.cancel();s.gain=null;return ok;
+  voice?.cancel();s.gain=null;
+  // Do not play a fallback a second time after audible speech already began.
+  return ok||(phrase.revision==='v3'&&started);
 }
 async function startPeer(s){
   if(!pair||s.peer||s.connecting||session!==s)return;
@@ -334,6 +340,7 @@ async function speak(s,result){
   const text=result?.text;
   if(s.playing||session!==s||!text)return;
   s.playing=true;$('say').querySelector('button').disabled=true;
+  delete $('call').dataset.speechRevision;
   const choosePack=data=>selectPreviewDialogueClip(data,text)?.clip;
   const mood=result.reaction?.mood;
   const reaction=result.intent==='goodbye'?'farewell':mood==='happy'?'smile':mood==='sad'?'empathy':null;
@@ -345,6 +352,18 @@ async function speak(s,result){
     }
     const hit=choosePack(s.data);
     if(hit){
+      const v3=verifiedV3Clip(s.v3Speech,hit);
+      if(v3){
+        try{if(await localSay(s,v3))return;}catch{}
+        finally{
+          // Keep the checked disk-cache pair for offline use, not a second
+          // set of live video blobs and decoded buffers for the whole call.
+          const pending=s.blobs.get(v3.url);
+          s.blobs.delete(v3.url);s.audio.delete(v3.url);
+          void pending?.then(v=>URL.revokeObjectURL(v.url),()=>{});
+        }
+        if(session!==s||s.abort.signal.aborted)return;
+      }
       try{if(await localSay(s,hit))return;}catch{}
       if(s.data?.version>1){
         try{
@@ -393,7 +412,7 @@ function stop(){
   stream.dataset.ready='false';stream.pause();stream.srcObject=null;
   delete $('call').dataset.motionSource;
   delete $('call').dataset.cache;delete $('call').dataset.firstFrame;delete $('call').dataset.clip;delete $('call').dataset.audio;
-  for(const key of ['pack','packVersion','reply','voiceCache','thinkStarted','voiceStarted'])delete $('call').dataset[key];
+  for(const key of ['pack','packVersion','reply','voiceCache','thinkStarted','voiceStarted','speechRevision'])delete $('call').dataset[key];
   $('mouth-motion').hidden=true;caption('');
 }
 function gameFallback(s){
@@ -441,6 +460,16 @@ function choose(id){
   s.ready=loadFallbackPack(s,preferred).then(data=>{
     if(session!==s)return;
     setPack(s,data);
+    // Keep cold connection and visible states on R5; start optional metadata
+    // only after the actual first frame. The warmed legacy pairs still cover
+    // the whole call if V3 is unavailable or the network is slow.
+    const meta=game.enabled&&data.version===4&&verifiedV3Meta(verifiedV3Release,s.id,base);
+    if(meta)void s.firstFrame.then(async()=>{
+      if(session!==s||s.data!==data||s.abort.signal.aborted)return;
+      const response=await cached(meta.url,{...meta,signal:s.abort.signal});
+      const speech=readVerifiedV3Speech(await response.json(),s.id,meta.url);
+      if(session===s&&s.data===data&&!s.abort.signal.aborted)s.v3Speech=speech;
+    }).catch(()=>{});
     cacheSelected(s,data,data.phrases.find(x=>x.id===(s.night?'intro-night':'intro-day')));
     return data;
   }).catch(()=>{if(session===s){status('Пакет ще не завантажився');gameFallback(s);}});
