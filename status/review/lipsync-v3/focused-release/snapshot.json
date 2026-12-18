@@ -1,0 +1,497 @@
+{
+  "checkedUtc": "2026-12-18T15:47:36.995422+00:00",
+  "status": "Independent full-corpus score; release bytes require separate proof",
+  "baselineAuditSha256": "01afabb202eeb15006cd37c841877c337ba4c99348c5086505455123265e0973",
+  "physicalClips": 318,
+  "frozenEvents": 3480,
+  "clipsWithoutScoredEvents": [
+    [
+      "mira-1",
+      "no"
+    ],
+    [
+      "mira-2",
+      "no"
+    ],
+    [
+      "mira-3",
+      "no"
+    ],
+    [
+      "marko-1",
+      "no"
+    ],
+    [
+      "marko-2",
+      "no"
+    ],
+    [
+      "marko-3",
+      "no"
+    ]
+  ],
+  "cutoffRule": "64 scoreable rows = ceil(20% of 318); exact ascending match/event ratio; descending missed events, descending event count, then portrait and clip ID",
+  "bottom64": [
+    {
+      "portraitId": "marko-3",
+      "id": "listening",
+      "rank": 1,
+      "before": 0,
+      "events": 4
+    },
+    {
+      "portraitId": "marko-1",
+      "id": "thank-you",
+      "rank": 2,
+      "before": 0,
+      "events": 3
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "great",
+      "rank": 3,
+      "before": 0,
+      "events": 3
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "thank-you",
+      "rank": 4,
+      "before": 0,
+      "events": 3
+    },
+    {
+      "portraitId": "mira-2",
+      "id": "great",
+      "rank": 5,
+      "before": 0,
+      "events": 3
+    },
+    {
+      "portraitId": "marko-1",
+      "id": "see-you",
+      "rank": 6,
+      "before": 0,
+      "events": 2
+    },
+    {
+      "portraitId": "marko-2",
+      "id": "hi",
+      "rank": 7,
+      "before": 0,
+      "events": 2
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "hi",
+      "rank": 8,
+      "before": 0,
+      "events": 2
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "okay",
+      "rank": 9,
+      "before": 0,
+      "events": 2
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "see-you",
+      "rank": 10,
+      "before": 0,
+      "events": 2
+    },
+    {
+      "portraitId": "mira-2",
+      "id": "aha",
+      "rank": 11,
+      "before": 0,
+      "events": 2
+    },
+    {
+      "portraitId": "mira-3",
+      "id": "hi",
+      "rank": 12,
+      "before": 0,
+      "events": 2
+    },
+    {
+      "portraitId": "marko-1",
+      "id": "hello",
+      "rank": 13,
+      "before": 0,
+      "events": 1
+    },
+    {
+      "portraitId": "marko-2",
+      "id": "how-are-you",
+      "rank": 14,
+      "before": 0,
+      "events": 1
+    },
+    {
+      "portraitId": "marko-2",
+      "id": "of-course",
+      "rank": 15,
+      "before": 0,
+      "events": 1
+    },
+    {
+      "portraitId": "marko-2",
+      "id": "yes",
+      "rank": 16,
+      "before": 0,
+      "events": 1
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "how-are-you",
+      "rank": 17,
+      "before": 0,
+      "events": 1
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "of-course",
+      "rank": 18,
+      "before": 0,
+      "events": 1
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "yes",
+      "rank": 19,
+      "before": 0,
+      "events": 1
+    },
+    {
+      "portraitId": "mira-1",
+      "id": "of-course",
+      "rank": 20,
+      "before": 0,
+      "events": 1
+    },
+    {
+      "portraitId": "mira-2",
+      "id": "hello",
+      "rank": 21,
+      "before": 0,
+      "events": 1
+    },
+    {
+      "portraitId": "mira-2",
+      "id": "how-are-you",
+      "rank": 22,
+      "before": 0,
+      "events": 1
+    },
+    {
+      "portraitId": "mira-2",
+      "id": "of-course",
+      "rank": 23,
+      "before": 0,
+      "events": 1
+    },
+    {
+      "portraitId": "mira-3",
+      "id": "hello",
+      "rank": 24,
+      "before": 0,
+      "events": 1
+    },
+    {
+      "portraitId": "marko-2",
+      "id": "intro-night",
+      "rank": 25,
+      "before": 1,
+      "events": 10
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "rich-marko-joy-01",
+      "rank": 26,
+      "before": 3,
+      "events": 19
+    },
+    {
+      "portraitId": "mira-2",
+      "id": "together",
+      "rank": 27,
+      "before": 2,
+      "events": 8
+    },
+    {
+      "portraitId": "marko-1",
+      "id": "how-day",
+      "rank": 28,
+      "before": 1,
+      "events": 4
+    },
+    {
+      "portraitId": "marko-2",
+      "id": "listening",
+      "rank": 29,
+      "before": 1,
+      "events": 4
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "good-night",
+      "rank": 30,
+      "before": 1,
+      "events": 4
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "how-day",
+      "rank": 31,
+      "before": 1,
+      "events": 4
+    },
+    {
+      "portraitId": "mira-2",
+      "id": "good-night",
+      "rank": 32,
+      "before": 1,
+      "events": 4
+    },
+    {
+      "portraitId": "mira-2",
+      "id": "listening",
+      "rank": 33,
+      "before": 1,
+      "events": 4
+    },
+    {
+      "portraitId": "mira-3",
+      "id": "how-day",
+      "rank": 34,
+      "before": 1,
+      "events": 4
+    },
+    {
+      "portraitId": "marko-2",
+      "id": "rich-marko-relationships-01",
+      "rank": 35,
+      "before": 6,
+      "events": 23
+    },
+    {
+      "portraitId": "marko-2",
+      "id": "rich-marko-loneliness-03",
+      "rank": 36,
+      "before": 3,
+      "events": 11
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "rich-marko-joy-02",
+      "rank": 37,
+      "before": 4,
+      "events": 14
+    },
+    {
+      "portraitId": "mira-3",
+      "id": "rich-mira-joy-01",
+      "rank": 38,
+      "before": 4,
+      "events": 14
+    },
+    {
+      "portraitId": "marko-2",
+      "id": "rich-marko-joke-02",
+      "rank": 39,
+      "before": 7,
+      "events": 24
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "intro-night",
+      "rank": 40,
+      "before": 3,
+      "events": 10
+    },
+    {
+      "portraitId": "mira-3",
+      "id": "rich-mira-joke-01",
+      "rank": 41,
+      "before": 6,
+      "events": 18
+    },
+    {
+      "portraitId": "marko-2",
+      "id": "intro-day",
+      "rank": 42,
+      "before": 3,
+      "events": 9
+    },
+    {
+      "portraitId": "mira-2",
+      "id": "rich-mira-general-01",
+      "rank": 43,
+      "before": 2,
+      "events": 6
+    },
+    {
+      "portraitId": "mira-3",
+      "id": "intro-day",
+      "rank": 44,
+      "before": 2,
+      "events": 6
+    },
+    {
+      "portraitId": "marko-1",
+      "id": "bye",
+      "rank": 45,
+      "before": 1,
+      "events": 3
+    },
+    {
+      "portraitId": "marko-1",
+      "id": "great",
+      "rank": 46,
+      "before": 1,
+      "events": 3
+    },
+    {
+      "portraitId": "marko-1",
+      "id": "sorry",
+      "rank": 47,
+      "before": 1,
+      "events": 3
+    },
+    {
+      "portraitId": "marko-2",
+      "id": "sorry",
+      "rank": 48,
+      "before": 1,
+      "events": 3
+    },
+    {
+      "portraitId": "marko-2",
+      "id": "thank-you",
+      "rank": 49,
+      "before": 1,
+      "events": 3
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "sorry",
+      "rank": 50,
+      "before": 1,
+      "events": 3
+    },
+    {
+      "portraitId": "mira-1",
+      "id": "thank-you",
+      "rank": 51,
+      "before": 1,
+      "events": 3
+    },
+    {
+      "portraitId": "mira-3",
+      "id": "sorry",
+      "rank": 52,
+      "before": 1,
+      "events": 3
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "rich-marko-persona-01",
+      "rank": 53,
+      "before": 8,
+      "events": 23
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "rich-marko-relationships-01",
+      "rank": 54,
+      "before": 8,
+      "events": 23
+    },
+    {
+      "portraitId": "mira-2",
+      "id": "rich-mira-persona-01",
+      "rank": 55,
+      "before": 8,
+      "events": 23
+    },
+    {
+      "portraitId": "marko-1",
+      "id": "rich-marko-work-02",
+      "rank": 56,
+      "before": 7,
+      "events": 20
+    },
+    {
+      "portraitId": "marko-2",
+      "id": "rich-marko-wellbeing-01",
+      "rank": 57,
+      "before": 5,
+      "events": 14
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "rich-marko-wellbeing-01",
+      "rank": 58,
+      "before": 5,
+      "events": 14
+    },
+    {
+      "portraitId": "mira-2",
+      "id": "rich-mira-food-02",
+      "rank": 59,
+      "before": 5,
+      "events": 14
+    },
+    {
+      "portraitId": "mira-2",
+      "id": "rich-mira-tired-02",
+      "rank": 60,
+      "before": 5,
+      "events": 14
+    },
+    {
+      "portraitId": "mira-2",
+      "id": "rich-mira-persona-02",
+      "rank": 61,
+      "before": 9,
+      "events": 24
+    },
+    {
+      "portraitId": "mira-2",
+      "id": "rich-mira-relationships-03",
+      "rank": 62,
+      "before": 6,
+      "events": 16
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "rich-marko-loneliness-01",
+      "rank": 63,
+      "before": 8,
+      "events": 21
+    },
+    {
+      "portraitId": "marko-3",
+      "id": "rich-marko-joke-01",
+      "rank": 64,
+      "before": 10,
+      "events": 26
+    }
+  ],
+  "baselineMatches": 1940,
+  "afterMatches": 2503,
+  "bottom64Rerendered": 64,
+  "bottom64Before": 145,
+  "bottom64After": 339,
+  "bottom64Events": 498,
+  "plannedAdditional": 1,
+  "trials": 156,
+  "controlledCoverage": {
+    "lead": 21,
+    "crop": 11,
+    "conditioning_gain": 6
+  }
+}
