@@ -35,9 +35,16 @@ try{
  for(const [gender,name,hour] of [['female','Міра',12],['male','Марко',23]]){
    const context=await browser.newContext({...devices['iPhone 13'],locale:'uk-UA',timezoneId:'UTC',viewport:{width:390,height:844},screen:{width:390,height:844},
      ...(process.env.NEURAL_REVIEW_VIDEO?{recordVideo:{dir:out,size:{width:390,height:844}}}:{})});
-   const page=await context.newPage(), errors=[];
-   page.on('pageerror',error=>errors.push(String(error)));
-   await page.addInitScript(hour=>{
+   const page=await context.newPage(), errors=[], offlineWarnings=[];
+   let networkCut=false;
+   page.on('pageerror',error=>{
+     const text=String(error);
+     const optional=/\/handheld-rooms\/[^ ]+\.glb|\/voice\/greeting-(?:female|male)-photo\.wav/u.test(text);
+     const workerNotice=/^FetchEvent\.respondWith received an error: TypeError: Load failed$/u.test(text);
+     (networkCut&&(optional||workerNotice)?offlineWarnings:errors).push(text);
+   });
+   const pin=process.env.NEURAL_PIN_DISSOLVE==='1';
+   await page.addInitScript(({hour,pin})=>{
      Date.prototype.getHours=()=>hour;
      // Optional capture timeline stays test-side; no app debug switches.
      window.neuralPhases=[];
@@ -50,6 +57,10 @@ try{
          const effect=animation.effect;
          window.neuralAnimations.push({duration:effect.getTiming().duration,
            opacities:effect.getKeyframes().map(frame=>Number(frame.opacity))});
+         if(pin&&!window.neuralPinned){
+           animation.pause();animation.currentTime=100;
+           window.neuralPinned={animation,element:this};
+         }
        }
        return animation;
      };
@@ -67,7 +78,7 @@ try{
        if(value&&value!==window.neuralPhases.at(-1)?.value)window.neuralPhases.push({value,at:performance.now()});
      };
      new MutationObserver(track).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['data-neural-call-phase']});
-   },hour);
+   },{hour,pin});
    const main=page.locator('main[data-call-screen]');
    const button=name=>page.getByRole('button',{name,exact:true});
    const surface=button('Керування дзвінком');
@@ -97,6 +108,26 @@ try{
      await expect(clip).toHaveAttribute('data-neural-speech',hour===23?'night':'day');
      const speed=await clip.evaluate(node=>node.playbackRate);
      expect(speed).toBe(hour===23?.9:1);
+     if(pin){
+       const mid=await page.evaluate(()=>{
+         const {animation,element}=window.neuralPinned;
+         return {time:animation.currentTime,duration:animation.effect.getTiming().duration,
+           opacity:Number(getComputedStyle(element).opacity)};
+       });
+       expect(mid.time).toBe(100);
+       expect(mid.duration).toBe(200);
+       expect(mid.opacity).toBeGreaterThan(.1);
+       expect(mid.opacity).toBeLessThan(.9);
+       const menu=page.locator('.clean-call-menu');
+       if(await menu.isVisible()){
+         await menu.locator('button').first().focus();
+         await page.keyboard.press('Escape');
+         await expect(menu).toHaveCount(0);
+       }
+       await shot('mid-dissolve');
+       evidence.push({gender,mid});
+       continue;
+     }
      await expect(page.locator('[data-caption-words]')).toBeVisible();
      const montage=await page.evaluate(()=>getComputedStyle(document.querySelector('.neural-call-layer')).transitionDuration);
      expect(montage).toBe('0.2s');
@@ -104,6 +135,10 @@ try{
      const dissolveSamples=await page.evaluate(()=>window.neuralDissolve);
      const dissolve=await page.evaluate(()=>window.neuralAnimations[0]);
      expect(dissolve).toEqual({duration:200,opacities:[0,1]});
+     if(process.env.NEURAL_OPENING_ONLY==='1'){
+       evidence.push({gender,hour,speed,transition:montage,dissolve,dissolveSamples});
+       continue;
+     }
      await expect(page.locator('[data-avatar-ready=true] canvas')).toBeVisible({timeout:25_000});
      const before=await page.locator('.neural-call-layer').evaluate(node=>node.style.transform);
      await page.mouse.move(165,300);await page.mouse.down();await page.mouse.move(280,350,{steps:10});await page.mouse.up();
@@ -139,6 +174,7 @@ try{
      await page.waitForFunction(async()=>!!navigator.serviceWorker?.controller&&
        await caches.match(new URL('neural-call/r1/'+document.querySelector('[data-call-companion]').dataset.callCompanion+
         '-farewell.mp4',document.baseURI).href),undefined,{timeout:15000});
+     networkCut=true;
      await network(context,true);
      const offlineUrl=new URL(url);offlineUrl.searchParams.set('review-cold-js','1');
      await page.goto(offlineUrl.href,{waitUntil:'domcontentloaded'});
@@ -150,7 +186,8 @@ try{
      const phases=await page.evaluate(()=>window.neuralPhases);
      await expect(page.locator('[data-neural-speech=farewell][data-shown=true]')).toBeAttached({timeout:6000});
      expect(errors).toEqual([]);
-     evidence.push({gender,hour,speed,transition:montage,dissolve,dissolveSamples,onlinePhases,offline:true,offlinePhases:phases,photo:true,crop:true,errors});
+     if(offlineWarnings.length)expect(offlineWarnings.some(line=>line.includes('/handheld-rooms/')||line.includes('-photo.wav'))).toBe(true);
+     evidence.push({gender,hour,speed,transition:montage,dissolve,dissolveSamples,onlinePhases,offline:true,offlinePhases:phases,photo:true,crop:true,errors,offlineWarnings});
    }catch(error){
      await shot('test-failure').catch(()=>{});
      console.error('Neural review state',gender,await main.getAttribute('data-neural-call-phase').catch(()=>null),

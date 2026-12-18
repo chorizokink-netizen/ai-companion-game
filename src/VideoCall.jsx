@@ -337,6 +337,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
          if(!clock){item.fail();return;}
        }
        item.started=true;
+       // Put the first playable frame into the compositor in this callback;
+       // React state still owns the clip lifetime and later fade-out.
+       video.dataset.shown='true';
        // Some WebKit builds play before the first style paint. An explicit
        // entry animation guarantees the previous face is under the dissolve.
        if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
