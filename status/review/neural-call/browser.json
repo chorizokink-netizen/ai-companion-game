@@ -1,0 +1,171 @@
+{
+  "browser": "Linux WPE WebKit / Playwright iPhone 13 profile",
+  "hardware": false,
+  "evidence": [
+    {
+      "gender": "female",
+      "hour": 12,
+      "speed": 1,
+      "transition": "0.2s",
+      "dissolve": {
+        "duration": 200,
+        "opacities": [
+          0,
+          1
+        ]
+      },
+      "dissolveSamples": [
+        {
+          "at": 2419,
+          "opacity": 0.12392
+        }
+      ],
+      "onlinePhases": [
+        {
+          "value": "3d",
+          "at": 666
+        },
+        {
+          "value": "listen",
+          "at": 841
+        },
+        {
+          "value": "speak",
+          "at": 2487
+        },
+        {
+          "value": "listen",
+          "at": 5153.000000000001
+        },
+        {
+          "value": "think",
+          "at": 6808
+        },
+        {
+          "value": "3d",
+          "at": 7623
+        },
+        {
+          "value": "think",
+          "at": 7978
+        },
+        {
+          "value": "listen",
+          "at": 8169.000000000001
+        },
+        {
+          "value": "3d",
+          "at": 8877
+        }
+      ],
+      "offline": true,
+      "offlinePhases": [
+        {
+          "value": "3d",
+          "at": 123
+        },
+        {
+          "value": "listen",
+          "at": 341
+        },
+        {
+          "value": "speak",
+          "at": 1184
+        },
+        {
+          "value": "listen",
+          "at": 3918
+        },
+        {
+          "value": "off",
+          "at": 4789
+        }
+      ],
+      "photo": true,
+      "crop": true,
+      "errors": [],
+      "offlineWarnings": [
+        "Fetch API cannot load http: /127.0.0.1:4173/ai-companion-game/voice/greeting-female-photo.wav due to access control checks."
+      ]
+    },
+    {
+      "gender": "male",
+      "hour": 23,
+      "speed": 0.9,
+      "transition": "0.2s",
+      "dissolve": {
+        "duration": 200,
+        "opacities": [
+          0,
+          1
+        ]
+      },
+      "dissolveSamples": [],
+      "onlinePhases": [
+        {
+          "value": "3d",
+          "at": 718
+        },
+        {
+          "value": "listen",
+          "at": 1392.0000000000002
+        },
+        {
+          "value": "speak",
+          "at": 3578.0000000000005
+        },
+        {
+          "value": "listen",
+          "at": 8699
+        },
+        {
+          "value": "think",
+          "at": 9455
+        },
+        {
+          "value": "3d",
+          "at": 10271
+        },
+        {
+          "value": "think",
+          "at": 10649
+        },
+        {
+          "value": "listen",
+          "at": 10823
+        },
+        {
+          "value": "3d",
+          "at": 11722
+        }
+      ],
+      "offline": true,
+      "offlinePhases": [
+        {
+          "value": "3d",
+          "at": 284.00000000000006
+        },
+        {
+          "value": "listen",
+          "at": 653
+        },
+        {
+          "value": "speak",
+          "at": 1437
+        },
+        {
+          "value": "listen",
+          "at": 6778.000000000001
+        },
+        {
+          "value": "off",
+          "at": 7926
+        }
+      ],
+      "photo": true,
+      "crop": true,
+      "errors": [],
+      "offlineWarnings": []
+    }
+  ]
+}

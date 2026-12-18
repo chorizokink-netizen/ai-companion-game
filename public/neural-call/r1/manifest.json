@@ -1,0 +1,128 @@
+{
+  "female-listen.mp4": {
+    "bytes": 241486,
+    "sha256": "4a17a9d5004693ae0e2dd115a8b6c872c028a80d890a6084a07edb73ce91d131",
+    "seconds": 10.52,
+    "seamMeanLumaDelta": 0.7413,
+    "maxAdjacentMeanLumaDelta": 4.8268
+  },
+  "female-think.mp4": {
+    "bytes": 89862,
+    "sha256": "d941dc27a6088de84fee4280af9f620120076feb3ccb3169c6118fd84473eda9",
+    "seconds": 2.44,
+    "seamMeanLumaDelta": 0.7941,
+    "maxAdjacentMeanLumaDelta": 2.4668
+  },
+  "female-day.mp4": {
+    "bytes": 71860,
+    "sha256": "2d333421ce813b6582a7f0ff0146744e2088a692260abeba8ce68c36ce1f8212",
+    "seconds": 2.76,
+    "voiceSeconds": 2.720998,
+    "voiceSha256": "ac1025c7e4dbbc6c152407dc968f51bc2c15cacb8d40ccef03e3ac4ac77ae96a"
+  },
+  "female-night.mp4": {
+    "bytes": 84660,
+    "sha256": "ff8e6aa42f66771aae45f8c41f79e953cbd72cea8c809f028ec2c57ae7829890",
+    "seconds": 3.04,
+    "voiceSeconds": 3.002902,
+    "voiceSha256": "05e296023c27f716985163ae5d0c4588378a50880de26edd3c4f5e12deca44c2"
+  },
+  "female-hello.mp4": {
+    "bytes": 27009,
+    "sha256": "4110a172a36dc427deed1ed2d0ca8db5a5765a44da84722e256caaaa224bfe40",
+    "seconds": 0.64,
+    "voiceSeconds": 0.603719,
+    "voiceSha256": "3094ac8ee607a6ca81e33ea5c1d8219b2b70ab804149c19edc5f802254293df6"
+  },
+  "female-aha.mp4": {
+    "bytes": 26190,
+    "sha256": "ce48acaf19c27b3e977f06230abfc1ef273bb08a1818d1dbfc87ae9cb0bdd5de",
+    "seconds": 0.56,
+    "voiceSeconds": 0.534059,
+    "voiceSha256": "bb3f019c78dffa1c26183112e1bce6813bfebf18b844d080bc4e8353e1e0a43b"
+  },
+  "female-understand.mp4": {
+    "bytes": 28437,
+    "sha256": "473054f8931a62c11c8338eb55af245a2c42d159959210eb5b136e0990bdd099",
+    "seconds": 0.84,
+    "voiceSeconds": 0.812698,
+    "voiceSha256": "728583942ce20c15543376f46ea3551350b5ef3cf70f16403199277db6b37bc8"
+  },
+  "female-bye.mp4": {
+    "bytes": 39191,
+    "sha256": "fe8310c7803302e07344c5db46a3d9402a4fc360ad994625f2e365c76fa55703",
+    "seconds": 1.24,
+    "voiceSeconds": 1.219048,
+    "voiceSha256": "3eddf071f7d40fd6266bb04a00bf6db34cdb40ec114500b043d9d8f7b7bc1f96"
+  },
+  "female-farewell.mp4": {
+    "bytes": 55747,
+    "sha256": "b2d21207498efe98d76b1980f06dd83673fd4f84be0ac4c2fa512ddea9aa1cec",
+    "seconds": 2.2,
+    "voiceSeconds": 2.171066,
+    "voiceSha256": "4c98c8c7f2b54ebbd2997c63328dfedcea6b8030cd206044a8509cd4a47ebd90"
+  },
+  "male-listen.mp4": {
+    "bytes": 304629,
+    "sha256": "3f4df43477127a2ad5d9991439113fcfe2cdecb250a485909583aff0b0bffefb",
+    "seconds": 10.52,
+    "seamMeanLumaDelta": 0.7205,
+    "maxAdjacentMeanLumaDelta": 6.2693
+  },
+  "male-think.mp4": {
+    "bytes": 103627,
+    "sha256": "f1b86565c73641d9eb006b476ff46deedf0db17a8b4c58ffb70fa61a296bcad5",
+    "seconds": 2.44,
+    "seamMeanLumaDelta": 0.9431,
+    "maxAdjacentMeanLumaDelta": 2.3179
+  },
+  "male-day.mp4": {
+    "bytes": 148938,
+    "sha256": "937f56594ff4fdbf9f1a2e2f8328313bbf9407dd3a6b109ed64ffa1daa4823ef",
+    "seconds": 4.04,
+    "voiceSeconds": 4.0361,
+    "voiceSha256": "a1235ff46e4ca85c663636e3d631333ab078b921389e1fb2ad77fde6ac1f76a6"
+  },
+  "male-night.mp4": {
+    "bytes": 161665,
+    "sha256": "1a3d04d664ad1b2fc8106675549f425bf8d7cc74970bfb0cc8436fd85a8916d7",
+    "seconds": 4.64,
+    "voiceSeconds": 4.604989,
+    "voiceSha256": "273d05c3a71127b160d7f8d99502a9fb9f948f2acbe30f703e455909bc13fcd8"
+  },
+  "male-hello.mp4": {
+    "bytes": 36137,
+    "sha256": "91a97af8534cf1413661cba4e4a1c3b4afae2e0568a5ec74ffc9f0534adc2282",
+    "seconds": 0.76,
+    "voiceSeconds": 0.742812,
+    "voiceSha256": "e09a97194f64d80a7eecbc6e4a3c1f869a622a6afcc05ef0197399de70581e02"
+  },
+  "male-aha.mp4": {
+    "bytes": 38980,
+    "sha256": "9313777a720e6ba41e0263b28edb3ed6df0ad4bfe8a8000469c67181e4bd7d30",
+    "seconds": 0.84,
+    "voiceSeconds": 0.824308,
+    "voiceSha256": "1cfb83daf7a214bbfe7dd4d21e20da13cb8079a31d05295b4cc4532210ee6c91"
+  },
+  "male-understand.mp4": {
+    "bytes": 48435,
+    "sha256": "e84a5505c4393f783da5bf1e9b483ab129996bcb90d4769e17025914f1fa765d",
+    "seconds": 1.28,
+    "voiceSeconds": 1.265488,
+    "voiceSha256": "12d98c79913c2416f2d7a59bf085b441a5f097e176c17a0bb97f7fcd526659e2"
+  },
+  "male-bye.mp4": {
+    "bytes": 63452,
+    "sha256": "88b15bd6ed1168b6aeeb63c64aefad7d6dff3da09b949d4277d0770b3e806044",
+    "seconds": 1.56,
+    "voiceSeconds": 1.544127,
+    "voiceSha256": "055232033ce2c7548cbce7e37eb71f42ce121066f112334598b440c5da5c627b"
+  },
+  "male-farewell.mp4": {
+    "bytes": 88460,
+    "sha256": "8e65359daeae15d59a127673f995fc72aee64479fba072c3a076e5a251e0e002",
+    "seconds": 2.52,
+    "voiceSeconds": 2.507755,
+    "voiceSha256": "9a7f67412067b0f359f90e31cb0957b0024422f933e6db59bbf08e7eed37da06"
+  }
+}
