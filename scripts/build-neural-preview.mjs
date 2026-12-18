@@ -8,11 +8,23 @@ const exec=promisify(execFile), digest=data=>createHash('sha256').update(data).d
 const output=resolve(process.argv[2]??'dist/preview/neural');
 await mkdir(join(output,'portraits'),{recursive:true});
 await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,define:{'import.meta.env.BASE_URL':'"./"'},outfile:join(output,'preview.js')});
-const shell=['index.html','preview.css','preview.js'];
-for(const name of shell.slice(0,2))await cp('preview/neural/'+name,join(output,name));
+await build({entryPoints:['src/ai/local-piper.worker.js'],bundle:true,format:'esm',target:'safari17',minify:true,outfile:join(output,'local-piper.worker.js')});
+const shell=['index.html','preview.css','preview.js','local-piper.worker.js'];
+await cp('preview/neural/index.html',join(output,'index.html'));
+const css=await Promise.all(['preview/neural/preview.css','src/call-photos.css','preview/neural/photos-v3.css'].map(f=>readFile(f,'utf8')));
+await writeFile(join(output,'preview.css'),css.join('\n'));
+await cp('public/photos-v2',join(output,'photos-v2'),{recursive:true});
+shell.push(...['book','cup','dinner','guitar','window'].map(name=>'photos-v2/'+name+'.webp'));
+await cp('public/voice',join(output,'voice'),{recursive:true,filter:f=>!f.endsWith('uk_UA-ukrainian_tts-medium.onnx')});
 const tasks=[],packs=[];
 const media=(...args)=>exec('ffmpeg',['-hide_banner','-loglevel','error','-y','-threads','2','-filter_threads','1',...args],{maxBuffer:1_000_000});
 const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+const existingMedia=process.env.NEURAL_PREVIEW_REUSE_MEDIA;
+if(existingMedia){
+ await cp(join(existingMedia,'media-r2'),join(output,'media-r2'),{recursive:true});
+ await cp(join(existingMedia,'portraits'),join(output,'portraits'),{recursive:true});
+ shell.push(...ids.map(id=>'portraits/'+id+'.webp'));
+}else{
 for(const version of [1,2])for(const id of ids){
  const root=join('public','neural-packs','v'+version,id);
  const dir=join(output,'media-r2','neural-packs','v'+version,id);
@@ -54,6 +66,7 @@ for(const {manifest,clips,dir,id} of packs){
    await media('-i',join(dir,manifest.assets.listen.file),'-frames:v','1','-vf','scale=360:640','-c:v','libwebp','-quality','85',join(output,poster));
    shell.push(poster);
  }
+}
 }
 const hash=createHash('sha256');
 for(const name of shell)hash.update(await readFile(join(output,name)));

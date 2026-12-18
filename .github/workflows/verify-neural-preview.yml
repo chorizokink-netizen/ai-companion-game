@@ -24,7 +24,9 @@ jobs:
           command -v ffmpeg || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
           node scripts/build-neural-preview.mjs
       - name: Run unit tests
-        run: node --test
+        run: |
+          node --test
+          node scripts/preview-missing-lines.mjs --check
       - name: Prepare WebKit
         run: |
           for f in /etc/apt/sources.list.d/microsoft-prod.{list,sources}; do
@@ -32,12 +34,14 @@ jobs:
           done
           npx playwright install --with-deps webkit
       - name: Verify iPhone 13 and SE profiles
-        run: node scripts/review-neural-preview.mjs
+        run: |
+          node scripts/review-neural-preview.mjs
+          node scripts/review-neural-preview-v3.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: neural-preview-webkit
-          path: status/review/neural-preview-v2/
+          path: status/review/neural-preview-v3/
       - uses: actions/upload-artifact@v4
         with:
           name: neural-preview-site

@@ -3,11 +3,11 @@ import path from 'node:path';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {devices,webkit,expect} from '@playwright/test';
 import sharp from 'sharp';
-const out=path.resolve(process.env.NEURAL_PREVIEW_REVIEW??'status/review/neural-preview-v2');
+const out=path.resolve(process.env.NEURAL_PREVIEW_REVIEW??'status/review/neural-preview-v3');
 await mkdir(out,{recursive:true});
 const prefix='/ai-companion-game/';
 const root=path.resolve(process.env.NEURAL_PREVIEW_DIST??'dist');
-const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.mp4':'video/mp4','.m4a':'audio/mp4','.wasm':'application/wasm'};
+const types={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.wasm':'application/wasm','.wav':'audio/wav','.onnx':'application/octet-stream','.css':'text/css','.json':'application/json','.webp':'image/webp','.mp4':'video/mp4','.m4a':'audio/mp4','.wasm':'application/wasm'};
 let cut=false,cuts=0,blockHD=false;
 const server=http.createServer(async(req,res)=>{
   if(cut){cuts++;res.destroy();return;}
@@ -119,9 +119,20 @@ try{
       const fixture=await page.evaluate(()=>window.micFixture.info());
       expect(fixture.lang).toBe('uk-UA');expect(fixture.continuous).toBe(true);
       await page.waitForTimeout(380);
-      await page.evaluate(()=>window.micFixture.say('Дякую'));
-      await expect(page.locator('#caption')).toHaveText('Будь ласка.');
-      await expect(screen).toHaveAttribute('data-clip','please');
+      await page.evaluate(()=>window.micFixture.say('Мене звати Павло'));
+      await expect(screen).toHaveAttribute('data-reply','piper',{timeout:15000});
+      await expect(page.locator('#caption')).toContainText('Павле',{timeout:35000});
+      await expect(screen).toHaveAttribute('data-audio','playing',{timeout:15000});
+      const timing=await screen.evaluate(el=>({think:Number(el.dataset.thinkStarted),voice:Number(el.dataset.voiceStarted)}));
+      expect(timing.voice-timing.think).toBeGreaterThanOrEqual(490);
+      result.at(-1).thinkToPiperMs=Math.round(timing.voice-timing.think);
+      await page.waitForFunction(()=>!document.querySelector('#mouth-motion').hidden);
+      await expect(screen).toHaveAttribute('data-audio','idle',{timeout:15000});
+      // Clear this fixture name to keep the cached-intro assertions independent.
+      await page.locator('#surface').click();
+      await page.getByRole('button',{name:'Пам’ять',exact:true}).click();
+      await page.getByRole('button',{name:'Очистити пам’ять'}).click();
+      await page.getByRole('button',{name:'Готово'}).click();
       await expect(page.locator('#controls')).toBeHidden();
       await page.locator('#surface').click();
       await expect(page.locator('#controls')).toBeVisible();

@@ -9,3 +9,5 @@
 #call:has(#say:not([hidden])) #caption{bottom:max(80px,calc(env(safe-area-inset-bottom) + 64px))}
 
 #stream{filter:contrast(1.05) saturate(1.07)}
+
+#mouth-motion{position:absolute;z-index:3;pointer-events:none}#memory-panel input[type=checkbox]{width:auto;margin:8px;min-height:auto;accent-color:#66ad83}#controls .bottom .row{flex-wrap:wrap;justify-content:center}#memory-status:not(:empty){margin:.6rem 0}
