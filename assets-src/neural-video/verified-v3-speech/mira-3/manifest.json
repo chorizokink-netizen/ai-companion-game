@@ -137,8 +137,8 @@
     },
     {
       "file": "say-listening.mp4",
-      "bytes": 59827,
-      "sha256": "21a800e4a771913b48e6b0343c7abd3c08bf683f438149299cb5305d95f40fc9",
+      "bytes": 59620,
+      "sha256": "a8f834eb0994ee1c0caf17f8b298b6deb01e862a8830f45750e623a707172c75",
       "durationMs": 1440,
       "voiced": true,
       "id": "listening",
@@ -195,8 +195,8 @@
     },
     {
       "file": "say-please.mp4",
-      "bytes": 58652,
-      "sha256": "6c75ea3095fc574e381d36229615bcf3981ceda5af19bf8479f32e00b5c5c095",
+      "bytes": 58551,
+      "sha256": "6108ffea81872613da32f14c0b0d08130ac6df4494676ce2a2e3ffc0491a913b",
       "durationMs": 1440,
       "voiced": true,
       "id": "please",
@@ -708,8 +708,8 @@
       "mood": "neutral",
       "voiceStyle": "neutral",
       "gesture": "wave",
-      "bytes": 156091,
-      "sha256": "65b29595dc95ae63949955e04d622518d6d5654b4052fc01782969c7a02057fd",
+      "bytes": 156179,
+      "sha256": "6a0611efaabf4886deb09f32757d080e50d7bd00541a4a1bee3c8976abe04333",
       "durationMs": 3400,
       "voiced": true
     },

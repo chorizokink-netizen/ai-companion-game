@@ -71,8 +71,8 @@
     },
     {
       "file": "say-hi.mp4",
-      "bytes": 58138,
-      "sha256": "61bb5326fbb446e9a84010b40dab3ef5bd96c87ff1a7fe8aaf2dc055cc276f7a",
+      "bytes": 58284,
+      "sha256": "bd8f75d83586064f88f237a980467fb46e1d601b685a718e1d23da5243c35f4f",
       "durationMs": 1200,
       "voiced": true,
       "id": "hi",
@@ -291,8 +291,8 @@
     },
     {
       "file": "say-hard-day.mp4",
-      "bytes": 73422,
-      "sha256": "742f5146bca8f17cee9fd742b8cd4bea1cd9ba5238e64f28015bc7ba55c3c002",
+      "bytes": 73270,
+      "sha256": "a00cd3125cd34de2f0749acd125e176a95f43f0908cf86f72c2da75a49180e4b",
       "durationMs": 1640,
       "voiced": true,
       "id": "hard-day",
@@ -306,8 +306,8 @@
     },
     {
       "file": "say-together.mp4",
-      "bytes": 78736,
-      "sha256": "0e32e1cc4e4275552ebbcee3b00495265362abac5d61307b773823764a272221",
+      "bytes": 78762,
+      "sha256": "0860e449651b5773384984e537575806e25b238d2be9d50546b89f66e94cb44c",
       "durationMs": 1920,
       "voiced": true,
       "id": "together",
@@ -748,8 +748,8 @@
       "mood": "happy",
       "voiceStyle": "happy",
       "gesture": "nod",
-      "bytes": 202952,
-      "sha256": "8f4a064240af36e7929e3f87b69891739b68d08b1a5a9003b5056f56ad3dfd3d",
+      "bytes": 203035,
+      "sha256": "378737ece5ca71ed91682d82cdf553d2786a97a4597c1fef5bb5791c9ce8163f",
       "durationMs": 4160,
       "voiced": true
     },
