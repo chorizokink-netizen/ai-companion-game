@@ -57,8 +57,8 @@
   "phrases": [
     {
       "file": "say-hello.mp4",
-      "bytes": 39726,
-      "sha256": "04caa57d9c017b4a21c0779dbb366b479dd8dae7dd502ff6a92f822dddac0215",
+      "bytes": 39656,
+      "sha256": "5103a74ced31d2ae856c89ba139f645620a44181dc691d16969909aaf8059dd3",
       "durationMs": 1240,
       "voiced": true,
       "id": "hello",

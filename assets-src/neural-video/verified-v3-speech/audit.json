@@ -1,6 +1,6 @@
 {
   "score": {
-    "matches": 2506,
+    "matches": 2510,
     "events": 3480,
     "releaseScorePass": true
   },
@@ -331,7 +331,7 @@
       }
     },
     "mira-2": {
-      "totalBytes": 10156131,
+      "totalBytes": 10156160,
       "manifestBytes": 26435,
       "silentStates": 6,
       "speech": {
@@ -350,7 +350,7 @@
         "aha": {
           "frames": 22,
           "wavePackets": 42,
-          "sha256": "d9d68b4e448adb2e6398b3b11311353fe3ed7eae451a4d4732b3b8110d2dc3c7",
+          "sha256": "5e0ec2c27833e06671a865c989497f1069eb251b184bd4e48a6036b762339250",
           "sidecarSha256": "c65132a5ed4d62309925a3594871d575e6da38bfed264a51e8f8d007d5848be3"
         },
         "yes": {
@@ -981,14 +981,14 @@
       }
     },
     "marko-1": {
-      "totalBytes": 11929028,
+      "totalBytes": 11928958,
       "manifestBytes": 27064,
       "silentStates": 6,
       "speech": {
         "hello": {
           "frames": 31,
           "wavePackets": 59,
-          "sha256": "04caa57d9c017b4a21c0779dbb366b479dd8dae7dd502ff6a92f822dddac0215",
+          "sha256": "5103a74ced31d2ae856c89ba139f645620a44181dc691d16969909aaf8059dd3",
           "sidecarSha256": "4c3c2166bf1a79e70180ca5126553302a7c67a86b1f7e6358a41127b724cc667"
         },
         "hi": {
@@ -1631,7 +1631,7 @@
       }
     },
     "marko-3": {
-      "totalBytes": 9951876,
+      "totalBytes": 9951920,
       "manifestBytes": 26885,
       "silentStates": 6,
       "speech": {
@@ -1746,7 +1746,7 @@
         "see-you": {
           "frames": 48,
           "wavePackets": 90,
-          "sha256": "ec523cf9af4183bb33376fb33606ade92222a3c3f4c273250155ad082300079b",
+          "sha256": "371a7f0e12f3364ac1a5dc1a07ab4b3ce105ddf3a2582ad16d7dbdc46a4ff9fc",
           "sidecarSha256": "d66395389c304d15c2088306beb1d276f170756346fca0350a61c19624857b23"
         },
         "bye": {
