@@ -1,9 +1,14 @@
+import {preferSystemVoice} from '../../src/ai/web-voice-preference.mjs';
 import {streamLocalPiper} from '../../src/ai/local-piper.js';
 import {voiceContext} from '../../src/ai/speech-level.js';
 import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
 import {createPreviewPiperLease} from '../../src/ai/piper-preview-lease.mjs';
 
 const callLeases=new WeakMap();
+export function releasePreviewVoice(signal){
+  const lease=signal&&callLeases.get(signal);
+  if(lease){callLeases.delete(signal);lease.dispose();}
+}
 function leaseFor(signal){
   if(!signal||signal.aborted)return null;
   let lease=callLeases.get(signal);
@@ -18,6 +23,7 @@ function leaseFor(signal){
 const files=['uk_UA-ukrainian_tts-medium-q8.onnx','uk_UA-ukrainian_tts-medium.onnx.json','ort-wasm-simd-threaded.wasm','ort-wasm-simd-threaded.mjs'];
 let readiness;
 export async function preparePreviewVoice(base,signal){
+  if(preferSystemVoice())return false;
   if(!readiness)readiness=(async()=>{
     const store=await caches.open('tykho-preview:voice-v3:'+base.pathname);
     await Promise.all(files.map(async file=>{
@@ -30,7 +36,7 @@ export async function preparePreviewVoice(base,signal){
     return true;
   })().catch(error=>{readiness=null;throw error;});
   await readiness;
-  if(signal?.aborted)return false;
+  if(signal?.aborted||preferSystemVoice())return false;
   leaseFor(signal)?.prepare(base.href);
   return true;
 }

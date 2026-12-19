@@ -170,3 +170,14 @@ test('v4 issues independent wire requests for starter and deferred downloads',as
  assert.equal(await prefetchNeuralPack('mira-1',{version:3,background:true,navigator:nav}),false);
  assert.deepEqual(messages,['NEURAL_PACK_PREFETCH_V4','NEURAL_PACK_PREFETCH_V4_BACKGROUND']);
 });
+
+test('accepts 540×960 only with the explicit builder-verified mobile v4 variant',()=>{
+ const mobile={...extendedData(),width:540,height:960};
+ assert.throws(()=>readNeuralManifest(mobile,'mira-1',path,4));
+ const pack=readNeuralManifest(mobile,'mira-1',path,4,0,'mobile-540');
+ assert.equal(pack.width,540);
+ assert.equal(pack.phrases[0].revision,'v3');
+ assert.equal(pack.phrases[0].mobile,true);
+ assert.throws(()=>readNeuralManifest({...mobile,width:720},'mira-1',path,4,0,'mobile-540'));
+ assert.throws(()=>readNeuralManifest(data(),'mira-1',path,1,0,'mobile-540'));
+});

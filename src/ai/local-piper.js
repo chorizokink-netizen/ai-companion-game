@@ -1,3 +1,4 @@
+import {preferSystemVoice} from './web-voice-preference.mjs';
 import {commonPiperKind,commonPiperPhrases} from './piper-chunks.mjs';
 import {normalizePiperUkrainian} from './piper-uk-text.mjs';
 import {choosePiperStyle,readPiperStyle} from './piper-style.mjs';
@@ -11,7 +12,7 @@ const jobs=new Map(), warmed=new Map(), greetingCache=new Map();
 const gender=companion=>companion==='male'?'male':'female';
 const baseUrl=()=>new URL(import.meta.env.BASE_URL,document.baseURI);
 export const hasLocalPiper=()=>typeof Worker==='function'&&typeof document!=='undefined'
-  &&!globalThis.window?.Capacitor?.isNativePlatform?.();
+  &&!globalThis.window?.Capacitor?.isNativePlatform?.()&&!preferSystemVoice();
 const cancelled=()=>new DOMException('Speech cancelled','AbortError');
 function voiceCacheName(base){
   try{

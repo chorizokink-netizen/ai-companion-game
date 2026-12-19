@@ -1,3 +1,4 @@
+import {mobileWebKit,qualityVoiceEnabled,setQualityVoice} from './ai/web-voice-preference.mjs';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {X} from 'lucide-react';
 import {videoFaces,callVideoMessage,callVideoStorage,syncVideoPause} from './call-video-mode.js';
@@ -15,6 +16,7 @@ export function CallVideoOptions({lang,prefs,enabled,gender,blocked,onMode,onFac
   const l=words(lang);
   const storage=callVideoStorage();
   const [handheld,setHandheld]=useState(()=>readVideoHandheld(storage));
+  const [qualityVoice,updateQualityVoice]=useState(()=>qualityVoiceEnabled());
   const missing=enabled&&!prefs.faces[gender];
   return <fieldset className="call-video-options" data-call-video-options>
     <legend>{l.mode}</legend>
@@ -34,6 +36,13 @@ export function CallVideoOptions({lang,prefs,enabled,gender,blocked,onMode,onFac
       }}/>
       {lang==='en'?'Handheld motion (video only)':'Рух камери з руки (лише відео)'}
     </label>
+    {mobileWebKit()&&<label className="call-video-handheld-option">
+      <input type="checkbox" data-call-quality-voice checked={qualityVoice} onChange={event=>{
+        const next=event.target.checked;setQualityVoice(window,next);updateQualityVoice(next);
+      }}/>
+      {lang==='en'?'High-quality voice (uses more memory)':lang==='pl'?'Głos wysokiej jakości (więcej pamięci)':'Якісний голос (більше пам’яті)'}
+    </label>}
+    {mobileWebKit()&&qualityVoice&&<small>{lang==='en'?'Uses a connected PC when available.':lang==='pl'?'Używa podłączonego komputera, gdy jest dostępny.':'Використовує під’єднаний ПК, коли він доступний.'}</small>}
     {missing&&<p role="status">{l.missing}</p>}
     {enabled&&blocked&&<><p role="status">{l.failed}</p><button className="call-video-retry" type="button" data-call-video-retry onClick={()=>onMode(true)}>{l.retry}</button></>}
   </fieldset>;
