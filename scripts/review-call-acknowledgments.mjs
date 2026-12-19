@@ -17,7 +17,8 @@ try{
  }
  browser=await webkit.launch();
  for(const [name,cast] of [['Міра','female'],['Марко','male']]){
-   const page=await browser.newPage({...devices['iPhone 13'],viewport:{width:390,height:844},locale:'uk-UA',timezoneId:'UTC'});
+   // This suite requires real local Piper; iPhone WebKit uses system speech.
+   const page=await browser.newPage({...devices['Desktop Safari'],viewport:{width:390,height:844},locale:'uk-UA',timezoneId:'UTC'});
    const errors=[],waves=new Set();
    page.on('pageerror',error=>errors.push(String(error)));
    page.on('response',response=>{if(/\/voice\/ack-.*\.wav$/.test(response.url())&&response.ok())waves.add(response.url())});
@@ -88,12 +89,12 @@ try{
    const surface=b('Керування дзвінком');
    const active=page.locator('main[data-call-screen=active]');
    await page.goto(site,{waitUntil:'domcontentloaded'});
-   await b('Мені є 18').tap();await b(name).tap();
+   await b('Мені є 18').click();await b(name).click();
    await expect(active).toHaveAttribute('data-call-connection','unset');
    await expect(active.locator('[data-avatar-ready=true] canvas')).toBeVisible({timeout:35000});
-   if(!await b('Увімкнути мікрофон').isVisible())await surface.tap();
-   await b('Увімкнути мікрофон').tap();
-   await b('Дозволити мікрофон').tap();
+   if(!await b('Увімкнути мікрофон').isVisible())await surface.click();
+   await b('Увімкнути мікрофон').click();
+   await b('Дозволити мікрофон').click();
    await expect(b('Вимкнути мікрофон')).toBeVisible();
    await expect.poll(()=>waves.size,{timeout:12000}).toBe(8);
    await page.waitForTimeout(350);
@@ -178,7 +179,7 @@ try{
        mainStarted:Math.round(row.mainStarted),overlap:Math.round(row.overlap)})),interruptMs:Math.round(cut)});
    await page.close();
  }
- const proof={site,profile:'Playwright WebKit iPhone 13 390×844',
+ const proof={site,profile:'Playwright Desktop Safari WebKit at 390×844',
    scope:'injected SpeechRecognition VAD/finals → scheduled real AudioBufferSource PCM at first 5 ms RMS > .015; clock movement verified; not device microphone/speaker or acoustic latency',results};
  if(process.env.CALL_ACK_OUT){
    await mkdir(process.env.CALL_ACK_OUT,{recursive:true});
