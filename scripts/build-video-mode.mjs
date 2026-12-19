@@ -6,6 +6,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {buildVideoSelfies} from './build-video-selfies.mjs';
 import {planVerifiedV3Speech} from './stage-verified-v3-speech.mjs';
+import {stageMobile540} from './stage-mobile-540.mjs';
 const exec=promisify(execFile), digest=data=>createHash('sha256').update(data).digest('hex');
 const output=resolve(process.argv[2]??'dist/video-mode');
 await mkdir(join(output,'portraits'),{recursive:true});
@@ -94,8 +95,9 @@ for(const {manifest,clips,dir,id} of packs){
 }
 }
 const speechV3=await planVerifiedV3Speech(output);
+const mobile540=process.env.NEURAL_MOBILE_540!=='0'?await stageMobile540(output,speechV3):null;
 await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,
-  define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3)},outfile:join(output,'preview.js')});
+  define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540)},outfile:join(output,'preview.js')});
 await buildVideoSelfies(output,ids);
 const hash=createHash('sha256');
 for(const name of shell)hash.update(await readFile(join(output,name)));

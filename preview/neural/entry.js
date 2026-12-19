@@ -2,10 +2,13 @@ import {loadNeuralManifest,neuralPackRevision} from '../../src/ai/neural-pack-v1
 import {createNeuralPackPlayer} from '../../src/ai/neural-pack-player.js';
 import {observeNeuralReaction} from '../../src/ai/neural-reaction-observer.js';
 import {connectNeural,parseNeuralPairing} from '../../src/ai/neural-stream.js';
+import {createSingleNeuralPlayer} from '../../src/ai/neural-single-player.mjs';
 import {voiceContext,primeVoiceContext} from '../../src/ai/speech-level.js';
 import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
 import {previewMic} from './recognition.js';
 import {previewDialogue} from './dialogue-v3.js';
+import {mobileWebKit,preferPairedVoice,preferSystemVoice} from '../../src/ai/web-voice-preference.mjs';
+import {playSystemVoice,primeSystemVoice} from './system-voice.mjs';
 import {preparePreviewVoice,playPreviewPiper} from './voice-v3.js';
 import {createPreviewPhotos} from './photos-v3.js';
 import {selectPreviewDialogueClip} from './preview-missing-lines-match.mjs';
@@ -27,6 +30,8 @@ const poster=id=>new URL('portraits/'+id+'.webp',base).href;
 const storageKey='tykho-preview:neural-media-graded-r5:'+base.pathname;
 const mediaBase=new URL('./media-r5/',base);
 const verifiedV3Release=typeof __VERIFIED_V3_RELEASE__==='undefined'?null:__VERIFIED_V3_RELEASE__;
+const mobileRelease=typeof __MOBILE_540_RELEASE__==='undefined'?null:__MOBILE_540_RELEASE__;
+const compact=game.enabled&&mobileWebKit()&&/^media-mobile-540-[a-f0-9]{16}\/$/.test(mobileRelease?.path??'');
 let session,pair,pendingPairCode,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
 const ntext=text=>text.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const micLabels={off:'Мікрофон вимкнено',starting:'Браузер запитує доступ до мікрофона…',listening:'Мікрофон увімкнено · українська',denied:'Немає доступу до мікрофона. Дозволь його в браузері або натисни «Написати».',unsupported:'Цей браузер не підтримує голосове розпізнавання. Натисни «Написати».',unavailable:'Голосове розпізнавання недоступне. Спробуй ще раз або натисни «Написати».'};
@@ -54,15 +59,50 @@ $('controls').addEventListener('keydown',()=>{if(!$('controls').hidden)menu(true
 $('text').onclick=()=>composer(true);
 $('cancel-text').onclick=()=>composer(false);
 $('mic').onclick=()=>{const m=session?.mic;if(m?.enabled())m.stop();else m?.start();};
+const primeVideoSpeech=e=>{
+  if(!modeMuted&&preferSystemVoice()&&(e.type==='click'||e.key==='Enter'||e.key===' '))primeSystemVoice(e);
+};
+document.addEventListener('click',primeVideoSpeech,{capture:true});
+document.addEventListener('keydown',primeVideoSpeech,{capture:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pairing').open){if(!$('say').hidden)composer(false);else menu(false);}}});
 
 if(!game.enabled&&location.hash.startsWith('#neural=')){
   pair=parseNeuralPairing(location.hash);
   history.replaceState(history.state,'',location.pathname+location.search);
 }
-const service=navigator.serviceWorker?.register('./offline.js',{updateViaCache:'none'}).catch(()=>null);
+let service;
+const startOfflineService=()=>service??=navigator.serviceWorker?.register('./offline.js',{updateViaCache:'none'}).catch(()=>null);
+if(!compact)void startOfflineService();
 const videos=[...document.querySelectorAll('video.film:not(#stream)')];
-const stream=$('stream');
+const pcElement=$('stream');
+const stream=compact?videos[0]:pcElement;
+if(compact){
+  for(const node of videos.splice(1))node.remove();
+  pcElement.remove();
+}
+function remoteVisible(value){
+  if(compact&&!stream.srcObject)return;
+  stream.dataset.ready=String(Boolean(value));
+  if(value)stream.dataset.peerActive='true';else delete stream.dataset.peerActive;
+  if(compact)stream.dataset.front=stream.dataset.ready;
+}
+function clearRemote(){
+  if(!compact||stream.srcObject){
+    remoteVisible(false);
+    stream.pause();stream.srcObject=null;
+    if(compact){stream.removeAttribute('src');stream.load();}
+  }
+}
+function attachRemote(s){
+  if(compact)s.player.hold();
+  stream.srcObject=s.peer.stream;stream.muted=modeMuted;
+  if(game.enabled)stream.volume=voiceLevel(s).volume;
+  const peer=s.peer;
+  return stream.play().catch(()=>{
+    if(session!==s||s.peer!==peer||stream.srcObject!==peer.stream)return;
+    stream.muted=true;return stream.play();
+  });
+}
 const callMedia=$('call');
 function syncHandheld(){
   callMedia.dataset.videoHandheld=readVideoHandheld(callVideoStorage())?'on':'off';
@@ -73,14 +113,14 @@ if(game.enabled){
   shift.id='video-camera-shift';drift.id='video-camera-drift';
   shift.setAttribute('aria-hidden','true');
   callMedia.prepend(shift);shift.append(drift);
-  drift.append($('poster'),...videos,stream,$('mouth-motion'));
+  drift.append($('poster'),...videos,...(compact?[]:[stream]),$('mouth-motion'));
   syncHandheld();
   addEventListener('storage',event=>{if(event.key===videoHandheldKey||event.key===null)syncHandheld();});
 }
 
 const frontVideo=()=>videos.find(v=>v.dataset.front==='true'&&v.dataset.ready==='true');
 const photos=createPreviewPhotos({call:$('call'),menu:document.querySelector('#controls .bottom'),
-  hideMenu:()=>menu(false),getSession:()=>session,getVideo:()=>stream.dataset.ready==='true'?stream:frontVideo(),getSelfie:game.enabled?gameSelfie:null});
+  hideMenu:()=>menu(false),getSession:()=>session,getVideo:()=>stream.srcObject&&stream.dataset.ready==='true'?stream:frontVideo(),getSelfie:game.enabled?gameSelfie:null});
 photos.bindLongPress($('surface'),text=>{if(session){primeVoiceContext();void reply(session,text);}});
 function status(text){$('state').textContent=text;}
 function setScreen(screen){
@@ -155,7 +195,7 @@ async function gameSelfie(s,signal,placeRequest=null){
 async function warmSelfies(s,time=s.selfie.time){
   if(!game.enabled||navigator.connection?.saveData||s.selfieWarmTimes.has(time))return;
   s.selfieWarmTimes.add(time);
-  await s.firstFrame;
+  await (compact?s.listeningFrame:s.firstFrame);
   for(const file of continuitySelfieFiles(s.id,time)){
     if(session!==s||s.abort.signal.aborted||s.selfie.time!==time){
       s.selfieWarmTimes.delete(time);
@@ -165,6 +205,8 @@ async function warmSelfies(s,time=s.selfie.time){
   }
 }
 function clipReady(s,clip,signal){
+  if(compact)return cached(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:signal??s.abort.signal})
+    .then(r=>r.blob()).then(blob=>({...clip,blob}));
   if(!s.blobs.has(clip.url)){
     const task=cached(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal}).then(r=>r.blob()).then(blob=>{
       if(s.abort.signal.aborted)throw Error('Call ended');
@@ -196,20 +238,43 @@ function cacheSelected(s,data,first){
     ...(clip.text?[()=>cached(audioURL(clip),{signal:s.abort.signal})]:[]),
   ]);
   let incomplete=false;
-  async function drain(jobs,parallel){
+  const mobileKeep=new Set(['listen','think','smile','empathy','greet','farewell',
+    'intro-day','intro-night','hello','hi','aha','yes','see-you','bye']);
+  const starter=clip=>compact?(clip===first||mobileKeep.has(clip.id)):clip.tier!=='background';
+  function waitForQuiet(){
+    return new Promise(resolve=>{
+      let timer;
+      const signal=s.abort.signal;
+      function finish(result){clearTimeout(timer);signal.removeEventListener('abort',cancel);resolve(result);}
+      const cancel=()=>finish(false);
+      function check(){
+        if(!isCurrent()||signal.aborted)return finish(false);
+        const idleIn=45_000-(performance.now()-(s.lastInputAt??s.answeredAt??0));
+        if(idleIn<=0&&!s.playing)return finish(true);
+        timer=setTimeout(check,Math.max(1200,idleIn));
+      }
+      signal.addEventListener('abort',cancel,{once:true});check();
+    });
+  }
+  async function drain(jobs,parallel,idle=false){
     await Promise.all(Array.from({length:parallel},async()=>{
-      while(jobs.length&&isCurrent())await jobs.shift()().catch(()=>{incomplete=true;});
+      while(jobs.length&&isCurrent()){
+        if(idle&&!await waitForQuiet())return;
+        if(!isCurrent())return;
+        await jobs.shift()().catch(()=>{incomplete=true;});
+      }
     }));
   }
   void (async()=>{
-    await drain(jobsFor(all.filter(clip=>clip.tier!=='background')),2);
-    // New lines are warmed sequentially only after visible motion. Avoid
-    // retaining dozens of blob URLs or decoded AAC buffers on an iPhone.
-    const extra=all.filter(clip=>clip.tier==='background');
+    await drain(jobsFor(all.filter(starter)),compact?1:2);
+    // Ensure listening/short exact replies work offline first. A long
+    // conversation should not allocate and hash the remaining mobile
+    // catalogue between every turn; continue once the call is quiet.
+    const extra=all.filter(clip=>!starter(clip));
     if(extra.length){
       await s.firstFrame;
       if(!isCurrent()||navigator.connection?.saveData)return;
-      await drain(jobsFor(extra),1);
+      await drain(jobsFor(extra),1,compact);
     }
     if(isCurrent()&&!incomplete){
       s.cached=true;$('call').dataset.cache='ready';
@@ -223,6 +288,11 @@ function display(s,clip,options){
     const onAbort=()=>done(false);
     const done=value=>{s.abort.signal.removeEventListener('abort',onAbort);resolve(value);};
     s.abort.signal.addEventListener('abort',onAbort,{once:true});
+    if(compact&&clip.blob){
+      const url=URL.createObjectURL(clip.blob);
+      let released=false;
+      clip={...clip,blob:null,url,release(){if(!released){released=true;URL.revokeObjectURL(url);}}};
+    }
     if(!s.player.show(clip,{...options,signal:s.abort.signal,onStart:(video,info)=>{options.onStart?.(video,info);if(options.loop)done(true);},onEnd:()=>done(true),onFail:()=>done(false)}))done(false);
   });
 }
@@ -259,9 +329,11 @@ function syncOutput(muted=modeMuted){
   modeMuted=muted;
   $('mute').setAttribute('aria-pressed',String(muted));
   $('mute').textContent=muted?'Увімкнути звук':'Вимкнути звук';
-  stream.muted=muted;
-  if(game.enabled)stream.volume=voiceLevel(session).volume;
-  if(!muted&&stream.srcObject)void stream.play().catch(()=>{stream.muted=true;});
+  if(!compact||stream.srcObject){
+    stream.muted=muted;
+    if(game.enabled)stream.volume=voiceLevel(session).volume;
+    if(!muted&&stream.srcObject)void stream.play().catch(()=>{stream.muted=true;});
+  }
   session?.gain?.(voiceLevel(session).volume);
   syncCaption();
 }
@@ -279,13 +351,13 @@ function setMute(muted){
   syncOutput(muted);
 }
 async function localSay(s,phrase){
-  const signal=phrase.revision==='v3'?AbortSignal.any([s.abort.signal,AbortSignal.timeout(1800)]):undefined;
+  const signal=phrase.revision==='v3'&&!phrase.mobile?AbortSignal.any([s.abort.signal,AbortSignal.timeout(1800)]):undefined;
   let [clip,audio]=await Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
   let voice,started=false;
   let ok;
   try{ok=await display(s,clip,{onStart(video){
     if(session!==s)return;
-    stream.dataset.ready='false';
+    remoteVisible(false);
     const level=voiceLevel(s);video.playbackRate=level.rateScale;
     voice=startNeuralVoice(audio,{...level,onLevel:set=>{s.gain=set;},clearSourceBuffer:true});
     $('call').dataset.audio=voice&&!modeMuted?'playing':'muted';
@@ -302,16 +374,15 @@ async function startPeer(s){
   try{
     const peer=await connectNeural(selected,s.id.startsWith('mira')?'mira':'mark',{
       signal:s.abort.signal,
-      onLost(){if(session===s&&pair===selected){s.peer=null;stream.dataset.ready='false';s.remote?.(false);status('ПК недоступний · офлайн');}},
+      onLost(){if(session===s&&pair===selected){s.peer=null;clearRemote();s.remote?.(false);status('ПК недоступний · офлайн');}},
       onFirstFrame({id}){if(s.remoteId===id)s.remote?.(true);},
       onRenderError(id){if(s.remoteId===id)s.remote?.(false);}
     });
     if(session!==s||pair!==selected){peer.close();return;}
-    s.peer=peer;stream.srcObject=peer.stream;stream.muted=modeMuted;
-    if(game.enabled)stream.volume=voiceLevel(s).volume;
-    try{await stream.play();}catch{stream.muted=true;await stream.play();}
+    s.peer=peer;
+    if(!compact)await attachRemote(s);
     status(peer.mode==='neural'?'ПК під’єднано':'ПК під’єднано · тестовий режим');
-  }catch{if(session===s&&pair===selected){s.peer?.close();s.peer=null;stream.dataset.ready='false';status('ПК недоступний · офлайн');}}
+  }catch{if(session===s&&pair===selected){s.peer?.close();s.peer=null;clearRemote();status('ПК недоступний · офлайн');}}
   finally{
     s.connecting=null;
     if(session===s&&pair!==selected)void startPeer(s);
@@ -326,17 +397,21 @@ async function remoteSay(s,text){
     s.remote=resolve;off=()=>resolve(false);
     timeout=setTimeout(off,2400);s.abort.signal.addEventListener('abort',off,{once:true});
     });
-  const resultPromise=s.peer.speak(text,'uk',{signal:s.abort.signal,utteranceId:id}).catch(()=>null);
   try{
+    if(compact)void attachRemote(s).catch(()=>off());
+    const resultPromise=s.peer.speak(text,'uk',{signal:s.abort.signal,utteranceId:id}).catch(()=>null);
     const result=await Promise.race([resultPromise,decoded.then(ok=>ok?resultPromise:null)]);
     if(!result||!await decoded||session!==s||stream.readyState<2){void s.peer?.cancel(id).catch(()=>{});return false;}
-    stream.dataset.ready='true';caption(text);$('call').dataset.audio=stream.muted?'muted':'playing';
+    remoteVisible(true);caption(text);$('call').dataset.audio=stream.muted?'muted':'playing';
     await new Promise(resolve=>{
       const end=()=>{clearTimeout(timer);s.abort.signal.removeEventListener('abort',end);resolve();};
       const timer=setTimeout(end,result.durationMs+150);s.abort.signal.addEventListener('abort',end,{once:true});
     });
-    stream.dataset.ready='false';return true;
-  }finally{clearTimeout(timeout);s.abort.signal.removeEventListener('abort',off);s.remote=null;s.remoteId=null;}
+    return true;
+  }finally{
+    if(session===s){if(compact)clearRemote();else remoteVisible(false);}
+    clearTimeout(timeout);s.abort.signal.removeEventListener('abort',off);s.remote=null;s.remoteId=null;
+  }
 }
 // Watch the app's existing voice-start signal. Warm only an already selected,
 // signed silent reaction, after real speech begins; never await the work.
@@ -344,7 +419,7 @@ function reactionTurn(s,key){
   const media=s.data?.assets[key],data=s.data,node=$('call');
   let voiceAt=null,audioState=null,closed=false,timer;
   const startedAt=performance.now();
-  const enabled=globalThis.__tykhoDisableReactionPrime!==true&&!navigator.connection?.saveData;
+  const enabled=!compact&&globalThis.__tykhoDisableReactionPrime!==true&&!navigator.connection?.saveData;
   if(!media||media.source!=='leonid-v4'||(!enabled&&typeof globalThis.__tykhoReactionProbe!=='function'))return null;
   const eligible=()=>!closed&&session===s&&s.data===data&&!s.abort.signal.aborted&&!gamePaused&&!document.hidden&&!photos.isOpen()&&node.dataset.screen==='active';
   const observer=new MutationObserver(()=>{
@@ -371,10 +446,28 @@ async function speak(s,result){
   const reaction=result.intent==='goodbye'?'farewell':mood==='happy'?'smile':mood==='sad'?'empathy':null;
   const eligibleReaction=Boolean(reaction&&result.intent!=='greeting'&&!result.blocked);
   const turn=eligibleReaction?reactionTurn(s,reaction):null;
+  const system=preferSystemVoice();
+  const pairedFirst=system&&!modeMuted&&voiceLevel(s).volume>0&&preferPairedVoice()&&Boolean(s.peer)&&!result.blocked;
   try{
     if(result.blocked==='crisis'||result.blocked==='underage'){
       caption(text,{force:true});if(result.blocked==='underage')s.mic.stop();return;
     }
+    if(pairedFirst&&await remoteSay(s,text))return;
+    if(system){
+      if(session!==s||s.abort.signal.aborted)return;
+      caption(text);
+      $('call').dataset.reply='system';
+      if(modeMuted||voiceLevel(s).volume===0){$('call').dataset.audio='muted';return;}
+      const voiced=await playSystemVoice({text,signal:s.abort.signal,...voiceLevel(s),
+        gender:s.dialogue.gender,onLevel:set=>{s.gain=set;},onStart:()=>{
+          if(session!==s)return;
+          $('call').dataset.audio='playing';
+          $('call').dataset.voiceStarted=String(performance.now());
+        }});
+      if(voiced||session!==s||s.abort.signal.aborted)return;
+    }
+    // With no installed system voice, exact bundled audio or a paired PC
+    // remains usable. Never download the browser model as a hidden fallback.
     const hit=choosePack(s.data);
     if(hit){
       const v3=verifiedV3Clip(s.v3Speech,hit);
@@ -399,8 +492,9 @@ async function speak(s,result){
         }catch{}
       }
     }
-    if(!result.blocked&&await remoteSay(s,text))return;
+    if(!pairedFirst&&!result.blocked&&await remoteSay(s,text))return;
     if(session!==s)return;
+    if(system){caption(text,{force:true});status('Український системний голос недоступний · субтитри працюють');return;}
     $('call').dataset.reply='piper';$('call').dataset.thinkStarted=String(performance.now());
     const voiced=await playPreviewPiper({text,cast:s.dialogue.gender,voiceStyle:result.reaction?.voiceStyle,
       signal:s.abort.signal,base,level:()=>voiceLevel(s),
@@ -434,12 +528,12 @@ async function speak(s,result){
 }
 function stop(){
   const s=session;session=null;if(!s)return;
-  s.ring?.();s.mic?.stop();s.abort.abort();s.markFirstFrame?.();s.peer?.close();s.player.reset();
+  s.ring?.();s.mic?.stop();s.abort.abort();s.markFirstFrame?.();s.markListeningFrame?.();s.peer?.close();s.player.reset();
   for(const p of s.blobs.values())void p.then(v=>URL.revokeObjectURL(v.url),()=>{});
-  stream.dataset.ready='false';stream.pause();stream.srcObject=null;
+  clearRemote();
   delete $('call').dataset.motionSource;
   delete $('call').dataset.cache;delete $('call').dataset.firstFrame;delete $('call').dataset.clip;delete $('call').dataset.audio;
-  for(const key of ['pack','packVersion','reply','voiceCache','thinkStarted','voiceStarted','speechRevision'])delete $('call').dataset[key];
+  for(const key of ['pack','packVersion','videoResolution','reply','voiceCache','thinkStarted','voiceStarted','speechRevision'])delete $('call').dataset[key];
   $('mouth-motion').hidden=true;caption('');
 }
 function gameFallback(s){
@@ -452,15 +546,23 @@ function gameSettings(){
   composer(false);photos.dismiss();game.send('settings');
 }
 function loadPack(s,version){
+  if(compact&&version===4){
+    const proof=mobileRelease.portraits?.[s.id];
+    if(!proof||!/^[a-f0-9]{64}$/.test(proof.sha256)||!Number.isSafeInteger(proof.bytes)||proof.bytes<24||proof.bytes>48*1024)
+      throw Error('Missing mobile manifest');
+    return loadNeuralManifest(s.id,{version,variant:'mobile-540',base:new URL(mobileRelease.path,base).href,
+      fetcher:url=>cached(url.href,{bytes:proof.bytes,hash:proof.sha256,type:'application/json',signal:s.abort.signal})});
+  }
   return loadNeuralManifest(s.id,{version,base:mediaBase.href,fetcher:url=>cached(url.href)});
 }
 function setPack(s,data){
   s.data=data;
   $('call').dataset.pack=data.version>1?'hd':'sd';
   $('call').dataset.packVersion=String(data.version);
+  $('call').dataset.videoResolution=data.width+'x'+data.height;
 }
 async function loadFallbackPack(s,version){
-  for(const candidate of [4,2,1].filter(n=>n<=version)){
+  for(const candidate of (compact?[4,1]:[4,2,1]).filter(n=>n<=version)){
     if(session!==s)break;
     try{return await loadPack(s,candidate);}catch{}
   }
@@ -472,13 +574,22 @@ function choose(id){
   const micSuspensions=new Set([...document.hidden?['hidden']:[],...gamePaused?['parent']:[]]);
   const s={id,abort:new AbortController(),blobs:new Map(),audio:new Map(),night:isNightCall(hour),selfie:{time:isNightCall(hour)?'dusk':'day',scene:null},selfieWarmTimes:new Set(),micSuspensions,dialogue:previewDialogue(id,{game:game.enabled})};
   s.firstFrame=new Promise(resolve=>{s.markFirstFrame=resolve;});
-  s.player=createNeuralPackPlayer(videos,{onFrame(clip){
+  s.listeningFrame=new Promise(resolve=>{s.markListeningFrame=resolve;});
+  if(compact){
+    // A cold 3G first frame gets the link before the SW fetches optional
+    // posters and shell assets. Existing offline caches remain available.
+    const deadline=setTimeout(startOfflineService,40_000);
+    void s.listeningFrame.then(()=>{clearTimeout(deadline);return startOfflineService();});
+  }
+  const view={onFrame(clip){
     if(session!==s)return;
     $('call').dataset.firstFrame||=String(Math.round(performance.now()-s.answeredAt));
     $('call').dataset.clip=clip.id;
     $('call').dataset.motionSource=clip.source??'inal';
     s.markFirstFrame();
-  }});
+    if(clip.id==='listen')s.markListeningFrame();
+  }};
+  s.player=compact?createSingleNeuralPlayer(videos[0],view):createNeuralPackPlayer(videos,view);
   session=s;void warmSelfies(s);$('poster').src=poster(id);$('ring-name').textContent=$('call-name').textContent=names(id);
   $('call').dataset.portrait=id;$('call').dataset.callLight=s.night?'night':'normal';setScreen('incoming');
   s.ring=startIncomingRing();
@@ -490,14 +601,18 @@ function choose(id){
     // Keep cold connection and visible states on R5; start optional metadata
     // only after the actual first frame. The warmed legacy pairs still cover
     // the whole call if V3 is unavailable or the network is slow.
-    const meta=game.enabled&&data.version===4&&verifiedV3Meta(verifiedV3Release,s.id,base);
+    const meta=game.enabled&&!compact&&data.version===4&&verifiedV3Meta(verifiedV3Release,s.id,base);
     if(meta)void s.firstFrame.then(async()=>{
       if(session!==s||s.data!==data||s.abort.signal.aborted)return;
       const response=await cached(meta.url,{...meta,signal:s.abort.signal});
       const speech=readVerifiedV3Speech(await response.json(),s.id,meta.url);
       if(session===s&&s.data===data&&!s.abort.signal.aborted)s.v3Speech=speech;
     }).catch(()=>{});
-    cacheSelected(s,data,data.phrases.find(x=>x.id===(s.night?'intro-night':'intro-day')));
+    const warmSelected=()=>{if(session===s&&s.data===data&&!s.abort.signal.aborted)
+      cacheSelected(s,data,data.phrases.find(x=>x.id===(s.night?'intro-night':'intro-day')));};
+    // Start the foreground first clip before mobile offline indexing. Cold
+    // starts must not share the link with unrelated clip downloads.
+    if(preferSystemVoice())void (compact?s.listeningFrame:s.firstFrame).then(warmSelected);else warmSelected();
     return data;
   }).catch(()=>{if(session===s){status('Пакет ще не завантажився');gameFallback(s);}});
 }
@@ -512,7 +627,7 @@ async function gameOpeningLoop(s){
   if(s.data?.assets.greet.source==='leonid-v4'&&await startState(s,'greet'))return session===s;
   if(await startState(s,'listen'))return session===s;
   if(session!==s)return false;
-  for(const revision of [2,1].filter(n=>n<s.data?.version)){
+  for(const revision of (compact?[1]:[2,1]).filter(n=>n<s.data?.version)){
     try{
       const data=await loadPack(s,revision);
       if(session!==s)return false;
@@ -532,12 +647,13 @@ $('answer').onclick=()=>{
     if(session!==s||!s.data||!await gameOpeningLoop(s)||session!==s)return;
     void speak(s,s.dialogue.greeting(s.night));
     // Keep the first visible clip ahead of the optional model download.
-    void preparePreviewVoice(base,s.abort.signal).then(ready=>{if(ready&&session===s)$('call').dataset.voiceCache='ready';},()=>{});
+    if(!preferSystemVoice())void preparePreviewVoice(base,s.abort.signal).then(ready=>{if(ready&&session===s)$('call').dataset.voiceCache='ready';},()=>{});
   });
   void startPeer(s);
 };
 async function reply(s,text){
   if(session!==s||!s?.data||!text||s.playing||s.photoBusy)return;
+  s.lastInputAt=performance.now();
   caption('');
   if(!s.dialogue.check(text)&&photos.handles(text)){
     s.photoBusy=true;
@@ -584,7 +700,7 @@ $('pair-form').onsubmit=e=>{
   e.preventDefault();const input=e.target.querySelector('input');const next=parseNeuralPairing(input.value);input.value='';
   if(!next){$('pair-error').textContent='Невірний код. Скопіюй його з ПК.';return;}
   pair=next;$('pair-error').textContent='';$('pairing').close();
-  if(session?.peer){session.peer.close();session.peer=null;stream.dataset.ready='false';}
+  if(session?.peer){session.peer.close();session.peer=null;clearRemote();}
   if(session)void startPeer(session);
 };
 function suspendMic(reason,suspend){
@@ -622,9 +738,10 @@ if(game.enabled){
   for(const id of ['game-settings','game-rockets','game-ended-rockets'])$(id).hidden=false;
   if(game.authorized&&game.face){
     syncGameOutput();
-    addEventListener('storage',event=>{if(event.key==='tykho:call-output'||event.key===null)syncGameOutput();});
+    addEventListener('storage',event=>{
+      if(event.key==='tykho:call-output'||event.key===null)syncGameOutput();
+    });
     choose(game.face);game.send('ready');
   }
   else gameFallback();
 }
-void service;

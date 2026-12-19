@@ -42,8 +42,9 @@ function clip(raw,root){
   if(durationMs!==undefined&&(durationMs<100||durationMs>15_000))throw Error('Bad neural duration');
   return {file:raw.file,url:new URL(raw.file,root).href,bytes:raw.bytes,sha256:raw.sha256,durationMs};
 }
-export function readNeuralManifest(data,id,root,version=1,manifestBytes=0){
-  const shape=versions[version];
+export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,variant='standard'){
+  if(variant!=='standard'&&(variant!=='mobile-540'||version!==4))throw Error('Unknown neural pack variant');
+  const shape=variant==='mobile-540'?{width:540,height:960,limit:12_000_000}:versions[version];
   if(!Object.hasOwn(versions,version)||!data||data.version!==version||!portraitId.test(id)||data.portraitId!==id||
      data.actor!==(id.startsWith('marko')?'mark':'mira')||
      data.width!==shape.width||data.height!==shape.height||
@@ -60,6 +61,7 @@ export function readNeuralManifest(data,id,root,version=1,manifestBytes=0){
     if(version===4&&((index<23&&raw.tier!==undefined)||(index>=23&&raw.tier!=='background')))
       throw Error('Bad neural phrase tier');
     return {...clip(raw,root),id:raw.id,text:raw.text,tags:raw.tags,
+      ...(variant==='mobile-540'?{revision:'v3',mobile:true}:{}),
       ...(version===4&&raw.tier==='background'?{tier:raw.tier}:{})};
   });
   const list=[...Object.values(assets),...phrases];
@@ -80,7 +82,7 @@ export function loadNeuralManifest(id,options={}){
     const data=await result.text();
     const manifestBytes=new TextEncoder().encode(data).length;
     if(manifestBytes>48*1024)throw Error('Neural manifest too large');
-    return readNeuralManifest(JSON.parse(data),id,root,version,manifestBytes);
+    return readNeuralManifest(JSON.parse(data),id,root,version,manifestBytes,options.variant);
   })().catch(error=>{manifests.delete(key);throw error});
   manifests.set(key,task);
   return task;

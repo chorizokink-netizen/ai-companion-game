@@ -1,6 +1,6 @@
 import http from 'node:http';
 import path from 'node:path';
-import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {readFile,mkdir,readdir,writeFile} from 'node:fs/promises';
 import {chromium,devices,webkit,expect} from '@playwright/test';
 import sharp from 'sharp';
 import {recordVideoHandheld,reviewVideoHandheld} from './review-video-handheld.mjs';
@@ -9,13 +9,16 @@ const prefix='/ai-companion-game/';
 const root=path.resolve(process.env.VIDEO_MODE_DIST??'dist');
 const out=path.resolve(process.env.VIDEO_MODE_REVIEW??'status/review/video-mode-v2');
 const live=!!process.env.VIDEO_MODE_URL;
+const compact=process.env.NEURAL_MOBILE_540==='1'||(!live&&
+ (await readdir(path.join(root,'video-mode')).catch(()=>[])).some(name=>/^media-mobile-540-[a-f0-9]{16}$/.test(name)));
+const expectedPixels=compact?[540,960]:[720,1280];
 await mkdir(out,{recursive:true});
 const types={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpeg':'image/jpeg','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.glb':'model/gltf-binary','.mp4':'video/mp4','.m4a':'audio/mp4','.wav':'audio/wav','.wasm':'application/wasm','.onnx':'application/octet-stream','.webmanifest':'application/manifest+json'};
 let blockPacks=false;
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://127.0.0.1');
  if(!url.pathname.startsWith(prefix)){res.writeHead(404).end();return}
- if(blockPacks&&url.pathname.startsWith(prefix+'video-mode/media-r5/')&&url.pathname.endsWith('/manifest.json')){setTimeout(()=>res.writeHead(503).end(),350);return;}
+ if(blockPacks&&(url.pathname.startsWith(prefix+'video-mode/media-r5/')||url.pathname.startsWith(prefix+'video-mode/media-mobile-540-'))&&url.pathname.endsWith('/manifest.json')){setTimeout(()=>res.writeHead(503).end(),350);return;}
  const name=url.pathname.slice(prefix.length)+(url.pathname.endsWith('/')?'index.html':'');
  try{const data=await readFile(path.join(root,name));res.writeHead(200,{'content-type':types[path.extname(name)]??'application/octet-stream'}).end(data);}
  catch{res.writeHead(404).end();}
@@ -70,6 +73,74 @@ async function profile(device,hour){
  return context;
 }
 
+async function reviewSystemVoice(device){
+ const context=await profile(device,12),page=await context.newPage(),voiceLoads=[];
+ const endpoint=new URL(url).pathname;
+ try{
+  context.on('request',req=>{
+   const pathname=new URL(req.url()).pathname;
+   if(pathname.startsWith(endpoint)&&/voice\/.*\.(onnx|wasm)$/.test(pathname))voiceLoads.push(pathname);
+  });
+  await context.addInitScript(()=>{
+   if(!location.pathname.endsWith('/video-mode/')){
+    localStorage.setItem('tykho:age','true');
+    localStorage.setItem('tykho:avatar',JSON.stringify({gender:'female'}));
+    localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'mira-1',male:'marko-1'}}));
+    return;
+   }
+   window.mockSystemVoice={dispatches:[],submitted:null,workers:0};
+   const realWorker=window.Worker;
+   window.Worker=class extends realWorker{
+    constructor(url,...params){super(url,...params);if(new URL(url,location.href).pathname.includes('local-piper'))window.mockSystemVoice.workers++;}
+   };
+   addEventListener('submit',e=>{if(e.isTrusted&&e.target.id==='say')window.mockSystemVoice.submitted=performance.now();},true);
+   class SystemFixture extends EventTarget{
+    getVoices(){return [{lang:'uk-UA',localService:true,name:'Тестовий український голос'}];}
+    speak(voice){
+     const {submitted,dispatches}=window.mockSystemVoice;
+     if(submitted!==null&&voice.volume!==0){dispatches.push({elapsedMs:performance.now()-submitted,lang:voice.lang});window.mockSystemVoice.submitted=null;}
+     setTimeout(()=>voice.onstart?.(),0);setTimeout(()=>voice.onend?.(),350);
+    }
+    cancel(){}
+   }
+   Object.defineProperty(window,'speechSynthesis',{configurable:true,value:new SystemFixture()});
+   Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text;}}});
+  });
+  await page.goto(new URL('?video=1',url).href);
+  const frame=installedFrame(page),call=frame.locator('#call');
+  await frame.getByRole('button',{name:'Відповісти'}).tap();
+  await expect(call).toHaveAttribute('data-audio','idle',{timeout:20000});
+  for(const [index,line] of ['Мене звати Лада.','Люблю персиковий чай.','Завтра іду до бібліотеки.'].entries()){
+   await type(frame,line);
+   await expect.poll(()=>frame.locator('body').evaluate(()=>window.mockSystemVoice.dispatches.length),{timeout:2500}).toBe(index+1);
+   await expect(call).toHaveAttribute('data-audio','idle',{timeout:6500});
+  }
+  if(compact){
+   await expect(call).toHaveAttribute('data-video-resolution','540x960');
+   await expect(call.locator('video')).toHaveCount(1);
+  }
+  const receipt=await frame.locator('body').evaluate(()=>window.mockSystemVoice);
+  expect(receipt.workers).toBe(0);
+  expect(voiceLoads).toEqual([]);
+  expect(receipt.dispatches.every(x=>x.lang==='uk-UA'&&x.elapsedMs>=0&&x.elapsedMs<=1500)).toBe(true);
+  await frame.locator('#surface').tap();
+  await frame.getByRole('button',{name:'Налаштування гри',exact:true}).tap();
+  const quality=page.getByRole('checkbox',{name:'Якісний голос (більше пам’яті)'});
+  await expect(quality).not.toBeChecked();
+  await quality.check();await expect(quality).toBeChecked();
+  await page.locator('[data-call-video-settings]').getByRole('button',{name:'Закрити',exact:true}).click();
+  // With no PC paired, high-quality mode still must not start browser Piper.
+  await type(frame,'Мій улюблений колір синій.');
+  await expect.poll(()=>frame.locator('body').evaluate(()=>window.mockSystemVoice.dispatches.length),{timeout:2500}).toBe(4);
+  const opted=await frame.locator('body').evaluate(()=>window.mockSystemVoice);
+  expect(opted.workers).toBe(0);
+  expect(voiceLoads).toEqual([]);
+  expect(opted.dispatches[3].elapsedMs).toBeLessThanOrEqual(1500);
+  evidence.systemVoice??=[];
+  evidence.systemVoice.push({device,mockOnly:true,dispatches:receipt.dispatches,qualityWithoutPc:opted.dispatches[3],workerStarts:opted.workers,modelRequests:voiceLoads.length});
+ }finally{await context.close();}
+}
+
 async function loopback(){
  const endpoint=process.env.VIDEO_MODE_RTC_ENDPOINT??'http://127.0.0.1:8765';
  const token=process.env.NEURAL_TOKEN;
@@ -104,9 +175,9 @@ async function loopback(){
  await expect(frame.locator('#state')).toContainText('тестовий режим',{timeout:15000});
  await expect(call).toHaveAttribute('data-audio','idle',{timeout:16000});
  await type(frame,'Мене звати Олена.');
- await expect(frame.locator('#stream')).toHaveAttribute('data-ready','true',{timeout:16000});
+ await expect(frame.locator('video[data-peer-active=true]')).toHaveAttribute('data-ready','true',{timeout:16000});
  await expect(frame.locator('#caption')).toContainText('Олено');
- const stream=await frame.locator('#stream').evaluate(video=>({
+ const stream=await frame.locator('video[data-peer-active=true]').evaluate(video=>({
    width:video.videoWidth,height:video.videoHeight,audio:video.srcObject.getAudioTracks().length,
    video:video.srcObject.getVideoTracks().length,decodedFrames:video.getVideoPlaybackQuality()?.totalVideoFrames,
  }));
@@ -156,7 +227,7 @@ async function leonidStates(device,gender,face){
  await expect.poll(()=>f.locator('body').evaluate(()=>window.motionSeen.includes('greet'))).toBe(true);
  await expect(c).toHaveAttribute('data-clip','listen',{timeout:18000});
  await expect(c).toHaveAttribute('data-motion-source','leonid-v4');
- expect(requests.some(r=>r.includes('/media-r5/neural-packs/v4/'+face))).toBe(true);
+ expect(requests.some(r=>compact?/\/media-mobile-540-[a-f0-9]{16}\/neural-packs\/v4\//.test(r)&&r.includes('/v4/'+face):r.includes('/media-r5/neural-packs/v4/'+face))).toBe(true);
  expect(requests.some(r=>r.includes('/media-r2/'))).toBe(false);
  await shot(page,face+'-leonid-v4-listen');
  evidence.leonid??=[];
@@ -165,7 +236,11 @@ async function leonidStates(device,gender,face){
 }
 
 try{
- if(process.env.HANDHELD_RECORD_ONLY==='1'){
+ if(process.env.SYSTEM_VOICE_ONLY==='1'){
+   await reviewSystemVoice('iPhone 13');await reviewSystemVoice('iPhone SE');
+   await writeFile(path.join(out,'system-voice.json'),JSON.stringify(evidence,null,2)+'\n');
+   console.log(JSON.stringify(evidence));
+ }else if(process.env.HANDHELD_RECORD_ONLY==='1'){
    console.log(JSON.stringify(await recordVideoHandheld(browser,url)));
  }else if(process.env.HANDHELD_ONLY==='1'){
    await reviewVideoHandheld(browser,url,{record:process.env.HANDHELD_RECORD==='1'});
@@ -208,7 +283,7 @@ try{
  await expect(call).toHaveAttribute('data-audio','playing',{timeout:20000});
  await expect(frame.locator('#caption')).toContainText('Привіт');
  const px=await frame.locator('.film[data-front=true]').first().evaluate(v=>[v.videoWidth,v.videoHeight]);
- expect(px).toEqual([720,1280]);
+ expect(px).toEqual(expectedPixels);
  expect(new URL(page.url()).pathname).toBe(prefix);
  await shot(page,'iphone13-video-day');
  await expect(call).toHaveAttribute('data-clip','listen',{timeout:20000});
@@ -259,7 +334,7 @@ try{
  await expect(sf.locator('#caption')).toContainText('Не спиться?');
  await expect(sc).toHaveAttribute('data-pack-version','4');
  const nightSize=await sf.locator('.film[data-front=true]').first().evaluate(v=>[v.videoWidth,v.videoHeight]);
- expect(nightSize).toEqual([720,1280]);
+ expect(nightSize).toEqual(expectedPixels);
  await shot(se,'iphonese-video-night');
  await expect(sc).toHaveAttribute('data-audio','idle',{timeout:20000});
  const micBefore=await sf.locator('body').evaluate(()=>window.micFixture);
@@ -297,6 +372,9 @@ try{
  await small.close();
  await leonidStates('iPhone 13','female','mira-1');
  await leonidStates('iPhone SE','male','marko-1');
+ if(!live&&process.env.VIDEO_MODE_BROWSER!=='chromium'){
+  await reviewSystemVoice('iPhone 13');await reviewSystemVoice('iPhone SE');
+ }
  await writeFile(path.join(out,'browser.json'),JSON.stringify(evidence,null,2)+'\n');
  console.log(JSON.stringify(evidence));
  await reviewVideoHandheld(browser,url,{record:process.env.HANDHELD_RECORD==='1'});

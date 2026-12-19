@@ -34,7 +34,7 @@ try{
   }
   browser=await webkit.launch({env:browserEnv});
   for(const [cast,button] of [['female','Міра'],['male','Марко']]){
-    const context=await browser.newContext({...devices['iPhone 13'],locale:'uk-UA',timezoneId:'Europe/Warsaw'});
+    const context=await browser.newContext({...devices['Desktop Safari'],locale:'uk-UA',timezoneId:'Europe/Warsaw'});
     let requests=[],errors=[];
     try{
       const page=await context.newPage();
@@ -50,10 +50,10 @@ try{
       });
       const b=name=>page.getByRole('button',{name,exact:true});
       await page.goto(site);
-      await b('Мені є 18').tap();
+      await b('Мені є 18').click();
       await page.getByRole('heading',{name:'Обери співрозмовника'}).waitFor();
 
-      await b(button).tap();
+      await b(button).click();
       await page.locator('main[data-call-screen=active]').waitFor();
       const canvas=page.locator('.companion-canvas[data-call-scene=true][data-scene-ready=true] canvas');
       if(server)await canvas.waitFor({timeout:45000});
@@ -61,7 +61,7 @@ try{
       const piperMarks=()=>page.evaluate(()=>performance.getEntriesByName('tykho:local-voice-start').map(e=>({time:e.startTime,...e.detail})));
       assert.equal((await piperMarks()).length,0,'no playback before the surface tap');
       await surface.evaluate(el=>el.addEventListener('pointerup',()=>performance.mark('test:answer'),{once:true,capture:true}));
-      await surface.tap();
+      await surface.click();
       await page.waitForFunction(()=>performance.getEntriesByName('tykho:local-voice-start').length===1,undefined,{timeout:20000});
       if(server)await page.waitForFunction(()=>document.querySelector('[data-call-scene=true] canvas')?.__callMouthProbe?.source==='viseme',
         undefined,{timeout:8000});
@@ -71,12 +71,12 @@ try{
       const answer=await page.evaluate(()=>performance.getEntriesByName('test:answer')[0]?.startTime);
       assert.ok(Number.isFinite(answer)&&first.time>=answer);
       const menu=b('Написати повідомлення');
-      if(!await menu.isVisible())await surface.tap();
-      await menu.tap();
+      if(!await menu.isVisible())await surface.click();
+      await menu.click();
       await page.getByRole('textbox',{name:'Повідомлення під час дзвінка'}).fill('Мене звати Олена.');
       const submit=b('Надіслати повідомлення');
       await submit.evaluate(el=>el.addEventListener('click',()=>performance.mark('test:send'),{once:true,capture:true}));
-      await submit.tap();
+      await submit.click();
       await page.waitForFunction(()=>performance.getEntriesByName('tykho:local-voice-start').length>=2,undefined,{timeout:40000});
       const second=(await piperMarks())[1];
       assert.equal(second.source,'piper');
@@ -116,7 +116,7 @@ try{
             'service worker serves voice files while the origin refuses voice requests');
         }finally{await voiceNetwork(false)}
       }
-      const result={profile:'iPhone 13 WebKit',cast,coldGreetingMs:Math.round(first.time-answer),
+      const result={profile:'Desktop Safari WebKit',cast,coldGreetingMs:Math.round(first.time-answer),
         firstDynamicReplyMs:Math.round(second.time-send),sameOriginOnly:true,voiceCacheOffline:cached,visemesChecked:Boolean(server)};
       console.log(JSON.stringify(result));
       results.push(result);
@@ -131,5 +131,5 @@ try{
   }
   const out=process.env.PIPER_ARTIFACTS||'artifacts';
   await mkdir(out,{recursive:true});
-  await writeFile(out+'/local-piper-iphone13.json',JSON.stringify(results,null,2)+'\n');
+  await writeFile(out+'/local-piper-desktop-webkit.json',JSON.stringify(results,null,2)+'\n');
 }finally{await browser?.close();server?.kill()}
