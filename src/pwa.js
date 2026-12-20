@@ -2,8 +2,8 @@ import {callOptions} from './call-experience.js';
 
 // An active game is never reloaded. A staged update becomes active when
 // the last client using the previous release has been closed.
-export function saveOfflineAvatar(avatar,{warm=false}={}){
-  const selection=avatar?{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit,rocketbox:callOptions(location.search).rocketbox}:null;
+export function saveOfflineAvatar(avatar,{warm=false,rocketbox=callOptions(location.search).rocketbox}={}){
+  const selection=avatar?{gender:avatar.gender,hair:avatar.hair,outfit:avatar.outfit,rocketbox}:null;
   navigator.serviceWorker?.controller?.postMessage({type:'TYKHO_AVATAR',avatar:selection,warm});
 }
 const lastReleaseKey = 'tykho:pwa-release';

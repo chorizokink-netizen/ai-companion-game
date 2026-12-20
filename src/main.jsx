@@ -51,6 +51,11 @@ function App(){
  const declineAudio=useRef(null);
  const showVideoSettings=useCallback(()=>setVideoSettings(true),[]);
  const closeVideoSettings=useCallback(()=>setVideoSettings(false),[]);
+ const warmVideoFallback=useCallback(()=>{
+   // Cache only the compressed fallback on disk, after Video has won the
+   // first frame. Do not retain a parent ArrayBuffer or start Basis yet.
+   if(gender)saveOfflineAvatar(selected(gender,lang,rocketbox),{warm:true,rocketbox});
+ },[gender,lang,rocketbox]);
  const fallbackToRocketbox=useCallback(()=>{
    setVideoBlocked(true);setIncoming(false);setVideoSettings(false);
  },[]);
@@ -120,7 +125,11 @@ function App(){
    const avatar=selected(value,lang,rocketbox);
    if(!rocketbox&&isIPhoneHomeScreen()&&!isCallMuted(readCallOutput(window.localStorage)))warmLocalPiper(value,lang);
    save('avatar',avatar);
-   preloadSelection(avatar);
+   // Keep the 3D model buffer and renderer modules out of an active
+   // Video call. The service worker may still save the compressed asset on disk.
+   const chosenFace=videoOn&&callVideoPortrait(videoPrefs,videoOverride,value);
+   const entersVideo=chosenFace&&callVideoUrl(chosenFace,import.meta.env.BASE_URL,document.baseURI,location.origin);
+   if(!entersVideo)preloadSelection(avatar);
    saveOfflineAvatar(avatar);
    setGender(value);
  }
@@ -137,8 +146,8 @@ function App(){
        </button>})}
      </div>
    </main>:frameUrl?<EmbeddedVideoCall key={frameUrl.href} url={frameUrl} poster={portraitSource(selected(gender,lang,rocketbox))} lang={lang}
-     onFallback={fallbackToRocketbox} onSettings={showVideoSettings} paused={videoSettings}/>:incoming?<IncomingCall avatar={selected(gender,lang,rocketbox)} language={lang} onAnswer={answer} onReject={reject}/>:<VideoCall avatar={selected(gender,lang,rocketbox)} Room={Room} rocketbox={rocketbox} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio} initialDecline={declined} stopDecline={stopDecline}
-     videoOptions={videoOptions}/>}
+     onFallback={fallbackToRocketbox} onSettings={showVideoSettings} onFirstFrame={warmVideoFallback} paused={videoSettings}/>:incoming?<IncomingCall avatar={selected(gender,lang,rocketbox)} language={lang} onAnswer={answer} onReject={reject}/>:<VideoCall avatar={selected(gender,lang,rocketbox)} Room={Room} rocketbox={rocketbox} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio} initialDecline={declined} stopDecline={stopDecline}
+     fallbackBudget={videoBlocked} videoOptions={videoOptions}/>}
    {videoSettings&&<CallVideoSettings open={videoSettings} lang={lang} gender={gender} onClose={closeVideoSettings}
      onCompanion={value=>{if(value!==gender&&['female','male'].includes(value)){setIncoming(false);choose(value);}}}>
      {videoOptions}

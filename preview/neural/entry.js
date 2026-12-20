@@ -3,7 +3,7 @@ import {createNeuralPackPlayer} from '../../src/ai/neural-pack-player.js';
 import {observeNeuralReaction} from '../../src/ai/neural-reaction-observer.js';
 import {connectNeural,parseNeuralPairing} from '../../src/ai/neural-stream.js';
 import {createSingleNeuralPlayer} from '../../src/ai/neural-single-player.mjs';
-import {voiceContext,primeVoiceContext} from '../../src/ai/speech-level.js';
+import {voiceContext,primeVoiceContext,releaseVoiceContext} from '../../src/ai/speech-level.js';
 import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
 import {previewMic} from './recognition.js';
 import {previewDialogue} from './dialogue-v3.js';
@@ -530,6 +530,7 @@ function stop(){
   const s=session;session=null;if(!s)return;
   s.ring?.();s.mic?.stop();s.abort.abort();s.markFirstFrame?.();s.markListeningFrame?.();s.peer?.close();s.player.reset();
   for(const p of s.blobs.values())void p.then(v=>URL.revokeObjectURL(v.url),()=>{});
+  s.blobs.clear();s.audio.clear();
   clearRemote();
   delete $('call').dataset.motionSource;
   delete $('call').dataset.cache;delete $('call').dataset.firstFrame;delete $('call').dataset.clip;delete $('call').dataset.audio;
@@ -578,12 +579,16 @@ function choose(id){
   if(compact){
     // A cold 3G first frame gets the link before the SW fetches optional
     // posters and shell assets. Existing offline caches remain available.
-    const deadline=setTimeout(startOfflineService,40_000);
-    void s.listeningFrame.then(()=>{clearTimeout(deadline);return startOfflineService();});
+    const warmActive=()=>{if(session===s&&!s.abort.signal.aborted)return startOfflineService();};
+    const deadline=setTimeout(warmActive,40_000);
+    void s.listeningFrame.then(()=>{clearTimeout(deadline);return warmActive();});
   }
   const view={onFrame(clip){
     if(session!==s)return;
-    $('call').dataset.firstFrame||=String(Math.round(performance.now()-s.answeredAt));
+    if(!$('call').dataset.firstFrame){
+      $('call').dataset.firstFrame=String(Math.round(performance.now()-s.answeredAt));
+      if(game.enabled)game.send('first-frame');
+    }
     $('call').dataset.clip=clip.id;
     $('call').dataset.motionSource=clip.source??'inal';
     s.markFirstFrame();
@@ -725,7 +730,13 @@ if(game.enabled)addEventListener('message',event=>{
   else return;
   syncHandheld();suspendMic('parent',gamePaused);
 });
-addEventListener('pagehide',()=>{stop();photos.reset();});
+function releasePage(){
+  stop();photos.reset();
+  const mouth=$('mouth-motion');mouth.width=0;mouth.height=0;
+  if(game.enabled)releaseVoiceContext();
+}
+if(game.enabled)addEventListener('tykho:video-release',releasePage);
+addEventListener('pagehide',releasePage);
 addEventListener('pageshow',e=>{
   if(!e.persisted||session)return;
   if(game.enabled&&game.authorized&&game.face)choose(game.face);

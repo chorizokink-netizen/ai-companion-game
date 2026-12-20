@@ -20,16 +20,32 @@ async function packedDecoder(){
  }catch{return null;}
 }
 
-let resolveRenderer,renderer,prepared;
-const rendererReady=new Promise(resolve=>{resolveRenderer=resolve});
+const rendererSlot=()=>{
+  let resolve;
+  const ready=new Promise(accept=>{resolve=accept});
+  return {ready,resolve};
+};
+let rendererWait=rendererSlot(),renderer,prepared;
 export function bindRocketboxRenderer(value){
  renderer=value;
- resolveRenderer(value);
+ rendererWait.resolve(value);
+}
+
+// Do not retain a disposed renderer through the resolved promise or keep
+// two Basis workers and their WASM heap alive after the last 3D scene exits.
+export function releaseRocketboxRenderer(value,model){
+ if(!value||renderer!==value)return;
+ const lease=prepared;
+ prepared=null;renderer=null;rendererWait=rendererSlot();
+ if(lease)void Promise.resolve(model).then(()=>lease,()=>lease).then(loader=>{
+   loader.dispose();performance.mark('tykho:rocketbox-transcoder-disposed');
+ },()=>{});
 }
 
 export function warmRocketboxTranscoder(){
  if(prepared)return prepared;
- prepared=(async()=>{
+ const targetReady=renderer??rendererWait.ready;
+ const lease=(async()=>{
    const blobs=await packedDecoder();
    const manager=new LoadingManager();
    manager.setURLModifier(url=>url==='local-basis/basis_transcoder.js'?(blobs?.[0]??basisJS):
@@ -37,9 +53,9 @@ export function warmRocketboxTranscoder(){
    const loader=new KTX2Loader(manager).setTranscoderPath('local-basis/').setWorkerLimit(2);
    // Decode geometry while Basis initializes; the texture loader waits on
    // its own initialization promise and can reuse the same decoder.
-   void loader.init().catch(()=>{loader.dispose();prepared=null;})
+   void loader.init().catch(()=>{loader.dispose();if(prepared===lease)prepared=null;})
      .finally(()=>blobs?.forEach(url=>URL.revokeObjectURL(url)));
-   const target=renderer??await rendererReady;
+   const target=await targetReady;
    loader.detectSupport(target);
    // On Linux Mesa with emulated mobile formats, Three already avoids ASTC
    // and ETC. Software BC7 also stalls these portraits; prefer S3TC while
@@ -50,5 +66,5 @@ export function warmRocketboxTranscoder(){
      loader.workerConfig.bptcSupported=false;
    return loader;
  })();
- return prepared;
+ return prepared=lease;
 }

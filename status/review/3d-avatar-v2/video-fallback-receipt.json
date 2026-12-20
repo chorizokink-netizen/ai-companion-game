@@ -1,0 +1,860 @@
+{
+  "baseline": "454476679a5bd465fc24c7d53b8621c770ef199b",
+  "candidate": "098365e0c689eb2ec8c39691342db62a6971e18a",
+  "candidateDiffSha256": "ed16053b33effb12b4d25d8f8a9b293e93df817e6418f37830d5eabcf81268bd",
+  "emulator": "Playwright WPE WebKit 26.0 software renderer (no physical iPhone)",
+  "minimumSeFps": 30,
+  "memorySamplerMs": 120,
+  "build": "Vite production parent bundles; local exact-commit child entry bundled against the same checksum-pinned published 540×960 state assets; fixture-only nested SW shell; real active root SW for warmed cases.",
+  "fixtureRelease": "media-mobile-540-4bc10e6646794022",
+  "fixture": {
+    "mira-1": {
+      "manifestSha256": "b64e48bf5b8dd5b2dc325af2dfe189337f28718b96a37ac029a5714001e13457",
+      "greet": "7cf3713b8e8549b75f6759206a92f503a32f4efb5bc7910b1930371407ea6266",
+      "listen": "c0ac33a6ca53338c13b5ef387b8d8739cf64e85a2e87d63cc28895d58702e4ad"
+    },
+    "marko-1": {
+      "manifestSha256": "5b5b4f54be59e90bf0eb46ac11e840aeb9d53925c2d9f8618ea2e6b33f4d7b15",
+      "greet": "060f006dc5621c3335e0b5e4b12555b9673fee98ae6b1f35524cbb4aa5453d54",
+      "listen": "b46cc0eae1b8ca66a9fe3d2bd431eb8b0f4957c46ef335d67911fa5aefff9635"
+    }
+  },
+  "controls": [
+    {
+      "device": "iPhone SE",
+      "gender": "male",
+      "scenario": "control-cache",
+      "firstFixture": true,
+      "passed": true,
+      "parentNo3D": true,
+      "compressedDiskFallback": true,
+      "rootSW": "activated"
+    },
+    {
+      "device": "iPhone 13",
+      "gender": "female",
+      "scenario": "control-cache",
+      "firstFixture": true,
+      "passed": true,
+      "parentNo3D": true,
+      "compressedDiskFallback": true,
+      "rootSW": "activated"
+    },
+    {
+      "device": "iPhone SE",
+      "gender": "male",
+      "scenario": "control-cache",
+      "firstFixture": false,
+      "passed": true,
+      "parentNo3D": true,
+      "compressedDiskFallback": true,
+      "videoNetworkHit": true,
+      "rootSW": "activated"
+    },
+    {
+      "device": "iPhone 13",
+      "gender": "female",
+      "scenario": "control-cache",
+      "firstFixture": false,
+      "passed": true,
+      "parentNo3D": true,
+      "compressedDiskFallback": true,
+      "videoNetworkHit": true,
+      "rootSW": "activated"
+    },
+    {
+      "device": "iPhone SE",
+      "gender": "male",
+      "scenario": "control-cache-fresh",
+      "firstFixture": false,
+      "passed": true,
+      "parentNo3D": true,
+      "compressedDiskFallback": true,
+      "videoNetworkHit": true,
+      "rootSW": "activated"
+    }
+  ],
+  "visuals": "Before/after screenshots are captured in separate paired warm-decode runs; to avoid instrumentation overhead (compositor/readback/PNG allocation), the memory and FPS runs did not take screenshots.",
+  "cases": {
+    "warm-decode": "App root and selected 540×960 files warmed; suppressed presentation to exercise default genuine timeout after real decoded frames. Legacy backup manifests return 503.",
+    "cold-manifest": "Fresh context with empty Cache Storage; all manifests fail 503; no decode promised or claimed."
+  },
+  "windows": {
+    "whole": "Immediately before project navigation through 1.1 s after disappearance of avatar canvas. Aggregate PSS of browser and child WPE processes.",
+    "transition": "From cast choice through the active call and hang-up, excluding the post-removal endpoint.",
+    "end": "Last sample after avatar canvas removal.",
+    "fps": "Actual __callRenderedFrames delta over a 3.2 s timed window after a 1.7 s ready settle."
+  },
+  "textures": {
+    "mira": {
+      "bytes": 1546008,
+      "sha256": "9f5459fdd5b4455b7d4a93306e19de126d2daef4be477346e7b48ea36b2faa7b",
+      "textures": [
+        {
+          "name": "Map #86",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "name": "Map #84",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "name": "Map #90",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "name": "Map #88",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "name": "Map #92",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "name": "mira cloth 1K UASTC color",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "name": "mira cloth 1K UASTC normal",
+          "width": 1024,
+          "height": 1024
+        }
+      ]
+    },
+    "marko": {
+      "bytes": 1583412,
+      "sha256": "7bd335562d700f42118237625b38395877f38839107f6adf8ac660aecc438720",
+      "textures": [
+        {
+          "name": "Map #3",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "name": "Map #1",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "name": "Map #7",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "name": "Map #5",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "name": "Map #11",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "name": "marko cloth 1K UASTC color",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "name": "marko cloth 1K UASTC normal",
+          "width": 1024,
+          "height": 1024
+        }
+      ]
+    }
+  },
+  "cap": "Same 512×512 and 1024×1024 embedded maps and 1024×1024 cloth swatches regardless of iPhone; offscreen render-target area for larger iPhone Video→3D is capped to 320×568 at matched DPR up to 1.25 (min CSS DPR 1); direct 3D unchanged.",
+  "paired": [
+    {
+      "profile": "iPhone 13",
+      "cast": "Mira",
+      "scenario": "warm-decode",
+      "wholeDeltaMiB": -58.5908203125,
+      "transitionDeltaMiB": -58.5908203125,
+      "measurements": {
+        "base": {
+          "passed": true,
+          "wholePeakMiB": 996.8310546875,
+          "transitionPeakMiB": 996.8310546875,
+          "endMiB": 984.4638671875,
+          "fps": 30.13358185771979,
+          "framesDecoded": 2,
+          "dpr": 1.5,
+          "marks": [
+            [
+              "tykho:rocketbox-warm-start",
+              1310
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              6900
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              7845
+            ],
+            [
+              "tykho:avatar-model-ready",
+              7889
+            ],
+            [
+              "tykho:avatar-first-frame",
+              8969
+            ]
+          ],
+          "sw": "activated"
+        },
+        "cand": {
+          "passed": true,
+          "wholePeakMiB": 938.240234375,
+          "transitionPeakMiB": 938.240234375,
+          "endMiB": 936.287109375,
+          "fps": 31.63771712158807,
+          "framesDecoded": 2,
+          "dpr": 1.0472318130139315,
+          "marks": [
+            [
+              "tykho:video-released",
+              6334.000000000001
+            ],
+            [
+              "tykho:rocketbox-warm-start",
+              6431
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              6997
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              7599
+            ],
+            [
+              "tykho:avatar-model-ready",
+              7639
+            ],
+            [
+              "tykho:rocketbox-transcoder-disposed",
+              7647
+            ],
+            [
+              "tykho:avatar-first-frame",
+              8800
+            ],
+            [
+              "tykho:3d-disposed",
+              18801.000000000004
+            ]
+          ],
+          "sw": "activated"
+        }
+      }
+    },
+    {
+      "profile": "iPhone 13",
+      "cast": "Mira",
+      "scenario": "cold-manifest",
+      "wholeDeltaMiB": -23.7138671875,
+      "transitionDeltaMiB": -23.7138671875,
+      "measurements": {
+        "base": {
+          "passed": true,
+          "wholePeakMiB": 926.244140625,
+          "transitionPeakMiB": 926.244140625,
+          "endMiB": 924.8486328125,
+          "fps": 31.805425631431245,
+          "framesDecoded": 0,
+          "dpr": 1.5,
+          "marks": [
+            [
+              "tykho:rocketbox-warm-start",
+              1395
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              2858
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              3173
+            ],
+            [
+              "tykho:avatar-model-ready",
+              3226
+            ],
+            [
+              "tykho:avatar-first-frame",
+              4489
+            ]
+          ],
+          "sw": "activated"
+        },
+        "cand": {
+          "passed": true,
+          "wholePeakMiB": 902.5302734375,
+          "transitionPeakMiB": 902.5302734375,
+          "endMiB": 892.8583984375,
+          "fps": 28.438948995363216,
+          "framesDecoded": 0,
+          "dpr": 1.0472318130139315,
+          "marks": [
+            [
+              "tykho:video-released",
+              2655.0000000000005
+            ],
+            [
+              "tykho:rocketbox-warm-start",
+              2739
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              2840
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              3118
+            ],
+            [
+              "tykho:avatar-model-ready",
+              3168
+            ],
+            [
+              "tykho:rocketbox-transcoder-disposed",
+              3179.0000000000005
+            ],
+            [
+              "tykho:avatar-first-frame",
+              4391
+            ],
+            [
+              "tykho:3d-disposed",
+              13693
+            ]
+          ],
+          "sw": "activated"
+        }
+      }
+    },
+    {
+      "profile": "iPhone SE",
+      "cast": "Marko",
+      "scenario": "warm-decode",
+      "wholeDeltaMiB": -15.392578125,
+      "transitionDeltaMiB": -15.392578125,
+      "measurements": {
+        "base": {
+          "passed": true,
+          "wholePeakMiB": 835.4560546875,
+          "transitionPeakMiB": 835.4560546875,
+          "endMiB": 777.7021484375,
+          "fps": 54.2224992209411,
+          "framesDecoded": 2,
+          "dpr": 1.5,
+          "marks": [
+            [
+              "tykho:rocketbox-warm-start",
+              1529.0000000000002
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              6958
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              7303
+            ],
+            [
+              "tykho:avatar-model-ready",
+              7335
+            ],
+            [
+              "tykho:avatar-first-frame",
+              8526
+            ]
+          ],
+          "sw": "activated"
+        },
+        "cand": {
+          "passed": true,
+          "wholePeakMiB": 820.0634765625,
+          "transitionPeakMiB": 820.0634765625,
+          "endMiB": 759.6103515625,
+          "fps": 58.750388560770936,
+          "framesDecoded": 2,
+          "dpr": 1.25,
+          "marks": [
+            [
+              "tykho:video-released",
+              6414
+            ],
+            [
+              "tykho:rocketbox-warm-start",
+              6504
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              6671
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              7010
+            ],
+            [
+              "tykho:avatar-model-ready",
+              7046
+            ],
+            [
+              "tykho:rocketbox-transcoder-disposed",
+              7058
+            ],
+            [
+              "tykho:avatar-first-frame",
+              8183
+            ],
+            [
+              "tykho:3d-disposed",
+              17124
+            ]
+          ],
+          "sw": "activated"
+        }
+      }
+    },
+    {
+      "profile": "iPhone SE",
+      "cast": "Marko",
+      "scenario": "cold-manifest",
+      "wholeDeltaMiB": -25.45703125,
+      "transitionDeltaMiB": -25.45703125,
+      "measurements": {
+        "base": {
+          "passed": true,
+          "wholePeakMiB": 802.9833984375,
+          "transitionPeakMiB": 802.9833984375,
+          "endMiB": 763.4921875,
+          "fps": 57.841014537581195,
+          "framesDecoded": 0,
+          "dpr": 1.5,
+          "marks": [
+            [
+              "tykho:rocketbox-warm-start",
+              1178
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              2643.0000000000005
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              2935
+            ],
+            [
+              "tykho:avatar-model-ready",
+              2976
+            ],
+            [
+              "tykho:avatar-first-frame",
+              4539
+            ]
+          ],
+          "sw": "activated"
+        },
+        "cand": {
+          "passed": true,
+          "wholePeakMiB": 777.5263671875,
+          "transitionPeakMiB": 777.5263671875,
+          "endMiB": 754.8193359375,
+          "fps": 60.75483277078855,
+          "framesDecoded": 0,
+          "dpr": 1.25,
+          "marks": [
+            [
+              "tykho:video-released",
+              2355
+            ],
+            [
+              "tykho:rocketbox-warm-start",
+              2416
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              2495
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              2741
+            ],
+            [
+              "tykho:avatar-model-ready",
+              2784.0000000000005
+            ],
+            [
+              "tykho:rocketbox-transcoder-disposed",
+              2793
+            ],
+            [
+              "tykho:avatar-first-frame",
+              4368
+            ],
+            [
+              "tykho:3d-disposed",
+              16519.000000000004
+            ]
+          ],
+          "sw": "activated"
+        }
+      }
+    },
+    {
+      "profile": "iPhone 13",
+      "cast": "Marko",
+      "scenario": "warm-decode",
+      "wholeDeltaMiB": -25.76171875,
+      "transitionDeltaMiB": -25.76171875,
+      "measurements": {
+        "base": {
+          "passed": true,
+          "wholePeakMiB": 955.9365234375,
+          "transitionPeakMiB": 955.9365234375,
+          "endMiB": 940.7099609375,
+          "fps": 24.94543186778921,
+          "framesDecoded": 2,
+          "dpr": 1.25,
+          "marks": [
+            [
+              "tykho:rocketbox-warm-start",
+              1313
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              6923
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              7319
+            ],
+            [
+              "tykho:avatar-model-ready",
+              7356
+            ],
+            [
+              "tykho:avatar-first-frame",
+              8551
+            ]
+          ],
+          "sw": "activated"
+        },
+        "cand": {
+          "passed": true,
+          "wholePeakMiB": 930.1748046875,
+          "transitionPeakMiB": 930.1748046875,
+          "endMiB": 907.5966796875,
+          "fps": 34.21461897356143,
+          "framesDecoded": 2,
+          "dpr": 1.0472318130139315,
+          "marks": [
+            [
+              "tykho:video-released",
+              6479
+            ],
+            [
+              "tykho:rocketbox-warm-start",
+              6593
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              7177.000000000001
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              7833
+            ],
+            [
+              "tykho:avatar-model-ready",
+              7879
+            ],
+            [
+              "tykho:rocketbox-transcoder-disposed",
+              7889
+            ],
+            [
+              "tykho:avatar-first-frame",
+              8976
+            ],
+            [
+              "tykho:3d-disposed",
+              19259
+            ]
+          ],
+          "sw": "activated"
+        }
+      }
+    },
+    {
+      "profile": "iPhone 13",
+      "cast": "Marko",
+      "scenario": "cold-manifest",
+      "wholeDeltaMiB": -33.3359375,
+      "transitionDeltaMiB": -33.3359375,
+      "measurements": {
+        "base": {
+          "passed": true,
+          "wholePeakMiB": 939.4638671875,
+          "transitionPeakMiB": 939.4638671875,
+          "endMiB": 910.7744140625,
+          "fps": 32.17821782178218,
+          "framesDecoded": 0,
+          "dpr": 1.5,
+          "marks": [
+            [
+              "tykho:rocketbox-warm-start",
+              1571
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              2953
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              3274
+            ],
+            [
+              "tykho:avatar-model-ready",
+              3337
+            ],
+            [
+              "tykho:avatar-first-frame",
+              4637
+            ]
+          ],
+          "sw": "activated"
+        },
+        "cand": {
+          "passed": true,
+          "wholePeakMiB": 906.1279296875,
+          "transitionPeakMiB": 906.1279296875,
+          "endMiB": 889.6669921875,
+          "fps": 29.585798816568047,
+          "framesDecoded": 0,
+          "dpr": 1.0472318130139315,
+          "marks": [
+            [
+              "tykho:video-released",
+              2545
+            ],
+            [
+              "tykho:rocketbox-warm-start",
+              2609
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              2704
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              3065
+            ],
+            [
+              "tykho:avatar-model-ready",
+              3103
+            ],
+            [
+              "tykho:rocketbox-transcoder-disposed",
+              3113
+            ],
+            [
+              "tykho:avatar-first-frame",
+              4185.000000000001
+            ],
+            [
+              "tykho:3d-disposed",
+              13323
+            ]
+          ],
+          "sw": "activated"
+        }
+      }
+    },
+    {
+      "profile": "iPhone SE",
+      "cast": "Mira",
+      "scenario": "warm-decode",
+      "wholeDeltaMiB": -5.5693359375,
+      "transitionDeltaMiB": -5.5693359375,
+      "measurements": {
+        "base": {
+          "passed": true,
+          "wholePeakMiB": 837.6572265625,
+          "transitionPeakMiB": 837.6572265625,
+          "endMiB": 801.947265625,
+          "fps": 60.342146189735615,
+          "framesDecoded": 2,
+          "dpr": 1.5,
+          "marks": [
+            [
+              "tykho:rocketbox-warm-start",
+              1224
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              6714
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              7021
+            ],
+            [
+              "tykho:avatar-model-ready",
+              7055
+            ],
+            [
+              "tykho:avatar-first-frame",
+              8291
+            ]
+          ],
+          "sw": "activated"
+        },
+        "cand": {
+          "passed": true,
+          "wholePeakMiB": 832.087890625,
+          "transitionPeakMiB": 832.087890625,
+          "endMiB": 775.3056640625,
+          "fps": 54.037267080745345,
+          "framesDecoded": 2,
+          "dpr": 1.25,
+          "marks": [
+            [
+              "tykho:video-released",
+              6429
+            ],
+            [
+              "tykho:rocketbox-warm-start",
+              6519
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              6646
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              6906.000000000001
+            ],
+            [
+              "tykho:avatar-model-ready",
+              7022
+            ],
+            [
+              "tykho:rocketbox-transcoder-disposed",
+              7037
+            ],
+            [
+              "tykho:avatar-first-frame",
+              8344
+            ],
+            [
+              "tykho:3d-disposed",
+              17741
+            ]
+          ],
+          "sw": "activated"
+        }
+      }
+    },
+    {
+      "profile": "iPhone SE",
+      "cast": "Mira",
+      "scenario": "cold-manifest",
+      "wholeDeltaMiB": -24.47265625,
+      "transitionDeltaMiB": -24.47265625,
+      "measurements": {
+        "base": {
+          "passed": true,
+          "wholePeakMiB": 814.6025390625,
+          "transitionPeakMiB": 814.6025390625,
+          "endMiB": 782.1416015625,
+          "fps": 60.342146189735615,
+          "framesDecoded": 0,
+          "dpr": 1.5,
+          "marks": [
+            [
+              "tykho:rocketbox-warm-start",
+              1169
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              2541
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              2820
+            ],
+            [
+              "tykho:avatar-model-ready",
+              2880
+            ],
+            [
+              "tykho:avatar-first-frame",
+              4255
+            ]
+          ],
+          "sw": "activated"
+        },
+        "cand": {
+          "passed": true,
+          "wholePeakMiB": 790.1298828125,
+          "transitionPeakMiB": 790.1298828125,
+          "endMiB": 753.5166015625,
+          "fps": 61.83965195773772,
+          "framesDecoded": 0,
+          "dpr": 1.25,
+          "marks": [
+            [
+              "tykho:video-released",
+              2433
+            ],
+            [
+              "tykho:rocketbox-warm-start",
+              2504
+            ],
+            [
+              "tykho:avatar-bytes-ready",
+              2590
+            ],
+            [
+              "tykho:avatar-parse-ready",
+              2805
+            ],
+            [
+              "tykho:avatar-model-ready",
+              2848
+            ],
+            [
+              "tykho:rocketbox-transcoder-disposed",
+              2859
+            ],
+            [
+              "tykho:avatar-first-frame",
+              4276
+            ],
+            [
+              "tykho:3d-disposed",
+              13271
+            ]
+          ],
+          "sw": "activated"
+        }
+      }
+    }
+  ],
+  "worstWholePeakMiB": {
+    "main": 996.8310546875,
+    "candidate": 938.240234375
+  },
+  "gateMet": true
+}
