@@ -137,8 +137,8 @@
     },
     {
       "file": "say-listening.mp4",
-      "bytes": 52640,
-      "sha256": "8b38edbb2e52e11ef335fe98ed8cf5263cce6f45a36312e1c35ff84f959f636c",
+      "bytes": 89679,
+      "sha256": "c064931f59b766d7bcaaad580a229983c0096a6847bad1f9c4ffd0d71e32178b",
       "durationMs": 1640,
       "voiced": true,
       "id": "listening",
@@ -657,8 +657,8 @@
       "mood": "sad",
       "voiceStyle": "sad",
       "gesture": "nod",
-      "bytes": 259067,
-      "sha256": "d049dbe3bf718591d4cddb89c261ad64d3587e41d915f2e07acb9cea9e773057",
+      "bytes": 355826,
+      "sha256": "518b7d2f297f02d6eee666bc18413973276458ef6943a2778dae0f892cd28adc",
       "durationMs": 7200,
       "voiced": true
     },
@@ -793,8 +793,8 @@
       "mood": "happy",
       "voiceStyle": "happy",
       "gesture": "nod",
-      "bytes": 285613,
-      "sha256": "19eaac8d32982329de7594d13ec5f3bf39d80a26a51373f2c784786792432ebe",
+      "bytes": 405138,
+      "sha256": "3a80c0c52bb7c14b86e5dab9ebdd08fe109f33a3c5fa60fd7ec646b00d191870",
       "durationMs": 8040,
       "voiced": true
     },
@@ -844,8 +844,8 @@
       "mood": "neutral",
       "voiceStyle": "neutral",
       "gesture": "nod",
-      "bytes": 232704,
-      "sha256": "039546803a7f98868fcd74d0928fac174530cc9863585785169124e1cf2ea3f6",
+      "bytes": 325241,
+      "sha256": "12883efa5e9f50835f55893f8f7b5b42ea575ecf3c7fe30f973a87cb0e41623a",
       "durationMs": 6480,
       "voiced": true
     },

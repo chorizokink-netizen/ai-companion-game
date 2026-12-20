@@ -1,0 +1,462 @@
+[
+  {
+    "key": "marko-1/see-you",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      87,
+      87
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/of-course",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      62,
+      62
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-3/rich-marko-joy-01",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      285,
+      285
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-1/bye",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      62,
+      62
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "mira-2/together",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      81,
+      81
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "mira-3/rich-mira-general-01",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      154,
+      154
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-1/how-day",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      87,
+      87
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/good-night",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      75,
+      75
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/listening",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      77,
+      77
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/please",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      75,
+      75
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-3/hard-day",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      98,
+      98
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-3/how-day",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      96,
+      96
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-3/listening",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      83,
+      83
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "mira-3/good-night",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      74,
+      74
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-1/hi",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      70,
+      70
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/good",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      62,
+      62
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/hi",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      68,
+      68
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/okay",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      60,
+      60
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-3/good",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      68,
+      68
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-3/okay",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      66,
+      66
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "mira-1/see-you",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      74,
+      74
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "mira-2/hi",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      57,
+      57
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "mira-2/see-you",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      74,
+      74
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "mira-3/good",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      53,
+      53
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "mira-3/hi",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      60,
+      60
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/rich-marko-loneliness-01",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      338,
+      338
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/rich-marko-persona-02",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      377,
+      377
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-1/rich-marko-joy-02",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      246,
+      246
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/rich-marko-joy-02",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      218,
+      218
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "mira-2/intro-night",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      150,
+      150
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/rich-marko-study-02",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      304,
+      304
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-3/rich-marko-study-02",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      345,
+      345
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-3/rich-marko-work-02",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      282,
+      282
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/rich-marko-general-02",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      259,
+      259
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "mira-2/rich-mira-joke-01",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      205,
+      205
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/rich-marko-joke-02",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      263,
+      263
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "mira-1/rich-mira-persona-02",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      240,
+      240
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-1/rich-marko-tired-02",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      220,
+      220
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/together",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      100,
+      100
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "mira-3/together",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      89,
+      89
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/rich-marko-relationships-02",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      265,
+      265
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-3/rich-marko-weather-01",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      312,
+      312
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-3/rich-marko-joy-02",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      254,
+      254
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "mira-2/rich-mira-sleep-01",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      186,
+      186
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "marko-2/rich-marko-food-02",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      314,
+      314
+    ],
+    "contentEqual": true
+  },
+  {
+    "key": "mira-2/rich-mira-loneliness-02",
+    "mfaSourceProvenance": true,
+    "packetsEqual": true,
+    "nPackets": [
+      210,
+      210
+    ],
+    "contentEqual": true
+  }
+]

@@ -65,8 +65,8 @@
     },
     {
       "file": "say-hi.mp4",
-      "bytes": 54961,
-      "sha256": "29d01aef537a88c2f7a1537187e030d93edf02fee1a208a707b14dec3f67455d",
+      "bytes": 68502,
+      "sha256": "34131b7caa1203621daa1eefc349f26d23641443fc086db17a45298ce3deac7d",
       "durationMs": 1280,
       "voiced": true,
       "id": "hi",
@@ -344,8 +344,8 @@
     },
     {
       "file": "say-good-night.mp4",
-      "bytes": 62018,
-      "sha256": "630afd56d04b66f7f5b485260b2f07b28e6cf9b5361148e8f1c5454e8b4f4225",
+      "bytes": 77676,
+      "sha256": "f8197dd90916e26427745066a9c714b06fc11289a367a6c41aef1b257fc7271f",
       "durationMs": 1560,
       "voiced": true,
       "id": "good-night",
