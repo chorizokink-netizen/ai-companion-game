@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {pcmSpeechLevel,pronunciationEstimate,replyWave,voiceRms} from './speech-level.js'
+import {pcmSpeechLevel,pronunciationEstimate,releaseVoiceContext,replyWave,voiceContext,voiceRms} from './speech-level.js'
 
 test('RMS tracks actual audio, and silence remains closed',()=>{
   const samples=new Float32Array(512)
@@ -36,3 +36,20 @@ test('embedded response upload accepts a bounded WAV, not URLs or mismatched con
   assert.equal(replyWave({mimeType:'audio/wav',base64},host).byteLength,44)
   for(const entry of [{mimeType:'audio/mp3',base64},{mimeType:'audio/wav',base64:'https://example.test/x.wav'}, {mimeType:'audio/wav',base64:'UklGR'+'A'.repeat(2_500_001)}])assert.equal(replyWave(entry,host),undefined)
 })
+
+test('embedded handoff closes only its owned audio context and can create a fresh one',()=>{
+  let closes=0;
+  const host={AudioContext:class{
+    state='running'
+    async close(){this.state='closed';closes++}
+  }};
+  const before=voiceContext(host);
+  releaseVoiceContext({});
+  assert.equal(voiceContext(host),before);
+  releaseVoiceContext(host);
+  releaseVoiceContext(host);
+  assert.equal(closes,1);
+  assert.equal(before.state,'closed');
+  assert.notEqual(voiceContext(host),before);
+  releaseVoiceContext(host);
+});

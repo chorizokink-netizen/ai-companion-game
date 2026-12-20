@@ -74,6 +74,13 @@ export function voiceContext(host = globalThis.window) {
   return context
 }
 
+export function releaseVoiceContext(host=globalThis.window) {
+  if(contextHost!==host||!context)return;
+  const previous=context;
+  context=undefined;contextHost=undefined;
+  if(previous.state!=='closed')try{void previous.close().catch(()=>{});}catch{}
+}
+
 export function primeVoiceContext() {
   try {
     const ctx = voiceContext()

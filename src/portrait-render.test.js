@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {portraitBands,portraitBudget} from './portrait-render.js';
+import {iphoneFallbackDPR,portraitBands,portraitBudget} from './portrait-render.js';
 
 test('face retains full backing density while the lower band stays at DPR 1',()=>{
  assert.deepEqual(portraitBands(390,844,1.5),{y:531,upper:[585,797],lower:[390,313],lowerFrac:313/844});
@@ -31,4 +31,15 @@ test('tab suspension resets the windows rather than lowering the ratio',()=>{
  b.reset();
  assert.equal(b.frame(14000),false);
  assert.equal(b.ratio,1.5);
+});
+
+test('iPhone Video→3D fallback limits larger render textures to the SE budget at matching DPR',()=>{
+ for(const ratio of [1,1.25,1.5,1.75,2]){
+  assert.equal(iphoneFallbackDPR(ratio,320,568),Math.min(1.25,ratio));
+  assert.equal(iphoneFallbackDPR(ratio,568,320),Math.min(1.25,ratio));
+  assert.equal(iphoneFallbackDPR(ratio,0,0),Math.min(1.25,ratio));
+  const larger=iphoneFallbackDPR(ratio,390,844);
+  assert.ok(larger>=1&&larger<=ratio);
+  assert.ok(390*844*larger**2<=Math.max(390*844,320*568*Math.min(1.25,ratio)**2)+.001);
+ }
 });

@@ -102,7 +102,7 @@ const outputCopy={
 };
 const wardrobePreview=(gender,key)=>`${import.meta.env.BASE_URL}avatars/wardrobe/${gender==='male'?'marko':'mira'}-${key}.webp`;
 
-export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='auto',onUnderage=noop,onSwitchAvatar,openingAudio=false,initialDecline=null,stopDecline=noop,videoOptions}){
+export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='auto',onUnderage=noop,onSwitchAvatar,openingAudio=false,initialDecline=null,stopDecline=noop,videoOptions,fallbackBudget=false}){
  const [hairStyles,setHairStyles]=useState(()=>({female:savedHair('female'),male:savedHair('male')}));
  const [rooms,setRooms]=useState(()=>({female:savedCallRoom('female',rocketbox?handheldRoom('female'):'default'),male:savedCallRoom('male',rocketbox?handheldRoom('male'):'default')}));
  const appliedRooms=useRef({...rooms});
@@ -1011,7 +1011,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const openSettings=()=>{clearTimeout(menuTimer.current);setFormStatus(null);setMemoryStatus(null);setSettings(true)};
  return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} data-call-light={isNightCall(roomHour)?'night':'normal'} aria-label={t('Відеодзвінок')}>
    <div className="video-call-picture" ref={picture}>
-    {(screen==='active'||farewell)?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} hairstyle={rocketbox?null:choice} onHairStatus={onHairStatus} room={room} roomHour={roomHour} onRoomStatus={onRoomStatus} rocketbox={rocketbox}/></Suspense></SceneGuard>:fallback}
+    {(screen==='active'||farewell)?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} hairstyle={rocketbox?null:choice} onHairStatus={onHairStatus} room={room} roomHour={roomHour} onRoomStatus={onRoomStatus} rocketbox={rocketbox} fallbackBudget={fallbackBudget}/></Suspense></SceneGuard>:fallback}
     {screen==='active'&&<button ref={surface} type="button" className="video-call-surface" aria-label={controlsLabel}
      aria-expanded={controls} aria-controls={controls?'clean-call-controls':undefined}
      onContextMenu={event=>event.preventDefault()} onPointerDown={surfaceDown} onPointerMove={surfaceMove} onPointerUp={e=>surfaceEnd(e)}

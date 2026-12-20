@@ -3,6 +3,15 @@ import {Mesh,NoBlending,OrthographicCamera,PlaneGeometry,Scene,ShaderMaterial,Ve
 export const BODY_DPR=1;
 export const FACE_DPRS=Object.freeze([1,1.25,1.5,1.75,2]);
 export const FOCUS=.63;
+const SE_FALLBACK_PIXELS=320*568,SE_FALLBACK_DPR=1.25;
+
+// Use the 1st-generation SE viewport budget for larger iPhone fallback
+// render textures. Do not let a fast emulated SE allocate a larger
+// target later in the fallback and erase the memory saved at transition.
+export function iphoneFallbackDPR(ratio,width,height){
+ const area=width*height,tier=Math.min(ratio,SE_FALLBACK_DPR);
+ return area>SE_FALLBACK_PIXELS?Math.max(1,tier*Math.sqrt(SE_FALLBACK_PIXELS/area)):tier;
+}
 
 // The width and height are CSS pixels. Both cameras share the original
 // frustum; the cut is horizontal so a full-width swipe never leaves focus.

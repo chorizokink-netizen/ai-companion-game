@@ -46,11 +46,31 @@ export function callVideoUrl(face,base,href,origin){
     return url.origin===(origin??page.origin)?url:null;
   }catch{return null;}
 }
-const bridge=Object.freeze({'tykho:video-ready':'ready','tykho:video-settings':'settings','tykho:video-fallback':'fallback'});
+const bridge=Object.freeze({'tykho:video-ready':'ready','tykho:video-first-frame':'first-frame','tykho:video-settings':'settings','tykho:video-fallback':'fallback'});
 export function callVideoMessage(event,frameWindow,origin){
   if(!frameWindow||!origin||origin==='null'||event?.source!==frameWindow||event.origin!==origin)return null;
   const type=event.data?.type;
   return typeof type==='string'&&Object.hasOwn(bridge,type)?bridge[type]:null;
+}
+// Run before the next layout is mounted, including after an iframe timeout
+// when the child's preview module has not registered its own cleanup yet.
+export function releaseEmbeddedVideo(frame,origin){
+  const child=frame?.contentWindow;
+  try{
+    if(!child||!origin||origin==='null'||child.location.origin!==origin)return false;
+    child.dispatchEvent(new child.Event('tykho:video-release'));
+    for(const media of child.document.querySelectorAll('video,audio')){
+      const loaded=media.hasAttribute('src')||media.srcObject||media.readyState;
+      media.pause();
+      if(!loaded)continue;
+      if(media.srcObject){media.srcObject.getTracks?.().forEach(track=>track.stop());media.srcObject=null;}
+      media.removeAttribute('src');
+      for(const source of media.querySelectorAll('source'))source.remove();
+      media.load();
+    }
+    performance.mark('tykho:video-released');
+    return true;
+  }catch{return false;}
 }
 export function syncVideoPause(frameWindow,origin,paused,previous){
   if(paused===previous||!frameWindow||!origin||origin==='null')return previous;
