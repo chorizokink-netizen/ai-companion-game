@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "portraits": {
+    "marko-1": {
+      "say-intro-day.mp4": {
+        "bytes": 95594,
+        "sha256": "1014293d5a8ba3bea64d2a3684fcfecb39d5983b489bfedf0567f5e9be3e50a3",
+        "sourceSha256": "9cd22112e7798bc1bef1124c972c921c01e54c6cf864de71f1839a99eb21e4ef",
+        "profile": "e"
+      },
+      "say-intro-night.mp4": {
+        "bytes": 100153,
+        "sha256": "1b2289fdd7162eed12c5171cec8437d5c3fded4ec51a9b05d7e5c0600a78fb61",
+        "sourceSha256": "c9dfaff3d1160eb980f93b942c52820d5ed6ac42ea3dfe949cdcc6aa57b31cc6",
+        "profile": "c"
+      },
+      "say-rich-marko-joy-01.mp4": {
+        "bytes": 109324,
+        "sha256": "7db379295258c64e083c1d6045584e3e2b5e63759831fb2fd6e911d70d388650",
+        "sourceSha256": "39e564eee89edbfbbc2bb2ce7c3a61cc5a39f86cbdc99b12202e6cd7ebdd434b",
+        "profile": "c"
+      },
+      "state-listen.mp4": {
+        "bytes": 59322,
+        "sha256": "82ad9a63a5e48afd89cb63f8a3ad81378c3bb07112cd1f483f4ca121277c8e45",
+        "sourceSha256": "78af0a4dba2769aebdd147fc756cffbcdd8d33d0636105c57b701dbe1b939baf",
+        "profile": "a"
+      }
+    },
+    "marko-2": {
+      "say-intro-day.mp4": {
+        "bytes": 119208,
+        "sha256": "9b48f960364983710d2f988ddb7a1441111902363869cc097ad2cff4861b891d",
+        "sourceSha256": "fb4c143b243b531507a6581aaf45a55d07559a231a69d49c84b183fd2d814886",
+        "profile": "d"
+      },
+      "say-intro-night.mp4": {
+        "bytes": 128955,
+        "sha256": "002d56779fe0527aed49b2e09d576272bd423b6ea2738113bcacb3963ee71621",
+        "sourceSha256": "9ccb69d9c1b54f93082b336cd56455811953eb66b0b27610dabda1ed6d5bbcc9",
+        "profile": "b"
+      },
+      "state-listen.mp4": {
+        "bytes": 114344,
+        "sha256": "f1b28d5fb8c5f4fd7e37a005ba16eddf15abc2b1d7b8e5807efc519faf3d48a5",
+        "sourceSha256": "bca6400abbd2e1ab5c8ce91f8c11d80a5a6f51d9ee34f693b93cb5f6f9149804",
+        "profile": "e"
+      }
+    },
+    "marko-3": {
+      "say-intro-day.mp4": {
+        "bytes": 84708,
+        "sha256": "0d3892d9a6e0dff709a9c1dc9c7401a12a828f9cc19862111c64f17d42b9cc07",
+        "sourceSha256": "86b8987017e2012f0ff349a2fd57991b12c82abe43800b61604ddd6b1f25cdc3",
+        "profile": "e"
+      },
+      "say-rich-marko-joy-01.mp4": {
+        "bytes": 96714,
+        "sha256": "d37b971b5d2755b3a6462ed5fb5fb075a34cafed3add7b1c718aab9855d2c8e4",
+        "sourceSha256": "b9e4257dae2c8c8454fea0b99c7fc9a217c3b0e06c6260ed570a77d6424c1949",
+        "profile": "c"
+      },
+      "state-listen.mp4": {
+        "bytes": 61249,
+        "sha256": "6d464df614d2b24622e71bc7178e5476865b8cb58db0b7c50e404aace0e684bb",
+        "sourceSha256": "df0498981b33b051ae2e22deda74ba8e62eee5a23267e095a35870dbe972d7e9",
+        "profile": "a"
+      }
+    },
+    "mira-1": {
+      "say-intro-day.mp4": {
+        "bytes": 96562,
+        "sha256": "dde0d139876c2b88c606a9680b68d3709f706981cbf832caf89596c873223c72",
+        "sourceSha256": "317503a14cdaab5d91cb9e56fcb6bbbddebd3138b2930320f4a371c36b4257a0",
+        "profile": "c"
+      },
+      "say-rich-mira-joy-01.mp4": {
+        "bytes": 122768,
+        "sha256": "76068cdd2b5ace6cdf584a5195eb0e959a8169d6593d3c42edfe4f04f869e16a",
+        "sourceSha256": "b7c9f4fbb7683b49b15b5949a0b20473cb97fc554beff3be75d63ffebc8c6fda",
+        "profile": "b"
+      },
+      "state-listen.mp4": {
+        "bytes": 83768,
+        "sha256": "c9a3f1570b63752bd330b5a2841afba3278dab854b7787c783cfd0131cbef042",
+        "sourceSha256": "409f9f3832df0cbc90be8f906f5c9b4811244e25fc84521b9332492c3e3e692e",
+        "profile": "a"
+      }
+    },
+    "mira-2": {
+      "say-intro-day.mp4": {
+        "bytes": 90587,
+        "sha256": "eb04584777d8145971f94625f6421776ac9f9904008d925dada2f9546bed5f4b",
+        "sourceSha256": "c347bfb8966f8899284a8bafeb24685ea3ded72a9b3af85b94410416253c38af",
+        "profile": "e"
+      },
+      "say-rich-mira-joy-01.mp4": {
+        "bytes": 102864,
+        "sha256": "7964a72982428a977c1fa4ea500a8f9fd78fffdef78d77d63359dd05015e82ea",
+        "sourceSha256": "062c794a227f04f8bc2d3805ea57403bab766bee59d3105d7aec84f560af8644",
+        "profile": "d"
+      },
+      "state-listen.mp4": {
+        "bytes": 90961,
+        "sha256": "abe134084a10719d2f177f3ddbd2969dcb5121e42dda61230740d30aaf9f8cb2",
+        "sourceSha256": "c8964a45f2b3fe76f66f6685a1ada48746065720bccbf9f243b22a5cd4c2e4ec",
+        "profile": "a"
+      }
+    },
+    "mira-3": {
+      "say-intro-day.mp4": {
+        "bytes": 68522,
+        "sha256": "2ea0f76f9ea81779768729c6fddad6625e4cae2b30aca2a38f1a916a308b7aa9",
+        "sourceSha256": "bd99f6738f915a296050df32d520bde5c247d21e466b147bbbefbfeae090d17b",
+        "profile": "e"
+      },
+      "say-intro-night.mp4": {
+        "bytes": 68254,
+        "sha256": "ec09b612aaa9c4b946c4ce1853801fc413534eb3a1dbb983df532a7a387a40af",
+        "sourceSha256": "8f98c4ec12d5a617bb32a46ebdd94fa21c6cef28215aa8b4f1aeaa3d8ca6b411",
+        "profile": "d"
+      },
+      "say-rich-mira-joy-01.mp4": {
+        "bytes": 70975,
+        "sha256": "b3e0b2b5eab5c81b5e21c3fab3b9bbd26008b0ff70bcf906b7556ec557c9f7d4",
+        "sourceSha256": "c377c24dcf4e9b2097d5643387aad317a7f732f46f6c84017b11cc4f8fc900f0",
+        "profile": "a"
+      },
+      "state-listen.mp4": {
+        "bytes": 59491,
+        "sha256": "f1c3ccd999061eb85b713d4a37ab442ebfbc57b7a40a375bd52d1aed3d8fc55d",
+        "sourceSha256": "eeb7d0fc8de29180b04370471596bab93ca110f0600cb60b0cd548cc36a4f893",
+        "profile": "a"
+      }
+    }
+  }
+}

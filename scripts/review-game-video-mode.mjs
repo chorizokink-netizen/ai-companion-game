@@ -110,7 +110,19 @@ async function reviewSystemVoice(device){
   const frame=installedFrame(page),call=frame.locator('#call');
   await frame.getByRole('button',{name:'Відповісти'}).tap();
   await expect(call).toHaveAttribute('data-audio','idle',{timeout:20000});
-  for(const [index,line] of ['Мене звати Лада.','Люблю персиковий чай.','Завтра іду до бібліотеки.'].entries()){
+  if(compact){
+   // The installed Ukrainian voice must not hide an exact recorded face
+   // turn. The separate novel turns below still use that same native voice.
+   await type(frame,'Нарешті вдалося!');
+   await expect(call).toHaveAttribute('data-clip','rich-mira-joy-01',{timeout:5000});
+   await expect(call).toHaveAttribute('data-speech-revision','v3');
+   await expect(call).toHaveAttribute('data-reply','cached');
+   await expect(call).toHaveAttribute('data-audio','idle',{timeout:13000});
+   expect(await frame.locator('body').evaluate(()=>window.mockSystemVoice.dispatches)).toEqual([]);
+  }
+  // Personalized replies remain uncached even when the ordinary food
+  // and general intent responses now have exact V3 pairs.
+  for(const [index,line] of ['Мене звати Лада.','Мене звати Олена.','Мене звати Софія.'].entries()){
    await type(frame,line);
    await expect.poll(()=>frame.locator('body').evaluate(()=>window.mockSystemVoice.dispatches.length),{timeout:2500}).toBe(index+1);
    await expect(call).toHaveAttribute('data-audio','idle',{timeout:6500});
@@ -130,7 +142,7 @@ async function reviewSystemVoice(device){
   await quality.check();await expect(quality).toBeChecked();
   await page.locator('[data-call-video-settings]').getByRole('button',{name:'Закрити',exact:true}).click();
   // With no PC paired, high-quality mode still must not start browser Piper.
-  await type(frame,'Мій улюблений колір синій.');
+  await type(frame,'Мене звати Кіра.');
   await expect.poll(()=>frame.locator('body').evaluate(()=>window.mockSystemVoice.dispatches.length),{timeout:2500}).toBe(4);
   const opted=await frame.locator('body').evaluate(()=>window.mockSystemVoice);
   expect(opted.workers).toBe(0);
