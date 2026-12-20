@@ -1,7 +1,7 @@
 import {mobileWebKit,qualityVoiceEnabled,setQualityVoice} from './ai/web-voice-preference.mjs';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {X} from 'lucide-react';
-import {videoFaces,callVideoMessage,callVideoStorage,syncVideoPause} from './call-video-mode.js';
+import {videoFaces,callVideoMessage,callVideoStorage,releaseEmbeddedVideo,syncVideoPause} from './call-video-mode.js';
 import {readCallOutput,saveCallOutput} from './call-experience.js';
 import {readVideoHandheld,saveVideoHandheld} from './call-video-handheld.js';
 import './call-video-mode.css';
@@ -80,12 +80,14 @@ export function CallVideoSettings({open,lang,gender,onCompanion,onClose,children
 }
 
 export const callVideoInitTimeoutMs=12000;
-export function EmbeddedVideoCall({url,poster,lang,onFallback,onSettings,paused=false}){
+export function EmbeddedVideoCall({url,poster,lang,onFallback,onSettings,onFirstFrame,paused=false}){
   const [ready,setReady]=useState(false),frame=useRef(null),finished=useRef(false),timer=useRef(null);
-  const l=words(lang),pausedChild=useRef(false);
+  const l=words(lang),pausedChild=useRef(false),shown=useRef(false);
   const fallback=()=>{
     if(finished.current)return;
-    finished.current=true;clearTimeout(timer.current);onFallback();
+    finished.current=true;clearTimeout(timer.current);
+    releaseEmbeddedVideo(frame.current,url.origin);
+    onFallback();
   };
   useLayoutEffect(()=>{
     const receive=event=>{
@@ -101,13 +103,18 @@ export function EmbeddedVideoCall({url,poster,lang,onFallback,onSettings,paused=
           frame.current?.contentWindow?.postMessage({type:'tykho:video-pair-code',code:token},url.origin);
         }
       }
+      else if(type==='first-frame'&&!shown.current){shown.current=true;onFirstFrame?.();}
       else if(type==='settings')onSettings();
       else if(type==='fallback')fallback();
     };
+    const iframe=frame.current;
     window.addEventListener('message',receive);
     timer.current=setTimeout(fallback,callVideoInitTimeoutMs);
-    return ()=>{clearTimeout(timer.current);window.removeEventListener('message',receive);};
-  },[url.href,onFallback,onSettings]);
+    return ()=>{
+      clearTimeout(timer.current);window.removeEventListener('message',receive);
+      if(!finished.current)releaseEmbeddedVideo(iframe,url.origin);
+    };
+  },[url.href,onFallback,onSettings,onFirstFrame]);
   useEffect(()=>{
     // This typed control message stays on the exact same-origin nested page;
     // audio/transcripts are never posted by the React parent.

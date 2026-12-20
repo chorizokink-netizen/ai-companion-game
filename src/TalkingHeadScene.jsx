@@ -1,7 +1,7 @@
 import {drawSelfieAvatar,selfieCamera,selfieLook,selfieLooks,stillCanvas} from './call-photo-still.js';
 import {callModelPath} from './call-experience.js';
 import {tryCallModel} from './startup-model.js';
-import {bindRocketboxRenderer,warmRocketboxTranscoder} from './rocketbox-textures.js';
+import {bindRocketboxRenderer,releaseRocketboxRenderer,warmRocketboxTranscoder} from './rocketbox-textures.js';
 import {isNightCall} from './night-call.js';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {TalkingHead} from '@met4citizen/talkinghead';
@@ -9,7 +9,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
 import {Color,Euler,MeshLambertMaterial,Quaternion,Vector2,Vector3} from 'three';
-import {createPortraitRender,portraitBudget} from './portrait-render.js';
+import {createPortraitRender,iphoneFallbackDPR,portraitBudget} from './portrait-render.js';
 import {createPortraitLight,lightPortraitMaterial} from './portrait-light.js';
 import {createCallWardrobe} from './call-wardrobe.js';
 import {createRocketboxWardrobe,fetchSwatch} from './rocketbox-wardrobe-texture.js';
@@ -388,6 +388,18 @@ export function warmCallAvatar(sex,rocketbox=false){
  startupParses.set(url,pending);
  void pending.catch(()=>{});
 }
+function disposeUnusedAvatar(gltf){
+ const resources=new Set();
+ gltf.scene.traverse(mesh=>{
+   if(mesh.geometry)resources.add(mesh.geometry);
+   if(mesh.skeleton)resources.add(mesh.skeleton);
+   for(const material of [mesh.material].flat().filter(Boolean)){
+     resources.add(material);
+     for(const value of Object.values(material))if(value?.isTexture)resources.add(value);
+   }
+ });
+ for(const resource of resources)resource.dispose();
+}
 function callAsset(sex,rocketbox=false){
  const url=callModelPath(sex,rocketbox);
  warmCallAvatar(sex,rocketbox);
@@ -405,7 +417,7 @@ async function loadCallHair(path,signal){
  return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await response.arrayBuffer(),new URL('.',url).href);
 }
 
-export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,onHairStatus,room='default',roomHour,onRoomStatus,rocketbox=false}){
+export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,onHairStatus,room='default',roomHour,onRoomStatus,rocketbox=false,fallbackBudget=false}){
  const mount=useRef(null),bridge=useRef(null),latest=useRef(call);latest.current=call;
  const selection=useRef(null);selection.current={hairstyle,onHairStatus};
  const roomImage=useRef(null),applyRoomLight=useRef(null);
@@ -432,7 +444,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
  const poster=useRef(null);
  if(!ready||failed)poster.current=wardrobePortrait(avatar,call?.top,hairstyle?.id,hour,shownRoom);
  useEffect(()=>{
-   let active=true,head,fxaa,closet,idle,mocap,details,handheldPose,initialWardrobeReady=false;
+   let active=true,head,fxaa,closet,idle,mocap,details,handheldPose,modelPending,model,rbRenderer,initialWardrobeReady=false;
    const reportHair=result=>{
      if(active){setHairId(result.id);selection.current.onHairStatus?.(result)}
    };
@@ -478,7 +490,10 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
    // Paint once through the poster fade at CSS resolution; restore the
    // normal adaptive sharpness budget from the next rendered frame.
    let firstFrameDirect=rocketbox&&settings.ratio===undefined&&!settings.holdFirstFrame;
-   const backingRatio=firstFrameDirect?1:settings.ratio??budget.ratio;
+   const capFallback=fallbackBudget&&rocketbox&&settings.ratio===undefined&&/\biPhone\b/i.test(navigator.userAgent);
+   const ratioFor=(ratio,width,height)=>capFallback?iphoneFallbackDPR(ratio,width,height):ratio;
+   const backingRatio=ratioFor(firstFrameDirect?1:settings.ratio??budget.ratio,node.clientWidth,node.clientHeight);
+   const viewport=new Vector2();
    const visibility=()=>{bridge.current?.resetFace();idle?.resetQuiet();details?.reset();story?.reset();budget.reset();metricStart=undefined;metricFrames=metricCpu=0;};
    document.addEventListener('visibilitychange',visibility);
    async function load(){
@@ -487,7 +502,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        const url=callModelPath(gender,rocketbox),usesRocketbox=rocketbox;
        // WebGL setup and GLB parsing can overlap. Wrap rejection now so an
        // early device failure cannot leave an unhandled parsing rejection.
-       const pending=callAsset(gender,rocketbox).then(gltf=>({gltf}),error=>({error}));
+       modelPending=callAsset(gender,rocketbox).then(gltf=>({gltf}),error=>({error}));
        const audioCtx=voiceContext();
        if(!audioCtx)throw Error('Web Audio unavailable');
        head=new TalkingHead(node,{...defaults,...narrow,...roomLight.lighting,audioCtx,modelRoot:'Armature',
@@ -510,7 +525,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
                setMouthChannel(head,name,value);
            }
          }});
-       if(usesRocketbox)bindRocketboxRenderer(head.renderer);
+       if(usesRocketbox){rbRenderer=head.renderer;bindRocketboxRenderer(rbRenderer);}
        const phone=usesRocketbox&&settings.phoneCamera!==false;
        const lensAspect={value:1};
        const phoneLens=phone?createPhoneLens(head.camera):null;
@@ -536,8 +551,12 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          'eyeLookInLeft','eyeLookOutLeft','eyeLookInRight','eyeLookOutRight','browInnerUp'])
          if(!head.mtCustoms.includes(key))head.mtCustoms.push(key);
        head.camera.fov=17;head.camera.updateProjectionMatrix();
-       const {gltf,error}=await pending;
-       if(!active)return;
+       const {gltf,error}=await modelPending;
+       // The fallback GLB has finished transcoding all KTX2 maps. Keep the
+       // loaded textures, not both Basis WASM workers, while the call renders.
+       if(fallbackBudget)releaseRocketboxRenderer(rbRenderer,modelPending);
+       if(!active){if(gltf)disposeUnusedAvatar(gltf);return;}
+       model=gltf;
        if(error){exhaustedModel=true;throw error;}
        const restInverse=callHairRestInverse(gltf.scene);
        const makePortraitMaterial=(original,clip=false)=>{
@@ -762,12 +781,13 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
            if(now-lastGaze>115&&(Math.abs(view.yaw-gazeYaw)>1||Math.abs(view.pitch-gazePitch)>1)){bridge.current?.focus(200);lastGaze=now;gazeYaw=view.yaw;gazePitch=view.pitch}
          }
          // Changing the backing size clears WebGL. Always do it before the draw.
-         if(firstDraw&&firstFrameDirect){
-           firstFrameDirect=false;
-           head.renderer.setPixelRatio(budget.ratio);
-         }
-         if(firstDraw&&settings.fixed!==true&&budget.frame(now)){
-           head.renderer.setPixelRatio(budget.ratio);
+         const leaveFirstFrame=firstDraw&&firstFrameDirect;
+         if(leaveFirstFrame)firstFrameDirect=false;
+         const changeTier=firstDraw&&settings.fixed!==true&&budget.frame(now);
+         if(firstDraw&&(leaveFirstFrame||changeTier||capFallback)){
+           head.renderer.getSize(viewport);
+           const ratio=ratioFor(budget.ratio,viewport.x,viewport.y);
+           if(ratio!==head.renderer.getPixelRatio())head.renderer.setPixelRatio(ratio);
          }
          const beforeRender=performance.now();
          const callState=latest.current,phase=callState?.phase;
@@ -1023,9 +1043,12 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
      hairStage.current?.dispose();hairStage.current=null;hairRig.current=null;
      idle?.dispose();mocap?.dispose();handheldPose?.dispose?.();roomAbort?.abort();clearRoom();roomStage?.dispose();
      fxaa?.dispose();applyRoomLight.current=null;
+     releaseRocketboxRenderer(rbRenderer,modelPending);
+     if(model)disposeUnusedAvatar(model);
      try{head?.dispose()}catch{}
+     if(head)performance.mark('tykho:3d-disposed');
    };
- },[gender,rocketbox,renderRetry]);
+ },[gender,rocketbox,renderRetry,fallbackBudget]);
  useEffect(()=>{if(ready)void wardrobe.current?.select(call?.top)},[call?.top,ready]);
  useEffect(()=>{bridge.current?.setState(call?.phase,call?.reaction,call?.greeting)},[call?.phase,call?.reaction,call?.greeting]);
  useEffect(()=>{

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {callVideoMessage,callVideoPortrait,callVideoStorage,callVideoUrl,readCallVideoOverride,readCallVideoPrefs,saveCallVideoPrefs,syncVideoPause,videoFaces,wantsCallVideo,webCallVideoAvailable} from './call-video-mode.js';
+import {callVideoMessage,callVideoPortrait,callVideoStorage,callVideoUrl,readCallVideoOverride,readCallVideoPrefs,releaseEmbeddedVideo,saveCallVideoPrefs,syncVideoPause,videoFaces,wantsCallVideo,webCallVideoAvailable} from './call-video-mode.js';
 
 test('3D is the fresh default and video needs an explicitly selected matching face',()=>{
   const fresh=readCallVideoPrefs();
@@ -39,6 +39,7 @@ test('same origin and the exact iframe WindowProxy are both required',()=>{
   const frame={};const origin='https://demo.test';
   const event={source:frame,origin,data:{type:'tykho:video-ready'}};
   assert.equal(callVideoMessage(event,frame,origin),'ready');
+  assert.equal(callVideoMessage({...event,data:{type:'tykho:video-first-frame'}},frame,origin),'first-frame');
   assert.equal(callVideoMessage({...event,data:{type:'tykho:video-settings'}},frame,origin),'settings');
   assert.equal(callVideoMessage({...event,data:{type:'tykho:video-fallback'}},frame,origin),'fallback');
   assert.equal(callVideoMessage({...event,source:{}},frame,origin),null);
@@ -62,4 +63,25 @@ test('pause and resume each cross the same-origin bridge exactly once',()=>{
   assert.deepEqual(messages,[[{type:'tykho:video-pause'},origin],[{type:'tykho:video-resume'},origin]]);
   assert.equal(syncVideoPause(child,'null',true,false),false);
   assert.equal(messages.length,2);
+});
+
+test('release stops the live child and decoder synchronously before 3D can mount',()=>{
+ const origin='https://demo.test',calls=[];
+ const source={remove:()=>calls.push('remove-source')};
+ const media={
+   readyState:4,srcObject:{getTracks:()=>[{stop:()=>calls.push('track-stop')}]},
+   hasAttribute:()=>true,pause:()=>calls.push('pause'),
+   removeAttribute:()=>calls.push('remove-src'),querySelectorAll:()=>[source],
+   load:()=>calls.push('load'),
+ };
+ const child={
+   location:{origin},Event,dispatchEvent:event=>calls.push(event.type),
+   document:{querySelectorAll:()=>[media]},
+ };
+ assert.equal(releaseEmbeddedVideo({contentWindow:child},origin),true);
+ assert.equal(media.srcObject,null);
+ assert.deepEqual(calls,['tykho:video-release','pause','track-stop','remove-src','remove-source','load']);
+ assert.equal(releaseEmbeddedVideo({contentWindow:child},'https://else.test'),false);
+ assert.equal(releaseEmbeddedVideo(null,origin),false);
+ assert.equal(calls.length,6);
 });
