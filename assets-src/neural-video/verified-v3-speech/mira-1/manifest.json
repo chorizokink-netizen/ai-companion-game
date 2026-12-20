@@ -799,8 +799,8 @@
       "mood": "happy",
       "voiceStyle": "happy",
       "gesture": "nod",
-      "bytes": 248591,
-      "sha256": "6d1d89586ab10c97586b77b977215f23cc53d79bdd07467378498c9559c07d38",
+      "bytes": 237392,
+      "sha256": "d9b162e200c9f2f61ce50b149579c43045b773e077fc5fe92a7860459ec858d1",
       "durationMs": 5120,
       "voiced": true
     },

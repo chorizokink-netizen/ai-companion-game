@@ -1,0 +1,72 @@
+{
+  "base": "3d639f4eb7a6ecdb8943e76de234cf37a6f9c8f4",
+  "matches": 2676,
+  "events": 3480,
+  "weakBefore": 30,
+  "weakAfter": 14,
+  "nReplaced": 16,
+  "packageBytes": {
+    "mira-1": {
+      "desktop": {
+        "base": 11866049,
+        "after": 11854850
+      },
+      "mobile": {
+        "base": 6544577,
+        "after": 6521820
+      }
+    },
+    "mira-2": {
+      "desktop": {
+        "base": 10186579,
+        "after": 10063156
+      },
+      "mobile": {
+        "base": 6121010,
+        "after": 6088791
+      }
+    },
+    "mira-3": {
+      "desktop": {
+        "base": 9758136,
+        "after": 9704407
+      },
+      "mobile": {
+        "base": 5021262,
+        "after": 5007197
+      }
+    },
+    "marko-1": {
+      "desktop": {
+        "base": 11941045,
+        "after": 11921682
+      },
+      "mobile": {
+        "base": 6812140,
+        "after": 6784178
+      }
+    },
+    "marko-2": {
+      "desktop": {
+        "base": 10694346,
+        "after": 10626000
+      },
+      "mobile": {
+        "base": 8019857,
+        "after": 7919646
+      }
+    },
+    "marko-3": {
+      "desktop": {
+        "base": 10124512,
+        "after": 10102583
+      },
+      "mobile": {
+        "base": 6507886,
+        "after": 6486364
+      }
+    }
+  },
+  "aacUnchanged": 318,
+  "silentSourceAssetsUnchanged": 36
+}

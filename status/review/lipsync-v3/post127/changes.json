@@ -1,0 +1,1545 @@
+{
+  "marko-1/bye": {
+    "key": "marko-1/bye",
+    "index": "q-3%25-1-0.1",
+    "passAll": true,
+    "params": {
+      "gain": 1.33,
+      "reach": 46,
+      "phase": 0,
+      "limit": 0.22,
+      "crf": 33,
+      "rule": null,
+      "ROIoffset": "-3%25",
+      "lumaClarity": 0.1
+    },
+    "score": {
+      "matches": 3,
+      "events": 3,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        0,
+        1
+      ],
+      "lostEvents": [],
+      "frameCount": 33,
+      "landmarksFound": 33,
+      "minFrameRgbMean": 75.318
+    },
+    "desktopBytes": [
+      41459,
+      39735
+    ],
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 65.5592,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.1589
+      },
+      "after": {
+        "mouthEdgeRms": 65.561,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.0889
+      },
+      "sharp": 1.0000274561007456,
+      "jitter": 0.9395978945551816,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 62.8521,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 0.9769
+      },
+      "after": {
+        "mouthEdgeRms": 63.5021,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 0.9977
+      },
+      "sharp": 1.0103417387804068,
+      "jitter": 1.021291841539564,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      51546,
+      43329
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "ca4c43ceadf5847fae03c40e5d5e4e1eddc4d918033d771845c6701834d4fa67",
+    "mobileSha256": "d701f43dd79ad7ae4ff7e49a369de9d1c4255a3931927a37e593ba1f67bad4c9",
+    "unchangedAacSha256": "c53ccec6cbccc48cfa2b462e18050a0d8743a9cb5121995d3fc28b2525b1e6a1",
+    "baselineScore": [
+      1,
+      3
+    ]
+  },
+  "marko-1/how-day": {
+    "key": "marko-1/how-day",
+    "index": 0,
+    "desktopBytes": [
+      51020,
+      46946
+    ],
+    "passAll": true,
+    "params": {
+      "gain": 0.96,
+      "reach": 42,
+      "phase": 0,
+      "limit": 0.17,
+      "crf": 33,
+      "rule": null
+    },
+    "score": {
+      "matches": 3,
+      "events": 4,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        6
+      ],
+      "lostEvents": [],
+      "frameCount": 46,
+      "landmarksFound": 46,
+      "minFrameRgbMean": 75.15
+    },
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 64.4682,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.4659
+      },
+      "after": {
+        "mouthEdgeRms": 64.112,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.3377
+      },
+      "sharp": 0.9944747953254472,
+      "jitter": 0.9125451940787229,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 62.2903,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.3152
+      },
+      "after": {
+        "mouthEdgeRms": 61.1179,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.1782
+      },
+      "sharp": 0.9811784499352226,
+      "jitter": 0.8958333333333334,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      58638,
+      51225
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "b5db3593c07ec21973a380e9f6e58eb674c6a98bb27bfd921b75558e8919076d",
+    "mobileSha256": "7855216b1e126f6ff7aea575ee2b0fb07d7dd2a10de5513555463eeddcc29c6a",
+    "unchangedAacSha256": "1fe78290741fb619e8470f3d8ab1e771509dded23dd5d364c09ce09d19592b84",
+    "baselineScore": [
+      2,
+      4
+    ]
+  },
+  "marko-2/good": {
+    "key": "marko-2/good",
+    "index": 0,
+    "desktopBytes": [
+      46785,
+      40270
+    ],
+    "passAll": true,
+    "params": {
+      "gain": 0.96,
+      "reach": 42,
+      "phase": 0,
+      "limit": 0.17,
+      "crf": 33,
+      "rule": null
+    },
+    "score": {
+      "matches": 2,
+      "events": 2,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        2
+      ],
+      "lostEvents": [],
+      "frameCount": 33,
+      "landmarksFound": 33,
+      "minFrameRgbMean": 106.834
+    },
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 63.6816,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.6156
+      },
+      "after": {
+        "mouthEdgeRms": 62.0767,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5385
+      },
+      "sharp": 0.9747980578377428,
+      "jitter": 0.9522777915325576,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 60.8168,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.3683
+      },
+      "after": {
+        "mouthEdgeRms": 60.3602,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.3705
+      },
+      "sharp": 0.9924922061009458,
+      "jitter": 1.0016078345392092,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      60438,
+      47881
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "40670e03824331871b64c28181cf828ea7c8a2c29dc786e4032d08e4dbdf1320",
+    "mobileSha256": "8d4a19a3d688108f870274e9a5b92bc204ae7239461b4d8ee90c391fad5639b9",
+    "unchangedAacSha256": "29833a9f27bafd6ad29e508a30d02d46c0abe92dd5cfdffe80f64758b6073dee",
+    "baselineScore": [
+      1,
+      2
+    ]
+  },
+  "marko-2/hi": {
+    "key": "marko-2/hi",
+    "index": 1,
+    "desktopBytes": [
+      48675,
+      43424
+    ],
+    "passAll": true,
+    "params": {
+      "gain": 1.33,
+      "reach": 46,
+      "phase": 0,
+      "limit": 0.22,
+      "crf": 33,
+      "rule": null
+    },
+    "score": {
+      "matches": 2,
+      "events": 2,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        5
+      ],
+      "lostEvents": [],
+      "frameCount": 36,
+      "landmarksFound": 36,
+      "minFrameRgbMean": 105.553
+    },
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 64.3949,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.7543
+      },
+      "after": {
+        "mouthEdgeRms": 63.4655,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.4792
+      },
+      "sharp": 0.9855671800095969,
+      "jitter": 0.843185316080488,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 62.4729,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.3942
+      },
+      "after": {
+        "mouthEdgeRms": 61.429,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.2609
+      },
+      "sharp": 0.9832903546977969,
+      "jitter": 0.9043896141156217,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      59974,
+      51139
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "445d9dfaf7fd9822dad8a62a451dae8a76a1de57d4fa6c128ceb35526ccbdfb5",
+    "mobileSha256": "cf24344f1aac891c8be4e6c9529512dfa312c44156bc7ea9b052db6f1d0353cd",
+    "unchangedAacSha256": "eaecbf0dec2df4fb46ffacdbbe67dd4afb44b5a3e18f9f5933a58a3b5a07cc41",
+    "baselineScore": [
+      1,
+      2
+    ]
+  },
+  "marko-2/please": {
+    "key": "marko-2/please",
+    "index": "alt-original-native",
+    "passAll": true,
+    "originalScore": {
+      "matches": 4,
+      "events": 4,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        1,
+        4
+      ],
+      "lostEvents": [],
+      "frameCount": 40,
+      "landmarksFound": 40,
+      "minFrameRgbMean": 107.852
+    },
+    "score": {
+      "matches": 3,
+      "events": 4,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        4
+      ],
+      "lostEvents": [],
+      "frameCount": 40,
+      "landmarksFound": 40,
+      "minFrameRgbMean": 108.403
+    },
+    "desktopBytes": [
+      50855,
+      43003
+    ],
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 68.4811,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 2.2055
+      },
+      "after": {
+        "mouthEdgeRms": 70.573,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.9481
+      },
+      "sharp": 1.030547114459318,
+      "jitter": 0.8832917705735661,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 65.0614,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.9165
+      },
+      "after": {
+        "mouthEdgeRms": 68.3798,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.8332
+      },
+      "sharp": 1.0510041284079346,
+      "jitter": 0.9565353509000782,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      63987,
+      54063
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "e778892f8caba12801ac984da0226c593206412a567ef1228b97c6f755dd72cd",
+    "mobileSha256": "355141d1af4b2d19da9bb3151e1bfbb4118c596640ed47b7051d6bc818464a0e",
+    "unchangedAacSha256": "8dd29dbb221d0ca7ace31ca893b757aa130954941375e3f7b1698ec22e8025f1",
+    "baselineScore": [
+      2,
+      4
+    ]
+  },
+  "marko-3/listening": {
+    "key": "marko-3/listening",
+    "index": "q-3%25-1-0.1",
+    "passAll": true,
+    "params": {
+      "gain": 1.33,
+      "reach": 46,
+      "phase": 0,
+      "limit": 0.22,
+      "crf": 33,
+      "rule": null,
+      "ROIoffset": "-3%25",
+      "lumaClarity": 0.1
+    },
+    "score": {
+      "matches": 3,
+      "events": 4,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        4
+      ],
+      "lostEvents": [],
+      "frameCount": 44,
+      "landmarksFound": 44,
+      "minFrameRgbMean": 89.933
+    },
+    "desktopBytes": [
+      44984,
+      44229
+    ],
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 56.526,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.7809
+      },
+      "after": {
+        "mouthEdgeRms": 55.6426,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.6636
+      },
+      "sharp": 0.9843717935109507,
+      "jitter": 0.9341344264136111,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 55.1038,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5662
+      },
+      "after": {
+        "mouthEdgeRms": 54.7235,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.4902
+      },
+      "sharp": 0.9930984795966885,
+      "jitter": 0.9514749074192312,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      51391,
+      44714
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "3227dfaa25d8ea4c889a1e581d6e77c9290ba1d8edf162bc7be75fb98633fb99",
+    "mobileSha256": "1d3349ddd1f948b004cfe6fea7237183f2fb5eb10c42cffbcbd475e30a1e2d54",
+    "unchangedAacSha256": "7c05116e93e60a29966222a540877ae14bc665d438700a5a4f7017c30e12bfb4",
+    "baselineScore": [
+      2,
+      4
+    ]
+  },
+  "mira-3/rich-mira-general-01": {
+    "key": "mira-3/rich-mira-general-01",
+    "index": "t0.017",
+    "passAll": true,
+    "phoneAdjustments": [
+      {
+        "ordinal": 18,
+        "frame": 38,
+        "h": 0.06,
+        "w": 0,
+        "predictedMargin": 0.021
+      },
+      {
+        "ordinal": 11,
+        "frame": 30,
+        "h": 0,
+        "w": -0.04,
+        "predictedMargin": 0.01875
+      }
+    ],
+    "score": {
+      "matches": 4,
+      "events": 6,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        18
+      ],
+      "lostEvents": [],
+      "frameCount": 82,
+      "landmarksFound": 82,
+      "minFrameRgbMean": 114.947
+    },
+    "desktopBytes": [
+      149397,
+      99560
+    ],
+    "crf": 29,
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 57.3491,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5878
+      },
+      "after": {
+        "mouthEdgeRms": 55.8737,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.6032
+      },
+      "sharp": 0.9742733538974456,
+      "jitter": 1.009698954528278,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 55.4885,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.4759
+      },
+      "after": {
+        "mouthEdgeRms": 54.2328,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.4605
+      },
+      "sharp": 0.9773700856934319,
+      "jitter": 0.9895656887322989,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      70845,
+      60946
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "309b58bbbea1fcf8beb8976ee3d4cc3e167069dc9a4e6bb6483213040ebc0b14",
+    "mobileSha256": "e5312fb21627f7702a319c2922559b4394f896a89bc1be1a126b63db75c8f498",
+    "unchangedAacSha256": "4ad46ab4d23c7a7c5e869732f37c0f14f75f930c07357e17830895c5a9f6d9eb",
+    "baselineScore": [
+      3,
+      6
+    ]
+  },
+  "marko-1/rich-marko-joy-02": {
+    "key": "marko-1/rich-marko-joy-02",
+    "index": "local-7-0.016",
+    "passAll": true,
+    "params": {
+      "localCalibrations": [
+        {
+          "ordinal": 20,
+          "offset": -2,
+          "middleFrame": 66.375,
+          "width": 5.285714285714286
+        },
+        {
+          "ordinal": 36,
+          "offset": -2,
+          "middleFrame": 107.875,
+          "width": 5.0
+        }
+      ],
+      "sequence": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        62,
+        63,
+        63,
+        64,
+        65,
+        66,
+        68,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        104,
+        105,
+        105,
+        106,
+        107,
+        109,
+        110,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130
+      ]
+    },
+    "score": {
+      "matches": 10,
+      "events": 14,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        20,
+        36
+      ],
+      "lostEvents": [],
+      "frameCount": 131,
+      "landmarksFound": 131,
+      "minFrameRgbMean": 75.018
+    },
+    "desktopBytes": [
+      177049,
+      163484
+    ],
+    "crf": 29,
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 57.2972,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.639
+      },
+      "after": {
+        "mouthEdgeRms": 56.7864,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5161
+      },
+      "sharp": 0.9910850792010779,
+      "jitter": 0.9250152532031727,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 54.8197,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.3852
+      },
+      "after": {
+        "mouthEdgeRms": 55.0072,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.4014
+      },
+      "sharp": 1.003420303285133,
+      "jitter": 1.0116950620848975,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      106319,
+      93571
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "05338f9c96967a7dbb3932765fdc4b0236a9332c40574ad184eb56047a2f4312",
+    "mobileSha256": "8482221f5543a19e718d5a19c024c5576b8fa9a61774dc4f5fdc20311b20d967",
+    "unchangedAacSha256": "c678f030a404b7e2d5626e98c127d22749dcc407efe028ffb95a85158aabc07d",
+    "baselineScore": [
+      8,
+      14
+    ]
+  },
+  "marko-2/rich-marko-general-02": {
+    "key": "marko-2/rich-marko-general-02",
+    "index": "p1-0.17--2%25",
+    "passAll": true,
+    "params": {
+      "sourceVariant": 1,
+      "protectedOrdinals": [],
+      "clarity": 0.17,
+      "roi": "-2/25",
+      "crf": 30
+    },
+    "score": {
+      "matches": 14,
+      "events": 18,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        0,
+        16,
+        33
+      ],
+      "lostEvents": [],
+      "frameCount": 138,
+      "landmarksFound": 138,
+      "minFrameRgbMean": 106.405
+    },
+    "desktopBytes": [
+      196073,
+      180648
+    ],
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 63.7941,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 2.0309
+      },
+      "after": {
+        "mouthEdgeRms": 63.07,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.996
+      },
+      "sharp": 0.9886494205577004,
+      "jitter": 0.9828155005170122,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 60.535,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.7864
+      },
+      "after": {
+        "mouthEdgeRms": 59.9598,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.7116
+      },
+      "sharp": 0.9904980589741472,
+      "jitter": 0.958128078817734,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      143346,
+      118916
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "6d66704cb115de91f75fc7b351004d2b943258eb3dedc60ca4b2fb8a3ae74000",
+    "mobileSha256": "b9d5e4e65d05d37dd34e6d5cbcfabb85086850e8a8d3bf76723071035a7fb3dd",
+    "unchangedAacSha256": "6a89f5e4a320060d0ca8cb232c493e88e216c12679c4756f85e335f2d730eadf",
+    "baselineScore": [
+      11,
+      18
+    ]
+  },
+  "mira-2/rich-mira-joke-01": {
+    "key": "mira-2/rich-mira-joke-01",
+    "index": "local-8-0.01",
+    "passAll": true,
+    "params": {
+      "localCalibrations": [
+        {
+          "ordinal": 36,
+          "offset": 2,
+          "middleFrame": 64.125,
+          "width": 4.714285714285714
+        },
+        {
+          "ordinal": 53,
+          "offset": -2,
+          "middleFrame": 94.25,
+          "width": 6.0
+        }
+      ],
+      "sequence": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        62,
+        63,
+        65,
+        66,
+        67,
+        67,
+        68,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        90,
+        91,
+        91,
+        92,
+        93,
+        94,
+        96,
+        97,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108
+      ]
+    },
+    "score": {
+      "matches": 13,
+      "events": 18,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        36,
+        53
+      ],
+      "lostEvents": [],
+      "frameCount": 109,
+      "landmarksFound": 109,
+      "minFrameRgbMean": 96.634
+    },
+    "desktopBytes": [
+      228275,
+      169393
+    ],
+    "crf": 29,
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 61.3314,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.7328
+      },
+      "after": {
+        "mouthEdgeRms": 62.1352,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.7473
+      },
+      "sharp": 1.0131058479017272,
+      "jitter": 1.0083679593721147,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 58.8966,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5267
+      },
+      "after": {
+        "mouthEdgeRms": 59.1269,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.549
+      },
+      "sharp": 1.0039102426965223,
+      "jitter": 1.0146066679766816,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      115053,
+      97876
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "199e394f3e843513d0a4acea077a8bd00478ab41040ee8107bbaca8d214d5393",
+    "mobileSha256": "7e746316fa2dd923697a9dcb8639c494641b8781deea7d490575858447123eec",
+    "unchangedAacSha256": "252c240ae39136f10377f934e891658e06b9022630b58cfc44a1492b2a56ae16",
+    "baselineScore": [
+      11,
+      18
+    ]
+  },
+  "marko-2/together": {
+    "key": "marko-2/together",
+    "index": 0,
+    "desktopBytes": [
+      70157,
+      57297
+    ],
+    "passAll": true,
+    "params": {
+      "gain": 0.96,
+      "reach": 42,
+      "phase": 0,
+      "limit": 0.17,
+      "crf": 33,
+      "rule": null
+    },
+    "score": {
+      "matches": 6,
+      "events": 8,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        0
+      ],
+      "lostEvents": [],
+      "frameCount": 53,
+      "landmarksFound": 53,
+      "minFrameRgbMean": 106.679
+    },
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 61.9171,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.8284
+      },
+      "after": {
+        "mouthEdgeRms": 60.642,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.757
+      },
+      "sharp": 0.9794063352450293,
+      "jitter": 0.9609494640122511,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 58.8778,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.6732
+      },
+      "after": {
+        "mouthEdgeRms": 58.5812,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5888
+      },
+      "sharp": 0.994962447645802,
+      "jitter": 0.9495577336839589,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      80275,
+      63014
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "9ddf493e2327dd3116399729439a393a2d711eeffdb019626e4de700a1bf4bdb",
+    "mobileSha256": "c8971b7d611360e82866e33864b565981b7225a093d828c568bec6ac0aa7f349",
+    "unchangedAacSha256": "b5d383adf4cdecd81589db01407965e6ecece600669cb23da692fb074cc83744",
+    "baselineScore": [
+      5,
+      8
+    ]
+  },
+  "mira-3/together": {
+    "key": "mira-3/together",
+    "index": "t0.035",
+    "passAll": true,
+    "phoneAdjustments": [
+      {
+        "ordinal": 7,
+        "frame": 17,
+        "h": 0.077,
+        "w": 0,
+        "predictedMargin": 0.054
+      }
+    ],
+    "score": {
+      "matches": 6,
+      "events": 8,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        7
+      ],
+      "lostEvents": [],
+      "frameCount": 47,
+      "landmarksFound": 47,
+      "minFrameRgbMean": 114.987
+    },
+    "desktopBytes": [
+      69925,
+      66037
+    ],
+    "crf": 29,
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 54.6038,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5197
+      },
+      "after": {
+        "mouthEdgeRms": 54.1635,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.4964
+      },
+      "sharp": 0.991936458634747,
+      "jitter": 0.9846680265841942,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 53.0708,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.3406
+      },
+      "after": {
+        "mouthEdgeRms": 52.7725,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.3637
+      },
+      "sharp": 0.9943792066447086,
+      "jitter": 1.0172310905564672,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      49558,
+      45378
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "2bbad75cbaf8577df11a0f91c7b7f213f223c4db3e8cd4952c03d3e2785620c1",
+    "mobileSha256": "4dc53e213fc1d2bf4ed6aff0171dddd3a9807f8c35ed579c5a191998de375635",
+    "unchangedAacSha256": "3c44ab34e67cc91f5c7b5c9ca7e8f9c9d4ad252a24f31d1cdf3a628e981234fe",
+    "baselineScore": [
+      5,
+      8
+    ]
+  },
+  "marko-3/rich-marko-weather-01": {
+    "key": "marko-3/rich-marko-weather-01",
+    "index": "q-3%25-1-0.1",
+    "passAll": true,
+    "params": {
+      "gain": 1.33,
+      "reach": 46,
+      "phase": 0,
+      "limit": 0.22,
+      "crf": 29,
+      "rule": null,
+      "ROIoffset": "-3%25",
+      "lumaClarity": 0.1
+    },
+    "score": {
+      "matches": 19,
+      "events": 25,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        25,
+        39,
+        50
+      ],
+      "lostEvents": [],
+      "frameCount": 166,
+      "landmarksFound": 166,
+      "minFrameRgbMean": 89.802
+    },
+    "desktopBytes": [
+      206681,
+      185518
+    ],
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 59.0816,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.8676
+      },
+      "after": {
+        "mouthEdgeRms": 58.4272,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.7945
+      },
+      "sharp": 0.988923793533012,
+      "jitter": 0.9608588562861426,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 56.5528,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.7061
+      },
+      "after": {
+        "mouthEdgeRms": 55.643,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5861
+      },
+      "sharp": 0.9839123792279074,
+      "jitter": 0.9296641462985757,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      110216,
+      95692
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "dd9823b726291d9dedbcd17e1dfe0e76ebaa3f48693e90334a5c381a39e86cff",
+    "mobileSha256": "9e6f204f816ab06986ce526a4df0d7c7c7cff50b7dca468c8fc95db18972ee16",
+    "unchangedAacSha256": "861d2f22dfc06b2a4e25f4de3d1d49a5ec88cd16d94c49af5545724c871bc22b",
+    "baselineScore": [
+      16,
+      25
+    ]
+  },
+  "marko-2/rich-marko-food-02": {
+    "key": "marko-2/rich-marko-food-02",
+    "index": "p1-0.17--2%25",
+    "passAll": true,
+    "params": {
+      "sourceVariant": 1,
+      "protectedOrdinals": [
+        52
+      ],
+      "clarity": 0.17,
+      "roi": "-2/25",
+      "crf": 30
+    },
+    "score": {
+      "matches": 13,
+      "events": 17,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        18,
+        47
+      ],
+      "lostEvents": [],
+      "frameCount": 167,
+      "landmarksFound": 167,
+      "minFrameRgbMean": 106.454
+    },
+    "desktopBytes": [
+      235500,
+      215221
+    ],
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 63.475,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.7375
+      },
+      "after": {
+        "mouthEdgeRms": 62.9858,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.63
+      },
+      "sharp": 0.9922930287514768,
+      "jitter": 0.9381294964028776,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 61.2398,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5433
+      },
+      "after": {
+        "mouthEdgeRms": 60.6473,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.4409
+      },
+      "sharp": 0.9903249194151515,
+      "jitter": 0.9336486749173849,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      162086,
+      135433
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "34d7c23b2580661b45b0ceadf101e4a7260cf53d75ed4bbea6fb7e4e3ff56db2",
+    "mobileSha256": "23657e97b1ac2c4fe03feb1a6af7a74b8353046ae6cba8bf195f0b0372cb2618",
+    "unchangedAacSha256": "1353e0c1b48b7f04ae120e3e85dcc412b6d95dd647e65624ea263d0ea58c8e47",
+    "baselineScore": [
+      11,
+      17
+    ]
+  },
+  "mira-2/rich-mira-loneliness-02": {
+    "key": "mira-2/rich-mira-loneliness-02",
+    "index": 0,
+    "desktopBytes": [
+      231185,
+      166595
+    ],
+    "passAll": true,
+    "params": {
+      "gain": 0.96,
+      "reach": 42,
+      "phase": 0,
+      "limit": 0.17,
+      "crf": 29,
+      "rule": null
+    },
+    "score": {
+      "matches": 12,
+      "events": 17,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        5
+      ],
+      "lostEvents": [],
+      "frameCount": 112,
+      "landmarksFound": 112,
+      "minFrameRgbMean": 96.647
+    },
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 66.6322,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.6856
+      },
+      "after": {
+        "mouthEdgeRms": 64.8278,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.6166
+      },
+      "sharp": 0.9729199996398138,
+      "jitter": 0.9590650213573801,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 63.5425,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.4749
+      },
+      "after": {
+        "mouthEdgeRms": 62.4303,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5005
+      },
+      "sharp": 0.9824967541409294,
+      "jitter": 1.0173571089565394,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      113167,
+      98448
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "3208766a5506713b0c7393fbd63552a60559d0f2209adb0c93bb2d84c623a7ed",
+    "mobileSha256": "7e3e8e8c6367227675620fd8432cce3a444e5e28ca5ec61b6ba4e89010382c4c",
+    "unchangedAacSha256": "5637201e4a3b543231b6d4dc1ca940ecc3540f44b17818738a3a44fab11b7468",
+    "baselineScore": [
+      11,
+      17
+    ]
+  },
+  "mira-1/rich-mira-persona-02": {
+    "key": "mira-1/rich-mira-persona-02",
+    "index": "pq-3%25-0-0.1-0.12--4%25",
+    "passAll": true,
+    "params": {
+      "sourceVariant": "q-3%25-0-0.1",
+      "protectedOrdinals": [
+        7
+      ],
+      "clarity": 0.12,
+      "roi": "-4/25",
+      "crf": 28
+    },
+    "score": {
+      "matches": 17,
+      "events": 24,
+      "ordinalSetEqual": true,
+      "oldRetained": true,
+      "newEvents": [
+        19,
+        24
+      ],
+      "lostEvents": [],
+      "frameCount": 128,
+      "landmarksFound": 128,
+      "minFrameRgbMean": 149.662
+    },
+    "desktopBytes": [
+      248591,
+      237392
+    ],
+    "desktopQuality": {
+      "before": {
+        "mouthEdgeRms": 51.785,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.8426
+      },
+      "after": {
+        "mouthEdgeRms": 51.4967,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.7478
+      },
+      "sharp": 0.9944327507965627,
+      "jitter": 0.9485509605991533,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileQuality": {
+      "before": {
+        "mouthEdgeRms": 50.0238,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.6251
+      },
+      "after": {
+        "mouthEdgeRms": 50.989,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5246
+      },
+      "sharp": 1.0192948156677422,
+      "jitter": 0.93815765183681,
+      "tooth": null,
+      "passQuality": true
+    },
+    "mobileBytes": [
+      141319,
+      118534
+    ],
+    "mobileCRF": "25",
+    "desktopSha256": "d9b162e200c9f2f61ce50b149579c43045b773e077fc5fe92a7860459ec858d1",
+    "mobileSha256": "d8b1532e58d144566719b6b76ee183ef2d49b0e054d569ef108dff3d5119e7c5",
+    "unchangedAacSha256": "5d9d88077a26df410edde8e27e243ea3ce9ce255ad6c96e3199fba97d7c7471f",
+    "baselineScore": [
+      15,
+      24
+    ]
+  }
+}

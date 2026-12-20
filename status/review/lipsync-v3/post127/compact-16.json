@@ -1,0 +1,108 @@
+{
+  "matchedBefore": 100,
+  "matchedAfter": 126,
+  "events": 174,
+  "clipsWithCountDecreased": 0,
+  "rows": {
+    "marko-1/bye": {
+      "before": 1,
+      "after": 2,
+      "events": 3,
+      "previouslyMatchingOrdinalsLost": []
+    },
+    "marko-1/how-day": {
+      "before": 1,
+      "after": 3,
+      "events": 4,
+      "previouslyMatchingOrdinalsLost": []
+    },
+    "marko-2/good": {
+      "before": 1,
+      "after": 2,
+      "events": 2,
+      "previouslyMatchingOrdinalsLost": []
+    },
+    "marko-2/hi": {
+      "before": 2,
+      "after": 2,
+      "events": 2,
+      "previouslyMatchingOrdinalsLost": []
+    },
+    "marko-2/please": {
+      "before": 1,
+      "after": 3,
+      "events": 4,
+      "previouslyMatchingOrdinalsLost": []
+    },
+    "marko-3/listening": {
+      "before": 1,
+      "after": 2,
+      "events": 4,
+      "previouslyMatchingOrdinalsLost": []
+    },
+    "mira-3/rich-mira-general-01": {
+      "before": 3,
+      "after": 5,
+      "events": 6,
+      "previouslyMatchingOrdinalsLost": []
+    },
+    "marko-1/rich-marko-joy-02": {
+      "before": 8,
+      "after": 10,
+      "events": 14,
+      "previouslyMatchingOrdinalsLost": []
+    },
+    "marko-2/rich-marko-general-02": {
+      "before": 10,
+      "after": 14,
+      "events": 18,
+      "previouslyMatchingOrdinalsLost": []
+    },
+    "mira-2/rich-mira-joke-01": {
+      "before": 11,
+      "after": 12,
+      "events": 18,
+      "previouslyMatchingOrdinalsLost": [
+        11
+      ]
+    },
+    "marko-2/together": {
+      "before": 5,
+      "after": 7,
+      "events": 8,
+      "previouslyMatchingOrdinalsLost": []
+    },
+    "mira-3/together": {
+      "before": 5,
+      "after": 6,
+      "events": 8,
+      "previouslyMatchingOrdinalsLost": []
+    },
+    "marko-3/rich-marko-weather-01": {
+      "before": 15,
+      "after": 16,
+      "events": 25,
+      "previouslyMatchingOrdinalsLost": [
+        35
+      ]
+    },
+    "marko-2/rich-marko-food-02": {
+      "before": 11,
+      "after": 12,
+      "events": 17,
+      "previouslyMatchingOrdinalsLost": []
+    },
+    "mira-2/rich-mira-loneliness-02": {
+      "before": 11,
+      "after": 14,
+      "events": 17,
+      "previouslyMatchingOrdinalsLost": []
+    },
+    "mira-1/rich-mira-persona-02": {
+      "before": 14,
+      "after": 16,
+      "events": 24,
+      "previouslyMatchingOrdinalsLost": []
+    }
+  }
+}

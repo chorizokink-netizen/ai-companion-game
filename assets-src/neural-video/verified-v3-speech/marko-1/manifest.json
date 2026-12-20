@@ -172,8 +172,8 @@
     },
     {
       "file": "say-how-day.mp4",
-      "bytes": 51020,
-      "sha256": "7b127291ca2bbc5fc402dece1da66cb2b878ddbd585accdbf49eb4ee7823008c",
+      "bytes": 46946,
+      "sha256": "b5db3593c07ec21973a380e9f6e58eb674c6a98bb27bfd921b75558e8919076d",
       "durationMs": 1840,
       "voiced": true,
       "id": "how-day",
@@ -335,8 +335,8 @@
     },
     {
       "file": "say-bye.mp4",
-      "bytes": 41459,
-      "sha256": "3803daf6b0bdcc2993db9d2e12a14cfa5db402c03de581771fbacf0710583d29",
+      "bytes": 39735,
+      "sha256": "ca4c43ceadf5847fae03c40e5d5e4e1eddc4d918033d771845c6701834d4fa67",
       "durationMs": 1320,
       "voiced": true,
       "id": "bye",
@@ -748,8 +748,8 @@
       "mood": "happy",
       "voiceStyle": "happy",
       "gesture": "nod",
-      "bytes": 177049,
-      "sha256": "aaa2afdaf4c0a51f9f1b0a482d1d6c96ce1e2f984371d5f96e82db1f73737d2e",
+      "bytes": 163484,
+      "sha256": "05338f9c96967a7dbb3932765fdc4b0236a9332c40574ad184eb56047a2f4312",
       "durationMs": 5240,
       "voiced": true
     },
