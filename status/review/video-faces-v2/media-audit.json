@@ -1,0 +1,208 @@
+{
+  "modelSha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  "release": "media-r6-v3-a1573579fe68e51b",
+  "changedVideo": 20,
+  "unchangedVideo": 334,
+  "unchangedAac": 318,
+  "mobileBytes": {
+    "mira-1": {
+      "published": 6551818,
+      "comparisonBuild": 6551760,
+      "candidate": 6544522
+    },
+    "mira-2": {
+      "published": 6152987,
+      "comparisonBuild": 6152928,
+      "candidate": 6120954
+    },
+    "mira-3": {
+      "published": 5059864,
+      "comparisonBuild": 5059806,
+      "candidate": 5021212
+    },
+    "marko-1": {
+      "published": 6819434,
+      "comparisonBuild": 6819375,
+      "candidate": 6812085
+    },
+    "marko-2": {
+      "published": 8038407,
+      "comparisonBuild": 8038348,
+      "candidate": 8019801
+    },
+    "marko-3": {
+      "published": 6531479,
+      "comparisonBuild": 6531420,
+      "candidate": 6507830
+    }
+  },
+  "thresholds": {
+    "minFaceDetailRatio": 1.006,
+    "maxSkinTemporalRatio": 1.12,
+    "maxMouthApertureP95": 0.025,
+    "maxMotionLagSamples": 0
+  },
+  "stats": {
+    "mira-1/state-listen.mp4": {
+      "frames": 170,
+      "faceSamples": 57,
+      "detailRatio": 1.035187035791702,
+      "skinTemporalRatio": 1.0693256323454008,
+      "mouthApertureP95": 0.0013749120989814394,
+      "motionLagSamples": null
+    },
+    "mira-1/say-intro-day.mp4": {
+      "frames": 77,
+      "faceSamples": 26,
+      "detailRatio": 1.0116528056402436,
+      "skinTemporalRatio": 1.0588571630454142,
+      "mouthApertureP95": 0.02314886823296547,
+      "motionLagSamples": 0
+    },
+    "mira-1/say-rich-mira-joy-01.mp4": {
+      "frames": 110,
+      "faceSamples": 37,
+      "detailRatio": 1.0109053182188787,
+      "skinTemporalRatio": 1.0113130802102182,
+      "mouthApertureP95": 0.02356802895665167,
+      "motionLagSamples": 0
+    },
+    "mira-2/state-listen.mp4": {
+      "frames": 96,
+      "faceSamples": 32,
+      "detailRatio": 1.0208412653615049,
+      "skinTemporalRatio": 1.022375149201647,
+      "mouthApertureP95": 0.013528937846422194,
+      "motionLagSamples": 0
+    },
+    "mira-2/say-intro-day.mp4": {
+      "frames": 78,
+      "faceSamples": 26,
+      "detailRatio": 1.0269832448429868,
+      "skinTemporalRatio": 1.0322944573584,
+      "mouthApertureP95": 0.02290651574730873,
+      "motionLagSamples": 0
+    },
+    "mira-2/say-rich-mira-joy-01.mp4": {
+      "frames": 105,
+      "faceSamples": 35,
+      "detailRatio": 1.0146885007197368,
+      "skinTemporalRatio": 1.029600113048964,
+      "mouthApertureP95": 0.017457931488752357,
+      "motionLagSamples": 0
+    },
+    "mira-3/state-listen.mp4": {
+      "frames": 96,
+      "faceSamples": 32,
+      "detailRatio": 1.0174839705778498,
+      "skinTemporalRatio": 1.0202855819960341,
+      "mouthApertureP95": 0.01616276353597641,
+      "motionLagSamples": 0
+    },
+    "mira-3/say-intro-day.mp4": {
+      "frames": 84,
+      "faceSamples": 28,
+      "detailRatio": 1.024503160852975,
+      "skinTemporalRatio": 1.0357986055433892,
+      "mouthApertureP95": 0.021384686976671216,
+      "motionLagSamples": 0
+    },
+    "mira-3/say-intro-night.mp4": {
+      "frames": 90,
+      "faceSamples": 30,
+      "detailRatio": 1.0133690011518564,
+      "skinTemporalRatio": 1.0708224102097395,
+      "mouthApertureP95": 0.02435996904969215,
+      "motionLagSamples": 0
+    },
+    "mira-3/say-rich-mira-joy-01.mp4": {
+      "frames": 117,
+      "faceSamples": 39,
+      "detailRatio": 1.0277343131980705,
+      "skinTemporalRatio": 0.9707958437927734,
+      "mouthApertureP95": 0.019730214774608634,
+      "motionLagSamples": 0
+    },
+    "marko-1/state-listen.mp4": {
+      "frames": 170,
+      "faceSamples": 57,
+      "detailRatio": 1.0330918063201788,
+      "skinTemporalRatio": 1.0405243557811563,
+      "mouthApertureP95": 0.002299963682889938,
+      "motionLagSamples": null
+    },
+    "marko-1/say-intro-day.mp4": {
+      "frames": 111,
+      "faceSamples": 37,
+      "detailRatio": 1.0271265458728283,
+      "skinTemporalRatio": 1.0214703324043388,
+      "mouthApertureP95": 0.02347030788660049,
+      "motionLagSamples": 0
+    },
+    "marko-1/say-intro-night.mp4": {
+      "frames": 121,
+      "faceSamples": 41,
+      "detailRatio": 1.0130555856431858,
+      "skinTemporalRatio": 1.0771270536758086,
+      "mouthApertureP95": 0.02476416528224945,
+      "motionLagSamples": 0
+    },
+    "marko-1/say-rich-marko-joy-01.mp4": {
+      "frames": 144,
+      "faceSamples": 48,
+      "detailRatio": 1.0127069467966479,
+      "skinTemporalRatio": 1.0114854701872473,
+      "mouthApertureP95": 0.02494133673608303,
+      "motionLagSamples": 0
+    },
+    "marko-2/state-listen.mp4": {
+      "frames": 96,
+      "faceSamples": 32,
+      "detailRatio": 1.019640929002785,
+      "skinTemporalRatio": 1.043874849580679,
+      "mouthApertureP95": 0.022439188510179515,
+      "motionLagSamples": 0
+    },
+    "marko-2/say-intro-day.mp4": {
+      "frames": 101,
+      "faceSamples": 34,
+      "detailRatio": 1.015026146645304,
+      "skinTemporalRatio": 1.0177092348673034,
+      "mouthApertureP95": 0.02402536496520042,
+      "motionLagSamples": 0
+    },
+    "marko-2/say-intro-night.mp4": {
+      "frames": 109,
+      "faceSamples": 37,
+      "detailRatio": 1.012309339052704,
+      "skinTemporalRatio": 1.0711520701215642,
+      "mouthApertureP95": 0.024893584102392195,
+      "motionLagSamples": 0
+    },
+    "marko-3/state-listen.mp4": {
+      "frames": 96,
+      "faceSamples": 32,
+      "detailRatio": 1.0182822589424565,
+      "skinTemporalRatio": 0.999732058439614,
+      "mouthApertureP95": 0.012895898893475533,
+      "motionLagSamples": 0
+    },
+    "marko-3/say-intro-day.mp4": {
+      "frames": 109,
+      "faceSamples": 37,
+      "detailRatio": 1.0284460104439745,
+      "skinTemporalRatio": 0.9898545613048911,
+      "mouthApertureP95": 0.023923030495643555,
+      "motionLagSamples": 0
+    },
+    "marko-3/say-rich-marko-joy-01.mp4": {
+      "frames": 152,
+      "faceSamples": 51,
+      "detailRatio": 1.010803338711803,
+      "skinTemporalRatio": 1.0241767817821397,
+      "mouthApertureP95": 0.022318031638860703,
+      "motionLagSamples": 0
+    }
+  },
+  "failed": []
+}

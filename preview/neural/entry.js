@@ -8,7 +8,8 @@ import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
 import {previewMic} from './recognition.js';
 import {previewDialogue} from './dialogue-v3.js';
 import {mobileWebKit,preferPairedVoice,preferSystemVoice} from '../../src/ai/web-voice-preference.mjs';
-import {playSystemVoice,primeSystemVoice} from './system-voice.mjs';
+import {hasLocalUkrainianVoice,playSystemVoice,primeSystemVoice} from './system-voice.mjs';
+import {recordedStart} from './recorded-start.mjs';
 import {preparePreviewVoice,playPreviewPiper} from './voice-v3.js';
 import {createPreviewPhotos} from './photos-v3.js';
 import {selectPreviewDialogueClip} from './preview-missing-lines-match.mjs';
@@ -284,16 +285,17 @@ function cacheSelected(s,data,first){
 }
 function display(s,clip,options){
   return new Promise(resolve=>{
-    if(session!==s||s.abort.signal.aborted)return resolve(false);
+    const signal=options.signal??s.abort.signal;
+    if(session!==s||signal.aborted)return resolve(false);
     const onAbort=()=>done(false);
-    const done=value=>{s.abort.signal.removeEventListener('abort',onAbort);resolve(value);};
-    s.abort.signal.addEventListener('abort',onAbort,{once:true});
+    const done=value=>{signal.removeEventListener('abort',onAbort);resolve(value);};
+    signal.addEventListener('abort',onAbort,{once:true});
     if(compact&&clip.blob){
       const url=URL.createObjectURL(clip.blob);
       let released=false;
       clip={...clip,blob:null,url,release(){if(!released){released=true;URL.revokeObjectURL(url);}}};
     }
-    if(!s.player.show(clip,{...options,signal:s.abort.signal,onStart:(video,info)=>{options.onStart?.(video,info);if(options.loop)done(true);},onEnd:()=>done(true),onFail:()=>done(false)}))done(false);
+    if(!s.player.show(clip,{...options,signal,onStart:(video,info)=>{options.onStart?.(video,info);if(options.loop)done(true);},onEnd:()=>done(true),onFail:()=>done(false)}))done(false);
   });
 }
 async function startState(s,key,loop=true,probe=null,warmReaction=false){
@@ -350,22 +352,27 @@ function setMute(muted){
   }
   syncOutput(muted);
 }
-async function localSay(s,phrase){
-  const signal=phrase.revision==='v3'&&!phrase.mobile?AbortSignal.any([s.abort.signal,AbortSignal.timeout(1800)]):undefined;
-  let [clip,audio]=await Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
-  let voice,started=false;
-  let ok;
-  try{ok=await display(s,clip,{onStart(video){
-    if(session!==s)return;
-    remoteVisible(false);
-    const level=voiceLevel(s);video.playbackRate=level.rateScale;
-    voice=startNeuralVoice(audio,{...level,onLevel:set=>{s.gain=set;},clearSourceBuffer:true});
-    $('call').dataset.audio=voice&&!modeMuted?'playing':'muted';
-    $('call').dataset.speechRevision=phrase.revision??'r5';
-    $('call').dataset.reply='cached';started=true;caption(phrase.text);
-  }});}finally{voice?.cancel();voice=null;audio=null;s.gain=null;s.audio.delete(phrase.url);}
-  // Do not play a fallback a second time after audible speech already began.
-  return ok||(phrase.revision==='v3'&&started);
+async function localSay(s,phrase,{boundedStart=false}={}){
+  const gate=boundedStart?recordedStart(s.abort.signal):null;
+  const signal=gate?.signal??(phrase.revision==='v3'&&!phrase.mobile?AbortSignal.any([s.abort.signal,AbortSignal.timeout(1800)]):undefined);
+  let clip,audio,voice,started=false;
+  try{
+    const pair=Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
+    [clip,audio]=await (gate?gate.wait(pair):pair);
+    const ok=await display(s,clip,{signal:gate?.signal,onStart(video){
+      if(session!==s||gate?.signal.aborted)return;
+      remoteVisible(false);
+      const level=voiceLevel(s);video.playbackRate=level.rateScale;
+      voice=startNeuralVoice(audio,{...level,onLevel:set=>{s.gain=set;},clearSourceBuffer:true});
+      if(gate&&!voice&&level.volume>0){gate.stop();return;}
+      gate?.started();
+      $('call').dataset.audio=voice&&!modeMuted?'playing':'muted';
+      $('call').dataset.speechRevision=phrase.revision??'r5';
+      $('call').dataset.reply='cached';started=true;caption(phrase.text);
+    }});
+    // Do not play a fallback a second time after audible speech already began.
+    return ok||(phrase.revision==='v3'&&started);
+  }finally{gate?.stop();voice?.cancel();voice=null;audio=null;s.gain=null;s.audio.delete(phrase.url);}
 }
 async function startPeer(s){
   if(!pair||s.peer||s.connecting||session!==s)return;
@@ -453,6 +460,19 @@ async function speak(s,result){
       caption(text,{force:true});if(result.blocked==='underage')s.mic.stop();return;
     }
     if(pairedFirst&&await remoteSay(s,text))return;
+    const match=selectPreviewDialogueClip(s.data,text);
+    // A real local iOS voice can narrate uncached text, but cannot animate
+    // this face. Prefer only the exact, verified mobile video + AAC pair.
+    // Keep explicitly selected PC audio first and never hide a new model download.
+    let triedRecorded=false;
+    if(system&&compact&&match?.exact&&match.clip.mobile&&match.clip.revision==='v3'&&
+      !modeMuted&&voiceLevel(s).volume>0&&!result.blocked&&!result.renderedPhoto&&
+      hasLocalUkrainianVoice()&&voiceContext()?.state==='running'){
+      triedRecorded=true;
+      try{if(await localSay(s,match.clip,{boundedStart:true}))return;}catch{}
+      if(session!==s||s.abort.signal.aborted)return;
+      void startState(s,'listen',true);
+    }
     if(system){
       if(session!==s||s.abort.signal.aborted)return;
       caption(text);
@@ -468,7 +488,7 @@ async function speak(s,result){
     }
     // With no installed system voice, exact bundled audio or a paired PC
     // remains usable. Never download the browser model as a hidden fallback.
-    const hit=choosePack(s.data);
+    const hit=triedRecorded?null:match?.clip;
     if(hit){
       const v3=verifiedV3Clip(s.v3Speech,hit);
       if(v3){

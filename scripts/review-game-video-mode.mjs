@@ -110,6 +110,16 @@ async function reviewSystemVoice(device){
   const frame=installedFrame(page),call=frame.locator('#call');
   await frame.getByRole('button',{name:'Відповісти'}).tap();
   await expect(call).toHaveAttribute('data-audio','idle',{timeout:20000});
+  if(compact){
+   // The installed Ukrainian voice must not hide an exact recorded face
+   // turn. The separate novel turns below still use that same native voice.
+   await type(frame,'Нарешті вдалося!');
+   await expect(call).toHaveAttribute('data-clip','rich-mira-joy-01',{timeout:5000});
+   await expect(call).toHaveAttribute('data-speech-revision','v3');
+   await expect(call).toHaveAttribute('data-reply','cached');
+   await expect(call).toHaveAttribute('data-audio','idle',{timeout:13000});
+   expect(await frame.locator('body').evaluate(()=>window.mockSystemVoice.dispatches)).toEqual([]);
+  }
   for(const [index,line] of ['Мене звати Лада.','Люблю персиковий чай.','Завтра іду до бібліотеки.'].entries()){
    await type(frame,line);
    await expect.poll(()=>frame.locator('body').evaluate(()=>window.mockSystemVoice.dispatches.length),{timeout:2500}).toBe(index+1);

@@ -2,6 +2,7 @@ function localUkrainian(engine){
   try{return engine?.getVoices()?.find(v=>v.localService===true&&/^uk(?:[-_]|$)/i.test(v.lang));}
   catch{return null;}
 }
+export const hasLocalUkrainianVoice=(host=globalThis.window)=>Boolean(localUkrainian(host?.speechSynthesis));
 const primed=new WeakSet();
 // WebKit on iOS grants this document speech playback during the first
 // trusted gesture. The game and its Video iframe are different documents.
