@@ -120,7 +120,9 @@ async function reviewSystemVoice(device){
    await expect(call).toHaveAttribute('data-audio','idle',{timeout:13000});
    expect(await frame.locator('body').evaluate(()=>window.mockSystemVoice.dispatches)).toEqual([]);
   }
-  for(const [index,line] of ['Мене звати Лада.','Люблю персиковий чай.','Завтра іду до бібліотеки.'].entries()){
+  // Personalized replies remain uncached even when the ordinary food
+  // and general intent responses now have exact V3 pairs.
+  for(const [index,line] of ['Мене звати Лада.','Мене звати Олена.','Мене звати Софія.'].entries()){
    await type(frame,line);
    await expect.poll(()=>frame.locator('body').evaluate(()=>window.mockSystemVoice.dispatches.length),{timeout:2500}).toBe(index+1);
    await expect(call).toHaveAttribute('data-audio','idle',{timeout:6500});
@@ -140,7 +142,7 @@ async function reviewSystemVoice(device){
   await quality.check();await expect(quality).toBeChecked();
   await page.locator('[data-call-video-settings]').getByRole('button',{name:'Закрити',exact:true}).click();
   // With no PC paired, high-quality mode still must not start browser Piper.
-  await type(frame,'Мій улюблений колір синій.');
+  await type(frame,'Мене звати Кіра.');
   await expect.poll(()=>frame.locator('body').evaluate(()=>window.mockSystemVoice.dispatches.length),{timeout:2500}).toBe(4);
   const opted=await frame.locator('body').evaluate(()=>window.mockSystemVoice);
   expect(opted.workers).toBe(0);
