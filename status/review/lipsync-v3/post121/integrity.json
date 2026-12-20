@@ -1,0 +1,146 @@
+{
+  "candidateOnly": true,
+  "exactNoInstallExistingV3RTX4060": true,
+  "base": "fad9a24250a7155b4faace53448582c2287201ac",
+  "publishedMatches": 2510,
+  "candidateMatches": 2596,
+  "events": 3480,
+  "clips": 318,
+  "beforeBelow65": 97,
+  "afterBelow65": 46,
+  "audioTracksUnchanged": 318,
+  "silentStatesUnchanged": 36,
+  "portraits": [
+    {
+      "portrait": "marko-1",
+      "mean": 0.7602860071291478,
+      "minimum": 0.0,
+      "below65": 6
+    },
+    {
+      "portrait": "marko-2",
+      "mean": 0.7081703605597882,
+      "minimum": 0.0,
+      "below65": 16
+    },
+    {
+      "portrait": "marko-3",
+      "mean": 0.7478933295641143,
+      "minimum": 0.2631578947368421,
+      "below65": 10
+    },
+    {
+      "portrait": "mira-1",
+      "mean": 0.8074336134770426,
+      "minimum": 0.5,
+      "below65": 2
+    },
+    {
+      "portrait": "mira-2",
+      "mean": 0.752895176077229,
+      "minimum": 0.5,
+      "below65": 7
+    },
+    {
+      "portrait": "mira-3",
+      "mean": 0.8188763328475359,
+      "minimum": 0.5,
+      "below65": 5
+    }
+  ],
+  "packageBytes": {
+    "marko-1": {
+      "auditBytes": 11927894,
+      "runtimeBytes": 11911030
+    },
+    "marko-2": {
+      "auditBytes": 10365017,
+      "runtimeBytes": 10348486
+    },
+    "marko-3": {
+      "auditBytes": 9950302,
+      "runtimeBytes": 9933622
+    },
+    "mira-1": {
+      "auditBytes": 11858736,
+      "runtimeBytes": 11842254
+    },
+    "mira-2": {
+      "auditBytes": 10154941,
+      "runtimeBytes": 10138581
+    },
+    "mira-3": {
+      "auditBytes": 9745245,
+      "runtimeBytes": 9728937
+    }
+  },
+  "goalsPass": false,
+  "selected": 64,
+  "newIndependentOptionsPassing": 74,
+  "selectedKeys": [
+    "marko-1/aha",
+    "marko-1/good",
+    "marko-1/great",
+    "marko-1/how-day",
+    "marko-1/please",
+    "marko-1/rich-marko-joke-02",
+    "marko-1/rich-marko-joy-02",
+    "marko-1/rich-marko-persona-01",
+    "marko-1/rich-marko-sleep-01",
+    "marko-1/rich-marko-study-02",
+    "marko-1/rich-marko-tired-02",
+    "marko-1/thank-you",
+    "marko-2/listening",
+    "marko-2/rich-marko-general-01",
+    "marko-2/rich-marko-joke-02",
+    "marko-2/rich-marko-joy-01",
+    "marko-2/rich-marko-loneliness-02",
+    "marko-2/rich-marko-loneliness-03",
+    "marko-2/rich-marko-relationships-01",
+    "marko-2/rich-marko-relationships-02",
+    "marko-2/rich-marko-study-02",
+    "marko-2/rich-marko-tired-02",
+    "marko-2/rich-marko-work-01",
+    "marko-2/see-you",
+    "marko-2/thank-you",
+    "marko-2/together",
+    "marko-3/aha",
+    "marko-3/great",
+    "marko-3/hi",
+    "marko-3/rich-marko-greeting-01",
+    "marko-3/rich-marko-joy-02",
+    "marko-3/rich-marko-persona-02",
+    "marko-3/rich-marko-tired-01",
+    "marko-3/rich-marko-weather-01",
+    "marko-3/see-you",
+    "marko-3/thank-you",
+    "marko-3/together",
+    "marko-3/understand",
+    "mira-1/hard-day",
+    "mira-1/hi",
+    "mira-1/rich-mira-joy-02",
+    "mira-1/together",
+    "mira-2/good",
+    "mira-2/how-day",
+    "mira-2/rich-mira-clarify-01",
+    "mira-2/rich-mira-general-01",
+    "mira-2/rich-mira-general-02",
+    "mira-2/rich-mira-goodbye-01",
+    "mira-2/rich-mira-goodbye-02",
+    "mira-2/rich-mira-joke-02",
+    "mira-2/rich-mira-joy-01",
+    "mira-2/rich-mira-joy-02",
+    "mira-2/rich-mira-loneliness-02",
+    "mira-2/rich-mira-loneliness-03",
+    "mira-2/rich-mira-sleep-01",
+    "mira-2/rich-mira-study-02",
+    "mira-2/rich-mira-weather-01",
+    "mira-2/rich-mira-wellbeing-01",
+    "mira-2/rich-mira-work-02",
+    "mira-2/together",
+    "mira-2/understand",
+    "mira-3/listening",
+    "mira-3/please",
+    "mira-3/rich-mira-goodbye-02"
+  ]
+}
