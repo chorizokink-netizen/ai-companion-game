@@ -314,8 +314,8 @@
     },
     {
       "file": "say-see-you.mp4",
-      "bytes": 75247,
-      "sha256": "5f8d9497426f0f51a51ed3d399fa0f50530fd83e10218c7c9de0110ad9b17e2d",
+      "bytes": 97162,
+      "sha256": "4e7be4c8ece95bcc8a499065fd21c194f4dde3425e8afbcb021586ec003aa27f",
       "durationMs": 1560,
       "voiced": true,
       "id": "see-you",
@@ -375,8 +375,8 @@
     },
     {
       "file": "say-intro-night.mp4",
-      "bytes": 161534,
-      "sha256": "9b32ff6f47bc8d80264414f36b6368c8c98b1ac718d671329de6f8533a7b1fde",
+      "bytes": 187617,
+      "sha256": "bf919c1e2fbfcaea2664ee9c197aa54440840086fa0394a7677e422102f80945",
       "durationMs": 3200,
       "voiced": true,
       "id": "intro-night",

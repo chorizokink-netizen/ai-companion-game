@@ -166,8 +166,8 @@
     },
     {
       "file": "say-how-day.mp4",
-      "bytes": 56897,
-      "sha256": "64b5a2815d9143a157ff7388a8fd5fec8028ee1f7b5ae5d0ae6566b1ac62362e",
+      "bytes": 90962,
+      "sha256": "9727e47b30047098634ec8338e21095c623f9f76e6843bac272c5c68ff19887c",
       "durationMs": 2040,
       "voiced": true,
       "id": "how-day",
@@ -210,8 +210,8 @@
     },
     {
       "file": "say-okay.mp4",
-      "bytes": 39216,
-      "sha256": "57301a79783e30fe4ec850f7de522cf263e238f6732bc67fdfcf2537204a8d63",
+      "bytes": 65428,
+      "sha256": "9e974393fa16448dd0181946f491bf30d3057e821a025c65bdc0478fdf5a8bfa",
       "durationMs": 1400,
       "voiced": true,
       "id": "okay",
@@ -285,8 +285,8 @@
     },
     {
       "file": "say-hard-day.mp4",
-      "bytes": 59485,
-      "sha256": "630f6e9c1954683094e3231b0226a89f8fb895ef6571f605ce00a3b808a0c036",
+      "bytes": 90049,
+      "sha256": "b6170798f3a8cd20aeb6a6a5eed166e8e2a90d45258301f1c707f046e09c68c8",
       "durationMs": 2080,
       "voiced": true,
       "id": "hard-day",
@@ -640,8 +640,8 @@
       "mood": "happy",
       "voiceStyle": "happy",
       "gesture": "nod",
-      "bytes": 190400,
-      "sha256": "3acb32969bb13af7df066e2723ead1eb6831fbd7fe270bc2a6ef3387c91bf602",
+      "bytes": 225005,
+      "sha256": "b9e4257dae2c8c8454fea0b99c7fc9a217c3b0e06c6260ed570a77d6424c1949",
       "durationMs": 6080,
       "voiced": true
     },
@@ -844,8 +844,8 @@
       "mood": "neutral",
       "voiceStyle": "neutral",
       "gesture": "nod",
-      "bytes": 236254,
-      "sha256": "133f2aba63a7f19cdddce6c4851acaa7f098248b506196cb3e2c60e84489a691",
+      "bytes": 265466,
+      "sha256": "5c3ffa937317b32ef380665672ddeaf3f19e3e58a8531d1705121656f9c4fa63",
       "durationMs": 7360,
       "voiced": true
     },
@@ -895,8 +895,8 @@
       "mood": "neutral",
       "voiceStyle": "neutral",
       "gesture": "nod",
-      "bytes": 179834,
-      "sha256": "e0dbef41e70abd5a0547418752f7bda97b087ba1340f282615e677d5cc52579f",
+      "bytes": 216066,
+      "sha256": "74c4469a0dc731c7639b82676d74dcf8678084547fccf3bff643d4a5373c63c2",
       "durationMs": 6000,
       "voiced": true
     }

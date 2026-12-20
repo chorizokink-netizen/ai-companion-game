@@ -1,0 +1,646 @@
+{
+  "standaloneMediaNotTheApp": true,
+  "physicalDevices": false,
+  "clipCases": [
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "marko-3/rich-marko-joy-01",
+      "time": 0.135705451,
+      "w": 540,
+      "h": 960,
+      "pcm": 267187,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "mira-3/good-night",
+      "time": 0.095348207,
+      "w": 540,
+      "h": 960,
+      "pcm": 68678,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "marko-3/hard-day",
+      "time": 0.092730373,
+      "w": 540,
+      "h": 960,
+      "pcm": 91257,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "marko-3/how-day",
+      "time": 0.095863792,
+      "w": 540,
+      "h": 960,
+      "pcm": 89376,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "marko-2/listening",
+      "time": 0.091259573,
+      "w": 540,
+      "h": 960,
+      "pcm": 71500,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "mira-3/hi",
+      "time": 0.089715729,
+      "w": 540,
+      "h": 960,
+      "pcm": 55507,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "mira-2/see-you",
+      "time": 0.088530548,
+      "w": 540,
+      "h": 960,
+      "pcm": 68678,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "mira-1/see-you",
+      "time": 0.09592576,
+      "w": 540,
+      "h": 960,
+      "pcm": 68678,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "marko-3/okay",
+      "time": 0.092718635,
+      "w": 540,
+      "h": 960,
+      "pcm": 61152,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "marko-1/hi",
+      "time": 0.096153872,
+      "w": 540,
+      "h": 960,
+      "pcm": 64915,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "marko-2/rich-marko-loneliness-01",
+      "time": 0.102363503,
+      "w": 540,
+      "h": 960,
+      "pcm": 317049,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "marko-2/rich-marko-persona-02",
+      "time": 0.124251133,
+      "w": 540,
+      "h": 960,
+      "pcm": 353740,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "mira-2/intro-night",
+      "time": 0.094722326,
+      "w": 540,
+      "h": 960,
+      "pcm": 140179,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "marko-3/rich-marko-study-02",
+      "time": 0.107615572,
+      "w": 540,
+      "h": 960,
+      "pcm": 323635,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "marko-2/rich-marko-study-02",
+      "time": 0.102288019,
+      "w": 540,
+      "h": 960,
+      "pcm": 285062,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone 13",
+      "key": "marko-3/rich-marko-work-02",
+      "time": 0.097410919,
+      "w": 540,
+      "h": 960,
+      "pcm": 264364,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "marko-3/rich-marko-joy-01",
+      "time": 0.197178934,
+      "w": 540,
+      "h": 960,
+      "pcm": 267187,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "mira-3/good-night",
+      "time": 0.085763831,
+      "w": 540,
+      "h": 960,
+      "pcm": 68678,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "marko-3/hard-day",
+      "time": 0.095564227,
+      "w": 540,
+      "h": 960,
+      "pcm": 91257,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "marko-3/how-day",
+      "time": 0.085877246,
+      "w": 540,
+      "h": 960,
+      "pcm": 89376,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "marko-2/listening",
+      "time": 0.097536553,
+      "w": 540,
+      "h": 960,
+      "pcm": 71500,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "mira-3/hi",
+      "time": 0.082763292,
+      "w": 540,
+      "h": 960,
+      "pcm": 55507,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "mira-2/see-you",
+      "time": 0.095110699,
+      "w": 540,
+      "h": 960,
+      "pcm": 68678,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "mira-1/see-you",
+      "time": 0.08654987,
+      "w": 540,
+      "h": 960,
+      "pcm": 68678,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "marko-3/okay",
+      "time": 0.096835348,
+      "w": 540,
+      "h": 960,
+      "pcm": 61152,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "marko-1/hi",
+      "time": 0.097082329,
+      "w": 540,
+      "h": 960,
+      "pcm": 64915,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "marko-2/rich-marko-loneliness-01",
+      "time": 0.096148331,
+      "w": 540,
+      "h": 960,
+      "pcm": 317049,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "marko-2/rich-marko-persona-02",
+      "time": 0.098764201,
+      "w": 540,
+      "h": 960,
+      "pcm": 353740,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "mira-2/intro-night",
+      "time": 0.097922497,
+      "w": 540,
+      "h": 960,
+      "pcm": 140179,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "marko-3/rich-marko-study-02",
+      "time": 0.091725576,
+      "w": 540,
+      "h": 960,
+      "pcm": 323635,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "marko-2/rich-marko-study-02",
+      "time": 0.086164929,
+      "w": 540,
+      "h": 960,
+      "pcm": 285062,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "key": "marko-3/rich-marko-work-02",
+      "time": 0.084532593,
+      "w": 540,
+      "h": 960,
+      "pcm": 264364,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "marko-3/rich-marko-joy-01",
+      "time": 0.0927,
+      "w": 540,
+      "h": 960,
+      "pcm": 268128,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "mira-3/good-night",
+      "time": 0.0832,
+      "w": 540,
+      "h": 960,
+      "pcm": 68796,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "marko-3/hard-day",
+      "time": 0.0839,
+      "w": 540,
+      "h": 960,
+      "pcm": 91727,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "marko-3/how-day",
+      "time": 0.0825,
+      "w": 540,
+      "h": 960,
+      "pcm": 89963,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "marko-2/listening",
+      "time": 0.0828,
+      "w": 540,
+      "h": 960,
+      "pcm": 72324,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "mira-3/hi",
+      "time": 0.0996,
+      "w": 540,
+      "h": 960,
+      "pcm": 56447,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "mira-2/see-you",
+      "time": 0.1028,
+      "w": 540,
+      "h": 960,
+      "pcm": 68796,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "mira-1/see-you",
+      "time": 0.0825,
+      "w": 540,
+      "h": 960,
+      "pcm": 68796,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "marko-3/okay",
+      "time": 0.0983,
+      "w": 540,
+      "h": 960,
+      "pcm": 61739,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "marko-1/hi",
+      "time": 0.0819,
+      "w": 540,
+      "h": 960,
+      "pcm": 65267,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "marko-2/rich-marko-loneliness-01",
+      "time": 0.0825,
+      "w": 540,
+      "h": 960,
+      "pcm": 317520,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "marko-2/rich-marko-persona-02",
+      "time": 0.0981,
+      "w": 540,
+      "h": 960,
+      "pcm": 354563,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "mira-2/intro-night",
+      "time": 0.0818,
+      "w": 540,
+      "h": 960,
+      "pcm": 141120,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "marko-3/rich-marko-study-02",
+      "time": 0.0826,
+      "w": 540,
+      "h": 960,
+      "pcm": 324575,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "marko-2/rich-marko-study-02",
+      "time": 0.0988,
+      "w": 540,
+      "h": 960,
+      "pcm": 285768,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone 13",
+      "key": "marko-3/rich-marko-work-02",
+      "time": 0.0824,
+      "w": 540,
+      "h": 960,
+      "pcm": 264600,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "marko-3/rich-marko-joy-01",
+      "time": 0.0824,
+      "w": 540,
+      "h": 960,
+      "pcm": 268128,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "mira-3/good-night",
+      "time": 0.082,
+      "w": 540,
+      "h": 960,
+      "pcm": 68796,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "marko-3/hard-day",
+      "time": 0.0827,
+      "w": 540,
+      "h": 960,
+      "pcm": 91727,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "marko-3/how-day",
+      "time": 0.0823,
+      "w": 540,
+      "h": 960,
+      "pcm": 89963,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "marko-2/listening",
+      "time": 0.0819,
+      "w": 540,
+      "h": 960,
+      "pcm": 72324,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "mira-3/hi",
+      "time": 0.0824,
+      "w": 540,
+      "h": 960,
+      "pcm": 56447,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "mira-2/see-you",
+      "time": 0.0983,
+      "w": 540,
+      "h": 960,
+      "pcm": 68796,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "mira-1/see-you",
+      "time": 0.082,
+      "w": 540,
+      "h": 960,
+      "pcm": 68796,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "marko-3/okay",
+      "time": 0.0825,
+      "w": 540,
+      "h": 960,
+      "pcm": 61739,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "marko-1/hi",
+      "time": 0.082,
+      "w": 540,
+      "h": 960,
+      "pcm": 65267,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "marko-2/rich-marko-loneliness-01",
+      "time": 0.0827,
+      "w": 540,
+      "h": 960,
+      "pcm": 317520,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "marko-2/rich-marko-persona-02",
+      "time": 0.0825,
+      "w": 540,
+      "h": 960,
+      "pcm": 354563,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "mira-2/intro-night",
+      "time": 0.0821,
+      "w": 540,
+      "h": 960,
+      "pcm": 141120,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "marko-3/rich-marko-study-02",
+      "time": 0.0821,
+      "w": 540,
+      "h": 960,
+      "pcm": 324575,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "marko-2/rich-marko-study-02",
+      "time": 0.0978,
+      "w": 540,
+      "h": 960,
+      "pcm": 285768,
+      "sampleRate": 44100
+    },
+    {
+      "engine": "chromium",
+      "profile": "iPhone SE",
+      "key": "marko-3/rich-marko-work-02",
+      "time": 0.0832,
+      "w": 540,
+      "h": 960,
+      "pcm": 264600,
+      "sampleRate": 44100
+    }
+  ]
+}

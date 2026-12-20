@@ -320,8 +320,8 @@
     },
     {
       "file": "say-see-you.mp4",
-      "bytes": 70717,
-      "sha256": "0001c3cb042521ba43a033e76697f63164a5890e2877bc38714750468e73ffd0",
+      "bytes": 94512,
+      "sha256": "046e2d11943c4e0bbdf13ebd1c8b541794d01648fc666f543b9c0ce0cb3c75bc",
       "durationMs": 1560,
       "voiced": true,
       "id": "see-you",

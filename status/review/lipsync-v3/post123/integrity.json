@@ -1,0 +1,83 @@
+{
+  "base": "454476679a5bd465fc24c7d53b8621c770ef199b",
+  "matches": 2651,
+  "events": 3480,
+  "below65": 30,
+  "means": {
+    "marko-1": 0.7699013917445324,
+    "marko-2": 0.7317934765742086,
+    "marko-3": 0.7978887289016189,
+    "mira-1": 0.8170489980924271,
+    "mira-2": 0.7652578134398663,
+    "mira-3": 0.8332994097706128
+  },
+  "replacements": [
+    "marko-3/rich-marko-joy-01",
+    "mira-3/good-night",
+    "marko-3/hard-day",
+    "marko-3/how-day",
+    "marko-2/listening",
+    "mira-3/hi",
+    "mira-2/see-you",
+    "mira-1/see-you",
+    "marko-3/okay",
+    "marko-1/hi",
+    "marko-2/rich-marko-loneliness-01",
+    "marko-2/rich-marko-persona-02",
+    "mira-2/intro-night",
+    "marko-3/rich-marko-study-02",
+    "marko-2/rich-marko-study-02",
+    "marko-3/rich-marko-work-02"
+  ],
+  "auditPackageBytes": {
+    "marko-1": 11957909,
+    "marko-2": 10710877,
+    "marko-3": 10141192,
+    "mira-1": 11882531,
+    "mira-2": 10202939,
+    "mira-3": 9774444
+  },
+  "runtimePackageBytes": {
+    "mira-1": 11866049,
+    "mira-2": 10186579,
+    "mira-3": 9758136,
+    "marko-1": 11941045,
+    "marko-2": 10694346,
+    "marko-3": 10124512
+  },
+  "compactPackageBytes": {
+    "mira-1": 6551760,
+    "mira-2": 6152928,
+    "mira-3": 5059810,
+    "marko-1": 6819375,
+    "marko-2": 8038348,
+    "marko-3": 6531420
+  },
+  "desktopRelease": "media-r6-v3-a1573579fe68e51b/",
+  "compactRelease": "media-mobile-540-19dd56e5845397da/",
+  "replacementsCount": 16,
+  "exactWeakBaselines": 46,
+  "weakCandidatesRendered": 46,
+  "qualityReviewedAt540": 26,
+  "qualityExcludedAt540": [
+    "marko-2/good-night",
+    "marko-2/okay",
+    "marko-2/please",
+    "marko-2/rich-marko-joy-02",
+    "mira-3/rich-mira-general-01"
+  ],
+  "audioUnchanged": 318,
+  "silentStatesUnchanged": 36,
+  "clipCount": 318,
+  "selectedMinMouthEdgeRatio": {
+    "source": 0.982925342344737,
+    "compact": 0.9764646987300609
+  },
+  "selectedMaxSkinTemporalRatio": {
+    "source": 1.0248620620886792,
+    "compact": 1.0147176761089296
+  },
+  "standaloneEmulatedMediaCases": 64,
+  "standaloneEmulatedMediaPasses": 64,
+  "targetedNodeTests": 24
+}

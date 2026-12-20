@@ -1,0 +1,1846 @@
+[
+  {
+    "key": "marko-3/rich-marko-joy-01",
+    "published": [
+      5,
+      19
+    ],
+    "frames": [
+      152,
+      152
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      6080,
+      6080
+    ],
+    "startMs": [
+      0,
+      0
+    ],
+    "bytes": [
+      190400,
+      225005
+    ],
+    "candidateSHA": "b9e4257dae2c8c8454fea0b99c7fc9a217c3b0e06c6260ed570a77d6424c1949",
+    "unchangedAudioSHA": "a8834eb2a1ca0d0883549419409e347bd9ac9e676f68adbdde0257e6195b9a27",
+    "checked": [
+      5,
+      19
+    ],
+    "candidate": [
+      17,
+      19
+    ],
+    "afterEligible": 19,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      152,
+      152
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 56.5707,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.7928
+      },
+      {
+        "mouthEdgeRms": 55.8121,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.7656
+      }
+    ],
+    "compact": {
+      "key": "marko-3/rich-marko-joy-01",
+      "frames": 152,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        101582,
+        99101
+      ],
+      "compactVideoSHA": "e4b69821285d649b3163668cba2ad5312164c2080d7220c12443a9ec4fe6b256",
+      "residualP95": [
+        2.172832207207207,
+        2.616976351351351
+      ],
+      "lipMotionP95": [
+        1.0778412997722626,
+        1.1796911239624022
+      ],
+      "maxAddedResidual": 1.6123310810810811,
+      "peaks": [
+        [
+          3960,
+          1.072,
+          2.685
+        ],
+        [
+          4240,
+          1.231,
+          2.806
+        ],
+        [
+          4160,
+          2.439,
+          3.754
+        ]
+      ],
+      "mouthEdgeRms": [
+        49.52144241333008,
+        48.42501449584961
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        1.402254581451416,
+        1.3369563817977905
+      ]
+    }
+  },
+  {
+    "key": "mira-3/good-night",
+    "published": [
+      2,
+      4
+    ],
+    "frames": [
+      39,
+      39
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      1560.0,
+      1560.0
+    ],
+    "startMs": [
+      0.0,
+      0.0
+    ],
+    "bytes": [
+      62018,
+      77676
+    ],
+    "candidateSHA": "f8197dd90916e26427745066a9c714b06fc11289a367a6c41aef1b257fc7271f",
+    "unchangedAudioSHA": "8808f140922efc0438cf3dcdd75e9fda95717ee31ee53d68708f5d26fe423906",
+    "checked": [
+      2,
+      4
+    ],
+    "candidate": [
+      3,
+      4
+    ],
+    "afterEligible": 4,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      39,
+      39
+    ],
+    "minFrameRgb": [
+      114.94,
+      113.695
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 67.9102,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 2.1331
+      },
+      {
+        "mouthEdgeRms": 67.7294,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 2.0442
+      }
+    ],
+    "compact": {
+      "key": "mira-3/good-night",
+      "frames": 39,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        49030,
+        46294
+      ],
+      "compactVideoSHA": "1dc1e67a3c5832cf6f82ed2ab2a9f804eef0b00a68b2f2f0136ca6e9fb43b184",
+      "residualP95": [
+        2.3489864864864862,
+        2.629926801801802
+      ],
+      "lipMotionP95": [
+        1.241586875915527,
+        1.1489035964012144
+      ],
+      "maxAddedResidual": 1.1162725225225227,
+      "peaks": [
+        [
+          680,
+          1.492,
+          2.608
+        ],
+        [
+          640,
+          2.039,
+          2.921
+        ],
+        [
+          600,
+          0.986,
+          1.865
+        ]
+      ],
+      "mouthEdgeRms": [
+        60.31232833862305,
+        59.869384765625
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        1.7348430156707764,
+        1.7264424562454224
+      ]
+    }
+  },
+  {
+    "key": "marko-3/hard-day",
+    "published": [
+      2,
+      4
+    ],
+    "frames": [
+      52,
+      52
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      2080.0,
+      2080.0
+    ],
+    "startMs": [
+      0.0,
+      0.0
+    ],
+    "bytes": [
+      59485,
+      90049
+    ],
+    "candidateSHA": "b6170798f3a8cd20aeb6a6a5eed166e8e2a90d45258301f1c707f046e09c68c8",
+    "unchangedAudioSHA": "fe5fabcb7f34c3e76b3ccbd6a7142e81504263974161ec7b50667a80ff63fece",
+    "checked": [
+      2,
+      4
+    ],
+    "candidate": [
+      4,
+      4
+    ],
+    "afterEligible": 4,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      52,
+      52
+    ],
+    "minFrameRgb": [
+      89.874,
+      88.803
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 56.7762,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.873
+      },
+      {
+        "mouthEdgeRms": 56.4223,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.8505
+      }
+    ],
+    "compact": {
+      "key": "marko-3/hard-day",
+      "frames": 52,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        55195,
+        53923
+      ],
+      "compactVideoSHA": "d9ce0553399bb4ab326b4d4b06c15ac9c5faf0e40348d3ea5f50827d32e63efb",
+      "residualP95": [
+        2.566300675675674,
+        2.7425534909909906
+      ],
+      "lipMotionP95": [
+        1.0391319036483764,
+        1.032532262802124
+      ],
+      "maxAddedResidual": 1.2319819819819822,
+      "peaks": [
+        [
+          440,
+          1.434,
+          2.666
+        ],
+        [
+          720,
+          2.021,
+          2.634
+        ],
+        [
+          840,
+          0.691,
+          1.28
+        ]
+      ],
+      "mouthEdgeRms": [
+        49.35883903503418,
+        48.830047607421875
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        1.5217758417129517,
+        1.527586817741394
+      ]
+    }
+  },
+  {
+    "key": "marko-3/how-day",
+    "published": [
+      2,
+      4
+    ],
+    "frames": [
+      51,
+      51
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      2040.0,
+      2040.0
+    ],
+    "startMs": [
+      0.0,
+      0.0
+    ],
+    "bytes": [
+      56897,
+      90962
+    ],
+    "candidateSHA": "9727e47b30047098634ec8338e21095c623f9f76e6843bac272c5c68ff19887c",
+    "unchangedAudioSHA": "50f92fdb37c42dba71bf3dca1a8a05be588ab1534749f3fe7f2262dfacf508b8",
+    "checked": [
+      2,
+      4
+    ],
+    "candidate": [
+      3,
+      4
+    ],
+    "afterEligible": 4,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      51,
+      51
+    ],
+    "minFrameRgb": [
+      89.867,
+      88.789
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 58.9113,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5102
+      },
+      {
+        "mouthEdgeRms": 59.4567,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5472
+      }
+    ],
+    "compact": {
+      "key": "marko-3/how-day",
+      "frames": 51,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        59442,
+        55731
+      ],
+      "compactVideoSHA": "64e45deb077655955a4b8f395d55d632fddc57406e4b2d7a91975d9b15b9fc1c",
+      "residualP95": [
+        2.206869369369369,
+        2.423662725225225
+      ],
+      "lipMotionP95": [
+        1.062657856941223,
+        1.173667687177658
+      ],
+      "maxAddedResidual": 1.107545045045045,
+      "peaks": [
+        [
+          760,
+          0.686,
+          1.793
+        ],
+        [
+          960,
+          1.127,
+          2.083
+        ],
+        [
+          560,
+          1.946,
+          2.896
+        ]
+      ],
+      "mouthEdgeRms": [
+        52.13205528259277,
+        51.704898834228516
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        1.0682146549224854,
+        1.024828314781189
+      ]
+    }
+  },
+  {
+    "key": "marko-2/listening",
+    "published": [
+      2,
+      4
+    ],
+    "frames": [
+      41,
+      41
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      1640.0,
+      1640.0
+    ],
+    "startMs": [
+      0.0,
+      0.0
+    ],
+    "bytes": [
+      52640,
+      89679
+    ],
+    "candidateSHA": "c064931f59b766d7bcaaad580a229983c0096a6847bad1f9c4ffd0d71e32178b",
+    "unchangedAudioSHA": "3be48c58ad696025cfa5f7224d0f404aa3a9ade5f73f12ba383c0e90d2fc05c0",
+    "checked": [
+      2,
+      4
+    ],
+    "candidate": [
+      4,
+      4
+    ],
+    "afterEligible": 4,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      41,
+      41
+    ],
+    "minFrameRgb": [
+      106.558,
+      105.123
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 62.8241,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 2.112
+      },
+      {
+        "mouthEdgeRms": 61.7514,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 2.0817
+      }
+    ],
+    "compact": {
+      "key": "marko-2/listening",
+      "frames": 41,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        66597,
+        64669
+      ],
+      "compactVideoSHA": "716226cb28c28afbe6f8a33746a98d9dab95e36b6d9481c6ab0e02f0a7adb433",
+      "residualP95": [
+        2.821058558558558,
+        3.694031531531531
+      ],
+      "lipMotionP95": [
+        1.447558188438415,
+        1.752475666999817
+      ],
+      "maxAddedResidual": 1.7024211711711708,
+      "peaks": [
+        [
+          1000,
+          2.635,
+          4.337
+        ],
+        [
+          960,
+          2.18,
+          3.6
+        ],
+        [
+          920,
+          2.005,
+          3.226
+        ]
+      ],
+      "mouthEdgeRms": [
+        55.565982818603516,
+        54.25822067260742
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        0.757768988609314,
+        0.738694965839386
+      ]
+    }
+  },
+  {
+    "key": "mira-3/hi",
+    "published": [
+      1,
+      2
+    ],
+    "frames": [
+      32,
+      32
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      1280.0,
+      1280.0
+    ],
+    "startMs": [
+      0.0,
+      0.0
+    ],
+    "bytes": [
+      54961,
+      68502
+    ],
+    "candidateSHA": "34131b7caa1203621daa1eefc349f26d23641443fc086db17a45298ce3deac7d",
+    "unchangedAudioSHA": "82276deb91b721371d21df278d8e6cee8b41a29537efdd36be904e3cecf3306a",
+    "checked": [
+      1,
+      2
+    ],
+    "candidate": [
+      2,
+      2
+    ],
+    "afterEligible": 2,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      32,
+      32
+    ],
+    "minFrameRgb": [
+      113.778,
+      112.515
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 58.7867,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.7072
+      },
+      {
+        "mouthEdgeRms": 58.8418,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.6745
+      }
+    ],
+    "compact": {
+      "key": "mira-3/hi",
+      "frames": 32,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        42149,
+        41043
+      ],
+      "compactVideoSHA": "79a9b2fb55f2cce57aaef33e6757c280976c66fa0396ff1106315824cca31490",
+      "residualP95": [
+        2.7372184684684684,
+        2.9157657657657654
+      ],
+      "lipMotionP95": [
+        1.4189927577972412,
+        1.4078052759170532
+      ],
+      "maxAddedResidual": 0.29448198198198217,
+      "peaks": [
+        [
+          840,
+          1.23,
+          1.525
+        ],
+        [
+          440,
+          2.715,
+          2.972
+        ],
+        [
+          760,
+          0.756,
+          0.981
+        ]
+      ],
+      "mouthEdgeRms": [
+        50.803104400634766,
+        49.69525146484375
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        1.6543209552764893,
+        1.5684107542037964
+      ]
+    }
+  },
+  {
+    "key": "mira-2/see-you",
+    "published": [
+      1,
+      2
+    ],
+    "frames": [
+      39,
+      39
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      1560.0,
+      1560.0
+    ],
+    "startMs": [
+      0.0,
+      0.0
+    ],
+    "bytes": [
+      75247,
+      97162
+    ],
+    "candidateSHA": "4e7be4c8ece95bcc8a499065fd21c194f4dde3425e8afbcb021586ec003aa27f",
+    "unchangedAudioSHA": "dbe9023a006519fa8ee09673bdafff3d17d89b34a719468afb1a5aed89f6ebb6",
+    "checked": [
+      1,
+      2
+    ],
+    "candidate": [
+      2,
+      2
+    ],
+    "afterEligible": 2,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      39,
+      39
+    ],
+    "minFrameRgb": [
+      96.667,
+      95.487
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 62.4434,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 2.0209
+      },
+      {
+        "mouthEdgeRms": 61.8659,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.9885
+      }
+    ],
+    "compact": {
+      "key": "mira-2/see-you",
+      "frames": 39,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        65635,
+        63004
+      ],
+      "compactVideoSHA": "813fdd500b78d019aaafc7273331b33e3eb7bf460362bab64478cec9b784e5fe",
+      "residualP95": [
+        3.39460867117117,
+        3.0813907657657653
+      ],
+      "lipMotionP95": [
+        1.0717261672019958,
+        1.1016222476959228
+      ],
+      "maxAddedResidual": 0.7370495495495496,
+      "peaks": [
+        [
+          320,
+          0.564,
+          1.301
+        ],
+        [
+          360,
+          0.617,
+          1.282
+        ],
+        [
+          280,
+          0.646,
+          1.311
+        ]
+      ],
+      "mouthEdgeRms": [
+        57.18493843078613,
+        55.969770431518555
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        1.0370200872421265,
+        1.0502674579620361
+      ]
+    }
+  },
+  {
+    "key": "mira-1/see-you",
+    "published": [
+      1,
+      2
+    ],
+    "frames": [
+      39,
+      39
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      1560,
+      1560
+    ],
+    "startMs": [
+      0,
+      0
+    ],
+    "bytes": [
+      70717,
+      94512
+    ],
+    "candidateSHA": "046e2d11943c4e0bbdf13ebd1c8b541794d01648fc666f543b9c0ce0cb3c75bc",
+    "unchangedAudioSHA": "85c7777d5a6b1ee9462b4aa92f6710374e099bbe9fb629da756521a07a1a8acc",
+    "checked": [
+      1,
+      2
+    ],
+    "candidate": [
+      2,
+      2
+    ],
+    "afterEligible": 2,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      39,
+      39
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 46.2779,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.788
+      },
+      {
+        "mouthEdgeRms": 46.2548,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.6935
+      }
+    ],
+    "compact": {
+      "key": "mira-1/see-you",
+      "frames": 39,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        64149,
+        61900
+      ],
+      "compactVideoSHA": "4b5adbe5c96ebc4fdeb440e3f8c36d9016d7bbb0642b2a887b5e3d459cd71652",
+      "residualP95": [
+        1.4835163288288287,
+        1.6589386261261254
+      ],
+      "lipMotionP95": [
+        0.743636056780815,
+        0.762854468822479
+      ],
+      "maxAddedResidual": 0.4152590090090089,
+      "peaks": [
+        [
+          320,
+          0.646,
+          1.061
+        ],
+        [
+          280,
+          0.403,
+          0.778
+        ],
+        [
+          400,
+          0.991,
+          1.338
+        ]
+      ],
+      "mouthEdgeRms": [
+        39.580156326293945,
+        40.34584617614746
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        1.1919976472854614,
+        1.1691975593566895
+      ]
+    }
+  },
+  {
+    "key": "marko-3/okay",
+    "published": [
+      1,
+      2
+    ],
+    "frames": [
+      35,
+      35
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      1400.0,
+      1400.0
+    ],
+    "startMs": [
+      0.0,
+      0.0
+    ],
+    "bytes": [
+      39216,
+      65428
+    ],
+    "candidateSHA": "9e974393fa16448dd0181946f491bf30d3057e821a025c65bdc0478fdf5a8bfa",
+    "unchangedAudioSHA": "bab5b852e4bee21e5d8942f3d78b3678ff833334ee369a0d1893aa73cbae778c",
+    "checked": [
+      1,
+      2
+    ],
+    "candidate": [
+      2,
+      2
+    ],
+    "afterEligible": 2,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      35,
+      35
+    ],
+    "minFrameRgb": [
+      88.898,
+      87.841
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 59.5312,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.3333
+      },
+      {
+        "mouthEdgeRms": 58.702,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.3642
+      }
+    ],
+    "compact": {
+      "key": "marko-3/okay",
+      "frames": 35,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        47010,
+        46387
+      ],
+      "compactVideoSHA": "6e8ab3181465999aa3eba6ba92b4e883e352753145b91865001c15e3c99eef73",
+      "residualP95": [
+        2.021903153153153,
+        2.141441441441441
+      ],
+      "lipMotionP95": [
+        0.9632121384143824,
+        0.9358970046043391
+      ],
+      "maxAddedResidual": 0.7756193693693694,
+      "peaks": [
+        [
+          400,
+          0.723,
+          1.499
+        ],
+        [
+          680,
+          1.138,
+          1.895
+        ],
+        [
+          480,
+          0.966,
+          1.452
+        ]
+      ],
+      "mouthEdgeRms": [
+        50.98495101928711,
+        51.11199188232422
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        1.0554522275924683,
+        1.0177338123321533
+      ]
+    }
+  },
+  {
+    "key": "marko-1/hi",
+    "published": [
+      1,
+      2
+    ],
+    "frames": [
+      37,
+      37
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      1480.0,
+      1480.0
+    ],
+    "startMs": [
+      0.0,
+      0.0
+    ],
+    "bytes": [
+      44658,
+      74673
+    ],
+    "candidateSHA": "c3f9dbd2dd9b501e930d7e0caef13b3d395e2767893cdc3a6181ec421f73dbee",
+    "unchangedAudioSHA": "ef5d3421d50b47e54fa1a74c31ad0ed61b08329feab5af781267a23be40d28a0",
+    "checked": [
+      1,
+      2
+    ],
+    "candidate": [
+      2,
+      2
+    ],
+    "afterEligible": 2,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      37,
+      37
+    ],
+    "minFrameRgb": [
+      75.069,
+      74.008
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 64.8255,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5043
+      },
+      {
+        "mouthEdgeRms": 64.4838,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.5417
+      }
+    ],
+    "compact": {
+      "key": "marko-1/hi",
+      "frames": 37,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        53003,
+        52132
+      ],
+      "compactVideoSHA": "8cb137703a2d467a36bc958c389510d81162021fac1c35abc1d87faae8b2211c",
+      "residualP95": [
+        2.2846002252252253,
+        3.2913992117117123
+      ],
+      "lipMotionP95": [
+        0.9742562174797058,
+        1.0496260106563569
+      ],
+      "maxAddedResidual": 2.1162725225225225,
+      "peaks": [
+        [
+          520,
+          1.566,
+          3.682
+        ],
+        [
+          600,
+          2.343,
+          3.271
+        ],
+        [
+          640,
+          2.278,
+          3.165
+        ]
+      ],
+      "mouthEdgeRms": [
+        56.72532653808594,
+        56.607072830200195
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        0.8282851576805115,
+        0.7624835968017578
+      ]
+    }
+  },
+  {
+    "key": "marko-2/rich-marko-loneliness-01",
+    "published": [
+      11,
+      21
+    ],
+    "frames": [
+      180,
+      180
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      7200.0,
+      7200.0
+    ],
+    "startMs": [
+      0.0,
+      0.0
+    ],
+    "bytes": [
+      259067,
+      355826
+    ],
+    "candidateSHA": "518b7d2f297f02d6eee666bc18413973276458ef6943a2778dae0f892cd28adc",
+    "unchangedAudioSHA": "469e059e4d683c38119df0d31d377890b541e1d8e028375de1373dab4661a760",
+    "checked": [
+      11,
+      21
+    ],
+    "candidate": [
+      17,
+      21
+    ],
+    "afterEligible": 21,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      180,
+      180
+    ],
+    "minFrameRgb": [
+      105.006,
+      103.557
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 63.2094,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.8395
+      },
+      {
+        "mouthEdgeRms": 62.6291,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.8368
+      }
+    ],
+    "compact": {
+      "key": "marko-2/rich-marko-loneliness-01",
+      "frames": 180,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        170730,
+        159507
+      ],
+      "compactVideoSHA": "cec3f1fae132e44906227fc885a1ca4de74b15123f58f8a4ebdb0a78c7614c2d",
+      "residualP95": [
+        2.3022804054054054,
+        3.1262105855855857
+      ],
+      "lipMotionP95": [
+        1.4890622735023504,
+        1.558957159519196
+      ],
+      "maxAddedResidual": 2.427646396396396,
+      "peaks": [
+        [
+          6440,
+          4.866,
+          7.293
+        ],
+        [
+          2120,
+          3.42,
+          5.433
+        ],
+        [
+          2440,
+          1.324,
+          3.114
+        ]
+      ],
+      "mouthEdgeRms": [
+        55.99484634399414,
+        54.83049774169922
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        0.8241117596626282,
+        0.7931707501411438
+      ]
+    }
+  },
+  {
+    "key": "marko-2/rich-marko-persona-02",
+    "published": [
+      13,
+      23
+    ],
+    "frames": [
+      201,
+      201
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      8040.0,
+      8040.0
+    ],
+    "startMs": [
+      0.0,
+      0.0
+    ],
+    "bytes": [
+      285613,
+      405138
+    ],
+    "candidateSHA": "3a80c0c52bb7c14b86e5dab9ebdd08fe109f33a3c5fa60fd7ec646b00d191870",
+    "unchangedAudioSHA": "be022b6a47a7abf98022f946df2aac4fb570a57fef1960d1cac4a6d884c25280",
+    "checked": [
+      13,
+      23
+    ],
+    "candidate": [
+      19,
+      23
+    ],
+    "afterEligible": 23,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      201,
+      201
+    ],
+    "minFrameRgb": [
+      106.375,
+      104.953
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 64.2393,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 2.1081
+      },
+      {
+        "mouthEdgeRms": 63.7336,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 2.0932
+      }
+    ],
+    "compact": {
+      "key": "marko-2/rich-marko-persona-02",
+      "frames": 201,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        186706,
+        175867
+      ],
+      "compactVideoSHA": "3a6fc4a5c8f514c93ae917bb9c033f3044c203a9de76a421c219addbe0300655",
+      "residualP95": [
+        2.5870073198198194,
+        3.1452843468468465
+      ],
+      "lipMotionP95": [
+        1.3219169020652768,
+        1.4742876946926116
+      ],
+      "maxAddedResidual": 4.463400900900901,
+      "peaks": [
+        [
+          680,
+          1.373,
+          5.836
+        ],
+        [
+          800,
+          1.303,
+          5.171
+        ],
+        [
+          7280,
+          0.785,
+          3.264
+        ]
+      ],
+      "mouthEdgeRms": [
+        56.66385269165039,
+        56.23336410522461
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        0.8593316674232483,
+        0.8428006172180176
+      ]
+    }
+  },
+  {
+    "key": "mira-2/intro-night",
+    "published": [
+      4,
+      7
+    ],
+    "frames": [
+      80,
+      80
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      3200.0,
+      3200.0
+    ],
+    "startMs": [
+      0.0,
+      0.0
+    ],
+    "bytes": [
+      161534,
+      187617
+    ],
+    "candidateSHA": "bf919c1e2fbfcaea2664ee9c197aa54440840086fa0394a7677e422102f80945",
+    "unchangedAudioSHA": "0adadcdd33cb2ca89095bef6ccccbdba1ab1ee4328846dfb4b42f2cbc078f779",
+    "checked": [
+      4,
+      7
+    ],
+    "candidate": [
+      5,
+      7
+    ],
+    "afterEligible": 7,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      80,
+      80
+    ],
+    "minFrameRgb": [
+      96.666,
+      95.451
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 62.3122,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.6778
+      },
+      {
+        "mouthEdgeRms": 62.1793,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.6864
+      }
+    ],
+    "compact": {
+      "key": "mira-2/intro-night",
+      "frames": 80,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        98623,
+        92407
+      ],
+      "compactVideoSHA": "8796c12402e5c2db77154982679608ccedc5500ab62913f53ab993d6b11ca5ab",
+      "residualP95": [
+        2.3988457207207206,
+        2.8097409909909907
+      ],
+      "lipMotionP95": [
+        0.9802205741405486,
+        0.907546478509903
+      ],
+      "maxAddedResidual": 1.2587274774774775,
+      "peaks": [
+        [
+          2280,
+          1.106,
+          2.365
+        ],
+        [
+          520,
+          3.849,
+          5.034
+        ],
+        [
+          800,
+          1.83,
+          2.955
+        ]
+      ],
+      "mouthEdgeRms": [
+        55.325130462646484,
+        55.95572280883789
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        0.9326900839805603,
+        0.915623128414154
+      ]
+    }
+  },
+  {
+    "key": "marko-3/rich-marko-study-02",
+    "published": [
+      13,
+      22
+    ],
+    "frames": [
+      184,
+      184
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      7360.0,
+      7360.0
+    ],
+    "startMs": [
+      0.0,
+      0.0
+    ],
+    "bytes": [
+      236254,
+      265466
+    ],
+    "candidateSHA": "5c3ffa937317b32ef380665672ddeaf3f19e3e58a8531d1705121656f9c4fa63",
+    "unchangedAudioSHA": "f2fdc67e5b4e5ee5fac3f1085961efdd586b3b164c1daca8cbba05d0decf901c",
+    "checked": [
+      13,
+      22
+    ],
+    "candidate": [
+      20,
+      22
+    ],
+    "afterEligible": 22,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      184,
+      184
+    ],
+    "minFrameRgb": [
+      89.841,
+      88.76
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 57.506,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.8529
+      },
+      {
+        "mouthEdgeRms": 56.879,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.8004
+      }
+    ],
+    "compact": {
+      "key": "marko-3/rich-marko-study-02",
+      "frames": 184,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        116269,
+        112035
+      ],
+      "compactVideoSHA": "65693bfb6f5e6e83891f023110ce36d0c4003f598224f78297d4fff75a4f89eb",
+      "residualP95": [
+        1.903955518018018,
+        2.3757601351351356
+      ],
+      "lipMotionP95": [
+        0.9307667881250382,
+        0.99344100356102
+      ],
+      "maxAddedResidual": 1.9332770270270268,
+      "peaks": [
+        [
+          5200,
+          0.521,
+          2.454
+        ],
+        [
+          1720,
+          1.0,
+          2.656
+        ],
+        [
+          4800,
+          0.997,
+          2.314
+        ]
+      ],
+      "mouthEdgeRms": [
+        49.821372985839844,
+        49.46697998046875
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        1.4216182231903076,
+        1.424032211303711
+      ]
+    }
+  },
+  {
+    "key": "marko-2/rich-marko-study-02",
+    "published": [
+      13,
+      22
+    ],
+    "frames": [
+      162,
+      162
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      6480,
+      6480
+    ],
+    "startMs": [
+      0,
+      0
+    ],
+    "bytes": [
+      232704,
+      325241
+    ],
+    "candidateSHA": "12883efa5e9f50835f55893f8f7b5b42ea575ecf3c7fe30f973a87cb0e41623a",
+    "unchangedAudioSHA": "c954c57ce6d32d96a692d2db86446da45ff5306b94c05340f45c5ba8b66adfa5",
+    "checked": [
+      13,
+      22
+    ],
+    "candidate": [
+      17,
+      22
+    ],
+    "afterEligible": 22,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      162,
+      162
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 59.3939,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.8675
+      },
+      {
+        "mouthEdgeRms": 59.1963,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.7707
+      }
+    ],
+    "compact": {
+      "key": "marko-2/rich-marko-study-02",
+      "frames": 162,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        157849,
+        148449
+      ],
+      "compactVideoSHA": "778b2a5f3735f578fa2e872a4509dfe9e1f9c390842d9822e8ebc762994326c6",
+      "residualP95": [
+        2.4481981981981984,
+        2.5947072072072075
+      ],
+      "lipMotionP95": [
+        1.365967547893525,
+        1.4700938403606416
+      ],
+      "maxAddedResidual": 1.8921734234234235,
+      "peaks": [
+        [
+          5160,
+          1.271,
+          3.163
+        ],
+        [
+          1720,
+          0.803,
+          2.581
+        ],
+        [
+          1600,
+          2.299,
+          3.93
+        ]
+      ],
+      "mouthEdgeRms": [
+        52.59575653076172,
+        51.99895477294922
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        0.7453781962394714,
+        0.7563484311103821
+      ]
+    }
+  },
+  {
+    "key": "marko-3/rich-marko-work-02",
+    "published": [
+      12,
+      20
+    ],
+    "frames": [
+      150,
+      150
+    ],
+    "ptsGrid": [
+      0.0,
+      0.0
+    ],
+    "durationMs": [
+      6000.0,
+      6000.0
+    ],
+    "startMs": [
+      0.0,
+      0.0
+    ],
+    "bytes": [
+      179834,
+      216066
+    ],
+    "candidateSHA": "74c4469a0dc731c7639b82676d74dcf8678084547fccf3bff643d4a5373c63c2",
+    "unchangedAudioSHA": "85be8f664e8ab83fe508425fd5b30ec480df6205ae62dc0c2b01a16a1edbc743",
+    "checked": [
+      12,
+      20
+    ],
+    "candidate": [
+      20,
+      20
+    ],
+    "afterEligible": 20,
+    "lostPriorEvents": 0,
+    "landmarks": [
+      150,
+      150
+    ],
+    "minFrameRgb": [
+      89.804,
+      88.73
+    ],
+    "quality": [
+      {
+        "mouthEdgeRms": 56.3208,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.8723
+      },
+      {
+        "mouthEdgeRms": 55.5412,
+        "brightLowChromaEdgeRms": null,
+        "brightLowChromaFrames": 0,
+        "skinTemporalHpP95": 1.8841
+      }
+    ],
+    "compact": {
+      "key": "marko-3/rich-marko-work-02",
+      "frames": 150,
+      "resolution": [
+        540,
+        960
+      ],
+      "byteCounts": [
+        100063,
+        97774
+      ],
+      "compactVideoSHA": "aaf2f5fd11981f45380f4835b2705f81de7ad32ecdaa7e456dc9114cd41a18aa",
+      "residualP95": [
+        2.150957207207207,
+        2.6257882882882875
+      ],
+      "lipMotionP95": [
+        1.3587590694427487,
+        1.4050446748733518
+      ],
+      "maxAddedResidual": 1.9752252252252254,
+      "peaks": [
+        [
+          2160,
+          1.7,
+          3.675
+        ],
+        [
+          2240,
+          0.881,
+          2.681
+        ],
+        [
+          1840,
+          2.262,
+          3.474
+        ]
+      ],
+      "mouthEdgeRms": [
+        48.974918365478516,
+        48.06158447265625
+      ],
+      "brightLowChroma": [
+        null,
+        null
+      ],
+      "brightLowChromaFrames": [
+        0,
+        0
+      ],
+      "skinTemporalHpP95": [
+        1.4547406435012817,
+        1.4104970693588257
+      ]
+    }
+  }
+]

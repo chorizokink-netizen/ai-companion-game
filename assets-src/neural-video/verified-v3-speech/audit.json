@@ -1,12 +1,12 @@
 {
   "score": {
-    "matches": 2596,
+    "matches": 2651,
     "events": 3480,
     "releaseScorePass": true
   },
   "portraits": {
     "mira-1": {
-      "totalBytes": 11858736,
+      "totalBytes": 11882531,
       "manifestBytes": 26612,
       "silentStates": 6,
       "speech": {
@@ -121,7 +121,7 @@
         "see-you": {
           "frames": 39,
           "wavePackets": 74,
-          "sha256": "0001c3cb042521ba43a033e76697f63164a5890e2877bc38714750468e73ffd0",
+          "sha256": "046e2d11943c4e0bbdf13ebd1c8b541794d01648fc666f543b9c0ce0cb3c75bc",
           "sidecarSha256": "85c7777d5a6b1ee9462b4aa92f6710374e099bbe9fb629da756521a07a1a8acc"
         },
         "bye": {
@@ -331,7 +331,7 @@
       }
     },
     "mira-2": {
-      "totalBytes": 10154941,
+      "totalBytes": 10202939,
       "manifestBytes": 26435,
       "silentStates": 6,
       "speech": {
@@ -446,7 +446,7 @@
         "see-you": {
           "frames": 39,
           "wavePackets": 74,
-          "sha256": "5f8d9497426f0f51a51ed3d399fa0f50530fd83e10218c7c9de0110ad9b17e2d",
+          "sha256": "4e7be4c8ece95bcc8a499065fd21c194f4dde3425e8afbcb021586ec003aa27f",
           "sidecarSha256": "dbe9023a006519fa8ee09673bdafff3d17d89b34a719468afb1a5aed89f6ebb6"
         },
         "bye": {
@@ -470,7 +470,7 @@
         "intro-night": {
           "frames": 80,
           "wavePackets": 150,
-          "sha256": "9b32ff6f47bc8d80264414f36b6368c8c98b1ac718d671329de6f8533a7b1fde",
+          "sha256": "bf919c1e2fbfcaea2664ee9c197aa54440840086fa0394a7677e422102f80945",
           "sidecarSha256": "0adadcdd33cb2ca89095bef6ccccbdba1ab1ee4328846dfb4b42f2cbc078f779"
         },
         "rich-mira-general-01": {
@@ -656,7 +656,7 @@
       }
     },
     "mira-3": {
-      "totalBytes": 9745245,
+      "totalBytes": 9774444,
       "manifestBytes": 26438,
       "silentStates": 6,
       "speech": {
@@ -669,7 +669,7 @@
         "hi": {
           "frames": 32,
           "wavePackets": 60,
-          "sha256": "29d01aef537a88c2f7a1537187e030d93edf02fee1a208a707b14dec3f67455d",
+          "sha256": "34131b7caa1203621daa1eefc349f26d23641443fc086db17a45298ce3deac7d",
           "sidecarSha256": "82276deb91b721371d21df278d8e6cee8b41a29537efdd36be904e3cecf3306a"
         },
         "aha": {
@@ -783,7 +783,7 @@
         "good-night": {
           "frames": 39,
           "wavePackets": 74,
-          "sha256": "630afd56d04b66f7f5b485260b2f07b28e6cf9b5361148e8f1c5454e8b4f4225",
+          "sha256": "f8197dd90916e26427745066a9c714b06fc11289a367a6c41aef1b257fc7271f",
           "sidecarSha256": "8808f140922efc0438cf3dcdd75e9fda95717ee31ee53d68708f5d26fe423906"
         },
         "intro-day": {
@@ -981,7 +981,7 @@
       }
     },
     "marko-1": {
-      "totalBytes": 11927894,
+      "totalBytes": 11957909,
       "manifestBytes": 27064,
       "silentStates": 6,
       "speech": {
@@ -994,7 +994,7 @@
         "hi": {
           "frames": 37,
           "wavePackets": 70,
-          "sha256": "bfd3fa419d76c02f8eb3448efe46c43a023f91cee23ce56c072c74927a218e85",
+          "sha256": "c3f9dbd2dd9b501e930d7e0caef13b3d395e2767893cdc3a6181ec421f73dbee",
           "sidecarSha256": "ef5d3421d50b47e54fa1a74c31ad0ed61b08329feab5af781267a23be40d28a0"
         },
         "aha": {
@@ -1306,7 +1306,7 @@
       }
     },
     "marko-2": {
-      "totalBytes": 10365017,
+      "totalBytes": 10710877,
       "manifestBytes": 26886,
       "silentStates": 6,
       "speech": {
@@ -1349,7 +1349,7 @@
         "listening": {
           "frames": 41,
           "wavePackets": 77,
-          "sha256": "8b38edbb2e52e11ef335fe98ed8cf5263cce6f45a36312e1c35ff84f959f636c",
+          "sha256": "c064931f59b766d7bcaaad580a229983c0096a6847bad1f9c4ffd0d71e32178b",
           "sidecarSha256": "3be48c58ad696025cfa5f7224d0f404aa3a9ade5f73f12ba383c0e90d2fc05c0"
         },
         "how-are-you": {
@@ -1541,7 +1541,7 @@
         "rich-marko-loneliness-01": {
           "frames": 180,
           "wavePackets": 338,
-          "sha256": "d049dbe3bf718591d4cddb89c261ad64d3587e41d915f2e07acb9cea9e773057",
+          "sha256": "518b7d2f297f02d6eee666bc18413973276458ef6943a2778dae0f892cd28adc",
           "sidecarSha256": "469e059e4d683c38119df0d31d377890b541e1d8e028375de1373dab4661a760"
         },
         "rich-marko-study-01": {
@@ -1589,7 +1589,7 @@
         "rich-marko-persona-02": {
           "frames": 201,
           "wavePackets": 377,
-          "sha256": "19eaac8d32982329de7594d13ec5f3bf39d80a26a51373f2c784786792432ebe",
+          "sha256": "3a80c0c52bb7c14b86e5dab9ebdd08fe109f33a3c5fa60fd7ec646b00d191870",
           "sidecarSha256": "be022b6a47a7abf98022f946df2aac4fb570a57fef1960d1cac4a6d884c25280"
         },
         "rich-marko-relationships-02": {
@@ -1607,7 +1607,7 @@
         "rich-marko-study-02": {
           "frames": 162,
           "wavePackets": 304,
-          "sha256": "039546803a7f98868fcd74d0928fac174530cc9863585785169124e1cf2ea3f6",
+          "sha256": "12883efa5e9f50835f55893f8f7b5b42ea575ecf3c7fe30f973a87cb0e41623a",
           "sidecarSha256": "c954c57ce6d32d96a692d2db86446da45ff5306b94c05340f45c5ba8b66adfa5"
         },
         "rich-marko-tired-02": {
@@ -1631,7 +1631,7 @@
       }
     },
     "marko-3": {
-      "totalBytes": 9950302,
+      "totalBytes": 10141192,
       "manifestBytes": 26885,
       "silentStates": 6,
       "speech": {
@@ -1686,7 +1686,7 @@
         "how-day": {
           "frames": 51,
           "wavePackets": 96,
-          "sha256": "64b5a2815d9143a157ff7388a8fd5fec8028ee1f7b5ae5d0ae6566b1ac62362e",
+          "sha256": "9727e47b30047098634ec8338e21095c623f9f76e6843bac272c5c68ff19887c",
           "sidecarSha256": "50f92fdb37c42dba71bf3dca1a8a05be588ab1534749f3fe7f2262dfacf508b8"
         },
         "thank-you": {
@@ -1704,7 +1704,7 @@
         "okay": {
           "frames": 35,
           "wavePackets": 66,
-          "sha256": "57301a79783e30fe4ec850f7de522cf263e238f6732bc67fdfcf2537204a8d63",
+          "sha256": "9e974393fa16448dd0181946f491bf30d3057e821a025c65bdc0478fdf5a8bfa",
           "sidecarSha256": "bab5b852e4bee21e5d8942f3d78b3678ff833334ee369a0d1893aa73cbae778c"
         },
         "of-course": {
@@ -1734,7 +1734,7 @@
         "hard-day": {
           "frames": 52,
           "wavePackets": 98,
-          "sha256": "630f6e9c1954683094e3231b0226a89f8fb895ef6571f605ce00a3b808a0c036",
+          "sha256": "b6170798f3a8cd20aeb6a6a5eed166e8e2a90d45258301f1c707f046e09c68c8",
           "sidecarSha256": "fe5fabcb7f34c3e76b3ccbd6a7142e81504263974161ec7b50667a80ff63fece"
         },
         "together": {
@@ -1860,7 +1860,7 @@
         "rich-marko-joy-01": {
           "frames": 152,
           "wavePackets": 285,
-          "sha256": "3acb32969bb13af7df066e2723ead1eb6831fbd7fe270bc2a6ef3387c91bf602",
+          "sha256": "b9e4257dae2c8c8454fea0b99c7fc9a217c3b0e06c6260ed570a77d6424c1949",
           "sidecarSha256": "a8834eb2a1ca0d0883549419409e347bd9ac9e676f68adbdde0257e6195b9a27"
         },
         "rich-marko-loneliness-01": {
@@ -1932,7 +1932,7 @@
         "rich-marko-study-02": {
           "frames": 184,
           "wavePackets": 345,
-          "sha256": "133f2aba63a7f19cdddce6c4851acaa7f098248b506196cb3e2c60e84489a691",
+          "sha256": "5c3ffa937317b32ef380665672ddeaf3f19e3e58a8531d1705121656f9c4fa63",
           "sidecarSha256": "f2fdc67e5b4e5ee5fac3f1085961efdd586b3b164c1daca8cbba05d0decf901c"
         },
         "rich-marko-tired-02": {
@@ -1950,7 +1950,7 @@
         "rich-marko-work-02": {
           "frames": 150,
           "wavePackets": 282,
-          "sha256": "e0dbef41e70abd5a0547418752f7bda97b087ba1340f282615e677d5cc52579f",
+          "sha256": "74c4469a0dc731c7639b82676d74dcf8678084547fccf3bff643d4a5373c63c2",
           "sidecarSha256": "85be8f664e8ab83fe508425fd5b30ec480df6205ae62dc0c2b01a16a1edbc743"
         }
       }

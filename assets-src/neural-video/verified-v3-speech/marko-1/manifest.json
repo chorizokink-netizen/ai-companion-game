@@ -71,8 +71,8 @@
     },
     {
       "file": "say-hi.mp4",
-      "bytes": 44658,
-      "sha256": "bfd3fa419d76c02f8eb3448efe46c43a023f91cee23ce56c072c74927a218e85",
+      "bytes": 74673,
+      "sha256": "c3f9dbd2dd9b501e930d7e0caef13b3d395e2767893cdc3a6181ec421f73dbee",
       "durationMs": 1480,
       "voiced": true,
       "id": "hi",
