@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {callVideoMessage,callVideoPortrait,callVideoStorage,callVideoUrl,readCallVideoOverride,readCallVideoPrefs,releaseEmbeddedVideo,saveCallVideoPrefs,syncVideoPause,videoFaces,wantsCallVideo,webCallVideoAvailable} from './call-video-mode.js';
+import {realCallLaunch,realCallPortrait,callVideoMessage,callVideoPortrait,callVideoStorage,callVideoUrl,readCallVideoOverride,readCallVideoPrefs,releaseEmbeddedVideo,saveCallVideoPrefs,syncVideoPause,videoFaces,wantsCallVideo,webCallVideoAvailable} from './call-video-mode.js';
 
 test('3D is the fresh default and video needs an explicitly selected matching face',()=>{
   const fresh=readCallVideoPrefs();
@@ -85,4 +85,22 @@ test('release stops the live child and decoder synchronously before 3D can mount
  assert.equal(releaseEmbeddedVideo({contentWindow:child},'https://else.test'),false);
  assert.equal(releaseEmbeddedVideo(null,origin),false);
  assert.equal(calls.length,6);
+});
+
+test('public calls ignore legacy opt-out nudges, choose all six faces, and never select a 3D mode',()=>{
+ for(const gender of ['female','male']){
+   assert.equal(realCallPortrait({enabled:false},gender),videoFaces[gender][0]);
+   for(const face of videoFaces[gender]){
+     const prefs={enabled:false,faces:{[gender]:face}};
+     assert.equal(realCallPortrait(prefs,gender),face);
+     assert.equal(realCallPortrait(prefs,gender,true),'');
+   }
+ }
+ assert.equal(realCallPortrait(null,'constructor'),'');
+ assert.equal(realCallLaunch(''),true);
+ assert.equal(realCallLaunch('?lang=pl'),true);
+ assert.equal(realCallLaunch('?video=1'),false);
+ assert.equal(realCallLaunch('?video=0'),false);
+ assert.equal(realCallLaunch('?call-review=1'),false);
+ assert.equal(callVideoUrl('marko-3','./','https://game.test/ai-companion-game/','https://game.test',{real:true,lang:'pl'}).search,'?game=1&face=marko-3&real=1&lang=pl');
 });

@@ -1,0 +1,84 @@
+name: Real call in Android SDK emulator
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/real-call-android.yml
+      - scripts/review-real-call.mjs
+      - src/main.jsx
+      - src/CallVideoMode.jsx
+      - src/call-video-mode.*
+      - preview/neural/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: real-call-android-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  emulator:
+    name: Android 14 Chrome call
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+      PORT: 8721
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build exact candidate
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          npm run build
+      - name: Install Android SDK image and enable runner KVM
+        run: |
+          test -c /dev/kvm
+          sudo chown "$USER" /dev/kvm
+          test -r /dev/kvm && test -w /dev/kvm
+          sdkmanager "platform-tools" "emulator" "system-images;android-34;google_apis;x86_64"
+          printf 'no\n' | avdmanager create avd --force --name real-call --package "system-images;android-34;google_apis;x86_64" --device pixel_6
+      - name: Boot Android and trace six photorealistic calls in Chrome
+        timeout-minutes: 14
+        run: |
+          mkdir -p "$RUNNER_TEMP/real-call-www" artifacts/real-call-android
+          ln -s "$GITHUB_WORKSPACE/dist" "$RUNNER_TEMP/real-call-www/ai-companion-game"
+          python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$RUNNER_TEMP/real-call-www" >artifacts/real-call-android/http.log 2>&1 &
+          SERVER_PID=$!
+          "$ANDROID_HOME/emulator/emulator" -avd real-call -no-window -gpu swiftshader_indirect -no-audio -no-snapshot -no-boot-anim -no-metrics             >artifacts/real-call-android/emulator.log 2>&1 &
+          EMULATOR_PID=$!
+          trap 'kill "$SERVER_PID" "$EMULATOR_PID" 2>/dev/null || true' EXIT
+          timeout 300 adb wait-for-device
+          timeout 300 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 3; done'
+          # Official Google APIs AVD is a userdebug build; this is only the disposable runner.
+          # It lets Chrome honor Playwright's documented command-line flags without account setup.
+          adb root
+          timeout 45 adb wait-for-device
+          adb shell getprop ro.debuggable | tr -d "\r" | grep -qx 1
+          adb shell settings put global stay_on_while_plugged_in 7
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          adb shell pm path com.android.chrome | grep '^package:'
+          adb shell dumpsys package com.android.chrome | sed -n '/versionName=/p' > artifacts/real-call-android/chrome-version.txt
+          adb shell am set-debug-app --persistent com.android.chrome
+          adb reverse "tcp:$PORT" "tcp:$PORT"
+          curl -f "http://127.0.0.1:$PORT/ai-companion-game/" -o /dev/null
+          timeout 360 node scripts/review-real-call.mjs "http://127.0.0.1:$PORT/ai-companion-game/" artifacts/real-call-android android-os
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-call-android-emulator
+          path: artifacts/real-call-android/
+          if-no-files-found: warn

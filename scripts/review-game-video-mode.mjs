@@ -74,6 +74,51 @@ async function profile(device,hour){
  return context;
 }
 
+async function realCallSmoke(){
+ const device='iPhone 13',context=await profile(device,12),page=await context.newPage(),avatarRequests=[],errors=[];
+ try{
+  context.on('request',req=>{
+   const pathname=new URL(req.url()).pathname;
+   if(/\.glb$|\/TalkingHeadScene-/i.test(pathname))avatarRequests.push(pathname);
+  });
+  page.on('pageerror',error=>errors.push(String(error)));
+  await context.addInitScript(()=>{
+   if(window!==window.top)return;
+   window.realCallParentWebGL=0;
+   const get=HTMLCanvasElement.prototype.getContext;
+   HTMLCanvasElement.prototype.getContext=function(type,...args){
+    if(type==='webgl'||type==='webgl2'||type==='experimental-webgl')window.realCallParentWebGL++;
+    return get.call(this,type,...args);
+   };
+  });
+  await page.goto(url);
+  await page.locator('#entry-yes').tap();
+  await expect(page.locator('[data-video-portrait]')).toHaveCount(6);
+  await page.locator('[data-video-portrait="mira-2"]').tap();
+  const frame=installedFrame(page),call=frame.locator('#call');
+  await expect(call).toHaveAttribute('data-screen','incoming',{timeout:15000});
+  await expect(call).toHaveAttribute('data-portrait','mira-2');
+  await frame.locator('#answer').tap();
+  await expect(call).toHaveAttribute('data-screen','active');
+  await expect(call).toHaveAttribute('data-first-frame',/\d+/,{timeout:25000});
+  await expect(call).toHaveAttribute('data-pack-version','4');
+  const controls=frame.locator('#real-controls');
+  await expect(controls).toBeVisible();
+  expect(await call.locator('button:visible').evaluateAll(nodes=>nodes.map(node=>node.id).sort())).toEqual(['end','mute']);
+  await expect(frame.locator('#caption')).toBeHidden();
+  const mute=controls.locator('#mute');
+  await expect(mute).toHaveAttribute('aria-pressed','false');
+  await mute.tap();
+  await expect(mute).toHaveAttribute('aria-pressed','true');
+  await controls.locator('#end').tap();
+  await expect(call).toHaveAttribute('data-screen','ended');
+  expect(await page.evaluate(()=>window.realCallParentWebGL)).toBe(0);
+  expect(avatarRequests).toEqual([]);
+  expect(errors).toEqual([]);
+  evidence.realCall={device,faces:6,selected:'mira-2',controls:['end','mute'],captionHidden:true,noRocketbox:true};
+ }finally{await context.close();}
+}
+
 async function reviewSystemVoice(device,{stallReaction=false}={}){
  const context=await profile(device,12),page=await context.newPage(),voiceLoads=[];
  const endpoint=new URL(url).pathname;
@@ -117,7 +162,7 @@ async function reviewSystemVoice(device,{stallReaction=false}={}){
    Object.defineProperty(window,'speechSynthesis',{configurable:true,value:new SystemFixture()});
    Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text;}}});
   },stallReaction);
-  await page.goto(new URL('?video=1',url).href);
+  await page.goto(new URL('?call-review=1&video=1',url).href);
   const frame=installedFrame(page),call=frame.locator('#call');
   await frame.getByRole('button',{name:'Відповісти'}).tap();
   await expect(call).toHaveAttribute('data-audio','idle',{timeout:20000});
@@ -180,7 +225,7 @@ async function loopback(){
   localStorage.setItem('tykho:avatar',JSON.stringify({gender:'female'}));
   localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'mira-2',male:''}}));
  });
- const pairing=new URL('?video=1',url);
+ const pairing=new URL('?call-review=1&video=1',url);
  pairing.hash='neural='+code;
  try{await page.goto(pairing.href);}catch{throw Error('Local game did not open');}
  const frame=installedFrame(page),call=frame.locator('#call');
@@ -230,7 +275,7 @@ async function leonidStates(device,gender,face){
    localStorage.setItem('tykho:avatar',JSON.stringify({gender}));
    localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'',male:'',[gender]:face}}));
  },{gender,face});
- await page.goto(new URL('?video=0',url).href);
+ await page.goto(new URL('?call-review=1&video=0',url).href);
  await await3D(page);
  // Simulate an existing 3D/PWA user with a stale, pre-upgrade cache.
  const oldCache=await page.evaluate(async({face,base})=>{
@@ -242,7 +287,7 @@ async function leonidStates(device,gender,face){
  },{face,base:url});
  expect(oldCache).toBe(true);
  page.on('request',req=>{if(req.url().includes('/video-mode/media-'))requests.push(req.url());});
- await page.goto(new URL('?video=1',url).href);
+ await page.goto(new URL('?call-review=1&video=1',url).href);
  const f=installedFrame(page), c=f.locator('#call');
  await expect(c).toHaveAttribute('data-screen','incoming');await expect(c).toHaveAttribute('data-portrait',face);
  await f.getByRole('button',{name:'Відповісти'}).tap();
@@ -275,10 +320,11 @@ try{
   await writeFile(path.join(out,'pc-browser.json'),JSON.stringify(evidence,null,2)+'\n');
   console.log(JSON.stringify(evidence));
  }else{
+ await realCallSmoke();
  const context=await profile('iPhone 13',12), page=await context.newPage(), requests=[];
  page.on('request',req=>{if(new URL(req.url()).pathname.includes('/video-mode/'))requests.push(req.url());});
- await page.goto(url);
- // A fresh user sees the regular game and incurs no opt-in data cost.
+ await page.goto(new URL('?call-review=1',url).href);
+ // The explicit development route preserves legacy settings coverage.
  await page.locator('#entry-yes').tap();
  await page.locator('[data-persona="female"]').tap();
  await await3D(page);await expect(page.locator('.video-call canvas').first()).toBeVisible({timeout:30000});
@@ -340,15 +386,15 @@ try{
  await type(frame,'Мене звати Павло.');
  await expect(frame.locator('#caption')).toContainText('Павле',{timeout:35000});
  await expect.poll(()=>page.evaluate(()=>localStorage.getItem('tykho:local-dialog-name'))).toBe('Павло');
- await page.goto(new URL('?video=0',url).href);
+ await page.goto(new URL('?call-review=1&video=0',url).href);
  await await3D(page);
- await page.goto(new URL('?video=1',url).href);
+ await page.goto(new URL('?call-review=1&video=1',url).href);
  await expect(installedFrame(page).locator('#call')).toHaveAttribute('data-portrait','mira-2',{timeout:20000});
- evidence.profiles.push({device:'iPhone 13',zeroOptionalRequestsAtDefault:true,explicitSettings:true,face:'mira-2',pixels:px,photo:true,sharedGameMemory:true,queryOverrides:true,parentStillGame:true,forgedParentMessageIgnored:true,packVersion:4,menuOnlyPairing:true,newCachedReply:true,noBackgroundClipsWhileRinging:true});
+ evidence.profiles.push({device:'iPhone 13',zeroOptionalRequestsInLegacyReview:true,explicitSettings:true,face:'mira-2',pixels:px,photo:true,sharedGameMemory:true,queryOverrides:true,parentStillGame:true,forgedParentMessageIgnored:true,packVersion:4,menuOnlyPairing:true,newCachedReply:true,noBackgroundClipsWhileRinging:true});
  await context.close();
 
  const small=await profile('iPhone SE',23), se=await small.newPage();
- await se.goto(new URL('?video=1',url).href);
+ await se.goto(new URL('?call-review=1&video=1',url).href);
  await se.locator('#entry-yes').tap();
  await se.locator('[data-persona="male"]').tap();
  await await3D(se);
@@ -387,7 +433,7 @@ try{
      localStorage.setItem('tykho:avatar',JSON.stringify({gender:'male'}));
      localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'',male:'marko-3'}}));
    });
-   await bad.goto(new URL('?video=1',url).href);
+   await bad.goto(new URL('?call-review=1&video=1',url).href);
    await expect(bad.locator(sel.frame)).toBeVisible({timeout:20000});
    await await3D(bad);
    evidence.packFailureFallback=true;

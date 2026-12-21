@@ -21,6 +21,8 @@ import {startIncomingRing} from '../../src/incoming-call.js';
 import {isNightCall} from '../../src/night-call.js';
 import {captionsOn,isCallMuted,readCallOutput,saveCallOutput} from '../../src/call-experience.js';
 import {embeddedGame} from './game-embed.js';
+import {speechTag} from '../../src/ai/companion.js';
+import {installRealCallControls} from './real-call-controls.js';
 import {readVideoHandheld,videoHandheldKey,videoSelfieMaxBytes} from '../../src/call-video-handheld.js';
 import {continuitySelfieFiles,orderedContinuitySelfies} from '../../src/call-selfie-continuity.js';
 import {callVideoStorage} from '../../src/call-video-mode.js';
@@ -30,6 +32,7 @@ const $=id=>document.getElementById(id);
 const base=new URL('./',location.href);
 const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
 const game=embeddedGame();
+const realCopy=game.real?installRealCallControls(game.lang):null;
 const names=id=>(id.startsWith('mira')?'Міра':'Марко')+(game.enabled?'':' '+id.at(-1));
 const poster=id=>new URL('portraits/'+id+'.webp',base).href;
 const storageKey='tykho-preview:neural-media-graded-r5:'+base.pathname;
@@ -38,7 +41,7 @@ const verifiedV3Release=typeof __VERIFIED_V3_RELEASE__==='undefined'?null:__VERI
 const mobile540=typeof __MOBILE_540_RELEASE__==='undefined'?null:__MOBILE_540_RELEASE__;
 const mobile720=typeof __MOBILE_720_RELEASE__==='undefined'?null:__MOBILE_720_RELEASE__;
 const wantsCompact=game.enabled&&mobileWebKit();
-const mediaChoices=videoMediaReleases({compact:wantsCompact,hd:mobile720,sd:mobile540,screen:videoDeviceScreen(),gradeOnly:game.fallback3D});
+const mediaChoices=videoMediaReleases({compact:wantsCompact,hd:mobile720,sd:mobile540,screen:videoDeviceScreen(),gradeOnly:game.fallback3D||game.real});
 const compact=wantsCompact&&mediaChoices.length>0;
 let session,pair,pendingPairCode,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
 const ntext=text=>text.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -51,6 +54,7 @@ function micState(state){
   $('mic').textContent=on?'Вимкнути мікрофон':'Увімкнути мікрофон';
 }
 function menu(show){
+  if(game.real)show=false;
   clearTimeout(menuTimeout);
   $('controls').hidden=!show;
   $('surface').setAttribute('aria-expanded',String(show));
@@ -68,7 +72,7 @@ $('text').onclick=()=>composer(true);
 $('cancel-text').onclick=()=>composer(false);
 $('mic').onclick=()=>{const m=session?.mic;if(m?.enabled())m.stop();else m?.start();};
 const primeVideoSpeech=e=>{
-  if(!modeMuted&&preferSystemVoice()&&(e.type==='click'||e.key==='Enter'||e.key===' '))primeSystemVoice(e);
+  if(!modeMuted&&(preferSystemVoice()||game.lang!=='uk')&&(e.type==='click'||e.key==='Enter'||e.key===' '))primeSystemVoice(e,window,game.lang);
 };
 document.addEventListener('click',primeVideoSpeech,{capture:true});
 document.addEventListener('keydown',primeVideoSpeech,{capture:true});
@@ -143,7 +147,8 @@ function status(text){$('state').textContent=text;}
 function setScreen(screen){
   $('choose').hidden=game.enabled||screen!=='pick';$('call').hidden=screen==='pick';
   $('call').dataset.screen=screen;
-  $('ring').hidden=screen!=='incoming';$('surface').hidden=screen!=='active';
+  $('ring').hidden=screen!=='incoming';$('surface').hidden=game.real||screen!=='active';
+  if(game.real)$('real-controls').hidden=screen!=='active';
   syncCaption();$('ended').hidden=screen!=='ended';
   menu(false);$('say').hidden=true;
 }
@@ -369,12 +374,12 @@ async function startState(s,key,loop=true,probe=null,warmReaction=false,budget=n
   }catch{probe?.fail();return false;}
 }
 function syncCaption(){
-  $('caption').hidden=$('call').dataset.screen!=='active'||(!session?.forceCaption&&gameOutput&&!captionsOn(gameOutput));
+  $('caption').hidden=$('call').dataset.screen!=='active'||(game.real?!session?.urgentCaption:(!session?.forceCaption&&gameOutput&&!captionsOn(gameOutput)));
 }
-function caption(text,{force=false}={}){
+function caption(text,{force=false,urgent=false}={}){
   $('caption').textContent=text;
   if(session){
-    session.forceCaption=force;
+    session.forceCaption=force;session.urgentCaption=urgent;
     if(text)session.lastSpoken=text;
   }
   syncCaption();
@@ -386,7 +391,8 @@ function voiceLevel(s){
 function syncOutput(muted=modeMuted){
   modeMuted=muted;
   $('mute').setAttribute('aria-pressed',String(muted));
-  $('mute').textContent=muted?'Увімкнути звук':'Вимкнути звук';
+  if(realCopy)$('mute').setAttribute('aria-label',muted?realCopy.unmute:realCopy.mute);
+  else $('mute').textContent=muted?'Увімкнути звук':'Вимкнути звук';
   if(!compact||stream.srcObject){
     stream.muted=muted;
     if(game.enabled)stream.volume=voiceLevel(session).volume;
@@ -510,21 +516,23 @@ async function speak(s,result){
   const reaction=result.intent==='goodbye'?'farewell':mood==='happy'?'smile':mood==='sad'?'empathy':null;
   const eligibleReaction=Boolean(reaction&&result.intent!=='greeting'&&!result.blocked);
   const turn=eligibleReaction?reactionTurn(s,reaction):null;
-  const system=preferSystemVoice();
+  const system=preferSystemVoice()||game.lang!=='uk';
   const pairedFirst=system&&!modeMuted&&voiceLevel(s).volume>0&&preferPairedVoice()&&Boolean(s.peer)&&!result.blocked;
   try{
     if(result.blocked==='crisis'||result.blocked==='underage'){
-      caption(text,{force:true});if(result.blocked==='underage')s.mic.stop();return;
+      caption(text,{force:true,urgent:true});
+      if(result.blocked==='underage'){s.mic.stop();if(game.real)game.send('locked');}
+      else if(game.real&&!modeMuted)await playSystemVoice({text,language:game.lang,signal:s.abort.signal,...voiceLevel(s)});
+      return;
     }
     if(pairedFirst&&await remoteSay(s,text))return;
-    const match=selectPreviewDialogueClip(s.data,text);
+    const match=game.lang==='uk'?selectPreviewDialogueClip(s.data,text):null;
     // A real local iOS voice can narrate uncached text, but cannot animate
     // this face. Prefer only the exact, verified mobile video + AAC pair.
     // Keep explicitly selected PC audio first and never hide a new model download.
     let triedRecorded=false;
-    if(system&&compact&&match?.exact&&match.clip.mobile&&match.clip.revision==='v3'&&
-      !modeMuted&&voiceLevel(s).volume>0&&!result.blocked&&!result.renderedPhoto&&
-      hasLocalUkrainianVoice()&&voiceContext()?.state==='running'){
+    if(system&&match?.exact&&!result.blocked&&!result.renderedPhoto&&
+      (game.real||(compact&&match.clip.mobile&&match.clip.revision==='v3'&&!modeMuted&&voiceLevel(s).volume>0&&hasLocalUkrainianVoice()))&&voiceContext()?.state==='running'){
       triedRecorded=true;
       try{if(await localSay(s,match.clip,{boundedStart:true}))return;}catch{}
       if(session!==s||s.abort.signal.aborted)return;
@@ -536,7 +544,7 @@ async function speak(s,result){
       $('call').dataset.reply='system';
       if(modeMuted||voiceLevel(s).volume===0){$('call').dataset.audio='muted';return;}
       const voiced=await playSystemVoice({text,signal:s.abort.signal,...voiceLevel(s),
-        gender:s.dialogue.gender,onLevel:set=>{s.gain=set;},onStart:()=>{
+        gender:s.dialogue.gender,language:game.lang,onLevel:set=>{s.gain=set;},onStart:()=>{
           if(session!==s)return;
           $('call').dataset.audio='playing';
           $('call').dataset.voiceStarted=String(performance.now());
@@ -649,7 +657,7 @@ async function loadPack(s,version,skipVariant){
       return {...data,grade,variant};
     }catch(error){if(s.abort.signal.aborted)throw error;}
   }
-  if(game.fallback3D)throw Error('Missing graded fallback media');
+  if(game.fallback3D||game.real)throw Error('Missing graded fallback media');
   // If neither signed handset tier can load, let the existing ladder go
   // to SD. Do not silently give an SE the ungraded 720p pack.
   if(version===4&&compact)throw Error('Missing handset media');
@@ -672,7 +680,7 @@ function choose(id){
   stop();photos.reset();primeVoiceContext();
   const hour=new Date().getHours();
   const micSuspensions=new Set([...document.hidden?['hidden']:[],...gamePaused?['parent']:[]]);
-  const s={id,abort:new AbortController(),blobs:new Map(),audio:new Map(),night:isNightCall(hour),selfie:{time:isNightCall(hour)?'dusk':'day',scene:null},selfieWarmTimes:new Set(),micSuspensions,dialogue:previewDialogue(id,{game:game.enabled})};
+  const s={id,abort:new AbortController(),blobs:new Map(),audio:new Map(),night:isNightCall(hour),selfie:{time:isNightCall(hour)?'dusk':'day',scene:null},selfieWarmTimes:new Set(),micSuspensions,dialogue:previewDialogue(id,{game:game.enabled,language:game.lang})};
   s.firstFrame=new Promise(resolve=>{s.markFirstFrame=resolve;});
   s.listeningFrame=new Promise(resolve=>{s.markListeningFrame=resolve;});
   if(compact){
@@ -720,10 +728,10 @@ function choose(id){
       prepareSilent(){return false;},
     };
   }
-  session=s;void warmSelfies(s);$('poster').src=poster(id);$('ring-name').textContent=$('call-name').textContent=names(id);
+  session=s;if(!game.real)void warmSelfies(s);$('poster').src=poster(id);$('ring-name').textContent=$('call-name').textContent=names(id);
   $('call').dataset.portrait=id;$('call').dataset.callLight=s.night?'night':'normal';setScreen('incoming');
   s.ring=startIncomingRing();
-  s.mic=previewMic({onState:micState,onWords:text=>reply(s,text),shouldIgnore:text=>s.playing||s.photoBusy||photos.isOpen()||$('memory-panel').open||performance.now()<(s.quietUntil??0)||!$('say').hidden||$('pairing').open||Boolean(text&&s.lastSpoken&&ntext(text)===ntext(s.lastSpoken))});
+  s.mic=previewMic({lang:speechTag(game.lang),onState:micState,onWords:text=>reply(s,text),shouldIgnore:text=>s.playing||s.photoBusy||photos.isOpen()||$('memory-panel').open||performance.now()<(s.quietUntil??0)||!$('say').hidden||$('pairing').open||Boolean(text&&s.lastSpoken&&ntext(text)===ntext(s.lastSpoken))});
   const preferred=neuralPackRevision();
   s.ready=loadFallbackPack(s,preferred).then(data=>{
     if(session!==s)return;
@@ -759,11 +767,11 @@ async function gameOpeningLoop(s){
   if(session!==s)return false;
   // A verified 720 manifest can still point at an unavailable opening clip.
   // The no-WebGL route retries graded 540 instead of the legacy ungraded art.
-  const retries=game.fallback3D?(s.data?.variant==='mobile-720'?[4]:[]):(compact?[1]:[2,1]).filter(n=>n<s.data?.version);
+  const retries=(game.fallback3D||game.real)?(s.data?.variant==='mobile-720'?[4]:[]):(compact?[1]:[2,1]).filter(n=>n<s.data?.version);
   for(const revision of retries){
     try{
-      const data=await loadPack(s,revision,game.fallback3D?s.data?.variant:undefined);
-      if(game.fallback3D&&data.variant!=='mobile-540')break;
+      const data=await loadPack(s,revision,(game.fallback3D||game.real)?s.data?.variant:undefined);
+      if((game.fallback3D||game.real)&&data.variant!=='mobile-540')break;
       if(session!==s)return false;
       setPack(s,data);s.cached=false;delete $('call').dataset.cache;
       cacheSelected(s,data,data.phrases.find(x=>x.id===(s.night?'intro-night':'intro-day')));
@@ -775,13 +783,14 @@ async function gameOpeningLoop(s){
 $('answer').onclick=()=>{
   const s=session;if(!s)return;
   s.ring?.();primeVoiceContext();s.answeredAt=performance.now();
+  if(game.real)game.send('answered');
   setScreen('active');status(s.cached?packStatus(s.data):'Офлайн-кліпи');
   if(s.micSuspensions.size)s.resumeMic=true;else s.mic.start();
   void s.ready.then(async()=>{
     if(session!==s||!s.data||!await gameOpeningLoop(s)||session!==s)return;
     void speak(s,s.dialogue.greeting(s.night));
     // Keep the first visible clip ahead of the optional model download.
-    if(!preferSystemVoice())void preparePreviewVoice(base,s.abort.signal).then(ready=>{if(ready&&session===s)$('call').dataset.voiceCache='ready';},()=>{});
+    if(game.lang==='uk'&&!preferSystemVoice())void preparePreviewVoice(base,s.abort.signal).then(ready=>{if(ready&&session===s)$('call').dataset.voiceCache='ready';},()=>{});
   });
   void startPeer(s);
 };
@@ -789,7 +798,7 @@ async function reply(s,text){
   if(session!==s||!s?.data||!text||s.playing||s.photoBusy)return;
   s.lastInputAt=performance.now();
   caption('');
-  if(!s.dialogue.check(text)&&photos.handles(text)){
+  if(!game.real&&!s.dialogue.check(text)&&photos.handles(text)){
     s.photoBusy=true;
     try{
       let renderedPhoto=false;
@@ -810,6 +819,7 @@ $('say').onsubmit=e=>{
 for(const id of ['reject','end'])$(id).onclick=()=>{photos.dismiss();stop();setScreen('ended');};
 $('back').onclick=()=>{if(game.enabled){gameSettings();return;}stop();photos.reset();setScreen('pick');};
 $('again').onclick=()=>{
+  if(game.real){game.send('companions');return;}
   if(game.enabled){if(game.authorized&&game.face)choose(game.face);return;}
   stop();photos.reset();setScreen('pick');
 };
@@ -874,9 +884,9 @@ addEventListener('pageshow',e=>{
 if(game.enabled){
   document.documentElement.dataset.videoMode='game';
   $('choose').hidden=true;
-  $('back').textContent='Налаштування гри';$('again').textContent='Подзвонити знову';
-  $('game-settings').hidden=false;
-  for(const id of ['game-rockets','game-ended-rockets'])$(id).hidden=game.fallback3D;
+  $('back').textContent='Налаштування гри';$('again').textContent=realCopy?.again??'Подзвонити знову';
+  $('game-settings').hidden=game.real;
+  for(const id of ['game-rockets','game-ended-rockets'])$(id).hidden=game.real||game.fallback3D;
   if(game.authorized&&game.face){
     syncGameOutput();
     addEventListener('storage',event=>{

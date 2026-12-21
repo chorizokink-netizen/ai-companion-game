@@ -7,7 +7,7 @@ export function saveOfflineAvatar(avatar,{warm=false,rocketbox=callOptions(locat
   navigator.serviceWorker?.controller?.postMessage({type:'TYKHO_AVATAR',avatar:selection,warm});
 }
 const lastReleaseKey = 'tykho:pwa-release';
-export function registerPwa(onUpdated,{observeOnly=false}={}) {
+export function registerPwa(onUpdated,{observeOnly=false,warmAvatar=true}={}) {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator) || window.Capacitor?.isNativePlatform?.()) return () => {};
   const sw = navigator.serviceWorker;
   let alive = true;
@@ -32,7 +32,7 @@ export function registerPwa(onUpdated,{observeOnly=false}={}) {
   }
   const controllerChanged=()=>{
     detect();
-    try{saveOfflineAvatar(JSON.parse(localStorage.getItem('tykho:avatar')),{warm:true})}catch{}
+    try{saveOfflineAvatar(warmAvatar?JSON.parse(localStorage.getItem('tykho:avatar')):null,{warm:warmAvatar})}catch{}
   };
   sw.addEventListener('controllerchange',controllerChanged);
   detect();

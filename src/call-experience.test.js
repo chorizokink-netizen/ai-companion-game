@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {callOptions,rocketboxPath,readCallOutput,saveCallOutput,captionsOn,captionWindow,wordOffsets,callDuration,callFarewell,farewellTopic} from './call-experience.js';
 test('Ukrainian and Rocketbox by default, legacy models only through avatar=old',()=>{
- for(const qs of ['', '?lang=uk', '?lang=pl', '?lang=de'])assert.equal(callOptions(qs).language,'uk');
+ for(const qs of ['', '?lang=uk', '?lang=de'])assert.equal(callOptions(qs).language,'uk');
+ assert.equal(callOptions('?lang=pl').language,'pl');
  assert.deepEqual(callOptions('?lang=en&avatar=rb'),{language:'en',rocketbox:true});
  assert.equal(callOptions('').rocketbox,true);
  assert.equal(callOptions('?avatar=unknown').rocketbox,true);

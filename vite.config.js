@@ -303,7 +303,7 @@ function offlineRelease() {
     }
   };
 }
-// The opt-in surface has its own entry, service worker and cache scope.
+// Video calls have their own entry, service worker and cache scope.
 // Build it for production without putting a single media asset in the 3D shell.
 function buildVideoMode(){
   let config;

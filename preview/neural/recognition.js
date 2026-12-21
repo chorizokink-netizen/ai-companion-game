@@ -1,6 +1,6 @@
 import {createCallTurnQueue} from '../../src/ai/call-turn-queue.js';
 
-export function previewMic({onState,onWords,shouldIgnore,host=window}){
+export function previewMic({onState,onWords,shouldIgnore,lang='uk-UA',host=window}){
   let current, retry, wanted=false, interruptions=0;
   const clock={now:()=>performance.now(),setTimeout:(fn,ms)=>setTimeout(fn,ms),clearTimeout:id=>clearTimeout(id)};
   const queue=createCallTurnQueue(clock,text=>{if(wanted&&!shouldIgnore(text))onWords(text);});
@@ -17,6 +17,7 @@ export function previewMic({onState,onWords,shouldIgnore,host=window}){
     run.onstart=run.onaudiostart=run.onspeechstart=run.onspeechend=run.onresult=run.onerror=run.onend=null;
     try{run.abort()}catch{}
     if(speech)queue.ended();
+    if(speech)interruptions=0;
     if(++interruptions>3){stop('unavailable');return;}
     retry=setTimeout(()=>{if(wanted)open();},250*interruptions);
   }
@@ -25,7 +26,7 @@ export function previewMic({onState,onWords,shouldIgnore,host=window}){
     if(!Recognizer){stop('unsupported');return false;}
     try{
       const r=new Recognizer();current=r;
-      r.lang='uk-UA';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+      r.lang=lang;r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
       r.onstart=r.onaudiostart=()=>{if(current===r){clearTimeout(r.startLimit);onState('listening');}};
       r.onspeechstart=()=>{if(current===r&&!shouldIgnore('')){r.inSpeech=true;queue.began();}};
       r.onspeechend=()=>{if(current===r&&r.inSpeech){r.inSpeech=false;queue.ended();}};
@@ -44,7 +45,7 @@ export function previewMic({onState,onWords,shouldIgnore,host=window}){
       };
       r.onerror=event=>{
         if(current!==r)return;
-        if(event.error==='no-speech'){restart(r);return;}
+        if(event.error==='no-speech'){interruptions=0;restart(r);return;}
         stop(['not-allowed','service-not-allowed'].includes(event.error)?'denied':'unavailable');
       };
       r.onend=()=>restart(r);

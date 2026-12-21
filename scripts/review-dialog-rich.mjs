@@ -22,7 +22,7 @@ try{
  page.on('pageerror',err=>failures.push(String(err)));
  page.on('request',req=>{if(/huggingface\.co|call-brain-local\.worker|\.gguf(?:$|[?])/u.test(req.url()))model.push(req.url());});
  await page.addInitScript(()=>{Date.prototype.getHours=()=>12});
- await page.goto(url,{waitUntil:'domcontentloaded'});
+ await page.goto(new URL('?video=0',url).href,{waitUntil:'domcontentloaded'});
  const button=name=>page.getByRole('button',{name,exact:true});
  await button('Мені є 18').click();await button('Міра').click();
  const active=page.locator('main[data-call-screen=active]');

@@ -1,17 +1,17 @@
-function localUkrainian(engine){
-  try{return engine?.getVoices()?.find(v=>v.localService===true&&/^uk(?:[-_]|$)/i.test(v.lang));}
+function localVoice(engine,language='uk'){
+  try{return engine?.getVoices()?.find(v=>v.localService===true&&v.lang?.toLowerCase().split(/[-_]/)[0]===language);}
   catch{return null;}
 }
-export const hasLocalUkrainianVoice=(host=globalThis.window)=>Boolean(localUkrainian(host?.speechSynthesis));
+export const hasLocalUkrainianVoice=(host=globalThis.window)=>Boolean(localVoice(host?.speechSynthesis));
 const primed=new WeakSet();
 // WebKit on iOS grants this document speech playback during the first
 // trusted gesture. The game and its Video iframe are different documents.
-export function primeSystemVoice(event,host=globalThis.window){
+export function primeSystemVoice(event,host=globalThis.window,language='uk'){
   const engine=host?.speechSynthesis,Voice=host?.SpeechSynthesisUtterance;
   if(!event?.isTrusted||!engine||!Voice||primed.has(engine)||engine.speaking||engine.pending)return false;
-  const voice=localUkrainian(engine);if(!voice)return false;
+  const voice=localVoice(engine,language);if(!voice)return false;
   try{
-    const utterance=new Voice('А');
+    const utterance=new Voice(language==='uk'?'А':'A');
     utterance.voice=voice;utterance.lang=voice.lang;utterance.volume=0;
     engine.speak(utterance);
     primed.add(engine);
@@ -20,7 +20,7 @@ export function primeSystemVoice(event,host=globalThis.window){
 }
 // No WASM and no opaque remote browser voice. Audio is confirmed only at
 // onstart; invoking the API is just a dispatch, not evidence of sound.
-export function playSystemVoice({host=globalThis.window,text,signal,volume=1,rateScale=1,gender,onStart,onLevel}){
+export function playSystemVoice({host=globalThis.window,text,signal,volume=1,rateScale=1,gender,language='uk',onStart,onLevel}){
   if(!text||signal?.aborted)return Promise.resolve(false);
   if(volume<=0)return Promise.resolve(true);
   const engine=host?.speechSynthesis,Voice=host?.SpeechSynthesisUtterance;
@@ -38,7 +38,7 @@ export function playSystemVoice({host=globalThis.window,text,signal,volume=1,rat
     const abort=()=>finish(started,true);
     function dispatch(){
       if(utterance||finished||signal?.aborted)return;
-      const voice=localUkrainian(engine);if(!voice)return;
+      const voice=localVoice(engine,language);if(!voice)return;
       clearTimeout(listenTimer);engine.removeEventListener?.('voiceschanged',dispatch);
       try{
         utterance=new Voice(text);

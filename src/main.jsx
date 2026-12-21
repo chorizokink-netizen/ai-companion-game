@@ -15,7 +15,7 @@ import {translate} from './ui/copy.js';
 import {personaFor} from '../shared/persona.mjs';
 import {VideoCall} from './VideoCall.jsx';
 import {CallVideoOptions,CallVideoSettings,EmbeddedVideoCall} from './CallVideoMode.jsx';
-import {callVideoPortrait,callVideoStorage,callVideoUrl,noWebGLVideoPortrait,readCallVideoOverride,readCallVideoPrefs,saveCallVideoPrefs,validVideoFace,wantsCallVideo,webCallVideoAvailable} from './call-video-mode.js';
+import {callVideoPortrait,callVideoStorage,callVideoUrl,noWebGLVideoPortrait,realCallLaunch,realCallPortrait,videoFaces,readCallVideoOverride,readCallVideoPrefs,saveCallVideoPrefs,validVideoFace,wantsCallVideo,webCallVideoAvailable} from './call-video-mode.js';
 import {IncomingCall} from './IncomingCall.jsx';
 import {hasCallWebGL} from './call-webgl.js';
 import {declineLine,isIPhoneHomeScreen} from './incoming-call.js';
@@ -35,38 +35,43 @@ function selected(gender,language,rocketbox){
 function App(){
  const prefs=preferences(read('preferences',{}));
  const {language:lang,rocketbox:defaultRocketbox}=callOptions(location.search);
- const videoAvailable=lang==='uk'&&webCallVideoAvailable();
+ const real=realCallLaunch(location.search)&&webCallVideoAvailable();
+ const videoAvailable=(real||lang==='uk')&&webCallVideoAvailable();
  const [videoPrefs,setVideoPrefs]=useState(()=>videoAvailable?readCallVideoPrefs(callVideoStorage()):null);
  const [videoOverride,setVideoOverride]=useState(()=>readCallVideoOverride(location.search));
  const [videoBlocked,setVideoBlocked]=useState(false);
  const [disableAutoVideo,setDisableAutoVideo]=useState(false);
  const [videoSettings,setVideoSettings]=useState(false);
  const videoOn=videoAvailable&&wantsCallVideo(videoPrefs,videoOverride);
- const rocketbox=defaultRocketbox||videoOn;
+ const rocketbox=defaultRocketbox||videoOn||real;
  const saved=read('avatar',null);
  const [gender,setGender]=useState(()=>['female','male'].includes(saved?.gender)?saved.gender:null);
  const [denied,setDenied]=useState(()=>read('ageDenied',false));
  const [notice,setNotice]=useState(false);
  const [openingAudio,setOpeningAudio]=useState(false);
- const [incoming,setIncoming]=useState(isIPhoneHomeScreen);
+ const [incoming,setIncoming]=useState(()=>real||isIPhoneHomeScreen());
+ const videoAnswered=useRef(false);
  const [declined,setDeclined]=useState(null);
  const declineAudio=useRef(null);
- const selectedFace=videoOn?callVideoPortrait(videoPrefs,videoOverride,gender,videoBlocked):'';
+ const selectedFace=real?realCallPortrait(videoPrefs,gender,videoBlocked):videoOn?callVideoPortrait(videoPrefs,videoOverride,gender,videoBlocked):'';
  // Don't probe/create any WebGL context when a playable Video face was chosen.
- const noWebGL=Boolean(gender&&!selectedFace&&!hasCallWebGL());
- const autoFace=videoAvailable&&noWebGL&&!disableAutoVideo?noWebGLVideoPortrait(videoPrefs,videoOverride,gender,videoBlocked):'';
+ const noWebGL=Boolean(gender&&!real&&!selectedFace&&!hasCallWebGL());
+ const autoFace=!real&&videoAvailable&&noWebGL&&!disableAutoVideo?noWebGLVideoPortrait(videoPrefs,videoOverride,gender,videoBlocked):'';
  const face=selectedFace||autoFace;
  const showVideoSettings=useCallback(()=>setVideoSettings(true),[]);
  const closeVideoSettings=useCallback(()=>setVideoSettings(false),[]);
  const warmVideoFallback=useCallback(()=>{
    // Cache only the compressed fallback on disk, after Video has won the
    // first frame. Do not retain a parent ArrayBuffer or start Basis yet.
-   if(gender&&!noWebGL)saveOfflineAvatar(selected(gender,lang,rocketbox),{warm:true,rocketbox});
- },[gender,lang,rocketbox,noWebGL]);
+   if(gender&&!real&&!noWebGL)saveOfflineAvatar(selected(gender,lang,rocketbox),{warm:true,rocketbox});
+ },[gender,lang,rocketbox,noWebGL,real]);
  const fallbackToRocketbox=useCallback(()=>{
-   setVideoBlocked(true);setIncoming(false);setVideoSettings(false);
- },[]);
- const frameUrl=face?callVideoUrl(face,import.meta.env.BASE_URL,document.baseURI,location.origin,{fallback3D:Boolean(autoFace)}):null;
+   setVideoBlocked(true);setIncoming(real?!videoAnswered.current:false);setOpeningAudio(real&&videoAnswered.current);setVideoSettings(false);
+ },[real]);
+ const markVideoAnswered=useCallback(()=>{videoAnswered.current=true;},[]);
+ const lastVideoFace=real?realCallPortrait(videoPrefs,gender):'';
+ const photo=lastVideoFace?new URL('video-mode/portraits/'+lastVideoFace+'.webp',document.baseURI).href:'';
+ const frameUrl=face?callVideoUrl(face,import.meta.env.BASE_URL,document.baseURI,location.origin,{fallback3D:Boolean(autoFace),real,lang}):null;
  useEffect(()=>{
    // A bad or unsupported URL must never strand a chosen face or sync it to
    // another origin. The capability fallback uses the same validated URLs.
@@ -94,7 +99,7 @@ function App(){
    setVideoPrefs(previous=>saveCallVideoPrefs(callVideoStorage(),
      {...previous,faces:{...previous.faces,[sex]:validVideoFace(sex,value)}}));
  }
- const videoOptions=videoAvailable?<CallVideoOptions lang={lang} prefs={videoPrefs} enabled={Boolean(face)||videoOn} gender={gender} blocked={videoBlocked&&!noWebGL}
+ const videoOptions=!real&&videoAvailable?<CallVideoOptions lang={lang} prefs={videoPrefs} enabled={Boolean(face)||videoOn} gender={gender} blocked={videoBlocked&&!noWebGL}
    onMode={changeVideoMode} onFace={chooseVideoFace}/>:null;
 
  const stopDecline=useCallback(()=>{
@@ -126,10 +131,10 @@ function App(){
  },[lang]);
  useEffect(()=>{
    let timer;
-   const remove=registerPwa(()=>{setNotice(true);clearTimeout(timer);timer=setTimeout(()=>setNotice(false),3000)});
+   const remove=registerPwa(()=>{setNotice(true);clearTimeout(timer);timer=setTimeout(()=>setNotice(false),3000)},{warmAvatar:!real});
    return ()=>{clearTimeout(timer);remove()};
- },[]);
- function choose(value){
+ },[real]);
+ function choose(value,portrait){
    // Warm the voice engine, but keep the greeting silent until the call surface is tapped.
    unlockCallVoice();
    const avatar=selected(value,lang,rocketbox);
@@ -137,32 +142,39 @@ function App(){
    save('avatar',avatar);
    // Keep the 3D model buffer and renderer modules out of an active
    // Video call. The service worker may still save the compressed asset on disk.
-   const chosenFace=videoOn&&callVideoPortrait(videoPrefs,videoOverride,value);
+   if(real){
+     videoAnswered.current=false;setIncoming(true);setVideoBlocked(false);setOpeningAudio(false);
+     setVideoPrefs(previous=>saveCallVideoPrefs(callVideoStorage(),{...previous,faces:{...previous.faces,[value]:portrait||realCallPortrait(previous,value)}}));
+   }
+   const chosenFace=real?portrait||realCallPortrait(videoPrefs,value):videoOn&&callVideoPortrait(videoPrefs,videoOverride,value);
    const entersVideo=chosenFace&&callVideoUrl(chosenFace,import.meta.env.BASE_URL,document.baseURI,location.origin);
-   if(!entersVideo&&hasCallWebGL())preloadSelection(avatar);
-   saveOfflineAvatar(avatar);
+   if(!real&&!entersVideo&&hasCallWebGL())preloadSelection(avatar);
+   if(!real)saveOfflineAvatar(avatar);
    setGender(value);
  }
- function deny(){
+ const goToCompanions=useCallback(()=>{videoAnswered.current=false;setGender(null);save('avatar',null);setIncoming(true);setDeclined(null);setOpeningAudio(false);setVideoBlocked(false);},[]);
+ const deny=useCallback(()=>{
    save('age',false);save('ageDenied',true);setDenied(true);
- }
+ },[]);
  if(denied)return <main className="app gate"><div className="gate-body"><span className="tag">18+</span><h1>{t('Гру можна відкрити, лише якщо тобі є 18 років.')}</h1></div></main>;
  return <>
    {!gender?<main className="call-choose" data-call-screen="character">
      <header><span>тихо вдома · 18+</span><h1>{t('Обери співрозмовника')}</h1><p>{t('Лише один раз. Відеорозмова почнеться відразу.')}</p></header>
-     <div className="call-choices">
-       {['female','male'].map(value=>{const avatar=selected(value,lang,rocketbox);return <button key={value} type="button" onClick={()=>choose(value)} data-persona={value}>
+     <div className={real?"call-choices real-call-choices":"call-choices"}>
+       {real?Object.entries(videoFaces).flatMap(([value,faces])=>faces.map((id,i)=><button key={id} type="button" onClick={()=>choose(value,id)} data-persona={value} data-video-portrait={id}>
+         <img src={new URL('video-mode/portraits/'+id+'.webp',document.baseURI).href} alt=""/><span>{selected(value,lang,rocketbox).name} {i+1}<ArrowRight size={17} aria-hidden="true"/></span>
+       </button>)):['female','male'].map(value=>{const avatar=selected(value,lang,rocketbox);return <button key={value} type="button" onClick={()=>choose(value)} data-persona={value}>
          <img src={portraitSource(avatar)} alt=""/><span>{avatar.name}<ArrowRight size={17} aria-hidden="true"/></span>
        </button>})}
      </div>
-   </main>:frameUrl?<EmbeddedVideoCall key={frameUrl.href} url={frameUrl} poster={portraitSource(selected(gender,lang,rocketbox))} lang={lang}
-     onFallback={fallbackToRocketbox} onSettings={showVideoSettings} onFirstFrame={warmVideoFallback} paused={videoSettings}/>:incoming?<IncomingCall avatar={selected(gender,lang,rocketbox)} language={lang} onAnswer={answer} onReject={reject}/>:<VideoCall avatar={selected(gender,lang,rocketbox)} Room={noWebGL?null:Room} rocketbox={rocketbox} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio} initialDecline={declined} stopDecline={stopDecline}
+   </main>:frameUrl?<EmbeddedVideoCall key={frameUrl.href} url={frameUrl} poster={photo||portraitSource(selected(gender,lang,rocketbox))} lang={lang} minimal={real}
+     onFallback={fallbackToRocketbox} onAnswered={markVideoAnswered} onLocked={deny} onCompanions={goToCompanions} onSettings={showVideoSettings} onFirstFrame={warmVideoFallback} paused={videoSettings}/>:incoming?<IncomingCall avatar={selected(gender,lang,rocketbox)} language={lang} onAnswer={answer} onReject={real?goToCompanions:reject} portraitOverride={photo} minimal={real}/>:<VideoCall avatar={selected(gender,lang,rocketbox)} Room={real||noWebGL?null:Room} minimal={real} portraitOverride={photo} onReturn={goToCompanions} rocketbox={rocketbox} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio} initialDecline={declined} stopDecline={stopDecline}
      fallbackBudget={videoBlocked} videoOptions={videoOptions}/>}
    {videoSettings&&<CallVideoSettings open={videoSettings} lang={lang} gender={gender} onClose={closeVideoSettings}
      onCompanion={value=>{if(value!==gender&&['female','male'].includes(value)){setIncoming(false);choose(value);}}}>
      {videoOptions}
    </CallVideoSettings>}
-   {notice&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
+   {notice&&!real&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
  </>;
 }
 export function mountGame(){createRoot(document.getElementById('root')).render(<App/>);}

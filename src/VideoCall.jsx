@@ -4,7 +4,7 @@ import {REPLY_INHALE_MS} from './call-alive-details.js';
 import {CALL_CONTEXT_MESSAGES} from '../shared/call-history.mjs';
 import React,{Component,Suspense,memo,useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {flushSync} from 'react-dom';
-import {MessageCircle,Mic,MicOff,Phone,PhoneOff,PanelsTopLeft,Scissors,Send,Settings2,Shirt,UserRoundCog,Video,VideoOff,X} from 'lucide-react';
+import {MessageCircle,Mic,MicOff,Phone,PhoneOff,PanelsTopLeft,Scissors,Send,Settings2,Shirt,UserRoundCog,Video,VideoOff,Volume2,VolumeX,X} from 'lucide-react';
 import {dialogueIntent} from '../server/dialogue-copy.mjs';
 import {localNameSlot} from './ai/local-dialog.js';
 import {createRichLocalDialogue,richRequestsQuiet} from './ai/rich-local-dialog.mjs';
@@ -102,7 +102,7 @@ const outputCopy={
 };
 const wardrobePreview=(gender,key)=>`${import.meta.env.BASE_URL}avatars/wardrobe/${gender==='male'?'marko':'mira'}-${key}.webp`;
 
-export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='auto',onUnderage=noop,onSwitchAvatar,openingAudio=false,initialDecline=null,stopDecline=noop,videoOptions,fallbackBudget=false}){
+export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='auto',onUnderage=noop,onSwitchAvatar,openingAudio=false,initialDecline=null,stopDecline=noop,videoOptions,fallbackBudget=false,minimal=false,portraitOverride,onReturn}){
  const [hairStyles,setHairStyles]=useState(()=>({female:savedHair('female'),male:savedHair('male')}));
  const [rooms,setRooms]=useState(()=>({female:savedCallRoom('female',rocketbox?handheldRoom('female'):'default'),male:savedCallRoom('male',rocketbox?handheldRoom('male'):'default')}));
  const appliedRooms=useRef({...rooms});
@@ -760,7 +760,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    call.current={night,startedAt:performance.now(),id:newCallId(),config:target,history:[],brainHistory:[],memory:defaultMemory(),turn:0,checkedUrl:'',offlineUrl:'',
      localDialogue:createRichLocalDialogue(avatar.gender,window.localStorage,target.browserMemory,{initialFacts:!target.url&&target.brainMemory?readBrainFacts(localStorage):[]}),localActive:false,
      browserFact:target.browserMemory?loadLocalFact():null,lastActivity:performance.now(),lastPrompt:-Infinity,promptCount:0,quiet:false,humanSpeaking:false,pickAck:createCallAcknowledgmentPicker()};
-   controller.current?.accept({microphone:false});
+   controller.current?.accept({microphone:minimal});
    if(!isCallMuted(outputRef.current)){
      prefetchLocalGreeting(avatar.gender,language,night,{engine:!rocketbox});
      if(!rocketbox&&audioAllowed.current)warmLocalPiper(avatar.gender,language);
@@ -1001,7 +1001,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const reaction=caption?.reaction;
  const pose=useMemo(()=>({phase:waiting&&!reaction&&!streamTalking?'thinking':phase,reaction,greeting:wave,farewell,startedAt:call.current?.startedAt,speechPending:now=>now<(browserSpeech.current?.pendingUntil??0)||Boolean(call.current?.humanSpeaking),top,onTopChange,onTopError,visemeRef,orbit,onHead,onGreetingDraw,onWaveComplete:()=>setWave(false)}),[phase,reaction,wave,farewell,waiting,streamTalking,top,topSex,rocketbox,started,roomHour]);
  const connectionText={unset:copy[4],offline:copy[5],'server-demo':copy[6],checking:copy[7],online:copy[3]}[connection];
- const fallbackSrc=screen==='active'||declineCaption?wardrobePortrait(avatar,top,choice?.id,roomHour,room):portrait;
+ const fallbackSrc=portraitOverride||(screen==='active'||declineCaption?wardrobePortrait(avatar,top,choice?.id,roomHour,room):portrait);
  const fallback=<img className="scene-startup-portrait call-portrait"
    src={fallbackSrc} {...posterBackdrop(fallbackSrc,avatar,roomHour,room)}
    onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>;
@@ -1009,6 +1009,20 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const textLabel={uk:'Написати повідомлення',pl:'Napisz wiadomość',en:'Write a message'}[language]??'Write a message';
  const closeSettings=()=>{setSettings(false);requestAnimationFrame(()=>settingsButton.current?.focus({preventScroll:true}))};
  const openSettings=()=>{clearTimeout(menuTimer.current);setFormStatus(null);setMemoryStatus(null);setSettings(true)};
+ if(minimal)return <main className={'video-call video-call--'+screen+' real-call-reserve'} data-call-screen={screen} data-real-call-reserve aria-label={t('Відеодзвінок')}>
+   <div className="video-call-picture" ref={picture}>{fallback}</div>
+   {screen==='active'?<>
+    {caption?.crisis&&<div className="video-call-crisis" aria-live="assertive" lang={caption.lang}>
+     <p>{caption.text}</p>{crisisResources(caption.lang,caption.crisisRegion).map(link=><a key={link.href} href={link.href}>{link.number} {link.label}</a>)}</div>}
+    <div className="real-call-reserve-controls">
+     <button type="button" aria-pressed={isCallMuted(output)} aria-label={t(isCallMuted(output)?'Увімкнути звук':'Вимкнути звук')}
+       onClick={()=>{activateAudio();updateOutput({muted:!isCallMuted(output),volume:output.volume||100});}}>
+       {isCallMuted(output)?<VolumeX size={20} aria-hidden="true"/>:<Volume2 size={20} aria-hidden="true"/>}
+     </button>
+     <button type="button" aria-label={t('Завершити дзвінок')} onClick={finish}><PhoneOff size={25} aria-hidden="true"/></button>
+    </div>
+   </>:<div className="real-call-reserve-ended"><h1>{t('Дзвінок завершено')}</h1><button type="button" onClick={onReturn}>{t('Обери співрозмовника')}</button></div>}
+ </main>;
  return <main className={'video-call video-call--'+screen} data-call-screen={screen} data-call-phase={phase} data-call-connection={connection} data-call-companion={avatar.gender} data-call-light={isNightCall(roomHour)?'night':'normal'} aria-label={t('Відеодзвінок')}>
    <div className="video-call-picture" ref={picture}>
     {Room&&(screen==='active'||farewell)?<SceneGuard key={avatar.gender} fallback={fallback}><Suspense fallback={fallback}><CallScene Room={Room} avatar={avatar} call={pose} t={t} hairstyle={rocketbox?null:choice} onHairStatus={onHairStatus} room={room} roomHour={roomHour} onRoomStatus={onRoomStatus} rocketbox={rocketbox} fallbackBudget={fallbackBudget}/></Suspense></SceneGuard>:fallback}
