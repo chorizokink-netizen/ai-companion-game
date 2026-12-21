@@ -129,5 +129,7 @@ await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',ta
 await buildVideoSelfies(output,ids);
 const hash=createHash('sha256');
 for(const name of shell)hash.update(await readFile(join(output,name)));
-const sw=(await readFile('preview/neural/offline-template.js','utf8')).replace('__BUILD__',hash.digest('hex').slice(0,16)).replace('__SHELL__',JSON.stringify(shell));
+const template=await readFile('preview/neural/offline-template.js','utf8');
+hash.update(template);
+const sw=template.replace('__BUILD__',hash.digest('hex').slice(0,16)).replace('__SHELL__',JSON.stringify(shell));
 await writeFile(join(output,'offline.js'),sw);

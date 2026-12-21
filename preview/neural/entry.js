@@ -222,12 +222,28 @@ async function gameSelfie(s,signal,placeRequest=null){
   }
   return null;
 }
+function waitForVideoIdle(s,isCurrent,quietMs){
+  return new Promise(resolve=>{
+    let timer;
+    const signal=s.abort.signal;
+    function finish(ok){clearTimeout(timer);signal.removeEventListener('abort',cancel);resolve(ok);}
+    const cancel=()=>finish(false);
+    function check(){
+      if(signal.aborted||!isCurrent())return finish(false);
+      const remaining=quietMs-(performance.now()-(s.lastInputAt??s.answeredAt??0));
+      if(remaining<=0&&!s.playing&&!s.photoBusy&&!document.hidden&&!gamePaused)return finish(true);
+      timer=setTimeout(check,Math.max(1200,remaining));
+    }
+    signal.addEventListener('abort',cancel,{once:true});check();
+  });
+}
 async function warmSelfies(s,time=s.selfie.time){
   if(!game.enabled||navigator.connection?.saveData||s.selfieWarmTimes.has(time))return;
   s.selfieWarmTimes.add(time);
   await (compact?s.listeningFrame:s.firstFrame);
+  const current=()=>session===s&&!s.abort.signal.aborted&&s.selfie.time===time;
   for(const file of continuitySelfieFiles(s.id,time)){
-    if(session!==s||s.abort.signal.aborted||s.selfie.time!==time){
+    if(!current()||(compact&&!await waitForVideoIdle(s,current,30_000))){
       s.selfieWarmTimes.delete(time);
       return;
     }
@@ -297,7 +313,14 @@ function audioReady(s,clip,signal){
       const buffer=await decodeAudio(raw,signal??s.abort.signal);return {buffer,duration:buffer.duration};
     }).catch(error=>{s.audio.delete(clip.url);throw error}));
   }
-  return s.audio.get(clip.url);
+  const task=s.audio.get(clip.url);
+  if(compact){
+    // Retain a handful of recent decoded replies, not the whole conversation.
+    // The verified encoded audio remains available in the offline cache.
+    s.audio.delete(clip.url);s.audio.set(clip.url,task);
+    while(s.audio.size>3)s.audio.delete(s.audio.keys().next().value);
+  }
+  return task;
 }
 const packLabel=data=>data?.version>1?'HD':'SD';
 const packStatus=data=>packLabel(data)+' · офлайн готовий';
@@ -312,40 +335,31 @@ function cacheSelected(s,data,first){
   const mobileKeep=new Set(['listen','think','smile','empathy','greet','farewell',
     'intro-day','intro-night','hello','hi','aha','yes','see-you','bye']);
   const starter=clip=>compact?(clip===first||mobileKeep.has(clip.id)):clip.tier!=='background';
-  function waitForQuiet(){
-    return new Promise(resolve=>{
-      let timer;
-      const signal=s.abort.signal;
-      function finish(result){clearTimeout(timer);signal.removeEventListener('abort',cancel);resolve(result);}
-      const cancel=()=>finish(false);
-      function check(){
-        if(!isCurrent()||signal.aborted)return finish(false);
-        const idleIn=45_000-(performance.now()-(s.lastInputAt??s.answeredAt??0));
-        if(idleIn<=0&&!s.playing)return finish(true);
-        timer=setTimeout(check,Math.max(1200,idleIn));
-      }
-      signal.addEventListener('abort',cancel,{once:true});check();
-    });
-  }
-  async function drain(jobs,parallel,idle=false){
+  async function drain(jobs,parallel,quietMs=0){
     await Promise.all(Array.from({length:parallel},async()=>{
       while(jobs.length&&isCurrent()){
-        if(idle&&!await waitForQuiet())return;
+        if(quietMs&&!await waitForVideoIdle(s,isCurrent,quietMs))return;
         if(!isCurrent())return;
         await jobs.shift()().catch(()=>{incomplete=true;});
       }
     }));
   }
   void (async()=>{
-    await drain(jobsFor(all.filter(starter)),compact?1:2);
-    // Ensure listening/short exact replies work offline first. A long
-    // conversation should not allocate and hash the remaining mobile
-    // catalogue between every turn; continue once the call is quiet.
+    if(compact){
+      // Foreground intro/listening gets first use of memory and the link.
+      // Keep other short offline replies queued until an actual quiet gap.
+      const essential=clip=>clip===first||clip===data.assets.listen;
+      await drain(jobsFor(all.filter(essential)),1);
+      if(!navigator.connection?.saveData)await drain(jobsFor(all.filter(clip=>!essential(clip)&&starter(clip))),1,30_000);
+    }else{
+      await drain(jobsFor(all.filter(starter)),2);
+    }
+    // Warm the rest of the signed catalogue after a longer quiet gap.
     const extra=all.filter(clip=>!starter(clip));
     if(extra.length){
       await s.firstFrame;
       if(!isCurrent()||navigator.connection?.saveData)return;
-      await drain(jobsFor(extra),1,compact);
+      await drain(jobsFor(extra),1,compact?45_000:0);
     }
     if(isCurrent()&&!incomplete){
       s.cached=true;$('call').dataset.cache='ready';

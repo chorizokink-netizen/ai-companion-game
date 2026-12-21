@@ -1,0 +1,217 @@
+{
+  "mira-2/rich-mira-clarify-01": {
+    "file_sha256": "b3f950df44f409c2a949b029cbcccdfe3cbf9b3dd313bb0282dbcb7f281327dc",
+    "aac_sha256": "71c755999fd5e0b98571117e191514c6cda181027a3c9af2ba4a130a3fd10841",
+    "before_recorded_matches": 12,
+    "measured_matches": 12,
+    "events": 14,
+    "changed_eligibility": 0,
+    "lost_matching_events": 0,
+    "source_frames": 107,
+    "grades": {
+      "540": {
+        "frames": 107,
+        "bytes": 122362,
+        "sha256": "eee50adf93fcb06654b5727ff6ae2be54988a17be77c20cdb363b83b242a0b6b",
+        "cap": 130948,
+        "phones": {
+          "before": 12,
+          "after": 12,
+          "events": 14,
+          "lost": 0,
+          "changed_eligibility": 0,
+          "sha256": "eee50adf93fcb06654b5727ff6ae2be54988a17be77c20cdb363b83b242a0b6b"
+        }
+      },
+      "720": {
+        "frames": 107,
+        "bytes": 125373,
+        "sha256": "1cfbd3c01fd0b50abf17b6c00af28e68c19c74e185d077d17aa7d734b97db1d1",
+        "cap": 126558,
+        "phones": {
+          "before": 12,
+          "after": 12,
+          "events": 14,
+          "lost": 0,
+          "changed_eligibility": 0,
+          "sha256": "1cfbd3c01fd0b50abf17b6c00af28e68c19c74e185d077d17aa7d734b97db1d1"
+        }
+      }
+    },
+    "supersedesSha256": "4340aaee46c1c7454fa35c147e5c52111eb204ddb287594d6185e8250b34882a",
+    "supersededExistingCap": true,
+    "sha256": "b3f950df44f409c2a949b029cbcccdfe3cbf9b3dd313bb0282dbcb7f281327dc"
+  },
+  "mira-3/rich-mira-joy-01": {
+    "file_sha256": "d91a857b25b6fa422ff4f83b5d640d6a96b3fcfb9c88614fd4a1292275db2f86",
+    "aac_sha256": "87e040618618ffd0051e8a3a24b2c03559d69959809fde20109656ca4fda4535",
+    "before_recorded_matches": 12,
+    "measured_matches": 12,
+    "events": 14,
+    "changed_eligibility": 0,
+    "lost_matching_events": 0,
+    "source_frames": 117,
+    "grades": {
+      "540": {
+        "frames": 117,
+        "bytes": 92847,
+        "sha256": "97523ca08067d1c1d4cd8bd252ea4924b3b87d2de137969ecf4624581fdf0e6f",
+        "cap": 95390,
+        "phones": {
+          "before": 11,
+          "after": 12,
+          "events": 14,
+          "lost": 0,
+          "changed_eligibility": 0,
+          "sha256": "97523ca08067d1c1d4cd8bd252ea4924b3b87d2de137969ecf4624581fdf0e6f"
+        }
+      },
+      "720": {
+        "frames": 117,
+        "bytes": 94635,
+        "sha256": "f1714b9a3889f42dbcec583e3d184e7b7c6884eefe5e6e4f7683a83f1bc58713",
+        "cap": 96471,
+        "phones": {
+          "before": 11,
+          "after": 11,
+          "events": 14,
+          "lost": 0,
+          "changed_eligibility": 0,
+          "sha256": "f1714b9a3889f42dbcec583e3d184e7b7c6884eefe5e6e4f7683a83f1bc58713"
+        }
+      }
+    },
+    "supersedesSha256": "189841febb40b70cd6a2ff7620025cc0a99e3eefa7be92afd3376e85c140bf38",
+    "supersededExistingCap": true,
+    "sha256": "d91a857b25b6fa422ff4f83b5d640d6a96b3fcfb9c88614fd4a1292275db2f86"
+  },
+  "marko-2/rich-marko-joke-01": {
+    "file_sha256": "904539d65bf8b303db539d263a66c1d8151eba844aa55e21c9c1a947e15c5c61",
+    "aac_sha256": "1a9c8c3ea9d09cf5776e6f6fe32776b7175630d2fd59b735189585924062067d",
+    "before_recorded_matches": 21,
+    "measured_matches": 21,
+    "events": 26,
+    "changed_eligibility": 0,
+    "lost_matching_events": 0,
+    "source_frames": 199,
+    "grades": {
+      "540": {
+        "frames": 199,
+        "bytes": 213643,
+        "sha256": "8b080fe0c98c2189a15db7dcd7285c35bf6cceb70e40a3bc5d56443c3139c056",
+        "cap": 221581,
+        "phones": {
+          "before": 18,
+          "after": 19,
+          "events": 26,
+          "lost": 0,
+          "changed_eligibility": 0,
+          "sha256": "8b080fe0c98c2189a15db7dcd7285c35bf6cceb70e40a3bc5d56443c3139c056"
+        }
+      },
+      "720": {
+        "frames": 199,
+        "bytes": 219968,
+        "sha256": "ef448298439a7d14eb77083a04ee02ba8d1ea1b3a1d70a35084954b9de348bef",
+        "cap": 226230,
+        "phones": {
+          "before": 18,
+          "after": 19,
+          "events": 26,
+          "lost": 0,
+          "changed_eligibility": 0,
+          "sha256": "ef448298439a7d14eb77083a04ee02ba8d1ea1b3a1d70a35084954b9de348bef"
+        }
+      }
+    },
+    "supersedesSha256": "ddbf0226c406f3babb479aee08ed1838aab4dab42de7da051ad09096ded8403e",
+    "supersededExistingCap": true,
+    "sha256": "904539d65bf8b303db539d263a66c1d8151eba844aa55e21c9c1a947e15c5c61"
+  },
+  "marko-3/intro-day": {
+    "file_sha256": "3b2db230055a0ff3b9de4c0e26ed6f6939bff31117fb110c9434299d9ea1de36",
+    "aac_sha256": "1ebf49d2645518d0c0bc41086b7361bea330f02e9d4e3b4bb66d2102729e4bbc",
+    "before_recorded_matches": 8,
+    "measured_matches": 8,
+    "events": 9,
+    "changed_eligibility": 0,
+    "lost_matching_events": 0,
+    "source_frames": 109,
+    "grades": {
+      "540": {
+        "frames": 109,
+        "bytes": 83132,
+        "sha256": "19a11ccd215db012fa69a086129ca01a1ac7456870cd34c3c0b51d1d6bfe742e",
+        "cap": 84778,
+        "phones": {
+          "before": 6,
+          "after": 6,
+          "events": 9,
+          "lost": 0,
+          "changed_eligibility": 0,
+          "sha256": "19a11ccd215db012fa69a086129ca01a1ac7456870cd34c3c0b51d1d6bfe742e"
+        }
+      },
+      "720": {
+        "frames": 109,
+        "bytes": 83419,
+        "sha256": "bb96f9d87bfe200c4b7cab370169c2e77009aa727f760d946105c6e723c642ab",
+        "cap": 85640,
+        "phones": {
+          "before": 6,
+          "after": 7,
+          "events": 9,
+          "lost": 0,
+          "changed_eligibility": 0,
+          "sha256": "bb96f9d87bfe200c4b7cab370169c2e77009aa727f760d946105c6e723c642ab"
+        }
+      }
+    },
+    "supersedesSha256": "31464cd2e94739baa27ff4e30b844a9386b814b907f1d2fa2cf382c4060ca0d3",
+    "supersededExistingCap": true,
+    "sha256": "3b2db230055a0ff3b9de4c0e26ed6f6939bff31117fb110c9434299d9ea1de36"
+  },
+  "mira-1/rich-mira-food-01": {
+    "file_sha256": "dca8a9484646ea2e3fc8b99b614df7f4693dbff3c97f6411cb789d1f0be80081",
+    "aac_sha256": "4bf0a91f9fffbe2b827facbf2656c9feb78fe44aea60e74fce1350be6b4b48e5",
+    "before_recorded_matches": 13,
+    "measured_matches": 13,
+    "events": 17,
+    "changed_eligibility": 0,
+    "lost_matching_events": 0,
+    "source_frames": 96,
+    "grades": {
+      "540": {
+        "frames": 96,
+        "bytes": 107738,
+        "sha256": "e975bbee0e070f77d7a2819e3f613f3269087a8fec8d63598c9934f2dc5fb56e",
+        "cap": 109622,
+        "phones": {
+          "before": 14,
+          "after": 17,
+          "events": 17,
+          "lost": 0,
+          "changed_eligibility": 0,
+          "sha256": "e975bbee0e070f77d7a2819e3f613f3269087a8fec8d63598c9934f2dc5fb56e"
+        }
+      },
+      "720": {
+        "frames": 96,
+        "bytes": 111092,
+        "sha256": "c2b1b3c7c32e5e9bd5ab10adde930a27f2307d53562b2fc99b88d6fec5db0bad",
+        "cap": 116922,
+        "phones": {
+          "before": 16,
+          "after": 16,
+          "events": 17,
+          "lost": 0,
+          "changed_eligibility": 0,
+          "sha256": "c2b1b3c7c32e5e9bd5ab10adde930a27f2307d53562b2fc99b88d6fec5db0bad"
+        }
+      }
+    },
+    "supersedesSha256": "055ecd6449e140e91439d34395a55501723d766278c965c86666d37dec5df630",
+    "supersededExistingCap": false,
+    "sha256": "dca8a9484646ea2e3fc8b99b614df7f4693dbff3c97f6411cb789d1f0be80081"
+  }
+}
