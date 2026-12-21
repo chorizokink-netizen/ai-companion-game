@@ -277,8 +277,8 @@
     },
     {
       "file": "say-sorry.mp4",
-      "bytes": 48010,
-      "sha256": "7aaadb45406c5549666b4298e84deff63bdcfb40153a74c7026902db787ff239",
+      "bytes": 47718,
+      "sha256": "4419232582f34d14d40e6a80532158395d4e44f66be445fc6ec38fd6b2af48f2",
       "durationMs": 1680,
       "voiced": true,
       "id": "sorry",
@@ -320,8 +320,8 @@
     },
     {
       "file": "say-see-you.mp4",
-      "bytes": 50824,
-      "sha256": "684e2e4aea562f5384f4655ea7f84ccdcec21112e3509e0391c248057624acad",
+      "bytes": 59864,
+      "sha256": "f22a1ecd8c622e7bdf1af2afde18a686dd8107436970aefd375d2e74dfca5aa7",
       "durationMs": 1840,
       "voiced": true,
       "id": "see-you",
@@ -425,8 +425,8 @@
       "mood": "neutral",
       "voiceStyle": "neutral",
       "gesture": "wave",
-      "bytes": 267169,
-      "sha256": "c52613cbb75c17556df52853a66cbd680f7df376f9e67c83538af2a06bf2d57b",
+      "bytes": 194440,
+      "sha256": "c7aec95ece7adf0855b99c45d08afd08645a05ae1bb81e41a860c631c34c91aa",
       "durationMs": 7960,
       "voiced": true
     },
@@ -867,8 +867,8 @@
       "mood": "sad",
       "voiceStyle": "sad",
       "gesture": "nod",
-      "bytes": 150937,
-      "sha256": "f114d995e99f9f380b93888cc4e4460589c1be75c7c8d07ce5f6d3d33ee3378a",
+      "bytes": 165300,
+      "sha256": "9827282c75a896e8628db32605fc11ebfc9138429f4d25bb8a23dd59a4998393",
       "durationMs": 4680,
       "voiced": true
     },

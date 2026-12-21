@@ -493,8 +493,8 @@
       "mood": "happy",
       "voiceStyle": "happy",
       "gesture": "nod",
-      "bytes": 222465,
-      "sha256": "82fa1a0af94ab468b4ec32beacacf2e5026d862ca9468dcee669eb769dc91104",
+      "bytes": 157083,
+      "sha256": "a0c677fc5f786b814b171cb08a6b186f3e9eb6cfae195321cbf669d72fef3415",
       "durationMs": 4800,
       "voiced": true
     },
@@ -799,8 +799,8 @@
       "mood": "happy",
       "voiceStyle": "happy",
       "gesture": "nod",
-      "bytes": 237392,
-      "sha256": "d9b162e200c9f2f61ce50b149579c43045b773e077fc5fe92a7860459ec858d1",
+      "bytes": 228819,
+      "sha256": "f41964bd25b49d608748165ca6a5280e6298e053f2458ba17394e855f87980cf",
       "durationMs": 5120,
       "voiced": true
     },
