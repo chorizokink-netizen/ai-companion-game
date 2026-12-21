@@ -1,0 +1,218 @@
+[
+  {
+    "variant": "before",
+    "cast": "mira",
+    "profile": "iPhone SE",
+    "engine": "webkit",
+    "browserVersion": "26.0",
+    "route": "direct",
+    "models": [
+      200
+    ],
+    "roomModels": [
+      200
+    ],
+    "packFailures": [],
+    "state": {
+      "elapsed": 5216,
+      "frames": 157,
+      "fps": 30.099693251533743,
+      "windows": [
+        29.219530949634756,
+        30.97514340344168
+      ],
+      "renderer": "Apple GPU",
+      "room": "mira-kitchen-day",
+      "spatial": true,
+      "render": {
+        "fps": 27.66798418972312,
+        "dpr": 1.25,
+        "renderMs": 19.500000000000778
+      },
+      "backing": [
+        400,
+        710
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "dpr": 2
+    },
+    "staticBackdropFixture": false,
+    "reducedMotion": false,
+    "file": "webkit-se-mira-before.webp",
+    "image": [
+      320,
+      568
+    ],
+    "mean": [
+      148.20746038732395,
+      142.59334837147887,
+      132.13052376760564,
+      255
+    ]
+  },
+  {
+    "variant": "before",
+    "cast": "marko",
+    "profile": "iPhone SE",
+    "engine": "webkit",
+    "browserVersion": "26.0",
+    "route": "direct",
+    "models": [
+      200
+    ],
+    "roomModels": [
+      200
+    ],
+    "packFailures": [],
+    "state": {
+      "elapsed": 5206,
+      "frames": 185,
+      "fps": 35.53592009220131,
+      "windows": [
+        36.07060629316958,
+        35.00000000000002
+      ],
+      "renderer": "Apple GPU",
+      "room": "marko-loggia-day",
+      "spatial": true,
+      "render": {
+        "fps": 45.72564612326044,
+        "dpr": 1,
+        "renderMs": 5.347826086956363
+      },
+      "backing": [
+        320,
+        568
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "dpr": 2
+    },
+    "staticBackdropFixture": false,
+    "reducedMotion": false,
+    "file": "webkit-se-marko-before.webp",
+    "image": [
+      320,
+      568
+    ],
+    "mean": [
+      166.58364876760564,
+      164.59913622359156,
+      160.39160981514084,
+      255
+    ]
+  },
+  {
+    "variant": "after",
+    "cast": "mira",
+    "profile": "iPhone SE",
+    "engine": "webkit",
+    "browserVersion": "26.0",
+    "route": "direct",
+    "models": [
+      200
+    ],
+    "roomModels": [
+      200
+    ],
+    "packFailures": [],
+    "state": {
+      "elapsed": 5382.000000000004,
+      "frames": 189,
+      "fps": 35.11705685618727,
+      "windows": [
+        35.75547866205306,
+        34.519956850053894
+      ],
+      "renderer": "Apple GPU",
+      "room": "mira-kitchen-day",
+      "spatial": true,
+      "render": {
+        "fps": 35.785288270377734,
+        "dpr": 1,
+        "renderMs": 9.1111111111101
+      },
+      "backing": [
+        320,
+        568
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "dpr": 2
+    },
+    "staticBackdropFixture": false,
+    "reducedMotion": false,
+    "file": "webkit-se-mira-after.webp",
+    "image": [
+      320,
+      568
+    ],
+    "mean": [
+      141.02319542253522,
+      135.01175176056339,
+      124.55681117957747,
+      255
+    ]
+  },
+  {
+    "variant": "after",
+    "cast": "marko",
+    "profile": "iPhone SE",
+    "engine": "webkit",
+    "browserVersion": "26.0",
+    "route": "direct",
+    "models": [
+      200
+    ],
+    "roomModels": [
+      200
+    ],
+    "packFailures": [],
+    "state": {
+      "elapsed": 5201,
+      "frames": 168,
+      "fps": 32.30148048452221,
+      "windows": [
+        36.15384615384615,
+        28.450595924644368
+      ],
+      "renderer": "Apple GPU",
+      "room": "marko-loggia-day",
+      "spatial": true,
+      "render": {
+        "fps": 24.64788732394366,
+        "dpr": 1,
+        "renderMs": 10.285714285714286
+      },
+      "backing": [
+        320,
+        568
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "dpr": 2
+    },
+    "staticBackdropFixture": false,
+    "reducedMotion": false,
+    "file": "webkit-se-marko-after.webp",
+    "image": [
+      320,
+      568
+    ],
+    "mean": [
+      161.47304137323943,
+      159.16213688380282,
+      154.72469740316902,
+      255
+    ]
+  }
+]

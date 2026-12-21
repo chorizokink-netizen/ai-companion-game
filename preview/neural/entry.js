@@ -1,3 +1,4 @@
+import {videoMediaReleases} from './mobile-media-release.mjs';
 import {loadNeuralManifest,neuralPackRevision} from '../../src/ai/neural-pack-v1.js';
 import {createNeuralPackPlayer} from '../../src/ai/neural-pack-player.js';
 import {observeNeuralReaction} from '../../src/ai/neural-reaction-observer.js';
@@ -31,8 +32,11 @@ const poster=id=>new URL('portraits/'+id+'.webp',base).href;
 const storageKey='tykho-preview:neural-media-graded-r5:'+base.pathname;
 const mediaBase=new URL('./media-r5/',base);
 const verifiedV3Release=typeof __VERIFIED_V3_RELEASE__==='undefined'?null:__VERIFIED_V3_RELEASE__;
-const mobileRelease=typeof __MOBILE_540_RELEASE__==='undefined'?null:__MOBILE_540_RELEASE__;
-const compact=game.enabled&&mobileWebKit()&&/^media-mobile-540-[a-f0-9]{16}\/$/.test(mobileRelease?.path??'');
+const mobile540=typeof __MOBILE_540_RELEASE__==='undefined'?null:__MOBILE_540_RELEASE__;
+const mobile720=typeof __MOBILE_720_RELEASE__==='undefined'?null:__MOBILE_720_RELEASE__;
+const wantsCompact=game.enabled&&mobileWebKit();
+const mediaChoices=videoMediaReleases({compact:wantsCompact,hd:mobile720,sd:mobile540});
+const compact=wantsCompact&&mediaChoices.length>0;
 let session,pair,pendingPairCode,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
 const ntext=text=>text.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const micLabels={off:'Мікрофон вимкнено',starting:'Браузер запитує доступ до мікрофона…',listening:'Мікрофон увімкнено · українська',denied:'Немає доступу до мікрофона. Дозволь його в браузері або натисни «Написати».',unsupported:'Цей браузер не підтримує голосове розпізнавання. Натисни «Написати».',unavailable:'Голосове розпізнавання недоступне. Спробуй ще раз або натисни «Написати».'};
@@ -236,7 +240,7 @@ function cacheSelected(s,data,first){
   const isCurrent=()=>session===s&&!s.abort.signal.aborted&&s.data===data;
   const jobsFor=clips=>clips.flatMap(clip=>[
     ()=>cached(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:s.abort.signal}),
-    ...(clip.text?[()=>cached(audioURL(clip),{signal:s.abort.signal})]:[]),
+    ...(clip.text?[()=>cached(clip.audio?.url??audioURL(clip),{...clip.audio,signal:s.abort.signal})]:[]),
   ]);
   let incomplete=false;
   const mobileKeep=new Set(['listen','think','smile','empathy','greet','farewell',
@@ -566,14 +570,19 @@ function gameFallback(s){
 function gameSettings(){
   composer(false);photos.dismiss();game.send('settings');
 }
-function loadPack(s,version){
-  if(compact&&version===4){
-    const proof=mobileRelease.portraits?.[s.id];
-    if(!proof||!/^[a-f0-9]{64}$/.test(proof.sha256)||!Number.isSafeInteger(proof.bytes)||proof.bytes<24||proof.bytes>48*1024)
-      throw Error('Missing mobile manifest');
-    return loadNeuralManifest(s.id,{version,variant:'mobile-540',base:new URL(mobileRelease.path,base).href,
-      fetcher:url=>cached(url.href,{bytes:proof.bytes,hash:proof.sha256,type:'application/json',signal:s.abort.signal})});
+async function loadPack(s,version){
+  if(version===4)for(const {release,variant,grade} of mediaChoices){
+    const proof=release.portraits?.[s.id];
+    if(!proof||!/^[a-f0-9]{64}$/.test(proof.sha256)||!Number.isSafeInteger(proof.bytes)||proof.bytes<24||proof.bytes>48*1024)continue;
+    try{
+      const data=await loadNeuralManifest(s.id,{version,variant,base:new URL(release.path,base).href,
+        fetcher:url=>cached(url.href,{bytes:proof.bytes,hash:proof.sha256,type:'application/json',signal:s.abort.signal})});
+      return {...data,grade};
+    }catch(error){if(s.abort.signal.aborted)throw error;}
   }
+  // If neither signed handset tier can load, let the existing ladder go
+  // to SD. Do not silently give an SE the ungraded 720p pack.
+  if(version===4&&compact)throw Error('Missing handset media');
   return loadNeuralManifest(s.id,{version,base:mediaBase.href,fetcher:url=>cached(url.href)});
 }
 function setPack(s,data){
@@ -626,7 +635,7 @@ function choose(id){
     // Keep cold connection and visible states on R5; start optional metadata
     // only after the actual first frame. The warmed legacy pairs still cover
     // the whole call if V3 is unavailable or the network is slow.
-    const meta=game.enabled&&!compact&&data.version===4&&verifiedV3Meta(verifiedV3Release,s.id,base);
+    const meta=game.enabled&&!compact&&data.version===4&&!data.grade&&verifiedV3Meta(verifiedV3Release,s.id,base);
     if(meta)void s.firstFrame.then(async()=>{
       if(session!==s||s.data!==data||s.abort.signal.aborted)return;
       const response=await cached(meta.url,{...meta,signal:s.abort.signal});
