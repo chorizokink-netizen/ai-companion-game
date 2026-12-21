@@ -14,6 +14,7 @@ import {previewDialogue} from './dialogue-v3.js';
 import {mobileWebKit,preferPairedVoice,preferSystemVoice} from '../../src/ai/web-voice-preference.mjs';
 import {hasLocalUkrainianVoice,playSystemVoice,primeSystemVoice} from './system-voice.mjs';
 import {chooseV5cReaction} from './reactions-v5c.mjs';
+import {quietClipCache} from './quiet-clip-cache.mjs';
 import {recordedStart} from './recorded-start.mjs';
 import {preparePreviewVoice,playPreviewPiper} from './voice-v3.js';
 import {createPreviewPhotos} from './photos-v3.js';
@@ -124,6 +125,7 @@ if(game.enabled){
   shift.setAttribute('aria-hidden','true');
   callMedia.prepend(shift);shift.append(drift);
   drift.append($('poster'),...videos,...(compact?[]:[stream]),$('mouth-motion'));
+  if(compact)shift.dataset.composition='single';
   syncHandheld();
   addEventListener('storage',event=>{if(event.key===videoHandheldKey||event.key===null)syncHandheld();});
 }
@@ -248,7 +250,18 @@ async function foregroundBytes(url,{type,bytes,hash,signal}){
  if(store)void store.put(url,new Response(data,{headers:{'content-type':type}})).catch(()=>{});
  return data;
 }
+async function quietBytes(s,clip,signal){
+  if(signal.aborted)throw signal.reason;
+  const hit=s.quietClips?.get(clip.url);
+  if(hit)return hit;
+  const bytes=await foregroundBytes(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal});
+  if(session!==s||signal.aborted)throw signal.reason??Error('Call superseded');
+  s.quietClips?.put(clip.url,bytes);
+  return bytes;
+}
 function clipReady(s,clip,signal){
+  if(s.codedVideo&&!clip.text)return quietBytes(s,clip,signal??s.abort.signal)
+    .then(trackData=>({...clip,trackData,hotState:true}));
   if(s.codedVideo)return foregroundBytes(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:signal??s.abort.signal})
     .then(trackData=>({...clip,trackData}));
   if(compact)return cached(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:signal??s.abort.signal})
@@ -536,11 +549,11 @@ function settleVisuals(s,key){
     s.v5c=job;
     function current(){return s.v5c===job&&visualCurrent(s)&&!s.playing&&!budget.signal.aborted;}
     try{
-      // Do not add a mobile decoder, retain a reaction blob or warm a catalogue.
-      // Keep at most one encoded response in flight, owned by this turn.
-      const bytes=await budget.wait(foregroundBytes(media.url,{type:'video/mp4',bytes:media.bytes,hash:media.sha256,signal:budget.signal}));
+      // Fetch on first use; a tiny rolling byte cache avoids reopening
+      // CacheStorage or reparsing MP4 tables for repeated reactions.
+      const bytes=await budget.wait(quietBytes(s,media,budget.signal));
       if(!current())return;
-      let clip={...media,trackData:bytes};
+      let clip={...media,trackData:bytes,hotState:true};
       if(!s.codedVideo){
         const url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
         let released=false;
@@ -705,7 +718,7 @@ function stop(){
   const s=session;session=null;if(!s)return;
   clearTimeout(s.captionHold);stopV5c(s);s.ring?.();s.mic?.stop();s.abort.abort();s.aacDecoder?.close();s.aacDecoder=null;s.markFirstFrame?.();s.markListeningFrame?.();s.peer?.close();s.player.reset();
   for(const p of s.blobs.values())void p.then(v=>URL.revokeObjectURL(v.url),()=>{});
-  s.blobs.clear();s.audio.clear();
+  s.blobs.clear();s.audio.clear();s.quietClips?.clear();
   if(game.enabled)releaseVoiceContext();
   clearRemote();
   delete $('call').dataset.motionSource;delete $('call').dataset.lastReaction;delete $('call').dataset.audioCodec;
@@ -785,6 +798,7 @@ function choose(id){
     if(clip.id==='listen')s.markListeningFrame();
   }};
   s.codedVideo=decoded;
+  if(decoded)s.quietClips=quietClipCache();
   if(compact&&decoded)s.aacDecoder=createWasmAacDecoder(openCore);
   if(!compact)s.player=createNeuralPackPlayer(videos,view);
   else{

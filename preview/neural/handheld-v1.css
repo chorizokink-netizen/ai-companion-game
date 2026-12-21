@@ -3,7 +3,7 @@
 #call[data-screen="active"][data-video-handheld="on"] #video-camera-shift{
   scale:1.032;animation:video-regrip 43s infinite ease-in-out;
 }
-#call[data-screen="active"][data-video-handheld="on"] #video-camera-drift{
+#call[data-screen="active"][data-video-handheld="on"] #video-camera-shift:not([data-composition="single"]) #video-camera-drift{
   animation:video-breath 4.7s infinite ease-in-out;
 }
 #call[data-camera-paused="true"] #video-camera-shift,#call[data-camera-paused="true"] #video-camera-drift{
@@ -24,4 +24,17 @@
   #call[data-video-handheld="on"] #video-camera-shift,#call[data-video-handheld="on"] #video-camera-drift{
     animation:none!important;transform:none!important;scale:1!important;transition:none!important;
   }
+}
+
+/* WebKit phone video needs just one composited camera backing. The short
+   breathing motion uses the independent translate property on that backing;
+   the occasional tilt still uses transform, and framing still uses scale. */
+#call[data-screen="active"][data-video-handheld="on"] #video-camera-shift[data-composition="single"]{
+  animation:video-regrip 43s infinite ease-in-out,video-breath-single 4.7s infinite ease-in-out;
+}
+@keyframes video-breath-single{
+  0%,100%{translate:0 0}
+  19%{translate:1.38px -.72px}
+  46%{translate:.2px .95px}
+  72%{translate:-1.26px .24px}
 }

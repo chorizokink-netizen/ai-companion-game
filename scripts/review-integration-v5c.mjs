@@ -59,19 +59,22 @@ const engine=chrome?chromium:webkit;
 const report={phase:prior?'before':'after',physicalDevice:false,voice:'Web Speech fixture for unknown utterances; no physical microphone',profiles:[]};
 await mkdir(out,{recursive:true});
 function selected(p){return process.env.V5C_DEVICE?process.env.V5C_DEVICE===p:true;}
-async function pssTree(pid){
+async function pssTree(pid,detail){
   if(process.platform!=='linux'||!pid)return null;
   try{
     const names=(await readdir('/proc')).filter(n=>/^\d+$/.test(n));
     const links=(await Promise.all(names.map(async n=>{
       const s=await readFile('/proc/'+n+'/stat','utf8').catch(()=>null);
-      return s?[Number(n),Number(s.slice(s.lastIndexOf(')')+2).split(' ')[1])]:null;
+      return s?[Number(n),Number(s.slice(s.lastIndexOf(')')+2).split(' ')[1]),s.slice(s.indexOf('(')+1,s.lastIndexOf(')'))]:null;
     }))).filter(Boolean);
     const set=new Set([pid]);let size;
     do{size=set.size;for(const [p,parent] of links)if(set.has(parent))set.add(p);}while(size!==set.size);
-    const reads=await Promise.all([...set].map(n=>readFile('/proc/'+n+'/smaps_rollup','utf8').catch(()=>'')));
+    const ids=[...set];
+    const reads=await Promise.all(ids.map(n=>readFile('/proc/'+n+'/smaps_rollup','utf8').catch(()=>'')));
     const values=reads.map(x=>Number(x.match(/^Pss:\s+(\d+)/m)?.[1]??NaN)).filter(Number.isFinite);
-    return values.length===set.size?values.reduce((a,b)=>a+b,0)/1024:null;
+    if(values.length!==set.size)return null;
+    if(detail)detail.push(...ids.map((n,i)=>({name:links.find(row=>row[0]===n)?.[2]??'unknown',pssKiB:values[i]})));
+    return values.reduce((a,b)=>a+b,0)/1024;
   }catch{return null;}
 }
 async function capture(page,name){
@@ -143,9 +146,10 @@ try{
     await expect(f.locator('#controls')).toBeHidden();
     await expect(f.locator('#say')).toBeHidden();
     if(!prior)await expect(f.locator('#caption')).toBeEmpty({timeout:9000});
+    const processesStart=[],processesEnd=[];
     const row={device,hour,resolution:await call.getAttribute('data-video-resolution'),firstFrameMs:Number(await call.getAttribute('data-first-frame')),
       videoNodes:await call.locator('video').count(),hasNightListening:await call.getAttribute('data-light-clip')==='nightListen',
-      reactions:[],memoryStartMiB:await pssTree(pid),memorySamplesMiB:[]};
+      reactions:[],memoryStartMiB:await pssTree(pid,processesStart),processesStart,memorySamplesMiB:[]};
     if(!chrome)expect(row.videoNodes).toBe(1);
     if(!prior&&!chrome)await f.locator('canvas[data-h264]').evaluate(canvas=>{
       window.surfaceToggles=0;
@@ -219,7 +223,7 @@ try{
         surfaceToggles:window.surfaceToggles??null};
     }));
     await expect(call.locator('.film[data-front=true][data-ready=true]')).toBeVisible();
-    row.memoryEndMiB=await pssTree(pid);
+    row.memoryEndMiB=await pssTree(pid,processesEnd);row.processesEnd=processesEnd;
     row.memoryDeltaMiB=row.memoryStartMiB!==null&&row.memoryEndMiB!==null?Math.round((row.memoryEndMiB-row.memoryStartMiB)*100)/100:null;
     row.reactionTransferBytes=wire.slice(startWire).reduce((n,r)=>n+r.bytes,0);
     row.reactionFetches=requests.length;
