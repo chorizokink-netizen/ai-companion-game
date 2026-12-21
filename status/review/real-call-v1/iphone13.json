@@ -1,0 +1,268 @@
+{
+  "runtime": "WPE WebKit / iPhone viewport and touch emulation",
+  "profile": "iphone",
+  "browser": "26.0",
+  "physicalDevice": false,
+  "input": "A deterministic final Ukrainian transcript at the SpeechRecognition API boundary; no physical microphone or network speech-recognition score.",
+  "output": "Actual recorded AAC track and decoded non-silent PCM; sampled advancing video frames from the paired MP4. No synthesized, placeholder or mocked output.",
+  "results": [
+    {
+      "face": "mira-1",
+      "steps": {
+        "incoming": true,
+        "answer": true,
+        "recordedSpeech": true,
+        "pause": true,
+        "mute": true,
+        "end": true
+      },
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 664,
+        "vw": 390,
+        "vh": 664
+      },
+      "goal": "rich-mira-food-01",
+      "picture": {
+        "width": 720,
+        "height": 1280,
+        "firstTime": 0,
+        "lastTime": 0.96,
+        "samples": 16,
+        "renderer": "h264-wasm"
+      },
+      "pcm": {
+        "clip": "rich-mira-food-01",
+        "w": 720,
+        "h": 1280,
+        "t": 0,
+        "renderer": "h264-wasm",
+        "now": 9235,
+        "codec": "aac-wasm",
+        "nonzero": 163891,
+        "samples": 184320,
+        "rate": 48000
+      },
+      "video": "34be1642092ebb3637e1258882057f97ccc5792457ff81e5455829fbc839b18e",
+      "audio": "4bf0a91f9fffbe2b827facbf2656c9feb78fe44aea60e74fce1350be6b4b48e5",
+      "verifiedSource": "/ai-companion-game/video-mode/media-mobile-720-56c981cd96f21d37/neural-packs/v4/mira-1/"
+    },
+    {
+      "face": "mira-2",
+      "steps": {
+        "incoming": true,
+        "answer": true,
+        "recordedSpeech": true,
+        "pause": true,
+        "mute": true,
+        "end": true
+      },
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 664,
+        "vw": 390,
+        "vh": 664
+      },
+      "goal": "rich-mira-joy-01",
+      "picture": {
+        "width": 720,
+        "height": 1280,
+        "firstTime": 0,
+        "lastTime": 1.04,
+        "samples": 23,
+        "renderer": "h264-wasm"
+      },
+      "pcm": {
+        "clip": "rich-mira-joy-01",
+        "w": 720,
+        "h": 1280,
+        "t": 0,
+        "renderer": "h264-wasm",
+        "now": 8511.000000000002,
+        "codec": "aac-wasm",
+        "nonzero": 173591,
+        "samples": 201600,
+        "rate": 48000
+      },
+      "video": "8ffb801195abbe2ea6a5aa64c9a95cb112f29fcf35da65ffc552b5160e0b3d2b",
+      "audio": "4341f315f30142c1684544963f679ee2882973e5ee67cc4bf022b1b380969d0f",
+      "verifiedSource": "/ai-companion-game/video-mode/media-mobile-720-56c981cd96f21d37/neural-packs/v4/mira-2/"
+    },
+    {
+      "face": "mira-3",
+      "steps": {
+        "incoming": true,
+        "answer": true,
+        "recordedSpeech": true,
+        "pause": true,
+        "mute": true,
+        "end": true
+      },
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 664,
+        "vw": 390,
+        "vh": 664
+      },
+      "goal": "rich-mira-joy-01",
+      "picture": {
+        "width": 720,
+        "height": 1280,
+        "firstTime": 0,
+        "lastTime": 1.04,
+        "samples": 23,
+        "renderer": "h264-wasm"
+      },
+      "pcm": {
+        "clip": "rich-mira-joy-01",
+        "w": 720,
+        "h": 1280,
+        "t": 0,
+        "renderer": "h264-wasm",
+        "now": 8089,
+        "codec": "aac-wasm",
+        "nonzero": 193153,
+        "samples": 224640,
+        "rate": 48000
+      },
+      "video": "d257a1f3202477a7b7365739f670747f599357b25ac3ef58cad581fffc8cea1a",
+      "audio": "87e040618618ffd0051e8a3a24b2c03559d69959809fde20109656ca4fda4535",
+      "verifiedSource": "/ai-companion-game/video-mode/media-mobile-720-56c981cd96f21d37/neural-packs/v4/mira-3/"
+    },
+    {
+      "face": "marko-1",
+      "steps": {
+        "incoming": true,
+        "answer": true,
+        "recordedSpeech": true,
+        "pause": true,
+        "mute": true,
+        "end": true
+      },
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 664,
+        "vw": 390,
+        "vh": 664
+      },
+      "goal": "rich-marko-joke-01",
+      "picture": {
+        "width": 720,
+        "height": 1280,
+        "firstTime": 0,
+        "lastTime": 1.04,
+        "samples": 22,
+        "renderer": "h264-wasm"
+      },
+      "pcm": {
+        "clip": "rich-marko-joke-01",
+        "w": 720,
+        "h": 1280,
+        "t": 0,
+        "renderer": "h264-wasm",
+        "now": 8973,
+        "codec": "aac-wasm",
+        "nonzero": 380495,
+        "samples": 401280,
+        "rate": 48000
+      },
+      "video": "e50310bfc807e95d901a6064a2e219ab049edd7d71d0b5bd63a1da593ed8e85f",
+      "audio": "e866cb69b6fdb5ebb7175e222bb303c851204423356da9892ecc723659dff445",
+      "verifiedSource": "/ai-companion-game/video-mode/media-mobile-720-56c981cd96f21d37/neural-packs/v4/marko-1/"
+    },
+    {
+      "face": "marko-2",
+      "steps": {
+        "incoming": true,
+        "answer": true,
+        "recordedSpeech": true,
+        "pause": true,
+        "mute": true,
+        "end": true
+      },
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 664,
+        "vw": 390,
+        "vh": 664
+      },
+      "goal": "rich-marko-joke-01",
+      "picture": {
+        "width": 720,
+        "height": 1280,
+        "firstTime": 0,
+        "lastTime": 1.04,
+        "samples": 22,
+        "renderer": "h264-wasm"
+      },
+      "pcm": {
+        "clip": "rich-marko-joke-01",
+        "w": 720,
+        "h": 1280,
+        "t": 0,
+        "renderer": "h264-wasm",
+        "now": 8895,
+        "codec": "aac-wasm",
+        "nonzero": 361239,
+        "samples": 382080,
+        "rate": 48000
+      },
+      "video": "36789c1e01898479956b9d96b11d81e1600a0e21d52c99dd4b18d6ec8b919724",
+      "audio": "1a9c8c3ea9d09cf5776e6f6fe32776b7175630d2fd59b735189585924062067d",
+      "verifiedSource": "/ai-companion-game/video-mode/media-mobile-720-56c981cd96f21d37/neural-packs/v4/marko-2/"
+    },
+    {
+      "face": "marko-3",
+      "steps": {
+        "incoming": true,
+        "answer": true,
+        "recordedSpeech": true,
+        "pause": true,
+        "mute": true,
+        "end": true
+      },
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 664,
+        "vw": 390,
+        "vh": 664
+      },
+      "goal": "rich-marko-joke-01",
+      "picture": {
+        "width": 720,
+        "height": 1280,
+        "firstTime": 0,
+        "lastTime": 1.08,
+        "samples": 24,
+        "renderer": "h264-wasm"
+      },
+      "pcm": {
+        "clip": "rich-marko-joke-01",
+        "w": 720,
+        "h": 1280,
+        "t": 0,
+        "renderer": "h264-wasm",
+        "now": 8878,
+        "codec": "aac-wasm",
+        "nonzero": 377745,
+        "samples": 397440,
+        "rate": 48000
+      },
+      "video": "557f4cac508240dd40a13df3faaaada8059b1f58636cd8b6c83281f6312b7f93",
+      "audio": "48b9401a368003f0ede9f24f50368963615cf498158928cc1de7d8399d7b2fb7",
+      "verifiedSource": "/ai-companion-game/video-mode/media-mobile-720-56c981cd96f21d37/neural-packs/v4/marko-3/"
+    }
+  ]
+}
