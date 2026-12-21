@@ -74,7 +74,7 @@ async function profile(device,hour){
  return context;
 }
 
-async function reviewSystemVoice(device){
+async function reviewSystemVoice(device,{stallReaction=false}={}){
  const context=await profile(device,12),page=await context.newPage(),voiceLoads=[];
  const endpoint=new URL(url).pathname;
  try{
@@ -82,14 +82,24 @@ async function reviewSystemVoice(device){
    const pathname=new URL(req.url()).pathname;
    if(pathname.startsWith(endpoint)&&/voice\/.*\.(onnx|wasm)$/.test(pathname))voiceLoads.push(pathname);
   });
-  await context.addInitScript(()=>{
+  await context.addInitScript(stallReaction=>{
    if(!location.pathname.endsWith('/video-mode/')){
     localStorage.setItem('tykho:age','true');
     localStorage.setItem('tykho:avatar',JSON.stringify({gender:'female'}));
     localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'mira-1',male:'marko-1'}}));
     return;
    }
-   window.mockSystemVoice={dispatches:[],submitted:null,workers:0};
+   window.mockSystemVoice={dispatches:[],submitted:null,workers:0,stallCount:0};
+   if(stallReaction){
+    const match=Cache.prototype.match;
+    Cache.prototype.match=function(key,...args){
+     const url=typeof key==='string'?key:key.url;
+     if(/\/state-smile\.mp4$/.test(url)&&document.querySelector('#call')?.dataset.clip==='rich-mira-joy-01'){
+      window.mockSystemVoice.stallCount++;return new Promise(()=>{});
+     }
+     return match.call(this,key,...args);
+    };
+   }
    const realWorker=window.Worker;
    window.Worker=class extends realWorker{
     constructor(url,...params){super(url,...params);if(new URL(url,location.href).pathname.includes('local-piper'))window.mockSystemVoice.workers++;}
@@ -106,7 +116,7 @@ async function reviewSystemVoice(device){
    }
    Object.defineProperty(window,'speechSynthesis',{configurable:true,value:new SystemFixture()});
    Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text;}}});
-  });
+  },stallReaction);
   await page.goto(new URL('?video=1',url).href);
   const frame=installedFrame(page),call=frame.locator('#call');
   await frame.getByRole('button',{name:'Відповісти'}).tap();
@@ -120,6 +130,7 @@ async function reviewSystemVoice(device){
    await expect(call).toHaveAttribute('data-reply','cached');
    await expect(call).toHaveAttribute('data-audio','idle',{timeout:13000});
    expect(await frame.locator('body').evaluate(()=>window.mockSystemVoice.dispatches)).toEqual([]);
+   if(stallReaction)expect(await frame.locator('body').evaluate(()=>window.mockSystemVoice.stallCount)).toBeGreaterThan(0);
   }
   // Personalized replies remain uncached even when the ordinary food
   // and general intent responses now have exact V3 pairs.
@@ -150,7 +161,7 @@ async function reviewSystemVoice(device){
   expect(voiceLoads).toEqual([]);
   expect(opted.dispatches[3].elapsedMs).toBeLessThanOrEqual(1500);
   evidence.systemVoice??=[];
-  evidence.systemVoice.push({device,mockOnly:true,dispatches:receipt.dispatches,qualityWithoutPc:opted.dispatches[3],workerStarts:opted.workers,modelRequests:voiceLoads.length});
+  evidence.systemVoice.push({device,mockOnly:true,stalledReactions:receipt.stallCount,dispatches:receipt.dispatches,qualityWithoutPc:opted.dispatches[3],workerStarts:opted.workers,modelRequests:voiceLoads.length});
  }finally{await context.close();}
 }
 
@@ -252,6 +263,7 @@ async function leonidStates(device,gender,face){
 try{
  if(process.env.SYSTEM_VOICE_ONLY==='1'){
    await reviewSystemVoice('iPhone 13');await reviewSystemVoice('iPhone SE');
+  if(compact)await reviewSystemVoice('iPhone SE',{stallReaction:true});
    await writeFile(path.join(out,'system-voice.json'),JSON.stringify(evidence,null,2)+'\n');
    console.log(JSON.stringify(evidence));
  }else if(process.env.HANDHELD_RECORD_ONLY==='1'){
@@ -388,6 +400,7 @@ try{
  await leonidStates('iPhone SE','male','marko-1');
  if(!live&&process.env.VIDEO_MODE_BROWSER!=='chromium'){
   await reviewSystemVoice('iPhone 13');await reviewSystemVoice('iPhone SE');
+  if(compact)await reviewSystemVoice('iPhone SE',{stallReaction:true});
  }
  await writeFile(path.join(out,'browser.json'),JSON.stringify(evidence,null,2)+'\n');
  console.log(JSON.stringify(evidence));

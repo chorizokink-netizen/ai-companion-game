@@ -302,14 +302,15 @@ function display(s,clip,options){
     if(!s.player.show(clip,{...options,signal,onStart:(video,info)=>{options.onStart?.(video,info);if(options.loop)done(true);},onEnd:()=>done(true),onFail:()=>done(false)}))done(false);
   });
 }
-async function startState(s,key,loop=true,probe=null,warmReaction=false){
+async function startState(s,key,loop=true,probe=null,warmReaction=false,budget=null){
   const media=s.data?.assets[key];if(!media||session!==s){probe?.fail();return false;}
   try{
     const front=frontVideo();
     if($('call').dataset.clip===key&&!front?.paused&&front?.loop){probe?.media(front);return true;}
-    const clip=await clipReady(s,media);
-    if(session!==s){probe?.cancel();return false;}
-    const shown=display(s,clip,{loop,warmReaction,onStart(video,info){video.playbackRate=1;probe?.media(video,info);}});
+    const pending=clipReady(s,media,budget?.signal);
+    const clip=await (budget?budget.wait(pending):pending);
+    if(session!==s||budget?.signal.aborted){probe?.cancel();return false;}
+    const shown=display(s,clip,{loop,warmReaction,signal:budget?.signal,onStart(video,info){video.playbackRate=1;probe?.media(video,info);}});
     if(!probe)return shown;
     const ok=await shown;
     if(!ok)probe.fail();
@@ -540,11 +541,25 @@ async function speak(s,result){
       const probe=observeNeuralReaction({
         notify:typeof notify==='function'?row=>notify({...row,...turn?.details()}):null,portrait:s.id,clip:reaction,
         signal:s.abort.signal,isCurrent:()=>session===s&&!gamePaused&&!photos.isOpen()&&$('call').dataset.screen==='active'});
-      if(await startState(s,reaction,true,probe,turn?.enabled===true&&!document.hidden&&!gamePaused&&!photos.isOpen()))await new Promise(resolve=>{
-        const finish=()=>{clearTimeout(timer);s.abort.signal.removeEventListener('abort',finish);resolve();};
-        const timer=setTimeout(finish,700);
-        if(s.abort.signal.aborted)finish();else s.abort.signal.addEventListener('abort',finish,{once:true});
-      });
+      // An optional silent expression must not leave the composer locked if
+      // CacheStorage or a superseded media request never settles in WebKit.
+      const budget=recordedStart(s.abort.signal,2200);
+      let shown=false;
+      try{
+        shown=await startState(s,reaction,true,probe,turn?.enabled===true&&!document.hidden&&!gamePaused&&!photos.isOpen(),budget);
+        if(shown){
+          budget.started();
+          await new Promise(resolve=>{
+            const finish=()=>{clearTimeout(timer);budget.signal.removeEventListener('abort',finish);resolve();};
+            const timer=setTimeout(finish,700);
+            if(budget.signal.aborted)finish();else budget.signal.addEventListener('abort',finish,{once:true});
+          });
+        }
+      }finally{
+        // Leave an already visible expression in place until the listening
+        // clip replaces it. Unshown media must not arrive on the next turn.
+        if(shown)budget.dispose();else budget.stop();
+      }
     }
     s.playing=false;s.quietUntil=performance.now()+350;
     if(session===s){$('say').querySelector('button').disabled=false;$('call').dataset.audio='idle';void startState(s,'listen');}

@@ -35,3 +35,11 @@ test('an already ended call never accepts ready media',async ()=>{
   await assert.rejects(gate.wait(Promise.resolve('ready media')),{name:'AbortError'});
   gate.stop();
 });
+
+test('disposing a budget after the first frame does not abort visible media',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  const session=new AbortController(), gate=recordedStart(session.signal,2200);
+  gate.started();gate.dispose();
+  t.mock.timers.tick(2201);
+  assert.equal(gate.signal.aborted,false);
+});
