@@ -137,8 +137,8 @@
     },
     {
       "file": "say-listening.mp4",
-      "bytes": 44984,
-      "sha256": "37f710522b67aef82d95cbcd870584e9ed0886a1195473c786653820772d9051",
+      "bytes": 44229,
+      "sha256": "3227dfaa25d8ea4c889a1e581d6e77c9290ba1d8edf162bc7be75fb98633fb99",
       "durationMs": 1760,
       "voiced": true,
       "id": "listening",
@@ -453,8 +453,8 @@
       "mood": "surprised",
       "voiceStyle": "warm",
       "gesture": "nod",
-      "bytes": 206681,
-      "sha256": "1b643fbe5673ff8f38e8586157082be5532896e5cff8faed94b1ded3ae8c4136",
+      "bytes": 185518,
+      "sha256": "dd9823b726291d9dedbcd17e1dfe0e76ebaa3f48693e90334a5c381a39e86cff",
       "durationMs": 6640,
       "voiced": true
     },

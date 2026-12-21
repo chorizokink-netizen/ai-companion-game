@@ -1,0 +1,141 @@
+{
+  "physicalDevice": false,
+  "results": [
+    {
+      "kind": "WebKit",
+      "device": "iPhone 13",
+      "face": "mira-1",
+      "goal": "rich-mira-persona-02",
+      "pixels": [
+        720,
+        1280
+      ],
+      "renderer": "h264-wasm",
+      "codec": "aac-wasm",
+      "frames": 4,
+      "pcmSamples": 245760,
+      "video": "eb5709bb987825d907f23144941a59c7b453ce9e266181dd9d3dbee10f36f0cc",
+      "audio": "5d9d88077a26df410edde8e27e243ea3ce9ce255ad6c96e3199fba97d7c7471f",
+      "returnedToListen": true
+    },
+    {
+      "kind": "WebKit",
+      "device": "iPhone 13",
+      "face": "marko-1",
+      "goal": "rich-marko-joy-02",
+      "pixels": [
+        720,
+        1280
+      ],
+      "renderer": "h264-wasm",
+      "codec": "aac-wasm",
+      "frames": 4,
+      "pcmSamples": 251520,
+      "video": "0a60a15c46c3781c1a10f710ede40cdffdf6a8848ab67333797f00ebb78e57bb",
+      "audio": "c678f030a404b7e2d5626e98c127d22749dcc407efe028ffb95a85158aabc07d",
+      "returnedToListen": true
+    },
+    {
+      "kind": "WebKit",
+      "device": "iPhone SE",
+      "face": "mira-1",
+      "goal": "rich-mira-persona-02",
+      "pixels": [
+        540,
+        960
+      ],
+      "renderer": "h264-wasm",
+      "codec": "aac-wasm",
+      "frames": 3,
+      "pcmSamples": 245760,
+      "video": "618e2ec7181274b0f63b5bcf7b806d6e3e0402916eb8cdd5db1ad0d7233a0af6",
+      "audio": "5d9d88077a26df410edde8e27e243ea3ce9ce255ad6c96e3199fba97d7c7471f",
+      "returnedToListen": true
+    },
+    {
+      "kind": "WebKit",
+      "device": "iPhone SE",
+      "face": "marko-1",
+      "goal": "rich-marko-joy-02",
+      "pixels": [
+        540,
+        960
+      ],
+      "renderer": "h264-wasm",
+      "codec": "aac-wasm",
+      "frames": 3,
+      "pcmSamples": 251520,
+      "video": "ce4a8aa8c6836c1a7e817f30f98f1698d815f68d60c6fada31f85e6b9d4ceec4",
+      "audio": "c678f030a404b7e2d5626e98c127d22749dcc407efe028ffb95a85158aabc07d",
+      "returnedToListen": true
+    },
+    {
+      "kind": "Chromium",
+      "device": "iPhone 13",
+      "face": "mira-1",
+      "goal": "rich-mira-persona-02",
+      "pixels": [
+        720,
+        1280
+      ],
+      "renderer": "h264-wasm",
+      "codec": "aac-wasm",
+      "frames": 3,
+      "pcmSamples": 245760,
+      "video": "eb5709bb987825d907f23144941a59c7b453ce9e266181dd9d3dbee10f36f0cc",
+      "audio": "5d9d88077a26df410edde8e27e243ea3ce9ce255ad6c96e3199fba97d7c7471f",
+      "returnedToListen": true
+    },
+    {
+      "kind": "Chromium",
+      "device": "iPhone 13",
+      "face": "marko-1",
+      "goal": "rich-marko-joy-02",
+      "pixels": [
+        720,
+        1280
+      ],
+      "renderer": "h264-wasm",
+      "codec": "aac-wasm",
+      "frames": 4,
+      "pcmSamples": 251520,
+      "video": "0a60a15c46c3781c1a10f710ede40cdffdf6a8848ab67333797f00ebb78e57bb",
+      "audio": "c678f030a404b7e2d5626e98c127d22749dcc407efe028ffb95a85158aabc07d",
+      "returnedToListen": true
+    },
+    {
+      "kind": "Chromium",
+      "device": "iPhone SE",
+      "face": "mira-1",
+      "goal": "rich-mira-persona-02",
+      "pixels": [
+        540,
+        960
+      ],
+      "renderer": "h264-wasm",
+      "codec": "aac-wasm",
+      "frames": 3,
+      "pcmSamples": 245760,
+      "video": "618e2ec7181274b0f63b5bcf7b806d6e3e0402916eb8cdd5db1ad0d7233a0af6",
+      "audio": "5d9d88077a26df410edde8e27e243ea3ce9ce255ad6c96e3199fba97d7c7471f",
+      "returnedToListen": true
+    },
+    {
+      "kind": "Chromium",
+      "device": "iPhone SE",
+      "face": "marko-1",
+      "goal": "rich-marko-joy-02",
+      "pixels": [
+        540,
+        960
+      ],
+      "renderer": "h264-wasm",
+      "codec": "aac-wasm",
+      "frames": 5,
+      "pcmSamples": 251520,
+      "video": "ce4a8aa8c6836c1a7e817f30f98f1698d815f68d60c6fada31f85e6b9d4ceec4",
+      "audio": "c678f030a404b7e2d5626e98c127d22749dcc407efe028ffb95a85158aabc07d",
+      "returnedToListen": true
+    }
+  ]
+}

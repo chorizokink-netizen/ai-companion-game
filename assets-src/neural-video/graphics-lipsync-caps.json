@@ -1,0 +1,85 @@
+{
+  "basedOn": "1abcb20ea8d69fceee1097b0614a6b556414d1d2",
+  "targets": {
+    "ca4c43ceadf5847fae03c40e5d5e4e1eddc4d918033d771845c6701834d4fa67": {
+      "540": 31369,
+      "720": 32459,
+      "clip": "marko-1/bye"
+    },
+    "b5db3593c07ec21973a380e9f6e58eb674c6a98bb27bfd921b75558e8919076d": {
+      "540": 42105,
+      "720": 42309,
+      "clip": "marko-1/how-day"
+    },
+    "05338f9c96967a7dbb3932765fdc4b0236a9332c40574ad184eb56047a2f4312": {
+      "540": 114273,
+      "720": 116882,
+      "clip": "marko-1/rich-marko-joy-02"
+    },
+    "40670e03824331871b64c28181cf828ea7c8a2c29dc786e4032d08e4dbdf1320": {
+      "540": 40119,
+      "720": 36939,
+      "clip": "marko-2/good"
+    },
+    "445d9dfaf7fd9822dad8a62a451dae8a76a1de57d4fa6c128ceb35526ccbdfb5": {
+      "540": 43430,
+      "720": 44396,
+      "clip": "marko-2/hi"
+    },
+    "e778892f8caba12801ac984da0226c593206412a567ef1228b97c6f755dd72cd": {
+      "540": 46828,
+      "720": 48088,
+      "clip": "marko-2/please"
+    },
+    "34d7c23b2580661b45b0ceadf101e4a7260cf53d75ed4bbea6fb7e4e3ff56db2": {
+      "540": 184698,
+      "720": 187077,
+      "clip": "marko-2/rich-marko-food-02"
+    },
+    "6d66704cb115de91f75fc7b351004d2b943258eb3dedc60ca4b2fb8a3ae74000": {
+      "540": 151922,
+      "720": 149835,
+      "clip": "marko-2/rich-marko-general-02"
+    },
+    "9ddf493e2327dd3116399729439a393a2d711eeffdb019626e4de700a1bf4bdb": {
+      "540": 62593,
+      "720": 62472,
+      "clip": "marko-2/together"
+    },
+    "3227dfaa25d8ea4c889a1e581d6e77c9290ba1d8edf162bc7be75fb98633fb99": {
+      "540": 37233,
+      "720": 37955,
+      "clip": "marko-3/listening"
+    },
+    "dd9823b726291d9dedbcd17e1dfe0e76ebaa3f48693e90334a5c381a39e86cff": {
+      "540": 123062,
+      "720": 128351,
+      "clip": "marko-3/rich-marko-weather-01"
+    },
+    "d9b162e200c9f2f61ce50b149579c43045b773e077fc5fe92a7860459ec858d1": {
+      "540": 143920,
+      "720": 141518,
+      "clip": "mira-1/rich-mira-persona-02"
+    },
+    "199e394f3e843513d0a4acea077a8bd00478ab41040ee8107bbaca8d214d5393": {
+      "540": 127578,
+      "720": 122673,
+      "clip": "mira-2/rich-mira-joke-01"
+    },
+    "3208766a5506713b0c7393fbd63552a60559d0f2209adb0c93bb2d84c623a7ed": {
+      "540": 130657,
+      "720": 130193,
+      "clip": "mira-2/rich-mira-loneliness-02"
+    },
+    "309b58bbbea1fcf8beb8976ee3d4cc3e167069dc9a4e6bb6483213040ebc0b14": {
+      "540": 65420,
+      "720": 66479,
+      "clip": "mira-3/rich-mira-general-01"
+    },
+    "2bbad75cbaf8577df11a0f91c7b7f213f223c4db3e8cd4952c03d3e2785620c1": {
+      "540": 41937,
+      "720": 41765,
+      "clip": "mira-3/together"
+    }
+  }
+}

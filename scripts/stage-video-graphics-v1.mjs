@@ -117,10 +117,23 @@ async function readVerified(file,bytes,hash){
   return body;
 }
 
+const changedClipCapsPath=new URL('../assets-src/neural-video/graphics-lipsync-caps.json',import.meta.url);
+async function readChangedClipCaps(){
+  try{return JSON.parse(await readFile(changedClipCapsPath,'utf8')).targets;}
+  catch(error){if(error.code==='ENOENT')return {};throw error;}
+}
+export function changedGraphicsClipCap(targets,sourceHash,id,clip,width){
+  const target=targets[sourceHash];if(!target)return null;
+  const cap=target[width];
+  if(target.clip!==id+'/'+clip||!Number.isSafeInteger(cap)||cap<1024||cap>=maxFile)throw Error('Invalid verified graphics cap: '+id+'/'+clip);
+  return cap-64; // leave room for changed manifest decimal widths
+}
+
 export async function stageGraphics(output,verified,width){
   if(!verified)return null;
   const profile=readGraphicsProfile(width);
   const variant='mobile-'+width;
+  const changedCaps=await readChangedClipCaps();
   const tmp=await mkdtemp(join(output,'.graphics-'+width+'-'));
   const masks=await mkdtemp(join(tmpdir(),'tykho-hair-'));
   const portraits={},totals={},jobs=[],inventory={};
@@ -143,13 +156,14 @@ export async function stageGraphics(output,verified,width){
         const row=item.text?utterances.get(item.id):null;
         if(item.text&&row?.[1]!==item.file)throw Error('Unpaired graphics speech '+id+'/'+item.id);
         const source=join(row?v3:base,item.file),destination=join(out,item.file);
-        return {id,item,row,source,destination,mask,out,rate};
+        const cap=row?changedGraphicsClipCap(changedCaps,row[3],id,item.id,width):null;
+        return {id,item,row,source,destination,mask,out,rate,cap};
       });
       jobs.push(...tasks);
       inventory[id]={manifest,items,tasks,out};
     }
     const encode=async(task,crf,initial)=>{
-      const {id,item,row,source,destination,mask,out,rate}=task;
+      const {id,item,row,source,destination,mask,out,rate,cap}=task;
       if(initial){
         await readVerified(source,row?.[2]??item.bytes,row?.[3]??item.sha256);
         if(row){
@@ -159,9 +173,17 @@ export async function stageGraphics(output,verified,width){
           item.audio={bytes:row[4],sha256:row[5]};
         }
       }
-      await encodeGraphicsClip({source,destination,mask,id,profile,rate:graphicsClipRate(rate,item,profile.width),crf});
-      const media=await readFile(destination);
-      if(media.length>=maxFile)throw Error('Graphics clip over cap '+id+'/'+item.id);
+      const rateCap=graphicsClipRate(rate,item,profile.width);
+      let media;
+      // The face ROI and VBV can pin the bitrate even if CRF is raised.
+      // For the 16 known changes, try a tighter VBV before larger CRF steps.
+      const attempts=cap?[[0,1],[.5,.98],[.75,.95],[1,.92],[1.5,.88],[2,.84],[3,.78],[4,.72]]:[[0,1]];
+      for(const [extra,ratio] of attempts){
+        await encodeGraphicsClip({source,destination,mask,id,profile,rate:Math.floor(rateCap*ratio),crf:crf+extra});
+        media=await readFile(destination);
+        if(!cap||media.length<=cap)break;
+      }
+      if(media.length>=maxFile||cap&&media.length>cap)throw Error('Graphics clip over cap '+id+'/'+item.id+' '+width+'p: '+media.length+' > '+(cap??maxFile));
       item.bytes=media.length;item.sha256=digest(media);
     };
     await pool(jobs,task=>encode(task,profile.crf,true));

@@ -300,8 +300,8 @@
     },
     {
       "file": "say-together.mp4",
-      "bytes": 69925,
-      "sha256": "37954faf824c19435d07540c0758ca7751fc5e872f129f8ff78b6dd1315f5f95",
+      "bytes": 66037,
+      "sha256": "2bbad75cbaf8577df11a0f91c7b7f213f223c4db3e8cd4952c03d3e2785620c1",
       "durationMs": 1880,
       "voiced": true,
       "id": "together",
@@ -402,8 +402,8 @@
       "mood": "neutral",
       "voiceStyle": "question",
       "gesture": "nod",
-      "bytes": 149397,
-      "sha256": "f9c2c6fcc1cde7aabde3f0dacae6c0d5cab67e24e95307eb54cf8ea52fb75846",
+      "bytes": 99560,
+      "sha256": "309b58bbbea1fcf8beb8976ee3d4cc3e167069dc9a4e6bb6483213040ebc0b14",
       "durationMs": 3280,
       "voiced": true
     },

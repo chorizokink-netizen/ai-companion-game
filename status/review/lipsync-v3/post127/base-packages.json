@@ -1,0 +1,121 @@
+{
+  "base": "3d639f4eb7a6ecdb8943e76de234cf37a6f9c8f4",
+  "desktop": {
+    "mira-1": {
+      "bytes": 11866049,
+      "videoBytes": 7740364,
+      "aacBytes": 1197529,
+      "manifestSha256": "ae291db2a2c80c5b98bef3d3d2d3d31a7a777b9e4e61eac430fc12582f1b62b8",
+      "manifestBytes": 10130,
+      "url": "https://chorizokink-netizen.github.io/ai-companion-game/video-mode/media-r6-v3-a1573579fe68e51b/mira-1/speech.json",
+      "speechBytes": 8948023,
+      "stateBytes": 2918026,
+      "r5ManifestSha256": "b9a1950e3decd2eb1845f5d77e5ad9b929b9110b08fe30f9ff7654d1071c5997"
+    },
+    "mira-2": {
+      "bytes": 10186579,
+      "videoBytes": 7741401,
+      "aacBytes": 1117872,
+      "manifestSha256": "f8ad2fee2603bcd1f2e72749a9215969292b1ea5d3b53494af7a59377739857e",
+      "manifestBytes": 10130,
+      "url": "https://chorizokink-netizen.github.io/ai-companion-game/video-mode/media-r6-v3-a1573579fe68e51b/mira-2/speech.json",
+      "speechBytes": 8869403,
+      "stateBytes": 1317176,
+      "r5ManifestSha256": "172aaf16b3e1a7870ce741b4e3c46b93eb452c0ddacd131cdf589506905374d1"
+    },
+    "mira-3": {
+      "bytes": 9758136,
+      "videoBytes": 7547681,
+      "aacBytes": 1246790,
+      "manifestSha256": "919e5fd237077c1fe05d535173605be329892f451326a47abd319f78d6cd0b8a",
+      "manifestBytes": 10131,
+      "url": "https://chorizokink-netizen.github.io/ai-companion-game/video-mode/media-r6-v3-a1573579fe68e51b/mira-3/speech.json",
+      "speechBytes": 8804602,
+      "stateBytes": 953534,
+      "r5ManifestSha256": "b0b77343f88501239b65737b49645641e0d37d5471f82b4c8177384b60d0be97"
+    },
+    "marko-1": {
+      "bytes": 11941045,
+      "videoBytes": 7416497,
+      "aacBytes": 1700679,
+      "manifestSha256": "1577cd4512be485ea88fd85e4a5582d4d3df8d9d218e348b81e3d7f48fab10b9",
+      "manifestBytes": 10200,
+      "url": "https://chorizokink-netizen.github.io/ai-companion-game/video-mode/media-r6-v3-a1573579fe68e51b/marko-1/speech.json",
+      "speechBytes": 9127376,
+      "stateBytes": 2813669,
+      "r5ManifestSha256": "86396b5493b0b882f3b6efdbaea8063d66f99dbd047d9a4204c7e52c48142dfa"
+    },
+    "marko-2": {
+      "bytes": 10694346,
+      "videoBytes": 7712868,
+      "aacBytes": 1601491,
+      "manifestSha256": "dc074547a71740e021ab7f81f961e344f8e18b76d4eb0dc9e51177aae9616c46",
+      "manifestBytes": 10197,
+      "url": "https://chorizokink-netizen.github.io/ai-companion-game/video-mode/media-r6-v3-a1573579fe68e51b/marko-2/speech.json",
+      "speechBytes": 9324556,
+      "stateBytes": 1369790,
+      "r5ManifestSha256": "fba61a9a46aaac5b514736395a0d7575b2479481463fd4b7762c64c0081702bc"
+    },
+    "marko-3": {
+      "bytes": 10124512,
+      "videoBytes": 7307545,
+      "aacBytes": 1787623,
+      "manifestSha256": "804852bfc8c8ff7e0b2ef80d7e8e6c9491401e7d5c6a7270a284a5ea45203f40",
+      "manifestBytes": 10200,
+      "url": "https://chorizokink-netizen.github.io/ai-companion-game/video-mode/media-r6-v3-a1573579fe68e51b/marko-3/speech.json",
+      "speechBytes": 9105368,
+      "stateBytes": 1019144,
+      "r5ManifestSha256": "42d6a2064c9fcc04e0bb3a90a0040fe25f72e14ace3d40f2309847685e7fcfeb"
+    }
+  },
+  "mobile": {
+    "mira-1": {
+      "bytes": 6544577,
+      "videoBytes": 5327428,
+      "aacBytes": 1197529,
+      "manifestSha256": "827a92bf8743c62399d9c592105bac22a87df4cf52c3742a9ffdd4eee90cf969",
+      "manifestBytes": 19620,
+      "url": "https://chorizokink-netizen.github.io/ai-companion-game/video-mode/media-mobile-540-efefc31ad9e56883/neural-packs/v4/mira-1/manifest.json"
+    },
+    "mira-2": {
+      "bytes": 6121010,
+      "videoBytes": 4983654,
+      "aacBytes": 1117872,
+      "manifestSha256": "524ea36299a899075e6bd76f837fa70cc8fcb042f8de30d0bdef620ddcf6a0f0",
+      "manifestBytes": 19484,
+      "url": "https://chorizokink-netizen.github.io/ai-companion-game/video-mode/media-mobile-540-efefc31ad9e56883/neural-packs/v4/mira-2/manifest.json"
+    },
+    "mira-3": {
+      "bytes": 5021262,
+      "videoBytes": 3755005,
+      "aacBytes": 1246790,
+      "manifestSha256": "ff6ca06a49fe960d060462fd343ea17264d99e554dadcd8418bd329a07ac3614",
+      "manifestBytes": 19467,
+      "url": "https://chorizokink-netizen.github.io/ai-companion-game/video-mode/media-mobile-540-efefc31ad9e56883/neural-packs/v4/mira-3/manifest.json"
+    },
+    "marko-1": {
+      "bytes": 6812140,
+      "videoBytes": 5091392,
+      "aacBytes": 1700679,
+      "manifestSha256": "04644144b6407fc7e817ad9745c9c6bee07ff51576324d09e5949989212d676e",
+      "manifestBytes": 20069,
+      "url": "https://chorizokink-netizen.github.io/ai-companion-game/video-mode/media-mobile-540-efefc31ad9e56883/neural-packs/v4/marko-1/manifest.json"
+    },
+    "marko-2": {
+      "bytes": 8019857,
+      "videoBytes": 6398420,
+      "aacBytes": 1601491,
+      "manifestSha256": "75af886922da85a94322795864e2b7e0c0ee2a03aa89ac3f23638177fc03cd1b",
+      "manifestBytes": 19946,
+      "url": "https://chorizokink-netizen.github.io/ai-companion-game/video-mode/media-mobile-540-efefc31ad9e56883/neural-packs/v4/marko-2/manifest.json"
+    },
+    "marko-3": {
+      "bytes": 6507886,
+      "videoBytes": 4700333,
+      "aacBytes": 1787623,
+      "manifestSha256": "f48f79fc240464875e3a156b7f8db8ca86c2d1d65a1b0d83b5cfbcfa73108a67",
+      "manifestBytes": 19930,
+      "url": "https://chorizokink-netizen.github.io/ai-companion-game/video-mode/media-mobile-540-efefc31ad9e56883/neural-packs/v4/marko-3/manifest.json"
+    }
+  }
+}

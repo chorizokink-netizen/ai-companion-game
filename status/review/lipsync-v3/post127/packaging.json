@@ -1,0 +1,74 @@
+{
+  "base": "3d639f4eb7a6ecdb8943e76de234cf37a6f9c8f4",
+  "mobileReleaseFamily": "media-mobile-540-b83f6731098f8ebc",
+  "desktopReleaseFamily": "media-r6-v3-22f370706c127643",
+  "portraits": {
+    "mira-1": {
+      "desktopPackageBytes": 11854850,
+      "mobilePackageBytes": 6521820,
+      "desktopManifestSha256": "623eec85333a357fd55e992b05a7a38ec89f5f25b34a264c72415ee66c8d4687",
+      "mobileManifestSha256": "8ce773c63bdec94850ff5024643fbbd9f9409cad7e95e75aa62078f4ade12eee",
+      "desktopReductionBytes": 11199,
+      "mobileReductionBytes": 22757
+    },
+    "mira-2": {
+      "desktopPackageBytes": 10063156,
+      "mobilePackageBytes": 6088791,
+      "desktopManifestSha256": "3d99b99d9bc98f8202a810881204c768dde310e49c1ea8296b25e6eeff05734f",
+      "mobileManifestSha256": "a6c4b2d02f1c6d8707a75cac8273da618c6b09eaebfb5ef6ee23fdb413abf895",
+      "desktopReductionBytes": 123423,
+      "mobileReductionBytes": 32219
+    },
+    "mira-3": {
+      "desktopPackageBytes": 9704407,
+      "mobilePackageBytes": 5007197,
+      "desktopManifestSha256": "54883ff9615c5fe46d2fa796cbdd0a637d047340b28d433db5c50391cc8bdf34",
+      "mobileManifestSha256": "518f27fe3f75f99ff848bf0cadc863899263a890b5388375aa25decbd46cb0c6",
+      "desktopReductionBytes": 53729,
+      "mobileReductionBytes": 14065
+    },
+    "marko-1": {
+      "desktopPackageBytes": 11921682,
+      "mobilePackageBytes": 6784178,
+      "desktopManifestSha256": "d54fff2a7262fc47c117d90b297fef417b47383a6efc0353c9e9733109ef6cd8",
+      "mobileManifestSha256": "cf9205053a9eb38ecfdbc1537c3dabdf2f48296ea5c17e4d9c367f40dd677eae",
+      "desktopReductionBytes": 19363,
+      "mobileReductionBytes": 27962
+    },
+    "marko-2": {
+      "desktopPackageBytes": 10626000,
+      "mobilePackageBytes": 7919646,
+      "desktopManifestSha256": "c6e0a95a24f6a859576ac7e835170ad0f043538ef3c98fb383a8357edbc6f696",
+      "mobileManifestSha256": "e33ff1298c1aceaa32e1e8084e1cc597fd36af081e180a75074f370b3c8a8322",
+      "desktopReductionBytes": 68346,
+      "mobileReductionBytes": 100211
+    },
+    "marko-3": {
+      "desktopPackageBytes": 10102583,
+      "mobilePackageBytes": 6486364,
+      "desktopManifestSha256": "45fa77052f8e433af92f1eadad0bb05dca2622d0a8a7c76ec628a99fd887dbc0",
+      "mobileManifestSha256": "936be0347810eadbcadd3b31f0dc1380be19d6a117b3245cad2eae9e3a33b983",
+      "desktopReductionBytes": 21929,
+      "mobileReductionBytes": 21522
+    }
+  },
+  "mobileProofHashes": {
+    "mira-1/rich-mira-persona-02": "d8b1532e58d144566719b6b76ee183ef2d49b0e054d569ef108dff3d5119e7c5",
+    "mira-2/rich-mira-joke-01": "7e746316fa2dd923697a9dcb8639c494641b8781deea7d490575858447123eec",
+    "mira-2/rich-mira-loneliness-02": "7e3e8e8c6367227675620fd8432cce3a444e5e28ca5ec61b6ba4e89010382c4c",
+    "mira-3/together": "4dc53e213fc1d2bf4ed6aff0171dddd3a9807f8c35ed579c5a191998de375635",
+    "mira-3/rich-mira-general-01": "e5312fb21627f7702a319c2922559b4394f896a89bc1be1a126b63db75c8f498",
+    "marko-1/how-day": "7855216b1e126f6ff7aea575ee2b0fb07d7dd2a10de5513555463eeddcc29c6a",
+    "marko-1/bye": "d701f43dd79ad7ae4ff7e49a369de9d1c4255a3931927a37e593ba1f67bad4c9",
+    "marko-1/rich-marko-joy-02": "8482221f5543a19e718d5a19c024c5576b8fa9a61774dc4f5fdc20311b20d967",
+    "marko-2/hi": "cf24344f1aac891c8be4e6c9529512dfa312c44156bc7ea9b052db6f1d0353cd",
+    "marko-2/please": "355141d1af4b2d19da9bb3151e1bfbb4118c596640ed47b7051d6bc818464a0e",
+    "marko-2/good": "8d4a19a3d688108f870274e9a5b92bc204ae7239461b4d8ee90c391fad5639b9",
+    "marko-2/together": "c8971b7d611360e82866e33864b565981b7225a093d828c568bec6ac0aa7f349",
+    "marko-2/rich-marko-food-02": "23657e97b1ac2c4fe03feb1a6af7a74b8353046ae6cba8bf195f0b0372cb2618",
+    "marko-2/rich-marko-general-02": "b9d5e4e65d05d37dd34e6d5cbcfabb85086850e8a8d3bf76723071035a7fb3dd",
+    "marko-3/listening": "1d3349ddd1f948b004cfe6fea7237183f2fb5eb10c42cffbcbd475e30a1e2d54",
+    "marko-3/rich-marko-weather-01": "9e6f204f816ab06986ce526a4df0d7c7c7cff50b7dca468c8fc95db18972ee16"
+  },
+  "identicalAAC": 318
+}
