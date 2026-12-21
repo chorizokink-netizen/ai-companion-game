@@ -359,8 +359,8 @@
     },
     {
       "file": "say-intro-day.mp4",
-      "bytes": 131044,
-      "sha256": "31464cd2e94739baa27ff4e30b844a9386b814b907f1d2fa2cf382c4060ca0d3",
+      "bytes": 128643,
+      "sha256": "3b2db230055a0ff3b9de4c0e26ed6f6939bff31117fb110c9434299d9ea1de36",
       "durationMs": 4360,
       "voiced": true,
       "id": "intro-day",
