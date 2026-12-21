@@ -20,17 +20,17 @@ export function createFaceRhythm(random=Math.random){
    warm(kind,now){warmKind=kind;warm=now;},
    reset(){nextBlink=pauseBlink=undefined;blink=-Infinity;cycleStart=undefined;},
    sample(now,reduced=false,paused=false){
-     if(nextBlink===undefined)nextBlink=now+2000+4000*random();
+     if(nextBlink===undefined)nextBlink=now+2000+500*random();
      if(!paused)pauseBlink=undefined;
      else pauseBlink??=Math.max(now+650,blink+1750)+750*random();
      if(now>=Math.min(nextBlink,pauseBlink??Infinity)){
        blink=now;nextBlink=now+2000+4000*random();pauseBlink=undefined;
      }
      if(cycleStart===undefined||now>=cycleEnd)cycle(now);
-     const blinkValue=pulse(now-blink,55,18,112);
+     const blinkValue=pulse(now-blink,54,30,126);
      const g=warmKind==='greeting'?pulse(now-warm,270,920,650):pulse(now-warm,180,840,560);
      const scanning=reduced?.42:1;
-     const excursion=now<lensUntil?0:pulse(now-lensUntil,100,Math.max(0,cycleEnd-lensUntil-240),140);
+     const excursion=now<lensUntil?0:pulse(now-lensUntil,125,Math.max(0,cycleEnd-lensUntil-295),170);
      const saccade=now<lensUntil&&now-cycleStart>440 ? .023*pulse((now-cycleStart)%1410-530,70,30,95) : 0;
      return {blink:blinkValue,contact:now<lensUntil,
        yaw:(yaw*excursion+side*saccade)*scanning,pitch:pitch*excursion*scanning,

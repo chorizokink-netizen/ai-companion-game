@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {iphoneFallbackDPR,portraitBands,portraitBudget} from './portrait-render.js';
+import {compactPortraitViewport,iphoneFallbackDPR,portraitBands,portraitBudget} from './portrait-render.js';
 
 test('face retains full backing density while the lower band stays at DPR 1',()=>{
  assert.deepEqual(portraitBands(390,844,1.5),{y:531,upper:[585,797],lower:[390,313],lowerFrac:313/844});
@@ -42,4 +42,19 @@ test('iPhone Video→3D fallback limits larger render textures to the SE budget 
   assert.ok(larger>=1&&larger<=ratio);
   assert.ok(390*844*larger**2<=Math.max(390*844,320*568*Math.min(1.25,ratio)**2)+.001);
  }
+});
+
+test('Only compact Rocketbox can adapt below CSS density after repeated misses',()=>{
+ assert(compactPortraitViewport(320,568));
+ assert(compactPortraitViewport(568,320));
+ assert(!compactPortraitViewport(390,844));
+ assert(!compactPortraitViewport(0,0));
+ const b=portraitBudget({compact:true});
+ assert.equal(b.ratio,1);
+ for(let t=0;t<=10000;t+=40)b.frame(t);
+ assert.equal(b.ratio,.75);
+ assert.equal(iphoneFallbackDPR(.875,320,568),.875);
+ assert.equal(iphoneFallbackDPR(.875,320,600),.875);
+ for(let t=10016;t<=14400;t+=16)b.frame(t);
+ assert.equal(b.ratio,.875);
 });

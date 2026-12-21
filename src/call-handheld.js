@@ -75,7 +75,11 @@ export function sampleHandheld(scenario,t,layout,driftScale=1,travel=false,out={
    else if(t>7.7&&t<10.2)stage='returning';
    wide=hold(t,.5,2,9.4,11.3)*.51;
  }
- Object.assign(out,{scenario,stage,elapsed:t,side,regrip,near,wide,dock,seat:seatWeight,stride:walking,
+ // A quiet call rests the phone off-screen. Only the deliberate camera
+ // gestures engage the upper-body contact solver, with soft endpoints.
+ const armActivity=scenario==='held'||scenario==='distance'?0:
+   hold(t,0,.9,span-.8,span);
+ Object.assign(out,{scenario,stage,elapsed:t,armActivity,side,regrip,near,wide,dock,seat:seatWeight,stride:walking,
    stridePhase,rising:stage==='standing',direction:1,lensBounds:layout.lensBounds,show:tour,grip,x,y,z,driftScale,table,showAt:show});
  return out;
 }
@@ -98,11 +102,11 @@ export function createHandheldStory(){
      }else requested=onPoint;
      return true;
    },
-   tick(now,{speaking,reduced,spatial,locomotion=true,swiping=false,override,at},layout){
+   tick(now,{speaking,reduced,spatial,locomotion=true,swiping=false,holdFrame=false,override,at},layout){
      const dt=last===undefined?0:clamp((now-last)*.001,0,.125);
      last=now;life+=dt;
      quiet=speaking?0:quiet+dt;
-     const strength=reduced?0:speaking?.22:swiping?.42:1;
+     const strength=reduced?0:speaking?.22:swiping?.42:holdFrame?.32:1;
      drift=reduced?0:mix(drift,strength,1-Math.exp(-dt/(speaking?.18:.52)));
      if(HANDHELD_SCENARIOS.includes(override)){
        if(event?.override!==override)event={name:override,elapsed:0,override};
@@ -118,7 +122,10 @@ export function createHandheldStory(){
        event={name:'show',elapsed:0,manual:true,onPoint:requested,entry};
        requested=null;pace=1;
      }
-     if(!event&&!reduced){
+     // Keep the tighter chest-up framing on very compact phones instead of
+     // automatically pulling back to show the room. A requested tour still
+     // takes the explicit branch above and manual swipe still controls aim.
+     if(!event&&!reduced&&!holdFrame){
        if(index<auto.length&&life>=auto[index][0]&&quiet>=2.3&&life>=after+10&&!swiping){
          const name=auto[index++][1];
          const needsWalk=name==='walk'||name==='return';

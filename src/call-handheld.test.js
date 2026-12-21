@@ -95,3 +95,27 @@ test('a later turn cancels a held room request and its pointing line',()=>{
  for(;now<=6000;now+=16)tick();
  assert.equal(told,0);
 });
+
+test('the idle phone shot leaves both arms resting and explicit camera beats ease their arm contact',()=>{
+ assert.equal(s('held',0).armActivity,0);
+ assert.equal(s('distance',6).armActivity,0);
+ for(const beat of ['grip','table','walk','show']){
+   assert.equal(s(beat,0).armActivity,0);
+   assert.equal(s(beat,6).armActivity,1);
+   assert.equal(s(beat,12).armActivity,0);
+   assert(s(beat,.2).armActivity<s(beat,.6).armActivity);
+ }
+});
+
+test('Compact portrait holds chest-up framing but still answers a room-tour request',()=>{
+ const story=createHandheldStory(),opts={spatial:true,holdFrame:true};
+ for(let now=0;now<140_000;now+=100){
+  const next=story.tick(now,opts,layout);
+  assert.equal(next.scenario,'held');assert.equal(next.wide,0);
+ }
+ assert(story.tick(140_000,opts,layout).driftScale<.35);
+ let pointed=0;
+ story.show(()=>pointed++);
+ for(let now=140_100;now<146_000;now+=100)story.tick(now,opts,layout);
+ assert.equal(pointed,1);
+});

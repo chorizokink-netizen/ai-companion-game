@@ -3,6 +3,7 @@ import {Mesh,NoBlending,OrthographicCamera,PlaneGeometry,Scene,ShaderMaterial,Ve
 export const BODY_DPR=1;
 export const FACE_DPRS=Object.freeze([1,1.25,1.5,1.75,2]);
 export const FOCUS=.63;
+const COMPACT_DPRS=Object.freeze([.75,.875,...FACE_DPRS]);
 const SE_FALLBACK_PIXELS=320*568,SE_FALLBACK_DPR=1.25;
 
 // Use the 1st-generation SE viewport budget for larger iPhone fallback
@@ -10,7 +11,7 @@ const SE_FALLBACK_PIXELS=320*568,SE_FALLBACK_DPR=1.25;
 // target later in the fallback and erase the memory saved at transition.
 export function iphoneFallbackDPR(ratio,width,height){
  const area=width*height,tier=Math.min(ratio,SE_FALLBACK_DPR);
- return area>SE_FALLBACK_PIXELS?Math.max(1,tier*Math.sqrt(SE_FALLBACK_PIXELS/area)):tier;
+ return area>SE_FALLBACK_PIXELS&&tier>=1?Math.max(1,tier*Math.sqrt(SE_FALLBACK_PIXELS/area)):tier;
 }
 
 // The width and height are CSS pixels. Both cameras share the original
@@ -21,10 +22,18 @@ export function portraitBands(width,height,ratio,split=true) {
    lower:[width,Math.max(1,height-y)],lowerFrac:(height-y)/height};
 }
 
-export function portraitBudget() {
- let tier=2,since,last,frames=0,fastWindows=0;
+export function compactPortraitViewport(width,height) {
+ const short=Math.min(width,height),long=Math.max(width,height);
+ return short>0&&short<=320&&long<=620;
+}
+
+export function portraitBudget({compact=false}={}) {
+ const tiers=compact?COMPACT_DPRS:FACE_DPRS;
+ // Compact calls start at crisp CSS density and only allocate a larger
+ // split target after sustained headroom, not immediately after first paint.
+ let tier=tiers.indexOf(compact?1:1.5),since,last,frames=0,fastWindows=0;
  return {
-  get ratio(){return FACE_DPRS[tier]},
+  get ratio(){return tiers[tier]},
   reset(){since=last=undefined;frames=fastWindows=0},
   frame(now,interruption=false){
    if(interruption||since===undefined||now-last>1000){
@@ -34,11 +43,11 @@ export function portraitBudget() {
    if(now-since<2000)return false;
    const fps=1000*frames/(now-since);
    frames=0;since=now;
-   if(fps<28){
+   if(fps<(compact?31:28)){
     fastWindows=0;
     if(tier>0){tier--;return true}
    }else if(fps>=55){
-    if(++fastWindows>=2&&tier<FACE_DPRS.length-1){fastWindows=0;tier++;return true}
+    if(++fastWindows>=2&&tier<tiers.length-1){fastWindows=0;tier++;return true}
    }else fastWindows=0;
    return false;
   }
@@ -131,7 +140,7 @@ export function createPortraitRender(renderer,camera,options={}){
    }
    // Slow devices at native CSS resolution benefit most from skipping the
    // full-screen post-process. Keep the model's real materials and scene light.
-   if(directAtMinimum&&deviceRatio===1&&!profile){draw();return true;}
+   if(directAtMinimum&&deviceRatio<=1&&!profile){draw();return true;}
    if(bandsActive)camera.setViewOffset(width,height,0,0,width,config.y);
    renderer.setRenderTarget(upper);
    step('avatar',draw);

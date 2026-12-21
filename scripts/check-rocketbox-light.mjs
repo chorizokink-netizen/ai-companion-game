@@ -8,6 +8,11 @@ import {MeshoptDecoder} from 'meshoptimizer';
 
 const dist=resolve(process.argv[2]??'dist');
 const original=process.argv[3];
+const headSize=Number(process.env.ROCKETBOX_HEAD_SIZE??2048);
+assert([1024,2048].includes(headSize));
+// V2 restores authored 2K head color and normals. Keep the 1.6 MB gate
+// when verifying pre-V2 builds and enforce 2.00 MB on the new assets.
+const maxModelBytes=headSize===2048?2_000_000:1_600_000;
 const rootIO=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder});
 await MeshoptDecoder.ready;
 const serviceWorker=await readFile(resolve(dist,'sw.js'),'utf8');
@@ -35,7 +40,7 @@ for(const [sex,cast] of [['female','mira'],['male','marko']]){
  const json=JSON.parse(binary.subarray(20,20+binary.readUInt32LE(12)).toString());
  for(const key of ['EXT_meshopt_compression','KHR_texture_basisu'])
    assert(json.extensionsRequired.includes(key),'Missing '+key);
- assert(binary.length<=1_600_000,cast+' exceeds 1.6 MB');
+ assert(binary.length<=maxModelBytes,cast+' exceeds '+maxModelBytes+' bytes');
  assert(json.images.length===7&&json.images.every(i=>i.mimeType==='image/ktx2'&&Number.isInteger(i.bufferView)&&!i.uri));
  assert(release.rocketboxModels[sex].startsWith(file+'?v='));
  const doc=await rootIO.read(path),sig=signature(doc);
@@ -59,9 +64,20 @@ for(const [sex,cast] of [['female','mira'],['male','marko']]){
  if(original)assert.deepEqual(sig,signature(await rootIO.read(resolve(original,file))));
  for(const material of doc.getRoot().listMaterials()){
    const name=material.getName();
-   const want=name.endsWith('_Body')?512:name.endsWith('_Head')?Number(process.env.ROCKETBOX_HEAD_SIZE??1024):1024;
-   for(const tex of [material.getBaseColorTexture(),material.getNormalTexture()].filter(Boolean))
+   const want=name.endsWith('_Body')?512:name.endsWith('_Head')?headSize:1024;
+   for(const [role,tex] of [['color',material.getBaseColorTexture()],['normal',material.getNormalTexture()]]){
+     if(!tex)continue;
      assert.deepEqual(tex.getSize(),[want,want]);
+     if(name.endsWith('_Head')&&headSize===2048){
+       const ktx=Buffer.from(tex.getImage());
+       const dfd=ktx.readUInt32LE(48);
+       const color=role==='color';
+       assert.equal(ktx.readUInt32LE(40),12,'Head texture needs full mipmap chain');
+       assert.equal(ktx[dfd+12],163,'Head texture must be ETC1S');
+       assert.equal(ktx[dfd+13],color?1:0,'Head normals must use unspecified DFD primaries');
+       assert.equal(ktx[dfd+14],color?2:1,'Head color is sRGB and normals are linear');
+     }
+   }
  }
  console.log(cast,binary.length,'bytes,',sig.names.length,'named targets,',sig.active.filter(Boolean).length,'nonzero facial deltas,',sig.joints.length,'joints');
 }
