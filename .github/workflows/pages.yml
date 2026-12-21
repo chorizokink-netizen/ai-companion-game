@@ -110,7 +110,7 @@ jobs:
           path: status/review/video-mode-v2/
           if-no-files-found: warn
       - name: Check out the pinned neural preview
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref != 'call-video-mode-v2')
         uses: actions/checkout@v6
         with:
           ref: 49d6bd91d10a16786516e67a8094f1a51a3f8a39
@@ -126,13 +126,15 @@ jobs:
             server
             shared
       - name: Add only the nested neural preview to the Pages artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref != 'call-video-mode-v2')
         run: |
           command -v ffmpeg || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
           OUT="$GITHUB_WORKSPACE/dist/preview/neural"
           test ! -e "$OUT"
           ln -s "$GITHUB_WORKSPACE/node_modules" .neural-preview-source/node_modules
+          node scripts/share-standalone-preview-media.mjs route .neural-preview-source
           (cd .neural-preview-source && node scripts/build-neural-preview.mjs "$OUT")
+          node scripts/share-standalone-preview-media.mjs dedupe dist
           test -f "$OUT/index.html"
       - name: Download the unchanged preview for the verified release candidate
         if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'call-video-mode-v2' && github.event.pull_request.head.repo.full_name == github.repository
