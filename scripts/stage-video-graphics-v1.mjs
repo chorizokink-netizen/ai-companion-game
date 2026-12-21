@@ -58,7 +58,19 @@ export function graphicsHairRegion(id,width,height){
   }
   return Buffer.concat([Buffer.from('P5\n'+width+' '+height+'\n255\n'),data]);
 }
-export function graphicsFilter(id,{width,height}){
+export function graphicsRoomRegion(width,height){
+  // Start outside the silhouette of all six approved source positions.
+  // Feather vertically above the shoulders and horizontally before hair.
+  const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+  const data=Buffer.alloc(width*height);
+  const xWeight=Array.from({length:width},(_,x)=>smooth((Math.abs(x/width-.5)-.267)/.17));
+  for(let y=0;y<height;y++){
+    const feather=smooth((.44-y/height)/.17);
+    for(let x=0;x<width;x++)data[y*width+x]=Math.round(221*feather*xWeight[x]);
+  }
+  return Buffer.concat([Buffer.from('P5\n'+width+' '+height+'\n255\n'),data]);
+}
+export function graphicsFilter(id,{width,height},focus=false){
   const knee=id==='mira-1'?24:19;
   // Range is limited BT.709. Roll off highlights gradually while lightly
   // lifting the shadow toe; chroma is untouched. Only a bright local ridge
@@ -74,12 +86,18 @@ export function graphicsFilter(id,{width,height}){
     "[a][d]lut2=c0='if(between(y,24,148),clip((x-y-6)*11,0,120),0)'[ridge]",
     '[1:v]format=gray[region]',
     "[ridge][region]lut2=c0='x*y/255'[mask]",
-    '[v][soft][mask]maskedmerge=planes=1,addroi=x=iw*0.25:y=ih*0.08:w=iw*0.51:h=ih*0.46:qoffset=-1/8,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709[out]',
+    ...(focus?[
+      '[v][soft][mask]maskedmerge=planes=1,split=2[focused][room]',
+      '[room]gblur=sigma='+(width===720?'3.2':'2.4')+'[ambient]',
+      '[2:v]format=gray[roomMask]',
+      '[focused][ambient][roomMask]maskedmerge=planes=1[finish]',
+    ]:['[v][soft][mask]maskedmerge=planes=1[finish]']),
+    '[finish]addroi=x=iw*0.25:y=ih*0.08:w=iw*0.51:h=ih*0.46:qoffset=-1/8,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709[out]',
   ].join(';');
 }
-export async function encodeGraphicsClip({source,destination,mask,id,profile,rate=240,crf=profile.crf}){
-  await run('ffmpeg',['-hide_banner','-loglevel','error','-nostdin','-y','-threads','1','-i',source,'-i',mask,
-    '-filter_complex_threads','1','-filter_complex',graphicsFilter(id,profile),'-map','[out]','-an',
+export async function encodeGraphicsClip({source,destination,mask,roomMask,id,profile,rate=240,crf=profile.crf}){
+  await run('ffmpeg',['-hide_banner','-loglevel','error','-nostdin','-y','-threads','1','-i',source,'-i',mask,...(roomMask?['-i',roomMask]:[]),
+    '-filter_complex_threads','1','-filter_complex',graphicsFilter(id,profile,Boolean(roomMask)),'-map','[out]','-an',
     '-c:v','libx264','-preset','fast','-crf',String(crf),'-maxrate',rate+'k','-bufsize',Math.floor(rate*.4)+'k',
     '-x264-params','aq-mode=3:vbv-init=0.5:keyint=120:min-keyint=24:colorprim=bt709:transfer=bt709:colormatrix=bt709',
     '-pix_fmt','yuv420p','-threads','1','-fps_mode','passthrough',
@@ -138,6 +156,8 @@ export async function stageGraphics(output,verified,width){
   const masks=await mkdtemp(join(tmpdir(),'tykho-hair-'));
   const portraits={},totals={},jobs=[],inventory={};
   try{
+    const roomMask=join(masks,'room.pgm');
+    await writeFile(roomMask,graphicsRoomRegion(profile.width,profile.height));
     for(const id of ids){
       const base=join(output,'media-r5','neural-packs','v4',id),v3=join(output,verified.path,id);
       const out=join(tmp,'neural-packs','v4',id);
@@ -157,13 +177,13 @@ export async function stageGraphics(output,verified,width){
         if(item.text&&row?.[1]!==item.file)throw Error('Unpaired graphics speech '+id+'/'+item.id);
         const source=join(row?v3:base,item.file),destination=join(out,item.file);
         const cap=row?changedGraphicsClipCap(changedCaps,row[3],id,item.id,width):null;
-        return {id,item,row,source,destination,mask,out,rate,cap};
+        return {id,item,row,source,destination,mask,roomMask,out,rate,cap};
       });
       jobs.push(...tasks);
       inventory[id]={manifest,items,tasks,out};
     }
     const encode=async(task,crf,initial)=>{
-      const {id,item,row,source,destination,mask,out,rate,cap}=task;
+      const {id,item,row,source,destination,mask,roomMask,out,rate,cap}=task;
       if(initial){
         await readVerified(source,row?.[2]??item.bytes,row?.[3]??item.sha256);
         if(row){
@@ -179,7 +199,7 @@ export async function stageGraphics(output,verified,width){
       // For the 16 known changes, try a tighter VBV before larger CRF steps.
       const attempts=cap?[[0,1],[.5,.98],[.75,.95],[1,.92],[1.5,.88],[2,.84],[3,.78],[4,.72]]:[[0,1]];
       for(const [extra,ratio] of attempts){
-        await encodeGraphicsClip({source,destination,mask,id,profile,rate:Math.floor(rateCap*ratio),crf:crf+extra});
+        await encodeGraphicsClip({source,destination,mask,roomMask,id,profile,rate:Math.floor(rateCap*ratio),crf:crf+extra});
         media=await readFile(destination);
         if(!cap||media.length<=cap)break;
       }

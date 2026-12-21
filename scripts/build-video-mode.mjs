@@ -7,6 +7,8 @@ import {promisify} from 'node:util';
 import {buildVideoSelfies} from './build-video-selfies.mjs';
 import {planVerifiedV3Speech} from './stage-verified-v3-speech.mjs';
 import {stageMobile540} from './stage-mobile-540.mjs';
+import {shareGradedAAC} from './share-graded-aac.mjs';
+import {stageReactionsV5c} from './stage-reactions-v5c.mjs';
 import {stageGraphics} from './stage-video-graphics-v1.mjs';
 const exec=promisify(execFile), digest=data=>createHash('sha256').update(data).digest('hex');
 const output=resolve(process.argv[2]??'dist/video-mode');
@@ -25,7 +27,7 @@ for(const name of ['README.md','COPYING.LGPLv2.1']){
 }
 
 await cp('preview/neural/index.html',join(output,'index.html'));
-const css=await Promise.all(['preview/neural/preview.css','preview/neural/handheld-v1.css','src/call-photos.css','preview/neural/photos-v3.css'].map(f=>readFile(f,'utf8')));
+const css=await Promise.all(['preview/neural/preview.css','preview/neural/handheld-v1.css','preview/neural/phone-camera.css','src/call-photos.css','preview/neural/photos-v3.css'].map(f=>readFile(f,'utf8')));
 await writeFile(join(output,'preview.css'),css.join('\n'));
 await cp('public/photos-v2',join(output,'photos-v2'),{recursive:true});
 await cp('assets-src/neural-video/REAL-ESRGAN-LICENSE.txt',join(output,'REAL-ESRGAN-LICENSE.txt'));
@@ -119,8 +121,11 @@ if(mobile720){
     await media('-i',join(dir,authored.file),'-frames:v','1','-vf','scale=360:640','-c:v','libwebp','-quality','85',join(output,'portraits',id+'.webp'));
   }
 }
+const sharedAudioBytes=(await shareGradedAAC(output,speechV3,mobile540))+(await shareGradedAAC(output,speechV3,mobile720));
+if(sharedAudioBytes)console.log('Shared byte-identical graded AAC: '+sharedAudioBytes+' bytes');
+const reactions=await stageReactionsV5c(output);
 await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,
-  define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540),'__MOBILE_720_RELEASE__':JSON.stringify(mobile720)},outfile:join(output,'preview.js')});
+  define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540),'__MOBILE_720_RELEASE__':JSON.stringify(mobile720),'__NEURAL_V5C_RELEASE__':JSON.stringify(reactions)},outfile:join(output,'preview.js')});
 await buildVideoSelfies(output,ids);
 const hash=createHash('sha256');
 for(const name of shell)hash.update(await readFile(join(output,name)));

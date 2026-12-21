@@ -67,6 +67,13 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
           GALLIUM_DRIVER: llvmpipe
           LP_NUM_THREADS: '4'
+      - name: Verify the v5c camera and reactions on iPhone 13 and SE
+        run: node scripts/review-integration-v5c.mjs
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GALLIUM_DRIVER: llvmpipe
+          LP_NUM_THREADS: '4'
+          V5C_OUT: artifacts/integration-v5c
       - name: Check browser-only call fallback and memory
         run: node scripts/review-call-brain.mjs
         env:

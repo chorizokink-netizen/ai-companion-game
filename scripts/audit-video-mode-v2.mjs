@@ -5,6 +5,8 @@ import {createHash} from 'node:crypto';
 import {videoSelfieFiles,videoSelfieMaxBytes,videoSelfieScenes} from '../src/call-video-handheld.js';
 import {continuitySelfieFiles} from '../src/call-selfie-continuity.js';
 import {readNeuralManifest} from '../src/ai/neural-pack-v1.js';
+import {reactionKeys} from '../preview/neural/reactions-v5c.mjs';
+import {reactionPayloadCap} from './stage-reactions-v5c.mjs';
 import {graphicsBaselineBytes,graphicsBudget} from './stage-video-graphics-v1.mjs';
 
 const root=resolve(process.argv[2]??'dist'), video=join(root,'video-mode');
@@ -58,31 +60,55 @@ if(graded.length){
  assert.equal(graded.length,1);
  const mobile=(await readdir(video)).filter(path=>/^media-mobile-540-[a-f0-9]{16}$/.test(path));
  assert.equal(mobile.length,1);
+ const shared=(await readdir(video)).filter(path=>/^media-r6-v3-[a-f0-9]{16}$/.test(path));
+ assert.equal(shared.length,1,'Missing canonical verified V3 AAC pack');
  for(const [width,release] of [[540,mobile[0]],[720,graded[0]]]){
   graphicsPackBytes[width]={};
   for(const id of portraits){
    const dir=join(video,release,'neural-packs','v4',id);
    const body=await readFile(join(dir,'manifest.json'));
    const pack=readNeuralManifest(JSON.parse(body),id,'https://audit.invalid/',4,body.length,'mobile-'+width);
-   let bytes=body.length;
+   let bytes=body.length,embeddedBytes=body.length;
    for(const clip of [...Object.values(pack.assets),...pack.phrases]){
     const movie=await readFile(join(dir,clip.file));
     assert.equal(movie.length,clip.bytes);
     assert.equal(createHash('sha256').update(movie).digest('hex'),clip.sha256);
-    bytes+=movie.length;
+    bytes+=movie.length;embeddedBytes+=movie.length;
     if(clip.text){
-     const audio=await readFile(join(dir,clip.file.replace(/\.mp4$/,'.m4a')));
+     const audio=await readFile(join(video,shared[0],id,clip.file.replace(/\.mp4$/,'.m4a')));
      assert.equal(audio.length,clip.audio.bytes);
      assert.equal(createHash('sha256').update(audio).digest('hex'),clip.audio.sha256);
      bytes+=audio.length;
     }
    }
-   assert.equal(await size(dir),bytes,'Unexpected graded video payload: '+id);
+   assert.equal(await size(dir),embeddedBytes,'Unexpected or duplicated graded video payload: '+id);
    assert(bytes<=graphicsBudget(id),'Graded pack exceeds +20%: '+id+' / '+width);
    graphicsPackBytes[width][id]={bytes,baseline:graphicsBaselineBytes[id]};
   }
  }
 }
+const reactionDirs=(await readdir(video)).filter(path=>/^media-reactions-v5c-[a-f0-9]{16}$/.test(path));
+assert.equal(reactionDirs.length,1,'Missing or duplicate signed v5c release');
+const reactionDir=join(video,reactionDirs[0]);
+const reactionBody=await readFile(join(reactionDir,'manifest.json'));
+assert.equal(reactionDirs[0],'media-reactions-v5c-'+createHash('sha256').update(reactionBody).digest('hex').slice(0,16));
+const reactions=JSON.parse(reactionBody);
+assert.deepEqual(Object.keys(reactions).sort(),[...portraits].sort());
+let reactionBytes=reactionBody.length;
+for(const id of portraits){
+  assert.deepEqual(Object.keys(reactions[id]),reactionKeys);
+  const items=Object.values(reactions[id]);
+  assert.deepEqual((await readdir(join(reactionDir,id))).sort(),items.map(clip=>clip.file).sort());
+  for(const clip of items){
+    const movie=await readFile(join(reactionDir,id,clip.file));
+    assert.equal(movie.length,clip.bytes);
+    assert.equal(createHash('sha256').update(movie).digest('hex'),clip.sha256);
+    reactionBytes+=movie.length;
+  }
+}
+assert.equal(await size(reactionDir),reactionBytes);
+assert(reactionBytes<=reactionPayloadCap,'V5c exceeds byte budget');
+assert(!(await readFile(join(video,'offline.js'),'utf8')).includes(reactionDirs[0]),'Optional reactions cannot enter installation cache');
 const bytes=await size(root), videoBytes=await size(video);
 assert(bytes<480_000_000,'Pages release exceeds the internal static budget');
-console.log(JSON.stringify({bytes,videoBytes,packBytes:counts,graphicsPackBytes,newLines:lines.size,newClips:portraits.length*30,selfies:selfieHashes.size,selfieBytes},null,2));
+console.log(JSON.stringify({bytes,videoBytes,reactionBytes,packBytes:counts,graphicsPackBytes,newLines:lines.size,newClips:portraits.length*30,selfies:selfieHashes.size,selfieBytes},null,2));
