@@ -6,7 +6,7 @@ import {BufferGeometry,Float32BufferAttribute,LinearSRGBColorSpace,Mesh,NoBlendi
  * camera samples, so the face/eyes do not pay for moving room triangles on
  * each portrait band or every video frame.
  */
-export function createHandheldRoomStage(renderer,portrait){
+export function createHandheldRoomStage(renderer,portrait,{compact=false}={}){
  const scene=new Scene(),size=new Vector2(),otherSize=new Vector2();
  const previous=new Vector3(Infinity,Infinity,Infinity),lastRotation=new Quaternion();
  const buffer=new WebGLRenderTarget(1,1,{depthBuffer:true,stencilBuffer:false,
@@ -61,7 +61,7 @@ export function createHandheldRoomStage(renderer,portrait){
    sample(camera,now,live){
      if(!wall)return;
      renderer.getSize(size);
-     const scale=.38;
+     const scale=compact?.30:.38;
      otherSize.set(Math.max(28,Math.round(size.x*scale)),Math.max(28,Math.round(size.y*scale)));
      const resized=otherSize.x!==buffer.width||otherSize.y!==buffer.height;
      if(resized){
@@ -70,9 +70,10 @@ export function createHandheldRoomStage(renderer,portrait){
      }
      // Subpixel drift while listening won't move the soft plate visibly.
      // Keep the original tracking during intentional pans and room tours.
-     const moved=previous.distanceToSquared(camera.position)>(live?.000007:.000045)||
-       1-Math.abs(lastRotation.dot(camera.quaternion))>(live?.000005:.000025)||fov!==camera.fov;
-     if(resized||last===-Infinity||(moved&&now-last>=(live?1000/28:1000/12))){
+     const moved=previous.distanceToSquared(camera.position)>(live?.000007:compact?.0016:.000045)||
+       1-Math.abs(lastRotation.dot(camera.quaternion))>(live?.000005:compact?.00015:.000025)||
+       Math.abs(fov-camera.fov)>(!live&&compact?.35:.000001);
+     if(resized||last===-Infinity||(moved&&now-last>=(live?1000/(compact?20:28):1000/(compact?6:12)))){
        const from=renderer.getRenderTarget();
        try{
          renderer.setRenderTarget(buffer);

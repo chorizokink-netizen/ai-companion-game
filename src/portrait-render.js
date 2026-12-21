@@ -3,7 +3,6 @@ import {Mesh,NoBlending,OrthographicCamera,PlaneGeometry,Scene,ShaderMaterial,Ve
 export const BODY_DPR=1;
 export const FACE_DPRS=Object.freeze([1,1.25,1.5,1.75,2]);
 export const FOCUS=.63;
-const COMPACT_DPRS=Object.freeze([.75,.875,...FACE_DPRS]);
 const SE_FALLBACK_PIXELS=320*568,SE_FALLBACK_DPR=1.25;
 
 // Use the 1st-generation SE viewport budget for larger iPhone fallback
@@ -11,7 +10,7 @@ const SE_FALLBACK_PIXELS=320*568,SE_FALLBACK_DPR=1.25;
 // target later in the fallback and erase the memory saved at transition.
 export function iphoneFallbackDPR(ratio,width,height){
  const area=width*height,tier=Math.min(ratio,SE_FALLBACK_DPR);
- return area>SE_FALLBACK_PIXELS&&tier>=1?Math.max(1,tier*Math.sqrt(SE_FALLBACK_PIXELS/area)):tier;
+ return area>SE_FALLBACK_PIXELS?Math.max(1,tier*Math.sqrt(SE_FALLBACK_PIXELS/area)):tier;
 }
 
 // The width and height are CSS pixels. Both cameras share the original
@@ -28,7 +27,7 @@ export function compactPortraitViewport(width,height) {
 }
 
 export function portraitBudget({compact=false}={}) {
- const tiers=compact?COMPACT_DPRS:FACE_DPRS;
+ const tiers=FACE_DPRS;
  // Compact calls start at crisp CSS density and only allocate a larger
  // split target after sustained headroom, not immediately after first paint.
  let tier=tiers.indexOf(compact?1:1.5),since,last,frames=0,fastWindows=0;
@@ -140,7 +139,7 @@ export function createPortraitRender(renderer,camera,options={}){
    }
    // Slow devices at native CSS resolution benefit most from skipping the
    // full-screen post-process. Keep the model's real materials and scene light.
-   if(directAtMinimum&&deviceRatio<=1&&!profile){draw();return true;}
+   if(directAtMinimum&&deviceRatio===1&&!profile){draw();return true;}
    if(bandsActive)camera.setViewOffset(width,height,0,0,width,config.y);
    renderer.setRenderTarget(upper);
    step('avatar',draw);

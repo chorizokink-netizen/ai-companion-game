@@ -642,7 +642,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        head.renderer.setClearAlpha(0);
        applyRoomLight.current(latestRoomLight.current);
        head.renderer.shadowMap.enabled=false;
-       if(handheld)roomStage=createHandheldRoomStage(head.renderer,head.scene);
+       if(handheld)roomStage=createHandheldRoomStage(head.renderer,head.scene,{compact:compactScene});
        const renderHead=head.render.bind(head);
        const draw=()=>{roomStage?.useBand(head.camera);renderHead();};
        fxaa=createPortraitRender(head.renderer,head.camera,{split:settings.split!==false,aa:settings.aa!==false,profile:settings.sync===true,directAtMinimum:usesRocketbox});

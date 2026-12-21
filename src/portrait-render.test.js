@@ -44,17 +44,15 @@ test('iPhone Video→3D fallback limits larger render textures to the SE budget 
  }
 });
 
-test('Only compact Rocketbox can adapt below CSS density after repeated misses',()=>{
+test('Compact Rocketbox never undersamples the face, even after repeated slow windows',()=>{
  assert(compactPortraitViewport(320,568));
  assert(compactPortraitViewport(568,320));
  assert(!compactPortraitViewport(390,844));
  assert(!compactPortraitViewport(0,0));
  const b=portraitBudget({compact:true});
  assert.equal(b.ratio,1);
- for(let t=0;t<=10000;t+=40)b.frame(t);
- assert.equal(b.ratio,.75);
- assert.equal(iphoneFallbackDPR(.875,320,568),.875);
- assert.equal(iphoneFallbackDPR(.875,320,600),.875);
+ for(let t=0;t<=10000;t+=40)assert.equal(b.frame(t),false);
+ assert.equal(b.ratio,1);
  for(let t=10016;t<=14400;t+=16)b.frame(t);
- assert.equal(b.ratio,.875);
+ assert.equal(b.ratio,1.25);
 });

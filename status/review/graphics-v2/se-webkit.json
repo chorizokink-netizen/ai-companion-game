@@ -11,27 +11,27 @@
       "time": "day",
       "build": "after",
       "room": "mira-kitchen",
-      "fps": 40.09226713532513,
+      "fps": 39.88445728252417,
       "bucket": [
         {
-          "elapsedMs": 3001.0000000000036,
-          "frames": 122
+          "elapsedMs": 3000,
+          "frames": 113
         },
         {
-          "elapsedMs": 5999,
-          "frames": 243
+          "elapsedMs": 6000,
+          "frames": 233
         },
         {
-          "elapsedMs": 9104,
-          "frames": 365
+          "elapsedMs": 9001,
+          "frames": 359
         }
       ],
       "filter": "blur(4px) brightness(1) sepia(0)",
       "faceFilter": "none",
       "render": {
-        "fps": 42.71844660194205,
+        "fps": 44.92187500000032,
         "dpr": 1,
-        "renderMs": 5.1818181818190086
+        "renderMs": 5.478260869565376
       },
       "backingSize": [
         320,
@@ -51,31 +51,31 @@
       "time": "evening",
       "build": "after",
       "room": "mira-kitchen",
-      "fps": 32.75230376373931,
+      "fps": 39.20915250472065,
       "bucket": [
         {
-          "elapsedMs": 3038,
-          "frames": 117
+          "elapsedMs": 2999,
+          "frames": 121
         },
         {
           "elapsedMs": 6000,
-          "frames": 187
+          "frames": 244
         },
         {
-          "elapsedMs": 9007,
-          "frames": 295
+          "elapsedMs": 9003,
+          "frames": 353
         }
       ],
       "filter": "blur(4px) brightness(0.96) sepia(0.14)",
       "faceFilter": "none",
       "render": {
-        "fps": 27.77777777777778,
-        "dpr": 0.75,
-        "renderMs": 6.571428571428052
+        "fps": 37.773359840954,
+        "dpr": 1,
+        "renderMs": 5.684210526315598
       },
       "backingSize": [
-        240,
-        426
+        320,
+        568
       ],
       "cssSize": [
         320,
@@ -91,27 +91,27 @@
       "time": "day",
       "build": "after",
       "room": "marko-loggia",
-      "fps": 38.555555555555564,
+      "fps": 44.55555555555556,
       "bucket": [
         {
-          "elapsedMs": 3005.999999999998,
-          "frames": 107
+          "elapsedMs": 3001,
+          "frames": 140
         },
         {
-          "elapsedMs": 5999.999999999998,
-          "frames": 230
+          "elapsedMs": 6004,
+          "frames": 277
         },
         {
-          "elapsedMs": 8999.999999999998,
-          "frames": 347
+          "elapsedMs": 9000,
+          "frames": 401
         }
       ],
       "filter": "blur(4px) brightness(1) sepia(0)",
       "faceFilter": "none",
       "render": {
-        "fps": 40,
+        "fps": 43.56435643564357,
         "dpr": 1,
-        "renderMs": 6.05
+        "renderMs": 4.863636363636033
       },
       "backingSize": [
         320,
@@ -131,31 +131,31 @@
       "time": "evening",
       "build": "after",
       "room": "marko-loggia",
-      "fps": 33.533200088829666,
+      "fps": 31.333333333333332,
       "bucket": [
         {
-          "elapsedMs": 3001,
-          "frames": 106
+          "elapsedMs": 3000,
+          "frames": 98
         },
         {
-          "elapsedMs": 6001,
-          "frames": 205
+          "elapsedMs": 6001.000000000004,
+          "frames": 199
         },
         {
-          "elapsedMs": 9006,
-          "frames": 302
+          "elapsedMs": 9000,
+          "frames": 282
         }
       ],
       "filter": "blur(4px) brightness(0.96) sepia(0.14)",
       "faceFilter": "none",
       "render": {
-        "fps": 29.95008319467554,
-        "dpr": 0.875,
-        "renderMs": 9.111111111111313
+        "fps": 24,
+        "dpr": 1,
+        "renderMs": 8.249999999999696
       },
       "backingSize": [
-        280,
-        497
+        320,
+        568
       ],
       "cssSize": [
         320,
