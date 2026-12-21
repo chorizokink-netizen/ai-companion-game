@@ -32,14 +32,14 @@ export async function stageReactionsV5c(output){
       // Preserve the approved full-scene night lighting. A single silent
       // 540p rendition uses the existing bounded decoder on both profiles.
       await run('ffmpeg',['-hide_banner','-loglevel','error','-nostdin','-y','-threads','1','-i',row.reviewSource,
-        '-map','0:v:0','-an','-filter_threads','1','-vf','scale=540:960:flags=lanczos',
+        '-map','0:v:0','-an','-filter_threads','1','-vf','scale=540:960:flags=lanczos:in_color_matrix=bt601:out_color_matrix=bt709,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709',
         '-c:v','libx264','-preset','medium','-crf',night?'24':'25','-maxrate',limit+'k','-bufsize','90k',
         '-x264-params','keyint=125:min-keyint=25:scenecut=0','-pix_fmt','yuv420p','-threads','1',
         '-fps_mode','passthrough','-movflags','+faststart',dst]);
-      const {stdout}=await run('ffprobe',['-v','error','-show_entries','stream=codec_name,codec_type,width,height,avg_frame_rate,duration','-of','json',dst]);
+      const {stdout}=await run('ffprobe',['-v','error','-show_entries','stream=codec_name,codec_type,width,height,avg_frame_rate,duration,color_space','-of','json',dst]);
       const [video,...extra]=JSON.parse(stdout).streams;
       const bytes=await readFile(dst);
-      if(extra.length||video?.codec_name!=='h264'||video.width!==540||video.height!==960||video.avg_frame_rate!=='25/1'||
+      if(extra.length||video?.codec_name!=='h264'||video.width!==540||video.height!==960||video.avg_frame_rate!=='25/1'||video.color_space!=='bt709'||
         Math.abs(Number(video.duration)*1000-row.durationMs)>1||bytes.length>385_000)throw Error('Invalid staged v5c '+id+'/'+key);
       portraits[id][key]={file:row.file,bytes:bytes.length,sha256:hash(bytes),durationMs:row.durationMs};
     }

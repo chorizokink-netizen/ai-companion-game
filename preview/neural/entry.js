@@ -514,7 +514,10 @@ function visualCurrent(s){
 }
 function stopV5c(s){
   const state=s.v5c;
-  if(state){s.v5c=null;state.close();}
+  if(state){
+    s.v5c=null;state.close();
+    if(session===s)$('call').dataset.lightClip='';
+  }
 }
 function settleVisuals(s,key){
   if(session!==s)return;
@@ -774,7 +777,7 @@ function choose(id){
       if(game.enabled)game.send('first-frame');
     }
     $('call').dataset.clip=clip.id==='nightListen'?'listen':clip.id;
-    $('call').dataset.lightClip=clip.id==='nightListen'?'nightListen':'';
+    $('call').dataset.lightClip=clip.id==='nightListen'||clip.id==='nightSmile'?clip.id:'';
     $('call').dataset.motionSource=clip.source??'inal';
     s.markFirstFrame();
     if(clip.id==='listen')s.markListeningFrame();
