@@ -22,7 +22,7 @@ import {isNightCall} from '../../src/night-call.js';
 import {captionsOn,isCallMuted,readCallOutput,saveCallOutput} from '../../src/call-experience.js';
 import {embeddedGame} from './game-embed.js';
 import {speechTag} from '../../src/ai/companion.js';
-import {installRealCallControls} from './real-call-controls.js';
+import {installRealCallControls,installMicRecovery} from './real-call-controls.js';
 import {readVideoHandheld,videoHandheldKey,videoSelfieMaxBytes} from '../../src/call-video-handheld.js';
 import {continuitySelfieFiles,orderedContinuitySelfies} from '../../src/call-selfie-continuity.js';
 import {callVideoStorage} from '../../src/call-video-mode.js';
@@ -33,6 +33,10 @@ const base=new URL('./',location.href);
 const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
 const game=embeddedGame();
 const realCopy=game.real?installRealCallControls(game.lang):null;
+const recoverMic=game.real?installMicRecovery({lang:game.lang,
+  retry:()=>{const s=session;if(s&&!s.micSuspensions.size)s.mic.start();},
+  end:()=>$('end').click(),
+}):null;
 const names=id=>(id.startsWith('mira')?'Міра':'Марко')+(game.enabled?'':' '+id.at(-1));
 const poster=id=>new URL('portraits/'+id+'.webp',base).href;
 const storageKey='tykho-preview:neural-media-graded-r5:'+base.pathname;
@@ -48,6 +52,7 @@ const ntext=text=>text.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu,' ').t
 const micLabels={off:'Мікрофон вимкнено',starting:'Браузер запитує доступ до мікрофона…',listening:'Мікрофон увімкнено · українська',denied:'Немає доступу до мікрофона. Дозволь його в браузері або натисни «Написати».',unsupported:'Цей браузер не підтримує голосове розпізнавання. Натисни «Написати».',unavailable:'Голосове розпізнавання недоступне. Спробуй ще раз або натисни «Написати».'};
 function micState(state){
   $('call').dataset.mic=state;
+  if($('call').dataset.screen==='active'||state==='off')recoverMic?.(state);
   $('mic-state').textContent=micLabels[state];
   const on=state==='listening'||state==='starting';
   $('mic').setAttribute('aria-pressed',String(on));
@@ -783,19 +788,29 @@ async function gameOpeningLoop(s){
 $('answer').onclick=()=>{
   const s=session;if(!s)return;
   s.ring?.();primeVoiceContext();s.answeredAt=performance.now();
-  if(game.real)game.send('answered');
+  if(game.real){s.opening=true;game.send('answered');}
   setScreen('active');status(s.cached?packStatus(s.data):'Офлайн-кліпи');
   if(s.micSuspensions.size)s.resumeMic=true;else s.mic.start();
   void s.ready.then(async()=>{
     if(session!==s||!s.data||!await gameOpeningLoop(s)||session!==s)return;
-    void speak(s,s.dialogue.greeting(s.night));
+    if(game.real){
+      // Answer opens the microphone synchronously; preserve one final turn
+      // while the first verified video is still loading. Never echo the greeting.
+      if(!s.openingWords)await speak(s,s.dialogue.greeting(s.night));
+      if(session!==s)return;
+      s.opening=false;
+      const first=s.openingWords;delete s.openingWords;
+      if(first&&!s.micSuspensions.size)void reply(s,first);
+    }else void speak(s,s.dialogue.greeting(s.night));
     // Keep the first visible clip ahead of the optional model download.
     if(game.lang==='uk'&&!preferSystemVoice())void preparePreviewVoice(base,s.abort.signal).then(ready=>{if(ready&&session===s)$('call').dataset.voiceCache='ready';},()=>{});
   });
   void startPeer(s);
 };
 async function reply(s,text){
-  if(session!==s||!s?.data||!text||s.playing||s.photoBusy)return;
+  if(session!==s||!text||s.playing||s.photoBusy)return;
+  if(game.real&&s.opening){s.openingWords??=text.slice(0,160);return;}
+  if(!s?.data)return;
   s.lastInputAt=performance.now();
   caption('');
   if(!game.real&&!s.dialogue.check(text)&&photos.handles(text)){

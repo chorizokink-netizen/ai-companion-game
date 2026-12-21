@@ -10,6 +10,9 @@ strict(base && outArg && ['iphone','iphone-se','android','android-os'].includes(
 const out = resolve(outArg);
 await mkdir(out, { recursive: true });
 const onDevice = profile === 'android-os';
+const fault=process.env.REAL_CALL_FAULT??'';
+strict(['','permission','early'].includes(fault),'Unknown fault');
+strict(!fault||(!onDevice&&process.env.REAL_CALL_FACE==='mira-1'),'Fault cases use the single desktop-driven Mira 1 fixture');
 const iphone = profile.startsWith('iphone');
 const device = iphone ? devices[profile === 'iphone' ? 'iPhone 13' : 'iPhone SE'] : devices['Pixel 7'];
 const engine = iphone ? webkit : chromium;
@@ -53,10 +56,16 @@ try {
     const path=resolve(out,`${profile}-${name}.png`);
     if(onDevice)await androidDevice.screenshot({path});else await page.screenshot({path,timeout:5000});
   };
+  let releaseManifest;
   try {
+   const pendingManifest=new Promise(resolve=>{ releaseManifest=resolve; });
+   if(fault==='early')await page.route('**/neural-packs/v4/*/manifest.json',async route=>{
+     await pendingManifest;
+     await route.continue().catch(()=>{});
+   });
    // Clear the browser's preceding fixture if reusing the default CDP context.
    if(onDevice) await ctx.clearCookies();
-   await page.addInitScript(({face,gender,goal})=>{
+   await page.addInitScript(({face,gender,goal,fault})=>{
     Date.prototype.getHours=()=>12;
     if(window.parent===window){
       localStorage.setItem('tykho:age','true');
@@ -69,7 +78,10 @@ try {
     const qa=window.realCallQA={mic:null,starts:0,aborts:0,inputAt:null,pcm:[],unexpectedTts:[],frames:[]};
     class RecognitionFixture {
       index=0;
-      start(){qa.starts++;qa.mic=this;queueMicrotask(()=>this.onstart?.());}
+      start(){qa.starts++;qa.mic=this;queueMicrotask(()=>{
+        if(fault==='permission'&&qa.starts===1)this.onerror?.({error:'not-allowed'});
+        else this.onstart?.();
+      });}
       abort(){qa.aborts++;if(qa.mic===this)qa.mic=null;}
       say(transcript){
         if(!this.onresult)throw new Error('Production recognizer is not listening');
@@ -109,7 +121,7 @@ try {
       const sampleNow=sample();
       if(sampleNow?.clip===goal&&sampleNow.t>=0&&qa.frames.length<200)qa.frames.push(sampleNow);
     },45);
-   },{face,gender,goal});
+   },{face,gender,goal,fault});
    page.on('pageerror', e=>errors.push(String(e)));
    page.on('response',resp=>{
     if(!resp.ok())return;
@@ -132,6 +144,15 @@ try {
    await shot('01-incoming');
    await frame.locator('#answer').tap();
    await expect(call).toHaveAttribute('data-screen','active',{timeout:20000});
+   if(fault==='permission'){
+     const recovery=frame.locator('#mic-recovery');
+     await expect(recovery).toBeVisible();
+     await expect(call).toHaveAttribute('data-mic','denied');
+     await recovery.getByRole('button',{name:'Спробувати знову'}).tap();
+     await expect(recovery).toBeHidden();
+     await expect(call).toHaveAttribute('data-mic','listening');
+     steps.microphoneRecovery=true;
+   }
    await expect(frame.locator('#mute')).toBeVisible();
    await expect(frame.locator('#end')).toBeVisible();
    await expect(call.locator('button:visible')).toHaveCount(2);
@@ -147,11 +168,22 @@ try {
       await expect(call).toHaveAttribute('data-clip','listen',{timeout:18000});
       await expect(call).toHaveAttribute('data-mic','listening');
    };
-   await listen();
-   await shot('02-answered');
-   // The app intentionally guards against the companion hearing its own greeting.
-   await page.waitForTimeout(1000);
-   await call.evaluate((_,words)=>window.realCallQA.mic.say(words),phrase);
+   if(fault==='early'){
+     await expect(call).toHaveAttribute('data-mic','listening');
+     await shot('02-answered');
+     await call.evaluate((_,words)=>window.realCallQA.mic.say(words),phrase);
+     // Keep the manifest blocked longer than the recognizer's quiet window.
+     await page.waitForTimeout(900);
+     await expect(call).not.toHaveAttribute('data-clip','listen');
+     releaseManifest();
+     steps.earlyFinal=true;
+   }else{
+     await listen();
+     await shot('02-answered');
+     // The app intentionally guards against the companion hearing its own greeting.
+     await page.waitForTimeout(1000);
+     await call.evaluate((_,words)=>window.realCallQA.mic.say(words),phrase);
+   }
    await expect(call).toHaveAttribute('data-clip',goal,{timeout:9000});
    await expect(call).toHaveAttribute('data-speech-revision','v3');
    await shot('03-speaking-a');
@@ -213,6 +245,6 @@ try {
    rows.push({face,steps,viewport:fit,goal,picture:{width:state.frames[0].w,height:state.frames[0].h,firstTime:timestamps[0],lastTime:timestamps.at(-1),samples:timestamps.length,renderer:state.frames[0].renderer},pcm:pcm[0],video:videoHash,audio:audioHash,verifiedSource:dir});
    await writeFile(resolve(out,`${profile}.json`),JSON.stringify({...notes,results:rows},null,2)+'\n');
    console.log(JSON.stringify({profile,face,steps,nonzeroPCM:pcm[0].nonzero,pixels:[state.frames[0].w,state.frames[0].h]}));
-  } finally { await page.close(); if(!onDevice)await ctx.close(); }
+  } finally { releaseManifest?.(); await page.close(); if(!onDevice)await ctx.close(); }
  }
 } finally { if(onDevice){await androidContext.close();await androidDevice.close();}else await browser.close(); }

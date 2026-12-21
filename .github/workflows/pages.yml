@@ -67,6 +67,22 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
           GALLIUM_DRIVER: llvmpipe
           LP_NUM_THREADS: '4'
+      - name: Verify the default call and two microphone startup regressions
+        run: |
+          REVIEW_PORT=8721 node scripts/review-server.mjs &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          url=http://127.0.0.1:8721/ai-companion-game/
+          for attempt in {1..20}; do curl -fsS "$url" -o /dev/null && break; sleep 1; done
+          curl -fsS "$url" -o /dev/null
+          node scripts/review-real-call.mjs "$url" artifacts/real-call-webkit/default iphone
+          for fault in permission early; do
+            REAL_CALL_FACE=mira-1 REAL_CALL_FAULT="$fault" node scripts/review-real-call.mjs "$url" "artifacts/real-call-webkit/$fault" iphone
+          done
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GALLIUM_DRIVER: llvmpipe
+          LP_NUM_THREADS: '4'
       - name: Check browser-only call fallback and memory
         run: node scripts/review-call-brain.mjs
         env:
@@ -100,6 +116,7 @@ jobs:
           name: webkit-iphone13-smoke
           path: |
             artifacts/iphone13-smoke.png
+            artifacts/real-call-webkit/
             artifacts/fps-iphone-*.json
           if-no-files-found: warn
       - name: Upload video mode screenshot evidence
