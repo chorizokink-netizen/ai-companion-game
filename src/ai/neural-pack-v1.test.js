@@ -181,3 +181,18 @@ test('accepts 540×960 only with the explicit builder-verified mobile v4 variant
  assert.throws(()=>readNeuralManifest({...mobile,width:720},'mira-1',path,4,0,'mobile-540'));
  assert.throws(()=>readNeuralManifest(data(),'mira-1',path,1,0,'mobile-540'));
 });
+
+test('checked graded 720×1280 pairs require a valid hashed AAC sidecar',()=>{
+ const hd=extendedData();
+ const sha256='d'.repeat(64);
+ const audio={bytes:2048,sha256};
+ const paired={...hd,phrases:hd.phrases.map(reply=>({...reply,audio}))};
+ const pack=readNeuralManifest(paired,'mira-1',path,4,0,'mobile-720');
+ assert.equal(pack.width,720);
+ assert.equal(pack.height,1280);
+ assert.deepEqual(pack.phrases[0].audio,{...audio,type:'audio/mp4',url:new URL(pack.phrases[0].file.replace(/\.mp4$/,'.m4a'),path).href});
+ assert.throws(()=>readNeuralManifest(hd,'mira-1',path,4,0,'mobile-720'),/Bad neural audio/);
+ assert.throws(()=>readNeuralManifest({...paired,height:960},'mira-1',path,4,0,'mobile-720'),/Bad neural manifest/);
+ assert.throws(()=>readNeuralManifest({...paired,phrases:paired.phrases.map(reply=>({...reply,audio:{bytes:100,sha256}}))},
+   'mira-1',path,4,0,'mobile-720'),/Bad neural audio/);
+});

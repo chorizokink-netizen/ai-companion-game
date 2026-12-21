@@ -26,6 +26,7 @@ import {createCallEmotions,expressionChannels,EXPRESSION_LIMIT,JOY_LIMIT,refineR
 import {createCallMocap} from './call-mocap.js';
 import {bindHairInertia,createCallLifeRig,REPLY_INHALE_MS} from './call-alive-details.js';
 import {refineRocketboxHair} from './rocketbox-hair.js';
+import {createRocketboxLightVectors,rocketboxRoomLight,shadeRocketboxPortrait} from './rocketbox-lighting.js';
 import {refineRocketboxFaceDetail} from './rocketbox-face-detail.js';
 import {applyPhoneOptics,blendPhoneMeter,createPhoneLens,phoneMeter,PHONE_DIAGONAL_FOV} from './call-phone-camera.js';
 import {createHandheldCamera,createHandheldStory,handheldRoom} from './call-handheld.js';
@@ -533,13 +534,15 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        const keyBase=new Color(),fillBase=new Color();
        let meterAt, meterRoom;
        const vertexLights=createPortraitLight(head.lightAmbient,head.lightDirect,roomLight.rim);
+       const rocketboxLights=usesRocketbox?createRocketboxLightVectors(vertexLights):null;
        const faceDaylight={value:roomLight.daylight};
-       applyRoomLight.current=({lighting,exposure,rim,daylight})=>{
+       applyRoomLight.current=profile=>{
+         const {lighting,exposure,rim,daylight}=usesRocketbox?rocketboxRoomLight(profile):profile;
          meterRoom={exposure,rim,daylight,sourceX:Math.sin(lighting.lightDirectTheta)};
          faceDaylight.value=daylight;
          head.setLighting(lighting);
          head.renderer.toneMappingExposure=exposure;
-         vertexLights.update(rim);
+         vertexLights.update(rim);rocketboxLights?.updatePortraitFill();
          keyBase.copy(head.lightDirect.color);fillBase.copy(head.lightAmbient.color);
        };
        applyRoomLight.current(latestRoomLight.current);
@@ -579,6 +582,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
                refineRocketboxSmile(mesh,gender);
                refineRocketboxFaceDetail(mesh,{gender,keyDirection:vertexLights.keyDir,keyColor:vertexLights.key,daylight:faceDaylight});
                refineRocketboxHair(mesh,gender);
+               shadeRocketboxPortrait(mesh.material,rocketboxLights);
                if(animateDetails)bindHairInertia(mesh,hairInertia,gender==='male');
                if(phone)applyPhoneOptics(mesh.material,lensAspect);
                if(original?.name==='Rocketbox_Cloth'&&original.map){
@@ -831,6 +835,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
                roomKeyDirection.set(walkLight[0]-phoneState.x,walkLight[1]-eyeCenter.y-phoneState.y,walkLight[2]-phoneState.z).normalize();
                vertexLights.keyDir.lerp(roomKeyDirection,windowLight*.47).normalize();
              }
+             rocketboxLights?.updatePortraitFill();
            }
          }
          const renderScene=()=>fxaa.draw(draw,head.scene);

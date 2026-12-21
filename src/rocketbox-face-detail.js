@@ -57,7 +57,7 @@ export function refineRocketboxFaceDetail(mesh,{gender,keyDirection=fallbackDire
       vec2 rbSymUv=vec2(abs(rbUV.x-.5),rbUV.y);
       float rbCheek=rbFaceOval(rbSymUv,vec2(.101,.354),vec2(.085,.071));
       float rbBlush=(rbCheek*.24+rbEars*.29)*rbSkin;
-      diffuseColor.rgb*=mix(vec3(1.0),vec3(1.042,.907,.912),rbBlush);
+      diffuseColor.rgb*=mix(vec3(1.0),vec3(1.031,.935,.928),rbBlush);
       diffuseColor.rgb*=1.0-.019*rbSkin*rbFacePores(rbUV);
       // The collar is a separate material. Fade out above it rather than
       // painting any change into the shoulders/clothes or creating a hard strip.
@@ -73,7 +73,7 @@ export function refineRocketboxFaceDetail(mesh,{gender,keyDirection=fallbackDire
         rbSclera);
       diffuseColor.rgb*=1.0-.12*rbEye*rbUpperLid;`)
     .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-      roughnessFactor=mix(roughnessFactor,.80,rbSkin*.89);
+      roughnessFactor=mix(roughnessFactor,.83,rbSkin*.88);
       roughnessFactor=mix(roughnessFactor,.36,rbEye);`)
     .replace('vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;',`
       vec3 rbKeyDirection=normalize(mat3(viewMatrix)*rbFaceKeyDirection);
@@ -81,7 +81,7 @@ export function refineRocketboxFaceDetail(mesh,{gender,keyDirection=fallbackDire
       float rbNdotL=dot(nonPerturbedNormal,rbKeyDirection);
       float rbWrap=clamp((rbNdotL+.30)/1.30,0.0,1.0)-max(rbNdotL,0.0);
       totalDiffuse+=diffuseColor.rgb*rbSkin*rbWrap*vec3(.125,.059,.044);
-      totalSpecular*=1.0-.38*rbSkin;
+      totalSpecular*=1.0-.44*rbSkin;
       vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;
       if(rbEye>.5){
         // Reflect the room key in the cornea's geometric surface. The daylight
@@ -100,7 +100,7 @@ export function refineRocketboxFaceDetail(mesh,{gender,keyDirection=fallbackDire
         outgoingLight+=rbReflect*rbFacing*mix(rbLamp,rbWindow,rbFaceDaylight)*(.21-.055*rbUpperLid);
       }`);
  };
- material.customProgramCacheKey=()=>cacheKey+'|rocketbox-face-detail-v1';
+ material.customProgramCacheKey=()=>cacheKey+'|rocketbox-face-detail-v2';
  material.needsUpdate=true;
  return true;
 }

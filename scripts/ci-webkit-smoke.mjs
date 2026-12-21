@@ -49,4 +49,35 @@ try{
  await expect(active).toBeVisible({timeout:3000});
  expect(errors).toEqual([]);
  console.log('iPhone 13: age gate, once-only avatar, automatic first greeting, two demo replies, hang-up, direct reload; no JavaScript errors');
+ // Legacy WebGL can expose ASTC without a profile query. This must render
+ // the real model rather than showing the static recovery image.
+ const legacy=await browser.newPage({...devices['iPhone SE'],locale:'uk-UA',timezoneId:'UTC'});
+ try{
+  await legacy.addInitScript(()=>{
+   Date.prototype.getHours=()=>12;
+   window.__legacyAstcRequests=0;
+   for(const cls of [window.WebGLRenderingContext,window.WebGL2RenderingContext]){
+    const proto=cls?.prototype;
+    if(!proto||!Object.hasOwn(proto,'getExtension'))continue;
+    const get=proto.getExtension;
+    proto.getExtension=function(name){
+     if(name.toLowerCase()!=='webgl_compressed_texture_astc')return get.call(this,name);
+     window.__legacyAstcRequests++;
+     // The actual driver need not expose ASTC in a software CI renderer.
+     return {};
+    };
+   }
+  });
+  const errors=[];
+  legacy.on('pageerror',error=>errors.push(String(error)));
+  expect((await legacy.goto(url,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
+  await legacy.getByRole('button',{name:'Мені є 18',exact:true}).tap();
+  await legacy.getByRole('button',{name:'Міра',exact:true}).tap();
+  await expect(legacy.locator('main[data-call-screen=active] .companion-canvas[data-avatar-ready=true] canvas')).toBeVisible({timeout:20000});
+  expect(await legacy.evaluate(()=>window.__legacyAstcRequests)).toBeGreaterThan(0);
+  await expect(legacy.getByText('Модель Rocketbox поки недоступна',{exact:true})).toHaveCount(0);
+  expect(errors).toEqual([]);
+  console.log('iPhone SE: Mira rendered with legacy ASTC capability report');
+ }finally{await legacy.close();}
+
 }finally{await browser?.close();server?.kill()}

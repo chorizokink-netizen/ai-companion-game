@@ -7,6 +7,7 @@ import {promisify} from 'node:util';
 import {buildVideoSelfies} from './build-video-selfies.mjs';
 import {planVerifiedV3Speech} from './stage-verified-v3-speech.mjs';
 import {stageMobile540} from './stage-mobile-540.mjs';
+import {stageGraphics} from './stage-video-graphics-v1.mjs';
 const exec=promisify(execFile), digest=data=>createHash('sha256').update(data).digest('hex');
 const output=resolve(process.argv[2]??'dist/video-mode');
 await mkdir(join(output,'portraits'),{recursive:true});
@@ -95,9 +96,20 @@ for(const {manifest,clips,dir,id} of packs){
 }
 }
 const speechV3=await planVerifiedV3Speech(output);
-const mobile540=process.env.NEURAL_MOBILE_540!=='0'?await stageMobile540(output,speechV3):null;
+const grade=process.env.NEURAL_GRAPHICS_V1!=='0';
+const mobile540=process.env.NEURAL_MOBILE_540!=='0'?
+  (grade?await stageGraphics(output,speechV3,540):await stageMobile540(output,speechV3)):null;
+const mobile720=grade?await stageGraphics(output,speechV3,720):null;
+if(mobile720){
+  // Match the incoming poster to the corrected listening frame.
+  for(const id of ids){
+    const dir=join(output,mobile720.path,'neural-packs','v4',id);
+    const authored=JSON.parse(await readFile(join(dir,'manifest.json'),'utf8')).assets.listen;
+    await media('-i',join(dir,authored.file),'-frames:v','1','-vf','scale=360:640','-c:v','libwebp','-quality','85',join(output,'portraits',id+'.webp'));
+  }
+}
 await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,
-  define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540)},outfile:join(output,'preview.js')});
+  define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540),'__MOBILE_720_RELEASE__':JSON.stringify(mobile720)},outfile:join(output,'preview.js')});
 await buildVideoSelfies(output,ids);
 const hash=createHash('sha256');
 for(const name of shell)hash.update(await readFile(join(output,name)));
