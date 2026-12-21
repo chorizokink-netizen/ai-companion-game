@@ -15,7 +15,9 @@ const prior=process.env.V5C_PHASE==='before';
 const proofOnly=process.env.V5C_CAPTURE!=='1';
 const prefix='/ai-companion-game/';
 const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.mp4':'video/mp4','.m4a':'audio/mp4','.wasm':'application/wasm','.wav':'audio/wav'};
-let wire=[];
+const wire=[];
+const soak=Number(process.env.V5C_SOAK_SECONDS??0);
+let nextSend=0;
 const server=http.createServer(async(req,res)=>{
   try{
     const url=new URL(req.url,'http://127.0.0.1');
@@ -28,12 +30,26 @@ const server=http.createServer(async(req,res)=>{
     const from=range?Number(range[1]):0,to=range&&range[2]?Math.min(size-1,Number(range[2])):size-1;
     if(from>to){res.writeHead(416).end();return;}
     const type=types[path.extname(file)]??'application/octet-stream';
+    if(soak)await wait(70);
+    if(res.destroyed)return;
     res.writeHead(range?206:200,{'content-type':type,'accept-ranges':'bytes','content-length':to-from+1,
       ...range?{'content-range':`bytes ${from}-${to}/${size}`}:{}});
     if(req.method==='HEAD'){res.end();return;}
-    const stream=createReadStream(file,{start:from,end:to});
-    if(suffix.includes('/media-reactions-v5c-'))stream.on('data',data=>wire.push({suffix,bytes:data.length}));
-    res.on('close',()=>stream.destroy());stream.pipe(res);
+    const stream=createReadStream(file,{start:from,end:to,highWaterMark:16_384});
+    res.on('close',()=>stream.destroy());
+    if(!soak){
+      if(suffix.includes('/media-reactions-v5c-'))stream.on('data',data=>wire.push({suffix,bytes:data.length}));
+      stream.pipe(res);
+    }else{
+      for await(const packet of stream){
+        nextSend=Math.max(nextSend,performance.now())+packet.length/1500;
+        await wait(Math.max(0,nextSend-performance.now()));
+        if(res.destroyed)break;
+        if(suffix.includes('/media-reactions-v5c-'))wire.push({suffix,bytes:packet.length});
+        if(!res.write(packet))await new Promise(r=>{const done=()=>{res.off('close',done);res.off('drain',done);r();};res.once('close',done);res.once('drain',done);});
+      }
+      if(!res.destroyed)res.end();
+    }
   }catch{if(!res.headersSent)res.writeHead(404).end();else res.end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -149,6 +165,8 @@ try{
       await submit(str);
       await expect.poll(async()=>(await seen()).slice(old),{timeout:12_000}).toEqual([key]);
       await expect(call).toHaveAttribute('data-clip',key,{timeout:5000});
+      const actual=await f.locator('.film[data-front=true]').first().evaluate(v=>v.videoWidth);
+      expect(actual).toBe(device==='iPhone SE'?540:720);
       if(record&&!proofOnly)await motion(page,slug+'-'+key,async()=>{await expect(call).toHaveAttribute('data-clip','listen',{timeout:12_000});});
       else await expect(call).toHaveAttribute('data-clip','listen',{timeout:12_000});
       row.reactions.push(key);
@@ -172,14 +190,19 @@ try{
         await page.keyboard.press('Escape');
       }
     }
-    const soak=Number(process.env.V5C_SOAK_SECONDS??0),started=performance.now();
-    let turn=0;
+    const started=performance.now();
+    let turn=5;
     while(!prior&&performance.now()-started<soak*1000){
-      const key=turn++%2?'nodYes':'surprise';
-      await verify(key==='surprise'?'Ого, це цікаво!':'Так, згодна.',key);
+      const elapsed=performance.now()-started;
+      turn++;
+      const special=hour===23&&elapsed>=480_000&&turn%11===0?'lateYawn':elapsed>=48_000&&turn%7===0?'lookAside':null;
+      const key=special??(row.reactions.at(-1)==='surprise'?'nodYes':'surprise');
+      await verify(special?'Просто розмовляємо, часу вдосталь.':key==='surprise'?'Ого, це цікаво!':'Так, згодна.',key);
       row.memorySamplesMiB.push(await pssTree(pid));
       await wait(17_000);
     }
+    row.soakSeconds=soak?(performance.now()-started)/1000:0;
+    if(soak)row.networkShape={mbps:12,rttMs:70};
     row.browser=browser.version();row.crash=crash;
     Object.assign(row,await f.locator('body').evaluate(()=>{
       const canvas=document.querySelector('canvas[data-h264]');

@@ -6,7 +6,7 @@ import {videoSelfieFiles,videoSelfieMaxBytes,videoSelfieScenes} from '../src/cal
 import {continuitySelfieFiles} from '../src/call-selfie-continuity.js';
 import {readNeuralManifest} from '../src/ai/neural-pack-v1.js';
 import {reactionKeys} from '../preview/neural/reactions-v5c.mjs';
-import {reactionPayloadCap} from './stage-reactions-v5c.mjs';
+import {reactionPayloadCap,reactionProfiles} from './stage-reactions-v5c.mjs';
 import {graphicsBaselineBytes,graphicsBudget} from './stage-video-graphics-v1.mjs';
 
 const root=resolve(process.argv[2]??'dist'), video=join(root,'video-mode');
@@ -93,14 +93,16 @@ const reactionDir=join(video,reactionDirs[0]);
 const reactionBody=await readFile(join(reactionDir,'manifest.json'));
 assert.equal(reactionDirs[0],'media-reactions-v5c-'+createHash('sha256').update(reactionBody).digest('hex').slice(0,16));
 const reactions=JSON.parse(reactionBody);
-assert.deepEqual(Object.keys(reactions).sort(),[...portraits].sort());
+assert.deepEqual(Object.keys(reactions),reactionProfiles.map(String));
 let reactionBytes=reactionBody.length;
-for(const id of portraits){
-  assert.deepEqual(Object.keys(reactions[id]),reactionKeys);
-  const items=Object.values(reactions[id]);
-  assert.deepEqual((await readdir(join(reactionDir,id))).sort(),items.map(clip=>clip.file).sort());
+for(const width of reactionProfiles)for(const id of portraits){
+  assert.deepEqual(Object.keys(reactions[width]).sort(),[...portraits].sort());
+  assert.deepEqual(Object.keys(reactions[width][id]),reactionKeys);
+  const items=Object.values(reactions[width][id]);
+  const dir=join(reactionDir,String(width),id);
+  assert.deepEqual((await readdir(dir)).sort(),items.map(clip=>clip.file).sort());
   for(const clip of items){
-    const movie=await readFile(join(reactionDir,id,clip.file));
+    const movie=await readFile(join(dir,clip.file));
     assert.equal(movie.length,clip.bytes);
     assert.equal(createHash('sha256').update(movie).digest('hex'),clip.sha256);
     reactionBytes+=movie.length;

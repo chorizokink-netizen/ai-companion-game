@@ -504,9 +504,10 @@ function reactionTurn(s,key){
   return {close,enabled,details:()=>({firstSpeechDispatchMs:voiceAt===null?null:voiceAt-startedAt,audioState})};
 }
 function v5cClip(s,key){
-  const row=game.enabled&&s.data?.version===4&&v5cRelease?.portraits[s.id]?.[key];
+  const width=s.data?.height===1280?720:540;
+  const row=game.enabled&&s.data?.version===4&&v5cRelease?.profiles?.[width]?.[s.id]?.[key];
   if(!row)return null;
-  return {...row,id:key,source:'neural-v5c',url:new URL(v5cRelease.path+s.id+'/'+row.file,base).href};
+  return {...row,id:key,source:'neural-v5c',url:new URL(v5cRelease.path+width+'/'+s.id+'/'+row.file,base).href};
 }
 function visualCurrent(s){
   return session===s&&!s.abort.signal.aborted&&!gamePaused&&!document.hidden&&
