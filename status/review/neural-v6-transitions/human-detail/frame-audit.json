@@ -1,0 +1,134 @@
+{
+  "marko-1-listen.mp4": {
+    "frames": 1500,
+    "blink_timing_reference": 18,
+    "mean_pixel_delta_face_window": 1.004,
+    "max_xy_warp": [
+      1.39,
+      1.149
+    ],
+    "size": 1280858,
+    "source": "detail-marko-1-listen.mp4"
+  },
+  "marko-1-night-listen.mp4": {
+    "frames": 1500,
+    "blink_timing_reference": 15,
+    "mean_pixel_delta_face_window": 0.376,
+    "max_xy_warp": [
+      1.387,
+      1.137
+    ],
+    "size": 922727,
+    "source": "detail-marko-1-night-listen.mp4"
+  },
+  "marko-2-listen.mp4": {
+    "frames": 1500,
+    "blink_timing_reference": 15,
+    "mean_pixel_delta_face_window": 1.049,
+    "max_xy_warp": [
+      1.39,
+      1.149
+    ],
+    "size": 1896093,
+    "source": "detail-marko-2-listen.mp4"
+  },
+  "marko-2-night-listen.mp4": {
+    "frames": 1500,
+    "blink_timing_reference": 18,
+    "mean_pixel_delta_face_window": 0.4,
+    "max_xy_warp": [
+      1.376,
+      1.132
+    ],
+    "size": 1317770,
+    "source": "detail-marko-2-night-listen.mp4"
+  },
+  "marko-3-listen.mp4": {
+    "frames": 1500,
+    "blink_timing_reference": 18,
+    "mean_pixel_delta_face_window": 0.868,
+    "max_xy_warp": [
+      1.39,
+      1.149
+    ],
+    "size": 1314134,
+    "source": "detail-marko-3-listen.mp4"
+  },
+  "marko-3-night-listen.mp4": {
+    "frames": 1500,
+    "blink_timing_reference": 15,
+    "mean_pixel_delta_face_window": 0.311,
+    "max_xy_warp": [
+      1.386,
+      1.133
+    ],
+    "size": 848252,
+    "source": "detail-marko-3-night-listen.mp4"
+  },
+  "mira-1-listen.mp4": {
+    "frames": 1500,
+    "blink_timing_reference": 15,
+    "mean_pixel_delta_face_window": 1.021,
+    "max_xy_warp": [
+      1.407,
+      1.148
+    ],
+    "size": 1459505,
+    "source": "detail-mira-1-listen.mp4"
+  },
+  "mira-1-night-listen.mp4": {
+    "frames": 1500,
+    "blink_timing_reference": 18,
+    "mean_pixel_delta_face_window": 0.409,
+    "max_xy_warp": [
+      1.399,
+      1.123
+    ],
+    "size": 1128425,
+    "source": "detail-mira-1-night-listen.mp4"
+  },
+  "mira-2-listen.mp4": {
+    "frames": 1500,
+    "blink_timing_reference": 18,
+    "mean_pixel_delta_face_window": 1.112,
+    "max_xy_warp": [
+      1.398,
+      1.146
+    ],
+    "size": 2178885,
+    "source": "detail-mira-2-listen.mp4"
+  },
+  "mira-2-night-listen.mp4": {
+    "frames": 1500,
+    "blink_timing_reference": 15,
+    "mean_pixel_delta_face_window": 0.417,
+    "max_xy_warp": [
+      1.391,
+      1.13
+    ],
+    "size": 1402882,
+    "source": "detail-mira-2-night-listen.mp4"
+  },
+  "mira-3-listen.mp4": {
+    "frames": 1500,
+    "blink_timing_reference": 15,
+    "mean_pixel_delta_face_window": 0.852,
+    "max_xy_warp": [
+      1.404,
+      1.148
+    ],
+    "size": 1139291,
+    "source": "detail-mira-3-listen.mp4"
+  },
+  "mira-3-night-listen.mp4": {
+    "frames": 1500,
+    "blink_timing_reference": 18,
+    "mean_pixel_delta_face_window": 0.327,
+    "max_xy_warp": [
+      1.387,
+      1.11
+    ],
+    "size": 863255,
+    "source": "detail-mira-3-night-listen.mp4"
+  }
+}
