@@ -27,10 +27,11 @@ export function videoDeviceScreen(host=globalThis.window){
   return local;
 }
 
-export function videoMediaReleases({compact,hd,sd,nav,screen,dpr}){
+export function videoMediaReleases({compact,hd,sd,nav,screen,dpr,gradeOnly=false}){
   const high=pathFor(hd,720)?{release:hd,variant:'mobile-720',grade:true}:null;
   const low=pathFor(sd,540)?{release:sd,variant:'mobile-540',grade:sd.graded===true}:null;
-  if (!compact) return high?[high]:[];
-  if (capableIPhoneScreen(nav,screen,dpr)) return [high,low].filter(Boolean);
-  return low?[low]:[];
+  const eligible=(...tiers)=>tiers.filter(tier=>tier&&(!gradeOnly||tier.grade));
+  if (!compact) return gradeOnly?eligible(high,low):eligible(high);
+  if (capableIPhoneScreen(nav,screen,dpr)) return eligible(high,low);
+  return eligible(low);
 }

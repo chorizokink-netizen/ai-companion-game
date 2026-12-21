@@ -21,10 +21,18 @@ export function portraitBands(width,height,ratio,split=true) {
    lower:[width,Math.max(1,height-y)],lowerFrac:(height-y)/height};
 }
 
-export function portraitBudget() {
- let tier=2,since,last,frames=0,fastWindows=0;
+export function compactPortraitViewport(width,height) {
+ const short=Math.min(width,height),long=Math.max(width,height);
+ return short>0&&short<=320&&long<=620;
+}
+
+export function portraitBudget({compact=false}={}) {
+ const tiers=FACE_DPRS;
+ // Compact calls start at crisp CSS density and only allocate a larger
+ // split target after sustained headroom, not immediately after first paint.
+ let tier=tiers.indexOf(compact?1:1.5),since,last,frames=0,fastWindows=0;
  return {
-  get ratio(){return FACE_DPRS[tier]},
+  get ratio(){return tiers[tier]},
   reset(){since=last=undefined;frames=fastWindows=0},
   frame(now,interruption=false){
    if(interruption||since===undefined||now-last>1000){
@@ -34,11 +42,11 @@ export function portraitBudget() {
    if(now-since<2000)return false;
    const fps=1000*frames/(now-since);
    frames=0;since=now;
-   if(fps<28){
+   if(fps<(compact?31:28)){
     fastWindows=0;
     if(tier>0){tier--;return true}
    }else if(fps>=55){
-    if(++fastWindows>=2&&tier<FACE_DPRS.length-1){fastWindows=0;tier++;return true}
+    if(++fastWindows>=2&&tier<tiers.length-1){fastWindows=0;tier++;return true}
    }else fastWindows=0;
    return false;
   }

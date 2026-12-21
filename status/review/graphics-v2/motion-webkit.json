@@ -1,0 +1,66 @@
+[
+  {
+    "engine": "webkit",
+    "profile": "iPhone SE",
+    "gender": "female",
+    "frames": 254,
+    "duration": 12036,
+    "blink": 0.975,
+    "breath": 0.47998797166482055,
+    "headYawRange": 0.05914851941944249,
+    "eyeYawRange": 0.39811064153714765,
+    "upperArmMedian": [
+      -0.9757149395578069,
+      -0.9584535025498213
+    ],
+    "errors": []
+  },
+  {
+    "engine": "webkit",
+    "profile": "iPhone SE",
+    "gender": "male",
+    "frames": 216,
+    "duration": 14701,
+    "blink": 0.9688084440125256,
+    "breath": 0.47994765020161934,
+    "headYawRange": 0.05840257299726498,
+    "eyeYawRange": 0.38976556820083896,
+    "upperArmMedian": [
+      -0.9755705939545968,
+      -0.9760758043319523
+    ],
+    "errors": []
+  },
+  {
+    "engine": "webkit",
+    "profile": "iPhone 13",
+    "gender": "female",
+    "frames": 101,
+    "duration": 14758,
+    "blink": 0.975,
+    "breath": 0.4796751596358865,
+    "headYawRange": 0.1151239715769056,
+    "eyeYawRange": 0.38863276294717464,
+    "upperArmMedian": [
+      -0.9759793812547928,
+      -0.9586527774733112
+    ],
+    "errors": []
+  },
+  {
+    "engine": "webkit",
+    "profile": "iPhone 13",
+    "gender": "male",
+    "frames": 81,
+    "duration": 12163,
+    "blink": 0.8924703555731522,
+    "breath": 0.479930914809581,
+    "headYawRange": 0.0594468290744217,
+    "eyeYawRange": 0.3955834273411908,
+    "upperArmMedian": [
+      -0.9748020070265577,
+      -0.9768763247210898
+    ],
+    "errors": []
+  }
+]

@@ -1,4 +1,4 @@
-import {Vector3} from 'three';
+import {Color,Vector3} from 'three';
 
 const output='vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;';
 
@@ -6,9 +6,18 @@ const output='vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveR
 // Keep the original BRDF (maps, eyes, stock light) and only reshape its diffuse
 // fill, add the soft opposing rim, and preserve local skin contact shadows.
 export function rocketboxRoomLight({lighting,exposure,rim,daylight}){
- return {lighting:{...lighting,lightAmbientIntensity:lighting.lightAmbientIntensity*.81,
-   lightDirectIntensity:lighting.lightDirectIntensity*.88},
-  exposure:exposure*(daylight ? .94 : .97),rim,daylight};
+ const shaped={...lighting,lightAmbientIntensity:lighting.lightAmbientIntensity*.81,
+   lightDirectIntensity:lighting.lightDirectIntensity*.88};
+ if(daylight)return {lighting:shaped,exposure:exposure*.94,rim,daylight};
+ // Amber practical key, near-neutral bounce. Tint existing lights instead of
+ // adding a render pass; keep the lamp-side direction authored for each room.
+ const key=new Color(lighting.lightDirectColor).lerp(new Color(0xffbe82),.57);
+ const bounce=new Color(lighting.lightAmbientColor).lerp(new Color(0xffeee0),.36);
+ const edge=new Color(rim.color).lerp(new Color(0xffab68),.34);
+ return {lighting:{...shaped,lightAmbientColor:bounce.getHex(),
+   lightAmbientIntensity:shaped.lightAmbientIntensity*.87,
+   lightDirectColor:key.getHex(),lightDirectIntensity:shaped.lightDirectIntensity*1.12},
+  exposure:exposure*.99,rim:{...rim,color:edge.getHex(),intensity:rim.intensity*1.17},daylight};
 }
 
 export function createRocketboxLightVectors(portrait){

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {Object3D,PerspectiveCamera,Quaternion,Vector3} from 'three';
+import {AnimationClip,Bone,Group,Object3D,PerspectiveCamera,Quaternion,QuaternionKeyframeTrack,Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {createHandheldPose,handheldHandWeights,handheldMotionPath} from './call-handheld-pose.js';
 
@@ -121,3 +121,24 @@ for(const [cast,gender] of [['mira','female'],['marko','male']]){
   draw.dispose();
  });
 }
+
+test('Quiet seated fast path preserves the exact authored delta and restores the rig',async()=>{
+ const armature=new Group(),camera=new PerspectiveCamera();
+ const hips=new Bone(),head=new Bone();
+ hips.name='Hips';head.name='Head';armature.add(hips);hips.add(head);
+ const base=new Quaternion().setFromAxisAngle(new Vector3(1,0,0),.24);
+ const end=new Quaternion().setFromAxisAngle(new Vector3(0,0,1),.3);
+ hips.quaternion.copy(base);
+ const clip=new AnimationClip('sitting',1,[new QuaternionKeyframeTrack('Hips.quaternion',[0,1],[0,0,0,1,...end.toArray()])]);
+ const draw=createHandheldPose(armature,'female',{read:async()=>[clip]});
+ assert(await draw.ready);
+ const seated={grip:1,armActivity:0,seat:1,stride:0,wide:0};
+ const rest=draw({...seated,stage:'held'},camera,()=>hips.quaternion.clone());
+ const animated=draw({...seated,stage:'seated'},camera,()=>hips.quaternion.clone());
+ assert(rest.angleTo(base.clone().multiply(end))<.000001);
+ assert(rest.angleTo(animated)<.000001);
+ assert(hips.quaternion.angleTo(base)<.000001);
+ assert.throws(()=>draw({...seated,stage:'held'},camera,()=>{throw Error('draw failed');}),/draw failed/);
+ assert(hips.quaternion.angleTo(base)<.000001);
+ draw.dispose();
+});

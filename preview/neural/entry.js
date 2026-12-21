@@ -35,7 +35,7 @@ const verifiedV3Release=typeof __VERIFIED_V3_RELEASE__==='undefined'?null:__VERI
 const mobile540=typeof __MOBILE_540_RELEASE__==='undefined'?null:__MOBILE_540_RELEASE__;
 const mobile720=typeof __MOBILE_720_RELEASE__==='undefined'?null:__MOBILE_720_RELEASE__;
 const wantsCompact=game.enabled&&mobileWebKit();
-const mediaChoices=videoMediaReleases({compact:wantsCompact,hd:mobile720,sd:mobile540,screen:videoDeviceScreen()});
+const mediaChoices=videoMediaReleases({compact:wantsCompact,hd:mobile720,sd:mobile540,screen:videoDeviceScreen(),gradeOnly:game.fallback3D});
 const compact=wantsCompact&&mediaChoices.length>0;
 let session,pair,pendingPairCode,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
 const ntext=text=>text.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -302,14 +302,15 @@ function display(s,clip,options){
     if(!s.player.show(clip,{...options,signal,onStart:(video,info)=>{options.onStart?.(video,info);if(options.loop)done(true);},onEnd:()=>done(true),onFail:()=>done(false)}))done(false);
   });
 }
-async function startState(s,key,loop=true,probe=null,warmReaction=false){
+async function startState(s,key,loop=true,probe=null,warmReaction=false,budget=null){
   const media=s.data?.assets[key];if(!media||session!==s){probe?.fail();return false;}
   try{
     const front=frontVideo();
     if($('call').dataset.clip===key&&!front?.paused&&front?.loop){probe?.media(front);return true;}
-    const clip=await clipReady(s,media);
-    if(session!==s){probe?.cancel();return false;}
-    const shown=display(s,clip,{loop,warmReaction,onStart(video,info){video.playbackRate=1;probe?.media(video,info);}});
+    const pending=clipReady(s,media,budget?.signal);
+    const clip=await (budget?budget.wait(pending):pending);
+    if(session!==s||budget?.signal.aborted){probe?.cancel();return false;}
+    const shown=display(s,clip,{loop,warmReaction,signal:budget?.signal,onStart(video,info){video.playbackRate=1;probe?.media(video,info);}});
     if(!probe)return shown;
     const ok=await shown;
     if(!ok)probe.fail();
@@ -540,11 +541,25 @@ async function speak(s,result){
       const probe=observeNeuralReaction({
         notify:typeof notify==='function'?row=>notify({...row,...turn?.details()}):null,portrait:s.id,clip:reaction,
         signal:s.abort.signal,isCurrent:()=>session===s&&!gamePaused&&!photos.isOpen()&&$('call').dataset.screen==='active'});
-      if(await startState(s,reaction,true,probe,turn?.enabled===true&&!document.hidden&&!gamePaused&&!photos.isOpen()))await new Promise(resolve=>{
-        const finish=()=>{clearTimeout(timer);s.abort.signal.removeEventListener('abort',finish);resolve();};
-        const timer=setTimeout(finish,700);
-        if(s.abort.signal.aborted)finish();else s.abort.signal.addEventListener('abort',finish,{once:true});
-      });
+      // An optional silent expression must not leave the composer locked if
+      // CacheStorage or a superseded media request never settles in WebKit.
+      const budget=recordedStart(s.abort.signal,2200);
+      let shown=false;
+      try{
+        shown=await startState(s,reaction,true,probe,turn?.enabled===true&&!document.hidden&&!gamePaused&&!photos.isOpen(),budget);
+        if(shown){
+          budget.started();
+          await new Promise(resolve=>{
+            const finish=()=>{clearTimeout(timer);budget.signal.removeEventListener('abort',finish);resolve();};
+            const timer=setTimeout(finish,700);
+            if(budget.signal.aborted)finish();else budget.signal.addEventListener('abort',finish,{once:true});
+          });
+        }
+      }finally{
+        // Leave an already visible expression in place until the listening
+        // clip replaces it. Unshown media must not arrive on the next turn.
+        if(shown)budget.dispose();else budget.stop();
+      }
     }
     s.playing=false;s.quietUntil=performance.now()+350;
     if(session===s){$('say').querySelector('button').disabled=false;$('call').dataset.audio='idle';void startState(s,'listen');}
@@ -570,16 +585,18 @@ function gameFallback(s){
 function gameSettings(){
   composer(false);photos.dismiss();game.send('settings');
 }
-async function loadPack(s,version){
+async function loadPack(s,version,skipVariant){
   if(version===4)for(const {release,variant,grade} of mediaChoices){
+    if(variant===skipVariant)continue;
     const proof=release.portraits?.[s.id];
     if(!proof||!/^[a-f0-9]{64}$/.test(proof.sha256)||!Number.isSafeInteger(proof.bytes)||proof.bytes<24||proof.bytes>48*1024)continue;
     try{
       const data=await loadNeuralManifest(s.id,{version,variant,base:new URL(release.path,base).href,
         fetcher:url=>cached(url.href,{bytes:proof.bytes,hash:proof.sha256,type:'application/json',signal:s.abort.signal})});
-      return {...data,grade};
+      return {...data,grade,variant};
     }catch(error){if(s.abort.signal.aborted)throw error;}
   }
+  if(game.fallback3D)throw Error('Missing graded fallback media');
   // If neither signed handset tier can load, let the existing ladder go
   // to SD. Do not silently give an SE the ungraded 720p pack.
   if(version===4&&compact)throw Error('Missing handset media');
@@ -592,7 +609,7 @@ function setPack(s,data){
   $('call').dataset.videoResolution=data.width+'x'+data.height;
 }
 async function loadFallbackPack(s,version){
-  for(const candidate of (compact?[4,1]:[4,2,1]).filter(n=>n<=version)){
+  for(const candidate of (game.fallback3D?[4]:compact?[4,1]:[4,2,1]).filter(n=>n<=version)){
     if(session!==s)break;
     try{return await loadPack(s,candidate);}catch{}
   }
@@ -661,9 +678,13 @@ async function gameOpeningLoop(s){
   if(s.data?.assets.greet.source==='leonid-v4'&&await startState(s,'greet'))return session===s;
   if(await startState(s,'listen'))return session===s;
   if(session!==s)return false;
-  for(const revision of (compact?[1]:[2,1]).filter(n=>n<s.data?.version)){
+  // A verified 720 manifest can still point at an unavailable opening clip.
+  // The no-WebGL route retries graded 540 instead of the legacy ungraded art.
+  const retries=game.fallback3D?(s.data?.variant==='mobile-720'?[4]:[]):(compact?[1]:[2,1]).filter(n=>n<s.data?.version);
+  for(const revision of retries){
     try{
-      const data=await loadPack(s,revision);
+      const data=await loadPack(s,revision,game.fallback3D?s.data?.variant:undefined);
+      if(game.fallback3D&&data.variant!=='mobile-540')break;
       if(session!==s)return false;
       setPack(s,data);s.cached=false;delete $('call').dataset.cache;
       cacheSelected(s,data,data.phrases.find(x=>x.id===(s.night?'intro-night':'intro-day')));
@@ -775,7 +796,8 @@ if(game.enabled){
   document.documentElement.dataset.videoMode='game';
   $('choose').hidden=true;
   $('back').textContent='Налаштування гри';$('again').textContent='Подзвонити знову';
-  for(const id of ['game-settings','game-rockets','game-ended-rockets'])$(id).hidden=false;
+  $('game-settings').hidden=false;
+  for(const id of ['game-rockets','game-ended-rockets'])$(id).hidden=game.fallback3D;
   if(game.authorized&&game.face){
     syncGameOutput();
     addEventListener('storage',event=>{

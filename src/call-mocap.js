@@ -1,4 +1,5 @@
 import {Quaternion} from 'three';
+import {createRocketboxRestPose} from './rocketbox-rest-pose.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 export const mocapRoles=Object.freeze(['idle','talking','listening','nod','shrug']);
@@ -68,6 +69,7 @@ export function bindMocap(armature,role,animations){
 export function createCallMocap({armature,gender,read=loadClip,onPose,reduced=()=>false}){
  const scope=new AbortController(),clips=new Map(),saved=new Map(),scratch=new Quaternion();
  const schedule=createMocapSchedule();
+ const relaxedPose=createRocketboxRestPose(armature,gender);
  let current=null,previous=null,one=null,nextAccent=null,baseStarted=0;
  const weights={idle:.75,listening:.78,talking:.70,nod:.83,shrug:.80};
  function warm(role){
@@ -105,10 +107,13 @@ export function createCallMocap({armature,gender,read=loadClip,onPose,reduced=()
      if(!saved.has(bone))saved.set(bone,bone.quaternion.clone());
      scratch.fromArray(read.evaluate(seconds)).normalize();
      scratch.multiplyQuaternions(bone.quaternion,scratch);
-     bone.quaternion.slerp(scratch,weight*weights[item.role]);
+     // Keep the resting silhouette relaxed, but let the short speaking
+     // gesture retain its full range.
+     const idleArm=(item.role==='idle'||item.role==='listening')&&trimHands.test(bone.name);
+     bone.quaternion.slerp(scratch,weight*weights[item.role]*(idleArm?.28:1));
    }
  }
- function draw(now,render,enabled=true){
+ function drawMotion(now,render,enabled){
    if(!enabled||reduced()){onPose?.(null);return render();}
    const blend=ease((now-baseStarted)/350);
    const loopTime=item=>((now-item.at)/1000)%item.clip.duration;
@@ -130,6 +135,9 @@ export function createCallMocap({armature,gender,read=loadClip,onPose,reduced=()
      for(const [bone,q] of saved)bone.quaternion.copy(q);
      saved.clear();
    }
+ }
+ function draw(now,render,enabled=true){
+   return relaxedPose(()=>drawMotion(now,render,enabled));
  }
  return {step,draw,nod:(now,slow)=>{warm('nod');schedule.nod(now,slow);},dispose:()=>scope.abort()};
 }

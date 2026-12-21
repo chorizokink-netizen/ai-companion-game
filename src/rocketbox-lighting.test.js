@@ -53,3 +53,18 @@ test('Only authored Rocketbox materials receive lighting; head contact cannot le
  assert(!shadeRocketboxPortrait(new MeshLambertMaterial({name:'Rocketbox_Head',map}),lights));
  assert(!shadeRocketboxPortrait(new MeshStandardMaterial({name:'Other',map}),lights));
 });
+
+test('Evening uses an amber key and a brighter rim without flattening the shadows',()=>{
+ const profile={lighting:{lightDirectColor:0xfff2e4,lightAmbientColor:0xfff3e9,
+   lightDirectTheta:-.28,lightAmbientIntensity:1.55,lightDirectIntensity:2.1},
+   exposure:1.25,rim,daylight:0};
+ const value=rocketboxRoomLight(profile);
+ const getBlue=hex=>hex&0xff;
+ assert.equal(value.lighting.lightDirectTheta,profile.lighting.lightDirectTheta);
+ assert(getBlue(value.lighting.lightDirectColor)<getBlue(profile.lighting.lightDirectColor));
+ assert(getBlue(value.lighting.lightAmbientColor)>getBlue(value.lighting.lightDirectColor));
+ assert(value.lighting.lightAmbientIntensity/value.lighting.lightDirectIntensity<1.55/2.1);
+ assert(value.rim.intensity>rim.intensity);
+ assert.equal(profile.rim,rim);
+ assert.equal(profile.exposure,1.25);
+});

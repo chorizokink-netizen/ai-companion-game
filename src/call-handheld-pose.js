@@ -90,7 +90,11 @@ export function createHandheldPose(armature,gender,{read=readMotion}={}){
     if(!track.name.endsWith('.quaternion')||!channels.test(name)||!bone||source.has(name)||track.ValueTypeName!=='quaternion'||!track.validate())return false;
     source.set(name,{bone,read:track.createInterpolant(new Float32Array(4))});
    }
-   clips.set(role,{clip,source});return true;
+   const endpoint=role==='seat'?[...source.values()].map(({bone,read})=>({
+    bone,delta:new Quaternion().fromArray(read.evaluate(clip.duration)).normalize(),
+    saved:new Quaternion(),
+  })):null;
+  clips.set(role,{clip,source,endpoint});return true;
   }catch{return false}
  })).then(flags=>flags.every(Boolean));
 
@@ -181,10 +185,22 @@ export function createHandheldPose(armature,gender,{read=readMotion}={}){
  }
  function drawHandheld(state,camera,draw){
   if(!state||!camera||!head||!hips)return draw();
-  const side=clamp(finite(state.side),-1,1),grip=clamp(finite(state.grip)),seat=clamp(finite(state.seat));
+  const activity=clamp(finite(state.armActivity??1));
+  const side=clamp(finite(state.side),-1,1),grip=clamp(finite(state.grip))*activity,seat=clamp(finite(state.seat));
   const stride=clamp(finite(state.stride)),phase=finite(state.stridePhase),show=clamp(finite(state.show)),regrip=clamp(finite(state.regrip));
   const wide=clamp(finite(state.wide));
   if(grip<.002&&seat<.002&&stride<.002)return draw();
+  if(state.stage==='held'&&seat===1&&activity===0&&stride===0&&wide===0){
+   // A resting seated caller always uses the same authored last key.
+   // Preserve only bones this clip touches, not the idle finger/IK channels.
+   const endpoint=clips.get('seat')?.endpoint;
+   if(!endpoint)return draw();
+   for(const {bone,delta,saved} of endpoint){
+    saved.copy(bone.quaternion);bone.quaternion.multiply(delta);
+   }
+   try{return draw();}
+   finally{for(const {bone,saved} of endpoint)bone.quaternion.copy(saved);}
+  }
   save();
   try{
    motion('walk',((phase%1)+1)%1,stride*(1-seat));
@@ -207,13 +223,14 @@ export function createHandheldPose(armature,gender,{read=readMotion}={}){
     const facing=camFromHead.normalize().dot(camZ);
     safeGrip=grip*(1-smooth((.38-facing)/.36))*(1-.80*smooth((wide-.18)/.57)*(1-regrip));
    }
-   if(seat>.002){
+   const lapWeight=Math.max(activity,clamp(finite(state.wide))*.8);
+   if(seat>.002&&lapWeight>.002){
     hips.getWorldPosition(pelvis);armature.getWorldQuaternion(q);
     avatarForward.set(0,0,1).applyQuaternion(q);
    }
    for(let i=0;i<2;i++){
     const hold=safeGrip*smooth((.60+(i?side:-side))/1.16);
-    lap(rig[i],seat*(1-hold)*.84);
+    lap(rig[i],seat*(1-hold)*.84*lapWeight);
     contact(rig[i],hold,show,regrip);
    }
    return draw();

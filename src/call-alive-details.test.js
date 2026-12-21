@@ -78,3 +78,16 @@ test('the first pre-WAV render expands the torso immediately and restores the un
  assert.deepEqual(chest.scale.toArray(),[1,1,1]);
  assert.deepEqual(neck.scale.toArray(),[1,1,1]);
 });
+
+test('the resting head follows after the glance and remains still in reduced motion',()=>{
+ const clock=createCallLifeClock();
+ let s,neutral;
+ for(let t=0;t<=1000;t+=20)neutral=clock.sample(t,'listening',null,0,0,false).idleYaw;
+ s=clock.sample(1020,'listening',null,0,0,false,{yaw:.23,pitch:.10});
+ assert(Math.abs(s.idleYaw-neutral)<.005);
+ for(let t=1040;t<=1800;t+=20)s=clock.sample(t,'listening',null,0,0,false,{yaw:.23,pitch:.10});
+ assert(s.idleYaw-neutral>.025&&s.idleYaw<.083);
+ assert(Math.abs(s.idleRoll)>0);
+ const reduced=clock.sample(1820,'listening',null,0,0,true,{yaw:.23,pitch:.1});
+ assert.deepEqual([reduced.idleYaw,reduced.idlePitch,reduced.idleRoll],[0,0,0]);
+});

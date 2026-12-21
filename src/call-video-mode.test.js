@@ -30,6 +30,7 @@ test('query overrides never mutate saved mode; malformed stored values are ignor
 test('video URL stays on the root Pages origin and carries only the chosen face',()=>{
   const url=callVideoUrl('mira-2','./','https://demo.test/ai-companion-game/?foo=1#secret','https://demo.test');
   assert.equal(url.href,'https://demo.test/ai-companion-game/video-mode/?game=1&face=mira-2');
+  assert.equal(callVideoUrl('mira-2','./','https://demo.test/ai-companion-game/','https://demo.test',{fallback3D:true}).search,'?game=1&face=mira-2&fallback=3d');
   assert.equal(callVideoUrl('mira-2','https://else.test/','https://demo.test/ai-companion-game/','https://demo.test'),null);
   assert.equal(callVideoUrl('mira-2','./','https://else.test/','https://demo.test'),null);
   assert.equal(callVideoUrl('mira-2','./','file:///game/index.html'),null);

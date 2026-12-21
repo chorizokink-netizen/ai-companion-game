@@ -37,3 +37,11 @@ test('cross-origin parent never controls the chosen tier',()=>{
   assert.equal(videoDeviceScreen({location,screen,parent:{location:{origin:'https://elsewhere.example'},screen:{width:430,height:932}}}),screen);
   assert.equal(videoDeviceScreen({location,screen,parent:{get location(){throw Error('cross-origin');}}}),screen);
 });
+
+test('automatic no-WebGL Video can prefer a graded 540 fallback on desktop, never ungraded',()=>{
+  const selected=(settings)=>videoMediaReleases({hd,sd,gradeOnly:true,...settings}).map(x=>x.variant);
+  assert.deepEqual(selected({compact:false}),['mobile-720','mobile-540']);
+  assert.deepEqual(selected({compact:false,hd:null}),['mobile-540']);
+  assert.deepEqual(selected({compact:false,hd:null,sd:{...sd,graded:false}}),[]);
+  assert.deepEqual(selected({compact:true,nav:iphone,screen:{width:320,height:568},dpr:2}),['mobile-540']);
+});

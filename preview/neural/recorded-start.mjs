@@ -21,7 +21,6 @@ export function recordedStart(sessionSignal, budgetMs=recordedStartBudgetMs){
       );
     });
   }
-  return {signal,started,wait,stop(){
-    started();sessionSignal.removeEventListener('abort',fromSession);startup.abort();
-  }};
+  const dispose=()=>{started();sessionSignal.removeEventListener('abort',fromSession);};
+  return {signal,started,wait,dispose,stop(){dispose();startup.abort();}};
 }

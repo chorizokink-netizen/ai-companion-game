@@ -4,6 +4,7 @@ import {registerPwa} from './pwa.js';
 import {isNightCall} from './night-call.js';
 import {callOptions,isCallMuted,readCallOutput} from './call-experience.js';
 import {isIPhoneHomeScreen} from './incoming-call.js';
+import {hasCallWebGL} from './call-webgl.js';
 import {callVideoPortrait,callVideoStorage,readCallVideoOverride,readCallVideoPrefs,webCallVideoAvailable} from './call-video-mode.js';
 
 const copy={
@@ -46,10 +47,11 @@ async function start(){
   const src=saved?savedWardrobePortrait(saved):portraitSource(posterAvatar);
   portrait.style.backgroundImage=posterBackdrop(src,posterAvatar).style?.backgroundImage??'';
   portrait.src=src;
-  if(!videoChosen)preloadSelection(saved);
+  const preload3D=!videoChosen&&(!saved||hasCallWebGL());
+  if(preload3D)preloadSelection(saved);
   stopPwa();
   // Start evaluating the engine in parallel with React for returning callers.
-  if(saved&&!videoChosen)void import('./TalkingHeadScene.jsx').then(scene=>scene.warmCallAvatar(saved.gender,rocketbox),()=>{});
+  if(saved&&preload3D)void import('./TalkingHeadScene.jsx').then(scene=>scene.warmCallAvatar(saved.gender,rocketbox),()=>{});
   try{const entry=await import('./main.jsx');performance.mark('tykho:main-ready');entry.mountGame()}
   catch{const status=$('entry-loading');status.dataset.failed='';status.textContent=c[10]}
 }
