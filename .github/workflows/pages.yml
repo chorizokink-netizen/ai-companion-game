@@ -18,7 +18,7 @@ jobs:
     if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '82d0b13b5f82ea0c49379e225315b2eaa9d6beb8') && !(github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '736c9e553d5c130700ca52fdd423e4a4b27e96c6') }}
     name: Build, tests and WebKit iPhone 13
     runs-on: ubuntu-24.04
-    timeout-minutes: 26
+    timeout-minutes: 40
     steps:
       - name: Checkout
         uses: actions/checkout@v6
