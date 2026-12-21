@@ -43,21 +43,26 @@ export function createStreamingWasmPlayer(canvas,{onFrame,onEmpty,timeoutMs=2200
    t.signal?.removeEventListener('abort',t.cancel);
    t.track=null;t.clip=null;
   }
-  const owner=core,packet=input;input=0;
-  if(owner&&packet&&!retiredCores.has(owner)){
-   try{owner._clip_close();owner._free(packet);}
+  const owner=core;
+  if(owner&&input&&!retiredCores.has(owner)){
+   try{owner._clip_close();}
    catch(error){quarantined(owner,error);}
   }
-  canvas.dataset.front='false';canvas.dataset.ready='false';
-  canvas.paused=true;canvas.readyState=0;
+  canvas.paused=true;canvas.loop=false;
+  // Keep the last complete frame on the same composited surface during local
+  // clip hand-offs. Toggling opacity for every reaction allocates new WebKit
+  // layer backings and exposes the poster between clips.
   if(dropRenderer||(owner&&retiredCores.has(owner))){
-   const arena=packedOutput;packedOutput=0;core=null;
-   if(owner&&arena&&!retiredCores.has(owner)){
-    try{owner._free(arena);}catch(error){quarantined(owner,error);}
+   const arena=packedOutput,packet=input;packedOutput=0;input=0;core=null;
+   if(owner&&!retiredCores.has(owner)){
+    try{if(packet)owner._free(packet);if(arena)owner._free(arena);}
+    catch(error){quarantined(owner,error);}
    }
    if(renderer){renderer.release();renderer=null;canvas.width=0;canvas.height=0;}
+   canvas.dataset.front='false';canvas.dataset.ready='false';
+   canvas.readyState=0;
+   onEmpty?.();
   }
-  onEmpty?.();
  }
  function fail(t,error){
   if(!valid(t))return;
@@ -123,10 +128,11 @@ export function createStreamingWasmPlayer(canvas,{onFrame,onEmpty,timeoutMs=2200
    renderer.drawPacked(core,packedOutput,width,height);
    if(!valid(t))return;
    t.pending=null;canvas.currentTime=pts/1e6;
-   canvas.readyState=4;total++;
+   canvas.readyState=4;canvas.paused=false;total++;
    if(!t.started){
     t.started=true;clearTimeout(t.deadline);
-    canvas.dataset.ready='true';canvas.dataset.front='true';
+    if(canvas.dataset.ready!=='true')canvas.dataset.ready='true';
+    if(canvas.dataset.front!=='true')canvas.dataset.front='true';
     canvas.dataset.renderer='h264-wasm';canvas.dataset.decoderHeap=String(core.HEAPU8.byteLength);
     onFrame?.(t.clip);t.onStart?.(canvas,{warmedFrame:false});
    }
@@ -138,7 +144,7 @@ export function createStreamingWasmPlayer(canvas,{onFrame,onEmpty,timeoutMs=2200
   if(!clip?.trackData||signal?.aborted)return false;
   clear();
   const t={clip,track:null,signal,onStart,onEnd,onFail,loop,started:false};
-  active=t;canvas.paused=false;canvas.loop=loop;canvas.currentTime=0;canvas.playbackRate=1;
+  active=t;canvas.loop=loop;canvas.playbackRate=1;
   t.cancel=()=>{if(active===t)clear();};
   signal?.addEventListener('abort',t.cancel,{once:true});
   t.deadline=setTimeout(()=>fail(t,'startup deadline'),timeoutMs);

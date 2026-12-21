@@ -56,11 +56,6 @@
       "720": 128351,
       "clip": "marko-3/rich-marko-weather-01"
     },
-    "d9b162e200c9f2f61ce50b149579c43045b773e077fc5fe92a7860459ec858d1": {
-      "540": 143920,
-      "720": 141518,
-      "clip": "mira-1/rich-mira-persona-02"
-    },
     "199e394f3e843513d0a4acea077a8bd00478ab41040ee8107bbaca8d214d5393": {
       "540": 127578,
       "720": 122673,
@@ -80,6 +75,126 @@
       "540": 41937,
       "720": 41765,
       "clip": "mira-3/together"
+    },
+    "9827282c75a896e8628db32605fc11ebfc9138429f4d25bb8a23dd59a4998393": {
+      "540": 105120,
+      "720": 110361,
+      "clip": "marko-1/rich-marko-tired-02"
+    },
+    "f22a1ecd8c622e7bdf1af2afde18a686dd8107436970aefd375d2e74dfca5aa7": {
+      "540": 42862,
+      "720": 43946,
+      "clip": "marko-1/see-you"
+    },
+    "5286ac66b7a169eead7e11c592f920ccfa038d17e6c26ce38f176cba426a17b4": {
+      "540": 48764,
+      "720": 48485,
+      "clip": "marko-2/good-night"
+    },
+    "3adc10cc903c7ca51e5c0f7e2d9e4605248c27544f8d88a0b277852e3bbd78e4": {
+      "540": 157105,
+      "720": 157075,
+      "clip": "marko-2/rich-marko-joke-02"
+    },
+    "771a4b6cdc8f97710d35ffd79908ddf5c5ad8cc40a5c6f4e4f48e251a16c418e": {
+      "540": 127154,
+      "720": 132464,
+      "clip": "marko-2/rich-marko-joy-02"
+    },
+    "21a90482cdc8b576ffe1d15a0835710eb45c97221b744d1a5771e8f1d97eada8": {
+      "540": 158540,
+      "720": 164603,
+      "clip": "marko-2/rich-marko-relationships-02"
+    },
+    "98e8bfadcfbc37e1677e483d2191fecef1fea2f19a9e2b51a16b87dc2e371f2f": {
+      "540": 31117,
+      "720": 31714,
+      "clip": "marko-3/good"
+    },
+    "6c17b5e23123c664a4251f84bd614ce929b3c70a25e3ec37691ffb0ca08ae859": {
+      "540": 103613,
+      "720": 105056,
+      "clip": "marko-3/rich-marko-joy-02"
+    },
+    "73e398fd596796b2277aed5536e6ba6da5c181d4fefce3dd69ede4e2a248d79f": {
+      "540": 38258,
+      "720": 39017,
+      "clip": "mira-2/hi"
+    },
+    "6d87b207832a10b3ad45e6907546f9a6ece4fed2a894b93d8a924e882ceaccd5": {
+      "540": 117172,
+      "720": 122456,
+      "clip": "mira-2/rich-mira-sleep-01"
+    },
+    "5ae3ce8241b12269d8d36f6fbafc6974f2404ef0c787e9d1a003233d8e7fe7be": {
+      "540": 53456,
+      "720": 53127,
+      "clip": "mira-2/together"
+    },
+    "d72ff115d10278a2c35ede0c20214d0bf0d77d370a6c39603d674fe8be6fe035": {
+      "540": 25291,
+      "720": 25492,
+      "clip": "mira-3/good"
+    },
+    "c7aec95ece7adf0855b99c45d08afd08645a05ae1bb81e41a860c631c34c91aa": {
+      "540": 176084,
+      "720": 183883,
+      "clip": "marko-1/rich-marko-goodbye-01"
+    },
+    "b4a17fab0b271c2ebcb3d29a418d6bfb6446a51d3611123f51c36019270ff490": {
+      "540": 157528,
+      "720": 163662,
+      "clip": "marko-3/rich-marko-goodbye-01"
+    },
+    "cc8b2d4a6f539380a876104545bf621da2e267cb9fadff3eb30acf8cdc138bf1": {
+      "540": 100283,
+      "720": 100538,
+      "clip": "mira-3/rich-mira-joke-01"
+    },
+    "a0c677fc5f786b814b171cb08a6b186f3e9eb6cfae195321cbf669d72fef3415": {
+      "540": 133417,
+      "720": 141880,
+      "clip": "mira-1/rich-mira-joke-01"
+    },
+    "f41964bd25b49d608748165ca6a5280e6298e053f2458ba17394e855f87980cf": {
+      "540": 146006,
+      "720": 142064,
+      "clip": "mira-1/rich-mira-persona-02"
+    },
+    "4340aaee46c1c7454fa35c147e5c52111eb204ddb287594d6185e8250b34882a": {
+      "540": 128091,
+      "720": 123992,
+      "clip": "mira-2/rich-mira-clarify-01"
+    },
+    "189841febb40b70cd6a2ff7620025cc0a99e3eefa7be92afd3376e85c140bf38": {
+      "540": 93576,
+      "720": 94668,
+      "clip": "mira-3/rich-mira-joy-01"
+    },
+    "4419232582f34d14d40e6a80532158395d4e44f66be445fc6ec38fd6b2af48f2": {
+      "540": 39693,
+      "720": 39664,
+      "clip": "marko-1/sorry"
+    },
+    "ddbf0226c406f3babb479aee08ed1838aab4dab42de7da051ad09096ded8403e": {
+      "540": 220186,
+      "720": 221938,
+      "clip": "marko-2/rich-marko-joke-01"
+    },
+    "31464cd2e94739baa27ff4e30b844a9386b814b907f1d2fa2cf382c4060ca0d3": {
+      "540": 84328,
+      "720": 87980,
+      "clip": "marko-3/intro-day"
+    },
+    "71ba2ae8b780a2d62781277c953ef84280fed43d97a18c202b0a8ad1dd6bc0a4": {
+      "540": 40149,
+      "720": 38281,
+      "clip": "marko-2/of-course"
+    },
+    "1af2597403cf8d18601ab9ba86587026bd9dfc36b0f7faacd5a7658de4c708f2": {
+      "540": 37620,
+      "720": 37962,
+      "clip": "marko-2/okay"
     }
   }
 }

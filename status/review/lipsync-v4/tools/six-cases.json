@@ -1,0 +1,8 @@
+[
+  ["mira-1","female","Розкажи про себе.","rich-mira-persona-01","rich-mira-persona-02"],
+  ["mira-2","female","Не можу заснути.",null,"rich-mira-sleep-01"],
+  ["mira-3","female","Розкажи жарт.",null,"rich-mira-joke-01"],
+  ["marko-1","male","Я так втомився, ноги гудуть.","rich-marko-tired-01","rich-marko-tired-02"],
+  ["marko-2","male","Нарешті вдалося!","rich-marko-joy-01","rich-marko-joy-02"],
+  ["marko-3","male","Нарешті вдалося!","rich-marko-joy-01","rich-marko-joy-02"]
+]

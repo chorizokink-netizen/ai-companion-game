@@ -241,8 +241,8 @@
     },
     {
       "file": "say-good.mp4",
-      "bytes": 48430,
-      "sha256": "3e5222f100580b3d0997d102c3a441a052e75bf1bf02433cce05089181e964de",
+      "bytes": 51873,
+      "sha256": "d72ff115d10278a2c35ede0c20214d0bf0d77d370a6c39603d674fe8be6fe035",
       "durationMs": 1120,
       "voiced": true,
       "id": "good",
@@ -487,8 +487,8 @@
       "mood": "happy",
       "voiceStyle": "happy",
       "gesture": "nod",
-      "bytes": 219196,
-      "sha256": "73f3a69cf8685d09d34f39230ad2dee9c372f4a7608ce019b955374c7218d8f4",
+      "bytes": 114891,
+      "sha256": "cc8b2d4a6f539380a876104545bf621da2e267cb9fadff3eb30acf8cdc138bf1",
       "durationMs": 4960,
       "voiced": true
     },
@@ -640,8 +640,8 @@
       "mood": "happy",
       "voiceStyle": "happy",
       "gesture": "nod",
-      "bytes": 212315,
-      "sha256": "c377c24dcf4e9b2097d5643387aad317a7f732f46f6c84017b11cc4f8fc900f0",
+      "bytes": 210000,
+      "sha256": "189841febb40b70cd6a2ff7620025cc0a99e3eefa7be92afd3376e85c140bf38",
       "durationMs": 4680,
       "voiced": true
     },

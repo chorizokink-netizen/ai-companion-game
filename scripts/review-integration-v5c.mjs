@@ -71,7 +71,7 @@ async function pssTree(pid){
     do{size=set.size;for(const [p,parent] of links)if(set.has(parent))set.add(p);}while(size!==set.size);
     const reads=await Promise.all([...set].map(n=>readFile('/proc/'+n+'/smaps_rollup','utf8').catch(()=>'')));
     const values=reads.map(x=>Number(x.match(/^Pss:\s+(\d+)/m)?.[1]??NaN)).filter(Number.isFinite);
-    return values.length?values.reduce((a,b)=>a+b,0)/1024:null;
+    return values.length===set.size?values.reduce((a,b)=>a+b,0)/1024:null;
   }catch{return null;}
 }
 async function capture(page,name){
@@ -139,6 +139,7 @@ try{
     await expect(call).toHaveAttribute('data-audio','idle',{timeout:25_000});
     if(!prior&&hour===23)await expect(call).toHaveAttribute('data-light-clip','nightListen',{timeout:9000});
     await expect(call).toHaveAttribute('data-clip','listen',{timeout:9000});
+    await expect(call.locator('.film[data-front=true][data-ready=true]')).toBeVisible();
     await expect(f.locator('#controls')).toBeHidden();
     await expect(f.locator('#say')).toBeHidden();
     if(!prior)await expect(f.locator('#caption')).toBeEmpty({timeout:9000});
@@ -146,6 +147,13 @@ try{
       videoNodes:await call.locator('video').count(),hasNightListening:await call.getAttribute('data-light-clip')==='nightListen',
       reactions:[],memoryStartMiB:await pssTree(pid),memorySamplesMiB:[]};
     if(!chrome)expect(row.videoNodes).toBe(1);
+    if(!prior&&!chrome)await f.locator('canvas[data-h264]').evaluate(canvas=>{
+      window.surfaceToggles=0;
+      const observer=new MutationObserver(records=>{
+        for(const record of records)if(record.oldValue==='true'&&canvas.dataset[record.attributeName.slice(5)]!=='true')window.surfaceToggles++;
+      });
+      observer.observe(canvas,{attributes:true,attributeOldValue:true,attributeFilter:['data-front','data-ready']});
+    });
     if(!proofOnly){
       // Framing and room comparison without subtitle pixels obscuring the
       // lower part of the frame; leave the production setting untouched.
@@ -207,21 +215,25 @@ try{
     row.browser=browser.version();row.crash=crash;
     Object.assign(row,await f.locator('body').evaluate(()=>{
       const canvas=document.querySelector('canvas[data-h264]');
-      return {decodeHeapB:Number(canvas?.dataset.decoderHeap)||null,frameFallbacks:Number(canvas?.dataset.decoderRecoveries)||0};
+      return {decodeHeapB:Number(canvas?.dataset.decoderHeap)||null,frameFallbacks:Number(canvas?.dataset.decoderRecoveries)||0,
+        surfaceToggles:window.surfaceToggles??null};
     }));
+    await expect(call.locator('.film[data-front=true][data-ready=true]')).toBeVisible();
     row.memoryEndMiB=await pssTree(pid);
     row.memoryDeltaMiB=row.memoryStartMiB!==null&&row.memoryEndMiB!==null?Math.round((row.memoryEndMiB-row.memoryStartMiB)*100)/100:null;
     row.reactionTransferBytes=wire.slice(startWire).reduce((n,r)=>n+r.bytes,0);
     row.reactionFetches=requests.length;
     console.log(JSON.stringify(row));
+    report.profiles.push(row);
+    if(soak)await writeFile(path.join(out,'memory-'+slug+'.json'),JSON.stringify(report,null,2)+'\n');
     expect(crash).toBe(false);
+    if(!prior&&!chrome)expect(row.surfaceToggles,'Keep the decoded frame visible through local clip transitions').toBe(0);
     if(soak>=1200&&!chrome){
       expect(Number.isFinite(row.memoryDeltaMiB),'Browser-process PSS must be measured, not inferred').toBe(true);
       expect(row.soakSeconds).toBeGreaterThanOrEqual(1200);
       expect(row.frameFallbacks).toBe(0);
       expect(row.memoryDeltaMiB).toBeLessThanOrEqual(30*1e6/(1024*1024));
     }
-    report.profiles.push(row);
     const recorded=page.video();
     await context.close();
     if(recorded&&windows.length)await trimMotion(recorded,recordFolder,windows);

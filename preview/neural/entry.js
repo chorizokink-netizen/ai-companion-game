@@ -517,7 +517,6 @@ function stopV5c(s){
   const state=s.v5c;
   if(state){
     s.v5c=null;state.close();
-    if(session===s)$('call').dataset.lightClip='';
   }
 }
 function settleVisuals(s,key){
@@ -711,6 +710,7 @@ function stop(){
   clearRemote();
   delete $('call').dataset.motionSource;delete $('call').dataset.lastReaction;delete $('call').dataset.audioCodec;
   delete $('call').dataset.cache;delete $('call').dataset.firstFrame;delete $('call').dataset.clip;delete $('call').dataset.audio;
+  delete $('call').dataset.lightClip;
   for(const key of ['pack','packVersion','videoResolution','reply','voiceCache','thinkStarted','voiceStarted','speechRevision'])delete $('call').dataset[key];
   $('mouth-motion').hidden=true;caption('');
 }
@@ -778,7 +778,8 @@ function choose(id){
       if(game.enabled)game.send('first-frame');
     }
     $('call').dataset.clip=clip.id==='nightListen'?'listen':clip.id;
-    $('call').dataset.lightClip=clip.id==='nightListen'||clip.id==='nightSmile'?clip.id:'';
+    const light=clip.id==='nightListen'||clip.id==='nightSmile'?clip.id:'';
+    if($('call').dataset.lightClip!==light)$('call').dataset.lightClip=light;
     $('call').dataset.motionSource=clip.source??'inal';
     s.markFirstFrame();
     if(clip.id==='listen')s.markListeningFrame();

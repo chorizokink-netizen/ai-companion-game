@@ -1,0 +1,248 @@
+{
+  "receipt": {
+    "portrait": "marko-2",
+    "clip": "of-course",
+    "frames": 33,
+    "size": 36402,
+    "cap": 38281,
+    "fits": true
+  },
+  "visual": {
+    "portrait": "marko-2",
+    "clip": "of-course",
+    "kind": "speaking",
+    "frames": 33,
+    "size": [
+      720,
+      1280
+    ],
+    "before_sha256": "e7b9b86559ab3945f70ad048d4ae789f3521db44fd527608194b7e49bdbe368c",
+    "after_sha256": "42822eb07691abc02fadbf6015469577d931846231caf266bcf0870db875b327",
+    "same_video_bytes": false,
+    "audio_sidecar_sha256": "e807614cf2305a50d1b04b364be51c95bf9ca9b29178338c1006b59130167de5",
+    "duration_s": 1.32,
+    "first_pts_s": 0.0,
+    "last_pts_s": 1.28,
+    "metadata_differences": {},
+    "fixed_mouth_rect_px": [
+      261,
+      390,
+      477,
+      591
+    ],
+    "numeric_flags_review_required": [
+      "outside_scope",
+      "lower_face_tone",
+      "temporal_skin_residual"
+    ],
+    "frames_with_inner_polygons": 0,
+    "sheet_frame_indexes": [
+      2,
+      6,
+      16,
+      26
+    ],
+    "sheet_frame_pts_s": [
+      0.08,
+      0.24,
+      0.64,
+      1.04
+    ],
+    "highest_residual_frame_index": 2,
+    "frame_metric_summaries": {
+      "mouth_mae_luma": {
+        "median": 3.18766,
+        "p95": 3.93143,
+        "max": 3.94744,
+        "min": 2.16574
+      },
+      "outside_mae_luma": {
+        "median": 3.10202,
+        "p95": 3.77582,
+        "max": 3.97069,
+        "min": 2.53638
+      },
+      "outside_pct_delta_gt12": {
+        "median": 2.22459,
+        "p95": 3.95953,
+        "max": 4.60712,
+        "min": 1.19884
+      },
+      "skin_ring_mae_luma": {
+        "median": 2.89506,
+        "p95": 4.06423,
+        "max": 4.28899,
+        "min": 2.32323
+      },
+      "skin_ring_pct_delta_gt10": {
+        "median": 3.13738,
+        "p95": 8.36726,
+        "max": 10.22906,
+        "min": 1.51713
+      },
+      "mouth_luma_delta": {
+        "median": -1.30378,
+        "p95": -0.77831,
+        "max": -0.64007,
+        "min": -1.61513
+      },
+      "mouth_edge_rms_before": {
+        "median": 1.00691,
+        "p95": 1.11085,
+        "max": 1.1551,
+        "min": 0.91651
+      },
+      "mouth_edge_rms_after": {
+        "median": 1.022,
+        "p95": 1.08887,
+        "max": 1.10384,
+        "min": 0.85041
+      },
+      "mouth_edge_to_skin_before": {
+        "median": 0.81627,
+        "p95": 0.85482,
+        "max": 0.87528,
+        "min": 0.7224
+      },
+      "mouth_edge_to_skin_after": {
+        "median": 0.81571,
+        "p95": 0.86353,
+        "max": 0.87796,
+        "min": 0.75018
+      },
+      "mouth_dark_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0023,
+        "max": 0.0023,
+        "min": 0.0
+      },
+      "mouth_bright_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_residual_flicker": {
+        "median": 1.48424,
+        "p95": 2.76445,
+        "max": 3.49303,
+        "min": 0.0
+      },
+      "skin_residual_flicker": {
+        "median": 1.05815,
+        "p95": 2.36009,
+        "max": 2.8306,
+        "min": 0.0
+      },
+      "new_strong_mouth_edges_pct": {
+        "median": 0.01612,
+        "p95": 0.03317,
+        "max": 0.04376,
+        "min": 0.0
+      },
+      "outside_rgb_channel_mae": {
+        "median": 3.46634,
+        "p95": 4.13418,
+        "max": 4.32199,
+        "min": 2.89085
+      },
+      "mouth_color_chroma_change": {
+        "median": 2.77303,
+        "p95": 3.10008,
+        "max": 3.13604,
+        "min": 2.30611
+      }
+    }
+  },
+  "authored_score": [
+    1,
+    1
+  ],
+  "local_fixed_roi_edge_rms_gain_pct": 0.17014197998510383,
+  "graded_score": [
+    1,
+    1
+  ],
+  "grade_matched": [
+    true
+  ],
+  "graded_baseline_score": [
+    0,
+    1
+  ],
+  "grade_margins": [
+    0.01625
+  ],
+  "curated_frame_gap": {
+    "before": [
+      0.033,
+      0.056,
+      0.057,
+      0.072,
+      0.058,
+      0.091,
+      0.059,
+      0.035,
+      0.054,
+      0.038,
+      0.03,
+      0.02,
+      0.032,
+      0.038,
+      0.029,
+      0.021,
+      0.019,
+      0.013,
+      0.005,
+      0.005,
+      0.006,
+      0.007,
+      0.007,
+      0.007,
+      0.011,
+      0.023,
+      0.018,
+      0.026,
+      0.022,
+      0.03,
+      0.002,
+      0.021,
+      0.012
+    ],
+    "after": [
+      0.071,
+      0.081,
+      0.078,
+      0.089,
+      0.056,
+      0.071,
+      0.042,
+      0.047,
+      0.044,
+      0.046,
+      0.044,
+      0.064,
+      0.046,
+      0.087,
+      0.076,
+      0.062,
+      0.076,
+      0.074,
+      0.069,
+      0.084,
+      0.073,
+      0.085,
+      0.101,
+      0.1,
+      0.101,
+      0.01,
+      0.013,
+      0.043,
+      0.036,
+      0.06,
+      0.003,
+      0.043,
+      0.045
+    ]
+  }
+}

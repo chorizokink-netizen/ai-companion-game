@@ -1,0 +1,342 @@
+{
+  "540": {
+    "mira-1/rich-mira-persona-02": {
+      "frames": 128,
+      "nativeDeltaYMean": 0.8483582264743745,
+      "protectedSkinHighpassDeltaMean": 0.41737527353689075,
+      "zones": {
+        "enamel": {
+          "pixels": 18651,
+          "edgeRmsPct": 15.642,
+          "meanLumaShift": 0.688
+        },
+        "tongue": {
+          "pixels": 46684,
+          "edgeRmsPct": 13.136,
+          "meanLumaShift": 0.067
+        },
+        "shadow": {
+          "pixels": 8739,
+          "edgeRmsPct": -1.866,
+          "meanLumaShift": 1.249
+        },
+        "lip": {
+          "pixels": 138250,
+          "edgeRmsPct": 0.122,
+          "meanLumaShift": 0.06
+        }
+      },
+      "sha256": "46698bf4d251adecacfce5994e246b4661b007ec2d0f55d50c0636fa78e00993"
+    },
+    "mira-2/rich-mira-clarify-01": {
+      "frames": 107,
+      "nativeDeltaYMean": 1.0417436834807707,
+      "protectedSkinHighpassDeltaMean": 0.45915308511145764,
+      "zones": {
+        "enamel": {
+          "pixels": 20362,
+          "edgeRmsPct": 13.892,
+          "meanLumaShift": 0.944
+        },
+        "tongue": {
+          "pixels": 29385,
+          "edgeRmsPct": 20.071,
+          "meanLumaShift": 0.097
+        },
+        "shadow": {
+          "pixels": 7287,
+          "edgeRmsPct": -0.024,
+          "meanLumaShift": 0.775
+        },
+        "lip": {
+          "pixels": 113018,
+          "edgeRmsPct": 4.813,
+          "meanLumaShift": -0.022
+        }
+      },
+      "sha256": "2d2060a6cf4974bb72e5baedb325c91cf33b5d11b06a7543376fd255afef5b6e"
+    },
+    "mira-3/rich-mira-joy-01": {
+      "frames": 117,
+      "nativeDeltaYMean": 0.9900529303102412,
+      "protectedSkinHighpassDeltaMean": 0.4524774204971444,
+      "zones": {
+        "enamel": {
+          "pixels": 15609,
+          "edgeRmsPct": 7.924,
+          "meanLumaShift": 1.106
+        },
+        "tongue": {
+          "pixels": 30374,
+          "edgeRmsPct": 13.579,
+          "meanLumaShift": 0.204
+        },
+        "shadow": {
+          "pixels": 11562,
+          "edgeRmsPct": -0.686,
+          "meanLumaShift": 0.97
+        },
+        "lip": {
+          "pixels": 105338,
+          "edgeRmsPct": 0.137,
+          "meanLumaShift": 0.114
+        }
+      },
+      "sha256": "956ad84d30312434f6cfc7e602223ffa584981d2cfee86bd94039ea557d70cf4"
+    },
+    "marko-1/sorry": {
+      "frames": 42,
+      "nativeDeltaYMean": 2.1616879133951095,
+      "protectedSkinHighpassDeltaMean": 0.6131551478590284,
+      "zones": {
+        "enamel": {
+          "pixels": 2929,
+          "edgeRmsPct": -11.014,
+          "meanLumaShift": 0.377
+        },
+        "tongue": {
+          "pixels": 9489,
+          "edgeRmsPct": 8.463,
+          "meanLumaShift": -0.126
+        },
+        "shadow": {
+          "pixels": 7341,
+          "edgeRmsPct": -2.094,
+          "meanLumaShift": 2.29
+        },
+        "lip": {
+          "pixels": 46550,
+          "edgeRmsPct": 0.111,
+          "meanLumaShift": -0.073
+        }
+      },
+      "sha256": "af8a70bc252a5447dc21ceaa9e0bfa05a85272767dac1001cd96c6a02f09ae48"
+    },
+    "marko-2/rich-marko-joke-01": {
+      "frames": 199,
+      "nativeDeltaYMean": 1.5175900944513292,
+      "protectedSkinHighpassDeltaMean": 0.629555215787648,
+      "zones": {
+        "enamel": {
+          "pixels": 5500,
+          "edgeRmsPct": -3.316,
+          "meanLumaShift": -0.371
+        },
+        "tongue": {
+          "pixels": 28091,
+          "edgeRmsPct": 5.532,
+          "meanLumaShift": -0.089
+        },
+        "shadow": {
+          "pixels": 40168,
+          "edgeRmsPct": -0.547,
+          "meanLumaShift": 0.852
+        },
+        "lip": {
+          "pixels": 201912,
+          "edgeRmsPct": 1.466,
+          "meanLumaShift": 0.108
+        }
+      },
+      "sha256": "b74667e4fb7a172e030f8d0ff35609e2a9d48ee401f028bb12f8f623e6a26342"
+    },
+    "marko-3/intro-day": {
+      "frames": 109,
+      "nativeDeltaYMean": 1.4573011365505533,
+      "protectedSkinHighpassDeltaMean": 0.5875796167128676,
+      "zones": {
+        "enamel": {
+          "pixels": 10489,
+          "edgeRmsPct": 4.12,
+          "meanLumaShift": 0.548
+        },
+        "tongue": {
+          "pixels": 19166,
+          "edgeRmsPct": 14.017,
+          "meanLumaShift": 0.484
+        },
+        "shadow": {
+          "pixels": 15896,
+          "edgeRmsPct": -2.076,
+          "meanLumaShift": 0.971
+        },
+        "lip": {
+          "pixels": 103432,
+          "edgeRmsPct": -0.783,
+          "meanLumaShift": 0.107
+        }
+      },
+      "sha256": "9b008d9573edca615a787a7a743edf6f9c9d83ffcb7c8baa37ebf06a8129d4a6"
+    }
+  },
+  "720": {
+    "mira-1/rich-mira-persona-02": {
+      "frames": 128,
+      "nativeDeltaYMean": 0.9676753738895059,
+      "protectedSkinHighpassDeltaMean": 0.38237598491832614,
+      "zones": {
+        "enamel": {
+          "pixels": 32645,
+          "edgeRmsPct": 10.193,
+          "meanLumaShift": 0.625
+        },
+        "tongue": {
+          "pixels": 81459,
+          "edgeRmsPct": 17.507,
+          "meanLumaShift": 0.02
+        },
+        "shadow": {
+          "pixels": 14669,
+          "edgeRmsPct": -3.628,
+          "meanLumaShift": 0.981
+        },
+        "lip": {
+          "pixels": 253891,
+          "edgeRmsPct": 8.613,
+          "meanLumaShift": -0.004
+        }
+      },
+      "sha256": "bb9ccc0ae4bfe75ca427f38193a8eca9763a495688cf4f27853b29b941eed6ba"
+    },
+    "mira-2/rich-mira-clarify-01": {
+      "frames": 107,
+      "nativeDeltaYMean": 1.106348014323511,
+      "protectedSkinHighpassDeltaMean": 0.40533688636583703,
+      "zones": {
+        "enamel": {
+          "pixels": 34733,
+          "edgeRmsPct": 15.447,
+          "meanLumaShift": 0.882
+        },
+        "tongue": {
+          "pixels": 51130,
+          "edgeRmsPct": 17.789,
+          "meanLumaShift": -0.153
+        },
+        "shadow": {
+          "pixels": 12718,
+          "edgeRmsPct": -3.995,
+          "meanLumaShift": 1.101
+        },
+        "lip": {
+          "pixels": 208152,
+          "edgeRmsPct": 8.131,
+          "meanLumaShift": 0.063
+        }
+      },
+      "sha256": "7714e8017abbf4458577c47262c1475e7caa1ae4f0a3f1dd69df0982c1d56a7b"
+    },
+    "mira-3/rich-mira-joy-01": {
+      "frames": 117,
+      "nativeDeltaYMean": 1.1583796907693913,
+      "protectedSkinHighpassDeltaMean": 0.4082975453800625,
+      "zones": {
+        "enamel": {
+          "pixels": 27064,
+          "edgeRmsPct": 11.39,
+          "meanLumaShift": 1.049
+        },
+        "tongue": {
+          "pixels": 51867,
+          "edgeRmsPct": 20.91,
+          "meanLumaShift": 0.085
+        },
+        "shadow": {
+          "pixels": 20459,
+          "edgeRmsPct": 2.141,
+          "meanLumaShift": 0.115
+        },
+        "lip": {
+          "pixels": 194104,
+          "edgeRmsPct": 5.456,
+          "meanLumaShift": 0.052
+        }
+      },
+      "sha256": "f635e253057afaa28f68c06728e1da73779d4d97da5a5d7ea5cfd3287713d18a"
+    },
+    "marko-1/sorry": {
+      "frames": 42,
+      "nativeDeltaYMean": 2.4227556728181385,
+      "protectedSkinHighpassDeltaMean": 0.5562120399304799,
+      "zones": {
+        "enamel": {
+          "pixels": 5028,
+          "edgeRmsPct": 7.64,
+          "meanLumaShift": 0.553
+        },
+        "tongue": {
+          "pixels": 16790,
+          "edgeRmsPct": 31.22,
+          "meanLumaShift": -1.055
+        },
+        "shadow": {
+          "pixels": 12462,
+          "edgeRmsPct": 1.027,
+          "meanLumaShift": 0.763
+        },
+        "lip": {
+          "pixels": 85576,
+          "edgeRmsPct": 18.145,
+          "meanLumaShift": -0.308
+        }
+      },
+      "sha256": "fe055680e3b41e5bb217aca44daf308a0ddf11cde3dc57ec178255e8132b6009"
+    },
+    "marko-2/rich-marko-joke-01": {
+      "frames": 199,
+      "nativeDeltaYMean": 1.5559387183069584,
+      "protectedSkinHighpassDeltaMean": 0.5578762018800381,
+      "zones": {
+        "enamel": {
+          "pixels": 9332,
+          "edgeRmsPct": 1.176,
+          "meanLumaShift": 0.112
+        },
+        "tongue": {
+          "pixels": 46757,
+          "edgeRmsPct": 12.952,
+          "meanLumaShift": -0.223
+        },
+        "shadow": {
+          "pixels": 68874,
+          "edgeRmsPct": 6.851,
+          "meanLumaShift": 0.666
+        },
+        "lip": {
+          "pixels": 371906,
+          "edgeRmsPct": 3.625,
+          "meanLumaShift": -0.019
+        }
+      },
+      "sha256": "ed3153f44cd4a9b5176daf05333bfa1d1ad28b4992737f1251f632743df5d9a4"
+    },
+    "marko-3/intro-day": {
+      "frames": 109,
+      "nativeDeltaYMean": 1.7879791314448785,
+      "protectedSkinHighpassDeltaMean": 0.5272208859614276,
+      "zones": {
+        "enamel": {
+          "pixels": 17552,
+          "edgeRmsPct": 26.198,
+          "meanLumaShift": 0.617
+        },
+        "tongue": {
+          "pixels": 32032,
+          "edgeRmsPct": 31.591,
+          "meanLumaShift": -0.172
+        },
+        "shadow": {
+          "pixels": 27028,
+          "edgeRmsPct": -0.298,
+          "meanLumaShift": 0.538
+        },
+        "lip": {
+          "pixels": 191328,
+          "edgeRmsPct": 13.348,
+          "meanLumaShift": 0.191
+        }
+      },
+      "sha256": "da02bda8d8a08e9fc71b8f88da308d26ae4a1a75244abca9a44feea5e1efa79e"
+    }
+  }
+}
