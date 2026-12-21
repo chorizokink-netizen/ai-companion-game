@@ -1,0 +1,145 @@
+{
+  "base_commit": "05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "head_and_tail_guard_frames": 12,
+  "shared_neutral_joint_frames": [
+    6,
+    6
+  ],
+  "portraits": {
+    "mira-1": {
+      "sheet": "sheets/mira-1-states.webp",
+      "states": {
+        "listen": "clips/mira-1/listen.mp4",
+        "smile": "clips/mira-1/smile.mp4",
+        "empathy": "clips/mira-1/empathy.mp4",
+        "think": "clips/mira-1/think.mp4",
+        "hello": "clips/mira-1/hello.mp4",
+        "quiet-laugh": "clips/mira-1/quiet-laugh.mp4",
+        "surprise": "clips/mira-1/surprise.mp4",
+        "nod": "clips/mira-1/nod.mp4",
+        "no": "clips/mira-1/no.mp4",
+        "side-glance": "clips/mira-1/side-glance.mp4",
+        "yawn": "clips/mira-1/yawn.mp4",
+        "night-listen": "clips/mira-1/night-listen.mp4",
+        "night-smile": "clips/mira-1/night-smile.mp4"
+      },
+      "bridges": {
+        "day-to-night": "clips/mira-1/day-to-night.mp4",
+        "night-to-day": "clips/mira-1/night-to-day.mp4"
+      }
+    },
+    "mira-2": {
+      "sheet": "sheets/mira-2-states.webp",
+      "states": {
+        "listen": "clips/mira-2/listen.mp4",
+        "smile": "clips/mira-2/smile.mp4",
+        "empathy": "clips/mira-2/empathy.mp4",
+        "think": "clips/mira-2/think.mp4",
+        "hello": "clips/mira-2/hello.mp4",
+        "quiet-laugh": "clips/mira-2/quiet-laugh.mp4",
+        "surprise": "clips/mira-2/surprise.mp4",
+        "nod": "clips/mira-2/nod.mp4",
+        "no": "clips/mira-2/no.mp4",
+        "side-glance": "clips/mira-2/side-glance.mp4",
+        "yawn": "clips/mira-2/yawn.mp4",
+        "night-listen": "clips/mira-2/night-listen.mp4",
+        "night-smile": "clips/mira-2/night-smile.mp4"
+      },
+      "bridges": {
+        "day-to-night": "clips/mira-2/day-to-night.mp4",
+        "night-to-day": "clips/mira-2/night-to-day.mp4"
+      }
+    },
+    "mira-3": {
+      "sheet": "sheets/mira-3-states.webp",
+      "states": {
+        "listen": "clips/mira-3/listen.mp4",
+        "smile": "clips/mira-3/smile.mp4",
+        "empathy": "clips/mira-3/empathy.mp4",
+        "think": "clips/mira-3/think.mp4",
+        "hello": "clips/mira-3/hello.mp4",
+        "quiet-laugh": "clips/mira-3/quiet-laugh.mp4",
+        "surprise": "clips/mira-3/surprise.mp4",
+        "nod": "clips/mira-3/nod.mp4",
+        "no": "clips/mira-3/no.mp4",
+        "side-glance": "clips/mira-3/side-glance.mp4",
+        "yawn": "clips/mira-3/yawn.mp4",
+        "night-listen": "clips/mira-3/night-listen.mp4",
+        "night-smile": "clips/mira-3/night-smile.mp4"
+      },
+      "bridges": {
+        "day-to-night": "clips/mira-3/day-to-night.mp4",
+        "night-to-day": "clips/mira-3/night-to-day.mp4"
+      }
+    },
+    "marko-1": {
+      "sheet": "sheets/marko-1-states.webp",
+      "states": {
+        "listen": "clips/marko-1/listen.mp4",
+        "smile": "clips/marko-1/smile.mp4",
+        "empathy": "clips/marko-1/empathy.mp4",
+        "think": "clips/marko-1/think.mp4",
+        "hello": "clips/marko-1/hello.mp4",
+        "quiet-laugh": "clips/marko-1/quiet-laugh.mp4",
+        "surprise": "clips/marko-1/surprise.mp4",
+        "nod": "clips/marko-1/nod.mp4",
+        "no": "clips/marko-1/no.mp4",
+        "side-glance": "clips/marko-1/side-glance.mp4",
+        "yawn": "clips/marko-1/yawn.mp4",
+        "night-listen": "clips/marko-1/night-listen.mp4",
+        "night-smile": "clips/marko-1/night-smile.mp4"
+      },
+      "bridges": {
+        "day-to-night": "clips/marko-1/day-to-night.mp4",
+        "night-to-day": "clips/marko-1/night-to-day.mp4"
+      }
+    },
+    "marko-2": {
+      "sheet": "sheets/marko-2-states.webp",
+      "states": {
+        "listen": "clips/marko-2/listen.mp4",
+        "smile": "clips/marko-2/smile.mp4",
+        "empathy": "clips/marko-2/empathy.mp4",
+        "think": "clips/marko-2/think.mp4",
+        "hello": "clips/marko-2/hello.mp4",
+        "quiet-laugh": "clips/marko-2/quiet-laugh.mp4",
+        "surprise": "clips/marko-2/surprise.mp4",
+        "nod": "clips/marko-2/nod.mp4",
+        "no": "clips/marko-2/no.mp4",
+        "side-glance": "clips/marko-2/side-glance.mp4",
+        "yawn": "clips/marko-2/yawn.mp4",
+        "night-listen": "clips/marko-2/night-listen.mp4",
+        "night-smile": "clips/marko-2/night-smile.mp4"
+      },
+      "bridges": {
+        "day-to-night": "clips/marko-2/day-to-night.mp4",
+        "night-to-day": "clips/marko-2/night-to-day.mp4"
+      }
+    },
+    "marko-3": {
+      "sheet": "sheets/marko-3-states.webp",
+      "states": {
+        "listen": "clips/marko-3/listen.mp4",
+        "smile": "clips/marko-3/smile.mp4",
+        "empathy": "clips/marko-3/empathy.mp4",
+        "think": "clips/marko-3/think.mp4",
+        "hello": "clips/marko-3/hello.mp4",
+        "quiet-laugh": "clips/marko-3/quiet-laugh.mp4",
+        "surprise": "clips/marko-3/surprise.mp4",
+        "nod": "clips/marko-3/nod.mp4",
+        "no": "clips/marko-3/no.mp4",
+        "side-glance": "clips/marko-3/side-glance.mp4",
+        "yawn": "clips/marko-3/yawn.mp4",
+        "night-listen": "clips/marko-3/night-listen.mp4",
+        "night-smile": "clips/marko-3/night-smile.mp4"
+      },
+      "bridges": {
+        "day-to-night": "clips/marko-3/day-to-night.mp4",
+        "night-to-day": "clips/marko-3/night-to-day.mp4"
+      }
+    }
+  }
+}

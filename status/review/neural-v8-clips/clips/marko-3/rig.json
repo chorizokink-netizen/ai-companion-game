@@ -1,0 +1,159 @@
+{
+  "listen": {
+    "frames": 220,
+    "blink_peaks": [
+      [
+        36,
+        3
+      ],
+      [
+        122,
+        4
+      ],
+      [
+        194,
+        3
+      ]
+    ],
+    "contact_frame": 83,
+    "bytes": 3690783
+  },
+  "smile": {
+    "frames": 86,
+    "blink_peaks": [
+      [
+        41,
+        3
+      ]
+    ],
+    "contact_frame": 48,
+    "bytes": 1516924
+  },
+  "empathy": {
+    "frames": 85,
+    "blink_peaks": [
+      [
+        48,
+        3
+      ]
+    ],
+    "contact_frame": 58,
+    "bytes": 1497697
+  },
+  "think": {
+    "frames": 104,
+    "blink_peaks": [
+      [
+        23,
+        3
+      ]
+    ],
+    "contact_frame": 53,
+    "bytes": 1837546
+  },
+  "hello": {
+    "frames": 87,
+    "blink_peaks": [
+      [
+        40,
+        3
+      ]
+    ],
+    "contact_frame": 49,
+    "bytes": 1584164
+  },
+  "quiet-laugh": {
+    "frames": 95,
+    "blink_peaks": [
+      [
+        50,
+        3
+      ]
+    ],
+    "contact_frame": 58,
+    "bytes": 1713806
+  },
+  "surprise": {
+    "frames": 78,
+    "blink_peaks": [],
+    "contact_frame": 39,
+    "bytes": 1424592
+  },
+  "nod": {
+    "frames": 86,
+    "blink_peaks": [
+      [
+        35,
+        3
+      ]
+    ],
+    "contact_frame": 45,
+    "bytes": 1578284
+  },
+  "no": {
+    "frames": 91,
+    "blink_peaks": [
+      [
+        27,
+        3
+      ]
+    ],
+    "contact_frame": 38,
+    "bytes": 1669680
+  },
+  "side-glance": {
+    "frames": 90,
+    "blink_peaks": [
+      [
+        55,
+        3
+      ]
+    ],
+    "contact_frame": 45,
+    "bytes": 1608819
+  },
+  "yawn": {
+    "frames": 119,
+    "blink_peaks": [],
+    "contact_frame": 60,
+    "bytes": 2049575
+  },
+  "night-listen": {
+    "frames": 219,
+    "blink_peaks": [
+      [
+        48,
+        3
+      ],
+      [
+        101,
+        4
+      ],
+      [
+        184,
+        3
+      ]
+    ],
+    "contact_frame": 83,
+    "bytes": 2418212
+  },
+  "night-smile": {
+    "frames": 85,
+    "blink_peaks": [
+      [
+        30,
+        3
+      ]
+    ],
+    "contact_frame": 43,
+    "bytes": 999661
+  },
+  "day-to-night": {
+    "frames": 12,
+    "bytes": 460862
+  },
+  "night-to-day": {
+    "frames": 12,
+    "bytes": 473916
+  }
+}
