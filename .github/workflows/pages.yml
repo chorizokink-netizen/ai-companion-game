@@ -67,6 +67,13 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
           GALLIUM_DRIVER: llvmpipe
           LP_NUM_THREADS: '4'
+      - name: Verify the v5c camera and reactions on iPhone 13 and SE
+        run: node scripts/review-integration-v5c.mjs
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GALLIUM_DRIVER: llvmpipe
+          LP_NUM_THREADS: '4'
+          V5C_OUT: artifacts/integration-v5c
       - name: Check browser-only call fallback and memory
         run: node scripts/review-call-brain.mjs
         env:
@@ -154,11 +161,77 @@ jobs:
           git rev-parse 'HEAD^{tree}' > dist/verified-release-tree.txt
       - name: Check static publication budget and video-only placement
         run: node scripts/audit-video-mode-v2.mjs dist
+      - name: Prepare isolated v5c memory-test input
+        if: github.event_name == 'pull_request' && github.head_ref == 'integrate-neural-v5c'
+        uses: actions/upload-artifact@v4
+        with:
+          name: v5c-memory-test-input
+          path: |
+            dist/
+            !dist/preview/neural/
+          compression-level: 0
+          if-no-files-found: error
       - name: Prepare Pages artifact
         if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'call-video-mode-v2' && github.event.pull_request.head.repo.full_name == github.repository) }}
         uses: actions/upload-pages-artifact@v4
         with:
           path: ./dist
+
+  v5c_memory:
+    name: 20-minute Video memory · ${{ matrix.phone }}
+    if: github.event_name == 'pull_request' && github.head_ref == 'integrate-neural-v5c'
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - phone: iPhone 13
+            slug: iphone13
+          - phone: iPhone SE
+            slug: iphonese
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
+      - name: Install WebKit
+        run: |
+          for f in /etc/apt/sources.list.d/microsoft-prod.{list,sources}; do
+            if [[ -f "$f" ]]; then sudo mv "$f" "$RUNNER_TEMP/$(basename "$f")"; fi
+          done
+          npx playwright install --with-deps webkit
+      - uses: actions/download-artifact@v4
+        with:
+          name: v5c-memory-test-input
+          path: dist
+      - name: Check 30 MB end-to-end Video memory ceiling
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GALLIUM_DRIVER: llvmpipe
+          LP_NUM_THREADS: '2'
+          V5C_SOAK_SECONDS: '1200'
+          V5C_DEVICE: ${{ matrix.phone }}
+          V5C_OUT: artifacts/integration-v5c
+        run: |
+          test -f dist/video-mode/index.html
+          mkdir -p "$V5C_OUT"
+          set -o pipefail
+          node scripts/review-integration-v5c.mjs 2>&1 | tee "$V5C_OUT/soak.log"
+      - name: Keep memory test receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-v5c-${{ matrix.slug }}
+          path: artifacts/integration-v5c/
+          if-no-files-found: warn
 
   preview_rollout:
     name: Update only the verified neural preview

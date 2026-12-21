@@ -1,0 +1,57 @@
+{
+  "phase": "after",
+  "physicalDevice": false,
+  "voice": "Web Speech fixture for unknown utterances; no physical microphone",
+  "profiles": [
+    {
+      "device": "iPhone 13",
+      "hour": 12,
+      "resolution": "720x1280",
+      "firstFrameMs": 696,
+      "videoNodes": 1,
+      "hasNightListening": false,
+      "reactions": [
+        "surprise",
+        "nodYes",
+        "shakeNo",
+        "quietLaugh"
+      ],
+      "memoryStartMiB": 674.7197265625,
+      "memorySamplesMiB": [],
+      "soakSeconds": 0,
+      "browser": "26.0",
+      "crash": false,
+      "decodeHeapB": 16777216,
+      "frameFallbacks": 0,
+      "memoryEndMiB": 766.7939453125,
+      "memoryDeltaMiB": 92.07,
+      "reactionTransferBytes": 338804,
+      "reactionFetches": 4
+    },
+    {
+      "device": "iPhone SE",
+      "hour": 23,
+      "resolution": "540x960",
+      "firstFrameMs": 327,
+      "videoNodes": 1,
+      "hasNightListening": true,
+      "reactions": [
+        "surprise",
+        "nodYes",
+        "shakeNo",
+        "nightSmile"
+      ],
+      "memoryStartMiB": 541.9990234375,
+      "memorySamplesMiB": [],
+      "soakSeconds": 0,
+      "browser": "26.0",
+      "crash": false,
+      "decodeHeapB": 16777216,
+      "frameFallbacks": 0,
+      "memoryEndMiB": 635.8466796875,
+      "memoryDeltaMiB": 93.85,
+      "reactionTransferBytes": 360697,
+      "reactionFetches": 5
+    }
+  ]
+}

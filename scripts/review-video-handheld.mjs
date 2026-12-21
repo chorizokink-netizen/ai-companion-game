@@ -53,7 +53,9 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
       // Greeting captions clear on the next turn; the settings and motion
       // screenshots intentionally preserve the real call UI.
     };
-    const mode=()=>drift.evaluate(n=>getComputedStyle(n).animationName);
+    const mode=()=>shift.evaluate(n=>n.dataset.composition==='single'
+      ? getComputedStyle(n).animationName.includes('video-breath-single')?'video-breath':'none'
+      : getComputedStyle(n.querySelector('#video-camera-drift')).animationName);
     const settings=async()=>{
       await frame.locator('#surface').tap();
       await frame.getByRole('button',{name:'Налаштування гри',exact:true}).tap();
@@ -93,7 +95,8 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
         return result;
       }
       await expect.poll(mode).toBe('video-breath');
-      const transform=()=>drift.evaluate(node=>getComputedStyle(node).transform);
+      const transform=()=>shift.evaluate(n=>n.dataset.composition==='single'
+        ?getComputedStyle(n).translate:getComputedStyle(n.querySelector('#video-camera-drift')).transform);
       const initial=await transform();
       await expect.poll(transform).not.toBe(initial);
       expect(await frame.locator('#controls').isVisible()).toBe(false);

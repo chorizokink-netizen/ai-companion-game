@@ -1,0 +1,71 @@
+{
+  "bytes": 469567300,
+  "videoBytes": 306864540,
+  "reactionBytes": 8873408,
+  "packBytes": {
+    "mira-1": 17491313,
+    "mira-2": 15166820,
+    "mira-3": 11917693,
+    "marko-1": 17079358,
+    "marko-2": 19328392,
+    "marko-3": 15454214
+  },
+  "graphicsPackBytes": {
+    "540": {
+      "mira-1": {
+        "bytes": 6655136,
+        "baseline": 6544577
+      },
+      "mira-2": {
+        "bytes": 6254307,
+        "baseline": 6121010
+      },
+      "mira-3": {
+        "bytes": 5121965,
+        "baseline": 5021262
+      },
+      "marko-1": {
+        "bytes": 7026012,
+        "baseline": 6812140
+      },
+      "marko-2": {
+        "bytes": 8095865,
+        "baseline": 8019857
+      },
+      "marko-3": {
+        "bytes": 6695195,
+        "baseline": 6507886
+      }
+    },
+    "720": {
+      "mira-1": {
+        "bytes": 6773388,
+        "baseline": 6544577
+      },
+      "mira-2": {
+        "bytes": 6422828,
+        "baseline": 6121010
+      },
+      "mira-3": {
+        "bytes": 5294583,
+        "baseline": 5021262
+      },
+      "marko-1": {
+        "bytes": 7326152,
+        "baseline": 6812140
+      },
+      "marko-2": {
+        "bytes": 8314071,
+        "baseline": 8019857
+      },
+      "marko-3": {
+        "bytes": 6987709,
+        "baseline": 6507886
+      }
+    }
+  },
+  "newLines": 60,
+  "newClips": 180,
+  "selfies": 156,
+  "selfieBytes": 7868375
+}

@@ -1,27 +1,40 @@
 #video-camera-shift,#video-camera-drift{position:absolute;inset:0;pointer-events:none}
 #video-camera-shift{scale:1;transition:scale .32s ease-in-out}
 #call[data-screen="active"][data-video-handheld="on"] #video-camera-shift{
-  scale:1.046;animation:video-regrip 36s infinite ease-in-out;
+  scale:1.032;animation:video-regrip 43s infinite ease-in-out;
 }
-#call[data-screen="active"][data-video-handheld="on"] #video-camera-drift{
-  animation:video-breath 3.8s infinite ease-in-out;
+#call[data-screen="active"][data-video-handheld="on"] #video-camera-shift:not([data-composition="single"]) #video-camera-drift{
+  animation:video-breath 4.7s infinite ease-in-out;
 }
 #call[data-camera-paused="true"] #video-camera-shift,#call[data-camera-paused="true"] #video-camera-drift{
   animation-play-state:paused!important;
 }
 @keyframes video-breath{
   0%,100%{transform:translate3d(0,0,0)}
-  24%{transform:translate3d(2.35px,-1.05px,0)}
-  53%{transform:translate3d(.45px,1.3px,0)}
-  78%{transform:translate3d(-1.85px,.5px,0)}
+  19%{transform:translate3d(1.38px,-.72px,0)}
+  46%{transform:translate3d(.2px,.95px,0)}
+  72%{transform:translate3d(-1.26px,.24px,0)}
 }
 @keyframes video-regrip{
   0%,39%,100%{transform:translate3d(0,0,0) rotate(0)}
-  45%,79%{transform:translate3d(3.1px,-1.75px,0) rotate(.23deg)}
-  84%,94%{transform:translate3d(-1.55px,.8px,0) rotate(-.14deg)}
+  46%,72%{transform:translate3d(3.1px,-1.75px,0) rotate(.17deg)}
+  83%,94%{transform:translate3d(-1.55px,.8px,0) rotate(-.14deg)}
 }
 @media (prefers-reduced-motion:reduce){
   #call[data-video-handheld="on"] #video-camera-shift,#call[data-video-handheld="on"] #video-camera-drift{
     animation:none!important;transform:none!important;scale:1!important;transition:none!important;
   }
+}
+
+/* WebKit phone video needs just one composited camera backing. The short
+   breathing motion uses the independent translate property on that backing;
+   the occasional tilt still uses transform, and framing still uses scale. */
+#call[data-screen="active"][data-video-handheld="on"] #video-camera-shift[data-composition="single"]{
+  animation:video-regrip 43s infinite ease-in-out,video-breath-single 4.7s infinite ease-in-out;
+}
+@keyframes video-breath-single{
+  0%,100%{translate:0 0}
+  19%{translate:1.38px -.72px}
+  46%{translate:.2px .95px}
+  72%{translate:-1.26px .24px}
 }
