@@ -65,7 +65,7 @@ try{
     await button('Надіслати повідомлення').tap();
     await expect(caption).not.toBeEmpty();
   };
-  expect((await page.goto(site,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
+  expect((await page.goto(new URL('?video=0',site).href,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
   await button('Мені є 18').tap();
   await button('Міра').tap();
   await expect(active).toHaveAttribute('data-call-connection','unset');

@@ -88,7 +88,7 @@ try{
    const b=name=>page.getByRole('button',{name,exact:true});
    const surface=b('Керування дзвінком');
    const active=page.locator('main[data-call-screen=active]');
-   await page.goto(site,{waitUntil:'domcontentloaded'});
+   await page.goto(new URL('?video=0',site).href,{waitUntil:'domcontentloaded'});
    await b('Мені є 18').click();await b(name).click();
    await expect(active).toHaveAttribute('data-call-connection','unset');
    await expect(active.locator('[data-avatar-ready=true] canvas')).toBeVisible({timeout:35000});

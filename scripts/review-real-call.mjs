@@ -51,6 +51,7 @@ try {
   const page=await ctx.newPage();
   const assets=[], errors=[], steps = {};
   const sequence = face === 'mira-1';
+  const fresh = sequence && !fault;
   const shot = async name => {
     if(!sequence)return;
     const path=resolve(out,`${profile}-${name}.png`);
@@ -65,11 +66,16 @@ try {
    });
    // Clear the browser's preceding fixture if reusing the default CDP context.
    if(onDevice) await ctx.clearCookies();
-   await page.addInitScript(({face,gender,goal,fault})=>{
+   await page.addInitScript(({face,gender,goal,fault,fresh})=>{
     Date.prototype.getHours=()=>12;
     if(window.parent===window){
-      localStorage.setItem('tykho:age','true');
-      localStorage.setItem('tykho:avatar',JSON.stringify({gender}));
+      if(fresh){
+        localStorage.removeItem('tykho:age');
+        localStorage.removeItem('tykho:avatar');
+      }else{
+        localStorage.setItem('tykho:age','true');
+        localStorage.setItem('tykho:avatar',JSON.stringify({gender}));
+      }
       localStorage.setItem('tykho:call-memory-browser','off');
       if(face==='mira-1')localStorage.removeItem('tykho:call-video-v1'); // Real default: no video pref or URL flag.
       else localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:false,faces:{[gender]:face}})); // Former 3D pref must not suppress video.
@@ -121,7 +127,7 @@ try {
       const sampleNow=sample();
       if(sampleNow?.clip===goal&&sampleNow.t>=0&&qa.frames.length<200)qa.frames.push(sampleNow);
     },45);
-   },{face,gender,goal,fault});
+   },{face,gender,goal,fault,fresh});
    page.on('pageerror', e=>errors.push(String(e)));
    page.on('response',resp=>{
     if(!resp.ok())return;
@@ -134,6 +140,13 @@ try {
     }
    });
    await page.goto(base,{waitUntil:'domcontentloaded'});
+   if(fresh){
+     await page.getByRole('button',{name:'Мені є 18',exact:true}).tap();
+     const choices=page.locator('button[data-video-portrait]');
+     await expect(choices).toHaveCount(6);
+     await choices.filter({hasText:'Міра 1'}).tap();
+     steps.freshChooser=true;
+   }
    const frame=page.frameLocator('iframe[data-call-video-frame]'), call=frame.locator('#call');
    await expect(page.locator('iframe[data-call-video-frame]')).toBeVisible({timeout:20000});
    await expect(call).toHaveAttribute('data-screen','incoming',{timeout:15000});
