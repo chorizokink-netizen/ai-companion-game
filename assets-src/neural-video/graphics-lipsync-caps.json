@@ -161,30 +161,10 @@
       "720": 142064,
       "clip": "mira-1/rich-mira-persona-02"
     },
-    "4340aaee46c1c7454fa35c147e5c52111eb204ddb287594d6185e8250b34882a": {
-      "540": 128091,
-      "720": 123992,
-      "clip": "mira-2/rich-mira-clarify-01"
-    },
-    "189841febb40b70cd6a2ff7620025cc0a99e3eefa7be92afd3376e85c140bf38": {
-      "540": 93576,
-      "720": 94668,
-      "clip": "mira-3/rich-mira-joy-01"
-    },
     "4419232582f34d14d40e6a80532158395d4e44f66be445fc6ec38fd6b2af48f2": {
       "540": 39693,
       "720": 39664,
       "clip": "marko-1/sorry"
-    },
-    "ddbf0226c406f3babb479aee08ed1838aab4dab42de7da051ad09096ded8403e": {
-      "540": 220186,
-      "720": 221938,
-      "clip": "marko-2/rich-marko-joke-01"
-    },
-    "31464cd2e94739baa27ff4e30b844a9386b814b907f1d2fa2cf382c4060ca0d3": {
-      "540": 84328,
-      "720": 87980,
-      "clip": "marko-3/intro-day"
     },
     "71ba2ae8b780a2d62781277c953ef84280fed43d97a18c202b0a8ad1dd6bc0a4": {
       "540": 40149,
@@ -195,6 +175,31 @@
       "540": 37620,
       "720": 37962,
       "clip": "marko-2/okay"
+    },
+    "b3f950df44f409c2a949b029cbcccdfe3cbf9b3dd313bb0282dbcb7f281327dc": {
+      "540": 130948,
+      "720": 126558,
+      "clip": "mira-2/rich-mira-clarify-01"
+    },
+    "d91a857b25b6fa422ff4f83b5d640d6a96b3fcfb9c88614fd4a1292275db2f86": {
+      "540": 95390,
+      "720": 96471,
+      "clip": "mira-3/rich-mira-joy-01"
+    },
+    "904539d65bf8b303db539d263a66c1d8151eba844aa55e21c9c1a947e15c5c61": {
+      "540": 221581,
+      "720": 226230,
+      "clip": "marko-2/rich-marko-joke-01"
+    },
+    "3b2db230055a0ff3b9de4c0e26ed6f6939bff31117fb110c9434299d9ea1de36": {
+      "540": 84778,
+      "720": 85640,
+      "clip": "marko-3/intro-day"
+    },
+    "dca8a9484646ea2e3fc8b99b614df7f4693dbff3c97f6411cb789d1f0be80081": {
+      "540": 109622,
+      "720": 116922,
+      "clip": "mira-1/rich-mira-food-01"
     }
   }
 }

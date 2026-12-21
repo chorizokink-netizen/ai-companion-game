@@ -476,8 +476,8 @@
       "mood": "surprised",
       "voiceStyle": "warm",
       "gesture": "nod",
-      "bytes": 173311,
-      "sha256": "055ecd6449e140e91439d34395a55501723d766278c965c86666d37dec5df630",
+      "bytes": 174176,
+      "sha256": "dca8a9484646ea2e3fc8b99b614df7f4693dbff3c97f6411cb789d1f0be80081",
       "durationMs": 3840,
       "voiced": true
     },

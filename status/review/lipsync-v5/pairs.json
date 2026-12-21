@@ -1,0 +1,1228 @@
+[
+  {
+    "portrait": "marko-1",
+    "clip": "intro-day",
+    "frame": 14,
+    "pts_ms": 560,
+    "phone": "i",
+    "phone_interval_ms": [
+      470.0,
+      650.0
+    ],
+    "feature_uk": "контур нижніх і верхніх зубів",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      277,
+      428,
+      200,
+      124
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/marko-1/say-intro-day.mp4",
+    "source_sha256": "9cd22112e7798bc1bef1124c972c921c01e54c6cf864de71f1839a99eb21e4ef",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+    "before": "crops/marko-1/intro-day-014-before.png",
+    "after": "crops/marko-1/intro-day-014-after.png",
+    "mask": "crops/marko-1/intro-day-014-mask.png",
+    "mask_sha256": "1e63403475a8d50cbe5d5d29136b31fb643a08d11f23122ac3ed36c51550b945",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "insidePolygon": {
+        "mae": 4.395627334651725,
+        "pixelCount": 3016,
+        "maxDelta": 27
+      },
+      "outsidePolygon": {
+        "mae": 1.6912309718521241,
+        "pixelCount": 19175,
+        "maxDelta": 24
+      }
+    },
+    "after_kind": "decoded_review_only",
+    "after_video_sha256": "d3ede4d2d21404c9aa0c4dd89a799366beafc7ea57bf5d84b804f842daefb3fa",
+    "max_delta_limit": 40,
+    "before_sha256": "815ea6405f34af67693056d98510849613d0a773478a3a3cf6f4522466acb505",
+    "after_sha256": "9816ce39d3d1f030dd3b5055f589f06f66840ce2cd35d71d94b013f56c3d42c2",
+    "changed_pixels": 22191,
+    "max_channel_delta": 27,
+    "mean_channel_delta": 2.0221
+  },
+  {
+    "portrait": "marko-1",
+    "clip": "intro-day",
+    "frame": 38,
+    "pts_ms": 1520,
+    "phone": "ɑ",
+    "phone_interval_ms": [
+      1450.0,
+      1560.0
+    ],
+    "feature_uk": "край передніх зубів",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      274,
+      427,
+      200,
+      124
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/marko-1/say-intro-day.mp4",
+    "source_sha256": "9cd22112e7798bc1bef1124c972c921c01e54c6cf864de71f1839a99eb21e4ef",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+    "before": "crops/marko-1/intro-day-038-before.png",
+    "after": "crops/marko-1/intro-day-038-after.png",
+    "mask": "crops/marko-1/intro-day-038-mask.png",
+    "mask_sha256": "476f429c528c1ae0c4191776c1853fc5ac1915b894c0b296837a3e7b9e60df4d",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "insidePolygon": {
+        "mae": 4.312976333734457,
+        "pixelCount": 3264,
+        "maxDelta": 33
+      },
+      "outsidePolygon": {
+        "mae": 1.762153101136152,
+        "pixelCount": 19574,
+        "maxDelta": 22
+      }
+    },
+    "after_kind": "decoded_review_only",
+    "after_video_sha256": "d3ede4d2d21404c9aa0c4dd89a799366beafc7ea57bf5d84b804f842daefb3fa",
+    "max_delta_limit": 40,
+    "before_sha256": "bbde4afebd45a4e5b751f90465c657bf2a2a8c4d2b705a4b7381fbc7dc649d27",
+    "after_sha256": "419ebe9bd55a37c891aa896c65b9c8b26773957543cf1966655cf688e5895294",
+    "changed_pixels": 22838,
+    "max_channel_delta": 33,
+    "mean_channel_delta": 2.104
+  },
+  {
+    "portrait": "marko-1",
+    "clip": "intro-day",
+    "frame": 54,
+    "pts_ms": 2160,
+    "phone": "ɔ",
+    "phone_interval_ms": [
+      1900.0,
+      2200.0
+    ],
+    "feature_uk": "округлення губ і внутрішня тінь",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      272,
+      432,
+      200,
+      124
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/marko-1/say-intro-day.mp4",
+    "source_sha256": "9cd22112e7798bc1bef1124c972c921c01e54c6cf864de71f1839a99eb21e4ef",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+    "before": "crops/marko-1/intro-day-054-before.png",
+    "after": "crops/marko-1/intro-day-054-after.png",
+    "mask": "crops/marko-1/intro-day-054-mask.png",
+    "mask_sha256": "3586686147671ef6192a5a300d6c9530b9c84ed49e338b2720c57b24f902c9fb",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "insidePolygon": {
+        "mae": 3.2093723647753283,
+        "pixelCount": 2701,
+        "maxDelta": 26
+      },
+      "outsidePolygon": {
+        "mae": 1.8510113617452608,
+        "pixelCount": 20218,
+        "maxDelta": 22
+      }
+    },
+    "after_kind": "decoded_review_only",
+    "after_video_sha256": "d3ede4d2d21404c9aa0c4dd89a799366beafc7ea57bf5d84b804f842daefb3fa",
+    "max_delta_limit": 40,
+    "before_sha256": "f40285b1678351bd260a0e8fafe5934bf447dc1180d61b36f9f1bac9cf2b4480",
+    "after_sha256": "7730e915180a2c87d916f5e5aca4cac5bc0a5d059af13dc734d0deaf4d2029dd",
+    "changed_pixels": 22919,
+    "max_channel_delta": 26,
+    "mean_channel_delta": 2.0026
+  },
+  {
+    "portrait": "marko-1",
+    "clip": "intro-day",
+    "frame": 68,
+    "pts_ms": 2720,
+    "phone": "t̪",
+    "phone_interval_ms": [
+      2640.0,
+      2740.0
+    ],
+    "feature_uk": "контур губ і внутрішня тінь",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      273,
+      433,
+      200,
+      124
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/marko-1/say-intro-day.mp4",
+    "source_sha256": "9cd22112e7798bc1bef1124c972c921c01e54c6cf864de71f1839a99eb21e4ef",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+    "before": "crops/marko-1/intro-day-068-before.png",
+    "after": "crops/marko-1/intro-day-068-after.png",
+    "mask": "crops/marko-1/intro-day-068-mask.png",
+    "mask_sha256": "932d9714601e4a6b5015312454aecfe60773de29336c4030ba73185c0c48ddbd",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "insidePolygon": {
+        "mae": 4.262469497315764,
+        "pixelCount": 3344,
+        "maxDelta": 30
+      },
+      "outsidePolygon": {
+        "mae": 1.9614371444158678,
+        "pixelCount": 19955,
+        "maxDelta": 23
+      }
+    },
+    "after_kind": "decoded_review_only",
+    "after_video_sha256": "d3ede4d2d21404c9aa0c4dd89a799366beafc7ea57bf5d84b804f842daefb3fa",
+    "max_delta_limit": 40,
+    "before_sha256": "1851ab6084dcbcad1e77793b5b1c9309c47eca6381d520a280fa884a130feac6",
+    "after_sha256": "9f0f72ea3083920b74e6573298d539d9e34cd1f1f11dbbf5e134c54370c07209",
+    "changed_pixels": 23299,
+    "max_channel_delta": 30,
+    "mean_channel_delta": 2.2783
+  },
+  {
+    "portrait": "marko-2",
+    "clip": "rich-marko-joke-01",
+    "frame": 20,
+    "pts_ms": 800,
+    "phone": "ʒ",
+    "phone_interval_ms": [
+      750.0,
+      830.0
+    ],
+    "feature_uk": "контур губ і внутрішня тінь",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      271,
+      425,
+      200,
+      124
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/marko-2/say-rich-marko-joke-01.mp4",
+    "source_sha256": "ddbf0226c406f3babb479aee08ed1838aab4dab42de7da051ad09096ded8403e",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "a7785761758fb612b829b50c8d99c95807ce2c2107b324852e92e7b7aeda9511",
+    "before": "crops/marko-2/rich-marko-joke-01-020-before.png",
+    "after": "crops/marko-2/rich-marko-joke-01-020-after.png",
+    "mask": "crops/marko-2/rich-marko-joke-01-020-mask.png",
+    "mask_sha256": "40c30e0e846624e91b583131604a70e4c43c2f8881312a5a73d36772d80e0331",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "insidePolygon": {
+        "mae": 2.9191510244141825,
+        "pixelCount": 2613,
+        "maxDelta": 20
+      },
+      "outsidePolygon": {
+        "mae": 1.242811212244713,
+        "pixelCount": 17406,
+        "maxDelta": 13
+      }
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "904539d65bf8b303db539d263a66c1d8151eba844aa55e21c9c1a947e15c5c61",
+    "max_delta_limit": 40,
+    "before_sha256": "ab3265d135e1d3a336f200ec3be1c0d81d52f6b4342cccd0e0200a68a13e6a51",
+    "after_sha256": "14b9513ae629930b80d7852370ef6a753d2a85f8a67b9372c66ba303d88286fb",
+    "changed_pixels": 20019,
+    "max_channel_delta": 20,
+    "mean_channel_delta": 1.4265
+  },
+  {
+    "portrait": "marko-2",
+    "clip": "rich-marko-joke-01",
+    "frame": 32,
+    "pts_ms": 1280,
+    "phone": "ɑ",
+    "phone_interval_ms": [
+      1090.0,
+      1460.0
+    ],
+    "feature_uk": "контур губ і внутрішня тінь",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      269,
+      427,
+      200,
+      124
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/marko-2/say-rich-marko-joke-01.mp4",
+    "source_sha256": "ddbf0226c406f3babb479aee08ed1838aab4dab42de7da051ad09096ded8403e",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "a7785761758fb612b829b50c8d99c95807ce2c2107b324852e92e7b7aeda9511",
+    "before": "crops/marko-2/rich-marko-joke-01-032-before.png",
+    "after": "crops/marko-2/rich-marko-joke-01-032-after.png",
+    "mask": "crops/marko-2/rich-marko-joke-01-032-mask.png",
+    "mask_sha256": "ce0e5d6425dd6dd1ecb2db0e78411288e121136d872280c75a9b7fdf1f264b5e",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "insidePolygon": {
+        "mae": 3.414741812955549,
+        "pixelCount": 3175,
+        "maxDelta": 24
+      },
+      "outsidePolygon": {
+        "mae": 1.389087366027931,
+        "pixelCount": 17606,
+        "maxDelta": 19
+      }
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "904539d65bf8b303db539d263a66c1d8151eba844aa55e21c9c1a947e15c5c61",
+    "max_delta_limit": 40,
+    "before_sha256": "fb745d5e72eda9f3e674b02ec6ded56cba2ca670b3326d534ac75332e8aa8006",
+    "after_sha256": "75b699e22a6b86ab996635731e9c7b66ce7fa1ff1a42c2fb3a4e8c51ba9670c9",
+    "changed_pixels": 20781,
+    "max_channel_delta": 24,
+    "mean_channel_delta": 1.6543
+  },
+  {
+    "portrait": "marko-2",
+    "clip": "rich-marko-joke-01",
+    "frame": 136,
+    "pts_ms": 5440,
+    "phone": "e",
+    "phone_interval_ms": [
+      5400.0,
+      5470.0
+    ],
+    "feature_uk": "видимий край передніх зубів",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      267,
+      429,
+      200,
+      124
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/marko-2/say-rich-marko-joke-01.mp4",
+    "source_sha256": "ddbf0226c406f3babb479aee08ed1838aab4dab42de7da051ad09096ded8403e",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "a7785761758fb612b829b50c8d99c95807ce2c2107b324852e92e7b7aeda9511",
+    "before": "crops/marko-2/rich-marko-joke-01-136-before.png",
+    "after": "crops/marko-2/rich-marko-joke-01-136-after.png",
+    "mask": "crops/marko-2/rich-marko-joke-01-136-mask.png",
+    "mask_sha256": "27a31219016b8fee54ea0756f2e79838754535c86f48a20e8dd2e0f7fb2e8ab5",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "insidePolygon": {
+        "mae": 3.673105162091946,
+        "pixelCount": 2875,
+        "maxDelta": 29
+      },
+      "outsidePolygon": {
+        "mae": 1.4642165163928174,
+        "pixelCount": 18718,
+        "maxDelta": 17
+      }
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "904539d65bf8b303db539d263a66c1d8151eba844aa55e21c9c1a947e15c5c61",
+    "max_delta_limit": 40,
+    "before_sha256": "9c5afb0a61a27417b709a388262174daf7d129aca47ec17597f4570bb849e468",
+    "after_sha256": "2d18c1844fee182cda5514ec41cfae9e5f686c54704e68b4474d58ca7a6a8f27",
+    "changed_pixels": 21593,
+    "max_channel_delta": 29,
+    "mean_channel_delta": 1.7271
+  },
+  {
+    "portrait": "marko-2",
+    "clip": "rich-marko-joke-01",
+    "frame": 146,
+    "pts_ms": 5840,
+    "phone": "ɔ",
+    "phone_interval_ms": [
+      5770.0,
+      5930.0
+    ],
+    "feature_uk": "контур губ і внутрішня тінь",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      268,
+      433,
+      200,
+      124
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/marko-2/say-rich-marko-joke-01.mp4",
+    "source_sha256": "ddbf0226c406f3babb479aee08ed1838aab4dab42de7da051ad09096ded8403e",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "a7785761758fb612b829b50c8d99c95807ce2c2107b324852e92e7b7aeda9511",
+    "before": "crops/marko-2/rich-marko-joke-01-146-before.png",
+    "after": "crops/marko-2/rich-marko-joke-01-146-after.png",
+    "mask": "crops/marko-2/rich-marko-joke-01-146-mask.png",
+    "mask_sha256": "8e3daab7d1f968c87b75830db4cdb917f72525b296a684f96396c05e5fc8fa23",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "insidePolygon": {
+        "mae": 2.8677559000139645,
+        "pixelCount": 2333,
+        "maxDelta": 21
+      },
+      "outsidePolygon": {
+        "mae": 1.5057630244352236,
+        "pixelCount": 19562,
+        "maxDelta": 15
+      }
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "904539d65bf8b303db539d263a66c1d8151eba844aa55e21c9c1a947e15c5c61",
+    "max_delta_limit": 40,
+    "before_sha256": "076e3b336d59bb793f738780fb408ace9800973e65635d40ed7f944fe5628bb2",
+    "after_sha256": "09a30e543dc5db52bab2a682503a1dd8c95fbce12aadafa9881f37f8074b922a",
+    "changed_pixels": 21895,
+    "max_channel_delta": 21,
+    "mean_channel_delta": 1.6369
+  },
+  {
+    "portrait": "marko-3",
+    "clip": "intro-day",
+    "frame": 16,
+    "pts_ms": 640,
+    "phone": "i",
+    "phone_interval_ms": [
+      510.0,
+      700.0
+    ],
+    "feature_uk": "контур губ і внутрішня тінь",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      261,
+      414,
+      200,
+      124
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/marko-3/say-intro-day.mp4",
+    "source_sha256": "31464cd2e94739baa27ff4e30b844a9386b814b907f1d2fa2cf382c4060ca0d3",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "1089a082f7ae798ca55c26ed32488e4313de2952aa1b22097831b8b7840f6f77",
+    "before": "crops/marko-3/intro-day-016-before.png",
+    "after": "crops/marko-3/intro-day-016-after.png",
+    "mask": "crops/marko-3/intro-day-016-mask.png",
+    "mask_sha256": "35afc9832723f473ae7772c95363c29905de8fae0f1fe500996406748b47fb0f",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "insidePolygon": {
+        "mae": 3.4576962283384303,
+        "pixelCount": 2401,
+        "maxDelta": 20
+      },
+      "outsidePolygon": {
+        "mae": 1.130905156869816,
+        "pixelCount": 16820,
+        "maxDelta": 13
+      }
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "3b2db230055a0ff3b9de4c0e26ed6f6939bff31117fb110c9434299d9ea1de36",
+    "max_delta_limit": 40,
+    "before_sha256": "93909a1a7843b41ff61c564518087b15c6d05222cd770c800bba750047f807d7",
+    "after_sha256": "9e3e5338c101ee36461f001b842ef361c8cf75a03ec9fcddaabb8779312c171e",
+    "changed_pixels": 19221,
+    "max_channel_delta": 20,
+    "mean_channel_delta": 1.3763
+  },
+  {
+    "portrait": "marko-3",
+    "clip": "intro-day",
+    "frame": 50,
+    "pts_ms": 2000,
+    "phone": "ɔ",
+    "phone_interval_ms": [
+      1930.0,
+      2250.0
+    ],
+    "feature_uk": "контур губ і внутрішня тінь",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      258,
+      424,
+      200,
+      124
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/marko-3/say-intro-day.mp4",
+    "source_sha256": "31464cd2e94739baa27ff4e30b844a9386b814b907f1d2fa2cf382c4060ca0d3",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "1089a082f7ae798ca55c26ed32488e4313de2952aa1b22097831b8b7840f6f77",
+    "before": "crops/marko-3/intro-day-050-before.png",
+    "after": "crops/marko-3/intro-day-050-after.png",
+    "mask": "crops/marko-3/intro-day-050-mask.png",
+    "mask_sha256": "dc074442bd04a7cd6733bae42b98f05f68daaddfbb5b51e57053e0891dea19fe",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "insidePolygon": {
+        "mae": 2.9675289679331716,
+        "pixelCount": 2408,
+        "maxDelta": 24
+      },
+      "outsidePolygon": {
+        "mae": 1.5924184060437756,
+        "pixelCount": 19736,
+        "maxDelta": 17
+      }
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "3b2db230055a0ff3b9de4c0e26ed6f6939bff31117fb110c9434299d9ea1de36",
+    "max_delta_limit": 40,
+    "before_sha256": "ad8d0a037ce02daaf58b06e2a2ab466ac91923eabab3e87b4d641116bff8a754",
+    "after_sha256": "6af25008b7a37a63de56f22e8239aef62a7cae47ff1a167cc70e325f23dd02c7",
+    "changed_pixels": 22144,
+    "max_channel_delta": 24,
+    "mean_channel_delta": 1.7296
+  },
+  {
+    "portrait": "marko-3",
+    "clip": "intro-day",
+    "frame": 88,
+    "pts_ms": 3520,
+    "phone": "ɑ",
+    "phone_interval_ms": [
+      3410.0,
+      3560.0
+    ],
+    "feature_uk": "контур губ і внутрішня тінь",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      261,
+      419,
+      200,
+      124
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/marko-3/say-intro-day.mp4",
+    "source_sha256": "31464cd2e94739baa27ff4e30b844a9386b814b907f1d2fa2cf382c4060ca0d3",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "1089a082f7ae798ca55c26ed32488e4313de2952aa1b22097831b8b7840f6f77",
+    "before": "crops/marko-3/intro-day-088-before.png",
+    "after": "crops/marko-3/intro-day-088-after.png",
+    "mask": "crops/marko-3/intro-day-088-mask.png",
+    "mask_sha256": "219efa316a94112f3c076f03c7c75443c4587bc7ed1929889806b952f723ed7c",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "insidePolygon": {
+        "mae": 3.89879203395364,
+        "pixelCount": 2981,
+        "maxDelta": 34
+      },
+      "outsidePolygon": {
+        "mae": 1.5360445323641716,
+        "pixelCount": 19631,
+        "maxDelta": 14
+      }
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "3b2db230055a0ff3b9de4c0e26ed6f6939bff31117fb110c9434299d9ea1de36",
+    "max_delta_limit": 40,
+    "before_sha256": "a003bf5496f7f7993351ddce5ee4527b77dfd15e1dc07033797c0f1c77c65584",
+    "after_sha256": "106787ce4bf4e3b53a3fe8cb65eea4be70c0b07707621cc53c7858171d346496",
+    "changed_pixels": 22612,
+    "max_channel_delta": 34,
+    "mean_channel_delta": 1.8279
+  },
+  {
+    "portrait": "marko-3",
+    "clip": "intro-day",
+    "frame": 90,
+    "pts_ms": 3600,
+    "phone": "t̪",
+    "phone_interval_ms": [
+      3560.0,
+      3670.0
+    ],
+    "feature_uk": "краї зубів і нижньої губи",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      262,
+      418,
+      200,
+      124
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/marko-3/say-intro-day.mp4",
+    "source_sha256": "31464cd2e94739baa27ff4e30b844a9386b814b907f1d2fa2cf382c4060ca0d3",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "1089a082f7ae798ca55c26ed32488e4313de2952aa1b22097831b8b7840f6f77",
+    "before": "crops/marko-3/intro-day-090-before.png",
+    "after": "crops/marko-3/intro-day-090-after.png",
+    "mask": "crops/marko-3/intro-day-090-mask.png",
+    "mask_sha256": "d8f756aba7c078f00240056e5c9ee8b8ec133020af4002b0e795e663086da89a",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "insidePolygon": {
+        "mae": 3.8051545289273876,
+        "pixelCount": 3018,
+        "maxDelta": 29
+      },
+      "outsidePolygon": {
+        "mae": 1.5832679979707605,
+        "pixelCount": 19528,
+        "maxDelta": 15
+      }
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "3b2db230055a0ff3b9de4c0e26ed6f6939bff31117fb110c9434299d9ea1de36",
+    "max_delta_limit": 40,
+    "before_sha256": "616ab8278c8b99d3974bdd1730787a825d97d161d7833d50ba7c8d8782599b7e",
+    "after_sha256": "dba446f59d89c881b570c9ed99f8e9501575ec744c943ddfd6459420193bb858",
+    "changed_pixels": 22546,
+    "max_channel_delta": 29,
+    "mean_channel_delta": 1.8625
+  },
+  {
+    "portrait": "mira-1",
+    "clip": "rich-mira-food-01",
+    "frame": 18,
+    "pts_ms": 720,
+    "phone": "x",
+    "phone_interval_ms": [
+      710.0,
+      800.0
+    ],
+    "feature_uk": "видима лінія губ",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      313,
+      422,
+      120,
+      96
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/mira-1/say-rich-mira-food-01.mp4",
+    "source_sha256": "055ecd6449e140e91439d34395a55501723d766278c965c86666d37dec5df630",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "864ab66c1771496046dba9db18becbe3f289cc069e6b201a076aece1d4e5220d",
+    "before": "crops/mira-1/rich-mira-food-01-018-before.png",
+    "after": "crops/mira-1/rich-mira-food-01-018-after.png",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "cropMeanAbs": 0.8064236044883728,
+      "outsideCropMeanAbs": 0.9018888449367088,
+      "maxAbsWholeFrame": 22
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "dca8a9484646ea2e3fc8b99b614df7f4693dbff3c97f6411cb789d1f0be80081",
+    "max_delta_limit": 40,
+    "before_sha256": "966576182f1b9aa476b76548e789e3722c0f60488e69991129f99411569e0f6c",
+    "after_sha256": "35067995c4494657163a796255acb51c0c15e618c1e92e58d03c07e5dcfe6228",
+    "changed_pixels": 9046,
+    "max_channel_delta": 13,
+    "mean_channel_delta": 1.2206
+  },
+  {
+    "portrait": "mira-1",
+    "clip": "rich-mira-food-01",
+    "frame": 33,
+    "pts_ms": 1320,
+    "phone": "tʃ",
+    "phone_interval_ms": [
+      1250.0,
+      1330.0
+    ],
+    "feature_uk": "контури зубів і нижньої губи",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      310,
+      422,
+      120,
+      96
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/mira-1/say-rich-mira-food-01.mp4",
+    "source_sha256": "055ecd6449e140e91439d34395a55501723d766278c965c86666d37dec5df630",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "864ab66c1771496046dba9db18becbe3f289cc069e6b201a076aece1d4e5220d",
+    "before": "crops/mira-1/rich-mira-food-01-033-before.png",
+    "after": "crops/mira-1/rich-mira-food-01-033-after.png",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "cropMeanAbs": 0.9745659828186035,
+      "outsideCropMeanAbs": 0.708082805907173,
+      "maxAbsWholeFrame": 16
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "dca8a9484646ea2e3fc8b99b614df7f4693dbff3c97f6411cb789d1f0be80081",
+    "max_delta_limit": 40,
+    "before_sha256": "8a300c696d5a5ed872bdc958dfef46df1d7caab09052ad71043424733b8ac504",
+    "after_sha256": "de121978d8ce809d1039c625a57c97059c643325cc11d50dc26d5be99cb44b36",
+    "changed_pixels": 8045,
+    "max_channel_delta": 18,
+    "mean_channel_delta": 1.3005
+  },
+  {
+    "portrait": "mira-1",
+    "clip": "rich-mira-food-01",
+    "frame": 43,
+    "pts_ms": 1720,
+    "phone": "s̪",
+    "phone_interval_ms": [
+      1640.0,
+      1740.0
+    ],
+    "feature_uk": "нерівний край верхніх зубів",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      310,
+      424,
+      120,
+      96
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/mira-1/say-rich-mira-food-01.mp4",
+    "source_sha256": "055ecd6449e140e91439d34395a55501723d766278c965c86666d37dec5df630",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "864ab66c1771496046dba9db18becbe3f289cc069e6b201a076aece1d4e5220d",
+    "before": "crops/mira-1/rich-mira-food-01-043-before.png",
+    "after": "crops/mira-1/rich-mira-food-01-043-after.png",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "cropMeanAbs": 1.0420138835906982,
+      "outsideCropMeanAbs": 0.758134449718706,
+      "maxAbsWholeFrame": 18
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "dca8a9484646ea2e3fc8b99b614df7f4693dbff3c97f6411cb789d1f0be80081",
+    "max_delta_limit": 40,
+    "before_sha256": "9ac32f9b5be76149341bd154b78557314a60ffa534ddc04fdd3bee31ede3f4f6",
+    "after_sha256": "7efbc2b5554ede4e0b44b5bdfc443f7fbb41541b6fc341bacda8fcd001a29402",
+    "changed_pixels": 9038,
+    "max_channel_delta": 18,
+    "mean_channel_delta": 1.441
+  },
+  {
+    "portrait": "mira-1",
+    "clip": "rich-mira-food-01",
+    "frame": 46,
+    "pts_ms": 1840,
+    "phone": "ɪ",
+    "phone_interval_ms": [
+      1740.0,
+      1870.0
+    ],
+    "feature_uk": "контури зубів і відблиск губи",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      309,
+      424,
+      120,
+      96
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/mira-1/say-rich-mira-food-01.mp4",
+    "source_sha256": "055ecd6449e140e91439d34395a55501723d766278c965c86666d37dec5df630",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "864ab66c1771496046dba9db18becbe3f289cc069e6b201a076aece1d4e5220d",
+    "before": "crops/mira-1/rich-mira-food-01-046-before.png",
+    "after": "crops/mira-1/rich-mira-food-01-046-after.png",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "cropMeanAbs": 1.042881965637207,
+      "outsideCropMeanAbs": 0.8100716420534458,
+      "maxAbsWholeFrame": 24
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "dca8a9484646ea2e3fc8b99b614df7f4693dbff3c97f6411cb789d1f0be80081",
+    "max_delta_limit": 40,
+    "before_sha256": "1cff67b279a0ea5a5567d716874eeaa5b516c2ef6702792e69d05b57cc119604",
+    "after_sha256": "ab083bd5b39de963ae015b9f912f48ffe082d49d913f35d66d5e6842ce709983",
+    "changed_pixels": 9199,
+    "max_channel_delta": 22,
+    "mean_channel_delta": 1.4673
+  },
+  {
+    "portrait": "mira-1",
+    "clip": "rich-mira-food-01",
+    "frame": 87,
+    "pts_ms": 3480,
+    "phone": "ɔ",
+    "phone_interval_ms": [
+      3340.0,
+      3520.0
+    ],
+    "feature_uk": "внутрішня тінь",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      315,
+      424,
+      120,
+      96
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/mira-1/say-rich-mira-food-01.mp4",
+    "source_sha256": "055ecd6449e140e91439d34395a55501723d766278c965c86666d37dec5df630",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "864ab66c1771496046dba9db18becbe3f289cc069e6b201a076aece1d4e5220d",
+    "before": "crops/mira-1/rich-mira-food-01-087-before.png",
+    "after": "crops/mira-1/rich-mira-food-01-087-after.png",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "cropMeanAbs": 0.9481770992279053,
+      "outsideCropMeanAbs": 0.8009153041490858,
+      "maxAbsWholeFrame": 16
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "dca8a9484646ea2e3fc8b99b614df7f4693dbff3c97f6411cb789d1f0be80081",
+    "max_delta_limit": 40,
+    "before_sha256": "705900e78de1fed15f7fa423fa7bb2bb431d845e84915114fba54e7762830112",
+    "after_sha256": "000fef31f60973751207df37ff90966603fa0121513d7e369c32496dc5bb442a",
+    "changed_pixels": 8801,
+    "max_channel_delta": 20,
+    "mean_channel_delta": 1.3077
+  },
+  {
+    "portrait": "mira-2",
+    "clip": "rich-mira-clarify-01",
+    "frame": 21,
+    "pts_ms": 840,
+    "phone": "ɑ",
+    "phone_interval_ms": [
+      770.0,
+      850.0
+    ],
+    "feature_uk": "край передніх зубів",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      303,
+      397,
+      120,
+      96
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-clarify-01.mp4",
+    "source_sha256": "4340aaee46c1c7454fa35c147e5c52111eb204ddb287594d6185e8250b34882a",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "ff97793477a6d6006db0b66841ecd4b82dff62af9a115256e2d4ff8ea76034e3",
+    "before": "crops/mira-2/rich-mira-clarify-01-021-before.png",
+    "after": "crops/mira-2/rich-mira-clarify-01-021-after.png",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "cropMeanAbs": 1.3274306058883667,
+      "outsideCropMeanAbs": 0.7908920094936709,
+      "maxAbsWholeFrame": 34
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "b3f950df44f409c2a949b029cbcccdfe3cbf9b3dd313bb0282dbcb7f281327dc",
+    "max_delta_limit": 40,
+    "before_sha256": "9bd42887137583e6d1c54ed5763a7301bc4158d467d274d12b34681646fbb3fd",
+    "after_sha256": "79485e9689e30ed3a1176658e191e68051b96a6ef82db8389c4cbccb41951696",
+    "changed_pixels": 9806,
+    "max_channel_delta": 20,
+    "mean_channel_delta": 1.8235
+  },
+  {
+    "portrait": "mira-2",
+    "clip": "rich-mira-clarify-01",
+    "frame": 32,
+    "pts_ms": 1280,
+    "phone": "ɾ",
+    "phone_interval_ms": [
+      1280.0,
+      1290.0
+    ],
+    "feature_uk": "неоднакові краї різців",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      304,
+      398,
+      120,
+      96
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-clarify-01.mp4",
+    "source_sha256": "4340aaee46c1c7454fa35c147e5c52111eb204ddb287594d6185e8250b34882a",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "ff97793477a6d6006db0b66841ecd4b82dff62af9a115256e2d4ff8ea76034e3",
+    "before": "crops/mira-2/rich-mira-clarify-01-032-before.png",
+    "after": "crops/mira-2/rich-mira-clarify-01-032-after.png",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "cropMeanAbs": 1.308506965637207,
+      "outsideCropMeanAbs": 0.6270009229957806,
+      "maxAbsWholeFrame": 23
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "b3f950df44f409c2a949b029cbcccdfe3cbf9b3dd313bb0282dbcb7f281327dc",
+    "max_delta_limit": 40,
+    "before_sha256": "4daf166f9d1a5ae33f1e98f17ab9b55fbf94713b83cdbfa553e998d6389b5bb0",
+    "after_sha256": "71a0247fb88f17179925f8da0032ead013cdac0d3a55445b4b6eec6ac1a88db4",
+    "changed_pixels": 10106,
+    "max_channel_delta": 23,
+    "mean_channel_delta": 1.8672
+  },
+  {
+    "portrait": "mira-2",
+    "clip": "rich-mira-clarify-01",
+    "frame": 50,
+    "pts_ms": 2000,
+    "phone": "ɔ",
+    "phone_interval_ms": [
+      1920.0,
+      2010.0
+    ],
+    "feature_uk": "округлення губ і внутрішня тінь",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      306,
+      409,
+      120,
+      96
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-clarify-01.mp4",
+    "source_sha256": "4340aaee46c1c7454fa35c147e5c52111eb204ddb287594d6185e8250b34882a",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "ff97793477a6d6006db0b66841ecd4b82dff62af9a115256e2d4ff8ea76034e3",
+    "before": "crops/mira-2/rich-mira-clarify-01-050-before.png",
+    "after": "crops/mira-2/rich-mira-clarify-01-050-after.png",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "cropMeanAbs": 0.8144965171813965,
+      "outsideCropMeanAbs": 0.7088673523206751,
+      "maxAbsWholeFrame": 17
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "b3f950df44f409c2a949b029cbcccdfe3cbf9b3dd313bb0282dbcb7f281327dc",
+    "max_delta_limit": 40,
+    "before_sha256": "8bff3c868972a36a55120dc750147990e2ba55825f11d3467c926c8f036afd81",
+    "after_sha256": "facb8032b857c5df23d71e09184117761920a5067c46e29df5f9c3048a0b7f92",
+    "changed_pixels": 9786,
+    "max_channel_delta": 13,
+    "mean_channel_delta": 1.3185
+  },
+  {
+    "portrait": "mira-2",
+    "clip": "rich-mira-clarify-01",
+    "frame": 71,
+    "pts_ms": 2840,
+    "phone": "x",
+    "phone_interval_ms": [
+      2830.0,
+      2920.0
+    ],
+    "feature_uk": "нерівна лінія верхніх зубів",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      303,
+      400,
+      120,
+      96
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-clarify-01.mp4",
+    "source_sha256": "4340aaee46c1c7454fa35c147e5c52111eb204ddb287594d6185e8250b34882a",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "ff97793477a6d6006db0b66841ecd4b82dff62af9a115256e2d4ff8ea76034e3",
+    "before": "crops/mira-2/rich-mira-clarify-01-071-before.png",
+    "after": "crops/mira-2/rich-mira-clarify-01-071-after.png",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "cropMeanAbs": 1.2467881441116333,
+      "outsideCropMeanAbs": 0.8278426072433193,
+      "maxAbsWholeFrame": 20
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "b3f950df44f409c2a949b029cbcccdfe3cbf9b3dd313bb0282dbcb7f281327dc",
+    "max_delta_limit": 40,
+    "before_sha256": "d4108c41af6270617942dca0f8710a3bf11bef81bea854e3dbfa30bbfeff5ba8",
+    "after_sha256": "828f9243cd5e5c876eab1857d0cfba7d5226cde2a1302a313a2ca8f97807c5ba",
+    "changed_pixels": 10091,
+    "max_channel_delta": 18,
+    "mean_channel_delta": 1.7657
+  },
+  {
+    "portrait": "mira-3",
+    "clip": "rich-mira-joy-01",
+    "frame": 20,
+    "pts_ms": 800,
+    "phone": "ɑ",
+    "phone_interval_ms": [
+      740.0,
+      840.0
+    ],
+    "feature_uk": "блиск губи й глибока тінь",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      300,
+      395,
+      120,
+      96
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/mira-3/say-rich-mira-joy-01.mp4",
+    "source_sha256": "189841febb40b70cd6a2ff7620025cc0a99e3eefa7be92afd3376e85c140bf38",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "c6ddf660373ff67ad28e3f2097487439ecce307f1c73e61c27efb9930bc9e9c8",
+    "before": "crops/mira-3/rich-mira-joy-01-020-before.png",
+    "after": "crops/mira-3/rich-mira-joy-01-020-after.png",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "cropMeanAbs": 1.445486068725586,
+      "outsideCropMeanAbs": 0.5584498066104079,
+      "maxAbsWholeFrame": 22
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "d91a857b25b6fa422ff4f83b5d640d6a96b3fcfb9c88614fd4a1292275db2f86",
+    "max_delta_limit": 40,
+    "before_sha256": "60e1c2e1602dae969cbbd073c4e3120c5b0154de450fe529622d9571eeb740b7",
+    "after_sha256": "a69a27e4f1fb19a32e2adf3264fed4bfc39c0bf2f39a90cadab0d75a7ae5e383",
+    "changed_pixels": 10422,
+    "max_channel_delta": 27,
+    "mean_channel_delta": 2.0093
+  },
+  {
+    "portrait": "mira-3",
+    "clip": "rich-mira-joy-01",
+    "frame": 56,
+    "pts_ms": 2240,
+    "phone": "tʃ",
+    "phone_interval_ms": [
+      2240.0,
+      2310.0
+    ],
+    "feature_uk": "проміжки між різцями",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      297,
+      402,
+      120,
+      96
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/mira-3/say-rich-mira-joy-01.mp4",
+    "source_sha256": "189841febb40b70cd6a2ff7620025cc0a99e3eefa7be92afd3376e85c140bf38",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "c6ddf660373ff67ad28e3f2097487439ecce307f1c73e61c27efb9930bc9e9c8",
+    "before": "crops/mira-3/rich-mira-joy-01-056-before.png",
+    "after": "crops/mira-3/rich-mira-joy-01-056-after.png",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "cropMeanAbs": 1.1318576335906982,
+      "outsideCropMeanAbs": 0.45409414556962024,
+      "maxAbsWholeFrame": 24
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "d91a857b25b6fa422ff4f83b5d640d6a96b3fcfb9c88614fd4a1292275db2f86",
+    "max_delta_limit": 40,
+    "before_sha256": "8cd1e82db5216446ec930bbee99a6e2b4d139fd8b979f70b8277eab7595e6e64",
+    "after_sha256": "f143d06f8897159f43786276f1f508322ec8d7624bc3ef3c44d73e100384f231",
+    "changed_pixels": 9354,
+    "max_channel_delta": 31,
+    "mean_channel_delta": 1.6602
+  },
+  {
+    "portrait": "mira-3",
+    "clip": "rich-mira-joy-01",
+    "frame": 72,
+    "pts_ms": 2880,
+    "phone": "ɑ",
+    "phone_interval_ms": [
+      2810.0,
+      2900.0
+    ],
+    "feature_uk": "край зубів і нижньої губи",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      300,
+      401,
+      120,
+      96
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/mira-3/say-rich-mira-joy-01.mp4",
+    "source_sha256": "189841febb40b70cd6a2ff7620025cc0a99e3eefa7be92afd3376e85c140bf38",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "c6ddf660373ff67ad28e3f2097487439ecce307f1c73e61c27efb9930bc9e9c8",
+    "before": "crops/mira-3/rich-mira-joy-01-072-before.png",
+    "after": "crops/mira-3/rich-mira-joy-01-072-after.png",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "cropMeanAbs": 1.4830728769302368,
+      "outsideCropMeanAbs": 0.5564466860056259,
+      "maxAbsWholeFrame": 19
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "d91a857b25b6fa422ff4f83b5d640d6a96b3fcfb9c88614fd4a1292275db2f86",
+    "max_delta_limit": 40,
+    "before_sha256": "f26b47b40210a1b1dbcddc1c65447858cdfa8b84cf09176a5d6984b569299f42",
+    "after_sha256": "4849a2f5de969dde1a815b3cf19844035fcbab98857451ad0a9ed5f1a25edc49",
+    "changed_pixels": 10388,
+    "max_channel_delta": 24,
+    "mean_channel_delta": 2.1104
+  },
+  {
+    "portrait": "mira-3",
+    "clip": "rich-mira-joy-01",
+    "frame": 92,
+    "pts_ms": 3680,
+    "phone": "ɛ",
+    "phone_interval_ms": [
+      3650.0,
+      3760.0
+    ],
+    "feature_uk": "контур губ і внутрішня тінь",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      300,
+      397,
+      120,
+      96
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/mira-3/say-rich-mira-joy-01.mp4",
+    "source_sha256": "189841febb40b70cd6a2ff7620025cc0a99e3eefa7be92afd3376e85c140bf38",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "c6ddf660373ff67ad28e3f2097487439ecce307f1c73e61c27efb9930bc9e9c8",
+    "before": "crops/mira-3/rich-mira-joy-01-092-before.png",
+    "after": "crops/mira-3/rich-mira-joy-01-092-after.png",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "cropMeanAbs": 1.488194465637207,
+      "outsideCropMeanAbs": 0.5458333333333333,
+      "maxAbsWholeFrame": 24
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "d91a857b25b6fa422ff4f83b5d640d6a96b3fcfb9c88614fd4a1292275db2f86",
+    "max_delta_limit": 40,
+    "before_sha256": "ffe36d2706e1fbe18c1bf092454fd77472db95961ca77750c9edc7ec3f171629",
+    "after_sha256": "aa2854b8f53bdb730a47960b8648bda050ed3ff6c557a581fbea5b83235c8439",
+    "changed_pixels": 10393,
+    "max_channel_delta": 30,
+    "mean_channel_delta": 2.113
+  },
+  {
+    "portrait": "mira-3",
+    "clip": "rich-mira-joy-01",
+    "frame": 106,
+    "pts_ms": 4240,
+    "phone": "e",
+    "phone_interval_ms": [
+      4110.0,
+      4290.0
+    ],
+    "feature_uk": "нижній край язика і тінь",
+    "source_size": [
+      720,
+      1280
+    ],
+    "crop_xywh": [
+      301,
+      397,
+      120,
+      96
+    ],
+    "source_path": "assets-src/neural-video/verified-v3-speech/mira-3/say-rich-mira-joy-01.mp4",
+    "source_sha256": "189841febb40b70cd6a2ff7620025cc0a99e3eefa7be92afd3376e85c140bf38",
+    "source_ref": "0b9292705b36d910b5d1d8fba01e7569c8bf8caa",
+    "alignment_source_sha256": "c6ddf660373ff67ad28e3f2097487439ecce307f1c73e61c27efb9930bc9e9c8",
+    "before": "crops/mira-3/rich-mira-joy-01-106-before.png",
+    "after": "crops/mira-3/rich-mira-joy-01-106-after.png",
+    "altered_luma_outside_mask_before_encode": 0,
+    "altered_chroma_before_encode": 0,
+    "decode_stats": {
+      "cropMeanAbs": 1.3606771230697632,
+      "outsideCropMeanAbs": 0.508223452883263,
+      "maxAbsWholeFrame": 18
+    },
+    "after_kind": "decoded_release_source",
+    "after_video_sha256": "d91a857b25b6fa422ff4f83b5d640d6a96b3fcfb9c88614fd4a1292275db2f86",
+    "max_delta_limit": 40,
+    "before_sha256": "a266aa9141f1833b15134202ac44d1a340a3e5126a7b878af42b2027cee74d9e",
+    "after_sha256": "09073b9432633b03c467a550e561aee4507a650599550811f412c30d8f0d4a0e",
+    "changed_pixels": 9703,
+    "max_channel_delta": 28,
+    "mean_channel_delta": 1.8811
+  }
+]
