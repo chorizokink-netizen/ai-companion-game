@@ -1,0 +1,7 @@
+# FFmpeg decoder for the WebKit Video call
+
+This application uses FFmpeg 8.1.3, © the FFmpeg developers, to decode H.264 and AAC in the compact WebKit Video call. The distributed FFmpeg build is LGPL-2.1-or-later; see [COPYING.LGPLv2.1](COPYING.LGPLv2.1). `CONFIG_GPL`, `CONFIG_VERSION3`, `CONFIG_NONFREE`, and `CONFIG_LIBX264` are disabled. The upstream source archive includes unused files; GPL-only code is not compiled into this decoder.
+
+The [corresponding source and build files are in the project repository](https://github.com/chorizokink-netizen/ai-companion-game/tree/main/preview/neural/ffmpeg-wasm), including the exact [official FFmpeg 8.1.3 archive](https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz). The repository keeps the source archive; the deployed call downloads only the separate decoder files. To rebuild separately from the application, extract `ffmpeg-8.1.3.tar.xz` into `upstream/` and rename its `ffmpeg-8.1.3/` folder to `ffmpeg/`. Put `streaming-h264-aac-packed.c` and `build-packed.sh` in the working directory, and place a preinstalled Emscripten SDK 4.0.20 checkout under `emsdk/`. Run `bash build-packed.sh`. The two output files, `h264-packed-core.mjs` and `h264-packed-core.wasm`, are loaded separately at runtime. To use your own compatible rebuild, replace these files together in `runtime/` before building the app, or in your own static site's `video-mode/` directory and use a fresh service-worker cache.
+
+SHA-256 of `ffmpeg-8.1.3.tar.xz`: `7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3`.

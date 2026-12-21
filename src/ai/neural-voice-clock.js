@@ -1,6 +1,6 @@
 import {voiceContext} from './speech-level.js';
 
-export function startNeuralVoice(buffer,{volume,rateScale,onEnd,onLevel,clearSourceBuffer=false}){
+export function startNeuralVoice(buffer,{volume,rateScale,duration,onEnd,onLevel,clearSourceBuffer=false}){
  const ctx=voiceContext();
  if(!ctx||ctx.state!=='running')return null;
  const source=ctx.createBufferSource(), gain=ctx.createGain();
@@ -18,7 +18,7 @@ export function startNeuralVoice(buffer,{volume,rateScale,onEnd,onLevel,clearSou
  setLevel(volume);source.connect(gain);gain.connect(ctx.destination);
  source.onended=finish;
  const start=ctx.currentTime;
- try{source.start(start)}catch{finish();return null}
+ try{if(Number.isFinite(duration)&&duration>0&&duration<buffer.duration)source.start(start,0,duration);else source.start(start)}catch{finish();return null}
  onLevel?.(setLevel);
  return {cancel:finish,clock:()=>Math.max(0,ctx.currentTime-start)*rateScale};
 }
