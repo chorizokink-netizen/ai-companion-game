@@ -1,0 +1,446 @@
+{
+  "mira-1": [
+    {
+      "text": "Нарешті вдалося!",
+      "expected": "aac",
+      "id": "rich-mira-joy-01"
+    },
+    {
+      "text": "Мені сумно, я сьогодні дуже втомилася",
+      "expected": "aac",
+      "id": "rich-mira-sadness-01"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "На роботі було важко.",
+      "expected": "aac",
+      "id": "rich-mira-work-01"
+    },
+    {
+      "text": "Я вчуся і готуюся до іспиту.",
+      "expected": "aac",
+      "id": "rich-mira-study-01"
+    },
+    {
+      "text": "Мене звати Олена.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Мені важко заснути.",
+      "expected": "aac",
+      "id": "rich-mira-sleep-01"
+    },
+    {
+      "text": "Я сьогодні дуже втомився.",
+      "expected": "aac",
+      "id": "rich-mira-tired-01"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Розкажи короткий жарт.",
+      "expected": "aac",
+      "id": "rich-mira-joke-01"
+    },
+    {
+      "text": "Можна поговорити про наші стосунки?",
+      "expected": "aac",
+      "id": "rich-mira-relationships-01"
+    },
+    {
+      "text": "Мене звати Олена.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Розкажи про себе.",
+      "expected": "aac",
+      "id": "rich-mira-persona-01"
+    },
+    {
+      "text": "Добре, мені треба обдумати.",
+      "expected": "aac",
+      "id": "rich-mira-general-01"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Давай поговоримо.",
+      "expected": "aac",
+      "id": "rich-mira-general-02"
+    },
+    {
+      "text": "Нарешті вдалося!",
+      "expected": "aac",
+      "id": "rich-mira-joy-02"
+    },
+    {
+      "text": "Мене звати Олена.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "До зустрічі!",
+      "expected": "aac",
+      "id": "rich-mira-goodbye-01"
+    },
+    {
+      "text": "На роботі було важко.",
+      "expected": "aac",
+      "id": "rich-mira-work-02"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Я вчуся і готуюся до іспиту.",
+      "expected": "aac",
+      "id": "rich-mira-study-02"
+    },
+    {
+      "text": "Якось самотньо сьогодні.",
+      "expected": "aac",
+      "id": "rich-mira-loneliness-01"
+    },
+    {
+      "text": "Мене звати Олена.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Я сьогодні дуже втомився.",
+      "expected": "aac",
+      "id": "rich-mira-tired-02"
+    },
+    {
+      "text": "Як у тебе справи?",
+      "expected": "aac",
+      "id": "rich-mira-wellbeing-01"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Розкажи короткий жарт.",
+      "expected": "aac",
+      "id": "rich-mira-joke-02"
+    },
+    {
+      "text": "Можна поговорити про наші стосунки?",
+      "expected": "aac",
+      "id": "rich-mira-relationships-02"
+    },
+    {
+      "text": "Мене звати Олена.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Що ти любиш їсти?",
+      "expected": "aac",
+      "id": "rich-mira-persona-02"
+    },
+    {
+      "text": "До зустрічі!",
+      "expected": "aac",
+      "id": "rich-mira-goodbye-02"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Якось самотньо сьогодні.",
+      "expected": "aac",
+      "id": "rich-mira-loneliness-02"
+    },
+    {
+      "text": "Можна поговорити про наші стосунки?",
+      "expected": "aac",
+      "id": "rich-mira-relationships-03"
+    },
+    {
+      "text": "Мене звати Олена.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "У нас зранку ллє дощ.",
+      "expected": "aac",
+      "id": "rich-mira-weather-01"
+    },
+    {
+      "text": "Якось самотньо сьогодні.",
+      "expected": "aac",
+      "id": "rich-mira-loneliness-03"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Тепер хочу щось гаряче поїсти.",
+      "expected": "aac",
+      "id": "rich-mira-food-01"
+    },
+    {
+      "text": "Та просто ноги гудуть.",
+      "expected": "aac",
+      "id": "rich-mira-food-02"
+    },
+    {
+      "text": "Мене звати Олена.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "У нас зранку ллє дощ.",
+      "expected": "aac",
+      "id": "rich-mira-weather-02"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    }
+  ],
+  "marko-1": [
+    {
+      "text": "Нарешті вдалося!",
+      "expected": "aac",
+      "id": "rich-marko-joy-01"
+    },
+    {
+      "text": "Мені сумно, я сьогодні дуже втомилася",
+      "expected": "aac",
+      "id": "rich-marko-sadness-01"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "На роботі було важко.",
+      "expected": "aac",
+      "id": "rich-marko-work-01"
+    },
+    {
+      "text": "Я вчуся і готуюся до іспиту.",
+      "expected": "aac",
+      "id": "rich-marko-study-01"
+    },
+    {
+      "text": "Мене звати Олена.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Мені важко заснути.",
+      "expected": "aac",
+      "id": "rich-marko-sleep-01"
+    },
+    {
+      "text": "Я сьогодні дуже втомився.",
+      "expected": "aac",
+      "id": "rich-marko-tired-01"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Розкажи короткий жарт.",
+      "expected": "aac",
+      "id": "rich-marko-joke-01"
+    },
+    {
+      "text": "Можна поговорити про наші стосунки?",
+      "expected": "aac",
+      "id": "rich-marko-relationships-01"
+    },
+    {
+      "text": "Мене звати Олена.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Розкажи про себе.",
+      "expected": "aac",
+      "id": "rich-marko-persona-01"
+    },
+    {
+      "text": "Добре, мені треба обдумати.",
+      "expected": "aac",
+      "id": "rich-marko-general-01"
+    },
+    {
+      "text": "Мене звати Софія.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Давай поговоримо.",
+      "expected": "aac",
+      "id": "rich-marko-general-02"
+    },
+    {
+      "text": "Привіт!",
+      "expected": "aac",
+      "id": "rich-marko-greeting-01"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Нарешті вдалося!",
+      "expected": "aac",
+      "id": "rich-marko-joy-02"
+    },
+    {
+      "text": "До зустрічі!",
+      "expected": "aac",
+      "id": "rich-marko-goodbye-01"
+    },
+    {
+      "text": "Мене звати Олена.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "На роботі було важко.",
+      "expected": "aac",
+      "id": "rich-marko-work-02"
+    },
+    {
+      "text": "Я вчуся і готуюся до іспиту.",
+      "expected": "aac",
+      "id": "rich-marko-study-02"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Якось самотньо сьогодні.",
+      "expected": "aac",
+      "id": "rich-marko-loneliness-01"
+    },
+    {
+      "text": "Я сьогодні дуже втомився.",
+      "expected": "aac",
+      "id": "rich-marko-tired-02"
+    },
+    {
+      "text": "Мене звати Олена.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Як у тебе справи?",
+      "expected": "aac",
+      "id": "rich-marko-wellbeing-01"
+    },
+    {
+      "text": "Розкажи короткий жарт.",
+      "expected": "aac",
+      "id": "rich-marko-joke-02"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Що ти любиш їсти?",
+      "expected": "aac",
+      "id": "rich-marko-persona-02"
+    },
+    {
+      "text": "До зустрічі!",
+      "expected": "aac",
+      "id": "rich-marko-goodbye-02"
+    },
+    {
+      "text": "Мене звати Олена.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Якось самотньо сьогодні.",
+      "expected": "aac",
+      "id": "rich-marko-loneliness-02"
+    },
+    {
+      "text": "Можна поговорити про наші стосунки?",
+      "expected": "aac",
+      "id": "rich-marko-relationships-02"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Та просто ноги гудуть.",
+      "expected": "aac",
+      "id": "rich-marko-relationships-03"
+    },
+    {
+      "text": "Якось самотньо сьогодні.",
+      "expected": "aac",
+      "id": "rich-marko-loneliness-03"
+    },
+    {
+      "text": "Мене звати Олена.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "У нас зранку ллє дощ.",
+      "expected": "aac",
+      "id": "rich-marko-weather-01"
+    },
+    {
+      "text": "Та просто ноги гудуть.",
+      "expected": "aac",
+      "id": "rich-marko-weather-02"
+    },
+    {
+      "text": "Мене звати Лада.",
+      "expected": "system-fixture",
+      "id": null
+    },
+    {
+      "text": "Тепер хочу щось гаряче поїсти.",
+      "expected": "aac",
+      "id": "rich-marko-food-01"
+    },
+    {
+      "text": "Мене звати Олена.",
+      "expected": "system-fixture",
+      "id": null
+    }
+  ]
+}

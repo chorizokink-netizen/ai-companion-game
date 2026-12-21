@@ -1,0 +1,190 @@
+[
+  {
+    "variant": "before",
+    "cast": "mira",
+    "profile": "iPhone SE",
+    "engine": "webkit",
+    "browserVersion": "26.0",
+    "route": "fallback",
+    "models": [
+      200
+    ],
+    "roomModels": [
+      200
+    ],
+    "packFailures": [
+      "/ai-companion-game/video-mode/media-mobile-540-efefc31ad9e56883/neural-packs/v4/mira-1/manifest.json",
+      "/ai-companion-game/video-mode/media-r5/neural-packs/v1/mira-1/manifest.json"
+    ],
+    "state": {
+      "elapsed": 3700,
+      "frames": 106,
+      "fps": 28.64864864864865,
+      "windows": [
+        29.72972972972973,
+        27.56756756756757
+      ],
+      "renderer": "Apple GPU",
+      "room": "mira-kitchen-day",
+      "spatial": true,
+      "render": {
+        "fps": 27.888446215139442,
+        "dpr": 1,
+        "renderMs": 7.571428571428052
+      },
+      "backing": [
+        320,
+        568
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "dpr": 2
+    },
+    "staticBackdropFixture": false,
+    "reducedMotion": false,
+    "image": null
+  },
+  {
+    "variant": "before",
+    "cast": "marko",
+    "profile": "iPhone SE",
+    "engine": "webkit",
+    "browserVersion": "26.0",
+    "route": "fallback",
+    "models": [
+      200
+    ],
+    "roomModels": [
+      200
+    ],
+    "packFailures": [
+      "/ai-companion-game/video-mode/media-mobile-540-efefc31ad9e56883/neural-packs/v4/marko-1/manifest.json",
+      "/ai-companion-game/video-mode/media-r5/neural-packs/v1/marko-1/manifest.json"
+    ],
+    "state": {
+      "elapsed": 3738,
+      "frames": 116,
+      "fps": 31.03263777421081,
+      "windows": [
+        31.35135135135132,
+        30.720338983050876
+      ],
+      "renderer": "Apple GPU",
+      "room": "marko-loggia-day",
+      "spatial": true,
+      "render": {
+        "fps": 30.947775628626367,
+        "dpr": 1.25,
+        "renderMs": 15.187499999999545
+      },
+      "backing": [
+        400,
+        710
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "dpr": 2
+    },
+    "staticBackdropFixture": false,
+    "reducedMotion": false,
+    "image": null
+  },
+  {
+    "variant": "after",
+    "cast": "mira",
+    "profile": "iPhone SE",
+    "engine": "webkit",
+    "browserVersion": "26.0",
+    "route": "fallback",
+    "models": [
+      200
+    ],
+    "roomModels": [
+      200
+    ],
+    "packFailures": [
+      "/ai-companion-game/video-mode/media-mobile-540-efefc31ad9e56883/neural-packs/v4/mira-1/manifest.json",
+      "/ai-companion-game/video-mode/media-r5/neural-packs/v1/mira-1/manifest.json"
+    ],
+    "state": {
+      "elapsed": 3753.999999999998,
+      "frames": 114,
+      "fps": 30.367607884922762,
+      "windows": [
+        31.18279569892476,
+        29.56705385427666
+      ],
+      "renderer": "Apple GPU",
+      "room": "mira-kitchen-day",
+      "spatial": true,
+      "render": {
+        "fps": 35.916824196597354,
+        "dpr": 1.25,
+        "renderMs": 15.21052631578909
+      },
+      "backing": [
+        400,
+        710
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "dpr": 2
+    },
+    "staticBackdropFixture": false,
+    "reducedMotion": false,
+    "image": null
+  },
+  {
+    "variant": "after",
+    "cast": "marko",
+    "profile": "iPhone SE",
+    "engine": "webkit",
+    "browserVersion": "26.0",
+    "route": "fallback",
+    "models": [
+      200
+    ],
+    "roomModels": [
+      200
+    ],
+    "packFailures": [
+      "/ai-companion-game/video-mode/media-mobile-540-efefc31ad9e56883/neural-packs/v4/marko-1/manifest.json",
+      "/ai-companion-game/video-mode/media-r5/neural-packs/v1/marko-1/manifest.json"
+    ],
+    "state": {
+      "elapsed": 3706,
+      "frames": 119,
+      "fps": 32.11009174311926,
+      "windows": [
+        30.810810810810782,
+        33.40517241379314
+      ],
+      "renderer": "Apple GPU",
+      "room": "marko-loggia-day",
+      "spatial": true,
+      "render": {
+        "fps": 36.468330134357004,
+        "dpr": 1.25,
+        "renderMs": 13.421052631579139
+      },
+      "backing": [
+        400,
+        710
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "dpr": 2
+    },
+    "staticBackdropFixture": false,
+    "reducedMotion": false,
+    "image": null
+  }
+]

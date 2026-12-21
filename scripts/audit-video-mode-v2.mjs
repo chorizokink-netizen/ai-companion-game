@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {videoSelfieFiles,videoSelfieMaxBytes,videoSelfieScenes} from '../src/call-video-handheld.js';
 import {continuitySelfieFiles} from '../src/call-selfie-continuity.js';
 import {readNeuralManifest} from '../src/ai/neural-pack-v1.js';
+import {graphicsBaselineBytes,graphicsBudget} from './stage-video-graphics-v1.mjs';
 
 const root=resolve(process.argv[2]??'dist'), video=join(root,'video-mode');
 async function size(dir){
@@ -51,6 +52,37 @@ assert(selfieBytes<=expectedSelfies*videoSelfieMaxBytes,'Video selfie payload to
 assert(!(await readdir(root)).some(path=>path==='neural-packs'||/^selfies-v\d+$/.test(path)),'Video media do not belong in the 3D root');
 const sw=await readFile(join(root,'sw.js'),'utf8');
 assert(!/video-mode\/(?:media|index|selfies)|neural-packs\/v4/.test(sw),'The 3D worker must not precache v4');
+const graphicsPackBytes={};
+const graded=(await readdir(video)).filter(path=>/^media-mobile-720-[a-f0-9]{16}$/.test(path));
+if(graded.length){
+ assert.equal(graded.length,1);
+ const mobile=(await readdir(video)).filter(path=>/^media-mobile-540-[a-f0-9]{16}$/.test(path));
+ assert.equal(mobile.length,1);
+ for(const [width,release] of [[540,mobile[0]],[720,graded[0]]]){
+  graphicsPackBytes[width]={};
+  for(const id of portraits){
+   const dir=join(video,release,'neural-packs','v4',id);
+   const body=await readFile(join(dir,'manifest.json'));
+   const pack=readNeuralManifest(JSON.parse(body),id,'https://audit.invalid/',4,body.length,'mobile-'+width);
+   let bytes=body.length;
+   for(const clip of [...Object.values(pack.assets),...pack.phrases]){
+    const movie=await readFile(join(dir,clip.file));
+    assert.equal(movie.length,clip.bytes);
+    assert.equal(createHash('sha256').update(movie).digest('hex'),clip.sha256);
+    bytes+=movie.length;
+    if(clip.text){
+     const audio=await readFile(join(dir,clip.file.replace(/\.mp4$/,'.m4a')));
+     assert.equal(audio.length,clip.audio.bytes);
+     assert.equal(createHash('sha256').update(audio).digest('hex'),clip.audio.sha256);
+     bytes+=audio.length;
+    }
+   }
+   assert.equal(await size(dir),bytes,'Unexpected graded video payload: '+id);
+   assert(bytes<=graphicsBudget(id),'Graded pack exceeds +20%: '+id+' / '+width);
+   graphicsPackBytes[width][id]={bytes,baseline:graphicsBaselineBytes[id]};
+  }
+ }
+}
 const bytes=await size(root), videoBytes=await size(video);
 assert(bytes<480_000_000,'Pages release exceeds the internal static budget');
-console.log(JSON.stringify({bytes,videoBytes,packBytes:counts,newLines:lines.size,newClips:portraits.length*30,selfies:selfieHashes.size,selfieBytes},null,2));
+console.log(JSON.stringify({bytes,videoBytes,packBytes:counts,graphicsPackBytes,newLines:lines.size,newClips:portraits.length*30,selfies:selfieHashes.size,selfieBytes},null,2));

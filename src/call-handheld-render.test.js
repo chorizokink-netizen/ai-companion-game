@@ -6,22 +6,31 @@ import {createHandheldRoomStage} from './call-handheld-render.js';
 test('3D room shares the portrait lens and paints only on the timed backdrop pass',()=>{
  const camera=new PerspectiveCamera(66,390/844,.01,20);
  const portrait=new Scene(),room=new Group(),prev={test:true};
- let target=prev,renders=0;
+ let target=prev,renders=0,focusPasses=0;
  const stage=createHandheldRoomStage({
    getSize(v){return v.set(390,844)},getRenderTarget(){return target},
    setRenderTarget(v){target=v},render(world,lens){
-     assert.equal(lens,camera);assert.ok(world.children.includes(room));
-     assert.deepEqual([target.width,target.height],[203,439]);renders++;
+     assert.deepEqual([target.width,target.height],[148,321]);
+     if(world.isMesh){
+       assert.equal(target.depthBuffer,false);
+       assert.equal(world.material.uniforms.evening.value,1);
+       assert.equal(world.material.uniforms.stepSize.value.x,1.55/148);
+       focusPasses++;return;
+     }
+     assert.equal(lens,camera);assert.ok(world.children.includes(room));renders++;
    },
  },portrait);
- stage.attach(room);stage.sample(camera,0,false);
+ stage.attach(room,'evening');stage.sample(camera,0,false);
  assert.equal(renders,1);assert.equal(target,prev);
  assert.ok(portrait.background?.isTexture);
  stage.sample(camera,100,false);
  assert.equal(renders,1,'fixed tabletop never redraws the room without a view change');
  camera.position.x=.02;stage.sample(camera,120,true);assert.equal(renders,2);
  camera.position.x=.04;stage.sample(camera,130,true);assert.equal(renders,2);
- stage.sample(camera,160,true);assert.equal(renders,3);
+ stage.sample(camera,160,true);assert.equal(renders,3);assert.equal(focusPasses,3);
+ camera.position.x=.045;stage.sample(camera,260,false);assert.equal(renders,3,'small idle drift reuses the already focused plate');
+ camera.position.x=.052;stage.sample(camera,285,false);assert.equal(renders,4);
+ assert.equal(focusPasses,4);
  camera.setViewOffset(390,844,0,0,390,532);stage.useBand(camera);
  assert.equal(portrait.background.repeat.y,532/844);
  assert.equal(portrait.background.offset.y,1-532/844);

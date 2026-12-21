@@ -43,8 +43,9 @@ function clip(raw,root){
   return {file:raw.file,url:new URL(raw.file,root).href,bytes:raw.bytes,sha256:raw.sha256,durationMs};
 }
 export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,variant='standard'){
-  if(variant!=='standard'&&(variant!=='mobile-540'||version!==4))throw Error('Unknown neural pack variant');
-  const shape=variant==='mobile-540'?{width:540,height:960,limit:12_000_000}:versions[version];
+  const mobile=variant==='mobile-540'||variant==='mobile-720';
+  if(variant!=='standard'&&(!mobile||version!==4))throw Error('Unknown neural pack variant');
+  const shape=mobile?(variant==='mobile-720'?{width:720,height:1280,limit:12_000_000}:{width:540,height:960,limit:12_000_000}):versions[version];
   if(!Object.hasOwn(versions,version)||!data||data.version!==version||!portraitId.test(id)||data.portraitId!==id||
      data.actor!==(id.startsWith('marko')?'mark':'mira')||
      data.width!==shape.width||data.height!==shape.height||
@@ -60,13 +61,20 @@ export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,varian
        !Array.isArray(raw.tags)||raw.tags.length>16||raw.tags.some(tag=>typeof tag!=='string'||!safeTag.test(tag)))throw Error('Bad neural phrase');
     if(version===4&&((index<23&&raw.tier!==undefined)||(index>=23&&raw.tier!=='background')))
       throw Error('Bad neural phrase tier');
+    let audio;
+    if(mobile&&(raw.audio!==undefined||variant==='mobile-720')){
+      const {bytes,sha256}=raw.audio??{};
+      if(!Number.isSafeInteger(bytes)||bytes<1024||bytes>2*1024*1024||typeof sha256!=='string'||!digest.test(sha256))
+        throw Error('Bad neural audio');
+      audio={url:new URL(String(raw.file).replace(/\.mp4$/,'.m4a'),root).href,bytes,sha256,type:'audio/mp4'};
+    }
     return {...clip(raw,root),id:raw.id,text:raw.text,tags:raw.tags,
-      ...(variant==='mobile-540'?{revision:'v3',mobile:true}:{}),
+      ...(mobile?{revision:'v3',mobile:true,...(audio?{audio}:{})}:{}),
       ...(version===4&&raw.tier==='background'?{tier:raw.tier}:{})};
   });
   const list=[...Object.values(assets),...phrases];
   if(new Set(list.map(x=>x.file)).size!==list.length||new Set(phrases.map(x=>x.id)).size!==phrases.length||
-     list.reduce((sum,x)=>sum+x.bytes,version>1?manifestBytes:0)>shape.limit)throw Error('Bad neural pack size');
+     list.reduce((sum,x)=>sum+x.bytes+(x.audio?.bytes??0),version>1?manifestBytes:0)>shape.limit)throw Error('Bad neural pack size');
   if(version===4&&list.filter(x=>x.tier!=='background').reduce((sum,x)=>sum+x.bytes,manifestBytes)>12_000_000)
     throw Error('Bad neural startup pack size');
   return {version,portraitId:id,actor:data.actor,width:data.width,height:data.height,assets,phrases};

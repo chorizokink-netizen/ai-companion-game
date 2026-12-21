@@ -21,7 +21,8 @@ test('Rocketbox hair keeps the authored color/alpha map, draws each winding once
    assert(finish.anisotropy>0&&finish.specularIntensity<.4&&finish.clearcoat===0);
    const shader={fragmentShader:'#include <alphatest_fragment>'};
    finish.onBeforeCompile(shader);
-   assert.match(shader.fragmentShader,gender==='male'?/smoothstep\(0\.18, 0\.79, diffuseColor\.a\)/:/smoothstep\(0\.055, 0\.94, diffuseColor\.a\)/);
+   assert.match(shader.fragmentShader,/fwidth\(rbCoverage\)/);
+   assert.match(shader.fragmentShader,gender==='male'?/smoothstep\(0\.18-rbFootprint, 0\.80, rbCoverage\)/:/smoothstep\(0\.065-rbFootprint\*\.48, 0\.94, rbCoverage\)/);
    assert.equal(shader.fragmentShader.includes('root-vMapUv.x'),gender==='female');
    assert(refineRocketboxHair(mesh,gender));
    assert.equal(mesh.material,finish);

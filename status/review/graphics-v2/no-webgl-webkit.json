@@ -1,0 +1,79 @@
+{
+  "engine": "WebKit/WPE",
+  "version": "26.0",
+  "physicalDevice": false,
+  "rows": [
+    {
+      "name": "automatic-default",
+      "profile": "iPhone 13",
+      "face": "mira-1",
+      "resolution": "720x1280",
+      "advanced": true,
+      "probeCount": 1,
+      "avatarRequests": 0,
+      "legacyRequests": 0,
+      "consoleOnly": true,
+      "preferencesUnchanged": true
+    },
+    {
+      "name": "saved-face-preference",
+      "profile": "iPhone SE",
+      "face": "mira-3",
+      "resolution": "540x960",
+      "advanced": true,
+      "probeCount": 1,
+      "avatarRequests": 0,
+      "legacyRequests": 0,
+      "consoleOnly": true,
+      "preferencesUnchanged": true
+    },
+    {
+      "name": "high-tier-unavailable",
+      "profile": "iPhone 13",
+      "face": "mira-1",
+      "resolution": "540x960",
+      "advanced": true,
+      "probeCount": 1,
+      "avatarRequests": 0,
+      "legacyRequests": 0,
+      "consoleOnly": true,
+      "preferencesUnchanged": true
+    },
+    {
+      "name": "high-opening-unavailable",
+      "profile": "iPhone 13",
+      "face": "mira-1",
+      "resolution": "540x960",
+      "advanced": true,
+      "probeCount": 1,
+      "avatarRequests": 0,
+      "legacyRequests": 0,
+      "consoleOnly": true,
+      "preferencesUnchanged": true
+    },
+    {
+      "name": "all-graded-packages-unavailable",
+      "profile": "iPhone SE",
+      "face": null,
+      "resolution": null,
+      "advanced": false,
+      "probeCount": 1,
+      "avatarRequests": 0,
+      "legacyRequests": 0,
+      "consoleOnly": true,
+      "preferencesUnchanged": true
+    },
+    {
+      "name": "explicit-video-off",
+      "profile": "iPhone 13",
+      "face": null,
+      "resolution": null,
+      "advanced": false,
+      "probeCount": 1,
+      "avatarRequests": 0,
+      "legacyRequests": 0,
+      "consoleOnly": true,
+      "preferencesUnchanged": true
+    }
+  ]
+}

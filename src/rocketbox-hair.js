@@ -48,8 +48,8 @@ export function refineRocketboxHair(mesh, gender) {
  const material=new MeshPhysicalMaterial({
    name:source.name,map:source.map,color:source.color,vertexColors:source.vertexColors,
    side:FrontSide,transparent:true,forceSinglePass:true,depthWrite:marko,
-   alphaTest:marko?.11:.026,metalness:0,roughness:marko?.75:.71,
-   anisotropy:.42,anisotropyRotation:Math.PI*.5,specularIntensity:marko?.29:.34,
+   alphaTest:marko?.11:.026,metalness:0,roughness:marko?.78:.75,
+   anisotropy:.42,anisotropyRotation:Math.PI*.5,specularIntensity:marko?.24:.28,
    clearcoat:0,opacity:source.opacity,
  });
  material.onBeforeCompile=shader=>{
@@ -81,12 +81,15 @@ export function refineRocketboxHair(mesh, gender) {
    shader.fragmentShader=shader.fragmentShader.replace('#include <alphatest_fragment>',`
      // Retain a feathered silhouette, but discard pigment-free fringe before
      // it can shade or write depth. The stronger core stops scalp bleed.
-     diffuseColor.a = ${marko?'smoothstep(0.18, 0.79, diffuseColor.a)':'smoothstep(0.055, 0.94, diffuseColor.a)'};
+     float rbCoverage=diffuseColor.a;
+     float rbFootprint=min(.075,fwidth(rbCoverage)*.30);
+     diffuseColor.rgb*=1.0-.12*(1.0-smoothstep(.12,.55,rbCoverage));
+     diffuseColor.a = ${marko?'smoothstep(0.18-rbFootprint, 0.80, rbCoverage)':'smoothstep(0.065-rbFootprint*.48, 0.94, rbCoverage)'};
      ${fringe}
      #include <alphatest_fragment>
    `);
  };
- material.customProgramCacheKey=()=>marko?'rocketbox-hair-card-coverage-v1':'rocketbox-hair-card-feather-v2';
+ material.customProgramCacheKey=()=>marko?'rocketbox-hair-card-coverage-v2':'rocketbox-hair-card-feather-v3';
  material.userData.rocketboxHairFinish=true;
  mesh.material=material;
  return true;

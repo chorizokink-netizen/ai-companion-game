@@ -9,16 +9,17 @@ const prefix='/ai-companion-game/';
 const root=path.resolve(process.env.VIDEO_MODE_DIST??'dist');
 const out=path.resolve(process.env.VIDEO_MODE_REVIEW??'status/review/video-mode-v2');
 const live=!!process.env.VIDEO_MODE_URL;
-const compact=process.env.NEURAL_MOBILE_540==='1'||(!live&&
- (await readdir(path.join(root,'video-mode')).catch(()=>[])).some(name=>/^media-mobile-540-[a-f0-9]{16}$/.test(name)));
-const expectedPixels=compact?[540,960]:[720,1280];
+const mediaPaths=live?[]:await readdir(path.join(root,'video-mode')).catch(()=>[]);
+const grade=process.env.NEURAL_GRAPHICS_V1==='1'||mediaPaths.some(name=>/^media-mobile-720-[a-f0-9]{16}$/.test(name));
+const compact=process.env.NEURAL_MOBILE_540==='1'||(grade&&process.env.NEURAL_MOBILE_540!=='0')||mediaPaths.some(name=>/^media-mobile-540-[a-f0-9]{16}$/.test(name));
+const expectedPixels=device=>compact&&(!grade||device==='iPhone SE')?[540,960]:[720,1280];
 await mkdir(out,{recursive:true});
 const types={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpeg':'image/jpeg','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.glb':'model/gltf-binary','.mp4':'video/mp4','.m4a':'audio/mp4','.wav':'audio/wav','.wasm':'application/wasm','.onnx':'application/octet-stream','.webmanifest':'application/manifest+json'};
 let blockPacks=false;
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://127.0.0.1');
  if(!url.pathname.startsWith(prefix)){res.writeHead(404).end();return}
- if(blockPacks&&(url.pathname.startsWith(prefix+'video-mode/media-r5/')||url.pathname.startsWith(prefix+'video-mode/media-mobile-540-'))&&url.pathname.endsWith('/manifest.json')){setTimeout(()=>res.writeHead(503).end(),350);return;}
+ if(blockPacks&&(url.pathname.startsWith(prefix+'video-mode/media-r5/')||/^media-mobile-(540|720)-/.test(url.pathname.slice((prefix+'video-mode/').length)))&&url.pathname.endsWith('/manifest.json')){setTimeout(()=>res.writeHead(503).end(),350);return;}
  const name=url.pathname.slice(prefix.length)+(url.pathname.endsWith('/')?'index.html':'');
  try{const data=await readFile(path.join(root,name));res.writeHead(200,{'content-type':types[path.extname(name)]??'application/octet-stream'}).end(data);}
  catch{res.writeHead(404).end();}
@@ -73,7 +74,7 @@ async function profile(device,hour){
  return context;
 }
 
-async function reviewSystemVoice(device){
+async function reviewSystemVoice(device,{stallReaction=false}={}){
  const context=await profile(device,12),page=await context.newPage(),voiceLoads=[];
  const endpoint=new URL(url).pathname;
  try{
@@ -81,14 +82,24 @@ async function reviewSystemVoice(device){
    const pathname=new URL(req.url()).pathname;
    if(pathname.startsWith(endpoint)&&/voice\/.*\.(onnx|wasm)$/.test(pathname))voiceLoads.push(pathname);
   });
-  await context.addInitScript(()=>{
+  await context.addInitScript(stallReaction=>{
    if(!location.pathname.endsWith('/video-mode/')){
     localStorage.setItem('tykho:age','true');
     localStorage.setItem('tykho:avatar',JSON.stringify({gender:'female'}));
     localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'mira-1',male:'marko-1'}}));
     return;
    }
-   window.mockSystemVoice={dispatches:[],submitted:null,workers:0};
+   window.mockSystemVoice={dispatches:[],submitted:null,workers:0,stallCount:0};
+   if(stallReaction){
+    const match=Cache.prototype.match;
+    Cache.prototype.match=function(key,...args){
+     const url=typeof key==='string'?key:key.url;
+     if(/\/state-smile\.mp4$/.test(url)&&document.querySelector('#call')?.dataset.clip==='rich-mira-joy-01'){
+      window.mockSystemVoice.stallCount++;return new Promise(()=>{});
+     }
+     return match.call(this,key,...args);
+    };
+   }
    const realWorker=window.Worker;
    window.Worker=class extends realWorker{
     constructor(url,...params){super(url,...params);if(new URL(url,location.href).pathname.includes('local-piper'))window.mockSystemVoice.workers++;}
@@ -105,7 +116,7 @@ async function reviewSystemVoice(device){
    }
    Object.defineProperty(window,'speechSynthesis',{configurable:true,value:new SystemFixture()});
    Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text;}}});
-  });
+  },stallReaction);
   await page.goto(new URL('?video=1',url).href);
   const frame=installedFrame(page),call=frame.locator('#call');
   await frame.getByRole('button',{name:'Відповісти'}).tap();
@@ -119,6 +130,7 @@ async function reviewSystemVoice(device){
    await expect(call).toHaveAttribute('data-reply','cached');
    await expect(call).toHaveAttribute('data-audio','idle',{timeout:13000});
    expect(await frame.locator('body').evaluate(()=>window.mockSystemVoice.dispatches)).toEqual([]);
+   if(stallReaction)expect(await frame.locator('body').evaluate(()=>window.mockSystemVoice.stallCount)).toBeGreaterThan(0);
   }
   // Personalized replies remain uncached even when the ordinary food
   // and general intent responses now have exact V3 pairs.
@@ -128,7 +140,7 @@ async function reviewSystemVoice(device){
    await expect(call).toHaveAttribute('data-audio','idle',{timeout:6500});
   }
   if(compact){
-   await expect(call).toHaveAttribute('data-video-resolution','540x960');
+   await expect(call).toHaveAttribute('data-video-resolution',expectedPixels(device).join('x'));
    await expect(call.locator('video')).toHaveCount(1);
   }
   const receipt=await frame.locator('body').evaluate(()=>window.mockSystemVoice);
@@ -149,7 +161,7 @@ async function reviewSystemVoice(device){
   expect(voiceLoads).toEqual([]);
   expect(opted.dispatches[3].elapsedMs).toBeLessThanOrEqual(1500);
   evidence.systemVoice??=[];
-  evidence.systemVoice.push({device,mockOnly:true,dispatches:receipt.dispatches,qualityWithoutPc:opted.dispatches[3],workerStarts:opted.workers,modelRequests:voiceLoads.length});
+  evidence.systemVoice.push({device,mockOnly:true,stalledReactions:receipt.stallCount,dispatches:receipt.dispatches,qualityWithoutPc:opted.dispatches[3],workerStarts:opted.workers,modelRequests:voiceLoads.length});
  }finally{await context.close();}
 }
 
@@ -239,7 +251,8 @@ async function leonidStates(device,gender,face){
  await expect.poll(()=>f.locator('body').evaluate(()=>window.motionSeen.includes('greet'))).toBe(true);
  await expect(c).toHaveAttribute('data-clip','listen',{timeout:18000});
  await expect(c).toHaveAttribute('data-motion-source','leonid-v4');
- expect(requests.some(r=>compact?/\/media-mobile-540-[a-f0-9]{16}\/neural-packs\/v4\//.test(r)&&r.includes('/v4/'+face):r.includes('/media-r5/neural-packs/v4/'+face))).toBe(true);
+ const expectedTier=grade||compact?'media-mobile-'+expectedPixels(device)[0]+'-':'media-r5/';
+ expect(requests.some(r=>r.includes('/'+expectedTier)&&r.includes('/neural-packs/v4/'+face))).toBe(true);
  expect(requests.some(r=>r.includes('/media-r2/'))).toBe(false);
  await shot(page,face+'-leonid-v4-listen');
  evidence.leonid??=[];
@@ -250,6 +263,7 @@ async function leonidStates(device,gender,face){
 try{
  if(process.env.SYSTEM_VOICE_ONLY==='1'){
    await reviewSystemVoice('iPhone 13');await reviewSystemVoice('iPhone SE');
+  if(compact)await reviewSystemVoice('iPhone SE',{stallReaction:true});
    await writeFile(path.join(out,'system-voice.json'),JSON.stringify(evidence,null,2)+'\n');
    console.log(JSON.stringify(evidence));
  }else if(process.env.HANDHELD_RECORD_ONLY==='1'){
@@ -294,8 +308,8 @@ try{
  await expect(frame.locator('#pc')).toBeHidden();
  await expect(call).toHaveAttribute('data-audio','playing',{timeout:20000});
  await expect(frame.locator('#caption')).toContainText('Привіт');
- const px=await frame.locator('.film[data-front=true]').first().evaluate(v=>[v.videoWidth,v.videoHeight]);
- expect(px).toEqual(expectedPixels);
+ const px=await frame.locator('.film[data-front=true]').first().evaluate(v=>v instanceof HTMLCanvasElement?[v.width,v.height]:[v.videoWidth,v.videoHeight]);
+ expect(px).toEqual(expectedPixels('iPhone 13'));
  expect(new URL(page.url()).pathname).toBe(prefix);
  await shot(page,'iphone13-video-day');
  await expect(call).toHaveAttribute('data-clip','listen',{timeout:20000});
@@ -345,8 +359,8 @@ try{
  await expect(sc).toHaveAttribute('data-audio','playing',{timeout:20000});
  await expect(sf.locator('#caption')).toContainText('Не спиться?');
  await expect(sc).toHaveAttribute('data-pack-version','4');
- const nightSize=await sf.locator('.film[data-front=true]').first().evaluate(v=>[v.videoWidth,v.videoHeight]);
- expect(nightSize).toEqual(expectedPixels);
+ const nightSize=await sf.locator('.film[data-front=true]').first().evaluate(v=>v instanceof HTMLCanvasElement?[v.width,v.height]:[v.videoWidth,v.videoHeight]);
+ expect(nightSize).toEqual(expectedPixels('iPhone SE'));
  await shot(se,'iphonese-video-night');
  await expect(sc).toHaveAttribute('data-audio','idle',{timeout:20000});
  const micBefore=await sf.locator('body').evaluate(()=>window.micFixture);
@@ -386,6 +400,7 @@ try{
  await leonidStates('iPhone SE','male','marko-1');
  if(!live&&process.env.VIDEO_MODE_BROWSER!=='chromium'){
   await reviewSystemVoice('iPhone 13');await reviewSystemVoice('iPhone SE');
+  if(compact)await reviewSystemVoice('iPhone SE',{stallReaction:true});
  }
  await writeFile(path.join(out,'browser.json'),JSON.stringify(evidence,null,2)+'\n');
  console.log(JSON.stringify(evidence));

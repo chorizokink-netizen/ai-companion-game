@@ -1,0 +1,167 @@
+{
+  "engine": "webkit",
+  "browser": "26.0",
+  "physicalDevice": false,
+  "rows": [
+    {
+      "key": "se-mira-day-after",
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "cast": "mira",
+      "time": "day",
+      "build": "after",
+      "room": "mira-kitchen",
+      "fps": 39.88445728252417,
+      "bucket": [
+        {
+          "elapsedMs": 3000,
+          "frames": 113
+        },
+        {
+          "elapsedMs": 6000,
+          "frames": 233
+        },
+        {
+          "elapsedMs": 9001,
+          "frames": 359
+        }
+      ],
+      "filter": "blur(4px) brightness(1) sepia(0)",
+      "faceFilter": "none",
+      "render": {
+        "fps": 44.92187500000032,
+        "dpr": 1,
+        "renderMs": 5.478260869565376
+      },
+      "backingSize": [
+        320,
+        568
+      ],
+      "cssSize": [
+        320,
+        568
+      ],
+      "dpr": 2
+    },
+    {
+      "key": "se-mira-evening-after",
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "cast": "mira",
+      "time": "evening",
+      "build": "after",
+      "room": "mira-kitchen",
+      "fps": 39.20915250472065,
+      "bucket": [
+        {
+          "elapsedMs": 2999,
+          "frames": 121
+        },
+        {
+          "elapsedMs": 6000,
+          "frames": 244
+        },
+        {
+          "elapsedMs": 9003,
+          "frames": 353
+        }
+      ],
+      "filter": "blur(4px) brightness(0.96) sepia(0.14)",
+      "faceFilter": "none",
+      "render": {
+        "fps": 37.773359840954,
+        "dpr": 1,
+        "renderMs": 5.684210526315598
+      },
+      "backingSize": [
+        320,
+        568
+      ],
+      "cssSize": [
+        320,
+        568
+      ],
+      "dpr": 2
+    },
+    {
+      "key": "se-marko-day-after",
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "cast": "marko",
+      "time": "day",
+      "build": "after",
+      "room": "marko-loggia",
+      "fps": 44.55555555555556,
+      "bucket": [
+        {
+          "elapsedMs": 3001,
+          "frames": 140
+        },
+        {
+          "elapsedMs": 6004,
+          "frames": 277
+        },
+        {
+          "elapsedMs": 9000,
+          "frames": 401
+        }
+      ],
+      "filter": "blur(4px) brightness(1) sepia(0)",
+      "faceFilter": "none",
+      "render": {
+        "fps": 43.56435643564357,
+        "dpr": 1,
+        "renderMs": 4.863636363636033
+      },
+      "backingSize": [
+        320,
+        568
+      ],
+      "cssSize": [
+        320,
+        568
+      ],
+      "dpr": 2
+    },
+    {
+      "key": "se-marko-evening-after",
+      "engine": "webkit",
+      "profile": "iPhone SE",
+      "cast": "marko",
+      "time": "evening",
+      "build": "after",
+      "room": "marko-loggia",
+      "fps": 31.333333333333332,
+      "bucket": [
+        {
+          "elapsedMs": 3000,
+          "frames": 98
+        },
+        {
+          "elapsedMs": 6001.000000000004,
+          "frames": 199
+        },
+        {
+          "elapsedMs": 9000,
+          "frames": 282
+        }
+      ],
+      "filter": "blur(4px) brightness(0.96) sepia(0.14)",
+      "faceFilter": "none",
+      "render": {
+        "fps": 24,
+        "dpr": 1,
+        "renderMs": 8.249999999999696
+      },
+      "backingSize": [
+        320,
+        568
+      ],
+      "cssSize": [
+        320,
+        568
+      ],
+      "dpr": 2
+    }
+  ]
+}

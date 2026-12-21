@@ -37,12 +37,18 @@ export const wantsCallVideo=(prefs,override)=>override!==null?override===true:pr
 export function callVideoPortrait(prefs,override,gender,blocked=false){
   return wantsCallVideo(prefs,override)&&!blocked?validVideoFace(gender,prefs?.faces?.[gender]):'';
 }
-export function callVideoUrl(face,base,href,origin){
+// The no-WebGL route is a display fallback, not a saved face/mode change.
+export function noWebGLVideoPortrait(prefs,override,gender,blocked=false){
+  if(blocked||override===false||!Object.hasOwn(videoFaces,gender))return '';
+  return validVideoFace(gender,prefs?.faces?.[gender])||videoFaces[gender][0];
+}
+export function callVideoUrl(face,base,href,origin,{fallback3D=false}={}){
   if(!validVideoFace('female',face)&&!validVideoFace('male',face))return null;
   try{
     const page=new URL(href);
     if(page.origin==='null')return null;
     const url=new URL('video-mode/?game=1&face='+face,new URL(base,page));
+    if(fallback3D)url.searchParams.set('fallback','3d');
     return url.origin===(origin??page.origin)?url:null;
   }catch{return null;}
 }

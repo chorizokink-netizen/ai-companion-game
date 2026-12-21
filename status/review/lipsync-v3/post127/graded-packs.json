@@ -1,0 +1,92 @@
+{
+  "reports": [
+    {
+      "width": 540,
+      "unchangedAAC": 318,
+      "unchangedStates": 36,
+      "improved": 16,
+      "totals": [
+        {
+          "id": "mira-1",
+          "before": 6643708,
+          "after": 6642170,
+          "delta": -1538
+        },
+        {
+          "id": "mira-2",
+          "before": 6269958,
+          "after": 6267082,
+          "delta": -2876
+        },
+        {
+          "id": "mira-3",
+          "before": 5121780,
+          "after": 5116352,
+          "delta": -5428
+        },
+        {
+          "id": "marko-1",
+          "before": 7031676,
+          "after": 7029007,
+          "delta": -2669
+        },
+        {
+          "id": "marko-2",
+          "before": 8090938,
+          "after": 8082410,
+          "delta": -8528
+        },
+        {
+          "id": "marko-3",
+          "before": 6647852,
+          "after": 6646132,
+          "delta": -1720
+        }
+      ]
+    },
+    {
+      "width": 720,
+      "unchangedAAC": 318,
+      "unchangedStates": 36,
+      "improved": 16,
+      "totals": [
+        {
+          "id": "mira-1",
+          "before": 6782439,
+          "after": 6781569,
+          "delta": -870
+        },
+        {
+          "id": "mira-2",
+          "before": 6406298,
+          "after": 6402761,
+          "delta": -3537
+        },
+        {
+          "id": "mira-3",
+          "before": 5271252,
+          "after": 5267640,
+          "delta": -3612
+        },
+        {
+          "id": "marko-1",
+          "before": 7309895,
+          "after": 7304613,
+          "delta": -5282
+        },
+        {
+          "id": "marko-2",
+          "before": 8295792,
+          "after": 8287535,
+          "delta": -8257
+        },
+        {
+          "id": "marko-3",
+          "before": 6959869,
+          "after": 6956730,
+          "delta": -3139
+        }
+      ]
+    }
+  ]
+}

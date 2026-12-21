@@ -133,7 +133,6 @@ html[data-web-keyboard] .video-call-header{display:none}
 .call-output-settings button[aria-pressed=true]{background:#e2edde;color:#14251e;}
 .video-call-header .call-duration{margin-top:14px;}
 .video-call-header .call-farewell{font-size:15px;max-width:31ch;margin:7px auto;}
-.call-rb-status{position:absolute;z-index:1;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:90vw;min-width:max-content;margin:0;padding:5px 9px;border-radius:12px;background:#182724db;color:#fdf4e7;font:600 11px/1.3 system-ui;pointer-events:none}
 .call-mic-actions{display:grid;gap:8px;margin-top:18px}
 .call-mic-secondary{min-height:44px;border:1px solid #e4dcc24a;border-radius:12px;background:#23342e;color:inherit;font:inherit}
 .call-mic-dialog #call-mic-description{font-size:15px;line-height:1.55}

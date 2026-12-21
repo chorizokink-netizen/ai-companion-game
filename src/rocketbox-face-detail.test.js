@@ -22,7 +22,7 @@ test('head refinements preserve material maps, prior hooks, and live room unifor
  assert.equal(refineRocketboxFaceDetail(new Mesh(new PlaneGeometry(),material),{gender:'male',keyDirection,keyColor,daylight}),true);
  assert.equal(material.map,map);
  assert.equal(material.normalMap,normalMap);
- assert.equal(material.customProgramCacheKey(),'prior|rocketbox-face-detail-v1');
+ assert.equal(material.customProgramCacheKey(),'prior|rocketbox-face-detail-v2');
  const shader={uniforms:{},fragmentShader:ShaderLib.standard.fragmentShader};
  material.onBeforeCompile(shader);
  assert.ok(called);
@@ -31,6 +31,7 @@ test('head refinements preserve material maps, prior hooks, and live room unifor
  assert.equal(shader.uniforms.rbFaceKeyColor.value,keyColor);
  assert.equal(shader.uniforms.rbFaceDaylight,daylight);
  assert.equal(shader.uniforms.rbFaceMale.value,1);
+ assert.ok(shader.fragmentShader.includes('roughnessFactor,.83,rbSkin*.88'));
  assert.ok(shader.fragmentShader.includes('float rbSkin='));
  assert.ok(shader.fragmentShader.includes('float rbSclera='));
  assert.ok(shader.fragmentShader.includes('float rbNeck='));

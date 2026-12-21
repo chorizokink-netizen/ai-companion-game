@@ -1,5 +1,6 @@
 import {LoadingManager} from 'three';
 import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
+import {rocketboxBasisRenderer} from './rocketbox-capabilities.js';
 import basisJS from 'three/addons/libs/basis/basis_transcoder.js?url&no-inline';
 import basisWasm from 'three/addons/libs/basis/basis_transcoder.wasm?url&no-inline';
 
@@ -56,7 +57,7 @@ export function warmRocketboxTranscoder(){
    void loader.init().catch(()=>{loader.dispose();if(prepared===lease)prepared=null;})
      .finally(()=>blobs?.forEach(url=>URL.revokeObjectURL(url)));
    const target=await targetReady;
-   loader.detectSupport(target);
+   loader.detectSupport(rocketboxBasisRenderer(target));
    // On Linux Mesa with emulated mobile formats, Three already avoids ASTC
    // and ETC. Software BC7 also stalls these portraits; prefer S3TC while
    // leaving native mobile formats unchanged.

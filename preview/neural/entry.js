@@ -1,7 +1,11 @@
+import {videoDeviceScreen,videoMediaReleases} from './mobile-media-release.mjs';
+import {prefetchToCache} from './prefetch-to-cache.mjs';
+import {createWasmAacDecoder} from './wasm-mp4-audio.mjs';
 import {loadNeuralManifest,neuralPackRevision} from '../../src/ai/neural-pack-v1.js';
 import {createNeuralPackPlayer} from '../../src/ai/neural-pack-player.js';
 import {observeNeuralReaction} from '../../src/ai/neural-reaction-observer.js';
 import {connectNeural,parseNeuralPairing} from '../../src/ai/neural-stream.js';
+import {createStreamingWasmPlayer as createPersistentH264Player,openCore} from './streaming-wasm-av.mjs';
 import {createSingleNeuralPlayer} from '../../src/ai/neural-single-player.mjs';
 import {voiceContext,primeVoiceContext,releaseVoiceContext} from '../../src/ai/speech-level.js';
 import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
@@ -31,8 +35,11 @@ const poster=id=>new URL('portraits/'+id+'.webp',base).href;
 const storageKey='tykho-preview:neural-media-graded-r5:'+base.pathname;
 const mediaBase=new URL('./media-r5/',base);
 const verifiedV3Release=typeof __VERIFIED_V3_RELEASE__==='undefined'?null:__VERIFIED_V3_RELEASE__;
-const mobileRelease=typeof __MOBILE_540_RELEASE__==='undefined'?null:__MOBILE_540_RELEASE__;
-const compact=game.enabled&&mobileWebKit()&&/^media-mobile-540-[a-f0-9]{16}\/$/.test(mobileRelease?.path??'');
+const mobile540=typeof __MOBILE_540_RELEASE__==='undefined'?null:__MOBILE_540_RELEASE__;
+const mobile720=typeof __MOBILE_720_RELEASE__==='undefined'?null:__MOBILE_720_RELEASE__;
+const wantsCompact=game.enabled&&mobileWebKit();
+const mediaChoices=videoMediaReleases({compact:wantsCompact,hd:mobile720,sd:mobile540,screen:videoDeviceScreen(),gradeOnly:game.fallback3D});
+const compact=wantsCompact&&mediaChoices.length>0;
 let session,pair,pendingPairCode,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
 const ntext=text=>text.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const micLabels={off:'Мікрофон вимкнено',starting:'Браузер запитує доступ до мікрофона…',listening:'Мікрофон увімкнено · українська',denied:'Немає доступу до мікрофона. Дозволь його в браузері або натисни «Написати».',unsupported:'Цей браузер не підтримує голосове розпізнавання. Натисни «Написати».',unavailable:'Голосове розпізнавання недоступне. Спробуй ще раз або натисни «Написати».'};
@@ -119,7 +126,16 @@ if(game.enabled){
   addEventListener('storage',event=>{if(event.key===videoHandheldKey||event.key===null)syncHandheld();});
 }
 
-const frontVideo=()=>videos.find(v=>v.dataset.front==='true'&&v.dataset.ready==='true');
+// A browser that requested the no-WebGL route must never try to create a
+// video GL renderer. Keep its known-good native video path.
+const decoded=compact&&!game.fallback3D&&typeof WebAssembly==='object';
+const h264Canvas=decoded?document.createElement('canvas'):null;
+if(h264Canvas){
+ h264Canvas.className='film';h264Canvas.dataset.h264='true';
+ Object.defineProperties(h264Canvas,{videoWidth:{get:()=>h264Canvas.width},videoHeight:{get:()=>h264Canvas.height}});
+ videos[0].after(h264Canvas);
+}
+const frontVideo=()=>h264Canvas?.dataset.front==='true'?h264Canvas:videos.find(v=>v.dataset.front==='true'&&v.dataset.ready==='true');
 const photos=createPreviewPhotos({call:$('call'),menu:document.querySelector('#controls .bottom'),
   hideMenu:()=>menu(false),getSession:()=>session,getVideo:()=>stream.srcObject&&stream.dataset.ready==='true'?stream:frontVideo(),getSelfie:game.enabled?gameSelfie:null});
 photos.bindLongPress($('surface'),text=>{if(session){primeVoiceContext();void reply(session,text);}});
@@ -132,21 +148,30 @@ function setScreen(screen){
   menu(false);$('say').hidden=true;
 }
 const cache=()=>globalThis.caches?.open(storageKey).catch(()=>null);
-async function cached(url,{type,bytes,hash,signal}={}){
-  const store=await cache();
-  let r=await store?.match(url);
-  if(r)return r;
-  r=await fetch(url,{credentials:'same-origin',redirect:'error',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(6000)]):AbortSignal.timeout(6000)});
+function mediaFetch(url,signal,persistentCache=false){
+  const timeout=AbortSignal.timeout(6000);
+  return fetch(url,{cache:persistentCache?'no-store':'default',credentials:'same-origin',redirect:'error',signal:signal?AbortSignal.any([signal,timeout]):timeout});
+}
+async function validatedMedia(r,{type,bytes,hash}){
   if(r.status!==200)throw Error('Missing media');
-  if(bytes){
-    const data=await r.arrayBuffer();
-    if(data.byteLength!==bytes)throw Error('Bad media size');
-    if(hash){
-      const hex=[...new Uint8Array(await crypto.subtle.digest('SHA-256',data))].map(x=>x.toString(16).padStart(2,'0')).join('');
-      if(hex!==hash)throw Error('Bad media checksum');
-    }
-    r=new Response(data,{headers:{'content-type':type}});
+  if(!bytes)return r;
+  const data=await r.arrayBuffer();
+  if(data.byteLength!==bytes)throw Error('Bad media size');
+  if(hash){
+    const hex=[...new Uint8Array(await crypto.subtle.digest('SHA-256',data))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    if(hex!==hash)throw Error('Bad media checksum');
   }
+  return new Response(data,{headers:{'content-type':type}});
+}
+async function cached(url,{type,bytes,hash,signal,background=false}={}){
+  const store=await cache();
+  if(background)return prefetchToCache(url,{
+    store,signal,fetcher:()=>mediaFetch(url,signal,true),
+    validatedResponse:r=>validatedMedia(r,{type,bytes,hash}),
+  });
+  const hit=await store?.match(url);
+  if(hit)return hit;
+  const r=await validatedMedia(await mediaFetch(url,signal,Boolean(store)),{type,bytes,hash});
   await store?.put(url,r.clone()).catch(()=>{});
   return r;
 }
@@ -202,10 +227,28 @@ async function warmSelfies(s,time=s.selfie.time){
       s.selfieWarmTimes.delete(time);
       return;
     }
-    await cached(selfieUrl(file),{signal:s.abort.signal}).catch(()=>{});
+    await cached(selfieUrl(file),{signal:s.abort.signal,background:true}).catch(()=>{});
   }
 }
+async function foregroundBytes(url,{type,bytes,hash,signal}){
+ const store=await cache();
+ const hit=await store?.match(url);
+ if(hit)return hit.arrayBuffer();
+ const response=await mediaFetch(url,signal,Boolean(store));
+ if(response.status!==200)throw Error('Missing media');
+ const data=await response.arrayBuffer();
+ if(bytes&&data.byteLength!==bytes)throw Error('Bad media size');
+ if(hash){
+  const checksum=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
+  if(checksum!==hash)throw Error('Bad media checksum');
+ }
+ if(signal?.aborted)throw signal.reason;
+ if(store)void store.put(url,new Response(data,{headers:{'content-type':type}})).catch(()=>{});
+ return data;
+}
 function clipReady(s,clip,signal){
+  if(s.codedVideo)return foregroundBytes(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:signal??s.abort.signal})
+    .then(trackData=>({...clip,trackData}));
   if(compact)return cached(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:signal??s.abort.signal})
     .then(r=>r.blob()).then(blob=>({...clip,blob}));
   if(!s.blobs.has(clip.url)){
@@ -218,14 +261,26 @@ function clipReady(s,clip,signal){
   return s.blobs.get(clip.url);
 }
 const audioURL=clip=>new URL(clip.file.replace(/\.mp4$/,'.m4a'),clip.url).href;
-function decodeAudio(raw){
+function decodeAudio(raw,signal){
+  if(signal?.aborted)throw signal.reason;
   let limit;
   return Promise.race([voiceContext().decodeAudioData(raw),new Promise((_,reject)=>{limit=setTimeout(()=>reject(Error('Audio decode timeout')),2200);})]).finally(()=>clearTimeout(limit));
 }
 function audioReady(s,clip,signal){
   if(!s.audio.has(clip.url)){
-    s.audio.set(clip.url,cached(clip.audio?.url??audioURL(clip),{...clip.audio,signal}).then(r=>r.arrayBuffer()).then(decodeAudio)
-      .catch(error=>{s.audio.delete(clip.url);throw error}));
+    const url=clip.audio?.url??audioURL(clip);
+    const owner=signal??s.abort.signal;
+    const rawBytes=compact?foregroundBytes(url,{...clip.audio,type:'audio/mp4',signal:owner}):cached(url,{...clip.audio,signal:owner}).then(r=>r.arrayBuffer());
+    s.audio.set(clip.url,rawBytes.then(async raw=>{
+      if(s.aacDecoder){
+        try{return await s.aacDecoder.decode(raw,voiceContext(),{signal:signal??s.abort.signal});}
+        catch(error){
+          if(s.abort.signal.aborted||signal?.aborted)throw error;
+          s.aacDecoder.close();s.aacDecoder=null;
+        }
+      }
+      const buffer=await decodeAudio(raw,signal??s.abort.signal);return {buffer,duration:buffer.duration};
+    }).catch(error=>{s.audio.delete(clip.url);throw error}));
   }
   return s.audio.get(clip.url);
 }
@@ -235,8 +290,8 @@ function cacheSelected(s,data,first){
   const all=[...new Set([first,data.assets.listen,data.assets.think,...Object.values(data.assets),...data.phrases])].filter(Boolean);
   const isCurrent=()=>session===s&&!s.abort.signal.aborted&&s.data===data;
   const jobsFor=clips=>clips.flatMap(clip=>[
-    ()=>cached(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:s.abort.signal}),
-    ...(clip.text?[()=>cached(audioURL(clip),{signal:s.abort.signal})]:[]),
+    ()=>cached(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:s.abort.signal,background:true}),
+    ...(clip.text?[()=>cached(clip.audio?.url??audioURL(clip),{...clip.audio,signal:s.abort.signal,background:true})]:[]),
   ]);
   let incomplete=false;
   const mobileKeep=new Set(['listen','think','smile','empathy','greet','farewell',
@@ -298,14 +353,15 @@ function display(s,clip,options){
     if(!s.player.show(clip,{...options,signal,onStart:(video,info)=>{options.onStart?.(video,info);if(options.loop)done(true);},onEnd:()=>done(true),onFail:()=>done(false)}))done(false);
   });
 }
-async function startState(s,key,loop=true,probe=null,warmReaction=false){
+async function startState(s,key,loop=true,probe=null,warmReaction=false,budget=null){
   const media=s.data?.assets[key];if(!media||session!==s){probe?.fail();return false;}
   try{
     const front=frontVideo();
     if($('call').dataset.clip===key&&!front?.paused&&front?.loop){probe?.media(front);return true;}
-    const clip=await clipReady(s,media);
-    if(session!==s){probe?.cancel();return false;}
-    const shown=display(s,clip,{loop,warmReaction,onStart(video,info){video.playbackRate=1;probe?.media(video,info);}});
+    const pending=clipReady(s,media,budget?.signal);
+    const clip=await (budget?budget.wait(pending):pending);
+    if(session!==s||budget?.signal.aborted){probe?.cancel();return false;}
+    const shown=display(s,clip,{loop,warmReaction,signal:budget?.signal,onStart(video,info){video.playbackRate=1;probe?.media(video,info);}});
     if(!probe)return shown;
     const ok=await shown;
     if(!ok)probe.fail();
@@ -363,7 +419,8 @@ async function localSay(s,phrase,{boundedStart=false}={}){
       if(session!==s||gate?.signal.aborted)return;
       remoteVisible(false);
       const level=voiceLevel(s);video.playbackRate=level.rateScale;
-      voice=startNeuralVoice(audio,{...level,onLevel:set=>{s.gain=set;},clearSourceBuffer:true});
+      $('call').dataset.audioCodec=audio.software?'aac-wasm':'browser';
+      voice=startNeuralVoice(audio.buffer,{...level,duration:audio.duration,onLevel:set=>{s.gain=set;},clearSourceBuffer:true});
       if(gate&&!voice&&level.volume>0){gate.stop();return;}
       gate?.started();
       $('call').dataset.audio=voice&&!modeMuted?'playing':'muted';
@@ -536,11 +593,25 @@ async function speak(s,result){
       const probe=observeNeuralReaction({
         notify:typeof notify==='function'?row=>notify({...row,...turn?.details()}):null,portrait:s.id,clip:reaction,
         signal:s.abort.signal,isCurrent:()=>session===s&&!gamePaused&&!photos.isOpen()&&$('call').dataset.screen==='active'});
-      if(await startState(s,reaction,true,probe,turn?.enabled===true&&!document.hidden&&!gamePaused&&!photos.isOpen()))await new Promise(resolve=>{
-        const finish=()=>{clearTimeout(timer);s.abort.signal.removeEventListener('abort',finish);resolve();};
-        const timer=setTimeout(finish,700);
-        if(s.abort.signal.aborted)finish();else s.abort.signal.addEventListener('abort',finish,{once:true});
-      });
+      // An optional silent expression must not leave the composer locked if
+      // CacheStorage or a superseded media request never settles in WebKit.
+      const budget=recordedStart(s.abort.signal,2200);
+      let shown=false;
+      try{
+        shown=await startState(s,reaction,true,probe,turn?.enabled===true&&!document.hidden&&!gamePaused&&!photos.isOpen(),budget);
+        if(shown){
+          budget.started();
+          await new Promise(resolve=>{
+            const finish=()=>{clearTimeout(timer);budget.signal.removeEventListener('abort',finish);resolve();};
+            const timer=setTimeout(finish,700);
+            if(budget.signal.aborted)finish();else budget.signal.addEventListener('abort',finish,{once:true});
+          });
+        }
+      }finally{
+        // Leave an already visible expression in place until the listening
+        // clip replaces it. Unshown media must not arrive on the next turn.
+        if(shown)budget.dispose();else budget.stop();
+      }
     }
     s.playing=false;s.quietUntil=performance.now()+350;
     if(session===s){$('say').querySelector('button').disabled=false;$('call').dataset.audio='idle';void startState(s,'listen');}
@@ -548,11 +619,12 @@ async function speak(s,result){
 }
 function stop(){
   const s=session;session=null;if(!s)return;
-  s.ring?.();s.mic?.stop();s.abort.abort();s.markFirstFrame?.();s.markListeningFrame?.();s.peer?.close();s.player.reset();
+  s.ring?.();s.mic?.stop();s.abort.abort();s.aacDecoder?.close();s.aacDecoder=null;s.markFirstFrame?.();s.markListeningFrame?.();s.peer?.close();s.player.reset();
   for(const p of s.blobs.values())void p.then(v=>URL.revokeObjectURL(v.url),()=>{});
   s.blobs.clear();s.audio.clear();
+  if(game.enabled)releaseVoiceContext();
   clearRemote();
-  delete $('call').dataset.motionSource;
+  delete $('call').dataset.motionSource;delete $('call').dataset.audioCodec;
   delete $('call').dataset.cache;delete $('call').dataset.firstFrame;delete $('call').dataset.clip;delete $('call').dataset.audio;
   for(const key of ['pack','packVersion','videoResolution','reply','voiceCache','thinkStarted','voiceStarted','speechRevision'])delete $('call').dataset[key];
   $('mouth-motion').hidden=true;caption('');
@@ -566,14 +638,21 @@ function gameFallback(s){
 function gameSettings(){
   composer(false);photos.dismiss();game.send('settings');
 }
-function loadPack(s,version){
-  if(compact&&version===4){
-    const proof=mobileRelease.portraits?.[s.id];
-    if(!proof||!/^[a-f0-9]{64}$/.test(proof.sha256)||!Number.isSafeInteger(proof.bytes)||proof.bytes<24||proof.bytes>48*1024)
-      throw Error('Missing mobile manifest');
-    return loadNeuralManifest(s.id,{version,variant:'mobile-540',base:new URL(mobileRelease.path,base).href,
-      fetcher:url=>cached(url.href,{bytes:proof.bytes,hash:proof.sha256,type:'application/json',signal:s.abort.signal})});
+async function loadPack(s,version,skipVariant){
+  if(version===4)for(const {release,variant,grade} of mediaChoices){
+    if(variant===skipVariant)continue;
+    const proof=release.portraits?.[s.id];
+    if(!proof||!/^[a-f0-9]{64}$/.test(proof.sha256)||!Number.isSafeInteger(proof.bytes)||proof.bytes<24||proof.bytes>48*1024)continue;
+    try{
+      const data=await loadNeuralManifest(s.id,{version,variant,base:new URL(release.path,base).href,
+        fetcher:url=>cached(url.href,{bytes:proof.bytes,hash:proof.sha256,type:'application/json',signal:s.abort.signal})});
+      return {...data,grade,variant};
+    }catch(error){if(s.abort.signal.aborted)throw error;}
   }
+  if(game.fallback3D)throw Error('Missing graded fallback media');
+  // If neither signed handset tier can load, let the existing ladder go
+  // to SD. Do not silently give an SE the ungraded 720p pack.
+  if(version===4&&compact)throw Error('Missing handset media');
   return loadNeuralManifest(s.id,{version,base:mediaBase.href,fetcher:url=>cached(url.href)});
 }
 function setPack(s,data){
@@ -583,7 +662,7 @@ function setPack(s,data){
   $('call').dataset.videoResolution=data.width+'x'+data.height;
 }
 async function loadFallbackPack(s,version){
-  for(const candidate of (compact?[4,1]:[4,2,1]).filter(n=>n<=version)){
+  for(const candidate of (game.fallback3D?[4]:compact?[4,1]:[4,2,1]).filter(n=>n<=version)){
     if(session!==s)break;
     try{return await loadPack(s,candidate);}catch{}
   }
@@ -614,7 +693,33 @@ function choose(id){
     s.markFirstFrame();
     if(clip.id==='listen')s.markListeningFrame();
   }};
-  s.player=compact?createSingleNeuralPlayer(videos[0],view):createNeuralPackPlayer(videos,view);
+  s.codedVideo=decoded;
+  if(compact&&decoded)s.aacDecoder=createWasmAacDecoder(openCore);
+  if(!compact)s.player=createNeuralPackPlayer(videos,view);
+  else{
+    const legacy=createSingleNeuralPlayer(videos[0],view),optimized=decoded?createPersistentH264Player(h264Canvas,view):null;
+    function directBlobClip(clip){
+      if(!clip.trackData)return clip;
+      const url=URL.createObjectURL(new Blob([clip.trackData],{type:'video/mp4'}));
+      let released=false;
+      return {...clip,trackData:null,url,release(){if(!released){released=true;URL.revokeObjectURL(url);}}};
+    }
+    s.player={
+      show(clip,options){
+        if(!s.codedVideo||!clip.trackData)return legacy.show(directBlobClip(clip),options);
+        if(stream.srcObject)clearRemote();
+        return optimized.show(clip,{...options,onFail(error){
+          s.codedVideo=false;optimized.reset();
+          if(!error.started&&session===s&&!options.signal?.aborted&&legacy.show(directBlobClip(clip),options))return;
+          options.onFail?.(error);
+        }});
+      },
+      reset(){optimized?.reset();legacy.reset();},
+      hold(){optimized?.hold();legacy.hold();},
+      level(options){legacy.level(options);},
+      prepareSilent(){return false;},
+    };
+  }
   session=s;void warmSelfies(s);$('poster').src=poster(id);$('ring-name').textContent=$('call-name').textContent=names(id);
   $('call').dataset.portrait=id;$('call').dataset.callLight=s.night?'night':'normal';setScreen('incoming');
   s.ring=startIncomingRing();
@@ -626,7 +731,7 @@ function choose(id){
     // Keep cold connection and visible states on R5; start optional metadata
     // only after the actual first frame. The warmed legacy pairs still cover
     // the whole call if V3 is unavailable or the network is slow.
-    const meta=game.enabled&&!compact&&data.version===4&&verifiedV3Meta(verifiedV3Release,s.id,base);
+    const meta=game.enabled&&!compact&&data.version===4&&!data.grade&&verifiedV3Meta(verifiedV3Release,s.id,base);
     if(meta)void s.firstFrame.then(async()=>{
       if(session!==s||s.data!==data||s.abort.signal.aborted)return;
       const response=await cached(meta.url,{...meta,signal:s.abort.signal});
@@ -652,9 +757,13 @@ async function gameOpeningLoop(s){
   if(s.data?.assets.greet.source==='leonid-v4'&&await startState(s,'greet'))return session===s;
   if(await startState(s,'listen'))return session===s;
   if(session!==s)return false;
-  for(const revision of (compact?[1]:[2,1]).filter(n=>n<s.data?.version)){
+  // A verified 720 manifest can still point at an unavailable opening clip.
+  // The no-WebGL route retries graded 540 instead of the legacy ungraded art.
+  const retries=game.fallback3D?(s.data?.variant==='mobile-720'?[4]:[]):(compact?[1]:[2,1]).filter(n=>n<s.data?.version);
+  for(const revision of retries){
     try{
-      const data=await loadPack(s,revision);
+      const data=await loadPack(s,revision,game.fallback3D?s.data?.variant:undefined);
+      if(game.fallback3D&&data.variant!=='mobile-540')break;
       if(session!==s)return false;
       setPack(s,data);s.cached=false;delete $('call').dataset.cache;
       cacheSelected(s,data,data.phrases.find(x=>x.id===(s.night?'intro-night':'intro-day')));
@@ -766,7 +875,8 @@ if(game.enabled){
   document.documentElement.dataset.videoMode='game';
   $('choose').hidden=true;
   $('back').textContent='Налаштування гри';$('again').textContent='Подзвонити знову';
-  for(const id of ['game-settings','game-rockets','game-ended-rockets'])$(id).hidden=false;
+  $('game-settings').hidden=false;
+  for(const id of ['game-rockets','game-ended-rockets'])$(id).hidden=game.fallback3D;
   if(game.authorized&&game.face){
     syncGameOutput();
     addEventListener('storage',event=>{

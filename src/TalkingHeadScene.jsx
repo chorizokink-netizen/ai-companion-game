@@ -9,7 +9,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {applyCallMood,callMood,installCallMoods} from './call-moods.js';
 import {Color,Euler,MeshLambertMaterial,Quaternion,Vector2,Vector3} from 'three';
-import {createPortraitRender,iphoneFallbackDPR,portraitBudget} from './portrait-render.js';
+import {compactPortraitViewport,createPortraitRender,iphoneFallbackDPR,portraitBudget} from './portrait-render.js';
 import {createPortraitLight,lightPortraitMaterial} from './portrait-light.js';
 import {createCallWardrobe} from './call-wardrobe.js';
 import {createRocketboxWardrobe,fetchSwatch} from './rocketbox-wardrobe-texture.js';
@@ -26,6 +26,7 @@ import {createCallEmotions,expressionChannels,EXPRESSION_LIMIT,JOY_LIMIT,refineR
 import {createCallMocap} from './call-mocap.js';
 import {bindHairInertia,createCallLifeRig,REPLY_INHALE_MS} from './call-alive-details.js';
 import {refineRocketboxHair} from './rocketbox-hair.js';
+import {createRocketboxLightVectors,rocketboxRoomLight,shadeRocketboxPortrait} from './rocketbox-lighting.js';
 import {refineRocketboxFaceDetail} from './rocketbox-face-detail.js';
 import {applyPhoneOptics,blendPhoneMeter,createPhoneLens,phoneMeter,PHONE_DIAGONAL_FOV} from './call-phone-camera.js';
 import {createHandheldCamera,createHandheldStory,handheldRoom} from './call-handheld.js';
@@ -479,14 +480,15 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
      roomAbort=new AbortController();
      void loadHandheldRoom(gender,wanted.variant,{signal:roomAbort.signal}).then(group=>{
        if(!active||roomToken!==token){disposeHandheldRoom(group);return;}
-       roomStage.attach(group);
+       roomStage.attach(group,wanted.variant);
        roomGroup=group;roomSince=performance.now();
        node.parentElement.dataset.callHandheld='true';
        performance.mark('tykho:handheld-room-ready',{detail:{gender,variant:wanted.variant}});
      }).catch(()=>{});
    }
    const hairInertia={value:new Vector2()};
-   const budget=portraitBudget();
+   const compactScene=rocketbox&&compactPortraitViewport(node.clientWidth,node.clientHeight);
+   const budget=portraitBudget({compact:compactScene});
    // Paint once through the poster fade at CSS resolution; restore the
    // normal adaptive sharpness budget from the next rendered frame.
    let firstFrameDirect=rocketbox&&settings.ratio===undefined&&!settings.holdFirstFrame;
@@ -533,13 +535,15 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        const keyBase=new Color(),fillBase=new Color();
        let meterAt, meterRoom;
        const vertexLights=createPortraitLight(head.lightAmbient,head.lightDirect,roomLight.rim);
+       const rocketboxLights=usesRocketbox?createRocketboxLightVectors(vertexLights):null;
        const faceDaylight={value:roomLight.daylight};
-       applyRoomLight.current=({lighting,exposure,rim,daylight})=>{
+       applyRoomLight.current=profile=>{
+         const {lighting,exposure,rim,daylight}=usesRocketbox?rocketboxRoomLight(profile):profile;
          meterRoom={exposure,rim,daylight,sourceX:Math.sin(lighting.lightDirectTheta)};
          faceDaylight.value=daylight;
          head.setLighting(lighting);
          head.renderer.toneMappingExposure=exposure;
-         vertexLights.update(rim);
+         vertexLights.update(rim);rocketboxLights?.updatePortraitFill();
          keyBase.copy(head.lightDirect.color);fillBase.copy(head.lightAmbient.color);
        };
        applyRoomLight.current(latestRoomLight.current);
@@ -579,6 +583,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
                refineRocketboxSmile(mesh,gender);
                refineRocketboxFaceDetail(mesh,{gender,keyDirection:vertexLights.keyDir,keyColor:vertexLights.key,daylight:faceDaylight});
                refineRocketboxHair(mesh,gender);
+               shadeRocketboxPortrait(mesh.material,rocketboxLights);
                if(animateDetails)bindHairInertia(mesh,hairInertia,gender==='male');
                if(phone)applyPhoneOptics(mesh.material,lensAspect);
                if(original?.name==='Rocketbox_Cloth'&&original.map){
@@ -637,7 +642,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
        head.renderer.setClearAlpha(0);
        applyRoomLight.current(latestRoomLight.current);
        head.renderer.shadowMap.enabled=false;
-       if(handheld)roomStage=createHandheldRoomStage(head.renderer,head.scene);
+       if(handheld)roomStage=createHandheldRoomStage(head.renderer,head.scene,{compact:compactScene});
        const renderHead=head.render.bind(head);
        const draw=()=>{roomStage?.useBand(head.camera);renderHead();};
        fxaa=createPortraitRender(head.renderer,head.camera,{split:settings.split!==false,aa:settings.aa!==false,profile:settings.sync===true,directAtMinimum:usesRocketbox});
@@ -806,6 +811,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
          }
          const phoneState=spatial&&handheldLens&&story?story.tick(now,{
            speaking:Boolean(speaking),spatial,locomotion:handheldLocomotion,reduced:reduceMotion.matches,swiping:now-swipeAt<2200,
+           holdFrame:compactScene,
            override:import.meta.env.MODE==='review'?settings.handheldScenario:undefined,
            at:import.meta.env.MODE==='review'?settings.handheldAt:undefined,
          },roomLayout):null;
@@ -831,6 +837,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
                roomKeyDirection.set(walkLight[0]-phoneState.x,walkLight[1]-eyeCenter.y-phoneState.y,walkLight[2]-phoneState.z).normalize();
                vertexLights.keyDir.lerp(roomKeyDirection,windowLight*.47).normalize();
              }
+             rocketboxLights?.updatePortraitFill();
            }
          }
          const renderScene=()=>fxaa.draw(draw,head.scene);
@@ -1058,7 +1065,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
      setHairId(result.id);onHairStatus?.(result);
    });
  },[hairstyle,onHairStatus,ready]);
- return <div className="companion-canvas talking-head" data-call-hair={hairId??'default'} data-call-top={shownTop} style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-call-scene="true" data-avatar-variant={rocketbox?'rb':'standard'} data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
+ return <div className="companion-canvas talking-head" data-call-hair={hairId??'default'} data-call-top={shownTop} style={{backgroundColor:roomLight.fallback}} data-call-backdrop={backdrop.id} data-room-variant={backdrop.variant} data-call-scene="true" data-avatar-variant={rocketbox?'rb':'standard'} data-avatar-ready={ready?'true':'false'} data-scene-ready={ready?'true':'false'} aria-label={t('Тривимірний персонаж')}>
    {!roomDiagnostics&&[backdrop,...(pendingRoom?[requested]:[])].map(item=>{
      const incoming=item.id!==backdrop.id;
      return <img key={item.id} ref={incoming?undefined:roomImage} className="talking-head-room"
@@ -1081,7 +1088,6 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
    {rocketbox&&!(import.meta.env.MODE==='review'&&window.__portraitProfileSettings?.phoneCamera===false)&&
      <div className="call-phone-sensor" data-dark={night?'night':backdrop.variant==='day'?'day':'evening'} aria-hidden="true"/>}
    <div className="talking-head-canvas" ref={mount}/>
-   {failed&&<p className="call-rb-status" role="status">{t(rocketbox?'Модель Rocketbox поки недоступна':'Не вдалося завантажити 3D-обличчя. Дзвінок триває.')}</p>}
    <img className="scene-startup-portrait call-portrait call-portrait-fade" data-poster-visible={!ready||failed} src={poster.current} {...posterBackdrop(poster.current,avatar,hour,shownRoom)} onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>
  </div>;
 }
