@@ -13,6 +13,17 @@ const output=resolve(process.argv[2]??'dist/video-mode');
 await mkdir(join(output,'portraits'),{recursive:true});
 await build({entryPoints:['src/ai/local-piper.worker.js'],bundle:true,format:'esm',target:'safari17',minify:true,outfile:join(output,'local-piper.worker.js')});
 const shell=['index.html','preview.css','preview.js','local-piper.worker.js'];
+for(const name of ['h264-packed-core.mjs','h264-packed-core.wasm']){
+ await cp('preview/neural/ffmpeg-wasm/runtime/'+name,join(output,name));
+ shell.push(name);
+}
+// Link the full corresponding source in the repository; the Pages payload
+// includes the license and rebuild instructions but not the source archive.
+for(const name of ['README.md','COPYING.LGPLv2.1']){
+ await mkdir(join(output,'ffmpeg-wasm'),{recursive:true});
+ await cp('preview/neural/ffmpeg-wasm/'+name,join(output,'ffmpeg-wasm',name));
+}
+
 await cp('preview/neural/index.html',join(output,'index.html'));
 const css=await Promise.all(['preview/neural/preview.css','preview/neural/handheld-v1.css','src/call-photos.css','preview/neural/photos-v3.css'].map(f=>readFile(f,'utf8')));
 await writeFile(join(output,'preview.css'),css.join('\n'));
