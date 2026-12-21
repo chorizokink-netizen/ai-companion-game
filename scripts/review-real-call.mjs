@@ -132,7 +132,7 @@ try {
    page.on('response',resp=>{
     if(!resp.ok())return;
     const url=new URL(resp.url());
-    if(!url.pathname.includes(`/neural-packs/v4/${face}/`)&&!new RegExp(`/media-r6-v3-[a-f0-9]{16}/${face}/`).test(url.pathname))return;
+    if(!url.pathname.includes(`/neural-packs/v8/${face}/`))return;
     const filename=url.pathname.split('/').at(-1);
     if(filename==='manifest.json'||filename==='speech.json'||filename===`say-${goal}.mp4`||filename===`say-${goal}.m4a`){
       const body=resp.body().catch(()=>null);
@@ -148,6 +148,7 @@ try {
      steps.freshChooser=true;
    }
    const frame=page.frameLocator('iframe[data-call-video-frame]'), call=frame.locator('#call');
+   await expect(page.locator('iframe[data-call-video-frame]')).toHaveAttribute('src',/\/video-mode\/v8\.html\?/);
    await expect(page.locator('iframe[data-call-video-frame]')).toBeVisible({timeout:20000});
    await expect(call).toHaveAttribute('data-screen','incoming',{timeout:15000});
    await expect(call).toHaveAttribute('data-portrait',face);
@@ -198,7 +199,7 @@ try {
      await call.evaluate((_,words)=>window.realCallQA.mic.say(words),phrase);
    }
    await expect(call).toHaveAttribute('data-clip',goal,{timeout:9000});
-   await expect(call).toHaveAttribute('data-speech-revision','v3');
+   await expect(call).toHaveAttribute('data-speech-revision','v8');
    await shot('03-speaking-a');
    await expect.poll(async()=>await call.evaluate(()=>Math.max(...window.realCallQA.frames.map(x=>x.t),0)),
      {timeout:3000}).toBeGreaterThan(0.65);
@@ -221,15 +222,11 @@ try {
    const data=JSON.parse(await manifest.body);
    const videoHash=hash(await video.body);
    const audioHash=hash(await audio.body);
-   if(data.phrases){
-     const clip=data.phrases.find(x=>x.id===goal);
-     strict.equal(videoHash,clip.sha256);
-     strict.equal(audioHash,clip.audio.sha256);
-   }else{
-     const [,_file,_videoBytes,expectedVideo,_audioBytes,expectedAudio]=data.rows.find(x=>x[0]===goal);
-     strict.equal(videoHash,expectedVideo);
-     strict.equal(audioHash,expectedAudio);
-   }
+   strict.equal(data.version,8);
+   const clip=data.phrases.find(x=>x.id===goal);
+   strict(clip?.audio,'Signed V8 spoken pair required');
+   strict.equal(videoHash,clip.sha256);
+   strict.equal(audioHash,clip.audio.sha256);
    steps.recordedSpeech=true;
    // A silent pause must return to advancing same-face listening without overlays.
    await listen();

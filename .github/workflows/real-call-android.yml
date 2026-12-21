@@ -5,6 +5,11 @@ on:
     paths:
       - .github/workflows/real-call-android.yml
       - scripts/review-real-call.mjs
+      - scripts/review-v8-states.mjs
+      - scripts/build-v8-state-review.mjs
+      - scripts/stage-neural-v8.mjs
+      - assets-src/neural-video/v8-speech/**
+      - status/review/neural-v8-clips/**
       - src/main.jsx
       - src/CallVideoMode.jsx
       - src/call-video-mode.*
@@ -60,7 +65,15 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y ffmpeg
           fi
-          npm run build
+          if test -f assets-src/neural-video/v8-speech/manifest.json; then
+            npm run build
+          else
+            # Verify the new states on Android before native voiced material
+            # arrives; this is not a recorded-speech release check.
+            echo 'V8_STATE_REVIEW=1' >> "$GITHUB_ENV"
+            npm run build -- --mode review --outDir dist
+            node scripts/build-v8-state-review.mjs dist/video-mode
+          fi
       - name: Boot Android and trace six photorealistic calls in Chrome
         timeout-minutes: 14
         run: |
@@ -86,10 +99,14 @@ jobs:
           adb shell am set-debug-app --persistent com.android.chrome
           adb reverse "tcp:$PORT" "tcp:$PORT"
           curl -f "http://127.0.0.1:$PORT/ai-companion-game/" -o /dev/null
-          timeout 360 node scripts/review-real-call.mjs "http://127.0.0.1:$PORT/ai-companion-game/" artifacts/real-call-android android-os
+          if [[ "${V8_STATE_REVIEW:-0}" == 1 ]]; then
+            timeout 360 node scripts/review-v8-states.mjs "http://127.0.0.1:$PORT/ai-companion-game/" artifacts/real-call-android android-os
+          else
+            timeout 360 node scripts/review-real-call.mjs "http://127.0.0.1:$PORT/ai-companion-game/" artifacts/real-call-android android-os
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: real-call-android-emulator
+          name: ${{ env.V8_STATE_REVIEW == '1' && 'real-call-android-v8-states-only' || 'real-call-android-emulator' }}
           path: artifacts/real-call-android/
           if-no-files-found: warn

@@ -135,7 +135,7 @@ async function pass(device,id){
     page.on('pageerror',error=>errors.push(String(error)));
     const scripts=page.waitForResponse(r=>new URL(r.url()).pathname===prefix+'video-mode/preview.js',{timeout:45000});
     scripts.catch(()=>{});
-    await page.goto(new URL('?video=1',base).href,{waitUntil:'domcontentloaded',timeout:45000});
+    await page.goto(new URL('?video=1&call-review=1',base).href,{waitUntil:'domcontentloaded',timeout:45000});
     const preview=await scripts;
     check(preview.ok()&&hash(await preview.body())===previewSha,'unexpected executable bytes');
     const frame=page.frameLocator('iframe[data-call-video-frame]'),call=frame.locator('#call');

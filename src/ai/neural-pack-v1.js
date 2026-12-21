@@ -1,4 +1,4 @@
-const versions={1:{width:360,height:640,limit:10*1024*1024},2:{width:720,height:1280,limit:8_000_000},3:{width:720,height:1280,limit:8_000_000},4:{width:720,height:1280,limit:32_000_000}};
+const versions={1:{width:360,height:640,limit:10*1024*1024},2:{width:720,height:1280,limit:8_000_000},3:{width:720,height:1280,limit:8_000_000},4:{width:720,height:1280,limit:32_000_000},8:{width:720,height:1280,limit:12_000_000}};
 const packPath=version=>'neural-packs/v'+version+'/';
 const messageFor=version=>'NEURAL_PACK_PREFETCH_V'+version;
 const modes=['listen','think','smile','empathy','greet','farewell'];
@@ -42,7 +42,53 @@ function clip(raw,root){
   if(durationMs!==undefined&&(durationMs<100||durationMs>15_000))throw Error('Bad neural duration');
   return {file:raw.file,url:new URL(raw.file,root).href,bytes:raw.bytes,sha256:raw.sha256,durationMs};
 }
+const v8StateKeys=Object.freeze([...modes,'quiet-laugh','surprise','nod','no','side-glance','yawn','night-listen','night-smile']);
+const transitionKeys=['day-to-night','night-to-day'];
+function readV8Manifest(data,id,root,manifestBytes,variant){
+  const width=variant==='mobile-720'?720:variant==='mobile-540'?540:0;
+  if(!width||!data||data.version!==8||!portraitId.test(id)||data.portraitId!==id||
+     data.actor!==(id.startsWith('marko')?'mark':'mira')||
+     data.width!==width||data.height!==width*16/9||!Array.isArray(data.phrases)||data.phrases.length>53)
+    throw Error('Bad V8 neural manifest');
+  const extra=transitionKeys.filter(key=>Object.hasOwn(data.assets??{},key));
+  if(extra.length===1)throw Error('Incomplete V8 light transitions');
+  const states=[...v8StateKeys,...extra];
+  if(Object.keys(data.assets??{}).length!==states.length)throw Error('Bad V8 state inventory');
+  const assets=Object.fromEntries(states.map(key=>{
+    const raw=data.assets[key];
+    if(raw?.voiced===true||raw?.audio!==undefined)throw Error('Voiced V8 state');
+    const media=clip(raw,root);
+    if(media.durationMs===undefined)throw Error('Missing V8 state duration');
+    return [key,{...media,id:key,source:'leonid-v8'}];
+  }));
+  const phrases=data.phrases.map(raw=>{
+    const {bytes,sha256}=raw?.audio??{};
+    if(typeof raw?.id!=='string'||!/^[a-z][a-z0-9-]{0,40}$/.test(raw.id)||!shortText(raw.text)||
+       !Array.isArray(raw.tags)||raw.tags.length>16||raw.tags.some(tag=>typeof tag!=='string'||!safeTag.test(tag))||
+       !Number.isSafeInteger(bytes)||bytes<1024||bytes>2*1024*1024||typeof sha256!=='string'||!digest.test(sha256))
+      throw Error('Bad V8 voiced clip');
+    const media=clip(raw,root);
+    if(media.durationMs===undefined)throw Error('Missing V8 speech duration');
+    return {...media,id:raw.id,text:raw.text,tags:raw.tags,revision:'v8',mobile:true,source:'v8-lipsync',
+      ...(raw.tier==='background'?{tier:'background'}:{}),
+      audio:{url:new URL(media.file.replace(/\.mp4$/,'.m4a'),root).href,bytes,sha256,type:'audio/mp4'}};
+  });
+  const files=new Map();
+  for(const entry of [...Object.values(assets),...phrases]){
+    const old=files.get(entry.file);
+    if(old){
+      if(!['farewell:nod','nod:farewell'].includes(old.id+':'+entry.id)||old.audio||entry.audio||
+         old.sha256!==entry.sha256||old.bytes!==entry.bytes||old.durationMs!==entry.durationMs)
+        throw Error('Duplicate V8 clip');
+    }else files.set(entry.file,entry);
+  }
+  if(new Set(phrases.map(x=>x.id)).size!==phrases.length||
+     [...files.values()].reduce((sum,x)=>sum+x.bytes+(x.audio?.bytes??0),manifestBytes)>12_000_000)
+    throw Error('Bad V8 neural pack size');
+  return {version:8,portraitId:id,actor:data.actor,width,height:data.height,assets,phrases};
+}
 export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,variant='standard'){
+  if(version===8)return readV8Manifest(data,id,root,manifestBytes,variant);
   const mobile=variant==='mobile-540'||variant==='mobile-720';
   if(variant!=='standard'&&(!mobile||version!==4))throw Error('Unknown neural pack variant');
   const shape=mobile?(variant==='mobile-720'?{width:720,height:1280,limit:12_000_000}:{width:540,height:960,limit:12_000_000}):versions[version];

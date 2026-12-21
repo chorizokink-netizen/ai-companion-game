@@ -82,7 +82,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
     };
     const result={device,portrait:id,shots:[]};
     try{
-      await page.goto(new URL('?video=1',url).href,{timeout:45000});
+      await page.goto(new URL('?video=1&call-review=1',url).href,{timeout:45000});
       await expect(call).toHaveAttribute('data-screen','incoming');
       expect([...requested].some(uri=>/\/selfies-v\d+\//.test(uri))).toBe(false);
       await active();
@@ -274,7 +274,7 @@ export async function recordVideoHandheld(browser,url,out=path.resolve(process.e
   let raw;
   const page=await context.newPage();
   try{
-    await page.goto(new URL('?video=1',url).href);
+    await page.goto(new URL('?video=1&call-review=1',url).href);
     const f=page.frameLocator('iframe[data-call-video-frame]');
     await f.getByRole('button',{name:'Відповісти'}).tap();
     await expect(f.locator('#call')).toHaveAttribute('data-audio','idle',{timeout:25000});

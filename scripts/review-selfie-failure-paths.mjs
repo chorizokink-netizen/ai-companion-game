@@ -143,7 +143,7 @@ async function verify(device,id){
       const uri=new URL(req.url());
       if(allowStale&&uri.pathname.endsWith(suppressed))otherForeground=true;
     });
-    await page.goto(new URL('?video=1',base).href,{waitUntil:'domcontentloaded'});
+    await page.goto(new URL('?video=1&call-review=1',base).href,{waitUntil:'domcontentloaded'});
     const response=await shaResp;
     expect(sha(await response.body())===bundleSha,'wrong candidate JS');
     await answer();

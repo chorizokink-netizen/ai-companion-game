@@ -1,0 +1,132 @@
+{
+  "base": "OpenAI ChatGPT image generation",
+  "reference_input": "none; each candidate generated independently from a text brief",
+  "portraits": {
+    "mira-1": {
+      "fictional_candidate_target_age": 30,
+      "source_px": [
+        941,
+        1672
+      ],
+      "crop_xyxy": [
+        2,
+        4,
+        938,
+        1668
+      ],
+      "delivery_px": [
+        1080,
+        1920
+      ],
+      "resampling": "Lanczos; only crop and resize, no retouch",
+      "source_sha256": "ae072308d0bff6bd38ce633488794a3ecc052c07aab2781de032643eae9be855",
+      "output_sha256": "6a3caadac220f93859087faeaa827628bc2d3909cc638cd5200db7b8100e0c4c",
+      "file": "portraits/mira-1.png"
+    },
+    "mira-2": {
+      "fictional_candidate_target_age": 42,
+      "source_px": [
+        941,
+        1672
+      ],
+      "crop_xyxy": [
+        2,
+        4,
+        938,
+        1668
+      ],
+      "delivery_px": [
+        1080,
+        1920
+      ],
+      "resampling": "Lanczos; only crop and resize, no retouch",
+      "source_sha256": "88ce952b39c71fdb56bffe5b3b7bd7e21c73cf50d0a0ed6c929827ebd43b96bc",
+      "output_sha256": "cddc3786e3098c03e16ef128b6434af43abfaab6fcc502fb8d29aa87d314f993",
+      "file": "portraits/mira-2.png"
+    },
+    "mira-3": {
+      "fictional_candidate_target_age": 26,
+      "source_px": [
+        941,
+        1672
+      ],
+      "crop_xyxy": [
+        2,
+        4,
+        938,
+        1668
+      ],
+      "delivery_px": [
+        1080,
+        1920
+      ],
+      "resampling": "Lanczos; only crop and resize, no retouch",
+      "source_sha256": "2e40ec848658555a002ad8d57547f98aefab429e489ba644919e7ca881abfc3e",
+      "output_sha256": "42ab9c86139ed0c51a32beea112b04f0bf4356cd1a42d44f8c17775578aa6034",
+      "file": "portraits/mira-3.png"
+    },
+    "marko-1": {
+      "fictional_candidate_target_age": 32,
+      "source_px": [
+        941,
+        1672
+      ],
+      "crop_xyxy": [
+        2,
+        4,
+        938,
+        1668
+      ],
+      "delivery_px": [
+        1080,
+        1920
+      ],
+      "resampling": "Lanczos; only crop and resize, no retouch",
+      "source_sha256": "79393fa23f2a5a1d9e9b97389425831a0f47c8915e3477cca785c18aa2d368b7",
+      "output_sha256": "b87c9178828a858b0b9bbd19f0c2147e24bbe746f40aff6b3c455e797a3930e5",
+      "file": "portraits/marko-1.png"
+    },
+    "marko-2": {
+      "fictional_candidate_target_age": 43,
+      "source_px": [
+        941,
+        1672
+      ],
+      "crop_xyxy": [
+        2,
+        4,
+        938,
+        1668
+      ],
+      "delivery_px": [
+        1080,
+        1920
+      ],
+      "resampling": "Lanczos; only crop and resize, no retouch",
+      "source_sha256": "32936e0ad0790385ee57823bffee12e2ba98196d52fc8cac316f644606e10e56",
+      "output_sha256": "08f6fca4a351f1a9a38ad2bc707be29900406bd68d9f20eaa744933ba4aee5ca",
+      "file": "portraits/marko-2.png"
+    },
+    "marko-3": {
+      "fictional_candidate_target_age": 27,
+      "source_px": [
+        941,
+        1672
+      ],
+      "crop_xyxy": [
+        2,
+        4,
+        938,
+        1668
+      ],
+      "delivery_px": [
+        1080,
+        1920
+      ],
+      "resampling": "Lanczos; only crop and resize, no retouch",
+      "source_sha256": "29f4932cef16d5abe6322ad2fd54470e9e51e411a0a6c6471e3b94d7469cff7c",
+      "output_sha256": "d79f04d3e0a8510b0720d0f9c5f8b8f44320c405589afe026bbb20e37453a7a6",
+      "file": "portraits/marko-3.png"
+    }
+  }
+}

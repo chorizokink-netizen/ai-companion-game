@@ -15,7 +15,7 @@ import {translate} from './ui/copy.js';
 import {personaFor} from '../shared/persona.mjs';
 import {VideoCall} from './VideoCall.jsx';
 import {CallVideoOptions,CallVideoSettings,EmbeddedVideoCall} from './CallVideoMode.jsx';
-import {callVideoPortrait,callVideoStorage,callVideoUrl,noWebGLVideoPortrait,realCallLaunch,realCallPortrait,videoFaces,readCallVideoOverride,readCallVideoPrefs,saveCallVideoPrefs,validVideoFace,wantsCallVideo,webCallVideoAvailable} from './call-video-mode.js';
+import {callVideoPortrait,callVideoStorage,callVideoUrl,noWebGLVideoPortrait,realCallLaunch,realCallPortrait,realCallPosterUrl,videoFaces,readCallVideoOverride,readCallVideoPrefs,saveCallVideoPrefs,validVideoFace,wantsCallVideo,webCallVideoAvailable} from './call-video-mode.js';
 import {IncomingCall} from './IncomingCall.jsx';
 import {hasCallWebGL} from './call-webgl.js';
 import {declineLine,isIPhoneHomeScreen} from './incoming-call.js';
@@ -70,7 +70,7 @@ function App(){
  },[real]);
  const markVideoAnswered=useCallback(()=>{videoAnswered.current=true;},[]);
  const lastVideoFace=real?realCallPortrait(videoPrefs,gender):'';
- const photo=lastVideoFace?new URL('video-mode/portraits/'+lastVideoFace+'.webp',document.baseURI).href:'';
+ const photo=lastVideoFace?realCallPosterUrl(lastVideoFace,import.meta.env.BASE_URL,document.baseURI):'';
  const frameUrl=face?callVideoUrl(face,import.meta.env.BASE_URL,document.baseURI,location.origin,{fallback3D:Boolean(autoFace),real,lang}):null;
  useEffect(()=>{
    // A bad or unsupported URL must never strand a chosen face or sync it to
@@ -162,7 +162,7 @@ function App(){
      <header><span>тихо вдома · 18+</span><h1>{t('Обери співрозмовника')}</h1><p>{t('Лише один раз. Відеорозмова почнеться відразу.')}</p></header>
      <div className={real?"call-choices real-call-choices":"call-choices"}>
        {real?Object.entries(videoFaces).flatMap(([value,faces])=>faces.map((id,i)=><button key={id} type="button" onClick={()=>choose(value,id)} data-persona={value} data-video-portrait={id}>
-         <img src={new URL('video-mode/portraits/'+id+'.webp',document.baseURI).href} alt=""/><span>{selected(value,lang,rocketbox).name} {i+1}<ArrowRight size={17} aria-hidden="true"/></span>
+         <img src={realCallPosterUrl(id,import.meta.env.BASE_URL,document.baseURI)} alt=""/><span>{selected(value,lang,rocketbox).name} {i+1}<ArrowRight size={17} aria-hidden="true"/></span>
        </button>)):['female','male'].map(value=>{const avatar=selected(value,lang,rocketbox);return <button key={value} type="button" onClick={()=>choose(value)} data-persona={value}>
          <img src={portraitSource(avatar)} alt=""/><span>{avatar.name}<ArrowRight size={17} aria-hidden="true"/></span>
        </button>})}

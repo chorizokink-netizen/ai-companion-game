@@ -5,7 +5,7 @@ import {isNightCall} from './night-call.js';
 import {callOptions,isCallMuted,readCallOutput} from './call-experience.js';
 import {isIPhoneHomeScreen} from './incoming-call.js';
 import {hasCallWebGL} from './call-webgl.js';
-import {callVideoPortrait,callVideoStorage,realCallLaunch,realCallPortrait,readCallVideoOverride,readCallVideoPrefs,webCallVideoAvailable} from './call-video-mode.js';
+import {callVideoPortrait,callVideoStorage,realCallLaunch,realCallPortrait,realCallPosterUrl,readCallVideoOverride,readCallVideoPrefs,webCallVideoAvailable} from './call-video-mode.js';
 
 const copy={
   uk:['Як на пристрої','Мова інтерфейсу','ПЕРЕД ТИМ ЯК УВІЙТИ','Тихий вечір починається тут.','Відеорозмова з віртуальним компаньйоном. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.','Мені є 18','Мені немає 18','Гру можна відкрити, лише якщо тобі є 18 років.','Завантажуємо 3D-сцену','Оновлено','Не вдалося завантажити гру. Онови сторінку.'],
@@ -47,9 +47,9 @@ async function start(){
     void import('./ai/local-piper.js').then(voice=>voice.prepareIncomingPiper(saved?.gender,language,{cacheOnly:rocketbox}),()=>{});
   const portrait=$('entry-portrait');
   const posterAvatar=saved??{rocketbox};
-  portrait.onerror=()=>fallbackPortrait(portrait,posterAvatar);
-  const src=photo?new URL('video-mode/portraits/'+photo+'.webp',document.baseURI).href:saved?savedWardrobePortrait(saved):portraitSource(posterAvatar);
-  portrait.style.backgroundImage=posterBackdrop(src,posterAvatar).style?.backgroundImage??'';
+  portrait.onerror=()=>{if(real)portrait.hidden=true;else fallbackPortrait(portrait,posterAvatar);};
+  const src=photo?realCallPosterUrl(photo,import.meta.env.BASE_URL,document.baseURI):saved?savedWardrobePortrait(saved):portraitSource(posterAvatar);
+  if(!real)portrait.style.backgroundImage=posterBackdrop(src,posterAvatar).style?.backgroundImage??'';
   if(!real||photo)portrait.src=src;else portrait.hidden=true;
   const preload3D=!videoChosen&&(!saved||hasCallWebGL());
   if(preload3D)preloadSelection(saved);

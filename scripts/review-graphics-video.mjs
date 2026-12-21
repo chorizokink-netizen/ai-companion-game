@@ -81,7 +81,7 @@ try{
   const page=await context.newPage(), requests=[];
   try{
    page.on('response',resp=>{const p=new URL(resp.url()).pathname;if(p.includes('media-mobile-'))requests.push({path:p,status:resp.status()});});
-   await page.goto(new URL('?video=1',url).href);
+   await page.goto(new URL('?video=1&call-review=1',url).href);
    const frame=page.frameLocator('iframe[data-call-video-frame]'), call=frame.locator('#call');
    await frame.getByRole('button',{name:'Відповісти'}).tap({timeout:20000});
    const expected=device==='iPhone SE'?[540,960]:[720,1280];

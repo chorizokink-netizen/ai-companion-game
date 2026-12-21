@@ -91,9 +91,11 @@ async function realCallSmoke(){
     return get.call(this,type,...args);
    };
   });
-  await page.goto(url);
+  await page.goto(new URL('?video=1',url).href);
   await page.locator('#entry-yes').tap();
-  await expect(page.locator('[data-video-portrait]')).toHaveCount(6);
+  const chooser=page.locator('[data-video-portrait] img');
+  await expect(chooser).toHaveCount(6);
+  expect(await chooser.evaluateAll(images=>images.every(img=>new URL(img.src).pathname.includes('/video-mode/portraits-v8/')))).toBe(true);
   await page.locator('[data-video-portrait="mira-2"]').tap();
   const frame=installedFrame(page),call=frame.locator('#call');
   await expect(call).toHaveAttribute('data-screen','incoming',{timeout:15000});
@@ -101,7 +103,8 @@ async function realCallSmoke(){
   await frame.locator('#answer').tap();
   await expect(call).toHaveAttribute('data-screen','active');
   await expect(call).toHaveAttribute('data-first-frame',/\d+/,{timeout:25000});
-  await expect(call).toHaveAttribute('data-pack-version','4');
+  await expect(call).toHaveAttribute('data-pack-version','8');
+  await expect(frame.locator('#poster')).toHaveAttribute('src',/\/portraits-v8\/mira-2\.webp$/);
   const controls=frame.locator('#real-controls');
   await expect(controls).toBeVisible();
   expect(await call.locator('button:visible').evaluateAll(nodes=>nodes.map(node=>node.id).sort())).toEqual(['end','mute']);

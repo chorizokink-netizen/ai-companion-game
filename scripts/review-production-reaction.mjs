@@ -80,7 +80,7 @@ async function examine(gender,portrait){
  },{gender,portrait,variant});
  try{
   const page=await context.newPage();
-  const url='http://127.0.0.1:'+server.address().port+prefix+'?video=1';
+  const url='http://127.0.0.1:'+server.address().port+prefix+'?video=1&call-review=1';
   await page.goto(url);
   const iframe=page.frameLocator('iframe[data-call-video-frame]');
   const frame=await page.locator('iframe[data-call-video-frame]').first().elementHandle().then(el=>el.contentFrame());

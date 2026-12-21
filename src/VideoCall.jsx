@@ -1003,8 +1003,8 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const connectionText={unset:copy[4],offline:copy[5],'server-demo':copy[6],checking:copy[7],online:copy[3]}[connection];
  const fallbackSrc=portraitOverride||(screen==='active'||declineCaption?wardrobePortrait(avatar,top,choice?.id,roomHour,room):portrait);
  const fallback=<img className="scene-startup-portrait call-portrait"
-   src={fallbackSrc} {...posterBackdrop(fallbackSrc,avatar,roomHour,room)}
-   onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>;
+   src={fallbackSrc} {...(minimal?{}:posterBackdrop(fallbackSrc,avatar,roomHour,room))}
+   onError={({currentTarget})=>{if(minimal)currentTarget.hidden=true;else fallbackPortrait(currentTarget,avatar);}} alt=""/>;
  const controlsLabel={uk:'Керування дзвінком',pl:'Sterowanie połączeniem',en:'Call controls'}[language]??'Call controls';
  const textLabel={uk:'Написати повідомлення',pl:'Napisz wiadomość',en:'Write a message'}[language]??'Write a message';
  const closeSettings=()=>{setSettings(false);requestAnimationFrame(()=>settingsButton.current?.focus({preventScroll:true}))};

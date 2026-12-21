@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {realCallLaunch,realCallPortrait,callVideoMessage,callVideoPortrait,callVideoStorage,callVideoUrl,readCallVideoOverride,readCallVideoPrefs,releaseEmbeddedVideo,saveCallVideoPrefs,syncVideoPause,videoFaces,wantsCallVideo,webCallVideoAvailable} from './call-video-mode.js';
+import {realCallLaunch,realCallPortrait,realCallPosterUrl,callVideoMessage,callVideoPortrait,callVideoStorage,callVideoUrl,readCallVideoOverride,readCallVideoPrefs,releaseEmbeddedVideo,saveCallVideoPrefs,syncVideoPause,videoFaces,wantsCallVideo,webCallVideoAvailable} from './call-video-mode.js';
 
 test('3D is the fresh default and video needs an explicitly selected matching face',()=>{
   const fresh=readCallVideoPrefs();
@@ -99,8 +99,20 @@ test('public calls ignore legacy opt-out nudges, choose all six faces, and never
  assert.equal(realCallPortrait(null,'constructor'),'');
  assert.equal(realCallLaunch(''),true);
  assert.equal(realCallLaunch('?lang=pl'),true);
- assert.equal(realCallLaunch('?video=1'),false);
+ assert.equal(realCallLaunch('?video=1'),true);
+ assert.equal(realCallLaunch('?video=1&call-review=1'),false);
  assert.equal(realCallLaunch('?video=0'),false);
  assert.equal(realCallLaunch('?call-review=1'),false);
  assert.equal(callVideoUrl('marko-3','./','https://game.test/ai-companion-game/','https://game.test',{real:true,lang:'pl'}).search,'?game=1&face=marko-3&real=1&lang=pl');
+});
+
+test('real V8 uses new poster and iframe paths, beyond the legacy cache keys',()=>{
+ const origin='https://game.test', root=origin+'/ai-companion-game/';
+ const from=root+'?lang=uk';
+ const path=callVideoUrl('mira-1','./',from,origin,{real:true}).pathname;
+ assert.equal(path,'/ai-companion-game/video-mode/v8.html');
+ assert.equal(callVideoUrl('mira-1','./',from,origin).pathname,'/ai-companion-game/video-mode/');
+ for(const id of Object.values(videoFaces).flat())
+   assert.equal(realCallPosterUrl(id,'./',from),root+'video-mode/portraits-v8/'+id+'.webp');
+ assert.equal(realCallPosterUrl('mira-1/../../legacy','./',from),'');
 });

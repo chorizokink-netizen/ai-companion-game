@@ -196,3 +196,32 @@ test('checked graded 720×1280 pairs require a valid hashed AAC sidecar',()=>{
  assert.throws(()=>readNeuralManifest({...paired,phrases:paired.phrases.map(reply=>({...reply,audio:{bytes:100,sha256}}))},
    'mira-1',path,4,0,'mobile-720'),/Bad neural audio/);
 });
+
+test('V8 accepts the complete six-face-compatible state set and refuses unverified or legacy substitutes',()=>{
+ const root=new URL('https://game.test/video-mode/media-v8-720-aabbccdd11223344/neural-packs/v8/mira-1/');
+ const sha256='1234'.repeat(16);
+ const media=(name,bytes=50_000)=>({file:name+'.mp4',bytes,sha256,durationMs:2000});
+ const keys=['listen','think','smile','empathy','greet','farewell','quiet-laugh','surprise','nod','no','side-glance','yawn','night-listen','night-smile'];
+ const assets=Object.fromEntries(keys.map(key=>[key,media(key==='greet'?'hello':key==='farewell'?'nod':key)]));
+ const complete={version:8,portraitId:'mira-1',actor:'mira',width:720,height:1280,assets,phrases:[]};
+ const read=data=>readNeuralManifest(data,'mira-1',root,8,900,'mobile-720');
+ const parsed=read(complete);
+ assert.equal(parsed.version,8);
+ assert.equal(parsed.phrases.length,0);
+ assert.equal(parsed.assets.greet.url,root.href+'hello.mp4');
+ assert.equal(parsed.assets.farewell.url,root.href+'nod.mp4');
+ assert.equal(parsed.assets['night-listen'].source,'leonid-v8');
+ assert.equal(new Set(Object.values(parsed.assets).map(c=>c.url)).size,13);
+ assert.throws(()=>read({...complete,version:4}),/Bad V8 neural manifest/);
+ assert.throws(()=>read({...complete,assets:{...assets,smile:undefined}}),/Bad neural clip/);
+ assert.throws(()=>read({...complete,assets:{...assets,smile:assets.listen}}),/Duplicate V8/);
+ assert.throws(()=>read({...complete,assets:{...assets,greet:{...assets.greet,voiced:true}}}),/Voiced V8 state/);
+ assert.throws(()=>read({...complete,assets:{...assets,'day-to-night':media('day-to-night')}}),/Incomplete V8 light transitions/);
+ assert.equal(read({...complete,assets:{...assets,'day-to-night':media('day-to-night'),'night-to-day':media('night-to-day')}}).assets['day-to-night'].file,'day-to-night.mp4');
+ const quiet={...media('say-hello'),id:'intro-day',text:'Привіт!',tags:[]};
+ assert.throws(()=>read({...complete,phrases:[quiet]}),/Bad V8 voiced clip/);
+ const audio={bytes:1700,sha256};
+ const spoken=read({...complete,phrases:[{...quiet,audio}]}).phrases[0];
+ assert.equal(spoken.audio.url,root.href+'say-hello.m4a');assert.equal(spoken.revision,'v8');
+ assert.throws(()=>read({...complete,phrases:[{...quiet,file:assets.listen.file,audio}]}),/Duplicate V8/);
+});

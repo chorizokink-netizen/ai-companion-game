@@ -45,3 +45,16 @@ test('automatic no-WebGL Video can prefer a graded 540 fallback on desktop, neve
   assert.deepEqual(selected({compact:false,hd:null,sd:{...sd,graded:false}}),[]);
   assert.deepEqual(selected({compact:true,nav:iphone,screen:{width:320,height:568},dpr:2}),['mobile-540']);
 });
+
+test('real V8 refuses a legacy or ungraded release instead of leaking old faces',()=>{
+  const high={...hd,path:'media-v8-720-1234567890abcdef/'};
+  const low={...sd,path:'media-v8-540-abcdef1234567890/'};
+  const pick=settings=>videoMediaReleases({compact:false,gradeOnly:true,generation:8,...settings});
+  assert.deepEqual(pick({hd,sd}),[]);
+  assert.deepEqual(pick({hd:{...high,graded:false},sd}),[]);
+  assert.deepEqual(pick({hd:high,sd}),[{release:high,variant:'mobile-720',grade:true}]);
+  assert.deepEqual(pick({hd,sd:low}),[{release:low,variant:'mobile-540',grade:true}]);
+  assert.deepEqual(pick({hd:high,sd:low}).map(x=>x.release.path),[high.path,low.path]);
+  assert.deepEqual(pick({hd:high,sd:low,compact:true,nav:iphone,screen:{width:375,height:667},dpr:2}).map(x=>x.release.path),[low.path]);
+  assert.deepEqual(videoMediaReleases({compact:false,hd:high,sd:low}),[]);
+});

@@ -66,8 +66,8 @@ export function IncomingCall({avatar,language,onAnswer,onReject,portraitOverride
    };
  },[onAnswer,minimal]);
  return <main className={minimal?"incoming-call incoming-call--real":"incoming-call"} data-call-screen="incoming" data-call-light={isNightCall(new Date().getHours())?'night':'normal'} aria-labelledby="incoming-name">
-   <img className="incoming-photo" src={src} {...posterBackdrop(src,avatar)}
-    onError={({currentTarget})=>fallbackPortrait(currentTarget,avatar)} alt=""/>
+   <img className="incoming-photo" src={src} {...(minimal?{}:posterBackdrop(src,avatar))}
+    onError={({currentTarget})=>{if(minimal)currentTarget.hidden=true;else fallbackPortrait(currentTarget,avatar);}} alt=""/>
    <header className="incoming-header">
      <p><Video size={16} aria-hidden="true"/>{title}</p>
      <h1 id="incoming-name">{avatar.name}</h1>
