@@ -1,4 +1,4 @@
-import {videoMediaReleases} from './mobile-media-release.mjs';
+import {videoDeviceScreen,videoMediaReleases} from './mobile-media-release.mjs';
 import {loadNeuralManifest,neuralPackRevision} from '../../src/ai/neural-pack-v1.js';
 import {createNeuralPackPlayer} from '../../src/ai/neural-pack-player.js';
 import {observeNeuralReaction} from '../../src/ai/neural-reaction-observer.js';
@@ -35,7 +35,7 @@ const verifiedV3Release=typeof __VERIFIED_V3_RELEASE__==='undefined'?null:__VERI
 const mobile540=typeof __MOBILE_540_RELEASE__==='undefined'?null:__MOBILE_540_RELEASE__;
 const mobile720=typeof __MOBILE_720_RELEASE__==='undefined'?null:__MOBILE_720_RELEASE__;
 const wantsCompact=game.enabled&&mobileWebKit();
-const mediaChoices=videoMediaReleases({compact:wantsCompact,hd:mobile720,sd:mobile540});
+const mediaChoices=videoMediaReleases({compact:wantsCompact,hd:mobile720,sd:mobile540,screen:videoDeviceScreen()});
 const compact=wantsCompact&&mediaChoices.length>0;
 let session,pair,pendingPairCode,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
 const ntext=text=>text.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu,' ').trim();

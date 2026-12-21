@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {capableIPhoneScreen,videoMediaReleases} from './mobile-media-release.mjs';
+import {capableIPhoneScreen,videoDeviceScreen,videoMediaReleases} from './mobile-media-release.mjs';
 const iphone={userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15'};
 const hd={path:'media-mobile-720-1234567890abcdef/',graded:true};
 const sd={path:'media-mobile-540-abcdef1234567890/',graded:true};
@@ -22,4 +22,18 @@ test('desktop stays 720; malformed paths never become origins',()=>{
   assert.deepEqual(pick(1300,752,1,{userAgent:'Chromium'},false),['mobile-720']);
   assert.deepEqual(videoMediaReleases({compact:false,hd:{path:'https://elsewhere/'},sd}),[]);
   assert.deepEqual(videoMediaReleases({compact:true,hd,sd:null,nav:iphone,screen:{width:375,height:667},dpr:2}),[]);
+});
+
+test('same-origin Video frame uses the phone screen, not the WebKit iframe viewport',()=>{
+  const shell={location:{origin:'https://game.example'},screen:{width:390,height:844}};
+  const child={location:shell.location,parent:shell,screen:{width:390,height:664}};
+  assert.equal(videoDeviceScreen(child),shell.screen);
+  assert.deepEqual(videoMediaReleases({compact:true,hd,sd,nav:iphone,screen:videoDeviceScreen(child),dpr:3}).map(x=>x.variant),['mobile-720','mobile-540']);
+  shell.screen={width:375,height:667};
+  assert.equal(capableIPhoneScreen(iphone,videoDeviceScreen(child),3),false);
+});
+test('cross-origin parent never controls the chosen tier',()=>{
+  const location={origin:'https://game.example'},screen={width:320,height:568};
+  assert.equal(videoDeviceScreen({location,screen,parent:{location:{origin:'https://elsewhere.example'},screen:{width:430,height:932}}}),screen);
+  assert.equal(videoDeviceScreen({location,screen,parent:{get location(){throw Error('cross-origin');}}}),screen);
 });

@@ -109,6 +109,7 @@ try{
    await write.tap();
    const composer=frame.getByRole('textbox',{name:'Твоя репліка'});
    await composer.fill('Нарешті вдалося!');
+   await expect(composer).toHaveValue('Нарешті вдалося!');
    await expect(frame.getByRole('button',{name:'Надіслати',exact:true})).toBeEnabled();
    // Trusted keyboard submit is dependable even when the emulated mobile
    // keyboard layout makes a coordinate tap land on a neighboring control.
@@ -116,7 +117,7 @@ try{
    const body=frame.locator('body');
    await expect.poll(()=>body.evaluate(()=>window.review.submittedAt),{timeout:4000}).not.toBeNull();
    const clip='rich-'+(gender==='male'?'marko':'mira')+'-joy-01';
-   const submittedAudio=key=>{
+   const submittedAudio=(_,key)=>{
     const q=window.review;
     return q.audible.find(a=>a.at>q.submittedAt&&a.clip===key)??null;
    };
@@ -130,7 +131,7 @@ try{
    await writeFile(path.join(out,'results.json'),JSON.stringify(data,null,2)+'\n');
   }catch(error){
    data.errors??=[];
-   data.errors.push({device,gender,error:String(error),review:await page.frameLocator('iframe[data-call-video-frame]').locator('body').evaluate(()=>window.review,undefined,{timeout:1500}).catch(()=>null)});
+   data.errors.push({device,gender,error:String(error),requests,review:await page.frameLocator('iframe[data-call-video-frame]').locator('body').evaluate(()=>window.review,undefined,{timeout:1500}).catch(()=>null)});
    await writeFile(path.join(out,'results.json'),JSON.stringify(data,null,2)+'\n');
   }finally{await context.close();}
  }

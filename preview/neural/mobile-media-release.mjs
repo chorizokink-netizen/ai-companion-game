@@ -11,6 +11,22 @@ export function capableIPhoneScreen(nav=globalThis.navigator,screen=globalThis.s
   return Math.min(...pixels)>=375&&Math.max(...pixels)>=812;
 }
 
+// WebKit can expose the nested viewport as screen.height in the Video
+// iframe. The same-origin game shell reports the full device screen.
+export function videoDeviceScreen(host=globalThis.window){
+  const local=host?.screen;
+  if(!host)return local;
+  try{
+    const parent=host.parent;
+    if(parent&&parent!==host&&parent.location.origin===host.location.origin){
+      const display=parent.screen;
+      if(Number.isFinite(display?.width)&&Number.isFinite(display?.height)&&display.width>0&&display.height>0)
+        return display;
+    }
+  }catch{}
+  return local;
+}
+
 export function videoMediaReleases({compact,hd,sd,nav,screen,dpr}){
   const high=pathFor(hd,720)?{release:hd,variant:'mobile-720',grade:true}:null;
   const low=pathFor(sd,540)?{release:sd,variant:'mobile-540',grade:sd.graded===true}:null;
