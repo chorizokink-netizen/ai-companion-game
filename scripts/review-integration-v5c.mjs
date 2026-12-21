@@ -77,23 +77,20 @@ async function pssTree(pid){
 async function capture(page,name){
   await sharp(await page.screenshot({timeout:8000})).webp({quality:90}).toFile(path.join(out,name+'.webp'));
 }
-async function motion(page,name,action){
-  const frames=await mkdtemp(path.join(tmpdir(),'v5c-frames-'));
-  try{
-    const go=action();
-    const start=performance.now();let n=0;
-    while(performance.now()-start<3250){
-      const t=performance.now();
-      await page.screenshot({type:'jpeg',quality:86,path:path.join(frames,String(n++).padStart(3,'0')+'.jpg')});
-      await wait(Math.max(0,125-(performance.now()-t)));
-    }
-    await go;
-    if(n<8)throw Error('Insufficient recorded viewport frames');
-    await run('ffmpeg',['-hide_banner','-loglevel','error','-y','-framerate',String(n/3.25),'-i',path.join(frames,'%03d.jpg'),
-       '-vf','scale=trunc(iw/2)*2:trunc(ih/2)*2,fps=24','-an','-c:v','libx264','-preset','fast','-crf','24','-pix_fmt','yuv420p',
-       '-movflags','+faststart',path.join(out,name+'.mp4')]);
-  }finally{await rm(frames,{recursive:true,force:true});}
+async function trimMotion(video,folder,windows){
+  const raw=path.join(folder,'capture.webm');
+  await video.saveAs(raw);
+  const {stdout}=await run('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',raw]);
+  const duration=Number(stdout.trim());
+  if(!Number.isFinite(duration)||duration<4)throw Error('Missing screencast');
+  for(const win of windows){
+    const from=Math.min(duration-3.5,Math.max(0,win.start-.45));
+    await run('ffmpeg',['-hide_banner','-loglevel','error','-y','-ss',String(from),'-i',raw,'-t','4',
+      '-an','-vf','fps=24,scale=trunc(iw/2)*2:trunc(ih/2)*2','-c:v','libx264','-preset','fast','-crf','21','-pix_fmt','yuv420p',
+      '-movflags','+faststart',path.join(out,win.name+'.mp4')]);
+  }
 }
+
 try{
  for(const [device,hour,gender,slug] of [['iPhone 13',12,'female','iphone13-day'],['iPhone SE',23,'male','iphonese-night']]){
   if(!selected(device))continue;
@@ -101,9 +98,13 @@ try{
   const browserServer=await engine.launchServer(launch);
   const browser=await engine.connect(browserServer.wsEndpoint());
   const pid=browserServer.process().pid, startWire=wire.length;
-  let crash=false;
+  let crash=false,recordFolder;
+  const windows=[];
   try{
-    const context=await browser.newContext({...devices[device],locale:'uk-UA'});
+    if(!prior&&!proofOnly)recordFolder=await mkdtemp(path.join(tmpdir(),'v5c-record-'));
+    const context=await browser.newContext({...devices[device],locale:'uk-UA',
+      ...recordFolder?{recordVideo:{dir:recordFolder,size:{width:360,height:720}}}:{}});
+    const videoOrigin=performance.now();
     await context.addInitScript(({hour,gender})=>{
       Date.prototype.getHours=()=>hour;
       if(!location.pathname.includes('/video-mode/')){
@@ -167,8 +168,8 @@ try{
       await expect(call).toHaveAttribute('data-clip',key,{timeout:5000});
       const actual=await f.locator('.film[data-front=true]').first().evaluate(v=>v.videoWidth);
       expect(actual).toBe(device==='iPhone SE'?540:720);
-      if(record&&!proofOnly)await motion(page,slug+'-'+key,async()=>{await expect(call).toHaveAttribute('data-clip','listen',{timeout:12_000});});
-      else await expect(call).toHaveAttribute('data-clip','listen',{timeout:12_000});
+      if(record&&recordFolder)windows.push({name:slug+'-'+key,start:(performance.now()-videoOrigin)/1000});
+      await expect(call).toHaveAttribute('data-clip','listen',{timeout:12_000});
       row.reactions.push(key);
     };
     if(!prior){
@@ -212,11 +213,22 @@ try{
     row.memoryDeltaMiB=row.memoryStartMiB!==null&&row.memoryEndMiB!==null?Math.round((row.memoryEndMiB-row.memoryStartMiB)*100)/100:null;
     row.reactionTransferBytes=wire.slice(startWire).reduce((n,r)=>n+r.bytes,0);
     row.reactionFetches=requests.length;
+    console.log(JSON.stringify(row));
     expect(crash).toBe(false);
-    if(soak>=1200&&!chrome&&row.memoryDeltaMiB!==null)expect(row.memoryDeltaMiB).toBeLessThanOrEqual(30*1e6/(1024*1024));
-    report.profiles.push(row);console.log(JSON.stringify(row));
+    if(soak>=1200&&!chrome){
+      expect(Number.isFinite(row.memoryDeltaMiB),'Browser-process PSS must be measured, not inferred').toBe(true);
+      expect(row.soakSeconds).toBeGreaterThanOrEqual(1200);
+      expect(row.frameFallbacks).toBe(0);
+      expect(row.memoryDeltaMiB).toBeLessThanOrEqual(30*1e6/(1024*1024));
+    }
+    report.profiles.push(row);
+    const recorded=page.video();
     await context.close();
-  }finally{await browser.close();await browserServer.close();}
+    if(recorded&&windows.length)await trimMotion(recorded,recordFolder,windows);
+  }finally{
+    await browser.close();await browserServer.close();
+    if(recordFolder)await rm(recordFolder,{recursive:true,force:true});
+  }
  }
  await writeFile(path.join(out,report.phase+'-'+(chrome?'chromium':'webkit')+(process.env.V5C_DEVICE?'-'+process.env.V5C_DEVICE.replaceAll(' ','-').toLowerCase():'')+'.json'),JSON.stringify(report,null,2)+'\n');
 }finally{server.closeAllConnections();server.close();}

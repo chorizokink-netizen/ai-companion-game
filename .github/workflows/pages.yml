@@ -19,7 +19,7 @@ jobs:
     name: Build, tests and WebKit iPhone 13
     runs-on: ubuntu-24.04
     # Full static re-encoding plus per-profile Video assertions; pass criteria stay unchanged.
-    timeout-minutes: 35
+    timeout-minutes: ${{ github.head_ref == 'integrate-neural-v5c' && 60 || 35 }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -162,6 +162,32 @@ jobs:
           git rev-parse 'HEAD^{tree}' > dist/verified-release-tree.txt
       - name: Check static publication budget and video-only placement
         run: node scripts/audit-video-mode-v2.mjs dist
+      - name: Check the v5c 20-minute memory ceiling on both WebKit profiles
+        if: github.event_name == 'pull_request' && github.head_ref == 'integrate-neural-v5c'
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GALLIUM_DRIVER: llvmpipe
+          LP_NUM_THREADS: '2'
+          V5C_SOAK_SECONDS: '1200'
+          V5C_OUT: artifacts/integration-v5c
+        run: |
+          mkdir -p "$V5C_OUT"
+          V5C_DEVICE='iPhone 13' node scripts/review-integration-v5c.mjs > "$V5C_OUT/iphone13-soak.log" 2>&1 &
+          p13=$!
+          V5C_DEVICE='iPhone SE' node scripts/review-integration-v5c.mjs > "$V5C_OUT/iphonese-soak.log" 2>&1 &
+          pse=$!
+          failed=0
+          wait "$p13" || failed=1
+          wait "$pse" || failed=1
+          cat "$V5C_OUT"/*-soak.log
+          exit "$failed"
+      - name: Keep the v5c integration receipts
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'integrate-neural-v5c'
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-v5c-webkit
+          path: artifacts/integration-v5c/
+          if-no-files-found: warn
       - name: Prepare Pages artifact
         if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'call-video-mode-v2' && github.event.pull_request.head.repo.full_name == github.repository) }}
         uses: actions/upload-pages-artifact@v4
