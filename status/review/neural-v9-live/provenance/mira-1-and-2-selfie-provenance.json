@@ -1,0 +1,178 @@
+{
+  "generator": "OpenAI ImageGen",
+  "reference_branch": "neural-v8-bases",
+  "reference_commit": "05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2",
+  "license_terms": "https://openai.com/policies/terms-of-use/",
+  "people": "Fictional adults; no outside stock or real-person references used.",
+  "delivery_edit": "Pillow ImageOps.fit to 1152x1536 portrait (Lanczos), then 95-quality chroma 4:4:4 JPEG. No synth upscaler, face retouch, beauty filters or third-party assets. Contact-sheet crops do not modify photos.",
+  "identities": {
+    "mira-1": {
+      "reference": "status/review/neural-v8-bases/portraits/mira-1.png",
+      "reference_sha256": "6a3caadac220f93859087faeaa827628bc2d3909cc638cd5200db7b8100e0c4c",
+      "photos": [
+        {
+          "scene": "kitchen",
+          "generator_native_px": [
+            1086,
+            1448
+          ],
+          "delivery_px": [
+            1152,
+            1536
+          ],
+          "source_png_sha256": "0047f38a86cd7547ecc3535b6a34a8a515ebbd6d3d0e0b84e4d8270e7527b8ef",
+          "delivery_sha256": "6ddecebf2e6c406e0cb80f63e612714453fc7e61054dd4a274c6d1238ed69c11"
+        },
+        {
+          "scene": "balcony",
+          "generator_native_px": [
+            1086,
+            1448
+          ],
+          "delivery_px": [
+            1152,
+            1536
+          ],
+          "source_png_sha256": "19b168f69d3b11fc595c3e93e050578112a0ee28f6324edeb0f7240cc72983fe",
+          "delivery_sha256": "407e9fefb8b6298844ebb2349d3433ae1f6ea110f1109f1b2d0d3170fcce55e0"
+        },
+        {
+          "scene": "street",
+          "generator_native_px": [
+            1086,
+            1448
+          ],
+          "delivery_px": [
+            1152,
+            1536
+          ],
+          "source_png_sha256": "9fd893cae3da9392f5815b8ef1862cc7737664b0287271af0300c5e6e9a9b0c1",
+          "delivery_sha256": "0731dcc8178000b78b420131df8abac3a52c31d63b6832d3829a0cf63909ab82"
+        },
+        {
+          "scene": "parked-car",
+          "generator_native_px": [
+            1086,
+            1448
+          ],
+          "delivery_px": [
+            1152,
+            1536
+          ],
+          "source_png_sha256": "833a6582355fef2921037bbbd78f4d08da3fac62e3126fb0c15f64a58a0bdda7",
+          "delivery_sha256": "8270aae4e279aa4259ac63dcb5e1253b3ed88bd61ce16f3ecda41dc09ef68c2d"
+        },
+        {
+          "scene": "evening",
+          "generator_native_px": [
+            1086,
+            1448
+          ],
+          "delivery_px": [
+            1152,
+            1536
+          ],
+          "source_png_sha256": "45e60bd2a5b2195689a98cf33c9fcc681e22cf71b062b0a33501c99cf40d5ae5",
+          "delivery_sha256": "51bb0815c0c7c7d86fea16fd0916545fb8ced8686ec3dedccf01b0464164b03a"
+        },
+        {
+          "scene": "bookstore",
+          "generator_native_px": [
+            1086,
+            1448
+          ],
+          "delivery_px": [
+            1152,
+            1536
+          ],
+          "source_png_sha256": "b61053891c808fa7ee42e86f870b9e448ad1678f72837b5e2de7dfd939cf89ce",
+          "delivery_sha256": "ded5dd5695eff70931aef28dcb749267b16bd4d49b9e9f2fd509577d9d8bb259"
+        }
+      ]
+    },
+    "mira-2": {
+      "reference": "status/review/neural-v8-bases/portraits/mira-2.png",
+      "reference_sha256": "cddc3786e3098c03e16ef128b6434af43abfaab6fcc502fb8d29aa87d314f993",
+      "photos": [
+        {
+          "scene": "kitchen",
+          "generator_native_px": [
+            1086,
+            1448
+          ],
+          "delivery_px": [
+            1152,
+            1536
+          ],
+          "source_png_sha256": "67e0bf7b8e871b3cbafd420bc6e3cf4d75368acb6886bca7fd71941bbaa6b58c",
+          "delivery_sha256": "d4c92cb668a535e7e0f6d55fd40223a73a0bf8906241d1eecafb6d9390f4c14d"
+        },
+        {
+          "scene": "balcony",
+          "generator_native_px": [
+            1086,
+            1448
+          ],
+          "delivery_px": [
+            1152,
+            1536
+          ],
+          "source_png_sha256": "34873aea350d2260553b4f3d9e44c6867f28ebeb2be88746a59bb82fe6098e12",
+          "delivery_sha256": "97158f632e75778b31a664867858ca0b082a1756d1bb86375c31aab4f90e1915"
+        },
+        {
+          "scene": "street",
+          "generator_native_px": [
+            1086,
+            1448
+          ],
+          "delivery_px": [
+            1152,
+            1536
+          ],
+          "source_png_sha256": "498b183f92d5f56febd8d92d88adffe7fa10f032ed83050c1c496bfcd784b06b",
+          "delivery_sha256": "ccd11b187bbc8911924918e463ddf9fcfddb22b3a41af8827dc85a168b2464a1"
+        },
+        {
+          "scene": "parked-car",
+          "generator_native_px": [
+            1086,
+            1448
+          ],
+          "delivery_px": [
+            1152,
+            1536
+          ],
+          "source_png_sha256": "0d1121023767a86e7f37ac7241f58c6e432b6c43fbe86a53286c0c0df92fe632",
+          "delivery_sha256": "cb910b5e1171bb16c5681c741ce26c1625ceb0b25fe3906a5e2ad0b0b18b064d"
+        },
+        {
+          "scene": "evening",
+          "generator_native_px": [
+            1086,
+            1448
+          ],
+          "delivery_px": [
+            1152,
+            1536
+          ],
+          "source_png_sha256": "6b271b9cc58c788dc6f5e3b3e07c8eb622e8994f18e4513b7e9851a667bf4e60",
+          "delivery_sha256": "5e4acfa768926d452f77ba3fb013a6c267174e0fb85c2374addc075dc3630d9d"
+        },
+        {
+          "scene": "bookstore",
+          "generator_native_px": [
+            1086,
+            1448
+          ],
+          "delivery_px": [
+            1152,
+            1536
+          ],
+          "source_png_sha256": "e5c8ff66ae0cf6723eb13c36024e26d9e6b7f6e718bc0089bb125d4729405375",
+          "delivery_sha256": "0fa8d7d09eadb5edef173e22f908d40fe7f5eaa7e7d4a1590eed3f0d665a3fd5"
+        }
+      ]
+    }
+  }
+}

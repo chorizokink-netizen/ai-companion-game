@@ -1,0 +1,275 @@
+{
+  "tool": "OpenAI ImageGen, exact fictional portrait supplied as the visual reference for each generation; 1 unique generation per scene.",
+  "terms": "https://openai.com/policies/eu-terms-of-use/",
+  "people": {
+    "marko-2": {
+      "identity": "marko-2",
+      "approved_source_repo_relative": "status/review/neural-v8-bases/portraits/marko-2.png",
+      "approved_source_commit": "05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2",
+      "approved_source_sha256": "08f6fca4a351f1a9a38ad2bc707be29900406bd68d9f20eaa744933ba4aee5ca",
+      "photos": [
+        {
+          "file": "selfies/marko-2/01-kitchen.jpg",
+          "scene": "Kitchen",
+          "source_sha256": "fbe91929fe1cbe84976aa4dd6292a539312908b49bd5d1a987061599267d3442",
+          "native_dimensions": [
+            1086,
+            1448
+          ],
+          "crop_box": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "delivery_dimensions": [
+            1152,
+            1536
+          ],
+          "output_sha256": "d91fd4b1cb2417b7f630c7dd10bc0f9ac375daa536f53eda811acdccd59a5c30",
+          "processing": "Native 3:4, no crop; 6.08% linear Lanczos resize to delivery dimensions and JPEG quality 94/4:4:4; no retouching or smoothing."
+        },
+        {
+          "file": "selfies/marko-2/02-balcony.jpg",
+          "scene": "Balcony",
+          "source_sha256": "922e450e36fd0d88c7d80fc8f54b083b8924935273e2bcb0a448aec2ca639e6c",
+          "native_dimensions": [
+            1086,
+            1448
+          ],
+          "crop_box": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "delivery_dimensions": [
+            1152,
+            1536
+          ],
+          "output_sha256": "befb070b7916b0ebc0a097c849ce82e5b22f7126efb8ff4c869acda9fa326268",
+          "processing": "Native 3:4, no crop; 6.08% linear Lanczos resize to delivery dimensions and JPEG quality 94/4:4:4; no retouching or smoothing."
+        },
+        {
+          "file": "selfies/marko-2/03-street.jpg",
+          "scene": "Street",
+          "source_sha256": "62e552fc85cd51943fe23eefb34960148b762a40ae53830aa44350e26cb928c0",
+          "native_dimensions": [
+            1086,
+            1448
+          ],
+          "crop_box": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "delivery_dimensions": [
+            1152,
+            1536
+          ],
+          "output_sha256": "fe7bb874a1119cb2662f145fbd340d437c31c34b307bb1ee1f880fd1668d6228",
+          "processing": "Native 3:4, no crop; 6.08% linear Lanczos resize to delivery dimensions and JPEG quality 94/4:4:4; no retouching or smoothing."
+        },
+        {
+          "file": "selfies/marko-2/04-parked-car.jpg",
+          "scene": "Parked car",
+          "source_sha256": "89e7648acb3fac987b936b70c5877fc158603d6168257776eb91143a28fe1e46",
+          "native_dimensions": [
+            1086,
+            1448
+          ],
+          "crop_box": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "delivery_dimensions": [
+            1152,
+            1536
+          ],
+          "output_sha256": "caa5dc41783763f2ead4910cedc4abf1d2e90f188dab97a73f2089684c3023ff",
+          "processing": "Native 3:4, no crop; 6.08% linear Lanczos resize to delivery dimensions and JPEG quality 94/4:4:4; no retouching or smoothing."
+        },
+        {
+          "file": "selfies/marko-2/05-evening.jpg",
+          "scene": "Evening",
+          "source_sha256": "7e3089854dd9cf57b48321cc681e708cbfb8e3d67ee105c8a9bfe26bc82946d5",
+          "native_dimensions": [
+            1086,
+            1448
+          ],
+          "crop_box": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "delivery_dimensions": [
+            1152,
+            1536
+          ],
+          "output_sha256": "82cdf1876681b91f4c7046620e76bcf4bacb089efdc5b23ac09b31d0ada33b2d",
+          "processing": "Native 3:4, no crop; 6.08% linear Lanczos resize to delivery dimensions and JPEG quality 94/4:4:4; no retouching or smoothing."
+        },
+        {
+          "file": "selfies/marko-2/06-weekend.jpg",
+          "scene": "Bookstore",
+          "source_sha256": "db5880ef68dad3f4fe3f5c739176ce2117fcc2ee4842cc893db1cef0df6a1a8f",
+          "native_dimensions": [
+            1086,
+            1448
+          ],
+          "crop_box": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "delivery_dimensions": [
+            1152,
+            1536
+          ],
+          "output_sha256": "3723e11bda4c40a07e430d1f7b4bbc9ec6095c6f90b5236844f1916e8208f029",
+          "processing": "Native 3:4, no crop; 6.08% linear Lanczos resize to delivery dimensions and JPEG quality 94/4:4:4; no retouching or smoothing."
+        }
+      ]
+    },
+    "marko-3": {
+      "identity": "marko-3",
+      "approved_source_repo_relative": "status/review/neural-v8-bases/portraits/marko-3.png",
+      "approved_source_commit": "05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2",
+      "approved_source_sha256": "d79f04d3e0a8510b0720d0f9c5f8b8f44320c405589afe026bbb20e37453a7a6",
+      "photos": [
+        {
+          "file": "selfies/marko-3/01-kitchen.jpg",
+          "scene": "Kitchen",
+          "source_sha256": "21ba02d48935518d502c2d24ece48a449b6faec7d4757a5136eaa7aa2b1286a5",
+          "native_dimensions": [
+            1086,
+            1448
+          ],
+          "crop_box": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "delivery_dimensions": [
+            1152,
+            1536
+          ],
+          "output_sha256": "7b5b6c463bc5196fcfebc8cee82cec13f67e935a58fac10587defb8513d7126b",
+          "processing": "Native 3:4, no crop; 6.08% linear Lanczos resize to delivery dimensions and JPEG quality 94/4:4:4; no retouching or smoothing."
+        },
+        {
+          "file": "selfies/marko-3/02-balcony.jpg",
+          "scene": "Balcony",
+          "source_sha256": "b7c7f9918c229d16c25aaa9a91a528d3f9360c3353f5791052e75263122284cb",
+          "native_dimensions": [
+            1086,
+            1448
+          ],
+          "crop_box": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "delivery_dimensions": [
+            1152,
+            1536
+          ],
+          "output_sha256": "41e1f05c0d026ba0a0f9ae589d7896166aeee077d910373af7ac1c7cfd68c424",
+          "processing": "Native 3:4, no crop; 6.08% linear Lanczos resize to delivery dimensions and JPEG quality 94/4:4:4; no retouching or smoothing."
+        },
+        {
+          "file": "selfies/marko-3/03-street.jpg",
+          "scene": "Street",
+          "source_sha256": "d0687db4516fae28d6d4dd12e6c95651faaa36b351fec32ee1803611e9ff302d",
+          "native_dimensions": [
+            1086,
+            1448
+          ],
+          "crop_box": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "delivery_dimensions": [
+            1152,
+            1536
+          ],
+          "output_sha256": "9068a1b1248cfbd2058cd4dcb49582f781c8924e3d08f7f2e620915f9c8cb79b",
+          "processing": "Native 3:4, no crop; 6.08% linear Lanczos resize to delivery dimensions and JPEG quality 94/4:4:4; no retouching or smoothing."
+        },
+        {
+          "file": "selfies/marko-3/04-parked-car.jpg",
+          "scene": "Parked car",
+          "source_sha256": "4a53dc1e46a854f083b7d0831ef3296b4e25fcec5d5bed1339d4c42020f1c94a",
+          "native_dimensions": [
+            1086,
+            1448
+          ],
+          "crop_box": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "delivery_dimensions": [
+            1152,
+            1536
+          ],
+          "output_sha256": "236aba86a5dc0851ba61899dd8378435d27400c7abf35b7acac13d3bffcb76b6",
+          "processing": "Native 3:4, no crop; 6.08% linear Lanczos resize to delivery dimensions and JPEG quality 94/4:4:4; no retouching or smoothing."
+        },
+        {
+          "file": "selfies/marko-3/05-evening.jpg",
+          "scene": "Evening",
+          "source_sha256": "02a9cd91f165a2ec91b11493d6491f9a0d08119b08ad6833d055674403f29fd8",
+          "native_dimensions": [
+            1086,
+            1448
+          ],
+          "crop_box": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "delivery_dimensions": [
+            1152,
+            1536
+          ],
+          "output_sha256": "8e209549a829cb15fb93953a330dd2b44b408211f9f52d60e1d162ef89588001",
+          "processing": "Native 3:4, no crop; 6.08% linear Lanczos resize to delivery dimensions and JPEG quality 94/4:4:4; no retouching or smoothing."
+        },
+        {
+          "file": "selfies/marko-3/06-weekend.jpg",
+          "scene": "Bookstore",
+          "source_sha256": "f0153231c808d268ebf93a20b0b0becd1247c6bf1e35243e65023f4a88f0129b",
+          "native_dimensions": [
+            1086,
+            1448
+          ],
+          "crop_box": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "delivery_dimensions": [
+            1152,
+            1536
+          ],
+          "output_sha256": "c71ab1c40c51afa8c03fa4552fa882c9984021f3ea97e16e3e4399087a3cbb75",
+          "processing": "Native 3:4, no crop; 6.08% linear Lanczos resize to delivery dimensions and JPEG quality 94/4:4:4; no retouching or smoothing."
+        }
+      ]
+    }
+  },
+  "qa": "Visually compared every full frame and an eye/skin/hair crop against its approved exact v8 portrait; verified 12 unique JPEG files at 1152×1536 and matched their manifest SHA-256 values."
+}

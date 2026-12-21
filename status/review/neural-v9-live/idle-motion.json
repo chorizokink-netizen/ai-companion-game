@@ -1,0 +1,218 @@
+{
+  "mira-1": {
+    "file": "loops/mira-1-idle.mp4",
+    "seconds": 18.4,
+    "frames": 460,
+    "fps": 25,
+    "blink_seconds": [
+      1.34,
+      4.27,
+      8.94,
+      12.42,
+      16.79
+    ],
+    "blink_cyclic_intervals_seconds": [
+      2.93,
+      4.67,
+      3.48,
+      4.37,
+      2.95
+    ],
+    "glance_seconds": 10.3,
+    "glance_direction": -1,
+    "adjacent_270_luma_mae_min": 0.055,
+    "adjacent_270_luma_mae_p95": 3.074,
+    "last_to_first_270_luma_mae": 1.72,
+    "decoded_face_window_seam_luma_mae": 2.385,
+    "camera_dx_px_minmax": [
+      -21.92,
+      17.52
+    ],
+    "camera_dy_px_minmax": [
+      -14.27,
+      19.38
+    ],
+    "camera_roll_deg_absmax": 0.846,
+    "sha256": "db5724f40b44e8a32e40689cc1a23cdfcf458354bee3e4d120e2a87958d57ecf"
+  },
+  "mira-2": {
+    "file": "loops/mira-2-idle.mp4",
+    "seconds": 19.2,
+    "frames": 480,
+    "fps": 25,
+    "blink_seconds": [
+      1.86,
+      5.63,
+      9.21,
+      14.18,
+      17.92
+    ],
+    "blink_cyclic_intervals_seconds": [
+      3.77,
+      3.58,
+      4.97,
+      3.74,
+      3.14
+    ],
+    "glance_seconds": 6.92,
+    "glance_direction": 1,
+    "adjacent_270_luma_mae_min": 0.171,
+    "adjacent_270_luma_mae_p95": 2.881,
+    "last_to_first_270_luma_mae": 2.374,
+    "decoded_face_window_seam_luma_mae": 2.914,
+    "camera_dx_px_minmax": [
+      -15.44,
+      28.24
+    ],
+    "camera_dy_px_minmax": [
+      -19.24,
+      11.88
+    ],
+    "camera_roll_deg_absmax": 0.813,
+    "sha256": "f0f608cf580af3a60a2f2d21571bbd9e2895e9f7b214f71fb381acbaf55e1442"
+  },
+  "mira-3": {
+    "file": "loops/mira-3-idle.mp4",
+    "seconds": 18.0,
+    "frames": 450,
+    "fps": 25,
+    "blink_seconds": [
+      0.99,
+      3.54,
+      8.37,
+      12.46,
+      15.87
+    ],
+    "blink_cyclic_intervals_seconds": [
+      2.55,
+      4.83,
+      4.09,
+      3.41,
+      3.12
+    ],
+    "glance_seconds": 14.03,
+    "glance_direction": -1,
+    "adjacent_270_luma_mae_min": 0.28,
+    "adjacent_270_luma_mae_p95": 2.764,
+    "last_to_first_270_luma_mae": 2.608,
+    "decoded_face_window_seam_luma_mae": 3.063,
+    "camera_dx_px_minmax": [
+      -26.19,
+      21.14
+    ],
+    "camera_dy_px_minmax": [
+      -13.5,
+      19.55
+    ],
+    "camera_roll_deg_absmax": 0.789,
+    "sha256": "5122291efbbfc55ae0b3278402bb67142d5f95476dcddfa8934551f456175b14"
+  },
+  "marko-1": {
+    "file": "loops/marko-1-idle.mp4",
+    "seconds": 17.6,
+    "frames": 440,
+    "fps": 25,
+    "blink_seconds": [
+      1.29,
+      4.79,
+      9.03,
+      12.1,
+      16.21
+    ],
+    "blink_cyclic_intervals_seconds": [
+      3.5,
+      4.24,
+      3.07,
+      4.11,
+      2.68
+    ],
+    "glance_seconds": 6.76,
+    "glance_direction": 1,
+    "adjacent_270_luma_mae_min": 0.083,
+    "adjacent_270_luma_mae_p95": 2.231,
+    "last_to_first_270_luma_mae": 1.692,
+    "decoded_face_window_seam_luma_mae": 3.295,
+    "camera_dx_px_minmax": [
+      -23.67,
+      20.5
+    ],
+    "camera_dy_px_minmax": [
+      -19.44,
+      15.42
+    ],
+    "camera_roll_deg_absmax": 0.834,
+    "sha256": "8026c7b75903a1bc9f1359c72a61a3edc6f81c947353636fc778bf46a1f1b2cd"
+  },
+  "marko-2": {
+    "file": "loops/marko-2-idle.mp4",
+    "seconds": 19.2,
+    "frames": 480,
+    "fps": 25,
+    "blink_seconds": [
+      2.12,
+      5.08,
+      9.61,
+      14.64,
+      17.54
+    ],
+    "blink_cyclic_intervals_seconds": [
+      2.96,
+      4.53,
+      5.03,
+      2.9,
+      3.78
+    ],
+    "glance_seconds": 12.09,
+    "glance_direction": -1,
+    "adjacent_270_luma_mae_min": 0.199,
+    "adjacent_270_luma_mae_p95": 2.825,
+    "last_to_first_270_luma_mae": 1.769,
+    "decoded_face_window_seam_luma_mae": 3.481,
+    "camera_dx_px_minmax": [
+      -24.75,
+      20.18
+    ],
+    "camera_dy_px_minmax": [
+      -16.87,
+      18.63
+    ],
+    "camera_roll_deg_absmax": 0.688,
+    "sha256": "dff505d96b7516f6f21232c4e2a59089bad37cf034f74e7527b0c9110082b94e"
+  },
+  "marko-3": {
+    "file": "loops/marko-3-idle.mp4",
+    "seconds": 18.4,
+    "frames": 460,
+    "fps": 25,
+    "blink_seconds": [
+      1.48,
+      4.17,
+      8.66,
+      11.86,
+      16.88
+    ],
+    "blink_cyclic_intervals_seconds": [
+      2.69,
+      4.49,
+      3.2,
+      5.02,
+      3.0
+    ],
+    "glance_seconds": 14.42,
+    "glance_direction": 1,
+    "adjacent_270_luma_mae_min": 0.071,
+    "adjacent_270_luma_mae_p95": 2.595,
+    "last_to_first_270_luma_mae": 2.325,
+    "decoded_face_window_seam_luma_mae": 4.001,
+    "camera_dx_px_minmax": [
+      -26.2,
+      21.62
+    ],
+    "camera_dy_px_minmax": [
+      -17.28,
+      17.68
+    ],
+    "camera_roll_deg_absmax": 0.877,
+    "sha256": "c871137caf7749bfd68e7de121a5a8c96accbbe056c3cd0cdfb4c5448b5dcfc9"
+  }
+}

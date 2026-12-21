@@ -1,0 +1,310 @@
+{
+  "sizes": [
+    1152,
+    1536
+  ],
+  "selfies": 36,
+  "web_photos": 24,
+  "provenance": [
+    "provenance/manifest-marko.json",
+    "provenance/mira-1-and-2-selfie-provenance.json",
+    "provenance/selfies-mid-provenance.json",
+    "provenance/web-photos.md"
+  ],
+  "portraits": {
+    "mira-1": {
+      "selfies": [
+        {
+          "file": "selfies/mira-1/balcony.jpg",
+          "sha256": "407e9fefb8b6298844ebb2349d3433ae1f6ea110f1109f1b2d0d3170fcce55e0"
+        },
+        {
+          "file": "selfies/mira-1/bookstore.jpg",
+          "sha256": "ded5dd5695eff70931aef28dcb749267b16bd4d49b9e9f2fd509577d9d8bb259"
+        },
+        {
+          "file": "selfies/mira-1/evening.jpg",
+          "sha256": "51bb0815c0c7c7d86fea16fd0916545fb8ced8686ec3dedccf01b0464164b03a"
+        },
+        {
+          "file": "selfies/mira-1/kitchen.jpg",
+          "sha256": "6ddecebf2e6c406e0cb80f63e612714453fc7e61054dd4a274c6d1238ed69c11"
+        },
+        {
+          "file": "selfies/mira-1/parked-car.jpg",
+          "sha256": "8270aae4e279aa4259ac63dcb5e1253b3ed88bd61ce16f3ecda41dc09ef68c2d"
+        },
+        {
+          "file": "selfies/mira-1/street.jpg",
+          "sha256": "0731dcc8178000b78b420131df8abac3a52c31d63b6832d3829a0cf63909ab82"
+        }
+      ],
+      "web_photos": [
+        {
+          "file": "web-photos/mira-1/city.jpg",
+          "sha256": "9b8c928069a8c2283dfee88ea72841a49680f52fa9a1d0ee69031361b0e4163e"
+        },
+        {
+          "file": "web-photos/mira-1/coffee.jpg",
+          "sha256": "f5ee6897b60b412aeae60fa8f10b0c275b4dc5a515554da617584022394c7c4d"
+        },
+        {
+          "file": "web-photos/mira-1/food.jpg",
+          "sha256": "2603c5dfa30cac7c467f56240484a174017630b2a7f988f8ec0f44b444ce0443"
+        },
+        {
+          "file": "web-photos/mira-1/landscape.jpg",
+          "sha256": "5b6324a8193e77adf72b0224ddf4f75eb58d46700310785f2b78f758a5a14be8"
+        }
+      ],
+      "selfie_sheet": "sheets/mira-1-selfies.webp",
+      "idle_sheet": "sheets/mira-1-idle.webp",
+      "idle_loop": "loops/mira-1-idle.mp4"
+    },
+    "mira-2": {
+      "selfies": [
+        {
+          "file": "selfies/mira-2/balcony.jpg",
+          "sha256": "97158f632e75778b31a664867858ca0b082a1756d1bb86375c31aab4f90e1915"
+        },
+        {
+          "file": "selfies/mira-2/bookstore.jpg",
+          "sha256": "0fa8d7d09eadb5edef173e22f908d40fe7f5eaa7e7d4a1590eed3f0d665a3fd5"
+        },
+        {
+          "file": "selfies/mira-2/evening.jpg",
+          "sha256": "5e4acfa768926d452f77ba3fb013a6c267174e0fb85c2374addc075dc3630d9d"
+        },
+        {
+          "file": "selfies/mira-2/kitchen.jpg",
+          "sha256": "d4c92cb668a535e7e0f6d55fd40223a73a0bf8906241d1eecafb6d9390f4c14d"
+        },
+        {
+          "file": "selfies/mira-2/parked-car.jpg",
+          "sha256": "cb910b5e1171bb16c5681c741ce26c1625ceb0b25fe3906a5e2ad0b0b18b064d"
+        },
+        {
+          "file": "selfies/mira-2/street.jpg",
+          "sha256": "ccd11b187bbc8911924918e463ddf9fcfddb22b3a41af8827dc85a168b2464a1"
+        }
+      ],
+      "web_photos": [
+        {
+          "file": "web-photos/mira-2/city.jpg",
+          "sha256": "63d7984d9a063554aa2f17d8aef1342975d5b4b76e1e992522fcfe59763805f2"
+        },
+        {
+          "file": "web-photos/mira-2/coffee.jpg",
+          "sha256": "e2fc76c7ca76e76be219fdf8b7a08c19d92d2c5c75fdd691a6de96ae54a13a9e"
+        },
+        {
+          "file": "web-photos/mira-2/food.jpg",
+          "sha256": "84dce5dd757a78efeb12ef3cdef9a0fa4fcc166cdb388d09a897488df9bc96bb"
+        },
+        {
+          "file": "web-photos/mira-2/landscape.jpg",
+          "sha256": "43a46675761f5ad34daaf073419b368d72a44ee8d4524e8e606630edea62e6a7"
+        }
+      ],
+      "selfie_sheet": "sheets/mira-2-selfies.webp",
+      "idle_sheet": "sheets/mira-2-idle.webp",
+      "idle_loop": "loops/mira-2-idle.mp4"
+    },
+    "mira-3": {
+      "selfies": [
+        {
+          "file": "selfies/mira-3/01-kitchen.jpg",
+          "sha256": "4305c0000dec0b8968fb771b2b4bae90895f5118f6ad3a024deea4895c80bd3f"
+        },
+        {
+          "file": "selfies/mira-3/02-balcony.jpg",
+          "sha256": "7ef871e19a7324ddeea55b07afc4ffa0367bd12d29e5d1c0f443a094bb26c6cf"
+        },
+        {
+          "file": "selfies/mira-3/03-street.jpg",
+          "sha256": "7bb56e87c653465f45b5ccb717c0dbd46f712bcdbd40768323812f02d1ceeee5"
+        },
+        {
+          "file": "selfies/mira-3/04-car.jpg",
+          "sha256": "0cfe61da436365273ffedbac608b9ff8c42db5bbd8bee5a775501df05e1d52bf"
+        },
+        {
+          "file": "selfies/mira-3/05-evening.jpg",
+          "sha256": "fada65d5f623f94f4ed3a162d9d2447269ef5bf912b5e8d0cc65758d0bf5c7a7"
+        },
+        {
+          "file": "selfies/mira-3/06-hallway.jpg",
+          "sha256": "291dc9f8d6496d21952b8979b42e351643ff57df9cc79b93c4d6eff80376e28f"
+        }
+      ],
+      "web_photos": [
+        {
+          "file": "web-photos/mira-3/city.jpg",
+          "sha256": "2b9960468411c228165f1e710a217e71d783bb8c9e49fdb1e50156b97252e2db"
+        },
+        {
+          "file": "web-photos/mira-3/coffee.jpg",
+          "sha256": "2d576a80dff50700c86ea267ae1e13d4df202377082f65b6b9f25ebf9113eb26"
+        },
+        {
+          "file": "web-photos/mira-3/food.jpg",
+          "sha256": "fe1b6561c016d23da30f921d19b22d2eefc6eabd18f4d934b91a44cec03dae8d"
+        },
+        {
+          "file": "web-photos/mira-3/landscape.jpg",
+          "sha256": "916cbc3e3f303eb0403f7f34485416feae2c58393432d16ac55e342734ae1c20"
+        }
+      ],
+      "selfie_sheet": "sheets/mira-3-selfies.webp",
+      "idle_sheet": "sheets/mira-3-idle.webp",
+      "idle_loop": "loops/mira-3-idle.mp4"
+    },
+    "marko-1": {
+      "selfies": [
+        {
+          "file": "selfies/marko-1/01-kitchen.jpg",
+          "sha256": "56c231bab72fe15a70a4b405e83e468adaf51966034f476eec5a91ddb50ce101"
+        },
+        {
+          "file": "selfies/marko-1/02-balcony.jpg",
+          "sha256": "ec4dba50154443233651423720ee2e3b8f4df7538b399cb621d6c3c4bf7c0fd4"
+        },
+        {
+          "file": "selfies/marko-1/03-street.jpg",
+          "sha256": "8cd91f1832c434538a88e2b08751b3d45f6a422cd728588effe09a6ac890cdd4"
+        },
+        {
+          "file": "selfies/marko-1/04-car.jpg",
+          "sha256": "48c393ac036892415b18e8ceafa937b87b16847f9f27fdaae7eb5004005ff219"
+        },
+        {
+          "file": "selfies/marko-1/05-evening.jpg",
+          "sha256": "0853b2d1a04247a8d43efcf150142503ebce1f6f40ac033f25c843f907b28dce"
+        },
+        {
+          "file": "selfies/marko-1/06-hallway.jpg",
+          "sha256": "5e89e4c9e6bcede6b2dc60822a911f1680989022d5566992fadf39b8a7610f6d"
+        }
+      ],
+      "web_photos": [
+        {
+          "file": "web-photos/marko-1/city.jpg",
+          "sha256": "9a4277c30805ee665570769a31cd82faf81b7a74cf8e61edfb994827d637d325"
+        },
+        {
+          "file": "web-photos/marko-1/coffee.jpg",
+          "sha256": "f32bec690250d3130d51b74e66ca76c8b1cd57cebe466e4b22453d61fcaf7f73"
+        },
+        {
+          "file": "web-photos/marko-1/food.jpg",
+          "sha256": "d47b4f9cbe5cce7f82469cb9f536037a9d2fb68f124a8c584a934f1299d89630"
+        },
+        {
+          "file": "web-photos/marko-1/landscape.jpg",
+          "sha256": "d4c0f754976bf0d69377e28b98a4e034400fcf09a63bd6f604298a97451405db"
+        }
+      ],
+      "selfie_sheet": "sheets/marko-1-selfies.webp",
+      "idle_sheet": "sheets/marko-1-idle.webp",
+      "idle_loop": "loops/marko-1-idle.mp4"
+    },
+    "marko-2": {
+      "selfies": [
+        {
+          "file": "selfies/marko-2/01-kitchen.jpg",
+          "sha256": "d91fd4b1cb2417b7f630c7dd10bc0f9ac375daa536f53eda811acdccd59a5c30"
+        },
+        {
+          "file": "selfies/marko-2/02-balcony.jpg",
+          "sha256": "befb070b7916b0ebc0a097c849ce82e5b22f7126efb8ff4c869acda9fa326268"
+        },
+        {
+          "file": "selfies/marko-2/03-street.jpg",
+          "sha256": "fe7bb874a1119cb2662f145fbd340d437c31c34b307bb1ee1f880fd1668d6228"
+        },
+        {
+          "file": "selfies/marko-2/04-parked-car.jpg",
+          "sha256": "caa5dc41783763f2ead4910cedc4abf1d2e90f188dab97a73f2089684c3023ff"
+        },
+        {
+          "file": "selfies/marko-2/05-evening.jpg",
+          "sha256": "82cdf1876681b91f4c7046620e76bcf4bacb089efdc5b23ac09b31d0ada33b2d"
+        },
+        {
+          "file": "selfies/marko-2/06-weekend.jpg",
+          "sha256": "3723e11bda4c40a07e430d1f7b4bbc9ec6095c6f90b5236844f1916e8208f029"
+        }
+      ],
+      "web_photos": [
+        {
+          "file": "web-photos/marko-2/city.jpg",
+          "sha256": "7449003b9bea59beab89c62ad06dd60e2ceaf643da502a801ebfbd42edc3c6fc"
+        },
+        {
+          "file": "web-photos/marko-2/coffee.jpg",
+          "sha256": "0ee79472494bb0eff885b74be189e376c1ead1f8c2753cec3d022e7974c819d0"
+        },
+        {
+          "file": "web-photos/marko-2/food.jpg",
+          "sha256": "82ca17abf84a5ffa2a06854a1f66065e9ead7ff0aafc897408415e7f9732c81d"
+        },
+        {
+          "file": "web-photos/marko-2/landscape.jpg",
+          "sha256": "361b74a683f1bd02515e64eda3e47bccb15156c2bd92ba12a9ea450866b99a64"
+        }
+      ],
+      "selfie_sheet": "sheets/marko-2-selfies.webp",
+      "idle_sheet": "sheets/marko-2-idle.webp",
+      "idle_loop": "loops/marko-2-idle.mp4"
+    },
+    "marko-3": {
+      "selfies": [
+        {
+          "file": "selfies/marko-3/01-kitchen.jpg",
+          "sha256": "7b5b6c463bc5196fcfebc8cee82cec13f67e935a58fac10587defb8513d7126b"
+        },
+        {
+          "file": "selfies/marko-3/02-balcony.jpg",
+          "sha256": "41e1f05c0d026ba0a0f9ae589d7896166aeee077d910373af7ac1c7cfd68c424"
+        },
+        {
+          "file": "selfies/marko-3/03-street.jpg",
+          "sha256": "9068a1b1248cfbd2058cd4dcb49582f781c8924e3d08f7f2e620915f9c8cb79b"
+        },
+        {
+          "file": "selfies/marko-3/04-parked-car.jpg",
+          "sha256": "236aba86a5dc0851ba61899dd8378435d27400c7abf35b7acac13d3bffcb76b6"
+        },
+        {
+          "file": "selfies/marko-3/05-evening.jpg",
+          "sha256": "8e209549a829cb15fb93953a330dd2b44b408211f9f52d60e1d162ef89588001"
+        },
+        {
+          "file": "selfies/marko-3/06-weekend.jpg",
+          "sha256": "c71ab1c40c51afa8c03fa4552fa882c9984021f3ea97e16e3e4399087a3cbb75"
+        }
+      ],
+      "web_photos": [
+        {
+          "file": "web-photos/marko-3/city.jpg",
+          "sha256": "944720115b3698655dca1969f78bbed8abe4ada72a1c05c9732b4002e125ef53"
+        },
+        {
+          "file": "web-photos/marko-3/coffee.jpg",
+          "sha256": "373f95188066c54ffcaadd60437f42ad5d05b3789030cf1a1282bc5c0b6eef54"
+        },
+        {
+          "file": "web-photos/marko-3/food.jpg",
+          "sha256": "a32e13f35e5cb97d55345fd0004e2a753aef537ac922bae708aebf6122325187"
+        },
+        {
+          "file": "web-photos/marko-3/landscape.jpg",
+          "sha256": "4b92a57206dfcfa8ee138781be6c8fb46ef1cc1f03f3f2ebd3ea4679ad0a5b2b"
+        }
+      ],
+      "selfie_sheet": "sheets/marko-3-selfies.webp",
+      "idle_sheet": "sheets/marko-3-idle.webp",
+      "idle_loop": "loops/marko-3-idle.mp4"
+    }
+  }
+}

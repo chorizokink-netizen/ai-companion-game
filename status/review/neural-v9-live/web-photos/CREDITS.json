@@ -1,0 +1,434 @@
+[
+  {
+    "category": "coffee",
+    "title": "A cup of espresso.jpg",
+    "author": "Vee Satayamas",
+    "source": "https://commons.wikimedia.org/wiki/File:A_cup_of_espresso.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/20/A_cup_of_espresso.jpg",
+    "width": 5889,
+    "height": 3313,
+    "file": "mira-1/coffee.jpg",
+    "sha256": "f5ee6897b60b412aeae60fa8f10b0c275b4dc5a515554da617584022394c7c4d",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.76,
+      0.5
+    ]
+  },
+  {
+    "category": "landscape",
+    "title": "Lake Mountain Landscape.jpg",
+    "author": "Bonnie Moreland",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Mountain_Landscape.jpg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/75/Lake_Mountain_Landscape.jpg",
+    "width": 5184,
+    "height": 3456,
+    "file": "mira-1/landscape.jpg",
+    "sha256": "5b6324a8193e77adf72b0224ddf4f75eb58d46700310785f2b78f758a5a14be8",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.34,
+      0.5
+    ]
+  },
+  {
+    "category": "food",
+    "title": "Almond croissant - Bread & Milk 2024-06-27.jpg",
+    "author": "Andy Li",
+    "source": "https://commons.wikimedia.org/wiki/File:Almond_croissant_-_Bread_%26_Milk_2024-06-27.jpg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Almond_croissant_-_Bread_%26_Milk_2024-06-27.jpg",
+    "width": 1920,
+    "height": 1440,
+    "file": "mira-1/food.jpg",
+    "sha256": "2603c5dfa30cac7c467f56240484a174017630b2a7f988f8ec0f44b444ce0443",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "city",
+    "title": "Old cobblestone street with sidewalks in Old Town Stockholm - panoramio.jpg",
+    "author": "Bengt Nyman",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_cobblestone_street_with_sidewalks_in_Old_Town_Stockholm_-_panoramio.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/58/Old_cobblestone_street_with_sidewalks_in_Old_Town_Stockholm_-_panoramio.jpg",
+    "width": 1920,
+    "height": 1851,
+    "file": "mira-1/city.jpg",
+    "sha256": "9b8c928069a8c2283dfee88ea72841a49680f52fa9a1d0ee69031361b0e4163e",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "coffee",
+    "title": "Caffe Latte at Pulse Cafe.jpg",
+    "author": "B adger1",
+    "source": "https://commons.wikimedia.org/wiki/File:Caffe_Latte_at_Pulse_Cafe.jpg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Caffe_Latte_at_Pulse_Cafe.jpg",
+    "width": 1920,
+    "height": 1659,
+    "file": "mira-2/coffee.jpg",
+    "sha256": "e2fc76c7ca76e76be219fdf8b7a08c19d92d2c5c75fdd691a6de96ae54a13a9e",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "landscape",
+    "title": "Mountain lake in Switzerland.jpg",
+    "author": "Mara Bucur",
+    "source": "https://commons.wikimedia.org/wiki/File:Mountain_lake_in_Switzerland.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/06/Mountain_lake_in_Switzerland.jpg",
+    "width": 1200,
+    "height": 1600,
+    "file": "mira-2/landscape.jpg",
+    "sha256": "43a46675761f5ad34daaf073419b368d72a44ee8d4524e8e606630edea62e6a7",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "food",
+    "title": "Pasta dish with rice on white ceramic plate.jpg",
+    "author": "Tookapic",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasta_dish_with_rice_on_white_ceramic_plate.jpg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/04/Pasta_dish_with_rice_on_white_ceramic_plate.jpg",
+    "width": 1920,
+    "height": 1280,
+    "file": "mira-2/food.jpg",
+    "sha256": "84dce5dd757a78efeb12ef3cdef9a0fa4fcc166cdb388d09a897488df9bc96bb",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "city",
+    "title": "Empty street in Ghent.jpg",
+    "author": "Beshogur",
+    "source": "https://commons.wikimedia.org/wiki/File:Empty_street_in_Ghent.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Empty_street_in_Ghent.jpg",
+    "width": 1920,
+    "height": 1440,
+    "file": "mira-2/city.jpg",
+    "sha256": "63d7984d9a063554aa2f17d8aef1342975d5b4b76e1e992522fcfe59763805f2",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "coffee",
+    "title": "Coffee Cup on Modern Table.jpg",
+    "author": "Genaro35",
+    "source": "https://commons.wikimedia.org/wiki/File:Coffee_Cup_on_Modern_Table.jpg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Coffee_Cup_on_Modern_Table.jpg",
+    "width": 1920,
+    "height": 2880,
+    "file": "mira-3/coffee.jpg",
+    "sha256": "2d576a80dff50700c86ea267ae1e13d4df202377082f65b6b9f25ebf9113eb26",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "landscape",
+    "title": "Khongoryn Els sand dunes.jpg",
+    "author": "Zoharby",
+    "source": "https://commons.wikimedia.org/wiki/File:Khongoryn_Els_sand_dunes.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Khongoryn_Els_sand_dunes.jpg",
+    "width": 1920,
+    "height": 1440,
+    "file": "mira-3/landscape.jpg",
+    "sha256": "916cbc3e3f303eb0403f7f34485416feae2c58393432d16ac55e342734ae1c20",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "food",
+    "title": "Fried egg sunny side up with pancakes.jpg",
+    "author": "Kurt Kaiser",
+    "source": "https://commons.wikimedia.org/wiki/File:Fried_egg_sunny_side_up_with_pancakes.jpg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Fried_egg_sunny_side_up_with_pancakes.jpg",
+    "width": 1920,
+    "height": 2560,
+    "file": "mira-3/food.jpg",
+    "sha256": "fe1b6561c016d23da30f921d19b22d2eefc6eabd18f4d934b91a44cec03dae8d",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "city",
+    "title": "Cobblestone Alleyway (262448999).jpeg",
+    "author": "Shawn Kent",
+    "source": "https://commons.wikimedia.org/wiki/File:Cobblestone_Alleyway_(262448999).jpeg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/92/Cobblestone_Alleyway_%28262448999%29.jpeg",
+    "width": 1920,
+    "height": 2791,
+    "file": "mira-3/city.jpg",
+    "sha256": "2b9960468411c228165f1e710a217e71d783bb8c9e49fdb1e50156b97252e2db",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "coffee",
+    "title": "Coffee mug on table.jpg",
+    "author": "Adam S. Keck",
+    "source": "https://commons.wikimedia.org/wiki/File:Coffee_mug_on_table.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Coffee_mug_on_table.jpg",
+    "width": 1920,
+    "height": 2888,
+    "file": "marko-1/coffee.jpg",
+    "sha256": "f32bec690250d3130d51b74e66ca76c8b1cd57cebe466e4b22453d61fcaf7f73",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "landscape",
+    "title": "Green Lush.jpg",
+    "author": "Gargi Gore",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_Lush.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Green_Lush.jpg",
+    "width": 3072,
+    "height": 1728,
+    "file": "marko-1/landscape.jpg",
+    "sha256": "d4c0f754976bf0d69377e28b98a4e034400fcf09a63bd6f604298a97451405db",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "food",
+    "title": "Spaghetti with scrambled eggs and sausage chunks.jpg",
+    "author": "Umuhiera",
+    "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_with_scrambled_eggs_and_sausage_chunks.jpg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Spaghetti_with_scrambled_eggs_and_sausage_chunks.jpg",
+    "width": 1920,
+    "height": 2560,
+    "file": "marko-1/food.jpg",
+    "sha256": "d47b4f9cbe5cce7f82469cb9f536037a9d2fb68f124a8c584a934f1299d89630",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "city",
+    "title": "Historic Cobblestone Streets of Philly.jpg",
+    "author": "Phoenix Maimiti Valentine",
+    "source": "https://commons.wikimedia.org/wiki/File:Historic_Cobblestone_Streets_of_Philly.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Historic_Cobblestone_Streets_of_Philly.jpg",
+    "width": 1920,
+    "height": 2560,
+    "file": "marko-1/city.jpg",
+    "sha256": "9a4277c30805ee665570769a31cd82faf81b7a74cf8e61edfb994827d637d325",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "coffee",
+    "title": "Cup of cappuccino coffee, Sydney 2020.jpg",
+    "author": "Ashishlohorung",
+    "source": "https://commons.wikimedia.org/wiki/File:Cup_of_cappuccino_coffee,_Sydney_2020.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Cup_of_cappuccino_coffee%2C_Sydney_2020.jpg",
+    "width": 1536,
+    "height": 2048,
+    "file": "marko-2/coffee.jpg",
+    "sha256": "0ee79472494bb0eff885b74be189e376c1ead1f8c2753cec3d022e7974c819d0",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "landscape",
+    "title": "Big Bend National Park PB112611.jpg",
+    "author": "National Park Service Digital Image Archives",
+    "source": "https://commons.wikimedia.org/wiki/File:Big_Bend_National_Park_PB112611.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Big_Bend_National_Park_PB112611.jpg",
+    "width": 1920,
+    "height": 1437,
+    "file": "marko-2/landscape.jpg",
+    "sha256": "361b74a683f1bd02515e64eda3e47bccb15156c2bd92ba12a9ea450866b99a64",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "food",
+    "title": "Bread soup - Nuremberg, Germany - DSC01794.jpg",
+    "author": "Daderot",
+    "source": "https://commons.wikimedia.org/wiki/File:Bread_soup_-_Nuremberg,_Germany_-_DSC01794.jpg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/db/Bread_soup_-_Nuremberg%2C_Germany_-_DSC01794.jpg",
+    "width": 1920,
+    "height": 1280,
+    "file": "marko-2/food.jpg",
+    "sha256": "82ca17abf84a5ffa2a06854a1f66065e9ead7ff0aafc897408415e7f9732c81d",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "city",
+    "title": "Empty road at night.jpg",
+    "author": "AlvaroGzP",
+    "source": "https://commons.wikimedia.org/wiki/File:Empty_road_at_night.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Empty_road_at_night.jpg",
+    "width": 1920,
+    "height": 1440,
+    "file": "marko-2/city.jpg",
+    "sha256": "7449003b9bea59beab89c62ad06dd60e2ceaf643da502a801ebfbd42edc3c6fc",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "coffee",
+    "title": "Latte art in pasadena (Unsplash).jpg",
+    "author": "Tadas Mikuckis tadasmikuckis",
+    "source": "https://commons.wikimedia.org/wiki/File:Latte_art_in_pasadena_(Unsplash).jpg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Latte_art_in_pasadena_%28Unsplash%29.jpg",
+    "width": 1920,
+    "height": 1280,
+    "file": "marko-3/coffee.jpg",
+    "sha256": "373f95188066c54ffcaadd60437f42ad5d05b3789030cf1a1282bc5c0b6eef54",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "landscape",
+    "title": "Mountain lake (Unsplash).jpg",
+    "author": "Aleksandra Boguslawska aleksandraboguslawska",
+    "source": "https://commons.wikimedia.org/wiki/File:Mountain_lake_(Unsplash).jpg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Mountain_lake_%28Unsplash%29.jpg",
+    "width": 1920,
+    "height": 1275,
+    "file": "marko-3/landscape.jpg",
+    "sha256": "4b92a57206dfcfa8ee138781be6c8fb46ef1cc1f03f3f2ebd3ea4679ad0a5b2b",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "food",
+    "title": "Katsudon and miso soup.jpg",
+    "author": "Akahito Yamabe",
+    "source": "https://commons.wikimedia.org/wiki/File:Katsudon_and_miso_soup.jpg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/96/Katsudon_and_miso_soup.jpg",
+    "width": 1920,
+    "height": 1440,
+    "file": "marko-3/food.jpg",
+    "sha256": "a32e13f35e5cb97d55345fd0004e2a753aef537ac922bae708aebf6122325187",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "category": "city",
+    "title": "Alley (125304731).jpeg",
+    "author": "Ruud Peters",
+    "source": "https://commons.wikimedia.org/wiki/File:Alley_(125304731).jpeg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/86/Alley_%28125304731%29.jpeg",
+    "width": 1920,
+    "height": 2876,
+    "file": "marko-3/city.jpg",
+    "sha256": "944720115b3698655dca1969f78bbed8abe4ada72a1c05c9732b4002e125ef53",
+    "modifications": "Portrait 3:4 crop and resample to 1152 × 1536; JPEG conversion.",
+    "type": "externally sourced photograph",
+    "cropCentering": [
+      0.5,
+      0.5
+    ]
+  }
+]

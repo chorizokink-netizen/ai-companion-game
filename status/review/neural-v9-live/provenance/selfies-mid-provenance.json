@@ -1,0 +1,152 @@
+{
+  "generator": "OpenAI ChatGPT image generation",
+  "rights": "OpenAI output ownership under applicable terms, subject to those terms and third-party rights; approved fictional bases are the only image inputs; no stock/source photographs used.",
+  "licenseTerms": [
+    "https://openai.com/policies/eu-terms-of-use/",
+    "https://openai.com/policies/services-agreement/"
+  ],
+  "postProcessing": "Centered 3:4 crop and single Lanczos resize to 1152x1536; JPEG quality 95, 4:4:4. No filter, blur, beauty retouch or synthetic grain added in post.",
+  "baseBranch": "neural-v8-bases",
+  "inputHashes": {
+    "mira-3": "42ab9c86139ed0c51a32beea112b04f0bf4356cd1a42d44f8c17775578aa6034",
+    "marko-1": "b87c9178828a858b0b9bbd19f0c2147e24bbe746f40aff6b3c455e797a3930e5"
+  },
+  "assets": {
+    "mira-3": {
+      "01-kitchen": {
+        "nativeSize": [
+          1086,
+          1448
+        ],
+        "deliverableSize": [
+          1152,
+          1536
+        ],
+        "sha256": "4305c0000dec0b8968fb771b2b4bae90895f5118f6ad3a024deea4895c80bd3f"
+      },
+      "02-balcony": {
+        "nativeSize": [
+          1086,
+          1448
+        ],
+        "deliverableSize": [
+          1152,
+          1536
+        ],
+        "sha256": "7ef871e19a7324ddeea55b07afc4ffa0367bd12d29e5d1c0f443a094bb26c6cf"
+      },
+      "03-street": {
+        "nativeSize": [
+          1086,
+          1448
+        ],
+        "deliverableSize": [
+          1152,
+          1536
+        ],
+        "sha256": "7bb56e87c653465f45b5ccb717c0dbd46f712bcdbd40768323812f02d1ceeee5"
+      },
+      "04-car": {
+        "nativeSize": [
+          1086,
+          1448
+        ],
+        "deliverableSize": [
+          1152,
+          1536
+        ],
+        "sha256": "0cfe61da436365273ffedbac608b9ff8c42db5bbd8bee5a775501df05e1d52bf"
+      },
+      "05-evening": {
+        "nativeSize": [
+          1086,
+          1448
+        ],
+        "deliverableSize": [
+          1152,
+          1536
+        ],
+        "sha256": "fada65d5f623f94f4ed3a162d9d2447269ef5bf912b5e8d0cc65758d0bf5c7a7"
+      },
+      "06-hallway": {
+        "nativeSize": [
+          1086,
+          1448
+        ],
+        "deliverableSize": [
+          1152,
+          1536
+        ],
+        "sha256": "291dc9f8d6496d21952b8979b42e351643ff57df9cc79b93c4d6eff80376e28f"
+      }
+    },
+    "marko-1": {
+      "01-kitchen": {
+        "nativeSize": [
+          1086,
+          1448
+        ],
+        "deliverableSize": [
+          1152,
+          1536
+        ],
+        "sha256": "56c231bab72fe15a70a4b405e83e468adaf51966034f476eec5a91ddb50ce101"
+      },
+      "02-balcony": {
+        "nativeSize": [
+          1086,
+          1448
+        ],
+        "deliverableSize": [
+          1152,
+          1536
+        ],
+        "sha256": "ec4dba50154443233651423720ee2e3b8f4df7538b399cb621d6c3c4bf7c0fd4"
+      },
+      "03-street": {
+        "nativeSize": [
+          1086,
+          1448
+        ],
+        "deliverableSize": [
+          1152,
+          1536
+        ],
+        "sha256": "8cd91f1832c434538a88e2b08751b3d45f6a422cd728588effe09a6ac890cdd4"
+      },
+      "04-car": {
+        "nativeSize": [
+          1086,
+          1448
+        ],
+        "deliverableSize": [
+          1152,
+          1536
+        ],
+        "sha256": "48c393ac036892415b18e8ceafa937b87b16847f9f27fdaae7eb5004005ff219"
+      },
+      "05-evening": {
+        "nativeSize": [
+          1086,
+          1448
+        ],
+        "deliverableSize": [
+          1152,
+          1536
+        ],
+        "sha256": "0853b2d1a04247a8d43efcf150142503ebce1f6f40ac033f25c843f907b28dce"
+      },
+      "06-hallway": {
+        "nativeSize": [
+          1086,
+          1448
+        ],
+        "deliverableSize": [
+          1152,
+          1536
+        ],
+        "sha256": "5e89e4c9e6bcede6b2dc60822a911f1680989022d5566992fadf39b8a7610f6d"
+      }
+    }
+  }
+}
