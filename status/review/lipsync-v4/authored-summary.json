@@ -1,0 +1,94 @@
+{
+  "events": 3480,
+  "matches": 2725,
+  "score": 0.7830459770114943,
+  "changed": 24,
+  "repaired": [
+    [
+      "marko-1",
+      "rich-marko-tired-02",
+      13,
+      16
+    ],
+    [
+      "marko-1",
+      "see-you",
+      2,
+      2
+    ],
+    [
+      "marko-2",
+      "good-night",
+      4,
+      4
+    ],
+    [
+      "marko-2",
+      "of-course",
+      1,
+      1
+    ],
+    [
+      "marko-2",
+      "okay",
+      2,
+      2
+    ],
+    [
+      "marko-2",
+      "rich-marko-joke-02",
+      18,
+      24
+    ],
+    [
+      "marko-2",
+      "rich-marko-joy-02",
+      11,
+      14
+    ],
+    [
+      "marko-2",
+      "rich-marko-relationships-02",
+      18,
+      19
+    ],
+    [
+      "marko-3",
+      "good",
+      2,
+      2
+    ],
+    [
+      "marko-3",
+      "rich-marko-joy-02",
+      13,
+      14
+    ],
+    [
+      "mira-2",
+      "hi",
+      2,
+      2
+    ],
+    [
+      "mira-2",
+      "rich-mira-sleep-01",
+      10,
+      14
+    ],
+    [
+      "mira-2",
+      "together",
+      6,
+      8
+    ],
+    [
+      "mira-3",
+      "good",
+      2,
+      2
+    ]
+  ],
+  "misses": [],
+  "passed": true
+}

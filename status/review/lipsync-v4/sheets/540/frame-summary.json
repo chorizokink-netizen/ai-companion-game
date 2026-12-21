@@ -1,0 +1,1831 @@
+[
+  {
+    "portrait": "marko-1",
+    "clip": "sorry",
+    "kind": "speaking",
+    "frames": 42,
+    "size": [
+      540,
+      960
+    ],
+    "before_sha256": "079cdd2c90d419debb26fb90af40985f2d384983320c154bee23416401d0db29",
+    "after_sha256": "af8a70bc252a5447dc21ceaa9e0bfa05a85272767dac1001cd96c6a02f09ae48",
+    "same_video_bytes": false,
+    "audio_sidecar_sha256": "c058dca23975ee2579269e6bc58ae7d3b12fc3b0d942427a1fe87a3af2c549a0",
+    "duration_s": 1.68,
+    "first_pts_s": 0.0,
+    "last_pts_s": 1.64,
+    "metadata_differences": {},
+    "fixed_mouth_rect_px": [
+      198,
+      292,
+      362,
+      443
+    ],
+    "numeric_flags_review_required": [
+      "outside_scope",
+      "temporal_skin_residual"
+    ],
+    "frames_with_inner_polygons": 0,
+    "sheet_frame_indexes": [
+      2,
+      8,
+      20,
+      33
+    ],
+    "sheet_frame_pts_s": [
+      0.08,
+      0.32,
+      0.8,
+      1.32
+    ],
+    "highest_residual_frame_index": 2,
+    "frame_metric_summaries": {
+      "mouth_mae_luma": {
+        "median": 2.4468,
+        "p95": 3.69692,
+        "max": 3.75942,
+        "min": 2.11439
+      },
+      "outside_mae_luma": {
+        "median": 1.96344,
+        "p95": 2.72775,
+        "max": 2.86375,
+        "min": 1.67352
+      },
+      "outside_pct_delta_gt12": {
+        "median": 1.22499,
+        "p95": 2.81355,
+        "max": 3.1193,
+        "min": 0.86096
+      },
+      "skin_ring_mae_luma": {
+        "median": 2.27187,
+        "p95": 3.38677,
+        "max": 3.64262,
+        "min": 1.96065
+      },
+      "skin_ring_pct_delta_gt10": {
+        "median": 2.05341,
+        "p95": 6.09298,
+        "max": 6.73383,
+        "min": 1.20987
+      },
+      "mouth_luma_delta": {
+        "median": -0.07093,
+        "p95": 0.36161,
+        "max": 0.65242,
+        "min": -0.37871
+      },
+      "mouth_edge_rms_before": {
+        "median": 1.40436,
+        "p95": 1.52364,
+        "max": 1.69112,
+        "min": 1.26927
+      },
+      "mouth_edge_rms_after": {
+        "median": 1.40497,
+        "p95": 1.54988,
+        "max": 1.56972,
+        "min": 1.2428
+      },
+      "mouth_edge_to_skin_before": {
+        "median": 0.87503,
+        "p95": 0.92961,
+        "max": 0.99969,
+        "min": 0.74573
+      },
+      "mouth_edge_to_skin_after": {
+        "median": 0.87376,
+        "p95": 0.91415,
+        "max": 0.93791,
+        "min": 0.74632
+      },
+      "mouth_dark_delta_pp": {
+        "median": -0.09288,
+        "p95": 0.03554,
+        "max": 0.06865,
+        "min": -0.29478
+      },
+      "mouth_bright_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_residual_flicker": {
+        "median": 1.50346,
+        "p95": 2.61714,
+        "max": 3.10346,
+        "min": 0.0
+      },
+      "skin_residual_flicker": {
+        "median": 0.90811,
+        "p95": 1.95866,
+        "max": 2.08607,
+        "min": 0.0
+      },
+      "new_strong_mouth_edges_pct": {
+        "median": 0.04038,
+        "p95": 0.08884,
+        "max": 0.10903,
+        "min": 0.01211
+      },
+      "outside_rgb_channel_mae": {
+        "median": 2.51022,
+        "p95": 3.25217,
+        "max": 3.37802,
+        "min": 2.13524
+      },
+      "mouth_color_chroma_change": {
+        "median": 2.65429,
+        "p95": 3.08615,
+        "max": 3.19621,
+        "min": 2.27532
+      }
+    },
+    "optional_all_frame_strip_pages": [
+      "frames-01.webp",
+      "frames-02.webp",
+      "frames-03.webp"
+    ]
+  },
+  {
+    "portrait": "marko-1",
+    "clip": "listen",
+    "kind": "silent",
+    "frames": 170,
+    "size": [
+      540,
+      960
+    ],
+    "before_sha256": "77648376415ace02049a6123deba4c5c8f2fe31fe029f61f2c3c89663ed1497d",
+    "after_sha256": "77648376415ace02049a6123deba4c5c8f2fe31fe029f61f2c3c89663ed1497d",
+    "same_video_bytes": true,
+    "audio_sidecar_sha256": null,
+    "duration_s": 6.8,
+    "first_pts_s": 0.0,
+    "last_pts_s": 6.76,
+    "metadata_differences": {},
+    "fixed_mouth_rect_px": [
+      198,
+      292,
+      362,
+      443
+    ],
+    "numeric_flags_review_required": [],
+    "frames_with_inner_polygons": 0,
+    "sheet_frame_indexes": [
+      0,
+      34,
+      84,
+      135
+    ],
+    "sheet_frame_pts_s": [
+      0.0,
+      1.36,
+      3.36,
+      5.4
+    ],
+    "highest_residual_frame_index": 0,
+    "frame_metric_summaries": {
+      "mouth_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_pct_delta_gt12": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_ring_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_ring_pct_delta_gt10": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_luma_delta": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_edge_rms_before": {
+        "median": 2.03963,
+        "p95": 2.35621,
+        "max": 2.37148,
+        "min": 1.52472
+      },
+      "mouth_edge_rms_after": {
+        "median": 2.03963,
+        "p95": 2.35621,
+        "max": 2.37148,
+        "min": 1.52472
+      },
+      "mouth_edge_to_skin_before": {
+        "median": 0.8403,
+        "p95": 0.90717,
+        "max": 0.97707,
+        "min": 0.71852
+      },
+      "mouth_edge_to_skin_after": {
+        "median": 0.8403,
+        "p95": 0.90717,
+        "max": 0.97707,
+        "min": 0.71852
+      },
+      "mouth_dark_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_bright_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_residual_flicker": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_residual_flicker": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "new_strong_mouth_edges_pct": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_rgb_channel_mae": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_color_chroma_change": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      }
+    },
+    "optional_all_frame_strip_pages": [
+      "frames-01.webp",
+      "frames-02.webp",
+      "frames-03.webp",
+      "frames-04.webp",
+      "frames-05.webp",
+      "frames-06.webp",
+      "frames-07.webp",
+      "frames-08.webp",
+      "frames-09.webp"
+    ]
+  },
+  {
+    "portrait": "marko-2",
+    "clip": "rich-marko-joke-01",
+    "kind": "speaking",
+    "frames": 199,
+    "size": [
+      540,
+      960
+    ],
+    "before_sha256": "48a1dda56b2ddfd165f354a3df90524a2294bab9b185a839c2f1171bef5d3778",
+    "after_sha256": "b74667e4fb7a172e030f8d0ff35609e2a9d48ee401f028bb12f8f623e6a26342",
+    "same_video_bytes": false,
+    "audio_sidecar_sha256": "1a9c8c3ea9d09cf5776e6f6fe32776b7175630d2fd59b735189585924062067d",
+    "duration_s": 7.96,
+    "first_pts_s": 0.0,
+    "last_pts_s": 7.92,
+    "metadata_differences": {},
+    "fixed_mouth_rect_px": [
+      196,
+      292,
+      358,
+      443
+    ],
+    "numeric_flags_review_required": [
+      "outside_scope"
+    ],
+    "frames_with_inner_polygons": 0,
+    "sheet_frame_indexes": [
+      2,
+      40,
+      99,
+      158
+    ],
+    "sheet_frame_pts_s": [
+      0.08,
+      1.6,
+      3.96,
+      6.32
+    ],
+    "highest_residual_frame_index": 2,
+    "frame_metric_summaries": {
+      "mouth_mae_luma": {
+        "median": 1.7196,
+        "p95": 2.21588,
+        "max": 2.84537,
+        "min": 1.47523
+      },
+      "outside_mae_luma": {
+        "median": 1.62018,
+        "p95": 2.1466,
+        "max": 2.58307,
+        "min": 1.51229
+      },
+      "outside_pct_delta_gt12": {
+        "median": 0.28809,
+        "p95": 1.22823,
+        "max": 2.04256,
+        "min": 0.18241
+      },
+      "skin_ring_mae_luma": {
+        "median": 1.72431,
+        "p95": 2.35547,
+        "max": 3.11856,
+        "min": 1.56253
+      },
+      "skin_ring_pct_delta_gt10": {
+        "median": 0.52815,
+        "p95": 1.72497,
+        "max": 4.34151,
+        "min": 0.22289
+      },
+      "mouth_luma_delta": {
+        "median": 0.08357,
+        "p95": 0.37569,
+        "max": 0.70445,
+        "min": -0.2076
+      },
+      "mouth_edge_rms_before": {
+        "median": 1.42176,
+        "p95": 1.50825,
+        "max": 1.57845,
+        "min": 1.14204
+      },
+      "mouth_edge_rms_after": {
+        "median": 1.40814,
+        "p95": 1.50185,
+        "max": 1.59156,
+        "min": 1.12276
+      },
+      "mouth_edge_to_skin_before": {
+        "median": 0.75436,
+        "p95": 0.85014,
+        "max": 0.8827,
+        "min": 0.66896
+      },
+      "mouth_edge_to_skin_after": {
+        "median": 0.76774,
+        "p95": 0.83678,
+        "max": 0.92304,
+        "min": 0.68985
+      },
+      "mouth_dark_delta_pp": {
+        "median": 0.0,
+        "p95": 0.05355,
+        "max": 0.11038,
+        "min": -0.21257
+      },
+      "mouth_bright_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_residual_flicker": {
+        "median": 1.01369,
+        "p95": 1.74423,
+        "max": 2.73506,
+        "min": 0.0
+      },
+      "skin_residual_flicker": {
+        "median": 0.59717,
+        "p95": 1.31475,
+        "max": 2.67702,
+        "min": 0.0
+      },
+      "new_strong_mouth_edges_pct": {
+        "median": 0.01226,
+        "p95": 0.03311,
+        "max": 0.04906,
+        "min": 0.0
+      },
+      "outside_rgb_channel_mae": {
+        "median": 1.84757,
+        "p95": 2.45446,
+        "max": 2.87009,
+        "min": 1.73186
+      },
+      "mouth_color_chroma_change": {
+        "median": 1.91628,
+        "p95": 2.41648,
+        "max": 2.86027,
+        "min": 1.74628
+      }
+    },
+    "optional_all_frame_strip_pages": [
+      "frames-01.webp",
+      "frames-02.webp",
+      "frames-03.webp",
+      "frames-04.webp",
+      "frames-05.webp",
+      "frames-06.webp",
+      "frames-07.webp",
+      "frames-08.webp",
+      "frames-09.webp",
+      "frames-10.webp"
+    ]
+  },
+  {
+    "portrait": "marko-2",
+    "clip": "listen",
+    "kind": "silent",
+    "frames": 96,
+    "size": [
+      540,
+      960
+    ],
+    "before_sha256": "c81edc76f19e1018204cb45d240e73df855f8470099d215b7a2b99bef372fd72",
+    "after_sha256": "c81edc76f19e1018204cb45d240e73df855f8470099d215b7a2b99bef372fd72",
+    "same_video_bytes": true,
+    "audio_sidecar_sha256": null,
+    "duration_s": 3.84,
+    "first_pts_s": 0.0,
+    "last_pts_s": 3.8,
+    "metadata_differences": {},
+    "fixed_mouth_rect_px": [
+      196,
+      292,
+      358,
+      443
+    ],
+    "numeric_flags_review_required": [],
+    "frames_with_inner_polygons": 0,
+    "sheet_frame_indexes": [
+      0,
+      19,
+      48,
+      76
+    ],
+    "sheet_frame_pts_s": [
+      0.0,
+      0.76,
+      1.92,
+      3.04
+    ],
+    "highest_residual_frame_index": 0,
+    "frame_metric_summaries": {
+      "mouth_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_pct_delta_gt12": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_ring_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_ring_pct_delta_gt10": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_luma_delta": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_edge_rms_before": {
+        "median": 1.79002,
+        "p95": 1.88488,
+        "max": 1.91802,
+        "min": 1.43155
+      },
+      "mouth_edge_rms_after": {
+        "median": 1.79002,
+        "p95": 1.88488,
+        "max": 1.91802,
+        "min": 1.43155
+      },
+      "mouth_edge_to_skin_before": {
+        "median": 0.75472,
+        "p95": 0.77747,
+        "max": 0.7903,
+        "min": 0.66142
+      },
+      "mouth_edge_to_skin_after": {
+        "median": 0.75472,
+        "p95": 0.77747,
+        "max": 0.7903,
+        "min": 0.66142
+      },
+      "mouth_dark_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_bright_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_residual_flicker": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_residual_flicker": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "new_strong_mouth_edges_pct": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_rgb_channel_mae": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_color_chroma_change": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      }
+    },
+    "optional_all_frame_strip_pages": [
+      "frames-01.webp",
+      "frames-02.webp",
+      "frames-03.webp",
+      "frames-04.webp",
+      "frames-05.webp"
+    ]
+  },
+  {
+    "portrait": "marko-3",
+    "clip": "intro-day",
+    "kind": "speaking",
+    "frames": 109,
+    "size": [
+      540,
+      960
+    ],
+    "before_sha256": "aef1cb6f807e1966903968a471f97caef4452a22a54d6db72f5324d2bacc73b1",
+    "after_sha256": "9b008d9573edca615a787a7a743edf6f9c9d83ffcb7c8baa37ebf06a8129d4a6",
+    "same_video_bytes": false,
+    "audio_sidecar_sha256": "1ebf49d2645518d0c0bc41086b7361bea330f02e9d4e3b4bb66d2102729e4bbc",
+    "duration_s": 4.36,
+    "first_pts_s": 0.0,
+    "last_pts_s": 4.32,
+    "metadata_differences": {},
+    "fixed_mouth_rect_px": [
+      194,
+      284,
+      356,
+      436
+    ],
+    "numeric_flags_review_required": [
+      "outside_scope"
+    ],
+    "frames_with_inner_polygons": 0,
+    "sheet_frame_indexes": [
+      2,
+      22,
+      54,
+      86
+    ],
+    "sheet_frame_pts_s": [
+      0.08,
+      0.88,
+      2.16,
+      3.44
+    ],
+    "highest_residual_frame_index": 2,
+    "frame_metric_summaries": {
+      "mouth_mae_luma": {
+        "median": 1.70901,
+        "p95": 2.69355,
+        "max": 3.06308,
+        "min": 1.54336
+      },
+      "outside_mae_luma": {
+        "median": 1.22475,
+        "p95": 2.06679,
+        "max": 2.27678,
+        "min": 1.11906
+      },
+      "outside_pct_delta_gt12": {
+        "median": 0.26044,
+        "p95": 1.36029,
+        "max": 1.65237,
+        "min": 0.15614
+      },
+      "skin_ring_mae_luma": {
+        "median": 1.58778,
+        "p95": 2.77595,
+        "max": 3.22298,
+        "min": 1.42746
+      },
+      "skin_ring_pct_delta_gt10": {
+        "median": 0.60881,
+        "p95": 4.23174,
+        "max": 6.523,
+        "min": 0.28508
+      },
+      "mouth_luma_delta": {
+        "median": 0.08473,
+        "p95": 0.25259,
+        "max": 0.31567,
+        "min": -0.19822
+      },
+      "mouth_edge_rms_before": {
+        "median": 1.50271,
+        "p95": 1.66458,
+        "max": 1.72344,
+        "min": 1.20182
+      },
+      "mouth_edge_rms_after": {
+        "median": 1.49568,
+        "p95": 1.62377,
+        "max": 1.65723,
+        "min": 1.24814
+      },
+      "mouth_edge_to_skin_before": {
+        "median": 0.79606,
+        "p95": 0.86844,
+        "max": 0.89558,
+        "min": 0.70939
+      },
+      "mouth_edge_to_skin_after": {
+        "median": 0.79236,
+        "p95": 0.85833,
+        "max": 0.86904,
+        "min": 0.68949
+      },
+      "mouth_dark_delta_pp": {
+        "median": 0.0,
+        "p95": 0.01218,
+        "max": 0.04873,
+        "min": -0.04467
+      },
+      "mouth_bright_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_residual_flicker": {
+        "median": 0.97863,
+        "p95": 1.63748,
+        "max": 2.30795,
+        "min": 0.0
+      },
+      "skin_residual_flicker": {
+        "median": 0.55588,
+        "p95": 1.37175,
+        "max": 1.90929,
+        "min": 0.0
+      },
+      "new_strong_mouth_edges_pct": {
+        "median": 0.02437,
+        "p95": 0.08772,
+        "max": 0.10559,
+        "min": 0.00812
+      },
+      "outside_rgb_channel_mae": {
+        "median": 1.48451,
+        "p95": 2.45432,
+        "max": 2.63733,
+        "min": 1.3726
+      },
+      "mouth_color_chroma_change": {
+        "median": 1.88243,
+        "p95": 2.48118,
+        "max": 2.51982,
+        "min": 1.67383
+      }
+    },
+    "optional_all_frame_strip_pages": [
+      "frames-01.webp",
+      "frames-02.webp",
+      "frames-03.webp",
+      "frames-04.webp",
+      "frames-05.webp",
+      "frames-06.webp"
+    ]
+  },
+  {
+    "portrait": "marko-3",
+    "clip": "listen",
+    "kind": "silent",
+    "frames": 96,
+    "size": [
+      540,
+      960
+    ],
+    "before_sha256": "180a8350b741a4bdacf225065291e2c8d594da2ceca664ef53dee36dd53588e3",
+    "after_sha256": "180a8350b741a4bdacf225065291e2c8d594da2ceca664ef53dee36dd53588e3",
+    "same_video_bytes": true,
+    "audio_sidecar_sha256": null,
+    "duration_s": 3.84,
+    "first_pts_s": 0.0,
+    "last_pts_s": 3.8,
+    "metadata_differences": {},
+    "fixed_mouth_rect_px": [
+      194,
+      284,
+      356,
+      436
+    ],
+    "numeric_flags_review_required": [],
+    "frames_with_inner_polygons": 0,
+    "sheet_frame_indexes": [
+      0,
+      19,
+      48,
+      76
+    ],
+    "sheet_frame_pts_s": [
+      0.0,
+      0.76,
+      1.92,
+      3.04
+    ],
+    "highest_residual_frame_index": 0,
+    "frame_metric_summaries": {
+      "mouth_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_pct_delta_gt12": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_ring_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_ring_pct_delta_gt10": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_luma_delta": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_edge_rms_before": {
+        "median": 1.80362,
+        "p95": 1.92913,
+        "max": 1.98497,
+        "min": 1.44995
+      },
+      "mouth_edge_rms_after": {
+        "median": 1.80362,
+        "p95": 1.92913,
+        "max": 1.98497,
+        "min": 1.44995
+      },
+      "mouth_edge_to_skin_before": {
+        "median": 0.78876,
+        "p95": 0.83659,
+        "max": 0.86113,
+        "min": 0.62828
+      },
+      "mouth_edge_to_skin_after": {
+        "median": 0.78876,
+        "p95": 0.83659,
+        "max": 0.86113,
+        "min": 0.62828
+      },
+      "mouth_dark_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_bright_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_residual_flicker": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_residual_flicker": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "new_strong_mouth_edges_pct": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_rgb_channel_mae": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_color_chroma_change": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      }
+    },
+    "optional_all_frame_strip_pages": [
+      "frames-01.webp",
+      "frames-02.webp",
+      "frames-03.webp",
+      "frames-04.webp",
+      "frames-05.webp"
+    ]
+  },
+  {
+    "portrait": "mira-1",
+    "clip": "rich-mira-persona-02",
+    "kind": "speaking",
+    "frames": 128,
+    "size": [
+      540,
+      960
+    ],
+    "before_sha256": "618e2ec7181274b0f63b5bcf7b806d6e3e0402916eb8cdd5db1ad0d7233a0af6",
+    "after_sha256": "46698bf4d251adecacfce5994e246b4661b007ec2d0f55d50c0636fa78e00993",
+    "same_video_bytes": false,
+    "audio_sidecar_sha256": "5d9d88077a26df410edde8e27e243ea3ce9ce255ad6c96e3199fba97d7c7471f",
+    "duration_s": 5.12,
+    "first_pts_s": 0.0,
+    "last_pts_s": 5.08,
+    "metadata_differences": {},
+    "fixed_mouth_rect_px": [
+      198,
+      295,
+      360,
+      436
+    ],
+    "numeric_flags_review_required": [
+      "outside_scope"
+    ],
+    "frames_with_inner_polygons": 0,
+    "sheet_frame_indexes": [
+      2,
+      25,
+      64,
+      102
+    ],
+    "sheet_frame_pts_s": [
+      0.08,
+      1.0,
+      2.56,
+      4.08
+    ],
+    "highest_residual_frame_index": 2,
+    "frame_metric_summaries": {
+      "mouth_mae_luma": {
+        "median": 1.2965,
+        "p95": 1.92701,
+        "max": 2.16242,
+        "min": 1.1181
+      },
+      "outside_mae_luma": {
+        "median": 1.37108,
+        "p95": 1.85126,
+        "max": 1.95673,
+        "min": 1.28765
+      },
+      "outside_pct_delta_gt12": {
+        "median": 0.14065,
+        "p95": 0.8482,
+        "max": 1.13367,
+        "min": 0.05832
+      },
+      "skin_ring_mae_luma": {
+        "median": 1.09178,
+        "p95": 1.48976,
+        "max": 1.71297,
+        "min": 1.01239
+      },
+      "skin_ring_pct_delta_gt10": {
+        "median": 0.02991,
+        "p95": 0.29714,
+        "max": 0.53844,
+        "min": 0.0
+      },
+      "mouth_luma_delta": {
+        "median": 0.05941,
+        "p95": 0.3024,
+        "max": 0.48059,
+        "min": -0.22931
+      },
+      "mouth_edge_rms_before": {
+        "median": 1.21333,
+        "p95": 1.37291,
+        "max": 1.47897,
+        "min": 0.93964
+      },
+      "mouth_edge_rms_after": {
+        "median": 1.21103,
+        "p95": 1.41288,
+        "max": 1.61187,
+        "min": 0.97189
+      },
+      "mouth_edge_to_skin_before": {
+        "median": 1.50463,
+        "p95": 1.69797,
+        "max": 1.88374,
+        "min": 1.31546
+      },
+      "mouth_edge_to_skin_after": {
+        "median": 1.50593,
+        "p95": 1.73036,
+        "max": 1.92598,
+        "min": 1.32774
+      },
+      "mouth_dark_delta_pp": {
+        "median": -0.02627,
+        "p95": 0.05976,
+        "max": 0.10945,
+        "min": -0.17074
+      },
+      "mouth_bright_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_residual_flicker": {
+        "median": 0.77988,
+        "p95": 1.49778,
+        "max": 2.10775,
+        "min": 0.0
+      },
+      "skin_residual_flicker": {
+        "median": 0.33523,
+        "p95": 0.94688,
+        "max": 1.65549,
+        "min": 0.0
+      },
+      "new_strong_mouth_edges_pct": {
+        "median": 0.00876,
+        "p95": 0.0394,
+        "max": 0.07442,
+        "min": 0.0
+      },
+      "outside_rgb_channel_mae": {
+        "median": 1.60724,
+        "p95": 2.17862,
+        "max": 2.28093,
+        "min": 1.51352
+      },
+      "mouth_color_chroma_change": {
+        "median": 1.65113,
+        "p95": 2.45928,
+        "max": 2.69029,
+        "min": 1.42398
+      }
+    },
+    "optional_all_frame_strip_pages": [
+      "frames-01.webp",
+      "frames-02.webp",
+      "frames-03.webp",
+      "frames-04.webp",
+      "frames-05.webp",
+      "frames-06.webp",
+      "frames-07.webp"
+    ]
+  },
+  {
+    "portrait": "mira-1",
+    "clip": "listen",
+    "kind": "silent",
+    "frames": 170,
+    "size": [
+      540,
+      960
+    ],
+    "before_sha256": "d375ff6a859ece3232c7f89ae421eda43ae358952707dcff7f7423c5381ce515",
+    "after_sha256": "d375ff6a859ece3232c7f89ae421eda43ae358952707dcff7f7423c5381ce515",
+    "same_video_bytes": true,
+    "audio_sidecar_sha256": null,
+    "duration_s": 6.8,
+    "first_pts_s": 0.0,
+    "last_pts_s": 6.76,
+    "metadata_differences": {},
+    "fixed_mouth_rect_px": [
+      198,
+      295,
+      360,
+      436
+    ],
+    "numeric_flags_review_required": [],
+    "frames_with_inner_polygons": 0,
+    "sheet_frame_indexes": [
+      0,
+      34,
+      84,
+      135
+    ],
+    "sheet_frame_pts_s": [
+      0.0,
+      1.36,
+      3.36,
+      5.4
+    ],
+    "highest_residual_frame_index": 0,
+    "frame_metric_summaries": {
+      "mouth_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_pct_delta_gt12": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_ring_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_ring_pct_delta_gt10": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_luma_delta": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_edge_rms_before": {
+        "median": 1.31593,
+        "p95": 1.41841,
+        "max": 1.42054,
+        "min": 1.13995
+      },
+      "mouth_edge_rms_after": {
+        "median": 1.31593,
+        "p95": 1.41841,
+        "max": 1.42054,
+        "min": 1.13995
+      },
+      "mouth_edge_to_skin_before": {
+        "median": 0.93913,
+        "p95": 1.10441,
+        "max": 1.28895,
+        "min": 0.86683
+      },
+      "mouth_edge_to_skin_after": {
+        "median": 0.93913,
+        "p95": 1.10441,
+        "max": 1.28895,
+        "min": 0.86683
+      },
+      "mouth_dark_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_bright_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_residual_flicker": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_residual_flicker": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "new_strong_mouth_edges_pct": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_rgb_channel_mae": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_color_chroma_change": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      }
+    },
+    "optional_all_frame_strip_pages": [
+      "frames-01.webp",
+      "frames-02.webp",
+      "frames-03.webp",
+      "frames-04.webp",
+      "frames-05.webp",
+      "frames-06.webp",
+      "frames-07.webp",
+      "frames-08.webp",
+      "frames-09.webp"
+    ]
+  },
+  {
+    "portrait": "mira-2",
+    "clip": "rich-mira-clarify-01",
+    "kind": "speaking",
+    "frames": 107,
+    "size": [
+      540,
+      960
+    ],
+    "before_sha256": "464f8614025b42c08cd2d051910cfbef29cb2fd2437e9930d639cc6c0efd4766",
+    "after_sha256": "2d2060a6cf4974bb72e5baedb325c91cf33b5d11b06a7543376fd255afef5b6e",
+    "same_video_bytes": false,
+    "audio_sidecar_sha256": "71c755999fd5e0b98571117e191514c6cda181027a3c9af2ba4a130a3fd10841",
+    "duration_s": 4.28,
+    "first_pts_s": 0.0,
+    "last_pts_s": 4.24,
+    "metadata_differences": {},
+    "fixed_mouth_rect_px": [
+      198,
+      284,
+      362,
+      425
+    ],
+    "numeric_flags_review_required": [
+      "outside_scope"
+    ],
+    "frames_with_inner_polygons": 0,
+    "sheet_frame_indexes": [
+      2,
+      21,
+      53,
+      85
+    ],
+    "sheet_frame_pts_s": [
+      0.08,
+      0.84,
+      2.12,
+      3.4
+    ],
+    "highest_residual_frame_index": 2,
+    "frame_metric_summaries": {
+      "mouth_mae_luma": {
+        "median": 1.54557,
+        "p95": 2.46226,
+        "max": 2.71143,
+        "min": 1.34806
+      },
+      "outside_mae_luma": {
+        "median": 1.568,
+        "p95": 2.36421,
+        "max": 2.61623,
+        "min": 1.45573
+      },
+      "outside_pct_delta_gt12": {
+        "median": 0.36707,
+        "p95": 2.06027,
+        "max": 2.48286,
+        "min": 0.23219
+      },
+      "skin_ring_mae_luma": {
+        "median": 1.31098,
+        "p95": 2.0103,
+        "max": 2.25225,
+        "min": 1.19067
+      },
+      "skin_ring_pct_delta_gt10": {
+        "median": 0.0843,
+        "p95": 1.04284,
+        "max": 1.43806,
+        "min": 0.00496
+      },
+      "mouth_luma_delta": {
+        "median": 0.07022,
+        "p95": 0.37404,
+        "max": 0.56543,
+        "min": -0.28637
+      },
+      "mouth_edge_rms_before": {
+        "median": 1.30576,
+        "p95": 1.47963,
+        "max": 1.62982,
+        "min": 1.02389
+      },
+      "mouth_edge_rms_after": {
+        "median": 1.34028,
+        "p95": 1.56091,
+        "max": 1.72916,
+        "min": 1.09275
+      },
+      "mouth_edge_to_skin_before": {
+        "median": 1.31921,
+        "p95": 1.4949,
+        "max": 1.56941,
+        "min": 1.07729
+      },
+      "mouth_edge_to_skin_after": {
+        "median": 1.39518,
+        "p95": 1.60857,
+        "max": 1.72232,
+        "min": 1.12121
+      },
+      "mouth_dark_delta_pp": {
+        "median": -0.00865,
+        "p95": 0.08087,
+        "max": 0.24217,
+        "min": -0.28109
+      },
+      "mouth_bright_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_residual_flicker": {
+        "median": 1.11942,
+        "p95": 1.93717,
+        "max": 2.53044,
+        "min": 0.0
+      },
+      "skin_residual_flicker": {
+        "median": 0.5603,
+        "p95": 1.31165,
+        "max": 1.75162,
+        "min": 0.0
+      },
+      "new_strong_mouth_edges_pct": {
+        "median": 0.02595,
+        "p95": 0.08217,
+        "max": 0.14271,
+        "min": 0.0
+      },
+      "outside_rgb_channel_mae": {
+        "median": 1.90029,
+        "p95": 2.82692,
+        "max": 3.07251,
+        "min": 1.76641
+      },
+      "mouth_color_chroma_change": {
+        "median": 1.76795,
+        "p95": 2.49033,
+        "max": 2.65359,
+        "min": 1.54186
+      }
+    },
+    "optional_all_frame_strip_pages": [
+      "frames-01.webp",
+      "frames-02.webp",
+      "frames-03.webp",
+      "frames-04.webp",
+      "frames-05.webp",
+      "frames-06.webp"
+    ]
+  },
+  {
+    "portrait": "mira-2",
+    "clip": "listen",
+    "kind": "silent",
+    "frames": 96,
+    "size": [
+      540,
+      960
+    ],
+    "before_sha256": "220d3df6fe28e5c33585edd2e707218a50d69b2c4dfcc102d1f4147940c2fab5",
+    "after_sha256": "220d3df6fe28e5c33585edd2e707218a50d69b2c4dfcc102d1f4147940c2fab5",
+    "same_video_bytes": true,
+    "audio_sidecar_sha256": null,
+    "duration_s": 3.84,
+    "first_pts_s": 0.0,
+    "last_pts_s": 3.8,
+    "metadata_differences": {},
+    "fixed_mouth_rect_px": [
+      198,
+      284,
+      362,
+      425
+    ],
+    "numeric_flags_review_required": [],
+    "frames_with_inner_polygons": 0,
+    "sheet_frame_indexes": [
+      0,
+      19,
+      48,
+      76
+    ],
+    "sheet_frame_pts_s": [
+      0.0,
+      0.76,
+      1.92,
+      3.04
+    ],
+    "highest_residual_frame_index": 0,
+    "frame_metric_summaries": {
+      "mouth_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_pct_delta_gt12": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_ring_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_ring_pct_delta_gt10": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_luma_delta": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_edge_rms_before": {
+        "median": 1.32573,
+        "p95": 1.4721,
+        "max": 1.56911,
+        "min": 1.05598
+      },
+      "mouth_edge_rms_after": {
+        "median": 1.32573,
+        "p95": 1.4721,
+        "max": 1.56911,
+        "min": 1.05598
+      },
+      "mouth_edge_to_skin_before": {
+        "median": 1.24719,
+        "p95": 1.36416,
+        "max": 1.38612,
+        "min": 1.07421
+      },
+      "mouth_edge_to_skin_after": {
+        "median": 1.24719,
+        "p95": 1.36416,
+        "max": 1.38612,
+        "min": 1.07421
+      },
+      "mouth_dark_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_bright_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_residual_flicker": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_residual_flicker": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "new_strong_mouth_edges_pct": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_rgb_channel_mae": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_color_chroma_change": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      }
+    },
+    "optional_all_frame_strip_pages": [
+      "frames-01.webp",
+      "frames-02.webp",
+      "frames-03.webp",
+      "frames-04.webp",
+      "frames-05.webp"
+    ]
+  },
+  {
+    "portrait": "mira-3",
+    "clip": "rich-mira-joy-01",
+    "kind": "speaking",
+    "frames": 117,
+    "size": [
+      540,
+      960
+    ],
+    "before_sha256": "49d36a7a4672a486074069fde3a90f505b0ae1509a2c4f79ad1c8984ff46324d",
+    "after_sha256": "956ad84d30312434f6cfc7e602223ffa584981d2cfee86bd94039ea557d70cf4",
+    "same_video_bytes": false,
+    "audio_sidecar_sha256": "87e040618618ffd0051e8a3a24b2c03559d69959809fde20109656ca4fda4535",
+    "duration_s": 4.68,
+    "first_pts_s": 0.0,
+    "last_pts_s": 4.64,
+    "metadata_differences": {},
+    "fixed_mouth_rect_px": [
+      189,
+      281,
+      360,
+      423
+    ],
+    "numeric_flags_review_required": [
+      "outside_scope"
+    ],
+    "frames_with_inner_polygons": 0,
+    "sheet_frame_indexes": [
+      2,
+      23,
+      58,
+      93
+    ],
+    "sheet_frame_pts_s": [
+      0.08,
+      0.92,
+      2.32,
+      3.72
+    ],
+    "highest_residual_frame_index": 2,
+    "frame_metric_summaries": {
+      "mouth_mae_luma": {
+        "median": 1.441,
+        "p95": 2.29738,
+        "max": 2.58419,
+        "min": 1.24322
+      },
+      "outside_mae_luma": {
+        "median": 1.23077,
+        "p95": 1.96252,
+        "max": 2.16837,
+        "min": 1.13183
+      },
+      "outside_pct_delta_gt12": {
+        "median": 0.0846,
+        "p95": 0.71566,
+        "max": 0.92427,
+        "min": 0.05221
+      },
+      "skin_ring_mae_luma": {
+        "median": 1.13102,
+        "p95": 1.7426,
+        "max": 1.92971,
+        "min": 1.03093
+      },
+      "skin_ring_pct_delta_gt10": {
+        "median": 0.00485,
+        "p95": 0.29512,
+        "max": 0.58247,
+        "min": 0.0
+      },
+      "mouth_luma_delta": {
+        "median": 0.05069,
+        "p95": 0.25003,
+        "max": 0.40685,
+        "min": -0.25271
+      },
+      "mouth_edge_rms_before": {
+        "median": 1.32296,
+        "p95": 1.50406,
+        "max": 1.63053,
+        "min": 1.14724
+      },
+      "mouth_edge_rms_after": {
+        "median": 1.31774,
+        "p95": 1.53521,
+        "max": 1.64416,
+        "min": 1.06834
+      },
+      "mouth_edge_to_skin_before": {
+        "median": 1.88695,
+        "p95": 2.20252,
+        "max": 2.50435,
+        "min": 1.62152
+      },
+      "mouth_edge_to_skin_after": {
+        "median": 1.91262,
+        "p95": 2.30712,
+        "max": 2.56038,
+        "min": 1.60433
+      },
+      "mouth_dark_delta_pp": {
+        "median": -0.03706,
+        "p95": 0.22733,
+        "max": 0.39947,
+        "min": -0.25945
+      },
+      "mouth_bright_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_residual_flicker": {
+        "median": 0.86355,
+        "p95": 1.45763,
+        "max": 2.40831,
+        "min": 0.0
+      },
+      "skin_residual_flicker": {
+        "median": 0.34702,
+        "p95": 1.0104,
+        "max": 1.50641,
+        "min": 0.0
+      },
+      "new_strong_mouth_edges_pct": {
+        "median": 0.02059,
+        "p95": 0.06177,
+        "max": 0.09472,
+        "min": 0.0
+      },
+      "outside_rgb_channel_mae": {
+        "median": 1.54624,
+        "p95": 2.32704,
+        "max": 2.50501,
+        "min": 1.42232
+      },
+      "mouth_color_chroma_change": {
+        "median": 1.64017,
+        "p95": 2.56544,
+        "max": 2.76429,
+        "min": 1.51882
+      }
+    },
+    "optional_all_frame_strip_pages": [
+      "frames-01.webp",
+      "frames-02.webp",
+      "frames-03.webp",
+      "frames-04.webp",
+      "frames-05.webp",
+      "frames-06.webp"
+    ]
+  },
+  {
+    "portrait": "mira-3",
+    "clip": "listen",
+    "kind": "silent",
+    "frames": 96,
+    "size": [
+      540,
+      960
+    ],
+    "before_sha256": "34f2906b4f0a0b8efbdc3052cf3548b387e98b78c00b52383e971f60c835b502",
+    "after_sha256": "34f2906b4f0a0b8efbdc3052cf3548b387e98b78c00b52383e971f60c835b502",
+    "same_video_bytes": true,
+    "audio_sidecar_sha256": null,
+    "duration_s": 3.84,
+    "first_pts_s": 0.0,
+    "last_pts_s": 3.8,
+    "metadata_differences": {},
+    "fixed_mouth_rect_px": [
+      189,
+      281,
+      360,
+      423
+    ],
+    "numeric_flags_review_required": [],
+    "frames_with_inner_polygons": 0,
+    "sheet_frame_indexes": [
+      0,
+      19,
+      48,
+      76
+    ],
+    "sheet_frame_pts_s": [
+      0.0,
+      0.76,
+      1.92,
+      3.04
+    ],
+    "highest_residual_frame_index": 0,
+    "frame_metric_summaries": {
+      "mouth_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_pct_delta_gt12": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_ring_mae_luma": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_ring_pct_delta_gt10": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_luma_delta": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_edge_rms_before": {
+        "median": 1.30666,
+        "p95": 1.41973,
+        "max": 1.5147,
+        "min": 1.01492
+      },
+      "mouth_edge_rms_after": {
+        "median": 1.30666,
+        "p95": 1.41973,
+        "max": 1.5147,
+        "min": 1.01492
+      },
+      "mouth_edge_to_skin_before": {
+        "median": 2.19625,
+        "p95": 2.39119,
+        "max": 2.68147,
+        "min": 1.97873
+      },
+      "mouth_edge_to_skin_after": {
+        "median": 2.19625,
+        "p95": 2.39119,
+        "max": 2.68147,
+        "min": 1.97873
+      },
+      "mouth_dark_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_bright_delta_pp": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_residual_flicker": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "skin_residual_flicker": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "new_strong_mouth_edges_pct": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "outside_rgb_channel_mae": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "mouth_color_chroma_change": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      }
+    },
+    "optional_all_frame_strip_pages": [
+      "frames-01.webp",
+      "frames-02.webp",
+      "frames-03.webp",
+      "frames-04.webp",
+      "frames-05.webp"
+    ]
+  }
+]
