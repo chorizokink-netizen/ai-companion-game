@@ -36,28 +36,31 @@ export function createStreamingWasmPlayer(canvas,{onFrame,onEmpty,timeoutMs=2200
   console.warn('Packed video decoder quarantined',String(error));
  }
 
- function clear({dropRenderer=false}={}){
+ function clear({dropRenderer=false,preserveFrame=false}={}){
   const t=active;active=null;
   if(t){
    clearTimeout(t.deadline);clearTimeout(t.timer);
    t.signal?.removeEventListener('abort',t.cancel);
-   t.track=null;t.clip=null;
+   t.track=null;t.clip?.release?.();t.clip=null;
   }
-  const owner=core,packet=input;input=0;
-  if(owner&&packet&&!retiredCores.has(owner)){
-   try{owner._clip_close();owner._free(packet);}
+  const owner=core;
+  if(t&&owner&&input&&!retiredCores.has(owner)){
+   try{owner._clip_close();}
    catch(error){quarantined(owner,error);}
   }
-  canvas.dataset.front='false';canvas.dataset.ready='false';
-  canvas.paused=true;canvas.readyState=0;
-  if(dropRenderer||(owner&&retiredCores.has(owner))){
-   const arena=packedOutput;packedOutput=0;core=null;
-   if(owner&&arena&&!retiredCores.has(owner)){
-    try{owner._free(arena);}catch(error){quarantined(owner,error);}
+  const drop=dropRenderer||(owner&&retiredCores.has(owner));
+  if(!preserveFrame||drop){
+   canvas.dataset.front='false';canvas.dataset.ready='false';canvas.readyState=0;
+   onEmpty?.();
+  }
+  canvas.paused=true;
+  if(drop){
+   const arena=packedOutput,packet=input;packedOutput=0;input=0;core=null;
+   if(owner&&!retiredCores.has(owner)){
+    try{if(arena)owner._free(arena);if(packet)owner._free(packet);}catch(error){quarantined(owner,error);}
    }
    if(renderer){renderer.release();renderer=null;canvas.width=0;canvas.height=0;}
   }
-  onEmpty?.();
  }
  function fail(t,error){
   if(!valid(t))return;
@@ -107,7 +110,7 @@ export function createStreamingWasmPlayer(canvas,{onFrame,onEmpty,timeoutMs=2200
    if(t.pending===null&&!next(t)){
     const until=t.epoch+t.track.duration/(1000*(canvas.playbackRate||1));
     if(until-performance.now()>4){schedule(t,until-performance.now());return;}
-    if(!t.loop){clear();t.onEnd?.();return;}
+    if(!t.loop){clear({preserveFrame:true});t.onEnd?.();return;}
     init(t);
     if(!next(t))throw Error('WASM empty listen loop');
    }
@@ -136,7 +139,7 @@ export function createStreamingWasmPlayer(canvas,{onFrame,onEmpty,timeoutMs=2200
 
  function show(clip,{loop=false,signal,onStart,onEnd,onFail}={}){
   if(!clip?.trackData||signal?.aborted)return false;
-  clear();
+  clear({preserveFrame:true});
   const t={clip,track:null,signal,onStart,onEnd,onFail,loop,started:false};
   active=t;canvas.paused=false;canvas.loop=loop;canvas.currentTime=0;canvas.playbackRate=1;
   t.cancel=()=>{if(active===t)clear();};

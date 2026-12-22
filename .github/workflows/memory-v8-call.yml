@@ -1,0 +1,81 @@
+name: V8 video-call memory
+on:
+  push:
+    branches: [memory-v8-call]
+  pull_request:
+    paths:
+      - '.github/workflows/memory-v8-call.yml'
+      - 'preview/neural/**'
+      - 'src/ai/neural-single-player*'
+      - 'scripts/*memory-v8-call*'
+      - 'status/review/memory-v8-call/**'
+permissions:
+  contents: read
+concurrency:
+  group: memory-v8-call-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: true
+jobs:
+  memory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: 'iPhone 13'
+            label: iphone13
+          - device: 'iPhone SE'
+            label: iphone-se
+    name: 20-minute native V8 · ${{ matrix.device }}
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      DEVICE: ${{ matrix.device }}
+      REPORT: status/review/memory-v8-call/${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 90fb0db0595b0717c0a57b6786333b8ad85cd819
+          path: .v8-before
+          persist-credentials: false
+          sparse-checkout: |
+            preview/neural
+            src
+            server
+            shared
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install WPE WebKit and the system H.264 decoder
+        run: |
+          for f in /etc/apt/sources.list.d/microsoft-prod.{list,sources}; do
+            if [[ -f "$f" ]]; then sudo mv "$f" "$RUNNER_TEMP/$(basename "$f")"; fi
+          done
+          npx playwright install --with-deps webkit
+          sudo apt-get install -y gstreamer1.0-libav
+      - name: Stage untouched 1080×1920 V8 clips against both revisions
+        run: |
+          ln -s "$GITHUB_WORKSPACE/node_modules" .v8-before/node_modules
+          node scripts/build-memory-v8-call.mjs .v8-before "$RUNNER_TEMP/before"
+          node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/after"
+      - name: Compare two full 1,200-second calls, one browser at a time
+        run: |
+          before=0
+          after=0
+          node scripts/review-memory-v8-call.mjs "$RUNNER_TEMP/before" "$DEVICE" "$REPORT" before || before=$?
+          node scripts/review-memory-v8-call.mjs "$RUNNER_TEMP/after" "$DEVICE" "$REPORT" after || after=$?
+          node scripts/plot-memory-v8-call.mjs "$REPORT"
+          test "$before" -eq 0 && test "$after" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: memory-v8-call-${{ matrix.label }}
+          path: ${{ env.REPORT }}
+          if-no-files-found: warn

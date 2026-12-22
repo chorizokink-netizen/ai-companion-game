@@ -1,0 +1,142 @@
+import {webkit,devices,expect} from '@playwright/test';
+import {createServer} from 'node:http';
+import {createReadStream,readFileSync,readdirSync} from 'node:fs';
+import {mkdir,stat,writeFile} from 'node:fs/promises';
+import {extname,join,resolve,sep} from 'node:path';
+import assert from 'node:assert/strict';
+
+const [site,deviceName,dest,arm='after']=process.argv.slice(2);
+assert(site&&dest&&['iPhone 13','iPhone SE'].includes(deviceName)&&['before','after'].includes(arm));
+const seconds=Number(process.env.V8_SOAK_SECONDS??1200);
+assert(Number.isInteger(seconds)&&seconds>=25);
+const root=resolve(site), out=resolve(dest);
+await mkdir(out,{recursive:true});
+const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.mp4':'video/mp4','.m4a':'audio/mp4','.webp':'image/webp'};
+const server=createServer(async(req,res)=>{
+ try{
+  const path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname.replace(/\/$/,'/index.html')));
+  if(!path.startsWith(root+sep)){res.writeHead(400).end();return;}
+  const {size}=await stat(path);
+  const headers={'content-type':types[extname(path)]??'application/octet-stream','accept-ranges':'bytes','cache-control':'max-age=300'};
+  const range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
+  let start=0,end=size-1;
+  if(range){
+   start=Number(range[1]);end=Math.min(end,range[2]?Number(range[2]):end);
+   if(start>end){res.writeHead(416,{'content-range':`bytes */${size}`}).end();return;}
+   headers['content-range']=`bytes ${start}-${end}/${size}`;
+  }
+  res.writeHead(range?206:200,{...headers,'content-length':end-start+1});
+  if(req.method==='HEAD'){res.end();return;}
+  const stream=createReadStream(path,{start,end});
+  res.on('close',()=>stream.destroy());stream.on('error',()=>res.destroy());stream.pipe(res);
+ }catch{res.writeHead(404).end();}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+function pss(){
+ const rows=[];
+ for(const pid of readdirSync('/proc').filter(x=>/^\d+$/.test(x))){
+  try{
+   const status=readFileSync('/proc/'+pid+'/status','utf8');
+   const name=/^Name:\s*(\S+)/m.exec(status)?.[1];
+   if(!/^(?:MiniBrowser|WPEWebProcess|WPENetworkProce|WPEWPEService|WebKitWebProces|WebKitNetworkPr)$/.test(name))continue;
+   const bytes=Number(/^Pss:\s*(\d+) kB/m.exec(readFileSync('/proc/'+pid+'/smaps_rollup','utf8'))?.[1])*1024;
+   if(Number.isFinite(bytes))rows.push({pid:Number(pid),name,bytes});
+  }catch{}
+ }
+ assert(rows.some(p=>/WebProces/.test(p.name)),'Missing WebKit web-process PSS; cannot prove the gate');
+ return {bytes:rows.reduce((sum,row)=>sum+row.bytes,0),processes:rows};
+}
+const browser=await webkit.launch({executablePath:process.env.V8_WEBKIT_EXECUTABLE||undefined});
+const context=await browser.newContext({...devices[deviceName],locale:'uk-UA'});
+const page=await context.newPage();
+const hits=new Map(), appErrors=[];
+let crash=false, epoch, failure=null, end;
+const samples=[], observed=new Set();
+let turns=0,maxVideo=0,maxLiveUrls=0;
+page.on('crash',()=>{crash=true;});
+page.on('pageerror',e=>appErrors.push(String(e)));
+page.on('response',r=>{const p=new URL(r.url()).pathname;if(p.endsWith('.mp4')&&r.ok())hits.set(p,(hits.get(p)??0)+1);});
+try{
+ await page.addInitScript(({night})=>{
+  if(window===parent){localStorage.setItem('tykho:age','true');localStorage.setItem('tykho:call-memory-browser','off');return;}
+  Date.prototype.getHours=()=>night?23:12;
+  let mic,index=0,peak=0;const live=new Set();
+  const create=URL.createObjectURL.bind(URL),revoke=URL.revokeObjectURL.bind(URL);
+  URL.createObjectURL=blob=>{const url=create(blob);if(blob.type==='video/mp4'){live.add(url);peak=Math.max(peak,live.size);}return url;};
+  URL.revokeObjectURL=url=>{live.delete(url);return revoke(url);};
+  class Recognition{
+   start(){mic=this;queueMicrotask(()=>this.onstart?.());}
+   abort(){if(mic===this)mic=null;}
+  }
+  Object.defineProperties(window,{SpeechRecognition:{value:Recognition},webkitSpeechRecognition:{value:Recognition}});
+  class Speech extends EventTarget{
+   getVoices(){return [{lang:'uk-UA',localService:true}];}
+   speak(u){setTimeout(()=>{u.onstart?.();setTimeout(()=>u.onend?.(),180);},0);}
+   cancel(){}
+  }
+  Object.defineProperties(window,{speechSynthesis:{value:new Speech()},SpeechSynthesisUtterance:{value:class{constructor(text){this.text=text;}}}});
+  window.memoryV8Probe={
+   stats(){
+    const c=document.querySelector('#call');
+    const videos=[...c.querySelectorAll('video.film')];
+    const v=videos.find(x=>x.dataset.front==='true'&&x.dataset.ready==='true');
+    return {screen:c.dataset.screen,clip:c.dataset.clip,audio:c.dataset.audio,w:v?.videoWidth??0,h:v?.videoHeight??0,time:v?.currentTime??0,
+     live:live.size,peak,videoSources:videos.filter(v=>v.getAttribute('src')||v.srcObject).length,mic:!!mic};
+   },
+   speak(text){
+    if(!mic?.onresult)return false;
+    mic.onspeechstart?.();
+    const results=Array.from({length:++index});
+    results[index-1]=Object.assign([{transcript:text,confidence:1}],{isFinal:true});
+    mic.onresult({resultIndex:index-1,results});mic.onspeechend?.();return true;
+   }
+  };
+ },{night:deviceName==='iPhone SE'});
+ await page.goto(`http://127.0.0.1:${server.address().port}/`,{waitUntil:'domcontentloaded'});
+ const frame=page.frameLocator('iframe'), call=frame.locator('#call');
+ const stats=()=>call.evaluate(()=>window.memoryV8Probe.stats());
+ const listen=deviceName==='iPhone SE'?'night-listen':'listen';
+ await frame.locator('#answer').tap();
+ await expect(call).toHaveAttribute('data-screen','active',{timeout:15000});
+ await expect.poll(async()=>{const p=await stats();return [p.clip,p.w,p.h,p.mic];},{timeout:20000}).toEqual([listen,1080,1920,true]);
+ epoch=performance.now();
+ const start=pss();
+ samples.push({t:0,...start,...await stats()});
+ const reactions=['Нарешті вдалося!','Сьогодні мені дуже сумно','Ого, це несподівано!','Розкажи жарт'];
+ let next=2500, lastSample=0;
+ while(performance.now()-epoch<seconds*1000){
+  const elapsed=performance.now()-epoch,p=await stats();
+  assert.equal(p.screen,'active','Call exited before the soak finished');
+  assert(!crash,'WebKit page crashed');
+  maxLiveUrls=Math.max(maxLiveUrls,p.peak);maxVideo=Math.max(maxVideo,p.videoSources);
+  if(p.w>0){assert.equal(p.w,1080);assert.equal(p.h,1920);observed.add(p.clip);}
+  if(elapsed-lastSample>=5000){
+   samples.push({t:elapsed/1000,...pss(),...p});lastSample=elapsed;
+  }
+  if(elapsed>=next&&p.clip===listen&&p.audio==='idle'){
+   const text=deviceName==='iPhone SE'?reactions[turns%2===0?0:3]:reactions[turns%reactions.length];
+   if(await call.evaluate((_,words)=>window.memoryV8Probe.speak(words),text)){turns++;next+=12000;}
+  }
+  await page.waitForTimeout(170);
+ }
+ end={t:(performance.now()-epoch)/1000,...pss(),...await stats()};samples.push(end);
+ assert(observed.has(listen)&&observed.size>=2,'No real listening-to-reaction transitions at 1080');
+ assert(turns>=Math.max(2,Math.floor(seconds/12)-3),'The call did not exercise enough turns');
+ assert.equal(appErrors.length,0,appErrors.join('\n'));
+ await frame.locator('#end').tap();
+ await expect(call).toHaveAttribute('data-screen','ended');
+ await expect.poll(async()=>{const s=await stats();return [s.live,s.videoSources];}).toEqual([0,0]);
+ if(arm==='after'){
+  assert(maxLiveUrls<=2&&maxVideo<=1,'More than the current/next V8 resource budget');
+  assert(end.bytes-start.bytes<=30_000_000,`20-minute PSS grew by ${end.bytes-start.bytes} bytes (limit: 30,000,000)`);
+ }
+}catch(e){failure=String(e);}
+finally{
+ const report={device:deviceName,arm,physicalDevice:false,browser:browser.version(),fixture:'Authentic 1080×1920 V8 silent states. Deterministic API transcripts and system-voice callbacks; no real microphone or recorded V8 speech claim.',
+  seconds,acceptanceRun:seconds===1200,limit:30_000_000,turns,maxLiveUrls,maxVideo,observed:[...observed],hits:Object.fromEntries(hits),appErrors,crash,failure,
+  memoryDeltaBytes:end?samples.at(-1).bytes-samples[0].bytes:null,samples};
+ await writeFile(join(out,arm+'.json'),JSON.stringify(report,null,2)+'\n');
+ console.log(JSON.stringify({...report,samples:undefined}));
+ await browser.close();await new Promise(r=>server.close(r));
+}
+if(failure)process.exitCode=1;

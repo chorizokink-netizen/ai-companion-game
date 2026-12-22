@@ -1,4 +1,5 @@
 import {videoDeviceScreen,videoMediaReleases} from './mobile-media-release.mjs';
+import {createClipWindow} from './clip-window.mjs';
 import {prefetchToCache} from './prefetch-to-cache.mjs';
 import {mediaAbortSignal} from './media-abort-signal.mjs';
 import {createWasmAacDecoder} from './wasm-mp4-audio.mjs';
@@ -52,6 +53,7 @@ const mediaChoices=videoMediaReleases({compact:wantsCompact,
   hd:game.real?v8mobile720:mobile720,sd:game.real?v8mobile540:mobile540,
   generation:game.real?8:4,screen:videoDeviceScreen(),gradeOnly:game.fallback3D||game.real});
 const compact=wantsCompact&&mediaChoices.length>0;
+const singleVideo=compact||game.real;
 let session,pair,pendingPairCode,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
 const ntext=text=>text.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const micLabels={off:'Мікрофон вимкнено',starting:'Браузер запитує доступ до мікрофона…',listening:'Мікрофон увімкнено · українська',denied:'Немає доступу до мікрофона. Дозволь його в браузері або натисни «Написати».',unsupported:'Цей браузер не підтримує голосове розпізнавання. Натисни «Написати».',unavailable:'Голосове розпізнавання недоступне. Спробуй ще раз або натисни «Написати».'};
@@ -97,22 +99,22 @@ const startOfflineService=()=>service??=navigator.serviceWorker?.register('./off
 if(!compact)void startOfflineService();
 const videos=[...document.querySelectorAll('video.film:not(#stream)')];
 const pcElement=$('stream');
-const stream=compact?videos[0]:pcElement;
-if(compact){
+const stream=singleVideo?videos[0]:pcElement;
+if(singleVideo){
   for(const node of videos.splice(1))node.remove();
   pcElement.remove();
 }
 function remoteVisible(value){
-  if(compact&&!stream.srcObject)return;
+  if(singleVideo&&!stream.srcObject)return;
   stream.dataset.ready=String(Boolean(value));
   if(value)stream.dataset.peerActive='true';else delete stream.dataset.peerActive;
-  if(compact)stream.dataset.front=stream.dataset.ready;
+  if(singleVideo)stream.dataset.front=stream.dataset.ready;
 }
 function clearRemote(){
-  if(!compact||stream.srcObject){
+  if(!singleVideo||stream.srcObject){
     remoteVisible(false);
     stream.pause();stream.srcObject=null;
-    if(compact){stream.removeAttribute('src');stream.load();}
+    if(singleVideo){stream.removeAttribute('src');stream.load();}
   }
 }
 function attachRemote(s){
@@ -135,7 +137,7 @@ if(game.enabled){
   shift.id='video-camera-shift';drift.id='video-camera-drift';
   shift.setAttribute('aria-hidden','true');
   callMedia.prepend(shift);shift.append(drift);
-  drift.append($('poster'),...videos,...(compact?[]:[stream]),$('mouth-motion'));
+  drift.append($('poster'),...videos,...(singleVideo?[]:[stream]),$('mouth-motion'));
   syncHandheld();
   addEventListener('storage',event=>{if(event.key===videoHandheldKey||event.key===null)syncHandheld();});
 }
@@ -243,10 +245,12 @@ async function warmSelfies(s,time=s.selfie.time){
     await cached(selfieUrl(file),{signal:s.abort.signal,background:true}).catch(()=>{});
   }
 }
-async function foregroundBytes(url,{type,bytes,hash,signal}){
- const store=await cache();
+async function foregroundBytes(url,{type,bytes,hash,signal,owner}){
+ const store=await (owner?(globalThis.caches?.open(storageKey+':lazy-v1').catch(()=>null)):cache());
  const hit=await store?.match(url);
  if(hit)return hit.arrayBuffer();
+ const old=owner&&await (await cache())?.match(url);
+ if(old)return old.arrayBuffer();
  const response=await mediaFetch(url,signal,Boolean(store));
  if(response.status!==200)throw Error('Missing media');
  const data=await response.arrayBuffer();
@@ -256,10 +260,22 @@ async function foregroundBytes(url,{type,bytes,hash,signal}){
   if(checksum!==hash)throw Error('Bad media checksum');
  }
  if(signal?.aborted)throw signal.reason;
- if(store)void store.put(url,new Response(data,{headers:{'content-type':type}})).catch(()=>{});
+ if(store){
+  const put=()=>store.put(url,new Response(data,{headers:{'content-type':type}}));
+  if(!owner)void put().catch(()=>{});
+  else if(!owner.diskWrite){
+   // No queued Response/clone strings retaining encoded media. CacheStorage
+   // holds a bounded last-played set; never sweep the user's older offline pack.
+   owner.diskWrite=put().then(async()=>{
+    const entries=await store.keys();
+    for(const request of entries.slice(0,Math.max(0,entries.length-12)))await store.delete(request);
+   }).catch(()=>{}).finally(()=>{owner.diskWrite=null;});
+  }
+ }
  return data;
 }
 function clipReady(s,clip,signal){
+  if(s.clipWindow)return s.clipWindow.acquire(clip,{native:!s.codedVideo,signal:signal??s.abort.signal});
   if(s.codedVideo)return foregroundBytes(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:signal??s.abort.signal})
     .then(trackData=>({...clip,trackData}));
   if(compact)return cached(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:signal??s.abort.signal})
@@ -300,6 +316,7 @@ function audioReady(s,clip,signal){
 const packLabel=data=>data?.version>1?'HD':'SD';
 const packStatus=data=>packLabel(data)+' · офлайн готовий';
 function cacheSelected(s,data,first){
+  if(s.clipWindow)return;
   const all=[...new Map([first,data.assets[listenKey(s)],data.assets.think,...Object.values(data.assets),...data.phrases].filter(Boolean).map(clip=>[clip.url,clip])).values()];
   const isCurrent=()=>session===s&&!s.abort.signal.aborted&&s.data===data;
   const jobsFor=clips=>clips.flatMap(clip=>[
@@ -354,7 +371,7 @@ function cacheSelected(s,data,first){
 function display(s,clip,options){
   return new Promise(resolve=>{
     const signal=options.signal??s.abort.signal;
-    if(session!==s||signal.aborted)return resolve(false);
+    if(session!==s||signal.aborted){clip.release?.();return resolve(false);}
     const onAbort=()=>done(false);
     const done=value=>{signal.removeEventListener('abort',onAbort);resolve(value);};
     signal.addEventListener('abort',onAbort,{once:true});
@@ -363,7 +380,7 @@ function display(s,clip,options){
       let released=false;
       clip={...clip,blob:null,url,release(){if(!released){released=true;URL.revokeObjectURL(url);}}};
     }
-    if(!s.player.show(clip,{...options,signal,onStart:(video,info)=>{options.onStart?.(video,info);if(options.loop)done(true);},onEnd:()=>done(true),onFail:()=>done(false)}))done(false);
+    if(!s.player.show(clip,{...options,signal,onStart:(video,info)=>{options.onStart?.(video,info);if(options.loop)done(true);},onEnd:()=>done(true),onFail:()=>done(false)})){clip.release?.();done(false);}
   });
 }
 const listenKey=s=>s.data?.version===8&&s.night?'night-listen':'listen';
@@ -372,9 +389,12 @@ async function startState(s,key,loop=true,probe=null,warmReaction=false,budget=n
   try{
     const front=frontVideo();
     if($('call').dataset.clip===key&&!front?.paused&&front?.loop){probe?.media(front);return true;}
-    const pending=clipReady(s,media,budget?.signal);
+    const pending=clipReady(s,media,budget?.signal).then(clip=>{
+      if(session!==s||budget?.signal.aborted){clip.release?.();throw new DOMException('Clip superseded','AbortError');}
+      return clip;
+    });
     const clip=await (budget?budget.wait(pending):pending);
-    if(session!==s||budget?.signal.aborted){probe?.cancel();return false;}
+    if(session!==s||budget?.signal.aborted){clip.release?.();probe?.cancel();return false;}
     const shown=display(s,clip,{loop,warmReaction,signal:budget?.signal,onStart(video,info){video.playbackRate=1;probe?.media(video,info);}});
     if(!probe)return shown;
     const ok=await shown;
@@ -402,7 +422,7 @@ function syncOutput(muted=modeMuted){
   $('mute').setAttribute('aria-pressed',String(muted));
   if(realCopy)$('mute').setAttribute('aria-label',muted?realCopy.unmute:realCopy.mute);
   else $('mute').textContent=muted?'Увімкнути звук':'Вимкнути звук';
-  if(!compact||stream.srcObject){
+  if(!singleVideo||stream.srcObject){
     stream.muted=muted;
     if(game.enabled)stream.volume=voiceLevel(session).volume;
     if(!muted&&stream.srcObject)void stream.play().catch(()=>{stream.muted=true;});
@@ -426,10 +446,14 @@ function setMute(muted){
 async function localSay(s,phrase,{boundedStart=false}={}){
   const gate=boundedStart?recordedStart(s.abort.signal):null;
   const signal=gate?.signal??(phrase.revision==='v3'&&!phrase.mobile?mediaAbortSignal(s.abort.signal,1800):undefined);
-  let clip,audio,voice,started=false;
+  let clip,audio,voice,started=false,handedOff=false,finished=false;
   try{
-    const pair=Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
+    const pair=Promise.all([clipReady(s,phrase,signal).then(item=>{
+      if(finished){item.release?.();throw new DOMException('Voice replaced','AbortError');}
+      clip=item;return item;
+    }),audioReady(s,phrase,signal)]);
     [clip,audio]=await (gate?gate.wait(pair):pair);
+    handedOff=true;
     const ok=await display(s,clip,{signal:gate?.signal,onStart(video){
       if(session!==s||gate?.signal.aborted)return;
       remoteVisible(false);
@@ -444,7 +468,7 @@ async function localSay(s,phrase,{boundedStart=false}={}){
     }});
     // Do not play a fallback a second time after audible speech already began.
     return ok||((phrase.revision==='v3'||phrase.revision==='v8')&&started);
-  }finally{gate?.stop();voice?.cancel();voice=null;audio=null;s.gain=null;s.audio.delete(phrase.url);}
+  }finally{finished=true;if(!handedOff)clip?.release?.();gate?.stop();voice?.cancel();voice=null;audio=null;s.gain=null;s.audio.delete(phrase.url);}
 }
 async function startPeer(s){
   if(game.real||!pair||s.peer||s.connecting||session!==s)return;
@@ -639,12 +663,12 @@ async function speak(s,result){
 }
 function stop(){
   const s=session;session=null;if(!s)return;
-  s.ring?.();s.mic?.stop();s.abort.abort();s.aacDecoder?.close();s.aacDecoder=null;s.markFirstFrame?.();s.markListeningFrame?.();s.peer?.close();s.player.reset();
+  s.ring?.();s.mic?.stop();s.abort.abort();s.aacDecoder?.close();s.aacDecoder=null;s.markFirstFrame?.();s.markListeningFrame?.();s.peer?.close();s.player.reset();s.clipWindow?.close();
   for(const p of s.blobs.values())void p.then(v=>URL.revokeObjectURL(v.url),()=>{});
   s.blobs.clear();s.audio.clear();
   if(game.enabled)releaseVoiceContext();
   clearRemote();
-  delete $('call').dataset.motionSource;delete $('call').dataset.audioCodec;
+  delete $('call').dataset.videoSlots;delete $('call').dataset.motionSource;delete $('call').dataset.audioCodec;
   delete $('call').dataset.cache;delete $('call').dataset.firstFrame;delete $('call').dataset.clip;delete $('call').dataset.audio;
   for(const key of ['pack','packVersion','videoResolution','reply','voiceCache','thinkStarted','voiceStarted','speechRevision'])delete $('call').dataset[key];
   $('mouth-motion').hidden=true;caption('');
@@ -714,8 +738,13 @@ function choose(id){
     if(clip.id===listenKey(s))s.markListeningFrame();
   }};
   s.codedVideo=decoded;
+  if(game.real)s.clipWindow=createClipWindow({
+    fetchBytes:(clip,signal)=>foregroundBytes(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal,owner:s}),
+    keep:clip=>clip.id===listenKey(s),
+    observe:slots=>{if(session===s)$('call').dataset.videoSlots=String(slots);},
+  });
   if(compact&&decoded)s.aacDecoder=createWasmAacDecoder(openCore);
-  if(!compact)s.player=createNeuralPackPlayer(videos,view);
+  if(!singleVideo)s.player=createNeuralPackPlayer(videos,view);
   else{
     const legacy=createSingleNeuralPlayer(videos[0],view),optimized=decoded?createPersistentH264Player(h264Canvas,view):null;
     function directBlobClip(clip){
@@ -726,7 +755,11 @@ function choose(id){
     }
     s.player={
       show(clip,options){
-        if(!s.codedVideo||!clip.trackData)return legacy.show(directBlobClip(clip),options);
+        if(!s.codedVideo||!clip.trackData){
+          const native=directBlobClip(clip);
+          if(native!==clip)clip.release?.();
+          return legacy.show(native,options);
+        }
         if(stream.srcObject)clearRemote();
         return optimized.show(clip,{...options,onFail(error){
           s.codedVideo=false;optimized.reset();
