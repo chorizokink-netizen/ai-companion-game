@@ -1,0 +1,155 @@
+[
+  {
+    "face": "marko-3",
+    "id": "rich-marko-sleep-01",
+    "sheet": "marko-3-rich-marko-sleep-01-100pct.webp",
+    "frames": [
+      {
+        "frame": 20,
+        "ptsMs": 800,
+        "phone": "m",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      },
+      {
+        "frame": 97,
+        "ptsMs": 3880,
+        "phone": "ɛ",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      },
+      {
+        "frame": 174,
+        "ptsMs": 6960,
+        "phone": "t̪",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      },
+      {
+        "frame": 175,
+        "ptsMs": 7000,
+        "phone": "ɑ",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      }
+    ]
+  },
+  {
+    "face": "marko-3",
+    "id": "rich-marko-goodbye-01",
+    "sheet": "marko-3-rich-marko-goodbye-01-100pct.webp",
+    "frames": [
+      {
+        "frame": 4,
+        "ptsMs": 160,
+        "phone": "b",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      },
+      {
+        "frame": 16,
+        "ptsMs": 640,
+        "phone": "ɑ",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      },
+      {
+        "frame": 29,
+        "ptsMs": 1160,
+        "phone": "ɛ",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      },
+      {
+        "frame": 152,
+        "ptsMs": 6080,
+        "phone": "tʃ",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      }
+    ]
+  },
+  {
+    "face": "marko-3",
+    "id": "rich-marko-persona-01",
+    "sheet": "marko-3-rich-marko-persona-01-100pct.webp",
+    "frames": [
+      {
+        "frame": 10,
+        "ptsMs": 400,
+        "phone": "ɑ",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      },
+      {
+        "frame": 14,
+        "ptsMs": 560,
+        "phone": "m",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      },
+      {
+        "frame": 33,
+        "ptsMs": 1320,
+        "phone": "e",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      },
+      {
+        "frame": 40,
+        "ptsMs": 1600,
+        "phone": "s̪",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      }
+    ]
+  }
+]

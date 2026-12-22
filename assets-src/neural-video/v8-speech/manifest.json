@@ -431,6 +431,169 @@
           "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
           "sha256": "023f23eaf48d63bfa891071da08df63d6a1ef8dff587b173d072363c6ba0f792",
           "audioSha256": "c53ccec6cbccc48cfa2b462e18050a0d8743a9cb5121995d3fc28b2525b1e6a1"
+        },
+        {
+          "id": "good-night",
+          "text": "На добраніч.",
+          "tags": [
+            "farewell",
+            "night",
+            "ніч",
+            "добраніч"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-1.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "60d409bd43062cfb7d5ef9c8119b5e4a2d82cc9906ade19777e2364d198750b5",
+          "audioSha256": "00ba66148a6589379c6f3b165f2768649a703f26f6a33220cc647e7a547cb8ce"
+        },
+        {
+          "id": "rich-marko-general-01",
+          "text": "Що було далі? Тут уже цікаво.",
+          "tags": [
+            "general"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-1.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "b1cd7d7548c80ab43e67281f4676b590a2d514967e8879ca2b395f1c8d56bd46",
+          "audioSha256": "3f11968b8ed7369d3ce26a622de9f6b02c9028be4749fcf5f792cd9318882c12"
+        },
+        {
+          "id": "rich-marko-goodbye-01",
+          "text": "Бувай, не затримую. Нехай далі все буде без сюрпризів, якщо вони не приємні.",
+          "tags": [
+            "goodbye"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-1.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "64cbe672f88d1b362e1e9623605008b7bb70ce472ce08c49d955ba4513f8af8a",
+          "audioSha256": "2228bf33307c0aec33f9729c19e361a9788d667e3afc91001e340fea6f91a30f"
+        },
+        {
+          "id": "rich-marko-greeting-01",
+          "text": "Привіт! Ну що, як твій день?",
+          "tags": [
+            "greeting"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-1.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "6d5daa1b57a20ec6eb9167c148d9c44f4fc5d1754af26bc174893affb65f691a",
+          "audioSha256": "956b911db511c2c3705cce0513913b390e5fae6ab7f390c47a261493446b250d"
+        },
+        {
+          "id": "rich-marko-weather-01",
+          "text": "Я не бачу твого вікна. Там прогулянка чи випробування для парасолі?",
+          "tags": [
+            "weather"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-1.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "07068f0d7a92403e2d3fffa528136ea42502fd32c770f5ea4b64445109abc285",
+          "audioSha256": "6ca5890082ab5fb461ff5e37615ebd91ceee1e43d3f59e2e61a522fe77593ff1"
+        },
+        {
+          "id": "rich-marko-wellbeing-01",
+          "text": "Усе гаразд, дякую. У тебе як, день іде за планом?",
+          "tags": [
+            "wellbeing"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-1.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "46bc7d748140cd72f2ce43b29a5cc079823215c06ae6da8d7462816a9210129f",
+          "audioSha256": "8655a0b8bc2e5c16db82bc89992d42fc9ea86b6c2e68f89c1c64a3786f152c8c"
+        },
+        {
+          "id": "rich-marko-food-01",
+          "text": "Ти зараз обираєш, що поїсти, чи вже розповідаєш мені про щось смачне?",
+          "tags": [
+            "food"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-1.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "f0bebb93c68826fcfba54e7da16635bdf89a4bfa454cf7bcf19cbf295c172632",
+          "audioSha256": "131a8338ef4cad6579ea259f07e7aee6d9e7536800293fdc8932d1cb7eac39d1"
+        },
+        {
+          "id": "rich-marko-persona-01",
+          "text": "Я Марко, персонаж дзвінка. У жодному сусідньому під’їзді мене шукати не треба.",
+          "tags": [
+            "persona"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-1.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "b376a9fa558c13d0c535ea614e193bd60e352b1174fedc74633df9c85480133f",
+          "audioSha256": "35b4307c45b175bd4ad94611c9731b66516f0acba22890e21dd1c6a263ad7ae3"
+        },
+        {
+          "id": "rich-marko-work-01",
+          "text": "Що на роботі найбільше шумить: повідомлення, люди чи всі завдання разом?",
+          "tags": [
+            "work"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-1.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "36af7b70dba45192047ecbb168702294ae4354f9538155d71e93112e33cc3478",
+          "audioSha256": "06c3981277c1cea1ab14cc5765d264689622fb8b2d8ee24c3549b1cb8168b3f2"
+        },
+        {
+          "id": "rich-marko-sleep-01",
+          "text": "Якщо мозок відкрив нараду опівночі, не обов’язково бути присутнім на всіх пунктах.",
+          "tags": [
+            "sleep"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-1.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "83d90fc6c44621a75c55b932b74a3c4ada7490e595ff68c32e1e44c931514f58",
+          "audioSha256": "fae0b13e10d052a741e517d58d770704e8e28ffc48fc73897c8f6d11ecfae46f"
         }
       ]
     },
@@ -865,6 +1028,169 @@
           "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
           "sha256": "96114d709aa26813a115e9588328f96e3eb56af0ee118d6b6f02999e0871482e",
           "audioSha256": "82b7b2c58e030dee2964b1e90895880dd8f22d04d0f9793d0a1b05d44ea606b3"
+        },
+        {
+          "id": "good-night",
+          "text": "На добраніч.",
+          "tags": [
+            "farewell",
+            "night",
+            "ніч",
+            "добраніч"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-2.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "001f484c0a664a80aac55afaa3d9fa7847ec35e5252ad3a685938d93c07c8156",
+          "audioSha256": "46cd39be7a51abdc906671796ff7edb4239625dd720e3c747cb87aa196b0941d"
+        },
+        {
+          "id": "rich-marko-general-01",
+          "text": "Що було далі? Тут уже цікаво.",
+          "tags": [
+            "general"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-2.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "b328f64c8f6e6f0a8f2d77fcb33b4aecbee8e47e845cad56e3e15e97f7dd2217",
+          "audioSha256": "8d63eb2d4c62f4df573ee363ca32da11487aabad35205a67bdd1452c9e84b765"
+        },
+        {
+          "id": "rich-marko-goodbye-01",
+          "text": "Бувай, не затримую. Нехай далі все буде без сюрпризів, якщо вони не приємні.",
+          "tags": [
+            "goodbye"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-2.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "de759c118d86757781212bbb5b4924f2ad3625352db382a26e601cb5ffd4fe44",
+          "audioSha256": "af480a03ab56595fafa0f3be945da9e5f41394f03475f9ae5852e93776157b33"
+        },
+        {
+          "id": "rich-marko-greeting-01",
+          "text": "Привіт! Ну що, як твій день?",
+          "tags": [
+            "greeting"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-2.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "55ab14d90f602ca0f12b7a49e8493968a938f9d466167bf6d0c88c45abb0c829",
+          "audioSha256": "b6d42b6dd0713657e30244cfe91a48380c58920efced18d4df7a39750503bac1"
+        },
+        {
+          "id": "rich-marko-weather-01",
+          "text": "Я не бачу твого вікна. Там прогулянка чи випробування для парасолі?",
+          "tags": [
+            "weather"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-2.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "9a744b8ae7a48ea3076de1e78c4fc11651c3f3c15c7d3b8822b1d852626093d2",
+          "audioSha256": "9ec6675abeff11b307f9325ec6380edb21fd6e7a352b6d8541817ae98f746e90"
+        },
+        {
+          "id": "rich-marko-wellbeing-01",
+          "text": "Усе гаразд, дякую. У тебе як, день іде за планом?",
+          "tags": [
+            "wellbeing"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-2.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "af67baf020e4b3fe3c63e44665cd7efb17797e1eb33e0ab99c99af3bb7bc70e0",
+          "audioSha256": "76670fb75e9e48839e681015e5d633763896a3dccb6e6914a49e62f0d09743be"
+        },
+        {
+          "id": "rich-marko-food-01",
+          "text": "Ти зараз обираєш, що поїсти, чи вже розповідаєш мені про щось смачне?",
+          "tags": [
+            "food"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-2.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "00bf85baa70c8e3eb8361e5583039b90c76debcc56fbce8b30ded6444508aefc",
+          "audioSha256": "ea858da3471bd2f98ed392f43b0103cf64ec996aea112b69f0f9d28833facfd4"
+        },
+        {
+          "id": "rich-marko-persona-01",
+          "text": "Я Марко, персонаж дзвінка. У жодному сусідньому під’їзді мене шукати не треба.",
+          "tags": [
+            "persona"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-2.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "4c3f08f6f3bec0e0e6fd48e9d21ce4ece0108468168a148c07a1059267385d69",
+          "audioSha256": "27eadbe30a832403364793638da3937324f999ffaceb1b1be21f81155ebca721"
+        },
+        {
+          "id": "rich-marko-work-01",
+          "text": "Що на роботі найбільше шумить: повідомлення, люди чи всі завдання разом?",
+          "tags": [
+            "work"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-2.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "0120a2dab51ba4a2c77be990c227678f75b34efba6b9b54a5cc81add244bfe5a",
+          "audioSha256": "0900344ce4aab34c970926af5f5e3d5c52c177475a75643d4b49c29643c95c10"
+        },
+        {
+          "id": "rich-marko-sleep-01",
+          "text": "Якщо мозок відкрив нараду опівночі, не обов’язково бути присутнім на всіх пунктах.",
+          "tags": [
+            "sleep"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-2.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "bea6807569ae166131ef403808f7e869127bb9b573929b1f31e70eb5ad9c4c22",
+          "audioSha256": "eba7e37ca221e92ee23bb5012ce0ae9c3a59eb8a48f91e88d90817e8bad65d27"
         }
       ]
     },
@@ -1299,6 +1625,169 @@
           "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
           "sha256": "b99a44cf30059fc47f1f5f8739f6175b2236ef2cea314354ffa0fcb0950edf3c",
           "audioSha256": "59b9cb6662cd5ca09f7943b0afeb82e9938abf51caaa17b0307411d6f702185c"
+        },
+        {
+          "id": "good-night",
+          "text": "На добраніч.",
+          "tags": [
+            "farewell",
+            "night",
+            "ніч",
+            "добраніч"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-3.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "dc92ca9a03f594a7f4953f89d64767ec955d7b495e5ca1792e0a5e1b0f0d76d6",
+          "audioSha256": "ebe75491e0fb1783ccf013dc5f7a21f52f9a4563b7b3d7afde59aee30a517587"
+        },
+        {
+          "id": "rich-marko-general-01",
+          "text": "Що було далі? Тут уже цікаво.",
+          "tags": [
+            "general"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-3.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "dee88888364b18eb0d69fc17dc52348e6791ffef8198ca9e93b01f326a8accb1",
+          "audioSha256": "4dcb03790b326522e3db8daa0bc9426c04d830e884eeb72bd36412903ae8fbe9"
+        },
+        {
+          "id": "rich-marko-goodbye-01",
+          "text": "Бувай, не затримую. Нехай далі все буде без сюрпризів, якщо вони не приємні.",
+          "tags": [
+            "goodbye"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-3.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "7fa58f001bb42fee3ee57676d6e909e74b5cbc503e988aec61728811377cb606",
+          "audioSha256": "8184c5eddddc1fb0b3bf15ae0b8ec8ca64ff7cfe1ad48169a43fc07f8bbc7c0d"
+        },
+        {
+          "id": "rich-marko-greeting-01",
+          "text": "Привіт! Ну що, як твій день?",
+          "tags": [
+            "greeting"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-3.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "f8e27f97d5ed95b1a99877073526443b860a26adae1361a6eddf33806c788233",
+          "audioSha256": "daca34df1dd6e35e7f734d951e63280a243f5bb8401878f1f862a5d50448f5b9"
+        },
+        {
+          "id": "rich-marko-weather-01",
+          "text": "Я не бачу твого вікна. Там прогулянка чи випробування для парасолі?",
+          "tags": [
+            "weather"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-3.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "94b90bd0c64a8943fe2d8bb7a17615ed16cbf1b0ec1acd877b15c3d4d2e23de0",
+          "audioSha256": "861d2f22dfc06b2a4e25f4de3d1d49a5ec88cd16d94c49af5545724c871bc22b"
+        },
+        {
+          "id": "rich-marko-wellbeing-01",
+          "text": "Усе гаразд, дякую. У тебе як, день іде за планом?",
+          "tags": [
+            "wellbeing"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-3.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "984380e4ab4408cf36899dc99c400abf2adfc9f6add99ea3f7ba4ef52972a7ba",
+          "audioSha256": "83666951f818d2648e5a4b7cb594db5a4985db656ddf9f1575134647c8783501"
+        },
+        {
+          "id": "rich-marko-food-01",
+          "text": "Ти зараз обираєш, що поїсти, чи вже розповідаєш мені про щось смачне?",
+          "tags": [
+            "food"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-3.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "9f44725d955569a50472e84370cbf936546bb2549909475b720e9fafac708810",
+          "audioSha256": "602339a17ee55c947ee54711bd74a182bb8512a60d28d244909b99003fc3c85c"
+        },
+        {
+          "id": "rich-marko-persona-01",
+          "text": "Я Марко, персонаж дзвінка. У жодному сусідньому під’їзді мене шукати не треба.",
+          "tags": [
+            "persona"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-3.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "cdbad91a23a6b9b23c7d2ce3d90c5a8977910282a28f228501ed95a17ef23739",
+          "audioSha256": "c9d63275b17333d2583acd7715cf7bd15de3d532f6770729897d8bf95e158a78"
+        },
+        {
+          "id": "rich-marko-work-01",
+          "text": "Що на роботі найбільше шумить: повідомлення, люди чи всі завдання разом?",
+          "tags": [
+            "work"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-3.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "94d11cabef15c64866990b94131a62ec1179b88a8c697ddf253d48e0ed4e80c7",
+          "audioSha256": "06df2e7aed7d38f451832591cb74e776f3580c36ccf0a2b4f06a4c667d5d2837"
+        },
+        {
+          "id": "rich-marko-sleep-01",
+          "text": "Якщо мозок відкрив нараду опівночі, не обов’язково бути присутнім на всіх пунктах.",
+          "tags": [
+            "sleep"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-3.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "1b1dbd98bd4b5ff3340078e18ef97402dce2e2598fdef906df7f7a2be0ee050d",
+          "audioSha256": "4d6e0b7f3145a872a9e5de0885f986429d2b11e12ed641c3b9b9af282cde98f8"
         }
       ]
     }
