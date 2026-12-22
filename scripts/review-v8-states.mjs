@@ -22,36 +22,43 @@ const browser=os?null:profile==='iphone'?await webkit.launch({
 const faces=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const rows=[];
+function installFixture(ctx){
+ return ctx.addInitScript(()=>{
+  Date.prototype.getHours=()=>12;
+  if(window.parent===window){localStorage.removeItem('tykho:age');localStorage.removeItem('tykho:avatar');localStorage.removeItem('tykho:call-video-v1');return;}
+  class ReadyRecognizer{start(){queueMicrotask(()=>this.onstart?.());}abort(){}}
+  Object.defineProperty(window,'SpeechRecognition',{value:ReadyRecognizer,configurable:true});
+  Object.defineProperty(window,'webkitSpeechRecognition',{value:ReadyRecognizer,configurable:true});
+ });
+}
 try{
+ // Chrome on Android already opens a tab via the launch intent. Reuse it:
+ // repeated CDP Target.createTarget has failed on the emulator's Chrome 113.
+ const androidPage=os?(onDevice.pages()[0]??await onDevice.waitForEvent('page',{timeout:15000})):null;
+ if(os)await installFixture(onDevice);
  for(const [idx,id] of faces.entries()){
   const ctx=onDevice??await browser.newContext({...devices[profile==='iphone'?'iPhone 13':'Pixel 7'],locale:'uk-UA',serviceWorkers:'block'});
-  const page=await ctx.newPage();
-  const old=[],errors=[],responses=new Map();
-  const failed=[];
+  if(!os)await installFixture(ctx);
+  const page=androidPage??await ctx.newPage();
+  const old=[],errors=[],responses=new Map(),failed=[];
+  const hooks={
+   request(req){
+    const path=new URL(req.url()).pathname;
+    if(/\/video-mode\/(?:portraits\/|media-r[56]|media-mobile-)/.test(path))old.push(path);
+   },
+   response(resp){
+    const path=new URL(resp.url()).pathname;
+    if(resp.ok()&&path.includes(`/neural-packs/v8/${id}/`))responses.set(path,resp.body());
+   },
+   pageerror(error){errors.push(String(error));},
+   requestfailed(request){failed.push({path:new URL(request.url()).pathname,error:request.failure()?.errorText});},
+  };
+  for(const [event,listener] of Object.entries(hooks))page.on(event,listener);
   try{
    const shot=async name=>{
      const path=resolve(out,`${profile}-${name}.png`);
      if(os)await android.screenshot({path});else await page.screenshot({path});
    };
-   await page.addInitScript(()=>{
-    Date.prototype.getHours=()=>12;
-    if(window.parent===window){localStorage.removeItem('tykho:age');localStorage.removeItem('tykho:avatar');localStorage.removeItem('tykho:call-video-v1');return;}
-    class ReadyRecognizer{start(){queueMicrotask(()=>this.onstart?.());}abort(){}}
-    Object.defineProperty(window,'SpeechRecognition',{value:ReadyRecognizer,configurable:true});
-    Object.defineProperty(window,'webkitSpeechRecognition',{value:ReadyRecognizer,configurable:true});
-   });
-   page.on('request',req=>{
-     const path=new URL(req.url()).pathname;
-     if(/\/video-mode\/(?:portraits\/|media-r[56]|media-mobile-)/.test(path))old.push(path);
-   });
-   page.on('response',resp=>{
-    const path=new URL(resp.url()).pathname;
-    if(resp.ok()&&path.includes(`/neural-packs/v8/${id}/`))responses.set(path,resp.body());
-   });
-   page.on('pageerror',error=>errors.push(String(error)));
-   page.on('requestfailed',request=>failed.push({
-    path:new URL(request.url()).pathname,error:request.failure()?.errorText,
-   }));
    await page.goto(url,{waitUntil:'domcontentloaded'});
    await page.getByRole('button',{name:'Мені є 18',exact:true}).tap();
    const choices=page.locator('button[data-video-portrait]');
@@ -121,6 +128,9 @@ try{
    rows.push({id,pixels:[begin.w,begin.h],sameFace:true,listen:verified,activeButtons:2,ended:true,oldMediaRequests:0,voicedLipsyncVerified:false});
    await writeFile(resolve(out,`${profile}-states.json`),JSON.stringify({profile,physicalDevice:false,androidOS:os,...(os?{serial:android.serial(),sdk}:{}),source:'silent V8 states; speech not tested',rows},null,2)+'\n');
    console.log(JSON.stringify(rows.at(-1)));
-  }finally{await page.close();if(!os)await ctx.close();}
+  }finally{
+   for(const [event,listener] of Object.entries(hooks))page.off(event,listener);
+   if(!os)await ctx.close();
+  }
  }
 }finally{if(os){await onDevice.close();await android.close();}else await browser.close();}
