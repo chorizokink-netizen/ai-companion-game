@@ -121,7 +121,7 @@ try{
  const take=profiling?startMemoryProfiler(page,call,out,arm,pss):null;
  if(take){
   await take(0);
-  await captureNativeFrame(call,out,arm);
+  await captureNativeFrame(page,call,out,arm);
  }
  const checkpoints=[300,600];
  epoch=performance.now();

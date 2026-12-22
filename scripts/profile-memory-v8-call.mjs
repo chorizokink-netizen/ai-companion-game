@@ -6,7 +6,7 @@ function summarize(raw) {
  const heap=JSON.parse(raw);
  if(!Array.isArray(heap.nodes)||!Array.isArray(heap.nodeClassNames)||heap.nodes.length%4)
   throw Error('Unsupported JavaScriptCore heap snapshot shape');
- const byClass={};
+ const byClass=Object.create(null);
  for(let i=0;i<heap.nodes.length;i+=4){
   const [,bytes,ci]=heap.nodes.slice(i,i+3);
   const name=heap.nodeClassNames[ci];
@@ -18,7 +18,8 @@ function summarize(raw) {
 
 export function startMemoryProfiler(page,call,out,arm,pss) {
  // Playwright is pinned by package-lock. The public CDP API is Chromium only.
- const session=page._connection?.toImpl?.(page)?._delegate?._session;
+ const serverPage=page._connection?.toImpl?.(page);
+ const session=serverPage?.delegate?._session;
  if(typeof session?.send!=='function')throw Error('Pinned WebKit inspector session unavailable');
  let tracking=null, latest=null;
  session.on('Memory.trackingUpdate',p=>{latest=p.event;});
@@ -47,22 +48,31 @@ export function startMemoryProfiler(page,call,out,arm,pss) {
  };
 }
 
-export async function captureNativeFrame(call,out,arm){
+export async function captureNativeFrame(page,call,out,arm){
+ try{
  const encoded=await call.evaluate(async el=>{
   const v=el.querySelector('video.film[data-front="true"][data-ready="true"]');
   if(!v||v.videoWidth!==1080||v.videoHeight!==1920)throw Error('Missing 1080×1920 native frame');
   v.pause();
-  try{
-   await new Promise((resolve,reject)=>{
-    const timer=setTimeout(()=>reject(Error('Frame seek timed out')),5000);
-    v.addEventListener('seeked',()=>{clearTimeout(timer);resolve();},{once:true});
+   if(Math.abs(v.currentTime-0.61)>0.0001)await new Promise((resolve,reject)=>{
+    const cleanup=()=>{clearTimeout(timer);v.removeEventListener('seeked',done);};
+    const done=()=>{cleanup();resolve();};
+    const timer=setTimeout(()=>{cleanup();reject(Error('Frame seek timed out'));},5000);
+    v.addEventListener('seeked',done);
     v.currentTime=0.61;
    });
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
    const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
    canvas.getContext('2d').drawImage(v,0,0);
    const png=canvas.toDataURL('image/png');canvas.width=canvas.height=0;
    return png.split(',')[1];
-  }finally{await v.play();}
  });
  await writeFile(join(out,arm+'-frame-1080x1920.png'),Buffer.from(encoded,'base64'));
+ await page.screenshot({path:join(out,arm+'-call-viewport.png'),scale:'device'});
+ }finally{
+  await call.evaluate(async el=>{
+   const v=el.querySelector('video.film[data-front="true"][data-ready="true"]');
+   if(v)await v.play();
+  });
+ }
 }
