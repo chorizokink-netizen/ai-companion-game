@@ -349,7 +349,13 @@ try{
  evidence.profiles.push({device:'iPhone 13',zeroOptionalRequestsAtDefault:true,explicitSettings:true,face:'mira-2',pixels:px,photo:true,sharedGameMemory:true,queryOverrides:true,parentStillGame:true,forgedParentMessageIgnored:true,packVersion:4,menuOnlyPairing:true,newCachedReply:true,noBackgroundClipsWhileRinging:true});
  await context.close();
 
- const small=await profile('iPhone SE',23), se=await small.newPage();
+ const small=await profile('iPhone SE',23);
+ // Exercise the V4 graded-media path on browsers without AbortSignal.any.
+ await small.addInitScript(()=>{
+   if(location.pathname.endsWith('/video-mode/'))
+     Object.defineProperty(AbortSignal,'any',{configurable:true,value:undefined});
+ });
+ const se=await small.newPage();
  const seSex=MARKO_ENABLED?'male':'female', seFace=MARKO_ENABLED?'marko-3':'mira-3';
  await se.goto(new URL('?video=1',url).href);
  await se.locator('#entry-yes').tap();
@@ -358,6 +364,7 @@ try{
  await configure(se,seSex,seFace);
  const sf=installedFrame(se), sc=sf.locator('#call');
  await expect(sc).toHaveAttribute('data-portrait',seFace);
+ expect(await sc.evaluate(()=>typeof AbortSignal.any)).toBe('undefined');
  await sf.getByRole('button',{name:'Відповісти'}).tap();
  await expect(sc).toHaveAttribute('data-audio','playing',{timeout:20000});
  await expect(sf.locator('#caption')).toContainText('Не спиться?');
