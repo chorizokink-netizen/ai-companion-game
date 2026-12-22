@@ -51,16 +51,27 @@ const context=await browser.newContext({...devices[deviceName],locale:'uk-UA'});
 const page=await context.newPage();
 const hits=new Map(), appErrors=[];
 let crash=false, epoch, failure=null, end;
-const samples=[], observed=new Set();
+const samples=[], observed=new Set(), networkFailures=[];
 let turns=0,maxVideo=0,maxLiveUrls=0;
 page.on('crash',()=>{crash=true;});
 page.on('pageerror',e=>appErrors.push(String(e)));
+page.on('requestfailed',r=>{if(new URL(r.url()).pathname.endsWith('.mp4')&&networkFailures.length<20)networkFailures.push(r.failure()?.errorText??'unknown network failure');});
 page.on('response',r=>{const p=new URL(r.url()).pathname;if(p.endsWith('.mp4')&&r.ok())hits.set(p,(hits.get(p)??0)+1);});
 try{
  await page.addInitScript(({night})=>{
   if(window===parent){localStorage.setItem('tykho:age','true');localStorage.setItem('tykho:call-memory-browser','off');return;}
   Date.prototype.getHours=()=>night?23:12;
-  let mic,index=0,peak=0;const live=new Set();
+  let mic,index=0,peak=0;const live=new Set(), mediaEvents=[];
+  for(const name of ['loadedmetadata','loadeddata','playing','emptied','stalled','error']){
+   document.addEventListener(name,event=>{
+    const v=event.target;
+    if(!(v instanceof HTMLVideoElement))return;
+    if(mediaEvents.length>=25)mediaEvents.shift();
+    mediaEvents.push({name,source:v.currentSrc.startsWith('blob:')?'blob':v.currentSrc?'url':'none',
+     width:v.videoWidth,height:v.videoHeight,ready:v.readyState,network:v.networkState,
+     error:v.error?{code:v.error.code,message:v.error.message}:null});
+   },true);
+  }
   const create=URL.createObjectURL.bind(URL),revoke=URL.revokeObjectURL.bind(URL);
   URL.createObjectURL=blob=>{const url=create(blob);if(blob.type==='video/mp4'){live.add(url);peak=Math.max(peak,live.size);}return url;};
   URL.revokeObjectURL=url=>{live.delete(url);return revoke(url);};
@@ -76,6 +87,7 @@ try{
   }
   Object.defineProperties(window,{speechSynthesis:{value:new Speech()},SpeechSynthesisUtterance:{value:class{constructor(text){this.text=text;}}}});
   window.memoryV8Probe={
+   diagnostics:()=>({h264:document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"'),mediaEvents}),
    stats(){
     const c=document.querySelector('#call');
     const videos=[...c.querySelectorAll('video.film')];
@@ -132,7 +144,8 @@ try{
  }
 }catch(e){failure=String(e);}
 finally{
- const report={device:deviceName,arm,physicalDevice:false,browser:browser.version(),fixture:'Authentic 1080×1920 V8 silent states. Deterministic API transcripts and system-voice callbacks; no real microphone or recorded V8 speech claim.',
+ const decoder=failure?await page.frames()[1]?.evaluate(()=>window.memoryV8Probe?.diagnostics()).catch(()=>null):undefined;
+ const report={decoder,networkFailures,device:deviceName,arm,physicalDevice:false,browser:browser.version(),fixture:'Authentic 1080×1920 V8 silent states. Deterministic API transcripts and system-voice callbacks; no real microphone or recorded V8 speech claim.',
   seconds,acceptanceRun:seconds===1200,limit:30_000_000,turns,maxLiveUrls,maxVideo,observed:[...observed],hits:Object.fromEntries(hits),appErrors,crash,failure,
   memoryDeltaBytes:end?samples.at(-1).bytes-samples[0].bytes:null,samples};
  await writeFile(join(out,arm+'.json'),JSON.stringify(report,null,2)+'\n');

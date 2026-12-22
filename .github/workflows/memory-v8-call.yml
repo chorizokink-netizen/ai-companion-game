@@ -17,6 +17,9 @@ concurrency:
 jobs:
   memory:
     runs-on: ubuntu-24.04
+    container:
+      # Match the locally verified WPE/GStreamer stack for native V8 H.264.
+      image: node:24-trixie
     timeout-minutes: 65
     strategy:
       fail-fast: false
@@ -48,23 +51,23 @@ jobs:
             src
             server
             shared
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          cache: npm
       - run: npm ci
       - name: Install WPE WebKit and the system H.264 decoder
         run: |
-          for f in /etc/apt/sources.list.d/microsoft-prod.{list,sources}; do
-            if [[ -f "$f" ]]; then sudo mv "$f" "$RUNNER_TEMP/$(basename "$f")"; fi
-          done
           npx playwright install --with-deps webkit
-          sudo apt-get install -y gstreamer1.0-libav
+          apt-get install -y --no-install-recommends gstreamer1.0-libav gstreamer1.0-tools
+          gst-inspect-1.0 --version
+          gst-inspect-1.0 avdec_h264 >/dev/null
       - name: Stage untouched 1080×1920 V8 clips against both revisions
         run: |
           ln -s "$GITHUB_WORKSPACE/node_modules" .v8-before/node_modules
           node scripts/build-memory-v8-call.mjs .v8-before "$RUNNER_TEMP/before"
           node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/after"
+      - name: Verify native H.264 input decodes
+        run: |
+          for f in listen night-listen; do
+            gst-launch-1.0 -q filesrc location="status/review/neural-v8-clips/clips/mira-1/$f.mp4" ! qtdemux ! h264parse ! avdec_h264 ! 'video/x-raw,width=1080,height=1920' ! fakesink
+          done
       - name: Compare two full 1,200-second calls, one browser at a time
         run: |
           before=0
