@@ -27,6 +27,7 @@ try{
   const ctx=onDevice??await browser.newContext({...devices[profile==='iphone'?'iPhone 13':'Pixel 7'],locale:'uk-UA',serviceWorkers:'block'});
   const page=await ctx.newPage();
   const old=[],errors=[],responses=new Map();
+  const failed=[];
   try{
    const shot=async name=>{
      const path=resolve(out,`${profile}-${name}.png`);
@@ -48,6 +49,9 @@ try{
     if(resp.ok()&&path.includes(`/neural-packs/v8/${id}/`))responses.set(path,resp.body());
    });
    page.on('pageerror',error=>errors.push(String(error)));
+   page.on('requestfailed',request=>failed.push({
+    path:new URL(request.url()).pathname,error:request.failure()?.errorText,
+   }));
    await page.goto(url,{waitUntil:'domcontentloaded'});
    await page.getByRole('button',{name:'Мені є 18',exact:true}).tap();
    const choices=page.locator('button[data-video-portrait]');
@@ -65,7 +69,21 @@ try{
    const frame=page.frameLocator('iframe[data-call-video-frame]'),call=frame.locator('#call');
    await expect(call).toHaveAttribute('data-screen','incoming',{timeout:15000});
    await expect(call).toHaveAttribute('data-portrait',id);
-   await expect.poll(()=>frame.locator('#poster').evaluate(el=>el.complete&&el.naturalWidth===540)).toBe(true);
+   const poster=frame.locator('#poster');
+   const expectedPoster='/video-mode/portraits-v8/'+id+'.webp';
+   await expect(poster).toHaveAttribute('src',new RegExp(expectedPoster.replace('.webp','\\.webp')+'$'),{timeout:15000});
+   const readPoster=()=>poster.evaluate(el=>({src:el.currentSrc||el.src,width:el.naturalWidth,height:el.naturalHeight,complete:el.complete}));
+   let posterData;
+   try{
+    await expect.poll(async()=>{posterData=await readPoster();return posterData;},{
+     timeout:15000,message:'The incoming call must show the exact decoded 540×960 V8 portrait',
+    }).toMatchObject({width:540,height:960,complete:true});
+    strict(new URL(posterData.src).pathname.endsWith(expectedPoster));
+   }catch(error){
+    await shot('failed-'+id+'-incoming').catch(()=>{});
+    await writeFile(resolve(out,profile+'-'+id+'-incoming-failure.json'),JSON.stringify({poster:posterData,failed,errors},null,2));
+    throw error;
+   }
    if(idx===0)await shot('01-incoming');
    await frame.locator('#answer').tap();
    await expect(call).toHaveAttribute('data-screen','active');
