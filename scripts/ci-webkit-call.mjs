@@ -4,9 +4,11 @@ import {availableParallelism} from 'node:os';
 import {setTimeout as delay} from 'node:timers/promises';
 import {chromium,devices,expect,webkit} from '@playwright/test';
 import {stubLocalPiper} from './stub-local-piper.mjs';
+import {MARKO_ENABLED} from '../shared/companions.mjs';
 
 const profiles=process.env.CALL_DEVICE?[process.env.CALL_DEVICE]:['iPhone 13','iPhone SE'];
-const avatars=process.env.CALL_AVATAR?[process.env.CALL_AVATAR]:['Міра','Марко'];
+const avatars=process.env.CALL_AVATAR?[process.env.CALL_AVATAR]:MARKO_ENABLED?['Міра','Марко']:['Міра'];
+if(!MARKO_ENABLED&&avatars.includes('Марко'))throw Error('Marko is disabled for this release');
 const site=process.env.CALL_URL||'http://127.0.0.1:4175/ai-companion-game/';
 const artifacts=process.env.CALL_ARTIFACTS||'artifacts';
 const screenshots=process.env.CALL_SCREENSHOTS;
@@ -43,8 +45,9 @@ try{
    // This fixture verifies the ordinary greeting and wave, independent of CI run time.
    await page.addInitScript(()=>{Date.prototype.getHours=()=>12});
    const errors=[],turns=[],audioStarts=[];
-   const serverMic=process.env.CALL_SERVER_MIC==='1'||(profile==='iPhone SE'&&avatar!=='Міра');
-   const remember=profile==='iPhone SE'&&avatar==='Марко';
+   // Keep the full SE server microphone and memory route when Mira is the only cast.
+   const remember=profile==='iPhone SE'&&avatar===(MARKO_ENABLED?'Марко':'Міра');
+   const serverMic=process.env.CALL_SERVER_MIC==='1'||remember;
    let clips=0,endedCalls=0;
    let returning=false;
    page.on('pageerror',error=>errors.push(String(error)));
@@ -158,6 +161,7 @@ try{
    await page.goto(site);
    await b('Мені є 18').tap();
    await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
+   await expect(b('Марко')).toHaveCount(MARKO_ENABLED?1:0);
    await page.evaluate(()=>document.addEventListener('click',()=>performance.mark('test:avatar-pick'),{once:true,capture:true}));
    await b(avatar).tap();
    await expect(active).toBeVisible({timeout:3000});
@@ -377,7 +381,7 @@ if(!screenshots&&!process.env.CALL_DEVICE&&!process.env.CALL_AVATAR&&!process.en
   await import('./review-call-turns.mjs');
 }
 
-// Exercise the cached early clip on the real Web Audio/Piper path for both casts.
+// Exercise the cached early clip on the real Web Audio/Piper path for all enabled casts.
 if(!screenshots&&!process.env.CALL_DEVICE&&!process.env.CALL_AVATAR&&!process.env.CALL_URL){
   process.env.CALL_ACK_OUT??='artifacts/call-acknowledgments';
   await import('./review-call-acknowledgments.mjs');
