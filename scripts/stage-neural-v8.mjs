@@ -5,6 +5,7 @@ import {join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {promisify} from 'node:util';
 import sharp from 'sharp';
+import { missingNeuralV8CallClips } from './neural-v8-call-fixtures.mjs';
 
 const run=promisify(execFile), hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const faceIds=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
@@ -48,9 +49,10 @@ export async function stageNeuralV8(output,{reviewOnly=false,
  });
  for(const id of faceIds){
    if(!idx.portraits[id]||!qa.portraits[id])reject('missing portrait '+id);
-   if(!reviewOnly&&(!Array.isArray(voices?.portraits?.[id]?.phrases)||!voices.portraits[id].phrases.length||
-      !voices.portraits[id].phrases.some(p=>p.id==='intro-day')||
-      !voices.portraits[id].phrases.some(p=>p.id==='intro-night')))reject('missing independently voiced day/night material for '+id);
+   if(!reviewOnly){
+     const missing=missingNeuralV8CallClips(id,voices?.portraits?.[id]?.phrases);
+     if(missing.length)reject('missing required voiced clips for '+id+': '+missing.join(', '));
+   }
  }
  const basisRows=basis.portraits;
  const posterDir=join(output,'portraits-v8');

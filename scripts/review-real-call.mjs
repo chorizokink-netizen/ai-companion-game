@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import strict from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { neuralV8CallCases } from './neural-v8-call-fixtures.mjs';
 
 const [base, outArg, profile = 'iphone'] = process.argv.slice(2);
 strict(base && outArg && ['iphone','iphone-se','android','android-os'].includes(profile),
@@ -16,14 +17,7 @@ strict(!fault||(!onDevice&&process.env.REAL_CALL_FACE==='mira-1'),'Fault cases u
 const iphone = profile.startsWith('iphone');
 const device = iphone ? devices[profile === 'iphone' ? 'iPhone 13' : 'iPhone SE'] : devices['Pixel 7'];
 const engine = iphone ? webkit : chromium;
-const cases = [
-  ['mira-1','female','Яка буде вечеря?','rich-mira-food-01'],
-  ['mira-2','female','Нарешті вдалося!','rich-mira-joy-01'],
-  ['mira-3','female','Нарешті вдалося!','rich-mira-joy-01'],
-  ['marko-1','male','Розкажи жарт','rich-marko-joke-01'],
-  ['marko-2','male','Розкажи жарт','rich-marko-joke-01'],
-  ['marko-3','male','Розкажи жарт','rich-marko-joke-01'],
-].filter(([face]) => !process.env.REAL_CALL_FACE || face === process.env.REAL_CALL_FACE);
+const cases = neuralV8CallCases.filter(([face]) => !process.env.REAL_CALL_FACE || face === process.env.REAL_CALL_FACE);
 strict(cases.length, 'No matching portrait');
 const androidDevice = onDevice
   ? (await (await import('playwright'))._android.devices()).find(d=>d.serial().startsWith('emulator-'))
@@ -58,9 +52,11 @@ try {
     if(onDevice)await androidDevice.screenshot({path});else await page.screenshot({path,timeout:5000});
   };
   let releaseManifest;
+  const delayedManifests = [];
   try {
    const pendingManifest=new Promise(resolve=>{ releaseManifest=resolve; });
-   if(fault==='early')await page.route('**/neural-packs/v4/*/manifest.json',async route=>{
+   if(fault==='early')await page.route(url=>url.pathname.endsWith(`/neural-packs/v8/${face}/manifest.json`),async route=>{
+     delayedManifests.push(new URL(route.request().url()).pathname);
      await pendingManifest;
      await route.continue().catch(()=>{});
    });
@@ -183,6 +179,8 @@ try {
       await expect(call).toHaveAttribute('data-mic','listening');
    };
    if(fault==='early'){
+     await expect.poll(()=>delayedManifests.length,{timeout:5000,message:'Expected the selected V8 manifest to be held before injecting speech'}).toBeGreaterThan(0);
+     steps.interceptedV8Manifest=delayedManifests[0];
      await expect(call).toHaveAttribute('data-mic','listening');
      await shot('02-answered');
      await call.evaluate((_,words)=>window.realCallQA.mic.say(words),phrase);
