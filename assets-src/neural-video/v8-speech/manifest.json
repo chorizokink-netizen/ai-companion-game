@@ -1,0 +1,187 @@
+{
+  "portraits": {
+    "marko-1": {
+      "phrases": [
+        {
+          "id": "intro-day",
+          "text": "Привіт! Я Марко, а тебе як звати?",
+          "tags": [
+            "greet",
+            "question",
+            "вітання",
+            "знайомство",
+            "імʼя"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-1.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "cb79dfa5043fffda0fc93b6c92a19a49695725f250ab5dfa878befdc51a82f66",
+          "audioSha256": "286b5815702b49886aaacd94464012a43e9b5fdab32fff5572c99e8752595049"
+        },
+        {
+          "id": "intro-night",
+          "text": "Не спиться? Я Марко, а тебе як звати?",
+          "tags": [
+            "greet",
+            "night",
+            "question",
+            "ніч",
+            "знайомство",
+            "імʼя"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-1.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "f519e24efbb605ee52e3b328e44bc051041d7a1536bca0ef982d1be9b336c1b1",
+          "audioSha256": "27bf1aa41908ff47b3a05c36025e3589205adfcf4605a473e89ecf157e3e6ce7"
+        },
+        {
+          "id": "rich-marko-joke-01",
+          "text": "Доросле життя — це коли вдома є пакет для пакетів, а ти вже мрієш про окрему полицю для нього.",
+          "tags": [
+            "joke"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-1.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "f565d3c30e24e4b6027d6916a3bf7faf5bff99dddedf31dd117a8bee7c6945eb",
+          "audioSha256": "e866cb69b6fdb5ebb7175e222bb303c851204423356da9892ecc723659dff445"
+        }
+      ]
+    },
+    "marko-2": {
+      "phrases": [
+        {
+          "id": "intro-day",
+          "text": "Привіт! Я Марко, а тебе як звати?",
+          "tags": [
+            "greet",
+            "question",
+            "вітання",
+            "знайомство",
+            "імʼя"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-2.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "60a1e3b75fc4aa3e54dd62399f47f0f48427f55aeeb38d9bbc3dd5956f4e385a",
+          "audioSha256": "92f07a85e2993634b3593a605512260458558550f15df5343bcd4edc621dd879"
+        },
+        {
+          "id": "intro-night",
+          "text": "Не спиться? Я Марко, а тебе як звати?",
+          "tags": [
+            "greet",
+            "night",
+            "question",
+            "ніч",
+            "знайомство",
+            "імʼя"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-2.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "028bea156c3c6933fe7567b04fa584c125a8c2f91c184ac738bc0466bd000735",
+          "audioSha256": "84c1e31ae430bc4889262f27fa938d391a244fbb22324d07ff440b9c7c3eff57"
+        },
+        {
+          "id": "rich-marko-joke-01",
+          "text": "Доросле життя — це коли вдома є пакет для пакетів, а ти вже мрієш про окрему полицю для нього.",
+          "tags": [
+            "joke"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-2.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "ef211723e59e6f73b7fb90c187f805728c793ef723f280a34e3417b35d61cebf",
+          "audioSha256": "1a9c8c3ea9d09cf5776e6f6fe32776b7175630d2fd59b735189585924062067d"
+        }
+      ]
+    },
+    "marko-3": {
+      "phrases": [
+        {
+          "id": "intro-day",
+          "text": "Привіт! Я Марко, а тебе як звати?",
+          "tags": [
+            "greet",
+            "question",
+            "вітання",
+            "знайомство",
+            "імʼя"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-3.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "c000e2274c65cfc2a51bea083b22f421abce4fefb1712afb14e5ec5706ae5cd9",
+          "audioSha256": "1ebf49d2645518d0c0bc41086b7361bea330f02e9d4e3b4bb66d2102729e4bbc"
+        },
+        {
+          "id": "intro-night",
+          "text": "Не спиться? Я Марко, а тебе як звати?",
+          "tags": [
+            "greet",
+            "night",
+            "question",
+            "ніч",
+            "знайомство",
+            "імʼя"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-3.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "c9f40e2b9def328113c95ee5790964f12887c58e803bb48f41692b4ab8ece219",
+          "audioSha256": "e010d12d227e157ec915810f95ac1a7bf6e05465a4a59c7486a35c00b2610141"
+        },
+        {
+          "id": "rich-marko-joke-01",
+          "text": "Доросле життя — це коли вдома є пакет для пакетів, а ти вже мрієш про окрему полицю для нього.",
+          "tags": [
+            "joke"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/05a7a46ed4b9e79921d8cbfa11d5a21347fae2f2/status/review/neural-v8-bases/portraits/marko-3.png",
+          "commercialMediaLicense": "OpenAI Terms of Use (fictional portrait and cavity plate); project Piper voice (MIT/CC0 model/data); see review README.",
+          "sha256": "8f445a7d94dcd244e6841693c237cbd2370094a03b7c3f2371e5b95636455795",
+          "audioSha256": "48b9401a368003f0ede9f24f50368963615cf498158928cc1de7d8399d7b2fb7"
+        }
+      ]
+    }
+  }
+}

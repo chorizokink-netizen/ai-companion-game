@@ -1,0 +1,104 @@
+{
+  "inputGuardUnchanged": true,
+  "pairs": [
+    {
+      "face": "marko-1",
+      "id": "intro-day",
+      "frames": 111,
+      "audioPacketsExact": 209,
+      "durationDeltaMs": 0.0,
+      "legacyAudioCarrierSha256": "e0a8a4ed37ed23009bc90f5f8eeff60e8ce47175e694e6a1128f1e3620f6bc17",
+      "sourcePortraitSha256": "b87c9178828a858b0b9bbd19f0c2147e24bbe746f40aff6b3c455e797a3930e5",
+      "authoredMedianVowelAperturePx": 30.81,
+      "authoredMedianLabialAperturePx": 0.8
+    },
+    {
+      "face": "marko-1",
+      "id": "intro-night",
+      "frames": 121,
+      "audioPacketsExact": 227,
+      "durationDeltaMs": 0.0,
+      "legacyAudioCarrierSha256": "850a73cc3838b647074ca00990c7b7c8105bb523d3a4ab1703879f2c958672dc",
+      "sourcePortraitSha256": "b87c9178828a858b0b9bbd19f0c2147e24bbe746f40aff6b3c455e797a3930e5",
+      "authoredMedianVowelAperturePx": 31.89,
+      "authoredMedianLabialAperturePx": 1.25
+    },
+    {
+      "face": "marko-1",
+      "id": "rich-marko-joke-01",
+      "frames": 209,
+      "audioPacketsExact": 392,
+      "durationDeltaMs": 0.0,
+      "legacyAudioCarrierSha256": "8c5c307eb646fcbc5e79edc6505d92371031ebf94fdd82f3bd7fdc77b3bd7f41",
+      "sourcePortraitSha256": "b87c9178828a858b0b9bbd19f0c2147e24bbe746f40aff6b3c455e797a3930e5",
+      "authoredMedianVowelAperturePx": 28.9,
+      "authoredMedianLabialAperturePx": 1.25
+    },
+    {
+      "face": "marko-2",
+      "id": "intro-day",
+      "frames": 101,
+      "audioPacketsExact": 190,
+      "durationDeltaMs": 0.0,
+      "legacyAudioCarrierSha256": "0d9def80fb2d993ef03e8b27582abab5fc7b6c346f1b94f8c2440b354a9a2aa1",
+      "sourcePortraitSha256": "08f6fca4a351f1a9a38ad2bc707be29900406bd68d9f20eaa744933ba4aee5ca",
+      "authoredMedianVowelAperturePx": 29.0,
+      "authoredMedianLabialAperturePx": 1.25
+    },
+    {
+      "face": "marko-2",
+      "id": "intro-night",
+      "frames": 109,
+      "audioPacketsExact": 205,
+      "durationDeltaMs": 0.0,
+      "legacyAudioCarrierSha256": "74454782de5df0134197c3625409aa3ae95436f4529d9e1e5ab1eabc7d725ead",
+      "sourcePortraitSha256": "08f6fca4a351f1a9a38ad2bc707be29900406bd68d9f20eaa744933ba4aee5ca",
+      "authoredMedianVowelAperturePx": 29.71,
+      "authoredMedianLabialAperturePx": 1.25
+    },
+    {
+      "face": "marko-2",
+      "id": "rich-marko-joke-01",
+      "frames": 199,
+      "audioPacketsExact": 374,
+      "durationDeltaMs": 0.0,
+      "legacyAudioCarrierSha256": "a7785761758fb612b829b50c8d99c95807ce2c2107b324852e92e7b7aeda9511",
+      "sourcePortraitSha256": "08f6fca4a351f1a9a38ad2bc707be29900406bd68d9f20eaa744933ba4aee5ca",
+      "authoredMedianVowelAperturePx": 29.0,
+      "authoredMedianLabialAperturePx": 1.25
+    },
+    {
+      "face": "marko-3",
+      "id": "intro-day",
+      "frames": 109,
+      "audioPacketsExact": 205,
+      "durationDeltaMs": 0.0,
+      "legacyAudioCarrierSha256": "1089a082f7ae798ca55c26ed32488e4313de2952aa1b22097831b8b7840f6f77",
+      "sourcePortraitSha256": "d79f04d3e0a8510b0720d0f9c5f8b8f44320c405589afe026bbb20e37453a7a6",
+      "authoredMedianVowelAperturePx": 29.12,
+      "authoredMedianLabialAperturePx": 1.25
+    },
+    {
+      "face": "marko-3",
+      "id": "intro-night",
+      "frames": 119,
+      "audioPacketsExact": 224,
+      "durationDeltaMs": 0.0,
+      "legacyAudioCarrierSha256": "138b46ddab4a305eff0557f72ecd95403926e1eb175948be2ba17918f8cf5fa6",
+      "sourcePortraitSha256": "d79f04d3e0a8510b0720d0f9c5f8b8f44320c405589afe026bbb20e37453a7a6",
+      "authoredMedianVowelAperturePx": 31.96,
+      "authoredMedianLabialAperturePx": 1.25
+    },
+    {
+      "face": "marko-3",
+      "id": "rich-marko-joke-01",
+      "frames": 207,
+      "audioPacketsExact": 389,
+      "durationDeltaMs": 0.0,
+      "legacyAudioCarrierSha256": "64216580433a363706220371a45889d7244dc37ee8651e39bca03698bf827413",
+      "sourcePortraitSha256": "d79f04d3e0a8510b0720d0f9c5f8b8f44320c405589afe026bbb20e37453a7a6",
+      "authoredMedianVowelAperturePx": 29.11,
+      "authoredMedianLabialAperturePx": 1.25
+    }
+  ]
+}
