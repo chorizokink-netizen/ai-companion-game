@@ -1,0 +1,88 @@
+{
+  "profile": "android-os",
+  "physicalDevice": false,
+  "androidOS": true,
+  "serial": "emulator-5554",
+  "sdk": "34",
+  "source": "silent V8 states; speech not tested",
+  "rows": [
+    {
+      "id": "mira-1",
+      "pixels": [
+        720,
+        1280
+      ],
+      "sameFace": true,
+      "listen": "d76fc03fabcdd394b3bf45151735be2ad9a36112045313593e8df3b4273d9748",
+      "activeButtons": 2,
+      "ended": true,
+      "oldMediaRequests": 0,
+      "voicedLipsyncVerified": false
+    },
+    {
+      "id": "mira-2",
+      "pixels": [
+        720,
+        1280
+      ],
+      "sameFace": true,
+      "listen": "20503cbbdf8737ab730555edf23534abb0d327ab5364cbf9bb1709b72af80ae6",
+      "activeButtons": 2,
+      "ended": true,
+      "oldMediaRequests": 0,
+      "voicedLipsyncVerified": false
+    },
+    {
+      "id": "mira-3",
+      "pixels": [
+        720,
+        1280
+      ],
+      "sameFace": true,
+      "listen": "329939014784782d56cbd4a5819cdaeed4a72a2521772a8b9453fb39ca861576",
+      "activeButtons": 2,
+      "ended": true,
+      "oldMediaRequests": 0,
+      "voicedLipsyncVerified": false
+    },
+    {
+      "id": "marko-1",
+      "pixels": [
+        720,
+        1280
+      ],
+      "sameFace": true,
+      "listen": "23df86a09b2bf3dabc5ae866a8c4cf3ee9a88696f2b0f5b8000bb04be1cbf5d5",
+      "activeButtons": 2,
+      "ended": true,
+      "oldMediaRequests": 0,
+      "voicedLipsyncVerified": false
+    },
+    {
+      "id": "marko-2",
+      "pixels": [
+        720,
+        1280
+      ],
+      "sameFace": true,
+      "listen": "5c6c156ade7c6fdd83a276fafe88593caf865363c58d8ccfee1b6772d571cbd0",
+      "activeButtons": 2,
+      "ended": true,
+      "oldMediaRequests": 0,
+      "voicedLipsyncVerified": false
+    },
+    {
+      "id": "marko-3",
+      "pixels": [
+        720,
+        1280
+      ],
+      "sameFace": true,
+      "listen": "173e1b6f426160c32d5f5b02f0a4e314b313a5871f3efd11f95a8f6ab9734b65",
+      "activeButtons": 2,
+      "ended": true,
+      "oldMediaRequests": 0,
+      "voicedLipsyncVerified": false
+    }
+  ]
+}
