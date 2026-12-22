@@ -1,0 +1,529 @@
+{
+  "sourceCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+  "verifiedClips": 12,
+  "scope": "12 silent review candidates, not speech, no release deployment. Inal audio and branches untouched. Donor samples are intraoral only; no donor facial skin or exterior lips are used.",
+  "donors": {
+    "0": "exec-1efe7d9a-c8d3-4a18-acc9-aecb24a3e832.png",
+    "1": "exec-5d08bbb6-feb2-4d83-97bc-c65ea530cd83.png",
+    "2": "exec-83563dbf-b6d7-4bb0-95af-c17bd3bdd008.png",
+    "4": "exec-f767a94e-c0fe-4572-8162-ffd36157df8d.png"
+  },
+  "rows": [
+    {
+      "state": "listen",
+      "frame": 110,
+      "ptsMs": 4400,
+      "crop": [
+        434,
+        984,
+        332,
+        196
+      ],
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1",
+      "nb_frames": "220",
+      "duration": "8.800000",
+      "pix_fmt": "yuv420p",
+      "source": "status/review/neural-v8-clips/clips/mira-1/listen.mp4",
+      "beforeCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+      "audioStreams": 0,
+      "path": "video/mira-1-listen.mp4",
+      "bytes": 7622361,
+      "portrait": "mira-1",
+      "sha256": "9cbbb07d207ea1e8133b7d67dad3e6d383542e0bd25565731927c08e1d5c1506",
+      "sourceSha256": "ad1c7a84ee43351705b5f154bf01c4e4fc94e4b200a5859447e8aaa907ad9e67",
+      "sheet": "mira-1-before-after-100pct.webp",
+      "sheetBeforeXY": [
+        14,
+        64
+      ],
+      "sheetAfterXY": [
+        366,
+        64
+      ],
+      "voiced": false,
+      "pairedCropStats": {
+        "meanAbsMouthRGB": 3.18,
+        "meanAbsChinRGB": 1.587,
+        "mouthPixelsRGBDelta15": 875
+      }
+    },
+    {
+      "state": "smile",
+      "frame": 43,
+      "ptsMs": 1720,
+      "crop": [
+        434,
+        984,
+        332,
+        196
+      ],
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1",
+      "nb_frames": "86",
+      "duration": "3.440000",
+      "pix_fmt": "yuv420p",
+      "source": "status/review/neural-v8-clips/clips/mira-1/smile.mp4",
+      "beforeCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+      "audioStreams": 0,
+      "path": "video/mira-1-smile.mp4",
+      "bytes": 2974742,
+      "portrait": "mira-1",
+      "sha256": "fb662f4e092ac35f74bc478e9e54b304d2818a5742134504bc6c3cc3ea6a3c06",
+      "sourceSha256": "dcd32acce12595b2fbdc3e29ca2c9ad48d9f27be6bcb48abcd9fc747ae2a6240",
+      "sheet": "mira-1-before-after-100pct.webp",
+      "sheetBeforeXY": [
+        14,
+        282
+      ],
+      "sheetAfterXY": [
+        366,
+        282
+      ],
+      "voiced": false,
+      "pairedCropStats": {
+        "meanAbsMouthRGB": 2.605,
+        "meanAbsChinRGB": 1.547,
+        "mouthPixelsRGBDelta15": 519
+      }
+    },
+    {
+      "state": "surprise",
+      "frame": 39,
+      "ptsMs": 1560,
+      "crop": [
+        434,
+        984,
+        332,
+        196
+      ],
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1",
+      "nb_frames": "78",
+      "duration": "3.120000",
+      "pix_fmt": "yuv420p",
+      "source": "status/review/neural-v8-clips/clips/mira-1/surprise.mp4",
+      "beforeCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+      "audioStreams": 0,
+      "path": "video/mira-1-surprise.mp4",
+      "bytes": 2739736,
+      "portrait": "mira-1",
+      "sha256": "ad2c056c157fde813cdaded4cc03566159311c5ea3c18a87b944d1b46e4c5a75",
+      "sourceSha256": "8bcfc7b26a6a9881cbcb57cfad373b38977267d16b5ec5c49d80dcc483ce0333",
+      "sheet": "mira-1-before-after-100pct.webp",
+      "sheetBeforeXY": [
+        14,
+        500
+      ],
+      "sheetAfterXY": [
+        366,
+        500
+      ],
+      "voiced": false,
+      "pairedCropStats": {
+        "meanAbsMouthRGB": 9.124,
+        "meanAbsChinRGB": 1.587,
+        "mouthPixelsRGBDelta15": 3207
+      }
+    },
+    {
+      "state": "yawn",
+      "frame": 59,
+      "ptsMs": 2360,
+      "crop": [
+        434,
+        984,
+        332,
+        196
+      ],
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1",
+      "nb_frames": "119",
+      "duration": "4.760000",
+      "pix_fmt": "yuv420p",
+      "source": "status/review/neural-v8-clips/clips/mira-1/yawn.mp4",
+      "beforeCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+      "audioStreams": 0,
+      "path": "video/mira-1-yawn.mp4",
+      "bytes": 4140982,
+      "portrait": "mira-1",
+      "sha256": "2116c98be8d087eb240c0600c7738758020af5a22ff3565774d6c7b4f7f15bee",
+      "sourceSha256": "07179d9ae10076435b5e396d99535930bbe63917068b887d83fbd027d70eeeab",
+      "sheet": "mira-1-before-after-100pct.webp",
+      "sheetBeforeXY": [
+        14,
+        718
+      ],
+      "sheetAfterXY": [
+        366,
+        718
+      ],
+      "voiced": false,
+      "pairedCropStats": {
+        "meanAbsMouthRGB": 20.473,
+        "meanAbsChinRGB": 1.527,
+        "mouthPixelsRGBDelta15": 8945
+      }
+    },
+    {
+      "state": "listen",
+      "frame": 110,
+      "ptsMs": 4400,
+      "crop": [
+        400,
+        936,
+        332,
+        196
+      ],
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1",
+      "nb_frames": "220",
+      "duration": "8.800000",
+      "pix_fmt": "yuv420p",
+      "source": "status/review/neural-v8-clips/clips/mira-2/listen.mp4",
+      "beforeCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+      "audioStreams": 0,
+      "path": "video/mira-2-listen.mp4",
+      "bytes": 9354059,
+      "portrait": "mira-2",
+      "sha256": "3d7ae8379f49d3fc720ca76bc45b36bf55cf67f34af92b4e2da118a20b67a87b",
+      "sourceSha256": "994a925773c01168d7b8db5a2b3f71d115c06617c7093424060a584666378697",
+      "sheet": "mira-2-before-after-100pct.webp",
+      "sheetBeforeXY": [
+        14,
+        64
+      ],
+      "sheetAfterXY": [
+        366,
+        64
+      ],
+      "voiced": false,
+      "pairedCropStats": {
+        "meanAbsMouthRGB": 2.9,
+        "meanAbsChinRGB": 1.579,
+        "mouthPixelsRGBDelta15": 747
+      }
+    },
+    {
+      "state": "smile",
+      "frame": 43,
+      "ptsMs": 1720,
+      "crop": [
+        400,
+        936,
+        332,
+        196
+      ],
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1",
+      "nb_frames": "86",
+      "duration": "3.440000",
+      "pix_fmt": "yuv420p",
+      "source": "status/review/neural-v8-clips/clips/mira-2/smile.mp4",
+      "beforeCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+      "audioStreams": 0,
+      "path": "video/mira-2-smile.mp4",
+      "bytes": 3512915,
+      "portrait": "mira-2",
+      "sha256": "a192f4a38ff6b9489503e975c3dc455f7b7ab156e7aa0637e87a13588f38c477",
+      "sourceSha256": "92338abb80cd5641a3b05f5c353e62366240495e97f70a870c612aa99c24b8d7",
+      "sheet": "mira-2-before-after-100pct.webp",
+      "sheetBeforeXY": [
+        14,
+        282
+      ],
+      "sheetAfterXY": [
+        366,
+        282
+      ],
+      "voiced": false,
+      "pairedCropStats": {
+        "meanAbsMouthRGB": 2.666,
+        "meanAbsChinRGB": 1.43,
+        "mouthPixelsRGBDelta15": 682
+      }
+    },
+    {
+      "state": "surprise",
+      "frame": 39,
+      "ptsMs": 1560,
+      "crop": [
+        400,
+        936,
+        332,
+        196
+      ],
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1",
+      "nb_frames": "78",
+      "duration": "3.120000",
+      "pix_fmt": "yuv420p",
+      "source": "status/review/neural-v8-clips/clips/mira-2/surprise.mp4",
+      "beforeCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+      "audioStreams": 0,
+      "path": "video/mira-2-surprise.mp4",
+      "bytes": 3259445,
+      "portrait": "mira-2",
+      "sha256": "d40a1e196b9219e1f088739f81426c7bca8c0b2bd0108ee452e0044a6975c8aa",
+      "sourceSha256": "21653ec71bcda7bb86f1ec08bfd76118a0d96c4f6b94551d770f40659707dbb9",
+      "sheet": "mira-2-before-after-100pct.webp",
+      "sheetBeforeXY": [
+        14,
+        500
+      ],
+      "sheetAfterXY": [
+        366,
+        500
+      ],
+      "voiced": false,
+      "pairedCropStats": {
+        "meanAbsMouthRGB": 10.767,
+        "meanAbsChinRGB": 1.518,
+        "mouthPixelsRGBDelta15": 4234
+      }
+    },
+    {
+      "state": "yawn",
+      "frame": 59,
+      "ptsMs": 2360,
+      "crop": [
+        400,
+        936,
+        332,
+        196
+      ],
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1",
+      "nb_frames": "119",
+      "duration": "4.760000",
+      "pix_fmt": "yuv420p",
+      "source": "status/review/neural-v8-clips/clips/mira-2/yawn.mp4",
+      "beforeCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+      "audioStreams": 0,
+      "path": "video/mira-2-yawn.mp4",
+      "bytes": 4904476,
+      "portrait": "mira-2",
+      "sha256": "53f850fd1d2e8bea0c5c254a1cd35045b7d5dc94b58e454f090f409d4a806350",
+      "sourceSha256": "234867cac065fb87a1f2034f0681ec36d8d8fb1458a2ea3f518038c7392d8c7a",
+      "sheet": "mira-2-before-after-100pct.webp",
+      "sheetBeforeXY": [
+        14,
+        718
+      ],
+      "sheetAfterXY": [
+        366,
+        718
+      ],
+      "voiced": false,
+      "pairedCropStats": {
+        "meanAbsMouthRGB": 29.077,
+        "meanAbsChinRGB": 1.506,
+        "mouthPixelsRGBDelta15": 9653
+      }
+    },
+    {
+      "state": "listen",
+      "frame": 110,
+      "ptsMs": 4400,
+      "crop": [
+        458,
+        918,
+        332,
+        196
+      ],
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1",
+      "nb_frames": "220",
+      "duration": "8.800000",
+      "pix_fmt": "yuv420p",
+      "source": "status/review/neural-v8-clips/clips/mira-3/listen.mp4",
+      "beforeCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+      "audioStreams": 0,
+      "path": "video/mira-3-listen.mp4",
+      "bytes": 7904486,
+      "portrait": "mira-3",
+      "sha256": "60571080ff74cf545497172ed2b4336342d4b08940297f573761b968e21185c3",
+      "sourceSha256": "1f512c6ad465c5c34863d2fa5bb8f0ec5a6cbc76a76fdcc7500cdca10b72b0d5",
+      "sheet": "mira-3-before-after-100pct.webp",
+      "sheetBeforeXY": [
+        14,
+        64
+      ],
+      "sheetAfterXY": [
+        366,
+        64
+      ],
+      "voiced": false,
+      "pairedCropStats": {
+        "meanAbsMouthRGB": 3.004,
+        "meanAbsChinRGB": 1.517,
+        "mouthPixelsRGBDelta15": 893
+      }
+    },
+    {
+      "state": "smile",
+      "frame": 43,
+      "ptsMs": 1720,
+      "crop": [
+        458,
+        918,
+        332,
+        196
+      ],
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1",
+      "nb_frames": "86",
+      "duration": "3.440000",
+      "pix_fmt": "yuv420p",
+      "source": "status/review/neural-v8-clips/clips/mira-3/smile.mp4",
+      "beforeCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+      "audioStreams": 0,
+      "path": "video/mira-3-smile.mp4",
+      "bytes": 2997283,
+      "portrait": "mira-3",
+      "sha256": "b5035e52b42f3a477933fb31629ca3e0ac2f9c7110a0162da116065abbcb8ec2",
+      "sourceSha256": "2143ead9feb82d24f579372d9c0052154df13a1c751ff270790eca61b3291b58",
+      "sheet": "mira-3-before-after-100pct.webp",
+      "sheetBeforeXY": [
+        14,
+        282
+      ],
+      "sheetAfterXY": [
+        366,
+        282
+      ],
+      "voiced": false,
+      "pairedCropStats": {
+        "meanAbsMouthRGB": 3.229,
+        "meanAbsChinRGB": 1.443,
+        "mouthPixelsRGBDelta15": 981
+      }
+    },
+    {
+      "state": "surprise",
+      "frame": 39,
+      "ptsMs": 1560,
+      "crop": [
+        458,
+        918,
+        332,
+        196
+      ],
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1",
+      "nb_frames": "78",
+      "duration": "3.120000",
+      "pix_fmt": "yuv420p",
+      "source": "status/review/neural-v8-clips/clips/mira-3/surprise.mp4",
+      "beforeCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+      "audioStreams": 0,
+      "path": "video/mira-3-surprise.mp4",
+      "bytes": 2794119,
+      "portrait": "mira-3",
+      "sha256": "87faa5280ab255dfbabfee50f5f5560aba9dbaf430b404eb3e1424d5078a018b",
+      "sourceSha256": "3175bf27791fdf3a84e7d212e4668e7f8ee37688fa1e4ca0202ff8bcc24c0179",
+      "sheet": "mira-3-before-after-100pct.webp",
+      "sheetBeforeXY": [
+        14,
+        500
+      ],
+      "sheetAfterXY": [
+        366,
+        500
+      ],
+      "voiced": false,
+      "pairedCropStats": {
+        "meanAbsMouthRGB": 2.764,
+        "meanAbsChinRGB": 1.53,
+        "mouthPixelsRGBDelta15": 450
+      }
+    },
+    {
+      "state": "yawn",
+      "frame": 59,
+      "ptsMs": 2360,
+      "crop": [
+        458,
+        918,
+        332,
+        196
+      ],
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1",
+      "nb_frames": "119",
+      "duration": "4.760000",
+      "pix_fmt": "yuv420p",
+      "source": "status/review/neural-v8-clips/clips/mira-3/yawn.mp4",
+      "beforeCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+      "audioStreams": 0,
+      "path": "video/mira-3-yawn.mp4",
+      "bytes": 4233930,
+      "portrait": "mira-3",
+      "sha256": "a5e942018a0fa9bc1a90032f6e421981680b2ac233ae4a16a9ad1faffa64fcb3",
+      "sourceSha256": "8758a14a00d6fccbee004a86d7664331c49e3b9a07e77e6dce8207b782e02d22",
+      "sheet": "mira-3-before-after-100pct.webp",
+      "sheetBeforeXY": [
+        14,
+        718
+      ],
+      "sheetAfterXY": [
+        366,
+        718
+      ],
+      "voiced": false,
+      "pairedCropStats": {
+        "meanAbsMouthRGB": 21.465,
+        "meanAbsChinRGB": 1.479,
+        "mouthPixelsRGBDelta15": 8265
+      }
+    }
+  ]
+}

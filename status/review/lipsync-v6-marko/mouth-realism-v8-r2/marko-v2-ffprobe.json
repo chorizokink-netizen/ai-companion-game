@@ -1,0 +1,233 @@
+[
+  {
+    "face": "marko-1",
+    "clip": "rich-marko-joke-01",
+    "srcCommit": "362885b2aea4564545d77c7510c64766207135be",
+    "beforeSHA256": "633de1dc6bba1006e6d1cb0b5cd50a872dbe59da5d812a2931d73b1ef1e612d6",
+    "afterSHA256": "e7b0b8533acbdc22d9fa5f18ad411264b9f5843d9218dad351c613a456354068",
+    "sourceWasNative1080x1920": false,
+    "preEncoderMaterialOutsideMouth": "preexisting decoded YUV plane samples reused unchanged",
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "videoCodec": "h264",
+    "frameCount": 209,
+    "durationMs": 8360,
+    "assetBytes": 645178,
+    "updatedFramesPerPhoneme": {
+      "o": 29,
+      "s": 9,
+      "a": 22,
+      "m": 15
+    },
+    "originalSidecarSHA256": "e866cb69b6fdb5ebb7175e222bb303c851204423356da9892ecc723659dff445",
+    "proofReviewSHA256": "1885f8879d8fb83cd79101f26e95a0e146b9fc2e6f7c710683051aa7c2848348",
+    "proofReviewBytes": 713549,
+    "proofAACPacketsMatch": 392,
+    "proofAACPayloadHash": "aaddfc780e9d4e987a1dbaca0d0739f8077a102c9efbb0fffe548a2617906db9",
+    "frames": [
+      {
+        "phoneme": "a",
+        "ipa": "ɑ",
+        "frame": 35,
+        "ptsMs": 1400,
+        "crop": [
+          394,
+          1002,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "o",
+        "ipa": "ɔ",
+        "frame": 198,
+        "ptsMs": 7920,
+        "crop": [
+          394,
+          1002,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "m",
+        "ipa": "m",
+        "frame": 133,
+        "ptsMs": 5320,
+        "crop": [
+          394,
+          1002,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "s",
+        "ipa": "s̪",
+        "frame": 14,
+        "ptsMs": 560,
+        "crop": [
+          394,
+          1002,
+          332,
+          196
+        ]
+      }
+    ]
+  },
+  {
+    "face": "marko-2",
+    "clip": "rich-marko-joke-01",
+    "srcCommit": "362885b2aea4564545d77c7510c64766207135be",
+    "beforeSHA256": "313e8e3f178f0a3bbebbbd40c16ac6282197c4facb49f4c791009c9cef6afef1",
+    "afterSHA256": "be72628fb2345afb052eb8e6de45a3b87524bab1c5a4bdef13170033376d1e07",
+    "sourceWasNative1080x1920": false,
+    "preEncoderMaterialOutsideMouth": "preexisting decoded YUV plane samples reused unchanged",
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "videoCodec": "h264",
+    "frameCount": 199,
+    "durationMs": 7960,
+    "assetBytes": 2936883,
+    "updatedFramesPerPhoneme": {
+      "o": 27,
+      "s": 9,
+      "a": 23,
+      "m": 12
+    },
+    "originalSidecarSHA256": "1a9c8c3ea9d09cf5776e6f6fe32776b7175630d2fd59b735189585924062067d",
+    "proofReviewSHA256": "b982d225625446ad750ece435f7ff5ca11ca249994e0947359c9b8a3ba07b7e1",
+    "proofReviewBytes": 3001874,
+    "proofAACPacketsMatch": 374,
+    "proofAACPayloadHash": "1052600dd16044c68e08f1b99cd96ed89ce06d2d983495ec6844238d006becf6",
+    "frames": [
+      {
+        "phoneme": "a",
+        "ipa": "ɑ",
+        "frame": 32,
+        "ptsMs": 1280,
+        "crop": [
+          372,
+          1002,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "o",
+        "ipa": "ɔ",
+        "frame": 183,
+        "ptsMs": 7320,
+        "crop": [
+          372,
+          1002,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "m",
+        "ipa": "m",
+        "frame": 127,
+        "ptsMs": 5080,
+        "crop": [
+          372,
+          1002,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "s",
+        "ipa": "s̪",
+        "frame": 13,
+        "ptsMs": 520,
+        "crop": [
+          372,
+          1002,
+          332,
+          196
+        ]
+      }
+    ]
+  },
+  {
+    "face": "marko-3",
+    "clip": "rich-marko-joke-01",
+    "srcCommit": "362885b2aea4564545d77c7510c64766207135be",
+    "beforeSHA256": "194caf2ea8bfec2b97741a0927eac0c93c74256da0b255c5b0dac415293221c1",
+    "afterSHA256": "d49ab4fd75fa3fd5f683e9d16207c73c610414d247bc64d10985c9b325b23c9c",
+    "sourceWasNative1080x1920": false,
+    "preEncoderMaterialOutsideMouth": "preexisting decoded YUV plane samples reused unchanged",
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "videoCodec": "h264",
+    "frameCount": 207,
+    "durationMs": 8280,
+    "assetBytes": 2634334,
+    "updatedFramesPerPhoneme": {
+      "o": 28,
+      "s": 11,
+      "a": 23,
+      "m": 18
+    },
+    "originalSidecarSHA256": "48b9401a368003f0ede9f24f50368963615cf498158928cc1de7d8399d7b2fb7",
+    "proofReviewSHA256": "6daad5bf2f816ce3581d7a828504283bbb620e677b8ec3c8a751f6c1365d012d",
+    "proofReviewBytes": 2702179,
+    "proofAACPacketsMatch": 389,
+    "proofAACPayloadHash": "436b7191c87a1a9ec665894f6204e04677580de720d5ebdc0f16c50862bfcb4e",
+    "frames": [
+      {
+        "phoneme": "a",
+        "ipa": "ɑ",
+        "frame": 115,
+        "ptsMs": 4600,
+        "crop": [
+          428,
+          1066,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "o",
+        "ipa": "ɔ",
+        "frame": 194,
+        "ptsMs": 7760,
+        "crop": [
+          428,
+          1066,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "m",
+        "ipa": "m",
+        "frame": 131,
+        "ptsMs": 5240,
+        "crop": [
+          428,
+          1066,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "s",
+        "ipa": "s̪",
+        "frame": 13,
+        "ptsMs": 520,
+        "crop": [
+          428,
+          1066,
+          332,
+          196
+        ]
+      }
+    ]
+  }
+]
