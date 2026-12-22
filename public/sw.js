@@ -1,6 +1,7 @@
 // Vite injects this metadata into dist/sw.js after building the release.
 const release = /* RELEASE */ null;
 const root = new URL('./', self.location.href);
+const disabledCompanionPath=release.markoEnabled===false?new RegExp(release.companionAssetDisabledPattern,'i'):null;
 const prefix = 'tykho-release:' + root.pathname + ':';
 const cacheName = prefix + release.id;
 const voicePrefix='tykho-voice:'+root.pathname+':';
@@ -42,9 +43,11 @@ async function previousModel(keys, request, hash) {
 }
 function avatarModels(avatar){
   if(!avatar)return [];
+  const sex=release.markoEnabled!==false&&avatar.gender==='male'?'male':'female';
   const models=avatar.rocketbox!==false&&release.rocketboxModels||release.callModels;
-  if(models)return [models[avatar.gender==='male'?'male':'female']];
-  const c=release.avatars[avatar.gender==='male'?'man':'woman'];
+  if(models)return [models[sex]].filter(Boolean);
+  const c=release.avatars[sex==='male'?'man':'woman'];
+  if(!c)return [];
   const hair=Object.hasOwn(c.hair,avatar.hair)?c.hair[avatar.hair]:undefined;
   const outfit=Object.hasOwn(c.outfits,avatar.outfit)?c.outfits[avatar.outfit]:c.outfits[c.default.outfit];
   return [c.base,hair,outfit].filter(Boolean);
@@ -210,6 +213,12 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || !inScope(url)) return;
   const path = url.pathname.slice(root.pathname.length);
+  let decodedPath=path;
+  try { decodedPath=decodeURIComponent(path); } catch { /* use original */ }
+  if(disabledCompanionPath?.test(decodedPath)){
+    event.respondWith(new Response(null,{status:404}));
+    return;
+  }
   const brain=brains.find(model=>path.startsWith(model.prefix));
   if(brain&&!url.search){
     // The local engine can only read previously cached files. Never proxy an

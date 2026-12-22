@@ -1,5 +1,6 @@
 import mira from './local-dialog/mira.json' with {type:'json'};
 import marko from './local-dialog/marko.json' with {type:'json'};
+import {getEnabledCompanionSex,MARKO_ENABLED} from '../../shared/companions.mjs';
 import {createLocalDialogue,localNameSlot} from './local-dialog.js';
 import {callReaction,recallCallFact,requestsQuiet} from '../../shared/call-life.mjs';
 import {extractProfile,isNameQuestion,isSafeFact} from '../../shared/profile-facts.mjs';
@@ -8,7 +9,7 @@ import {memoryFocus} from '../../server/call/facts.mjs';
 import {piperStyleForMood} from './piper-style.mjs';
 import {detectRichIntent} from './call-dialog-intent.mjs';
 
-export const richCorpora={mira,marko};
+export const richCorpora={mira,...(MARKO_ENABLED?{marko}:{})};
 const moodFor={greeting:'neutral',goodbye:'neutral',sadness:'sad',loneliness:'sad',tired:'sad',joy:'happy',joke:'happy',clarify:'thinking',work:'neutral',study:'neutral',sleep:'neutral'};
 const gestureFor={greeting:'wave',goodbye:'wave',joy:'nod',sadness:'nod',loneliness:'nod',clarify:'shrug'};
 const cleanName=/^\p{Lu}[\p{L}\p{M}’'ʼ-]{1,30}$/u;
@@ -76,7 +77,7 @@ const questions={
   recall:['Ти згадував чи згадувала: «{fact}». Щось змінилося відтоді?','Запам’ятала цей момент: «{fact}». Хочеш до нього повернутися?'],
   robot:['О, розкажи про робота. Що він уміє робити?','А цей робот рухається сам чи ним треба керувати?'],
  },
- marko:{
+ ...(MARKO_ENABLED?{marko:{
   laughed:['О, цей жарт вижив. Ще один чи не випробовувати долю?','Приймаю сміх як добрий знак. На цьому жарт і залишимо.'],
   celebrate:['Можна видалити цю справу з голови. Як святкуємо?', 'Оце момент для видиху. Яка частина виявилася найважчою?'],
   break:['На сьогодні достатньо. Розділ за ніч сам не втече.','Залиш закладку й відпочинь. Зранку буде простіше знайти, де зупинилися.'],
@@ -91,14 +92,15 @@ const questions={
   pet:['Улюбленець знайшов спосіб не відповідати на жодне повідомлення. Де він задрімав?','Оце розумію вміння відпочити. Його нічого не будить?'],
   recall:['Пам’ятаю оце: «{fact}». Як воно тепер?','Тут у нас залишилася ниточка: «{fact}». Підхопимо?'],
   robot:['Робота? Оце цікаво. Що він уже вміє?','І що в робота вийшло з першої спроби?'],
- }
+ }}:{}),
 };
 const petSleep=/(?:кіт|котик|кошеня|киця|кішка|пес|собака|цуценя)(?:\s+\p{L}+){0,3}\s+(?:спить|заснув|заснула|заснуло|засинає|задрімав|задрімала)(?!\p{L})/iu;
 const robotBuild=/(?:зібра|збудува|змайструва|сконструюва|запрограмува|полагоди)\p{L}*(?:\s+\p{L}+){0,3}\s+робота(?!\p{L})/iu;
 
 export function createRichLocalDialogue(gender,storage,enabled=true,{initialFacts=[],now=()=>Date.now()}={}){
- const cast=gender==='male'?'marko':'mira',copy=questions[cast],pool=richCorpora[cast],used=new Set();
- const legacy=createLocalDialogue(gender,null,false);
+ const sex=getEnabledCompanionSex(gender);
+ const cast=sex==='male'?'marko':'mira',copy=questions[cast],pool=richCorpora[cast],used=new Set();
+ const legacy=createLocalDialogue(sex,null,false);
  let factsChanged=false,name='',asking=false,facts=recentBrainFacts(initialFacts,now()).slice(0,5),lastIntent='',lastSpoken=[],turn=0,lastRecall=-8;
  if(enabled)try{const saved=storage?.getItem(localNameSlot);if(validName(saved))name=saved}catch{}
  const fresh=text=>!!text&&!used.has(uniqueKey(text));

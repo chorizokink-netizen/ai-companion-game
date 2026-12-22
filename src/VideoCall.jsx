@@ -1,6 +1,8 @@
 import {CallPhotos,PhotoArchiveButton} from './CallPhotos.jsx';
 import {callPhotoIntent,fetchCommonsPhoto,fetchLifePhoto,wantsPhotoHistory,loadPhoto,photoEligible,photoLine,PHOTO_PEEK_MS} from './call-photos.js';
 import {REPLY_INHALE_MS} from './call-alive-details.js';
+import {MARKO_ENABLED} from '../shared/companions.mjs';
+import {enabledCompanionSexes,normalizeShellAvatar} from './shell-companion.js';
 import {CALL_CONTEXT_MESSAGES} from '../shared/call-history.mjs';
 import React,{Component,Suspense,memo,useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {flushSync} from 'react-dom';
@@ -102,9 +104,10 @@ const outputCopy={
 };
 const wardrobePreview=(gender,key)=>`${import.meta.env.BASE_URL}avatars/wardrobe/${gender==='male'?'marko':'mira'}-${key}.webp`;
 
-export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='auto',onUnderage=noop,onSwitchAvatar,openingAudio=false,initialDecline=null,stopDecline=noop,videoOptions,fallbackBudget=false}){
- const [hairStyles,setHairStyles]=useState(()=>({female:savedHair('female'),male:savedHair('male')}));
- const [rooms,setRooms]=useState(()=>({female:savedCallRoom('female',rocketbox?handheldRoom('female'):'default'),male:savedCallRoom('male',rocketbox?handheldRoom('male'):'default')}));
+export function VideoCall({avatar:requestedAvatar,Room,t,rocketbox=false,language='uk',region='auto',onUnderage=noop,onSwitchAvatar,openingAudio=false,initialDecline=null,stopDecline=noop,videoOptions,fallbackBudget=false}){
+ const avatar=normalizeShellAvatar(requestedAvatar,language);
+ const [hairStyles,setHairStyles]=useState(()=>Object.fromEntries(enabledCompanionSexes.map(sex=>[sex,savedHair(sex)])));
+ const [rooms,setRooms]=useState(()=>Object.fromEntries(enabledCompanionSexes.map(sex=>[sex,savedCallRoom(sex,rocketbox?handheldRoom(sex):'default')])));
  const appliedRooms=useRef({...rooms});
  const [roomHour,setRoomHour]=useState(()=>new Date().getHours());
  const [roomStatus,setRoomStatus]=useState('ready');
@@ -151,9 +154,9 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    if(result.status==='ready')saveHair(avatar.gender,result.id);
    else if(result.status==='error')setHairStyles(previous=>({...previous,[avatar.gender]:result.id}));
  },[avatar.gender]);
- const otherGender=avatar.gender==='male'?'female':'male';
- const otherName=personaFor(otherGender,language).name;
- const targetName=language==='uk'?(otherGender==='male'?'Марка':'Міру'):otherName;
+ const otherGender=enabledCompanionSexes.find(sex=>sex!==avatar.gender);
+ const otherName=otherGender?personaFor(otherGender,language).name:'';
+ const targetName=otherGender&&language==='uk'?(otherGender==='male'?'Марка':'Міру'):otherName;
  const activeCast=useRef(avatar.gender),surface=useRef(null);
  const menuTimer=useRef(null),audioAllowed=useRef(openingAudio);
  const [diagnostics,setDiagnostics]=useState(false),cornerTap=useRef({at:-Infinity,count:0});
@@ -169,7 +172,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
  const speechReady=useRef(null);
  const [streamTalking,setStreamTalking]=useState(false),[wave,setWave]=useState(true);
  const topSex=topGender(avatar?.gender),outfitCopy=topLabels(language);
- const [tops,setTops]=useState(()=>({female:rocketbox?rocketboxTopAt('female',roomHour):savedTop('female'),male:rocketbox?rocketboxTopAt('male',roomHour):savedTop('male')}));
+ const [tops,setTops]=useState(()=>Object.fromEntries(enabledCompanionSexes.map(sex=>[sex,rocketbox?rocketboxTopAt(sex,roomHour):savedTop(sex)])));
  const [topStatus,setTopStatus]=useState('ready'),top=tops[topSex];
  const onTopChange=key=>{if(rocketbox)saveRocketboxTop(topSex,key,roomHour);else saveTop(topSex,key);setTopStatus('ready');};
  const onTopError=key=>{setTops(previous=>({...previous,[topSex]:rocketbox?validRocketboxTop(topSex,key):validTop(topSex,key)}));setTopStatus('error');};
@@ -466,7 +469,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
    showControls();
  }
  function switchCompanion(){
-   if(!onSwitchAvatar)return;
+   if(!MARKO_ENABLED||!onSwitchAvatar||!otherGender)return;
    stopCall();
    closeControls();setCaption(null);setTopStatus('ready');
    onSwitchAvatar(otherGender);
@@ -1034,7 +1037,7 @@ export function VideoCall({avatar,Room,t,rocketbox=false,language='uk',region='a
      </p>}</div>}
     {controls&&<div className="video-call-bottom clean-call-menu" id="clean-call-controls" onKeyDown={e=>{if(e.key==='Escape'){closeControls();surface.current?.focus({preventScroll:true});}else if(!typing)showControls();}}>
       <div className="call-appearance-actions">
-       {onSwitchAvatar&&<button type="button" data-switch-companion aria-label={cast[1]+': '+otherName} onClick={switchCompanion}>
+       {MARKO_ENABLED&&onSwitchAvatar&&otherGender&&<button type="button" data-switch-companion aria-label={cast[1]+': '+otherName} onClick={switchCompanion}>
         <UserRoundCog size={17} aria-hidden="true"/><span>{cast[0]} {targetName}</span>
        </button>}
        <button type="button" aria-expanded={wardrobe==='tops'} aria-controls={wardrobe==='tops'?'call-wardrobe':undefined} onClick={()=>toggleWardrobe('tops')}>

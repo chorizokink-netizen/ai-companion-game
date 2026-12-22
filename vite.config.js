@@ -22,6 +22,9 @@ import {callBackdrop,callRooms} from './src/call-backdrop.js';
 import {callTops as availableCallTops} from './src/call-top-options.js';
 
 
+import {MARKO_ENABLED, ENABLED_COMPANION_SEXES, COMPANION_ASSET_DISABLED_PATTERN, isDisabledCompanionAsset} from './shared/companions.mjs';
+import {copyEnabledPublicAssets, enabledModelManifest, assertEnabledBuildAssets} from './scripts/companion-assets.mjs';
+
 import {manifestPath as manifestUrl} from './src/model-manifest.js';
 
 const require=createRequire(import.meta.url);
@@ -59,16 +62,17 @@ async function buildOptionalBrain(out,buildAssets){
 }
 
 function offlineRelease() {
-  let out,root;
+  let out,root,publicDir;
   return {
     name: 'tykho-offline-release',
     apply: 'build',
-    configResolved(config) { root=config.root;out=resolve(root,config.build.outDir); },
+    configResolved(config) { root=config.root;out=resolve(root,config.build.outDir);publicDir=config.publicDir; },
     async closeBundle() {
       const digest = data => createHash('sha256').update(data).digest('hex');
       const htmlPath=resolve(out,'index.html');
       let html=await readFile(htmlPath).catch(error=>{if(error.code!=='ENOENT')throw error});
       if(!html)return; // Do not hide the original Rollup error if emit failed.
+      if(!MARKO_ENABLED)await copyEnabledPublicAssets(publicDir,out);
       const posters=await makeBootPosters(root);
       // The shell and its tiny binding code share the HTML response. The
       // main game, CSS, Three.js and all models stay off the consent path.
@@ -83,7 +87,7 @@ function offlineRelease() {
       const workerPath = resolve(out, 'sw.js');
       const worker = await readFile(workerPath, 'utf8');
       const manifestPath = resolve(out, 'models/manifest.json');
-      const m = JSON.parse(await readFile(manifestPath));
+      const m = enabledModelManifest(JSON.parse(await readFile(manifestPath)));
       // Leave the authored PNG and source manifest untouched. Production uses
       // the lossless WebP bake and revisioned checksums for offline installs.
       const lightmap = m.room.lightmap.file;
@@ -105,7 +109,7 @@ function offlineRelease() {
       // Hash room stills for on-demand PWA caching, but never prefetch them
       // at install or add them to the consent path.
       const callBackdrops={};
-      for(const [sex,rooms] of Object.entries(callRooms))for(const {id} of rooms)for(const hour of [12,19]){
+      for(const [sex,rooms] of Object.entries(callRooms).filter(([sex])=>ENABLED_COMPANION_SEXES.includes(sex)))for(const {id} of rooms)for(const hour of [12,19]){
         const {regular,large}=callBackdrop(sex,hour,id);
         for(const [file,width,height] of [[regular,390,844],[large,1170,2532]]){
           const bytes=await readFile(resolve(out,file));
@@ -120,14 +124,14 @@ function offlineRelease() {
       // Revision and integrity track the baked GLB without entering the shell.
       const callHandheldRooms={},callHandheldMotion={},handheldRoomHashes={};
       const spatialRooms={female:'handheld-rooms/mira-kitchen-v1.glb',male:'handheld-rooms/marko-loggia-v1.glb'};
-      for(const [gender,file] of Object.entries(spatialRooms)){
+      for(const [gender,file] of Object.entries(spatialRooms).filter(([sex])=>ENABLED_COMPANION_SEXES.includes(sex))){
         const bytes=await readFile(resolve(out,file));
         if(bytes.length<20||bytes.length>450_000||bytes.readUInt32LE(0)!==0x46546c67||bytes.readUInt32LE(8)!==bytes.length)
           throw Error('Invalid handheld room GLB: '+file);
         const sha=digest(bytes),url=file+'?v='+sha.slice(0,12);
         modelHashes[callHandheldRooms[gender]=url]=handheldRoomHashes[url]=sha;
       }
-      for(const cast of ['mira','marko'])for(const role of ['walk','seat','rise']){
+      for(const cast of ENABLED_COMPANION_SEXES.map(sex=>sex==='male'?'marko':'mira'))for(const role of ['walk','seat','rise']){
         const file='anims/'+cast+'-rb-handheld-'+role+'.glb',bytes=await readFile(resolve(out,file));
         if(bytes.length<20||bytes.length>48_000||bytes.readUInt32LE(0)!==0x46546c67||bytes.readUInt32LE(8)!==bytes.length)
           throw Error('Invalid handheld animation GLB: '+file);
@@ -137,13 +141,13 @@ function offlineRelease() {
       // Separate top meshes take no startup bytes: only the selected outfit
       // is fetched, using the same immutable URL/cache as the other GLBs.
       const callTops={};
-      for(const file of Object.values(availableCallTops).flatMap(Object.values).filter(Boolean)){
+      for(const file of Object.values(availableCallTops).flatMap(Object.values).filter(file=>file&&!isDisabledCompanionAsset(file))){
         const bytes=await readFile(resolve(out,file));
         if(bytes.length>400_000||bytes.readUInt32LE(0)!==0x46546c67)throw Error('Invalid call top: '+file);
         const sha=digest(bytes);
         modelHashes[callTops[file]=file+'?v='+sha.slice(0,12)]=sha;
       }
-      const rocketboxTopTextures=Object.fromEntries(await Promise.all(fabricFiles.map(async file=>{
+      const rocketboxTopTextures=Object.fromEntries(await Promise.all(fabricFiles.filter(file=>!isDisabledCompanionAsset(file)).map(async file=>{
         const bytes=await readFile(resolve(out,file));
         const {format,width,height,hasAlpha}=await sharp(bytes).metadata();
         if(format!=='webp'||width!==1024||height!==1024||hasAlpha||bytes.length>150_000)
@@ -152,7 +156,7 @@ function offlineRelease() {
       })));
       // Validate and version the exact wardrobe portraits, but don't add
       // any to the install cache. Only the current selection downloads.
-      const callPosters=Object.fromEntries(await Promise.all([...callPosterFiles,...rocketboxPosterFiles].map(async file=>{
+      const callPosters=Object.fromEntries(await Promise.all([...callPosterFiles,...rocketboxPosterFiles].filter(file=>!isDisabledCompanionAsset(file)).map(async file=>{
         const bytes=await readFile(resolve(out,file));
         const {format,width,height,hasAlpha}=await sharp(bytes).metadata();
         const layer=file.startsWith('posters/rocketbox-wardrobe/');
@@ -173,7 +177,7 @@ function offlineRelease() {
       }));
 
       const idleAnims={};
-      for(const path of idleAssetPaths){
+      for(const path of idleAssetPaths.filter(file=>!isDisabledCompanionAsset(file))){
         const bytes=await readFile(resolve(out,path));
         if(bytes.length>150_000||bytes.length<20||bytes.readUInt32LE(0)!==0x46546c67)
           throw Error('Invalid idle GLB: '+path);
@@ -188,7 +192,7 @@ function offlineRelease() {
         modelHashes[idleAnims[path]=path+'?v='+sha.slice(0,12)]=sha;
       }
       const callMocap={};
-      for(const path of mocapPaths){
+      for(const path of mocapPaths.filter(file=>!isDisabledCompanionAsset(file))){
         const bytes=await readFile(resolve(out,path));
         if(bytes.length>150_000||bytes.length<20||bytes.readUInt32LE(0)!==0x46546c67)throw Error('Invalid motion clip: '+path);
         const gltf=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());
@@ -198,7 +202,7 @@ function offlineRelease() {
         modelHashes[callMocap[path]=path+'?v='+sha.slice(0,12)]=sha;
       }
       const callModels={},rocketboxModels={},rocketboxHashes={};
-      for(const sex of ['female','male']){
+      for(const sex of ENABLED_COMPANION_SEXES){
         const file='avatars/'+(sex==='male'?'marko':'mira')+'.glb', path=resolve(out,file);
         await compactTalkingHead(path);
         const sha=digest(await readFile(path));
@@ -217,7 +221,7 @@ function offlineRelease() {
       }
       // Separate hairstyles are cacheable on demand and never preloaded.
       const callHair={};
-      for(const {path} of Object.values(callHairstyles).flat()){
+      for(const {path} of Object.values(callHairstyles).flat().filter(({path})=>!isDisabledCompanionAsset(path))){
         const bytes=await readFile(resolve(out,path));
         if(bytes.length>400_000||bytes.readUInt32LE(0)!==0x46546c67)throw Error('Invalid call hairstyle: '+path);
         const sha=digest(bytes);
@@ -254,6 +258,7 @@ function offlineRelease() {
       const buildAssets = (await readdir(resolve(out, 'assets'), {recursive:true,withFileTypes:true}))
         .filter(entry => entry.isFile())
         .map(entry => (entry.parentPath ?? entry.path).slice(out.length + 1).replaceAll('\\','/') + '/' + entry.name);
+      if(!MARKO_ENABLED)await assertEnabledBuildAssets(out);
       const brainModel=await buildOptionalBrain(out,buildAssets);
       if(buildAssets.some(path=>/^assets\/ort-wasm-simd-threaded[.-].*\.wasm$/.test(path)))
         throw Error('Optional Gemma WASM must not enter the PWA shell');
@@ -295,7 +300,7 @@ function offlineRelease() {
       await writeFile(htmlPath,html);
       const release = {
         id: digest(Buffer.concat([html, manifest, Buffer.from(worker), Buffer.from(artHashes.join('')), Buffer.from(voiceId),Buffer.from(JSON.stringify(brainModel))])).slice(0,20),
-        shellHash: digest(html),
+        markoEnabled: MARKO_ENABLED, companionAssetDisabledPattern: COMPANION_ASSET_DISABLED_PATTERN.source, shellHash: digest(html),
         manifestHash: digest(manifest), manifestUrl,
         minimalModels, modelHashes, voiceAssets, voiceId, brainModel, buildAssets:cachedAssets, avatars, callModels, rocketboxModels, rocketboxHashes, handheldRoomHashes, callPosters, rocketboxTopTextures
       };
@@ -334,7 +339,7 @@ function talkingHeadRendererOptions(){
   }};
 }
 // The public JSON is authoritative; embed it to avoid a call-start request.
-const roomLighting=JSON.parse(readFileSync(new URL('./public/backgrounds/lighting.json',import.meta.url),'utf8'));
+const roomLighting=Object.fromEntries(Object.entries(JSON.parse(readFileSync(new URL('./public/backgrounds/lighting.json',import.meta.url),'utf8'))).filter(([key])=>!isDisabledCompanionAsset(key)));
 export default defineConfig({base:'./',define:{__CALL_BACKGROUND_LIGHTING__:JSON.stringify(roomLighting)},plugins:[talkingHeadRendererOptions(),react(),offlineRelease(),buildVideoMode()],
   worker:{format:'es',rollupOptions:{output:{inlineDynamicImports:true,assetFileNames(asset){
     // ORT embeds a fallback URL to this same binary. Reuse its lazy runtime
@@ -344,6 +349,6 @@ export default defineConfig({base:'./',define:{__CALL_BACKGROUND_LIGHTING__:JSON
   }}}},
 
   // Dev must use the same GLTF injection as production instead of Vite's cached upstream loader.
-  optimizeDeps:{exclude:['@met4citizen/talkinghead']},server:{host:'0.0.0.0'},build:{chunkSizeWarningLimit:1100,rollupOptions:{output:{manualChunks(id){
+  optimizeDeps:{exclude:['@met4citizen/talkinghead']},server:{host:'0.0.0.0'},build:{copyPublicDir:MARKO_ENABLED,chunkSizeWarningLimit:1100,rollupOptions:{output:{manualChunks(id){
   if(/\/node_modules\/(three|@met4citizen\/talkinghead)\//.test(id))return 'avatar-engine';
 }}}}});

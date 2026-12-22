@@ -1,3 +1,4 @@
+import {getEnabledCompanionSex} from '../../shared/companions.mjs';
 import {preferSystemVoice} from './web-voice-preference.mjs';
 import {commonPiperKind,commonPiperPhrases} from './piper-chunks.mjs';
 import {normalizePiperUkrainian} from './piper-uk-text.mjs';
@@ -9,7 +10,7 @@ const greetings={
 
 let worker, next=0;
 const jobs=new Map(), warmed=new Map(), greetingCache=new Map();
-const gender=companion=>companion==='male'?'male':'female';
+const gender=getEnabledCompanionSex;
 const baseUrl=()=>new URL(import.meta.env.BASE_URL,document.baseURI);
 export const hasLocalPiper=()=>typeof Worker==='function'&&typeof document!=='undefined'
   &&!globalThis.window?.Capacitor?.isNativePlatform?.()&&!preferSystemVoice();
@@ -140,7 +141,8 @@ export function warmLocalPiper(companion,lang='uk'){
 export async function streamLocalPiper(text,companion,signal,chunk,{voiceStyle,previewLease}={}){
   if(signal?.aborted)throw cancelled();
   const cast=gender(companion), normalized=normalizePiperUkrainian(text);
-  const kind=greetings[cast].get(text)??commonPiperKind(normalized);
+  const candidate=greetings[cast].get(text)??commonPiperKind(normalized);
+  const kind=candidate===(cast==='male'?'mira-farewell':'marko-farewell')?null:candidate;
   if(kind){
     let wave;
     const pending=greetingWave(cast,kind);

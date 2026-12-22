@@ -1,7 +1,8 @@
-/** Validate the two production rigs and their shipped decoders after building. */
+/** Validate the enabled production rigs and their shipped decoders after building. */
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {ENABLED_COMPANION_SEXES} from '../shared/companions.mjs';
 import {NodeIO} from '@gltf-transform/core';
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
 import {MeshoptDecoder} from 'meshoptimizer';
@@ -33,7 +34,9 @@ const signature=doc=>{
  const joints=root.listSkins().flatMap(s=>s.listJoints().map(j=>j.getName()));
  return {names:m.getExtras().targetNames,active,joints,indices:p.getIndices().getCount(),vertices:p.getAttribute('POSITION').getCount()};
 };
-for(const [sex,cast] of [['female','mira'],['male','marko']]){
+assert.deepEqual(Object.keys(release.rocketboxModels), ENABLED_COMPANION_SEXES);
+for(const sex of ENABLED_COMPANION_SEXES){
+ const cast=sex==='male'?'marko':'mira';
  const file='avatars/'+cast+'-rb.glb';
  const path=resolve(dist,file);
  const binary=await readFile(path);

@@ -1,3 +1,5 @@
+import {MARKO_ENABLED} from '../shared/companions.mjs';
+import {videoCompanionIds as faces} from './video-companion-output.mjs';
 import {devices,expect} from '@playwright/test';
 import {createHash} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -9,7 +11,7 @@ import {videoSelfieFiles,videoSelfieMaxBytes,videoSelfieScenes} from '../src/cal
 import {continuitySelfieFiles} from '../src/call-selfie-continuity.js';
 
 const ffmpeg=promisify(execFile), hash=buffer=>createHash('sha256').update(buffer).digest('hex');
-const faces=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+const sePortrait=MARKO_ENABLED?'marko-3':'mira-3';
 const toggle='input[data-call-video-handheld]';
 const img='[data-call-photo-peek="selfie"] img';
 const key='tykho:video-handheld-v1';
@@ -40,7 +42,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
       }
       localStorage.setItem('tykho:age','true');
       localStorage.setItem('tykho:avatar',JSON.stringify({gender}));
-      localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'mira-1',male:'marko-3'}}));
+      localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{[gender]:id}}));
     },{id,gender,reaction:process.env.HANDHELD_VERIFY_LOCATION_REACTION==='1'});
     const page=await context.newPage(),requested=new Set();
     page.on('request',req=>requested.add(req.url()));
@@ -235,8 +237,8 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
     }finally{await context.close();}
   }
 
-  summary.profiles.push(await profile('iPhone 13','mira-1'),await profile('iPhone SE','marko-3'));
-  summary.profiles.push(await profile('iPhone SE','marko-3','reduce'));
+  summary.profiles.push(await profile('iPhone 13','mira-1'),await profile('iPhone SE',sePortrait));
+  summary.profiles.push(await profile('iPhone SE',sePortrait,'reduce'));
 
   const hashes=new Set(),tiles=[];
   const assetContext=await browser.newContext();
@@ -254,7 +256,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
     }
     summary.allSelfies[id]=data;
   }}finally{await assetContext.close();}
-  await sharp({create:{width:144*videoSelfieScenes.length,height:192*faces.length,channels:3,background:'#191716'}}).composite(tiles).webp({quality:80}).toFile(path.join(out,'six-portraits.webp'));
+  await sharp({create:{width:144*videoSelfieScenes.length,height:192*faces.length,channels:3,background:'#191716'}}).composite(tiles).webp({quality:80}).toFile(path.join(out,MARKO_ENABLED?'six-portraits.webp':'three-portraits.webp'));
 
   if(record)summary.recording=await recordVideoHandheld(browser,url,out);
   await writeFile(path.join(out,'browser.json'),JSON.stringify(summary,null,2)+'\n');

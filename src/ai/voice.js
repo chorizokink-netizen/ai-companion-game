@@ -1,3 +1,4 @@
+import {getEnabledCompanionSex} from '../../shared/companions.mjs';
 import {speechTag} from './companion.js';
 import {nativePlugin} from './platform.js';
 import {hasLocalPiper,streamLocalPiper} from './local-piper.js';
@@ -236,7 +237,7 @@ function speakWave(wave, fallback, {onStart,onEnd,onError,onAudioClock,rateScale
 
 export function speakLine(line,lang,{onStart,onEnd,onError,onAudioClock,onBoundary,wave,companion,rateScale=1,volume=1,signal,waitFor,voiceStyle,prepareSpeech}={}){
   if(signal?.aborted)return false;
-  const handlers={onStart,onEnd,onError,onAudioClock,onBoundary,companion,rateScale,volume,prepareSpeech};
+  const handlers={onStart,onEnd,onError,onAudioClock,onBoundary,companion:companion?getEnabledCompanionSex(companion):companion,rateScale,volume,prepareSpeech};
   const plugin=nativePlugin('CompanionSpeech');
   const previous=playback;
   previous?.cancel();

@@ -1,3 +1,5 @@
+import {getEnabledCompanionSex,getEnabledPortraitIds,MARKO_ENABLED} from '../shared/companions.mjs';
+
 export const callVideoPreferenceKey='tykho:call-video-v1';
 export function callVideoStorage(host=globalThis.window){
   try{return host?.localStorage??null;}catch{return null;}
@@ -6,23 +8,37 @@ export function webCallVideoAvailable(host=globalThis.window){
   try{return ['http:','https:'].includes(host?.location?.protocol)&&host?.Capacitor?.isNativePlatform?.()!==true;}
   catch{return false;}
 }
-export const videoFaces=Object.freeze({
+const knownVideoFaces=Object.freeze({
   female:Object.freeze(['mira-1','mira-2','mira-3']),
   male:Object.freeze(['marko-1','marko-2','marko-3']),
 });
+// Keep disabled preferences for re-enabling, but never render or request the archived cast.
+export const videoFaces=Object.freeze({female:knownVideoFaces.female,...(MARKO_ENABLED?{male:knownVideoFaces.male}:{})});
+const knownVideoFace=(gender,value)=>Object.hasOwn(knownVideoFaces,gender)&&knownVideoFaces[gender].includes(value)?value:'';
 export const validVideoFace=(gender,value)=>Object.hasOwn(videoFaces,gender)&&videoFaces[gender].includes(value)?value:'';
+const routeSex=gender=>Object.hasOwn(knownVideoFaces,gender)?getEnabledCompanionSex(gender):'';
+const routeFace=face=>{
+  if(!knownVideoFace('female',face)&&!knownVideoFace('male',face))return '';
+  return getEnabledPortraitIds([face])[0]??videoFaces.female[0];
+};
 function normalized(prefs){
   return {
     enabled:prefs?.enabled===true,
     faces:{
       female:validVideoFace('female',prefs?.faces?.female),
-      male:validVideoFace('male',prefs?.faces?.male),
+      male:knownVideoFace('male',prefs?.faces?.male),
     }
   };
 }
-export function readCallVideoPrefs(storage){
-  try{return normalized(JSON.parse(storage?.getItem(callVideoPreferenceKey)??'null'));}
-  catch{return normalized();}
+export function readCallVideoPrefs(storage,previousGender){
+  try{
+    const prefs=normalized(JSON.parse(storage?.getItem(callVideoPreferenceKey)??'null'));
+    // Keep an explicit old Video preference in Video, on its existing Mira
+    // selection or the first Mira. A fresh 3D choice remains the default.
+    if(!MARKO_ENABLED&&previousGender==='male'&&!prefs.faces.female&&prefs.faces.male)
+      prefs.faces.female=videoFaces.female[0];
+    return prefs;
+  }catch{return normalized();}
 }
 export function saveCallVideoPrefs(storage,prefs){
   const next=normalized(prefs);
@@ -35,15 +51,18 @@ export function readCallVideoOverride(search=''){
 }
 export const wantsCallVideo=(prefs,override)=>override!==null?override===true:prefs?.enabled===true;
 export function callVideoPortrait(prefs,override,gender,blocked=false){
-  return wantsCallVideo(prefs,override)&&!blocked?validVideoFace(gender,prefs?.faces?.[gender]):'';
+  const sex=routeSex(gender);
+  return wantsCallVideo(prefs,override)&&!blocked?validVideoFace(sex,prefs?.faces?.[sex]):'';
 }
 // The no-WebGL route is a display fallback, not a saved face/mode change.
 export function noWebGLVideoPortrait(prefs,override,gender,blocked=false){
-  if(blocked||override===false||!Object.hasOwn(videoFaces,gender))return '';
-  return validVideoFace(gender,prefs?.faces?.[gender])||videoFaces[gender][0];
+  const sex=routeSex(gender);
+  if(blocked||override===false||!sex)return '';
+  return validVideoFace(sex,prefs?.faces?.[sex])||videoFaces[sex][0];
 }
 export function callVideoUrl(face,base,href,origin,{fallback3D=false}={}){
-  if(!validVideoFace('female',face)&&!validVideoFace('male',face))return null;
+  face=routeFace(face);
+  if(!face)return null;
   try{
     const page=new URL(href);
     if(page.origin==='null')return null;

@@ -1,7 +1,10 @@
 // Keeps the last exact preset only, not a growing gallery or any remote data.
+import {normalizeShellAvatar} from './shell-companion.js';
+
 const key='tykho:startup-portrait';
 const validStyles=['crop','sweep','bob','tied'];
 function selection(avatar){
+  avatar=normalizeShellAvatar(avatar);
   const gender=avatar?.gender==='male'?'male':'female';
   const hair=validStyles.includes(avatar?.hair)?avatar.hair:(gender==='male'?'crop':'bob');
   return [gender,hair,avatar?.outfit||'home',avatar?.skin||'#bd8366',avatar?.hairColor||'#422921',avatar?.clothes||'#8d9474'];
@@ -20,6 +23,8 @@ export function portraitSource(avatar){
 
 }
 export function storePortrait(avatar,canvas){
+  // Do not save an archived Marko frame under the live Mira profile key.
+  if(normalizeShellAvatar(avatar)!==avatar)return;
   try{
     const small=document.createElement('canvas');
     small.width=240;

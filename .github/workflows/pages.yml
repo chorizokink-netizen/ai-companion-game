@@ -109,8 +109,14 @@ jobs:
           name: video-mode-webkit
           path: status/review/video-mode-v2/
           if-no-files-found: warn
+      - name: Read the release companion flag
+        id: companion_cast
+        run: node --input-type=module -e 'import { MARKO_ENABLED } from "./shared/companions.mjs"; console.log("marko=" + MARKO_ENABLED)' >> "$GITHUB_OUTPUT"
+      - name: Redirect standalone preview to the Mira-only game
+        if: steps.companion_cast.outputs.marko == 'false'
+        run: node scripts/companion-pages.mjs prepare dist
       - name: Check out the pinned neural preview
-        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref != 'call-video-mode-v2')
+        if: steps.companion_cast.outputs.marko == 'true' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref != 'call-video-mode-v2'))
         uses: actions/checkout@v6
         with:
           ref: 49d6bd91d10a16786516e67a8094f1a51a3f8a39
@@ -126,7 +132,7 @@ jobs:
             server
             shared
       - name: Add only the nested neural preview to the Pages artifact
-        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref != 'call-video-mode-v2')
+        if: steps.companion_cast.outputs.marko == 'true' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref != 'call-video-mode-v2'))
         run: |
           command -v ffmpeg || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
           OUT="$GITHUB_WORKSPACE/dist/preview/neural"
@@ -137,7 +143,7 @@ jobs:
           node scripts/share-standalone-preview-media.mjs dedupe dist
           test -f "$OUT/index.html"
       - name: Download the unchanged preview for the verified release candidate
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'call-video-mode-v2' && github.event.pull_request.head.repo.full_name == github.repository
+        if: steps.companion_cast.outputs.marko == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'call-video-mode-v2' && github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -145,7 +151,7 @@ jobs:
           name: github-pages
           path: ${{ runner.temp }}/published-game
       - name: Preserve the standalone preview and stamp the verified game tree
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'call-video-mode-v2' && github.event.pull_request.head.repo.full_name == github.repository
+        if: steps.companion_cast.outputs.marko == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'call-video-mode-v2' && github.event.pull_request.head.repo.full_name == github.repository
         run: |
           mkdir -p "$RUNNER_TEMP/published-tree" dist/preview
           tar --extract --file "$RUNNER_TEMP/published-game/artifact.tar" --directory "$RUNNER_TEMP/published-tree" --no-same-owner --no-same-permissions
@@ -154,6 +160,8 @@ jobs:
           git rev-parse 'HEAD^{tree}' > dist/verified-release-tree.txt
       - name: Check static publication budget and video-only placement
         run: node scripts/audit-video-mode-v2.mjs dist
+      - name: Verify the final artifact excludes disabled companion media
+        run: node scripts/companion-pages.mjs verify dist
       - name: Prepare Pages artifact
         if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'call-video-mode-v2' && github.event.pull_request.head.repo.full_name == github.repository) }}
         uses: actions/upload-pages-artifact@v4
@@ -203,6 +211,8 @@ jobs:
           test -f dist/preview/neural/local-piper.worker.js
           test -f dist/preview/neural/voice/uk_UA-ukrainian_tts-medium-q8.onnx
           (cd dist && sha256sum --check "$RUNNER_TEMP/root.sha")
+      - name: Reject stale artifacts with disabled companion media
+        run: node scripts/companion-pages.mjs verify dist
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ./dist
@@ -249,6 +259,8 @@ jobs:
           test -f dist/video-mode/media-r5/neural-packs/v4/mira-1/manifest.json
           test -f dist/preview/neural/index.html
           rm dist/verified-release-tree.txt
+      - name: Reject stale artifacts with disabled companion media
+        run: node scripts/companion-pages.mjs verify dist
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ./dist

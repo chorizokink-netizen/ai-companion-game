@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {planVerifiedV3Speech} from './stage-verified-v3-speech.mjs';
 
-const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+import {videoCompanionIds as ids, videoCompanionSourceIds} from './video-companion-output.mjs';
 const states=['listen','think','smile','empathy','greet','farewell'];
 const state=Buffer.alloc(64,2),video=Buffer.alloc(65,3),audio=Buffer.alloc(66,4);
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -15,7 +15,7 @@ async function fixture(t){
   t.after(()=>rm(root,{recursive:true,force:true}));
   const src=join(root,'src'),out=join(root,'dist');
   const audit={score:{matches:2503,events:3480,releaseScorePass:true},portraits:{}};
-  for(const id of ids){
+  for(const id of videoCompanionSourceIds){
     const srcDir=join(src,id), oldDir=join(out,'media-r5','neural-packs','v4',id);
     await mkdir(srcDir,{recursive:true});await mkdir(oldDir,{recursive:true});
     const manifest={version:4,portraitId:id,actor:id.startsWith('mira')?'mira':'mark',width:720,height:1280,assets:{},phrases:[]};
@@ -44,7 +44,12 @@ async function fixture(t){
 
 test('published V3 package is exact paired media with existing R5 states, no copies of state clips',async t=>{
   const {src,out}=await fixture(t);
+  const disabled=videoCompanionSourceIds.filter(id=>!ids.includes(id));
+  // The checked provenance receipt still has the full authored inventory,
+  // but a release must not open/copy unavailable disabled media.
+  for(const id of disabled)await rm(join(src,id),{recursive:true});
   const x=await planVerifiedV3Speech(out,src);
+  for(const id of disabled)await assert.rejects(readFile(join(out,x.path,id,'speech.json')),error=>error.code==='ENOENT');
   assert.match(x.path,/^media-r6-v3-[0-9a-f]{16}\/$/);
   assert.deepEqual(Object.keys(x.portraits),ids);
   for(const id of ids){
@@ -74,7 +79,7 @@ test('release refuses score below 70%, changed source AAC and changed stock sile
 
 test('uses the exact unmodified R5 bytes emitted by this build rather than duplicating old audit states',async t=>{
   const {src,out}=await fixture(t);
-  const old=join(out,'media-r5','neural-packs','v4','marko-2');
+  const old=join(out,'media-r5','neural-packs','v4','mira-2');
   const path=join(old,'manifest.json');
   const data=JSON.parse(await readFile(path,'utf8'));
   const r=data.assets.listen;
@@ -84,5 +89,5 @@ test('uses the exact unmodified R5 bytes emitted by this build rather than dupli
   await writeFile(path,JSON.stringify(data));
   const x=await planVerifiedV3Speech(out,src);
   assert.deepEqual(await readFile(join(old,r.file)),encoded);
-  assert.equal(Object.keys(x.portraits).length,6);
+  assert.equal(Object.keys(x.portraits).length,ids.length);
 });

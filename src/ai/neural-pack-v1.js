@@ -1,8 +1,10 @@
+import {getEnabledCompanionSex,isDisabledCompanionAsset} from '../../shared/companions.mjs';
 const versions={1:{width:360,height:640,limit:10*1024*1024},2:{width:720,height:1280,limit:8_000_000},3:{width:720,height:1280,limit:8_000_000},4:{width:720,height:1280,limit:32_000_000}};
 const packPath=version=>'neural-packs/v'+version+'/';
 const messageFor=version=>'NEURAL_PACK_PREFETCH_V'+version;
 const modes=['listen','think','smile','empathy','greet','farewell'];
 const portraitId=/^(?:mira|marko)-[123]$/;
+const enabledPortrait=id=>portraitId.test(id)&&!isDisabledCompanionAsset(id);
 const mediaName=/^[a-z0-9][a-z0-9-]{0,55}\.mp4$/;
 const digest=/^[a-f0-9]{64}$/;
 export const neuralCacheSlot='tykho:video-cache-v1';
@@ -21,17 +23,17 @@ export function saveNeuralCacheMode(on,storage){
   try{(storage??globalThis.localStorage)?.setItem(neuralCacheSlot,on?'on':'off')}catch{}
 }
 export function neuralPortraitFor(gender,search=globalThis.location?.search){
-  const prefix=gender==='male'?'marko':'mira';
+  const prefix=getEnabledCompanionSex(gender)==='male'?'marko':'mira';
   // An explicit preview can select any candidate. Never saves the owner's choice.
   const override=new URLSearchParams(search??'').get('portrait');
-  return override&&portraitId.test(override)&&override.startsWith(prefix+'-')?override:prefix+'-1';
+  return override&&enabledPortrait(override)&&override.startsWith(prefix+'-')?override:prefix+'-1';
 }
 export function neuralPackRevision(search=globalThis.location?.search){
   const quality=new URLSearchParams(search??'').get('pack');
   return quality==='sd'?1:quality==='hd'?2:quality==='voice'?3:4;
 }
 function locationFor(id,version,base=import.meta.env?.BASE_URL??'/',origin=globalThis.location?.href){
-  if(!portraitId.test(id)||!Object.hasOwn(versions,version))throw Error('Unknown portrait pack');
+  if(!enabledPortrait(id)||!Object.hasOwn(versions,version))throw Error('Unknown portrait pack');
   return new URL(packPath(version)+id+'/',new URL(base,origin));
 }
 const shortText=x=>typeof x==='string'&&x.trim()&&x.length<=160;
@@ -46,7 +48,7 @@ export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,varian
   const mobile=variant==='mobile-540'||variant==='mobile-720';
   if(variant!=='standard'&&(!mobile||version!==4))throw Error('Unknown neural pack variant');
   const shape=mobile?(variant==='mobile-720'?{width:720,height:1280,limit:12_000_000}:{width:540,height:960,limit:12_000_000}):versions[version];
-  if(!Object.hasOwn(versions,version)||!data||data.version!==version||!portraitId.test(id)||data.portraitId!==id||
+  if(!Object.hasOwn(versions,version)||!data||data.version!==version||!enabledPortrait(id)||data.portraitId!==id||
      data.actor!==(id.startsWith('marko')?'mark':'mira')||
      data.width!==shape.width||data.height!==shape.height||
      !Array.isArray(data.phrases)||data.phrases.length<1||data.phrases.length>(version===4?53:30)||(version===4&&data.phrases.length!==53))throw Error('Bad neural manifest');
@@ -107,7 +109,7 @@ export function forgetNeuralManifest(id,version=1){
   manifests.delete(locationFor(id,version).href);
 }
 export function prefetchNeuralPack(id,{version=1,background=false,navigator:nav=globalThis.navigator,Channel=globalThis.MessageChannel,timeoutMs=90_000}={}){
-  if(!portraitId.test(id)||!Object.hasOwn(versions,version)||!nav?.serviceWorker||typeof Channel!=='function'||nav.connection?.saveData)return Promise.resolve(false);
+  if(!enabledPortrait(id)||!Object.hasOwn(versions,version)||!nav?.serviceWorker||typeof Channel!=='function'||nav.connection?.saveData)return Promise.resolve(false);
   // Each revision has a distinct wire type: an older active worker cannot
   // preload a different revision during a release update.
   if(background&&version!==4)return Promise.resolve(false);
