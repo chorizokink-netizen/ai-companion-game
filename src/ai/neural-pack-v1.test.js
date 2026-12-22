@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {MARKO_ENABLED} from '../../shared/companion-roster.mjs';
 import {
   loadBestNeuralManifest,neuralCacheRequested,neuralPackRevision,neuralPortraitFor,neuralPackMessage,pickNeuralClip,
   prefetchNeuralPack,readNeuralManifest,
@@ -27,8 +28,8 @@ test('aligns the experimental URL mode with Pavel without committing any candida
  assert.equal(neuralCacheRequested('?video=3d',{getItem:()=> 'on'}),false);
  assert.equal(neuralCacheRequested('?video=neural',storage),true);
  assert.equal(neuralPortraitFor('female','?portrait=mira-3'),'mira-3');
- assert.equal(neuralPortraitFor('male','?portrait=mira-3'),'marko-1');
- assert.equal(neuralPortraitFor('male','?portrait=//attacker.example/file'),'marko-1');
+ assert.equal(neuralPortraitFor('male','?portrait=mira-3'),MARKO_ENABLED?'marko-1':'mira-3');
+ assert.equal(neuralPortraitFor('male','?portrait=//attacker.example/file'),MARKO_ENABLED?'marko-1':'mira-1');
 });
 
 test('accepts only scoped, bounded manifests describing the selected portrait',()=>{

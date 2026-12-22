@@ -1,8 +1,10 @@
+import {companionGender} from '../shared/companion-roster.mjs';
+
 // Keeps the last exact preset only, not a growing gallery or any remote data.
 const key='tykho:startup-portrait';
 const validStyles=['crop','sweep','bob','tied'];
 function selection(avatar){
-  const gender=avatar?.gender==='male'?'male':'female';
+  const gender=companionGender(avatar?.gender);
   const hair=validStyles.includes(avatar?.hair)?avatar.hair:(gender==='male'?'crop':'bob');
   return [gender,hair,avatar?.outfit||'home',avatar?.skin||'#bd8366',avatar?.hairColor||'#422921',avatar?.clothes||'#8d9474'];
 }

@@ -16,6 +16,7 @@ import aiohttp
 import aioice.ice
 import numpy as np
 from aiortc import RTCConfiguration, RTCPeerConnection, RTCSessionDescription
+from roster import CHARACTERS
 
 HERE = Path(__file__).resolve().parent
 ORIGIN = "https://chorizokink-netizen.github.io"
@@ -96,17 +97,22 @@ async def main(actual, ampixa=False):
                 assert reply.status == 401 and reply.headers["Access-Control-Allow-Origin"] == ORIGIN
             async with session.get(root + "/health", headers={"Origin": "https://invalid.example"}) as reply:
                 assert reply.status == 403 and "Access-Control-Allow-Origin" not in reply.headers
+            if "mark" not in CHARACTERS:
+                disabled = {"type": "offer", "character": "mark",
+                            "sdp": "v=0\nm=audio 9 UDP/TLS/RTP/SAVPF 111\nm=video 9 UDP/TLS/RTP/SAVPF 96"}
+                async with session.post(root + "/api/neural/offer", headers=auth, json=disabled) as reply:
+                    assert reply.status == 400
             results = []
             expected = {}
             if ampixa:
                 from io import BytesIO
                 from PIL import Image
                 from portrait_pack import load_selected_portraits
-                ids = {actor: env[var] for actor, var in ENV_IDS.items() if env.get(var)}
+                ids = {actor: env[var] for actor, var in ENV_IDS.items() if actor in CHARACTERS and env.get(var)}
                 for actor, (name, data) in load_selected_portraits(env.get(ENV_PACK), ids).items():
                     with Image.open(BytesIO(data)) as still:
                         expected[actor] = name, np.asarray(still.resize((90, 160), Image.Resampling.BOX), dtype=np.int16)
-            for character in ("mira", "mark"):
+            for character in CHARACTERS:
                 peer = RTCPeerConnection(configuration=RTCConfiguration(iceServers=[]))
                 peers.append(peer)
                 peer.addTransceiver("audio", direction="recvonly")

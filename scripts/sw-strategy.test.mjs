@@ -7,19 +7,23 @@ const source=await readFile(new URL('../public/sw.js',import.meta.url),'utf8');
 const root='https://example.test/ai-companion-game/';
 const release={id:'test',manifestUrl:'models/manifest.json',voiceId:'voice-test',voiceAssets:{'voice/test.onnx':'hash'},
   callPosters:{'posters/mira-sweater-low-ponytail.webp':'posters/mira-sweater-low-ponytail.webp?v=test'},
-  modelHashes:{'avatars/mira.glb?v=abc':'abc'},buildAssets:['assets/main-X.js']};
+  modelHashes:{'avatars/mira.glb?v=abc':'abc'},buildAssets:['assets/main-X.js'],enabledCompanionIds:['mira']};
 
 function fixture({network=()=>{throw Error('Unexpected network request')}}={}){
   const handlers=new Map(),storage=new Map(),requests=[];
   const key=request=>typeof request==='string'?request:request.url;
   const cache={match:async req=>storage.get(key(req))?.clone(),
-    put:async (req,value)=>{storage.set(key(req),value)}};
+    put:async (req,value)=>{storage.set(key(req),value)},delete:async req=>storage.delete(key(req))};
   runInNewContext(source.replace('/* RELEASE */ null',JSON.stringify(release)),{
     URL,Response,caches:{open:async()=>cache},
     self:{location:{href:root+'sw.js'},addEventListener:(type,fn)=>handlers.set(type,fn)},
     fetch:(request,options)=>{requests.push([request.url,options]);return network(request,options)}
   });
-  return {requests,storage,get(path,mode='cors'){
+  return {requests,storage,message(data){
+    let done;
+    handlers.get('message')({data,waitUntil:p=>{done=p}});
+    return done;
+  },get(path,mode='cors'){
     const request={url:root+path,method:'GET',mode,headers:new Headers()};
     let response,done;
     handlers.get('fetch')({request,respondWith:p=>{response=p},waitUntil:p=>{done=p}});
@@ -98,4 +102,17 @@ test('an uncached offline voice asset fails without a rejected fetch event or ca
   assert.equal((await response).status,503);
   await done;
   assert.equal(storage.has(root+path),false);
+});
+
+test('stale Marko selection is not saved or warmed by the Mira-only worker',async()=>{
+  const {storage,message,requests}=fixture();
+  const key=root+'.pwa-saved-avatar';
+  storage.set(key,new Response(JSON.stringify({gender:'male'})));
+  for(const avatar of [{gender:'male'},{id:'marko-2'},{portrait:'marko-3'}]){
+    await message({type:'TYKHO_AVATAR',avatar});
+    assert.equal(storage.has(key),false);
+  }
+  assert.equal(requests.length,0);
+  await message({type:'TYKHO_AVATAR',avatar:{gender:'female'},warm:false});
+  assert.deepEqual(await storage.get(key).json(),{gender:'female'});
 });

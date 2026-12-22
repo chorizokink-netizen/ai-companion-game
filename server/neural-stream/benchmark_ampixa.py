@@ -10,6 +10,7 @@ import time
 
 from media_pipeline import AUDIO_RATE, FPS, Piper, validate_frame
 from ampixa_adapter import create
+from roster import CHARACTERS
 
 CORPUS = (
     ("mira", "Привіт! Як ти сьогодні?"),
@@ -35,6 +36,8 @@ def run():
     rows = []
     for rep in range(args.repeats):
         for actor, text in CORPUS:
+            if actor not in CHARACTERS:
+                continue
             t0 = clock()
             pcm = piper.synthesize(text, actor)
             t1 = clock()

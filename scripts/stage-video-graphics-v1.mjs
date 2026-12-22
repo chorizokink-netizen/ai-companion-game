@@ -15,7 +15,7 @@ export const graphicsBaselineBytes=Object.freeze({
   'mira-1':6_544_577,'mira-2':6_121_010,'mira-3':5_021_262,
   'marko-1':6_812_140,'marko-2':8_019_857,'marko-3':6_507_886,
 });
-const ids=Object.keys(graphicsBaselineBytes);
+import {ENABLED_NEURAL_PORTRAIT_IDS as ids} from '../shared/companion-roster.mjs';
 export const graphicsBudget=id=>Math.floor(graphicsBaselineBytes[id]*6/5);
 export function graphicsPortraitRate(id,items,audioTotal){
   const seconds=items.reduce((sum,item)=>sum+item.durationMs,0)/1000;

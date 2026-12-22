@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { configFromEnv,createApp } from './index.mjs';
 import { dialogues } from './fixtures/dialogues.mjs';
 import { personaFor } from '../shared/persona.mjs';
+import {companionGender} from '../shared/companion-roster.mjs';
 
 const token = 'ad'.repeat(32);
 const memoryKey = key => createHash('sha256').update(key).digest('hex');
@@ -96,7 +97,7 @@ test('60 localized dialogue fixtures run through the HTTP endpoint in demo and s
     assert.equal(context.phase,input.phase);
     assert.equal(context.dialogueCue,cueByScenario[scenario]??'general');
     assert.equal(context.rememberedFacts.some(fact=>fact.kind==='name'),scenario==='introduction');
-    assert.equal(context.fictionalCharacter.favoriteFilm,personaFor(input.companion.gender,language).film);
+    assert.equal(context.fictionalCharacter.favoriteFilm,personaFor(companionGender(input.companion.gender),language).film);
     if (input.activity!=='room') {
       const key = `${language}-${input.activity}`;
       assert.notEqual(local.reply,sceneReplies.get(key));
@@ -115,7 +116,7 @@ test('API persona answers are stable, fictionally framed and do not invent user 
     pl:['Jaki jest twój ulubiony film?','Jakie jest twoje ulubione danie?','Jak minął ci dzień?'],
     en:['What is your favourite film?','What is your favourite meal?','How was your day?']
   })) for (const gender of ['female','male']) {
-    const profile = personaFor(gender,language);
+    const profile = personaFor(companionGender(gender),language);
     const replies=[];
     for (const message of questions) replies.push(await demo.post({message,language,companion:{gender},adultConfirmed:true},language+gender));
     assert.ok(replies[0].reply.includes(profile.film));

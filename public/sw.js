@@ -11,6 +11,9 @@ const brainCacheName=brain=>brainPrefix+brain.id;
 const brainRuntimePrefix='tykho-brain-runtime:'+root.pathname+':';
 const brainRuntimeCache=brain=>brainRuntimePrefix+brain.runtimeId;
 const brainDownloads=new Map();
+const markoEnabled=release.enabledCompanionIds?.includes('marko') ?? true;
+const disabledAvatar=avatar=>!markoEnabled && [avatar?.gender,avatar?.id,avatar?.character,avatar?.portrait].some(value=>
+  typeof value==='string' && /^(male|man|mark|marko(?:-[1-3])?)$/i.test(value));
 
 const avatarKey = new URL('.pwa-saved-avatar', root).href;
 const migrationKey = new URL('.pwa-legacy-migrated', root).href;
@@ -41,10 +44,11 @@ async function previousModel(keys, request, hash) {
   }
 }
 function avatarModels(avatar){
-  if(!avatar)return [];
+  if(!avatar||disabledAvatar(avatar))return [];
   const models=avatar.rocketbox!==false&&release.rocketboxModels||release.callModels;
-  if(models)return [models[avatar.gender==='male'?'male':'female']];
+  if(models)return [models[avatar.gender==='male'?'male':'female']].filter(Boolean);
   const c=release.avatars[avatar.gender==='male'?'man':'woman'];
+  if(!c)return [];
   const hair=Object.hasOwn(c.hair,avatar.hair)?c.hair[avatar.hair]:undefined;
   const outfit=Object.hasOwn(c.outfits,avatar.outfit)?c.outfits[avatar.outfit]:c.outfits[c.default.outfit];
   return [c.base,hair,outfit].filter(Boolean);
@@ -124,7 +128,7 @@ self.addEventListener('install', event => event.waitUntil((async () => {
     let avatar;
     for(const key of prior){
       const response=await (await caches.open(key)).match(avatarKey);
-      if(response){avatar=await response.json();break}
+      if(response){const saved=await response.json();if(!disabledAvatar(saved))avatar=saved;break}
     }
     const [page, manifest] = await Promise.all([
       checked(absolute('index.html'), release.shellHash),
@@ -167,8 +171,22 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
     }
     await caches.delete(key);
   }
-  if(voiceCacheName){
-    for(const key of await caches.keys())if(key!==voiceCacheName&&key.startsWith(voicePrefix))await caches.delete(key);
+  for(const key of await caches.keys())if(key!==voiceCacheName&&key.startsWith(voicePrefix))await caches.delete(key);
+  if(!markoEnabled&&voiceCacheName&&await caches.has(voiceCacheName)){
+    const voiceCache=await caches.open(voiceCacheName);
+    const allowed=new Set(Object.keys(release.voiceAssets??{}).map(absolute));
+    for(const request of await voiceCache.keys())if(!allowed.has(request.url))await voiceCache.delete(request);
+  }
+  if(!markoEnabled){
+    const archived='tykho-preview:neural-media-graded-r5:'+root.pathname+'preview/neural/';
+    if(await caches.has(archived))await caches.delete(archived);
+    const video='tykho-preview:neural-media-graded-r5:'+root.pathname+'video-mode/';
+    if(await caches.has(video)){
+      const store=await caches.open(video);
+      for(const request of await store.keys()){
+        if(/(?:^|[\/-])marko(?=[\/.@-]|$)/i.test(new URL(request.url).pathname))await store.delete(request);
+      }
+    }
   }
   for(const key of await caches.keys()){
     if((key.startsWith(brainPrefix)&&!brains.some(brain=>key===brainCacheName(brain)))||
@@ -191,7 +209,7 @@ self.addEventListener('message', event => {
     const avatar=event.data.avatar;
     event.waitUntil((async()=>{
       const cache=await caches.open(cacheName);
-      if(!avatar){await cache.delete(avatarKey);return}
+      if(!avatar||disabledAvatar(avatar)){await cache.delete(avatarKey);return}
       // Data stays in this origin's Cache Storage, not on the server.
       await cache.put(avatarKey,new Response(JSON.stringify(avatar)));
       // A regular selection already fetches through this worker. When a new

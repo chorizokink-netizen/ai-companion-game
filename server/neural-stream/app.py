@@ -19,10 +19,10 @@ from aiohttp import web
 from aiortc import MediaStreamTrack, RTCConfiguration, RTCIceServer, RTCPeerConnection, RTCSessionDescription
 
 from media_pipeline import AUDIO_RATE, FPS, Piper, SpeechJob, VOWELS, load_adapter, validate_frame
+from roster import CHARACTERS
 
 PAGES_ORIGIN = "https://chorizokink-netizen.github.io"
 DEV_ORIGINS = {"http://127.0.0.1:5173", "http://localhost:5173"}
-CHARACTERS = {"mira", "mark"}
 TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{36,128}\Z")
 ID_RE = re.compile(r"[A-Za-z0-9_-]{12,64}\Z")
 MAX_PEERS = 2

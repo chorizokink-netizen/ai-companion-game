@@ -1,3 +1,4 @@
+import {MARKO_ENABLED} from '../shared/companion-roster.mjs';
 import {spawn} from 'node:child_process';
 import {mkdir} from 'node:fs/promises';
 import {dirname} from 'node:path';
@@ -25,12 +26,14 @@ try{
  expect((await page.goto(url,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
  await b('Мені є 18').tap();
  await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
- await b('Марко').tap();
+ if(!MARKO_ENABLED)await expect(b('Марко')).toHaveCount(0);
+ await b(MARKO_ENABLED?'Марко':'Міра').tap();
  const active=page.locator('main[data-call-screen=active]');
  await expect(active).toBeVisible({timeout:3000});
  const surface=b('Керування дзвінком');
  await expect(active.locator('h1, time, .video-call-settings-button, .video-call-mode, .video-call-form')).toHaveCount(0);
- await expect(page.locator('.video-call-caption')).toContainText('Привіт!');
+ const caption=page.locator('.video-call-caption p[aria-live="polite"]');
+ await expect(caption).toContainText('Привіт!');
  await expect(active).toHaveAttribute('data-call-connection','unset');
  await expect(active.locator('.companion-canvas[data-avatar-ready=true] canvas')).toBeVisible({timeout:20000});
  await mkdir(dirname(screenshot),{recursive:true});
@@ -39,10 +42,10 @@ try{
  await b('Написати повідомлення').tap();
  const field=page.getByRole('textbox',{name:'Повідомлення під час дзвінка'});
  await field.fill('Мене звати Олена.');await b('Надіслати повідомлення').tap();
- await expect(page.locator('.video-call-caption')).toContainText('Радий знайомству, Олено!');
+ await expect(caption).toHaveText(MARKO_ENABLED?'Радий знайомству, Олено! З чого почнемо?':'Приємно познайомитися, Олено! Як минув твій день?');
  await b('Написати повідомлення').tap();
  await field.fill('Як мене звати?');await b('Надіслати повідомлення').tap();
- await expect(page.locator('.video-call-caption')).toContainText('Тебе звати Олена.');
+ await expect(caption).toContainText('Тебе звати Олена.');
  await b('Завершити дзвінок').tap();
  await expect(page.getByRole('heading',{name:'Дзвінок завершено'})).toBeVisible();
  await page.reload({waitUntil:'domcontentloaded'});

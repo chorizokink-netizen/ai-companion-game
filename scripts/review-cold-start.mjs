@@ -1,9 +1,11 @@
+import {ENABLED_COMPANION_GENDERS} from '../shared/companion-roster.mjs';
 import {devices,webkit,expect} from '@playwright/test';
 const url=process.env.REVIEW_URL||'http://127.0.0.1:4173/ai-companion-game/';
 const samples=Number(process.env.REVIEW_SAMPLES||3),limit=Number(process.env.REVIEW_COLD_MAX_MS||3000);
 const profiles=process.env.REVIEW_DEVICE?[process.env.REVIEW_DEVICE]:['iPhone 13','iPhone SE'];
 if(!Number.isInteger(samples)||samples<1||!Number.isFinite(limit)||limit<0)throw Error('Invalid measurement parameters');
-const genders=process.env.REVIEW_GENDER?[process.env.REVIEW_GENDER]:['female','male'];
+const genders=process.env.REVIEW_GENDER?[process.env.REVIEW_GENDER]:ENABLED_COMPANION_GENDERS;
+if(genders.some(gender=>!ENABLED_COMPANION_GENDERS.includes(gender)))throw Error('Requested companion is disabled');
 const browser=await webkit.launch(),results=[];
 try{
  for(const profile of profiles)for(const gender of genders)for(let i=0;i<samples;i++){

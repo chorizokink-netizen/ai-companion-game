@@ -1,3 +1,4 @@
+import {MARKO_ENABLED} from '../../shared/companion-roster.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
@@ -75,7 +76,7 @@ test('first Ukrainian audio event arrives while Ollama is blocked on later text'
     if(next.value.type==='audio'){first=next.value;break;}
   }
   assert.equal(first.seq,0);
-  assert.equal(synth[0].companion,'male');
+  assert.equal(synth[0].companion,MARKO_ENABLED?'male':'female');
   assert.match(synth[0].text,/Як добре/);
   stream.enqueue(delta('Хочеш поговорити?'));
   stream.enqueue(delta('',true));
@@ -290,7 +291,7 @@ test('a late turn sends a cached Piper filler without counting it as an answer',
     start(c){stream=c}
   }).pipeThrough(new TextEncoderStream())),tts:{
     synthesize:async()=>stubAudio,
-    filler(gender, previous){assert.equal(gender,'male');assert.equal(previous,0);
+    filler(gender, previous){assert.equal(gender,MARKO_ENABLED?'male':'female');assert.equal(previous,0);
       return {id:1,text:'Зараз подумаю.',engine:'piper',audio:{base64:'xx'}};
     },
   }});

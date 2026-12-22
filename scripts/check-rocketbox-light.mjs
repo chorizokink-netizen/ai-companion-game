@@ -1,10 +1,12 @@
-/** Validate the two production rigs and their shipped decoders after building. */
+/** Validate the enabled production rigs and their shipped decoders after building. */
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {NodeIO} from '@gltf-transform/core';
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
 import {MeshoptDecoder} from 'meshoptimizer';
+import {ENABLED_COMPANION_IDS} from '../shared/companion-roster.mjs';
+import {castGenders} from './companion-build-assets.mjs';
 
 const dist=resolve(process.argv[2]??'dist');
 const original=process.argv[3];
@@ -18,6 +20,8 @@ await MeshoptDecoder.ready;
 const serviceWorker=await readFile(resolve(dist,'sw.js'),'utf8');
 const release=JSON.parse(serviceWorker.match(/^const release = (.*);$/m)?.[1]??'null');
 assert(release,'The service worker has no release manifest');
+assert.deepEqual(release.enabledCompanionIds,ENABLED_COMPANION_IDS);
+assert.deepEqual(Object.keys(release.rocketboxModels),castGenders);
 for(const ext of ['js','wasm']){
  const asset=release.buildAssets.find(file=>new RegExp('^assets/basis_transcoder-[^.]+\\.'+ext+'$').test(file));
  assert(asset,'Missing offline decoder asset '+ext);
@@ -33,7 +37,7 @@ const signature=doc=>{
  const joints=root.listSkins().flatMap(s=>s.listJoints().map(j=>j.getName()));
  return {names:m.getExtras().targetNames,active,joints,indices:p.getIndices().getCount(),vertices:p.getAttribute('POSITION').getCount()};
 };
-for(const [sex,cast] of [['female','mira'],['male','marko']]){
+for(const [sex,cast] of [['female','mira'],['male','marko']].filter(([sex])=>castGenders.includes(sex))){
  const file='avatars/'+cast+'-rb.glb';
  const path=resolve(dist,file);
  const binary=await readFile(path);

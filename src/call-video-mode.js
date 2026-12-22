@@ -1,3 +1,5 @@
+import {ENABLED_NEURAL_PORTRAIT_IDS,MARKO_ENABLED} from '../shared/companion-roster.mjs';
+
 export const callVideoPreferenceKey='tykho:call-video-v1';
 export function callVideoStorage(host=globalThis.window){
   try{return host?.localStorage??null;}catch{return null;}
@@ -7,8 +9,8 @@ export function webCallVideoAvailable(host=globalThis.window){
   catch{return false;}
 }
 export const videoFaces=Object.freeze({
-  female:Object.freeze(['mira-1','mira-2','mira-3']),
-  male:Object.freeze(['marko-1','marko-2','marko-3']),
+  female:Object.freeze(ENABLED_NEURAL_PORTRAIT_IDS.filter(id=>id.startsWith('mira-'))),
+  ...(MARKO_ENABLED?{male:Object.freeze(ENABLED_NEURAL_PORTRAIT_IDS.filter(id=>id.startsWith('marko-')))}:{}),
 });
 export const validVideoFace=(gender,value)=>Object.hasOwn(videoFaces,gender)&&videoFaces[gender].includes(value)?value:'';
 function normalized(prefs){
@@ -16,7 +18,7 @@ function normalized(prefs){
     enabled:prefs?.enabled===true,
     faces:{
       female:validVideoFace('female',prefs?.faces?.female),
-      male:validVideoFace('male',prefs?.faces?.male),
+      ...(MARKO_ENABLED?{male:validVideoFace('male',prefs?.faces?.male)}:{}),
     }
   };
 }
@@ -26,7 +28,13 @@ export function readCallVideoPrefs(storage){
 }
 export function saveCallVideoPrefs(storage,prefs){
   const next=normalized(prefs);
-  try{storage?.setItem(callVideoPreferenceKey,JSON.stringify(next));}catch{}
+  try{
+    const previous=JSON.parse(storage?.getItem(callVideoPreferenceKey)??'null');
+    const pausedFace=previous?.faces?.male;
+    // Do not reset the dormant face preference while saving Mira controls.
+    const persisted=!MARKO_ENABLED&&/^marko-[1-3]$/u.test(pausedFace??'')?{...next,faces:{...next.faces,male:pausedFace}}:next;
+    storage?.setItem(callVideoPreferenceKey,JSON.stringify(persisted));
+  }catch{try{storage?.setItem(callVideoPreferenceKey,JSON.stringify(next));}catch{}}
   return next;
 }
 export function readCallVideoOverride(search=''){

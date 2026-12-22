@@ -1,13 +1,15 @@
 import {build} from 'esbuild';
 import {createHash} from 'node:crypto';
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
-import {join,resolve} from 'node:path';
+import {join,relative,resolve} from 'node:path';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {buildVideoSelfies} from './build-video-selfies.mjs';
 import {planVerifiedV3Speech} from './stage-verified-v3-speech.mjs';
 import {stageMobile540} from './stage-mobile-540.mjs';
 import {stageGraphics} from './stage-video-graphics-v1.mjs';
+import {ENABLED_NEURAL_PORTRAIT_IDS as ids,MARKO_ENABLED} from '../shared/companion-roster.mjs';
+import {assertShippedCompanionAssets,shouldShipAsset} from './companion-build-assets.mjs';
 const exec=promisify(execFile), digest=data=>createHash('sha256').update(data).digest('hex');
 const output=resolve(process.argv[2]??'dist/video-mode');
 await mkdir(join(output,'portraits'),{recursive:true});
@@ -30,16 +32,16 @@ await writeFile(join(output,'preview.css'),css.join('\n'));
 await cp('public/photos-v2',join(output,'photos-v2'),{recursive:true});
 await cp('assets-src/neural-video/REAL-ESRGAN-LICENSE.txt',join(output,'REAL-ESRGAN-LICENSE.txt'));
 shell.push(...['book','cup','dinner','guitar','window'].map(name=>'photos-v2/'+name+'.webp'));
-await cp('public/voice',join(output,'voice'),{recursive:true,filter:f=>!f.endsWith('uk_UA-ukrainian_tts-medium.onnx')});
+await cp('public/voice',join(output,'voice'),{recursive:true,filter:f=>!f.endsWith('uk_UA-ukrainian_tts-medium.onnx')&&shouldShipAsset(relative(resolve('public'),resolve(f)))});
 const tasks=[],packs=[];
 const media=(...args)=>exec('ffmpeg',['-hide_banner','-loglevel','error','-y','-threads','2','-filter_threads','1',...args],{maxBuffer:1_000_000});
-const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
 const paintedStates={listen:'listen',think:'think',smile:'smile',empathy:'empathy',greet:'hello',farewell:'goodbye'};
 const leonidFaces=new Set(['mira-1','marko-1']);
 const existingMedia=process.env.NEURAL_PREVIEW_REUSE_MEDIA;
 if(existingMedia){
- await cp(join(existingMedia,'media-r5'),join(output,'media-r5'),{recursive:true});
- await cp(join(existingMedia,'portraits'),join(output,'portraits'),{recursive:true});
+ const onlyActive=path=>shouldShipAsset(relative(resolve(existingMedia),resolve(path)));
+ await cp(join(existingMedia,'media-r5'),join(output,'media-r5'),{recursive:true,filter:onlyActive});
+ await cp(join(existingMedia,'portraits'),join(output,'portraits'),{recursive:true,filter:onlyActive});
  shell.push(...ids.map(id=>'portraits/'+id+'.webp'));
 }else{
 for(const version of [1,2,4])for(const id of ids){
@@ -120,9 +122,11 @@ if(mobile720){
   }
 }
 await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,
-  define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540),'__MOBILE_720_RELEASE__':JSON.stringify(mobile720)},outfile:join(output,'preview.js')});
+  define:{__MARKO_ENABLED__:JSON.stringify(MARKO_ENABLED),'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540),'__MOBILE_720_RELEASE__':JSON.stringify(mobile720)},outfile:join(output,'preview.js')});
 await buildVideoSelfies(output,ids);
 const hash=createHash('sha256');
 for(const name of shell)hash.update(await readFile(join(output,name)));
 const sw=(await readFile('preview/neural/offline-template.js','utf8')).replace('__BUILD__',hash.digest('hex').slice(0,16)).replace('__SHELL__',JSON.stringify(shell));
 await writeFile(join(output,'offline.js'),sw);
+
+await assertShippedCompanionAssets(output);

@@ -1,3 +1,5 @@
+import {ENABLED_NEURAL_PORTRAIT_IDS,companionFamily} from '../../shared/companion-roster.mjs';
+
 /** The public preview is standalone, even with query params, unless the
  * actual caller is a same-origin frame that has passed the game entry gate. */
 export function embeddedGame(host=window){
@@ -9,7 +11,8 @@ export function embeddedGame(host=window){
   let authorized=false;
   try{authorized=host.localStorage.getItem('tykho:age')==='true'&&host.localStorage.getItem('tykho:ageDenied')!=='true';}catch{}
   const requested=search.get('face');
-  const face=/^(?:mira|marko)-[1-3]$/u.test(requested??'')?requested:null;
+  const face=ENABLED_NEURAL_PORTRAIT_IDS.includes(requested)?requested
+    :companionFamily(requested)==='marko'?ENABLED_NEURAL_PORTRAIT_IDS[0]:null;
   return {
     enabled:true,authorized,face,fallback3D:authorized&&search.get('fallback')==='3d',
     send(name){host.parent.postMessage({type:'tykho:video-'+name},host.location.origin);},

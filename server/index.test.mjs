@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createMemory,extractFacts,memoryOwner } from './memory.mjs';
 import { configFromEnv, createApp } from './index.mjs';
+import {MARKO_ENABLED} from '../shared/companion-roster.mjs';
 
 const published = 'https://chorizokink-netizen.github.io';
 const token = 'ab'.repeat(32);
@@ -62,6 +63,15 @@ for (const provider of ['ollama','openai','claude','gemini']) test(provider + ' 
   if (provider === 'openai') assert.equal(headers.Authorization,'Bearer mock-openai');
   if (provider === 'claude') assert.equal(headers['x-api-key'],'mock-claude');
   if (provider === 'gemini') assert.equal(headers['x-goog-api-key'],'mock-gemini');
+});
+
+test('retired Marko chat identity cannot enter the provider prompt', {skip:MARKO_ENABLED}, async t => {
+  const {post,calls}=await run(t);
+  const stale={...input,companion:{name:'Марко',id:'marko-3',gender:'male'},memory:{}};
+  const response=await post(stale);
+  assert.equal(response.status,200);
+  assert.match(JSON.stringify(calls[0][2]),/Міра/);
+  assert.doesNotMatch(JSON.stringify(calls[0][2]),/Марко/);
 });
 
 test('rejects incorrect CORS, token, body; crisis bypasses provider', async t => {
