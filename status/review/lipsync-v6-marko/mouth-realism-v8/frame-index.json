@@ -1,0 +1,347 @@
+[
+  {
+    "face": "marko-1",
+    "sheet": "marko-1-a-o-m-s-100pct.webp",
+    "voiced": true,
+    "clip": "rich-marko-joke-01",
+    "beforeCommit": "4036c9c7cec842e0642e18b4626480d9a977875f",
+    "frames": [
+      {
+        "phoneme": "a",
+        "ipa": "ɑ",
+        "frame": 35,
+        "ptsMs": 1400,
+        "crop": [
+          394,
+          1002,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "o",
+        "ipa": "ɔ",
+        "frame": 198,
+        "ptsMs": 7920,
+        "crop": [
+          394,
+          1002,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "m",
+        "ipa": "m",
+        "frame": 133,
+        "ptsMs": 5320,
+        "crop": [
+          394,
+          1002,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "s",
+        "ipa": "s̪",
+        "frame": 14,
+        "ptsMs": 560,
+        "crop": [
+          394,
+          1002,
+          332,
+          196
+        ]
+      }
+    ]
+  },
+  {
+    "face": "marko-2",
+    "sheet": "marko-2-a-o-m-s-100pct.webp",
+    "voiced": true,
+    "clip": "rich-marko-joke-01",
+    "beforeCommit": "4036c9c7cec842e0642e18b4626480d9a977875f",
+    "frames": [
+      {
+        "phoneme": "a",
+        "ipa": "ɑ",
+        "frame": 32,
+        "ptsMs": 1280,
+        "crop": [
+          372,
+          1002,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "o",
+        "ipa": "ɔ",
+        "frame": 183,
+        "ptsMs": 7320,
+        "crop": [
+          372,
+          1002,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "m",
+        "ipa": "m",
+        "frame": 127,
+        "ptsMs": 5080,
+        "crop": [
+          372,
+          1002,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "s",
+        "ipa": "s̪",
+        "frame": 13,
+        "ptsMs": 520,
+        "crop": [
+          372,
+          1002,
+          332,
+          196
+        ]
+      }
+    ]
+  },
+  {
+    "face": "marko-3",
+    "sheet": "marko-3-a-o-m-s-100pct.webp",
+    "voiced": true,
+    "clip": "rich-marko-joke-01",
+    "beforeCommit": "4036c9c7cec842e0642e18b4626480d9a977875f",
+    "frames": [
+      {
+        "phoneme": "a",
+        "ipa": "ɑ",
+        "frame": 115,
+        "ptsMs": 4600,
+        "crop": [
+          428,
+          1066,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "o",
+        "ipa": "ɔ",
+        "frame": 194,
+        "ptsMs": 7760,
+        "crop": [
+          428,
+          1066,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "m",
+        "ipa": "m",
+        "frame": 131,
+        "ptsMs": 5240,
+        "crop": [
+          428,
+          1066,
+          332,
+          196
+        ]
+      },
+      {
+        "phoneme": "s",
+        "ipa": "s̪",
+        "frame": 13,
+        "ptsMs": 520,
+        "crop": [
+          428,
+          1066,
+          332,
+          196
+        ]
+      }
+    ]
+  },
+  {
+    "face": "mira-1",
+    "sheet": "mira-1-silent-reference-100pct.webp",
+    "voiced": false,
+    "sourceCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+    "phonemesPending": [
+      "a",
+      "o",
+      "m",
+      "s"
+    ],
+    "frames": [
+      {
+        "state": "listen",
+        "frame": 110,
+        "ptsMs": 4400,
+        "crop": [
+          434,
+          984,
+          332,
+          196
+        ]
+      },
+      {
+        "state": "smile",
+        "frame": 43,
+        "ptsMs": 1720,
+        "crop": [
+          434,
+          984,
+          332,
+          196
+        ]
+      },
+      {
+        "state": "surprise",
+        "frame": 39,
+        "ptsMs": 1560,
+        "crop": [
+          434,
+          984,
+          332,
+          196
+        ]
+      },
+      {
+        "state": "yawn",
+        "frame": 59,
+        "ptsMs": 2360,
+        "crop": [
+          434,
+          984,
+          332,
+          196
+        ]
+      }
+    ]
+  },
+  {
+    "face": "mira-2",
+    "sheet": "mira-2-silent-reference-100pct.webp",
+    "voiced": false,
+    "sourceCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+    "phonemesPending": [
+      "a",
+      "o",
+      "m",
+      "s"
+    ],
+    "frames": [
+      {
+        "state": "listen",
+        "frame": 110,
+        "ptsMs": 4400,
+        "crop": [
+          400,
+          936,
+          332,
+          196
+        ]
+      },
+      {
+        "state": "smile",
+        "frame": 43,
+        "ptsMs": 1720,
+        "crop": [
+          400,
+          936,
+          332,
+          196
+        ]
+      },
+      {
+        "state": "surprise",
+        "frame": 39,
+        "ptsMs": 1560,
+        "crop": [
+          400,
+          936,
+          332,
+          196
+        ]
+      },
+      {
+        "state": "yawn",
+        "frame": 59,
+        "ptsMs": 2360,
+        "crop": [
+          400,
+          936,
+          332,
+          196
+        ]
+      }
+    ]
+  },
+  {
+    "face": "mira-3",
+    "sheet": "mira-3-silent-reference-100pct.webp",
+    "voiced": false,
+    "sourceCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+    "phonemesPending": [
+      "a",
+      "o",
+      "m",
+      "s"
+    ],
+    "frames": [
+      {
+        "state": "listen",
+        "frame": 110,
+        "ptsMs": 4400,
+        "crop": [
+          458,
+          918,
+          332,
+          196
+        ]
+      },
+      {
+        "state": "smile",
+        "frame": 43,
+        "ptsMs": 1720,
+        "crop": [
+          458,
+          918,
+          332,
+          196
+        ]
+      },
+      {
+        "state": "surprise",
+        "frame": 39,
+        "ptsMs": 1560,
+        "crop": [
+          458,
+          918,
+          332,
+          196
+        ]
+      },
+      {
+        "state": "yawn",
+        "frame": 59,
+        "ptsMs": 2360,
+        "crop": [
+          458,
+          918,
+          332,
+          196
+        ]
+      }
+    ]
+  }
+]

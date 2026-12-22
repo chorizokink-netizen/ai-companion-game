@@ -1,0 +1,101 @@
+{
+  "scope": "12 decoded native frames; bottom 45px and side 18px margins of the same mouth crop; compression differences can remain",
+  "samples": [
+    {
+      "face": "marko-1",
+      "phoneme": "a",
+      "frame": 35,
+      "outsideRgbMeanAbs8bit": 2.405,
+      "outsideRgbP95Abs8bit": 5.0,
+      "outsideLaplacianRmsRatio": 0.998
+    },
+    {
+      "face": "marko-1",
+      "phoneme": "o",
+      "frame": 198,
+      "outsideRgbMeanAbs8bit": 2.432,
+      "outsideRgbP95Abs8bit": 5.0,
+      "outsideLaplacianRmsRatio": 0.997
+    },
+    {
+      "face": "marko-1",
+      "phoneme": "m",
+      "frame": 133,
+      "outsideRgbMeanAbs8bit": 2.446,
+      "outsideRgbP95Abs8bit": 5.0,
+      "outsideLaplacianRmsRatio": 0.998
+    },
+    {
+      "face": "marko-1",
+      "phoneme": "s",
+      "frame": 14,
+      "outsideRgbMeanAbs8bit": 2.41,
+      "outsideRgbP95Abs8bit": 5.0,
+      "outsideLaplacianRmsRatio": 0.998
+    },
+    {
+      "face": "marko-2",
+      "phoneme": "a",
+      "frame": 32,
+      "outsideRgbMeanAbs8bit": 2.684,
+      "outsideRgbP95Abs8bit": 7.0,
+      "outsideLaplacianRmsRatio": 0.98
+    },
+    {
+      "face": "marko-2",
+      "phoneme": "o",
+      "frame": 183,
+      "outsideRgbMeanAbs8bit": 2.668,
+      "outsideRgbP95Abs8bit": 7.0,
+      "outsideLaplacianRmsRatio": 0.975
+    },
+    {
+      "face": "marko-2",
+      "phoneme": "m",
+      "frame": 127,
+      "outsideRgbMeanAbs8bit": 2.933,
+      "outsideRgbP95Abs8bit": 8.0,
+      "outsideLaplacianRmsRatio": 0.967
+    },
+    {
+      "face": "marko-2",
+      "phoneme": "s",
+      "frame": 13,
+      "outsideRgbMeanAbs8bit": 2.902,
+      "outsideRgbP95Abs8bit": 7.0,
+      "outsideLaplacianRmsRatio": 0.985
+    },
+    {
+      "face": "marko-3",
+      "phoneme": "a",
+      "frame": 115,
+      "outsideRgbMeanAbs8bit": 2.367,
+      "outsideRgbP95Abs8bit": 6.0,
+      "outsideLaplacianRmsRatio": 0.95
+    },
+    {
+      "face": "marko-3",
+      "phoneme": "o",
+      "frame": 194,
+      "outsideRgbMeanAbs8bit": 2.293,
+      "outsideRgbP95Abs8bit": 6.0,
+      "outsideLaplacianRmsRatio": 0.947
+    },
+    {
+      "face": "marko-3",
+      "phoneme": "m",
+      "frame": 131,
+      "outsideRgbMeanAbs8bit": 2.36,
+      "outsideRgbP95Abs8bit": 6.0,
+      "outsideLaplacianRmsRatio": 0.938
+    },
+    {
+      "face": "marko-3",
+      "phoneme": "s",
+      "frame": 13,
+      "outsideRgbMeanAbs8bit": 2.448,
+      "outsideRgbP95Abs8bit": 6.0,
+      "outsideLaplacianRmsRatio": 0.974
+    }
+  ]
+}
