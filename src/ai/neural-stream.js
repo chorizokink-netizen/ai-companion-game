@@ -1,3 +1,5 @@
+import {isCompanionEnabled,resolveCompanionId} from '../../shared/companion-roster.mjs';
+
 const CODE = '[A-Za-z0-9_-]';
 const CODE_RE = new RegExp('^'+CODE+'{24,1536}$');
 const TOKEN_RE = new RegExp('^'+CODE+'{22,128}$');
@@ -94,6 +96,8 @@ function mediaEvents(peer,stream){
 }
 
 export async function connectNeural(pair,character,{signal,timeoutMs=8500,onLost,onFirstFrame,onRenderError}={}){
+  if(!isCompanionEnabled(character))throw new Error('Remote companion unavailable');
+  character=resolveCompanionId(character)==='marko'?'mark':'mira';
   const deadline=withDeadline(signal,timeoutMs);
   let stream,peer,events,channel,closed=false,key,loss;
   const cleanup=()=>{

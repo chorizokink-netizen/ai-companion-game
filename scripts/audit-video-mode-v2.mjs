@@ -6,6 +6,8 @@ import {videoSelfieFiles,videoSelfieMaxBytes,videoSelfieScenes} from '../src/cal
 import {continuitySelfieFiles} from '../src/call-selfie-continuity.js';
 import {readNeuralManifest} from '../src/ai/neural-pack-v1.js';
 import {graphicsBaselineBytes,graphicsBudget} from './stage-video-graphics-v1.mjs';
+import {ENABLED_COMPANION_IDS,ENABLED_NEURAL_PORTRAIT_IDS,MARKO_ENABLED} from '../shared/companion-roster.mjs';
+import {assertShippedCompanionAssets,castGenders,isMarkoAsset} from './companion-build-assets.mjs';
 
 const root=resolve(process.argv[2]??'dist'), video=join(root,'video-mode');
 async function size(dir){
@@ -17,7 +19,8 @@ async function size(dir){
   }
   return bytes;
 }
-const portraits=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+const portraits=ENABLED_NEURAL_PORTRAIT_IDS;
+await assertShippedCompanionAssets(root);
 const counts={}, lines=new Set(), selfieHashes=new Set();
 let selfieBytes=0;
 for(const id of portraits){
@@ -45,12 +48,24 @@ for(const id of portraits){
   }
   counts[id]=await size(dir);
 }
-assert.equal(lines.size,60);
+assert.equal(lines.size,30*ENABLED_COMPANION_IDS.length);
 const expectedSelfies=portraits.length*videoSelfieScenes.length+portraits.flatMap(id=>continuitySelfieFiles(id)).length;
 assert.equal(selfieHashes.size,expectedSelfies);
 assert(selfieBytes<=expectedSelfies*videoSelfieMaxBytes,'Video selfie payload too large');
 assert(!(await readdir(root)).some(path=>path==='neural-packs'||/^selfies-v\d+$/.test(path)),'Video media do not belong in the 3D root');
 const sw=await readFile(join(root,'sw.js'),'utf8');
+const release=JSON.parse(sw.match(/^const release = (.*);$/m)?.[1]??'null');
+assert.deepEqual(release?.enabledCompanionIds,ENABLED_COMPANION_IDS);
+assert.deepEqual(Object.keys(release.rocketboxModels),castGenders);
+if(!MARKO_ENABLED){
+ const refs=[...release.buildAssets,...Object.keys(release.modelHashes),...Object.keys(release.voiceAssets),...Object.values(release.callPosters)];
+ assert(!refs.some(isMarkoAsset),'Root precache advertises a disabled asset');
+ const html=await readFile(join(root,'index.html'),'utf8');
+ const posters=JSON.parse(html.match(/<script id="boot-posters" type="application\/json">(.*?)<\/script>/)?.[1]??'null');
+ assert(!posters?.male&&!posters?.rocketbox?.male&&posters?.female,'Boot HTML must embed only Mira');
+ const preview=await readFile(join(root,'preview/neural/index.html'),'utf8');
+ assert(preview.includes('../../video-mode/'),'Historic preview must not reintroduce a disabled roster');
+}
 assert(!/video-mode\/(?:media|index|selfies)|neural-packs\/v4/.test(sw),'The 3D worker must not precache v4');
 const graphicsPackBytes={};
 const graded=(await readdir(video)).filter(path=>/^media-mobile-720-[a-f0-9]{16}$/.test(path));

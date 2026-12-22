@@ -1,4 +1,4 @@
-"""Same two Ukrainian Piper speakers as Pages, plus a bounded video adapter."""
+"""Shared Ukrainian Piper model and a bounded video adapter for the release roster."""
 from __future__ import annotations
 
 import importlib
@@ -14,6 +14,7 @@ from pathlib import Path
 import av
 import numpy as np
 from PIL import Image, ImageDraw
+from roster import CHARACTERS
 
 HERE = Path(__file__).resolve().parent
 FPS = 25
@@ -44,10 +45,12 @@ class Piper:
         self.session = ort.InferenceSession(str(model), sess_options=options, providers=["CPUExecutionProvider"])
 
     def warm(self) -> None:
-        for character in ("mira", "mark"):
+        for character in CHARACTERS:
             self.synthesize("Привіт!", character)
 
     def synthesize(self, text: str, character: str) -> np.ndarray:
+        if character not in CHARACTERS:
+            raise ValueError("Companion is disabled in this release")
         # Preserve commas, stops and apostrophes; speak digits individually rather than lose them.
         cleaned = re.sub(r"https?://\S+|www\.\S+", "посилання", text.lower(), flags=re.I)
         cleaned = re.sub(r"[0-9]+", lambda m: " " + " ".join(DIGITS[int(x)] for x in m[0]) + " ", cleaned)

@@ -5,6 +5,7 @@ import {mkdtemp,mkdir,readFile,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {planVerifiedV3Speech} from './stage-verified-v3-speech.mjs';
+import {ENABLED_NEURAL_PORTRAIT_IDS} from '../shared/companion-roster.mjs';
 
 const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
 const states=['listen','think','smile','empathy','greet','farewell'];
@@ -44,7 +45,7 @@ async function fixture(t){
 
 test('published V3 package is exact paired media with existing R5 states, no copies of state clips',async t=>{
   const {src,out}=await fixture(t);
-  const x=await planVerifiedV3Speech(out,src);
+  const x=await planVerifiedV3Speech(out,src,ids);
   assert.match(x.path,/^media-r6-v3-[0-9a-f]{16}\/$/);
   assert.deepEqual(Object.keys(x.portraits),ids);
   for(const id of ids){
@@ -61,15 +62,15 @@ test('release refuses score below 70%, changed source AAC and changed stock sile
   const {src,out,audit,auditPath}=await fixture(t);
   audit.score.matches=2435;
   await writeFile(auditPath,JSON.stringify(audit));
-  await assert.rejects(planVerifiedV3Speech(out,src),/independent audit missing/);
+  await assert.rejects(planVerifiedV3Speech(out,src,ids),/independent audit missing/);
   audit.score.matches=2503;
   await writeFile(auditPath,JSON.stringify(audit));
   const audioPath=join(src,'mira-1','line-0.m4a');
   await writeFile(audioPath,Buffer.alloc(audio.length,8));
-  await assert.rejects(planVerifiedV3Speech(out,src),/media mismatch.*line-0.m4a/);
+  await assert.rejects(planVerifiedV3Speech(out,src,ids),/media mismatch.*line-0.m4a/);
   await writeFile(audioPath,audio);
   await writeFile(join(out,'media-r5','neural-packs','v4','mira-1','state-listen.mp4'),Buffer.alloc(state.length,6));
-  await assert.rejects(planVerifiedV3Speech(out,src),/media mismatch.*state-listen.mp4/);
+  await assert.rejects(planVerifiedV3Speech(out,src,ids),/media mismatch.*state-listen.mp4/);
 });
 
 test('uses the exact unmodified R5 bytes emitted by this build rather than duplicating old audit states',async t=>{
@@ -82,7 +83,18 @@ test('uses the exact unmodified R5 bytes emitted by this build rather than dupli
   r.sha256=hash(encoded);r.bytes=encoded.length;
   await writeFile(join(old,r.file),encoded);
   await writeFile(path,JSON.stringify(data));
-  const x=await planVerifiedV3Speech(out,src);
+  const x=await planVerifiedV3Speech(out,src,ids);
   assert.deepEqual(await readFile(join(old,r.file)),encoded);
   assert.equal(Object.keys(x.portraits).length,6);
+});
+
+test('production V3 stages only active portraits without deleting authored material',async t=>{
+  const {src,out}=await fixture(t);
+  const shipped=await planVerifiedV3Speech(out,src);
+  assert.deepEqual(Object.keys(shipped.portraits),ENABLED_NEURAL_PORTRAIT_IDS);
+  for(const id of ids.filter(id=>!ENABLED_NEURAL_PORTRAIT_IDS.includes(id))){
+    const path=join(out,shipped.path,id,'speech.json');
+    await assert.rejects(readFile(path),e=>e.code==='ENOENT');
+    assert.deepEqual(await readFile(join(src,id,'line-0.mp4')),video);
+  }
 });

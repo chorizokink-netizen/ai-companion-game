@@ -1,10 +1,11 @@
+import {companionGender} from '../shared/companion-roster.mjs';
 import {rocketboxTopAt,rocketboxWardrobePoster,rocketboxWardrobePosters} from './rocketbox-wardrobe.js';
 import {callBackdrop,callRooms,savedCallRoom} from './call-backdrop.js';
 import {callHairstyle,callHairstyles,savedHair} from './call-hair-catalog.js';
 import {callTops,savedTop,validTop} from './call-top-options.js';
 
 const castFor=gender=>gender==='male'?'marko':'mira';
-const genderFor=avatar=>avatar?.gender==='male'?'male':'female';
+const genderFor=avatar=>companionGender(avatar?.gender);
 let embedded,versions;
 
 // Current default room/day portraits are embedded as the offline fallback.

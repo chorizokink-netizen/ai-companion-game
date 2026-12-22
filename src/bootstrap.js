@@ -1,3 +1,4 @@
+import {readActiveAvatar} from './companion-selection.js';
 import {preloadSelection} from './startup-preloads.js';
 import {fallbackPortrait,posterBackdrop,portraitSource,savedWardrobePortrait} from './call-poster.js';
 import {registerPwa} from './pwa.js';
@@ -33,7 +34,7 @@ async function start(){
   $('entry-gate').hidden=true;
   $('entry-splash').dataset.callLight=isNightCall(new Date().getHours())?'night':'normal';
   $('entry-splash').hidden=false;
-  const previous=read('avatar',null);
+  const previous=readActiveAvatar(callVideoStorage());
   const {rocketbox,language}=callOptions(location.search);
   const saved=previous?{gender:previous.gender==='male'?'male':'female',hair:previous.gender==='male'?'crop':'bob',outfit:'sport',rocketbox}:null;
   const videoChosen=!!(saved&&language==='uk'&&webCallVideoAvailable()&&callVideoPortrait(readCallVideoPrefs(callVideoStorage()),readCallVideoOverride(location.search),saved.gender));

@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from portrait_pack import ENV_IDS, ENV_PACK, load_selected_portraits
+from roster import CHARACTERS
 
 HERE = Path(__file__).resolve().parent
 FPS, SR, HOP = 25, 16000, 640
@@ -36,7 +37,9 @@ def windows(frames):
 class Adapter:
     def __init__(self, *, portrait_pack=None, portrait_ids=None, installed_piper_root=None):
         if portrait_ids is None:
-            portrait_ids = {char: os.environ[var] for char, var in ENV_IDS.items() if os.environ.get(var)}
+            portrait_ids = {char: os.environ[var] for char, var in ENV_IDS.items() if char in CHARACTERS and os.environ.get(var)}
+        else:
+            portrait_ids = {char: value for char, value in portrait_ids.items() if char in CHARACTERS}
         if portrait_pack is None:
             portrait_pack = os.environ.get(ENV_PACK)
         selected = load_selected_portraits(portrait_pack, portrait_ids)
@@ -66,7 +69,8 @@ class Adapter:
         self.faces, self.paste = {}, {}
         from tempfile import TemporaryDirectory
         with TemporaryDirectory(prefix="tykho-face-") as tmp:
-            for char, (fname, sha) in PORTRAITS.items():
+            for char in CHARACTERS:
+                fname, sha = PORTRAITS[char]
                 custom = char in selected
                 if custom:
                     image_id, data = selected[char]
@@ -94,7 +98,8 @@ class Adapter:
                 self.faces[char] = face
                 self.paste[char] = PutBack()
         # The models are identical for both characters. Share sessions but not face state.
-        self.faces["mark"]._networks = self.faces["mira"]._networks
+        if "mark" in self.faces:
+            self.faces["mark"]._networks = self.faces["mira"]._networks
         self.first_diagnostics = {}
 
     def warm(self):

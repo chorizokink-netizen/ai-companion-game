@@ -14,6 +14,7 @@ import { callSessions, recentCallCue, validCallId } from './call/session.mjs';
 import { serveCall } from './call/route.mjs';
 import { callTranscriptionRoute, createCallTranscriber } from './call/transcription.mjs';
 import {crisisMessage} from '../shared/crisis.mjs';
+import {companionFamily, MARKO_ENABLED} from '../shared/companion-roster.mjs';
 
 const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
 const MAX_BODY_BYTES = 16_384;
@@ -227,6 +228,14 @@ export function createApp(config, fetcher = fetch, {voice = createCallVoice({env
         return send(200,{remembered:summary.length});
       }
       if (call && input.callId !== undefined && !validCallId(input.callId)) return send(400,{error:'INVALID_CALL_ID'});
+      // A stale install or direct client can still send the retired persona.
+      // Migrate to Mira before building chat prompts or selecting any voice.
+      const legacy = input.companion;
+      if (!MARKO_ENABLED && ([
+        legacy, legacy?.id, legacy?.gender, legacy?.type, legacy?.name
+      ].some(value => companionFamily(value) === 'marko') || /^марко$/iu.test(String(legacy?.name ?? '').trim()))) {
+        input.companion = {id:'mira',gender:'female'};
+      }
       const message = clean(input.message, 1200);
       if (!message) return send(400, {error:'MESSAGE_REQUIRED'});
       const language = languageOf(message,input.language);

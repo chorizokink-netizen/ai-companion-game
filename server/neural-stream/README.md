@@ -2,12 +2,12 @@
 
 **RTX 4060 / Ampixa TalkingHead:** start with `install-neural.bat`, then `start-neural.bat`. See the [Windows setup checklist and benchmark](../../status/review/neural-stream/RTX4060.md); the original stub launcher below is still available for transport tests.
 
-Python 3.12 **x64** + aiortc. Бере текст українською, синтезує голос Lada (Міра) або Mykyta (Марко) із уже наявної моделі Piper ONNX і передає телефонному браузеру відео й аудіо через WebRTC. Типовий режим **stub** показує оригінальний 1,5-секундний тестовий кліп з рухом рота від PCM, а не фотореалістичний або нейронний аватар. Кліп `stub-avatar.mp4` (≈10 КБ) створено тут; `make_stub.py` відтворює його без сторонніх кадрів.
+Python 3.12 **x64** + aiortc. Бере текст українською, синтезує голос Lada (Міра) з уже наявної спільної моделі Piper ONNX і передає телефонному браузеру відео й аудіо через WebRTC. Типовий режим **stub** показує оригінальний 1,5-секундний тестовий кліп з рухом рота від PCM, а не фотореалістичний або нейронний аватар. Кліп `stub-avatar.mp4` (≈10 КБ) створено тут; `make_stub.py` відтворює його без сторонніх кадрів.
 
 ## Вибір портретів Ampixa
 
-Поки жоден кандидат не обраний, Ampixa використовує наявні демопортрети.
-Щоб спробувати один або два нові портрети, скопіюйте **`manifest.json` і відповідні
+Поки кандидат Міри не обраний, Ampixa використовує її демопортрет. Марко вимкнений спільним прапорцем випуску й не завантажується; `NEURAL_MARK_PORTRAIT` не діє, доки прапорець вимкнено.
+Щоб спробувати інший портрет Міри, скопіюйте **`manifest.json` і відповідні
 JPEG** з каталогу `status/review/neural-v2/portraits/` гілки `avatars-neural`
 до одного локального каталогу (не до `public/`), або вкажіть каталог у другій
 робочій копії. У Windows **cmd.exe**:
@@ -15,14 +15,11 @@ JPEG** з каталогу `status/review/neural-v2/portraits/` гілки `avat
 ```bat
 set "NEURAL_PORTRAIT_PACK=C:\path\to\avatars-neural\status\review\neural-v2\portraits"
 set "NEURAL_MIRA_PORTRAIT=mira-1"
-set "NEURAL_MARK_PORTRAIT=marko-1"
 server\neural-stream\start-neural.bat
 ```
 
-Це приклади, не остаточний вибір: для Міри доступні `mira-1`…`mira-3`,
-для Марка — `marko-1`…`marko-3`. Якщо одну змінну прибрати, лише цей персонаж
-лишиться з демопортретом. Щоб відкотити обидва, очистьте обидві змінні
-(`set "NEURAL_MIRA_PORTRAIT="` і `set "NEURAL_MARK_PORTRAIT="`) та перезапустіть сервер.
+Для Міри доступні `mira-1`…`mira-3`. Щоб повернути демопортрет, очистьте
+`NEURAL_MIRA_PORTRAIT` та перезапустіть сервер.
 Вибір зчитується лише перед завантаженням моделі, не з телефона.
 
 Локальний маніфест формату `{"version":1,"portraits":{"mira-1":"<sha256>", ...}}`

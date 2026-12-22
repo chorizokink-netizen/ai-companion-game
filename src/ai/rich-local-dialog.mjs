@@ -1,3 +1,4 @@
+import {MARKO_ENABLED,companionGender,resolveCompanionId} from '../../shared/companion-roster.mjs';
 import mira from './local-dialog/mira.json' with {type:'json'};
 import marko from './local-dialog/marko.json' with {type:'json'};
 import {createLocalDialogue,localNameSlot} from './local-dialog.js';
@@ -8,7 +9,7 @@ import {memoryFocus} from '../../server/call/facts.mjs';
 import {piperStyleForMood} from './piper-style.mjs';
 import {detectRichIntent} from './call-dialog-intent.mjs';
 
-export const richCorpora={mira,marko};
+export const richCorpora={mira,marko}; // Authored catalog for offline validation, not a release roster.
 const moodFor={greeting:'neutral',goodbye:'neutral',sadness:'sad',loneliness:'sad',tired:'sad',joy:'happy',joke:'happy',clarify:'thinking',work:'neutral',study:'neutral',sleep:'neutral'};
 const gestureFor={greeting:'wave',goodbye:'wave',joy:'nod',sadness:'nod',loneliness:'nod',clarify:'shrug'};
 const cleanName=/^\p{Lu}[\p{L}\p{M}’'ʼ-]{1,30}$/u;
@@ -97,8 +98,8 @@ const petSleep=/(?:кіт|котик|кошеня|киця|кішка|пес|с�
 const robotBuild=/(?:зібра|збудува|змайструва|сконструюва|запрограмува|полагоди)\p{L}*(?:\s+\p{L}+){0,3}\s+робота(?!\p{L})/iu;
 
 export function createRichLocalDialogue(gender,storage,enabled=true,{initialFacts=[],now=()=>Date.now()}={}){
- const cast=gender==='male'?'marko':'mira',copy=questions[cast],pool=richCorpora[cast],used=new Set();
- const legacy=createLocalDialogue(gender,null,false);
+ const cast=resolveCompanionId(gender),copy=questions[cast],pool=(typeof __MARKO_ENABLED__==='undefined'?MARKO_ENABLED:__MARKO_ENABLED__)&&cast==='marko'?marko:mira,used=new Set();
+ const legacy=createLocalDialogue(companionGender(gender),null,false);
  let factsChanged=false,name='',asking=false,facts=recentBrainFacts(initialFacts,now()).slice(0,5),lastIntent='',lastSpoken=[],turn=0,lastRecall=-8;
  if(enabled)try{const saved=storage?.getItem(localNameSlot);if(validName(saved))name=saved}catch{}
  const fresh=text=>!!text&&!used.has(uniqueKey(text));

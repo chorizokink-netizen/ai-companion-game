@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createCallVoice, estimateVisemes } from './voice.mjs';
+import {MARKO_ENABLED} from '../../shared/companion-roster.mjs';
 
 function pcmWav() {
   const b = Buffer.alloc(44 + 16000);
@@ -27,14 +28,14 @@ test('estimated visemes use the portable enum, sample-relative milliseconds, and
   assert(points.every((p, i) => i === 0 || p.atMs > points[i - 1].atMs));
 });
 
-test('cloud is explicit, produces WAV plus its own cue clock and chooses the configured speaker', async () => {
+test('cloud speech uses the enabled speaker even for a stale Marko request', async () => {
   const call = createCallVoice({
-    env: { CALL_TTS: 'cloud', CALL_CLOUD_TTS_API_KEY: 'test-key', CALL_CLOUD_MARKO_VOICE: 'ash' },
+    env: { CALL_TTS: 'cloud', CALL_CLOUD_TTS_API_KEY: 'test-key', CALL_CLOUD_MIRA_VOICE: 'nova', CALL_CLOUD_MARKO_VOICE: 'ash' },
     async fetchImpl(url, request) {
       assert.equal(url, 'https://api.openai.com/v1/audio/speech');
       assert.equal(request.headers.authorization, 'Bearer test-key');
       assert.deepEqual(JSON.parse(request.body), {
-        model: 'gpt-4o-mini-tts', voice: 'ash', input: 'Добрий день!', response_format: 'wav',
+        model: 'gpt-4o-mini-tts', voice: MARKO_ENABLED ? 'ash' : 'nova', input: 'Добрий день!', response_format: 'wav',
       });
       return new Response(pcmWav());
     },
@@ -69,7 +70,7 @@ test('missing Piper and cloud consent, cloud errors, abort, and close preserve b
   assert.equal(requests, 1);
 });
 
-test('real Piper provides two different voices with cue timing from waveform samples', {
+test('real Piper only selects enabled voices and keeps sample-aligned cues', {
   skip: !process.env.PIPER_MODEL,
 }, async t => {
   const call = createCallVoice({ env: { ...process.env, CALL_TTS: 'piper' } });
@@ -85,7 +86,8 @@ test('real Piper provides two different voices with cue timing from waveform sam
     assert.deepEqual(result.visemes.at(-1), { atMs: result.durationMs, id: 'SIL' });
     assert(result.visemes.some(cue => cue.id === 'MBP'));
   }
-  assert.notEqual(female.audio.base64, male.audio.base64);
+  if (MARKO_ENABLED) assert.notEqual(female.audio.base64, male.audio.base64);
+  // Piper uses stochastic synthesis; bit equality would not prove speaker selection.
 });
 
 function inspectWavDuration(base64) {

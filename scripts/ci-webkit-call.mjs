@@ -1,3 +1,4 @@
+import {MARKO_ENABLED} from '../shared/companion-roster.mjs';
 import {spawn} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {availableParallelism} from 'node:os';
@@ -6,7 +7,9 @@ import {chromium,devices,expect,webkit} from '@playwright/test';
 import {stubLocalPiper} from './stub-local-piper.mjs';
 
 const profiles=process.env.CALL_DEVICE?[process.env.CALL_DEVICE]:['iPhone 13','iPhone SE'];
-const avatars=process.env.CALL_AVATAR?[process.env.CALL_AVATAR]:['Міра','Марко'];
+const roster=MARKO_ENABLED?['Міра','Марко']:['Міра'];
+const avatars=process.env.CALL_AVATAR?[process.env.CALL_AVATAR]:roster;
+if(avatars.some(avatar=>!roster.includes(avatar)))throw Error('Requested companion is disabled');
 const site=process.env.CALL_URL||'http://127.0.0.1:4175/ai-companion-game/';
 const artifacts=process.env.CALL_ARTIFACTS||'artifacts';
 const screenshots=process.env.CALL_SCREENSHOTS;
@@ -44,7 +47,7 @@ try{
    await page.addInitScript(()=>{Date.prototype.getHours=()=>12});
    const errors=[],turns=[],audioStarts=[];
    const serverMic=process.env.CALL_SERVER_MIC==='1'||(profile==='iPhone SE'&&avatar!=='Міра');
-   const remember=profile==='iPhone SE'&&avatar==='Марко';
+   const remember=profile==='iPhone SE'&&avatar===(MARKO_ENABLED?'Марко':'Міра');
    let clips=0,endedCalls=0;
    let returning=false;
    page.on('pageerror',error=>errors.push(String(error)));

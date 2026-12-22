@@ -1,3 +1,4 @@
+import {MARKO_ENABLED} from '../shared/companion-roster.mjs';
 import {webkit,devices,expect} from '@playwright/test';
 const browser=await webkit.launch();
 const url=process.env.REVIEW_URL||'http://127.0.0.1:4173/ai-companion-game/';
@@ -25,7 +26,7 @@ try{
  });
  await b('Мені є 18').tap();
  await expect(fresh.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
- await b('Марко').tap();
+ await b(MARKO_ENABLED?'Марко':'Міра').tap();
  await expect(fresh.locator('.call-portrait')).toBeVisible();
  await expect.poll(()=>posterStarted).toBe(true);
  const bytes=await fresh.locator('.call-portrait').evaluate(image=>{

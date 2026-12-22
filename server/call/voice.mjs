@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
+import { companionFamily, MARKO_ENABLED } from '../../shared/companion-roster.mjs';
 
 const fillerLines = ['Хм…', 'Зараз подумаю.'];
 const workerPath = fileURLToPath(new URL('./voice_worker.py', import.meta.url));
@@ -213,8 +214,8 @@ export function createCallVoice({ env = process.env, fetchImpl = globalThis.fetc
       warming = (async () => {
         if (!await local.ready) return false;
         // A phoneme-free run is not valid Piper input. Use a short private
-        // discard run on each speaker, then cache the two dialogue fillers.
-        for (const marko of [false,true]) {
+        // discard run only for enabled speakers, then cache their dialogue fillers.
+        for (const marko of MARKO_ENABLED ? [false,true] : [false]) {
           const speaker = speakerFor(marko);
           if (!await local.run('А.',speaker,AbortSignal.timeout(6000))) return false;
           for (const [id,text] of fillerLines.entries()) {
@@ -228,13 +229,13 @@ export function createCallVoice({ env = process.env, fetchImpl = globalThis.fetc
       return warming;
     },
     filler(companion, previous) {
-      return clips.get(`${companion==='male'}:${previous===0?1:0}`);
+      return clips.get(`${MARKO_ENABLED && companionFamily(companion)==='marko'}:${previous===0?1:0}`);
     },
     close() { closed = true; piper?.close(); },
     async synthesize({ text, language = 'uk', companion, signal, localOnly = false }) {
       if (closed || signal?.aborted || typeof text !== 'string' || !text.trim() || text.length > 800) return browser();
-      const marko = ['male', 'mark', 'marko'].includes(companion) || companion?.gender === 'male' || companion?.type === 'male'
-        || ['mark', 'marko', 'male', 'man'].includes(companion?.id);
+      const marko = MARKO_ENABLED && [companion, companion?.gender, companion?.type, companion?.id]
+        .some(value => companionFamily(value) === 'marko');
       try {
         if (mode === 'cloud' && !localOnly && env.CALL_CLOUD_TTS_API_KEY) {
           const deadline = AbortSignal.timeout(2200);

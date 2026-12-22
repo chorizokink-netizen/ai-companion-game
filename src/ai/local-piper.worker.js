@@ -1,3 +1,4 @@
+import {ENABLED_COMPANION_GENDERS} from '../../shared/companion-roster.mjs';
 import {createPiperSession,synthesizePiper,PIPER_RUNTIME,PIPER_STEM,PIPER_MODEL} from './piper-wasm.mjs';
 import {createPiperHeapMeter} from './piper-heap-meter.mjs';
 const heapMeter=createPiperHeapMeter();
@@ -115,7 +116,7 @@ self.onmessage=({data})=>{
     return;
   }
   if((typeof id!=='string'&&typeof id!=='number')||pending.has(id)||
-     !['warm','synthesize'].includes(type)||!['female','male'].includes(gender))return;
+     !['warm','synthesize'].includes(type)||!ENABLED_COMPANION_GENDERS.includes(gender))return;
   const job={cancelled:false};
   pending.set(id,job);
   queue=queue.then(async()=>{

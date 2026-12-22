@@ -1,3 +1,5 @@
+import {companionGender} from '../shared/companion-roster.mjs';
+import {personaFor} from '../shared/persona.mjs';
 import React,{useEffect,useRef} from 'react';
 import {Phone,PhoneOff,Video} from 'lucide-react';
 import {fallbackPortrait,posterBackdrop,savedWardrobePortrait} from './call-poster.js';
@@ -15,7 +17,10 @@ const labels={
  en:['Incoming video call','Answer','Decline','Connecting…']
 };
 
-export function IncomingCall({avatar,language,onAnswer,onReject}){
+export function IncomingCall({avatar:requestedAvatar,language,onAnswer,onReject}){
+ const gender=companionGender(requestedAvatar?.gender);
+ const avatar=requestedAvatar?.gender===gender?requestedAvatar:
+   {gender,rocketbox:requestedAvatar?.rocketbox,name:personaFor(gender,language).name};
  const answered=useRef(false),cleanup=useRef(null);
  const [title,connect,decline,connecting]=labels[language]??labels.uk;
  const src=savedWardrobePortrait(avatar);

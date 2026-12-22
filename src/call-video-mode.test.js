@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {MARKO_ENABLED} from '../shared/companion-roster.mjs';
 import {callVideoMessage,callVideoPortrait,callVideoStorage,callVideoUrl,readCallVideoOverride,readCallVideoPrefs,releaseEmbeddedVideo,saveCallVideoPrefs,syncVideoPause,videoFaces,wantsCallVideo,webCallVideoAvailable} from './call-video-mode.js';
 
 test('3D is the fresh default and video needs an explicitly selected matching face',()=>{
@@ -8,7 +9,7 @@ test('3D is the fresh default and video needs an explicitly selected matching fa
   assert.equal(callVideoPortrait(fresh,true,'female'),'');
   const valid={enabled:true,faces:{female:'mira-3',male:'marko-1'}};
   assert.equal(callVideoPortrait(valid,null,'female'),'mira-3');
-  assert.equal(callVideoPortrait(valid,null,'male'),'marko-1');
+  assert.equal(callVideoPortrait(valid,null,'male'),MARKO_ENABLED?'marko-1':'');
   assert.equal(callVideoPortrait(valid,true,'female',true),'');
   assert.equal(callVideoPortrait(valid,false,'female'),'');
   assert.equal(callVideoPortrait({enabled:true,faces:{female:'marko-1'}},null,'female'),'');
@@ -17,14 +18,14 @@ test('3D is the fresh default and video needs an explicitly selected matching fa
 test('query overrides never mutate saved mode; malformed stored values are ignored',()=>{
   const mem=new Map();
   const storage={getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v)};
-  const saved=saveCallVideoPrefs(storage,{enabled:true,faces:{female:videoFaces.female[1],male:videoFaces.male[2]}});
+  const saved=saveCallVideoPrefs(storage,{enabled:true,faces:{female:videoFaces.female[1],male:videoFaces.male?.[2]}});
   assert.deepEqual(readCallVideoPrefs(storage),saved);
   assert.equal(readCallVideoOverride('?video=1'),true);
   assert.equal(readCallVideoOverride('?video=0'),false);
   assert.equal(readCallVideoOverride('?video=false'),null);
   assert.equal(wantsCallVideo(saved,readCallVideoOverride('?video=0')),false);
   assert.equal(readCallVideoPrefs(storage).enabled,true);
-  assert.deepEqual(saveCallVideoPrefs(storage,{enabled:'1',faces:{female:'marko-1',male:'marko-9'}}),{enabled:false,faces:{female:'',male:''}});
+  assert.deepEqual(saveCallVideoPrefs(storage,{enabled:'1',faces:{female:'marko-1',male:'marko-9'}}),{enabled:false,faces:{female:'',...(MARKO_ENABLED?{male:''}:{})}});
   assert.equal(callVideoStorage({get localStorage(){throw Error('disabled');}}),null);
 });
 test('video URL stays on the root Pages origin and carries only the chosen face',()=>{

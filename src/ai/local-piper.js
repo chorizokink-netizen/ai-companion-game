@@ -1,3 +1,4 @@
+import {companionGender} from '../../shared/companion-roster.mjs';
 import {preferSystemVoice} from './web-voice-preference.mjs';
 import {commonPiperKind,commonPiperPhrases} from './piper-chunks.mjs';
 import {normalizePiperUkrainian} from './piper-uk-text.mjs';
@@ -9,7 +10,7 @@ const greetings={
 
 let worker, next=0;
 const jobs=new Map(), warmed=new Map(), greetingCache=new Map();
-const gender=companion=>companion==='male'?'male':'female';
+const gender=companionGender;
 const baseUrl=()=>new URL(import.meta.env.BASE_URL,document.baseURI);
 export const hasLocalPiper=()=>typeof Worker==='function'&&typeof document!=='undefined'
   &&!globalThis.window?.Capacitor?.isNativePlatform?.()&&!preferSystemVoice();

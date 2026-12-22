@@ -1,3 +1,4 @@
+import {companionGender} from '../../shared/companion-roster.mjs';
 import {endpoint,session} from './server.js';
 import {replyWave} from './speech-level.js';
 import {speakLine,stopSpeech,unlockSpeech} from './voice.js';
@@ -51,7 +52,7 @@ export async function* callEvents(config,body,{signal,fetchImpl=fetch}={}) {
       ...(config.token ? {Authorization:'Bearer '+config.token} : {}),
       ...(config.remember===true ? {'X-Memory-Key':session()} : {})
     },
-    body:JSON.stringify(body)
+    body:JSON.stringify(body?.companion?{...body,companion:{...body.companion,gender:companionGender(body.companion.gender)}}:body)
   });
   if (!response.ok || !response.body ||
       !response.headers.get('content-type')?.startsWith('application/x-ndjson')) {
