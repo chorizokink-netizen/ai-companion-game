@@ -1,0 +1,155 @@
+[
+  {
+    "face": "marko-3",
+    "id": "rich-marko-relationships-03",
+    "sheet": "marko-3-rich-marko-relationships-03-100pct.webp",
+    "frames": [
+      {
+        "frame": 53,
+        "ptsMs": 2120,
+        "phone": "sʲ",
+        "crop": [
+          423,
+          1090,
+          767,
+          1288
+        ]
+      },
+      {
+        "frame": 74,
+        "ptsMs": 2960,
+        "phone": "ɐ",
+        "crop": [
+          423,
+          1090,
+          767,
+          1288
+        ]
+      },
+      {
+        "frame": 98,
+        "ptsMs": 3920,
+        "phone": "b",
+        "crop": [
+          423,
+          1090,
+          767,
+          1288
+        ]
+      },
+      {
+        "frame": 134,
+        "ptsMs": 5360,
+        "phone": "ɪ",
+        "crop": [
+          423,
+          1090,
+          767,
+          1288
+        ]
+      }
+    ]
+  },
+  {
+    "face": "marko-2",
+    "id": "rich-marko-relationships-02",
+    "sheet": "marko-2-rich-marko-relationships-02-100pct.webp",
+    "frames": [
+      {
+        "frame": 25,
+        "ptsMs": 1000,
+        "phone": "ɑ",
+        "crop": [
+          367,
+          1025,
+          711,
+          1223
+        ]
+      },
+      {
+        "frame": 63,
+        "ptsMs": 2520,
+        "phone": "m",
+        "crop": [
+          367,
+          1025,
+          711,
+          1223
+        ]
+      },
+      {
+        "frame": 71,
+        "ptsMs": 2840,
+        "phone": "ɪ",
+        "crop": [
+          367,
+          1025,
+          711,
+          1223
+        ]
+      },
+      {
+        "frame": 76,
+        "ptsMs": 3040,
+        "phone": "ʃ",
+        "crop": [
+          367,
+          1025,
+          711,
+          1223
+        ]
+      }
+    ]
+  },
+  {
+    "face": "marko-3",
+    "id": "rich-marko-relationships-02",
+    "sheet": "marko-3-rich-marko-relationships-02-100pct.webp",
+    "frames": [
+      {
+        "frame": 28,
+        "ptsMs": 1120,
+        "phone": "ɑ",
+        "crop": [
+          423,
+          1090,
+          767,
+          1288
+        ]
+      },
+      {
+        "frame": 71,
+        "ptsMs": 2840,
+        "phone": "m",
+        "crop": [
+          423,
+          1090,
+          767,
+          1288
+        ]
+      },
+      {
+        "frame": 79,
+        "ptsMs": 3160,
+        "phone": "ɪ",
+        "crop": [
+          423,
+          1090,
+          767,
+          1288
+        ]
+      },
+      {
+        "frame": 83,
+        "ptsMs": 3320,
+        "phone": "ʃ",
+        "crop": [
+          423,
+          1090,
+          767,
+          1288
+        ]
+      }
+    ]
+  }
+]
