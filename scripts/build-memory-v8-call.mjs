@@ -50,6 +50,15 @@ await build({entryPoints:[join(src,'preview/neural/entry.js')],bundle:true,forma
    text=replace(text,'const decoded=compact&&!game.fallback3D&&typeof WebAssembly===\'object\';','const decoded=false;');
    return {contents:text,loader:'js'};
   });
+  b.onLoad({filter:/src\/ai\/neural-single-player\.mjs$/},async args=>{
+   let text=await readFile(args.path,'utf8');
+   // WPE's automatic Blob ring buffers can misread MP4 byte ranges.
+   // Wait for metadata before calling play, which otherwise promotes preload to auto.
+   text=replace(text,"video.preload='auto'","video.preload='metadata'");
+   text=replace(text,'Promise.resolve(video.play()).then(()=>{', 'listen("loadedmetadata",()=>{ if (valid()) Promise.resolve(video.play()).then(()=>{');
+   text=replace(text,'},error);','},error); });');
+   return {contents:text,loader:'js'};
+  });
   b.onLoad({filter:/src\/ai\/neural-pack-v1\.js$/},async args=>{
    let text=await readFile(args.path,'utf8');
    text=replace(text,'raw.bytes>2*1024*1024','raw.bytes>4*1024*1024');
