@@ -1,0 +1,72 @@
+{
+  "crop": [
+    431,
+    1135,
+    755,
+    1279
+  ],
+  "frame": 32,
+  "stats": [
+    {
+      "clip": "before",
+      "sourceLumaMAE": 4.744538307189941,
+      "edgeEnergyRelativeToOriginal": 0.8983104825019836
+    },
+    {
+      "clip": "after",
+      "sourceLumaMAE": 1.8925695419311523,
+      "edgeEnergyRelativeToOriginal": 0.9826515316963196
+    }
+  ],
+  "phones": [
+    {
+      "phone": "a",
+      "actualIPA": "ɑ",
+      "frame": 32,
+      "ptsMs": 1280,
+      "crop": [
+        431,
+        995,
+        755,
+        1191
+      ]
+    },
+    {
+      "phone": "i",
+      "actualIPA": "i",
+      "frame": 108,
+      "ptsMs": 4320,
+      "crop": [
+        431,
+        995,
+        755,
+        1191
+      ]
+    },
+    {
+      "phone": "m",
+      "actualIPA": "m",
+      "frame": 132,
+      "ptsMs": 5280,
+      "crop": [
+        431,
+        995,
+        755,
+        1191
+      ]
+    },
+    {
+      "phone": "s",
+      "actualIPA": "s̪",
+      "frame": 13,
+      "ptsMs": 520,
+      "crop": [
+        431,
+        995,
+        755,
+        1191
+      ]
+    }
+  ],
+  "render": "native V8; lip-local non-ringing interpolation; zero sharpening; preserved AAC"
+}
