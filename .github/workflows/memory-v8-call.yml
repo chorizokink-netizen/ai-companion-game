@@ -56,9 +56,11 @@ jobs:
       - name: Install WPE WebKit and the system H.264 decoder
         run: |
           npx playwright install --with-deps webkit
-          apt-get install -y --no-install-recommends gstreamer1.0-libav gstreamer1.0-tools
+          apt-get install -y --no-install-recommends gstreamer1.0-libav gstreamer1.0-gl gstreamer1.0-tools
           gst-inspect-1.0 --version
           gst-inspect-1.0 avdec_h264 >/dev/null
+          gst-inspect-1.0 opengl >/dev/null
+          gst-inspect-1.0 glupload >/dev/null
       - name: Stage untouched 1080×1920 V8 clips against both revisions
         run: |
           ln -s "$GITHUB_WORKSPACE/node_modules" .v8-before/node_modules
