@@ -1,0 +1,512 @@
+[
+  {
+    "face": "marko-1",
+    "portraitSourceCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+    "portraitSourcePath": "status/review/neural-v8-clips/clips/marko-1/listen.mp4",
+    "portraitSourceSHA256": "d796287d7a546f806205d2b64ba2425e1fb1cd40466d1e50d9b0767178edde27",
+    "priorVoicedReviewCommit": "5dd9bc102c6f80e130b62f9b4c335b15fe9850ea",
+    "priorVoicedReviewPath": "status/review/lipsync-v6-marko/mouth-realism-v8-r2/video/marko-1-rich-marko-joke-01-review.mp4",
+    "priorVoicedReviewSHA256": "1885f8879d8fb83cd79101f26e95a0e146b9fc2e6f7c710683051aa7c2848348",
+    "playback": {
+      "codec": "H.264 High + AAC",
+      "width": 1080,
+      "height": 1920,
+      "fps": 25,
+      "frames": 209,
+      "videoDurationMs": 8360,
+      "bytes": 6396512,
+      "sha256": "c48ebf27348f3127298ac911c4d0de10f6111c9415a0f97ba39f6f78676782f9"
+    },
+    "pixelProof": {
+      "codec": "lossless H.264 + AAC diagnostic",
+      "pixelScale": "1:1 crop, no resize",
+      "crop": [
+        382,
+        990,
+        356,
+        220
+      ],
+      "fps": 25,
+      "frames": 209,
+      "exactDecodedSourceCropFrames": 209,
+      "decodedCropFramesManifestSHA256": "f98d192de67dd26065df038ded5218e20c5764cce3c28c3a62fa679e224b550c",
+      "bytes": 2631690,
+      "sha256": "79eca531b150ad138fb81b33c9271ced0af377f5099650346c7d1b80e66d9311"
+    },
+    "unchangedAacPacketCount": 392,
+    "unalteredOriginalAudioPacketHash": "aaddfc780e9d4e987a1dbaca0d0739f8077a102c9efbb0fffe548a2617906db9",
+    "reviewFrames": [
+      {
+        "phoneme": "s",
+        "frame": 14,
+        "ptsMs": 560,
+        "sourceFrame": 14,
+        "sourcePtsMs": 560,
+        "oldCrop": [
+          394,
+          1002,
+          332,
+          196
+        ],
+        "newSourceAlignedCrop": [
+          394,
+          1002,
+          332,
+          196
+        ],
+        "integerR2Offset": [
+          0,
+          0
+        ],
+        "sourceLockedSamplesYUV": [
+          53177,
+          13230,
+          13230
+        ],
+        "aCavityExact": null
+      },
+      {
+        "phoneme": "a",
+        "frame": 35,
+        "ptsMs": 1400,
+        "sourceFrame": 35,
+        "sourcePtsMs": 1400,
+        "oldCrop": [
+          394,
+          1002,
+          332,
+          196
+        ],
+        "newSourceAlignedCrop": [
+          396,
+          1002,
+          332,
+          196
+        ],
+        "integerR2Offset": [
+          2,
+          0
+        ],
+        "sourceLockedSamplesYUV": [
+          52274,
+          12994,
+          12994
+        ],
+        "aCavityExact": {
+          "beforeROI": [
+            518,
+            1050,
+            146,
+            34
+          ],
+          "afterROI": [
+            520,
+            1050,
+            146,
+            34
+          ],
+          "identicalYuvSha256": "e83d388bc16936e18395ed2db7d686ab78ed7285389cda5b4f877bebde212a27",
+          "identicalSamples": 7446
+        }
+      },
+      {
+        "phoneme": "m",
+        "frame": 133,
+        "ptsMs": 5320,
+        "sourceFrame": 133,
+        "sourcePtsMs": 5320,
+        "oldCrop": [
+          394,
+          1002,
+          332,
+          196
+        ],
+        "newSourceAlignedCrop": [
+          394,
+          1002,
+          332,
+          196
+        ],
+        "integerR2Offset": [
+          0,
+          0
+        ],
+        "sourceLockedSamplesYUV": [
+          53327,
+          13269,
+          13269
+        ],
+        "aCavityExact": null
+      },
+      {
+        "phoneme": "o",
+        "frame": 198,
+        "ptsMs": 7920,
+        "sourceFrame": 198,
+        "sourcePtsMs": 7920,
+        "oldCrop": [
+          394,
+          1002,
+          332,
+          196
+        ],
+        "newSourceAlignedCrop": [
+          392,
+          1004,
+          332,
+          196
+        ],
+        "integerR2Offset": [
+          -2,
+          2
+        ],
+        "sourceLockedSamplesYUV": [
+          52813,
+          13140,
+          13140
+        ],
+        "aCavityExact": null
+      }
+    ]
+  },
+  {
+    "face": "marko-2",
+    "portraitSourceCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+    "portraitSourcePath": "status/review/neural-v8-clips/clips/marko-2/listen.mp4",
+    "portraitSourceSHA256": "066745be547addbecd4caabcbb1348ffeefa1391f08a88c32da6aee8f471c990",
+    "priorVoicedReviewCommit": "5dd9bc102c6f80e130b62f9b4c335b15fe9850ea",
+    "priorVoicedReviewPath": "status/review/lipsync-v6-marko/mouth-realism-v8-r2/video/marko-2-rich-marko-joke-01-review.mp4",
+    "priorVoicedReviewSHA256": "b982d225625446ad750ece435f7ff5ca11ca249994e0947359c9b8a3ba07b7e1",
+    "playback": {
+      "codec": "H.264 High + AAC",
+      "width": 1080,
+      "height": 1920,
+      "fps": 25,
+      "frames": 199,
+      "videoDurationMs": 7960,
+      "bytes": 6912346,
+      "sha256": "9ba09fd8ba0b9056c686e5e876956f5c0f81c517b2c8eb2f778a30c26489250e"
+    },
+    "pixelProof": {
+      "codec": "lossless H.264 + AAC diagnostic",
+      "pixelScale": "1:1 crop, no resize",
+      "crop": [
+        360,
+        990,
+        356,
+        220
+      ],
+      "fps": 25,
+      "frames": 199,
+      "exactDecodedSourceCropFrames": 199,
+      "decodedCropFramesManifestSHA256": "f1b309f08a86e9cb2fd07bdc91bb0bec129c0d996ec5bdac908153cc273fc4a9",
+      "bytes": 3286476,
+      "sha256": "23b16696e1f5f89c24e496f94013bfb8a7b49ec67deaf9f15264d455c64038af"
+    },
+    "unchangedAacPacketCount": 374,
+    "unalteredOriginalAudioPacketHash": "1052600dd16044c68e08f1b99cd96ed89ce06d2d983495ec6844238d006becf6",
+    "reviewFrames": [
+      {
+        "phoneme": "s",
+        "frame": 13,
+        "ptsMs": 520,
+        "sourceFrame": 13,
+        "sourcePtsMs": 520,
+        "oldCrop": [
+          372,
+          1002,
+          332,
+          196
+        ],
+        "newSourceAlignedCrop": [
+          372,
+          1002,
+          332,
+          196
+        ],
+        "integerR2Offset": [
+          0,
+          0
+        ],
+        "sourceLockedSamplesYUV": [
+          51244,
+          12745,
+          12745
+        ],
+        "aCavityExact": null
+      },
+      {
+        "phoneme": "a",
+        "frame": 32,
+        "ptsMs": 1280,
+        "sourceFrame": 32,
+        "sourcePtsMs": 1280,
+        "oldCrop": [
+          372,
+          1002,
+          332,
+          196
+        ],
+        "newSourceAlignedCrop": [
+          372,
+          1002,
+          332,
+          196
+        ],
+        "integerR2Offset": [
+          0,
+          0
+        ],
+        "sourceLockedSamplesYUV": [
+          50648,
+          12600,
+          12600
+        ],
+        "aCavityExact": {
+          "beforeROI": [
+            484,
+            1050,
+            118,
+            37
+          ],
+          "afterROI": [
+            484,
+            1050,
+            118,
+            37
+          ],
+          "identicalYuvSha256": "5ff8d69eba13d4b11b9b39afcef8c2cdc781e6ecb6f6225cdac7d9f894ff2c23",
+          "identicalSamples": 6490
+        }
+      },
+      {
+        "phoneme": "m",
+        "frame": 127,
+        "ptsMs": 5080,
+        "sourceFrame": 127,
+        "sourcePtsMs": 5080,
+        "oldCrop": [
+          372,
+          1002,
+          332,
+          196
+        ],
+        "newSourceAlignedCrop": [
+          372,
+          1000,
+          332,
+          196
+        ],
+        "integerR2Offset": [
+          0,
+          -2
+        ],
+        "sourceLockedSamplesYUV": [
+          51336,
+          12769,
+          12769
+        ],
+        "aCavityExact": null
+      },
+      {
+        "phoneme": "o",
+        "frame": 183,
+        "ptsMs": 7320,
+        "sourceFrame": 183,
+        "sourcePtsMs": 7320,
+        "oldCrop": [
+          372,
+          1002,
+          332,
+          196
+        ],
+        "newSourceAlignedCrop": [
+          372,
+          1002,
+          332,
+          196
+        ],
+        "integerR2Offset": [
+          0,
+          0
+        ],
+        "sourceLockedSamplesYUV": [
+          51001,
+          12688,
+          12688
+        ],
+        "aCavityExact": null
+      }
+    ]
+  },
+  {
+    "face": "marko-3",
+    "portraitSourceCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+    "portraitSourcePath": "status/review/neural-v8-clips/clips/marko-3/listen.mp4",
+    "portraitSourceSHA256": "beb7a080d4816a2e6c80bf717fc41b4e1bb69144dbed886643c1d55cae7e0669",
+    "priorVoicedReviewCommit": "5dd9bc102c6f80e130b62f9b4c335b15fe9850ea",
+    "priorVoicedReviewPath": "status/review/lipsync-v6-marko/mouth-realism-v8-r2/video/marko-3-rich-marko-joke-01-review.mp4",
+    "priorVoicedReviewSHA256": "6daad5bf2f816ce3581d7a828504283bbb620e677b8ec3c8a751f6c1365d012d",
+    "playback": {
+      "codec": "H.264 High + AAC",
+      "width": 1080,
+      "height": 1920,
+      "fps": 25,
+      "frames": 207,
+      "videoDurationMs": 8280,
+      "bytes": 7097954,
+      "sha256": "53850a35444fc5f916fa35bddf8f2c0aaffdf029691c54e5b25f672de3ccdb13"
+    },
+    "pixelProof": {
+      "codec": "lossless H.264 + AAC diagnostic",
+      "pixelScale": "1:1 crop, no resize",
+      "crop": [
+        416,
+        1054,
+        356,
+        220
+      ],
+      "fps": 25,
+      "frames": 207,
+      "exactDecodedSourceCropFrames": 207,
+      "decodedCropFramesManifestSHA256": "be922dc497055e078164e196aeeec1fb4d522ac50f45330fcfd560dbcd123ded",
+      "bytes": 2641141,
+      "sha256": "fa8b28d10c0229702e4b43a39b728e494cb8e75188cf9874da35a26dc67d9845"
+    },
+    "unchangedAacPacketCount": 389,
+    "unalteredOriginalAudioPacketHash": "436b7191c87a1a9ec665894f6204e04677580de720d5ebdc0f16c50862bfcb4e",
+    "reviewFrames": [
+      {
+        "phoneme": "s",
+        "frame": 13,
+        "ptsMs": 520,
+        "sourceFrame": 13,
+        "sourcePtsMs": 520,
+        "oldCrop": [
+          428,
+          1066,
+          332,
+          196
+        ],
+        "newSourceAlignedCrop": [
+          428,
+          1066,
+          332,
+          196
+        ],
+        "integerR2Offset": [
+          0,
+          0
+        ],
+        "sourceLockedSamplesYUV": [
+          50936,
+          12653,
+          12653
+        ],
+        "aCavityExact": null
+      },
+      {
+        "phoneme": "a",
+        "frame": 115,
+        "ptsMs": 4600,
+        "sourceFrame": 115,
+        "sourcePtsMs": 4600,
+        "oldCrop": [
+          428,
+          1066,
+          332,
+          196
+        ],
+        "newSourceAlignedCrop": [
+          428,
+          1062,
+          332,
+          196
+        ],
+        "integerR2Offset": [
+          0,
+          -4
+        ],
+        "sourceLockedSamplesYUV": [
+          50309,
+          12494,
+          12494
+        ],
+        "aCavityExact": {
+          "beforeROI": [
+            550,
+            1126,
+            106,
+            38
+          ],
+          "afterROI": [
+            550,
+            1122,
+            106,
+            38
+          ],
+          "identicalYuvSha256": "e0c898c4811428b93d5cec9ff0b6376f9f1ed025b37fccef3e8b563e4a690272",
+          "identicalSamples": 6042
+        }
+      },
+      {
+        "phoneme": "m",
+        "frame": 131,
+        "ptsMs": 5240,
+        "sourceFrame": 131,
+        "sourcePtsMs": 5240,
+        "oldCrop": [
+          428,
+          1066,
+          332,
+          196
+        ],
+        "newSourceAlignedCrop": [
+          430,
+          1066,
+          332,
+          196
+        ],
+        "integerR2Offset": [
+          2,
+          0
+        ],
+        "sourceLockedSamplesYUV": [
+          51045,
+          12687,
+          12687
+        ],
+        "aCavityExact": null
+      },
+      {
+        "phoneme": "o",
+        "frame": 194,
+        "ptsMs": 7760,
+        "sourceFrame": 194,
+        "sourcePtsMs": 7760,
+        "oldCrop": [
+          428,
+          1066,
+          332,
+          196
+        ],
+        "newSourceAlignedCrop": [
+          426,
+          1068,
+          332,
+          196
+        ],
+        "integerR2Offset": [
+          -2,
+          2
+        ],
+        "sourceLockedSamplesYUV": [
+          50685,
+          12589,
+          12589
+        ],
+        "aCavityExact": null
+      }
+    ]
+  }
+]

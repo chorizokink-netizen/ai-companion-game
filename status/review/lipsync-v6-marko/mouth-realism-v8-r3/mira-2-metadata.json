@@ -1,0 +1,59 @@
+{
+  "portrait": "mira-2",
+  "sourceCommit": "61a321f2fad8d499a7eb4de8f8ed6fa4e6e92ec3",
+  "source": "status/review/neural-v8-clips/clips/mira-2/yawn.mp4",
+  "R2beforeCommit": "5dd9bc102c6f80e130b62f9b4c335b15fe9850ea",
+  "R2before": "status/review/lipsync-v6-marko/mouth-realism-v8-r2/video/mira-2-yawn.mp4",
+  "silent": true,
+  "audioStreams": 0,
+  "path": "mira-candidates/mira-2-round-open-r3.mp4",
+  "sourceFrameStart": 41,
+  "sourceFrameEndInclusive": 63,
+  "sourceFields": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "25/1",
+    "frameCount": 119
+  },
+  "ffprobeFields": {
+    "width": 1080,
+    "height": 1920,
+    "avg_frame_rate": "25/1",
+    "pix_fmt": "yuv420p",
+    "duration": "0.920000",
+    "nb_frames": "23",
+    "codec_name": "h264"
+  },
+  "filesize": 4959022,
+  "sha256": "d2670dbaec65da53a6b1d52357ef72b7076f0796905974448add70a73d384ad5",
+  "decodedOutsideMouthNativeYUV420SamplesEqual": 71171203,
+  "decodedOutsideMouthNativeYUV420SamplesDifferent": 0,
+  "R2AcceptedOpenNativeCoreSamplesEqual": 14475,
+  "R2AcceptedOpenNativeCoreSamplesDifferent": 0,
+  "views": [
+    {
+      "state": "rounded",
+      "sourceFrame": 44,
+      "localR3Frame": 3,
+      "sourcePTS_ms": 1760,
+      "crop": [
+        390,
+        932,
+        352,
+        226
+      ]
+    },
+    {
+      "state": "open",
+      "sourceFrame": 59,
+      "localR3Frame": 18,
+      "sourcePTS_ms": 2360,
+      "crop": [
+        390,
+        932,
+        352,
+        226
+      ]
+    }
+  ]
+}

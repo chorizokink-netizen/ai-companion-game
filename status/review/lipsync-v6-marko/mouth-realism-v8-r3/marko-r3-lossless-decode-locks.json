@@ -1,0 +1,164 @@
+[
+  {
+    "face": "marko-1",
+    "region": "лівий край щоки",
+    "sourceCrop": [
+      396,
+      1024,
+      46,
+      124
+    ],
+    "proofCrop": [
+      14,
+      34,
+      46,
+      124
+    ],
+    "exactFrames": 209,
+    "perFrameRawYuvHashesDigest": "a921ff43134aff690b85e0344f32c492fe83319a4ee4fafe6eb38d5334336c19"
+  },
+  {
+    "face": "marko-1",
+    "region": "правий край щоки",
+    "sourceCrop": [
+      706,
+      1020,
+      18,
+      130
+    ],
+    "proofCrop": [
+      324,
+      30,
+      18,
+      130
+    ],
+    "exactFrames": 209,
+    "perFrameRawYuvHashesDigest": "29cd6f5357f08063d2b776222978b57fe0f2d8bcc86dfcafcae5800e51f5bbf9"
+  },
+  {
+    "face": "marko-1",
+    "region": "підборіддя",
+    "sourceCrop": [
+      456,
+      1154,
+      208,
+      42
+    ],
+    "proofCrop": [
+      74,
+      164,
+      208,
+      42
+    ],
+    "exactFrames": 209,
+    "perFrameRawYuvHashesDigest": "148eb9d3d5f4efc4ff4388abc1ee3ed4f8ca2347aad53e1a82b67fcdde7c04de"
+  },
+  {
+    "face": "marko-2",
+    "region": "лівий край щоки",
+    "sourceCrop": [
+      374,
+      1024,
+      46,
+      124
+    ],
+    "proofCrop": [
+      14,
+      34,
+      46,
+      124
+    ],
+    "exactFrames": 199,
+    "perFrameRawYuvHashesDigest": "2c45974148658f09053eeed71a5a3fb6d8d08d84c16e48deacc8fe571045dc72"
+  },
+  {
+    "face": "marko-2",
+    "region": "правий край щоки",
+    "sourceCrop": [
+      684,
+      1020,
+      18,
+      130
+    ],
+    "proofCrop": [
+      324,
+      30,
+      18,
+      130
+    ],
+    "exactFrames": 199,
+    "perFrameRawYuvHashesDigest": "8cf8ce8ec483e147e0db6610bdf65294d92cd1d765d891a256db561113528f0e"
+  },
+  {
+    "face": "marko-2",
+    "region": "підборіддя",
+    "sourceCrop": [
+      434,
+      1154,
+      208,
+      42
+    ],
+    "proofCrop": [
+      74,
+      164,
+      208,
+      42
+    ],
+    "exactFrames": 199,
+    "perFrameRawYuvHashesDigest": "77bd4ff1852322a17a72b8441bd9e7cee7b45e247bc2075fd7cb3adda01feb03"
+  },
+  {
+    "face": "marko-3",
+    "region": "лівий край щоки",
+    "sourceCrop": [
+      430,
+      1088,
+      46,
+      124
+    ],
+    "proofCrop": [
+      14,
+      34,
+      46,
+      124
+    ],
+    "exactFrames": 207,
+    "perFrameRawYuvHashesDigest": "393ac03849efd246ff48aa0cf16549135121f23841d4415c1b20454c2e04bcaa"
+  },
+  {
+    "face": "marko-3",
+    "region": "правий край щоки",
+    "sourceCrop": [
+      740,
+      1084,
+      18,
+      130
+    ],
+    "proofCrop": [
+      324,
+      30,
+      18,
+      130
+    ],
+    "exactFrames": 207,
+    "perFrameRawYuvHashesDigest": "e0c9fe87cc411461c4f66632154f6eb2aa87c15fe4a0ab5e8b707c5d9a0d8e34"
+  },
+  {
+    "face": "marko-3",
+    "region": "підборіддя",
+    "sourceCrop": [
+      490,
+      1218,
+      208,
+      42
+    ],
+    "proofCrop": [
+      74,
+      164,
+      208,
+      42
+    ],
+    "exactFrames": 207,
+    "perFrameRawYuvHashesDigest": "7bfc7c9b7c4e4a6be1ff4bd6faae98a24731a4240eac22899bfa40e78d70d633"
+  }
+]

@@ -1,0 +1,239 @@
+[
+  {
+    "portrait": "mira-1",
+    "rounded": {
+      "Ліва щока": {
+        "cropRelativeXYWH": [
+          22,
+          78,
+          44,
+          39
+        ],
+        "rgbPixels": 1716,
+        "R2vsOriginalDifferentPixels": 1713,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      },
+      "Підборіддя": {
+        "cropRelativeXYWH": [
+          119,
+          127,
+          121,
+          64
+        ],
+        "rgbPixels": 7744,
+        "R2vsOriginalDifferentPixels": 7650,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      },
+      "Права щока": {
+        "cropRelativeXYWH": [
+          286,
+          88,
+          44,
+          39
+        ],
+        "rgbPixels": 1716,
+        "R2vsOriginalDifferentPixels": 1716,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      }
+    },
+    "open": {
+      "Ліва щока": {
+        "cropRelativeXYWH": [
+          22,
+          78,
+          44,
+          39
+        ],
+        "rgbPixels": 1716,
+        "R2vsOriginalDifferentPixels": 1712,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      },
+      "Підборіддя": {
+        "cropRelativeXYWH": [
+          119,
+          127,
+          121,
+          64
+        ],
+        "rgbPixels": 7744,
+        "R2vsOriginalDifferentPixels": 7663,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      },
+      "Права щока": {
+        "cropRelativeXYWH": [
+          286,
+          88,
+          44,
+          39
+        ],
+        "rgbPixels": 1716,
+        "R2vsOriginalDifferentPixels": 1716,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      }
+    }
+  },
+  {
+    "portrait": "mira-2",
+    "rounded": {
+      "Ліва щока": {
+        "cropRelativeXYWH": [
+          22,
+          78,
+          44,
+          39
+        ],
+        "rgbPixels": 1716,
+        "R2vsOriginalDifferentPixels": 1682,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      },
+      "Підборіддя": {
+        "cropRelativeXYWH": [
+          119,
+          127,
+          121,
+          64
+        ],
+        "rgbPixels": 7744,
+        "R2vsOriginalDifferentPixels": 7699,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      },
+      "Права щока": {
+        "cropRelativeXYWH": [
+          286,
+          88,
+          44,
+          39
+        ],
+        "rgbPixels": 1716,
+        "R2vsOriginalDifferentPixels": 1674,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      }
+    },
+    "open": {
+      "Ліва щока": {
+        "cropRelativeXYWH": [
+          22,
+          78,
+          44,
+          39
+        ],
+        "rgbPixels": 1716,
+        "R2vsOriginalDifferentPixels": 1676,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      },
+      "Підборіддя": {
+        "cropRelativeXYWH": [
+          119,
+          127,
+          121,
+          64
+        ],
+        "rgbPixels": 7744,
+        "R2vsOriginalDifferentPixels": 7693,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      },
+      "Права щока": {
+        "cropRelativeXYWH": [
+          286,
+          88,
+          44,
+          39
+        ],
+        "rgbPixels": 1716,
+        "R2vsOriginalDifferentPixels": 1682,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      }
+    }
+  },
+  {
+    "portrait": "mira-3",
+    "rounded": {
+      "Ліва щока": {
+        "cropRelativeXYWH": [
+          22,
+          78,
+          44,
+          39
+        ],
+        "rgbPixels": 1716,
+        "R2vsOriginalDifferentPixels": 1600,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      },
+      "Підборіддя": {
+        "cropRelativeXYWH": [
+          119,
+          127,
+          121,
+          64
+        ],
+        "rgbPixels": 7744,
+        "R2vsOriginalDifferentPixels": 7704,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      },
+      "Права щока": {
+        "cropRelativeXYWH": [
+          286,
+          88,
+          44,
+          39
+        ],
+        "rgbPixels": 1716,
+        "R2vsOriginalDifferentPixels": 1631,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      }
+    },
+    "open": {
+      "Ліва щока": {
+        "cropRelativeXYWH": [
+          22,
+          78,
+          44,
+          39
+        ],
+        "rgbPixels": 1716,
+        "R2vsOriginalDifferentPixels": 1572,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      },
+      "Підборіддя": {
+        "cropRelativeXYWH": [
+          119,
+          127,
+          121,
+          64
+        ],
+        "rgbPixels": 7744,
+        "R2vsOriginalDifferentPixels": 7706,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      },
+      "Права щока": {
+        "cropRelativeXYWH": [
+          286,
+          88,
+          44,
+          39
+        ],
+        "rgbPixels": 1716,
+        "R2vsOriginalDifferentPixels": 1615,
+        "R3vsOriginalDifferentPixels": 0,
+        "R3vsOriginalMaxRGBDelta": 0
+      }
+    }
+  }
+]

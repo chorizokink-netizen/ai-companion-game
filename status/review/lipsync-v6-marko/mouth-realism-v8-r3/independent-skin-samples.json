@@ -1,0 +1,258 @@
+{
+  "marko": [
+    {
+      "id": "marko-1/s/chin",
+      "samples": 5712,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-1/s/cheek",
+      "samples": 4032,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-1/a/chin",
+      "samples": 5712,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-1/a/cheek",
+      "samples": 4032,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-1/m/chin",
+      "samples": 5712,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-1/m/cheek",
+      "samples": 4032,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-1/o/chin",
+      "samples": 5712,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-1/o/cheek",
+      "samples": 4032,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-2/s/chin",
+      "samples": 5712,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-2/s/cheek",
+      "samples": 4032,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-2/a/chin",
+      "samples": 5712,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-2/a/cheek",
+      "samples": 4032,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-2/m/chin",
+      "samples": 5712,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-2/m/cheek",
+      "samples": 4032,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-2/o/chin",
+      "samples": 5712,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-2/o/cheek",
+      "samples": 4032,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-3/s/chin",
+      "samples": 5712,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-3/s/cheek",
+      "samples": 4032,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-3/a/chin",
+      "samples": 5712,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-3/a/cheek",
+      "samples": 4032,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-3/m/chin",
+      "samples": 5712,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-3/m/cheek",
+      "samples": 4032,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-3/o/chin",
+      "samples": 5712,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "marko-3/o/cheek",
+      "samples": 4032,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    }
+  ],
+  "mira": [
+    {
+      "id": "mira-1/rounded/chin",
+      "samples": 6528,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "mira-1/rounded/cheek",
+      "samples": 4536,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "mira-1/open/chin",
+      "samples": 6528,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "mira-1/open/cheek",
+      "samples": 4536,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "mira-2/rounded/chin",
+      "samples": 6528,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "mira-2/rounded/cheek",
+      "samples": 4536,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "mira-2/open/chin",
+      "samples": 6528,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "mira-2/open/cheek",
+      "samples": 4536,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "mira-3/rounded/chin",
+      "samples": 6528,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "mira-3/rounded/cheek",
+      "samples": 4536,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "mira-3/open/chin",
+      "samples": 6528,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    },
+    {
+      "id": "mira-3/open/cheek",
+      "samples": 4536,
+      "different": 0,
+      "mae": 0.0,
+      "max": 0
+    }
+  ]
+}
