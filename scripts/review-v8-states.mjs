@@ -105,8 +105,14 @@ try{
    const listenKey=key.replace(/manifest\.json$/,data.assets.listen.file);
    const verified=hash(await responses.get(listenKey));
    strict.equal(verified,data.assets.listen.sha256);
-   await frame.locator('#mute').tap();
-   await expect(frame.locator('#mute')).toHaveAttribute('aria-pressed','true');
+   // Android reuses one browser context for all six portraits. Restore the
+   // saved output setting so the next call starts from the same unmuted state.
+   const mute=frame.locator('#mute');
+   await expect(mute).toHaveAttribute('aria-pressed','false');
+   await mute.tap();
+   await expect(mute).toHaveAttribute('aria-pressed','true');
+   await mute.tap();
+   await expect(mute).toHaveAttribute('aria-pressed','false');
    await frame.locator('#end').tap();
    await expect(call).toHaveAttribute('data-screen','ended');
    if(idx===0)await shot('03-ended');
