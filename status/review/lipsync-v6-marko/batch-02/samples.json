@@ -1,0 +1,155 @@
+[
+  {
+    "face": "marko-2",
+    "id": "good",
+    "sheet": "marko-2-good-100pct.webp",
+    "frames": [
+      {
+        "frame": 6,
+        "ptsMs": 240,
+        "phone": "d̪",
+        "crop": [
+          366,
+          1022,
+          710,
+          1220
+        ]
+      },
+      {
+        "frame": 9,
+        "ptsMs": 360,
+        "phone": "ɔ",
+        "crop": [
+          366,
+          1022,
+          710,
+          1220
+        ]
+      },
+      {
+        "frame": 13,
+        "ptsMs": 520,
+        "phone": "b",
+        "crop": [
+          366,
+          1022,
+          710,
+          1220
+        ]
+      },
+      {
+        "frame": 16,
+        "ptsMs": 640,
+        "phone": "e",
+        "crop": [
+          366,
+          1022,
+          710,
+          1220
+        ]
+      }
+    ]
+  },
+  {
+    "face": "marko-3",
+    "id": "great",
+    "sheet": "marko-3-great-100pct.webp",
+    "frames": [
+      {
+        "frame": 5,
+        "ptsMs": 200,
+        "phone": "tʃ",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      },
+      {
+        "frame": 6,
+        "ptsMs": 240,
+        "phone": "ʊ",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      },
+      {
+        "frame": 7,
+        "ptsMs": 280,
+        "phone": "ʊ",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      },
+      {
+        "frame": 11,
+        "ptsMs": 440,
+        "phone": "ɔ",
+        "crop": [
+          422,
+          1089,
+          766,
+          1287
+        ]
+      }
+    ]
+  },
+  {
+    "face": "marko-2",
+    "id": "see-you",
+    "sheet": "marko-2-see-you-100pct.webp",
+    "frames": [
+      {
+        "frame": 9,
+        "ptsMs": 360,
+        "phone": "ɔ",
+        "crop": [
+          366,
+          1022,
+          710,
+          1220
+        ]
+      },
+      {
+        "frame": 11,
+        "ptsMs": 440,
+        "phone": "z̪",
+        "crop": [
+          366,
+          1022,
+          710,
+          1220
+        ]
+      },
+      {
+        "frame": 14,
+        "ptsMs": 560,
+        "phone": "ʊ",
+        "crop": [
+          366,
+          1022,
+          710,
+          1220
+        ]
+      },
+      {
+        "frame": 21,
+        "ptsMs": 840,
+        "phone": "i",
+        "crop": [
+          366,
+          1022,
+          710,
+          1220
+        ]
+      }
+    ]
+  }
+]
