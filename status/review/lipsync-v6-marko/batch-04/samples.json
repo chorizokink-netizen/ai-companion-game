@@ -1,0 +1,155 @@
+[
+  {
+    "face": "marko-1",
+    "id": "rich-marko-food-02",
+    "sheet": "marko-1-rich-marko-food-02-100pct.webp",
+    "frames": [
+      {
+        "frame": 118,
+        "ptsMs": 4720,
+        "phone": "i",
+        "crop": [
+          388,
+          1025,
+          732,
+          1223
+        ]
+      },
+      {
+        "frame": 130,
+        "ptsMs": 5200,
+        "phone": "m",
+        "crop": [
+          388,
+          1025,
+          732,
+          1223
+        ]
+      },
+      {
+        "frame": 145,
+        "ptsMs": 5800,
+        "phone": "sʲ",
+        "crop": [
+          388,
+          1025,
+          732,
+          1223
+        ]
+      },
+      {
+        "frame": 149,
+        "ptsMs": 5960,
+        "phone": "ɐ",
+        "crop": [
+          388,
+          1025,
+          732,
+          1223
+        ]
+      }
+    ]
+  },
+  {
+    "face": "marko-1",
+    "id": "rich-marko-relationships-01",
+    "sheet": "marko-1-rich-marko-relationships-01-100pct.webp",
+    "frames": [
+      {
+        "frame": 43,
+        "ptsMs": 1720,
+        "phone": "ɪ",
+        "crop": [
+          388,
+          1025,
+          732,
+          1223
+        ]
+      },
+      {
+        "frame": 143,
+        "ptsMs": 5720,
+        "phone": "ʃ",
+        "crop": [
+          388,
+          1025,
+          732,
+          1223
+        ]
+      },
+      {
+        "frame": 151,
+        "ptsMs": 6040,
+        "phone": "ɑ",
+        "crop": [
+          388,
+          1025,
+          732,
+          1223
+        ]
+      },
+      {
+        "frame": 174,
+        "ptsMs": 6960,
+        "phone": "m",
+        "crop": [
+          388,
+          1025,
+          732,
+          1223
+        ]
+      }
+    ]
+  },
+  {
+    "face": "marko-1",
+    "id": "rich-marko-joke-02",
+    "sheet": "marko-1-rich-marko-joke-02-100pct.webp",
+    "frames": [
+      {
+        "frame": 21,
+        "ptsMs": 840,
+        "phone": "ɪ",
+        "crop": [
+          388,
+          1025,
+          732,
+          1223
+        ]
+      },
+      {
+        "frame": 64,
+        "ptsMs": 2560,
+        "phone": "s̪",
+        "crop": [
+          388,
+          1025,
+          732,
+          1223
+        ]
+      },
+      {
+        "frame": 90,
+        "ptsMs": 3600,
+        "phone": "m",
+        "crop": [
+          388,
+          1025,
+          732,
+          1223
+        ]
+      },
+      {
+        "frame": 93,
+        "ptsMs": 3720,
+        "phone": "ɐ",
+        "crop": [
+          388,
+          1025,
+          732,
+          1223
+        ]
+      }
+    ]
+  }
+]
