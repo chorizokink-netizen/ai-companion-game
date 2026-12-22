@@ -1,10 +1,10 @@
+import {authoredPortraits,companionPortraits} from '../shared/companion-roster.mjs';
 import {createHash} from 'node:crypto';
 import {copyFile,lstat,mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {readVerifiedV3Speech} from '../preview/neural/verified-v3-speech.js';
 
 export const v3Root='assets-src/neural-video/verified-v3-speech';
-const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
 const stateIds=['listen','think','smile','empathy','greet','farewell'];
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const readJson=async p=>JSON.parse(await readFile(p,'utf8'));
@@ -20,15 +20,15 @@ async function checked(path,bytes,digest){
   return data.length;
 }
 
-export async function planVerifiedV3Speech(output,source=v3Root){
+export async function planVerifiedV3Speech(output,source=v3Root,ids=companionPortraits){
   // Source is optional on branches before V3. A partially staged release fails.
   try{await lstat(source);}catch(e){if(e.code==='ENOENT')return null;throw e;}
   const proofBytes=await readFile(join(source,'audit.json'));
   const proof=JSON.parse(proofBytes);
   const score=proof.score;
   if(score?.releaseScorePass!==true||score.events!==3480||!Number.isInteger(score.matches)||
-     score.matches<2436||score.matches>3480||!same(Object.keys(proof.portraits??{}).sort(),[...ids].sort()))fail('independent audit missing');
-  const path='media-r6-v3-'+sha(proofBytes).slice(0,16)+'/';
+     score.matches<2436||score.matches>3480||!same(Object.keys(proof.portraits??{}).sort(),[...authoredPortraits].sort()))fail('independent audit missing');
+  const path='media-r6-v3-'+createHash('sha256').update(proofBytes).update(JSON.stringify(ids)).digest('hex').slice(0,16)+'/';
   const portraits={},totals={};
   for(const id of ids){
     const src=join(source,id),dst=join(output,path,id);

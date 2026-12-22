@@ -1,3 +1,4 @@
+import {authoredPortraits} from '../shared/companion-roster.mjs';
 import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {dirname,join} from 'node:path';
@@ -9,13 +10,14 @@ import {continuitySelfieFiles} from '../src/call-selfie-continuity.js';
 const root='assets-src/neural-video';
 export async function buildVideoSelfies(output,portraits){
   const files=portraits.flatMap(id=>[...videoSelfieFiles(id),...continuitySelfieFiles(id)]);
+  const authoredFiles=authoredPortraits.flatMap(id=>[...videoSelfieFiles(id),...continuitySelfieFiles(id)]);
   const revisions=[...new Set(files.map(file=>Number(file.split('/')[0].slice(9))))];
   const manifests=new Map(await Promise.all(revisions.map(async version=>{
     const folder='selfies-v'+version;
     const manifest=JSON.parse(await readFile(join(root,folder,'checks.json'),'utf8'));
     if(manifest.version!==version||manifest.metric!=='OpenCV SFace cosine'||
-      Object.keys(manifest.files??{}).length!==files.filter(file=>file.startsWith(folder+'/')).length||
-      Object.keys(manifest.referenceFiles??{}).length!==portraits.length||
+      Object.keys(manifest.files??{}).length!==authoredFiles.filter(file=>file.startsWith(folder+'/')).length||
+      Object.keys(manifest.referenceFiles??{}).length!==authoredPortraits.length||
       !portraits.every(id=>/^[0-9a-f]{64}$/.test(manifest.referenceFiles[id]??''))){
       throw Error('Invalid video selfie verification manifest: '+folder);
     }

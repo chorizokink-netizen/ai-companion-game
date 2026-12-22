@@ -1,3 +1,4 @@
+import {companionGenders,companionPortraits as portraits,disabledCompanionAsset} from '../shared/companion-roster.mjs';
 import assert from 'node:assert/strict';
 import {readdir,readFile,stat} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
@@ -17,7 +18,14 @@ async function size(dir){
   }
   return bytes;
 }
-const portraits=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+for(const path of await readdir(root,{recursive:true}))
+  assert(!disabledCompanionAsset(path),'Disabled companion in the release: '+path);
+const html=await readFile(join(root,'index.html'),'utf8');
+for(const id of ['boot-posters','boot-plan']){
+  const plan=JSON.parse(html.match(new RegExp('<script id="'+id+'" type="application/json">(.*?)</script>'))?.[1]??'null');
+  assert(plan,'Missing '+id);
+  assert.deepEqual(Object.keys(id==='boot-posters'?plan.rocketbox:plan.callModels).sort(),[...companionGenders].sort());
+}
 const counts={}, lines=new Set(), selfieHashes=new Set();
 let selfieBytes=0;
 for(const id of portraits){
@@ -45,7 +53,7 @@ for(const id of portraits){
   }
   counts[id]=await size(dir);
 }
-assert.equal(lines.size,60);
+assert.equal(lines.size,30*companionGenders.length);
 const expectedSelfies=portraits.length*videoSelfieScenes.length+portraits.flatMap(id=>continuitySelfieFiles(id)).length;
 assert.equal(selfieHashes.size,expectedSelfies);
 assert(selfieBytes<=expectedSelfies*videoSelfieMaxBytes,'Video selfie payload too large');

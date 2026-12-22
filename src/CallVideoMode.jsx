@@ -1,4 +1,5 @@
 import {mobileWebKit,qualityVoiceEnabled,setQualityVoice} from './ai/web-voice-preference.mjs';
+import {companionGenders,markoEnabled} from '../shared/companion-roster.mjs';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {X} from 'lucide-react';
 import {videoFaces,callVideoMessage,callVideoStorage,releaseEmbeddedVideo,syncVideoPause} from './call-video-mode.js';
@@ -25,7 +26,7 @@ export function CallVideoOptions({lang,prefs,enabled,gender,blocked,onMode,onFac
       <button type="button" aria-pressed={enabled} data-call-video-option="video" onClick={()=>onMode(true)}>{l.video}</button>
     </div>
     <div className="call-video-faces">
-      {['female','male'].map(sex=><label key={sex}>{l[sex]}<select data-call-video-face={sex} value={prefs.faces[sex]} onChange={event=>onFace(sex,event.target.value)}>
+      {companionGenders.map(sex=><label key={sex}>{l[sex]}<select data-call-video-face={sex} value={prefs.faces[sex]} onChange={event=>onFace(sex,event.target.value)}>
         <option value="">{l.choose}</option>
         {videoFaces[sex].map((face,index)=><option value={face} key={face}>{l[sex==='female'?'mira':'marko']} {index+1}</option>)}
       </select></label>)}
@@ -63,12 +64,12 @@ export function CallVideoSettings({open,lang,gender,onCompanion,onClose,children
       <h2 id="call-video-settings-title">{l.settings}</h2>
       <button type="button" aria-label={l.close} onClick={onClose}><X size={20} aria-hidden="true"/></button>
     </header>
-    <label className="call-video-current">{l.companion}
+    {markoEnabled&&<label className="call-video-current">{l.companion}
       <select value={gender} data-call-video-companion onChange={event=>onCompanion(event.target.value)}>
         <option value="female">{l.mira}</option>
         <option value="male">{l.marko}</option>
       </select>
-    </label>
+    </label>}
     {children}
     <fieldset className="call-video-options"><legend>{lang==='en'?'Sound and captions':'Звук і субтитри'}</legend>
       <label>{lang==='en'?'Volume':'Гучність'} <input type="range" min="0" max="100" step="1" value={output.volume}

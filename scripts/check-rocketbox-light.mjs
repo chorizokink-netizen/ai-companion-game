@@ -1,4 +1,5 @@
 /** Validate the two production rigs and their shipped decoders after building. */
+import {companionCasts} from '../shared/companion-roster.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -33,7 +34,7 @@ const signature=doc=>{
  const joints=root.listSkins().flatMap(s=>s.listJoints().map(j=>j.getName()));
  return {names:m.getExtras().targetNames,active,joints,indices:p.getIndices().getCount(),vertices:p.getAttribute('POSITION').getCount()};
 };
-for(const [sex,cast] of [['female','mira'],['male','marko']]){
+for(const [sex,cast] of Object.entries(companionCasts)){
  const file='avatars/'+cast+'-rb.glb';
  const path=resolve(dist,file);
  const binary=await readFile(path);

@@ -40,6 +40,10 @@ async function previousModel(keys, request, hash) {
     if (response?.ok && await digest(response) === hash) return response;
   }
 }
+function rosterAvatar(avatar){
+  return release.markoEnabled===false&&avatar?.gender==='male'
+    ? {gender:'female',hair:'bob',outfit:'sport',rocketbox:avatar.rocketbox} : avatar;
+}
 function avatarModels(avatar){
   if(!avatar)return [];
   const models=avatar.rocketbox!==false&&release.rocketboxModels||release.callModels;
@@ -124,7 +128,7 @@ self.addEventListener('install', event => event.waitUntil((async () => {
     let avatar;
     for(const key of prior){
       const response=await (await caches.open(key)).match(avatarKey);
-      if(response){avatar=await response.json();break}
+      if(response){avatar=rosterAvatar(await response.json());break}
     }
     const [page, manifest] = await Promise.all([
       checked(absolute('index.html'), release.shellHash),
@@ -174,6 +178,22 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
     if((key.startsWith(brainPrefix)&&!brains.some(brain=>key===brainCacheName(brain)))||
        (key.startsWith(brainRuntimePrefix)&&!brains.some(brain=>key===brainRuntimeCache(brain))))await caches.delete(key);
   }
+  if(release.markoEnabled===false){
+    // Retire only old Marko media from this game's preview caches; keep Mira
+    // and other same-origin applications intact.
+    for(const key of await caches.keys()){
+      if(!key.startsWith('tykho-preview:'))continue;
+      try{
+        const preview=await caches.open(key);
+        for(const request of await preview.keys()){
+          const url=new URL(request.url);
+          const path=url.pathname.slice(root.pathname.length);
+          if(inScope(url)&&/^(?:video-mode|preview\/neural)\//.test(path)&&
+             /(?:^|[\/._-])(?:marko|male|man)(?=$|[\/._-])/iu.test(path))await preview.delete(request);
+        }
+      }catch{ /* A stale optional cache must not block a release. */ }
+    }
+  }
   await self.clients.claim();
 })()));
 
@@ -188,7 +208,7 @@ self.addEventListener('message', event => {
     return;
   }
   if(event.data?.type==='TYKHO_AVATAR'){
-    const avatar=event.data.avatar;
+    const avatar=rosterAvatar(event.data.avatar);
     event.waitUntil((async()=>{
       const cache=await caches.open(cacheName);
       if(!avatar){await cache.delete(avatarKey);return}

@@ -20,7 +20,7 @@ test('3D capability probes WebGL 2 once per document and releases the context',(
 test('no-WebGL Video chooses the cast and remains ephemeral, opt-out and fail-closed',()=>{
  const prefs={enabled:false,faces:{female:'mira-3',male:''}};
  assert.equal(noWebGLVideoPortrait(prefs,null,'female'),'mira-3');
- assert.equal(noWebGLVideoPortrait(prefs,null,'male'),'marko-1');
+ assert.equal(noWebGLVideoPortrait(prefs,null,'male'),'');
  assert.equal(noWebGLVideoPortrait(prefs,false,'male'),'');
  assert.equal(noWebGLVideoPortrait(prefs,null,'male',true),'');
  assert.equal(noWebGLVideoPortrait(prefs,null,'invalid'),'');

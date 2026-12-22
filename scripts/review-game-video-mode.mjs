@@ -280,13 +280,14 @@ try{
  await page.goto(url);
  // A fresh user sees the regular game and incurs no opt-in data cost.
  await page.locator('#entry-yes').tap();
+ await expect(page.locator('[data-persona]')).toHaveCount(1);
  await page.locator('[data-persona="female"]').tap();
  await await3D(page);await expect(page.locator('.video-call canvas').first()).toBeVisible({timeout:30000});
  expect(requests).toEqual([]);
  await shot(page,'iphone13-default-3d');
  await settings(page);
  await expect(page.locator(sel.face('female')).locator('option')).toHaveCount(4);
- await expect(page.locator(sel.face('male')).locator('option')).toHaveCount(4);
+ await expect(page.locator(sel.face('male'))).toHaveCount(0);
  await shot(page,'iphone13-settings');
  await page.locator(sel.face('female')).selectOption('mira-2');
  await expect(page.locator(sel.frame)).toHaveCount(0);
@@ -347,14 +348,23 @@ try{
  evidence.profiles.push({device:'iPhone 13',zeroOptionalRequestsAtDefault:true,explicitSettings:true,face:'mira-2',pixels:px,photo:true,sharedGameMemory:true,queryOverrides:true,parentStillGame:true,forgedParentMessageIgnored:true,packVersion:4,menuOnlyPairing:true,newCachedReply:true,noBackgroundClipsWhileRinging:true});
  await context.close();
 
- const small=await profile('iPhone SE',23), se=await small.newPage();
+ const small=await profile('iPhone SE',23), se=await small.newPage(), legacyRequests=[];
+ se.on('request',req=>{if(/(?:^|[\/._-])(?:marko|male|man)(?=$|[\/._-])/iu.test(new URL(req.url()).pathname))legacyRequests.push(req.url());});
+ await se.addInitScript(()=>{
+   if(location.pathname.endsWith('/video-mode/')||sessionStorage.getItem('roster-seeded'))return;
+   sessionStorage.setItem('roster-seeded','1');
+   localStorage.setItem('tykho:age','true');
+   localStorage.setItem('tykho:avatar',JSON.stringify({gender:'male'}));
+   localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'',male:'marko-3'}}));
+ });
  await se.goto(new URL('?video=1',url).href);
- await se.locator('#entry-yes').tap();
- await se.locator('[data-persona="male"]').tap();
  await await3D(se);
- await configure(se,'male','marko-3');
+ await expect(se.locator('main[data-call-companion]')).toHaveAttribute('data-call-companion','female');
+ await expect.poll(()=>se.evaluate(()=>JSON.parse(localStorage.getItem('tykho:avatar')).gender)).toBe('female');
+ await expect(se.locator('[data-switch-companion]')).toHaveCount(0);
+ await configure(se,'female','mira-3');
  const sf=installedFrame(se), sc=sf.locator('#call');
- await expect(sc).toHaveAttribute('data-portrait','marko-3');
+ await expect(sc).toHaveAttribute('data-portrait','mira-3');
  await sf.getByRole('button',{name:'Відповісти'}).tap();
  await expect(sc).toHaveAttribute('data-audio','playing',{timeout:20000});
  await expect(sf.locator('#caption')).toContainText('Не спиться?');
@@ -367,16 +377,19 @@ try{
  await sf.locator('#surface').tap();
  await sf.getByRole('button',{name:'Налаштування гри',exact:true}).tap();
  await expect(se.locator('[data-call-video-settings]')).toBeVisible();
- await expect(se.locator(sel.face('male'))).toHaveValue('marko-3');
+ await expect(se.locator(sel.face('female'))).toHaveValue('mira-3');
+ await expect(se.locator('[data-call-video-companion]')).toHaveCount(0);
+ await expect(se.locator(sel.face('male'))).toHaveCount(0);
  await expect.poll(()=>sf.locator('body').evaluate(()=>window.micFixture.stops)).toBeGreaterThan(micBefore.stops);
  await se.locator('[data-call-video-settings]').getByRole('button',{name:'Закрити',exact:true}).tap();
  await expect.poll(()=>sf.locator('body').evaluate(()=>window.micFixture.starts)).toBe(micBefore.starts+1);
- await expect(sc).toHaveAttribute('data-portrait','marko-3');
+ await expect(sc).toHaveAttribute('data-portrait','mira-3');
  await sf.locator('#surface').tap();
  await sf.getByRole('button',{name:'Налаштування гри',exact:true}).tap();
  await se.locator(sel.three).tap();
  await await3D(se);
- evidence.profiles.push({device:'iPhone SE',started3DEvenWithFlagAndNoFace:true,face:'marko-3',nightCaption:true,pixels:nightSize,micPausesInSettings:true,returnTo3D:true});
+ evidence.profiles.push({device:'iPhone SE',started3DEvenWithFlagAndNoFace:true,face:'mira-3',migratedDisabledAvatar:true,nightCaption:true,pixels:nightSize,micPausesInSettings:true,returnTo3D:true});
+ expect(legacyRequests).toEqual([]);
  if(!live){
    // A selected portrait is not a permanent trap if all pack revisions fail.
    blockPacks=true;
@@ -385,7 +398,7 @@ try{
      if(location.pathname.endsWith('/video-mode/'))return;
      localStorage.setItem('tykho:age','true');
      localStorage.setItem('tykho:avatar',JSON.stringify({gender:'male'}));
-     localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'',male:'marko-3'}}));
+     localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'mira-3',male:'marko-3'}}));
    });
    await bad.goto(new URL('?video=1',url).href);
    await expect(bad.locator(sel.frame)).toBeVisible({timeout:20000});
@@ -397,7 +410,7 @@ try{
  }
  await small.close();
  await leonidStates('iPhone 13','female','mira-1');
- await leonidStates('iPhone SE','male','marko-1');
+ await leonidStates('iPhone SE','female','mira-1');
  if(!live&&process.env.VIDEO_MODE_BROWSER!=='chromium'){
   await reviewSystemVoice('iPhone 13');await reviewSystemVoice('iPhone SE');
   if(compact)await reviewSystemVoice('iPhone SE',{stallReaction:true});

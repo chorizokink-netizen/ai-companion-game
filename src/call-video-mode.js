@@ -1,3 +1,5 @@
+import {companionGenders,companionPortraits} from '../shared/companion-roster.mjs';
+
 export const callVideoPreferenceKey='tykho:call-video-v1';
 export function callVideoStorage(host=globalThis.window){
   try{return host?.localStorage??null;}catch{return null;}
@@ -6,10 +8,9 @@ export function webCallVideoAvailable(host=globalThis.window){
   try{return ['http:','https:'].includes(host?.location?.protocol)&&host?.Capacitor?.isNativePlatform?.()!==true;}
   catch{return false;}
 }
-export const videoFaces=Object.freeze({
-  female:Object.freeze(['mira-1','mira-2','mira-3']),
-  male:Object.freeze(['marko-1','marko-2','marko-3']),
-});
+export const videoFaces=Object.freeze(Object.fromEntries(companionGenders.map(gender=>[gender,Object.freeze(
+  companionPortraits.filter(id=>id.startsWith(gender==='female'?'mira-':'marko-'))
+)])));
 export const validVideoFace=(gender,value)=>Object.hasOwn(videoFaces,gender)&&videoFaces[gender].includes(value)?value:'';
 function normalized(prefs){
   return {

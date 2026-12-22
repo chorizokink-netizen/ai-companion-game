@@ -25,7 +25,8 @@ try{
  expect((await page.goto(url,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
  await b('Мені є 18').tap();
  await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
- await b('Марко').tap();
+ await expect(b('Марко')).toHaveCount(0);
+ await b('Міра').tap();
  const active=page.locator('main[data-call-screen=active]');
  await expect(active).toBeVisible({timeout:3000});
  const surface=b('Керування дзвінком');
@@ -39,7 +40,7 @@ try{
  await b('Написати повідомлення').tap();
  const field=page.getByRole('textbox',{name:'Повідомлення під час дзвінка'});
  await field.fill('Мене звати Олена.');await b('Надіслати повідомлення').tap();
- await expect(page.locator('.video-call-caption')).toContainText('Радий знайомству, Олено!');
+ await expect(page.locator('.video-call-caption')).toContainText(/Олено/u);
  await b('Написати повідомлення').tap();
  await field.fill('Як мене звати?');await b('Надіслати повідомлення').tap();
  await expect(page.locator('.video-call-caption')).toContainText('Тебе звати Олена.');

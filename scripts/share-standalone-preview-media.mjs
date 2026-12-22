@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readdir,readFile,rm,writeFile} from 'node:fs/promises';
+import {copyFile,readdir,readFile,rm,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -48,7 +48,23 @@ if(import.meta.url===pathToFileURL(process.argv[1]??'').href){
  const [action,root='dist']=process.argv.slice(2);
  if(action==='route'){
   const file=resolve(root,'preview/neural/entry.js');
-  await writeFile(file,routePinnedMedia(await readFile(file,'utf8')));
+  await copyFile(new URL('../shared/companion-roster.mjs',import.meta.url),resolve(root,'shared/companion-roster.mjs'));
+  const entry=routePinnedMedia(await readFile(file,'utf8'));
+  const buildFile=resolve(root,'scripts/build-neural-preview.mjs');
+  const build=await readFile(buildFile,'utf8');
+  const roster="const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];";
+  assert(entry.includes(roster)&&build.includes(roster),'Pinned preview roster changed');
+  const declarations="import {companionPortraits as ids} from '../../shared/companion-roster.mjs';";
+  await writeFile(file,declarations+'\n'+entry.replace(roster,''));
+  const voice="filter:f=>!f.endsWith(";
+  assert(build.includes(voice),'Pinned voice staging changed');
+  const filtered=build.replace(roster,'')
+    .replace("await build({entryPoints:['preview/neural/entry.js']","await build({plugins:[disabledDialoguePlugin()],entryPoints:['preview/neural/entry.js']")
+    .replace(voice,"filter:f=>!disabledCompanionAsset(basename(f))&&!f.endsWith(")
+    .replace("join(output,'media-r2'),{recursive:true}","join(output,'media-r2'),{recursive:true,filter:f=>!disabledCompanionAsset(basename(f))}")
+    .replace("join(output,'portraits'),{recursive:true}","join(output,'portraits'),{recursive:true,filter:f=>!disabledCompanionAsset(basename(f))}");
+  await writeFile(buildFile,"import {basename} from 'node:path';\n"
+    +"import {companionPortraits as ids,disabledCompanionAsset,disabledDialoguePlugin} from '../shared/companion-roster.mjs';\n"+filtered);
  }else if(action==='dedupe')console.log(JSON.stringify(await deduplicateStandalone(resolve(root))));
  else throw Error('Use route <pinned-source> or dedupe <dist>');
 }

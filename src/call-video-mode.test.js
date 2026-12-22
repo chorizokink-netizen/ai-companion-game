@@ -8,7 +8,7 @@ test('3D is the fresh default and video needs an explicitly selected matching fa
   assert.equal(callVideoPortrait(fresh,true,'female'),'');
   const valid={enabled:true,faces:{female:'mira-3',male:'marko-1'}};
   assert.equal(callVideoPortrait(valid,null,'female'),'mira-3');
-  assert.equal(callVideoPortrait(valid,null,'male'),'marko-1');
+  assert.equal(callVideoPortrait(valid,null,'male'),'');
   assert.equal(callVideoPortrait(valid,true,'female',true),'');
   assert.equal(callVideoPortrait(valid,false,'female'),'');
   assert.equal(callVideoPortrait({enabled:true,faces:{female:'marko-1'}},null,'female'),'');
@@ -17,8 +17,9 @@ test('3D is the fresh default and video needs an explicitly selected matching fa
 test('query overrides never mutate saved mode; malformed stored values are ignored',()=>{
   const mem=new Map();
   const storage={getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v)};
-  const saved=saveCallVideoPrefs(storage,{enabled:true,faces:{female:videoFaces.female[1],male:videoFaces.male[2]}});
+  const saved=saveCallVideoPrefs(storage,{enabled:true,faces:{female:videoFaces.female[1],male:'marko-3'}});
   assert.deepEqual(readCallVideoPrefs(storage),saved);
+  assert.equal(saved.faces.male,'');
   assert.equal(readCallVideoOverride('?video=1'),true);
   assert.equal(readCallVideoOverride('?video=0'),false);
   assert.equal(readCallVideoOverride('?video=false'),null);
@@ -34,6 +35,7 @@ test('video URL stays on the root Pages origin and carries only the chosen face'
   assert.equal(callVideoUrl('mira-2','https://else.test/','https://demo.test/ai-companion-game/','https://demo.test'),null);
   assert.equal(callVideoUrl('mira-2','./','https://else.test/','https://demo.test'),null);
   assert.equal(callVideoUrl('mira-2','./','file:///game/index.html'),null);
+  assert.equal(callVideoUrl('marko-3','./','https://demo.test/'),null);
   assert.equal(callVideoUrl('mira-2&secret=1','./','https://demo.test/'),null);
 });
 test('same origin and the exact iframe WindowProxy are both required',()=>{

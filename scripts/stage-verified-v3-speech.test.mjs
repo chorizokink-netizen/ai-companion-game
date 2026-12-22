@@ -44,7 +44,7 @@ async function fixture(t){
 
 test('published V3 package is exact paired media with existing R5 states, no copies of state clips',async t=>{
   const {src,out}=await fixture(t);
-  const x=await planVerifiedV3Speech(out,src);
+  const x=await planVerifiedV3Speech(out,src,ids);
   assert.match(x.path,/^media-r6-v3-[0-9a-f]{16}\/$/);
   assert.deepEqual(Object.keys(x.portraits),ids);
   for(const id of ids){
@@ -84,5 +84,5 @@ test('uses the exact unmodified R5 bytes emitted by this build rather than dupli
   await writeFile(path,JSON.stringify(data));
   const x=await planVerifiedV3Speech(out,src);
   assert.deepEqual(await readFile(join(old,r.file)),encoded);
-  assert.equal(Object.keys(x.portraits).length,6);
+  assert.deepEqual(Object.keys(x.portraits),ids.slice(0,3));
 });

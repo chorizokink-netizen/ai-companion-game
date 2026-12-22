@@ -1,10 +1,11 @@
+import {companionCasts} from '../shared/companion-roster.mjs';
 import sharp from 'sharp';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
 export async function makeBootPosters(root){
   const entries=await Promise.all(
-    [['female','mira'],['male','marko']].map(async([gender,cast])=>{
+    Object.entries(companionCasts).map(async([gender,cast])=>{
       // Leonid’s pixel-aligned real first draw, from the same GLB as the call.
       const data=await readFile(resolve(root,'public','avatars',cast+'-poster.webp'));
       const {width,height}=await sharp(data).metadata();

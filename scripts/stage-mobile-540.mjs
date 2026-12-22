@@ -1,3 +1,4 @@
+import {companionPortraits as rows} from '../shared/companion-roster.mjs';
 import {createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {copyFile,lstat,mkdir,mkdtemp,readFile,rename,rm,writeFile} from 'node:fs/promises';
@@ -7,7 +8,6 @@ import {readNeuralManifest} from '../src/ai/neural-pack-v1.js';
 
 const execute=promisify(execFile);
 const digest=body=>createHash('sha256').update(body).digest('hex');
-const rows=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
 const maxPackage=12_000_000;
 const maxFile=2*1024*1024;
 // Exact #125 production manifest + 59 video files + 53 original AAC

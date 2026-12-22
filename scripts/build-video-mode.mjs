@@ -1,7 +1,8 @@
+import {companionPortraits as ids,disabledCompanionAsset,disabledDialoguePlugin} from '../shared/companion-roster.mjs';
 import {build} from 'esbuild';
 import {createHash} from 'node:crypto';
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
-import {join,resolve} from 'node:path';
+import {join,relative,resolve} from 'node:path';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {buildVideoSelfies} from './build-video-selfies.mjs';
@@ -10,7 +11,7 @@ import {stageMobile540} from './stage-mobile-540.mjs';
 import {stageGraphics} from './stage-video-graphics-v1.mjs';
 const exec=promisify(execFile), digest=data=>createHash('sha256').update(data).digest('hex');
 const output=resolve(process.argv[2]??'dist/video-mode');
-await mkdir(join(output,'portraits'),{recursive:true});
+await mkdir(join(output,'portraits'),{recursive:true,filter:f=>!disabledCompanionAsset(relative(join(existingMedia,'portraits'),f))});
 await build({entryPoints:['src/ai/local-piper.worker.js'],bundle:true,format:'esm',target:'safari17',minify:true,outfile:join(output,'local-piper.worker.js')});
 const shell=['index.html','preview.css','preview.js','local-piper.worker.js'];
 for(const name of ['h264-packed-core.mjs','h264-packed-core.wasm']){
@@ -30,15 +31,14 @@ await writeFile(join(output,'preview.css'),css.join('\n'));
 await cp('public/photos-v2',join(output,'photos-v2'),{recursive:true});
 await cp('assets-src/neural-video/REAL-ESRGAN-LICENSE.txt',join(output,'REAL-ESRGAN-LICENSE.txt'));
 shell.push(...['book','cup','dinner','guitar','window'].map(name=>'photos-v2/'+name+'.webp'));
-await cp('public/voice',join(output,'voice'),{recursive:true,filter:f=>!f.endsWith('uk_UA-ukrainian_tts-medium.onnx')});
+await cp('public/voice',join(output,'voice'),{recursive:true,filter:f=>!disabledCompanionAsset(relative('public/voice',f))&&!f.endsWith('uk_UA-ukrainian_tts-medium.onnx')});
 const tasks=[],packs=[];
 const media=(...args)=>exec('ffmpeg',['-hide_banner','-loglevel','error','-y','-threads','2','-filter_threads','1',...args],{maxBuffer:1_000_000});
-const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
 const paintedStates={listen:'listen',think:'think',smile:'smile',empathy:'empathy',greet:'hello',farewell:'goodbye'};
 const leonidFaces=new Set(['mira-1','marko-1']);
 const existingMedia=process.env.NEURAL_PREVIEW_REUSE_MEDIA;
 if(existingMedia){
- await cp(join(existingMedia,'media-r5'),join(output,'media-r5'),{recursive:true});
+ await cp(join(existingMedia,'media-r5'),join(output,'media-r5'),{recursive:true,filter:f=>!disabledCompanionAsset(relative(join(existingMedia,'media-r5'),f))});
  await cp(join(existingMedia,'portraits'),join(output,'portraits'),{recursive:true});
  shell.push(...ids.map(id=>'portraits/'+id+'.webp'));
 }else{
@@ -119,7 +119,7 @@ if(mobile720){
     await media('-i',join(dir,authored.file),'-frames:v','1','-vf','scale=360:640','-c:v','libwebp','-quality','85',join(output,'portraits',id+'.webp'));
   }
 }
-await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,
+await build({plugins:[disabledDialoguePlugin()],entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,
   define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540),'__MOBILE_720_RELEASE__':JSON.stringify(mobile720)},outfile:join(output,'preview.js')});
 await buildVideoSelfies(output,ids);
 const hash=createHash('sha256');

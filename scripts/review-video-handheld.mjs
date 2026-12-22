@@ -9,7 +9,7 @@ import {videoSelfieFiles,videoSelfieMaxBytes,videoSelfieScenes} from '../src/cal
 import {continuitySelfieFiles} from '../src/call-selfie-continuity.js';
 
 const ffmpeg=promisify(execFile), hash=buffer=>createHash('sha256').update(buffer).digest('hex');
-const faces=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+import {companionPortraits as faces} from '../shared/companion-roster.mjs';
 const toggle='input[data-call-video-handheld]';
 const img='[data-call-photo-peek="selfie"] img';
 const key='tykho:video-handheld-v1';
@@ -235,8 +235,8 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
     }finally{await context.close();}
   }
 
-  summary.profiles.push(await profile('iPhone 13','mira-1'),await profile('iPhone SE','marko-3'));
-  summary.profiles.push(await profile('iPhone SE','marko-3','reduce'));
+  summary.profiles.push(await profile('iPhone 13','mira-1'),await profile('iPhone SE','mira-3'));
+  summary.profiles.push(await profile('iPhone SE','mira-3','reduce'));
 
   const hashes=new Set(),tiles=[];
   const assetContext=await browser.newContext();

@@ -1,3 +1,4 @@
+import {companionPortraits as ids} from '../../shared/companion-roster.mjs';
 import {videoDeviceScreen,videoMediaReleases} from './mobile-media-release.mjs';
 import {prefetchToCache} from './prefetch-to-cache.mjs';
 import {createWasmAacDecoder} from './wasm-mp4-audio.mjs';
@@ -28,7 +29,6 @@ import {verifiedV3Meta,readVerifiedV3Speech,verifiedV3Clip} from './verified-v3-
 
 const $=id=>document.getElementById(id);
 const base=new URL('./',location.href);
-const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
 const game=embeddedGame();
 const names=id=>(id.startsWith('mira')?'Міра':'Марко')+(game.enabled?'':' '+id.at(-1));
 const poster=id=>new URL('portraits/'+id+'.webp',base).href;
@@ -669,6 +669,7 @@ async function loadFallbackPack(s,version){
   throw Error('Neural pack unavailable');
 }
 function choose(id){
+  if(!ids.includes(id))return;
   stop();photos.reset();primeVoiceContext();
   const hour=new Date().getHours();
   const micSuspensions=new Set([...document.hidden?['hidden']:[],...gamePaused?['parent']:[]]);

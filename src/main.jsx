@@ -20,7 +20,7 @@ import {IncomingCall} from './IncomingCall.jsx';
 import {hasCallWebGL} from './call-webgl.js';
 import {declineLine,isIPhoneHomeScreen} from './incoming-call.js';
 import miraDecline from './media/mira-decline-uk.mp3?url&no-inline';
-import markoDecline from './media/marko-decline-uk.mp3?url&no-inline';
+import {companionGender,companionGenders,enabledCompanion,markoEnabled,savedCompanionGender} from '../shared/companion-roster.mjs';
 import './style.css';
 import './ui/a11y.css';
 const Room=lazy(()=>import('./TalkingHeadScene.jsx'));
@@ -29,7 +29,7 @@ const save=(key,value)=>{try{localStorage.setItem('tykho:'+key,JSON.stringify(va
 const lex={pl:{'Обери співрозмовника':'Wybierz rozmówcę','Лише один раз. Відеорозмова почнеться відразу.':'Tylko raz. Rozmowa zacznie się od razu.','Гру можна відкрити, лише якщо тобі є 18 років.':'Gra jest dostępna tylko dla osób pełnoletnich.'},
  en:{'Обери співрозмовника':'Choose your companion','Лише один раз. Відеорозмова почнеться відразу.':'Just once. The video call starts immediately.','Гру можна відкрити, лише якщо тобі є 18 років.':'You must be 18 or older to play.'}};
 function selected(gender,language,rocketbox){
- const value=gender==='male'?'male':'female';
+ const value=companionGender(gender);
  return {...initialAvatar,gender:value,rocketbox,hair:value==='male'?'crop':'bob',outfit:'sport',name:personaFor(value,language).name};
 }
 function App(){
@@ -44,7 +44,10 @@ function App(){
  const videoOn=videoAvailable&&wantsCallVideo(videoPrefs,videoOverride);
  const rocketbox=defaultRocketbox||videoOn;
  const saved=read('avatar',null);
- const [gender,setGender]=useState(()=>['female','male'].includes(saved?.gender)?saved.gender:null);
+ const [gender,setGender]=useState(()=>savedCompanionGender(saved));
+ useEffect(()=>{
+   if(!markoEnabled&&saved?.gender==='male')save('avatar',selected('female',lang,rocketbox));
+ },[saved?.gender,lang,rocketbox]);
  const [denied,setDenied]=useState(()=>read('ageDenied',false));
  const [notice,setNotice]=useState(false);
  const [openingAudio,setOpeningAudio]=useState(false);
@@ -107,7 +110,7 @@ function App(){
    if(isCallMuted(output)){setDeclined(line);setIncoming(false);return;}
    const volume=output.volume/100;
    if(lang==='uk'&&typeof Audio==='function'){
-     const audio=new Audio(gender==='male'?markoDecline:miraDecline);
+     const audio=new Audio(markoEnabled&&gender==='male'?import.meta.env.BASE_URL+'voice/marko-decline-uk.mp3':miraDecline);
      declineAudio.current=audio;audio.volume=volume;
      const fallback=()=>{if(declineAudio.current===audio){declineAudio.current=null;speakLine(line,lang,{companion:gender,volume})}};
      try{Promise.resolve(audio.play()).catch(fallback)}catch{fallback()}
@@ -130,6 +133,7 @@ function App(){
    return ()=>{clearTimeout(timer);remove()};
  },[]);
  function choose(value){
+   if(!enabledCompanion(value))return;
    // Warm the voice engine, but keep the greeting silent until the call surface is tapped.
    unlockCallVoice();
    const avatar=selected(value,lang,rocketbox);
@@ -151,15 +155,15 @@ function App(){
    {!gender?<main className="call-choose" data-call-screen="character">
      <header><span>тихо вдома · 18+</span><h1>{t('Обери співрозмовника')}</h1><p>{t('Лише один раз. Відеорозмова почнеться відразу.')}</p></header>
      <div className="call-choices">
-       {['female','male'].map(value=>{const avatar=selected(value,lang,rocketbox);return <button key={value} type="button" onClick={()=>choose(value)} data-persona={value}>
+       {companionGenders.map(value=>{const avatar=selected(value,lang,rocketbox);return <button key={value} type="button" onClick={()=>choose(value)} data-persona={value}>
          <img src={portraitSource(avatar)} alt=""/><span>{avatar.name}<ArrowRight size={17} aria-hidden="true"/></span>
        </button>})}
      </div>
    </main>:frameUrl?<EmbeddedVideoCall key={frameUrl.href} url={frameUrl} poster={portraitSource(selected(gender,lang,rocketbox))} lang={lang}
-     onFallback={fallbackToRocketbox} onSettings={showVideoSettings} onFirstFrame={warmVideoFallback} paused={videoSettings}/>:incoming?<IncomingCall avatar={selected(gender,lang,rocketbox)} language={lang} onAnswer={answer} onReject={reject}/>:<VideoCall avatar={selected(gender,lang,rocketbox)} Room={noWebGL?null:Room} rocketbox={rocketbox} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={choose} openingAudio={openingAudio} initialDecline={declined} stopDecline={stopDecline}
+     onFallback={fallbackToRocketbox} onSettings={showVideoSettings} onFirstFrame={warmVideoFallback} paused={videoSettings}/>:incoming?<IncomingCall avatar={selected(gender,lang,rocketbox)} language={lang} onAnswer={answer} onReject={reject}/>:<VideoCall avatar={selected(gender,lang,rocketbox)} Room={noWebGL?null:Room} rocketbox={rocketbox} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={markoEnabled?choose:undefined} openingAudio={openingAudio} initialDecline={declined} stopDecline={stopDecline}
      fallbackBudget={videoBlocked} videoOptions={videoOptions}/>}
    {videoSettings&&<CallVideoSettings open={videoSettings} lang={lang} gender={gender} onClose={closeVideoSettings}
-     onCompanion={value=>{if(value!==gender&&['female','male'].includes(value)){setIncoming(false);choose(value);}}}>
+     onCompanion={value=>{if(value!==gender&&enabledCompanion(value)){setIncoming(false);choose(value);}}}>
      {videoOptions}
    </CallVideoSettings>}
    {notice&&<p className="entry-toast call-release" role="status" data-update-notice>{t('Оновлено')}</p>}
