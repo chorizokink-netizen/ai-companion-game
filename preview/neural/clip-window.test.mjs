@@ -32,3 +32,15 @@ test('the last canceled waiter aborts its fetch and a late response never alloca
  assert.equal(signal.aborted,true);
  respond(new ArrayBuffer(16));
 });
+test('a native clip releases its source ArrayBuffer and reuses the already owned Blob',async()=>{
+ const calls=[];const bytes=new Uint8Array([3,5,7]).buffer;
+ const w=createClipWindow({fetchBytes:async()=>bytes,keep:()=>true,
+  makeUrl:data=>{calls.push(Array.from(new Uint8Array(data)));return 'blob:a';},revoke:()=>{}});
+ const first=await w.acquire(m('listen'),{native:true});
+ await assert.rejects(w.acquire(m('listen')),/already native/);
+ first.release();
+ const second=await w.acquire(m('listen'),{native:true});
+ assert.equal(second.url,first.url);
+ assert.deepEqual(calls,[[3,5,7]]);
+ second.release();w.close();
+});

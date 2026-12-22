@@ -1,6 +1,6 @@
 import {webkit,devices,expect} from '@playwright/test';
 import {createServer} from 'node:http';
-import {createReadStream,readFileSync,readdirSync} from 'node:fs';
+import {createReadStream,readFileSync,readdirSync,statfsSync} from 'node:fs';
 import {mkdir,stat,writeFile} from 'node:fs/promises';
 import {extname,join,resolve,sep} from 'node:path';
 import assert from 'node:assert/strict';
@@ -44,7 +44,12 @@ function pss(){
   }catch{}
  }
  assert(rows.some(p=>/WebProces/.test(p.name)),'Missing WebKit web-process PSS; cannot prove the gate');
- return {bytes:rows.reduce((sum,row)=>sum+row.bytes,0),processes:rows};
+ let shm=null;
+ try{
+  const {blocks,bfree,bsize}=statfsSync('/dev/shm');
+  shm={usedBytes:(blocks-bfree)*bsize,capacityBytes:blocks*bsize};
+ }catch{}
+ return {bytes:rows.reduce((sum,row)=>sum+row.bytes,0),processes:rows,shm};
 }
 const browser=await webkit.launch({executablePath:process.env.V8_WEBKIT_EXECUTABLE||undefined});
 const context=await browser.newContext({...devices[deviceName],locale:'uk-UA'});
@@ -145,7 +150,9 @@ try{
 }catch(e){failure=String(e);}
 finally{
  const decoder=failure?await page.frames()[1]?.evaluate(()=>window.memoryV8Probe?.diagnostics()).catch(()=>null):undefined;
- const report={decoder,networkFailures,device:deviceName,arm,physicalDevice:false,browser:browser.version(),fixture:'Authentic 1080×1920 V8 silent states. Deterministic API transcripts and system-voice callbacks; no real microphone or recorded V8 speech claim.',
+ let cgroupMemoryEvents;
+ try{cgroupMemoryEvents=readFileSync('/sys/fs/cgroup/memory.events','utf8').trim();}catch{}
+ const report={decoder,networkFailures,cgroupMemoryEvents,device:deviceName,arm,physicalDevice:false,browser:browser.version(),fixture:'Authentic 1080×1920 V8 silent states. Deterministic API transcripts and system-voice callbacks; no real microphone or recorded V8 speech claim.',
   seconds,acceptanceRun:seconds===1200,limit:30_000_000,turns,maxLiveUrls,maxVideo,observed:[...observed],hits:Object.fromEntries(hits),appErrors,crash,failure,
   memoryDeltaBytes:end?samples.at(-1).bytes-samples[0].bytes:null,samples};
  await writeFile(join(out,arm+'.json'),JSON.stringify(report,null,2)+'\n');

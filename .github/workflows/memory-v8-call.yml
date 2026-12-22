@@ -20,6 +20,7 @@ jobs:
     container:
       # Match the locally verified WPE/GStreamer stack for native V8 H.264.
       image: node:24-trixie
+      options: --shm-size=1g
     timeout-minutes: 65
     strategy:
       fail-fast: false
@@ -70,10 +71,12 @@ jobs:
           done
       - name: Compare two full 1,200-second calls, one browser at a time
         run: |
+          mkdir -p "$REPORT"
+          df -h /dev/shm
           before=0
           after=0
-          node scripts/review-memory-v8-call.mjs "$RUNNER_TEMP/before" "$DEVICE" "$REPORT" before || before=$?
-          node scripts/review-memory-v8-call.mjs "$RUNNER_TEMP/after" "$DEVICE" "$REPORT" after || after=$?
+          DEBUG=pw:browser node scripts/review-memory-v8-call.mjs "$RUNNER_TEMP/before" "$DEVICE" "$REPORT" before 2>"$RUNNER_TEMP/before-webkit.log" || { before=$?; tail -n 40 "$RUNNER_TEMP/before-webkit.log" >"$REPORT/before-webkit-tail.txt"; }
+          DEBUG=pw:browser node scripts/review-memory-v8-call.mjs "$RUNNER_TEMP/after" "$DEVICE" "$REPORT" after 2>"$RUNNER_TEMP/after-webkit.log" || { after=$?; tail -n 40 "$RUNNER_TEMP/after-webkit.log" >"$REPORT/after-webkit-tail.txt"; }
           node scripts/plot-memory-v8-call.mjs "$REPORT"
           test "$before" -eq 0 && test "$after" -eq 0
       - uses: actions/upload-artifact@v4

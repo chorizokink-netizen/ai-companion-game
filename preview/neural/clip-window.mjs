@@ -34,17 +34,23 @@ export function createClipWindow({fetchBytes,makeUrl=bytes=>URL.createObjectURL(
    const release=()=>{
     if(released)return;
     released=true;slot.refs--;
-    if(!slot.refs&&(closed||!slot.bytes||!slot.warm))evict(slot);
+    if(!slot.refs&&(closed||(!slot.bytes&&!slot.url)||!slot.warm))evict(slot);
    };
    const abort=()=>{release();reject(signal.reason??cancelReason());};
    signal?.addEventListener('abort',abort,{once:true});
    slot.ready.then(()=>{
     signal?.removeEventListener('abort',abort);
-    if(released||closed||signal?.aborted||!slot.bytes){
+    if(released||closed||signal?.aborted||(!slot.bytes&&!slot.url)){
      release();reject(signal?.reason??cancelReason());return;
     }
     try{
-     if(native)slot.url??=makeUrl(slot.bytes);
+     if(native&&!slot.url){
+      slot.url=makeUrl(slot.bytes);
+      // The immutable Blob owns its copy; the native session will not switch
+      // back to the WASM decoder and no longer needs the source ArrayBuffer.
+      slot.bytes=null;
+     }
+     if(!native&&!slot.bytes)throw Error('Clip is already native');
      resolve({...media,...(native?{url:slot.url}:{trackData:slot.bytes,hotState:!media.text}),release});
     }catch(error){release();reject(error);}
    },error=>{signal?.removeEventListener('abort',abort);release();reject(error);});
@@ -53,6 +59,6 @@ export function createClipWindow({fetchBytes,makeUrl=bytes=>URL.createObjectURL(
  return {acquire,close(){
   closed=true;
   // Callers detach players first; a still-running consumer keeps its lease.
-  for(const slot of slots.values())if(slot.refs===0||!slot.bytes)evict(slot);
+  for(const slot of slots.values())if(slot.refs===0||(!slot.bytes&&!slot.url))evict(slot);
  }};
 }
