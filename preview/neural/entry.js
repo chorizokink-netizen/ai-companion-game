@@ -245,10 +245,18 @@ async function warmSelfies(s,time=s.selfie.time){
     await cached(selfieUrl(file),{signal:s.abort.signal,background:true}).catch(()=>{});
   }
 }
+// CacheStorage preserves insertion order across reloads. Refresh recency for
+// successful reads in memory without cloning/re-writing their video bodies.
+const recentCallMedia=new Map();
+let callMediaTick=0;
+function touchCallMedia(url){
+ recentCallMedia.delete(url);recentCallMedia.set(url,++callMediaTick);
+ if(recentCallMedia.size>12)recentCallMedia.delete(recentCallMedia.keys().next().value);
+}
 async function foregroundBytes(url,{type,bytes,hash,signal,owner}){
  const store=await (owner?(globalThis.caches?.open(storageKey+':lazy-v1').catch(()=>null)):cache());
  const hit=await store?.match(url);
- if(hit)return hit.arrayBuffer();
+ if(hit){if(owner)touchCallMedia(url);return hit.arrayBuffer();}
  const old=owner&&await (await cache())?.match(url);
  if(old)return old.arrayBuffer();
  const response=await mediaFetch(url,signal,Boolean(store));
@@ -267,8 +275,10 @@ async function foregroundBytes(url,{type,bytes,hash,signal,owner}){
    // No queued Response/clone strings retaining encoded media. CacheStorage
    // holds a bounded last-played set; never sweep the user's older offline pack.
    owner.diskWrite=put().then(async()=>{
+    touchCallMedia(url);
     const entries=await store.keys();
-    for(const request of entries.slice(0,Math.max(0,entries.length-12)))await store.delete(request);
+    entries.sort((a,b)=>(recentCallMedia.get(a.url)??0)-(recentCallMedia.get(b.url)??0));
+    for(const request of entries.slice(0,Math.max(0,entries.length-12))){await store.delete(request);recentCallMedia.delete(request.url);}
    }).catch(()=>{}).finally(()=>{owner.diskWrite=null;});
   }
  }

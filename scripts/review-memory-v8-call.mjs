@@ -4,6 +4,7 @@ import {createReadStream,readFileSync,readdirSync,statfsSync} from 'node:fs';
 import {mkdir,stat,writeFile} from 'node:fs/promises';
 import {extname,join,resolve,sep} from 'node:path';
 import assert from 'node:assert/strict';
+import {startMemoryProfiler,captureNativeFrame} from './profile-memory-v8-call.mjs';
 
 const [site,deviceName,dest,arm='after']=process.argv.slice(2);
 assert(site&&dest&&['iPhone 13','iPhone SE'].includes(deviceName)&&['before','after'].includes(arm));
@@ -116,6 +117,13 @@ try{
  await frame.locator('#answer').tap();
  await expect(call).toHaveAttribute('data-screen','active',{timeout:15000});
  await expect.poll(async()=>{const p=await stats();return [p.clip,p.w,p.h,p.mic];},{timeout:20000}).toEqual([listen,1080,1920,true]);
+ const profiling=process.env.V8_PROFILING==='1';
+ const take=profiling?startMemoryProfiler(page,call,out,arm,pss):null;
+ if(take){
+  await take(0);
+  await captureNativeFrame(call,out,arm);
+ }
+ const checkpoints=[300,600];
  epoch=performance.now();
  const start=pss();
  samples.push({t:0,...start,...await stats()});
@@ -123,6 +131,7 @@ try{
  let next=2500, lastSample=0;
  while(performance.now()-epoch<seconds*1000){
   const elapsed=performance.now()-epoch,p=await stats();
+  if(take&&checkpoints.length&&elapsed>=checkpoints[0]*1000)await take(checkpoints.shift());
   assert.equal(p.screen,'active','Call exited before the soak finished');
   assert(!crash,'WebKit page crashed');
   maxLiveUrls=Math.max(maxLiveUrls,p.peak);maxVideo=Math.max(maxVideo,p.videoSources);
@@ -137,6 +146,7 @@ try{
   await page.waitForTimeout(170);
  }
  end={t:(performance.now()-epoch)/1000,...pss(),...await stats()};samples.push(end);
+ if(take)await take(seconds);
  assert(observed.has(listen)&&observed.size>=2,'No real listening-to-reaction transitions at 1080');
  assert(turns>=Math.max(2,Math.floor(seconds/12)-3),'The call did not exercise enough turns');
  assert.equal(appErrors.length,0,appErrors.join('\n'));

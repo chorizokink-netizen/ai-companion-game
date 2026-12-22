@@ -25,19 +25,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        mode: [gate, profile]
+        device: ['iPhone 13', 'iPhone SE']
         include:
           - device: 'iPhone 13'
             label: iphone13
           - device: 'iPhone SE'
             label: iphone-se
-    name: 20-minute native V8 · ${{ matrix.device }}
+    name: 20-minute native V8 · ${{ matrix.mode }} · ${{ matrix.device }}
     env:
       ONNXRUNTIME_NODE_INSTALL: skip
       LIBGL_ALWAYS_SOFTWARE: '1'
       GALLIUM_DRIVER: llvmpipe
       LP_NUM_THREADS: '2'
       DEVICE: ${{ matrix.device }}
-      REPORT: status/review/memory-v8-call/${{ matrix.label }}
+      REPORT: status/review/memory-v8-call/${{ matrix.mode }}-${{ matrix.label }}
+      V8_PROFILING: ${{ matrix.mode == 'profile' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -80,10 +83,11 @@ jobs:
           DEBUG=pw:browser node scripts/review-memory-v8-call.mjs "$RUNNER_TEMP/before" "$DEVICE" "$REPORT" before 2>"$RUNNER_TEMP/before-webkit.log" || { before=$?; tail -n 40 "$RUNNER_TEMP/before-webkit.log" >"$REPORT/before-webkit-tail.txt"; }
           DEBUG=pw:browser node scripts/review-memory-v8-call.mjs "$RUNNER_TEMP/after" "$DEVICE" "$REPORT" after 2>"$RUNNER_TEMP/after-webkit.log" || { after=$?; tail -n 40 "$RUNNER_TEMP/after-webkit.log" >"$REPORT/after-webkit-tail.txt"; }
           node scripts/plot-memory-v8-call.mjs "$REPORT"
+          if [ "$V8_PROFILING" = 1 ]; then node scripts/compare-frames-memory-v8-call.mjs "$REPORT"; fi
           test "$before" -eq 0 && test "$after" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: memory-v8-call-${{ matrix.label }}
+          name: memory-v8-call-${{ matrix.mode }}-${{ matrix.label }}
           path: ${{ env.REPORT }}
           if-no-files-found: warn
