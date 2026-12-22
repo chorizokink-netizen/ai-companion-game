@@ -1,4 +1,5 @@
 import {drawSelfieAvatar,selfieCamera,selfieLook,selfieLooks,stillCanvas} from './call-photo-still.js';
+import {getEnabledCompanionSex} from '../shared/companions.mjs';
 import {callModelPath} from './call-experience.js';
 import {tryCallModel} from './startup-model.js';
 import {bindRocketboxRenderer,releaseRocketboxRenderer,warmRocketboxTranscoder} from './rocketbox-textures.js';
@@ -429,7 +430,7 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const [renderRetry,setRenderRetry]=useState(0);
  const [shownTop,setShownTop]=useState('tee');
- const gender=avatar?.gender==='male'?'male':'female';
+ const gender=getEnabledCompanionSex(avatar?.gender);
  const [fallbackHour]=useState(()=>new Date().getHours());
  const hour=roomHour??fallbackHour,night=isNightCall(hour);
  const [roomDiagnostics]=useState(()=>import.meta.env.MODE==='review'&&window.__portraitProfileSettings?.hideRoom===true);

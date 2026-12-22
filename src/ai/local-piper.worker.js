@@ -1,3 +1,4 @@
+import {getEnabledCompanionSex} from '../../shared/companions.mjs';
 import {createPiperSession,synthesizePiper,PIPER_RUNTIME,PIPER_STEM,PIPER_MODEL} from './piper-wasm.mjs';
 import {createPiperHeapMeter} from './piper-heap-meter.mjs';
 const heapMeter=createPiperHeapMeter();
@@ -97,7 +98,8 @@ function loadEngine(baseUrl,voiceCache,trackHeap=false){
 }
 
 self.onmessage=({data})=>{
-  const {id,type,gender,text,baseUrl,voiceCache,cacheOnly}=data??{};
+  const {id,type,gender:requestedGender,text,baseUrl,voiceCache,cacheOnly}=data??{};
+  const gender=getEnabledCompanionSex(requestedGender);
   if(type==='prepare'){
     // The session has one shared graph and does not need a selected speaker.
     void prepareEngine(baseUrl,voiceCache,cacheOnly===true,data.previewTrackHeap===true).catch(()=>{});
@@ -115,7 +117,7 @@ self.onmessage=({data})=>{
     return;
   }
   if((typeof id!=='string'&&typeof id!=='number')||pending.has(id)||
-     !['warm','synthesize'].includes(type)||!['female','male'].includes(gender))return;
+     !['warm','synthesize'].includes(type)||!['female','male'].includes(requestedGender))return;
   const job={cancelled:false};
   pending.set(id,job);
   queue=queue.then(async()=>{

@@ -3,8 +3,10 @@ import {copyFile,lstat,mkdir,readFile,readdir,writeFile} from 'node:fs/promises'
 import {join} from 'node:path';
 import {readVerifiedV3Speech} from '../preview/neural/verified-v3-speech.js';
 
+import {videoCompanionIds as ids, videoCompanionSourceIds} from './video-companion-output.mjs';
+
 export const v3Root='assets-src/neural-video/verified-v3-speech';
-const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+
 const stateIds=['listen','think','smile','empathy','greet','farewell'];
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const readJson=async p=>JSON.parse(await readFile(p,'utf8'));
@@ -27,8 +29,8 @@ export async function planVerifiedV3Speech(output,source=v3Root){
   const proof=JSON.parse(proofBytes);
   const score=proof.score;
   if(score?.releaseScorePass!==true||score.events!==3480||!Number.isInteger(score.matches)||
-     score.matches<2436||score.matches>3480||!same(Object.keys(proof.portraits??{}).sort(),[...ids].sort()))fail('independent audit missing');
-  const path='media-r6-v3-'+sha(proofBytes).slice(0,16)+'/';
+     score.matches<2436||score.matches>3480||!same(Object.keys(proof.portraits??{}).sort(),[...videoCompanionSourceIds].sort()))fail('independent audit missing');
+  const path='media-r6-v3-'+sha(Buffer.concat([proofBytes,Buffer.from(JSON.stringify(ids))])).slice(0,16)+'/';
   const portraits={},totals={};
   for(const id of ids){
     const src=join(source,id),dst=join(output,path,id);

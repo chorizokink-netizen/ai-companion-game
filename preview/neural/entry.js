@@ -1,3 +1,5 @@
+import {getEnabledPortraitIds,MARKO_ENABLED} from '../../shared/companions.mjs';
+import {disabledCompanionMedia} from './companion-media.mjs';
 import {videoDeviceScreen,videoMediaReleases} from './mobile-media-release.mjs';
 import {prefetchToCache} from './prefetch-to-cache.mjs';
 import {createWasmAacDecoder} from './wasm-mp4-audio.mjs';
@@ -28,9 +30,9 @@ import {verifiedV3Meta,readVerifiedV3Speech,verifiedV3Clip} from './verified-v3-
 
 const $=id=>document.getElementById(id);
 const base=new URL('./',location.href);
-const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+const ids=getEnabledPortraitIds(['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3']);
 const game=embeddedGame();
-const names=id=>(id.startsWith('mira')?'Міра':'Марко')+(game.enabled?'':' '+id.at(-1));
+const names=id=>(MARKO_ENABLED&&id.startsWith('marko')?'Марко':'Міра')+(game.enabled?'':' '+id.at(-1));
 const poster=id=>new URL('portraits/'+id+'.webp',base).href;
 const storageKey='tykho-preview:neural-media-graded-r5:'+base.pathname;
 const mediaBase=new URL('./media-r5/',base);
@@ -149,6 +151,7 @@ function setScreen(screen){
 }
 const cache=()=>globalThis.caches?.open(storageKey).catch(()=>null);
 function mediaFetch(url,signal,persistentCache=false){
+ if(disabledCompanionMedia(url))throw Error('Companion media is disabled');
   const timeout=AbortSignal.timeout(6000);
   return fetch(url,{cache:persistentCache?'no-store':'default',credentials:'same-origin',redirect:'error',signal:signal?AbortSignal.any([signal,timeout]):timeout});
 }
@@ -164,6 +167,7 @@ async function validatedMedia(r,{type,bytes,hash}){
   return new Response(data,{headers:{'content-type':type}});
 }
 async function cached(url,{type,bytes,hash,signal,background=false}={}){
+ if(disabledCompanionMedia(url))throw Error('Companion media is disabled');
   const store=await cache();
   if(background)return prefetchToCache(url,{
     store,signal,fetcher:()=>mediaFetch(url,signal,true),
@@ -178,6 +182,7 @@ async function cached(url,{type,bytes,hash,signal,background=false}={}){
 const selfieUrl=path=>new URL(path,base).href;
 async function readSelfieBytes(file,signal){
   const url=selfieUrl(file);
+  if(disabledCompanionMedia(url))return null;
   const store=await cache();
   let response=await store?.match(url);
   const fromNetwork=!response;
@@ -231,6 +236,7 @@ async function warmSelfies(s,time=s.selfie.time){
   }
 }
 async function foregroundBytes(url,{type,bytes,hash,signal}){
+ if(disabledCompanionMedia(url))throw Error('Companion media is disabled');
  const store=await cache();
  const hit=await store?.match(url);
  if(hit)return hit.arrayBuffer();
@@ -669,6 +675,7 @@ async function loadFallbackPack(s,version){
   throw Error('Neural pack unavailable');
 }
 function choose(id){
+ if(!ids.includes(id))return;
   stop();photos.reset();primeVoiceContext();
   const hour=new Date().getHours();
   const micSuspensions=new Set([...document.hidden?['hidden']:[],...gamePaused?['parent']:[]]);

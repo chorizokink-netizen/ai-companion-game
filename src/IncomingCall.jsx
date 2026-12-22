@@ -1,4 +1,5 @@
 import React,{useEffect,useRef} from 'react';
+import {normalizeShellAvatar} from './shell-companion.js';
 import {Phone,PhoneOff,Video} from 'lucide-react';
 import {fallbackPortrait,posterBackdrop,savedWardrobePortrait} from './call-poster.js';
 import {incomingDelayMs,startIncomingRing} from './incoming-call.js';
@@ -15,7 +16,8 @@ const labels={
  en:['Incoming video call','Answer','Decline','Connecting…']
 };
 
-export function IncomingCall({avatar,language,onAnswer,onReject}){
+export function IncomingCall({avatar:requestedAvatar,language,onAnswer,onReject}){
+ const avatar=normalizeShellAvatar(requestedAvatar,language);
  const answered=useRef(false),cleanup=useRef(null);
  const [title,connect,decline,connecting]=labels[language]??labels.uk;
  const src=savedWardrobePortrait(avatar);

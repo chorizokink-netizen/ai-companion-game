@@ -2,6 +2,7 @@ import {spawn} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 import {devices,expect,webkit} from '@playwright/test';
+import {MARKO_ENABLED} from '../shared/companions.mjs';
 
 const site=process.env.CALL_ACK_URL??'http://127.0.0.1:4218/ai-companion-game/';
 const server=process.env.CALL_ACK_URL?null:spawn(process.execPath,['scripts/review-server.mjs'],{
@@ -16,7 +17,7 @@ try{
    await delay(120);
  }
  browser=await webkit.launch();
- for(const [name,cast] of [['Міра','female'],['Марко','male']]){
+ for(const [name,cast] of [['Міра','female'],...(MARKO_ENABLED?[['Марко','male']]:[])]){
    // This suite requires real local Piper; iPhone WebKit uses system speech.
    const page=await browser.newPage({...devices['Desktop Safari'],viewport:{width:390,height:844},locale:'uk-UA',timezoneId:'UTC'});
    const errors=[],waves=new Set();
@@ -89,7 +90,9 @@ try{
    const surface=b('Керування дзвінком');
    const active=page.locator('main[data-call-screen=active]');
    await page.goto(site,{waitUntil:'domcontentloaded'});
-   await b('Мені є 18').click();await b(name).click();
+   await b('Мені є 18').click();
+   await expect(b('Марко')).toHaveCount(MARKO_ENABLED?1:0);
+   await b(name).click();
    await expect(active).toHaveAttribute('data-call-connection','unset');
    await expect(active.locator('[data-avatar-ready=true] canvas')).toBeVisible({timeout:35000});
    if(!await b('Увімкнути мікрофон').isVisible())await surface.click();

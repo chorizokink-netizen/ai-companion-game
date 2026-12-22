@@ -3,6 +3,7 @@ import {mkdir} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {devices,expect,webkit} from '@playwright/test';
+import {MARKO_ENABLED} from '../shared/companions.mjs';
 
 const url=process.env.REVIEW_URL||'http://127.0.0.1:4173/ai-companion-game/';
 const screenshot=process.env.REVIEW_SCREENSHOT||'artifacts/iphone13-smoke.png';
@@ -25,7 +26,8 @@ try{
  expect((await page.goto(url,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
  await b('Мені є 18').tap();
  await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
- await b('Марко').tap();
+ await expect(b('Марко')).toHaveCount(MARKO_ENABLED?1:0);
+ await b(MARKO_ENABLED?'Марко':'Міра').tap();
  const active=page.locator('main[data-call-screen=active]');
  await expect(active).toBeVisible({timeout:3000});
  const surface=b('Керування дзвінком');
@@ -39,7 +41,7 @@ try{
  await b('Написати повідомлення').tap();
  const field=page.getByRole('textbox',{name:'Повідомлення під час дзвінка'});
  await field.fill('Мене звати Олена.');await b('Надіслати повідомлення').tap();
- await expect(page.locator('.video-call-caption')).toContainText('Радий знайомству, Олено!');
+ await expect(page.locator('.video-call-caption')).toContainText(MARKO_ENABLED?'Радий знайомству, Олено!':/Приємно познайомитися, Олено!|Рада знайомству, Олено\./u);
  await b('Написати повідомлення').tap();
  await field.fill('Як мене звати?');await b('Надіслати повідомлення').tap();
  await expect(page.locator('.video-call-caption')).toContainText('Тебе звати Олена.');
@@ -48,7 +50,7 @@ try{
  await page.reload({waitUntil:'domcontentloaded'});
  await expect(active).toBeVisible({timeout:3000});
  expect(errors).toEqual([]);
- console.log('iPhone 13: age gate, once-only avatar, automatic first greeting, two demo replies, hang-up, direct reload; no JavaScript errors');
+ console.log(`iPhone 13 (${MARKO_ENABLED?'Marko':'Mira'}): age gate, once-only avatar, automatic first greeting, two demo replies, hang-up, direct reload; no JavaScript errors`);
  // Legacy WebGL can expose ASTC without a profile query. This must render
  // the real model rather than showing the static recovery image.
  const legacy=await browser.newPage({...devices['iPhone SE'],locale:'uk-UA',timezoneId:'UTC'});

@@ -1,3 +1,4 @@
+import {shellAvatar,storedCompanionSex} from './shell-companion.js';
 import {preloadSelection} from './startup-preloads.js';
 import {fallbackPortrait,posterBackdrop,portraitSource,savedWardrobePortrait} from './call-poster.js';
 import {registerPwa} from './pwa.js';
@@ -35,8 +36,9 @@ async function start(){
   $('entry-splash').hidden=false;
   const previous=read('avatar',null);
   const {rocketbox,language}=callOptions(location.search);
-  const saved=previous?{gender:previous.gender==='male'?'male':'female',hair:previous.gender==='male'?'crop':'bob',outfit:'sport',rocketbox}:null;
-  const videoChosen=!!(saved&&language==='uk'&&webCallVideoAvailable()&&callVideoPortrait(readCallVideoPrefs(callVideoStorage()),readCallVideoOverride(location.search),saved.gender));
+  const savedSex=storedCompanionSex(previous);
+  const saved=savedSex?shellAvatar(savedSex,language,rocketbox):null;
+  const videoChosen=!!(saved&&language==='uk'&&webCallVideoAvailable()&&callVideoPortrait(readCallVideoPrefs(callVideoStorage(),previous?.gender),readCallVideoOverride(location.search),saved.gender));
   // Start the worker before React, selection and Answer, after age consent.
   // Rocketbox gets the cold network first; the worker can still use a cached graph.
   if(!videoChosen&&isIPhoneHomeScreen()&&!isCallMuted(readCallOutput(window.localStorage)))

@@ -5,9 +5,11 @@ import {join} from 'node:path';
 import {promisify} from 'node:util';
 import {readNeuralManifest} from '../src/ai/neural-pack-v1.js';
 
+import {videoCompanionIds as rows,videoCompanionSourceIds} from './video-companion-output.mjs';
+
 const execute=promisify(execFile);
 const digest=body=>createHash('sha256').update(body).digest('hex');
-const rows=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+
 const maxPackage=12_000_000;
 const maxFile=2*1024*1024;
 // Exact #125 production manifest + 59 video files + 53 original AAC
@@ -28,7 +30,7 @@ const media=(...args)=>execute('ffmpeg',['-hide_banner','-loglevel','error','-no
 export async function stageMobile540(output,verified){
   if(!verified)return null;
   const review=JSON.parse(await readFile(join(faceDetailRoot,'proof.json'),'utf8'));
-  if(review.schema!==1||JSON.stringify(Object.keys(review.portraits).sort())!==JSON.stringify([...rows].sort()))
+  if(review.schema!==1||JSON.stringify(Object.keys(review.portraits).sort())!==JSON.stringify([...videoCompanionSourceIds].sort()))
     throw Error('Invalid 540p face detail proof');
   const temporary=await mkdtemp(join(output,'.mobile-540-'));
   const portraits={},totals={},jobs=[];

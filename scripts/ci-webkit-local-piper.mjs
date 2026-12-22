@@ -4,6 +4,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {availableParallelism} from 'node:os';
 import {setTimeout as delay} from 'node:timers/promises';
 import {devices,webkit} from '@playwright/test';
+import {MARKO_ENABLED} from '../shared/companions.mjs';
 
 const site=process.env.PIPER_URL||'http://127.0.0.1:4186/ai-companion-game/';
 const base=new URL(site);
@@ -33,7 +34,7 @@ try{
     browserEnv.LP_NUM_THREADS=String(Math.max(1,Math.min(4,availableParallelism(),Number(browserEnv.LP_NUM_THREADS)||4)));
   }
   browser=await webkit.launch({env:browserEnv});
-  for(const [cast,button] of [['female','Міра'],['male','Марко']]){
+  for(const [cast,button] of [['female','Міра'],...(MARKO_ENABLED?[['male','Марко']]:[])]){
     const context=await browser.newContext({...devices['Desktop Safari'],locale:'uk-UA',timezoneId:'Europe/Warsaw'});
     let requests=[],errors=[];
     try{
@@ -53,6 +54,7 @@ try{
       await b('Мені є 18').click();
       await page.getByRole('heading',{name:'Обери співрозмовника'}).waitFor();
 
+      assert.equal(await b('Марко').count(),MARKO_ENABLED?1:0);
       await b(button).click();
       await page.locator('main[data-call-screen=active]').waitFor();
       const canvas=page.locator('.companion-canvas[data-call-scene=true][data-scene-ready=true] canvas');

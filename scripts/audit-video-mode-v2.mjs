@@ -1,3 +1,5 @@
+import {MARKO_ENABLED} from '../shared/companions.mjs';
+import {assertVideoCompanionsClean,videoCompanionIds as portraits} from './video-companion-output.mjs';
 import assert from 'node:assert/strict';
 import {readdir,readFile,stat} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
@@ -17,7 +19,7 @@ async function size(dir){
   }
   return bytes;
 }
-const portraits=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+await assertVideoCompanionsClean(root);
 const counts={}, lines=new Set(), selfieHashes=new Set();
 let selfieBytes=0;
 for(const id of portraits){
@@ -45,7 +47,7 @@ for(const id of portraits){
   }
   counts[id]=await size(dir);
 }
-assert.equal(lines.size,60);
+assert.equal(lines.size,MARKO_ENABLED?60:30);
 const expectedSelfies=portraits.length*videoSelfieScenes.length+portraits.flatMap(id=>continuitySelfieFiles(id)).length;
 assert.equal(selfieHashes.size,expectedSelfies);
 assert(selfieBytes<=expectedSelfies*videoSelfieMaxBytes,'Video selfie payload too large');

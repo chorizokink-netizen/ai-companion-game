@@ -1,9 +1,11 @@
+import {getEnabledCompanionSex} from '../../shared/companions.mjs';
 import {callAcknowledgments} from './call-acknowledgment.mjs';
 import {hasLocalPiper,loadCallAcknowledgment} from './local-piper.js';
 import {voiceContext} from './speech-level.js';
 
 const packs=new Map();
 export function primeCallAcknowledgments(cast,lang){
+  cast=getEnabledCompanionSex(cast);
   if(lang!=='uk'||!hasLocalPiper())return;
   try{
     const ctx=voiceContext();
@@ -22,11 +24,13 @@ export function primeCallAcknowledgments(cast,lang){
 }
 
 export function readyCallAcknowledgments(cast){
+  cast=getEnabledCompanionSex(cast);
   return [...packs.get(cast)??[]].filter(([,buffer])=>buffer).map(([id])=>id);
 }
 
 // Ready decoded PCM only: never fetch, decode, resume or synthesize on this path.
 export function playCallAcknowledgment(cast,id,{volume,rateScale,speechEndedAt,onEnd}){
+  cast=getEnabledCompanionSex(cast);
   let ctx,source,gain,done,timer;
   try{
     ctx=voiceContext();

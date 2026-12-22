@@ -8,8 +8,11 @@ import {buildVideoSelfies} from './build-video-selfies.mjs';
 import {planVerifiedV3Speech} from './stage-verified-v3-speech.mjs';
 import {stageMobile540} from './stage-mobile-540.mjs';
 import {stageGraphics} from './stage-video-graphics-v1.mjs';
+import {MARKO_ENABLED} from '../shared/companions.mjs';
+import {assertVideoCompanionsClean,reuseLegacyVideoCompanions,copyEnabledSharedVideoAssets,videoCompanionIds as ids} from './video-companion-output.mjs';
 const exec=promisify(execFile), digest=data=>createHash('sha256').update(data).digest('hex');
 const output=resolve(process.argv[2]??'dist/video-mode');
+await assertVideoCompanionsClean(output);
 await mkdir(join(output,'portraits'),{recursive:true});
 await build({entryPoints:['src/ai/local-piper.worker.js'],bundle:true,format:'esm',target:'safari17',minify:true,outfile:join(output,'local-piper.worker.js')});
 const shell=['index.html','preview.css','preview.js','local-piper.worker.js'];
@@ -27,19 +30,17 @@ for(const name of ['README.md','COPYING.LGPLv2.1']){
 await cp('preview/neural/index.html',join(output,'index.html'));
 const css=await Promise.all(['preview/neural/preview.css','preview/neural/handheld-v1.css','src/call-photos.css','preview/neural/photos-v3.css'].map(f=>readFile(f,'utf8')));
 await writeFile(join(output,'preview.css'),css.join('\n'));
-await cp('public/photos-v2',join(output,'photos-v2'),{recursive:true});
+await copyEnabledSharedVideoAssets('public/photos-v2',join(output,'photos-v2'));
 await cp('assets-src/neural-video/REAL-ESRGAN-LICENSE.txt',join(output,'REAL-ESRGAN-LICENSE.txt'));
 shell.push(...['book','cup','dinner','guitar','window'].map(name=>'photos-v2/'+name+'.webp'));
-await cp('public/voice',join(output,'voice'),{recursive:true,filter:f=>!f.endsWith('uk_UA-ukrainian_tts-medium.onnx')});
+await copyEnabledSharedVideoAssets('public/voice',join(output,'voice'),{exclude:file=>file.endsWith('uk_UA-ukrainian_tts-medium.onnx')});
 const tasks=[],packs=[];
 const media=(...args)=>exec('ffmpeg',['-hide_banner','-loglevel','error','-y','-threads','2','-filter_threads','1',...args],{maxBuffer:1_000_000});
-const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
 const paintedStates={listen:'listen',think:'think',smile:'smile',empathy:'empathy',greet:'hello',farewell:'goodbye'};
 const leonidFaces=new Set(['mira-1','marko-1']);
 const existingMedia=process.env.NEURAL_PREVIEW_REUSE_MEDIA;
 if(existingMedia){
- await cp(join(existingMedia,'media-r5'),join(output,'media-r5'),{recursive:true});
- await cp(join(existingMedia,'portraits'),join(output,'portraits'),{recursive:true});
+ await reuseLegacyVideoCompanions(resolve(existingMedia),output);
  shell.push(...ids.map(id=>'portraits/'+id+'.webp'));
 }else{
 for(const version of [1,2,4])for(const id of ids){
@@ -119,10 +120,16 @@ if(mobile720){
     await media('-i',join(dir,authored.file),'-frames:v','1','-vf','scale=360:640','-c:v','libwebp','-quality','85',join(output,'portraits',id+'.webp'));
   }
 }
-await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,
+const companionCorpusPlugin={name:'enabled-companion-corpora',setup(builder){
+ if(MARKO_ENABLED)return;
+ builder.onResolve({filter:/local-dialog[/]marko[.]json$/},()=>({path:'marko',namespace:'disabled-companion-corpus'}));
+ builder.onLoad({filter:/.*/,namespace:'disabled-companion-corpus'},()=>({contents:'{}',loader:'json'}));
+}};
+await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,plugins:[companionCorpusPlugin],
   define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540),'__MOBILE_720_RELEASE__':JSON.stringify(mobile720)},outfile:join(output,'preview.js')});
 await buildVideoSelfies(output,ids);
 const hash=createHash('sha256');
 for(const name of shell)hash.update(await readFile(join(output,name)));
-const sw=(await readFile('preview/neural/offline-template.js','utf8')).replace('__BUILD__',hash.digest('hex').slice(0,16)).replace('__SHELL__',JSON.stringify(shell));
-await writeFile(join(output,'offline.js'),sw);
+await build({entryPoints:['preview/neural/offline-template.js'],bundle:true,format:'iife',target:'safari17',minify:true,
+  define:{__BUILD__:JSON.stringify(hash.digest('hex').slice(0,16)),__SHELL__:JSON.stringify(shell)},outfile:join(output,'offline.js')});
+await assertVideoCompanionsClean(output);

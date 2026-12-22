@@ -1,5 +1,7 @@
 import test from 'node:test';
 import {equal,deepEqual,match,ok} from 'node:assert/strict';
+import {MARKO_ENABLED} from '../../shared/companions.mjs';
+import archivedMarko from './local-dialog/marko.json' with {type:'json'};
 import {createRichLocalDialogue,richCorpora} from './rich-local-dialog.mjs';
 import {detectRichIntent} from './call-dialog-intent.mjs';
 import {spokenEmotion} from '../call-emotions.js';
@@ -15,7 +17,7 @@ const create=(gender='female',store=null,enabled=false)=>createRichLocalDialogue
 
 test('each Ukrainian persona has at least 300 authored, distinct, short answers',()=>{
  const all=[];
- for(const voice of Object.values(richCorpora)){
+ for(const voice of [richCorpora.mira,archivedMarko]){
    const replies=Object.values(voice).flat();
    ok(replies.length>=300);
    equal(new Set(replies.map(t=>t.toLocaleLowerCase('uk'))).size,replies.length);
@@ -27,6 +29,13 @@ test('each Ukrainian persona has at least 300 authored, distinct, short answers'
    all.push(...replies);
  }
  equal(new Set(all).size,all.length,'no shared stock copy between the two corpora');
+});
+
+test('archived Marko corpus is unselected when its flag is off',()=>{
+ deepEqual(Object.keys(richCorpora),MARKO_ENABLED?['mira','marko']:['mira']);
+ const greeting=create('male').greeting().text;
+ if(MARKO_ENABLED)match(greeting,/Марко/u);
+ else equal(greeting,create('female').greeting().text);
 });
 
 test('one call avoids audible repeats across repeated triggers and intent changes',()=>{
