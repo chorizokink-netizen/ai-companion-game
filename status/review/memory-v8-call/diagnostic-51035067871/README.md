@@ -1,0 +1,22 @@
+# V8 native 1080×1920 call: diagnostic run 51035067871
+
+**Blocked, not an acceptance pass.** Original V8 H.264 media and the 30,000,000-byte growth limit did not change. Playwright iPhone profiles on Linux WPE WebKit are not physical iPhones or Apple's iOS Simulator. The fixture uses authentic silent portrait clips with simulated dialogue events, not voiced release assets.
+
+## 20-minute uninstrumented gate
+| Profile | Before | After | Evidence |
+| --- | ---: | ---: | --- |
+| iPhone 13 | Interrupted; last sample at 875 s | Interrupted; last sample at 328 s | [Chart](iphone13-gate-memory.svg), [summary](iphone13-gate-summary.json), [artifact and raw samples](https://github.com/chorizokink-netizen/ai-companion-game/actions/runs/51035067871/artifacts/17539325639) |
+| iPhone SE | +112,795,648 B | +65,470,464 B | [Chart](se-gate-memory.svg), [summary](se-gate-summary.json), [artifact and raw samples](https://github.com/chorizokink-netizen/ai-companion-game/actions/runs/51035067871/artifacts/17538744296) |
+
+On iPhone 13 the runner's WPE process aborted in both arms: `video meta uses 1088x1920 instead of 1080x1920`. The app had reported a visible 1080×1920 decode before the crash. The previous exact app build (same product code; [run 51031293300](https://github.com/chorizokink-netizen/ai-companion-game/actions/runs/51031293300)) finished iPhone 13 at +36,140,032 / +39,148,544 bytes before/after, also above the gate. The latest SE completed 1,200 seconds and 100 turns in both arms; it fell from 112.80 MB to 65.47 MB of growth but still fails.
+
+## JavaScript and native memory
+* iPhone SE: [0/5/10/20-minute heap summaries](se-profile-summary.json), [instrumented chart](se-profile-memory.svg), [raw JSC heaps and original PNGs](https://github.com/chorizokink-netizen/ai-companion-game/actions/runs/51035067871/artifacts/17540910429). Candidate JSC heap: 4.86 / 8.19 / 9.27 / 7.31 MB. Native `Memory.other`: 354.57 / 597.58 / 593.28 / 598.92 MB. This WebKit category is broad and is not additive with process PSS. The uninstrumented candidate WebProcess PSS rose ~69 MB; most of the rise was present at minute five. Sampled DOM stayed at 99 nodes; Blob, video, canvas and ArrayBuffer wrapper counts did not grow; there was one sourced video and one live video Blob at the four snapshots. Only one to two MP4s appeared in the candidate's CacheStorage, down from six to seven baseline clips. No AudioBuffer or ImageBitmap classes were seen in the snapshots; that does not measure native decoded planes or prove a decoder leak. Both instrumented SE arms finished, but are not the uninstrumented acceptance gate.
+* iPhone 13: [partial heap summaries](iphone13-profile-summary.json), [instrumented chart](iphone13-profile-memory.svg), [raw JSC heaps and original PNGs](https://github.com/chorizokink-netizen/ai-companion-game/actions/runs/51035067871/artifacts/17537607164). The baseline produced minutes 0 and 5, candidate only minute 0 before the native crash; missing points are not represented as measured.
+
+## Visual evidence
+Frames below are lossless WebP copies of CI's PNGs with identical decoded RGB to their own originals. The 1080×1920 images are native-size frame readbacks; viewport images are separate physical-scale screenshots.
+* iPhone 13: [before frame](iphone13-profile-before-frame-1080x1920.webp) · [after frame](iphone13-profile-after-frame-1080x1920.webp) · [before viewport](iphone13-profile-before-call-viewport.webp) · [after viewport](iphone13-profile-after-call-viewport.webp) · [comparison](iphone13-profile-frame-comparison.json). Native frame and viewport are each pixel-identical before/after.
+* iPhone SE: [before frame](se-profile-before-frame-1080x1920.webp) · [after frame](se-profile-after-frame-1080x1920.webp) · [before viewport](se-profile-before-call-viewport.webp) · [after viewport](se-profile-after-call-viewport.webp) · [comparison](se-profile-frame-comparison.json). Viewports are pixel-identical; the native frame readbacks differ in 143,182 pixels, with a maximum per-channel difference of 6/255, so strict native pixel identity is not proven on SE. No clip was replaced or resized.
+
+No stacked PR was opened: the gate did not pass on either profile. More runs on the same WPE stack do not establish which native allocation is responsible; a genuinely different or corrected native decoder stack with the same media and workload is required for another reliable attempt.

@@ -1,0 +1,92 @@
+{
+  "before": {
+    "seconds": 1200,
+    "turns": 74,
+    "maxLiveUrls": 2,
+    "maxVideo": 1,
+    "crash": true,
+    "failure": "Error: locator.evaluate: Target page, context or browser has been closed\nCall log:\n  - waiting for locator('iframe').contentFrame().locator('#call')\n",
+    "memoryDeltaBytes": null,
+    "lastSampleSeconds": 875.030269657,
+    "firstProcesses": [
+      {
+        "pid": 4577,
+        "name": "MiniBrowser",
+        "bytes": 106448896
+      },
+      {
+        "pid": 4588,
+        "name": "WPENetworkProce",
+        "bytes": 69623808
+      },
+      {
+        "pid": 4589,
+        "name": "WPEWebProcess",
+        "bytes": 724265984
+      }
+    ],
+    "lastProcesses": [
+      {
+        "pid": 4577,
+        "name": "MiniBrowser",
+        "bytes": 106291200
+      },
+      {
+        "pid": 4588,
+        "name": "WPENetworkProce",
+        "bytes": 56666112
+      },
+      {
+        "pid": 4589,
+        "name": "WPEWebProcess",
+        "bytes": 796896256
+      }
+    ],
+    "heap": []
+  },
+  "after": {
+    "seconds": 1200,
+    "turns": 28,
+    "maxLiveUrls": 2,
+    "maxVideo": 1,
+    "crash": true,
+    "failure": "Error: locator.evaluate: Target crashed \nCall log:\n  - waiting for locator('iframe').contentFrame().locator('#call')\n    - locator resolved to visible <main id=\"call\" data-pack=\"hd\" data-clip=\"smile\" data-reply=\"system\" data-screen=\"active\" data-mic=\"listening\" data-video-slots=\"2\" data-audio=\"playing\" data-pack-version=\"8\" data-portrait=\"mira-1\" data-first-frame=\"272\" data-call-light=\"normal\" data-video-handheld=\"off\" data-camera-paused=\"false\" data-voice-started=\"328620\" data-motion-source=\"leonid-v8\" data-video-resolution=\"1080x1920\">\u2026</main>\n",
+    "memoryDeltaBytes": null,
+    "lastSampleSeconds": 327.625679368,
+    "firstProcesses": [
+      {
+        "pid": 5068,
+        "name": "MiniBrowser",
+        "bytes": 104752128
+      },
+      {
+        "pid": 5079,
+        "name": "WPENetworkProce",
+        "bytes": 57394176
+      },
+      {
+        "pid": 5080,
+        "name": "WPEWebProcess",
+        "bytes": 693843968
+      }
+    ],
+    "lastProcesses": [
+      {
+        "pid": 5068,
+        "name": "MiniBrowser",
+        "bytes": 104847360
+      },
+      {
+        "pid": 5079,
+        "name": "WPENetworkProce",
+        "bytes": 58785792
+      },
+      {
+        "pid": 5080,
+        "name": "WPEWebProcess",
+        "bytes": 751860736
+      }
+    ],
+    "heap": []
+  }
+}

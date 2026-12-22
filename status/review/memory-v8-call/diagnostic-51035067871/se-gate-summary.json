@@ -1,0 +1,92 @@
+{
+  "before": {
+    "seconds": 1200,
+    "turns": 100,
+    "maxLiveUrls": 2,
+    "maxVideo": 1,
+    "crash": false,
+    "failure": null,
+    "memoryDeltaBytes": 112795648,
+    "lastSampleSeconds": 1200.0582335110003,
+    "firstProcesses": [
+      {
+        "pid": 4580,
+        "name": "MiniBrowser",
+        "bytes": 82426880
+      },
+      {
+        "pid": 4591,
+        "name": "WPENetworkProce",
+        "bytes": 70023168
+      },
+      {
+        "pid": 4592,
+        "name": "WPEWebProcess",
+        "bytes": 596523008
+      }
+    ],
+    "lastProcesses": [
+      {
+        "pid": 4580,
+        "name": "MiniBrowser",
+        "bytes": 82353152
+      },
+      {
+        "pid": 4591,
+        "name": "WPENetworkProce",
+        "bytes": 56554496
+      },
+      {
+        "pid": 4592,
+        "name": "WPEWebProcess",
+        "bytes": 722861056
+      }
+    ],
+    "heap": []
+  },
+  "after": {
+    "seconds": 1200,
+    "turns": 100,
+    "maxLiveUrls": 2,
+    "maxVideo": 1,
+    "crash": false,
+    "failure": "AssertionError [ERR_ASSERTION]: 20-minute PSS grew by 65470464 bytes (limit: 30,000,000)",
+    "memoryDeltaBytes": 65470464,
+    "lastSampleSeconds": 1200.072257827,
+    "firstProcesses": [
+      {
+        "pid": 5203,
+        "name": "MiniBrowser",
+        "bytes": 82200576
+      },
+      {
+        "pid": 5214,
+        "name": "WPENetworkProce",
+        "bytes": 49438720
+      },
+      {
+        "pid": 5215,
+        "name": "WPEWebProcess",
+        "bytes": 519617536
+      }
+    ],
+    "lastProcesses": [
+      {
+        "pid": 5203,
+        "name": "MiniBrowser",
+        "bytes": 82034688
+      },
+      {
+        "pid": 5214,
+        "name": "WPENetworkProce",
+        "bytes": 45897728
+      },
+      {
+        "pid": 5215,
+        "name": "WPEWebProcess",
+        "bytes": 588794880
+      }
+    ],
+    "heap": []
+  }
+}

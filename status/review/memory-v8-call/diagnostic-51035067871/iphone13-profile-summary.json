@@ -1,0 +1,328 @@
+{
+  "before": {
+    "seconds": 1200,
+    "turns": 50,
+    "maxLiveUrls": 2,
+    "maxVideo": 1,
+    "crash": true,
+    "failure": "Error: locator.evaluate: Target page, context or browser has been closed\nCall log:\n  - waiting for locator('iframe').contentFrame().locator('#call')\n",
+    "memoryDeltaBytes": null,
+    "lastSampleSeconds": 588.5077633689999,
+    "firstProcesses": [
+      {
+        "pid": 4579,
+        "name": "MiniBrowser",
+        "bytes": 128596992
+      },
+      {
+        "pid": 4590,
+        "name": "WPENetworkProce",
+        "bytes": 62427136
+      },
+      {
+        "pid": 4591,
+        "name": "WPEWebProcess",
+        "bytes": 804564992
+      }
+    ],
+    "lastProcesses": [
+      {
+        "pid": 4579,
+        "name": "MiniBrowser",
+        "bytes": 100857856
+      },
+      {
+        "pid": 4590,
+        "name": "WPENetworkProce",
+        "bytes": 54552576
+      },
+      {
+        "pid": 4591,
+        "name": "WPEWebProcess",
+        "bytes": 787673088
+      }
+    ],
+    "heap": [
+      {
+        "time": 0,
+        "heapBytes": 4894337,
+        "native": {
+          "timestamp": 2.016307000000012,
+          "categories": [
+            {
+              "type": "javascript",
+              "size": 16294966
+            },
+            {
+              "type": "jit",
+              "size": 0
+            },
+            {
+              "type": "images",
+              "size": 0
+            },
+            {
+              "type": "layers",
+              "size": 0
+            },
+            {
+              "type": "page",
+              "size": 0
+            },
+            {
+              "type": "other",
+              "size": 544889802
+            }
+          ]
+        },
+        "resources": {
+          "domNodes": 99,
+          "media": [
+            {
+              "width": 1080,
+              "height": 1920,
+              "source": true,
+              "decoded": 10
+            }
+          ],
+          "liveVideoBlobs": 1,
+          "canvases": [
+            [
+              300,
+              150
+            ]
+          ],
+          "cache": [
+            {
+              "name": "tykho-preview:neural-media-v8:/",
+              "clips": 5
+            }
+          ]
+        },
+        "classes": {
+          "Blob": {
+            "count": 1,
+            "bytes": 25
+          },
+          "HTMLVideoElement": {
+            "count": 5,
+            "bytes": 213
+          },
+          "HTMLCanvasElement": {
+            "count": 4,
+            "bytes": 146
+          },
+          "ImageBitmap": null,
+          "AudioBuffer": null,
+          "ArrayBuffer": {
+            "count": 4,
+            "bytes": 104
+          }
+        },
+        "pss": 895241216
+      },
+      {
+        "time": 300,
+        "heapBytes": 8064541,
+        "native": {
+          "timestamp": 304.305854,
+          "categories": [
+            {
+              "type": "javascript",
+              "size": 9606065
+            },
+            {
+              "type": "jit",
+              "size": 0
+            },
+            {
+              "type": "images",
+              "size": 0
+            },
+            {
+              "type": "layers",
+              "size": 0
+            },
+            {
+              "type": "page",
+              "size": 0
+            },
+            {
+              "type": "other",
+              "size": 604347471
+            }
+          ]
+        },
+        "resources": {
+          "domNodes": 99,
+          "media": [
+            {
+              "width": 1080,
+              "height": 1920,
+              "source": true,
+              "decoded": 181
+            }
+          ],
+          "liveVideoBlobs": 1,
+          "canvases": [
+            [
+              300,
+              150
+            ]
+          ],
+          "cache": [
+            {
+              "name": "tykho-preview:neural-media-v8:/",
+              "clips": 6
+            }
+          ]
+        },
+        "classes": {
+          "Blob": {
+            "count": 1,
+            "bytes": 25
+          },
+          "HTMLVideoElement": {
+            "count": 5,
+            "bytes": 213
+          },
+          "HTMLCanvasElement": {
+            "count": 4,
+            "bytes": 146
+          },
+          "ImageBitmap": null,
+          "AudioBuffer": null,
+          "ArrayBuffer": {
+            "count": 4,
+            "bytes": 104
+          }
+        },
+        "pss": 937111552
+      }
+    ]
+  },
+  "after": {
+    "seconds": 1200,
+    "turns": 3,
+    "maxLiveUrls": 2,
+    "maxVideo": 1,
+    "crash": true,
+    "failure": "Error: locator.evaluate: Target page, context or browser has been closed\nCall log:\n  - waiting for locator('iframe').contentFrame().locator('#call')\n",
+    "memoryDeltaBytes": null,
+    "lastSampleSeconds": 25.367777163,
+    "firstProcesses": [
+      {
+        "pid": 4945,
+        "name": "MiniBrowser",
+        "bytes": 132343808
+      },
+      {
+        "pid": 4956,
+        "name": "WPENetworkProce",
+        "bytes": 59259904
+      },
+      {
+        "pid": 4957,
+        "name": "WPEWebProcess",
+        "bytes": 782475264
+      }
+    ],
+    "lastProcesses": [
+      {
+        "pid": 4945,
+        "name": "MiniBrowser",
+        "bytes": 104667136
+      },
+      {
+        "pid": 4956,
+        "name": "WPENetworkProce",
+        "bytes": 59091968
+      },
+      {
+        "pid": 4957,
+        "name": "WPEWebProcess",
+        "bytes": 764334080
+      }
+    ],
+    "heap": [
+      {
+        "time": 0,
+        "heapBytes": 4896226,
+        "native": {
+          "timestamp": 1.446788999999967,
+          "categories": [
+            {
+              "type": "javascript",
+              "size": 12681295
+            },
+            {
+              "type": "jit",
+              "size": 0
+            },
+            {
+              "type": "images",
+              "size": 0
+            },
+            {
+              "type": "layers",
+              "size": 0
+            },
+            {
+              "type": "page",
+              "size": 0
+            },
+            {
+              "type": "other",
+              "size": 514539441
+            }
+          ]
+        },
+        "resources": {
+          "domNodes": 99,
+          "media": [
+            {
+              "width": 1080,
+              "height": 1920,
+              "source": true,
+              "decoded": 10
+            }
+          ],
+          "liveVideoBlobs": 1,
+          "canvases": [
+            [
+              300,
+              150
+            ]
+          ],
+          "cache": [
+            {
+              "name": "tykho-preview:neural-media-v8:/:lazy-v1",
+              "clips": 2
+            }
+          ]
+        },
+        "classes": {
+          "Blob": {
+            "count": 2,
+            "bytes": 76
+          },
+          "HTMLVideoElement": {
+            "count": 5,
+            "bytes": 213
+          },
+          "HTMLCanvasElement": {
+            "count": 4,
+            "bytes": 146
+          },
+          "ImageBitmap": null,
+          "AudioBuffer": null,
+          "ArrayBuffer": {
+            "count": 4,
+            "bytes": 104
+          }
+        },
+        "pss": 865395712
+      }
+    ]
+  }
+}

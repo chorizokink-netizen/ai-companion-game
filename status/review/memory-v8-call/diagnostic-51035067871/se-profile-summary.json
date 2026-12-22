@@ -1,0 +1,718 @@
+{
+  "before": {
+    "seconds": 1200,
+    "turns": 100,
+    "maxLiveUrls": 2,
+    "maxVideo": 1,
+    "crash": false,
+    "failure": null,
+    "memoryDeltaBytes": 112614400,
+    "lastSampleSeconds": 1200.057458783,
+    "firstProcesses": [
+      {
+        "pid": 4579,
+        "name": "MiniBrowser",
+        "bytes": 102661120
+      },
+      {
+        "pid": 4590,
+        "name": "WPENetworkProce",
+        "bytes": 57410560
+      },
+      {
+        "pid": 4591,
+        "name": "WPEWebProcess",
+        "bytes": 676604928
+      }
+    ],
+    "lastProcesses": [
+      {
+        "pid": 4579,
+        "name": "MiniBrowser",
+        "bytes": 82063360
+      },
+      {
+        "pid": 4590,
+        "name": "WPENetworkProce",
+        "bytes": 58189824
+      },
+      {
+        "pid": 4591,
+        "name": "WPEWebProcess",
+        "bytes": 809037824
+      }
+    ],
+    "heap": [
+      {
+        "time": 0,
+        "heapBytes": 4890443,
+        "native": {
+          "timestamp": 1.3671470000000028,
+          "categories": [
+            {
+              "type": "javascript",
+              "size": 18545596
+            },
+            {
+              "type": "jit",
+              "size": 0
+            },
+            {
+              "type": "images",
+              "size": 0
+            },
+            {
+              "type": "layers",
+              "size": 0
+            },
+            {
+              "type": "page",
+              "size": 0
+            },
+            {
+              "type": "other",
+              "size": 411509828
+            }
+          ]
+        },
+        "resources": {
+          "domNodes": 99,
+          "media": [
+            {
+              "width": 1080,
+              "height": 1920,
+              "source": true,
+              "decoded": 5
+            }
+          ],
+          "liveVideoBlobs": 1,
+          "canvases": [
+            [
+              300,
+              150
+            ]
+          ],
+          "cache": [
+            {
+              "name": "tykho-preview:neural-media-v8:/",
+              "clips": 6
+            }
+          ]
+        },
+        "classes": {
+          "Blob": {
+            "count": 1,
+            "bytes": 25
+          },
+          "HTMLVideoElement": {
+            "count": 5,
+            "bytes": 213
+          },
+          "HTMLCanvasElement": {
+            "count": 4,
+            "bytes": 146
+          },
+          "ImageBitmap": null,
+          "AudioBuffer": null,
+          "ArrayBuffer": {
+            "count": 4,
+            "bytes": 104
+          }
+        },
+        "pss": 746859520
+      },
+      {
+        "time": 300,
+        "heapBytes": 8047973,
+        "native": {
+          "timestamp": 302.922857,
+          "categories": [
+            {
+              "type": "javascript",
+              "size": 9723507
+            },
+            {
+              "type": "jit",
+              "size": 0
+            },
+            {
+              "type": "images",
+              "size": 0
+            },
+            {
+              "type": "layers",
+              "size": 0
+            },
+            {
+              "type": "page",
+              "size": 0
+            },
+            {
+              "type": "other",
+              "size": 667500941
+            }
+          ]
+        },
+        "resources": {
+          "domNodes": 99,
+          "media": [
+            {
+              "width": 1080,
+              "height": 1920,
+              "source": true,
+              "decoded": 186
+            }
+          ],
+          "liveVideoBlobs": 1,
+          "canvases": [
+            [
+              300,
+              150
+            ]
+          ],
+          "cache": [
+            {
+              "name": "tykho-preview:neural-media-v8:/",
+              "clips": 7
+            }
+          ]
+        },
+        "classes": {
+          "Blob": {
+            "count": 1,
+            "bytes": 25
+          },
+          "HTMLVideoElement": {
+            "count": 5,
+            "bytes": 213
+          },
+          "HTMLCanvasElement": {
+            "count": 4,
+            "bytes": 146
+          },
+          "ImageBitmap": null,
+          "AudioBuffer": null,
+          "ArrayBuffer": {
+            "count": 4,
+            "bytes": 104
+          }
+        },
+        "pss": 945960960
+      },
+      {
+        "time": 600,
+        "heapBytes": 8010195,
+        "native": {
+          "timestamp": 602.982043,
+          "categories": [
+            {
+              "type": "javascript",
+              "size": 9561798
+            },
+            {
+              "type": "jit",
+              "size": 0
+            },
+            {
+              "type": "images",
+              "size": 0
+            },
+            {
+              "type": "layers",
+              "size": 0
+            },
+            {
+              "type": "page",
+              "size": 0
+            },
+            {
+              "type": "other",
+              "size": 677255482
+            }
+          ]
+        },
+        "resources": {
+          "domNodes": 99,
+          "media": [
+            {
+              "width": 1080,
+              "height": 1920,
+              "source": true,
+              "decoded": 183
+            }
+          ],
+          "liveVideoBlobs": 1,
+          "canvases": [
+            [
+              300,
+              150
+            ]
+          ],
+          "cache": [
+            {
+              "name": "tykho-preview:neural-media-v8:/",
+              "clips": 7
+            }
+          ]
+        },
+        "classes": {
+          "Blob": {
+            "count": 1,
+            "bytes": 25
+          },
+          "HTMLVideoElement": {
+            "count": 5,
+            "bytes": 213
+          },
+          "HTMLCanvasElement": {
+            "count": 4,
+            "bytes": 146
+          },
+          "ImageBitmap": null,
+          "AudioBuffer": null,
+          "ArrayBuffer": {
+            "count": 4,
+            "bytes": 104
+          }
+        },
+        "pss": 954296320
+      },
+      {
+        "time": 1200,
+        "heapBytes": 8230135,
+        "native": {
+          "timestamp": 1202.593194,
+          "categories": [
+            {
+              "type": "javascript",
+              "size": 10140445
+            },
+            {
+              "type": "jit",
+              "size": 0
+            },
+            {
+              "type": "images",
+              "size": 0
+            },
+            {
+              "type": "layers",
+              "size": 0
+            },
+            {
+              "type": "page",
+              "size": 0
+            },
+            {
+              "type": "other",
+              "size": 632759523
+            }
+          ]
+        },
+        "resources": {
+          "domNodes": 99,
+          "media": [
+            {
+              "width": 1080,
+              "height": 1920,
+              "source": true,
+              "decoded": 185
+            }
+          ],
+          "liveVideoBlobs": 1,
+          "canvases": [
+            [
+              300,
+              150
+            ]
+          ],
+          "cache": [
+            {
+              "name": "tykho-preview:neural-media-v8:/",
+              "clips": 7
+            }
+          ]
+        },
+        "classes": {
+          "Blob": {
+            "count": 1,
+            "bytes": 25
+          },
+          "HTMLVideoElement": {
+            "count": 5,
+            "bytes": 213
+          },
+          "HTMLCanvasElement": {
+            "count": 4,
+            "bytes": 146
+          },
+          "ImageBitmap": null,
+          "AudioBuffer": null,
+          "ArrayBuffer": {
+            "count": 4,
+            "bytes": 104
+          }
+        },
+        "pss": 949344256
+      }
+    ]
+  },
+  "after": {
+    "seconds": 1200,
+    "turns": 100,
+    "maxLiveUrls": 2,
+    "maxVideo": 1,
+    "crash": false,
+    "failure": "AssertionError [ERR_ASSERTION]: 20-minute PSS grew by 126705664 bytes (limit: 30,000,000)",
+    "memoryDeltaBytes": 126705664,
+    "lastSampleSeconds": 1200.096287911,
+    "firstProcesses": [
+      {
+        "pid": 5203,
+        "name": "MiniBrowser",
+        "bytes": 102784000
+      },
+      {
+        "pid": 5214,
+        "name": "WPENetworkProce",
+        "bytes": 42611712
+      },
+      {
+        "pid": 5215,
+        "name": "WPEWebProcess",
+        "bytes": 630318080
+      }
+    ],
+    "lastProcesses": [
+      {
+        "pid": 5203,
+        "name": "MiniBrowser",
+        "bytes": 82209792
+      },
+      {
+        "pid": 5214,
+        "name": "WPENetworkProce",
+        "bytes": 46040064
+      },
+      {
+        "pid": 5215,
+        "name": "WPEWebProcess",
+        "bytes": 774169600
+      }
+    ],
+    "heap": [
+      {
+        "time": 0,
+        "heapBytes": 4855843,
+        "native": {
+          "timestamp": 0.7485180000001037,
+          "categories": [
+            {
+              "type": "javascript",
+              "size": 9572294
+            },
+            {
+              "type": "jit",
+              "size": 0
+            },
+            {
+              "type": "images",
+              "size": 0
+            },
+            {
+              "type": "layers",
+              "size": 0
+            },
+            {
+              "type": "page",
+              "size": 0
+            },
+            {
+              "type": "other",
+              "size": 354566202
+            }
+          ]
+        },
+        "resources": {
+          "domNodes": 99,
+          "media": [
+            {
+              "width": 1080,
+              "height": 1920,
+              "source": true,
+              "decoded": 6
+            }
+          ],
+          "liveVideoBlobs": 1,
+          "canvases": [
+            [
+              300,
+              150
+            ]
+          ],
+          "cache": [
+            {
+              "name": "tykho-preview:neural-media-v8:/:lazy-v1",
+              "clips": 1
+            }
+          ]
+        },
+        "classes": {
+          "Blob": {
+            "count": 2,
+            "bytes": 76
+          },
+          "HTMLVideoElement": {
+            "count": 5,
+            "bytes": 213
+          },
+          "HTMLCanvasElement": {
+            "count": 4,
+            "bytes": 146
+          },
+          "ImageBitmap": null,
+          "AudioBuffer": null,
+          "ArrayBuffer": {
+            "count": 4,
+            "bytes": 104
+          }
+        },
+        "pss": 656077824
+      },
+      {
+        "time": 300,
+        "heapBytes": 8194625,
+        "native": {
+          "timestamp": 301.8034869999999,
+          "categories": [
+            {
+              "type": "javascript",
+              "size": 10168279
+            },
+            {
+              "type": "jit",
+              "size": 0
+            },
+            {
+              "type": "images",
+              "size": 0
+            },
+            {
+              "type": "layers",
+              "size": 0
+            },
+            {
+              "type": "page",
+              "size": 0
+            },
+            {
+              "type": "other",
+              "size": 597579817
+            }
+          ]
+        },
+        "resources": {
+          "domNodes": 99,
+          "media": [
+            {
+              "width": 1080,
+              "height": 1920,
+              "source": true,
+              "decoded": 183
+            }
+          ],
+          "liveVideoBlobs": 1,
+          "canvases": [
+            [
+              300,
+              150
+            ]
+          ],
+          "cache": [
+            {
+              "name": "tykho-preview:neural-media-v8:/:lazy-v1",
+              "clips": 2
+            }
+          ]
+        },
+        "classes": {
+          "Blob": {
+            "count": 2,
+            "bytes": 76
+          },
+          "HTMLVideoElement": {
+            "count": 5,
+            "bytes": 213
+          },
+          "HTMLCanvasElement": {
+            "count": 4,
+            "bytes": 146
+          },
+          "ImageBitmap": null,
+          "AudioBuffer": null,
+          "ArrayBuffer": {
+            "count": 4,
+            "bytes": 104
+          }
+        },
+        "pss": 897979392
+      },
+      {
+        "time": 600,
+        "heapBytes": 9274693,
+        "native": {
+          "timestamp": 601.8632560000001,
+          "categories": [
+            {
+              "type": "javascript",
+              "size": 11994185
+            },
+            {
+              "type": "jit",
+              "size": 0
+            },
+            {
+              "type": "images",
+              "size": 0
+            },
+            {
+              "type": "layers",
+              "size": 0
+            },
+            {
+              "type": "page",
+              "size": 0
+            },
+            {
+              "type": "other",
+              "size": 593275831
+            }
+          ]
+        },
+        "resources": {
+          "domNodes": 99,
+          "media": [
+            {
+              "width": 1080,
+              "height": 1920,
+              "source": true,
+              "decoded": 187
+            }
+          ],
+          "liveVideoBlobs": 1,
+          "canvases": [
+            [
+              300,
+              150
+            ]
+          ],
+          "cache": [
+            {
+              "name": "tykho-preview:neural-media-v8:/:lazy-v1",
+              "clips": 2
+            }
+          ]
+        },
+        "classes": {
+          "Blob": {
+            "count": 2,
+            "bytes": 76
+          },
+          "HTMLVideoElement": {
+            "count": 5,
+            "bytes": 213
+          },
+          "HTMLCanvasElement": {
+            "count": 4,
+            "bytes": 146
+          },
+          "ImageBitmap": null,
+          "AudioBuffer": null,
+          "ArrayBuffer": {
+            "count": 4,
+            "bytes": 104
+          }
+        },
+        "pss": 896074752
+      },
+      {
+        "time": 1200,
+        "heapBytes": 7308844,
+        "native": {
+          "timestamp": 1201.9966390000002,
+          "categories": [
+            {
+              "type": "javascript",
+              "size": 11369828
+            },
+            {
+              "type": "jit",
+              "size": 0
+            },
+            {
+              "type": "images",
+              "size": 0
+            },
+            {
+              "type": "layers",
+              "size": 0
+            },
+            {
+              "type": "page",
+              "size": 0
+            },
+            {
+              "type": "other",
+              "size": 598921884
+            }
+          ]
+        },
+        "resources": {
+          "domNodes": 99,
+          "media": [
+            {
+              "width": 1080,
+              "height": 1920,
+              "source": true,
+              "decoded": 186
+            }
+          ],
+          "liveVideoBlobs": 1,
+          "canvases": [
+            [
+              300,
+              150
+            ]
+          ],
+          "cache": [
+            {
+              "name": "tykho-preview:neural-media-v8:/:lazy-v1",
+              "clips": 2
+            }
+          ]
+        },
+        "classes": {
+          "Blob": {
+            "count": 2,
+            "bytes": 76
+          },
+          "HTMLVideoElement": {
+            "count": 5,
+            "bytes": 213
+          },
+          "HTMLCanvasElement": {
+            "count": 4,
+            "bytes": 146
+          },
+          "ImageBitmap": null,
+          "AudioBuffer": null,
+          "ArrayBuffer": {
+            "count": 4,
+            "bytes": 104
+          }
+        },
+        "pss": 902444032
+      }
+    ]
+  }
+}

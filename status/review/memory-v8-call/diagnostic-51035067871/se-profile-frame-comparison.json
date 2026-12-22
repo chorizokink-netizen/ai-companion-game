@@ -1,0 +1,9 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "afterRawSha256": "fa0dd32112e979bc94d2fd9f4fa6990d7bb948cea4f00e39e4a5ae98fd48751c",
+  "beforeRawSha256": "fa373cb6ad9a95edcc4b5c7f0aba7083da8d09ab2dd5f81094914fdd6403f190",
+  "pixelsDifferent": 143182,
+  "maxChannelDifference": 6,
+  "samePixels": false
+}
