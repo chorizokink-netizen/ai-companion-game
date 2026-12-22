@@ -1,0 +1,128 @@
+name: Real call in Android SDK emulator
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/real-call-android.yml
+      - scripts/review-real-call.mjs
+      - scripts/review-v8-states.mjs
+      - scripts/build-v8-state-review.mjs
+      - scripts/stage-neural-v8.mjs
+      - assets-src/neural-video/v8-speech/**
+      - status/review/neural-v8-clips/**
+      - src/main.jsx
+      - src/CallVideoMode.jsx
+      - src/call-video-mode.*
+      - preview/neural/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: real-call-android-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  emulator:
+    name: Android 14 Chrome call
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+      PORT: 8721
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Android SDK image and enable runner KVM
+        run: |
+          test -c /dev/kvm
+          sudo chown "$USER" /dev/kvm
+          test -r /dev/kvm && test -w /dev/kvm
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          tools="$sdk/cmdline-tools/latest/bin"
+          if ! test -x "$tools/sdkmanager"; then
+            manager="$(find "$sdk/cmdline-tools" -type f -path '*/bin/sdkmanager' | sort -V | tail -1)"
+            test -n "$manager" && tools="$(dirname "$manager")"
+          fi
+          test -x "$tools/sdkmanager" && test -x "$tools/avdmanager"
+          export ANDROID_HOME="$sdk" ANDROID_SDK_ROOT="$sdk"
+          export PATH="$tools:$sdk/platform-tools:$sdk/emulator:$PATH"
+          printf '%s\n' "$tools" "$sdk/platform-tools" "$sdk/emulator" >> "$GITHUB_PATH"
+          printf 'ANDROID_HOME=%s\nANDROID_SDK_ROOT=%s\n' "$sdk" "$sdk" >> "$GITHUB_ENV"
+          # Both tools must use the same explicit job-local AVD registry.
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/real-call-avds"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'ANDROID_AVD_HOME=%s\n' "$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          sdkmanager --sdk_root="$sdk" "platform-tools" "emulator" "system-images;android-34;google_apis;x86_64"
+          avdmanager create avd --force --name real-call --package "system-images;android-34;google_apis;x86_64" --device pixel_6 --path "$ANDROID_AVD_HOME/real-call.avd" <<< no
+          test -s "$ANDROID_AVD_HOME/real-call.ini"
+          "$sdk/emulator/emulator" -list-avds | grep -Fx real-call
+      - name: Build exact candidate
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          if test -f assets-src/neural-video/v8-speech/manifest.json; then
+            npm run build
+          else
+            # Verify the new states on Android before native voiced material
+            # arrives; this is not a recorded-speech release check.
+            echo 'V8_STATE_REVIEW=1' >> "$GITHUB_ENV"
+            npm run build -- --mode review --outDir dist
+            node scripts/build-v8-state-review.mjs dist/video-mode
+          fi
+      - name: Boot Android and trace six photorealistic calls in Chrome
+        timeout-minutes: 14
+        run: |
+          mkdir -p "$RUNNER_TEMP/real-call-www" artifacts/real-call-android
+          ln -s "$GITHUB_WORKSPACE/dist" "$RUNNER_TEMP/real-call-www/ai-companion-game"
+          python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$RUNNER_TEMP/real-call-www" >artifacts/real-call-android/http.log 2>&1 &
+          SERVER_PID=$!
+          emulator="$ANDROID_HOME/emulator/emulator"
+          "$emulator" -list-avds | grep -Fx real-call
+          "$emulator" -avd real-call -no-window -gpu swiftshader_indirect -no-audio -no-snapshot -no-boot-anim -no-metrics \
+            >artifacts/real-call-android/emulator.log 2>&1 &
+          EMULATOR_PID=$!
+          trap 'kill "$SERVER_PID" "$EMULATOR_PID" 2>/dev/null || true' EXIT
+          deadline=$((SECONDS + 300))
+          until [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" == 1 ]]; do
+            if ! kill -0 "$EMULATOR_PID" 2>/dev/null || (( SECONDS >= deadline )); then
+              adb devices -l || true
+              tail -80 artifacts/real-call-android/emulator.log
+              exit 1
+            fi
+            sleep 3
+          done
+          # Official Google APIs AVD is a userdebug build; this is only the disposable runner.
+          # It lets Chrome honor Playwright's documented command-line flags without account setup.
+          adb root
+          timeout 45 adb wait-for-device
+          adb shell getprop ro.debuggable | tr -d "\r" | grep -qx 1
+          adb shell settings put global stay_on_while_plugged_in 7
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          adb shell pm path com.android.chrome | grep '^package:'
+          adb shell dumpsys package com.android.chrome | sed -n '/versionName=/p' > artifacts/real-call-android/chrome-version.txt
+          adb shell am set-debug-app --persistent com.android.chrome
+          adb reverse "tcp:$PORT" "tcp:$PORT"
+          curl -f "http://127.0.0.1:$PORT/ai-companion-game/" -o /dev/null
+          if [[ "${V8_STATE_REVIEW:-0}" == 1 ]]; then
+            timeout 360 node scripts/review-v8-states.mjs "http://127.0.0.1:$PORT/ai-companion-game/" artifacts/real-call-android android-os
+          else
+            timeout 360 node scripts/review-real-call.mjs "http://127.0.0.1:$PORT/ai-companion-game/" artifacts/real-call-android android-os
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ env.V8_STATE_REVIEW == '1' && 'real-call-android-v8-states-only' || 'real-call-android-emulator' }}
+          path: artifacts/real-call-android/
+          if-no-files-found: warn

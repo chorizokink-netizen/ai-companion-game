@@ -16,3 +16,17 @@
 :root:not([data-video-mode="game"]) .row:has(> #game-rockets) { display:none; }
 :root[data-video-mode="game"] #poster { object-position:center 42%; }
 :root[data-video-mode="game"] #call[data-call-light="night"][data-screen="incoming"] #poster { filter:brightness(.86); }
+
+/* The public call is the full image and two familiar phone controls. */
+:root[data-real-call] #ring{background:none}
+:root[data-real-call] #ring>p,:root[data-real-call] #ring>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:root[data-real-call] #ring .row{gap:36px;margin-bottom:12px}
+:root[data-real-call] #answer,:root[data-real-call] #reject,:root[data-real-call] #real-controls button{display:grid;place-items:center;padding:0;border-radius:50%;box-shadow:0 2px 14px #0007}
+:root[data-real-call] #answer,:root[data-real-call] #reject,:root[data-real-call] #real-controls #end{width:62px;height:62px}
+:root[data-real-call] #answer{background:#19894c}
+:root[data-real-call] #reject,:root[data-real-call] #real-controls #end{background:#c32735}
+:root[data-real-call] #real-controls{position:absolute;z-index:5;display:flex;align-items:center;gap:14px;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom) + 10px));transform:translateX(-50%)}
+:root[data-real-call] #real-controls #mute{width:46px;height:46px;background:#1a2224bf}
+:root[data-real-call] #real-controls #mute svg{width:20px;height:20px}
+:root[data-real-call] #mute[aria-pressed=false] .real-audio-cross,:root[data-real-call] #mute[aria-pressed=true] .real-audio-waves{display:none}
+:root[data-real-call] #caption:not(:empty){bottom:max(105px,calc(env(safe-area-inset-bottom) + 88px))}

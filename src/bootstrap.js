@@ -5,7 +5,7 @@ import {isNightCall} from './night-call.js';
 import {callOptions,isCallMuted,readCallOutput} from './call-experience.js';
 import {isIPhoneHomeScreen} from './incoming-call.js';
 import {hasCallWebGL} from './call-webgl.js';
-import {callVideoPortrait,callVideoStorage,readCallVideoOverride,readCallVideoPrefs,webCallVideoAvailable} from './call-video-mode.js';
+import {callVideoPortrait,callVideoStorage,realCallLaunch,realCallPortrait,realCallPosterUrl,readCallVideoOverride,readCallVideoPrefs,webCallVideoAvailable} from './call-video-mode.js';
 
 const copy={
   uk:['Як на пристрої','Мова інтерфейсу','ПЕРЕД ТИМ ЯК УВІЙТИ','Тихий вечір починається тут.','Відеорозмова з віртуальним компаньйоном. Демо для повнолітніх, без сексуальних сцен. Не замінює живого спілкування чи професійної допомоги.','Мені є 18','Мені немає 18','Гру можна відкрити, лише якщо тобі є 18 років.','Завантажуємо 3D-сцену','Оновлено','Не вдалося завантажити гру. Онови сторінку.'],
@@ -36,24 +36,28 @@ async function start(){
   const previous=read('avatar',null);
   const {rocketbox,language}=callOptions(location.search);
   const saved=previous?{gender:previous.gender==='male'?'male':'female',hair:previous.gender==='male'?'crop':'bob',outfit:'sport',rocketbox}:null;
-  const videoChosen=!!(saved&&language==='uk'&&webCallVideoAvailable()&&callVideoPortrait(readCallVideoPrefs(callVideoStorage()),readCallVideoOverride(location.search),saved.gender));
+  const real=realCallLaunch(location.search)&&webCallVideoAvailable();
+  const videoPrefs=readCallVideoPrefs(callVideoStorage());
+  const photo=real&&saved&&realCallPortrait(videoPrefs,saved.gender);
+  const videoChosen=real||!!(saved&&language==='uk'&&webCallVideoAvailable()&&callVideoPortrait(videoPrefs,readCallVideoOverride(location.search),saved.gender));
+  if(real){$('entry-loading').hidden=true;document.querySelector('#entry-splash .entry-brand').hidden=true;}
   // Start the worker before React, selection and Answer, after age consent.
   // Rocketbox gets the cold network first; the worker can still use a cached graph.
   if(!videoChosen&&isIPhoneHomeScreen()&&!isCallMuted(readCallOutput(window.localStorage)))
     void import('./ai/local-piper.js').then(voice=>voice.prepareIncomingPiper(saved?.gender,language,{cacheOnly:rocketbox}),()=>{});
   const portrait=$('entry-portrait');
   const posterAvatar=saved??{rocketbox};
-  portrait.onerror=()=>fallbackPortrait(portrait,posterAvatar);
-  const src=saved?savedWardrobePortrait(saved):portraitSource(posterAvatar);
-  portrait.style.backgroundImage=posterBackdrop(src,posterAvatar).style?.backgroundImage??'';
-  portrait.src=src;
+  portrait.onerror=()=>{if(real)portrait.hidden=true;else fallbackPortrait(portrait,posterAvatar);};
+  const src=photo?realCallPosterUrl(photo,import.meta.env.BASE_URL,document.baseURI):saved?savedWardrobePortrait(saved):portraitSource(posterAvatar);
+  if(!real)portrait.style.backgroundImage=posterBackdrop(src,posterAvatar).style?.backgroundImage??'';
+  if(!real||photo)portrait.src=src;else portrait.hidden=true;
   const preload3D=!videoChosen&&(!saved||hasCallWebGL());
   if(preload3D)preloadSelection(saved);
   stopPwa();
   // Start evaluating the engine in parallel with React for returning callers.
   if(saved&&preload3D)void import('./TalkingHeadScene.jsx').then(scene=>scene.warmCallAvatar(saved.gender,rocketbox),()=>{});
   try{const entry=await import('./main.jsx');performance.mark('tykho:main-ready');entry.mountGame()}
-  catch{const status=$('entry-loading');status.dataset.failed='';status.textContent=c[10]}
+  catch{const status=$('entry-loading');status.hidden=false;status.dataset.failed='';status.textContent=c[10]}
 }
 // Production inlines this entry but Rollup may also import its shared exports
 // from lazy chunks. Attach listeners and mount React once per document.
@@ -69,5 +73,5 @@ if(!window[booted]){
     const msg=$('entry-update');if(!msg)return;
     msg.textContent=renderCopy()[9];msg.hidden=false;msg.setAttribute('data-update-notice','');
     setTimeout(()=>{msg.hidden=true;msg.removeAttribute('data-update-notice')},3500);
-  },{observeOnly:true});
+  },{observeOnly:true,warmAvatar:!realCallLaunch(location.search)});
 }

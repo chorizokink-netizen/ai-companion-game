@@ -1,0 +1,86 @@
+{
+  "profile": "iphone",
+  "physicalDevice": false,
+  "androidOS": false,
+  "source": "silent V8 states; speech not tested",
+  "rows": [
+    {
+      "id": "mira-1",
+      "pixels": [
+        720,
+        1280
+      ],
+      "sameFace": true,
+      "listen": "090cb8c9b085a47ecc040915e07b52ddb2e23b28c2d158e1fc0119c4c383abef",
+      "activeButtons": 2,
+      "ended": true,
+      "oldMediaRequests": 0,
+      "voicedLipsyncVerified": false
+    },
+    {
+      "id": "mira-2",
+      "pixels": [
+        720,
+        1280
+      ],
+      "sameFace": true,
+      "listen": "3bc7481128a3de377c14f6354df429f2445578da6913b69636559d022d82a56e",
+      "activeButtons": 2,
+      "ended": true,
+      "oldMediaRequests": 0,
+      "voicedLipsyncVerified": false
+    },
+    {
+      "id": "mira-3",
+      "pixels": [
+        720,
+        1280
+      ],
+      "sameFace": true,
+      "listen": "0112e077803b52bf8a4958b6f518723839afaa3ba1b2d0324de8d71f88fc6ed0",
+      "activeButtons": 2,
+      "ended": true,
+      "oldMediaRequests": 0,
+      "voicedLipsyncVerified": false
+    },
+    {
+      "id": "marko-1",
+      "pixels": [
+        720,
+        1280
+      ],
+      "sameFace": true,
+      "listen": "e0b15bb996baece1405d1e6ead7dc6f4f166a91244072f0d1be7a60bddae1fbb",
+      "activeButtons": 2,
+      "ended": true,
+      "oldMediaRequests": 0,
+      "voicedLipsyncVerified": false
+    },
+    {
+      "id": "marko-2",
+      "pixels": [
+        720,
+        1280
+      ],
+      "sameFace": true,
+      "listen": "42f11d85092dd9df4cc2a74b45cebfa7e458808471dfc55d6cea34c2c3cc3b23",
+      "activeButtons": 2,
+      "ended": true,
+      "oldMediaRequests": 0,
+      "voicedLipsyncVerified": false
+    },
+    {
+      "id": "marko-3",
+      "pixels": [
+        720,
+        1280
+      ],
+      "sameFace": true,
+      "listen": "b3823134a4b85750f6e7f4d869f9313b0a10b90acac76f523bb3a417fc9a1fc9",
+      "activeButtons": 2,
+      "ended": true,
+      "oldMediaRequests": 0,
+      "voicedLipsyncVerified": false
+    }
+  ]
+}

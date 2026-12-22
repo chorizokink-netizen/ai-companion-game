@@ -80,7 +80,7 @@ try{
           responseBodies.set(path,resp.body().then(b=>({n:b.length,h:sha(b),status:resp.status()})).catch(()=>({status:resp.status()})));
       });
       if(badAudio)unavailable=prefix+home+audio;
-      await page.goto(base+'?video=1',{waitUntil:'domcontentloaded',timeout:45_000});
+      await page.goto(base+'?video=1&call-review=1',{waitUntil:'domcontentloaded',timeout:45_000});
       const f=page.frameLocator('iframe[data-call-video-frame]'),c=f.locator('#call');
       const answer=f.getByRole('button',{name:'Відповісти'});
       await answer.waitFor({timeout:25_000});

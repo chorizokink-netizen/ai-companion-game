@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readdir,readFile,stat} from 'node:fs/promises';
+import {readdir,readFile,rm,stat} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {videoSelfieFiles,videoSelfieMaxBytes,videoSelfieScenes} from '../src/call-video-handheld.js';
@@ -83,6 +83,51 @@ if(graded.length){
   }
  }
 }
+const v8PackBytes={};
+const v8ReleaseDirs=(await readdir(video)).filter(path=>/^media-v8-(?:540|720)-[a-f0-9]{16}$/.test(path));
+if(v8ReleaseDirs.length){
+ assert.equal(v8ReleaseDirs.length,2,'Need exactly two V8 runtime tiers');
+ const newEntry=await readFile(join(video,'v8.html'),'utf8');
+ assert(newEntry.includes('src="./preview-v8.js"'),'V8 shell has a stale script URL');
+ const compiled=await readFile(join(video,'preview-v8.js'),'utf8');
+ const digest=body=>createHash('sha256').update(body).digest('hex');
+ for(const width of [540,720]){
+  const release=v8ReleaseDirs.find(path=>path.startsWith('media-v8-'+width+'-'));
+  assert(release&&compiled.includes(release+'/'),'V8 tier is not embedded in the shell');
+  v8PackBytes[width]={};
+  for(const id of portraits){
+   const poster=await readFile(join(video,'portraits-v8',id+'.webp'));
+   assert(poster.subarray(8,12).toString()==='WEBP','Missing V8 reserve/chooser portrait');
+   const dir=join(video,release,'neural-packs','v8',id);
+   const body=await readFile(join(dir,'manifest.json'));
+   assert(compiled.includes(digest(body)),'Unsigned V8 pack '+id);
+   const pack=readNeuralManifest(JSON.parse(body),id,'https://audit.invalid/',8,body.length,'mobile-'+width);
+   assert(pack.phrases.some(x=>x.id==='intro-day')&&pack.phrases.some(x=>x.id==='intro-night'),'A silent V8 portrait cannot be published');
+   let bytes=body.length;
+   for(const clip of new Map([...Object.values(pack.assets),...pack.phrases].map(x=>[x.file,x])).values()){
+    const movie=await readFile(join(dir,clip.file));
+    assert.equal(movie.length,clip.bytes);
+    assert.equal(digest(movie),clip.sha256);
+    bytes+=movie.length;
+    if(clip.audio){
+     const audio=await readFile(join(dir,clip.file.replace(/\.mp4$/,'.m4a')));
+     assert.equal(audio.length,clip.audio.bytes);
+     assert.equal(digest(audio),clip.audio.sha256);
+     bytes+=audio.length;
+    }
+   }
+   assert.equal(await size(dir),bytes,'Unexpected V8 video payload: '+id);
+   assert(bytes<=12_000_000,'V8 video package exceeds 12 MB: '+id);
+   v8PackBytes[width][id]=bytes;
+  }
+ }
+ // The old handset tiers are verified above for the engineering tests, but
+ // are not part of the public default V8 call. Remove only those exact
+ // generated folders from dist, never the source or standalone preview.
+ for(const path of (await readdir(video)).filter(name=>/^media-mobile-(?:540|720)-[a-f0-9]{16}$/.test(name))){
+  await rm(join(video,path),{force:true,recursive:true});
+ }
+}
 const bytes=await size(root), videoBytes=await size(video);
 assert(bytes<480_000_000,'Pages release exceeds the internal static budget');
-console.log(JSON.stringify({bytes,videoBytes,packBytes:counts,graphicsPackBytes,newLines:lines.size,newClips:portraits.length*30,selfies:selfieHashes.size,selfieBytes},null,2));
+console.log(JSON.stringify({bytes,videoBytes,packBytes:counts,graphicsPackBytes,v8PackBytes,newLines:lines.size,newClips:portraits.length*30,selfies:selfieHashes.size,selfieBytes},null,2));

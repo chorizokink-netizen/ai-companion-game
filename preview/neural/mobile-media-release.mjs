@@ -1,4 +1,4 @@
-const pathFor=(release,width)=>new RegExp('^media-mobile-'+width+'-[a-f0-9]{16}/$').test(release?.path??'');
+const pathFor=(release,width,generation)=>new RegExp('^media-'+(generation===8?'v8':'mobile')+'-'+width+'-[a-f0-9]{16}/$').test(release?.path??'');
 
 // Safari does not expose a model identifier. The short/long device screen
 // sides and native DPR distinguish the SE displays from the 13 mini and
@@ -27,9 +27,9 @@ export function videoDeviceScreen(host=globalThis.window){
   return local;
 }
 
-export function videoMediaReleases({compact,hd,sd,nav,screen,dpr,gradeOnly=false}){
-  const high=pathFor(hd,720)?{release:hd,variant:'mobile-720',grade:true}:null;
-  const low=pathFor(sd,540)?{release:sd,variant:'mobile-540',grade:sd.graded===true}:null;
+export function videoMediaReleases({compact,hd,sd,nav,screen,dpr,gradeOnly=false,generation=4}){
+  const high=pathFor(hd,720,generation)?{release:hd,variant:'mobile-720',grade:generation!==8||hd.graded===true}:null;
+  const low=pathFor(sd,540,generation)?{release:sd,variant:'mobile-540',grade:sd.graded===true}:null;
   const eligible=(...tiers)=>tiers.filter(tier=>tier&&(!gradeOnly||tier.grade));
   if (!compact) return gradeOnly?eligible(high,low):eligible(high);
   if (capableIPhoneScreen(nav,screen,dpr)) return eligible(high,low);

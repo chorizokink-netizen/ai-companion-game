@@ -8,11 +8,18 @@ import {buildVideoSelfies} from './build-video-selfies.mjs';
 import {planVerifiedV3Speech} from './stage-verified-v3-speech.mjs';
 import {stageMobile540} from './stage-mobile-540.mjs';
 import {stageGraphics} from './stage-video-graphics-v1.mjs';
+import {stageNeuralV8} from './stage-neural-v8.mjs';
 const exec=promisify(execFile), digest=data=>createHash('sha256').update(data).digest('hex');
 const output=resolve(process.argv[2]??'dist/video-mode');
 await mkdir(join(output,'portraits'),{recursive:true});
 await build({entryPoints:['src/ai/local-piper.worker.js'],bundle:true,format:'esm',target:'safari17',minify:true,outfile:join(output,'local-piper.worker.js')});
-const shell=['index.html','preview.css','preview.js','local-piper.worker.js'];
+const shell=['index.html','preview.css','preview.js','v8.html','preview-v8.js','local-piper.worker.js'];
+// Only an explicitly local review can package silent states. The shipping
+// build requires native voiced source provenance and A/V pairs for all faces.
+const v8=await stageNeuralV8(output,{reviewOnly:process.env.NEURAL_V8_STATE_REVIEW==='1'});
+const v8Entry=(await readFile('preview/neural/index.html','utf8')).replace('src="./preview.js"','src="./preview-v8.js"');
+await writeFile(join(output,'v8.html'),v8Entry);
+shell.push(...['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'].map(id=>'portraits-v8/'+id+'.webp'));
 for(const name of ['h264-packed-core.mjs','h264-packed-core.wasm']){
  await cp('preview/neural/ffmpeg-wasm/runtime/'+name,join(output,name));
  shell.push(name);
@@ -120,7 +127,8 @@ if(mobile720){
   }
 }
 await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,
-  define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540),'__MOBILE_720_RELEASE__':JSON.stringify(mobile720)},outfile:join(output,'preview.js')});
+  define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540),'__MOBILE_720_RELEASE__':JSON.stringify(mobile720),'__V8_MOBILE_720_RELEASE__':JSON.stringify(v8[720]),'__V8_MOBILE_540_RELEASE__':JSON.stringify(v8[540])},outfile:join(output,'preview.js')});
+await cp(join(output,'preview.js'),join(output,'preview-v8.js'));
 await buildVideoSelfies(output,ids);
 const hash=createHash('sha256');
 for(const name of shell)hash.update(await readFile(join(output,name)));

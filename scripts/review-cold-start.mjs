@@ -27,7 +27,7 @@ try{
        if(launched&&avatar)observer.disconnect();
      }).observe(document,{subtree:true,attributes:true,childList:true});
    },gender);
-   expect((await page.goto(url,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
+   expect((await page.goto(new URL('?video=0',url).href,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
    await expect(page.locator('main[data-call-screen=active]')).toBeVisible({timeout:Math.max(3000,limit)});
    await page.waitForFunction(()=>window.firstAvatarFrame,{},{timeout:20000});
    const [callMs,avatarMs]=await page.evaluate(()=>[window.firstUsableCall,window.firstAvatarFrame]);

@@ -1,6 +1,6 @@
 export function callOptions(search=''){
  const query=new URLSearchParams(search);
- return {language:query.get('lang')==='en'?'en':'uk',rocketbox:query.get('avatar')!=='old'};
+ return {language:['en','pl'].includes(query.get('lang'))?query.get('lang'):'uk',rocketbox:query.get('avatar')!=='old'};
 }
 export function rocketboxPath(gender){
  return 'avatars/'+(gender==='male'?'marko':'mira')+'-rb.glb';

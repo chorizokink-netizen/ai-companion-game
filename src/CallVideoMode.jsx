@@ -80,7 +80,7 @@ export function CallVideoSettings({open,lang,gender,onCompanion,onClose,children
 }
 
 export const callVideoInitTimeoutMs=12000;
-export function EmbeddedVideoCall({url,poster,lang,onFallback,onSettings,onFirstFrame,paused=false}){
+export function EmbeddedVideoCall({url,poster,lang,onFallback,onSettings,onFirstFrame,onAnswered,onLocked,onCompanions,minimal=false,paused=false}){
   const [ready,setReady]=useState(false),frame=useRef(null),finished=useRef(false),timer=useRef(null);
   const l=words(lang),pausedChild=useRef(false),shown=useRef(false);
   const fallback=()=>{
@@ -97,14 +97,17 @@ export function EmbeddedVideoCall({url,poster,lang,onFallback,onSettings,onFirst
         clearTimeout(timer.current);setReady(true);
         // Keep a QR code out of requests, persistent storage, and the iframe
         // URL. The child stages it and connects only after menu confirmation.
-        const token=location.hash.match(/^#neural=([A-Za-z0-9_-]{24,1536})$/)?.[1];
+        const token=!minimal&&location.hash.match(/^#neural=([A-Za-z0-9_-]{24,1536})$/)?.[1];
         if(token){
           history.replaceState(history.state,'',location.pathname+location.search);
           frame.current?.contentWindow?.postMessage({type:'tykho:video-pair-code',code:token},url.origin);
         }
       }
       else if(type==='first-frame'&&!shown.current){shown.current=true;onFirstFrame?.();}
-      else if(type==='settings')onSettings();
+      else if(type==='settings'&&!minimal)onSettings();
+      else if(type==='answered'&&minimal)onAnswered?.();
+      else if(type==='locked'&&minimal)onLocked?.();
+      else if(type==='companions'&&minimal)onCompanions?.();
       else if(type==='fallback')fallback();
     };
     const iframe=frame.current;
@@ -114,7 +117,7 @@ export function EmbeddedVideoCall({url,poster,lang,onFallback,onSettings,onFirst
       clearTimeout(timer.current);window.removeEventListener('message',receive);
       if(!finished.current)releaseEmbeddedVideo(iframe,url.origin);
     };
-  },[url.href,onFallback,onSettings,onFirstFrame]);
+  },[url.href,onFallback,onSettings,onFirstFrame,onAnswered,onLocked,onCompanions,minimal]);
   useEffect(()=>{
     // This typed control message stays on the exact same-origin nested page;
     // audio/transcripts are never posted by the React parent.
@@ -127,7 +130,7 @@ export function EmbeddedVideoCall({url,poster,lang,onFallback,onSettings,onFirst
     <iframe ref={frame} data-call-video-frame title={l.title} src={url.href} referrerPolicy="no-referrer" tabIndex={ready?0:-1}
       allow="microphone 'self'; autoplay 'self'; camera 'none'; geolocation 'none'" onError={fallback}/>
     {!ready&&<div className="embedded-video-loading" role="status">
-      <img src={poster} alt=""/><span>{l.loading}</span>
+      <img src={poster} alt=""/>{!minimal&&<span>{l.loading}</span>}
     </div>}
   </main>;
 }

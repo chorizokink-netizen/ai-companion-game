@@ -15,3 +15,12 @@
 .embedded-video-loading img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
 .embedded-video-loading span{position:relative;margin:0 8px max(16px,env(safe-area-inset-bottom,0px));border-radius:16px;padding:8px 14px;background:#131f1b;color:#fbf4e7;text-align:center}
 .call-video-handheld-option{display:flex;align-items:center;gap:8px;min-height:44px;margin:2px 0 4px}
+.real-call-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.real-call-choices button{min-width:0}
+.real-call-choices img{height:min(24svh,200px);object-fit:cover;object-position:center 36%}
+.real-call-choices button span{padding-inline:7px;gap:4px}
+.real-call-choices svg{display:none}
+.incoming-call--real .incoming-header,.incoming-call--real .incoming-progress,.incoming-call--real .incoming-actions>p,.incoming-call--real .incoming-buttons button>span+span{display:none}
+.real-call-reserve-controls,.real-call-reserve-ended{position:absolute;z-index:5;bottom:max(22px,calc(env(safe-area-inset-bottom) + 10px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px}
+.real-call-reserve-controls button{border:0;border-radius:50%;width:46px;height:46px;background:#1a2224bf;color:white;display:grid;place-items:center;box-shadow:0 2px 14px #0007}
+.real-call-reserve-controls button+button{width:62px;height:62px;background:#c32735}

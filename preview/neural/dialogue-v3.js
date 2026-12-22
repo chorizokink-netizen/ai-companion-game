@@ -3,7 +3,7 @@ import {brainMemorySlot,brainMemoryPreference,readBrainFacts,rememberBrainFacts}
 import {localNameSlot} from '../../src/ai/local-dialog.js';
 import {browserCallFact,recallCallFact} from '../../shared/call-life.mjs';
 import {nightOpening} from '../../src/night-call.js';
-import {safetyFor,safetyRegion} from '../../src/ai/companion.js';
+import {demoReply,defaultMemory,safetyFor,safetyRegion} from '../../src/ai/companion.js';
 import {dialogueIntent} from '../../server/dialogue-copy.mjs';
 
 const previewPrefix='tykho-preview:dialogue:';
@@ -14,8 +14,24 @@ const storage=(prefix)=>({
 });
 const localPreference='tykho:call-memory-browser';
 function loadFact(state,key){try{return JSON.parse(state.getItem(key)??'null');}catch{return null;}}
-export function previewDialogue(portrait,{game=false}={}){
+export function previewDialogue(portrait,{game=false,language='uk'}={}){
   const gender=portrait.startsWith('marko')?'male':'female';
+  if(language!=='uk'){
+    let memory=defaultMemory(),previous='',turn=0;
+    const label=gender==='male'?'Marko':'Mira';
+    const intro=language==='pl'?`Cześć, tu ${label}. Jak ci minął dzień?`:`Hi, it’s ${label}. How was your day?`;
+    const region=()=>safetyRegion('auto',globalThis.navigator?.languages);
+    const check=text=>safetyFor(text,language,region());
+    return {gender,enabled:()=>false,setMemory(){},clear(){memory=defaultMemory();},check,
+      greeting:()=>({text:intro,intent:'greeting'}),
+      reply(text){
+        const blocked=check(text);
+        if(blocked)return {text:blocked.reply,blocked:blocked.type};
+        const result=demoReply(text,memory,'together','conversation',turn++,language,previous,region(),gender);
+        memory=result.memory??memory;previous=result.reply;
+        return {text:result.reply,intent:dialogueIntent(text),reaction:result.reaction};
+      }};
+  }
   const state=storage(game?'':previewPrefix);
   const factSlot=game?'tykho:call-memory-fact':'last-event';
   const browser=()=>!game||state.getItem(localPreference)!=='off';

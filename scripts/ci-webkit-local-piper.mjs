@@ -49,7 +49,7 @@ try{
         if(old)speech.speak=(utterance)=>{if(utterance.volume!==0)window.legacyAudible++;return old(utterance)};
       });
       const b=name=>page.getByRole('button',{name,exact:true});
-      await page.goto(site);
+      await page.goto(new URL('?video=0',site).href);
       await b('Мені є 18').click();
       await page.getByRole('heading',{name:'Обери співрозмовника'}).waitFor();
 
