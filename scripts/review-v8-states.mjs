@@ -71,17 +71,17 @@ try{
    await expect(call).toHaveAttribute('data-portrait',id);
    const poster=frame.locator('#poster');
    const expectedPoster='/video-mode/portraits-v8/'+id+'.webp';
-   await expect(poster).toHaveAttribute('src',new RegExp(expectedPoster.replace('.webp','\\.webp')+'$'),{timeout:15000});
    const readPoster=()=>poster.evaluate(el=>({src:el.currentSrc||el.src,width:el.naturalWidth,height:el.naturalHeight,complete:el.complete}));
    let posterData;
    try{
+   await expect(poster).toHaveAttribute('src',new RegExp(expectedPoster.replace('.webp','\\.webp')+'$'),{timeout:15000});
     await expect.poll(async()=>{posterData=await readPoster();return posterData;},{
      timeout:15000,message:'The incoming call must show the exact decoded 540×960 V8 portrait',
     }).toMatchObject({width:540,height:960,complete:true});
     strict(new URL(posterData.src).pathname.endsWith(expectedPoster));
    }catch(error){
     await shot('failed-'+id+'-incoming').catch(()=>{});
-    await writeFile(resolve(out,profile+'-'+id+'-incoming-failure.json'),JSON.stringify({poster:posterData,failed,errors},null,2));
+    await writeFile(resolve(out,profile+'-'+id+'-incoming-failure.json'),JSON.stringify({poster:posterData,failed,errors,host:await page.url(),frames:page.frames().map(f=>f.url())},null,2));
     throw error;
    }
    if(idx===0)await shot('01-incoming');

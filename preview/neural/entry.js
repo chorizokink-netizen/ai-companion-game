@@ -1,5 +1,6 @@
 import {videoDeviceScreen,videoMediaReleases} from './mobile-media-release.mjs';
 import {prefetchToCache} from './prefetch-to-cache.mjs';
+import {mediaAbortSignal} from './media-abort-signal.mjs';
 import {createWasmAacDecoder} from './wasm-mp4-audio.mjs';
 import {loadNeuralManifest,neuralPackRevision} from '../../src/ai/neural-pack-v1.js';
 import {createNeuralPackPlayer} from '../../src/ai/neural-pack-player.js';
@@ -163,8 +164,7 @@ function setScreen(screen){
 }
 const cache=()=>globalThis.caches?.open(storageKey).catch(()=>null);
 function mediaFetch(url,signal,persistentCache=false){
-  const timeout=AbortSignal.timeout(6000);
-  return fetch(url,{cache:persistentCache?'no-store':'default',credentials:'same-origin',redirect:'error',signal:signal?AbortSignal.any([signal,timeout]):timeout});
+  return fetch(url,{cache:persistentCache?'no-store':'default',credentials:'same-origin',redirect:'error',signal:mediaAbortSignal(signal,6000)});
 }
 async function validatedMedia(r,{type,bytes,hash}){
   if(r.status!==200)throw Error('Missing media');
@@ -197,9 +197,8 @@ async function readSelfieBytes(file,signal){
   const fromNetwork=!response;
   if(fromNetwork){
     if(navigator.onLine===false)return null;
-    const timeout=AbortSignal.timeout(6000);
     response=await fetch(url,{credentials:'same-origin',redirect:'error',
-      signal:signal?AbortSignal.any([signal,timeout]):timeout});
+      signal:mediaAbortSignal(signal,6000)});
   }
   if(response.status!==200||response.headers.get('content-type')?.split(';',1)[0]!=='image/jpeg')return null;
   const length=Number(response.headers.get('content-length'));
@@ -426,7 +425,7 @@ function setMute(muted){
 }
 async function localSay(s,phrase,{boundedStart=false}={}){
   const gate=boundedStart?recordedStart(s.abort.signal):null;
-  const signal=gate?.signal??(phrase.revision==='v3'&&!phrase.mobile?AbortSignal.any([s.abort.signal,AbortSignal.timeout(1800)]):undefined);
+  const signal=gate?.signal??(phrase.revision==='v3'&&!phrase.mobile?mediaAbortSignal(s.abort.signal,1800):undefined);
   let clip,audio,voice,started=false;
   try{
     const pair=Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
