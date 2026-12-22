@@ -1,0 +1,347 @@
+{
+  "base": "3717f1d74968f2ea45d15e5808118acf8637e97a",
+  "clips": [
+    {
+      "id": "mira-1",
+      "scene": "window",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "mira-1-window.mp4",
+      "sheet": "mira-1-window.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Sheer curtain, white window sill and potted plant; courtyard held through the same window.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/mira-1.png",
+      "source_sha256": "6a3caadac220f93859087faeaa827628bc2d3909cc638cd5200db7b8100e0c4c",
+      "video_sha256": "cd1f6c3463753cb39eeeecc3db6f9d89dd6a180286ca36ff16e7ab04f63b6dc3"
+    },
+    {
+      "id": "mira-1",
+      "scene": "kitchen",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "mira-1-kitchen.mp4",
+      "sheet": "mira-1-kitchen.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Gray wall and paper-covered pale-wood dining table from the portrait, with a cup.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/mira-1.png",
+      "source_sha256": "6a3caadac220f93859087faeaa827628bc2d3909cc638cd5200db7b8100e0c4c",
+      "video_sha256": "65e6d1703d3f2eabfaf9d4901284d121437aeef596eabf0f30e57dc752231286"
+    },
+    {
+      "id": "mira-1",
+      "scene": "shelf",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "mira-1-shelf.mp4",
+      "sheet": "mira-1-shelf.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Paper stack and dark seating remain behind the foreground tabletop with notebooks, keys, and a small plant.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/mira-1.png",
+      "source_sha256": "6a3caadac220f93859087faeaa827628bc2d3909cc638cd5200db7b8100e0c4c",
+      "video_sha256": "1de1672f9f83bc60919a79985385d4c19721a82a98c36236205813d4f5488e57"
+    },
+    {
+      "id": "mira-2",
+      "scene": "window",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "mira-2-window.mp4",
+      "sheet": "mira-2-window.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Trailing plant, stainless sink, wood counter and white-framed window with a courtyard.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/mira-2.png",
+      "source_sha256": "cddc3786e3098c03e16ef128b6434af43abfaab6fcc502fb8d29aa87d314f993",
+      "video_sha256": "cf859861b2503d2ead0c8c4a9997ad42e0bbb2ec26d1eb615ace5a2171070904"
+    },
+    {
+      "id": "mira-2",
+      "scene": "kitchen",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "mira-2-kitchen.mp4",
+      "sheet": "mira-2-kitchen.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Wood counter and shelves continue into the adjoining table-and-cup nook.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/mira-2.png",
+      "source_sha256": "cddc3786e3098c03e16ef128b6434af43abfaab6fcc502fb8d29aa87d314f993",
+      "video_sha256": "86a81ae972be849e055b1c9fe51091c33f60d42bd36383fa63f8f473d640fe2e"
+    },
+    {
+      "id": "mira-2",
+      "scene": "shelf",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "mira-2-shelf.mp4",
+      "sheet": "mira-2-shelf.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Kitchen worktop and existing shelves with household items; sink and trailing plant remain visible.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/mira-2.png",
+      "source_sha256": "cddc3786e3098c03e16ef128b6434af43abfaab6fcc502fb8d29aa87d314f993",
+      "video_sha256": "0a3308cf06723c716aebbd0b4e455de822341d278e264f10623b65e0cbe00bba"
+    },
+    {
+      "id": "mira-3",
+      "scene": "window",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "mira-3-window.mp4",
+      "sheet": "mira-3-window.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Patterned curtain, multi-pane window and green foliage; courtyard through the window.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/mira-3.png",
+      "source_sha256": "42ab9c86139ed0c51a32beea112b04f0bf4356cd1a42d44f8c17775578aa6034",
+      "video_sha256": "55ea4fea752e373e8c34ecc322b6e0b2df264b05f0132ec67c7cf117345c4520"
+    },
+    {
+      "id": "mira-3",
+      "scene": "kitchen",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "mira-3-kitchen.mp4",
+      "sheet": "mira-3-kitchen.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "The same shelf and cushions stay at the living-room edge; the turn reveals the kitchen cabinets, kettle and cup on the table.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/mira-3.png",
+      "source_sha256": "42ab9c86139ed0c51a32beea112b04f0bf4356cd1a42d44f8c17775578aa6034",
+      "video_sha256": "f61dd2ea177228d09a2b58c65dc6df513f230b2b3c6d430cd6e4c1d64b2496eb"
+    },
+    {
+      "id": "mira-3",
+      "scene": "shelf",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "mira-3-shelf.mp4",
+      "sheet": "mira-3-shelf.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Wall shelf, trailing plant, books and dark blue cushion; the view extends to small wooden surfaces.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/mira-3.png",
+      "source_sha256": "42ab9c86139ed0c51a32beea112b04f0bf4356cd1a42d44f8c17775578aa6034",
+      "video_sha256": "05ee83c6023fd0e8c96abd4237d0de668e91c8209995b85ca445dcc9e0a9a00d"
+    },
+    {
+      "id": "marko-1",
+      "scene": "window",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "marko-1-window.mp4",
+      "sheet": "marko-1-window.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Wood casing, patterned sheer curtain and broad-leaf plant; courtyard through the window.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/marko-1.png",
+      "source_sha256": "b87c9178828a858b0b9bbd19f0c2147e24bbe746f40aff6b3c455e797a3930e5",
+      "video_sha256": "0756ad4f5cc3609d1be340f02e2a00a9b8c31ff9c9020e23a8f9cf161b37cec6"
+    },
+    {
+      "id": "marko-1",
+      "scene": "kitchen",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "marko-1-kitchen.mp4",
+      "sheet": "marko-1-kitchen.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Gray seating and wood bookcase anchor a small adjoining dining table and cup.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/marko-1.png",
+      "source_sha256": "b87c9178828a858b0b9bbd19f0c2147e24bbe746f40aff6b3c455e797a3930e5",
+      "video_sha256": "53a5b30173c89f8492cb6c39d945ecbc0c193c7fca8431f3a60a60bc2e863af1"
+    },
+    {
+      "id": "marko-1",
+      "scene": "shelf",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "marko-1-shelf.mp4",
+      "sheet": "marko-1-shelf.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Wood shelf, trailing plant and gray sofa remain identifiable during the hold.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/marko-1.png",
+      "source_sha256": "b87c9178828a858b0b9bbd19f0c2147e24bbe746f40aff6b3c455e797a3930e5",
+      "video_sha256": "b92c7c36038e28838b5b16dc9a87835e34f20273a8e890bd82838bd05580252c"
+    },
+    {
+      "id": "marko-2",
+      "scene": "window",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "marko-2-window.mp4",
+      "sheet": "marko-2-window.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "White-framed window and sill pots lead to view over a leafy courtyard.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/marko-2.png",
+      "source_sha256": "08f6fca4a351f1a9a38ad2bc707be29900406bd68d9f20eaa744933ba4aee5ca",
+      "video_sha256": "69f04825b5bf7a71fb8551c2a1b8e56971cf146064ad8f6d5a9b26287179ba25"
+    },
+    {
+      "id": "marko-2",
+      "scene": "kitchen",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "marko-2-kitchen.mp4",
+      "sheet": "marko-2-kitchen.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "White cabinets and appliances remain the geographic anchor for the table and cup.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/marko-2.png",
+      "source_sha256": "08f6fca4a351f1a9a38ad2bc707be29900406bd68d9f20eaa744933ba4aee5ca",
+      "video_sha256": "1e913822e341bf881c51db4229ddea6b1940e699fabf8f2567cbbe376b5d915a"
+    },
+    {
+      "id": "marko-2",
+      "scene": "shelf",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "marko-2-shelf.mp4",
+      "sheet": "marko-2-shelf.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Same cabinets and stove, with a low table, keys and a small wall shelf.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/marko-2.png",
+      "source_sha256": "08f6fca4a351f1a9a38ad2bc707be29900406bd68d9f20eaa744933ba4aee5ca",
+      "video_sha256": "4b11354e7d9086d29d7e37727c4540062bbd67ca56f35c4a7898007952ce4afb"
+    },
+    {
+      "id": "marko-3",
+      "scene": "window",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "marko-3-window.mp4",
+      "sheet": "marko-3-window.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Window beside pale curtain and armchair; settled frame looks down into the courtyard.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/marko-3.png",
+      "source_sha256": "d79f04d3e0a8510b0720d0f9c5f8b8f44320c405589afe026bbb20e37453a7a6",
+      "video_sha256": "46395ca2c70653ce2e1691b9c48248c1148e57fb0674132aea6e9a68ca65b306"
+    },
+    {
+      "id": "marko-3",
+      "scene": "kitchen",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "marko-3-kitchen.mp4",
+      "sheet": "marko-3-kitchen.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Trailing plants and room wall anchor the table, cup and the adjoining kitchen counter.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/marko-3.png",
+      "source_sha256": "d79f04d3e0a8510b0720d0f9c5f8b8f44320c405589afe026bbb20e37453a7a6",
+      "video_sha256": "8b4e94491b60c3c31ccd8c78a2b7e746363f9217be70881a35ac2eea66acaf46"
+    },
+    {
+      "id": "marko-3",
+      "scene": "shelf",
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_fps": "24/1",
+      "seconds": 7.04,
+      "seconds_source": 7.041667,
+      "file": "marko-3-shelf.mp4",
+      "sheet": "marko-3-shelf.webp",
+      "silent": true,
+      "export_fps": 25,
+      "landmark": "Portrait's plant stand, pale wall and mustard throw; shelves and lower household items held in view.",
+      "portrait_source": "status/review/neural-v8-bases/portraits/marko-3.png",
+      "source_sha256": "d79f04d3e0a8510b0720d0f9c5f8b8f44320c405589afe026bbb20e37453a7a6",
+      "video_sha256": "6970817fcc1fb663ef863f0350c29d9b62823ef6611af8d30328762661a3bdf8"
+    }
+  ]
+}
