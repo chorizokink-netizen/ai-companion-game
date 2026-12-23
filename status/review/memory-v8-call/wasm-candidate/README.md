@@ -1,0 +1,8 @@
+# Controlled decoder candidate (not a release)
+The previous native-range gate exceeded 30 MB in both device profiles. This alternate route uses the existing FFmpeg 8.1.3 LGPL WebAssembly decoder, one reusable I420 arena, three reused planar textures and explicit clip_close. Original H.264 V8 1080×1920 media bytes and source hashes remain unchanged; no scaling or re-encoding. The exact allowed coded pixel ceiling includes H.264's 1088×1920 padding; decoded dimensions must be 1080×1920. WASM maximum memory stays 33,554,432 bytes.
+
+Local build: pinned Emscripten 4.0.20, existing project build-packed.sh and pinned upstream FFmpeg archive. New wasm SHA-256 f4c2c16566984067c5f8ee35b47760db459c2ff91ce6c6cb00464aa2864087c7, module SHA-256 0b863795616a6a3c12c224519bee7f6a4570915b92a38bc4d440ac091222ee9e.
+
+[Node I420 proof](node-i420-proof.jsonl): 6 repeated cycles of original Mira1 listen (220 frames) and night-smile (85 frames), all 1,830 decoded frames exactly matched native FFmpeg's SHA-256 over YUV420P at 1080×1920. WASM heap stayed 20,185,088 B after first clip. This is a local decoder unit proof, NOT browser memory, UI timing or release validation.
+
+The separate CI diagnostic requires genuine canvas frames, no native fallback, at least 20 rendered frames/s, 1200 seconds for acceptance, max two slots, zero video URLs, native cache clean and canvas zero dimensions after hangup, and PSS growth at most 30,000,000 bytes. A 60-second preflight is only a readiness check; not a pass. Existing native gate unchanged by default. Both fixture arms use silent V8 media with synthetic speech, not a fully voiced production release. The diagnostic does not change the default production media choice or main.

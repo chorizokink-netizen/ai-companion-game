@@ -5,6 +5,7 @@ import {mkdir,readFile,writeFile,cp} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 
 const [tree,outArg]=process.argv.slice(2);
+const useWasm=process.env.V8_WASM_CANDIDATE==='1';
 if(!tree||!outArg)throw Error('Usage: build-memory-v8-call.mjs <application checkout> <isolated output>');
 const src=resolve(tree), root=resolve(outArg), source=resolve('status/review/neural-v8-clips');
 const portrait='mira-1', media='media-v8-1080-0000000000000000/';
@@ -47,7 +48,7 @@ await build({entryPoints:[join(src,'preview/neural/entry.js')],bundle:true,forma
      `const mediaChoices=game.real?[{release:${JSON.stringify(release)},variant:'native-1080',grade:true}]:baseMediaChoices; const compact=wantsCompact&&mediaChoices.length>0;`);
    // The existing FFmpeg core explicitly rejects 1920 lines, so use the
    // app's own native single-video backend in both comparison arms.
-   text=replace(text,'const decoded=compact&&!game.fallback3D&&typeof WebAssembly===\'object\';','const decoded=false;');
+   text=replace(text,'const decoded=compact&&!game.fallback3D&&typeof WebAssembly===\'object\';',useWasm?'const decoded=true;':'const decoded=false;');
    return {contents:text,loader:'js'};
   });
   b.onLoad({filter:/src\/ai\/neural-single-player\.mjs$/},async args=>{
@@ -72,6 +73,9 @@ const styles=await Promise.all(['preview/neural/preview.css','preview/neural/han
 await writeFile(join(root,'preview.css'),styles.join('\n'));
 await sharp(resolve('status/review/neural-v8-bases/portraits/mira-1.png')).resize(540,960).webp({quality:86}).toFile(join(root,'portraits-v8',portrait+'.webp'));
 const shell=['v8.html','preview.js','preview.css','portraits-v8/mira-1.webp'];
+if(useWasm)for(const file of ['h264-packed-core.mjs','h264-packed-core.wasm']){
+ await cp(join(src,'preview/neural/ffmpeg-wasm/runtime',file),join(root,file));shell.push(file);
+}
 const key=createHash('sha256');for(const p of shell)key.update(await readFile(join(root,p)));
 await writeFile(join(root,'offline.js'),(await readFile(join(src,'preview/neural/offline-template.js'),'utf8')).replace('__BUILD__',key.digest('hex').slice(0,16)).replace('__SHELL__',JSON.stringify(shell)));
 await writeFile(join(root,'index.html'),'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}iframe{display:block;width:100vw;height:100dvh;border:0}</style><iframe src="./v8.html?game=1&real=1&face=mira-1" allow="autoplay;microphone"></iframe>');

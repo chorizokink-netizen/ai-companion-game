@@ -23,7 +23,7 @@ export function openCore(){
 // consumed directly from a bounded arena and never stored as a VideoFrame.
 export function createStreamingWasmPlayer(canvas,{onFrame,onEmpty,timeoutMs=2200,loadCore=openCore}={}){
  let active=null,renderer=null,core=null,input=0;
- const warmTracks=new WeakMap(),packedCap=1280*1280*3/2;
+ const warmTracks=new WeakMap(),packedCap=1080*1920*3/2;
  let packedOutput=0,total=0;
  // Load the shared decoder during the incoming call; failures leave native video available.
  void loadCore().catch(()=>{});

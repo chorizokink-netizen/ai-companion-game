@@ -1,0 +1,13 @@
+{"cycle":0,"path":"testclips/listen.mp4","sourceSha256":"ad1c7a84ee43351705b5f154bf01c4e4fc94e4b200a5859447e8aaa907ad9e67","frames":220,"heap":20185088,"rss":81190912}
+{"cycle":0,"path":"testclips/night-smile.mp4","sourceSha256":"72c2d44e8f98ffe12e40de81dfb95239bda9b987b63f438549f599e3d11f1865","frames":85,"heap":20185088,"rss":75042816}
+{"cycle":1,"path":"testclips/listen.mp4","sourceSha256":"ad1c7a84ee43351705b5f154bf01c4e4fc94e4b200a5859447e8aaa907ad9e67","frames":220,"heap":20185088,"rss":75173888}
+{"cycle":1,"path":"testclips/night-smile.mp4","sourceSha256":"72c2d44e8f98ffe12e40de81dfb95239bda9b987b63f438549f599e3d11f1865","frames":85,"heap":20185088,"rss":75304960}
+{"cycle":2,"path":"testclips/listen.mp4","sourceSha256":"ad1c7a84ee43351705b5f154bf01c4e4fc94e4b200a5859447e8aaa907ad9e67","frames":220,"heap":20185088,"rss":75436032}
+{"cycle":2,"path":"testclips/night-smile.mp4","sourceSha256":"72c2d44e8f98ffe12e40de81dfb95239bda9b987b63f438549f599e3d11f1865","frames":85,"heap":20185088,"rss":75567104}
+{"cycle":3,"path":"testclips/listen.mp4","sourceSha256":"ad1c7a84ee43351705b5f154bf01c4e4fc94e4b200a5859447e8aaa907ad9e67","frames":220,"heap":20185088,"rss":75698176}
+{"cycle":3,"path":"testclips/night-smile.mp4","sourceSha256":"72c2d44e8f98ffe12e40de81dfb95239bda9b987b63f438549f599e3d11f1865","frames":85,"heap":20185088,"rss":75829248}
+{"cycle":4,"path":"testclips/listen.mp4","sourceSha256":"ad1c7a84ee43351705b5f154bf01c4e4fc94e4b200a5859447e8aaa907ad9e67","frames":220,"heap":20185088,"rss":76615680}
+{"cycle":4,"path":"testclips/night-smile.mp4","sourceSha256":"72c2d44e8f98ffe12e40de81dfb95239bda9b987b63f438549f599e3d11f1865","frames":85,"heap":20185088,"rss":76877824}
+{"cycle":5,"path":"testclips/listen.mp4","sourceSha256":"ad1c7a84ee43351705b5f154bf01c4e4fc94e4b200a5859447e8aaa907ad9e67","frames":220,"heap":20185088,"rss":76877824}
+{"cycle":5,"path":"testclips/night-smile.mp4","sourceSha256":"72c2d44e8f98ffe12e40de81dfb95239bda9b987b63f438549f599e3d11f1865","frames":85,"heap":20185088,"rss":78712832}
+{"durationMs":23801.130626000002,"before":{"rss":54337536,"heapTotal":12644352,"heapUsed":9259592,"external":32500092,"arrayBuffers":11630589},"after":{"rss":78712832,"heapTotal":10547200,"heapUsed":9099464,"external":29177017,"arrayBuffers":4899602},"heap":20185088}

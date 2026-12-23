@@ -1,0 +1,97 @@
+name: V8 bounded WASM diagnostic
+on:
+  push:
+    branches: [memory-v8-wasm]
+permissions:
+  contents: read
+concurrency:
+  group: memory-v8-wasm-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    container:
+      image: node:24-trixie
+      options: --shm-size=1g
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        device: ['iPhone 13', 'iPhone SE']
+        include:
+          - device: 'iPhone 13'
+            label: iphone13
+          - device: 'iPhone SE'
+            label: iphone-se
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      V8_WASM_CANDIDATE: '1'
+      V8_SOAK_SECONDS: '60'
+      DEVICE: ${{ matrix.device }}
+      REPORT: status/review/memory-v8-call/wasm-smoke-${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: node --test preview/neural/clip-window.test.mjs preview/neural/native-range-source.test.mjs src/ai/neural-single-player.test.mjs
+      - run: |
+          npx playwright install --with-deps webkit
+          apt-get install -y --no-install-recommends gstreamer1.0-libav gstreamer1.0-gl ffmpeg
+      - name: Verify the original 1080p Mira frames in the 32 MiB WASM decoder
+        run: node scripts/probe-memory-v8-wasm.mjs status/review/neural-v8-clips/clips/mira-1/listen.mp4 status/review/neural-v8-clips/clips/mira-1/night-smile.mp4
+      - run: node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/wasm"
+      - name: 60-second readiness check, never a 20-minute acceptance result
+        run: node scripts/review-memory-v8-call.mjs "$RUNNER_TEMP/wasm" "$DEVICE" "$REPORT" after
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wasm-smoke-${{ matrix.label }}
+          path: ${{ env.REPORT }}
+          if-no-files-found: warn
+  gate:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    container:
+      image: node:24-trixie
+      options: --shm-size=1g
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [gate, profile]
+        device: ['iPhone 13', 'iPhone SE']
+        include:
+          - device: 'iPhone 13'
+            label: iphone13
+          - device: 'iPhone SE'
+            label: iphone-se
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      V8_WASM_CANDIDATE: '1'
+      V8_PROFILING: ${{ matrix.mode == 'profile' && '1' || '0' }}
+      DEVICE: ${{ matrix.device }}
+      REPORT: status/review/memory-v8-call/wasm-${{ matrix.mode }}-${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: |
+          npx playwright install --with-deps webkit
+          apt-get install -y --no-install-recommends gstreamer1.0-libav gstreamer1.0-gl
+      - run: node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/wasm"
+      - name: Full 1,200-second gate; no native fallback, near-real-time frames, 30 MB
+        run: node scripts/review-memory-v8-call.mjs "$RUNNER_TEMP/wasm" "$DEVICE" "$REPORT" after
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wasm-${{ matrix.mode }}-${{ matrix.label }}
+          path: ${{ env.REPORT }}
+          if-no-files-found: warn
