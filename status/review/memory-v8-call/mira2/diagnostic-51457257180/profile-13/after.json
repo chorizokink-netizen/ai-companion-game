@@ -1,0 +1,80 @@
+{
+  "decoder": {
+    "h264": "probably",
+    "mediaEvents": []
+  },
+  "networkFailures": [],
+  "cgroupMemoryEvents": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+  "device": "iPhone 13",
+  "arm": "after",
+  "physicalDevice": false,
+  "browser": "26.0",
+  "fixture": "Authentic Mira 2 1080×1920 V8 silent states; native and WASM share one-slot lifecycle. Deterministic API transcripts and system-voice callbacks; no real microphone or recorded V8 speech claim.",
+  "seconds": 1200,
+  "acceptanceRun": true,
+  "limit": 30000000,
+  "turns": 100,
+  "useWasm": true,
+  "renderedFrames": 23886,
+  "maxLiveUrls": 0,
+  "maxVideo": 0,
+  "maxSlots": 1,
+  "transports": [
+    "wasm-i420"
+  ],
+  "observed": [
+    "listen",
+    "smile",
+    "empathy"
+  ],
+  "hits": {
+    "/media-v8-1080/neural-packs/v8/mira-2/state-listen.mp4": 76,
+    "/media-v8-1080/neural-packs/v8/mira-2/state-smile.mp4": 50,
+    "/media-v8-1080/neural-packs/v8/mira-2/state-empathy.mp4": 25
+  },
+  "appErrors": [],
+  "crash": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Rendered throughput below 20 frames/s",
+  "memoryDeltaBytes": -80715776,
+  "sampleCount": 237,
+  "peakBytes": 818333696,
+  "baselineBytes": 793851904,
+  "checkpoints": [
+    {
+      "t": 0,
+      "bytes": 793851904,
+      "frames": 14,
+      "slots": 1,
+      "w": 1080,
+      "h": 1920,
+      "transport": "wasm-i420"
+    },
+    {
+      "t": 301.9821965969999,
+      "bytes": 709318656,
+      "frames": 6055,
+      "slots": 1,
+      "w": 1080,
+      "h": 1920,
+      "transport": "wasm-i420"
+    },
+    {
+      "t": 602.011486971,
+      "bytes": 710420480,
+      "frames": 11998,
+      "slots": 1,
+      "w": 1080,
+      "h": 1920,
+      "transport": "wasm-i420"
+    },
+    {
+      "t": 1200.0619546950002,
+      "bytes": 713136128,
+      "frames": 23905,
+      "slots": 1,
+      "w": 1080,
+      "h": 1920,
+      "transport": "wasm-i420"
+    }
+  ]
+}
