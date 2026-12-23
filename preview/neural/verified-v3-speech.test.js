@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {verifiedV3Meta,readVerifiedV3Speech,verifiedV3Clip} from './verified-v3-speech.js';
 
-const h='a'.repeat(64), a='b'.repeat(64), id='mira-1';
+const h='a'.repeat(64), a='b'.repeat(64), id='mira-2';
 const base='https://app.test/game/video-mode/';
 const release={path:'media-r6-v3-0123456789abcdef/',portraits:{[id]:{bytes:500,sha256:h}}};
 const manifest=()=>({schema:1,portrait:id,rows:Array.from({length:53},(_,i)=>['line-'+i,'line-'+i+'.mp4',2800,h,3500,a])});

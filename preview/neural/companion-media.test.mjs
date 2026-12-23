@@ -10,10 +10,11 @@ test('legacy Marko embed is mapped before a call or poster request',()=>{
  const host={location,parent,localStorage:{getItem:key=>key==='tykho:age'?'true':null}};
  const game=embeddedGame(host);
  assert.equal(game.authorized,true);
- assert.equal(game.face,MARKO_ENABLED?'marko-3':'mira-1');
+ assert.equal(game.face,MARKO_ENABLED?'marko-3':'mira-2');
  assert.equal(game.fallback3D,false);
  location.searchParams.set('face','mira-2');
  assert.equal(embeddedGame(host).face,'mira-2');
+ for(const id of ['mira-1','mira-3']){location.searchParams.set('face',id);assert.equal(embeddedGame(host).face,'mira-2');}
  location.searchParams.set('face','unknown');
  assert.equal(embeddedGame(host).face,null);
 });
@@ -22,5 +23,5 @@ test('direct, encoded, and cached companion asset URLs use the same release poli
  for(const mask of ['marko-3','%6D%61rko-3','male']){
    assert.equal(disabledCompanionMedia('https://game.test/video-mode/'+mask+'/manifest.json'),!MARKO_ENABLED);
  }
- assert.equal(disabledCompanionMedia('https://game.test/video-mode/mira-3/manifest.json'),false);
+ assert.equal(disabledCompanionMedia('https://game.test/video-mode/mira-3/manifest.json'),true);
 });

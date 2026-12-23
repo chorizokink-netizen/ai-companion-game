@@ -2,6 +2,7 @@ import {mobileWebKit,qualityVoiceEnabled,setQualityVoice} from './ai/web-voice-p
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {X} from 'lucide-react';
 import {videoFaces,callVideoMessage,callVideoStorage,releaseEmbeddedVideo,syncVideoPause} from './call-video-mode.js';
+import {SINGLE_MIRA_PORTRAIT} from '../shared/companions.mjs';
 import {enabledCompanionSexes} from './shell-companion.js';
 import {readCallOutput,saveCallOutput} from './call-experience.js';
 import {readVideoHandheld,saveVideoHandheld} from './call-video-handheld.js';
@@ -21,16 +22,16 @@ export function CallVideoOptions({lang,prefs,enabled,gender,blocked,onMode,onFac
   const missing=enabled&&!prefs.faces[gender];
   return <fieldset className="call-video-options" data-call-video-options>
     <legend>{l.mode}</legend>
-    <div className="call-video-toggle">
+    {!SINGLE_MIRA_PORTRAIT&&<div className="call-video-toggle">
       <button type="button" aria-pressed={!enabled} data-call-video-option="3d" onClick={()=>onMode(false)}>3D</button>
       <button type="button" aria-pressed={enabled} data-call-video-option="video" onClick={()=>onMode(true)}>{l.video}</button>
-    </div>
-    <div className="call-video-faces">
+    </div>}
+    {!SINGLE_MIRA_PORTRAIT&&<div className="call-video-faces">
       {enabledCompanionSexes.map(sex=><label key={sex}>{l[sex]}<select data-call-video-face={sex} value={prefs.faces[sex]} onChange={event=>onFace(sex,event.target.value)}>
         <option value="">{l.choose}</option>
         {videoFaces[sex].map((face,index)=><option value={face} key={face}>{l[sex==='female'?'mira':'marko']} {index+1}</option>)}
       </select></label>)}
-    </div>
+    </div>}
     <label className="call-video-handheld-option">
       <input type="checkbox" data-call-video-handheld checked={handheld} onChange={event=>{
         const next=event.target.checked;saveVideoHandheld(storage,next);setHandheld(next);

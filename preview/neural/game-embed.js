@@ -1,4 +1,4 @@
-import {getEnabledPortraitIds} from '../../shared/companions.mjs';
+import {getEnabledPortraitIds,DEFAULT_MIRA_PORTRAIT} from '../../shared/companions.mjs';
 
 /** The public preview is standalone, even with query params, unless the
  * actual caller is a same-origin frame that has passed the game entry gate. */
@@ -12,7 +12,7 @@ export function embeddedGame(host=window){
   try{authorized=host.localStorage.getItem('tykho:age')==='true'&&host.localStorage.getItem('tykho:ageDenied')!=='true';}catch{}
   const requested=search.get('face');
   const known=/^(?:mira|marko)-[1-3]$/u.test(requested??'');
-  const face=known?(getEnabledPortraitIds([requested])[0]??'mira-1'):null;
+  const face=known?(getEnabledPortraitIds([requested])[0]??DEFAULT_MIRA_PORTRAIT):null;
   return {
     enabled:true,authorized,face,fallback3D:authorized&&search.get('fallback')==='3d',
     send(name){host.parent.postMessage({type:'tykho:video-'+name},host.location.origin);},

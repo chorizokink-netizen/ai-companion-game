@@ -23,7 +23,7 @@ try{
  page.on('pageerror',error=>errors.push(String(error)));
  page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())});
  const b=name=>page.getByRole('button',{name,exact:true});
- expect((await page.goto(url,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
+ expect((await page.goto(new URL("?video=0",url).href,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
  await b('Мені є 18').tap();
  await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
  await expect(b('Марко')).toHaveCount(MARKO_ENABLED?1:0);
@@ -72,7 +72,7 @@ try{
   });
   const errors=[];
   legacy.on('pageerror',error=>errors.push(String(error)));
-  expect((await legacy.goto(url,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
+  expect((await legacy.goto(new URL("?video=0",url).href,{waitUntil:'domcontentloaded'}))?.ok()).toBe(true);
   await legacy.getByRole('button',{name:'Мені є 18',exact:true}).tap();
   await legacy.getByRole('button',{name:'Міра',exact:true}).tap();
   await expect(legacy.locator('main[data-call-screen=active] .companion-canvas[data-avatar-ready=true] canvas')).toBeVisible({timeout:20000});

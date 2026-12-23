@@ -1,5 +1,5 @@
 import {warmMicClarification} from '../../shared/call-mic-clarification.mjs';
-import {getEnabledPortraitIds,MARKO_ENABLED} from '../../shared/companions.mjs';
+import {getEnabledPortraitIds,MARKO_ENABLED,SINGLE_MIRA_PORTRAIT} from '../../shared/companions.mjs';
 import {disabledCompanionMedia} from './companion-media.mjs';
 import {videoDeviceScreen,videoMediaReleases} from './mobile-media-release.mjs';
 import {prefetchToCache} from './prefetch-to-cache.mjs';
@@ -33,7 +33,7 @@ const $=id=>document.getElementById(id);
 const base=new URL('./',location.href);
 const ids=getEnabledPortraitIds(['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3']);
 const game=embeddedGame();
-const names=id=>(MARKO_ENABLED&&id.startsWith('marko')?'Марко':'Міра')+(game.enabled?'':' '+id.at(-1));
+const names=id=>(MARKO_ENABLED&&id.startsWith('marko')?'Марко':'Міра')+(game.enabled||SINGLE_MIRA_PORTRAIT?'':' '+id.at(-1));
 const poster=id=>new URL('portraits/'+id+'.webp',base).href;
 const storageKey='tykho-preview:neural-media-graded-r5:'+base.pathname;
 const mediaBase=new URL('./media-r5/',base);
@@ -77,7 +77,7 @@ document.addEventListener('click',primeVideoSpeech,{capture:true});
 document.addEventListener('keydown',primeVideoSpeech,{capture:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pairing').open){if(!$('say').hidden)composer(false);else menu(false);}}});
 
-if(!game.enabled&&location.hash.startsWith('#neural=')){
+if(!SINGLE_MIRA_PORTRAIT&&!game.enabled&&location.hash.startsWith('#neural=')){
   pair=parseNeuralPairing(location.hash);
   history.replaceState(history.state,'',location.pathname+location.search);
 }
@@ -439,6 +439,7 @@ async function localSay(s,phrase,{boundedStart=false}={}){
   }finally{gate?.stop();voice?.cancel();voice=null;audio=null;s.gain=null;s.audio.delete(phrase.url);}
 }
 async function startPeer(s){
+  if(SINGLE_MIRA_PORTRAIT)return;
   if(!pair||s.peer||s.connecting||session!==s)return;
   const selected=pair;
   s.connecting=selected;status('Під’єднуємо ПК…');
@@ -754,6 +755,7 @@ function choose(id){
     return data;
   }).catch(()=>{if(session===s){status('Пакет ще не завантажився');gameFallback(s);}});
 }
+if(!game.enabled&&SINGLE_MIRA_PORTRAIT){$('choose').querySelector('h1').textContent='Міра';$('choose').querySelector('header p:nth-of-type(2)').textContent='Відеодзвінок з Мірою · 18+.';}
 if(!game.enabled)for(const id of ids){
   const btn=document.createElement('button');btn.className='face';btn.dataset.face=id;
   const photo=document.createElement('img');photo.src=poster(id);photo.alt='';
@@ -831,7 +833,9 @@ $('remember').onchange=()=>{session?.dialogue.setMemory($('remember').checked);}
 $('forget').onclick=()=>{session?.dialogue.clear();$('memory-status').textContent='Пам’ять очищено';};
 $('close-memory').onclick=()=>$('memory-panel').close();
 $('mute').onclick=()=>{primeVoiceContext();setMute(!modeMuted);};
+if(SINGLE_MIRA_PORTRAIT)$('pc').hidden=true;
 $('pc').onclick=()=>{
+  if(SINGLE_MIRA_PORTRAIT)return;
   menu(false);
   const input=$('pair-form').querySelector('input');
   if(pendingPairCode){input.value=pendingPairCode;pendingPairCode=undefined;}
@@ -839,7 +843,7 @@ $('pc').onclick=()=>{
   $('pairing').showModal();
 };$('close').onclick=()=>$('pairing').close();
 $('pair-form').onsubmit=e=>{
-  e.preventDefault();const input=e.target.querySelector('input');const next=parseNeuralPairing(input.value);input.value='';
+  e.preventDefault();if(SINGLE_MIRA_PORTRAIT)return;const input=e.target.querySelector('input');const next=parseNeuralPairing(input.value);input.value='';
   if(!next){$('pair-error').textContent='Невірний код. Скопіюй його з ПК.';return;}
   pair=next;$('pair-error').textContent='';$('pairing').close();
   if(session?.peer){session.peer.close();session.peer=null;clearRemote();}
@@ -859,7 +863,7 @@ document.addEventListener('visibilitychange',()=>{suspendMic('hidden',document.h
 if(game.enabled)addEventListener('message',event=>{
   if(event.origin!==location.origin||event.source!==window.parent)return;
   if(event.data?.type==='tykho:video-pair-code'){
-    if(game.authorized&&typeof event.data.code==='string'&&parseNeuralPairing(event.data.code))pendingPairCode=event.data.code;
+    if(!SINGLE_MIRA_PORTRAIT&&game.authorized&&typeof event.data.code==='string'&&parseNeuralPairing(event.data.code))pendingPairCode=event.data.code;
     return;
   }
   if(event.data?.type==='tykho:video-pause')gamePaused=true;
@@ -884,7 +888,7 @@ if(game.enabled){
   $('choose').hidden=true;
   $('back').textContent='Налаштування гри';$('again').textContent='Подзвонити знову';
   $('game-settings').hidden=false;
-  for(const id of ['game-rockets','game-ended-rockets'])$(id).hidden=game.fallback3D;
+  for(const id of ['game-rockets','game-ended-rockets'])$(id).hidden=game.fallback3D||!!SINGLE_MIRA_PORTRAIT;
   if(game.authorized&&game.face){
     syncGameOutput();
     addEventListener('storage',event=>{

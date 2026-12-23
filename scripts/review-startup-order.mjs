@@ -16,7 +16,7 @@ try{
   try{await route.continue()}finally{continuePoster()}
  },{times:1});
  fresh.on('request',req=>early.push(new URL(req.url()).pathname));
- await fresh.goto(url);
+ await fresh.goto(new URL("?video=0",url).href);
  const b=name=>fresh.getByRole('button',{name,exact:true});
  await expect(b('Мені є 18')).toBeEnabled();
  expect(early.some(x=>/\.(?:glb|js|css)$/.test(x))).toBe(false);

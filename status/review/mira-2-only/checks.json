@@ -1,0 +1,54 @@
+{
+  "url": "http://127.0.0.1:4280/ai-companion-game/",
+  "physicalDevice": false,
+  "receipts": [
+    {
+      "device": "iPhone 13",
+      "browser": "140.0.7339.186",
+      "portrait": "mira-2",
+      "microphoneCapture": {
+        "tracks": 1,
+        "readyState": "live",
+        "synthetic": true
+      },
+      "recognitionFixture": true,
+      "caption": "Схоже, день забрав чимало сил. Можна нічого не вирішувати цієї миті.",
+      "pcm": {
+        "nonzero": 210500,
+        "max": 0.8128271102905273,
+        "sampleRate": 48000,
+        "context": "running"
+      },
+      "movingPixels": 344,
+      "videoTime": [
+        1.2,
+        2.84
+      ],
+      "disabledRequests": 0
+    },
+    {
+      "device": "iPhone SE",
+      "browser": "140.0.7339.186",
+      "portrait": "mira-2",
+      "microphoneCapture": {
+        "tracks": 1,
+        "readyState": "live",
+        "synthetic": true
+      },
+      "recognitionFixture": true,
+      "caption": "Схоже, день забрав чимало сил. Можна нічого не вирішувати цієї миті.",
+      "pcm": {
+        "nonzero": 210500,
+        "max": 0.8128271102905273,
+        "sampleRate": 48000,
+        "context": "running"
+      },
+      "movingPixels": 370,
+      "videoTime": [
+        1.12,
+        2
+      ],
+      "disabledRequests": 0
+    }
+  ]
+}

@@ -23,7 +23,7 @@ try{
  page.on('request',req=>{if(!new URL(req.url()).pathname.includes('/voice/')&&/huggingface\.co|brain-runtime|call-brain-local\.worker|wllama|ort-wasm-simd-threaded|\.onnx(?:_data)?(?:$|[?])|\.gguf(?:$|[?])/.test(req.url()))modelRequests.push(req.url())});
  page.on('pageerror',err=>errors.push(String(err)));
  await page.addInitScript(()=>{Date.prototype.getHours=()=>12});
- await page.goto(url,{waitUntil:'domcontentloaded'});
+ await page.goto(new URL("?video=0",url).href,{waitUntil:'domcontentloaded'});
  const button=name=>page.getByRole('button',{name,exact:true});
  const active=page.locator('main[data-call-screen=active]');
  const caption=page.locator('.video-call-caption');
