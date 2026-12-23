@@ -1,6 +1,6 @@
 export function inspectCompactMp4(raw,kind){
  const bytes=new Uint8Array(raw),d=new DataView(raw);
- if(bytes.length<64||bytes.length>2_097_152)throw Error('Invalid MP4 length');
+ if(bytes.length<64||bytes.length>(kind==='vide'?5_242_880:2_097_152))throw Error('Invalid MP4 length');
  const u=i=>d.getUint32(i),i=i=>d.getInt32(i),w=i=>d.getUint16(i),name=i=>String.fromCharCode(...bytes.subarray(i,i+4));
  const boxes=(start,end)=>{
   const out=[];

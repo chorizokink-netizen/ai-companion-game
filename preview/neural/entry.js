@@ -1,3 +1,4 @@
+import {singleClipLease} from './single-clip-lease.mjs';
 import {warmMicClarification} from '../../shared/call-mic-clarification.mjs';
 import {getEnabledPortraitIds,MARKO_ENABLED,SINGLE_MIRA_PORTRAIT} from '../../shared/companions.mjs';
 import {disabledCompanionMedia} from './companion-media.mjs';
@@ -33,8 +34,10 @@ const $=id=>document.getElementById(id);
 const base=new URL('./',location.href);
 const ids=getEnabledPortraitIds(['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3']);
 const game=embeddedGame();
+const v8Diagnostic=typeof __MIRA2_V8_DIAGNOSTIC__==='undefined'?null:__MIRA2_V8_DIAGNOSTIC__;
+if(v8Diagnostic&&(!game.enabled||game.face!=='mira-2'||SINGLE_MIRA_PORTRAIT!=='mira-2'))throw Error('Mira 2 diagnostic only');
 const names=id=>(MARKO_ENABLED&&id.startsWith('marko')?'Марко':'Міра')+(game.enabled||SINGLE_MIRA_PORTRAIT?'':' '+id.at(-1));
-const poster=id=>new URL('portraits/'+id+'.webp',base).href;
+const poster=id=>new URL((v8Diagnostic?'portraits-v8/':'portraits/')+id+'.webp',base).href;
 const storageKey='tykho-preview:neural-media-graded-r5:'+base.pathname;
 const mediaBase=new URL('./media-r5/',base);
 const verifiedV3Release=typeof __VERIFIED_V3_RELEASE__==='undefined'?null:__VERIFIED_V3_RELEASE__;
@@ -42,7 +45,7 @@ const mobile540=typeof __MOBILE_540_RELEASE__==='undefined'?null:__MOBILE_540_RE
 const mobile720=typeof __MOBILE_720_RELEASE__==='undefined'?null:__MOBILE_720_RELEASE__;
 const wantsCompact=game.enabled&&mobileWebKit();
 const mediaChoices=videoMediaReleases({compact:wantsCompact,hd:mobile720,sd:mobile540,screen:videoDeviceScreen(),gradeOnly:game.fallback3D});
-const compact=wantsCompact&&mediaChoices.length>0;
+const compact=!!v8Diagnostic||(wantsCompact&&mediaChoices.length>0);
 let session,pair,pendingPairCode,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
 const ntext=text=>text.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const micLabels={off:'Мікрофон вимкнено',starting:'Браузер запитує доступ до мікрофона…',listening:'Мікрофон увімкнено · українська',denied:'Немає доступу до мікрофона. Дозволь його в браузері або натисни «Написати».',unsupported:'Цей браузер не підтримує голосове розпізнавання. Натисни «Написати».',unavailable:'Голосове розпізнавання недоступне. Спробуй ще раз або натисни «Написати».'};
@@ -131,7 +134,7 @@ if(game.enabled){
 
 // A browser that requested the no-WebGL route must never try to create a
 // video GL renderer. Keep its known-good native video path.
-const decoded=compact&&!game.fallback3D&&typeof WebAssembly==='object';
+const decoded=v8Diagnostic?v8Diagnostic.wasm:compact&&!game.fallback3D&&typeof WebAssembly==='object';
 const h264Canvas=decoded?document.createElement('canvas'):null;
 if(h264Canvas){
  h264Canvas.className='film';h264Canvas.dataset.h264='true';
@@ -254,6 +257,7 @@ async function foregroundBytes(url,{type,bytes,hash,signal}){
  return data;
 }
 function clipReady(s,clip,signal){
+  if(s.singleClip)return s.singleClip.acquire(clip,signal??s.abort.signal);
   if(s.codedVideo)return foregroundBytes(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:signal??s.abort.signal})
     .then(trackData=>({...clip,trackData}));
   if(compact)return cached(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:signal??s.abort.signal})
@@ -294,6 +298,7 @@ function audioReady(s,clip,signal){
 const packLabel=data=>data?.version>1?'HD':'SD';
 const packStatus=data=>packLabel(data)+' · офлайн готовий';
 function cacheSelected(s,data,first){
+  if(s.singleClip)return;
   const all=[...new Set([first,data.assets.listen,data.assets.think,...Object.values(data.assets),...data.phrases])].filter(Boolean);
   const isCurrent=()=>session===s&&!s.abort.signal.aborted&&s.data===data;
   const jobsFor=clips=>clips.flatMap(clip=>[
@@ -348,7 +353,7 @@ function cacheSelected(s,data,first){
 function display(s,clip,options){
   return new Promise(resolve=>{
     const signal=options.signal??s.abort.signal;
-    if(session!==s||signal.aborted)return resolve(false);
+    if(session!==s||signal.aborted){clip.release?.();return resolve(false);}
     const onAbort=()=>done(false);
     const done=value=>{signal.removeEventListener('abort',onAbort);resolve(value);};
     signal.addEventListener('abort',onAbort,{once:true});
@@ -361,13 +366,14 @@ function display(s,clip,options){
   });
 }
 async function startState(s,key,loop=true,probe=null,warmReaction=false,budget=null){
+  if(v8Diagnostic&&s.night){if(key==='listen')key='night-listen';if(key==='smile')key='night-smile';}
   const media=s.data?.assets[key];if(!media||session!==s){probe?.fail();return false;}
   try{
     const front=frontVideo();
     if($('call').dataset.clip===key&&!front?.paused&&front?.loop){probe?.media(front);return true;}
     const pending=clipReady(s,media,budget?.signal);
     const clip=await (budget?budget.wait(pending):pending);
-    if(session!==s||budget?.signal.aborted){probe?.cancel();return false;}
+    if(session!==s||budget?.signal.aborted){clip.release?.();probe?.cancel();return false;}
     const shown=display(s,clip,{loop,warmReaction,signal:budget?.signal,onStart(video,info){video.playbackRate=1;probe?.media(video,info);}});
     if(!probe)return shown;
     const ok=await shown;
@@ -596,7 +602,7 @@ async function speak(s,result){
     // Never use a silent motion asset in place of speech. Once the actual
     // recorded/Piper/PC audio finishes, use a short same-face reaction.
     turn?.close();
-    if(session===s&&eligibleReaction&&s.data?.assets[reaction]?.source==='leonid-v4'){
+    if(session===s&&eligibleReaction&&(s.data?.assets[reaction]?.source==='leonid-v4'||v8Diagnostic&&s.data?.assets[reaction]?.source==='leonid-v8')){
       const notify=globalThis.__tykhoReactionProbe;
       const probe=observeNeuralReaction({
         notify:typeof notify==='function'?row=>notify({...row,...turn?.details()}):null,portrait:s.id,clip:reaction,
@@ -627,7 +633,7 @@ async function speak(s,result){
 }
 function stop(){
   const s=session;session=null;if(!s)return;
-  s.ring?.();s.mic?.stop();s.abort.abort();s.aacDecoder?.close();s.aacDecoder=null;s.markFirstFrame?.();s.markListeningFrame?.();s.peer?.close();s.player.reset();
+  s.ring?.();s.mic?.stop();s.abort.abort();s.aacDecoder?.close();s.aacDecoder=null;s.markFirstFrame?.();s.markListeningFrame?.();s.peer?.close();s.player.reset();s.singleClip?.close();
   for(const p of s.blobs.values())void p.then(v=>URL.revokeObjectURL(v.url),()=>{});
   s.blobs.clear();s.audio.clear();
   if(game.enabled)releaseVoiceContext();
@@ -684,7 +690,7 @@ function choose(id){
   const s={id,abort:new AbortController(),blobs:new Map(),audio:new Map(),night:isNightCall(hour),selfie:{time:isNightCall(hour)?'dusk':'day',scene:null},selfieWarmTimes:new Set(),micSuspensions,dialogue:previewDialogue(id,{game:game.enabled})};
   s.firstFrame=new Promise(resolve=>{s.markFirstFrame=resolve;});
   s.listeningFrame=new Promise(resolve=>{s.markListeningFrame=resolve;});
-  if(compact){
+  if(compact&&!v8Diagnostic){
     // A cold 3G first frame gets the link before the SW fetches optional
     // posters and shell assets. Existing offline caches remain available.
     const warmActive=()=>{if(session===s&&!s.abort.signal.aborted)return startOfflineService();};
@@ -715,26 +721,40 @@ function choose(id){
     }
     s.player={
       show(clip,options){
+        if(v8Diagnostic&&v8Diagnostic.wasm&&!s.codedVideo){clip.release?.();return false;}
         if(!s.codedVideo||!clip.trackData)return legacy.show(directBlobClip(clip),options);
         if(stream.srcObject)clearRemote();
         return optimized.show(clip,{...options,onFail(error){
           s.codedVideo=false;optimized.reset();
+          if(v8Diagnostic){options.onFail?.(error);return;}
           if(!error.started&&session===s&&!options.signal?.aborted&&legacy.show(directBlobClip(clip),options))return;
           options.onFail?.(error);
         }});
       },
+      releaseClip(){optimized?.releaseClip();legacy.reset();},
       reset(){optimized?.reset();legacy.reset();},
       hold(){optimized?.hold();legacy.hold();},
       level(options){legacy.level(options);},
       prepareSilent(){return false;},
     };
   }
-  session=s;void warmSelfies(s);$('poster').src=poster(id);$('ring-name').textContent=$('call-name').textContent=names(id);
+  if(v8Diagnostic)s.singleClip=singleClipLease({native:!decoded,detach:()=>s.player.releaseClip(),observe:n=>{$('call').dataset.videoSlots=String(n)},fetchBytes:async(media,signal)=>{
+    if(disabledCompanionMedia(media.url))throw Error('Disabled portrait');
+    const response=await fetch(media.url,{cache:'no-store',credentials:'same-origin',redirect:'error',signal});
+    if(!response.ok)throw Error('Missing V8 media');
+    const bytes=await response.arrayBuffer();
+    if(bytes.byteLength!==media.bytes)throw Error('V8 byte count');
+    const sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    if(sha!==media.sha256||signal.aborted)throw Error('V8 integrity or superseded clip');
+    return bytes;
+  }});
+  session=s;if(!v8Diagnostic)void warmSelfies(s);$('poster').src=poster(id);$('ring-name').textContent=$('call-name').textContent=names(id);
   $('call').dataset.portrait=id;$('call').dataset.callLight=s.night?'night':'normal';setScreen('incoming');
   s.ring=startIncomingRing();
   s.mic=previewMic({onState:micState,onWords:text=>reply(s,text),shouldIgnore:text=>s.playing||s.photoBusy||photos.isOpen()||$('memory-panel').open||performance.now()<(s.quietUntil??0)||!$('say').hidden||$('pairing').open||Boolean(text&&s.lastSpoken&&ntext(text)===ntext(s.lastSpoken))});
   const preferred=neuralPackRevision();
-  s.ready=loadFallbackPack(s,preferred).then(data=>{
+  const fixture=v8Diagnostic?{...v8Diagnostic.pack,assets:Object.fromEntries(Object.entries(v8Diagnostic.pack.assets).map(([id,a])=>[id,{...a,id,source:'leonid-v8',url:new URL(v8Diagnostic.path+a.file,base).href}]))}:null;
+  s.ready=(fixture?Promise.resolve(fixture):loadFallbackPack(s,preferred)).then(data=>{
     if(session!==s)return;
     setPack(s,data);
     // Keep cold connection and visible states on R5; start optional metadata
@@ -767,6 +787,7 @@ async function gameOpeningLoop(s){
   if(s.data?.assets.greet.source==='leonid-v4'&&await startState(s,'greet'))return session===s;
   if(await startState(s,'listen'))return session===s;
   if(session!==s)return false;
+  if(v8Diagnostic){gameFallback(s);return false;}
   // A verified 720 manifest can still point at an unavailable opening clip.
   // The no-WebGL route retries graded 540 instead of the legacy ungraded art.
   const retries=game.fallback3D?(s.data?.variant==='mobile-720'?[4]:[]):(compact?[1]:[2,1]).filter(n=>n<s.data?.version);

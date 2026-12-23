@@ -1,0 +1,16 @@
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/day-to-night.mp4","sourceSha256":"d13250f3e156caf1ae7a650deab698605702220acab474bfac29b7c7760f3ed6","frames":12,"heap":16777216,"rss":75382784}
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/empathy.mp4","sourceSha256":"8c39f510c65113366cc531ac125d70326731f9a6226017038648b0b10e1b9881","frames":85,"heap":20185088,"rss":80232448}
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/hello.mp4","sourceSha256":"1bc8aeefa1b1574146b1473da534539e351b0d744d3e259ef989bfcdc0c4e2a1","frames":87,"heap":20185088,"rss":84426752}
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/listen.mp4","sourceSha256":"994a925773c01168d7b8db5a2b3f71d115c06617c7093424060a584666378697","frames":220,"heap":20185088,"rss":85839872}
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/night-listen.mp4","sourceSha256":"adc5521cdd091c4efdbf7f59656d54e03fd0f77b011138eb15fa613371a88be2","frames":219,"heap":20185088,"rss":92524544}
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/night-smile.mp4","sourceSha256":"530b2b036b1dcbb7c8504f056cc923247262c7f69b3e0c1e7d19ab5b30dd1cc7","frames":85,"heap":20185088,"rss":77873152}
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/night-to-day.mp4","sourceSha256":"305581231f4c26cb18afb4fa49f9807dd2724f853239c8d489489f407515752a","frames":12,"heap":20185088,"rss":77873152}
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/no.mp4","sourceSha256":"bfde315e42772a8428a5d071a01d6189b0202389adf4db3189272383a238bf1d","frames":91,"heap":20185088,"rss":81936384}
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/nod.mp4","sourceSha256":"888318f843e66c32f8bfa92d30b654b42673f1bbaf63e872e6a4d17e8dad3a4f","frames":86,"heap":20185088,"rss":85868544}
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/quiet-laugh.mp4","sourceSha256":"efc112bd33907ac4f7a83f1d5a83ece71f14dbd1b951697a23e7685fec4913e2","frames":95,"heap":20185088,"rss":90324992}
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/side-glance.mp4","sourceSha256":"5429c886da9996a386507bb74871f9402f8188aeff5c841796fad0d719558907","frames":90,"heap":20185088,"rss":94781440}
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/smile.mp4","sourceSha256":"92338abb80cd5641a3b05f5c353e62366240495e97f70a870c612aa99c24b8d7","frames":86,"heap":20185088,"rss":95043584}
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/surprise.mp4","sourceSha256":"21653ec71bcda7bb86f1ec08bfd76118a0d96c4f6b94551d770f40659707dbb9","frames":78,"heap":20185088,"rss":95043584}
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/think.mp4","sourceSha256":"56386f1d43ac4e400dd81317fab5399230d2d0d2a36bcedf70faba783dabe684","frames":104,"heap":20185088,"rss":95043584}
+{"cycle":0,"path":"status/review/neural-v8-clips/clips/mira-2/yawn.mp4","sourceSha256":"234867cac065fb87a1f2034f0681ec36d8d8fb1458a2ea3f518038c7392d8c7a","frames":119,"heap":20185088,"rss":101990400}
+{"durationMs":31346.674356000003,"before":{"rss":44249088,"heapTotal":12644352,"heapUsed":9226840,"external":22960210,"arrayBuffers":2090707},"after":{"rss":102121472,"heapTotal":10547200,"heapUsed":8954904,"external":43738464,"arrayBuffers":19461049},"heap":20185088}

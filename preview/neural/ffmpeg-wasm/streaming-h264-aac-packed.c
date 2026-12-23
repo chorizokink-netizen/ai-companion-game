@@ -27,7 +27,8 @@ int clip_begin(const uint8_t *extra, int size) {
   decoder = avcodec_alloc_context3(codec);
   picture = av_frame_alloc();
   if (!decoder || !picture) { clip_close(); return AVERROR(ENOMEM); }
-  decoder->max_pixels = 1024 * 1024;
+  // H.264 coded width may be padded to 1088; output remains 1080.
+  decoder->max_pixels = 1088 * 1920;
   decoder->thread_count = 1;
   decoder->thread_type = 0;
   decoder->flags |= AV_CODEC_FLAG_UNALIGNED;
@@ -63,7 +64,8 @@ int clip_receive(void) {
   if (status < 0) return status;
   if ((picture->format != AV_PIX_FMT_YUV420P && picture->format != AV_PIX_FMT_YUVJ420P) ||
     !((picture->width == 540 && picture->height == 960) ||
-      (picture->width == 720 && picture->height == 1280)) ||
+      (picture->width == 720 && picture->height == 1280) ||
+      (picture->width == 1080 && picture->height == 1920)) ||
     picture->pts < 0 || picture->pts > INT32_MAX) return AVERROR_INVALIDDATA;
   return 0;
 }
@@ -140,7 +142,7 @@ const uint8_t *aac_pcm(int i) {
 int clip_copy_i420(uint8_t *dst, int capacity) {
   if (!picture || !dst || picture->format != AV_PIX_FMT_YUV420P) return AVERROR(EINVAL);
   const int width = picture->width, height = picture->height;
-  if (width < 2 || height < 2 || width > 1280 || height > 1280 ||
+  if (width < 2 || height < 2 || width > 1080 || height > 1920 ||
       (width & 1) || (height & 1) || capacity < width * height * 3 / 2)
     return AVERROR(EINVAL);
   for (int plane = 0; plane < 3; plane++) {
