@@ -18,6 +18,7 @@ if '--handheld' in sys.argv:
 args=sys.argv[sys.argv.index('--')+1:]
 out=Path(args[0]);out.mkdir(parents=True,exist_ok=True)
 preview='--preview' in args
+clear='--phone-clear' in args and '--handheld' not in args
 bpy.ops.wm.read_factory_settings(use_empty=True)
 rng=random.Random(44)
 V=Vector
@@ -285,13 +286,25 @@ def lighting(theme):
     e.inputs['Strength'].default_value=1.05 if d else .36
     scene.view_settings.exposure=-.08 if d else -.15
 
+if clear:
+    camdat.lens=224.64
+    cam.rotation_euler=(V((0,5.30,1.50))-cam.location).to_track_quat('-Z','Y').to_euler()
+    camdat.dof.aperture_fstop=22
+    for ob in scene.objects:
+        if ob.type=='MESH' and ob.name.startswith(('Pendant brass cord','Folded brass pendant shade','Recessed glowing milk-glass disk')):
+            ob.location.x+=2.0
+    scene.cycles.use_denoising=False
+    scene.render.threads_mode='FIXED';scene.render.threads=4
+    scene.cycles.adaptive_threshold=.055
+    clean.iterations=1;clean.sigma_color=.10;clean.sigma_space=1.5
+    links.new(clean.outputs['Image'],comp.inputs['Image'])
 themes=('day',) if '--day' in args else ('evening',) if '--evening' in args else ('day','evening')
 handheld=HandheldExporter('kitchen',out) if '--handheld' in args else None
 for kind in themes:
     lighting(kind)
     scene.render.resolution_y=844 if preview else 2532
     scene.render.resolution_x=390 if preview else 1170
-    scene.cycles.samples=24 if preview else 38
+    scene.cycles.samples=32 if clear else 24 if preview else 38
     scene.render.filepath=str(out/f'mira-kitchen-{kind}.png')
     if handheld:
         handheld.bake(kind)

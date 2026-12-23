@@ -31,3 +31,9 @@ test('experimental WASM gets a hard bound and WebGPU keeps the shorter budget',(
  assert.equal(callBrainTurnBudget('wasm'),12000);
  assert.equal(callBrainTurnBudget(null),4200);
 });
+
+test('local generated mic clarification is warm before caption, voice and history',()=>{
+ const line=readGeneratedCallLine('Ти говориш, чи ні?',{phrase:'Алло!'});
+ assert.equal(line,'Мені тебе не чути, можеш сказати ще раз?');
+ assert.equal(readGeneratedCallLine('Ти говориш про чай?'),'Ти говориш про чай?');
+});

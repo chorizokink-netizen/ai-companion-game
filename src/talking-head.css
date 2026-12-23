@@ -11,6 +11,11 @@
  --rb-room-exposure:1;
  --rb-room-warmth:0;
 }
+/* Mira's optical room capture already has slight depth of field.
+   Do not add a second, heavy CSS blur over the detailed plate. */
+.talking-head[data-avatar-variant=rb][data-call-backdrop^="mira-"]{
+ --rb-room-defocus:clamp(.45px,.22vmin,1.3px);
+}
 .talking-head[data-avatar-variant=rb][data-room-variant=evening]{
  --rb-room-exposure:.96;
  --rb-room-warmth:.14;

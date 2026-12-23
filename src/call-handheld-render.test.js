@@ -10,11 +10,11 @@ test('3D room shares the portrait lens and paints only on the timed backdrop pas
  const stage=createHandheldRoomStage({
    getSize(v){return v.set(390,844)},getRenderTarget(){return target},
    setRenderTarget(v){target=v},render(world,lens){
-     assert.deepEqual([target.width,target.height],[148,321]);
+     assert.deepEqual([target.width,target.height],[226,490]);
      if(world.isMesh){
        assert.equal(target.depthBuffer,false);
        assert.equal(world.material.uniforms.evening.value,1);
-       assert.equal(world.material.uniforms.stepSize.value.x,1.55/148);
+       assert.equal(world.material.uniforms.stepSize.value.x,.55/226);
        focusPasses++;return;
      }
      assert.equal(lens,camera);assert.ok(world.children.includes(room));renders++;
@@ -41,4 +41,20 @@ test('3D room shares the portrait lens and paints only on the timed backdrop pas
  assert.deepEqual(portrait.background.repeat.toArray(),[1,1]);
  assert.deepEqual(portrait.background.offset.toArray(),[0,0]);
  stage.dispose();assert.equal(room.parent,null);assert.equal(portrait.background,null);
+});
+
+test('compact room plate retains details without native-size multiplication',()=>{
+ const camera=new PerspectiveCamera(66,375/667,.01,20), portrait=new Scene(), room=new Group();
+ let target=null, passes=0;
+ const stage=createHandheldRoomStage({
+   getSize(v){return v.set(375,667)},getRenderTarget(){return target},
+   setRenderTarget(v){target=v},render(world){
+     assert.deepEqual([target.width,target.height],[173,307]);
+     if(world.isMesh)assert.equal(world.material.uniforms.stepSize.value.x,.55/173);
+     passes++;
+   },
+ },portrait,{compact:true});
+ stage.attach(room,'day');stage.sample(camera,0,false);stage.sample(camera,100,false);
+ assert.equal(passes,2,'still room retains both previous passes without drawing again');
+ stage.dispose();
 });

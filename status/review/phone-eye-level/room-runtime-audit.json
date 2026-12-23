@@ -1,0 +1,94 @@
+{
+  "before": [
+    {
+      "file": "default-day.png",
+      "room": "default",
+      "hour": 12,
+      "evidence": {
+        "width": 390,
+        "height": 844,
+        "filter": "blur(4.875px) brightness(1) sepia(0)",
+        "src": "http://127.0.0.1:4276/backgrounds/mira-day-v3@3x.webp"
+      }
+    },
+    {
+      "file": "default-evening.png",
+      "room": "default",
+      "hour": 20,
+      "evidence": {
+        "width": 390,
+        "height": 844,
+        "filter": "blur(4.875px) brightness(0.96) sepia(0.14)",
+        "src": "http://127.0.0.1:4276/backgrounds/mira-evening-v3@3x.webp"
+      }
+    },
+    {
+      "file": "kitchen-day.png",
+      "room": "kitchen",
+      "hour": 12,
+      "evidence": {
+        "width": 390,
+        "height": 844,
+        "filter": "blur(4.875px) brightness(1) sepia(0)",
+        "src": "http://127.0.0.1:4276/backgrounds/mira-kitchen-day@3x.webp"
+      }
+    },
+    {
+      "file": "kitchen-evening.png",
+      "room": "kitchen",
+      "hour": 20,
+      "evidence": {
+        "width": 390,
+        "height": 844,
+        "filter": "blur(4.875px) brightness(0.96) sepia(0.14)",
+        "src": "http://127.0.0.1:4276/backgrounds/mira-kitchen-evening@3x.webp"
+      }
+    }
+  ],
+  "after": [
+    {
+      "file": "default-day.png",
+      "room": "default",
+      "hour": 12,
+      "evidence": {
+        "width": 390,
+        "height": 844,
+        "filter": "blur(0.858px) brightness(1) sepia(0)",
+        "src": "http://127.0.0.1:4276/backgrounds/mira-day-v3@3x.webp"
+      }
+    },
+    {
+      "file": "default-evening.png",
+      "room": "default",
+      "hour": 20,
+      "evidence": {
+        "width": 390,
+        "height": 844,
+        "filter": "blur(0.858px) brightness(0.96) sepia(0.14)",
+        "src": "http://127.0.0.1:4276/backgrounds/mira-evening-v3@3x.webp"
+      }
+    },
+    {
+      "file": "kitchen-day.png",
+      "room": "kitchen",
+      "hour": 12,
+      "evidence": {
+        "width": 390,
+        "height": 844,
+        "filter": "blur(0.858px) brightness(1) sepia(0)",
+        "src": "http://127.0.0.1:4276/backgrounds/mira-kitchen-day@3x.webp"
+      }
+    },
+    {
+      "file": "kitchen-evening.png",
+      "room": "kitchen",
+      "hour": 20,
+      "evidence": {
+        "width": 390,
+        "height": 844,
+        "filter": "blur(0.858px) brightness(0.96) sepia(0.14)",
+        "src": "http://127.0.0.1:4276/backgrounds/mira-kitchen-evening@3x.webp"
+      }
+    }
+  ]
+}

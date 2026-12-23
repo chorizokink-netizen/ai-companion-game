@@ -1,0 +1,154 @@
+{
+  "mira-day-v3": {
+    "before": {
+      "mobile": {
+        "bytes": 22320,
+        "size": [
+          390,
+          844
+        ],
+        "sha256": "c1084a23d8cb315a30ce0a780d4b769b884f4a4299a098882631f7b2878e2b0c"
+      },
+      "@3x": {
+        "bytes": 55208,
+        "size": [
+          1170,
+          2532
+        ],
+        "sha256": "a641eea6d11a2ef7ee32cbdb4ce7e876654718d02c12b3d4d86de3d08d533d38"
+      }
+    },
+    "after": {
+      "mobile": {
+        "bytes": 12520,
+        "size": [
+          390,
+          844
+        ],
+        "sha256": "e3e65e8de9d38e186348fdcc10e33b76f34784deaf5e30f975d400c58ad33c51"
+      },
+      "@3x": {
+        "bytes": 212168,
+        "size": [
+          1170,
+          2532
+        ],
+        "sha256": "0af68cf2d6bd30d0f6ab3d94efa07bccfcf0028b278e5640293661a2065de594"
+      }
+    }
+  },
+  "mira-kitchen-day": {
+    "before": {
+      "mobile": {
+        "bytes": 15070,
+        "size": [
+          390,
+          844
+        ],
+        "sha256": "c6b3aa5ce58006658b08e829a1e9565fde660c2397fb7e6fd69645cd89fb2b43"
+      },
+      "@3x": {
+        "bytes": 110724,
+        "size": [
+          1170,
+          2532
+        ],
+        "sha256": "ab62c7217ad95e4afd91751a67805b9696eb638d2347d75fd1a14b70e5ab32e8"
+      }
+    },
+    "after": {
+      "mobile": {
+        "bytes": 18482,
+        "size": [
+          390,
+          844
+        ],
+        "sha256": "abda788198945d3acb987b852f61e5877dd6cca27bbcee9e7629b9eaef6f7051"
+      },
+      "@3x": {
+        "bytes": 213996,
+        "size": [
+          1170,
+          2532
+        ],
+        "sha256": "a9e9819d5ff7cc4367dbea0a90f2faacf4fdb38a4f2642ac610ebc1ea7e99cb9"
+      }
+    }
+  },
+  "mira-evening-v3": {
+    "before": {
+      "mobile": {
+        "bytes": 16994,
+        "size": [
+          390,
+          844
+        ],
+        "sha256": "17bb8532707b5cc532f2fbc375a685276e14e7c0f9fb59f21f6619d304757dfd"
+      },
+      "@3x": {
+        "bytes": 51880,
+        "size": [
+          1170,
+          2532
+        ],
+        "sha256": "af9f5b660d4ec7d6c943efe6183c1291321f911e9fcbb853c63b941a1a4f46b3"
+      }
+    },
+    "after": {
+      "mobile": {
+        "bytes": 13970,
+        "size": [
+          390,
+          844
+        ],
+        "sha256": "7eb94eb89d088860405e159cfc4315ca5f068126685c45a6e25bcb7da8bda18e"
+      },
+      "@3x": {
+        "bytes": 232892,
+        "size": [
+          1170,
+          2532
+        ],
+        "sha256": "d016dbb05c94841bb8cba0643b2018d5d1b71083c0667b899b2642d5fa5d73b5"
+      }
+    }
+  },
+  "mira-kitchen-evening": {
+    "before": {
+      "mobile": {
+        "bytes": 25254,
+        "size": [
+          390,
+          844
+        ],
+        "sha256": "66a8e4ce665ddedd21c02d01503461745b0eb951dc2b8a689feafe000fab3366"
+      },
+      "@3x": {
+        "bytes": 183452,
+        "size": [
+          1170,
+          2532
+        ],
+        "sha256": "7dfab57f49e4f3b3d5937d10cb8ad984eaae3710dec83020552c5a0ac1250f43"
+      }
+    },
+    "after": {
+      "mobile": {
+        "bytes": 20652,
+        "size": [
+          390,
+          844
+        ],
+        "sha256": "24676295abeb096b8ac273f2eb71e631b1171c8b5edef9f55697fe061cc4bbdb"
+      },
+      "@3x": {
+        "bytes": 222488,
+        "size": [
+          1170,
+          2532
+        ],
+        "sha256": "1e669a6b9a8242fb45edf2b443897c4014f1bb0d121cd21afa14b3c6ad33ac6a"
+      }
+    }
+  }
+}

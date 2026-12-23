@@ -1,5 +1,5 @@
 import {Vector3,Quaternion} from 'three';
-import {phoneVerticalFov} from './call-phone-camera.js';
+import {CALL_DIAGONAL_FOV,CALL_FOCUS_DROP,callFramingDistance,phoneEyeOffset,phoneVerticalFov} from './call-phone-camera.js';
 
 export const HANDHELD_SCENARIOS=Object.freeze(['grip','distance','table','walk','show']);
 const span=12;
@@ -160,80 +160,78 @@ export function createHandheldStory(){
  };
 }
 
-/** A real 73° selfie lens moves with the cast. Convert an authored legacy
- * 'head view' once, then drive the lens in world metres and retain swipe. */
+/** Drive a cropped phone lens in world metres while keeping an eye-level face-call composition. */
 export function createHandheldCamera(camera,eye,authorTarget,authorDistance){
- const oldPos=new Vector3(),oldRot=new Quaternion(),look=new Vector3(),center=new Vector3(),pose=new Vector3(),prop=new Vector3();
- const viewOffset=new Vector3(),basePos=new Vector3();
- const focusY=eye.y-.103;
- const track=new Vector3();
+ const oldPos=new Vector3(),oldRot=new Quaternion(),look=new Vector3(),center=new Vector3(),pose=new Vector3();
+ const viewOffset=new Vector3(),basePos=new Vector3(),track=new Vector3(),predictedEye=new Vector3(),currentEye=new Vector3(),screenEye=new Vector3();
  let keepRoll=0;
  const aim=()=>{
    camera.lookAt(look);camera.rotateZ(keepRoll*rad);camera.updateMatrixWorld(true);
  };
- const follow=(frameEye,state)=>{
-   const weight=(1-state.dock)*(1-state.show);
-   if(weight<.006)return;
-   track.copy(frameEye).sub(eye);
-   track.x-=state.x;track.y-=state.y;
-   look.x+=clamp(track.x,-.14,.14)*weight*.88;
-   look.y+=clamp(track.y,-.12,.12)*weight*.52;
+ const follow=frameEye=>{
+   // The seat/walk mocap changes the real eye height as well as root
+   // translation. Move both lens and target by that delta in *every* beat
+   // (including the dock and room tour) rather than aiming up at the face.
+   track.copy(frameEye).sub(currentEye);
+   currentEye.copy(frameEye);
+   camera.position.add(track);
+   look.add(track);
+   pose.copy(camera.position);
    aim();
  };
  return (state,{seconds,view,spatial,reduced,warmStart=1,probe},draw)=>{
-   const oldFov=camera.fov,newFov=phoneVerticalFov(camera.aspect);
+   const oldFov=camera.fov,newFov=phoneVerticalFov(camera.aspect,CALL_DIAGONAL_FOV);
    oldPos.copy(camera.position);oldRot.copy(camera.quaternion);
-   const meters=Math.max(.31,authorDistance-.080)*Math.tan(oldFov*rad/2)/Math.tan(newFov*rad/2)*1.03+.080;
-   const d=(meters-.122*state.near+.285*state.wide)*(view?.zoom??1);
+   const meters=callFramingDistance(authorDistance,oldFov,newFov);
+   const d=clamp((meters-.075*state.near+.105*state.wide)*(view?.zoom??1),meters*.78,meters*1.20);
    const sx=state.x,sy=state.y,sz=state.z;
    const blend=state.dock;
    const amp=(reduced?0:state.driftScale)*(1-blend);
    const walk=reduced?0:state.stride;
    const wag=.52*Math.sin(seconds*1.41+.6)+.28*Math.sin(seconds*2.83)+.19*Math.sin(seconds*.66+1.2);
    const dip=.58*Math.sin(seconds*1.78)+.25*Math.sin(seconds*.68+1.89)+.17*Math.sin(seconds*3.46+.47);
-   const steps=Math.cos(state.stridePhase*Math.PI*4);
-   const sway=Math.sin(state.stridePhase*Math.PI*2);
-   center.set(eye.x+sx+state.side*.012,focusY+sy-.068*state.wide,eye.z+sz);
-   center.x-=.05*state.regrip;
+   const steps=Math.cos(state.stridePhase*Math.PI*4),sway=Math.sin(state.stridePhase*Math.PI*2);
+   predictedEye.set(eye.x+sx,eye.y+sy,eye.z+sz);
+   center.copy(predictedEye);currentEye.copy(predictedEye);
    const yaw=(view?.yaw??0)*rad;
-   const pitch=(view?.pitch??0)*rad;
-   viewOffset.set(d*Math.sin(yaw)*Math.cos(pitch),d*Math.sin(pitch),d*Math.cos(yaw)*Math.cos(pitch));
+   // Vertical swipes adjust a small eye-level range, never a chin-up shot.
+   viewOffset.set(d*Math.sin(yaw),phoneEyeOffset(view?.pitch),d*Math.cos(yaw));
    pose.copy(center).add(viewOffset);
-   pose.x+=state.side*(.034+.026*state.wide)+amp*(.011*wag+.008*walk*sway);
-   pose.y+=.022+.093*state.wide-.012*state.near-.032*state.regrip+amp*(.009*dip+.006*walk*steps);
-   pose.z+=amp*.009*Math.sin(seconds*1.16+.2);
-   look.copy(center);
-   look.x+=amp*.005*Math.sin(seconds*.93+.2)+state.regrip*.014;
-   look.y+=amp*.005*Math.sin(seconds*1.3+2);
+   pose.x+=state.side*(.024+.013*state.wide)-.025*state.regrip+amp*(.008*wag+.004*walk*sway);
+   pose.y+=amp*(.004*dip+.003*walk*steps);
+   pose.z+=amp*.006*Math.sin(seconds*1.16+.2);
+   look.copy(center);look.y-=CALL_FOCUS_DROP;
    if(blend>.0001){
-     basePos.fromArray(state.table);
-     // Keep a deliberate swipe when the real phone is sitting on a surface.
-     basePos.x+=viewOffset.x*.48;
-     basePos.y+=viewOffset.y*.48;
-     basePos.z+=(viewOffset.z-d)*.48;
-     if(blend===1)pose.copy(basePos);
-     else pose.lerp(basePos,blend);
-     look.y-=.13*blend;
+     // The old table height pointed the lens up into the face. The resting
+     // phone is propped at eye level; easing to/from it keeps the same target.
+     basePos.set(center.x+.035+viewOffset.x*.60,center.y+phoneEyeOffset(view?.pitch),center.z+viewOffset.z);
+     pose.lerp(basePos,blend);
    }
    if(spatial&&state.show>.0001){
-     prop.fromArray(state.showAt);
-     look.lerp(prop,state.show);
-     pose.x+=Math.sign(state.showAt[0])*.073*state.show;
-     pose.y+=.061*state.show;
+     // Show the window/props by moving the phone sideways, not by turning
+     // away from Mira. The room remains visible beside her centered face.
+     pose.x-=Math.sign(state.showAt[0])*.19*state.show;
+     pose.z-=.028*state.show;
    }
-   // The room resolves after the opening frame, so enter the physical lens
-   // gradually without flashing a different portrait scale.
-   basePos.set(authorTarget.x+sx,authorTarget.y+sy,meters+sz);
-   if(warmStart<1&&!view){pose.lerpVectors(basePos,pose,warmStart);look.lerpVectors(authorTarget,look,warmStart)}
+   // The static background opens through the same eye-level composition.
+   if(warmStart<1&&!view){
+     basePos.set(center.x,center.y+phoneEyeOffset(0),center.z+meters);
+     pose.lerpVectors(basePos,pose,warmStart);
+   }
    if(state.lensBounds)pose.x=clamp(pose.x,...state.lensBounds);
-   const roll=amp*(.83*wag+.44*state.side+.42*walk*sway+1.94*state.regrip);
+   pose.y=Math.max(center.y+.003,pose.y);
+   const roll=amp*(.34*wag+.15*state.side+.15*walk*sway+.52*state.regrip);
    camera.position.copy(pose);
    keepRoll=roll;
    camera.fov=newFov;
    camera.updateProjectionMatrix();aim();
    try{
      const drawn=draw(follow);
-     if(probe)probe({camera:pose.toArray(),target:look.toArray(),actor:[sx,sy,sz],roll,widthDistance:pose.distanceTo(look)});
+     if(probe){
+       screenEye.copy(currentEye).project(camera);
+       probe({camera:pose.toArray(),target:look.toArray(),actor:[sx,sy,sz],roll,widthDistance:pose.distanceTo(look),fov:newFov,
+         eye:currentEye.toArray(),eyeNdc:[screenEye.x,screenEye.y],lensAboveEye:pose.y-currentEye.y,view:view?{...view}:null});
+     }
      return drawn;
    }finally{
      camera.position.copy(oldPos);camera.quaternion.copy(oldRot);

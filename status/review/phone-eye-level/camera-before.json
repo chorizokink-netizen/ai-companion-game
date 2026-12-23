@@ -1,0 +1,459 @@
+[
+  {
+    "profile": "iPhone 13",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "receipts": [
+      {
+        "file": "iphone-13-grip-0.2.png",
+        "scenario": "grip",
+        "at": 0.2,
+        "pose": {
+          "camera": [
+            -0.021842416314466588,
+            1.3025147270151967,
+            0.6506730730716999
+          ],
+          "target": [
+            0.09339928437781364,
+            1.335134878013414,
+            0.045489789608746355
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.1587256172333112,
+          "widthDistance": 0.6169210082438409,
+          "stage": "held",
+          "scenario": "grip",
+          "elapsed": 0.2,
+          "roomReady": true,
+          "speaking": true,
+          "side": -1,
+          "driftScale": 0.2845979585291356,
+          "windowLight": 0
+        }
+      },
+      {
+        "file": "iphone-13-grip-3.2.png",
+        "scenario": "grip",
+        "at": 3.2,
+        "pose": {
+          "camera": [
+            -0.039584967814463794,
+            1.2770158015421422,
+            0.6648143887580478
+          ],
+          "target": [
+            0.059676189280617,
+            1.2809407728659992,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": 0.39367630397553854,
+          "widthDistance": 0.6165413893527568,
+          "stage": "regrip",
+          "scenario": "grip",
+          "elapsed": 3.2,
+          "roomReady": true,
+          "speaking": true,
+          "side": 0,
+          "driftScale": 0.22001407318791624,
+          "windowLight": 0
+        }
+      },
+      {
+        "file": "iphone-13-grip-6.png",
+        "scenario": "grip",
+        "at": 6,
+        "pose": {
+          "camera": [
+            0.05326342659577042,
+            1.3162869402532575,
+            0.6674672009245598
+          ],
+          "target": [
+            0.10906849886992509,
+            1.277746542785146,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": 0.1407387939987624,
+          "widthDistance": 0.6148903198668974,
+          "stage": "held",
+          "scenario": "grip",
+          "elapsed": 6,
+          "roomReady": true,
+          "speaking": false,
+          "side": 1,
+          "driftScale": 0.9356653618990097,
+          "windowLight": 0
+        }
+      },
+      {
+        "file": "iphone-13-distance-2.65.png",
+        "scenario": "distance",
+        "at": 2.65,
+        "pose": {
+          "camera": [
+            -0.02937843634650284,
+            1.2989985582633325,
+            0.5331560226505687
+          ],
+          "target": [
+            0.08775704179844197,
+            1.2839041453491975,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.003072668113646406,
+          "widthDistance": 0.49123626463517733,
+          "stage": "near",
+          "scenario": "distance",
+          "elapsed": 2.65,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.995983365611258,
+          "windowLight": 0
+        }
+      },
+      {
+        "file": "iphone-13-distance-6.3.png",
+        "scenario": "distance",
+        "at": 6.3,
+        "pose": {
+          "camera": [
+            -0.05879971152963072,
+            1.3322774573358196,
+            0.9451627235942084
+          ],
+          "target": [
+            0.08291388961204449,
+            1.2136117458366389,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.2628653584354279,
+          "widthDistance": 0.9078494422336572,
+          "stage": "wide",
+          "scenario": "distance",
+          "elapsed": 6.3,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9997150167565997,
+          "windowLight": 0
+        }
+      },
+      {
+        "file": "iphone-13-table-2.3.png",
+        "scenario": "table",
+        "at": 2.3,
+        "pose": {
+          "camera": [
+            0.049536861558380135,
+            1.228435159864996,
+            0.7195727274595118
+          ],
+          "target": [
+            0.03615657281528019,
+            1.2037509675756688,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.25256197341556286,
+          "widthDistance": 0.6638382892444061,
+          "stage": "setting-down",
+          "scenario": "table",
+          "elapsed": 2.3,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999803324740828,
+          "windowLight": 0
+        }
+      },
+      {
+        "file": "iphone-13-table-4.5.png",
+        "scenario": "table",
+        "at": 4.5,
+        "pose": {
+          "camera": [
+            0.12,
+            1.16,
+            0.74
+          ],
+          "target": [
+            -0.0011456172384406438,
+            1.1463772936941363,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": 0,
+          "widthDistance": 0.6944556047697795,
+          "stage": "table",
+          "scenario": "table",
+          "elapsed": 4.5,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.999999295496461,
+          "windowLight": 0
+        }
+      },
+      {
+        "file": "iphone-13-table-9.55.png",
+        "scenario": "table",
+        "at": 9.55,
+        "pose": {
+          "camera": [
+            0.07073963760340782,
+            1.20751671219017,
+            0.7260425791615136
+          ],
+          "target": [
+            0.02731122396301868,
+            1.1875330359823868,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.25140750040343623,
+          "widthDistance": 0.671418163333835,
+          "stage": "picking-up",
+          "scenario": "table",
+          "elapsed": 9.55,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999770115169,
+          "windowLight": 0
+        }
+      },
+      {
+        "file": "iphone-13-walk-2.55.png",
+        "scenario": "walk",
+        "at": 2.55,
+        "pose": {
+          "camera": [
+            -0.060249983269523986,
+            1.6098245681773948,
+            0.8816767763274457
+          ],
+          "target": [
+            0.0386226675268929,
+            1.5171885317484812,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.016122643508992663,
+            0
+          ],
+          "roll": -0.8862575530491946,
+          "widthDistance": 0.8363952700843699,
+          "stage": "standing",
+          "scenario": "walk",
+          "elapsed": 2.55,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999991197123,
+          "windowLight": 0
+        }
+      },
+      {
+        "file": "iphone-13-walk-5.png",
+        "scenario": "walk",
+        "at": 5,
+        "pose": {
+          "camera": [
+            -0.34076851917629175,
+            1.6408804312813456,
+            0.6647621812675459
+          ],
+          "target": [
+            -0.23310962063598212,
+            1.539041535207722,
+            -0.1671530499526388
+          ],
+          "actor": [
+            -0.2908992572811393,
+            0,
+            -0.22348152919652187
+          ],
+          "roll": 0.07667341158196432,
+          "widthDistance": 0.8450115686335545,
+          "stage": "walking",
+          "scenario": "walk",
+          "elapsed": 5,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.999999999954147,
+          "windowLight": 0
+        }
+      },
+      {
+        "file": "iphone-13-walk-9.5.png",
+        "scenario": "walk",
+        "at": 9.5,
+        "pose": {
+          "camera": [
+            -0.8111851094952811,
+            1.2739740046978916,
+            0.13971526576296356
+          ],
+          "target": [
+            -0.6916776803884755,
+            1.2305514818365617,
+            -0.5236715207561169
+          ],
+          "actor": [
+            -0.77,
+            -0.34,
+            -0.58
+          ],
+          "roll": -0.4594392775621686,
+          "widthDistance": 0.6754624857321633,
+          "stage": "seated",
+          "scenario": "walk",
+          "elapsed": 9.5,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999936189,
+          "windowLight": 0.1563556090458656
+        }
+      },
+      {
+        "file": "iphone-13-show-3.35.png",
+        "scenario": "show",
+        "at": 3.35,
+        "pose": {
+          "camera": [
+            -0.09280815912851939,
+            1.353570893151721,
+            0.8028438669863467
+          ],
+          "target": [
+            -0.5487934541753415,
+            1.4017841447658121,
+            -0.8840377765682093
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.6249283038424434,
+          "widthDistance": 1.7480894674734073,
+          "stage": "turning",
+          "scenario": "show",
+          "elapsed": 3.35,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999994863,
+          "windowLight": 0.5018235621331628
+        }
+      },
+      {
+        "file": "iphone-13-show-5.4.png",
+        "scenario": "show",
+        "at": 5.4,
+        "pose": {
+          "camera": [
+            -0.12136079587434075,
+            1.3883193919010588,
+            0.8140995824516123
+          ],
+          "target": [
+            -1.02,
+            1.52,
+            -1.58
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": -0.43661802434516556,
+          "widthDistance": 2.5605868492273194,
+          "stage": "showing",
+          "scenario": "show",
+          "elapsed": 5.4,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999999455,
+          "windowLight": 0
+        }
+      },
+      {
+        "file": "iphone-13-show-10.8.png",
+        "scenario": "show",
+        "at": 10.8,
+        "pose": {
+          "camera": [
+            -0.02930748155464127,
+            1.3106834434367247,
+            0.689414382570665
+          ],
+          "target": [
+            0.08498276518125762,
+            1.2757275813370577,
+            0.05632847924388305
+          ],
+          "actor": [
+            0,
+            -0.3,
+            0
+          ],
+          "roll": 0.11845297842481382,
+          "widthDistance": 0.6442685261481979,
+          "stage": "held",
+          "scenario": "show",
+          "elapsed": 10.8,
+          "roomReady": true,
+          "speaking": false,
+          "side": -1,
+          "driftScale": 0.9999999999999845,
+          "windowLight": 0
+        }
+      }
+    ]
+  }
+]

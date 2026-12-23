@@ -174,22 +174,24 @@ function assertScenario(scenario,frames){
  const p=frames.map(f=>f.pose),first=p[0],last=p.at(-1);
  assert(p.every(x=>x.roomReady&&x.camera.every(Number.isFinite)&&x.actor.every(Number.isFinite)&&Math.abs(x.roll)<4),
   scenario+' probe missing room/positions or roll exceeds comfort bounds');
+ assert(p.every(x=>x.lensAboveEye>=.002&&x.lensAboveEye<=.10&&Math.abs(x.eyeNdc[0])<.035&&x.eyeNdc[1]>0&&x.eyeNdc[1]<.19),scenario+' face must stay centered at eye level');
  if(scenario==='grip'){
   assert(first.side<-.7&&p[3].side>.7&&p.some(x=>x.stage==='regrip'),'Grip never switched hands');
  }else if(scenario==='distance'){
   assert(p[1].stage==='near'&&p[2].stage==='wide');
-  assert(first.widthDistance-p[1].widthDistance>.07&&p[2].widthDistance-first.widthDistance>.14,'Close/wide composition did not move the lens');
+  assert(first.widthDistance-p[1].widthDistance>.05&&p[2].widthDistance-first.widthDistance>.06,'Close/wide composition did not move the lens');
  }else if(scenario==='table'){
   const still=p.filter(x=>x.stage==='table');
-  assert(still.length>=2&&gap(still[0].camera,still[1].camera)<.001&&still.every(x=>Math.abs(x.roll)<.01),'Phone did not stabilise on the table');
-  assert(still[0].camera[1]<first.camera[1]-.12,'Table lens not visibly lower');
+  const relative=r=>r.camera.map((v,i)=>v-r.eye[i]);
+  assert(still.length>=2&&gap(relative(still[0]),relative(still[1]))<.001&&still.every(x=>Math.abs(x.roll)<.01),'Propped phone framing did not settle');
+  assert(still.every(x=>x.lensAboveEye>=0&&x.lensAboveEye<=.10),'Propped phone must stay at eye level');
  }else if(scenario==='walk'){
   assert(['standing','walking','sitting','seated'].every(stage=>p.some(x=>x.stage===stage)),'Walk missing narrative stages');
   assert(Math.hypot(first.actor[0]-last.actor[0],first.actor[2]-last.actor[2])>.4,'Avatar did not traverse the room');
   assert(Math.abs(last.windowLight-first.windowLight)>.2,'Walk did not change the local light reaching the companion');
  }else if(scenario==='show'){
   const showing=p.find(x=>x.stage==='showing');
-  assert(showing&&gap(showing.target,first.target)>.35&&gap(last.target,first.target)<.22,'Phone did not turn towards the room and return');
+  assert(showing&&gap(showing.camera,first.camera)>.12&&gap(last.camera,first.camera)<.18,'Phone did not gently reframe the room and return');
  }
 }
 async function captureFrames(cast,scenario,keyframes,{page,canvas,errors}){

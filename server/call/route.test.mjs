@@ -484,3 +484,13 @@ test('a browser-dialog detail survives eight intervening turns without leaking t
  assert.match(reply(await all(post(query,headers))),/загублений гаманець/u);
  assert.doesNotMatch(reply(await all(post(query,{'X-Memory-Key':other}))),/гаманець/u);
 });
+
+test('generated blunt microphone question is replaced before both caption and voice synthesis',async t=>{
+ const spoken=[];
+ const {post}=await start(t,{env:{CALL_PROVIDER:'ollama'},fetcher:async()=>new Response(delta('Ти говориш, чи ні?')+delta('',true)),tts:{async synthesize(opts){spoken.push(opts.text);return stubAudio;}}});
+ const frames=await all(post(input('Алло!')));
+ const expected='Мені тебе не чути, можеш сказати ще раз?';
+ assert.equal(reply(frames),expected);
+ assert.deepEqual(spoken,[expected]);
+ assert.equal(finish(frames).mode,'live');
+});
