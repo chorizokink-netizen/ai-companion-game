@@ -1,0 +1,1996 @@
+{
+  "detail-marko-2-night-10s.mp4": {
+    "frames": 250,
+    "duration_s": 10.0,
+    "identical_original_aac_packets": true,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 64,
+        "to": 65,
+        "before": [
+          1.539,
+          1.249
+        ],
+        "after": [
+          1.179,
+          1.012
+        ]
+      },
+      {
+        "from": 125,
+        "to": 126,
+        "before": [
+          2.684,
+          2.003
+        ],
+        "after": [
+          2.078,
+          1.633
+        ]
+      },
+      {
+        "from": 158,
+        "to": 159,
+        "before": [
+          2.523,
+          2.193
+        ],
+        "after": [
+          2.205,
+          2.059
+        ]
+      }
+    ]
+  },
+  "detail-mira-1-day-10s.mp4": {
+    "frames": 250,
+    "duration_s": 10.0,
+    "identical_original_aac_packets": true,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 74,
+        "to": 75,
+        "before": [
+          2.853,
+          3.815
+        ],
+        "after": [
+          2.175,
+          3.476
+        ]
+      },
+      {
+        "from": 139,
+        "to": 140,
+        "before": [
+          5.667,
+          4.042
+        ],
+        "after": [
+          5.553,
+          4.109
+        ]
+      },
+      {
+        "from": 179,
+        "to": 180,
+        "before": [
+          4.793,
+          3.352
+        ],
+        "after": [
+          4.387,
+          3.248
+        ]
+      }
+    ]
+  },
+  "detail-marko-1-listen.mp4": {
+    "frames": 1500,
+    "duration_s": 60.0,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 1499,
+        "to": 0,
+        "before": [
+          0.0,
+          0.0
+        ],
+        "after": [
+          1.104,
+          1.506
+        ]
+      }
+    ],
+    "inherited_blink_marks_per_minute": 18
+  },
+  "detail-marko-1-night-listen.mp4": {
+    "frames": 1500,
+    "duration_s": 60.0,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 1499,
+        "to": 0,
+        "before": [
+          0.0,
+          0.0
+        ],
+        "after": [
+          0.719,
+          1.084
+        ]
+      }
+    ],
+    "inherited_blink_marks_per_minute": 15
+  },
+  "detail-marko-2-listen.mp4": {
+    "frames": 1500,
+    "duration_s": 60.0,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 1499,
+        "to": 0,
+        "before": [
+          0.0,
+          0.0
+        ],
+        "after": [
+          1.586,
+          1.388
+        ]
+      }
+    ],
+    "inherited_blink_marks_per_minute": 15
+  },
+  "detail-marko-2-night-listen.mp4": {
+    "frames": 1500,
+    "duration_s": 60.0,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 1499,
+        "to": 0,
+        "before": [
+          0.0,
+          0.0
+        ],
+        "after": [
+          1.073,
+          0.962
+        ]
+      }
+    ],
+    "inherited_blink_marks_per_minute": 18
+  },
+  "detail-marko-3-listen.mp4": {
+    "frames": 1500,
+    "duration_s": 60.0,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 1499,
+        "to": 0,
+        "before": [
+          0.0,
+          0.0
+        ],
+        "after": [
+          1.215,
+          1.288
+        ]
+      }
+    ],
+    "inherited_blink_marks_per_minute": 18
+  },
+  "detail-marko-3-night-listen.mp4": {
+    "frames": 1500,
+    "duration_s": 60.0,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 1499,
+        "to": 0,
+        "before": [
+          0.0,
+          0.0
+        ],
+        "after": [
+          0.768,
+          0.909
+        ]
+      }
+    ],
+    "inherited_blink_marks_per_minute": 15
+  },
+  "detail-mira-1-listen.mp4": {
+    "frames": 1500,
+    "duration_s": 60.0,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 1499,
+        "to": 0,
+        "before": [
+          0.0,
+          0.0
+        ],
+        "after": [
+          1.382,
+          1.273
+        ]
+      }
+    ],
+    "inherited_blink_marks_per_minute": 15
+  },
+  "detail-mira-1-night-listen.mp4": {
+    "frames": 1500,
+    "duration_s": 60.0,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 1499,
+        "to": 0,
+        "before": [
+          0.0,
+          0.0
+        ],
+        "after": [
+          0.934,
+          0.896
+        ]
+      }
+    ],
+    "inherited_blink_marks_per_minute": 18
+  },
+  "detail-mira-2-listen.mp4": {
+    "frames": 1500,
+    "duration_s": 60.0,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 1499,
+        "to": 0,
+        "before": [
+          0.0,
+          0.0
+        ],
+        "after": [
+          1.863,
+          1.811
+        ]
+      }
+    ],
+    "inherited_blink_marks_per_minute": 18
+  },
+  "detail-mira-2-night-listen.mp4": {
+    "frames": 1500,
+    "duration_s": 60.0,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 1499,
+        "to": 0,
+        "before": [
+          0.0,
+          0.0
+        ],
+        "after": [
+          1.163,
+          1.191
+        ]
+      }
+    ],
+    "inherited_blink_marks_per_minute": 15
+  },
+  "detail-mira-3-listen.mp4": {
+    "frames": 1500,
+    "duration_s": 60.0,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 1499,
+        "to": 0,
+        "before": [
+          0.0,
+          0.0
+        ],
+        "after": [
+          1.155,
+          1.322
+        ]
+      }
+    ],
+    "inherited_blink_marks_per_minute": 15
+  },
+  "detail-mira-3-night-listen.mp4": {
+    "frames": 1500,
+    "duration_s": 60.0,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 1499,
+        "to": 0,
+        "before": [
+          0.0,
+          0.0
+        ],
+        "after": [
+          0.832,
+          0.971
+        ]
+      }
+    ],
+    "inherited_blink_marks_per_minute": 18
+  },
+  "detail-marko-1-day-to-night.mp4": {
+    "frames": 12,
+    "duration_s": 0.48,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 0,
+        "to": 1,
+        "before": [
+          3.576,
+          4.005
+        ],
+        "after": [
+          3.365,
+          3.74
+        ]
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "before": [
+          3.722,
+          4.198
+        ],
+        "after": [
+          3.743,
+          4.196
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "before": [
+          3.655,
+          4.057
+        ],
+        "after": [
+          3.573,
+          3.964
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "before": [
+          3.674,
+          4.129
+        ],
+        "after": [
+          3.934,
+          4.375
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "before": [
+          3.78,
+          4.126
+        ],
+        "after": [
+          3.59,
+          3.858
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "before": [
+          3.815,
+          4.223
+        ],
+        "after": [
+          3.866,
+          4.242
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "before": [
+          3.664,
+          3.958
+        ],
+        "after": [
+          3.59,
+          3.992
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "before": [
+          3.824,
+          4.182
+        ],
+        "after": [
+          4.036,
+          4.412
+        ]
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "before": [
+          3.943,
+          4.158
+        ],
+        "after": [
+          4.206,
+          4.499
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "before": [
+          4.045,
+          4.286
+        ],
+        "after": [
+          4.031,
+          4.263
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "before": [
+          5.201,
+          5.362
+        ],
+        "after": [
+          5.028,
+          5.05
+        ]
+      }
+    ]
+  },
+  "detail-marko-1-night-to-day.mp4": {
+    "frames": 12,
+    "duration_s": 0.48,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 0,
+        "to": 1,
+        "before": [
+          5.241,
+          5.395
+        ],
+        "after": [
+          4.997,
+          4.987
+        ]
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "before": [
+          4.049,
+          4.288
+        ],
+        "after": [
+          4.107,
+          4.337
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "before": [
+          3.925,
+          4.212
+        ],
+        "after": [
+          4.16,
+          4.494
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "before": [
+          3.844,
+          4.098
+        ],
+        "after": [
+          3.84,
+          4.044
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "before": [
+          3.757,
+          4.12
+        ],
+        "after": [
+          3.848,
+          4.384
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "before": [
+          3.648,
+          3.999
+        ],
+        "after": [
+          3.672,
+          3.952
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "before": [
+          3.848,
+          4.26
+        ],
+        "after": [
+          3.817,
+          4.183
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "before": [
+          3.659,
+          4.015
+        ],
+        "after": [
+          3.471,
+          3.762
+        ]
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "before": [
+          3.64,
+          4.084
+        ],
+        "after": [
+          3.636,
+          4.096
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "before": [
+          3.744,
+          4.232
+        ],
+        "after": [
+          3.928,
+          4.356
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "before": [
+          3.626,
+          4.031
+        ],
+        "after": [
+          3.533,
+          3.904
+        ]
+      }
+    ]
+  },
+  "detail-marko-2-day-to-night.mp4": {
+    "frames": 12,
+    "duration_s": 0.48,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 0,
+        "to": 1,
+        "before": [
+          5.303,
+          5.978
+        ],
+        "after": [
+          5.087,
+          5.756
+        ]
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "before": [
+          5.642,
+          6.225
+        ],
+        "after": [
+          5.624,
+          6.244
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "before": [
+          5.485,
+          6.037
+        ],
+        "after": [
+          5.349,
+          5.975
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "before": [
+          5.677,
+          6.274
+        ],
+        "after": [
+          5.866,
+          6.492
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "before": [
+          5.73,
+          6.248
+        ],
+        "after": [
+          5.531,
+          6.167
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "before": [
+          5.943,
+          6.487
+        ],
+        "after": [
+          6.064,
+          6.639
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "before": [
+          5.858,
+          6.485
+        ],
+        "after": [
+          5.794,
+          6.355
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "before": [
+          6.191,
+          6.781
+        ],
+        "after": [
+          6.362,
+          6.887
+        ]
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "before": [
+          6.415,
+          7.082
+        ],
+        "after": [
+          6.789,
+          7.21
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "before": [
+          6.975,
+          7.727
+        ],
+        "after": [
+          6.909,
+          7.617
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "before": [
+          9.594,
+          10.584
+        ],
+        "after": [
+          9.078,
+          10.185
+        ]
+      }
+    ]
+  },
+  "detail-marko-2-night-to-day.mp4": {
+    "frames": 12,
+    "duration_s": 0.48,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 0,
+        "to": 1,
+        "before": [
+          9.565,
+          10.601
+        ],
+        "after": [
+          9.186,
+          10.284
+        ]
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "before": [
+          6.99,
+          7.747
+        ],
+        "after": [
+          7.304,
+          7.954
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "before": [
+          6.366,
+          7.064
+        ],
+        "after": [
+          6.395,
+          7.128
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "before": [
+          6.229,
+          6.764
+        ],
+        "after": [
+          6.288,
+          6.826
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "before": [
+          5.883,
+          6.506
+        ],
+        "after": [
+          5.729,
+          6.31
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "before": [
+          5.921,
+          6.48
+        ],
+        "after": [
+          6.107,
+          6.642
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "before": [
+          5.621,
+          6.229
+        ],
+        "after": [
+          5.561,
+          6.179
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "before": [
+          5.792,
+          6.307
+        ],
+        "after": [
+          5.81,
+          6.397
+        ]
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "before": [
+          5.461,
+          6.03
+        ],
+        "after": [
+          5.278,
+          5.879
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "before": [
+          5.618,
+          6.195
+        ],
+        "after": [
+          5.769,
+          6.303
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "before": [
+          5.34,
+          6.015
+        ],
+        "after": [
+          5.312,
+          5.872
+        ]
+      }
+    ]
+  },
+  "detail-marko-3-day-to-night.mp4": {
+    "frames": 12,
+    "duration_s": 0.48,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 0,
+        "to": 1,
+        "before": [
+          4.553,
+          5.719
+        ],
+        "after": [
+          4.257,
+          5.53
+        ]
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "before": [
+          4.588,
+          5.865
+        ],
+        "after": [
+          4.718,
+          5.833
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "before": [
+          4.417,
+          5.69
+        ],
+        "after": [
+          4.463,
+          5.583
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "before": [
+          4.573,
+          5.785
+        ],
+        "after": [
+          4.885,
+          6.041
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "before": [
+          4.699,
+          5.736
+        ],
+        "after": [
+          4.401,
+          5.507
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "before": [
+          4.749,
+          5.892
+        ],
+        "after": [
+          4.779,
+          5.91
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "before": [
+          4.453,
+          5.571
+        ],
+        "after": [
+          4.491,
+          5.582
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "before": [
+          4.703,
+          5.8
+        ],
+        "after": [
+          4.965,
+          6.025
+        ]
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "before": [
+          4.783,
+          5.794
+        ],
+        "after": [
+          5.238,
+          6.12
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "before": [
+          5.005,
+          5.917
+        ],
+        "after": [
+          4.986,
+          5.901
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "before": [
+          6.129,
+          7.092
+        ],
+        "after": [
+          6.01,
+          6.819
+        ]
+      }
+    ]
+  },
+  "detail-marko-3-night-to-day.mp4": {
+    "frames": 12,
+    "duration_s": 0.48,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 0,
+        "to": 1,
+        "before": [
+          6.164,
+          7.128
+        ],
+        "after": [
+          5.912,
+          6.769
+        ]
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "before": [
+          5.002,
+          5.907
+        ],
+        "after": [
+          5.018,
+          5.954
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "before": [
+          4.718,
+          5.829
+        ],
+        "after": [
+          5.193,
+          6.095
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "before": [
+          4.73,
+          5.747
+        ],
+        "after": [
+          4.759,
+          5.773
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "before": [
+          4.677,
+          5.76
+        ],
+        "after": [
+          4.901,
+          5.949
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "before": [
+          4.478,
+          5.645
+        ],
+        "after": [
+          4.509,
+          5.6
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "before": [
+          4.713,
+          5.858
+        ],
+        "after": [
+          4.694,
+          5.805
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "before": [
+          4.606,
+          5.694
+        ],
+        "after": [
+          4.407,
+          5.523
+        ]
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "before": [
+          4.472,
+          5.75
+        ],
+        "after": [
+          4.561,
+          5.687
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "before": [
+          4.581,
+          5.854
+        ],
+        "after": [
+          4.716,
+          5.91
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "before": [
+          4.616,
+          5.748
+        ],
+        "after": [
+          4.627,
+          5.677
+        ]
+      }
+    ]
+  },
+  "detail-mira-1-day-to-night.mp4": {
+    "frames": 12,
+    "duration_s": 0.48,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 0,
+        "to": 1,
+        "before": [
+          6.993,
+          4.979
+        ],
+        "after": [
+          6.681,
+          4.679
+        ]
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "before": [
+          7.167,
+          5.089
+        ],
+        "after": [
+          7.177,
+          5.106
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "before": [
+          7.052,
+          4.995
+        ],
+        "after": [
+          6.967,
+          4.904
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "before": [
+          7.186,
+          5.127
+        ],
+        "after": [
+          7.438,
+          5.348
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "before": [
+          7.387,
+          5.185
+        ],
+        "after": [
+          7.422,
+          5.352
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "before": [
+          7.549,
+          5.21
+        ],
+        "after": [
+          7.737,
+          5.334
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "before": [
+          7.607,
+          5.32
+        ],
+        "after": [
+          7.593,
+          5.015
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "before": [
+          7.799,
+          5.256
+        ],
+        "after": [
+          8.091,
+          5.485
+        ]
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "before": [
+          8.064,
+          5.48
+        ],
+        "after": [
+          7.932,
+          5.262
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "before": [
+          8.578,
+          5.731
+        ],
+        "after": [
+          8.59,
+          5.908
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "before": [
+          10.244,
+          7.044
+        ],
+        "after": [
+          10.275,
+          7.06
+        ]
+      }
+    ]
+  },
+  "detail-mira-1-night-to-day.mp4": {
+    "frames": 12,
+    "duration_s": 0.48,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 0,
+        "to": 1,
+        "before": [
+          10.259,
+          7.095
+        ],
+        "after": [
+          9.675,
+          6.728
+        ]
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "before": [
+          8.512,
+          5.651
+        ],
+        "after": [
+          8.747,
+          5.755
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "before": [
+          8.103,
+          5.546
+        ],
+        "after": [
+          8.408,
+          5.692
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "before": [
+          7.854,
+          5.33
+        ],
+        "after": [
+          7.891,
+          5.308
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "before": [
+          7.674,
+          5.273
+        ],
+        "after": [
+          7.73,
+          5.486
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "before": [
+          7.402,
+          5.236
+        ],
+        "after": [
+          7.466,
+          5.278
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "before": [
+          7.39,
+          5.161
+        ],
+        "after": [
+          7.518,
+          5.247
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "before": [
+          7.229,
+          5.088
+        ],
+        "after": [
+          7.026,
+          4.877
+        ]
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "before": [
+          7.074,
+          5.045
+        ],
+        "after": [
+          7.086,
+          5.027
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "before": [
+          7.167,
+          5.055
+        ],
+        "after": [
+          7.309,
+          5.195
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "before": [
+          7.01,
+          5.059
+        ],
+        "after": [
+          6.796,
+          4.877
+        ]
+      }
+    ]
+  },
+  "detail-mira-2-day-to-night.mp4": {
+    "frames": 12,
+    "duration_s": 0.48,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 0,
+        "to": 1,
+        "before": [
+          4.729,
+          4.532
+        ],
+        "after": [
+          4.467,
+          4.214
+        ]
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "before": [
+          4.994,
+          4.68
+        ],
+        "after": [
+          4.975,
+          4.657
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "before": [
+          4.836,
+          4.503
+        ],
+        "after": [
+          4.709,
+          4.4
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "before": [
+          4.906,
+          4.675
+        ],
+        "after": [
+          5.205,
+          4.904
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "before": [
+          5.07,
+          4.61
+        ],
+        "after": [
+          5.0,
+          4.55
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "before": [
+          5.147,
+          4.798
+        ],
+        "after": [
+          5.478,
+          4.958
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "before": [
+          4.966,
+          4.504
+        ],
+        "after": [
+          5.052,
+          4.696
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "before": [
+          5.208,
+          4.767
+        ],
+        "after": [
+          5.292,
+          4.564
+        ]
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "before": [
+          5.471,
+          4.886
+        ],
+        "after": [
+          5.863,
+          5.072
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "before": [
+          5.608,
+          4.856
+        ],
+        "after": [
+          5.682,
+          4.935
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "before": [
+          7.038,
+          6.146
+        ],
+        "after": [
+          6.562,
+          5.741
+        ]
+      }
+    ]
+  },
+  "detail-mira-2-night-to-day.mp4": {
+    "frames": 12,
+    "duration_s": 0.48,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 0,
+        "to": 1,
+        "before": [
+          7.149,
+          6.318
+        ],
+        "after": [
+          7.199,
+          6.329
+        ]
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "before": [
+          5.631,
+          4.882
+        ],
+        "after": [
+          5.554,
+          4.87
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "before": [
+          5.338,
+          4.842
+        ],
+        "after": [
+          5.344,
+          4.868
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "before": [
+          5.284,
+          4.797
+        ],
+        "after": [
+          5.385,
+          4.851
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "before": [
+          5.028,
+          4.609
+        ],
+        "after": [
+          5.079,
+          4.632
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "before": [
+          5.152,
+          4.734
+        ],
+        "after": [
+          5.371,
+          4.877
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "before": [
+          4.915,
+          4.572
+        ],
+        "after": [
+          4.879,
+          4.426
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "before": [
+          5.075,
+          4.731
+        ],
+        "after": [
+          5.175,
+          4.845
+        ]
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "before": [
+          4.806,
+          4.491
+        ],
+        "after": [
+          4.663,
+          4.318
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "before": [
+          4.993,
+          4.684
+        ],
+        "after": [
+          4.995,
+          4.758
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "before": [
+          4.703,
+          4.547
+        ],
+        "after": [
+          4.677,
+          4.52
+        ]
+      }
+    ]
+  },
+  "detail-mira-3-day-to-night.mp4": {
+    "frames": 12,
+    "duration_s": 0.48,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 0,
+        "to": 1,
+        "before": [
+          5.54,
+          4.566
+        ],
+        "after": [
+          5.222,
+          4.34
+        ]
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "before": [
+          5.77,
+          4.778
+        ],
+        "after": [
+          5.677,
+          4.74
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "before": [
+          5.549,
+          4.543
+        ],
+        "after": [
+          5.393,
+          4.529
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "before": [
+          5.692,
+          4.74
+        ],
+        "after": [
+          5.846,
+          4.949
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "before": [
+          5.891,
+          4.734
+        ],
+        "after": [
+          5.663,
+          4.615
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "before": [
+          5.965,
+          4.854
+        ],
+        "after": [
+          6.053,
+          4.946
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "before": [
+          6.024,
+          4.85
+        ],
+        "after": [
+          5.845,
+          4.759
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "before": [
+          6.246,
+          5.012
+        ],
+        "after": [
+          6.31,
+          5.175
+        ]
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "before": [
+          6.581,
+          5.217
+        ],
+        "after": [
+          6.817,
+          5.315
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "before": [
+          7.098,
+          5.501
+        ],
+        "after": [
+          6.808,
+          5.435
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "before": [
+          9.402,
+          7.285
+        ],
+        "after": [
+          9.001,
+          6.946
+        ]
+      }
+    ]
+  },
+  "detail-mira-3-night-to-day.mp4": {
+    "frames": 12,
+    "duration_s": 0.48,
+    "identical_original_aac_packets": null,
+    "luma_mae_frame_and_face_window": [
+      {
+        "from": 0,
+        "to": 1,
+        "before": [
+          9.482,
+          7.333
+        ],
+        "after": [
+          9.007,
+          6.967
+        ]
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "before": [
+          7.092,
+          5.523
+        ],
+        "after": [
+          6.998,
+          5.565
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "before": [
+          6.524,
+          5.2
+        ],
+        "after": [
+          6.672,
+          5.305
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "before": [
+          6.296,
+          4.985
+        ],
+        "after": [
+          6.225,
+          4.928
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "before": [
+          6.084,
+          4.939
+        ],
+        "after": [
+          6.157,
+          5.118
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "before": [
+          5.854,
+          4.731
+        ],
+        "after": [
+          5.679,
+          4.686
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "before": [
+          5.856,
+          4.771
+        ],
+        "after": [
+          5.921,
+          4.898
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "before": [
+          5.761,
+          4.682
+        ],
+        "after": [
+          5.462,
+          4.487
+        ]
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "before": [
+          5.655,
+          4.674
+        ],
+        "after": [
+          5.481,
+          4.671
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "before": [
+          5.636,
+          4.705
+        ],
+        "after": [
+          5.744,
+          4.847
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "before": [
+          5.628,
+          4.624
+        ],
+        "after": [
+          5.291,
+          4.53
+        ]
+      }
+    ]
+  }
+}
