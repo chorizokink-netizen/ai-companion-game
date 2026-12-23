@@ -159,7 +159,10 @@ try{
  assert.equal(appErrors.length,0,appErrors.join('\n'));
  assert([...hits.keys()].every(p=>p.includes('/mira-2/')),'Disabled portrait video request');
  await page.screenshot({path:join(out,arm+'-end-viewport.png'),scale:'device'});
- await frame.locator('#end').tap();
+ const endButton=frame.locator('#end');
+ if(!await endButton.isVisible())await frame.locator('#surface').tap();
+ await expect(endButton).toBeVisible();
+ await endButton.tap();
  await expect(call).toHaveAttribute('data-screen','ended');
  await expect.poll(async()=>{const s=await stats();return [s.live,s.videoSources,s.slots];}).toEqual([0,0,0]);
  if(arm==='after'){
