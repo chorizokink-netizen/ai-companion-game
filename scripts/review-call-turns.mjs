@@ -60,7 +60,7 @@ try{
  const active=page.locator('main[data-call-screen=active]');
  const dialog=page.getByRole('dialog',{name:'Мікрофон для розмови'});
  const shot=async(name)=>{if(!process.env.CALL_TURNS_NO_SHOTS)await page.screenshot({path:out+'/'+name+'.jpg',type:'jpeg',quality:90,scale:'css'})};
- await page.goto(site,{waitUntil:'domcontentloaded'});
+ await page.goto(new URL('?video=0',site).href,{waitUntil:'domcontentloaded'});
  await b('Мені є 18').tap();await b('Міра').tap();
  await expect(active).toHaveAttribute('data-call-connection','unset');
  await expect(active.locator('[data-avatar-ready=true] canvas')).toBeVisible({timeout:35000});

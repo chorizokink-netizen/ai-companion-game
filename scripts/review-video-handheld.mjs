@@ -11,7 +11,7 @@ import {videoSelfieFiles,videoSelfieMaxBytes,videoSelfieScenes} from '../src/cal
 import {continuitySelfieFiles} from '../src/call-selfie-continuity.js';
 
 const ffmpeg=promisify(execFile), hash=buffer=>createHash('sha256').update(buffer).digest('hex');
-const sePortrait=MARKO_ENABLED?'marko-3':'mira-3';
+const sePortrait=MARKO_ENABLED?'marko-3':'mira-2';
 const toggle='input[data-call-video-handheld]';
 const img='[data-call-photo-peek="selfie"] img';
 const key='tykho:video-handheld-v1';
@@ -209,7 +209,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
           await call.evaluate(()=>window.advancePhotoCooldown());
         }
       }
-      if(process.env.HANDHELD_VERIFY_LOCATION_REACTION==='1'&&id==='mira-1'){
+      if(process.env.HANDHELD_VERIFY_LOCATION_REACTION==='1'&&id==='mira-2'){
         result.reactionsAfterPhotos=[];
         const reactions=[
           ['Мені сумно, я сьогодні дуже втомилася','empathy'],
@@ -237,7 +237,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
     }finally{await context.close();}
   }
 
-  summary.profiles.push(await profile('iPhone 13','mira-1'),await profile('iPhone SE',sePortrait));
+  summary.profiles.push(await profile('iPhone 13','mira-2'),await profile('iPhone SE',sePortrait));
   summary.profiles.push(await profile('iPhone SE',sePortrait,'reduce'));
 
   const hashes=new Set(),tiles=[];
@@ -271,7 +271,7 @@ export async function recordVideoHandheld(browser,url,out=path.resolve(process.e
     if(location.pathname.endsWith('/video-mode/')){Date.prototype.getHours=()=>12;return;}
     localStorage.setItem('tykho:age','true');
     localStorage.setItem('tykho:avatar',JSON.stringify({gender:'female'}));
-    localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'mira-1'}}));
+    localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'mira-2'}}));
   });
   let raw;
   const page=await context.newPage();

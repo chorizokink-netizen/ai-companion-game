@@ -89,7 +89,7 @@ try{
    const b=name=>page.getByRole('button',{name,exact:true});
    const surface=b('Керування дзвінком');
    const active=page.locator('main[data-call-screen=active]');
-   await page.goto(site,{waitUntil:'domcontentloaded'});
+   await page.goto(new URL('?video=0',site).href,{waitUntil:'domcontentloaded'});
    await b('Мені є 18').click();
    await expect(b('Марко')).toHaveCount(MARKO_ENABLED?1:0);
    await b(name).click();

@@ -15,21 +15,21 @@ const candidates=[
  ['bye','До зустрічі!',['farewell']],
  ['yes','Так.',['agree']],
 ];
-const data=()=>({version:1,portraitId:'mira-1',actor:'mira',width:360,height:640,
+const data=()=>({version:1,portraitId:'mira-2',actor:'mira',width:360,height:640,
   assets:Object.fromEntries(keys.map(id=>[id,clip(id+'.mp4')])),
   phrases:candidates.map(([id,text,tags])=>({...clip('line-'+id+'.mp4'),id,text,tags})),
 });
-const path='https://test.example/ai-companion-game/neural-packs/v1/mira-1/';
-const parse=manifest=>readNeuralManifest(manifest,'mira-1',path);
+const path='https://test.example/ai-companion-game/neural-packs/v1/mira-2/';
+const parse=manifest=>readNeuralManifest(manifest,'mira-2',path);
 
 test('aligns the experimental URL mode with Pavel without committing any candidate selection',()=>{
  const storage={getItem:()=>null};
  assert.equal(neuralCacheRequested('',storage),false);
  assert.equal(neuralCacheRequested('?video=3d',{getItem:()=> 'on'}),false);
  assert.equal(neuralCacheRequested('?video=neural',storage),true);
- assert.equal(neuralPortraitFor('female','?portrait=mira-3'),'mira-3');
- assert.equal(neuralPortraitFor('male','?portrait=mira-3'),MARKO_ENABLED?'marko-1':'mira-3');
- assert.equal(neuralPortraitFor('male','?portrait=//attacker.example/file'),MARKO_ENABLED?'marko-1':'mira-1');
+ assert.equal(neuralPortraitFor('female','?portrait=mira-3'),'mira-2');
+ assert.equal(neuralPortraitFor('male','?portrait=mira-3'),MARKO_ENABLED?'marko-1':'mira-2');
+ assert.equal(neuralPortraitFor('male','?portrait=//attacker.example/file'),MARKO_ENABLED?'marko-1':'mira-2');
 });
 
 test('accepts only scoped, bounded manifests describing the selected portrait',()=>{
@@ -72,13 +72,13 @@ test('prefetches only the requested portrait once, using the SW acknowledgement'
  let times=0;
  worker.controller={postMessage(message,[port]){
    times++;
-   assert.deepEqual(message,{type:neuralPackMessage,portraitId:'mira-1'});
+   assert.deepEqual(message,{type:neuralPackMessage,portraitId:'mira-2'});
    port.postMessage({...message,ok:true,bytes:42000,alreadyCached:false});
    port.close();
  }};
  const nav={serviceWorker:worker};
- const first=prefetchNeuralPack('mira-1',{navigator:nav,timeoutMs:1000});
- const second=prefetchNeuralPack('mira-1',{navigator:nav,timeoutMs:1000});
+ const first=prefetchNeuralPack('mira-2',{navigator:nav,timeoutMs:1000});
+ const second=prefetchNeuralPack('mira-2',{navigator:nav,timeoutMs:1000});
  assert.equal(first,second);
  assert.equal(await first,true);
  assert.equal(times,1);
@@ -102,11 +102,11 @@ test('requests v4 by default then descends at each missing revision, with voice,
    ['pinned-hd',[1,2,3],2,[2]],['pinned-sd',[1,2,3],1,[1]],
  ]){
    const fetches=[];
-   const result=await loadBestNeuralManifest('mira-1',{base:path,origin:'https://'+suffix+'.example/',
+   const result=await loadBestNeuralManifest('mira-2',{base:path,origin:'https://'+suffix+'.example/',
      version,fetcher:routes(available,fetches)});
    assert.deepEqual(fetches,expected);
    assert.equal(result.version,expected.at(-1));
-   assert.match(result.assets.listen.url,new RegExp('/v'+result.version+'/mira-1/listen\\.mp4$'));
+   assert.match(result.assets.listen.url,new RegExp('/v'+result.version+'/mira-2/listen\\.mp4$'));
  }
 });
 
@@ -118,9 +118,9 @@ test('v2 prefetch never activates an old V1-only worker handler',async()=>{
    port.postMessage({...message,ok:true,bytes:5000});port.close();
  }};
  const nav={serviceWorker:worker};
- const warm=await prefetchNeuralPack('mira-1',{version:2,navigator:nav,timeoutMs:1000});
+ const warm=await prefetchNeuralPack('mira-2',{version:2,navigator:nav,timeoutMs:1000});
  assert.equal(warm,true);
- assert.deepEqual(messages,[{type:'NEURAL_PACK_PREFETCH_V2',portraitId:'mira-1'}]);
+ assert.deepEqual(messages,[{type:'NEURAL_PACK_PREFETCH_V2',portraitId:'mira-2'}]);
 });
 
 test('v3 prefetch uses its own wire request rather than loading older packs implicitly',async()=>{
@@ -131,9 +131,9 @@ test('v3 prefetch uses its own wire request rather than loading older packs impl
    port.postMessage({...message,ok:true,bytes:5000});port.close();
  }};
  const nav={serviceWorker:worker};
- const warm=await prefetchNeuralPack('mira-1',{version:3,navigator:nav,timeoutMs:1000});
+ const warm=await prefetchNeuralPack('mira-2',{version:3,navigator:nav,timeoutMs:1000});
  assert.equal(warm,true);
- assert.deepEqual(messages,[{type:'NEURAL_PACK_PREFETCH_V3',portraitId:'mira-1'}]);
+ assert.deepEqual(messages,[{type:'NEURAL_PACK_PREFETCH_V3',portraitId:'mira-2'}]);
 });
 
 function extendedData(){
@@ -146,7 +146,7 @@ function extendedData(){
 
 test('v4 selects the added talk clip and bounds the distinct startup tier',()=>{
  const version4=extendedData(), uri=path.replace('/v1/', '/v4/');
- const parse=()=>readNeuralManifest(version4,'mira-1',uri,4,20_000);
+ const parse=()=>readNeuralManifest(version4,'mira-2',uri,4,20_000);
  assert.equal(pickNeuralClip(parse(),'  РАДИЙ тебе бачити…  ','uk').clip.tier,'background');
  assert.equal(pickNeuralClip(parse(),'Я сьогодні радий тебе бачити знову.','uk',{near:true}),null);
  assert.equal(parse().phrases[22].tier,undefined);
@@ -165,22 +165,22 @@ test('v4 issues independent wire requests for starter and deferred downloads',as
    port.postMessage({...message,ok:true,bytes:5000});port.close();
  }};
  const nav={serviceWorker:worker};
- const warm=await prefetchNeuralPack('mira-1',{version:4,navigator:nav,timeoutMs:1000});
- const deferred=await prefetchNeuralPack('mira-1',{version:4,background:true,navigator:nav,timeoutMs:1000});
+ const warm=await prefetchNeuralPack('mira-2',{version:4,navigator:nav,timeoutMs:1000});
+ const deferred=await prefetchNeuralPack('mira-2',{version:4,background:true,navigator:nav,timeoutMs:1000});
  assert.equal(warm,true); assert.equal(deferred,true);
- assert.equal(await prefetchNeuralPack('mira-1',{version:3,background:true,navigator:nav}),false);
+ assert.equal(await prefetchNeuralPack('mira-2',{version:3,background:true,navigator:nav}),false);
  assert.deepEqual(messages,['NEURAL_PACK_PREFETCH_V4','NEURAL_PACK_PREFETCH_V4_BACKGROUND']);
 });
 
 test('accepts 540×960 only with the explicit builder-verified mobile v4 variant',()=>{
  const mobile={...extendedData(),width:540,height:960};
- assert.throws(()=>readNeuralManifest(mobile,'mira-1',path,4));
- const pack=readNeuralManifest(mobile,'mira-1',path,4,0,'mobile-540');
+ assert.throws(()=>readNeuralManifest(mobile,'mira-2',path,4));
+ const pack=readNeuralManifest(mobile,'mira-2',path,4,0,'mobile-540');
  assert.equal(pack.width,540);
  assert.equal(pack.phrases[0].revision,'v3');
  assert.equal(pack.phrases[0].mobile,true);
- assert.throws(()=>readNeuralManifest({...mobile,width:720},'mira-1',path,4,0,'mobile-540'));
- assert.throws(()=>readNeuralManifest(data(),'mira-1',path,1,0,'mobile-540'));
+ assert.throws(()=>readNeuralManifest({...mobile,width:720},'mira-2',path,4,0,'mobile-540'));
+ assert.throws(()=>readNeuralManifest(data(),'mira-2',path,1,0,'mobile-540'));
 });
 
 test('checked graded 720×1280 pairs require a valid hashed AAC sidecar',()=>{
@@ -188,12 +188,12 @@ test('checked graded 720×1280 pairs require a valid hashed AAC sidecar',()=>{
  const sha256='d'.repeat(64);
  const audio={bytes:2048,sha256};
  const paired={...hd,phrases:hd.phrases.map(reply=>({...reply,audio}))};
- const pack=readNeuralManifest(paired,'mira-1',path,4,0,'mobile-720');
+ const pack=readNeuralManifest(paired,'mira-2',path,4,0,'mobile-720');
  assert.equal(pack.width,720);
  assert.equal(pack.height,1280);
  assert.deepEqual(pack.phrases[0].audio,{...audio,type:'audio/mp4',url:new URL(pack.phrases[0].file.replace(/\.mp4$/,'.m4a'),path).href});
- assert.throws(()=>readNeuralManifest(hd,'mira-1',path,4,0,'mobile-720'),/Bad neural audio/);
- assert.throws(()=>readNeuralManifest({...paired,height:960},'mira-1',path,4,0,'mobile-720'),/Bad neural manifest/);
+ assert.throws(()=>readNeuralManifest(hd,'mira-2',path,4,0,'mobile-720'),/Bad neural audio/);
+ assert.throws(()=>readNeuralManifest({...paired,height:960},'mira-2',path,4,0,'mobile-720'),/Bad neural manifest/);
  assert.throws(()=>readNeuralManifest({...paired,phrases:paired.phrases.map(reply=>({...reply,audio:{bytes:100,sha256}}))},
-   'mira-1',path,4,0,'mobile-720'),/Bad neural audio/);
+   'mira-2',path,4,0,'mobile-720'),/Bad neural audio/);
 });

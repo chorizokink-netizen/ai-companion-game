@@ -69,11 +69,11 @@ test('release refuses score below 70%, changed source AAC and changed stock sile
   await assert.rejects(planVerifiedV3Speech(out,src),/independent audit missing/);
   audit.score.matches=2503;
   await writeFile(auditPath,JSON.stringify(audit));
-  const audioPath=join(src,'mira-1','line-0.m4a');
+  const audioPath=join(src,'mira-2','line-0.m4a');
   await writeFile(audioPath,Buffer.alloc(audio.length,8));
   await assert.rejects(planVerifiedV3Speech(out,src),/media mismatch.*line-0.m4a/);
   await writeFile(audioPath,audio);
-  await writeFile(join(out,'media-r5','neural-packs','v4','mira-1','state-listen.mp4'),Buffer.alloc(state.length,6));
+  await writeFile(join(out,'media-r5','neural-packs','v4','mira-2','state-listen.mp4'),Buffer.alloc(state.length,6));
   await assert.rejects(planVerifiedV3Speech(out,src),/media mismatch.*state-listen.mp4/);
 });
 

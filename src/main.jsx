@@ -2,7 +2,7 @@ import React,{lazy,useCallback,useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowRight} from 'lucide-react';
 import {enabledCompanionSexes,shellAvatar as selected,storedCompanionSex} from './shell-companion.js';
-import {getEnabledCompanionSex,MARKO_ENABLED} from '../shared/companions.mjs';
+import {getEnabledCompanionSex,MARKO_ENABLED,SINGLE_MIRA_PORTRAIT} from '../shared/companions.mjs';
 import {portraitSource} from './call-poster.js';
 import {preloadSelection} from './startup-preloads.js';
 import {registerPwa,saveOfflineAvatar} from './pwa.js';
@@ -52,6 +52,7 @@ function App(){
  const noWebGL=Boolean(gender&&!selectedFace&&!hasCallWebGL());
  const autoFace=videoAvailable&&noWebGL&&!disableAutoVideo?noWebGLVideoPortrait(videoPrefs,videoOverride,gender,videoBlocked):'';
  const face=selectedFace||autoFace;
+ const lockedPoster=videoOn&&SINGLE_MIRA_PORTRAIT?import.meta.env.BASE_URL+'video-mode/portraits/'+SINGLE_MIRA_PORTRAIT+'.webp':null;
  const showVideoSettings=useCallback(()=>setVideoSettings(true),[]);
  const closeVideoSettings=useCallback(()=>setVideoSettings(false),[]);
  const warmVideoFallback=useCallback(()=>{
@@ -150,10 +151,10 @@ function App(){
      <header><span>тихо вдома · 18+</span><h1>{t('Обери співрозмовника')}</h1><p>{t('Лише один раз. Відеорозмова почнеться відразу.')}</p></header>
      <div className="call-choices">
        {enabledCompanionSexes.map(value=>{const avatar=selected(value,lang,rocketbox);return <button key={value} type="button" onClick={()=>choose(value)} data-persona={value}>
-         <img src={portraitSource(avatar)} alt=""/><span>{avatar.name}<ArrowRight size={17} aria-hidden="true"/></span>
+         <img src={lockedPoster||portraitSource(avatar)} alt=""/><span>{avatar.name}<ArrowRight size={17} aria-hidden="true"/></span>
        </button>})}
      </div>
-   </main>:frameUrl?<EmbeddedVideoCall key={frameUrl.href} url={frameUrl} poster={portraitSource(selected(gender,lang,rocketbox))} lang={lang}
+   </main>:frameUrl?<EmbeddedVideoCall key={frameUrl.href} url={frameUrl} poster={lockedPoster||portraitSource(selected(gender,lang,rocketbox))} lang={lang}
      onFallback={fallbackToRocketbox} onSettings={showVideoSettings} onFirstFrame={warmVideoFallback} paused={videoSettings}/>:incoming?<IncomingCall avatar={selected(gender,lang,rocketbox)} language={lang} onAnswer={answer} onReject={reject}/>:<VideoCall avatar={selected(gender,lang,rocketbox)} Room={noWebGL?null:Room} rocketbox={rocketbox} language={lang} region={prefs.region} t={t} onUnderage={deny} onSwitchAvatar={MARKO_ENABLED?choose:undefined} openingAudio={openingAudio} initialDecline={declined} stopDecline={stopDecline}
      fallbackBudget={videoBlocked} videoOptions={videoOptions}/>}
    {videoSettings&&<CallVideoSettings open={videoSettings} lang={lang} gender={gender} onClose={closeVideoSettings}

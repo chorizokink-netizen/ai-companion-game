@@ -158,7 +158,7 @@ try{
    const showMenu=async()=>{if(!await menu.isVisible())await surface.tap()};
    const label=(profile==='iPhone SE'?'se':'13')+'-'+(avatar==='Марко'?'mark':'mira');
    const shot=async(name)=>{if(screenshots)await page.screenshot({path:screenshots+'/'+label+'-'+name+'.png',scale:'css'})};
-   await page.goto(site);
+   await page.goto(new URL("?video=0",site).href);
    await b('Мені є 18').tap();
    await expect(page.getByRole('heading',{name:'Обери співрозмовника'})).toBeVisible();
    await expect(b('Марко')).toHaveCount(MARKO_ENABLED?1:0);

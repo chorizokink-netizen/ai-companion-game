@@ -43,3 +43,18 @@ test('disposing a budget after the first frame does not abort visible media',asy
   t.mock.timers.tick(2201);
   assert.equal(gate.signal.aborted,false);
 });
+
+
+test('a never-resolving optional silent reaction releases the 2200ms gate without ending the call',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  const session=new AbortController(), gate=recordedStart(session.signal,2200);
+  const stalled=assert.rejects(gate.wait(new Promise(()=>{})),{name:'AbortError'});
+  t.mock.timers.tick(2200);
+  await stalled;
+  assert.equal(gate.signal.aborted,true);
+  assert.equal(session.signal.aborted,false);
+  gate.stop();
+  const next=recordedStart(session.signal,2200);
+  assert.equal(await next.wait(Promise.resolve('next turn')),'next turn');
+  next.dispose();
+});

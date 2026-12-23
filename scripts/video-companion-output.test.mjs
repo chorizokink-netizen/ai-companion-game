@@ -39,8 +39,8 @@ test('public voice and photos do not reintroduce disabled assets into the nested
  const root=await mkdtemp(join(tmpdir(),'video-shared-assets-'));
  t.after(()=>rm(root,{recursive:true,force:true}));
  const source=join(root,'source'),output=join(root,'output');
- const keep=['voice/greeting-female-day.wav','voice/ack-female-yes.wav','voice/uk_UA-ukrainian_tts-medium-q8.onnx','photos/book.webp','photos/mira-1.webp'];
- const disabled=['voice/greeting-male-day.wav','voice/ack-male-yes.wav','photos/marko-1.webp','photos/male/living-room.webp'];
+ const keep=['voice/greeting-female-day.wav','voice/ack-female-yes.wav','voice/uk_UA-ukrainian_tts-medium-q8.onnx','photos/book.webp','photos/mira-2.webp'];
+ const disabled=['voice/greeting-male-day.wav','voice/ack-male-yes.wav','photos/marko-1.webp','photos/mira-1.webp','photos/mira-3.webp','photos/male/living-room.webp'];
  const oversized='voice/uk_UA-ukrainian_tts-medium.onnx';
  for(const file of [...keep,...disabled,oversized]){
    const target=join(source,file);

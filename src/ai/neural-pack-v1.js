@@ -1,4 +1,4 @@
-import {getEnabledCompanionSex,isDisabledCompanionAsset} from '../../shared/companions.mjs';
+import {getEnabledCompanionSex,isDisabledCompanionAsset,DEFAULT_MIRA_PORTRAIT} from '../../shared/companions.mjs';
 const versions={1:{width:360,height:640,limit:10*1024*1024},2:{width:720,height:1280,limit:8_000_000},3:{width:720,height:1280,limit:8_000_000},4:{width:720,height:1280,limit:32_000_000}};
 const packPath=version=>'neural-packs/v'+version+'/';
 const messageFor=version=>'NEURAL_PACK_PREFETCH_V'+version;
@@ -26,7 +26,7 @@ export function neuralPortraitFor(gender,search=globalThis.location?.search){
   const prefix=getEnabledCompanionSex(gender)==='male'?'marko':'mira';
   // An explicit preview can select any candidate. Never saves the owner's choice.
   const override=new URLSearchParams(search??'').get('portrait');
-  return override&&enabledPortrait(override)&&override.startsWith(prefix+'-')?override:prefix+'-1';
+  return override&&enabledPortrait(override)&&override.startsWith(prefix+'-')?override:(prefix==='mira'?DEFAULT_MIRA_PORTRAIT:prefix+'-1');
 }
 export function neuralPackRevision(search=globalThis.location?.search){
   const quality=new URLSearchParams(search??'').get('pack');

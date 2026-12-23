@@ -65,7 +65,7 @@ try{
     }
   }
  });
- await page.goto(url);
+ await page.goto(new URL("?video=0",url).href);
  const button=name=>page.getByRole('button',{name,exact:true});
  await button('Мені є 18').click();
  await button('Обрати стиль').click();

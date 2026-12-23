@@ -1,4 +1,4 @@
-import {getEnabledCompanionSex,getEnabledPortraitIds,MARKO_ENABLED} from '../shared/companions.mjs';
+import {getEnabledCompanionSex,getEnabledPortraitIds,MARKO_ENABLED,SINGLE_MIRA_PORTRAIT} from '../shared/companions.mjs';
 
 export const callVideoPreferenceKey='tykho:call-video-v1';
 export function callVideoStorage(host=globalThis.window){
@@ -13,7 +13,7 @@ const knownVideoFaces=Object.freeze({
   male:Object.freeze(['marko-1','marko-2','marko-3']),
 });
 // Keep disabled preferences for re-enabling, but never render or request the archived cast.
-export const videoFaces=Object.freeze({female:knownVideoFaces.female,...(MARKO_ENABLED?{male:knownVideoFaces.male}:{})});
+export const videoFaces=Object.freeze({female:Object.freeze(getEnabledPortraitIds(knownVideoFaces.female)),...(MARKO_ENABLED?{male:knownVideoFaces.male}:{})});
 const knownVideoFace=(gender,value)=>Object.hasOwn(knownVideoFaces,gender)&&knownVideoFaces[gender].includes(value)?value:'';
 export const validVideoFace=(gender,value)=>Object.hasOwn(videoFaces,gender)&&videoFaces[gender].includes(value)?value:'';
 const routeSex=gender=>Object.hasOwn(knownVideoFaces,gender)?getEnabledCompanionSex(gender):'';
@@ -23,9 +23,9 @@ const routeFace=face=>{
 };
 function normalized(prefs){
   return {
-    enabled:prefs?.enabled===true,
+    enabled:SINGLE_MIRA_PORTRAIT?true:prefs?.enabled===true,
     faces:{
-      female:validVideoFace('female',prefs?.faces?.female),
+      female:SINGLE_MIRA_PORTRAIT||validVideoFace('female',prefs?.faces?.female),
       male:knownVideoFace('male',prefs?.faces?.male),
     }
   };
@@ -33,8 +33,8 @@ function normalized(prefs){
 export function readCallVideoPrefs(storage,previousGender){
   try{
     const prefs=normalized(JSON.parse(storage?.getItem(callVideoPreferenceKey)??'null'));
-    // Keep an explicit old Video preference in Video, on its existing Mira
-    // selection or the first Mira. A fresh 3D choice remains the default.
+    // The single-portrait release pins both fresh and returning callers to Mira 2.
+    // The legacy migration still applies when the single-portrait flag is cleared.
     if(!MARKO_ENABLED&&previousGender==='male'&&!prefs.faces.female&&prefs.faces.male)
       prefs.faces.female=videoFaces.female[0];
     return prefs;
@@ -49,10 +49,10 @@ export function readCallVideoOverride(search=''){
   const value=new URLSearchParams(search).get('video');
   return value==='1'?true:value==='0'?false:null;
 }
-export const wantsCallVideo=(prefs,override)=>override!==null?override===true:prefs?.enabled===true;
+export const wantsCallVideo=(prefs,override)=>override!==null?override===true:!!SINGLE_MIRA_PORTRAIT||prefs?.enabled===true;
 export function callVideoPortrait(prefs,override,gender,blocked=false){
   const sex=routeSex(gender);
-  return wantsCallVideo(prefs,override)&&!blocked?validVideoFace(sex,prefs?.faces?.[sex]):'';
+  return wantsCallVideo(prefs,override)&&!blocked?(sex==='female'&&SINGLE_MIRA_PORTRAIT||validVideoFace(sex,prefs?.faces?.[sex])):'';
 }
 // The no-WebGL route is a display fallback, not a saved face/mode change.
 export function noWebGLVideoPortrait(prefs,override,gender,blocked=false){
