@@ -133,7 +133,9 @@ export function createStreamingWasmPlayer(canvas,{onFrame,onEmpty,timeoutMs=2200
     canvas.dataset.renderer='h264-wasm';canvas.dataset.decoderHeap=String(core.HEAPU8.byteLength);
     onFrame?.(t.clip);t.onStart?.(canvas,{warmedFrame:false});
    }
-   schedule(t,10);
+   // Decode the next pending frame immediately; original PTS still controls presentation.
+   // The fixed 10 ms after every upload penalizes a CPU-bound 1080p renderer.
+   schedule(t,0);
   }catch(error){fail(t,error);}
  }
 
