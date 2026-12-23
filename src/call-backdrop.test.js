@@ -43,3 +43,17 @@ test('each selectable room has two distinct assets and a dedicated light rig',()
  assert(profiles['marko-day'].fill.intensity>profiles['mira-day'].fill.intensity);
  assert(profiles['marko-day'].front.intensity>profiles['mira-day'].front.intensity);
 });
+
+test('all four Mira room plates keep native and mobile sizes in their per-asset budget',async()=>{
+ const {default:sharp}=await import('sharp');
+ const {stat}=await import('node:fs/promises');
+ for(const room of ['default','kitchen'])for(const hour of [12,19]){
+  const backdrop=callBackdrop('female',hour,room);
+  for(const [file,width,height] of [[backdrop.regular,390,844],[backdrop.large,1170,2532]]){
+   const url=new URL('../public/'+file,import.meta.url);
+   assert((await stat(url)).size<=250_000,file);
+   const meta=await sharp(url.pathname).metadata();
+   assert.deepEqual([meta.width,meta.height,meta.format],[width,height,'webp'],file);
+  }
+ }
+});

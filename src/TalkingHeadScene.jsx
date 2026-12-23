@@ -841,9 +841,14 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
              rocketboxLights?.updatePortraitFill();
            }
          }
-         const renderScene=()=>fxaa.draw(draw,head.scene);
+         const frameEye=()=>head.objectLeftEye.getWorldPosition(phoneEye).lerp(head.objectRightEye.getWorldPosition(phoneEyeRight),.5);
+         const renderScene=reframe=>{reframe?.();return fxaa.draw(draw,head.scene);};
          const throughLens=drawFrame=>{
-           if(!phoneState)return phone?phoneLens(head.controls.target,seconds,orbit?.engaged,reduceMotion.matches,drawFrame):drawFrame();
+           if(!phoneState){
+             if(!phone)return drawFrame();
+             return phoneLens(head.controls.target,seconds,orbit?.engaged,reduceMotion.matches,
+               follow=>drawFrame(()=>follow(frameEye())),frameEye());
+           }
            const rig=head.armature;
            const reveal=Math.min(1,(now-roomSince)/620);
            // Render offsets are temporary. TalkingHead's gaze targets, bind
@@ -854,25 +859,28 @@ export default function TalkingHeadScene({avatar,call,t=(s)=>s,hairstyle=null,on
                probe:probeHandheld?frame=>{ head.renderer.domElement.__callHandheld={...frame,stage:phoneState.stage,scenario:phoneState.scenario,elapsed:phoneState.elapsed,
                  roomReady:spatial,speaking:Boolean(speaking),side:phoneState.side,driftScale:phoneState.driftScale,windowLight}; }:null,
              },follow=>handheldPose(phoneState,head.camera,()=>{
-               if(phoneState.show<.998&&phoneState.dock<.998){
-                 const center=head.objectLeftEye.getWorldPosition(phoneEye).lerp(head.objectRightEye.getWorldPosition(phoneEyeRight),.5);
-                 follow(center,phoneState);
-               }
-               roomStage.sample(head.camera,now,now-swipeAt<2200||phoneState.stage!=='held');
-               return drawFrame();
+               follow(frameEye());
+               // The face-life pose applies transient head turns after the
+               // locomotion pose. Reframe the *final* eyes at draw time; do
+               // not adjust that rig, its gaze, expressions or skin.
+               return drawFrame(()=>{
+                 follow(frameEye());
+                 roomStage.sample(head.camera,now,now-swipeAt<2200||phoneState.stage!=='held');
+               });
              }));
            }finally{rig.position.copy(armatureOrigin);}
          };
          const drawScene=()=>throughLens(renderScene);
          let drew;
-         const drawWithPhoto=()=>{
+         const drawWithPhoto=reframe=>{
+           reframe?.();
            if(firstDraw&&still){const pending=still;still=null;renderPhoto(pending);}
            return renderScene();
          };
          const defaultPhotoFrame=()=>firstDraw&&still?throughLens(drawWithPhoto):drawScene();
          if(mocap){
            mocap.step(now,actualPhase,allowMocap);
-           const afterMocap=details&&firstDraw?()=>throughLens(()=>details.draw(now,actualPhase,orbit?.engaged?view:null,head.camera,bridge.current?.gestureMotion(),reduceMotion.matches,drawWithPhoto,lifeProbe)):defaultPhotoFrame;
+           const afterMocap=details&&firstDraw?()=>throughLens(reframe=>details.draw(now,actualPhase,orbit?.engaged?view:null,head.camera,bridge.current?.gestureMotion(),reduceMotion.matches,()=>drawWithPhoto(reframe),lifeProbe)):defaultPhotoFrame;
            drew=mocap.draw(now,afterMocap,allowMocap);
          }else{
            // Legacy portraits retain their quieter idle path, but no mug.

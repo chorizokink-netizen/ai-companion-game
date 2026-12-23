@@ -1,12 +1,20 @@
 import {Vector3,Quaternion} from 'three';
 
 export const PHONE_DIAGONAL_FOV=73;
+// A portrait phone crops its wide sensor slightly for a close face call; it
+// should not expose the ceiling merely to preserve a wide room perspective.
+export const CALL_DIAGONAL_FOV=60;
+export const CALL_FOCUS_DROP=.045;
+export const phoneEyeOffset=pitch=>.035+Math.max(-20,Math.min(20,pitch??0))*.0015;
+export function callFramingDistance(distance,oldFov,newFov){
+ return Math.max(.31,((Math.max(.31,distance-.080)*Math.tan(oldFov*RAD/2)/Math.tan(newFov*RAD/2)*1.03)+.080)*.80);
+}
 const RAD=Math.PI/180;
 const smooth=(a,b,t)=>a+(b-a)*t;
 const limit=(v,min,max)=>Math.max(min,Math.min(max,v));
 
-export function phoneVerticalFov(aspect){
- return 2*Math.atan(Math.tan(PHONE_DIAGONAL_FOV*RAD/2)/Math.hypot(1,aspect))/RAD;
+export function phoneVerticalFov(aspect,diagonal=PHONE_DIAGONAL_FOV){
+ return 2*Math.atan(Math.tan(diagonal*RAD/2)/Math.hypot(1,aspect))/RAD;
 }
 
 export function phoneMeter({daylight,night,movement,sourceX,seconds}){
@@ -19,26 +27,41 @@ export function phoneMeter({daylight,night,movement,sourceX,seconds}){
  };
 }
 
-/** A shorter optical distance preserves close-call composition with a real
- * wide, diagonal 73° lens. Restore the authoring camera immediately so the
+/** Preserve close-call composition with a crop of the 73° phone sensor.
+ * Restore the authoring camera immediately so the
  * rig's orbit, stare, eye probes and time-based camera pose never accumulate. */
 export function createPhoneLens(camera){
- const position=new Vector3(),targetRay=new Vector3(),saved=new Quaternion();
- return (target,seconds,moved,reduced,draw)=>{
+ const position=new Vector3(),targetRay=new Vector3(),saved=new Quaternion(),aim=new Vector3(),currentEye=new Vector3(),shift=new Vector3();
+ return (target,seconds,moved,reduced,draw,eye=null)=>{
   position.copy(camera.position);saved.copy(camera.quaternion);
-  const old=camera.fov,newFov=phoneVerticalFov(camera.aspect);
-  targetRay.set(0,0,-1).applyQuaternion(saved);
-  const DOF=targetRay.dot(camera.position)-targetRay.dot(target);
-  const depth=Math.max(.31,-DOF-.080);
-  const keep=Math.tan(old*RAD/2)/Math.tan(newFov*RAD/2)*1.03;
-  camera.position.addScaledVector(targetRay,depth*(1-keep));
+  const old=camera.fov,newFov=phoneVerticalFov(camera.aspect,CALL_DIAGONAL_FOV);
+  const center=eye??target;
+  targetRay.copy(position).sub(center);
+  const distance=targetRay.length();
+  const pitch=Math.atan2(targetRay.y,Math.hypot(targetRay.x,targetRay.z))/RAD;
+  targetRay.y=0;
+  if(targetRay.lengthSq()<.001)targetRay.set(0,0,1);
+  // Eye level throughout the loading/room switch and the manual orbit. Keep
+  // yaw and zoom, but map vertical movement to a comfortable phone height.
+  const meters=callFramingDistance(distance,old,newFov);
+  camera.position.copy(center).addScaledVector(targetRay.normalize(),meters);
+  camera.position.y=center.y+phoneEyeOffset(moved?pitch:0);
+  aim.copy(center);aim.y-=CALL_FOCUS_DROP;currentEye.copy(center);
   if(!reduced&&!moved){
-   camera.rotateX((.026*Math.sin(seconds*4.15)+.018*Math.cos(seconds*2.7))*RAD);
-   camera.rotateY((.038*Math.sin(seconds*3.1)+.022*Math.sin(seconds*4.34))*RAD);
-   camera.rotateZ(.082*Math.sin(seconds*2.31)*RAD);
+   camera.position.x+=.004*Math.sin(seconds*3.1);
+   camera.position.y+=.003*Math.sin(seconds*4.15);
   }
-  camera.fov=newFov;camera.updateProjectionMatrix();
-  try{return draw()}finally{
+  const point=()=>{
+   camera.lookAt(aim);
+   if(!reduced&&!moved)camera.rotateZ(.082*Math.sin(seconds*2.31)*RAD);
+   camera.updateMatrixWorld(true);
+  };
+  camera.fov=newFov;camera.updateProjectionMatrix();point();
+  const follow=frameEye=>{
+   shift.copy(frameEye).sub(currentEye);currentEye.copy(frameEye);
+   aim.add(shift);camera.position.add(shift);point();
+  };
+  try{return draw(follow)}finally{
    camera.position.copy(position);camera.quaternion.copy(saved);
    camera.fov=old;camera.updateProjectionMatrix();camera.updateMatrixWorld();
   }

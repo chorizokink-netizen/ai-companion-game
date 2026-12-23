@@ -6,6 +6,7 @@ from mathutils import Vector
 
 OUT=Path(sys.argv[sys.argv.index('--')+1]); PREVIEW='preview' in sys.argv
 OUT.mkdir(exist_ok=True,parents=True)
+CLEAR='--phone-clear' in sys.argv
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 def rgb(code):
     vals=[int(code[i:i+2],16)/255 for i in (0,2,4)]
@@ -231,9 +232,23 @@ def lighting(theme):
         scene.view_settings.exposure=-.32;ss.default_value=1.69
 
 
+# New phone portrait: modest natural focus, no ceiling or lamp in frame.
+# Preserve the original lighting functions and old render path for provenance.
+if CLEAR:
+    cam.data.lens=224.64 # same portrait sensor; narrower view avoids ceiling
+    cam.rotation_euler=(Vector((0,5.30,1.50))-cam.location).to_track_quat('-Z','Y').to_euler()
+    cam.data.dof.aperture_fstop=22
+    for ob in scene.objects:
+        if ob.type=='MESH' and ob.name.startswith(('Flat lamp foot','Brass lamp stem','Flared linen shade','Shade hem','Shade top trim')):
+            ob.location.x-=2.0
+    scene.cycles.use_denoising=False
+    scene.render.threads_mode='FIXED';scene.render.threads=4
+    scene.cycles.adaptive_threshold=.055
+    filt.iterations=1;filt.sigma_color=.10;filt.sigma_space=1.5
+
 # Run native mobile renders first for immediate game checks and render the full
 # delivery separately, not by scaling the smaller image.
-for suffix,w,h,samples in (('',390,844,42),('@3x',1170,2532,40)):
+for suffix,w,h,samples in ((('@3x',1170,2532,32),) if CLEAR else (('',390,844,42),('@3x',1170,2532,40))):
     scene.render.resolution_x=w;scene.render.resolution_y=h;scene.cycles.samples=samples
     for theme in ('day','evening'):
         lighting(theme)

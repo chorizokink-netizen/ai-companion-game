@@ -41,21 +41,54 @@ test('speech calms the hand and reduced motion avoids automatic camera turns',()
  assert.equal(f.stage,'held');
  assert.equal(f.driftScale,0);
 });
-test('the tabletop shot is stationary and local/user aiming is non-destructive',()=>{
+test('eye-level propped phone is stationary, and tours and swipes keep the face centered',()=>{
  const camera=new PerspectiveCamera(17,390/844,.01,20);
  camera.position.set(0,1.4,2.38);camera.lookAt(0,1.4,0);
  const start=camera.position.clone(),q=camera.quaternion.clone();
- const draw=createHandheldCamera(camera,new Vector3(0,1.62,.12),new Vector3(0,1.43,0),2.38);
+ const eye=new Vector3(0,1.62,.12);
+ const draw=createHandheldCamera(camera,eye,new Vector3(0,1.43,0),2.38);
  const frame=(state,seconds,view)=>{let r;draw(state,{seconds,view,spatial:true,warmStart:1,probe:value=>r=value},()=>1);return r;};
- assert.deepEqual(frame(s('table',4),1).camera,layout.table);
- assert.deepEqual(frame(s('table',6),2).camera,layout.table);
+ assert.deepEqual(frame(s('table',4),1).camera,frame(s('table',6),2).camera);
+ assert(frame(s('table',4),1).camera[1]>=eye.y+s('table',4).y);
  near(frame(s('table',6),2).roll,0);
  assert.ok(frame(s('held',4),2,{yaw:32,pitch:2,zoom:1}).camera[0]>.25);
- assert.ok(frame(s('distance',6),2).widthDistance>frame(s('distance',2.6),2).widthDistance+.30);
- near(frame(s('show',5),2).target[0],layout.show[0]);
+ const nearFrame=frame(s('distance',2.6),2),wideFrame=frame(s('distance',6),2);
+ assert.ok(wideFrame.widthDistance>nearFrame.widthDistance+.12);
+ const held=frame(s('held',0),2),show=frame(s('show',5),2);
+ assert(show.camera[0]>held.camera[0]+.14,'room tour translates the lens toward background props');
+ near(show.target[0],held.target[0]);
  assert.deepEqual(camera.position,start);
  assert.deepEqual(camera.quaternion.toArray(),q.toArray());
  assert.equal(camera.fov,17);
+});
+
+test('all phone stages and transitions preserve a downward eye-level view and centered live face',()=>{
+ const eye=new Vector3(.06,1.68,.06);
+ for(const aspect of [390/844,375/667,16/9]){
+  const camera=new PerspectiveCamera(17,aspect,.01,20);
+  camera.position.set(0,1.4,2.38);camera.lookAt(0,1.4,0);
+  const draw=createHandheldCamera(camera,eye,new Vector3(0,1.43,0),2.38);
+  for(const name of ['held',...HANDHELD_SCENARIOS]){
+   let previous;
+   for(let i=0;i<=120;i++){
+    const at=i/10,state=s(name,at);
+    const live=eye.clone().add(new Vector3(state.x+.012,state.y+.037,state.z-.016));
+    const view={yaw:35*Math.sin(at*.25),pitch:20*Math.sin(at*.35-1.6),zoom:1+.16*Math.sin(at*.2)};
+    let snapshot;
+    draw(state,{seconds:at,view,spatial:true,reduced:false,warmStart:Math.min(1,at),probe:r=>snapshot=r},follow=>{
+     follow(live,state);
+     const projected=live.clone().project(camera);
+     assert(Math.abs(projected.x)<.035,name+' face horizontal center');
+     assert(projected.y>0&&projected.y<.19,name+' eyes remain in the central band');
+     assert(camera.position.y>=live.y+.002,name+' no low lens');
+     assert(camera.position.y<=live.y+.10,name+' eye-level range');
+     return true;
+    });
+    if(previous)assert(new Vector3(...snapshot.camera).distanceTo(new Vector3(...previous.camera))<.095,name+' smooth path');
+    previous=snapshot;
+   }
+  }
+ }
 });
 test('review timelines allow only known cases and explicit tour prompts avoid generic talk about rooms',()=>{
  assert.deepEqual(HANDHELD_SCENARIOS,['grip','distance','table','walk','show']);

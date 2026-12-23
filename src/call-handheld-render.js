@@ -61,12 +61,14 @@ export function createHandheldRoomStage(renderer,portrait,{compact=false}={}){
    sample(camera,now,live){
      if(!wall)return;
      renderer.getSize(size);
-     const scale=compact?.30:.38;
+     // Keep useful details (mug handles, leaves and shelf edges) at a
+     // mobile-safe sub-native resolution; refresh cadence is unchanged.
+     const scale=compact?.46:.58;
      otherSize.set(Math.max(28,Math.round(size.x*scale)),Math.max(28,Math.round(size.y*scale)));
      const resized=otherSize.x!==buffer.width||otherSize.y!==buffer.height;
      if(resized){
        buffer.setSize(otherSize.x,otherSize.y);focus.setSize(otherSize.x,otherSize.y);
-       lens.uniforms.stepSize.value.set(1.55/otherSize.x,1.55/otherSize.y);
+       lens.uniforms.stepSize.value.set(0.55/otherSize.x,0.55/otherSize.y);
      }
      // Subpixel drift while listening won't move the soft plate visibly.
      // Keep the original tracking during intentional pans and room tours.

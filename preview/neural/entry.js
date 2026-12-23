@@ -1,3 +1,4 @@
+import {warmMicClarification} from '../../shared/call-mic-clarification.mjs';
 import {getEnabledPortraitIds,MARKO_ENABLED} from '../../shared/companions.mjs';
 import {disabledCompanionMedia} from './companion-media.mjs';
 import {videoDeviceScreen,videoMediaReleases} from './mobile-media-release.mjs';
@@ -507,7 +508,7 @@ function reactionTurn(s,key){
   return {close,enabled,details:()=>({firstSpeechDispatchMs:voiceAt===null?null:voiceAt-startedAt,audioState})};
 }
 async function speak(s,result){
-  const text=result?.text;
+  const text=warmMicClarification(result?.text,'uk');
   if(s.playing||session!==s||!text)return;
   s.playing=true;$('say').querySelector('button').disabled=true;
   delete $('call').dataset.speechRevision;

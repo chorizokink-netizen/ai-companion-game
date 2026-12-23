@@ -1,3 +1,4 @@
+import {warmMicClarification} from '../../shared/call-mic-clarification.mjs';
 import {memoryNeedsDetail} from './facts.mjs';
 import { callReaction } from '../../shared/call-life.mjs';
 import { once } from 'node:events';
@@ -63,6 +64,7 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
   let queueError;
   const companion = input.companion?.gender === 'male' ? 'male' : 'female';
   const sendSentence = async (text,lead=false) => {
+    text=warmMicClarification(text,language);
     const seq = count++;
     const acceptedMs=performance.now()-turnStarted;
     const tokenMs=lead?undefined:firstDeltaMs;
@@ -161,7 +163,7 @@ export async function serveCall({req,res,input,message,language,facts,fresh,memo
             }
             if (count===leadCount) firstDeltaMs=undefined;
             for await (const sentence of streamSentences(timedDeltas(),language,{firstWords:input.contextualLead===true?8:12})) {
-              const text = sentence.replace(/[*_`#]/gu,'').replace(/\s+/gu,' ').trim();
+              const text = warmMicClarification(sentence.replace(/[*_`#]/gu,'').replace(/\s+/gu,' ').trim(),language);
               upstreamSignal.throwIfAborted();
               if (cloud && count===leadCount && performance.now()-cloudStarted >= config.callCloudFirstSentenceMs) {
                 first.abort();

@@ -1,0 +1,63 @@
+{
+  "profile": "Chromium 140 iPhone SE viewport 375x667, software SwiftShader, adaptive rendering ratio, local Vite review-mode, 3 seconds per scenario",
+  "before": [
+    {
+      "scenario": "grip",
+      "ms": 3000.2999999998137,
+      "frames": 116,
+      "fps": 38.6628003866304,
+      "dpr": 1
+    },
+    {
+      "scenario": "distance",
+      "ms": 3011.399999999441,
+      "frames": 146,
+      "fps": 48.48243341968091,
+      "dpr": 1
+    },
+    {
+      "scenario": "walk",
+      "ms": 3001.7999999998137,
+      "frames": 96,
+      "fps": 31.980811513094128,
+      "dpr": 1
+    },
+    {
+      "scenario": "show",
+      "ms": 3000.2999999998137,
+      "frames": 100,
+      "fps": 33.330000333302074,
+      "dpr": 1
+    }
+  ],
+  "after": [
+    {
+      "scenario": "grip",
+      "ms": 3000.2000000001863,
+      "frames": 103,
+      "fps": 34.331044597024736,
+      "dpr": 1
+    },
+    {
+      "scenario": "distance",
+      "ms": 3000.2999999998137,
+      "frames": 172,
+      "fps": 57.32760057327957,
+      "dpr": 1
+    },
+    {
+      "scenario": "walk",
+      "ms": 3000.2000000001863,
+      "frames": 162,
+      "fps": 53.99640023998065,
+      "dpr": 1.25
+    },
+    {
+      "scenario": "show",
+      "ms": 3001.7999999998137,
+      "frames": 109,
+      "fps": 36.311546405492294,
+      "dpr": 1.25
+    }
+  ]
+}

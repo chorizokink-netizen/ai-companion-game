@@ -50,3 +50,27 @@ per companion. It keeps the old backdrop and portrait lighting until the selecte
 image decodes. Only the active size and room are fetched. The optional rooms each
 have one default-outfit/default-hairstyle startup poster per lighting variant; any
 other wardrobe selection uses the existing inline fallback, not an incorrect poster.
+
+## Mira's clearer phone background
+
+The optional `--phone-clear` mode uses native 1170×2532 Cycles masters,
+an f/22 aperture, one mild bilateral cleanup pass and a narrower room-only
+composition. The lamp meshes move out of the picture; day/evening light
+sources and portrait lighting profiles stay unchanged. These are renders of
+the original authored room geometry, not new stock images or AI faces.
+The prior render modes and the interactive kitchen mesh export remain intact.
+
+```sh
+WORK=/tmp/mira-clear
+mkdir -p "$WORK/living" "$WORK/kitchen"
+blender -b -t 4 --python-exit-code 1 -P assets-src/call-backgrounds/mira_room.py -- "$WORK/living" --phone-clear
+blender -b -t 4 --python-exit-code 1 -P assets-src/call-backgrounds/mira_kitchen.py -- "$WORK/kitchen" --phone-clear
+python assets-src/call-backgrounds/encode_mira_phone_clear.py "$WORK/living" "$WORK/kitchen" public/backgrounds
+```
+
+The ordinary 390×844 plates are derived from those same native masters.
+Each WebP is capped at 250,000 bytes. Runtime adds at most 1.3 CSS px room
+defocus for Mira rather than the previous 3.5–8 px; the interactive room
+cache keeps a mildly filtered perspective plate at 46% compact / 58%
+standard CSS size. Its update cadence and the avatar render paths are
+unchanged.
