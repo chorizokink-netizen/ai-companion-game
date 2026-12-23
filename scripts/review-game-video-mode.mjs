@@ -83,11 +83,11 @@ async function reviewSystemVoice(device,{stallReaction=false}={}){
    const pathname=new URL(req.url()).pathname;
    if(pathname.startsWith(endpoint)&&/voice\/.*\.(onnx|wasm)$/.test(pathname))voiceLoads.push(pathname);
   });
-  await context.addInitScript(stallReaction=>{
+  await context.addInitScript(({stallReaction,portrait})=>{
    if(!location.pathname.endsWith('/video-mode/')){
     localStorage.setItem('tykho:age','true');
     localStorage.setItem('tykho:avatar',JSON.stringify({gender:'female'}));
-    localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:'mira-2',male:'marko-1'}}));
+    localStorage.setItem('tykho:call-video-v1',JSON.stringify({enabled:true,faces:{female:portrait,male:'marko-1'}}));
     return;
    }
    window.mockSystemVoice={dispatches:[],submitted:null,workers:0,stallCount:0};
@@ -117,7 +117,7 @@ async function reviewSystemVoice(device,{stallReaction=false}={}){
    }
    Object.defineProperty(window,'speechSynthesis',{configurable:true,value:new SystemFixture()});
    Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text;}}});
-  },stallReaction);
+  },{stallReaction,portrait:SINGLE_MIRA_PORTRAIT??'mira-1'});
   await page.goto(new URL('?video=1',url).href);
   const frame=installedFrame(page),call=frame.locator('#call');
   await frame.getByRole('button',{name:'Відповісти'}).tap();
@@ -131,7 +131,16 @@ async function reviewSystemVoice(device,{stallReaction=false}={}){
    await expect(call).toHaveAttribute('data-reply','cached');
    await expect(call).toHaveAttribute('data-audio','idle',{timeout:13000});
    expect(await frame.locator('body').evaluate(()=>window.mockSystemVoice.dispatches)).toEqual([]);
-   if(stallReaction)expect(await frame.locator('body').evaluate(()=>window.mockSystemVoice.stallCount)).toBeGreaterThan(0);
+   if(stallReaction){
+    const count=await frame.locator('body').evaluate(()=>window.mockSystemVoice.stallCount);
+    // Only Mira 1 has the optional signed Leonid reaction; Mira 2's native
+    // silent clips must not be relabelled or loaded as that feature. Keep the
+    // positive stall test when Mira 1 is enabled and assert no attempt for
+    // Mira 2, plus return to listening and subsequent turns in both cases.
+    if((SINGLE_MIRA_PORTRAIT??'mira-1')==='mira-1')expect(count).toBeGreaterThan(0);
+    else{expect(count).toBe(0);await expect(call).not.toHaveAttribute('data-motion-source','leonid-v4');}
+    await expect(call).toHaveAttribute('data-clip','listen',{timeout:5000});
+   }
   }
   // Personalized replies remain uncached even when the ordinary food
   // and general intent responses now have exact V3 pairs.
