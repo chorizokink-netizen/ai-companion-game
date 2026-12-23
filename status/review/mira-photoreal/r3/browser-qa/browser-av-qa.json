@@ -1,0 +1,252 @@
+{
+  "test": "Chromium 158 headless isolated localhost mirror of published Pages assets; 390x844 CSS, DPR3; not actual iPhone or live remote deployment",
+  "measurement": "native video rVFC mediaTime minus software AudioContext currentTime source clock, not acoustic or screen photon latency; positive video leads",
+  "candidate_substitution": "QA-only intro video replacement, exact official AAC sidecar unchanged; copied runtime manifest proof updated locally only",
+  "qa_proofs": [
+    {
+      "portrait": 1,
+      "original_video_hash": "30720de5eedc47d337446cb430fcd9b69ff23603adfb86f0b490cf48bb1b1e24",
+      "r3_video_hash": "769812399802e02506283388185d60b78365f5622a703951ccb174079452831b",
+      "unchanged_AAC_sha256": "9eba4500a46dcb9d1224ad8ccee43f7647f625c7127889a6f97975406b6f529a",
+      "qa_manifest_sha256": "ece4659dbde927414b9b6c2268d6fe2f507dadd0b312fbacd8912b752802b659",
+      "old_bytes": 91486,
+      "candidate_bytes": 604373
+    },
+    {
+      "portrait": 2,
+      "original_video_hash": "81843201cf0c2d38f2b34af28679884f35be4cd44a3231025f63d6a654082405",
+      "r3_video_hash": "d6d26ea0547ac6b2d5ea6d8bb09f8d7934581d1264f3a4753b0ccea03909d649",
+      "unchanged_AAC_sha256": "c3d91df25b066eb7e114293f3febad1efc2bfda748dbcfe93696a763a31e221e",
+      "qa_manifest_sha256": "bfa03c8e888012d996968ffa1aabe708609aeda41494f880d8af8873524c9a09",
+      "old_bytes": 90359,
+      "candidate_bytes": 642374
+    },
+    {
+      "portrait": 3,
+      "original_video_hash": "712a1e71e923c5584e24856675e655cb27b9a1ecbf5d0a4fe4ff7db8e201514c",
+      "r3_video_hash": "a43a05a0f4a7cac159e083e453bdbad5374a643bf96cc6e733dfc10b57e77189",
+      "unchanged_AAC_sha256": "3f8bc46121544b0b1c103ad9eecccde58fb17cea4f24bdb792845efbfcb0b2a3",
+      "qa_manifest_sha256": "191251b7e15afe79edade0bc73511c6878eb2556f7ca41af34e804a3ddc32bfa",
+      "old_bytes": 69498,
+      "candidate_bytes": 541579
+    }
+  ],
+  "rows": [
+    {
+      "portrait": 1,
+      "test": "deployed mirror baseline",
+      "clip": "intro-day",
+      "buffer_duration_seconds": 3.08,
+      "recorded_native_frame_count": 67,
+      "delta_video_minus_AudioContext_source_ms": {
+        "min": -20.95,
+        "median": -8.89,
+        "max": 11.34,
+        "first": -20.95,
+        "last": 1.09
+      },
+      "resolution": "720x1280",
+      "pack": "4",
+      "audio_codec": "browser",
+      "errors": []
+    },
+    {
+      "portrait": 1,
+      "test": "R3 local candidate",
+      "clip": "intro-day",
+      "buffer_duration_seconds": 3.08,
+      "recorded_native_frame_count": 60,
+      "delta_video_minus_AudioContext_source_ms": {
+        "min": 28.48,
+        "median": 38.91,
+        "max": 70.75,
+        "first": 50.98,
+        "last": 30.11
+      },
+      "resolution": "720x1280",
+      "pack": "4",
+      "audio_codec": "browser",
+      "errors": []
+    },
+    {
+      "portrait": 1,
+      "test": "deployed mirror full-call baseline",
+      "clip": "intro-day",
+      "buffer_duration_seconds": 3.08,
+      "recorded_native_frame_count": 75,
+      "delta_video_minus_AudioContext_source_ms": {
+        "min": 31.02,
+        "median": 42.0,
+        "max": 72.2,
+        "first": 39.37,
+        "last": 41.72
+      },
+      "resolution": "720x1280",
+      "pack": "4",
+      "audio_codec": "browser",
+      "errors": []
+    },
+    {
+      "portrait": 1,
+      "test": "deployed mirror full-call baseline",
+      "clip": "rich-mira-joy-01",
+      "buffer_duration_seconds": 4.3999773242630384,
+      "recorded_native_frame_count": 91,
+      "delta_video_minus_AudioContext_source_ms": {
+        "min": -12.15,
+        "median": -0.36,
+        "max": 49.07,
+        "first": 19.68,
+        "last": 0.45
+      },
+      "resolution": "720x1280",
+      "pack": "4",
+      "audio_codec": "browser",
+      "errors": []
+    },
+    {
+      "portrait": 2,
+      "test": "deployed mirror baseline",
+      "clip": "intro-day",
+      "buffer_duration_seconds": 3.12,
+      "recorded_native_frame_count": 68,
+      "delta_video_minus_AudioContext_source_ms": {
+        "min": 39.64,
+        "median": 50.39,
+        "max": 72.2,
+        "first": 50.98,
+        "last": 49.8
+      },
+      "resolution": "720x1280",
+      "pack": "4",
+      "audio_codec": "browser",
+      "errors": []
+    },
+    {
+      "portrait": 2,
+      "test": "R3 local candidate",
+      "clip": "intro-day",
+      "buffer_duration_seconds": 3.12,
+      "recorded_native_frame_count": 65,
+      "delta_video_minus_AudioContext_source_ms": {
+        "min": -9.98,
+        "median": 1.81,
+        "max": 32.02,
+        "first": 2.27,
+        "last": 0.45
+      },
+      "resolution": "720x1280",
+      "pack": "4",
+      "audio_codec": "browser",
+      "errors": []
+    },
+    {
+      "portrait": 2,
+      "test": "deployed mirror full-call baseline",
+      "clip": "intro-day",
+      "buffer_duration_seconds": 3.12,
+      "recorded_native_frame_count": 76,
+      "delta_video_minus_AudioContext_source_ms": {
+        "min": 20.14,
+        "median": 31.88,
+        "max": 52.43,
+        "first": 50.98,
+        "last": 32.38
+      },
+      "resolution": "720x1280",
+      "pack": "4",
+      "audio_codec": "browser",
+      "errors": []
+    },
+    {
+      "portrait": 2,
+      "test": "deployed mirror full-call baseline",
+      "clip": "rich-mira-joy-01",
+      "buffer_duration_seconds": 4.199977324263038,
+      "recorded_native_frame_count": 96,
+      "delta_video_minus_AudioContext_source_ms": {
+        "min": -11.16,
+        "median": -8.66,
+        "max": 21.32,
+        "first": 19.68,
+        "last": -10.88
+      },
+      "resolution": "720x1280",
+      "pack": "4",
+      "audio_codec": "browser",
+      "errors": []
+    },
+    {
+      "portrait": 3,
+      "test": "deployed mirror baseline",
+      "clip": "intro-day",
+      "buffer_duration_seconds": 3.36,
+      "recorded_native_frame_count": 77,
+      "delta_video_minus_AudioContext_source_ms": {
+        "min": -11.61,
+        "median": -1.18,
+        "max": 20.77,
+        "first": 10.98,
+        "last": 19.86
+      },
+      "resolution": "720x1280",
+      "pack": "4",
+      "audio_codec": "browser",
+      "errors": []
+    },
+    {
+      "portrait": 3,
+      "test": "R3 local candidate",
+      "clip": "intro-day",
+      "buffer_duration_seconds": 3.36,
+      "recorded_native_frame_count": 73,
+      "delta_video_minus_AudioContext_source_ms": {
+        "min": 28.66,
+        "median": 40.18,
+        "max": 69.84,
+        "first": 39.37,
+        "last": 48.89
+      },
+      "resolution": "720x1280",
+      "pack": "4",
+      "audio_codec": "browser",
+      "errors": []
+    },
+    {
+      "portrait": 3,
+      "test": "deployed mirror full-call baseline",
+      "clip": "intro-day",
+      "buffer_duration_seconds": 3.36,
+      "recorded_native_frame_count": 82,
+      "delta_video_minus_AudioContext_source_ms": {
+        "min": 19.41,
+        "median": 38.23,
+        "max": 40.73,
+        "first": 39.37,
+        "last": 40.18
+      },
+      "resolution": "720x1280",
+      "pack": "4",
+      "audio_codec": "browser",
+      "errors": []
+    },
+    {
+      "portrait": 3,
+      "test": "deployed mirror full-call baseline",
+      "clip": "rich-mira-joy-01",
+      "buffer_duration_seconds": 4.679977324263039,
+      "recorded_native_frame_count": 103,
+      "delta_video_minus_AudioContext_source_ms": {
+        "min": 8.98,
+        "median": 11.79,
+        "max": 49.07,
+        "first": 19.05,
+        "last": 19.23
+      },
+      "resolution": "720x1280",
+      "pack": "4",
+      "audio_codec": "browser",
+      "errors": []
+    }
+  ]
+}
