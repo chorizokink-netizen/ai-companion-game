@@ -9,6 +9,7 @@ export function createSingleNeuralPlayer(video,{onFrame,onEmpty,timeoutMs=2200}=
     for(const [event,callback] of t.events)video.removeEventListener(event,callback);
     t.signal?.removeEventListener('abort',t.cancel);
     video.pause();
+    video.preload='none';
     video.dataset.front='false';video.dataset.ready='false';
     video.removeAttribute('src');video.load();
     t.clip.release?.();

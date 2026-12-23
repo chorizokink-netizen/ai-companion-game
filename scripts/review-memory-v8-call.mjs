@@ -58,7 +58,7 @@ const page=await context.newPage();
 const hits=new Map(), appErrors=[];
 let crash=false, epoch, failure=null, end;
 const samples=[], observed=new Set(), networkFailures=[];
-let turns=0,maxVideo=0,maxLiveUrls=0;
+let turns=0,maxVideo=0,maxLiveUrls=0;const transports=new Set();let maxSlots=0;
 page.on('crash',()=>{crash=true;});
 page.on('pageerror',e=>appErrors.push(String(e)));
 page.on('requestfailed',r=>{if(new URL(r.url()).pathname.endsWith('.mp4')&&networkFailures.length<20)networkFailures.push(r.failure()?.errorText??'unknown network failure');});
@@ -99,7 +99,7 @@ try{
     const videos=[...c.querySelectorAll('video.film')];
     const v=videos.find(x=>x.dataset.front==='true'&&x.dataset.ready==='true');
     return {screen:c.dataset.screen,clip:c.dataset.clip,audio:c.dataset.audio,w:v?.videoWidth??0,h:v?.videoHeight??0,time:v?.currentTime??0,
-     live:live.size,peak,videoSources:videos.filter(v=>v.getAttribute('src')||v.srcObject).length,mic:!!mic};
+     transport:v?.currentSrc.includes('/__verified-v8-video/')?'verified-range':v?.currentSrc.startsWith('blob:')?'blob':v?.currentSrc?'url':'none',slots:Number(c.dataset.videoSlots||0),live:live.size,peak,videoSources:videos.filter(v=>v.getAttribute('src')||v.srcObject).length,mic:!!mic};
    },
    speak(text){
     if(!mic?.onresult)return false;
@@ -135,7 +135,7 @@ try{
   assert.equal(p.screen,'active','Call exited before the soak finished');
   assert(!crash,'WebKit page crashed');
   maxLiveUrls=Math.max(maxLiveUrls,p.peak);maxVideo=Math.max(maxVideo,p.videoSources);
-  if(p.w>0){assert.equal(p.w,1080);assert.equal(p.h,1920);observed.add(p.clip);}
+  if(p.w>0){assert.equal(p.w,1080);assert.equal(p.h,1920);observed.add(p.clip);transports.add(p.transport);maxSlots=Math.max(maxSlots,p.slots);}
   if(elapsed-lastSample>=5000){
    samples.push({t:elapsed/1000,...pss(),...p});lastSample=elapsed;
   }
@@ -154,6 +154,8 @@ try{
  await expect(call).toHaveAttribute('data-screen','ended');
  await expect.poll(async()=>{const s=await stats();return [s.live,s.videoSources];}).toEqual([0,0]);
  if(arm==='after'){
+  assert(transports.has('verified-range'),'No verified HTTP-range native playback observed');
+  assert(maxSlots<=2,'More than the current/next encoded slots');
   assert(maxLiveUrls<=2&&maxVideo<=1,'More than the current/next V8 resource budget');
   assert(end.bytes-start.bytes<=30_000_000,`20-minute PSS grew by ${end.bytes-start.bytes} bytes (limit: 30,000,000)`);
  }
@@ -163,7 +165,7 @@ finally{
  let cgroupMemoryEvents;
  try{cgroupMemoryEvents=readFileSync('/sys/fs/cgroup/memory.events','utf8').trim();}catch{}
  const report={decoder,networkFailures,cgroupMemoryEvents,device:deviceName,arm,physicalDevice:false,browser:browser.version(),fixture:'Authentic 1080×1920 V8 silent states. Deterministic API transcripts and system-voice callbacks; no real microphone or recorded V8 speech claim.',
-  seconds,acceptanceRun:seconds===1200,limit:30_000_000,turns,maxLiveUrls,maxVideo,observed:[...observed],hits:Object.fromEntries(hits),appErrors,crash,failure,
+  seconds,acceptanceRun:seconds===1200,limit:30_000_000,turns,maxLiveUrls,maxVideo,maxSlots,transports:[...transports],observed:[...observed],hits:Object.fromEntries(hits),appErrors,crash,failure,
   memoryDeltaBytes:end?samples.at(-1).bytes-samples[0].bytes:null,samples};
  await writeFile(join(out,arm+'.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({...report,samples:undefined}));

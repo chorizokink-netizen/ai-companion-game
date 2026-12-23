@@ -1,6 +1,6 @@
 // One encoded clip for the decoder, one for its replacement. No queue of
 // pending media: abort superseded fetches and free URLs only after detaching.
-export function createClipWindow({fetchBytes,makeUrl=bytes=>URL.createObjectURL(new Blob([bytes],{type:'video/mp4'})),revoke=url=>URL.revokeObjectURL(url),keep=()=>false,observe}){
+export function createClipWindow({fetchBytes,makeUrl=bytes=>URL.createObjectURL(new Blob([bytes],{type:'video/mp4'})),revoke=url=>URL.revokeObjectURL(url),prepareNative,keep=()=>false,observe}){
  const slots=new Map();let closed=false;
  const report=()=>observe?.(slots.size);
  const cancelReason=()=>new DOMException('Clip unavailable','AbortError');
@@ -8,7 +8,7 @@ export function createClipWindow({fetchBytes,makeUrl=bytes=>URL.createObjectURL(
   if(slots.get(slot.key)!==slot)return;
   slots.delete(slot.key);
   slot.owner.abort();
-  if(slot.url)revoke(slot.url);
+  if(slot.url){if(slot.dispose)slot.dispose();else revoke(slot.url);}
   slot.url=null;slot.bytes=null;report();
  }
  function acquire(media,{native=false,signal}={}){
@@ -23,9 +23,13 @@ export function createClipWindow({fetchBytes,makeUrl=bytes=>URL.createObjectURL(
    const owner=new AbortController();
    slot={key,owner,refs:0,bytes:null,url:null,warm:keep(media)};
    slots.set(key,slot);report();
-   slot.ready=Promise.resolve().then(()=>fetchBytes(media,owner.signal)).then(bytes=>{
+   slot.ready=Promise.resolve().then(()=>fetchBytes(media,owner.signal)).then(async bytes=>{
     if(owner.signal.aborted)throw owner.signal.reason;
-    slot.bytes=bytes;
+    if(native&&prepareNative){
+      const source=await prepareNative(media,bytes,owner.signal);
+      if(owner.signal.aborted){source.dispose();throw owner.signal.reason;}
+      slot.url=source.url;slot.dispose=source.dispose;
+    }else slot.bytes=bytes;
    }).catch(e=>{evict(slot);throw e;});
   }
   slot.refs++;

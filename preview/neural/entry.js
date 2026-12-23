@@ -1,5 +1,7 @@
+import {getEnabledPortraitIds} from '../../shared/companions.mjs';
 import {videoDeviceScreen,videoMediaReleases} from './mobile-media-release.mjs';
 import {createClipWindow} from './clip-window.mjs';
+import {createNativeRangeSource} from './native-range-source.mjs';
 import {prefetchToCache} from './prefetch-to-cache.mjs';
 import {mediaAbortSignal} from './media-abort-signal.mjs';
 import {createWasmAacDecoder} from './wasm-mp4-audio.mjs';
@@ -32,7 +34,7 @@ import {verifiedV3Meta,readVerifiedV3Speech,verifiedV3Clip} from './verified-v3-
 
 const $=id=>document.getElementById(id);
 const base=new URL('./',location.href);
-const ids=['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3'];
+const ids=getEnabledPortraitIds(['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3']);
 const game=embeddedGame();
 const realCopy=game.real?installRealCallControls(game.lang):null;
 const recoverMic=game.real?installMicRecovery({lang:game.lang,
@@ -96,7 +98,7 @@ if(!game.enabled&&location.hash.startsWith('#neural=')){
 }
 let service;
 const startOfflineService=()=>service??=navigator.serviceWorker?.register('./offline.js',{updateViaCache:'none'}).catch(()=>null);
-if(!compact)void startOfflineService();
+if(!compact||game.real)void startOfflineService();
 const videos=[...document.querySelectorAll('video.film:not(#stream)')];
 const pcElement=$('stream');
 const stream=singleVideo?videos[0]:pcElement;
@@ -749,7 +751,16 @@ function choose(id){
   }};
   s.codedVideo=decoded;
   if(game.real)s.clipWindow=createClipWindow({
-    fetchBytes:(clip,signal)=>foregroundBytes(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal,owner:s}),
+    fetchBytes:async(clip,signal)=>{
+      const bytes=await foregroundBytes(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal,owner:s});
+      // Verify even a previously cached file before exposing it to a native decoder.
+      const checksum=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+      if(bytes.byteLength!==clip.bytes||checksum!==clip.sha256)throw Error('Bad cached V8 clip');
+      if(signal.aborted)throw signal.reason;
+      return bytes;
+    },
+    prepareNative:createNativeRangeSource({base,workers:navigator.serviceWorker,caches:globalThis.caches,register:startOfflineService}),
+    // Keep only the verified listening file if it fits alongside the next clip.
     keep:clip=>clip.id===listenKey(s),
     observe:slots=>{if(session===s)$('call').dataset.videoSlots=String(slots);},
   });

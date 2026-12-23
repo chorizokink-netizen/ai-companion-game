@@ -1,3 +1,4 @@
+import {MARKO_ENABLED} from '../../shared/companions.mjs';
 /** The public preview is standalone, even with query params, unless the
  * actual caller is a same-origin frame that has passed the game entry gate. */
 export function embeddedGame(host=window){
@@ -9,7 +10,7 @@ export function embeddedGame(host=window){
   let authorized=false;
   try{authorized=host.localStorage.getItem('tykho:age')==='true'&&host.localStorage.getItem('tykho:ageDenied')!=='true';}catch{}
   const requested=search.get('face');
-  const face=/^(?:mira|marko)-[1-3]$/u.test(requested??'')?requested:null;
+  const face=/^(?:mira|marko)-[1-3]$/u.test(requested??'')?(!MARKO_ENABLED&&requested.startsWith('marko-')?'mira-1':requested):null;
   return {
     enabled:true,authorized,face,real:authorized&&search.get('real')==='1',lang:['en','pl'].includes(search.get('lang'))?search.get('lang'):'uk',fallback3D:authorized&&search.get('fallback')==='3d',
     send(name){host.parent.postMessage({type:'tykho:video-'+name},host.location.origin);},
