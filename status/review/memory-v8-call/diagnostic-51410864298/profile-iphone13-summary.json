@@ -1,0 +1,145 @@
+{
+  "before": {
+    "decoder": null,
+    "networkFailures": [],
+    "cgroupMemoryEvents": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "device": "iPhone 13",
+    "arm": "before",
+    "physicalDevice": false,
+    "browser": "26.0",
+    "fixture": "Authentic 1080×1920 V8 silent states. Deterministic API transcripts and system-voice callbacks; no real microphone or recorded V8 speech claim.",
+    "seconds": 1200,
+    "acceptanceRun": true,
+    "limit": 30000000,
+    "turns": 18,
+    "maxLiveUrls": 2,
+    "maxVideo": 1,
+    "maxSlots": 0,
+    "transports": [
+      "blob"
+    ],
+    "observed": [
+      "listen",
+      "smile",
+      "empathy",
+      "surprise"
+    ],
+    "appErrors": [],
+    "crash": true,
+    "failure": "Error: locator.evaluate: Target page, context or browser has been closed\nCall log:\n  - waiting for locator('iframe').contentFrame().locator('#call')\n",
+    "memoryDeltaBytes": null,
+    "samplePoints": [
+      {
+        "t": 0,
+        "bytes": 997149696,
+        "processes": [
+          {
+            "pid": 4616,
+            "name": "MiniBrowser",
+            "bytes": 132469760
+          },
+          {
+            "pid": 4627,
+            "name": "WPENetworkProce",
+            "bytes": 60380160
+          },
+          {
+            "pid": 4628,
+            "name": "WPEWebProcess",
+            "bytes": 804299776
+          }
+        ],
+        "shm": {
+          "usedBytes": 225280,
+          "capacityBytes": 1073741824
+        },
+        "screen": "active",
+        "clip": "listen",
+        "audio": "idle",
+        "w": 1080,
+        "h": 1920,
+        "time": 0.612258597,
+        "transport": "blob",
+        "slots": 0,
+        "live": 1,
+        "peak": 2,
+        "videoSources": 1,
+        "mic": true
+      },
+      {
+        "t": 60.602909582,
+        "bytes": 913625088,
+        "processes": [
+          {
+            "pid": 4616,
+            "name": "MiniBrowser",
+            "bytes": 104736768
+          },
+          {
+            "pid": 4627,
+            "name": "WPENetworkProce",
+            "bytes": 55188480
+          },
+          {
+            "pid": 4628,
+            "name": "WPEWebProcess",
+            "bytes": 753699840
+          }
+        ],
+        "shm": {
+          "usedBytes": 225280,
+          "capacityBytes": 1073741824
+        },
+        "screen": "active",
+        "clip": "listen",
+        "audio": "idle",
+        "w": 1080,
+        "h": 1920,
+        "time": 7.77957757,
+        "transport": "blob",
+        "slots": 0,
+        "live": 1,
+        "peak": 2,
+        "videoSources": 1,
+        "mic": true
+      },
+      {
+        "t": 206.83507852500003,
+        "bytes": 912183296,
+        "processes": [
+          {
+            "pid": 4616,
+            "name": "MiniBrowser",
+            "bytes": 104687616
+          },
+          {
+            "pid": 4627,
+            "name": "WPENetworkProce",
+            "bytes": 55495680
+          },
+          {
+            "pid": 4628,
+            "name": "WPEWebProcess",
+            "bytes": 752000000
+          }
+        ],
+        "shm": {
+          "usedBytes": 225280,
+          "capacityBytes": 1073741824
+        },
+        "screen": "active",
+        "clip": "listen",
+        "audio": "idle",
+        "w": 1080,
+        "h": 1920,
+        "time": 0,
+        "transport": "blob",
+        "slots": 0,
+        "live": 1,
+        "peak": 2,
+        "videoSources": 1,
+        "mic": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "frame-1080x1920": {
+    "size": [
+      1080,
+      1920
+    ],
+    "pixelsDifferent": 1950673,
+    "maxChannelDelta": 192,
+    "sourcePNGsha256": {
+      "before-frame-1080x1920.png": "dd55236d42b232718e276ed81d8f6bc38db76bb72a1a6ea58f062453241a473e",
+      "after-frame-1080x1920.png": "1cec8b45d94ee4b1cc9cf402f8e7799dd0b88faf010c72bdb5a7921fb3f6f415"
+    }
+  },
+  "call-viewport": {
+    "size": [
+      1170,
+      1992
+    ],
+    "pixelsDifferent": 0,
+    "maxChannelDelta": 0,
+    "sourcePNGsha256": {
+      "before-call-viewport.png": "b758be223589030d38f87fa70d55d88fe5864e3f39f31a659dbcb759fbddba9b",
+      "after-call-viewport.png": "b758be223589030d38f87fa70d55d88fe5864e3f39f31a659dbcb759fbddba9b"
+    }
+  }
+}

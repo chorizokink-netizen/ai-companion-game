@@ -1,0 +1,787 @@
+{
+  "mark": 0,
+  "resources": {
+    "domNodes": 99,
+    "media": [
+      {
+        "width": 1080,
+        "height": 1920,
+        "source": true,
+        "decoded": 10
+      }
+    ],
+    "liveVideoBlobs": 1,
+    "canvases": [
+      [
+        300,
+        150
+      ]
+    ],
+    "cache": [
+      {
+        "name": "tykho-preview:neural-media-v8:/",
+        "clips": 5
+      }
+    ]
+  },
+  "pssBeforeSnapshot": {
+    "bytes": 896564224,
+    "processes": [
+      {
+        "pid": 4616,
+        "name": "MiniBrowser",
+        "bytes": 104707072
+      },
+      {
+        "pid": 4627,
+        "name": "WPENetworkProce",
+        "bytes": 69866496
+      },
+      {
+        "pid": 4628,
+        "name": "WPEWebProcess",
+        "bytes": 721990656
+      }
+    ],
+    "shm": {
+      "usedBytes": 225280,
+      "capacityBytes": 1073741824
+    }
+  },
+  "tracking": "active",
+  "webkitNativeCategories": {
+    "timestamp": 1.8228170000000148,
+    "categories": [
+      {
+        "type": "javascript",
+        "size": 16294966
+      },
+      {
+        "type": "jit",
+        "size": 0
+      },
+      {
+        "type": "images",
+        "size": 0
+      },
+      {
+        "type": "layers",
+        "size": 0
+      },
+      {
+        "type": "page",
+        "size": 0
+      },
+      {
+        "type": "other",
+        "size": 540847050
+      }
+    ]
+  },
+  "byClass": {
+    "<root>": {
+      "count": 1,
+      "bytes": 0
+    },
+    "Structure": {
+      "count": 4323,
+      "bytes": 484176
+    },
+    "Window": {
+      "count": 11,
+      "bytes": 15446
+    },
+    "string": {
+      "count": 7841,
+      "bytes": 368883
+    },
+    "Immutable Butterfly": {
+      "count": 673,
+      "bytes": 189552
+    },
+    "FunctionExecutable": {
+      "count": 4831,
+      "bytes": 618368
+    },
+    "PropertyTable": {
+      "count": 1345,
+      "bytes": 64560
+    },
+    "NativeExecutable": {
+      "count": 746,
+      "bytes": 59680
+    },
+    "UnlinkedFunctionExecutable": {
+      "count": 1739,
+      "bytes": 166944
+    },
+    "Object": {
+      "count": 775,
+      "bytes": 46808
+    },
+    "InjectedScript": {
+      "count": 8,
+      "bytes": 1164
+    },
+    "JSLexicalEnvironment": {
+      "count": 439,
+      "bytes": 34896
+    },
+    "GetterSetter": {
+      "count": 136,
+      "bytes": 4352
+    },
+    "ShadowRealm": {
+      "count": 4,
+      "bytes": 72
+    },
+    "TrustedScript": {
+      "count": 4,
+      "bytes": 80
+    },
+    "Iterator": {
+      "count": 4,
+      "bytes": 120
+    },
+    "Iterator Helper": {
+      "count": 4,
+      "bytes": 68
+    },
+    "AsyncIterator": {
+      "count": 4,
+      "bytes": 68
+    },
+    "Generator": {
+      "count": 7,
+      "bytes": 264
+    },
+    "AsyncGenerator": {
+      "count": 4,
+      "bytes": 72
+    },
+    "Array Iterator": {
+      "count": 4,
+      "bytes": 72
+    },
+    "Map Iterator": {
+      "count": 4,
+      "bytes": 72
+    },
+    "Set Iterator": {
+      "count": 4,
+      "bytes": 72
+    },
+    "Promise": {
+      "count": 15,
+      "bytes": 433
+    },
+    "BigInt": {
+      "count": 5,
+      "bytes": 112
+    },
+    "Symbol": {
+      "count": 4,
+      "bytes": 76
+    },
+    "WeakRef": {
+      "count": 4,
+      "bytes": 76
+    },
+    "FinalizationRegistry": {
+      "count": 4,
+      "bytes": 80
+    },
+    "InternalPromisePrototype": {
+      "count": 4,
+      "bytes": 76
+    },
+    "String Iterator": {
+      "count": 4,
+      "bytes": 72
+    },
+    "GeneratorFunction": {
+      "count": 8,
+      "bytes": 280
+    },
+    "AsyncFunction": {
+      "count": 60,
+      "bytes": 1966
+    },
+    "AsyncGeneratorFunction": {
+      "count": 8,
+      "bytes": 280
+    },
+    "Intl": {
+      "count": 4,
+      "bytes": 68
+    },
+    "WebAssembly": {
+      "count": 4,
+      "bytes": 80
+    },
+    "Set": {
+      "count": 56,
+      "bytes": 1840
+    },
+    "ArrayBuffer": {
+      "count": 4,
+      "bytes": 104
+    },
+    "EventTarget": {
+      "count": 9,
+      "bytes": 320
+    },
+    "Node": {
+      "count": 8,
+      "bytes": 536
+    },
+    "Document": {
+      "count": 7,
+      "bytes": 1180
+    },
+    "HTMLDocument": {
+      "count": 8,
+      "bytes": 264
+    },
+    "InjectedScriptHost": {
+      "count": 8,
+      "bytes": 268
+    },
+    "CommandLineAPIHost": {
+      "count": 8,
+      "bytes": 220
+    },
+    "Storage": {
+      "count": 4,
+      "bytes": 112
+    },
+    "Prototype": {
+      "count": 4,
+      "bytes": 216
+    },
+    "Int8ArrayPrototype": {
+      "count": 4,
+      "bytes": 72
+    },
+    "Uint8ArrayPrototype": {
+      "count": 4,
+      "bytes": 88
+    },
+    "Uint8ClampedArrayPrototype": {
+      "count": 4,
+      "bytes": 72
+    },
+    "Int16ArrayPrototype": {
+      "count": 4,
+      "bytes": 72
+    },
+    "Uint16ArrayPrototype": {
+      "count": 4,
+      "bytes": 72
+    },
+    "Int32ArrayPrototype": {
+      "count": 4,
+      "bytes": 72
+    },
+    "Uint32ArrayPrototype": {
+      "count": 4,
+      "bytes": 72
+    },
+    "Float32ArrayPrototype": {
+      "count": 4,
+      "bytes": 72
+    },
+    "Float64ArrayPrototype": {
+      "count": 4,
+      "bytes": 72
+    },
+    "BigInt64ArrayPrototype": {
+      "count": 4,
+      "bytes": 72
+    },
+    "BigUint64ArrayPrototype": {
+      "count": 4,
+      "bytes": 72
+    },
+    "Map": {
+      "count": 66,
+      "bytes": 2148
+    },
+    "Performance": {
+      "count": 8,
+      "bytes": 264
+    },
+    "MutationObserver": {
+      "count": 12,
+      "bytes": 416
+    },
+    "URL": {
+      "count": 8,
+      "bytes": 357
+    },
+    "SpeechSynthesisUtterance": {
+      "count": 2,
+      "bytes": 82
+    },
+    "ModuleLoader": {
+      "count": 1,
+      "bytes": 41
+    },
+    "NodeList": {
+      "count": 4,
+      "bytes": 100
+    },
+    "Element": {
+      "count": 6,
+      "bytes": 754
+    },
+    "HTMLElement": {
+      "count": 23,
+      "bytes": 1574
+    },
+    "HTMLIFrameElement": {
+      "count": 4,
+      "bytes": 170
+    },
+    "HTMLHtmlElement": {
+      "count": 6,
+      "bytes": 201
+    },
+    "HTMLHeadElement": {
+      "count": 4,
+      "bytes": 132
+    },
+    "HTMLMetaElement": {
+      "count": 8,
+      "bytes": 334
+    },
+    "HTMLStyleElement": {
+      "count": 2,
+      "bytes": 71
+    },
+    "HTMLBodyElement": {
+      "count": 6,
+      "bytes": 315
+    },
+    "DOMTokenList": {
+      "count": 4,
+      "bytes": 130
+    },
+    "NamedNodeMap": {
+      "count": 9,
+      "bytes": 268
+    },
+    "Attr": {
+      "count": 4,
+      "bytes": 100
+    },
+    "WeakSet": {
+      "count": 3,
+      "bytes": 229
+    },
+    "WeakMap": {
+      "count": 2,
+      "bytes": 160
+    },
+    "Location": {
+      "count": 4,
+      "bytes": 136
+    },
+    "URLSearchParams": {
+      "count": 2,
+      "bytes": 83
+    },
+    "DOMStringMap": {
+      "count": 5,
+      "bytes": 146
+    },
+    "HTMLDivElement": {
+      "count": 21,
+      "bytes": 950
+    },
+    "HTMLButtonElement": {
+      "count": 51,
+      "bytes": 2428
+    },
+    "HTMLParagraphElement": {
+      "count": 19,
+      "bytes": 854
+    },
+    "HTMLDialogElement": {
+      "count": 8,
+      "bytes": 336
+    },
+    "HTMLHeadingElement": {
+      "count": 9,
+      "bytes": 374
+    },
+    "Navigator": {
+      "count": 2,
+      "bytes": 92
+    },
+    "Screen": {
+      "count": 4,
+      "bytes": 118
+    },
+    "Math": {
+      "count": 1,
+      "bytes": 62
+    },
+    "HTMLMediaElement": {
+      "count": 3,
+      "bytes": 200
+    },
+    "HTMLVideoElement": {
+      "count": 5,
+      "bytes": 213
+    },
+    "HTMLImageElement": {
+      "count": 4,
+      "bytes": 186
+    },
+    "HTMLCanvasElement": {
+      "count": 4,
+      "bytes": 146
+    },
+    "HTMLFormElement": {
+      "count": 7,
+      "bytes": 317
+    },
+    "HTMLInputElement": {
+      "count": 6,
+      "bytes": 364
+    },
+    "JSON": {
+      "count": 1,
+      "bytes": 20
+    },
+    "BaseAudioContext": {
+      "count": 2,
+      "bytes": 95
+    },
+    "AudioContext": {
+      "count": 3,
+      "bytes": 110
+    },
+    "AbortController": {
+      "count": 3,
+      "bytes": 103
+    },
+    "AudioNode": {
+      "count": 1,
+      "bytes": 26
+    },
+    "AudioScheduledSourceNode": {
+      "count": 1,
+      "bytes": 21
+    },
+    "OscillatorNode": {
+      "count": 3,
+      "bytes": 86
+    },
+    "GainNode": {
+      "count": 3,
+      "bytes": 83
+    },
+    "AudioParam": {
+      "count": 1,
+      "bytes": 30
+    },
+    "AudioDestinationNode": {
+      "count": 1,
+      "bytes": 19
+    },
+    "AbortSignal": {
+      "count": 3,
+      "bytes": 108
+    },
+    "CacheStorage": {
+      "count": 1,
+      "bytes": 23
+    },
+    "Event": {
+      "count": 4,
+      "bytes": 172
+    },
+    "PageTransitionEvent": {
+      "count": 1,
+      "bytes": 19
+    },
+    "MessageEvent": {
+      "count": 1,
+      "bytes": 24
+    },
+    "Cache": {
+      "count": 1,
+      "bytes": 25
+    },
+    "HTMLTitleElement": {
+      "count": 2,
+      "bytes": 67
+    },
+    "HTMLLinkElement": {
+      "count": 2,
+      "bytes": 86
+    },
+    "HTMLScriptElement": {
+      "count": 2,
+      "bytes": 82
+    },
+    "SVGElement": {
+      "count": 1,
+      "bytes": 136
+    },
+    "SVGGraphicsElement": {
+      "count": 1,
+      "bytes": 26
+    },
+    "SVGSVGElement": {
+      "count": 5,
+      "bytes": 247
+    },
+    "SVGGeometryElement": {
+      "count": 1,
+      "bytes": 23
+    },
+    "SVGPathElement": {
+      "count": 7,
+      "bytes": 328
+    },
+    "HTMLLabelElement": {
+      "count": 2,
+      "bytes": 69
+    },
+    "CustomEvent": {
+      "count": 2,
+      "bytes": 71
+    },
+    "Response": {
+      "count": 2,
+      "bytes": 88
+    },
+    "Crypto": {
+      "count": 2,
+      "bytes": 53
+    },
+    "SubtleCrypto": {
+      "count": 2,
+      "bytes": 62
+    },
+    "TextEncoder": {
+      "count": 2,
+      "bytes": 72
+    },
+    "DOMRectReadOnly": {
+      "count": 1,
+      "bytes": 27
+    },
+    "DOMRect": {
+      "count": 1,
+      "bytes": 22
+    },
+    "CSSStyleDeclaration": {
+      "count": 2,
+      "bytes": 58
+    },
+    "CSSStyleProperties": {
+      "count": 2,
+      "bytes": 3090
+    },
+    "UIEvent": {
+      "count": 3,
+      "bytes": 103
+    },
+    "MouseEvent": {
+      "count": 2,
+      "bytes": 84
+    },
+    "PointerEvent": {
+      "count": 2,
+      "bytes": 62
+    },
+    "TouchEvent": {
+      "count": 2,
+      "bytes": 76
+    },
+    "TouchList": {
+      "count": 1,
+      "bytes": 21
+    },
+    "Touch": {
+      "count": 1,
+      "bytes": 30
+    },
+    "Blob": {
+      "count": 1,
+      "bytes": 25
+    },
+    "ServiceWorkerContainer": {
+      "count": 2,
+      "bytes": 59
+    },
+    "Request": {
+      "count": 1,
+      "bytes": 40
+    },
+    "ServiceWorkerRegistration": {
+      "count": 2,
+      "bytes": 63
+    },
+    "VideoPlaybackQuality": {
+      "count": 1,
+      "bytes": 23
+    },
+    "HTMLCollection": {
+      "count": 2,
+      "bytes": 1022
+    },
+    "Function": {
+      "count": 6798,
+      "bytes": 228211
+    },
+    "symbol": {
+      "count": 26,
+      "bytes": 416
+    },
+    "StructureRareData": {
+      "count": 458,
+      "bytes": 43968
+    },
+    "CustomGetterSetter": {
+      "count": 1036,
+      "bytes": 33152
+    },
+    "SymbolTable": {
+      "count": 548,
+      "bytes": 35072
+    },
+    "FunctionCodeBlock": {
+      "count": 800,
+      "bytes": 1621234
+    },
+    "ProgramCodeBlock": {
+      "count": 10,
+      "bytes": 5456
+    },
+    "SelectorEvaluatorImpl": {
+      "count": 4,
+      "bytes": 448
+    },
+    "ConsoleAPI": {
+      "count": 4,
+      "bytes": 128
+    },
+    "DOMAttributeGetterSetter": {
+      "count": 5544,
+      "bytes": 266112
+    },
+    "StructureChain": {
+      "count": 49,
+      "bytes": 784
+    },
+    "UnlinkedFunctionCodeBlock": {
+      "count": 478,
+      "bytes": 280782
+    },
+    "Array": {
+      "count": 703,
+      "bytes": 11448
+    },
+    "Callee": {
+      "count": 12,
+      "bytes": 384
+    },
+    "JSPropertyNameEnumerator": {
+      "count": 13,
+      "bytes": 624
+    },
+    "UtilityScript": {
+      "count": 4,
+      "bytes": 192
+    },
+    "ModuleProgramCodeBlock": {
+      "count": 1,
+      "bytes": 79688
+    },
+    "InternalPromise": {
+      "count": 3,
+      "bytes": 96
+    },
+    "RegExp": {
+      "count": 346,
+      "bytes": 162624
+    },
+    "FunctionRareData": {
+      "count": 32,
+      "bytes": 2560
+    },
+    "JSModuleEnvironment": {
+      "count": 1,
+      "bytes": 4016
+    },
+    "SparseArrayValueMap": {
+      "count": 38,
+      "bytes": 1216
+    },
+    "UnlinkedEvalCodeBlock": {
+      "count": 67,
+      "bytes": 29975
+    },
+    "Recognition": {
+      "count": 1,
+      "bytes": 70
+    },
+    "Arguments": {
+      "count": 32,
+      "bytes": 1056
+    },
+    "ProgramExecutable": {
+      "count": 10,
+      "bytes": 1120
+    },
+    "UnlinkedProgramCodeBlock": {
+      "count": 3,
+      "bytes": 1343
+    },
+    "JSWindowProxy": {
+      "count": 4,
+      "bytes": 128
+    },
+    "UnlinkedModuleProgramCodeBlock": {
+      "count": 1,
+      "bytes": 34031
+    },
+    "ModuleRecord": {
+      "count": 1,
+      "bytes": 225
+    },
+    "String": {
+      "count": 4,
+      "bytes": 276
+    },
+    "Boolean": {
+      "count": 4,
+      "bytes": 132
+    },
+    "Number": {
+      "count": 4,
+      "bytes": 136
+    },
+    "WindowProperties": {
+      "count": 4,
+      "bytes": 132
+    },
+    "JSGlobalLexicalEnvironment": {
+      "count": 4,
+      "bytes": 256
+    },
+    "JSSourceCode": {
+      "count": 1,
+      "bytes": 32
+    },
+    "ModuleProgramExecutable": {
+      "count": 1,
+      "bytes": 112
+    }
+  }
+}

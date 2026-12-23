@@ -1,0 +1,624 @@
+{
+  "after": {
+    "decoder": {
+      "h264": "probably",
+      "mediaEvents": [
+        {
+          "name": "emptied",
+          "source": "url",
+          "width": 0,
+          "height": 0,
+          "ready": 0,
+          "network": 3,
+          "error": null
+        },
+        {
+          "name": "loadedmetadata",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "loadeddata",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "playing",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "emptied",
+          "source": "url",
+          "width": 0,
+          "height": 0,
+          "ready": 0,
+          "network": 3,
+          "error": null
+        },
+        {
+          "name": "loadedmetadata",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "loadeddata",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "playing",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "emptied",
+          "source": "url",
+          "width": 0,
+          "height": 0,
+          "ready": 0,
+          "network": 3,
+          "error": null
+        },
+        {
+          "name": "loadedmetadata",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "loadeddata",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "playing",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "emptied",
+          "source": "url",
+          "width": 0,
+          "height": 0,
+          "ready": 0,
+          "network": 3,
+          "error": null
+        },
+        {
+          "name": "loadedmetadata",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "loadeddata",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "playing",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "emptied",
+          "source": "url",
+          "width": 0,
+          "height": 0,
+          "ready": 0,
+          "network": 3,
+          "error": null
+        },
+        {
+          "name": "loadedmetadata",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "loadeddata",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "playing",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "emptied",
+          "source": "url",
+          "width": 0,
+          "height": 0,
+          "ready": 0,
+          "network": 3,
+          "error": null
+        },
+        {
+          "name": "loadedmetadata",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "loadeddata",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "playing",
+          "source": "url",
+          "width": 1080,
+          "height": 1920,
+          "ready": 4,
+          "network": 1,
+          "error": null
+        },
+        {
+          "name": "emptied",
+          "source": "url",
+          "width": 0,
+          "height": 0,
+          "ready": 0,
+          "network": 3,
+          "error": null
+        }
+      ]
+    },
+    "networkFailures": [],
+    "cgroupMemoryEvents": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "device": "iPhone SE",
+    "arm": "after",
+    "physicalDevice": false,
+    "browser": "26.0",
+    "fixture": "Authentic 1080×1920 V8 silent states. Deterministic API transcripts and system-voice callbacks; no real microphone or recorded V8 speech claim.",
+    "seconds": 1200,
+    "acceptanceRun": true,
+    "limit": 30000000,
+    "turns": 100,
+    "maxLiveUrls": 0,
+    "maxVideo": 1,
+    "maxSlots": 2,
+    "transports": [
+      "verified-range"
+    ],
+    "observed": [
+      "night-listen",
+      "night-smile"
+    ],
+    "appErrors": [],
+    "crash": false,
+    "failure": "AssertionError [ERR_ASSERTION]: 20-minute PSS grew by 99586048 bytes (limit: 30,000,000)",
+    "memoryDeltaBytes": 99586048,
+    "samplePoints": [
+      {
+        "t": 0,
+        "bytes": 654654464,
+        "processes": [
+          {
+            "pid": 4833,
+            "name": "MiniBrowser",
+            "bytes": 82216960
+          },
+          {
+            "pid": 4844,
+            "name": "WPENetworkProce",
+            "bytes": 48884736
+          },
+          {
+            "pid": 4845,
+            "name": "WPEWebProcess",
+            "bytes": 523552768
+          }
+        ],
+        "shm": {
+          "usedBytes": 225280,
+          "capacityBytes": 1073741824
+        },
+        "screen": "active",
+        "clip": "night-listen",
+        "audio": "playing",
+        "w": 1080,
+        "h": 1920,
+        "time": 0.192026083,
+        "transport": "verified-range",
+        "slots": 1,
+        "live": 0,
+        "peak": 0,
+        "videoSources": 1,
+        "mic": true
+      },
+      {
+        "t": 61.585384131,
+        "bytes": 739917824,
+        "processes": [
+          {
+            "pid": 4833,
+            "name": "MiniBrowser",
+            "bytes": 82285568
+          },
+          {
+            "pid": 4844,
+            "name": "WPENetworkProce",
+            "bytes": 47838208
+          },
+          {
+            "pid": 4845,
+            "name": "WPEWebProcess",
+            "bytes": 609794048
+          }
+        ],
+        "shm": {
+          "usedBytes": 225280,
+          "capacityBytes": 1073741824
+        },
+        "screen": "active",
+        "clip": "night-listen",
+        "audio": "idle",
+        "w": 1080,
+        "h": 1920,
+        "time": 1.664786787,
+        "transport": "verified-range",
+        "slots": 1,
+        "live": 0,
+        "peak": 0,
+        "videoSources": 1,
+        "mic": true
+      },
+      {
+        "t": 298.098010931,
+        "bytes": 745565184,
+        "processes": [
+          {
+            "pid": 4833,
+            "name": "MiniBrowser",
+            "bytes": 82208768
+          },
+          {
+            "pid": 4844,
+            "name": "WPENetworkProce",
+            "bytes": 48220160
+          },
+          {
+            "pid": 4845,
+            "name": "WPEWebProcess",
+            "bytes": 615136256
+          }
+        ],
+        "shm": {
+          "usedBytes": 225280,
+          "capacityBytes": 1073741824
+        },
+        "screen": "active",
+        "clip": "night-listen",
+        "audio": "idle",
+        "w": 1080,
+        "h": 1920,
+        "time": 5.668641618,
+        "transport": "verified-range",
+        "slots": 1,
+        "live": 0,
+        "peak": 0,
+        "videoSources": 1,
+        "mic": true
+      },
+      {
+        "t": 601.431248411,
+        "bytes": 743726080,
+        "processes": [
+          {
+            "pid": 4833,
+            "name": "MiniBrowser",
+            "bytes": 82245632
+          },
+          {
+            "pid": 4844,
+            "name": "WPENetworkProce",
+            "bytes": 48695296
+          },
+          {
+            "pid": 4845,
+            "name": "WPEWebProcess",
+            "bytes": 612785152
+          }
+        ],
+        "shm": {
+          "usedBytes": 225280,
+          "capacityBytes": 1073741824
+        },
+        "screen": "active",
+        "clip": "night-listen",
+        "audio": "idle",
+        "w": 1080,
+        "h": 1920,
+        "time": 1.453320575,
+        "transport": "verified-range",
+        "slots": 1,
+        "live": 0,
+        "peak": 0,
+        "videoSources": 1,
+        "mic": true
+      },
+      {
+        "t": 899.5891092429999,
+        "bytes": 752593920,
+        "processes": [
+          {
+            "pid": 4833,
+            "name": "MiniBrowser",
+            "bytes": 82184192
+          },
+          {
+            "pid": 4844,
+            "name": "WPENetworkProce",
+            "bytes": 51570688
+          },
+          {
+            "pid": 4845,
+            "name": "WPEWebProcess",
+            "bytes": 618839040
+          }
+        ],
+        "shm": {
+          "usedBytes": 225280,
+          "capacityBytes": 1073741824
+        },
+        "screen": "active",
+        "clip": "night-listen",
+        "audio": "idle",
+        "w": 1080,
+        "h": 1920,
+        "time": 7.247472352,
+        "transport": "verified-range",
+        "slots": 1,
+        "live": 0,
+        "peak": 0,
+        "videoSources": 1,
+        "mic": true
+      },
+      {
+        "t": 1200.014595074,
+        "bytes": 754240512,
+        "processes": [
+          {
+            "pid": 4833,
+            "name": "MiniBrowser",
+            "bytes": 82229248
+          },
+          {
+            "pid": 4844,
+            "name": "WPENetworkProce",
+            "bytes": 49690624
+          },
+          {
+            "pid": 4845,
+            "name": "WPEWebProcess",
+            "bytes": 622320640
+          }
+        ],
+        "shm": {
+          "usedBytes": 225280,
+          "capacityBytes": 1073741824
+        },
+        "screen": "active",
+        "clip": "night-listen",
+        "audio": "idle",
+        "w": 1080,
+        "h": 1920,
+        "time": 0.136540077,
+        "transport": "verified-range",
+        "slots": 1,
+        "live": 0,
+        "peak": 0,
+        "videoSources": 1,
+        "mic": true
+      }
+    ]
+  },
+  "before": {
+    "decoder": null,
+    "networkFailures": [],
+    "cgroupMemoryEvents": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "device": "iPhone SE",
+    "arm": "before",
+    "physicalDevice": false,
+    "browser": "26.0",
+    "fixture": "Authentic 1080×1920 V8 silent states. Deterministic API transcripts and system-voice callbacks; no real microphone or recorded V8 speech claim.",
+    "seconds": 1200,
+    "acceptanceRun": true,
+    "limit": 30000000,
+    "turns": 22,
+    "maxLiveUrls": 2,
+    "maxVideo": 1,
+    "maxSlots": 0,
+    "transports": [
+      "blob"
+    ],
+    "observed": [
+      "night-listen",
+      "night-smile"
+    ],
+    "appErrors": [],
+    "crash": true,
+    "failure": "Error: locator.evaluate: Target page, context or browser has been closed\nCall log:\n  - waiting for locator('iframe').contentFrame().locator('#call')\n",
+    "memoryDeltaBytes": null,
+    "samplePoints": [
+      {
+        "t": 0,
+        "bytes": 753928192,
+        "processes": [
+          {
+            "pid": 4618,
+            "name": "MiniBrowser",
+            "bytes": 82205696
+          },
+          {
+            "pid": 4629,
+            "name": "WPENetworkProce",
+            "bytes": 66412544
+          },
+          {
+            "pid": 4630,
+            "name": "WPEWebProcess",
+            "bytes": 605309952
+          }
+        ],
+        "shm": {
+          "usedBytes": 225280,
+          "capacityBytes": 1073741824
+        },
+        "screen": "active",
+        "clip": "night-listen",
+        "audio": "idle",
+        "w": 1080,
+        "h": 1920,
+        "time": 0.229458882,
+        "transport": "blob",
+        "slots": 0,
+        "live": 1,
+        "peak": 1,
+        "videoSources": 1,
+        "mic": true
+      },
+      {
+        "t": 61.570139860999994,
+        "bytes": 781096960,
+        "processes": [
+          {
+            "pid": 4618,
+            "name": "MiniBrowser",
+            "bytes": 82123776
+          },
+          {
+            "pid": 4629,
+            "name": "WPENetworkProce",
+            "bytes": 55185408
+          },
+          {
+            "pid": 4630,
+            "name": "WPEWebProcess",
+            "bytes": 643787776
+          }
+        ],
+        "shm": {
+          "usedBytes": 225280,
+          "capacityBytes": 1073741824
+        },
+        "screen": "active",
+        "clip": "night-listen",
+        "audio": "idle",
+        "w": 1080,
+        "h": 1920,
+        "time": 0,
+        "transport": "blob",
+        "slots": 0,
+        "live": 1,
+        "peak": 2,
+        "videoSources": 1,
+        "mic": true
+      },
+      {
+        "t": 262.191654595,
+        "bytes": 800987136,
+        "processes": [
+          {
+            "pid": 4618,
+            "name": "MiniBrowser",
+            "bytes": 82082816
+          },
+          {
+            "pid": 4629,
+            "name": "WPENetworkProce",
+            "bytes": 55578624
+          },
+          {
+            "pid": 4630,
+            "name": "WPEWebProcess",
+            "bytes": 663325696
+          }
+        ],
+        "shm": {
+          "usedBytes": 225280,
+          "capacityBytes": 1073741824
+        },
+        "screen": "active",
+        "clip": "night-listen",
+        "audio": "idle",
+        "w": 1080,
+        "h": 1920,
+        "time": 5.47003426,
+        "transport": "blob",
+        "slots": 0,
+        "live": 1,
+        "peak": 2,
+        "videoSources": 1,
+        "mic": true
+      }
+    ]
+  }
+}
