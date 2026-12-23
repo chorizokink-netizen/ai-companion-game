@@ -1,0 +1,274 @@
+{
+  "status": "review-only; not live production",
+  "main_baseline": "5cdd1b31abb13832d4160af94524d0335ea63605",
+  "live_tier": "media-mobile-720-740cd7f40f64d250",
+  "resolution": [
+    720,
+    1280
+  ],
+  "fps": 25,
+  "source_geometry_matches": 50,
+  "candidate_geometry_matches": 52,
+  "eligible": 63,
+  "unverified": [
+    "photoreal tongue",
+    "3d head yaw/pitch",
+    "end-to-end live A/V sync",
+    "physical iPhone",
+    "production byte budget"
+  ],
+  "clips": [
+    {
+      "portrait": 1,
+      "mode": "rich",
+      "file": "mira-1-rich.mp4",
+      "sha256": "cab90a1e5886dfe0e74c038a74f1dc56f2e5f94d11d730b84637eef9d9db4f1e",
+      "bytes": 695914,
+      "clip": "rich-mira-food-01",
+      "video": {
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "25/1",
+        "duration": "3.840000",
+        "nb_read_frames": "96"
+      },
+      "same_video_and_AAC_pts": true,
+      "audio_packets": 180,
+      "before": {
+        "matches": 12,
+        "eligible": 17
+      },
+      "after": {
+        "matches": 12,
+        "eligible": 17
+      },
+      "lost_matching_events": 0,
+      "aperture_corr": 0.9449514695973206,
+      "mean_iris_offset_before": 0.03396745374587725,
+      "mean_iris_offset_after": 0.02574218187883867,
+      "roll_median_before": 0.682018320546729,
+      "roll_median_after": 0.39307572492160336
+    },
+    {
+      "portrait": 1,
+      "mode": "intro",
+      "file": "mira-1-intro.mp4",
+      "sha256": "11cb9b3c269fc8ea0d240a004b865542cd7522b1b044cea251a1bbc29314f2ab",
+      "bytes": 626757,
+      "clip": "intro-day",
+      "video": {
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "25/1",
+        "duration": "3.080000",
+        "nb_read_frames": "77"
+      },
+      "same_video_and_AAC_pts": true,
+      "audio_packets": 145,
+      "before": {
+        "matches": 5,
+        "eligible": 6
+      },
+      "after": {
+        "matches": 6,
+        "eligible": 6
+      },
+      "lost_matching_events": 0,
+      "aperture_corr": 0.9471116673179207,
+      "mean_iris_offset_before": 0.02872078496026799,
+      "mean_iris_offset_after": 0.024549437761357137,
+      "roll_median_before": 1.1009897804209483,
+      "roll_median_after": 0.3772855831648006
+    },
+    {
+      "portrait": 2,
+      "mode": "rich",
+      "file": "mira-2-rich.mp4",
+      "sha256": "fb6e737a55aeaa49fe65813cd53b0ce3fbeb2f767ae40619526aea4f12763397",
+      "bytes": 797805,
+      "clip": "rich-mira-clarify-01",
+      "video": {
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "25/1",
+        "duration": "4.280000",
+        "nb_read_frames": "107"
+      },
+      "same_video_and_AAC_pts": true,
+      "audio_packets": 201,
+      "before": {
+        "matches": 12,
+        "eligible": 14
+      },
+      "after": {
+        "matches": 12,
+        "eligible": 14
+      },
+      "lost_matching_events": 0,
+      "aperture_corr": 0.9790095234845256,
+      "mean_iris_offset_before": 0.01074784112598707,
+      "mean_iris_offset_after": 0.007515805036959254,
+      "roll_median_before": 0.28520630883523457,
+      "roll_median_after": 0.30403935921525205
+    },
+    {
+      "portrait": 2,
+      "mode": "intro",
+      "file": "mira-2-intro.mp4",
+      "sha256": "926d1ee028bb1d072311b7d2c0403fd433f9dd93072b8d85ba540fa10923f147",
+      "bytes": 665187,
+      "clip": "intro-day",
+      "video": {
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "25/1",
+        "duration": "3.120000",
+        "nb_read_frames": "78"
+      },
+      "same_video_and_AAC_pts": true,
+      "audio_packets": 147,
+      "before": {
+        "matches": 4,
+        "eligible": 6
+      },
+      "after": {
+        "matches": 4,
+        "eligible": 6
+      },
+      "lost_matching_events": 0,
+      "aperture_corr": 0.9333042688326662,
+      "mean_iris_offset_before": 0.011339965108576745,
+      "mean_iris_offset_after": 0.008365071171648693,
+      "roll_median_before": 0.5522998308953039,
+      "roll_median_after": 0.15857684474978806
+    },
+    {
+      "portrait": 3,
+      "mode": "rich",
+      "file": "mira-3-rich.mp4",
+      "sha256": "049522f183d433a0d221a88206d7cd29c42ca1a69e4ba0e370fac4a2d96c5bde",
+      "bytes": 732091,
+      "clip": "rich-mira-joy-01",
+      "video": {
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "25/1",
+        "duration": "4.680000",
+        "nb_read_frames": "117"
+      },
+      "same_video_and_AAC_pts": true,
+      "audio_packets": 220,
+      "before": {
+        "matches": 11,
+        "eligible": 14
+      },
+      "after": {
+        "matches": 12,
+        "eligible": 14
+      },
+      "lost_matching_events": 0,
+      "aperture_corr": 0.9751060935513213,
+      "mean_iris_offset_before": 0.045422333295445,
+      "mean_iris_offset_after": 0.036721594448471645,
+      "roll_median_before": -0.6968805939578863,
+      "roll_median_after": 0.6051405078768115
+    },
+    {
+      "portrait": 3,
+      "mode": "intro",
+      "file": "mira-3-intro.mp4",
+      "sha256": "9dd91776a65f613b555a0d58029ed49098646c82c83841c63fab05ab15726eb7",
+      "bytes": 566442,
+      "clip": "intro-day",
+      "video": {
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "25/1",
+        "duration": "3.360000",
+        "nb_read_frames": "84"
+      },
+      "same_video_and_AAC_pts": true,
+      "audio_packets": 158,
+      "before": {
+        "matches": 6,
+        "eligible": 6
+      },
+      "after": {
+        "matches": 6,
+        "eligible": 6
+      },
+      "lost_matching_events": 0,
+      "aperture_corr": 0.9768628320541385,
+      "mean_iris_offset_before": 0.04554786708254111,
+      "mean_iris_offset_after": 0.03756353087507688,
+      "roll_median_before": -0.8142938080607169,
+      "roll_median_after": 0.45297351063705354
+    },
+    {
+      "portrait": 1,
+      "source_v6": "10s excerpt; not deployed",
+      "same_video_pts": true,
+      "frames": 250,
+      "closed_eye_gate_zero_frames": 3,
+      "before": {
+        "eye_line_roll_median_deg": -0.11801060847213445,
+        "mean_iris_offset": 0.05186768666822083,
+        "sampled_open_eye_frames": 49
+      },
+      "after": {
+        "eye_line_roll_median_deg": -0.13857647116774435,
+        "mean_iris_offset": 0.04526079035535151,
+        "sampled_open_eye_frames": 49
+      },
+      "file": "v6-mira-1-10s.mp4",
+      "sha256": "f5e130a8643ca62425ea007bad77c8e9cbcca0dccdca98e562813195e30d0a42",
+      "bytes": 366749
+    },
+    {
+      "portrait": 2,
+      "source_v6": "10s excerpt; not deployed",
+      "same_video_pts": true,
+      "frames": 250,
+      "closed_eye_gate_zero_frames": 8,
+      "before": {
+        "eye_line_roll_median_deg": -0.32762002587472916,
+        "mean_iris_offset": 0.022468202608696957,
+        "sampled_open_eye_frames": 47
+      },
+      "after": {
+        "eye_line_roll_median_deg": 0.213532487127263,
+        "mean_iris_offset": 0.015807094092064714,
+        "sampled_open_eye_frames": 47
+      },
+      "file": "v6-mira-2-10s.mp4",
+      "sha256": "ef0a7f292a8f07777d1b14149feaee317516a62ee513025da93c0fe0c1d24296",
+      "bytes": 844498
+    },
+    {
+      "portrait": 3,
+      "source_v6": "10s excerpt; not deployed",
+      "same_video_pts": true,
+      "frames": 250,
+      "closed_eye_gate_zero_frames": 5,
+      "before": {
+        "eye_line_roll_median_deg": -2.0077278467652846,
+        "mean_iris_offset": 0.06411312489459912,
+        "sampled_open_eye_frames": 48
+      },
+      "after": {
+        "eye_line_roll_median_deg": 0.09318811064426555,
+        "mean_iris_offset": 0.05164287736018499,
+        "sampled_open_eye_frames": 48
+      },
+      "file": "v6-mira-3-10s.mp4",
+      "sha256": "e62451c74bcdcb595e4aa849f760807cb6eb4626dc5c7d6a26682f0435c95f7c",
+      "bytes": 487100
+    }
+  ]
+}
