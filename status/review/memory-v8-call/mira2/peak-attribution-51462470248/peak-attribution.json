@@ -1,0 +1,424 @@
+{
+  "gate-se": {
+    "start": {
+      "sec": 0,
+      "totalBytes": 650887168,
+      "slot": 1,
+      "clip": "night-listen",
+      "wasmHeap": 16777216,
+      "shmBytes": 225280,
+      "MiniBrowser": 91181056,
+      "WPENetworkProce": 42292224,
+      "WPEWebProcess": 517413888
+    },
+    "peak": {
+      "sec": 484.977300331,
+      "totalBytes": 808320000,
+      "slot": 1,
+      "clip": "night-listen",
+      "wasmHeap": 16777216,
+      "shmBytes": 225280,
+      "MiniBrowser": 80523264,
+      "WPENetworkProce": 43047936,
+      "WPEWebProcess": 684748800
+    },
+    "end": {
+      "sec": 1200.009708668,
+      "totalBytes": 650734592,
+      "slot": 1,
+      "clip": "night-listen",
+      "wasmHeap": 16777216,
+      "shmBytes": 225280,
+      "MiniBrowser": 80453632,
+      "WPENetworkProce": 44243968,
+      "WPEWebProcess": 526036992
+    }
+  },
+  "profile-se": {
+    "start": {
+      "sec": 0,
+      "totalBytes": 625247232,
+      "slot": 1,
+      "clip": "night-listen",
+      "wasmHeap": 16777216,
+      "shmBytes": 225280,
+      "MiniBrowser": 88972288,
+      "WPENetworkProce": 42389504,
+      "WPEWebProcess": 493885440
+    },
+    "peak": {
+      "sec": 296.452137516,
+      "totalBytes": 734263296,
+      "slot": 1,
+      "clip": "night-listen",
+      "wasmHeap": 16777216,
+      "shmBytes": 225280,
+      "MiniBrowser": 80258048,
+      "WPENetworkProce": 42963968,
+      "WPEWebProcess": 611041280
+    },
+    "end": {
+      "sec": 1200.101654427,
+      "totalBytes": 641759232,
+      "slot": 1,
+      "clip": "night-listen",
+      "wasmHeap": 16777216,
+      "shmBytes": 225280,
+      "MiniBrowser": 80180224,
+      "WPENetworkProce": 44155904,
+      "WPEWebProcess": 517423104
+    }
+  },
+  "after-heap-0-summary.json": {
+    "mark": 0,
+    "resources": {
+      "domNodes": 83,
+      "media": [
+        {
+          "width": 0,
+          "height": 0,
+          "source": false,
+          "decoded": 0
+        }
+      ],
+      "liveVideoBlobs": 0,
+      "canvases": [
+        [
+          1080,
+          1920
+        ],
+        [
+          300,
+          150
+        ]
+      ],
+      "cache": []
+    },
+    "pssBefore": {
+      "bytes": 628884480,
+      "processes": [
+        {
+          "pid": 4280,
+          "name": "MiniBrowser",
+          "bytes": 80292864
+        },
+        {
+          "pid": 4296,
+          "name": "WPENetworkProce",
+          "bytes": 42385408
+        },
+        {
+          "pid": 4297,
+          "name": "WPEWebProcess",
+          "bytes": 506206208
+        }
+      ],
+      "shm": {
+        "usedBytes": 225280,
+        "capacityBytes": 1073741824
+      }
+    },
+    "jscHeapBytes": 25086257,
+    "native": {
+      "timestamp": 1.166593000000006,
+      "categories": [
+        {
+          "type": "javascript",
+          "size": 26118170
+        },
+        {
+          "type": "jit",
+          "size": 0
+        },
+        {
+          "type": "images",
+          "size": 2073600
+        },
+        {
+          "type": "layers",
+          "size": 0
+        },
+        {
+          "type": "page",
+          "size": 0
+        },
+        {
+          "type": "other",
+          "size": 338371558
+        }
+      ]
+    },
+    "arrayBuffers": {
+      "count": 6,
+      "bytes": 19790641
+    },
+    "canvas": {
+      "count": 6,
+      "bytes": 250
+    }
+  },
+  "after-heap-1200-summary.json": {
+    "mark": 1200,
+    "resources": {
+      "domNodes": 83,
+      "media": [
+        {
+          "width": 0,
+          "height": 0,
+          "source": false,
+          "decoded": 0
+        }
+      ],
+      "liveVideoBlobs": 0,
+      "canvases": [
+        [
+          1080,
+          1920
+        ],
+        [
+          300,
+          150
+        ]
+      ],
+      "cache": []
+    },
+    "pssBefore": {
+      "bytes": 641783808,
+      "processes": [
+        {
+          "pid": 4280,
+          "name": "MiniBrowser",
+          "bytes": 80200704
+        },
+        {
+          "pid": 4296,
+          "name": "WPENetworkProce",
+          "bytes": 44155904
+        },
+        {
+          "pid": 4297,
+          "name": "WPEWebProcess",
+          "bytes": 517427200
+        }
+      ],
+      "shm": {
+        "usedBytes": 225280,
+        "capacityBytes": 1073741824
+      }
+    },
+    "jscHeapBytes": 44814517,
+    "native": {
+      "timestamp": 1201.9820789999999,
+      "categories": [
+        {
+          "type": "javascript",
+          "size": 74955213
+        },
+        {
+          "type": "jit",
+          "size": 0
+        },
+        {
+          "type": "images",
+          "size": 2073600
+        },
+        {
+          "type": "layers",
+          "size": 0
+        },
+        {
+          "type": "page",
+          "size": 0
+        },
+        {
+          "type": "other",
+          "size": 298947123
+        }
+      ]
+    },
+    "arrayBuffers": {
+      "count": 6,
+      "bytes": 19790641
+    },
+    "canvas": {
+      "count": 6,
+      "bytes": 16589050
+    }
+  },
+  "after-heap-300-summary.json": {
+    "mark": 300,
+    "resources": {
+      "domNodes": 83,
+      "media": [
+        {
+          "width": 0,
+          "height": 0,
+          "source": false,
+          "decoded": 0
+        }
+      ],
+      "liveVideoBlobs": 0,
+      "canvases": [
+        [
+          1080,
+          1920
+        ],
+        [
+          300,
+          150
+        ]
+      ],
+      "cache": []
+    },
+    "pssBefore": {
+      "bytes": 735287296,
+      "processes": [
+        {
+          "pid": 4280,
+          "name": "MiniBrowser",
+          "bytes": 80262144
+        },
+        {
+          "pid": 4296,
+          "name": "WPENetworkProce",
+          "bytes": 42963968
+        },
+        {
+          "pid": 4297,
+          "name": "WPEWebProcess",
+          "bytes": 612061184
+        }
+      ],
+      "shm": {
+        "usedBytes": 225280,
+        "capacityBytes": 1073741824
+      }
+    },
+    "jscHeapBytes": 45537428,
+    "native": {
+      "timestamp": 302.237078,
+      "categories": [
+        {
+          "type": "javascript",
+          "size": 74907369
+        },
+        {
+          "type": "jit",
+          "size": 0
+        },
+        {
+          "type": "images",
+          "size": 2073600
+        },
+        {
+          "type": "layers",
+          "size": 0
+        },
+        {
+          "type": "page",
+          "size": 0
+        },
+        {
+          "type": "other",
+          "size": 412478743
+        }
+      ]
+    },
+    "arrayBuffers": {
+      "count": 6,
+      "bytes": 19790641
+    },
+    "canvas": {
+      "count": 6,
+      "bytes": 16589050
+    }
+  },
+  "after-heap-600-summary.json": {
+    "mark": 600,
+    "resources": {
+      "domNodes": 83,
+      "media": [
+        {
+          "width": 0,
+          "height": 0,
+          "source": false,
+          "decoded": 0
+        }
+      ],
+      "liveVideoBlobs": 0,
+      "canvases": [
+        [
+          1080,
+          1920
+        ],
+        [
+          300,
+          150
+        ]
+      ],
+      "cache": []
+    },
+    "pssBefore": {
+      "bytes": 649054208,
+      "processes": [
+        {
+          "pid": 4280,
+          "name": "MiniBrowser",
+          "bytes": 80176128
+        },
+        {
+          "pid": 4296,
+          "name": "WPENetworkProce",
+          "bytes": 43308032
+        },
+        {
+          "pid": 4297,
+          "name": "WPEWebProcess",
+          "bytes": 525570048
+        }
+      ],
+      "shm": {
+        "usedBytes": 225280,
+        "capacityBytes": 1073741824
+      }
+    },
+    "jscHeapBytes": 45547972,
+    "native": {
+      "timestamp": 602.322863,
+      "categories": [
+        {
+          "type": "javascript",
+          "size": 65212620
+        },
+        {
+          "type": "jit",
+          "size": 0
+        },
+        {
+          "type": "images",
+          "size": 2073600
+        },
+        {
+          "type": "layers",
+          "size": 0
+        },
+        {
+          "type": "page",
+          "size": 0
+        },
+        {
+          "type": "other",
+          "size": 333081396
+        }
+      ]
+    },
+    "arrayBuffers": {
+      "count": 6,
+      "bytes": 19790641
+    },
+    "canvas": {
+      "count": 6,
+      "bytes": 16589050
+    }
+  }
+}
