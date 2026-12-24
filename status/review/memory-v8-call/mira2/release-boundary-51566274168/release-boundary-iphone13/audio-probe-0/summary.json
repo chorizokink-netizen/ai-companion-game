@@ -1,0 +1,150 @@
+{
+  "device": "iPhone 13",
+  "releaseBoundary": false,
+  "releaseBoundaryEvidence": [],
+  "peakDeltaBytes": 0,
+  "memoryDeltaBytes": -23126016,
+  "renderedFrames": 1773,
+  "recordedStarts": 2,
+  "clipProgress": {
+    "say-intro-day.mp4": 3.1,
+    "state-listen.mp4": 8.766666,
+    "say-rich-mira-joy-01.mp4": 4.166666,
+    "state-empathy.mp4": 0.7,
+    "state-smile.mp4": 0.7
+  },
+  "dialogueEvidence": [
+    {
+      "t": 600,
+      "intent": "greeting",
+      "text": "Привіт! Як до тебе звертатися?",
+      "exact": true,
+      "clip": "intro-day",
+      "night": false
+    },
+    {
+      "t": 9157,
+      "intent": "joy",
+      "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+      "exact": true,
+      "clip": "rich-mira-joy-01",
+      "night": false
+    },
+    {
+      "t": 21114,
+      "intent": "sadness",
+      "text": "Мені шкода, що тобі так сумно. Хочеш побути з цим у розмові?",
+      "exact": false,
+      "clip": null,
+      "night": false
+    },
+    {
+      "t": 33169.00000000001,
+      "intent": "general",
+      "text": "Що в цій історії для тебе найважливіше?",
+      "exact": false,
+      "clip": null,
+      "night": false
+    },
+    {
+      "t": 45092,
+      "intent": "joke",
+      "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+      "exact": false,
+      "clip": null,
+      "night": false
+    },
+    {
+      "t": 57097,
+      "intent": "joy",
+      "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+      "exact": false,
+      "clip": null,
+      "night": false
+    }
+  ],
+  "maxSlots": 1,
+  "maxVideo": 1,
+  "maxLiveUrls": 0,
+  "peakActivePaths": 1,
+  "failure": null,
+  "turns": 5,
+  "crash": false,
+  "muxAudioProof": {
+    "say-intro-day.mp4": {
+      "callbacks": 88,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 0,
+      "nonzero": false
+    },
+    "say-rich-mira-joy-01.mp4": {
+      "callbacks": 123,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 0,
+      "nonzero": false
+    }
+  },
+  "actualElapsed": 60.117752667999994,
+  "nativeFPS": 29.492120402294212,
+  "acceptanceRun": false,
+  "candidate": "1c184dc36c38ad097c89ebef20817d7fb8199082",
+  "run": 51566274168,
+  "startupDeltaBytes": 491273216,
+  "peakProcessPss": [
+    {
+      "pid": 4490,
+      "name": "MiniBrowser",
+      "bytes": 135096320
+    },
+    {
+      "pid": 4506,
+      "name": "WPENetworkProce",
+      "bytes": 57859072
+    },
+    {
+      "pid": 4507,
+      "name": "WPEWebProcess",
+      "bytes": 710052864
+    }
+  ],
+  "baselineProcessPss": [
+    {
+      "pid": 4490,
+      "name": "MiniBrowser",
+      "bytes": 135096320
+    },
+    {
+      "pid": 4506,
+      "name": "WPENetworkProce",
+      "bytes": 57859072
+    },
+    {
+      "pid": 4507,
+      "name": "WPEWebProcess",
+      "bytes": 710052864
+    }
+  ],
+  "endProcessPss": [
+    {
+      "pid": 4490,
+      "name": "MiniBrowser",
+      "bytes": 100567040
+    },
+    {
+      "pid": 4506,
+      "name": "WPENetworkProce",
+      "bytes": 41184256
+    },
+    {
+      "pid": 4507,
+      "name": "WPEWebProcess",
+      "bytes": 738130944
+    }
+  ]
+}

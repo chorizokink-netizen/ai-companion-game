@@ -1,0 +1,199 @@
+{
+  "device": "iPhone SE",
+  "releaseBoundary": true,
+  "releaseBoundaryEvidence": [
+    {
+      "event": "emptied",
+      "elapsedMs": 9,
+      "readyState": 0,
+      "src": "",
+      "networkState": 0
+    },
+    {
+      "event": "emptied",
+      "elapsedMs": 13.999999999998181,
+      "readyState": 0,
+      "src": "",
+      "networkState": 0
+    },
+    {
+      "event": "emptied",
+      "elapsedMs": 10,
+      "readyState": 0,
+      "src": "",
+      "networkState": 0
+    },
+    {
+      "event": "emptied",
+      "elapsedMs": 8,
+      "readyState": 0,
+      "src": "",
+      "networkState": 0
+    },
+    {
+      "event": "emptied",
+      "elapsedMs": 7.999999999996362,
+      "readyState": 0,
+      "src": "",
+      "networkState": 0
+    },
+    {
+      "event": "emptied",
+      "elapsedMs": 9,
+      "readyState": 0,
+      "src": "",
+      "networkState": 0
+    },
+    {
+      "event": "emptied",
+      "elapsedMs": 11,
+      "readyState": 0,
+      "src": "",
+      "networkState": 0
+    }
+  ],
+  "peakDeltaBytes": 361000960,
+  "memoryDeltaBytes": 324308992,
+  "renderedFrames": 1754,
+  "recordedStarts": 2,
+  "clipProgress": {
+    "say-intro-night.mp4": 3.166666,
+    "state-night-listen.mp4": 8.733333,
+    "say-rich-mira-joy-01.mp4": 4.166666,
+    "state-night-smile.mp4": 0.7
+  },
+  "dialogueEvidence": [
+    {
+      "t": 586,
+      "intent": "greeting",
+      "text": "Не спиться? Як до тебе звертатися?",
+      "exact": true,
+      "clip": "intro-night",
+      "night": true
+    },
+    {
+      "t": 9455,
+      "intent": "joy",
+      "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+      "exact": true,
+      "clip": "rich-mira-joy-01",
+      "night": true
+    },
+    {
+      "t": 21330.000000000004,
+      "intent": "joke",
+      "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 33313,
+      "intent": "joy",
+      "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 45320,
+      "intent": "joke",
+      "text": "Мій уявний будильник звучить як дуже оптимістична порада, яку щоранку відхиляють.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 57338,
+      "intent": "joy",
+      "text": "Чудово!",
+      "exact": false,
+      "clip": null,
+      "night": true
+    }
+  ],
+  "maxSlots": 1,
+  "maxVideo": 1,
+  "maxLiveUrls": 0,
+  "peakActivePaths": 1,
+  "failure": "AssertionError [ERR_ASSERTION]: Final PSS growth exceeds 30 MB",
+  "turns": 5,
+  "crash": false,
+  "muxAudioProof": {
+    "say-intro-night.mp4": {
+      "callbacks": 97,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 0,
+      "nonzero": false
+    },
+    "say-rich-mira-joy-01.mp4": {
+      "callbacks": 126,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 0,
+      "nonzero": false
+    }
+  },
+  "actualElapsed": 60.15617649800001,
+  "nativeFPS": 29.15743822346014,
+  "acceptanceRun": false,
+  "candidate": "1c184dc36c38ad097c89ebef20817d7fb8199082",
+  "run": 51566274168,
+  "startupDeltaBytes": 400159744,
+  "peakProcessPss": [
+    {
+      "pid": 4488,
+      "name": "MiniBrowser",
+      "bytes": 80438272
+    },
+    {
+      "pid": 4504,
+      "name": "WPENetworkProce",
+      "bytes": 49448960
+    },
+    {
+      "pid": 4505,
+      "name": "WPEWebProcess",
+      "bytes": 977753088
+    }
+  ],
+  "baselineProcessPss": [
+    {
+      "pid": 4488,
+      "name": "MiniBrowser",
+      "bytes": 90649600
+    },
+    {
+      "pid": 4504,
+      "name": "WPENetworkProce",
+      "bytes": 40548352
+    },
+    {
+      "pid": 4505,
+      "name": "WPEWebProcess",
+      "bytes": 615441408
+    }
+  ],
+  "endProcessPss": [
+    {
+      "pid": 4488,
+      "name": "MiniBrowser",
+      "bytes": 80561152
+    },
+    {
+      "pid": 4504,
+      "name": "WPENetworkProce",
+      "bytes": 40736768
+    },
+    {
+      "pid": 4505,
+      "name": "WPEWebProcess",
+      "bytes": 949650432
+    }
+  ]
+}

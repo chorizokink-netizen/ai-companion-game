@@ -1,0 +1,700 @@
+[
+  {
+    "device": "iPhone SE",
+    "releaseBoundary": false,
+    "releaseBoundaryEvidence": [],
+    "peakDeltaBytes": 104685568,
+    "memoryDeltaBytes": 92938240,
+    "renderedFrames": 1754,
+    "recordedStarts": 2,
+    "clipProgress": {
+      "say-intro-night.mp4": 3.166666,
+      "state-night-listen.mp4": 8.7,
+      "say-rich-mira-joy-01.mp4": 4.166666,
+      "state-night-smile.mp4": 0.7
+    },
+    "dialogueEvidence": [
+      {
+        "t": 652,
+        "intent": "greeting",
+        "text": "Не спиться? Як до тебе звертатися?",
+        "exact": true,
+        "clip": "intro-night",
+        "night": true
+      },
+      {
+        "t": 9669,
+        "intent": "joy",
+        "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+        "exact": true,
+        "clip": "rich-mira-joy-01",
+        "night": true
+      },
+      {
+        "t": 21585,
+        "intent": "joke",
+        "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+        "exact": false,
+        "clip": null,
+        "night": true
+      },
+      {
+        "t": 33658,
+        "intent": "joy",
+        "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+        "exact": false,
+        "clip": null,
+        "night": true
+      },
+      {
+        "t": 45541.00000000001,
+        "intent": "joke",
+        "text": "Мій уявний будильник звучить як дуже оптимістична порада, яку щоранку відхиляють.",
+        "exact": false,
+        "clip": null,
+        "night": true
+      },
+      {
+        "t": 57645,
+        "intent": "joy",
+        "text": "Чудово!",
+        "exact": false,
+        "clip": null,
+        "night": true
+      }
+    ],
+    "maxSlots": 1,
+    "maxVideo": 1,
+    "maxLiveUrls": 0,
+    "peakActivePaths": 1,
+    "failure": "AssertionError [ERR_ASSERTION]: Final PSS growth exceeds 30 MB",
+    "turns": 5,
+    "crash": false,
+    "muxAudioProof": {
+      "say-intro-night.mp4": {
+        "callbacks": 93,
+        "trackCount": 1,
+        "hasAudio": false,
+        "decodedBytes": 0,
+        "unmuted": true,
+        "audioSamples": 0,
+        "nonzero": false
+      },
+      "say-rich-mira-joy-01.mp4": {
+        "callbacks": 127,
+        "trackCount": 1,
+        "hasAudio": false,
+        "decodedBytes": 0,
+        "unmuted": true,
+        "audioSamples": 0,
+        "nonzero": false
+      }
+    },
+    "actualElapsed": 60.079742425999996,
+    "nativeFPS": 29.19453261905035,
+    "acceptanceRun": false,
+    "candidate": "1c184dc36c38ad097c89ebef20817d7fb8199082",
+    "run": 51566274168,
+    "startupDeltaBytes": 368949248,
+    "peakProcessPss": [
+      {
+        "pid": 4488,
+        "name": "MiniBrowser",
+        "bytes": 92467200
+      },
+      {
+        "pid": 4504,
+        "name": "WPENetworkProce",
+        "bytes": 47910912
+      },
+      {
+        "pid": 4505,
+        "name": "WPEWebProcess",
+        "bytes": 673788928
+      }
+    ],
+    "baselineProcessPss": [
+      {
+        "pid": 4488,
+        "name": "MiniBrowser",
+        "bytes": 102457344
+      },
+      {
+        "pid": 4504,
+        "name": "WPENetworkProce",
+        "bytes": 38760448
+      },
+      {
+        "pid": 4505,
+        "name": "WPEWebProcess",
+        "bytes": 568263680
+      }
+    ],
+    "endProcessPss": [
+      {
+        "pid": 4488,
+        "name": "MiniBrowser",
+        "bytes": 92381184
+      },
+      {
+        "pid": 4504,
+        "name": "WPENetworkProce",
+        "bytes": 39030784
+      },
+      {
+        "pid": 4505,
+        "name": "WPEWebProcess",
+        "bytes": 671007744
+      }
+    ]
+  },
+  {
+    "device": "iPhone 13",
+    "releaseBoundary": false,
+    "releaseBoundaryEvidence": [],
+    "peakDeltaBytes": 0,
+    "memoryDeltaBytes": -23126016,
+    "renderedFrames": 1773,
+    "recordedStarts": 2,
+    "clipProgress": {
+      "say-intro-day.mp4": 3.1,
+      "state-listen.mp4": 8.766666,
+      "say-rich-mira-joy-01.mp4": 4.166666,
+      "state-empathy.mp4": 0.7,
+      "state-smile.mp4": 0.7
+    },
+    "dialogueEvidence": [
+      {
+        "t": 600,
+        "intent": "greeting",
+        "text": "Привіт! Як до тебе звертатися?",
+        "exact": true,
+        "clip": "intro-day",
+        "night": false
+      },
+      {
+        "t": 9157,
+        "intent": "joy",
+        "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+        "exact": true,
+        "clip": "rich-mira-joy-01",
+        "night": false
+      },
+      {
+        "t": 21114,
+        "intent": "sadness",
+        "text": "Мені шкода, що тобі так сумно. Хочеш побути з цим у розмові?",
+        "exact": false,
+        "clip": null,
+        "night": false
+      },
+      {
+        "t": 33169.00000000001,
+        "intent": "general",
+        "text": "Що в цій історії для тебе найважливіше?",
+        "exact": false,
+        "clip": null,
+        "night": false
+      },
+      {
+        "t": 45092,
+        "intent": "joke",
+        "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+        "exact": false,
+        "clip": null,
+        "night": false
+      },
+      {
+        "t": 57097,
+        "intent": "joy",
+        "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+        "exact": false,
+        "clip": null,
+        "night": false
+      }
+    ],
+    "maxSlots": 1,
+    "maxVideo": 1,
+    "maxLiveUrls": 0,
+    "peakActivePaths": 1,
+    "failure": null,
+    "turns": 5,
+    "crash": false,
+    "muxAudioProof": {
+      "say-intro-day.mp4": {
+        "callbacks": 88,
+        "trackCount": 1,
+        "hasAudio": false,
+        "decodedBytes": 0,
+        "unmuted": true,
+        "audioSamples": 0,
+        "nonzero": false
+      },
+      "say-rich-mira-joy-01.mp4": {
+        "callbacks": 123,
+        "trackCount": 1,
+        "hasAudio": false,
+        "decodedBytes": 0,
+        "unmuted": true,
+        "audioSamples": 0,
+        "nonzero": false
+      }
+    },
+    "actualElapsed": 60.117752667999994,
+    "nativeFPS": 29.492120402294212,
+    "acceptanceRun": false,
+    "candidate": "1c184dc36c38ad097c89ebef20817d7fb8199082",
+    "run": 51566274168,
+    "startupDeltaBytes": 491273216,
+    "peakProcessPss": [
+      {
+        "pid": 4490,
+        "name": "MiniBrowser",
+        "bytes": 135096320
+      },
+      {
+        "pid": 4506,
+        "name": "WPENetworkProce",
+        "bytes": 57859072
+      },
+      {
+        "pid": 4507,
+        "name": "WPEWebProcess",
+        "bytes": 710052864
+      }
+    ],
+    "baselineProcessPss": [
+      {
+        "pid": 4490,
+        "name": "MiniBrowser",
+        "bytes": 135096320
+      },
+      {
+        "pid": 4506,
+        "name": "WPENetworkProce",
+        "bytes": 57859072
+      },
+      {
+        "pid": 4507,
+        "name": "WPEWebProcess",
+        "bytes": 710052864
+      }
+    ],
+    "endProcessPss": [
+      {
+        "pid": 4490,
+        "name": "MiniBrowser",
+        "bytes": 100567040
+      },
+      {
+        "pid": 4506,
+        "name": "WPENetworkProce",
+        "bytes": 41184256
+      },
+      {
+        "pid": 4507,
+        "name": "WPEWebProcess",
+        "bytes": 738130944
+      }
+    ]
+  },
+  {
+    "device": "iPhone SE",
+    "releaseBoundary": true,
+    "releaseBoundaryEvidence": [
+      {
+        "event": "emptied",
+        "elapsedMs": 9,
+        "readyState": 0,
+        "src": "",
+        "networkState": 0
+      },
+      {
+        "event": "emptied",
+        "elapsedMs": 13.999999999998181,
+        "readyState": 0,
+        "src": "",
+        "networkState": 0
+      },
+      {
+        "event": "emptied",
+        "elapsedMs": 10,
+        "readyState": 0,
+        "src": "",
+        "networkState": 0
+      },
+      {
+        "event": "emptied",
+        "elapsedMs": 8,
+        "readyState": 0,
+        "src": "",
+        "networkState": 0
+      },
+      {
+        "event": "emptied",
+        "elapsedMs": 7.999999999996362,
+        "readyState": 0,
+        "src": "",
+        "networkState": 0
+      },
+      {
+        "event": "emptied",
+        "elapsedMs": 9,
+        "readyState": 0,
+        "src": "",
+        "networkState": 0
+      },
+      {
+        "event": "emptied",
+        "elapsedMs": 11,
+        "readyState": 0,
+        "src": "",
+        "networkState": 0
+      }
+    ],
+    "peakDeltaBytes": 361000960,
+    "memoryDeltaBytes": 324308992,
+    "renderedFrames": 1754,
+    "recordedStarts": 2,
+    "clipProgress": {
+      "say-intro-night.mp4": 3.166666,
+      "state-night-listen.mp4": 8.733333,
+      "say-rich-mira-joy-01.mp4": 4.166666,
+      "state-night-smile.mp4": 0.7
+    },
+    "dialogueEvidence": [
+      {
+        "t": 586,
+        "intent": "greeting",
+        "text": "Не спиться? Як до тебе звертатися?",
+        "exact": true,
+        "clip": "intro-night",
+        "night": true
+      },
+      {
+        "t": 9455,
+        "intent": "joy",
+        "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+        "exact": true,
+        "clip": "rich-mira-joy-01",
+        "night": true
+      },
+      {
+        "t": 21330.000000000004,
+        "intent": "joke",
+        "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+        "exact": false,
+        "clip": null,
+        "night": true
+      },
+      {
+        "t": 33313,
+        "intent": "joy",
+        "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+        "exact": false,
+        "clip": null,
+        "night": true
+      },
+      {
+        "t": 45320,
+        "intent": "joke",
+        "text": "Мій уявний будильник звучить як дуже оптимістична порада, яку щоранку відхиляють.",
+        "exact": false,
+        "clip": null,
+        "night": true
+      },
+      {
+        "t": 57338,
+        "intent": "joy",
+        "text": "Чудово!",
+        "exact": false,
+        "clip": null,
+        "night": true
+      }
+    ],
+    "maxSlots": 1,
+    "maxVideo": 1,
+    "maxLiveUrls": 0,
+    "peakActivePaths": 1,
+    "failure": "AssertionError [ERR_ASSERTION]: Final PSS growth exceeds 30 MB",
+    "turns": 5,
+    "crash": false,
+    "muxAudioProof": {
+      "say-intro-night.mp4": {
+        "callbacks": 97,
+        "trackCount": 1,
+        "hasAudio": false,
+        "decodedBytes": 0,
+        "unmuted": true,
+        "audioSamples": 0,
+        "nonzero": false
+      },
+      "say-rich-mira-joy-01.mp4": {
+        "callbacks": 126,
+        "trackCount": 1,
+        "hasAudio": false,
+        "decodedBytes": 0,
+        "unmuted": true,
+        "audioSamples": 0,
+        "nonzero": false
+      }
+    },
+    "actualElapsed": 60.15617649800001,
+    "nativeFPS": 29.15743822346014,
+    "acceptanceRun": false,
+    "candidate": "1c184dc36c38ad097c89ebef20817d7fb8199082",
+    "run": 51566274168,
+    "startupDeltaBytes": 400159744,
+    "peakProcessPss": [
+      {
+        "pid": 4488,
+        "name": "MiniBrowser",
+        "bytes": 80438272
+      },
+      {
+        "pid": 4504,
+        "name": "WPENetworkProce",
+        "bytes": 49448960
+      },
+      {
+        "pid": 4505,
+        "name": "WPEWebProcess",
+        "bytes": 977753088
+      }
+    ],
+    "baselineProcessPss": [
+      {
+        "pid": 4488,
+        "name": "MiniBrowser",
+        "bytes": 90649600
+      },
+      {
+        "pid": 4504,
+        "name": "WPENetworkProce",
+        "bytes": 40548352
+      },
+      {
+        "pid": 4505,
+        "name": "WPEWebProcess",
+        "bytes": 615441408
+      }
+    ],
+    "endProcessPss": [
+      {
+        "pid": 4488,
+        "name": "MiniBrowser",
+        "bytes": 80561152
+      },
+      {
+        "pid": 4504,
+        "name": "WPENetworkProce",
+        "bytes": 40736768
+      },
+      {
+        "pid": 4505,
+        "name": "WPEWebProcess",
+        "bytes": 949650432
+      }
+    ]
+  },
+  {
+    "device": "iPhone 13",
+    "releaseBoundary": true,
+    "releaseBoundaryEvidence": [
+      {
+        "event": "emptied",
+        "elapsedMs": 15,
+        "readyState": 0,
+        "src": "",
+        "networkState": 0
+      },
+      {
+        "event": "emptied",
+        "elapsedMs": 20,
+        "readyState": 0,
+        "src": "",
+        "networkState": 0
+      },
+      {
+        "event": "emptied",
+        "elapsedMs": 13,
+        "readyState": 0,
+        "src": "",
+        "networkState": 0
+      },
+      {
+        "event": "emptied",
+        "elapsedMs": 50.00000000000364,
+        "readyState": 0,
+        "src": "",
+        "networkState": 0
+      },
+      {
+        "event": "emptied",
+        "elapsedMs": 10.000000000003638,
+        "readyState": 0,
+        "src": "",
+        "networkState": 0
+      },
+      {
+        "event": "emptied",
+        "elapsedMs": 6,
+        "readyState": 0,
+        "src": "",
+        "networkState": 0
+      },
+      {
+        "event": "emptied",
+        "elapsedMs": 10,
+        "readyState": 0,
+        "src": "",
+        "networkState": 0
+      }
+    ],
+    "peakDeltaBytes": 362795008,
+    "memoryDeltaBytes": 282583040,
+    "renderedFrames": 1774,
+    "recordedStarts": 2,
+    "clipProgress": {
+      "say-intro-day.mp4": 3.1,
+      "state-listen.mp4": 8.733333,
+      "say-rich-mira-joy-01.mp4": 4.166666,
+      "state-empathy.mp4": 0.7,
+      "state-smile.mp4": 0.7
+    },
+    "dialogueEvidence": [
+      {
+        "t": 543,
+        "intent": "greeting",
+        "text": "Привіт! Як до тебе звертатися?",
+        "exact": true,
+        "clip": "intro-day",
+        "night": false
+      },
+      {
+        "t": 8958,
+        "intent": "joy",
+        "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+        "exact": true,
+        "clip": "rich-mira-joy-01",
+        "night": false
+      },
+      {
+        "t": 20973,
+        "intent": "sadness",
+        "text": "Мені шкода, що тобі так сумно. Хочеш побути з цим у розмові?",
+        "exact": false,
+        "clip": null,
+        "night": false
+      },
+      {
+        "t": 33004,
+        "intent": "general",
+        "text": "Що в цій історії для тебе найважливіше?",
+        "exact": false,
+        "clip": null,
+        "night": false
+      },
+      {
+        "t": 45021,
+        "intent": "joke",
+        "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+        "exact": false,
+        "clip": null,
+        "night": false
+      },
+      {
+        "t": 56899,
+        "intent": "joy",
+        "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+        "exact": false,
+        "clip": null,
+        "night": false
+      }
+    ],
+    "maxSlots": 1,
+    "maxVideo": 1,
+    "maxLiveUrls": 0,
+    "peakActivePaths": 1,
+    "failure": "AssertionError [ERR_ASSERTION]: Final PSS growth exceeds 30 MB",
+    "turns": 5,
+    "crash": false,
+    "muxAudioProof": {
+      "say-intro-day.mp4": {
+        "callbacks": 90,
+        "trackCount": 1,
+        "hasAudio": false,
+        "decodedBytes": 0,
+        "unmuted": true,
+        "audioSamples": 0,
+        "nonzero": false
+      },
+      "say-rich-mira-joy-01.mp4": {
+        "callbacks": 124,
+        "trackCount": 1,
+        "hasAudio": false,
+        "decodedBytes": 0,
+        "unmuted": true,
+        "audioSamples": 0,
+        "nonzero": false
+      }
+    },
+    "actualElapsed": 60.158074859,
+    "nativeFPS": 29.488975572405625,
+    "acceptanceRun": false,
+    "candidate": "1c184dc36c38ad097c89ebef20817d7fb8199082",
+    "run": 51566274168,
+    "startupDeltaBytes": 498534400,
+    "peakProcessPss": [
+      {
+        "pid": 4486,
+        "name": "MiniBrowser",
+        "bytes": 96420864
+      },
+      {
+        "pid": 4502,
+        "name": "WPENetworkProce",
+        "bytes": 41284608
+      },
+      {
+        "pid": 4503,
+        "name": "WPEWebProcess",
+        "bytes": 1098828800
+      }
+    ],
+    "baselineProcessPss": [
+      {
+        "pid": 4486,
+        "name": "MiniBrowser",
+        "bytes": 131007488
+      },
+      {
+        "pid": 4502,
+        "name": "WPENetworkProce",
+        "bytes": 58008576
+      },
+      {
+        "pid": 4503,
+        "name": "WPEWebProcess",
+        "bytes": 684723200
+      }
+    ],
+    "endProcessPss": [
+      {
+        "pid": 4486,
+        "name": "MiniBrowser",
+        "bytes": 96470016
+      },
+      {
+        "pid": 4502,
+        "name": "WPENetworkProce",
+        "bytes": 41329664
+      },
+      {
+        "pid": 4503,
+        "name": "WPEWebProcess",
+        "bytes": 1018522624
+      }
+    ]
+  }
+]

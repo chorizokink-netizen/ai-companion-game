@@ -1,0 +1,149 @@
+{
+  "device": "iPhone SE",
+  "releaseBoundary": false,
+  "releaseBoundaryEvidence": [],
+  "peakDeltaBytes": 104685568,
+  "memoryDeltaBytes": 92938240,
+  "renderedFrames": 1754,
+  "recordedStarts": 2,
+  "clipProgress": {
+    "say-intro-night.mp4": 3.166666,
+    "state-night-listen.mp4": 8.7,
+    "say-rich-mira-joy-01.mp4": 4.166666,
+    "state-night-smile.mp4": 0.7
+  },
+  "dialogueEvidence": [
+    {
+      "t": 652,
+      "intent": "greeting",
+      "text": "Не спиться? Як до тебе звертатися?",
+      "exact": true,
+      "clip": "intro-night",
+      "night": true
+    },
+    {
+      "t": 9669,
+      "intent": "joy",
+      "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+      "exact": true,
+      "clip": "rich-mira-joy-01",
+      "night": true
+    },
+    {
+      "t": 21585,
+      "intent": "joke",
+      "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 33658,
+      "intent": "joy",
+      "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 45541.00000000001,
+      "intent": "joke",
+      "text": "Мій уявний будильник звучить як дуже оптимістична порада, яку щоранку відхиляють.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 57645,
+      "intent": "joy",
+      "text": "Чудово!",
+      "exact": false,
+      "clip": null,
+      "night": true
+    }
+  ],
+  "maxSlots": 1,
+  "maxVideo": 1,
+  "maxLiveUrls": 0,
+  "peakActivePaths": 1,
+  "failure": "AssertionError [ERR_ASSERTION]: Final PSS growth exceeds 30 MB",
+  "turns": 5,
+  "crash": false,
+  "muxAudioProof": {
+    "say-intro-night.mp4": {
+      "callbacks": 93,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 0,
+      "nonzero": false
+    },
+    "say-rich-mira-joy-01.mp4": {
+      "callbacks": 127,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 0,
+      "nonzero": false
+    }
+  },
+  "actualElapsed": 60.079742425999996,
+  "nativeFPS": 29.19453261905035,
+  "acceptanceRun": false,
+  "candidate": "1c184dc36c38ad097c89ebef20817d7fb8199082",
+  "run": 51566274168,
+  "startupDeltaBytes": 368949248,
+  "peakProcessPss": [
+    {
+      "pid": 4488,
+      "name": "MiniBrowser",
+      "bytes": 92467200
+    },
+    {
+      "pid": 4504,
+      "name": "WPENetworkProce",
+      "bytes": 47910912
+    },
+    {
+      "pid": 4505,
+      "name": "WPEWebProcess",
+      "bytes": 673788928
+    }
+  ],
+  "baselineProcessPss": [
+    {
+      "pid": 4488,
+      "name": "MiniBrowser",
+      "bytes": 102457344
+    },
+    {
+      "pid": 4504,
+      "name": "WPENetworkProce",
+      "bytes": 38760448
+    },
+    {
+      "pid": 4505,
+      "name": "WPEWebProcess",
+      "bytes": 568263680
+    }
+  ],
+  "endProcessPss": [
+    {
+      "pid": 4488,
+      "name": "MiniBrowser",
+      "bytes": 92381184
+    },
+    {
+      "pid": 4504,
+      "name": "WPENetworkProce",
+      "bytes": 39030784
+    },
+    {
+      "pid": 4505,
+      "name": "WPEWebProcess",
+      "bytes": 671007744
+    }
+  ]
+}
