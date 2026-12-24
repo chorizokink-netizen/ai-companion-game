@@ -1,0 +1,22 @@
+{
+  "url": "http://127.0.0.1:4301/ai-companion-game/",
+  "browser": "140.0.7339.186",
+  "device": "iPhone 13 emulated",
+  "physicalDevice": false,
+  "recognitionFixture": true,
+  "rows": [
+    {
+      "input": "Привіт!",
+      "clip": "hello",
+      "caption": "Привіт!",
+      "revision": "v3",
+      "pcm": {
+        "nonzero": 26969,
+        "context": "running",
+        "sampleRate": 48000
+      },
+      "returnedToListen": true
+    }
+  ],
+  "faults": []
+}

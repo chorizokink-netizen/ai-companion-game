@@ -36,6 +36,14 @@ const canonical=Object.freeze({
     'of-course':'Звісно.',good:'Добре.',great:'Чудово!',sorry:'Мені шкода.','hard-day':'Це був важкий день.',
     together:'Можемо поговорити.','see-you':'До зустрічі!',bye:'Бувай!','good-night':'На добраніч.',
 });
+const canonicalIDs=new Map(Object.entries(canonical).map(([id,text])=>[signature(text),id]));
+// Dialogue variety counts the actual possible recorded phrase once, even
+// when a later textual variation is an alias for the same short recording.
+// Unknown/new text has no media key and retains the rich dialogue text key.
+export function previewDialogueReuseKey(text){
+  const key=signature(text),id=canonicalIDs.get(key)??equivalentIDs.get(key);
+  return id?`recorded:${id}`:null;
+}
 export function selectPreviewDialogueClip(manifest,text) {
   const phrases=manifest?.phrases;
   if (!Array.isArray(phrases)||typeof text!=='string'||text.length>160||!previewDialogueKey(text))return null;

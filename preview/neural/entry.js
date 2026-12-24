@@ -1,3 +1,5 @@
+import {anyPreviewSignal} from './abort-compat.mjs';
+import {waitRecordedVoiceEnd} from './recorded-voice-tail.mjs';
 import {warmMicClarification} from '../../shared/call-mic-clarification.mjs';
 import {getEnabledPortraitIds,MARKO_ENABLED,SINGLE_MIRA_PORTRAIT} from '../../shared/companions.mjs';
 import {disabledCompanionMedia} from './companion-media.mjs';
@@ -12,7 +14,7 @@ import {createStreamingWasmPlayer as createPersistentH264Player,openCore} from '
 import {createSingleNeuralPlayer} from '../../src/ai/neural-single-player.mjs';
 import {voiceContext,primeVoiceContext,releaseVoiceContext} from '../../src/ai/speech-level.js';
 import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
-import {previewMic} from './recognition.js';
+import {previewMic,isRecentPreviewEcho} from './recognition.js';
 import {previewDialogue} from './dialogue-v3.js';
 import {mobileWebKit,preferPairedVoice,preferSystemVoice} from '../../src/ai/web-voice-preference.mjs';
 import {hasLocalUkrainianVoice,playSystemVoice,primeSystemVoice} from './system-voice.mjs';
@@ -44,7 +46,6 @@ const wantsCompact=game.enabled&&mobileWebKit();
 const mediaChoices=videoMediaReleases({compact:wantsCompact,hd:mobile720,sd:mobile540,screen:videoDeviceScreen(),gradeOnly:game.fallback3D});
 const compact=wantsCompact&&mediaChoices.length>0;
 let session,pair,pendingPairCode,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
-const ntext=text=>text.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const micLabels={off:'Мікрофон вимкнено',starting:'Браузер запитує доступ до мікрофона…',listening:'Мікрофон увімкнено · українська',denied:'Немає доступу до мікрофона. Дозволь його в браузері або натисни «Написати».',unsupported:'Цей браузер не підтримує голосове розпізнавання. Натисни «Написати».',unavailable:'Голосове розпізнавання недоступне. Спробуй ще раз або натисни «Написати».'};
 function micState(state){
   $('call').dataset.mic=state;
@@ -154,7 +155,7 @@ const cache=()=>globalThis.caches?.open(storageKey).catch(()=>null);
 function mediaFetch(url,signal,persistentCache=false){
  if(disabledCompanionMedia(url))throw Error('Companion media is disabled');
   const timeout=AbortSignal.timeout(6000);
-  return fetch(url,{cache:persistentCache?'no-store':'default',credentials:'same-origin',redirect:'error',signal:signal?AbortSignal.any([signal,timeout]):timeout});
+  return fetch(url,{cache:persistentCache?'no-store':'default',credentials:'same-origin',redirect:'error',signal:signal?anyPreviewSignal([signal,timeout]):timeout});
 }
 async function validatedMedia(r,{type,bytes,hash}){
   if(r.status!==200)throw Error('Missing media');
@@ -191,7 +192,7 @@ async function readSelfieBytes(file,signal){
     if(navigator.onLine===false)return null;
     const timeout=AbortSignal.timeout(6000);
     response=await fetch(url,{credentials:'same-origin',redirect:'error',
-      signal:signal?AbortSignal.any([signal,timeout]):timeout});
+      signal:signal?anyPreviewSignal([signal,timeout]):timeout});
   }
   if(response.status!==200||response.headers.get('content-type')?.split(';',1)[0]!=='image/jpeg')return null;
   const length=Number(response.headers.get('content-length'));
@@ -417,26 +418,35 @@ function setMute(muted){
 }
 async function localSay(s,phrase,{boundedStart=false}={}){
   const gate=boundedStart?recordedStart(s.abort.signal):null;
-  const signal=gate?.signal??(phrase.revision==='v3'&&!phrase.mobile?AbortSignal.any([s.abort.signal,AbortSignal.timeout(1800)]):undefined);
-  let clip,audio,voice,started=false;
+  const signal=gate?.signal??(phrase.revision==='v3'&&!phrase.mobile?anyPreviewSignal([s.abort.signal,AbortSignal.timeout(1800)]):undefined);
+  let clip,audio,voice,started=false,voiceEnded,rate=1;
+  const ended=new Promise(resolve=>voiceEnded=resolve);
+  const playbackAbort=new AbortController();
+  const playbackSignal=anyPreviewSignal([gate?.signal??s.abort.signal,playbackAbort.signal]);
   try{
     const pair=Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
     [clip,audio]=await (gate?gate.wait(pair):pair);
-    const ok=await display(s,clip,{signal:gate?.signal,onStart(video){
+    const ok=await display(s,clip,{signal:playbackSignal,onStart(video){
       if(session!==s||gate?.signal.aborted)return;
       remoteVisible(false);
-      const level=voiceLevel(s);video.playbackRate=level.rateScale;
+      const level=voiceLevel(s);rate=level.rateScale;video.playbackRate=rate;
       $('call').dataset.audioCodec=audio.software?'aac-wasm':'browser';
-      voice=startNeuralVoice(audio.buffer,{...level,duration:audio.duration,onLevel:set=>{s.gain=set;},clearSourceBuffer:true});
-      if(gate&&!voice&&level.volume>0){gate.stop();return;}
+      voice=startNeuralVoice(audio.buffer,{...level,duration:audio.duration,onEnd:voiceEnded,onLevel:set=>{s.gain=set;},clearSourceBuffer:true});
+      if(!voice&&level.volume>0){playbackAbort.abort();gate?.stop();return;}
       gate?.started();
       $('call').dataset.audio=voice&&!modeMuted?'playing':'muted';
       $('call').dataset.speechRevision=phrase.revision??'r5';
       $('call').dataset.reply='cached';started=true;caption(phrase.text);
     }});
-    // Do not play a fallback a second time after audible speech already began.
-    return ok||(phrase.revision==='v3'&&started);
-  }finally{gate?.stop();voice?.cancel();voice=null;audio=null;s.gain=null;s.audio.delete(phrase.url);}
+    // The picture can finish fractionally before the Web Audio clock. Keep
+    // the already-dispatched signed audio to its own end, without starting
+    // another fallback if playback had begun.
+    if(voice&&started){
+      const remaining=1000*(audio.duration-voice.clock())/rate;
+      await waitRecordedVoiceEnd(ended,s.abort.signal,remaining);
+    }
+    return started&&(ok||Boolean(voice));
+  }finally{playbackAbort.abort();gate?.stop();voice?.cancel();voice=null;audio=null;s.gain=null;s.audio.delete(phrase.url);}
 }
 async function startPeer(s){
   if(SINGLE_MIRA_PORTRAIT)return;
@@ -589,9 +599,9 @@ async function speak(s,result){
       caption,canvas:result.renderedPhoto===true?null:$('mouth-motion'),getVideo:frontVideo,portrait:s.id,onGain:set=>s.gain=set,
       onVoice:()=>{if(session===s){$('call').dataset.audio=modeMuted?'muted':'playing';$('call').dataset.voiceStarted||=String(performance.now());}}
     });
-    if(!voiced&&session===s)caption(text);
+    if(!voiced&&session===s){caption(text,{force:true});status('Голос ще недоступний · субтитри працюють');}
   }catch{
-    if(session===s){caption(text);status('Голос ще недоступний · субтитри працюють');}
+    if(session===s){caption(text,{force:true});status('Голос ще недоступний · субтитри працюють');}
   }finally{
     // Never use a silent motion asset in place of speech. Once the actual
     // recorded/Piper/PC audio finishes, use a short same-face reaction.
@@ -732,7 +742,7 @@ function choose(id){
   session=s;void warmSelfies(s);$('poster').src=poster(id);$('ring-name').textContent=$('call-name').textContent=names(id);
   $('call').dataset.portrait=id;$('call').dataset.callLight=s.night?'night':'normal';setScreen('incoming');
   s.ring=startIncomingRing();
-  s.mic=previewMic({onState:micState,onWords:text=>reply(s,text),shouldIgnore:text=>s.playing||s.photoBusy||photos.isOpen()||$('memory-panel').open||performance.now()<(s.quietUntil??0)||!$('say').hidden||$('pairing').open||Boolean(text&&s.lastSpoken&&ntext(text)===ntext(s.lastSpoken))});
+  s.mic=previewMic({onState:micState,onWords:text=>reply(s,text),shouldIgnore:text=>s.playing||s.photoBusy||photos.isOpen()||$('memory-panel').open||performance.now()<(s.quietUntil??0)||!$('say').hidden||$('pairing').open||isRecentPreviewEcho(text,s.lastSpoken,s.quietUntil)});
   const preferred=neuralPackRevision();
   s.ready=loadFallbackPack(s,preferred).then(data=>{
     if(session!==s)return;

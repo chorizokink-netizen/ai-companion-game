@@ -1,3 +1,4 @@
+import {anyPreviewSignal} from './abort-compat.mjs';
 import {
   callPhotoIntent, fetchCommonsPhoto, fetchLifePhoto, loadPhoto, photoEligible,
   photoLine, photoName, PHOTO_PEEK_MS, wantsPhotoHistory,
@@ -226,7 +227,7 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
       if(!result?.blob&&!result?.bytes)return intent.ask?line('fail'):null;
       src=result.bytes?cachedSelfieImage(result.bytes):URL.createObjectURL(result.blob);
       const timeout=AbortSignal.timeout(2500);
-      const loaded=await loadPhoto(src,signal?AbortSignal.any([signal,timeout]):timeout);
+      const loaded=await loadPhoto(src,signal?anyPreviewSignal([signal,timeout]):timeout);
       if(!valid())return null;
       const shot={id:++serial,key:intent.key,...result.credit,src};
       src=null;last=now();items.push(shot);
