@@ -1,0 +1,65 @@
+[
+  {
+    "id": "intro-night",
+    "frames": 96,
+    "decodedFrames": 96,
+    "decodedDarkAreaMinMax": [
+      2034,
+      5270
+    ],
+    "decodedDarkHeightMinMax": [
+      17,
+      45
+    ],
+    "decodedAreaToControlCorrelation": 0.971490559028623,
+    "decodedHeightToControlCorrelation": 0.955164604183694,
+    "meanMouthAdjacentFrameMAE": 2.8522569560844797,
+    "unchangedMouthPairs": 0,
+    "audioPCMNonzero": 133120,
+    "audioPCMpeak": 0.8201035261154175,
+    "jawToEnergyCorrelation": 0.22993561187304298,
+    "note": "Optical proxy correlations and nonzero decoded original AAC; NOT independent phoneme validation. No audio edits."
+  },
+  {
+    "id": "intro-day",
+    "frames": 94,
+    "decodedFrames": 94,
+    "decodedDarkAreaMinMax": [
+      1985,
+      5054
+    ],
+    "decodedDarkHeightMinMax": [
+      16,
+      41
+    ],
+    "decodedAreaToControlCorrelation": 0.9867873594128755,
+    "decodedHeightToControlCorrelation": 0.9921817974536612,
+    "meanMouthAdjacentFrameMAE": 3.213124957194712,
+    "unchangedMouthPairs": 0,
+    "audioPCMNonzero": 128000,
+    "audioPCMpeak": 0.806181788444519,
+    "jawToEnergyCorrelation": -0.0183059771800023,
+    "note": "Optical proxy correlations and nonzero decoded original AAC; NOT independent phoneme validation. No audio edits."
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "frames": 126,
+    "decodedFrames": 126,
+    "decodedDarkAreaMinMax": [
+      1859,
+      4866
+    ],
+    "decodedDarkHeightMinMax": [
+      14,
+      41
+    ],
+    "decodedAreaToControlCorrelation": 0.9880237244693648,
+    "decodedHeightToControlCorrelation": 0.986652099781314,
+    "meanMouthAdjacentFrameMAE": 3.300729936305732,
+    "unchangedMouthPairs": 0,
+    "audioPCMNonzero": 180032,
+    "audioPCMpeak": 0.8271952867507935,
+    "jawToEnergyCorrelation": 0.22496998612656433,
+    "note": "Optical proxy correlations and nonzero decoded original AAC; NOT independent phoneme validation. No audio edits."
+  }
+]

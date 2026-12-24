@@ -1,0 +1,116 @@
+{
+  "version": 8,
+  "derivative": true,
+  "diagnosticOnly": true,
+  "productionApproved": false,
+  "portrait": "mira-2",
+  "method": "offline V8 native-canvas analytic rig driven by tracked optical donor motion; exact source AAC. No generated audio, external model weights or new character",
+  "portraits": {
+    "mira-2": {
+      "phrases": [
+        {
+          "id": "intro-day",
+          "text": "Привіт! Як до тебе звертатися?",
+          "tags": [
+            "greet",
+            "question",
+            "вітання",
+            "знайомство",
+            "імʼя"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "sourceOriginalStillPx": [
+            941,
+            1672
+          ],
+          "nativeSourceMeaning": "new animated frame render on existing native V8 1080 canvas; NOT an original photograph captured at 1080 and NOT an upscaled donor video",
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/d1bbcc213dabc66c3a6b9e4af607d64346cb8909/assets-src/neural-video/verified-v3-speech/mira-2/say-intro-day.mp4",
+          "audioProvenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/d1bbcc213dabc66c3a6b9e4af607d64346cb8909/assets-src/neural-video/verified-v3-speech/mira-2/say-intro-day.m4a",
+          "portraitProvenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/845e2be48af82c38d7fc4c100251a14b54dbf4b6/status/review/neural-v8-bases/portraits/mira-2.png",
+          "commercialMediaLicense": "Repository LICENSES-lipsync.md documents Piper original AAC MIT weights/CC0 data; V8 bases README records original fictional generated portrait and OpenAI terms; OpenCV/NumPy/FFmpeg offline render, no new model weights. Existing source licenses documented, production approval NOT asserted.",
+          "sha256": "b48073c4f064dc90905827179594183b98a707434b8f50ae7cd10cd24afc775e",
+          "audioSha256": "c3d91df25b066eb7e114293f3febad1efc2bfda748dbcfe93696a763a31e221e",
+          "bytes": 1861763,
+          "audioBytes": 22210,
+          "frames": 94,
+          "fps": 30,
+          "durationMs": 3133,
+          "sourceVideoSha256": "c347bfb8966f8899284a8bafeb24685ea3ded72a9b3af85b94410416253c38af",
+          "sourceAudioSha256": "c3d91df25b066eb7e114293f3febad1efc2bfda748dbcfe93696a763a31e221e",
+          "sourcePortraitSha256": "cddc3786e3098c03e16ef128b6434af43abfaab6fcc502fb8d29aa87d314f993"
+        },
+        {
+          "id": "intro-night",
+          "text": "Не спиться? Як до тебе звертатися?",
+          "tags": [
+            "greet",
+            "night",
+            "question",
+            "ніч",
+            "знайомство",
+            "імʼя"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "sourceOriginalStillPx": [
+            941,
+            1672
+          ],
+          "nativeSourceMeaning": "new animated frame render on existing native V8 1080 canvas; NOT an original photograph captured at 1080 and NOT an upscaled donor video",
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/d1bbcc213dabc66c3a6b9e4af607d64346cb8909/assets-src/neural-video/verified-v3-speech/mira-2/say-intro-night.mp4",
+          "audioProvenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/d1bbcc213dabc66c3a6b9e4af607d64346cb8909/assets-src/neural-video/verified-v3-speech/mira-2/say-intro-night.m4a",
+          "portraitProvenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/845e2be48af82c38d7fc4c100251a14b54dbf4b6/status/review/neural-v8-bases/portraits/mira-2.png",
+          "commercialMediaLicense": "Repository LICENSES-lipsync.md documents Piper original AAC MIT weights/CC0 data; V8 bases README records original fictional generated portrait and OpenAI terms; OpenCV/NumPy/FFmpeg offline render, no new model weights. Existing source licenses documented, production approval NOT asserted.",
+          "sha256": "5b6d150355adab3090fde843f25933a1872cc75ead96a1a4d045034cc9c9b61f",
+          "audioSha256": "0adadcdd33cb2ca89095bef6ccccbdba1ab1ee4328846dfb4b42f2cbc078f779",
+          "bytes": 1209942,
+          "audioBytes": 22663,
+          "frames": 96,
+          "fps": 30,
+          "durationMs": 3200,
+          "sourceVideoSha256": "bf919c1e2fbfcaea2664ee9c197aa54440840086fa0394a7677e422102f80945",
+          "sourceAudioSha256": "0adadcdd33cb2ca89095bef6ccccbdba1ab1ee4328846dfb4b42f2cbc078f779",
+          "sourcePortraitSha256": "cddc3786e3098c03e16ef128b6434af43abfaab6fcc502fb8d29aa87d314f993"
+        },
+        {
+          "id": "rich-mira-joy-01",
+          "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+          "tags": [
+            "joy"
+          ],
+          "nativeSource": true,
+          "sourcePx": [
+            1080,
+            1920
+          ],
+          "sourceOriginalStillPx": [
+            941,
+            1672
+          ],
+          "nativeSourceMeaning": "new animated frame render on existing native V8 1080 canvas; NOT an original photograph captured at 1080 and NOT an upscaled donor video",
+          "provenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/d1bbcc213dabc66c3a6b9e4af607d64346cb8909/assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-joy-01.mp4",
+          "audioProvenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/d1bbcc213dabc66c3a6b9e4af607d64346cb8909/assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-joy-01.m4a",
+          "portraitProvenance": "https://github.com/chorizokink-netizen/ai-companion-game/blob/845e2be48af82c38d7fc4c100251a14b54dbf4b6/status/review/neural-v8-bases/portraits/mira-2.png",
+          "commercialMediaLicense": "Repository LICENSES-lipsync.md documents Piper original AAC MIT weights/CC0 data; V8 bases README records original fictional generated portrait and OpenAI terms; OpenCV/NumPy/FFmpeg offline render, no new model weights. Existing source licenses documented, production approval NOT asserted.",
+          "sha256": "bf878e52c2b0505f7fdbba69f9ba9ac25fb2e34067083778928a89bad9028bd7",
+          "audioSha256": "4341f315f30142c1684544963f679ee2882973e5ee67cc4bf022b1b380969d0f",
+          "bytes": 2507032,
+          "audioBytes": 31661,
+          "frames": 126,
+          "fps": 30,
+          "durationMs": 4200,
+          "sourceVideoSha256": "062c794a227f04f8bc2d3805ea57403bab766bee59d3105d7aec84f560af8644",
+          "sourceAudioSha256": "4341f315f30142c1684544963f679ee2882973e5ee67cc4bf022b1b380969d0f",
+          "sourcePortraitSha256": "cddc3786e3098c03e16ef128b6434af43abfaab6fcc502fb8d29aa87d314f993"
+        }
+      ]
+    }
+  }
+}

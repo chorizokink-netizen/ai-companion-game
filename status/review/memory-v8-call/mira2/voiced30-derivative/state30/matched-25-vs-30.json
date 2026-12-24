@@ -1,0 +1,132 @@
+[
+  {
+    "state": "listen",
+    "original25Sha256": "994a925773c01168d7b8db5a2b3f71d115c06617c7093424060a584666378697",
+    "derivative30Sha256": "f0f1874cd3614e8fd6c5c18286e1b0d5231d8a60358c84627b3c0b2aefe4497f",
+    "matchedTimestamps": 44,
+    "intervalSeconds": 0.2,
+    "rgbMAEMean": 1.0311774574448187,
+    "rgbMAEMax": 1.0973894032921812,
+    "note": "Both encoded video files decoded and spatially reduced to 270x480 only for evidence metric; source video dimensions unchanged. Matched timestamps exact 200ms multiples. Not a physical/device FPS test."
+  },
+  {
+    "state": "smile",
+    "original25Sha256": "92338abb80cd5641a3b05f5c353e62366240495e97f70a870c612aa99c24b8d7",
+    "derivative30Sha256": "74bf012e3d50f8592000eebdaef99b8c6417de20a9c7b0f05cdad8090a73edbc",
+    "matchedTimestamps": 18,
+    "intervalSeconds": 0.2,
+    "rgbMAEMean": 0.9780144032921813,
+    "rgbMAEMax": 1.0787062757201646,
+    "note": "Both encoded video files decoded and spatially reduced to 270x480 only for evidence metric; source video dimensions unchanged. Matched timestamps exact 200ms multiples. Not a physical/device FPS test."
+  },
+  {
+    "state": "empathy",
+    "original25Sha256": "8c39f510c65113366cc531ac125d70326731f9a6226017038648b0b10e1b9881",
+    "derivative30Sha256": "9f98fa888b7f265a0a37015b2fa673c1aba5c51f6ff078bc26e29ae159ad015f",
+    "matchedTimestamps": 17,
+    "intervalSeconds": 0.2,
+    "rgbMAEMean": 0.9784847797143549,
+    "rgbMAEMax": 1.0665406378600824,
+    "note": "Both encoded video files decoded and spatially reduced to 270x480 only for evidence metric; source video dimensions unchanged. Matched timestamps exact 200ms multiples. Not a physical/device FPS test."
+  },
+  {
+    "state": "think",
+    "original25Sha256": "56386f1d43ac4e400dd81317fab5399230d2d0d2a36bcedf70faba783dabe684",
+    "derivative30Sha256": "dab56bd47047b8e35a418e5831b040b32d647837a5f0768af19d95392555890c",
+    "matchedTimestamps": 21,
+    "intervalSeconds": 0.2,
+    "rgbMAEMean": 0.9987699637468158,
+    "rgbMAEMax": 1.077145061728395,
+    "note": "Both encoded video files decoded and spatially reduced to 270x480 only for evidence metric; source video dimensions unchanged. Matched timestamps exact 200ms multiples. Not a physical/device FPS test."
+  },
+  {
+    "state": "hello",
+    "original25Sha256": "1bc8aeefa1b1574146b1473da534539e351b0d744d3e259ef989bfcdc0c4e2a1",
+    "derivative30Sha256": "fa34d7957c4a91f37e671ed5c6e559380b3c065927e4d9d38381ef7dab6617a1",
+    "matchedTimestamps": 18,
+    "intervalSeconds": 0.2,
+    "rgbMAEMean": 0.9901594650205762,
+    "rgbMAEMax": 1.0843724279835392,
+    "note": "Both encoded video files decoded and spatially reduced to 270x480 only for evidence metric; source video dimensions unchanged. Matched timestamps exact 200ms multiples. Not a physical/device FPS test."
+  },
+  {
+    "state": "quiet-laugh",
+    "original25Sha256": "efc112bd33907ac4f7a83f1d5a83ece71f14dbd1b951697a23e7685fec4913e2",
+    "derivative30Sha256": "67fdcab4ba553f9aaf148fc1407dfb3653ca07db362881f45b502e7acaec9e7d",
+    "matchedTimestamps": 19,
+    "intervalSeconds": 0.2,
+    "rgbMAEMean": 0.9994235975741823,
+    "rgbMAEMax": 1.0875720164609053,
+    "note": "Both encoded video files decoded and spatially reduced to 270x480 only for evidence metric; source video dimensions unchanged. Matched timestamps exact 200ms multiples. Not a physical/device FPS test."
+  },
+  {
+    "state": "surprise",
+    "original25Sha256": "21653ec71bcda7bb86f1ec08bfd76118a0d96c4f6b94551d770f40659707dbb9",
+    "derivative30Sha256": "d5d0fab9aa23ea4fdb2f226bac346a02c2f9e17d30d4dc158be6edaa97df73a6",
+    "matchedTimestamps": 16,
+    "intervalSeconds": 0.2,
+    "rgbMAEMean": 0.9816713284465021,
+    "rgbMAEMax": 1.0867361111111111,
+    "note": "Both encoded video files decoded and spatially reduced to 270x480 only for evidence metric; source video dimensions unchanged. Matched timestamps exact 200ms multiples. Not a physical/device FPS test."
+  },
+  {
+    "state": "nod",
+    "original25Sha256": "888318f843e66c32f8bfa92d30b654b42673f1bbaf63e872e6a4d17e8dad3a4f",
+    "derivative30Sha256": "c6e90e334e52eccd6a03a32881fc474ac308af5cc7eda01cf96cbbf5afa77ebd",
+    "matchedTimestamps": 18,
+    "intervalSeconds": 0.2,
+    "rgbMAEMean": 0.9925060013717422,
+    "rgbMAEMax": 1.0861291152263375,
+    "note": "Both encoded video files decoded and spatially reduced to 270x480 only for evidence metric; source video dimensions unchanged. Matched timestamps exact 200ms multiples. Not a physical/device FPS test."
+  },
+  {
+    "state": "no",
+    "original25Sha256": "bfde315e42772a8428a5d071a01d6189b0202389adf4db3189272383a238bf1d",
+    "derivative30Sha256": "6b4dd960fe334e6ee83c8696be870d3f8c79d0531dc8f54f93efc81d16ab8b83",
+    "matchedTimestamps": 19,
+    "intervalSeconds": 0.2,
+    "rgbMAEMean": 0.9992478882391161,
+    "rgbMAEMax": 1.0996167695473251,
+    "note": "Both encoded video files decoded and spatially reduced to 270x480 only for evidence metric; source video dimensions unchanged. Matched timestamps exact 200ms multiples. Not a physical/device FPS test."
+  },
+  {
+    "state": "side-glance",
+    "original25Sha256": "5429c886da9996a386507bb74871f9402f8188aeff5c841796fad0d719558907",
+    "derivative30Sha256": "6addcf37e3a3f41d05d00316fa2f12f60330d33ae922b591e1178d58841ab65e",
+    "matchedTimestamps": 18,
+    "intervalSeconds": 0.2,
+    "rgbMAEMean": 0.9962078475080021,
+    "rgbMAEMax": 1.0837448559670781,
+    "note": "Both encoded video files decoded and spatially reduced to 270x480 only for evidence metric; source video dimensions unchanged. Matched timestamps exact 200ms multiples. Not a physical/device FPS test."
+  },
+  {
+    "state": "yawn",
+    "original25Sha256": "234867cac065fb87a1f2034f0681ec36d8d8fb1458a2ea3f518038c7392d8c7a",
+    "derivative30Sha256": "d007d3374ca6ed60308ce7ac0a4dd20fca966216965131da2e2d1830e8273c8b",
+    "matchedTimestamps": 24,
+    "intervalSeconds": 0.2,
+    "rgbMAEMean": 1.003616469478738,
+    "rgbMAEMax": 1.0769212962962964,
+    "note": "Both encoded video files decoded and spatially reduced to 270x480 only for evidence metric; source video dimensions unchanged. Matched timestamps exact 200ms multiples. Not a physical/device FPS test."
+  },
+  {
+    "state": "night-listen",
+    "original25Sha256": "adc5521cdd091c4efdbf7f59656d54e03fd0f77b011138eb15fa613371a88be2",
+    "derivative30Sha256": "107f9c7ad73121d557819cf9e5af64e9a3b7900861de2c61f9af92599bedf190",
+    "matchedTimestamps": 44,
+    "intervalSeconds": 0.2,
+    "rgbMAEMean": 0.8566732720725775,
+    "rgbMAEMax": 0.926795267489712,
+    "note": "Both encoded video files decoded and spatially reduced to 270x480 only for evidence metric; source video dimensions unchanged. Matched timestamps exact 200ms multiples. Not a physical/device FPS test."
+  },
+  {
+    "state": "night-smile",
+    "original25Sha256": "530b2b036b1dcbb7c8504f056cc923247262c7f69b3e0c1e7d19ab5b30dd1cc7",
+    "derivative30Sha256": "1ce16e6d5c2dee3d41a1413fd352cd08cb3e918b992359a8e9fcb6f26a3ad3b4",
+    "matchedTimestamps": 17,
+    "intervalSeconds": 0.2,
+    "rgbMAEMean": 0.7998547567175018,
+    "rgbMAEMax": 0.8894521604938271,
+    "note": "Both encoded video files decoded and spatially reduced to 270x480 only for evidence metric; source video dimensions unchanged. Matched timestamps exact 200ms multiples. Not a physical/device FPS test."
+  }
+]

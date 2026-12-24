@@ -1,0 +1,212 @@
+[
+  {
+    "id": "intro-day",
+    "sourceVideoSha256": "c347bfb8966f8899284a8bafeb24685ea3ded72a9b3af85b94410416253c38af",
+    "sourceAudioSha256": "c3d91df25b066eb7e114293f3febad1efc2bfda748dbcfe93696a763a31e221e",
+    "outputSha256": "b48073c4f064dc90905827179594183b98a707434b8f50ae7cd10cd24afc775e",
+    "outputAudioSha256": "c3d91df25b066eb7e114293f3febad1efc2bfda748dbcfe93696a763a31e221e",
+    "source": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "25/1",
+          "duration": "3.120000",
+          "nb_frames": "78"
+        }
+      ],
+      "format": {
+        "duration": "3.120000"
+      }
+    },
+    "output": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920,
+          "r_frame_rate": "30/1",
+          "duration": "3.133333",
+          "nb_frames": "94"
+        }
+      ],
+      "format": {
+        "duration": "3.133333"
+      }
+    },
+    "audio": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "3.120000",
+          "nb_frames": "147"
+        }
+      ],
+      "format": {
+        "duration": "3.120000"
+      }
+    },
+    "frames": 94,
+    "sourceFrames": 78,
+    "registrationCorrMin": 0.9339053630828857,
+    "jawMin": 0.0,
+    "jawMax": 30.84618683001532,
+    "jawRange": 30.84618683001532,
+    "sourceRenderedJawCorrelation": 0.9951643447944738,
+    "durationErrorMs": 13.332999999999817,
+    "sourcePortraitSha256": "cddc3786e3098c03e16ef128b6434af43abfaab6fcc502fb8d29aa87d314f993",
+    "scriptSha256": "114e75eb8e03f3f63fd8d478872b63c380b5580cda30da7bd7c11dbd437db296",
+    "note": "Native 1080 canvas of the accepted V8 static portrait (original still delivery was resized from 941x1672); driven by temporal optical proxies from existing 720 voiced motion, exact AAC file, not native captured phoneme landmarks. No new donor pixels, no new audio. Optical proxy timing only; manual visual review and independent viseme/quality test needed."
+  },
+  {
+    "id": "intro-night",
+    "sourceVideoSha256": "bf919c1e2fbfcaea2664ee9c197aa54440840086fa0394a7677e422102f80945",
+    "sourceAudioSha256": "0adadcdd33cb2ca89095bef6ccccbdba1ab1ee4328846dfb4b42f2cbc078f779",
+    "outputSha256": "5b6d150355adab3090fde843f25933a1872cc75ead96a1a4d045034cc9c9b61f",
+    "outputAudioSha256": "0adadcdd33cb2ca89095bef6ccccbdba1ab1ee4328846dfb4b42f2cbc078f779",
+    "source": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "25/1",
+          "duration": "3.200000",
+          "nb_frames": "80"
+        }
+      ],
+      "format": {
+        "duration": "3.200000"
+      }
+    },
+    "output": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920,
+          "r_frame_rate": "30/1",
+          "duration": "3.200000",
+          "nb_frames": "96"
+        }
+      ],
+      "format": {
+        "duration": "3.200000"
+      }
+    },
+    "audio": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "3.200000",
+          "nb_frames": "150"
+        }
+      ],
+      "format": {
+        "duration": "3.200000"
+      }
+    },
+    "frames": 96,
+    "sourceFrames": 80,
+    "registrationCorrMin": 0.9092460870742798,
+    "jawMin": 0.2545567651632967,
+    "jawMax": 30.879444444444445,
+    "jawRange": 30.624887679281148,
+    "sourceRenderedJawCorrelation": 0.9850450023579487,
+    "durationErrorMs": 0.0,
+    "sourcePortraitSha256": "cddc3786e3098c03e16ef128b6434af43abfaab6fcc502fb8d29aa87d314f993",
+    "scriptSha256": "114e75eb8e03f3f63fd8d478872b63c380b5580cda30da7bd7c11dbd437db296",
+    "note": "Native 1080 canvas of the accepted V8 static portrait (original still delivery was resized from 941x1672); driven by temporal optical proxies from existing 720 voiced motion, exact AAC file, not native captured phoneme landmarks. No new donor pixels, no new audio. Optical proxy timing only; manual visual review and independent viseme/quality test needed."
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "sourceVideoSha256": "062c794a227f04f8bc2d3805ea57403bab766bee59d3105d7aec84f560af8644",
+    "sourceAudioSha256": "4341f315f30142c1684544963f679ee2882973e5ee67cc4bf022b1b380969d0f",
+    "outputSha256": "bf878e52c2b0505f7fdbba69f9ba9ac25fb2e34067083778928a89bad9028bd7",
+    "outputAudioSha256": "4341f315f30142c1684544963f679ee2882973e5ee67cc4bf022b1b380969d0f",
+    "source": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "25/1",
+          "duration": "4.200000",
+          "nb_frames": "105"
+        }
+      ],
+      "format": {
+        "duration": "4.200000"
+      }
+    },
+    "output": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920,
+          "r_frame_rate": "30/1",
+          "duration": "4.200000",
+          "nb_frames": "126"
+        }
+      ],
+      "format": {
+        "duration": "4.200000"
+      }
+    },
+    "audio": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "4.200000",
+          "nb_frames": "197"
+        }
+      ],
+      "format": {
+        "duration": "4.200000"
+      }
+    },
+    "frames": 126,
+    "sourceFrames": 105,
+    "registrationCorrMin": 0.9080765247344971,
+    "jawMin": 0.0,
+    "jawMax": 31.0,
+    "jawRange": 31.0,
+    "sourceRenderedJawCorrelation": 0.9941407655790414,
+    "durationErrorMs": 0.0,
+    "sourcePortraitSha256": "cddc3786e3098c03e16ef128b6434af43abfaab6fcc502fb8d29aa87d314f993",
+    "scriptSha256": "114e75eb8e03f3f63fd8d478872b63c380b5580cda30da7bd7c11dbd437db296",
+    "note": "Native 1080 canvas of the accepted V8 static portrait (original still delivery was resized from 941x1672); driven by temporal optical proxies from existing 720 voiced motion, exact AAC file, not native captured phoneme landmarks. No new donor pixels, no new audio. Optical proxy timing only; manual visual review and independent viseme/quality test needed."
+  }
+]

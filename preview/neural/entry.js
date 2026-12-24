@@ -281,7 +281,7 @@ function audioReady(s,clip,signal){
   if(!s.audio.has(clip.url)){
     const url=clip.audio?.url??audioURL(clip);
     const owner=signal??s.abort.signal;
-    const rawBytes=compact?foregroundBytes(url,{...clip.audio,type:'audio/mp4',signal:owner}):cached(url,{...clip.audio,signal:owner}).then(r=>r.arrayBuffer());
+    const rawBytes=v8Diagnostic?.nativeDirect?fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error',signal:owner}).then(async r=>{if(!r.ok)throw Error('Missing AAC');const raw=await r.arrayBuffer();const actual=[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].map(x=>x.toString(16).padStart(2,'0')).join('');if(raw.byteLength!==clip.audio.bytes||actual!==clip.audio.sha256||owner.aborted)throw Error('AAC integrity');return raw;}):compact?foregroundBytes(url,{...clip.audio,type:'audio/mp4',signal:owner}):cached(url,{...clip.audio,signal:owner}).then(r=>r.arrayBuffer());
     s.audio.set(clip.url,rawBytes.then(async raw=>{
       if(s.aacDecoder){
         try{return await s.aacDecoder.decode(raw,voiceContext(),{signal:signal??s.abort.signal});}
@@ -441,7 +441,7 @@ async function localSay(s,phrase,{boundedStart=false}={}){
       $('call').dataset.reply='cached';started=true;caption(phrase.text);
     }});
     // Do not play a fallback a second time after audible speech already began.
-    return ok||(phrase.revision==='v3'&&started);
+    return ok||((phrase.revision==='v3'||phrase.revision==='v8')&&started);
   }finally{gate?.stop();voice?.cancel();voice=null;audio=null;s.gain=null;s.audio.delete(phrase.url);}
 }
 async function startPeer(s){
@@ -536,7 +536,7 @@ async function speak(s,result){
     // this face. Prefer only the exact, verified mobile video + AAC pair.
     // Keep explicitly selected PC audio first and never hide a new model download.
     let triedRecorded=false;
-    if(system&&compact&&match?.exact&&match.clip.mobile&&match.clip.revision==='v3'&&
+    if(system&&compact&&match?.exact&&match.clip.mobile&&(match.clip.revision==='v3'||(v8Diagnostic&&match.clip.revision==='v8'))&&
       !modeMuted&&voiceLevel(s).volume>0&&!result.blocked&&!result.renderedPhoto&&
       hasLocalUkrainianVoice()&&voiceContext()?.state==='running'){
       triedRecorded=true;
@@ -753,7 +753,7 @@ function choose(id){
   s.ring=startIncomingRing();
   s.mic=previewMic({onState:micState,onWords:text=>reply(s,text),shouldIgnore:text=>s.playing||s.photoBusy||photos.isOpen()||$('memory-panel').open||performance.now()<(s.quietUntil??0)||!$('say').hidden||$('pairing').open||Boolean(text&&s.lastSpoken&&ntext(text)===ntext(s.lastSpoken))});
   const preferred=neuralPackRevision();
-  const fixture=v8Diagnostic?{...v8Diagnostic.pack,assets:Object.fromEntries(Object.entries(v8Diagnostic.pack.assets).map(([id,a])=>[id,{...a,id,source:'leonid-v8',url:new URL(v8Diagnostic.path+a.file,base).href}]))}:null;
+  const fixture=v8Diagnostic?{...v8Diagnostic.pack,assets:Object.fromEntries(Object.entries(v8Diagnostic.pack.assets).map(([id,a])=>[id,{...a,id,source:'leonid-v8',url:new URL(v8Diagnostic.path+a.file,base).href}])),phrases:v8Diagnostic.pack.phrases.map(a=>({...a,mobile:true,revision:'v8',source:'v8-derivative',url:new URL(v8Diagnostic.path+a.file,base).href,audio:{...a.audio,type:'audio/mp4',url:new URL(v8Diagnostic.path+a.audio.file,base).href}}))}:null;
   s.ready=(fixture?Promise.resolve(fixture):loadFallbackPack(s,preferred)).then(data=>{
     if(session!==s)return;
     setPack(s,data);
