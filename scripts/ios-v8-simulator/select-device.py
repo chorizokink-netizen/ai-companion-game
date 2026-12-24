@@ -4,9 +4,10 @@ def cmd(*args):return subprocess.check_output(['xcrun','simctl',*args],text=True
 types=json.loads(cmd('list','devicetypes','-j'))['devicetypes']
 matches=[x for x in types if x['name']==name]
 if len(matches)!=1:raise SystemExit('Exact simulator device type unavailable: '+name)
-runtime='com.apple.CoreSimulator.SimRuntime.iOS-18-5'
 runtimes=json.loads(cmd('list','runtimes','-j'))['runtimes']
-if not any(x.get('identifier')==runtime and x.get('isAvailable') for x in runtimes):raise SystemExit('Pinned iOS 18.5 runtime unavailable')
+matched=[x for x in runtimes if x.get('isAvailable') and x.get('identifier','').startswith('com.apple.CoreSimulator.SimRuntime.iOS-') and x.get('version') in ('26.4','26.4.1')]
+if not matched:raise SystemExit('Pinned iOS 26.4 / 26.4.1 runtime unavailable')
+runtime=sorted(matched,key=lambda x:x['version'],reverse=True)[0]['identifier']
 devices=json.loads(cmd('list','devices','available','-j'))['devices'].get(runtime,[])
 existing=[d for d in devices if d.get('name')==name and d.get('deviceTypeIdentifier')==matches[0]['identifier'] and d.get('isAvailable')]
 created=not existing
