@@ -1,0 +1,119 @@
+{
+  "run_id": 51650815618,
+  "head": "08ae0d3695bf038be0b378958ae5f27609dfe1a5",
+  "verified_archive_sha256": "0dce13f8e0b1b451f722026b6fc05ae0816da51cc17a6bca4c2fd6843ba172e3",
+  "cases": [
+    {
+      "mode": "handheld-on",
+      "device": "iPhone 13",
+      "runtime": "iOS 18.5 arm64 simulator",
+      "elapsed_s": 420.07,
+      "fps": 25.707620158545005,
+      "worst_fps": {
+        "start": 381.255,
+        "end": 391.298,
+        "fps": 9.658468585084139
+      },
+      "ui_fps": 58.247434951317636,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "turns": 35,
+      "recorded_starts": 2,
+      "audio_pcm_proven": false,
+      "baseline_MB": 71.175232,
+      "full_peak_delta_MB": 1082.034368,
+      "peak_absolute_MB": 1153.2096,
+      "active_peak_MB": 1049.028352,
+      "active_end_MB": 274.665216,
+      "active_first_sample_delay_ms": 285.455810546875,
+      "peak_gpu_MB": 1077.330688,
+      "peak_time_after_active_s": 380.0617766113281,
+      "full_coverage": {
+        "gpu": {
+          "sampleCount": 608,
+          "distinctProcessCount": 1
+        },
+        "content": {
+          "sampleCount": 608,
+          "distinctProcessCount": 1
+        },
+        "networking": {
+          "sampleCount": 608,
+          "distinctProcessCount": 1
+        },
+        "app": {
+          "sampleCount": 608,
+          "distinctProcessCount": 1
+        }
+      },
+      "full_samples": 600,
+      "max_slots": 1,
+      "max_video": 1,
+      "max_http_paths": 1,
+      "max_blobs": 0,
+      "end_sources": 0,
+      "end_slots": 0,
+      "end_paths": 0,
+      "error": null,
+      "acceptance": false
+    },
+    {
+      "mode": "handheld-off",
+      "device": "iPhone 13",
+      "runtime": "iOS 18.5 arm64 simulator",
+      "elapsed_s": 420.08500000000004,
+      "fps": 25.011604794267825,
+      "worst_fps": {
+        "start": 281.267,
+        "end": 291.272,
+        "fps": 0
+      },
+      "ui_fps": 57.87876263137222,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "turns": 35,
+      "recorded_starts": 2,
+      "audio_pcm_proven": false,
+      "baseline_MB": 71.445696,
+      "full_peak_delta_MB": 215.0096,
+      "peak_absolute_MB": 286.455296,
+      "active_peak_MB": null,
+      "active_end_MB": null,
+      "active_first_sample_delay_ms": 2474.9677734375,
+      "peak_gpu_MB": 213.820416,
+      "peak_time_after_active_s": 68.78564404296876,
+      "full_coverage": {
+        "gpu": {
+          "sampleCount": 616,
+          "distinctProcessCount": 1
+        },
+        "content": {
+          "sampleCount": 616,
+          "distinctProcessCount": 1
+        },
+        "networking": {
+          "sampleCount": 616,
+          "distinctProcessCount": 1
+        },
+        "app": {
+          "sampleCount": 616,
+          "distinctProcessCount": 1
+        }
+      },
+      "full_samples": 609,
+      "max_slots": 1,
+      "max_video": 1,
+      "max_http_paths": 1,
+      "max_blobs": 0,
+      "end_sources": 0,
+      "end_slots": 0,
+      "end_paths": 0,
+      "error": "Could not attribute continuous app and simulator WebContent physical footprints",
+      "acceptance": false
+    }
+  ]
+}
