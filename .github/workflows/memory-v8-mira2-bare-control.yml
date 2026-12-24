@@ -1,0 +1,58 @@
+name: SE 270 bare MP4 loop vs greeting handoff control (Linux WPE, not acceptance)
+on:
+  push:
+    branches: [memory-v8-mira2-se-bare-control]
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    container:
+      image: node:24-trixie
+      options: --shm-size=1g
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: 'iPhone SE'
+            label: iphone-se
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      V8_NATIVE_DIRECT: '1'
+      V8_ADAPTIVE_SE: '1'
+      V8_SE_WIDTH: '270'
+      V8_SE_RELEASE_BOUNDARY: '1'
+      V8_SE_LOOP_RECOVERY: '1'
+      V8_MUX_EXACT_AUDIO: '1'
+      V8_SOURCE_MOUTH_DIAGNOSTIC: '1'
+      V8_PHONEME_DIAGNOSTIC: '1'
+      V8_EASED_PHONEME_DIAGNOSTIC: '1'
+      V8_RELEASE_BOUNDARY: '0'
+      V8_SMOKE_PEAK_GATE: '1'
+      DEVICE: ${{ matrix.device }}
+      REPORT: status/review/memory-v8-call/mira2-bare-control-${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: node --test src/ai/native-loop-stall.test.mjs preview/neural/v8-device-tier.test.mjs preview/neural/single-clip-lease.test.mjs src/ai/neural-single-player.test.mjs preview/neural/direct-native-lease.test.mjs preview/neural/native-recorded-pair.test.mjs preview/neural/native-reaction-policy.test.mjs preview/neural/abort-compat.test.mjs preview/neural/recorded-voice-tail.test.mjs preview/neural/recognition-echo.test.mjs preview/neural/mira-2-voiced-dialogue.test.mjs
+      - run: |
+          npx playwright install --with-deps webkit
+          apt-get install -y --no-install-recommends gstreamer1.0-libav gstreamer1.0-gl ffmpeg
+      - run: |
+          node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
+          mkdir -p "$REPORT"
+          cp "$RUNNER_TEMP/native/mux-proof.json" "$RUNNER_TEMP/native/adaptive-tier-proof.json" "$REPORT/"
+      - name: Matched one-element bare clip and serial greeting-to-listen tests
+        run: node scripts/review-v8-se-bare-loop.mjs "$RUNNER_TEMP/native" "$REPORT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bare-control-${{ matrix.label }}
+          path: ${{ env.REPORT }}
+          if-no-files-found: warn
