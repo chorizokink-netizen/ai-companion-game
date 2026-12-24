@@ -1,0 +1,131 @@
+{
+  "run_id": 51641110014,
+  "head": "e98509b14b009ed74c994edb94e1e36babc320dc",
+  "zip_sha256_verified": "201e90aba591627faadf40fd39f1d15f44f8b3587516f351670ad7139ae71fc2",
+  "cases": [
+    {
+      "device": "iPhone SE (3rd generation)",
+      "physical_device": false,
+      "runtime": "Apple iOS 18.5 arm64 simulator WKWebView",
+      "handheld": "off (diagnostic only)",
+      "elapsed_s": 1200.0730000000003,
+      "resolution": [
+        270,
+        480
+      ],
+      "synthetic_turns": 100,
+      "recorded_starts": 2,
+      "audible_pcm_proven": false,
+      "video_frame_callbacks": 34169,
+      "fps": 28.472434593562216,
+      "worst_window": {
+        "start": 130.375,
+        "end": 140.399,
+        "fps": 13.567438148443735
+      },
+      "ui_fps": 59.59970768444918,
+      "full_baseline_MB": 82.90624,
+      "full_peak_increase_MB": 56.009216,
+      "full_peak_absolute_MB": 138.915456,
+      "full_gate_samples": 1813,
+      "active_peak_increase_MB": 60.113344,
+      "active_end_increase_MB": 27.574592,
+      "peak_time_after_active_s": 124.938,
+      "answer_to_result_samples_independent": 1813,
+      "role_coverage": {
+        "GPU": {
+          "sample_count": 1813,
+          "distinct_process_count": 1,
+          "peak_MB": 68.01728
+        },
+        "WebContent": {
+          "sample_count": 1813,
+          "distinct_process_count": 1,
+          "peak_MB": 48.782592
+        },
+        "Networking": {
+          "sample_count": 1813,
+          "distinct_process_count": 1,
+          "peak_MB": 11.147776
+        },
+        "MiraDiag": {
+          "sample_count": 1813,
+          "distinct_process_count": 1,
+          "peak_MB": 16.931648
+        }
+      },
+      "single_source_max": 1,
+      "slot_max": 1,
+      "max_http_paths": 1,
+      "max_blob_urls": 0,
+      "end_sources": 0,
+      "end_slots": 0,
+      "end_http_paths": 0,
+      "preload": "metadata",
+      "exit_code": 6,
+      "release_gate": false
+    },
+    {
+      "device": "iPhone 13",
+      "physical_device": false,
+      "runtime": "Apple iOS 18.5 arm64 simulator WKWebView",
+      "handheld": "off (diagnostic only)",
+      "elapsed_s": 1200.005,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "synthetic_turns": 100,
+      "recorded_starts": 2,
+      "audible_pcm_proven": false,
+      "video_frame_callbacks": 33432,
+      "fps": 27.85988391715034,
+      "worst_window": {
+        "start": 60.223,
+        "end": 70.308,
+        "fps": 13.08874566187407
+      },
+      "ui_fps": 59.47141886908804,
+      "full_baseline_MB": 70.134848,
+      "full_peak_increase_MB": 252.66048,
+      "full_peak_absolute_MB": 322.795328,
+      "full_gate_samples": 1829,
+      "active_peak_increase_MB": 218.12256,
+      "active_end_increase_MB": 25.199168,
+      "peak_time_after_active_s": 65.336,
+      "answer_to_result_samples_independent": 1829,
+      "role_coverage": {
+        "GPU": {
+          "sample_count": 1829,
+          "distinct_process_count": 1,
+          "peak_MB": 253.371712
+        },
+        "WebContent": {
+          "sample_count": 1829,
+          "distinct_process_count": 1,
+          "peak_MB": 50.47008
+        },
+        "Networking": {
+          "sample_count": 1829,
+          "distinct_process_count": 1,
+          "peak_MB": 15.899136
+        },
+        "MiraDiag": {
+          "sample_count": 1829,
+          "distinct_process_count": 1,
+          "peak_MB": 16.702272
+        }
+      },
+      "single_source_max": 1,
+      "slot_max": 1,
+      "max_http_paths": 1,
+      "max_blob_urls": 0,
+      "end_sources": 0,
+      "end_slots": 0,
+      "end_http_paths": 0,
+      "preload": "metadata",
+      "exit_code": 6,
+      "release_gate": false
+    }
+  ]
+}
