@@ -10,6 +10,7 @@ const server=createServer(async(req,res)=>{
  try{
   const path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname.replace(/\/$/,'/index.html')));
   if(!path.startsWith(root+sep)){res.writeHead(400).end();return;}
+  appendFileSync(log+'.requests',JSON.stringify({t:Date.now(),method:req.method,path:path.slice(root.length),range:req.headers.range||null})+'\n');
   const {size}=await stat(path);
   const headers={'content-type':types[extname(path)]??'application/octet-stream','accept-ranges':'bytes','cache-control':'no-store'};
   const range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);

@@ -12,7 +12,7 @@ probe=container/'Documents'/'probe.jsonl'
 launch_log=(out/'simctl-launch.log').open('w');launch_proc=subprocess.Popen(['xcrun','simctl','launch',a.udid,bundle,'http://127.0.0.1:8765/','night' if 'SE' in a.device else 'day',str(a.seconds)],stdout=launch_log,stderr=subprocess.STDOUT)
 print('SIMULATOR',a.device,a.udid,'LAUNCH_ASYNC',flush=True)
 samples=[];rows=[];screens=[];active=None;incoming=None;result=None;ended=None;error=None
-deadline=time.monotonic()+a.seconds+240
+deadline=time.monotonic()+a.seconds+300
 try:
  while time.monotonic()<deadline:
   now=time.time()*1000; processes=[]
@@ -27,7 +27,9 @@ try:
     try: rows.append(json.loads(line))
     except ValueError: pass
    for r in rows:
-    if r['kind']=='error':error=r.get('error','Unknown harness error')
+    if r['kind']=='error' and not error:
+     error=r.get('error','Unknown harness error')
+     screens.append(subprocess.Popen(['xcrun','simctl','io',a.udid,'screenshot',str(out/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
     if r['kind']=='incoming':incoming=r
     if r['kind']=='active' and active is None:
      active=r

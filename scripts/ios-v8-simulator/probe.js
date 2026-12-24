@@ -2,6 +2,9 @@
 (({night})=>{
   if(window===parent){localStorage.setItem('tykho:age','true');localStorage.setItem('tykho:call-memory-browser','off');return;}
   Date.prototype.getHours=()=>night?23:12;
+  const diag=(kind,data={})=>{try{window.webkit.messageHandlers.probe.postMessage({kind,wallMs:Date.now(),...data});}catch{}};
+  addEventListener('error',e=>diag('page_diagnostic',{event:'error',message:String(e.message||e.target?.src||e.target?.href||''),line:e.lineno||0}),true);
+  addEventListener('unhandledrejection',e=>diag('page_diagnostic',{event:'unhandledrejection',message:String(e.reason)}));
   let mic,index=0,peak=0,videoFrames=0,rafFrames=0,videoGeneration=0,decodedAudios=0,audioNonzero=false,recordedStarts=0;const live=new Set(), mediaEvents=[], progress=new Map(), muxProof={};
   const AC=window.AudioContext||window.webkitAudioContext;
   if(AC?.prototype?.decodeAudioData){const original=AC.prototype.decodeAudioData;AC.prototype.decodeAudioData=function(...args){const result=original.apply(this,args);if(result?.then)return result.then(buffer=>{decodedAudios++;const samples=buffer.getChannelData(0);for(let i=0;i<samples.length;i+=16)if(Math.abs(samples[i])>0.001){audioNonzero=true;break;}return buffer;});return result;};}
@@ -61,23 +64,31 @@ if(window===parent){
  const reactions=['Нарешті вдалося!','Сьогодні мені дуже сумно','Ого, це несподівано!','Розкажи жарт'];
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  async function run(){
-  const deadline=performance.now()+45000;
+  const deadline=performance.now()+120000;let initialized=false,lastReadyLog=0;
   while(performance.now()<deadline){
    frame=document.querySelector('iframe');
-   try{call=frame?.contentDocument?.querySelector('#call');if(call&&frame.contentWindow?.memoryV8Probe&&frame.contentDocument.querySelector('#answer'))break;}catch{}
-   await sleep(100);
+   try{
+    const doc=frame?.contentDocument;call=doc?.querySelector('#call');const answer=doc?.querySelector('#answer');
+    const ready={document:doc?.readyState??null,screen:call?.dataset.screen??null,portrait:call?.dataset.portrait??null,packVersion:call?.dataset.packVersion??null,hasAnswerHandler:typeof answer?.onclick==='function',probe:Boolean(frame?.contentWindow?.memoryV8Probe)};
+    if(performance.now()-lastReadyLog>=3000){send('startup_wait',{ready});lastReadyLog=performance.now();}
+    if(ready.portrait==='mira-2'&&ready.packVersion==='8'&&ready.screen==='incoming'&&ready.hasAnswerHandler&&ready.probe){initialized=true;break;}
+   }catch{}
+   await sleep(200);
   }
-  if(!call)throw Error('Missing app iframe');
+  if(!initialized)throw Error('Game did not initialize exact Mira 2 V8/answer handler');
   const stats=()=>frame.contentWindow.memoryV8Probe.stats();
   send('incoming',{stats:stats(),viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio}});
   // Give the native pre-answer process sampler time to observe the incoming screen.
   await sleep(3000);
   frame.contentDocument.querySelector('#answer').click();
   send('answer');
-  while(performance.now()<deadline+20000){
-   const p=stats();if(p.screen==='active'&&p.w===1080&&p.h===1920&&p.mic){initial=p;break;}await sleep(100);
+  const frameDeadline=performance.now()+65000;let lastFrameLog=0;
+  while(performance.now()<frameDeadline){
+   const p=stats();if(p.screen==='active'&&p.w===1080&&p.h===1920&&p.mic){initial=p;break;}
+   if(performance.now()-lastFrameLog>=3000){send('first_frame_wait',{stats:p,diagnostics:frame.contentWindow.memoryV8Probe.diagnostics()});lastFrameLog=performance.now();}
+   await sleep(200);
   }
-  if(!initial)throw Error('No first native 1080 frame');
+  if(!initial)throw Error('No first native 1080 frame after initialized answer');
   epoch=performance.now();send('active',{stats:initial});
   while(performance.now()-epoch<seconds*1000){
    const elapsed=performance.now()-epoch,p=stats();
