@@ -84,10 +84,21 @@ export function parseCurrentEvidence(r,config,expectedSourceDigest){
   return {device:r.device,browser:r.browser,testedAt,turns:r.rows.length,cachedTurns:cached.length,systemFixtureTurns:system.length,fpsSamples:fps.length,fpsRange:[Math.min(...fps),Math.max(...fps)],pss};
 }
 
+export function parseBenchmarkComparison(r,sourceDigest){
+  if(!r||r.sourceDigest!==sourceDigest||r.physicalDevice!==false||r.sameInputsCaptionsPCM!==true||r.generatedAudio!==false)return null;
+  const a=r.median?.baseline,b=r.median?.lazyFinal,keys=['fpsMedian','growthMiB','endMiB','peakMiB'];
+  if(!a||!b||!keys.every(k=>Number.isFinite(a[k])&&Number.isFinite(b[k]))||r.runs?.baseline?.length!==3||r.runs?.lazyFinal?.length!==3)return null;
+  const pass13=b.fpsMedian>=a.fpsMedian&&b.growthMiB<=a.growthMiB&&b.endMiB<=a.endMiB&&b.peakMiB<=a.peakMiB;
+  if(!r.se||typeof r.se.pass!=='boolean'||r.pass!==(pass13&&r.se.pass))return null;
+  return {pass:r.pass,pass13,passSE:r.se.pass,baseline:a,candidate:b};
+}
 export async function collectCurrentEvidence(root,config){
   let digest;try{digest=await heroineSourceFingerprint(root,config);}catch{return null;}
   for(const path of ['status/review/heroine-dialogue-profile/benchmark-candidate.json','status/review/heroine-conversation-long/long-checks.json']){
-    try{const parsed=parseCurrentEvidence(await readJson(join(root,path)),config,digest);if(parsed)return {...parsed,source:path};}catch{}
+    try{const parsed=parseCurrentEvidence(await readJson(join(root,path)),config,digest);if(parsed){
+      let comparison=null;try{comparison=parseBenchmarkComparison(await readJson(join(root,'status/review/heroine-dialogue-profile/benchmark-summary.json')),digest);}catch{}
+      return {...parsed,source:path,comparison};
+    }}catch{}
   }
   return null;
 }
@@ -96,6 +107,7 @@ function renderCurrentEvidence(config,current){
   if(!current)return '<p><span class="badge pending">Поточна героїня: новий вимір потрібен</span></p>';
   const {pss}=current, mib=n=>`${number(n,2)} МіБ`, growth=`${pss.growthMiB>=0?'+':''}${mib(pss.growthMiB)}`;
   const date=current.testedAt?`${escapeHtml(current.testedAt)} UTC · `:'Дата не записана · ';
+  const c=current.comparison,comparison=c?`<p><span class="badge ${c.pass?'ready':'pending'}">A/B: ${c.pass?'PASS':'FAIL'}</span> Три однакові короткі дзвінки iPhone 13: медіанний FPS ${escapeHtml(number(c.baseline.fpsMedian,2))} → ${escapeHtml(number(c.candidate.fpsMedian,2))}; приріст PSS ${escapeHtml(mib(c.baseline.growthMiB))} → ${escapeHtml(mib(c.candidate.growthMiB))}. Окремий парний тест SE: ${c.passSE?'PASS':'FAIL'}. <a href="https://github.com/chorizokink-netizen/ai-companion-game/blob/main/status/review/heroine-dialogue-profile/benchmark-summary.json">Порівняння</a>.</p>`:'';
   return `<div><p><span class="badge ready">Короткий тест поточної героїні</span></p>
     <p><strong>${date}${escapeHtml(config.id)} · ${escapeHtml(current.device)}</strong></p>
     <p class="row"><span>Кадри видимого записаного відео</span><strong>${escapeHtml(current.fpsRange.map(n=>number(n)).join('–'))} FPS</strong></p>
@@ -104,7 +116,7 @@ function renderCurrentEvidence(config,current){
     <p class="row"><span>PSS · пік серед вимірів</span><strong>${escapeHtml(mib(pss.peakMiB))}</strong></p>
     <p class="row"><span>PSS · зміна за ${escapeHtml(pss.seconds)} с</span><strong>${escapeHtml(growth)}</strong></p>
     <p class="muted">${current.turns}/21 відповідей повернулися до слухання. Локальний production-кандидат, Chromium ${escapeHtml(current.browser)}, емульований профіль iPhone, синтетичний мікрофон. ${current.cachedTurns} відповідей із реальним PCM наявних кліпів, ${current.systemFixtureTurns} текстових відповідей через імітований системний голос без генерації звуку. PSS суми процесів Chromium, не JS-heap; цей короткий прогін не є 20-хвилинним тестом витоку пам’яті чи фізичним тестом iPhone.</p>
-    <p><a href="https://github.com/chorizokink-netizen/ai-companion-game/blob/main/${escapeHtml(current.source??'status/review/heroine-conversation-long/long-checks.json')}">Журнал короткого тесту</a></p></div>`;
+    ${comparison}<p><a href="https://github.com/chorizokink-netizen/ai-companion-game/blob/main/${escapeHtml(current.source??'status/review/heroine-conversation-long/long-checks.json')}">Журнал короткого тесту</a></p></div>`;
 }
 
 export function renderStatusPage(template,config,inventory,evidence,current=null){

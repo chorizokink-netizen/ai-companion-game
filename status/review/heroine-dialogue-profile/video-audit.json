@@ -1,0 +1,25 @@
+{
+  "bytes": 194019044,
+  "videoBytes": 79567917,
+  "packBytes": {
+    "mira-2": 15166942
+  },
+  "graphicsPackBytes": {
+    "540": {
+      "mira-2": {
+        "bytes": 6285774,
+        "baseline": 6121010
+      }
+    },
+    "720": {
+      "mira-2": {
+        "bytes": 6399999,
+        "baseline": 6121010
+      }
+    }
+  },
+  "newLines": 30,
+  "newClips": 30,
+  "selfies": 26,
+  "selfieBytes": 1298434
+}

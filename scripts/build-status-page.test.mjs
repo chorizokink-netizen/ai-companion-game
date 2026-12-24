@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 import {ACTIVE_HEROINE} from '../shared/heroine-config.mjs';
 import {additionalHeroineDialogue} from '../preview/neural/heroine-conversation-options.mjs';
-import {buildStatusPage,collectSpeechInventory,collectHistoricalEvidence,collectCurrentEvidence,parseCurrentEvidence,renderStatusPage} from './build-status-page.mjs';
+import {buildStatusPage,collectSpeechInventory,collectHistoricalEvidence,collectCurrentEvidence,parseCurrentEvidence,parseBenchmarkComparison,renderStatusPage} from './build-status-page.mjs';
 
 const sourceRoot=fileURLToPath(new URL('../',import.meta.url));
 const config=ACTIVE_HEROINE;
@@ -130,4 +130,13 @@ test('current status rejects a stale measurement even with the same heroine ID a
  assert.equal(parseCurrentEvidence(r,config,sha),null);
  assert.equal(parseCurrentEvidence(bound,config,'d'.repeat(64)),null);
  assert.equal(parseCurrentEvidence({...bound,release:{...bound.release,packDigest:'wrong'}},config,sha),null);
+});
+
+
+test('A/B status cannot mark slower same-source candidate PASS',()=>{
+ const sha='a'.repeat(64),a={fpsMedian:24.8,growthMiB:22,endMiB:323,peakMiB:332},b={fpsMedian:24.8,growthMiB:25,endMiB:326,peakMiB:333};
+ const receipt={sourceDigest:sha,physicalDevice:false,sameInputsCaptionsPCM:true,generatedAudio:false,median:{baseline:a,lazyFinal:b},runs:{baseline:[a,a,a],lazyFinal:[b,b,b]},se:{pass:true},pass:false};
+ assert.equal(parseBenchmarkComparison(receipt,sha).pass,false);
+ assert.equal(parseBenchmarkComparison({...receipt,pass:true},sha),null);
+ assert.equal(parseBenchmarkComparison(receipt,'b'.repeat(64)),null);
 });
