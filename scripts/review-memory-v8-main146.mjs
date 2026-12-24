@@ -10,7 +10,7 @@ const [site,deviceName,dest,arm='after']=process.argv.slice(2);
 assert(site&&dest&&['iPhone 13','iPhone SE'].includes(deviceName)&&['before','after'].includes(arm));
 const useWasm=false;const nativeDirect=true;const probeAudio=process.env.V8_MUX_AUDIO_PROBE==='1';
 const seconds=Number(process.env.V8_SOAK_SECONDS??1200);
-const width=process.env.V8_ADAPTIVE_SE==='1'&&deviceName==='iPhone SE'?360:1080,height=width===360?640:1920;
+const width=process.env.V8_ADAPTIVE_SE==='1'&&deviceName==='iPhone SE'?Number(process.env.V8_SE_WIDTH??360):1080,height=width*16/9;
 assert(Number.isInteger(seconds)&&seconds>=25);
 const root=resolve(site), out=resolve(dest);
 await mkdir(out,{recursive:true});
@@ -169,7 +169,7 @@ try{
  assert(observed.has(listen)&&observed.size>=2,'No real listening-to-reaction transitions at selected native tier');
  assert(turns>=(seconds===1200?100:Math.max(2,Math.floor(seconds/12)-3)),'The call did not exercise enough turns');
  assert.equal(appErrors.length,0,appErrors.join('\n'));
- assert([...hits.keys()].every(p=>p.includes('/mira-2/')&&(width!==360||p.includes('media-v8-360/'))),'Disabled portrait video request');
+ assert([...hits.keys()].every(p=>p.includes('/mira-2/')&&p.includes('media-v8-'+width+'/')),'Disabled portrait video request');
  await page.screenshot({path:join(out,arm+'-end-viewport.png'),scale:'device'});
  const endButton=frame.locator('#end');
  if(!await endButton.isVisible())await frame.locator('#surface').tap();
@@ -191,6 +191,7 @@ try{
  if(seconds===1200||process.env.V8_SMOKE_PEAK_GATE==='1'){
   assert(end.bytes-start.bytes<=30_000_000,'Final PSS growth exceeds 30 MB');
   assert(Math.max(...samples.map(s=>s.bytes))-start.bytes<=30_000_000,'Peak PSS growth exceeds 30 MB');
+  assert(startup.length>0&&Math.max(...startup.concat(samples).map(s=>s.bytes))-startup[0].bytes<=30_000_000,'Answer-to-end PSS peak exceeds 30 MB');
  }
 
 }catch(e){failure=String(e);await page.screenshot({path:join(out,arm+'-failure.png'),scale:'device'}).catch(()=>{});}
@@ -200,7 +201,7 @@ finally{
  let cgroupMemoryEvents;
  try{cgroupMemoryEvents=readFileSync('/sys/fs/cgroup/memory.events','utf8').trim();}catch{}
  const report={decoder,networkFailures,cgroupMemoryEvents,device:deviceName,arm,physicalDevice:false,browser:browser.version(),fixture:'Diagnostic packet-copy mux of exact existing 30fps video and AAC, immutable source hashes, one native video/audio clock. Optional analyzer arm explicitly labeled; no separate audio buffer decode from app. Not production approval.',
-  seconds,width,height,releaseBoundary:process.env.V8_RELEASE_BOUNDARY==='1',releaseBoundaryEvidence:end?.releaseBoundaries??samples.at(-1)?.releaseBoundaries,easedDiagnostic:process.env.V8_EASED_PHONEME_DIAGNOSTIC==='1',acceptanceRun:seconds===1200,limit:30_000_000,turns,useWasm,nativeDirect,sourceFps:30,probeAudio,muxAudioProof:end?.muxProof??samples.at(-1)?.muxProof,probeError:end?.probeError??samples.at(-1)?.probeError,dialogueEvidence:end?.dialogueEvidence??samples.at(-1)?.dialogueEvidence,displayFrames,recordedStarts,clipProgress:end?.clipProgress??samples.at(-1)?.clipProgress,peakActivePaths,startup,mediaEventsServer,peakDeltaBytes:samples.length?Math.max(...samples.map(s=>s.bytes))-samples[0].bytes:null,renderedFrames:renderedFrames-framesStart,maxLiveUrls,maxVideo,maxSlots,transports:[...transports],observed:[...observed],hits:Object.fromEntries(hits),appErrors,crash,failure,
+  seconds,width,height,releaseBoundary:process.env.V8_RELEASE_BOUNDARY==='1'||(width<1080&&process.env.V8_SE_RELEASE_BOUNDARY==='1'),releaseBoundaryEvidence:end?.releaseBoundaries??samples.at(-1)?.releaseBoundaries,easedDiagnostic:process.env.V8_EASED_PHONEME_DIAGNOSTIC==='1',acceptanceRun:seconds===1200,limit:30_000_000,turns,useWasm,nativeDirect,sourceFps:30,probeAudio,muxAudioProof:end?.muxProof??samples.at(-1)?.muxProof,probeError:end?.probeError??samples.at(-1)?.probeError,dialogueEvidence:end?.dialogueEvidence??samples.at(-1)?.dialogueEvidence,displayFrames,recordedStarts,clipProgress:end?.clipProgress??samples.at(-1)?.clipProgress,peakActivePaths,startup,mediaEventsServer,fullPeakDeltaFromPreAnswerBytes:startup.length?Math.max(...startup.concat(samples).map(s=>s.bytes))-startup[0].bytes:null,peakDeltaBytes:samples.length?Math.max(...samples.map(s=>s.bytes))-samples[0].bytes:null,renderedFrames:renderedFrames-framesStart,maxLiveUrls,maxVideo,maxSlots,transports:[...transports],observed:[...observed],hits:Object.fromEntries(hits),appErrors,crash,failure,
   memoryDeltaBytes:end?samples.at(-1).bytes-samples[0].bytes:null,samples};
  await writeFile(join(out,arm+'.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({...report,samples:undefined}));

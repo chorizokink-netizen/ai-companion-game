@@ -10,6 +10,7 @@ import WebKit
         let url = args.dropFirst().first.flatMap(URL.init(string:)) ?? URL(string: "http://127.0.0.1:8765/")!
         let night = args.contains("night")
         let seconds = args.compactMap { Int($0) }.first ?? 90
+        let compactWidth = args.first(where: { $0.hasPrefix("se-width=") }).flatMap { Int($0.dropFirst(9)) } ?? 360
         logURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("probe.jsonl")
         FileManager.default.createFile(atPath: logURL.path, contents: nil)
         let config = WKWebViewConfiguration()
@@ -21,6 +22,7 @@ import WebKit
         let source = try! String(contentsOf: path, encoding: .utf8)
             .replacingOccurrences(of: "__MIRA_NIGHT__", with: night ? "true" : "false")
             .replacingOccurrences(of: "__MIRA_SECONDS__", with: String(seconds))
+            .replacingOccurrences(of: "__MIRA_SE_WIDTH__", with: String(compactWidth))
         config.userContentController.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: false))
         let view = WKWebView(frame: .zero, configuration: config)
         view.navigationDelegate = self

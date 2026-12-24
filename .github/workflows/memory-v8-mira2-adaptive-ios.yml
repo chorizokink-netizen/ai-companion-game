@@ -41,7 +41,8 @@ jobs:
           ffmpeg -version | head -1
           node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
           mkdir -p "$REPORT"
-          cp "$RUNNER_TEMP/native/"{mux-proof,adaptive-tier-proof}.json "$REPORT/"
+          cp "$RUNNER_TEMP/native/mux-proof.json" "$RUNNER_TEMP/native/adaptive-tier-proof.json" "$REPORT/"
+      - run: cd scripts/ios-v8-simulator && python3 -m unittest test_peak_gate.py
       - name: Pin Xcode 26.4.1 and exact iOS 26.4 simulator
         shell: bash
         run: |

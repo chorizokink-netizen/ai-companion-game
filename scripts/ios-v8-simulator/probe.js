@@ -60,7 +60,7 @@
 if(window===parent){
  const send=(kind,data={})=>window.webkit.messageHandlers.probe.postMessage({kind,wallMs:Date.now(),...data});
  const seconds=__MIRA_SECONDS__;
- const width=__MIRA_NIGHT__?360:1080,height=__MIRA_NIGHT__?640:1920;
+ const width=__MIRA_NIGHT__?__MIRA_SE_WIDTH__:1080,height=width*16/9;
  let epoch,initial,turns=0,next=2500,last=0,windowStart=0,windowFrames=0,fpsWindows=[],stopped=false,seen=new Set(),maxSlots=0,maxVideo=0,maxBlob=0,frame,call;
  const reactions=['Нарешті вдалося!','Сьогодні мені дуже сумно','Ого, це несподівано!','Розкажи жарт'];
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -80,9 +80,11 @@ if(window===parent){
   const stats=()=>frame.contentWindow.memoryV8Probe.stats();
   send('incoming',{stats:stats(),viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio}});
   // Give the native pre-answer process sampler time to observe the incoming screen.
-  await sleep(3000);
-  frame.contentDocument.querySelector('#answer').click();
+  await sleep(5000);
   send('answer');
+  // Emit the boundary before synchronously invoking any media allocation.
+  await sleep(100);
+  frame.contentDocument.querySelector('#answer').click();
   const frameDeadline=performance.now()+65000;let lastFrameLog=0;
   while(performance.now()<frameDeadline){
    const p=stats();if(p.screen==='active'&&p.w===width&&p.h===height&&p.mic){initial=p;break;}

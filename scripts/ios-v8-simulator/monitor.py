@@ -1,4 +1,5 @@
 import argparse, csv, json, os, pathlib, shutil, subprocess, time, sys, statistics
+from peak_gate import full_call_peak
 
 p=argparse.ArgumentParser()
 p.add_argument('--udid',required=True);p.add_argument('--app',required=True);p.add_argument('--footprint',required=True)
@@ -9,7 +10,7 @@ def run(*cmd): return subprocess.check_output(cmd,text=True,stderr=subprocess.ST
 run('xcrun','simctl','install',a.udid,a.app)
 container=pathlib.Path(run('xcrun','simctl','get_app_container',a.udid,bundle,'data'))
 probe=container/'Documents'/'probe.jsonl'
-launch_log=(out/'simctl-launch.log').open('w');launch_proc=subprocess.Popen(['xcrun','simctl','launch',a.udid,bundle,'http://127.0.0.1:8765/','night' if 'SE' in a.device else 'day',str(a.seconds)],stdout=launch_log,stderr=subprocess.STDOUT)
+launch_log=(out/'simctl-launch.log').open('w');launch_proc=subprocess.Popen(['xcrun','simctl','launch',a.udid,bundle,'http://127.0.0.1:8765/','night' if 'SE' in a.device else 'day',str(a.seconds),'se-width='+os.environ.get('V8_SE_WIDTH','360')],stdout=launch_log,stderr=subprocess.STDOUT)
 print('SIMULATOR',a.device,a.udid,'LAUNCH_ASYNC',flush=True)
 samples=[];rows=[];screens=[];active=None;incoming=None;result=None;ended=None;error=None
 deadline=time.monotonic()+a.seconds+300
@@ -65,18 +66,18 @@ finally:
  startup=[s for s in samples if incoming and active and incoming['receivedAtMs']<=s['t']<=active['receivedAtMs']]
  answer=next((x for x in rows if x['kind']=='answer'),None)
  pre=[s for s in startup if answer and s['t']<answer['receivedAtMs'] and any('WebKit.WebContent' in x['path'] for x in s['processes']) and any('/MiraDiag.app/MiraDiag' in x['path'] for x in s['processes'])]
- initial_pre=statistics.median(s['physical'] for s in pre) if len(pre)>=2 else None
  full_window=[s for s in samples if answer and s['t']>=answer['receivedAtMs'] and (result_time is None or s['t']<=result_time)]
- pre_peak=max((s['physical'] for s in full_window),default=None)
- full_delta=pre_peak-initial_pre if pre_peak is not None and initial_pre is not None else None
+ full=full_call_peak(pre,full_window,answer.get('receivedAtMs') if answer else None,result_time)
+ initial_pre=full['baselineBytes'];full_delta=full['peakDeltaBytes']
+ if not full['valid'] and not error:error='Invalid pre-answer or full-call footprint coverage: '+full['reason']
  media_log=out/'server-media.jsonl'
  server_media=[json.loads(line) for line in media_log.read_text().splitlines()] if media_log.exists() else []
  peak_paths=max((r['activePaths'] for r in server_media),default=0)
- expected_path='/media-v8-360/' if 'SE' in a.device else '/media-v8-1080/'
+ expected_path='/media-v8-'+os.environ.get('V8_SE_WIDTH','360')+'/' if 'SE' in a.device else '/media-v8-1080/'
  wrong_paths=sorted({r['source'] for r in server_media if expected_path not in r['source'] or '/mira-2/' not in r['source']})
  fps=result['frameCallbacks']/result['elapsed'] if result else None
  ui=result['uiCallbacks']/result['elapsed'] if result else None
- summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fps=fps,uiFps=ui,peakActivePaths=peak_paths,wrongTierPaths=wrong_paths,result=result,ended=ended,error=error,runIsAcceptance=a.seconds==1200)
+ summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fullCallCoverage=full,fps=fps,uiFps=ui,peakActivePaths=peak_paths,wrongTierPaths=wrong_paths,result=result,ended=ended,error=error,runIsAcceptance=a.seconds==1200)
  (out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary),flush=True)
  if error:sys.exit(1)
  if result['elapsed']<a.seconds or result['turns']<(100 if a.seconds==1200 else max(2,a.seconds//12-3)):sys.exit(2)
@@ -89,5 +90,5 @@ finally:
   q=result.get('muxProof',{}).get(name,{})
   if not(q.get('unmuted') and (q.get('trackCount',0)>0 or q.get('hasAudio') or q.get('decodedBytes',0)>0)):sys.exit(5)
  # Keep target evidence explicit; a 90-second simulator diagnostic is never acceptance.
- if fps<(24 if 'SE' in a.device else 29.5) or delta>30000000 or enddelta>30000000:sys.exit(6)
+ if fps<(24 if 'SE' in a.device else 29.5) or delta>30000000 or enddelta>30000000 or full_delta is None or full_delta>30000000:sys.exit(6)
  if 'SE' not in a.device and (len(result.get('fpsWindows',[]))<a.seconds//10-1 or min(w['fps'] for w in result['fpsWindows'])<28.5):sys.exit(7)
