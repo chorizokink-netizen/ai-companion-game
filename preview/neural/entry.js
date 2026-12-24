@@ -427,18 +427,21 @@ async function localSay(s,phrase,{boundedStart=false,startupBudgetMs}={}){
   const gate=boundedStart?recordedStart(s.abort.signal,startupBudgetMs):null;
   const signal=gate?.signal??(phrase.revision==='v3'&&!phrase.mobile?AbortSignal.any([s.abort.signal,AbortSignal.timeout(1800)]):undefined);
   let clip,audio,voice,started=false;
+  const nativeMux=Boolean(v8Diagnostic?.nativeDirect&&phrase.nativeMux);
   try{
+    if(nativeMux){const pending=clipReady(s,phrase,signal);clip=await (gate?gate.wait(pending):pending);}else{
     const pair=v8Diagnostic?.nativeDirect?prepareNativeRecordedPair({audio:async()=>{const ctx=voiceContext();if(!ctx)throw Error('Missing audio context');if(ctx.state!=='running')await ctx.resume();if(signal?.aborted||s.abort.signal.aborted)throw signal?.reason??s.abort.signal.reason;return audioReady(s,phrase,signal);},clip:()=>clipReady(s,phrase,signal),signal:signal??s.abort.signal}):Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
-    [clip,audio]=await (gate?gate.wait(pair):pair);
-    const ok=await display(s,clip,{signal:gate?.signal,playbackRate:voiceLevel(s).rateScale,onStart(video){
+    [clip,audio]=await (gate?gate.wait(pair):pair);}
+    const initialLevel=voiceLevel(s);
+    const ok=await display(s,clip,{signal:gate?.signal,audible:nativeMux,muted:modeMuted,volume:initialLevel.volume,playbackRate:initialLevel.rateScale,onStart(video){
       if(session!==s||gate?.signal.aborted)return;
       remoteVisible(false);
       const level=voiceLevel(s);if(!v8Diagnostic?.nativeDirect)video.playbackRate=level.rateScale;
-      $('call').dataset.audioCodec=audio.software?'aac-wasm':'browser';
-      voice=startNeuralVoice(audio.buffer,{...level,duration:audio.duration,onLevel:set=>{s.gain=set;},clearSourceBuffer:true});
-      if(gate&&!voice&&level.volume>0){gate.stop();return;}
+      if(nativeMux){$('call').dataset.audioCodec='native-mux-aac';s.gain=volume=>s.player.level({volume,muted:modeMuted});s.gain(level.volume);}
+      else{$('call').dataset.audioCodec=audio.software?'aac-wasm':'browser';voice=startNeuralVoice(audio.buffer,{...level,duration:audio.duration,onLevel:set=>{s.gain=set;},clearSourceBuffer:true});}
+      if(gate&&!nativeMux&&!voice&&level.volume>0){gate.stop();return;}
       gate?.started();
-      $('call').dataset.audio=voice&&!modeMuted?'playing':'muted';
+      $('call').dataset.audio=(nativeMux||voice)&&!modeMuted?'playing':'muted';
       $('call').dataset.speechRevision=phrase.revision??'r5';
       $('call').dataset.reply='cached';started=true;caption(phrase.text);
     }});
