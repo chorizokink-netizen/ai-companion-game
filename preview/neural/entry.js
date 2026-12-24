@@ -375,7 +375,7 @@ async function startState(s,key,loop=true,probe=null,warmReaction=false,budget=n
     const pending=clipReady(s,media,budget?.signal);
     const clip=await (budget?budget.wait(pending):pending);
     if(session!==s||budget?.signal.aborted){clip.release?.();probe?.cancel();return false;}
-    const shown=display(s,clip,{loop,warmReaction,signal:budget?.signal,onStart(video,info){video.playbackRate=1;probe?.media(video,info);}});
+    const shown=display(s,clip,{loop,warmReaction,signal:budget?.signal,playbackRate:1,onStart(video,info){if(!v8Diagnostic?.nativeDirect)video.playbackRate=1;probe?.media(video,info);}});
     if(!probe)return shown;
     const ok=await shown;
     if(!ok)probe.fail();
@@ -429,10 +429,10 @@ async function localSay(s,phrase,{boundedStart=false}={}){
   try{
     const pair=v8Diagnostic?.nativeDirect?prepareNativeRecordedPair({audio:()=>audioReady(s,phrase,signal),clip:()=>clipReady(s,phrase,signal),signal:signal??s.abort.signal}):Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
     [clip,audio]=await (gate?gate.wait(pair):pair);
-    const ok=await display(s,clip,{signal:gate?.signal,onStart(video){
+    const ok=await display(s,clip,{signal:gate?.signal,playbackRate:voiceLevel(s).rateScale,onStart(video){
       if(session!==s||gate?.signal.aborted)return;
       remoteVisible(false);
-      const level=voiceLevel(s);video.playbackRate=level.rateScale;
+      const level=voiceLevel(s);if(!v8Diagnostic?.nativeDirect)video.playbackRate=level.rateScale;
       $('call').dataset.audioCodec=audio.software?'aac-wasm':'browser';
       voice=startNeuralVoice(audio.buffer,{...level,duration:audio.duration,onLevel:set=>{s.gain=set;},clearSourceBuffer:true});
       if(gate&&!voice&&level.volume>0){gate.stop();return;}

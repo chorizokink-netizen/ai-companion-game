@@ -17,7 +17,7 @@ export function createSingleNeuralPlayer(video,{onFrame,onEmpty,timeoutMs=2200}=
   function level({volume=1,muted=false}={}){
     video.volume=Math.max(0,Math.min(1,volume));video.muted=!active?.audible||muted||video.volume===0;
   }
-  function show(clip,{loop=false,audible=false,muted=false,volume=1,signal,onStart,onEnd,onFail}={}){
+  function show(clip,{loop=false,audible=false,muted=false,volume=1,playbackRate=1,signal,onStart,onEnd,onFail}={}){
     if(!clip?.url||signal?.aborted){clip?.release?.();return false;}
     retire();
     const t={clip,signal,audible,events:[],started:false};active=t;
@@ -59,6 +59,11 @@ export function createSingleNeuralPlayer(video,{onFrame,onEmpty,timeoutMs=2200}=
       },error);};
       // Active source may play immediately; preload remains metadata and no other clip is loaded.
       // Waiting for loadedmetadata before play creates an extra decoder handshake on every direct transition.
+      // Native media must establish its clock before play: post-start rate changes can flush the decoder.
+      if(clip.direct){
+        if(video.defaultPlaybackRate!==playbackRate)video.defaultPlaybackRate=playbackRate;
+        if(video.playbackRate!==playbackRate)video.playbackRate=playbackRate;
+      }
       video.src=clip.url;
       begin();
     }catch(e){error(e);}

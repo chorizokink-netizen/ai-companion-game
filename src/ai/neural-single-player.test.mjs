@@ -43,3 +43,16 @@ test('direct active native URL plays immediately with metadata preload and one s
  v.readyState=2;v.videoWidth=1080;v.videoHeight=1920;frame();assert.equal(started,1);
  p.reset();assert.deepEqual(v.calls,['play','pause','src=empty','load']);
 });
+
+test('native direct clock is established before src/play, with no redundant setter at normal speed',async()=>{
+ const v=new Video(),p=createSingleNeuralPlayer(v);
+ let rate=1,defaultRate=1,rateWrites=[];
+ Object.defineProperties(v,{playbackRate:{get:()=>rate,set:x=>{rate=x;rateWrites.push(['rate',x,v.src]);}},defaultPlaybackRate:{get:()=>defaultRate,set:x=>{defaultRate=x;rateWrites.push(['default',x,v.src]);}}});
+ const play=v.play.bind(v);v.play=()=>{assert.equal(rate,defaultRate);return play();};
+ const clip=x=>({url:'https://game.test/mira-2/'+x+'.mp4',direct:true});
+ p.show(clip('day'),{loop:true,playbackRate:1});await tick();assert.deepEqual(rateWrites,[]);
+ p.show(clip('night'),{loop:true,playbackRate:.9});await tick();
+ assert.deepEqual(rateWrites,[['default',.9,''],['rate',.9,'']]);
+ p.show(clip('state'),{loop:true,playbackRate:1});await tick();
+ assert.deepEqual(rateWrites.slice(2),[['default',1,''],['rate',1,'']]);p.reset();
+});
