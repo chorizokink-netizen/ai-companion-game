@@ -1,0 +1,23 @@
+{
+  "device": "iPhone SE",
+  "mode": "preview-loop",
+  "elapsed": 90.05,
+  "peak_MB": 81.47,
+  "end_MB": 65.74,
+  "fps_timebase_planned": 30.06,
+  "fps_actual_elapsed": 30.04,
+  "ui_rAF": 61.93,
+  "turns": 0,
+  "segments": 2,
+  "transition_gapsN": 0,
+  "gap_ms_median": null,
+  "gap_ms_total": 0,
+  "max_video": 1,
+  "max_clip_slots": 1,
+  "max_live_blob": 0,
+  "max_concurrent_media_paths": 1,
+  "startup_pss_MB": 386.79,
+  "recorded_starts": 0,
+  "crash": false,
+  "failure": null
+}

@@ -1,0 +1,4 @@
+generation,src,callbacks,firstAtMs,lastAtMs,durationMs,firstMedia,lastMedia,wraps,presentedFrameDelta,gapFromPrevMs,lastQuality
+1,/media-v8-1080/neural-packs/v8/mira-2/state-listen.mp4,1,735,735,0,0,0,0,0,,"{""totalVideoFrames"": 0, ""droppedVideoFrames"": 0, ""corruptedVideoFrames"": 0}"
+3,/media-v8-1080/neural-packs/v8/mira-2/say-intro-day.mp4,91,899,4049,3150,0,3.1,0,92,164,"{""totalVideoFrames"": 63, ""droppedVideoFrames"": 7, ""corruptedVideoFrames"": 0}"
+5,/media-v8-1080/neural-packs/v8/mira-2/state-listen.mp4,2699,4140,95116,90976,0,2.7,10,2717,91,"{""totalVideoFrames"": 2697, ""droppedVideoFrames"": 191, ""corruptedVideoFrames"": 0}"

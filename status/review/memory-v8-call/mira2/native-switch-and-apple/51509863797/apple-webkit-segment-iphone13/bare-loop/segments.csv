@@ -1,0 +1,2 @@
+generation,src,callbacks,firstAtMs,lastAtMs,durationMs,firstMedia,lastMedia,wraps,presentedFrameDelta,gapFromPrevMs,lastQuality
+1,/media-v8-1080/neural-packs/v8/mira-2/state-listen.mp4,2682,1183,91628,90445,0.03333333333333333,2.3333333333333335,10,2697,,"{""totalVideoFrames"": 2697, ""droppedVideoFrames"": 297, ""corruptedVideoFrames"": 0}"

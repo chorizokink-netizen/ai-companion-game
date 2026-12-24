@@ -1,0 +1,23 @@
+{
+  "device": "iPhone 13",
+  "mode": "preview-loop",
+  "elapsed": 90.18,
+  "peak_MB": 23.94,
+  "end_MB": -21.36,
+  "fps_timebase_planned": 30.08,
+  "fps_actual_elapsed": 30.02,
+  "ui_rAF": 61.9,
+  "turns": 0,
+  "segments": 2,
+  "transition_gapsN": 0,
+  "gap_ms_median": null,
+  "gap_ms_total": 0,
+  "max_video": 1,
+  "max_clip_slots": 1,
+  "max_live_blob": 0,
+  "max_concurrent_media_paths": 1,
+  "startup_pss_MB": 526.94,
+  "recorded_starts": 0,
+  "crash": false,
+  "failure": null
+}
