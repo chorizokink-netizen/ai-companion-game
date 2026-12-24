@@ -1,0 +1,321 @@
+[
+  {
+    "id": "intro-day",
+    "word": "привіт",
+    "phone": "p",
+    "start": 0.15,
+    "end": 0.21,
+    "expected": "closure",
+    "frames": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "centerFrame": 5,
+    "darkAreas": null
+  },
+  {
+    "id": "intro-day",
+    "word": "до",
+    "phone": "ɔ",
+    "start": 1.52,
+    "end": 1.61,
+    "expected": "rounding",
+    "frames": [
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "centerFrame": 47,
+    "darkAreas": null
+  },
+  {
+    "id": "intro-day",
+    "word": "тебе",
+    "phone": "b",
+    "start": 1.73,
+    "end": 1.79,
+    "expected": "closure",
+    "frames": [
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56
+    ],
+    "centerFrame": 53,
+    "darkAreas": null
+  },
+  {
+    "id": "intro-night",
+    "word": "спиться",
+    "phone": "p",
+    "start": 0.44,
+    "end": 0.52,
+    "expected": "closure",
+    "frames": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "centerFrame": 14,
+    "darkAreas": null
+  },
+  {
+    "id": "intro-night",
+    "word": "до",
+    "phone": "ɔ",
+    "start": 1.64,
+    "end": 1.69,
+    "expected": "rounding",
+    "frames": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53
+    ],
+    "centerFrame": 50,
+    "darkAreas": null
+  },
+  {
+    "id": "intro-night",
+    "word": "тебе",
+    "phone": "b",
+    "start": 1.82,
+    "end": 1.87,
+    "expected": "closure",
+    "frames": [
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ],
+    "centerFrame": 55,
+    "darkAreas": null
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "word": "ой",
+    "phone": "ɔ",
+    "start": 0.17,
+    "end": 0.39,
+    "expected": "rounding",
+    "frames": [
+      3,
+      4,
+      5,
+      8,
+      11,
+      13,
+      14
+    ],
+    "centerFrame": 8,
+    "darkAreas": null
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "word": "гарно",
+    "phone": "ɔ",
+    "start": 1.04,
+    "end": 1.11,
+    "expected": "rounding",
+    "frames": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "centerFrame": 32,
+    "darkAreas": null
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "word": "чути",
+    "phone": "u",
+    "start": 1.41,
+    "end": 1.52,
+    "expected": "rounding",
+    "frames": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ],
+    "centerFrame": 44,
+    "darkAreas": null
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "word": "що",
+    "phone": "ɔ",
+    "start": 2.08,
+    "end": 2.16,
+    "expected": "rounding",
+    "frames": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67
+    ],
+    "centerFrame": 64,
+    "darkAreas": null
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "word": "цьому",
+    "phone": "o",
+    "start": 2.3,
+    "end": 2.35,
+    "expected": "rounding",
+    "frames": [
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73
+    ],
+    "centerFrame": 70,
+    "darkAreas": null
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "word": "цьому",
+    "phone": "m",
+    "start": 2.35,
+    "end": 2.41,
+    "expected": "closure",
+    "frames": [
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75
+    ],
+    "centerFrame": 71,
+    "darkAreas": null
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "word": "цьому",
+    "phone": "u",
+    "start": 2.41,
+    "end": 2.49,
+    "expected": "rounding",
+    "frames": [
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77
+    ],
+    "centerFrame": 74,
+    "darkAreas": null
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "word": "тебе",
+    "phone": "b",
+    "start": 2.73,
+    "end": 2.79,
+    "expected": "closure",
+    "frames": [
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86
+    ],
+    "centerFrame": 83,
+    "darkAreas": null
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "word": "найприємніше",
+    "phone": "p",
+    "start": 3.04,
+    "end": 3.11,
+    "expected": "closure",
+    "frames": [
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96
+    ],
+    "centerFrame": 92,
+    "darkAreas": null
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "word": "найприємніше",
+    "phone": "m",
+    "start": 3.39,
+    "end": 3.46,
+    "expected": "closure",
+    "frames": [
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106
+    ],
+    "centerFrame": 103,
+    "darkAreas": null
+  }
+]

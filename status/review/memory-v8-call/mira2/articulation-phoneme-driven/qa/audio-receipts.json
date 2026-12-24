@@ -1,0 +1,32 @@
+[
+  {
+    "id": "intro-day",
+    "text": "Привіт! Як до тебе звертатися?",
+    "sourceAacSha256": "c3d91df25b066eb7e114293f3febad1efc2bfda748dbcfe93696a763a31e221e",
+    "decodedWavSha256": "40f0ff9967104a76644201d1f261dc69c98ecc7a6e8a28007fd57e54ba49496f",
+    "aacStart": "0.000000",
+    "aacDuration": "3.120000",
+    "audioSampleRate": "48000",
+    "qaOnly": true
+  },
+  {
+    "id": "intro-night",
+    "text": "Не спиться? Як до тебе звертатися?",
+    "sourceAacSha256": "0adadcdd33cb2ca89095bef6ccccbdba1ab1ee4328846dfb4b42f2cbc078f779",
+    "decodedWavSha256": "bce11e69542356d88c0b815c16a9d3d137dc9771ec70650be8ad8cf549f604ac",
+    "aacStart": "0.000000",
+    "aacDuration": "3.200000",
+    "audioSampleRate": "48000",
+    "qaOnly": true
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+    "sourceAacSha256": "4341f315f30142c1684544963f679ee2882973e5ee67cc4bf022b1b380969d0f",
+    "decodedWavSha256": "ac06718753ade25bdc4e5940903075f093ea48cf73d21e39183aef02f4a43d60",
+    "aacStart": "0.000000",
+    "aacDuration": "4.200000",
+    "audioSampleRate": "48000",
+    "qaOnly": true
+  }
+]
