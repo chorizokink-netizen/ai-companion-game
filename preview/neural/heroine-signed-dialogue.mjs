@@ -1,4 +1,5 @@
 import {previewDialogueReuseKey} from './preview-missing-lines-match.mjs';
+import {additionalHeroineDialogue} from './heroine-conversation-options.mjs';
 
 // The signed Ukrainian dialogue profile opts into these priorities. The exact strings below
 // correspond to existing authored V4 speech pairs; they are not new media.
@@ -47,11 +48,17 @@ export const mira2RuntimeOptions=Object.freeze({
 });
 const normalize=input=>input.normalize('NFC').toLocaleLowerCase('uk').replace(/\u0301/gu,'').trim().replace(/[.!?… ,]+$/gu,'');
 const hardDay=/^(?:(?:у мене|в мене) (?:сьогодні )?)?(?:(?:сьогодні|це був|був) )?(?:(?:дуже|такий) )?(?:важкий|поганий|складний) день$/u;
-const directAI=/^(?:ти (?:ші|штучний інтелект|бот|робот)|ти (?:справжня )?людина|ти не людина)(?:,? мір[оа])?$/u;
+// Match complete direct identity questions, not mentions of other people, bots
+// or AI projects. Polite prefixes and Ukrainian word-order variants are common.
+const directAI=/^(?:(?:а |слухай[, ]+|мір[оа][, ]+|скажи(?: мені)?(?:,? чесно|,? будь ласка|,? правду)?[, ]+|можна запитати[, :]+))*(?:чи )?(?:справді |насправді )?(?:ти (?:ж |справді |насправді |взагалі |просто )?(?:є )?(?:не )?(?:ші|ai|штучний інтелект|бот|чат-?бот|робот|(?:справжня |реальна |жива )?людина|(?:реальна|справжня))|хто ти (?:насправді|таки)|ти хто(?: насправді)?|за камерою (?:справжня |реальна |жива )?людина)(?:,? чи (?:ші|ai|штучний інтелект|бот|чат-?бот|робот|(?:справжня |реальна |жива )?людина))?(?:,? мір[оа])?$/u;
+const explicitAI='Я ШІ-співрозмовниця в цій грі, а не людина за камерою.';
+const topicPhrase={sadness:'про непростий настрій',loneliness:'про те, що бракує компанії',tired:'про втому й відпочинок',joy:'про приємні моменти',work:'про роботу',study:'про навчання',relationships:'про стосунки',weather:'про погоду',food:'про їжу та вечерю',sleep:'про сон і відпочинок',joke:'про жарти',wellbeing:'про самопочуття та день'};
+const topicRecall=/^(?:(?:а|і) )?(?:(?:нагадай|нагадаєш|пам[’'ʼ]?ятаєш)[, ]+)?(?:про що ми (?:щойно |зараз )?(?:говорили|розмовляли|балакали)|що ми (?:щойно )?обговорювали)$/u;
+const keepTalking=/^(?:(?:а|і|ну|давай) )?(?:розкажи ще|скажи ще|а далі|що далі|що ще|ще трохи|продовжуй|продовжимо|можемо продовжити|мені цікаво|поговорімо ще|давай далі)$/u;
 function classifyMira2(input,intent){
   const text=normalize(input);
   if(intent==='general'&&hardDay.test(text))return 'sadness';
-  if(intent==='general'&&directAI.test(text))return 'persona';
+  if(directAI.test(text))return 'persona';
   return intent;
 }
 
@@ -61,7 +68,7 @@ function classifyMira2(input,intent){
 export function mira2DirectOptions(input,intent){
   const text=normalize(input);
   if(intent==='persona'&&directAI.test(text))
-    return ['Я ШІ-співрозмовниця в цій грі, а не людина за камерою.','Я Міра, віртуальна ШІ-співрозмовниця.'];
+    return [explicitAI];
   if(intent==='goodbye'&&/^(?:на добраніч|добраніч|доброї ночі)(?:,? мір[оа])?$/u.test(text))
     return ['На добраніч.','До зустрічі. Бережи себе сьогодні.','Бажаю тобі спокійного відпочинку.'];
   if(intent==='general'&&/^(?:дякую|спасибі)(?: (?:тобі|дуже|щиро|за розмову|за підтримку|за допомогу))?$/u.test(text))
@@ -78,6 +85,17 @@ export const signedUkrainianDialogue=Object.freeze({
   classify:classifyMira2,
   direct:mira2DirectOptions,
   reuseKey:previewDialogueReuseKey,
+  // Truthful disclosure is a factual response: it must never be displaced
+  // by anti-repetition or an unrelated recorded line. Existing caption and
+  // runtime voice paths use exactly the same authored text.
+  fixed(input){return directAI.test(normalize(input))?{intent:'persona',text:explicitAI}:null;},
+  fallback(intent){return additionalHeroineDialogue[intent]??[];},
+  continuation(input,topic){return keepTalking.test(normalize(input))&&Object.hasOwn(topicPhrase,topic)?topic:null;},
+  followup(input,topic){return this.continuation(input,topic)?additionalHeroineDialogue[topic]??[]:[];},
+  topicRecall(input,topic){return topicRecall.test(normalize(input))&&Object.hasOwn(topicPhrase,topic)?`Ми говорили ${topicPhrase[topic]}. Хочеш продовжити цю тему?`:null;},
+  // For unfamiliar names do not guess a Ukrainian vocative. A nominative
+  // statement acknowledges the exact name and asks a fresh follow-up.
+  meet(name,address){return address?[]:[`Запам’ятала, що тебе звати ${name}. Як минув твій день?`, `Рада знайомству! Твоє ім’я — ${name}. Що хочеться розповісти?`];},
 });
 
 // Historical review imports remain reproducible.

@@ -1,0 +1,37 @@
+{
+  "url": "http://127.0.0.1:35239/ai-companion-game/",
+  "activeHeroine": "mira-2",
+  "testedAt": "2026-12-24T16:02:14.745Z",
+  "device": "iPhone 13",
+  "browser": "140.0.7339.186",
+  "physicalDevice": false,
+  "recognitionFixture": true,
+  "systemSpeechFixture": true,
+  "generatedAudio": false,
+  "noVoice": true,
+  "shortCallPss": {
+    "seconds": 2,
+    "startMiB": 296.685546875,
+    "endMiB": 296.724609375,
+    "peakMiB": 296.724609375,
+    "growthMiB": 0.0390625
+  },
+  "rows": [
+    {
+      "input": "Ти ШІ?",
+      "caption": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою.",
+      "check": "identity",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 296.724609375,
+      "returnedToListen": true
+    }
+  ],
+  "errors": [],
+  "disabledRequests": [],
+  "fatal": null
+}

@@ -1,0 +1,106 @@
+{
+  "url": "https://chorizokink-netizen.github.io/ai-companion-game/?audit=conversation-1224-before",
+  "browser": "140.0.7339.186",
+  "physicalDevice": false,
+  "rows": [
+    {
+      "device": "iPhone 13",
+      "legacy": false,
+      "microphone": {
+        "tracks": 1,
+        "readyState": "live",
+        "synthetic": true
+      },
+      "recognitionFixture": true,
+      "turns": [
+        {
+          "input": "Я втомилася.",
+          "caption": "Схоже, день забрав чимало сил. Можна нічого не вирішувати цієї миті.",
+          "clip": "rich-mira-tired-01",
+          "latencyMs": 1204,
+          "estimatedAudiblePcmMs": 1429,
+          "pcm": 210500,
+          "mouthCropChangedPixels": 408,
+          "videoTime": [
+            0,
+            5
+          ],
+          "expectedAudioMs": 5040,
+          "playedAudioMs": 5039,
+          "truncatedMs": 1,
+          "returnedToListen": true
+        },
+        {
+          "input": "Я дуже рада.",
+          "caption": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+          "clip": "rich-mira-joy-01",
+          "latencyMs": 1278,
+          "estimatedAudiblePcmMs": 1478,
+          "pcm": 173591,
+          "mouthCropChangedPixels": null,
+          "videoTime": [
+            0,
+            4.16
+          ],
+          "expectedAudioMs": 4200,
+          "playedAudioMs": 4209,
+          "truncatedMs": -9,
+          "returnedToListen": true
+        },
+        {
+          "input": "Сьогодні поганий день.",
+          "caption": "Мені шкода, що тобі так сумно. Хочеш побути з цим у розмові?",
+          "clip": "rich-mira-sadness-01",
+          "latencyMs": 1046,
+          "estimatedAudiblePcmMs": 1251,
+          "pcm": 181800,
+          "mouthCropChangedPixels": null,
+          "videoTime": [
+            0,
+            4.32
+          ],
+          "expectedAudioMs": 4360,
+          "playedAudioMs": 4371,
+          "truncatedMs": -11,
+          "returnedToListen": true
+        },
+        {
+          "input": "Як справи?",
+          "caption": "У мене все гаразд, дякую, що питаєш. А в тебе?",
+          "clip": "rich-mira-wellbeing-01",
+          "latencyMs": 1015,
+          "estimatedAudiblePcmMs": 1215,
+          "pcm": 142082,
+          "mouthCropChangedPixels": null,
+          "videoTime": [
+            0,
+            3.56
+          ],
+          "expectedAudioMs": 3600,
+          "playedAudioMs": 3602,
+          "truncatedMs": -2,
+          "returnedToListen": true
+        },
+        {
+          "input": "На добраніч.",
+          "caption": "На добраніч.",
+          "clip": "good-night",
+          "latencyMs": 1024,
+          "estimatedAudiblePcmMs": 1219,
+          "pcm": 46302,
+          "mouthCropChangedPixels": null,
+          "videoTime": [
+            0,
+            1.36
+          ],
+          "expectedAudioMs": 1400,
+          "playedAudioMs": 1411,
+          "truncatedMs": -11,
+          "returnedToListen": true
+        }
+      ],
+      "disabledRequests": 0,
+      "errors": []
+    }
+  ]
+}
