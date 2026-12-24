@@ -1,0 +1,12 @@
+{
+  "url": "https://chorizokink-netizen.github.io/ai-companion-game/",
+  "physical": false,
+  "fileFeed": true,
+  "inputSource": "status/review/voice-life/mira-question.wav",
+  "expectedSample": "Як минула твоя співбесіда?",
+  "recognitionFixture": false,
+  "nativeEvents": [{"event":"end","at":15418,"error":null,"final":null}],
+  "hasAPI": true,
+  "mic": "unavailable",
+  "caption": "Не спиться? Як до тебе звертатися?"
+}

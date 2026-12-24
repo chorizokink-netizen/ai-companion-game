@@ -1,0 +1,14 @@
+{
+  "info": {
+    "inputDevices": 0,
+    "tracks": 0,
+    "error": {
+      "name": "NotFoundError",
+      "message": "Requested device not found"
+    },
+    "recognitionAPIs": true
+  },
+  "micStatus": "starting",
+  "screen": "active",
+  "audio": "idle"
+}

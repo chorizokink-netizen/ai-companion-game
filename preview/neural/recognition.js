@@ -1,5 +1,14 @@
 import {createCallTurnQueue} from '../../src/ai/call-turn-queue.js';
 
+const canonical=text=>text.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+// A delayed recognition final can contain the tail of Mira's own audio.
+// Suppress an exact echo only for a bounded interval after playback; a person
+// may legitimately say the same short greeting or question later in a call.
+export const PREVIEW_ECHO_GRACE_MS=900;
+export function isRecentPreviewEcho(text,lastSpoken,quietUntil,now=performance.now()){
+  return Boolean(text&&lastSpoken&&Number.isFinite(quietUntil)&&now<quietUntil+PREVIEW_ECHO_GRACE_MS&&canonical(text)===canonical(lastSpoken));
+}
+
 export function previewMic({onState,onWords,shouldIgnore,host=window}){
   let current, retry, wanted=false, interruptions=0;
   const clock={now:()=>performance.now(),setTimeout:(fn,ms)=>setTimeout(fn,ms),clearTimeout:id=>clearTimeout(id)};
