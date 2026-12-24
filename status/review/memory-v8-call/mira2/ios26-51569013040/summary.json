@@ -1,0 +1,19 @@
+{
+  "device": "iPhone SE (3rd generation)",
+  "physicalDevice": false,
+  "actualIOSSimulator": true,
+  "measurement": "summed process physical footprint, not Linux PSS",
+  "requestedSeconds": 90,
+  "peakDeltaBytes": null,
+  "endDeltaBytes": null,
+  "startupAbsolutePeakBytes": null,
+  "preAnswerMedianPhysicalBytes": null,
+  "preAnswerSamples": 0,
+  "fullPeakDeltaFromPreAnswerBytes": null,
+  "fps": null,
+  "uiFps": null,
+  "result": null,
+  "ended": null,
+  "error": "Error: No first native 1080 frame",
+  "runIsAcceptance": false
+}

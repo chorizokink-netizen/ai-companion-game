@@ -1,0 +1,1497 @@
+[
+  {
+    "t": 1798110213297.801,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110213980.3572,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110214651.6091,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110215321.591,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110215836.302,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110216487.2908,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110217147.411,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110217670.521,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110218336.907,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110218947.702,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110219564.2458,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110220117.9148,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110220765.394,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110221425.662,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110222062.326,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110222732.2332,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110223338.8018,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110223985.198,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110224647.258,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110225292.0588,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110225897.778,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110226563.0842,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110227359.0632,
+    "physical": 0,
+    "rss": 0,
+    "processes": []
+  },
+  {
+    "t": 1798110228720.6772,
+    "physical": 19847296,
+    "rss": 183418880,
+    "processes": [
+      {
+        "pid": 6068,
+        "physical": 19847296,
+        "rss": 183418880,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110231459.1428,
+    "physical": 19601536,
+    "rss": 182960128,
+    "processes": [
+      {
+        "pid": 6068,
+        "physical": 19601536,
+        "rss": 182960128,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110232184.067,
+    "physical": 19617920,
+    "rss": 182386688,
+    "processes": [
+      {
+        "pid": 6068,
+        "physical": 19617920,
+        "rss": 182386688,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110232853.2,
+    "physical": 19617920,
+    "rss": 182370304,
+    "processes": [
+      {
+        "pid": 6068,
+        "physical": 19617920,
+        "rss": 182370304,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110233362.3062,
+    "physical": 19617920,
+    "rss": 182337536,
+    "processes": [
+      {
+        "pid": 6068,
+        "physical": 19617920,
+        "rss": 182337536,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110236041.4138,
+    "physical": 20142208,
+    "rss": 181321728,
+    "processes": [
+      {
+        "pid": 6068,
+        "physical": 20142208,
+        "rss": 181321728,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110236696.416,
+    "physical": 20076672,
+    "rss": 181207040,
+    "processes": [
+      {
+        "pid": 6068,
+        "physical": 20076672,
+        "rss": 181207040,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110237346.498,
+    "physical": 20256896,
+    "rss": 180895744,
+    "processes": [
+      {
+        "pid": 6068,
+        "physical": 20256896,
+        "rss": 180895744,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110237911.0,
+    "physical": 20617344,
+    "rss": 180240384,
+    "processes": [
+      {
+        "pid": 6068,
+        "physical": 20617344,
+        "rss": 180240384,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110239995.9722,
+    "physical": 61857728,
+    "rss": 569475072,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 10999424,
+        "rss": 119439360,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 18159360,
+        "rss": 157220864,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 13687232,
+        "rss": 131760128,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19011712,
+        "rss": 161054720,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110243893.6992,
+    "physical": 53436224,
+    "rss": 523878400,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 10950272,
+        "rss": 118046720,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 9459328,
+        "rss": 111394816,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 13654464,
+        "rss": 131022848,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19372160,
+        "rss": 163414016,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110245367.9832,
+    "physical": 53256000,
+    "rss": 522649600,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 10950272,
+        "rss": 117555200,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 9295488,
+        "rss": 111050752,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 13654464,
+        "rss": 130629632,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19355776,
+        "rss": 163414016,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110246416.727,
+    "physical": 53288768,
+    "rss": 522665984,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 10966656,
+        "rss": 117571584,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 9295488,
+        "rss": 111034368,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 13654464,
+        "rss": 130613248,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19372160,
+        "rss": 163446784,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110247246.7683,
+    "physical": 53976896,
+    "rss": 520519680,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 10966656,
+        "rss": 117489664,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 9213568,
+        "rss": 110804992,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 14358976,
+        "rss": 129155072,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19437696,
+        "rss": 163069952,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110248059.417,
+    "physical": 56303424,
+    "rss": 511655936,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 11818624,
+        "rss": 115441664,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 10327680,
+        "rss": 108429312,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 14735808,
+        "rss": 125452288,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19421312,
+        "rss": 162332672,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110249742.975,
+    "physical": 56319808,
+    "rss": 505053184,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 11982464,
+        "rss": 111558656,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 10311296,
+        "rss": 107675648,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 14670272,
+        "rss": 124731392,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19355776,
+        "rss": 161087488,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110250456.685,
+    "physical": 56237952,
+    "rss": 502972416,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 11982464,
+        "rss": 111149056,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 10376896,
+        "rss": 106889216,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 14686656,
+        "rss": 124321792,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19191936,
+        "rss": 160612352,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110252495.328,
+    "physical": 56254336,
+    "rss": 495484928,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 11966080,
+        "rss": 109101056,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 10360512,
+        "rss": 104923136,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 14670272,
+        "rss": 122388480,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19257472,
+        "rss": 159072256,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110257362.598,
+    "physical": 56254336,
+    "rss": 495222784,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 11966080,
+        "rss": 109035520,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 10360512,
+        "rss": 104857600,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 14670272,
+        "rss": 122322944,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19257472,
+        "rss": 159006720,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110259574.451,
+    "physical": 56205184,
+    "rss": 494862336,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 11966080,
+        "rss": 108937216,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 10360512,
+        "rss": 104742912,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 14670272,
+        "rss": 122208256,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19208320,
+        "rss": 158973952,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110261084.4958,
+    "physical": 56205184,
+    "rss": 492257280,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 11966080,
+        "rss": 108707840,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 10360512,
+        "rss": 104382464,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 14670272,
+        "rss": 120668160,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19208320,
+        "rss": 158498816,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110262639.019,
+    "physical": 56205184,
+    "rss": 491945984,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 11966080,
+        "rss": 108642304,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 10360512,
+        "rss": 104316928,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 14670272,
+        "rss": 120602624,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19208320,
+        "rss": 158384128,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110263654.4111,
+    "physical": 57155520,
+    "rss": 497549312,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 11966080,
+        "rss": 107626496,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 10524416,
+        "rss": 105889792,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 15358400,
+        "rss": 125894656,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19306624,
+        "rss": 158138368,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110266346.836,
+    "physical": 59203584,
+    "rss": 511836160,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 12359360,
+        "rss": 110100480,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 10622720,
+        "rss": 107642880,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 16865728,
+        "rss": 135643136,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19355776,
+        "rss": 158449664,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110267491.445,
+    "physical": 62988288,
+    "rss": 531791872,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 14931648,
+        "rss": 121765888,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 10688256,
+        "rss": 107462656,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 18012608,
+        "rss": 144719872,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19355776,
+        "rss": 157843456,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110268396.481,
+    "physical": 62611456,
+    "rss": 533692416,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 14702272,
+        "rss": 121749504,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 10688256,
+        "rss": 107446272,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 17897920,
+        "rss": 146669568,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19323008,
+        "rss": 157827072,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110269756.651,
+    "physical": 73408640,
+    "rss": 553385984,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17225536,
+        "rss": 130154496,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11278080,
+        "rss": 106872832,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 25287104,
+        "rss": 163266560,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19617920,
+        "rss": 153092096,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110272931.4822,
+    "physical": 76062848,
+    "rss": 567492608,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17356608,
+        "rss": 135888896,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11294464,
+        "rss": 106840064,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27810240,
+        "rss": 171671552,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19601536,
+        "rss": 153092096,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110274338.902,
+    "physical": 76570752,
+    "rss": 565772288,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17372992,
+        "rss": 135741440,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11425536,
+        "rss": 105971712,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 28056000,
+        "rss": 171425792,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19716224,
+        "rss": 152633344,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110276995.457,
+    "physical": 76439680,
+    "rss": 564428800,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17241920,
+        "rss": 135168000,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11327232,
+        "rss": 105627648,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 28285376,
+        "rss": 171343872,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19585152,
+        "rss": 152289280,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110278477.229,
+    "physical": 76406912,
+    "rss": 564428800,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17209152,
+        "rss": 135151616,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11327232,
+        "rss": 105627648,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 28318144,
+        "rss": 171376640,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19552384,
+        "rss": 152272896,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110279533.278,
+    "physical": 77488256,
+    "rss": 560496640,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17700672,
+        "rss": 132481024,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11327232,
+        "rss": 105234432,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 28891584,
+        "rss": 170639360,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19568768,
+        "rss": 152141824,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110281288.2231,
+    "physical": 76243072,
+    "rss": 553336832,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17700672,
+        "rss": 132202496,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11278080,
+        "rss": 104693760,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27695552,
+        "rss": 164806656,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19568768,
+        "rss": 151633920,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110282752.814,
+    "physical": 76603520,
+    "rss": 542638080,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17782592,
+        "rss": 129138688,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11343616,
+        "rss": 101466112,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27859392,
+        "rss": 161103872,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19617920,
+        "rss": 150929408,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110284702.7842,
+    "physical": 76767360,
+    "rss": 518520832,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17930048,
+        "rss": 121454592,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11392768,
+        "rss": 99909632,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27793856,
+        "rss": 147537920,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19650688,
+        "rss": 149618688,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110288200.157,
+    "physical": 76521600,
+    "rss": 506544128,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17930048,
+        "rss": 118063104,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11310848,
+        "rss": 97845248,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27630016,
+        "rss": 144162816,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19650688,
+        "rss": 146472960,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110296616.582,
+    "physical": 76587136,
+    "rss": 479756288,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17962816,
+        "rss": 112640000,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11294464,
+        "rss": 92438528,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27597248,
+        "rss": 138969088,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19732608,
+        "rss": 135708672,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110306710.445,
+    "physical": 76636288,
+    "rss": 460455936,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17962816,
+        "rss": 109002752,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11294464,
+        "rss": 91750400,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27630016,
+        "rss": 124911616,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19748992,
+        "rss": 134791168,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110310183.866,
+    "physical": 76652672,
+    "rss": 459063296,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17962816,
+        "rss": 109002752,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11294464,
+        "rss": 91750400,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27646400,
+        "rss": 123568128,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19748992,
+        "rss": 134742016,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110311267.895,
+    "physical": 76669056,
+    "rss": 455852032,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17962816,
+        "rss": 107544576,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11294464,
+        "rss": 91750400,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27662784,
+        "rss": 121831424,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19748992,
+        "rss": 134725632,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110312410.076,
+    "physical": 76685440,
+    "rss": 443039744,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17962816,
+        "rss": 105971712,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11294464,
+        "rss": 90390528,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27679168,
+        "rss": 113983488,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19748992,
+        "rss": 132694016,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110313308.4019,
+    "physical": 76669056,
+    "rss": 423444480,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17946432,
+        "rss": 100614144,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11261696,
+        "rss": 85721088,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27711936,
+        "rss": 109592576,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19748992,
+        "rss": 127516672,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110315400.0762,
+    "physical": 76685440,
+    "rss": 420265984,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17946432,
+        "rss": 99909632,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11261696,
+        "rss": 85016576,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27728320,
+        "rss": 108281856,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19748992,
+        "rss": 127057920,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110318192.481,
+    "physical": 76734592,
+    "rss": 416415744,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17946432,
+        "rss": 98959360,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11261696,
+        "rss": 84262912,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27777472,
+        "rss": 107282432,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19748992,
+        "rss": 125911040,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110323423.058,
+    "physical": 76832896,
+    "rss": 395755520,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17946432,
+        "rss": 96600064,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11261696,
+        "rss": 80625664,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27875776,
+        "rss": 94355456,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19748992,
+        "rss": 124174336,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110325780.601,
+    "physical": 76832896,
+    "rss": 395755520,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17946432,
+        "rss": 96600064,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11261696,
+        "rss": 80625664,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27875776,
+        "rss": 94355456,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19748992,
+        "rss": 124174336,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110327280.926,
+    "physical": 77013120,
+    "rss": 396476416,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17946432,
+        "rss": 96600064,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11261696,
+        "rss": 80625664,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 28056000,
+        "rss": 95076352,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19748992,
+        "rss": 124174336,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110329323.693,
+    "physical": 76898432,
+    "rss": 396492800,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17946432,
+        "rss": 96600064,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11261696,
+        "rss": 80625664,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27941312,
+        "rss": 95092736,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19748992,
+        "rss": 124174336,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  },
+  {
+    "t": 1798110330328.491,
+    "physical": 76931200,
+    "rss": 402030592,
+    "processes": [
+      {
+        "pid": 6385,
+        "physical": 17946432,
+        "rss": 96600064,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU"
+      },
+      {
+        "pid": 6384,
+        "physical": 11261696,
+        "rss": 80625664,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking"
+      },
+      {
+        "pid": 6383,
+        "physical": 27974080,
+        "rss": 98762752,
+        "path": "/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent"
+      },
+      {
+        "pid": 6068,
+        "physical": 19748992,
+        "rss": 126042112,
+        "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/BFEC6CD1-A4BD-4344-BE8C-86D2496F2415/data/Containers/Bundle/Application/CAD396A3-B200-414D-8782-6B8AF088F1F0/MiraDiag.app/MiraDiag"
+      }
+    ]
+  }
+]

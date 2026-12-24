@@ -1,0 +1,4 @@
+{"kind":"native_launch","os":"26.4.1","screenWidth":375,"screenHeight":667,"nativeScale":2,"receivedAtMs":1798110230057.4431}
+{"kind":"incoming","stats":{"canvasWidth":0,"recordedStarts":0,"live":0,"time":0,"decodedAudios":0,"clipProgress":{},"transport":"none","preload":null,"h":0,"canvasHeight":0,"displayFrames":0,"w":0,"peak":0,"heap":0,"frames":0,"muxProof":{},"videoSources":0,"slots":0,"audioNonzero":false,"screen":"incoming","mic":false},"wallMs":1798110266799,"receivedAtMs":1798110266808.1689,"viewport":{"width":375,"dpr":2,"height":667}}
+{"wallMs":1798110269811,"kind":"answer","receivedAtMs":1798110269819.874}
+{"stack":"run@user-script:1:80:26","receivedAtMs":1798110329824.4299,"wallMs":1798110329803,"error":"Error: No first native 1080 frame","kind":"error"}
