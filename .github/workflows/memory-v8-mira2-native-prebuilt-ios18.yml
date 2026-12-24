@@ -1,7 +1,7 @@
-name: Mira 2 prebuilt exact video fixture, sequential Apple iOS18.5 native gates
+name: Mira 2 matched handheld on/off iPhone 13 420s diagnostics
 on:
   push:
-    branches: [memory-v8-mira2-native-prebuilt-ios18]
+    branches: [memory-v8-mira2-native-motion-pair]
 permissions:
   contents: read
 env:
@@ -19,7 +19,7 @@ env:
   V8_SOURCE_MOUTH_DIAGNOSTIC: '1'
   V8_PHONEME_DIAGNOSTIC: '1'
   V8_EASED_PHONEME_DIAGNOSTIC: '1'
-  REPORT: status/review/memory-v8-call/mira2-native-prebuilt-ios18
+  REPORT: status/review/memory-v8-call/mira2-native-motion-pair
 jobs:
   prepare:
     runs-on: ubuntu-24.04
@@ -53,7 +53,7 @@ jobs:
   simulator:
     needs: prepare
     runs-on: macos-15
-    timeout-minutes: 65
+    timeout-minutes: 45
     env:
       DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
     steps:
@@ -89,25 +89,30 @@ jobs:
           xcrun swiftc -parse-as-library -target arm64-apple-ios17.0-simulator -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" -framework UIKit -framework WebKit scripts/ios-v8-simulator/MiraDiag.swift -o "$RUNNER_TEMP/MiraDiag.app/MiraDiag"
           codesign --force --sign - "$RUNNER_TEMP/MiraDiag.app"
           xcrun clang -O2 scripts/ios-v8-simulator/footprint.c -o "$RUNNER_TEMP/footprint"
-      - name: Exact SE full 1200 seconds (first in same standard ARM job)
-        id: se
+      - name: iPhone 13 full resolution, handheld motion ON, fresh simulator case
+        id: motion
         continue-on-error: true
         shell: bash
-        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone SE (3rd generation)" 1200 "$REPORT/iphone-se-full"
-      - name: Exact iPhone 13 full 1200 seconds after SE (independent case)
-        id: full13
+        env:
+          V8_DIAG_FLAT: '0'
+        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone 13" 420 "$REPORT/handheld-on"
+      - name: iPhone 13 same fixture, handheld motion OFF, fresh simulator case
+        id: flat
         continue-on-error: true
         shell: bash
-        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone 13" 1200 "$REPORT/iphone13-full"
+        env:
+          V8_DIAG_FLAT: '1'
+        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone 13" 420 "$REPORT/handheld-off"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-prebuilt-ios18
+          name: matched-iphone13-motion
           path: ${{ env.REPORT }}
           if-no-files-found: warn
-      - name: Do not greenlight unless both exact full native gates passed
+      - name: Diagnostic targets only, never production acceptance
         if: always()
         shell: bash
         run: |
-          test "${{ steps.se.outcome }}" = success
-          test "${{ steps.full13.outcome }}" = success
+          echo "420-second matched diagnostic only, never production acceptance"
+          test "${{ steps.motion.outcome }}" = success
+          test "${{ steps.flat.outcome }}" = success

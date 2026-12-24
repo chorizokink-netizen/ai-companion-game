@@ -1,9 +1,19 @@
 """Conservative coverage checks for the native physical-footprint gate."""
 from statistics import median
 
+ROLES={'gpu':'WebKit.GPU','content':'WebKit.WebContent','networking':'WebKit.Networking','app':'/MiraDiag.app/MiraDiag'}
+
+def role_pids(sample, pattern):
+    return [x.get('pid') for x in sample['processes'] if pattern in x['path']]
+
 def attributed(sample):
-    return (any('WebKit.WebContent' in x['path'] for x in sample['processes']) and
-            any('/MiraDiag.app/MiraDiag' in x['path'] for x in sample['processes']))
+    return all(len(role_pids(sample, pattern))==1 and role_pids(sample, pattern)[0] is not None
+               for pattern in ROLES.values())
+
+def role_coverage(samples):
+    return {role:{'sampleCount':sum(len(role_pids(s, pattern))==1 and role_pids(s, pattern)[0] is not None for s in samples),
+                  'distinctProcessCount':len({pid for s in samples for pid in role_pids(s, pattern) if pid is not None})}
+            for role,pattern in ROLES.items()}
 
 def full_call_peak(pre, window, answer_ms, result_ms):
     baseline=median([s['physical'] for s in pre]) if pre else None
@@ -22,5 +32,8 @@ def full_call_peak(pre, window, answer_ms, result_ms):
         reason='sampling gap over 3 seconds'
     elif not all(attributed(s) for s in window):
         reason='full call process attribution missing'
-    return dict(valid=not reason, reason=reason, baselineBytes=baseline, peakBytes=peak,
+    coverage=role_coverage(pre+window)
+    if not reason and any(v['sampleCount']!=len(pre)+len(window) or v['distinctProcessCount']!=1 for v in coverage.values()):
+        reason='process attribution changed during pre-answer or full-call window'
+    return dict(roleCoverage=coverage, valid=not reason, reason=reason, baselineBytes=baseline, peakBytes=peak,
                 peakDeltaBytes=delta, sampleCount=len(window))

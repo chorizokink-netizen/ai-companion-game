@@ -1,5 +1,5 @@
 import argparse, csv, json, os, pathlib, shutil, subprocess, time, sys, statistics, platform
-from peak_gate import full_call_peak
+from peak_gate import full_call_peak, attributed
 
 p=argparse.ArgumentParser()
 p.add_argument('--udid',required=True);p.add_argument('--app',required=True);p.add_argument('--footprint',required=True)
@@ -58,14 +58,14 @@ finally:
  initial_time=active.get('receivedAtMs') if active else None
  result_time=result.get('receivedAtMs') if result else None
  active_samples=[s for s in samples if initial_time is not None and s['t']>=initial_time and (result_time is None or s['t']<=result_time)]
- valid_samples=[s for s in active_samples if any('WebKit.WebContent' in x['path'] for x in s['processes']) and any('/MiraDiag.app/MiraDiag' in x['path'] for x in s['processes'])]
+ valid_samples=[s for s in active_samples if attributed(s)]
  valid_memory=bool(active_samples and len(active_samples)==len(valid_samples) and (active_samples[0]['t']-initial_time<2000))
  if not valid_memory and not error:error='Could not attribute continuous app and simulator WebContent physical footprints'
  delta=(max(s['physical'] for s in active_samples)-active_samples[0]['physical']) if valid_memory else None
  enddelta=(active_samples[-1]['physical']-active_samples[0]['physical']) if valid_memory else None
  startup=[s for s in samples if incoming and active and incoming['receivedAtMs']<=s['t']<=active['receivedAtMs']]
  answer=next((x for x in rows if x['kind']=='answer'),None)
- pre=[s for s in startup if answer and s['t']<answer['receivedAtMs'] and any('WebKit.WebContent' in x['path'] for x in s['processes']) and any('/MiraDiag.app/MiraDiag' in x['path'] for x in s['processes'])]
+ pre=[s for s in startup if answer and s['t']<answer['receivedAtMs']]
  full_window=[s for s in samples if answer and s['t']>=answer['receivedAtMs'] and (result_time is None or s['t']<=result_time)]
  full=full_call_peak(pre,full_window,answer.get('receivedAtMs') if answer else None,result_time)
  initial_pre=full['baselineBytes'];full_delta=full['peakDeltaBytes']
@@ -79,7 +79,7 @@ finally:
  fps=result['frameCallbacks']/result['elapsed'] if result else None
  ui=result['uiCallbacks']/result['elapsed'] if result else None
  native_launch=next((x for x in rows if x['kind']=='native_launch'),None)
- summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,hostArchitecture=platform.machine(),nativeLaunch=native_launch,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fullCallCoverage=full,fps=fps,uiFps=ui,peakActivePaths=peak_paths,finalActivePaths=final_paths,requestedHandheld='off' if os.environ.get('V8_DIAG_FLAT')=='1' else 'on',wrongTierPaths=wrong_paths,result=result,ended=ended,error=error,runIsAcceptance=a.seconds==1200)
+ summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,hostArchitecture=platform.machine(),nativeLaunch=native_launch,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fullCallCoverage=full,fps=fps,uiFps=ui,peakActivePaths=peak_paths,finalActivePaths=final_paths,requestedHandheld='off' if os.environ.get('V8_DIAG_FLAT')=='1' else 'on',wrongTierPaths=wrong_paths,result=result,ended=ended,error=error,fullDurationDiagnostic=a.seconds==1200,runIsAcceptance=False,diagnosticOnly=True)
  (out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary),flush=True)
  if error:sys.exit(1)
  if result['elapsed']<a.seconds or result['turns']<(100 if a.seconds==1200 else max(2,a.seconds//12-3)):sys.exit(2)
