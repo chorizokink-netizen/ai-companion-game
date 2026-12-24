@@ -1,0 +1,129 @@
+{
+  "run_id": 51656497252,
+  "head": "65d4db083ee5b9b411505558e6bfbbf4e1cbb148",
+  "verified_archive_sha256": "471e7d26b68c02990e65c7889c86a7ba158dbd3b5d9d759e11405a5ab5204429",
+  "cases": [
+    {
+      "mode": "bare-loop",
+      "device": "iPhone 13",
+      "runtime": "iOS 18.5 arm64 simulator",
+      "elapsed_s": 420.093,
+      "fps": 28.372288993151514,
+      "worst_fps": {
+        "start": 0,
+        "end": 10,
+        "fps": 24.2
+      },
+      "ui_fps": 59.477306215528465,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "turns": 0,
+      "recorded_starts": 1,
+      "audio_pcm_proven": false,
+      "baseline_MB": 49.949504,
+      "observed_full_peak_delta_lower_bound_MB": 79.47968,
+      "peak_absolute_MB": 129.429184,
+      "active_peak_MB": 61.86656,
+      "active_end_MB": 35.193472,
+      "peak_gpu_MB": 73.555136,
+      "peak_time_after_active_s": 362.6010791015625,
+      "full_coverage": {
+        "gpu": {
+          "sampleCount": 600,
+          "distinctProcessCount": 1
+        },
+        "content": {
+          "sampleCount": 600,
+          "distinctProcessCount": 1
+        },
+        "networking": {
+          "sampleCount": 600,
+          "distinctProcessCount": 1
+        },
+        "app": {
+          "sampleCount": 600,
+          "distinctProcessCount": 1
+        }
+      },
+      "full_samples": 593,
+      "sampling_gaps": [
+        {
+          "after_active_s": 13.084,
+          "duration_s": 3.661
+        }
+      ],
+      "max_slots": 1,
+      "max_video": 1,
+      "max_http_paths": 1,
+      "max_blobs": 0,
+      "end_sources": 0,
+      "end_slots": 0,
+      "end_paths": 0,
+      "error": "Invalid pre-answer or full-call footprint coverage: sampling gap over 3 seconds",
+      "acceptance": false
+    },
+    {
+      "mode": "bare-switch",
+      "device": "iPhone 13",
+      "runtime": "iOS 18.5 arm64 simulator",
+      "elapsed_s": 420.053,
+      "fps": 25.10635562655189,
+      "worst_fps": {
+        "start": 50.168,
+        "end": 60.204,
+        "fps": 7.772020725388601
+      },
+      "ui_fps": 59.28061458911137,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "turns": 35,
+      "recorded_starts": 2,
+      "audio_pcm_proven": false,
+      "baseline_MB": 49.490752,
+      "observed_full_peak_delta_lower_bound_MB": 302.042176,
+      "peak_absolute_MB": 351.532928,
+      "active_peak_MB": 261.868032,
+      "active_end_MB": 24.05216,
+      "peak_gpu_MB": 297.903488,
+      "peak_time_after_active_s": 43.68605590820312,
+      "full_coverage": {
+        "gpu": {
+          "sampleCount": 624,
+          "distinctProcessCount": 1
+        },
+        "content": {
+          "sampleCount": 624,
+          "distinctProcessCount": 1
+        },
+        "networking": {
+          "sampleCount": 624,
+          "distinctProcessCount": 1
+        },
+        "app": {
+          "sampleCount": 624,
+          "distinctProcessCount": 1
+        }
+      },
+      "full_samples": 616,
+      "sampling_gaps": [
+        {
+          "after_active_s": 1.829,
+          "duration_s": 3.765
+        }
+      ],
+      "max_slots": 1,
+      "max_video": 1,
+      "max_http_paths": 1,
+      "max_blobs": 0,
+      "end_sources": 0,
+      "end_slots": 0,
+      "end_paths": 0,
+      "error": "Invalid pre-answer or full-call footprint coverage: sampling gap over 3 seconds",
+      "acceptance": false
+    }
+  ]
+}
