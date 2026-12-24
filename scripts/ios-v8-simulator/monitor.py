@@ -1,0 +1,85 @@
+import argparse, csv, json, os, pathlib, shutil, subprocess, time, sys, statistics
+
+p=argparse.ArgumentParser()
+p.add_argument('--udid',required=True);p.add_argument('--app',required=True);p.add_argument('--footprint',required=True)
+p.add_argument('--device',required=True);p.add_argument('--out',required=True);p.add_argument('--seconds',type=int,default=90)
+a=p.parse_args();out=pathlib.Path(a.out);out.mkdir(parents=True,exist_ok=True)
+bundle='design.lppl.miradiag'
+def run(*cmd): return subprocess.check_output(cmd,text=True,stderr=subprocess.STDOUT,timeout=60).strip()
+run('xcrun','simctl','install',a.udid,a.app)
+container=pathlib.Path(run('xcrun','simctl','get_app_container',a.udid,bundle,'data'))
+probe=container/'Documents'/'probe.jsonl'
+launch_log=(out/'simctl-launch.log').open('w');launch_proc=subprocess.Popen(['xcrun','simctl','launch',a.udid,bundle,'http://127.0.0.1:8765/','night' if 'SE' in a.device else 'day',str(a.seconds)],stdout=launch_log,stderr=subprocess.STDOUT)
+print('SIMULATOR',a.device,a.udid,'LAUNCH_ASYNC',flush=True)
+samples=[];rows=[];screens=[];active=None;incoming=None;result=None;ended=None;error=None
+deadline=time.monotonic()+a.seconds+240
+try:
+ while time.monotonic()<deadline:
+  now=time.time()*1000; processes=[]
+  try:
+   for line in run(a.footprint).splitlines():
+    pid,physical,rss,path=line.split('\t',3);processes.append(dict(pid=int(pid),physical=int(physical),rss=int(rss),path=path))
+  except Exception as e: error='Footprint sampler: '+str(e);break
+  samples.append(dict(t=now,physical=sum(x['physical'] for x in processes),rss=sum(x['rss'] for x in processes),processes=processes))
+  if probe.exists():
+   rows=[]
+   for line in probe.read_text().splitlines():
+    try: rows.append(json.loads(line))
+    except ValueError: pass
+   for r in rows:
+    if r['kind']=='error':error=r.get('error','Unknown harness error')
+    if r['kind']=='incoming':incoming=r
+    if r['kind']=='active' and active is None:
+     active=r
+     screens.append(subprocess.Popen(['xcrun','simctl','io',a.udid,'screenshot',str(out/'active.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
+    if r['kind']=='result' and result is None:
+     result=r
+     screens.append(subprocess.Popen(['xcrun','simctl','io',a.udid,'screenshot',str(out/'end.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
+    if r['kind']=='ended':ended=r
+  if launch_proc.poll() not in (None,0) and not rows:error='simctl launch exited with code '+str(launch_proc.returncode)
+  if error or ended:break
+  time.sleep(0.5)
+finally:
+ if launch_proc.poll() is None:launch_proc.terminate()
+ launch_log.close()
+ if probe.exists():shutil.copyfile(probe,out/'probe.jsonl')
+ for proc in screens:
+  try:proc.wait(timeout=10)
+  except subprocess.TimeoutExpired:proc.terminate()
+ (out/'native-memory.json').write_text(json.dumps(samples,indent=2))
+ with (out/'memory.csv').open('w',newline='') as f:
+  w=csv.writer(f);w.writerow(['unix_ms','physical_footprint_bytes','RSS_bytes','content_process_count'])
+  for s in samples:w.writerow([s['t'],s['physical'],s['rss'],sum('WebKit.WebContent' in x['path'] for x in s['processes'])])
+ if not error and not (result and ended and active and incoming): error='Incomplete simulator test'
+ # Physical footprint is explicitly distinct from Linux proportional set size (PSS).
+ initial_time=active.get('receivedAtMs') if active else None
+ result_time=result.get('receivedAtMs') if result else None
+ active_samples=[s for s in samples if initial_time is not None and s['t']>=initial_time and (result_time is None or s['t']<=result_time)]
+ valid_samples=[s for s in active_samples if any('WebKit.WebContent' in x['path'] for x in s['processes']) and any('/MiraDiag.app/MiraDiag' in x['path'] for x in s['processes'])]
+ valid_memory=bool(active_samples and len(active_samples)==len(valid_samples) and (active_samples[0]['t']-initial_time<2000))
+ if not valid_memory and not error:error='Could not attribute continuous app and simulator WebContent physical footprints'
+ delta=(max(s['physical'] for s in active_samples)-active_samples[0]['physical']) if valid_memory else None
+ enddelta=(active_samples[-1]['physical']-active_samples[0]['physical']) if valid_memory else None
+ startup=[s for s in samples if incoming and active and incoming['receivedAtMs']<=s['t']<=active['receivedAtMs']]
+ answer=next((x for x in rows if x['kind']=='answer'),None)
+ pre=[s for s in startup if answer and s['t']<answer['receivedAtMs'] and any('WebKit.WebContent' in x['path'] for x in s['processes']) and any('/MiraDiag.app/MiraDiag' in x['path'] for x in s['processes'])]
+ initial_pre=statistics.median(s['physical'] for s in pre) if len(pre)>=2 else None
+ full_window=[s for s in samples if answer and s['t']>=answer['receivedAtMs'] and (result_time is None or s['t']<=result_time)]
+ pre_peak=max((s['physical'] for s in full_window),default=None)
+ full_delta=pre_peak-initial_pre if pre_peak is not None and initial_pre is not None else None
+ fps=result['frameCallbacks']/result['elapsed'] if result else None
+ ui=result['uiCallbacks']/result['elapsed'] if result else None
+ summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fps=fps,uiFps=ui,result=result,ended=ended,error=error,runIsAcceptance=False)
+ (out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary),flush=True)
+ if error:sys.exit(1)
+ if result['elapsed']<a.seconds or result['turns']<max(2,a.seconds//12-3):sys.exit(2)
+ if result['maxSlots']!=1 or result['maxVideo']!=1 or result['maxBlob']!=0:sys.exit(3)
+ if ended['stats']['videoSources']!=0 or ended['stats']['slots']!=0:sys.exit(4)
+ intro='say-intro-night.mp4' if 'SE' in a.device else 'say-intro-day.mp4'
+ if result['recordedStarts']<2 or result.get('decodedAudios',-1)!=0:sys.exit(5)
+ if result.get('clipProgress',{}).get(intro,0)<3.0 or result.get('clipProgress',{}).get('say-rich-mira-joy-01.mp4',0)<4.05:sys.exit(5)
+ for name in (intro,'say-rich-mira-joy-01.mp4'):
+  q=result.get('muxProof',{}).get(name,{})
+  if not(q.get('unmuted') and (q.get('trackCount',0)>0 or q.get('hasAudio') or q.get('decodedBytes',0)>0)):sys.exit(5)
+ # Keep target evidence explicit; a 90-second simulator diagnostic is never acceptance.
+ if fps<(24 if 'SE' in a.device else 29.5) or delta>30000000 or enddelta>30000000:sys.exit(6)
