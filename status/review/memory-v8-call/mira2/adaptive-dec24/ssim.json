@@ -1,0 +1,66 @@
+[
+  {
+    "file": "say-intro-day.mp4",
+    "ssim": 0.971349
+  },
+  {
+    "file": "say-intro-night.mp4",
+    "ssim": 0.981865
+  },
+  {
+    "file": "say-rich-mira-joy-01.mp4",
+    "ssim": 0.970404
+  },
+  {
+    "file": "state-empathy.mp4",
+    "ssim": 0.974297
+  },
+  {
+    "file": "state-hello.mp4",
+    "ssim": 0.971772
+  },
+  {
+    "file": "state-listen.mp4",
+    "ssim": 0.970467
+  },
+  {
+    "file": "state-night-listen.mp4",
+    "ssim": 0.981103
+  },
+  {
+    "file": "state-night-smile.mp4",
+    "ssim": 0.983181
+  },
+  {
+    "file": "state-no.mp4",
+    "ssim": 0.970524
+  },
+  {
+    "file": "state-nod.mp4",
+    "ssim": 0.973815
+  },
+  {
+    "file": "state-quiet-laugh.mp4",
+    "ssim": 0.973903
+  },
+  {
+    "file": "state-side-glance.mp4",
+    "ssim": 0.974125
+  },
+  {
+    "file": "state-smile.mp4",
+    "ssim": 0.975306
+  },
+  {
+    "file": "state-surprise.mp4",
+    "ssim": 0.974576
+  },
+  {
+    "file": "state-think.mp4",
+    "ssim": 0.972171
+  },
+  {
+    "file": "state-yawn.mp4",
+    "ssim": 0.974072
+  }
+]
