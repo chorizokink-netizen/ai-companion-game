@@ -1,0 +1,45 @@
+name: Mira 2 SE native loop without extra CSS handheld transform
+on:
+  push:
+    branches: [memory-v8-mira2-native-flat-control]
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-24.04
+    container:
+      image: node:24-trixie
+      options: --shm-size=1g
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [loop]
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      V8_NATIVE_DIRECT: '1'
+      V8_SOAK_SECONDS: '90'
+      V8_CONTROL_MODE: ${{ matrix.mode }}
+      REPORT: status/review/memory-v8-call/mira2-se-control-${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: |
+          npx playwright install --with-deps webkit
+          apt-get install -y --no-install-recommends gstreamer1.0-libav gstreamer1.0-gl
+      - run: node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
+      - name: 90 seconds of isolated loop or source switches, diagnostic only
+        run: node scripts/review-memory-v8-native-flat-control.mjs "$RUNNER_TEMP/native" "iPhone SE" "$REPORT" after
+      - run: node scripts/plot-memory-v8-call.mjs "$REPORT"
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-se-flat-control-${{ matrix.mode }}
+          path: ${{ env.REPORT }}
+          if-no-files-found: warn
