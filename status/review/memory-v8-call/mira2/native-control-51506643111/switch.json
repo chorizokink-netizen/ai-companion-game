@@ -1,0 +1,643 @@
+{
+  "networkFailures": [],
+  "cgroupMemoryEvents": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+  "device": "iPhone SE",
+  "arm": "after",
+  "physicalDevice": false,
+  "browser": "26.0",
+  "fixture": "Authentic original 25fps Mira 2 V8 silent states; direct native HTTP, no JS frame decoder, no video Blob or cache. Synthetic voice callbacks; not production.",
+  "seconds": 90,
+  "control": "switch",
+  "acceptanceRun": false,
+  "limit": 30000000,
+  "turns": 8,
+  "useWasm": false,
+  "nativeDirect": true,
+  "sourceFps": 25,
+  "displayFrames": 5563,
+  "peakActivePaths": 1,
+  "startup": [
+    {
+      "t": 0,
+      "bytes": 334776320,
+      "processes": [
+        {
+          "pid": 4281,
+          "name": "MiniBrowser",
+          "bytes": 81070080
+        },
+        {
+          "pid": 4297,
+          "name": "WPENetworkProce",
+          "bytes": 40043520
+        },
+        {
+          "pid": 4298,
+          "name": "WPEWebProcess",
+          "bytes": 213662720
+        }
+      ],
+      "shm": {
+        "usedBytes": 0,
+        "capacityBytes": 1073741824
+      },
+      "screen": "incoming",
+      "portrait": "mira-2",
+      "w": 0,
+      "h": 0,
+      "time": 0,
+      "frames": 0,
+      "displayFrames": 1,
+      "preload": null,
+      "canvasWidth": 0,
+      "canvasHeight": 0,
+      "heap": 0,
+      "transport": "none",
+      "slots": 0,
+      "live": 0,
+      "peak": 0,
+      "videoSources": 0,
+      "mic": false
+    },
+    {
+      "t": 0.24958020799999986,
+      "bytes": 476347392,
+      "processes": [
+        {
+          "pid": 4281,
+          "name": "MiniBrowser",
+          "bytes": 84682752
+        },
+        {
+          "pid": 4297,
+          "name": "WPENetworkProce",
+          "bytes": 40841216
+        },
+        {
+          "pid": 4298,
+          "name": "WPEWebProcess",
+          "bytes": 350823424
+        }
+      ],
+      "shm": {
+        "usedBytes": 225280,
+        "capacityBytes": 1073741824
+      }
+    },
+    {
+      "t": 0.499576462,
+      "bytes": 605249536,
+      "processes": [
+        {
+          "pid": 4281,
+          "name": "MiniBrowser",
+          "bytes": 84829184
+        },
+        {
+          "pid": 4297,
+          "name": "WPENetworkProce",
+          "bytes": 49269760
+        },
+        {
+          "pid": 4298,
+          "name": "WPEWebProcess",
+          "bytes": 471150592
+        }
+      ],
+      "shm": {
+        "usedBytes": 225280,
+        "capacityBytes": 1073741824
+      }
+    },
+    {
+      "t": 0.749693726,
+      "bytes": 691179520,
+      "processes": [
+        {
+          "pid": 4281,
+          "name": "MiniBrowser",
+          "bytes": 84272128
+        },
+        {
+          "pid": 4297,
+          "name": "WPENetworkProce",
+          "bytes": 40643584
+        },
+        {
+          "pid": 4298,
+          "name": "WPEWebProcess",
+          "bytes": 566263808
+        }
+      ],
+      "shm": {
+        "usedBytes": 225280,
+        "capacityBytes": 1073741824
+      }
+    },
+    {
+      "t": 0.999756218,
+      "bytes": 698068992,
+      "processes": [
+        {
+          "pid": 4281,
+          "name": "MiniBrowser",
+          "bytes": 84218880
+        },
+        {
+          "pid": 4297,
+          "name": "WPENetworkProce",
+          "bytes": 40639488
+        },
+        {
+          "pid": 4298,
+          "name": "WPEWebProcess",
+          "bytes": 573210624
+        }
+      ],
+      "shm": {
+        "usedBytes": 225280,
+        "capacityBytes": 1073741824
+      }
+    }
+  ],
+  "mediaEventsServer": [
+    {
+      "t": 1798085493099,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085493123,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085497026,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": "bytes=1753-",
+      "activePaths": 1
+    },
+    {
+      "t": 1798085497032,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085497354,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085497357,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085498170,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085498177,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085502010,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": "bytes=1753-",
+      "activePaths": 1
+    },
+    {
+      "t": 1798085502028,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085509399,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085509404,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085510245,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085510253,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085514097,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": "bytes=1753-",
+      "activePaths": 1
+    },
+    {
+      "t": 1798085514103,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085521355,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085521358,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085522219,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085522233,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085526055,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": "bytes=1753-",
+      "activePaths": 1
+    },
+    {
+      "t": 1798085526063,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085533402,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085533404,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085534233,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085534237,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085538066,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": "bytes=1753-",
+      "activePaths": 1
+    },
+    {
+      "t": 1798085538073,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085545371,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085545375,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085546204,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085546208,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085550051,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": "bytes=1753-",
+      "activePaths": 1
+    },
+    {
+      "t": 1798085550058,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085557448,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085557451,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085558287,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085558293,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085562074,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": "bytes=1753-",
+      "activePaths": 1
+    },
+    {
+      "t": 1798085562080,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085569365,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085569367,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085570219,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085570223,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085574026,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": "bytes=1753-",
+      "activePaths": 1
+    },
+    {
+      "t": 1798085574030,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085581398,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085581401,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4",
+      "activePaths": 0
+    },
+    {
+      "t": 1798085582221,
+      "event": "start",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "range": null,
+      "activePaths": 1
+    },
+    {
+      "t": 1798085582228,
+      "event": "close",
+      "name": "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4",
+      "activePaths": 0
+    }
+  ],
+  "peakDeltaBytes": 78236672,
+  "renderedFrames": 2201,
+  "maxLiveUrls": 0,
+  "maxVideo": 1,
+  "maxSlots": 1,
+  "transports": [
+    "url"
+  ],
+  "observed": [
+    "night-listen",
+    "night-smile"
+  ],
+  "hits": {
+    "/media-v8-1080/neural-packs/v8/mira-2/state-night-listen.mp4": 26,
+    "/media-v8-1080/neural-packs/v8/mira-2/state-night-smile.mp4": 16
+  },
+  "appErrors": [],
+  "crash": false,
+  "failure": null,
+  "memoryDeltaBytes": 58399744,
+  "sampleCount": 262,
+  "steadyPeak": {
+    "t": 76.52894494,
+    "bytes": 796204032,
+    "processes": [
+      {
+        "pid": 4281,
+        "name": "MiniBrowser",
+        "bytes": 84555776
+      },
+      {
+        "pid": 4297,
+        "name": "WPENetworkProce",
+        "bytes": 49520640
+      },
+      {
+        "pid": 4298,
+        "name": "WPEWebProcess",
+        "bytes": 662127616
+      }
+    ],
+    "shm": {
+      "usedBytes": 225280,
+      "capacityBytes": 1073741824
+    },
+    "screen": "active",
+    "portrait": "mira-2",
+    "clip": "night-listen",
+    "audio": "idle",
+    "w": 1080,
+    "h": 1920,
+    "time": 0.177767551,
+    "frames": 1874,
+    "displayFrames": 4757,
+    "preload": "metadata",
+    "canvasWidth": 0,
+    "canvasHeight": 0,
+    "heap": 0,
+    "transport": "url",
+    "slots": 1,
+    "live": 0,
+    "peak": 0,
+    "videoSources": 1,
+    "mic": true
+  },
+  "steadyStart": {
+    "t": 0,
+    "bytes": 717967360,
+    "processes": [
+      {
+        "pid": 4281,
+        "name": "MiniBrowser",
+        "bytes": 95065088
+      },
+      {
+        "pid": 4297,
+        "name": "WPENetworkProce",
+        "bytes": 40639488
+      },
+      {
+        "pid": 4298,
+        "name": "WPEWebProcess",
+        "bytes": 582262784
+      }
+    ],
+    "shm": {
+      "usedBytes": 225280,
+      "capacityBytes": 1073741824
+    },
+    "screen": "active",
+    "portrait": "mira-2",
+    "clip": "night-listen",
+    "audio": "idle",
+    "w": 1080,
+    "h": 1920,
+    "time": 0.647398034,
+    "frames": 4,
+    "displayFrames": 28,
+    "preload": "metadata",
+    "canvasWidth": 0,
+    "canvasHeight": 0,
+    "heap": 0,
+    "transport": "url",
+    "slots": 1,
+    "live": 0,
+    "peak": 0,
+    "videoSources": 1,
+    "mic": true
+  },
+  "steadyEnd": {
+    "t": 90.026606714,
+    "bytes": 776367104,
+    "processes": [
+      {
+        "pid": 4281,
+        "name": "MiniBrowser",
+        "bytes": 84510720
+      },
+      {
+        "pid": 4297,
+        "name": "WPENetworkProce",
+        "bytes": 41033728
+      },
+      {
+        "pid": 4298,
+        "name": "WPEWebProcess",
+        "bytes": 650822656
+      }
+    ],
+    "shm": {
+      "usedBytes": 225280,
+      "capacityBytes": 1073741824
+    },
+    "screen": "active",
+    "portrait": "mira-2",
+    "clip": "night-listen",
+    "audio": "idle",
+    "w": 1080,
+    "h": 1920,
+    "time": 1.682814411,
+    "frames": 2205,
+    "displayFrames": 5591,
+    "preload": "metadata",
+    "canvasWidth": 0,
+    "canvasHeight": 0,
+    "heap": 0,
+    "transport": "url",
+    "slots": 1,
+    "live": 0,
+    "peak": 0,
+    "videoSources": 1,
+    "mic": true
+  }
+}
