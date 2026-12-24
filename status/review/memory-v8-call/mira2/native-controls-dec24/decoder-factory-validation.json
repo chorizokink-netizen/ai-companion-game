@@ -1,0 +1,66 @@
+[
+  {
+    "arm": "native-decoder-iphone13/openh264/bare-loop",
+    "selectedFactories": {
+      "avdec_h264": 0,
+      "openh264dec": 1
+    },
+    "rawFactoryLog": "0:00:00.131500606  4639 0x7fb63c0013a0 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n"
+  },
+  {
+    "arm": "native-decoder-iphone13/openh264/preview-switch",
+    "selectedFactories": {
+      "avdec_h264": 0,
+      "openh264dec": 9
+    },
+    "rawFactoryLog": "0:00:00.466158175  4733 0x7f7c10001980 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:00:01.605754612  4733 0x7f7c10000b70 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:00:05.996962746  4733 0x7f7c10001980 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:00:10.847135444  4733 0x7f7c10001920 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:00:16.271151341  4733 0x7f7c10001f00 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:00:22.912279044  4733 0x7f7c10001920 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:00:23.938728488  4733 0x7f7c10001f00 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:00:46.970307482  4733 0x7f7c10001920 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:00:47.973495751  4733 0x7f7c10001f00 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n"
+  },
+  {
+    "arm": "native-decoder-iphone13/default/bare-loop",
+    "selectedFactories": {
+      "avdec_h264": 1,
+      "openh264dec": 0
+    },
+    "rawFactoryLog": "0:00:00.199267832  4393 0x7f9d940013a0 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n"
+  },
+  {
+    "arm": "native-decoder-iphone13/default/preview-switch",
+    "selectedFactories": {
+      "avdec_h264": 9,
+      "openh264dec": 0
+    },
+    "rawFactoryLog": "0:00:00.764739809  4489 0x7f5cfc001920 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:02.287497533  4489 0x7f5cfc000b70 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:05.648138545  4489 0x7f5cfc001920 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:17.827317964  4489 0x7f5cfc000b70 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:18.766196494  4489 0x7f5cfc001920 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:41.910000032  4489 0x7f5cfc000b70 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:42.831573933  4489 0x7f5cfc001920 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:53.753970494  4489 0x7f5cfc001660 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:59.106299466  4489 0x7f5cfc002d20 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n"
+  },
+  {
+    "arm": "native-decoder-iphone-se/openh264/bare-loop",
+    "selectedFactories": {
+      "avdec_h264": 0,
+      "openh264dec": 1
+    },
+    "rawFactoryLog": "0:00:00.073394859  4642 0x7f3a200013a0 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n"
+  },
+  {
+    "arm": "native-decoder-iphone-se/openh264/preview-switch",
+    "selectedFactories": {
+      "avdec_h264": 0,
+      "openh264dec": 9
+    },
+    "rawFactoryLog": "0:00:00.207151733  4741 0x7fdbfc001c40 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:00:03.811100138  4741 0x7fdbfc001920 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:00:07.415071081  4741 0x7fdbfc001980 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:00:12.069537119  4741 0x7fdbfc001c40 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:00:17.015350107  4741 0x7fdbfc0021c0 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:00:24.167881601  4741 0x7fdbfc001c40 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:00:25.045596615  4741 0x7fdbfc0021c0 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:01:00.172076626  4741 0x7fdbfc001c40 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n0:01:01.045495794  4741 0x7fdbfc0021c0 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"openh264dec\"\n"
+  },
+  {
+    "arm": "native-decoder-iphone-se/default/bare-loop",
+    "selectedFactories": {
+      "avdec_h264": 1,
+      "openh264dec": 0
+    },
+    "rawFactoryLog": "0:00:00.124811045  4392 0x7fc84c0013a0 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n"
+  },
+  {
+    "arm": "native-decoder-iphone-se/default/preview-switch",
+    "selectedFactories": {
+      "avdec_h264": 8,
+      "openh264dec": 0
+    },
+    "rawFactoryLog": "0:00:00.461645223  4494 0x7f9cf4001980 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:04.128727868  4494 0x7f9cf4000b70 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:08.281619065  4494 0x7f9cf4001c40 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:13.142174599  4494 0x7f9cf4002720 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:20.427490508  4494 0x7f9cf4001c40 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:21.283607852  4494 0x7f9cf4002720 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:56.457828136  4494 0x7f9cf4001c40 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n0:00:57.288226360  4494 0x7f9cf4002720 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element \"avdec_h264\"\n"
+  }
+]

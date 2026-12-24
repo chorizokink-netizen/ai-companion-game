@@ -1,0 +1,97 @@
+{
+  "device": "iPhone SE",
+  "probeAudio": false,
+  "peakDeltaBytes": 238088192,
+  "memoryDeltaBytes": 225374208,
+  "renderedFrames": 1766,
+  "recordedStarts": 2,
+  "clipProgress": {
+    "say-intro-night.mp4": 3.166666,
+    "state-night-listen.mp4": 8.7,
+    "say-rich-mira-joy-01.mp4": 4.166666,
+    "state-night-smile.mp4": 0.7
+  },
+  "dialogueEvidence": [
+    {
+      "t": 473.00000000000006,
+      "intent": "greeting",
+      "text": "Не спиться? Як до тебе звертатися?",
+      "exact": true,
+      "clip": "intro-night",
+      "night": true
+    },
+    {
+      "t": 8143.000000000001,
+      "intent": "joy",
+      "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+      "exact": true,
+      "clip": "rich-mira-joy-01",
+      "night": true
+    },
+    {
+      "t": 20124,
+      "intent": "joke",
+      "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 32169.000000000004,
+      "intent": "joy",
+      "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 44065,
+      "intent": "joke",
+      "text": "Мій уявний будильник звучить як дуже оптимістична порада, яку щоранку відхиляють.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 56186,
+      "intent": "joy",
+      "text": "Чудово!",
+      "exact": false,
+      "clip": null,
+      "night": true
+    }
+  ],
+  "maxSlots": 1,
+  "maxVideo": 1,
+  "maxLiveUrls": 0,
+  "peakActivePaths": 1,
+  "failure": "AssertionError [ERR_ASSERTION]: Final PSS growth exceeds 30 MB",
+  "turns": 5,
+  "crash": false,
+  "muxAudioProof": {
+    "say-intro-night.mp4": {
+      "callbacks": 96,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 0,
+      "nonzero": false
+    },
+    "say-rich-mira-joy-01.mp4": {
+      "callbacks": 126,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 0,
+      "nonzero": false
+    }
+  },
+  "actualElapsed": 60.081428325999994,
+  "nativeFPS": 29.393442353229986,
+  "acceptanceRun": false,
+  "candidate": "9ffe21d3e458f06d1efaaeac8e6df5709ac2785a",
+  "run": 51563101015,
+  "startupDeltaBytes": 376551424
+}
