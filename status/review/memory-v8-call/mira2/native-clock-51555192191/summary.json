@@ -1,0 +1,49 @@
+[
+  {
+    "device": "iPhone 13",
+    "elapsed": 60.07,
+    "peak_MB": 188.74,
+    "end_MB": -70.39,
+    "fps_timebase_planned": 29.18,
+    "fps_actual_elapsed": 29.15,
+    "ui_rAF": 60.8,
+    "turns": 5,
+    "max_video": 1,
+    "max_clip_slots": 1,
+    "max_live_blob": 0,
+    "max_concurrent_media_paths": 1,
+    "startup_pss_MB": 618.44,
+    "recorded_starts": 1,
+    "clipProgress": {
+      "state-listen.mp4": 8.733333,
+      "say-rich-mira-joy-01.mp4": 4.166666,
+      "state-smile.mp4": 0.7,
+      "state-empathy.mp4": 0.7
+    },
+    "crash": false,
+    "failure": "AssertionError [ERR_ASSERTION]: Native presentation below near-real-time 30fps (day) or night profile source cadence"
+  },
+  {
+    "device": "iPhone SE",
+    "elapsed": 60.02,
+    "peak_MB": 90.66,
+    "end_MB": 81.49,
+    "fps_timebase_planned": 29.0,
+    "fps_actual_elapsed": 28.99,
+    "ui_rAF": 61.73,
+    "turns": 5,
+    "max_video": 1,
+    "max_clip_slots": 1,
+    "max_live_blob": 0,
+    "max_concurrent_media_paths": 1,
+    "startup_pss_MB": 429.47,
+    "recorded_starts": 1,
+    "clipProgress": {
+      "state-night-listen.mp4": 5.766666,
+      "say-rich-mira-joy-01.mp4": 4.166666,
+      "state-night-smile.mp4": 0.7
+    },
+    "crash": false,
+    "failure": "AssertionError [ERR_ASSERTION]: Exact recorded greeting did not show full speech at native presentation"
+  }
+]
