@@ -1,0 +1,67 @@
+name: Mira 2 exact eased phoneme pairs, strict native smoke and 20-minute readiness
+on:
+  push:
+    branches: [memory-v8-mira2-eased-gate]
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    container:
+      image: node:24-trixie
+      options: --shm-size=1g
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: 'iPhone 13'
+            label: iphone13
+          - device: 'iPhone SE'
+            label: iphone-se
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      V8_NATIVE_DIRECT: '1'
+      V8_MUX_EXACT_AUDIO: '1'
+      V8_SOURCE_MOUTH_DIAGNOSTIC: '1'
+      V8_PHONEME_DIAGNOSTIC: '1'
+      V8_EASED_PHONEME_DIAGNOSTIC: '1'
+      V8_RELEASE_BOUNDARY: '0'
+      V8_SMOKE_PEAK_GATE: '1'
+      DEVICE: ${{ matrix.device }}
+      REPORT: status/review/memory-v8-call/mira2-eased-gate-${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: node --test preview/neural/single-clip-lease.test.mjs src/ai/neural-single-player.test.mjs preview/neural/direct-native-lease.test.mjs preview/neural/native-recorded-pair.test.mjs preview/neural/native-reaction-policy.test.mjs preview/neural/abort-compat.test.mjs preview/neural/recorded-voice-tail.test.mjs preview/neural/recognition-echo.test.mjs preview/neural/mira-2-voiced-dialogue.test.mjs
+      - run: |
+          npx playwright install --with-deps webkit
+          apt-get install -y --no-install-recommends gstreamer1.0-libav gstreamer1.0-gl ffmpeg
+      - run: |
+          node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
+          mkdir -p "$REPORT"
+          cp "$RUNNER_TEMP/native/mux-proof.json" "$REPORT/"
+      - name: 60 second strict native readiness and only if green 1200 second 100-turn gate
+        shell: bash
+        run: |
+          rc=0
+          folder="$REPORT/smoke"
+          V8_SOAK_SECONDS=60 V8_MUX_AUDIO_PROBE=0 node scripts/review-memory-v8-main146.mjs "$RUNNER_TEMP/native" "$DEVICE" "$folder" after || rc=1
+          node scripts/plot-memory-v8-call.mjs "$folder" || true
+          if [ "$rc" = 0 ]; then
+            folder="$REPORT/full"
+            V8_SOAK_SECONDS=1200 V8_MUX_AUDIO_PROBE=0 node scripts/review-memory-v8-main146.mjs "$RUNNER_TEMP/native" "$DEVICE" "$folder" after || rc=1
+            node scripts/plot-memory-v8-call.mjs "$folder" || true
+          fi
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eased-gate-${{ matrix.label }}
+          path: ${{ env.REPORT }}
+          if-no-files-found: warn

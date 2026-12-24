@@ -42,8 +42,9 @@ function pss(){
    const status=readFileSync('/proc/'+pid+'/status','utf8');
    const name=/^Name:\s*(\S+)/m.exec(status)?.[1];
    if(!/^(?:MiniBrowser|WPEWebProcess|WPENetworkProce|WPEWPEService|WebKitWebProces|WebKitNetworkPr)$/.test(name))continue;
-   const bytes=Number(/^Pss:\s*(\d+) kB/m.exec(readFileSync('/proc/'+pid+'/smaps_rollup','utf8'))?.[1])*1024;
-   if(Number.isFinite(bytes))rows.push({pid:Number(pid),name,bytes});
+   const rollup=readFileSync('/proc/'+pid+'/smaps_rollup','utf8');
+   const metrics={};for(const key of ['Pss','Pss_Anon','Pss_File','Pss_Shmem','Private_Clean','Private_Dirty','Shared_Clean','Shared_Dirty','Rss','Anonymous']){const match=new RegExp('^'+key+':\\s*(\\d+) kB','m').exec(rollup);metrics[key]=match?Number(match[1])*1024:null;}
+   const bytes=metrics.Pss;if(Number.isFinite(bytes))rows.push({pid:Number(pid),name,bytes,metrics});
   }catch{}
  }
  assert(rows.some(p=>/WebProces/.test(p.name)),'Missing WebKit web-process PSS; cannot prove the gate');
@@ -165,7 +166,7 @@ try{
  end={t:(performance.now()-epoch)/1000,...pss(),...await stats()};samples.push(end);renderedFrames=end.frames;displayFrames=end.displayFrames-displayStart;recordedStarts=end.recordedStarts;
  if(take)await take(seconds);
  assert(observed.has(listen)&&observed.size>=2,'No real listening-to-reaction transitions at 1080');
- assert(turns>=Math.max(2,Math.floor(seconds/12)-3),'The call did not exercise enough turns');
+ assert(turns>=(seconds===1200?100:Math.max(2,Math.floor(seconds/12)-3)),'The call did not exercise enough turns');
  assert.equal(appErrors.length,0,appErrors.join('\n'));
  assert([...hits.keys()].every(p=>p.includes('/mira-2/')),'Disabled portrait video request');
  await page.screenshot({path:join(out,arm+'-end-viewport.png'),scale:'device'});
@@ -181,7 +182,7 @@ try{
  assert(displayFrames>=seconds*30,'UI animation callbacks below 30/s');
  // 30fps derivatives are newly sampled analytic frames; count native presentation callbacks, not rAF.
  assert(recordedStarts>=1&&end.decodedAudios===0,'Mux native path did not present a recording or allocated separate decoded audio');
- assert(renderedFrames-framesStart>=seconds*(deviceName==='iPhone 13'?29.5:24),'Native presentation below near-real-time 30fps (day) or night profile source cadence');
+ assert(renderedFrames-framesStart>=end.t*(deviceName==='iPhone 13'?29.5:24),'Native presentation below near-real-time 30fps (day) or night profile source cadence');
  const intro=deviceName==='iPhone SE'?'say-intro-night.mp4':'say-intro-day.mp4';
  assert((end.clipProgress?.[intro]??0)>=3.0,'Exact recorded greeting did not show full speech at native presentation');
  assert((end.clipProgress?.['say-rich-mira-joy-01.mp4']??0)>=4.05,'Rich recorded reply froze or did not present through end');
@@ -198,7 +199,7 @@ finally{
  let cgroupMemoryEvents;
  try{cgroupMemoryEvents=readFileSync('/sys/fs/cgroup/memory.events','utf8').trim();}catch{}
  const report={decoder,networkFailures,cgroupMemoryEvents,device:deviceName,arm,physicalDevice:false,browser:browser.version(),fixture:'Diagnostic packet-copy mux of exact existing 30fps video and AAC, immutable source hashes, one native video/audio clock. Optional analyzer arm explicitly labeled; no separate audio buffer decode from app. Not production approval.',
-  seconds,releaseBoundary:process.env.V8_RELEASE_BOUNDARY==='1',releaseBoundaryEvidence:end?.releaseBoundaries??samples.at(-1)?.releaseBoundaries,acceptanceRun:seconds===1200,limit:30_000_000,turns,useWasm,nativeDirect,sourceFps:30,probeAudio,muxAudioProof:end?.muxProof??samples.at(-1)?.muxProof,probeError:end?.probeError??samples.at(-1)?.probeError,dialogueEvidence:end?.dialogueEvidence??samples.at(-1)?.dialogueEvidence,displayFrames,recordedStarts,clipProgress:end?.clipProgress??samples.at(-1)?.clipProgress,peakActivePaths,startup,mediaEventsServer,peakDeltaBytes:samples.length?Math.max(...samples.map(s=>s.bytes))-samples[0].bytes:null,renderedFrames:renderedFrames-framesStart,maxLiveUrls,maxVideo,maxSlots,transports:[...transports],observed:[...observed],hits:Object.fromEntries(hits),appErrors,crash,failure,
+  seconds,releaseBoundary:process.env.V8_RELEASE_BOUNDARY==='1',releaseBoundaryEvidence:end?.releaseBoundaries??samples.at(-1)?.releaseBoundaries,easedDiagnostic:process.env.V8_EASED_PHONEME_DIAGNOSTIC==='1',acceptanceRun:seconds===1200,limit:30_000_000,turns,useWasm,nativeDirect,sourceFps:30,probeAudio,muxAudioProof:end?.muxProof??samples.at(-1)?.muxProof,probeError:end?.probeError??samples.at(-1)?.probeError,dialogueEvidence:end?.dialogueEvidence??samples.at(-1)?.dialogueEvidence,displayFrames,recordedStarts,clipProgress:end?.clipProgress??samples.at(-1)?.clipProgress,peakActivePaths,startup,mediaEventsServer,peakDeltaBytes:samples.length?Math.max(...samples.map(s=>s.bytes))-samples[0].bytes:null,renderedFrames:renderedFrames-framesStart,maxLiveUrls,maxVideo,maxSlots,transports:[...transports],observed:[...observed],hits:Object.fromEntries(hits),appErrors,crash,failure,
   memoryDeltaBytes:end?samples.at(-1).bytes-samples[0].bytes:null,samples};
  await writeFile(join(out,arm+'.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({...report,samples:undefined}));
