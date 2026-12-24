@@ -1,0 +1,5 @@
+# Rejected diagnostic oral-cavity alternative, Mira 2
+
+The existing same-Mira V3 matched donor video was used for actual mouth-interior pixel transfer only, into the separate V8-derived 1080×1920/30fps analytic clips. No newly generated audio; original AAC files were byte identical, and original V8 state media was unchanged. Proof records source/output SHA-256, frame counts (94/96/126), presentation durations (3.133/3.2/4.2s), transferred frame counts (43/32/43), and local decoded comparison. The renderer is provided as a reproducibility receipt; it depends on original diagnostic V8 assets and exact verified V3 donors.
+
+Visual review of every comparison sheet: opening has reduced vertical stretched-teeth artifact, but enamel appears as a flat/blurred horizontal strip; lip and oral articulation are not independently phoneme-verified. **Not production-approved**; no variant video is staged for Pages. Existing original and initial diagnostic media are not overwritten. The three variants remain local for further reproducibility only. The previous diagnostic 30fps media's actual presentation test failed, independently of this rejected quality experiment.

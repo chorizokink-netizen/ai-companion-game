@@ -1,0 +1,1329 @@
+[
+  {
+    "id": "intro-day",
+    "frames": 94,
+    "output": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920,
+          "r_frame_rate": "30/1",
+          "duration": "3.133333",
+          "nb_frames": "94"
+        }
+      ],
+      "format": {
+        "duration": "3.133333"
+      }
+    },
+    "audio": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "3.120000",
+          "nb_frames": "147"
+        }
+      ],
+      "format": {
+        "duration": "3.120000"
+      }
+    },
+    "outputSha256": "6805b6294d0f9258b9d70d9841349d9aa01b8556922a21bfa578890b8cfecdc3",
+    "outputAudioSha256": "c3d91df25b066eb7e114293f3febad1efc2bfda748dbcfe93696a763a31e221e",
+    "priorSha256": "b48073c4f064dc90905827179594183b98a707434b8f50ae7cd10cd24afc775e",
+    "donorSourceSha256": "c347bfb8966f8899284a8bafeb24685ea3ded72a9b3af85b94410416253c38af",
+    "donorFramesUsable": 48,
+    "transferredFrames": 43,
+    "enamelCandidateFrames": 30,
+    "maxChangedPixels": 4461,
+    "transferReceipts": [
+      {
+        "frame": 8,
+        "donorFrame": 7,
+        "jaw": 18.11536582125351,
+        "donorDark": 165,
+        "donorEnamelCandidate": 2,
+        "changedPixels": 2646,
+        "blendPixels": 2686,
+        "gain": 0.8301886792452831
+      },
+      {
+        "frame": 12,
+        "donorFrame": 10,
+        "jaw": 18.865849923430325,
+        "donorDark": 144,
+        "donorEnamelCandidate": 10,
+        "changedPixels": 2978,
+        "blendPixels": 3010,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 13,
+        "donorFrame": 11,
+        "jaw": 19.036753445635533,
+        "donorDark": 162,
+        "donorEnamelCandidate": 22,
+        "changedPixels": 3003,
+        "blendPixels": 3046,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 14,
+        "donorFrame": 12,
+        "jaw": 19.344379785604904,
+        "donorDark": 151,
+        "donorEnamelCandidate": 9,
+        "changedPixels": 3040,
+        "blendPixels": 3086,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 15,
+        "donorFrame": 12,
+        "jaw": 17.342285342675538,
+        "donorDark": 151,
+        "donorEnamelCandidate": 9,
+        "changedPixels": 2753,
+        "blendPixels": 2815,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 16,
+        "donorFrame": 13,
+        "jaw": 15.043958127923812,
+        "donorDark": 191,
+        "donorEnamelCandidate": 15,
+        "changedPixels": 2256,
+        "blendPixels": 2393,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 17,
+        "donorFrame": 14,
+        "jaw": 14.424222590502568,
+        "donorDark": 184,
+        "donorEnamelCandidate": 3,
+        "changedPixels": 1900,
+        "blendPixels": 2243,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 21,
+        "donorFrame": 18,
+        "jaw": 13.651887809687638,
+        "donorDark": 212,
+        "donorEnamelCandidate": 36,
+        "changedPixels": 851,
+        "blendPixels": 1825,
+        "gain": 0.8301886792452831
+      },
+      {
+        "frame": 22,
+        "donorFrame": 18,
+        "jaw": 15.81461075331977,
+        "donorDark": 212,
+        "donorEnamelCandidate": 36,
+        "changedPixels": 2504,
+        "blendPixels": 2578,
+        "gain": 0.8301886792452831
+      },
+      {
+        "frame": 23,
+        "donorFrame": 19,
+        "jaw": 18.785904186508365,
+        "donorDark": 243,
+        "donorEnamelCandidate": 33,
+        "changedPixels": 2962,
+        "blendPixels": 3006,
+        "gain": 0.8301886792452831
+      },
+      {
+        "frame": 24,
+        "donorFrame": 20,
+        "jaw": 23.843902746019435,
+        "donorDark": 465,
+        "donorEnamelCandidate": 37,
+        "changedPixels": 3608,
+        "blendPixels": 3652,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 25,
+        "donorFrame": 21,
+        "jaw": 28.104351535239548,
+        "donorDark": 519,
+        "donorEnamelCandidate": 23,
+        "changedPixels": 4148,
+        "blendPixels": 4186,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 26,
+        "donorFrame": 22,
+        "jaw": 30.318813764361188,
+        "donorDark": 555,
+        "donorEnamelCandidate": 36,
+        "changedPixels": 4403,
+        "blendPixels": 4436,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 27,
+        "donorFrame": 22,
+        "jaw": 30.84618683001532,
+        "donorDark": 555,
+        "donorEnamelCandidate": 36,
+        "changedPixels": 4461,
+        "blendPixels": 4499,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 28,
+        "donorFrame": 23,
+        "jaw": 29.074486983154678,
+        "donorDark": 520,
+        "donorEnamelCandidate": 64,
+        "changedPixels": 4245,
+        "blendPixels": 4294,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 29,
+        "donorFrame": 24,
+        "jaw": 25.066378848587835,
+        "donorDark": 435,
+        "donorEnamelCandidate": 100,
+        "changedPixels": 3753,
+        "blendPixels": 3793,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 30,
+        "donorFrame": 25,
+        "jaw": 21.204704944513214,
+        "donorDark": 260,
+        "donorEnamelCandidate": 173,
+        "changedPixels": 3244,
+        "blendPixels": 3284,
+        "gain": 0.8516129032258064
+      },
+      {
+        "frame": 31,
+        "donorFrame": 26,
+        "jaw": 19.32476620025593,
+        "donorDark": 240,
+        "donorEnamelCandidate": 171,
+        "changedPixels": 3015,
+        "blendPixels": 3054,
+        "gain": 0.8516129032258064
+      },
+      {
+        "frame": 32,
+        "donorFrame": 27,
+        "jaw": 19.632392540225304,
+        "donorDark": 220,
+        "donorEnamelCandidate": 111,
+        "changedPixels": 3039,
+        "blendPixels": 3091,
+        "gain": 0.8516129032258064
+      },
+      {
+        "frame": 33,
+        "donorFrame": 28,
+        "jaw": 19.632392540225307,
+        "donorDark": 231,
+        "donorEnamelCandidate": 166,
+        "changedPixels": 3056,
+        "blendPixels": 3094,
+        "gain": 0.8516129032258064
+      },
+      {
+        "frame": 34,
+        "donorFrame": 28,
+        "jaw": 19.358946904696978,
+        "donorDark": 231,
+        "donorEnamelCandidate": 166,
+        "changedPixels": 3022,
+        "blendPixels": 3064,
+        "gain": 0.8516129032258064
+      },
+      {
+        "frame": 35,
+        "donorFrame": 29,
+        "jaw": 19.224651940114818,
+        "donorDark": 356,
+        "donorEnamelCandidate": 157,
+        "changedPixels": 2992,
+        "blendPixels": 3035,
+        "gain": 0.8507895584917842
+      },
+      {
+        "frame": 36,
+        "donorFrame": 30,
+        "jaw": 17.86956302838323,
+        "donorDark": 180,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2747,
+        "blendPixels": 2820,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 37,
+        "donorFrame": 31,
+        "jaw": 20.319180179991196,
+        "donorDark": 292,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 3124,
+        "blendPixels": 3177,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 38,
+        "donorFrame": 32,
+        "jaw": 19.578598250435302,
+        "donorDark": 171,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2890,
+        "blendPixels": 2982,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 39,
+        "donorFrame": 32,
+        "jaw": 21.170524240072172,
+        "donorDark": 171,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 3088,
+        "blendPixels": 3172,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 40,
+        "donorFrame": 33,
+        "jaw": 22.585008845720854,
+        "donorDark": 192,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 3407,
+        "blendPixels": 3452,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 41,
+        "donorFrame": 34,
+        "jaw": 19.66900109784837,
+        "donorDark": 197,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 3035,
+        "blendPixels": 3106,
+        "gain": 0.8453410182516831
+      },
+      {
+        "frame": 60,
+        "donorFrame": 50,
+        "jaw": 17.64991168264491,
+        "donorDark": 270,
+        "donorEnamelCandidate": 113,
+        "changedPixels": 2757,
+        "blendPixels": 2795,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 61,
+        "donorFrame": 51,
+        "jaw": 14.608201836273768,
+        "donorDark": 230,
+        "donorEnamelCandidate": 111,
+        "changedPixels": 2186,
+        "blendPixels": 2293,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 73,
+        "donorFrame": 61,
+        "jaw": 15.325250931772537,
+        "donorDark": 162,
+        "donorEnamelCandidate": 46,
+        "changedPixels": 2383,
+        "blendPixels": 2452,
+        "gain": 0.8516129032258064
+      },
+      {
+        "frame": 74,
+        "donorFrame": 62,
+        "jaw": 17.094054696623246,
+        "donorDark": 290,
+        "donorEnamelCandidate": 12,
+        "changedPixels": 2712,
+        "blendPixels": 2775,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 75,
+        "donorFrame": 62,
+        "jaw": 22.254499989511007,
+        "donorDark": 290,
+        "donorEnamelCandidate": 12,
+        "changedPixels": 3408,
+        "blendPixels": 3444,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 76,
+        "donorFrame": 63,
+        "jaw": 27.432876712328767,
+        "donorDark": 378,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 3994,
+        "blendPixels": 4069,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 77,
+        "donorFrame": 64,
+        "jaw": 27.829223744292246,
+        "donorDark": 431,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 4003,
+        "blendPixels": 4103,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 78,
+        "donorFrame": 65,
+        "jaw": 29.810958904109587,
+        "donorDark": 564,
+        "donorEnamelCandidate": 9,
+        "changedPixels": 4317,
+        "blendPixels": 4362,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 79,
+        "donorFrame": 66,
+        "jaw": 29.72550714300699,
+        "donorDark": 501,
+        "donorEnamelCandidate": 21,
+        "changedPixels": 4313,
+        "blendPixels": 4335,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 80,
+        "donorFrame": 67,
+        "jaw": 25.160700944709056,
+        "donorDark": 253,
+        "donorEnamelCandidate": 8,
+        "changedPixels": 3735,
+        "blendPixels": 3768,
+        "gain": 0.8301886792452831
+      },
+      {
+        "frame": 83,
+        "donorFrame": 69,
+        "jaw": 14.42011258190161,
+        "donorDark": 194,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 1687,
+        "blendPixels": 2037,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 84,
+        "donorFrame": 70,
+        "jaw": 18.841189871824465,
+        "donorDark": 233,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2910,
+        "blendPixels": 2976,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 85,
+        "donorFrame": 71,
+        "jaw": 18.841189871824465,
+        "donorDark": 233,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2910,
+        "blendPixels": 2976,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 86,
+        "donorFrame": 72,
+        "jaw": 16.316673449551413,
+        "donorDark": 211,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2514,
+        "blendPixels": 2615,
+        "gain": 0.8301886792452831
+      },
+      {
+        "frame": 87,
+        "donorFrame": 72,
+        "jaw": 13.713915123035939,
+        "donorDark": 211,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 875,
+        "blendPixels": 1835,
+        "gain": 0.8301886792452831
+      }
+    ],
+    "note": "Only actual dark oral cavity and near-neutral bright donor pixels from registered same matched V3 frame, blended inside modeled V8 inner aperture. Heuristic segmentation; independent phoneme validation not available."
+  },
+  {
+    "id": "intro-night",
+    "frames": 96,
+    "output": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920,
+          "r_frame_rate": "30/1",
+          "duration": "3.200000",
+          "nb_frames": "96"
+        }
+      ],
+      "format": {
+        "duration": "3.200000"
+      }
+    },
+    "audio": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "3.200000",
+          "nb_frames": "150"
+        }
+      ],
+      "format": {
+        "duration": "3.200000"
+      }
+    },
+    "outputSha256": "9ad38905d4cf5e1db9732d4045ae2a92360551ca712a7f2eeac8d53b3e0b2952",
+    "outputAudioSha256": "0adadcdd33cb2ca89095bef6ccccbdba1ab1ee4328846dfb4b42f2cbc078f779",
+    "priorSha256": "5b6d150355adab3090fde843f25933a1872cc75ead96a1a4d045034cc9c9b61f",
+    "donorSourceSha256": "bf919c1e2fbfcaea2664ee9c197aa54440840086fa0394a7677e422102f80945",
+    "donorFramesUsable": 36,
+    "transferredFrames": 32,
+    "enamelCandidateFrames": 17,
+    "maxChangedPixels": 4395,
+    "transferReceipts": [
+      {
+        "frame": 22,
+        "donorFrame": 18,
+        "jaw": 18.334768525064025,
+        "donorDark": 233,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2779,
+        "blendPixels": 2833,
+        "gain": 0.5897435897435898
+      },
+      {
+        "frame": 23,
+        "donorFrame": 19,
+        "jaw": 17.318552712191924,
+        "donorDark": 301,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2685,
+        "blendPixels": 2789,
+        "gain": 0.5897435897435898
+      },
+      {
+        "frame": 24,
+        "donorFrame": 20,
+        "jaw": 29.455507799613564,
+        "donorDark": 519,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 4269,
+        "blendPixels": 4345,
+        "gain": 0.5935483870967742
+      },
+      {
+        "frame": 25,
+        "donorFrame": 21,
+        "jaw": 30.74258463326893,
+        "donorDark": 585,
+        "donorEnamelCandidate": 8,
+        "changedPixels": 4395,
+        "blendPixels": 4463,
+        "gain": 0.5935483870967742
+      },
+      {
+        "frame": 26,
+        "donorFrame": 22,
+        "jaw": 24.601134831990194,
+        "donorDark": 496,
+        "donorEnamelCandidate": 8,
+        "changedPixels": 3689,
+        "blendPixels": 3752,
+        "gain": 0.5935483870967742
+      },
+      {
+        "frame": 27,
+        "donorFrame": 22,
+        "jaw": 24.875129600829453,
+        "donorDark": 496,
+        "donorEnamelCandidate": 8,
+        "changedPixels": 3739,
+        "blendPixels": 3791,
+        "gain": 0.5935483870967742
+      },
+      {
+        "frame": 28,
+        "donorFrame": 23,
+        "jaw": 26.772371773724817,
+        "donorDark": 503,
+        "donorEnamelCandidate": 13,
+        "changedPixels": 3917,
+        "blendPixels": 3979,
+        "gain": 0.5903225806451613
+      },
+      {
+        "frame": 29,
+        "donorFrame": 24,
+        "jaw": 22.800352200072272,
+        "donorDark": 456,
+        "donorEnamelCandidate": 13,
+        "changedPixels": 3433,
+        "blendPixels": 3475,
+        "gain": 0.5897435897435898
+      },
+      {
+        "frame": 30,
+        "donorFrame": 25,
+        "jaw": 18.70210613129743,
+        "donorDark": 372,
+        "donorEnamelCandidate": 96,
+        "changedPixels": 2912,
+        "blendPixels": 2986,
+        "gain": 0.5935483870967742
+      },
+      {
+        "frame": 31,
+        "donorFrame": 26,
+        "jaw": 18.018379282718325,
+        "donorDark": 362,
+        "donorEnamelCandidate": 94,
+        "changedPixels": 2827,
+        "blendPixels": 2884,
+        "gain": 0.5897435897435898
+      },
+      {
+        "frame": 32,
+        "donorFrame": 27,
+        "jaw": 17.337944452299045,
+        "donorDark": 378,
+        "donorEnamelCandidate": 25,
+        "changedPixels": 2706,
+        "blendPixels": 2794,
+        "gain": 0.5897435897435898
+      },
+      {
+        "frame": 33,
+        "donorFrame": 28,
+        "jaw": 17.680219378858578,
+        "donorDark": 342,
+        "donorEnamelCandidate": 12,
+        "changedPixels": 2756,
+        "blendPixels": 2839,
+        "gain": 0.5897435897435898
+      },
+      {
+        "frame": 34,
+        "donorFrame": 28,
+        "jaw": 18.062923794712294,
+        "donorDark": 342,
+        "donorEnamelCandidate": 12,
+        "changedPixels": 2806,
+        "blendPixels": 2875,
+        "gain": 0.5897435897435898
+      },
+      {
+        "frame": 35,
+        "donorFrame": 29,
+        "jaw": 17.952064109210312,
+        "donorDark": 380,
+        "donorEnamelCandidate": 56,
+        "changedPixels": 2798,
+        "blendPixels": 2872,
+        "gain": 0.5897435897435898
+      },
+      {
+        "frame": 36,
+        "donorFrame": 30,
+        "jaw": 19.7119180922758,
+        "donorDark": 366,
+        "donorEnamelCandidate": 122,
+        "changedPixels": 3043,
+        "blendPixels": 3107,
+        "gain": 0.5897435897435898
+      },
+      {
+        "frame": 37,
+        "donorFrame": 31,
+        "jaw": 19.238568735567185,
+        "donorDark": 350,
+        "donorEnamelCandidate": 122,
+        "changedPixels": 2988,
+        "blendPixels": 3046,
+        "gain": 0.5897435897435898
+      },
+      {
+        "frame": 38,
+        "donorFrame": 32,
+        "jaw": 18.535450146880947,
+        "donorDark": 349,
+        "donorEnamelCandidate": 97,
+        "changedPixels": 2855,
+        "blendPixels": 2932,
+        "gain": 0.5859872611464968
+      },
+      {
+        "frame": 39,
+        "donorFrame": 32,
+        "jaw": 21.537264244309352,
+        "donorDark": 349,
+        "donorEnamelCandidate": 97,
+        "changedPixels": 3240,
+        "blendPixels": 3331,
+        "gain": 0.5859872611464968
+      },
+      {
+        "frame": 40,
+        "donorFrame": 33,
+        "jaw": 26.189718648381163,
+        "donorDark": 323,
+        "donorEnamelCandidate": 2,
+        "changedPixels": 3848,
+        "blendPixels": 3939,
+        "gain": 0.5859872611464968
+      },
+      {
+        "frame": 41,
+        "donorFrame": 34,
+        "jaw": 29.114903231380687,
+        "donorDark": 347,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 4200,
+        "blendPixels": 4269,
+        "gain": 0.5828025477707006
+      },
+      {
+        "frame": 42,
+        "donorFrame": 35,
+        "jaw": 30.276666666666664,
+        "donorDark": 361,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 4304,
+        "blendPixels": 4392,
+        "gain": 0.5796178343949044
+      },
+      {
+        "frame": 43,
+        "donorFrame": 36,
+        "jaw": 30.879444444444445,
+        "donorDark": 474,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 4326,
+        "blendPixels": 4422,
+        "gain": 0.5870967741935483
+      },
+      {
+        "frame": 44,
+        "donorFrame": 37,
+        "jaw": 29.553333333333335,
+        "donorDark": 293,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 4202,
+        "blendPixels": 4304,
+        "gain": 0.5903225806451613
+      },
+      {
+        "frame": 49,
+        "donorFrame": 41,
+        "jaw": 19.373668096203104,
+        "donorDark": 211,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2945,
+        "blendPixels": 3039,
+        "gain": 0.5935483870967742
+      },
+      {
+        "frame": 50,
+        "donorFrame": 42,
+        "jaw": 26.638095417628893,
+        "donorDark": 295,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 3893,
+        "blendPixels": 3963,
+        "gain": 0.5903225806451613
+      },
+      {
+        "frame": 51,
+        "donorFrame": 42,
+        "jaw": 20.16825463028419,
+        "donorDark": 295,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 3084,
+        "blendPixels": 3175,
+        "gain": 0.5935483870967742
+      },
+      {
+        "frame": 53,
+        "donorFrame": 44,
+        "jaw": 15.100626089825166,
+        "donorDark": 177,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 1955,
+        "blendPixels": 2381,
+        "gain": 0.5822784810126582
+      },
+      {
+        "frame": 56,
+        "donorFrame": 47,
+        "jaw": 17.391361829806645,
+        "donorDark": 180,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2651,
+        "blendPixels": 2808,
+        "gain": 0.5822784810126582
+      },
+      {
+        "frame": 57,
+        "donorFrame": 48,
+        "jaw": 18.592892454875354,
+        "donorDark": 165,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2849,
+        "blendPixels": 2959,
+        "gain": 0.5891770733269306
+      },
+      {
+        "frame": 58,
+        "donorFrame": 48,
+        "jaw": 15.607910991721258,
+        "donorDark": 165,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2270,
+        "blendPixels": 2529,
+        "gain": 0.5891770733269306
+      },
+      {
+        "frame": 59,
+        "donorFrame": 49,
+        "jaw": 14.123103664954371,
+        "donorDark": 158,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 1504,
+        "blendPixels": 2127,
+        "gain": 0.5897435897435898
+      },
+      {
+        "frame": 69,
+        "donorFrame": 58,
+        "jaw": 14.730639285545976,
+        "donorDark": 143,
+        "donorEnamelCandidate": 44,
+        "changedPixels": 2136,
+        "blendPixels": 2350,
+        "gain": 0.609271523178808
+      }
+    ],
+    "note": "Only actual dark oral cavity and near-neutral bright donor pixels from registered same matched V3 frame, blended inside modeled V8 inner aperture. Heuristic segmentation; independent phoneme validation not available."
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "frames": 126,
+    "output": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920,
+          "r_frame_rate": "30/1",
+          "duration": "4.200000",
+          "nb_frames": "126"
+        }
+      ],
+      "format": {
+        "duration": "4.200000"
+      }
+    },
+    "audio": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "4.200000",
+          "nb_frames": "197"
+        }
+      ],
+      "format": {
+        "duration": "4.200000"
+      }
+    },
+    "outputSha256": "8cdaee27e9a625e1213e2c9c441c05beee717e7fd78c33bea5b25fce4e2cfb00",
+    "outputAudioSha256": "4341f315f30142c1684544963f679ee2882973e5ee67cc4bf022b1b380969d0f",
+    "priorSha256": "bf878e52c2b0505f7fdbba69f9ba9ac25fb2e34067083778928a89bad9028bd7",
+    "donorSourceSha256": "062c794a227f04f8bc2d3805ea57403bab766bee59d3105d7aec84f560af8644",
+    "donorFramesUsable": 45,
+    "transferredFrames": 43,
+    "enamelCandidateFrames": 22,
+    "maxChangedPixels": 4314,
+    "transferReceipts": [
+      {
+        "frame": 5,
+        "donorFrame": 4,
+        "jaw": 22.699887434192306,
+        "donorDark": 353,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 3290,
+        "blendPixels": 3369,
+        "gain": 0.8148148148148148
+      },
+      {
+        "frame": 6,
+        "donorFrame": 5,
+        "jaw": 20.245667082294272,
+        "donorDark": 355,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 3071,
+        "blendPixels": 3145,
+        "gain": 0.8301886792452831
+      },
+      {
+        "frame": 7,
+        "donorFrame": 6,
+        "jaw": 16.650367137711285,
+        "donorDark": 280,
+        "donorEnamelCandidate": 27,
+        "changedPixels": 2624,
+        "blendPixels": 2678,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 14,
+        "donorFrame": 12,
+        "jaw": 21.433549459684137,
+        "donorDark": 571,
+        "donorEnamelCandidate": 30,
+        "changedPixels": 3315,
+        "blendPixels": 3334,
+        "gain": 0.8301886792452831
+      },
+      {
+        "frame": 15,
+        "donorFrame": 12,
+        "jaw": 27.69745635910225,
+        "donorDark": 571,
+        "donorEnamelCandidate": 30,
+        "changedPixels": 4089,
+        "blendPixels": 4111,
+        "gain": 0.8301886792452831
+      },
+      {
+        "frame": 16,
+        "donorFrame": 13,
+        "jaw": 27.66653366583542,
+        "donorDark": 603,
+        "donorEnamelCandidate": 38,
+        "changedPixels": 4093,
+        "blendPixels": 4120,
+        "gain": 0.8301886792452831
+      },
+      {
+        "frame": 17,
+        "donorFrame": 14,
+        "jaw": 25.844875658077044,
+        "donorDark": 590,
+        "donorEnamelCandidate": 38,
+        "changedPixels": 3864,
+        "blendPixels": 3892,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 18,
+        "donorFrame": 15,
+        "jaw": 21.2203761429759,
+        "donorDark": 659,
+        "donorEnamelCandidate": 31,
+        "changedPixels": 3273,
+        "blendPixels": 3313,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 19,
+        "donorFrame": 16,
+        "jaw": 24.397146023829315,
+        "donorDark": 768,
+        "donorEnamelCandidate": 67,
+        "changedPixels": 3644,
+        "blendPixels": 3679,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 20,
+        "donorFrame": 17,
+        "jaw": 25.0325,
+        "donorDark": 782,
+        "donorEnamelCandidate": 83,
+        "changedPixels": 3607,
+        "blendPixels": 3643,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 21,
+        "donorFrame": 18,
+        "jaw": 24.580416666666668,
+        "donorDark": 785,
+        "donorEnamelCandidate": 156,
+        "changedPixels": 3504,
+        "blendPixels": 3549,
+        "gain": 0.8516129032258064
+      },
+      {
+        "frame": 22,
+        "donorFrame": 18,
+        "jaw": 24.42972222222222,
+        "donorDark": 785,
+        "donorEnamelCandidate": 156,
+        "changedPixels": 3485,
+        "blendPixels": 3518,
+        "gain": 0.8516129032258064
+      },
+      {
+        "frame": 23,
+        "donorFrame": 19,
+        "jaw": 26.027083333333337,
+        "donorDark": 775,
+        "donorEnamelCandidate": 120,
+        "changedPixels": 3610,
+        "blendPixels": 3670,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 24,
+        "donorFrame": 20,
+        "jaw": 31.0,
+        "donorDark": 602,
+        "donorEnamelCandidate": 72,
+        "changedPixels": 4235,
+        "blendPixels": 4346,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 25,
+        "donorFrame": 21,
+        "jaw": 31.0,
+        "donorDark": 538,
+        "donorEnamelCandidate": 72,
+        "changedPixels": 4314,
+        "blendPixels": 4417,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 26,
+        "donorFrame": 22,
+        "jaw": 28.767381546134665,
+        "donorDark": 421,
+        "donorEnamelCandidate": 46,
+        "changedPixels": 4161,
+        "blendPixels": 4223,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 27,
+        "donorFrame": 22,
+        "jaw": 24.121504571903586,
+        "donorDark": 421,
+        "donorEnamelCandidate": 46,
+        "changedPixels": 3599,
+        "blendPixels": 3647,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 28,
+        "donorFrame": 23,
+        "jaw": 17.75510182876144,
+        "donorDark": 333,
+        "donorEnamelCandidate": 35,
+        "changedPixels": 2795,
+        "blendPixels": 2841,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 49,
+        "donorFrame": 41,
+        "jaw": 16.746302646162384,
+        "donorDark": 309,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2680,
+        "blendPixels": 2712,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 50,
+        "donorFrame": 42,
+        "jaw": 17.801271127736225,
+        "donorDark": 308,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2829,
+        "blendPixels": 2863,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 51,
+        "donorFrame": 42,
+        "jaw": 16.452322319202,
+        "donorDark": 308,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2629,
+        "blendPixels": 2675,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 52,
+        "donorFrame": 43,
+        "jaw": 14.740139235245225,
+        "donorDark": 254,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2229,
+        "blendPixels": 2356,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 53,
+        "donorFrame": 44,
+        "jaw": 14.067570656691615,
+        "donorDark": 217,
+        "donorEnamelCandidate": 35,
+        "changedPixels": 1814,
+        "blendPixels": 2047,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 83,
+        "donorFrame": 69,
+        "jaw": 15.092475408700482,
+        "donorDark": 133,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2264,
+        "blendPixels": 2327,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 84,
+        "donorFrame": 70,
+        "jaw": 16.232481296758113,
+        "donorDark": 200,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2474,
+        "blendPixels": 2547,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 85,
+        "donorFrame": 71,
+        "jaw": 18.377474715987837,
+        "donorDark": 219,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2779,
+        "blendPixels": 2806,
+        "gain": 0.8516129032258064
+      },
+      {
+        "frame": 86,
+        "donorFrame": 72,
+        "jaw": 14.58616999168743,
+        "donorDark": 140,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2024,
+        "blendPixels": 2299,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 94,
+        "donorFrame": 78,
+        "jaw": 17.37640620670546,
+        "donorDark": 162,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2654,
+        "blendPixels": 2692,
+        "gain": 0.8516129032258064
+      },
+      {
+        "frame": 95,
+        "donorFrame": 79,
+        "jaw": 18.296571072319217,
+        "donorDark": 167,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2774,
+        "blendPixels": 2808,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 96,
+        "donorFrame": 80,
+        "jaw": 17.2529301745636,
+        "donorDark": 198,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2630,
+        "blendPixels": 2696,
+        "gain": 0.8461538461538461
+      },
+      {
+        "frame": 109,
+        "donorFrame": 91,
+        "jaw": 17.639463840398985,
+        "donorDark": 373,
+        "donorEnamelCandidate": 17,
+        "changedPixels": 2750,
+        "blendPixels": 2789,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 110,
+        "donorFrame": 92,
+        "jaw": 18.474161817678038,
+        "donorDark": 345,
+        "donorEnamelCandidate": 12,
+        "changedPixels": 2897,
+        "blendPixels": 2933,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 111,
+        "donorFrame": 92,
+        "jaw": 20.54587489609311,
+        "donorDark": 345,
+        "donorEnamelCandidate": 12,
+        "changedPixels": 3182,
+        "blendPixels": 3226,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 112,
+        "donorFrame": 93,
+        "jaw": 22.524819894707687,
+        "donorDark": 443,
+        "donorEnamelCandidate": 4,
+        "changedPixels": 3421,
+        "blendPixels": 3462,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 113,
+        "donorFrame": 94,
+        "jaw": 21.137002978664437,
+        "donorDark": 412,
+        "donorEnamelCandidate": 8,
+        "changedPixels": 3256,
+        "blendPixels": 3291,
+        "gain": 0.8407643312101911
+      },
+      {
+        "frame": 114,
+        "donorFrame": 95,
+        "jaw": 16.44088736492104,
+        "donorDark": 162,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2519,
+        "blendPixels": 2622,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 115,
+        "donorFrame": 96,
+        "jaw": 15.610108409531726,
+        "donorDark": 148,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2346,
+        "blendPixels": 2505,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 116,
+        "donorFrame": 97,
+        "jaw": 14.841174840676091,
+        "donorDark": 163,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2049,
+        "blendPixels": 2298,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 117,
+        "donorFrame": 98,
+        "jaw": 14.412390897755618,
+        "donorDark": 181,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 1806,
+        "blendPixels": 2180,
+        "gain": 0.8301886792452831
+      },
+      {
+        "frame": 118,
+        "donorFrame": 98,
+        "jaw": 14.223150457190364,
+        "donorDark": 181,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 1623,
+        "blendPixels": 2130,
+        "gain": 0.8301886792452831
+      },
+      {
+        "frame": 119,
+        "donorFrame": 99,
+        "jaw": 14.192227763923533,
+        "donorDark": 188,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 1570,
+        "blendPixels": 2094,
+        "gain": 0.8301886792452831
+      },
+      {
+        "frame": 120,
+        "donorFrame": 100,
+        "jaw": 14.656068162926024,
+        "donorDark": 203,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 2108,
+        "blendPixels": 2304,
+        "gain": 0.8354430379746836
+      },
+      {
+        "frame": 121,
+        "donorFrame": 101,
+        "jaw": 14.269534497090616,
+        "donorDark": 197,
+        "donorEnamelCandidate": 0,
+        "changedPixels": 1878,
+        "blendPixels": 2171,
+        "gain": 0.8354430379746836
+      }
+    ],
+    "note": "Only actual dark oral cavity and near-neutral bright donor pixels from registered same matched V3 frame, blended inside modeled V8 inner aperture. Heuristic segmentation; independent phoneme validation not available."
+  }
+]

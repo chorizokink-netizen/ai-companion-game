@@ -1,0 +1,53 @@
+[
+  {
+    "id": "intro-day",
+    "decodedFrames": 94,
+    "oldMouthTemporalMAEmean": 1.2062395949071965,
+    "newMouthTemporalMAEmean": 1.345589697819712,
+    "oldMouthTemporalMAEp95": 2.2745093167701858,
+    "newMouthTemporalMAEp95": 2.6104528514963294,
+    "oldMouthTemporalMAEmax": 4.0993337097684925,
+    "newMouthTemporalMAEmax": 4.0186674195369845,
+    "meanOutsideExpandedMouthDiff": 0.7974486862194643,
+    "maxOutsideExpandedMouthDiff": 1.1914877507716048,
+    "meanEditedMouthDiff": 1.4490621958984582,
+    "unchangedAudioHash": "c3d91df25b066eb7e114293f3febad1efc2bfda748dbcfe93696a763a31e221e",
+    "transferFrames": 43,
+    "earlierFrames": 94,
+    "verifiedPTS": "3.133333"
+  },
+  {
+    "id": "intro-night",
+    "decodedFrames": 96,
+    "oldMouthTemporalMAEmean": 1.0223587030818155,
+    "newMouthTemporalMAEmean": 1.0721276709560466,
+    "oldMouthTemporalMAEp95": 2.101321287408244,
+    "newMouthTemporalMAEp95": 2.2198114059853182,
+    "oldMouthTemporalMAEmax": 2.94540937323546,
+    "newMouthTemporalMAEmax": 2.819220779220779,
+    "meanOutsideExpandedMouthDiff": 0.6718771952562372,
+    "maxOutsideExpandedMouthDiff": 0.9575053047839506,
+    "meanEditedMouthDiff": 1.0409795548654246,
+    "unchangedAudioHash": "0adadcdd33cb2ca89095bef6ccccbdba1ab1ee4328846dfb4b42f2cbc078f779",
+    "transferFrames": 32,
+    "earlierFrames": 96,
+    "verifiedPTS": "3.200000"
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "decodedFrames": 126,
+    "oldMouthTemporalMAEmean": 1.2492960813099947,
+    "newMouthTemporalMAEmean": 1.3143321513269342,
+    "oldMouthTemporalMAEp95": 2.586633540372671,
+    "newMouthTemporalMAEp95": 2.5074443817052514,
+    "oldMouthTemporalMAEmax": 4.512738565782044,
+    "newMouthTemporalMAEmax": 4.587871259175607,
+    "meanOutsideExpandedMouthDiff": 1.057445536020478,
+    "maxOutsideExpandedMouthDiff": 1.3949922839506173,
+    "meanEditedMouthDiff": 1.5735191309725471,
+    "unchangedAudioHash": "4341f315f30142c1684544963f679ee2882973e5ee67cc4bf022b1b380969d0f",
+    "transferFrames": 43,
+    "earlierFrames": 126,
+    "verifiedPTS": "4.200000"
+  }
+]
