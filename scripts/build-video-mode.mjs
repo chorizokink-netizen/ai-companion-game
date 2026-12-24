@@ -141,9 +141,15 @@ const dialogueRuntimePlugin={name:'configured-dialogue-runtime',setup(builder){
  // time, preventing duplicate raw inventory and sorting/validation allocations
  // in the parent and iframe. The source/dev preview uses the same projection.
  builder.onResolve({filter:/^\.\/heroine-runtime-profile[.]mjs$/},()=>({path:'dialogue',namespace:'heroine-dialogue-runtime'}));
- builder.onLoad({filter:/.*/,namespace:'heroine-dialogue-runtime'},()=>({contents:`const profile=${JSON.stringify(heroineRuntimeProfile())};for(const key of ['signed','direct','additional','scenario']){for(const lines of Object.values(profile[key]))Object.freeze(lines);Object.freeze(profile[key]);}Object.freeze(profile.preferred);Object.freeze(profile);export function heroineRuntimeProfile(){return profile;}`,loader:'js'}));
+ builder.onLoad({filter:/.*/,namespace:'heroine-dialogue-runtime'},()=>{
+  const {scenario,...base}=heroineRuntimeProfile();
+  // New situations are not parsed or allocated until the first matching turn;
+  // existing signed/ordinary replies retain their compact runtime path.
+  const contents=`const profile=${JSON.stringify(base)};const freezeBank=bank=>{for(const lines of Object.values(bank))Object.freeze(lines);return Object.freeze(bank);};for(const key of ['signed','direct','additional'])freezeBank(profile[key]);Object.freeze(profile.preferred);let selectedScenarios;Object.defineProperty(profile,'scenario',{enumerable:true,get(){return selectedScenarios??=freezeBank(JSON.parse(${JSON.stringify(JSON.stringify(scenario))}));}});Object.freeze(profile);export function heroineRuntimeProfile(){return profile;}`;
+  return {contents,loader:'js'};
+ });
 }};
-await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,plugins:[companionCorpusPlugin,dialogueRuntimePlugin],
+await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',charset:'utf8',minify:true,plugins:[companionCorpusPlugin,dialogueRuntimePlugin],
   define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540),'__MOBILE_720_RELEASE__':JSON.stringify(mobile720)},outfile:join(output,'preview.js')});
 await buildVideoSelfies(output,ids);
 const hash=createHash('sha256');
