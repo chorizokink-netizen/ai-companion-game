@@ -738,7 +738,7 @@ function choose(id){
       prepareSilent(){return false;},
     };
   }
-  if(v8Diagnostic)s.singleClip=singleClipLease({native:!decoded,detach:()=>s.player.releaseClip(),observe:n=>{$('call').dataset.videoSlots=String(n)},fetchBytes:async(media,signal)=>{
+  if(v8Diagnostic)s.singleClip=singleClipLease({native:!decoded,direct:v8Diagnostic.nativeDirect===true,detach:()=>s.player.releaseClip(),observe:n=>{$('call').dataset.videoSlots=String(n)},fetchBytes:async(media,signal)=>{
     if(disabledCompanionMedia(media.url))throw Error('Disabled portrait');
     const response=await fetch(media.url,{cache:'no-store',credentials:'same-origin',redirect:'error',signal});
     if(!response.ok)throw Error('Missing V8 media');

@@ -45,17 +45,21 @@ export function createSingleNeuralPlayer(video,{onFrame,onEmpty,timeoutMs=2200}=
     }
     try{
       video.dataset.dissolve='false';
-      video.playsInline=true;video.preload='auto';video.loop=loop;level({volume,muted});
+      video.playsInline=true;video.preload=clip.direct?'metadata':'auto';video.loop=loop;level({volume,muted});
       signal?.addEventListener('abort',t.cancel,{once:true});
       listen('ended',ended);listen('error',error);
-      t.timer=setTimeout(error,timeoutMs);video.src=clip.url;
-      Promise.resolve(video.play()).then(()=>{
+      t.timer=setTimeout(error,clip.direct?6000:timeoutMs);
+      let playing=false;
+      const begin=()=>{if(!valid()||playing)return;playing=true;Promise.resolve(video.play()).then(()=>{
         if(!valid())return;
         if(typeof video.requestVideoFrameCallback==='function'){
           t.frame=video.requestVideoFrameCallback(ready);
           t.probe=setTimeout(()=>{if(video.currentTime>0&&!video.paused)ready();},180);
         }else ready();
-      },error);
+      },error);};
+      if(clip.direct)listen('loadedmetadata',begin);
+      video.src=clip.url;
+      if(!clip.direct||video.readyState>=1)begin();
     }catch(e){error(e);}
     return true;
   }
