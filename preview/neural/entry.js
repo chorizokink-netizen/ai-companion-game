@@ -18,6 +18,7 @@ import {previewDialogue} from './dialogue-v3.js';
 import {mobileWebKit,preferPairedVoice,preferSystemVoice} from '../../src/ai/web-voice-preference.mjs';
 import {hasLocalUkrainianVoice,playSystemVoice,primeSystemVoice} from './system-voice.mjs';
 import {recordedStart} from './recorded-start.mjs';
+import {prepareNativeRecordedPair} from './native-recorded-pair.mjs';
 import {preparePreviewVoice,playPreviewPiper} from './voice-v3.js';
 import {createPreviewPhotos} from './photos-v3.js';
 import {selectPreviewDialogueClip} from './preview-missing-lines-match.mjs';
@@ -426,7 +427,7 @@ async function localSay(s,phrase,{boundedStart=false}={}){
   const signal=gate?.signal??(phrase.revision==='v3'&&!phrase.mobile?AbortSignal.any([s.abort.signal,AbortSignal.timeout(1800)]):undefined);
   let clip,audio,voice,started=false;
   try{
-    const pair=Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
+    const pair=v8Diagnostic?.nativeDirect?prepareNativeRecordedPair({audio:()=>audioReady(s,phrase,signal),clip:()=>clipReady(s,phrase,signal),signal:signal??s.abort.signal}):Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
     [clip,audio]=await (gate?gate.wait(pair):pair);
     const ok=await display(s,clip,{signal:gate?.signal,onStart(video){
       if(session!==s||gate?.signal.aborted)return;

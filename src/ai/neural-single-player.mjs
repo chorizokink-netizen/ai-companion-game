@@ -57,9 +57,10 @@ export function createSingleNeuralPlayer(video,{onFrame,onEmpty,timeoutMs=2200}=
           t.probe=setTimeout(()=>{if(video.currentTime>0&&!video.paused)ready();},180);
         }else ready();
       },error);};
-      if(clip.direct)listen('loadedmetadata',begin);
+      // Active source may play immediately; preload remains metadata and no other clip is loaded.
+      // Waiting for loadedmetadata before play creates an extra decoder handshake on every direct transition.
       video.src=clip.url;
-      if(!clip.direct||video.readyState>=1)begin();
+      begin();
     }catch(e){error(e);}
     return true;
   }

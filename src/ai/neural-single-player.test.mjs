@@ -29,3 +29,17 @@ test('stale readiness and a failed replacement cannot reveal a removed clip',asy
  v.dispatchEvent(new Event('error'));await tick();
  assert.equal(frames,0);assert.equal(failures,1);assert.equal(v.src,'');
 });
+
+test('direct active native URL plays immediately with metadata preload and one sourced element',async()=>{
+ const v=new Video(),p=createSingleNeuralPlayer(v);
+ v.readyState=0;v.videoWidth=0;v.videoHeight=0;
+ let frame;
+ v.requestVideoFrameCallback=fn=>{frame=fn;return 7;};
+ v.cancelVideoFrameCallback=()=>{};
+ let started=0;
+ p.show({url:'https://game.test/mira-2/listen.mp4',direct:true},{loop:true,onStart:()=>started++});
+ assert.equal(v.preload,'metadata');assert.deepEqual(v.calls,['play']);
+ await tick();assert.equal(typeof frame,'function');assert.equal(started,0);
+ v.readyState=2;v.videoWidth=1080;v.videoHeight=1920;frame();assert.equal(started,1);
+ p.reset();assert.deepEqual(v.calls,['play','pause','src=empty','load']);
+});
