@@ -1,3 +1,4 @@
+import {anyPreviewSignal} from './abort-compat.mjs';
 // A session may own a single encoded clip (including a pending download).
 // Detach synchronously before revoking or replacing; never warm another clip.
 export function singleClipLease({fetchBytes,detach,observe=()=>{},native=false,direct=false}){
@@ -9,7 +10,7 @@ export function singleClipLease({fetchBytes,detach,observe=()=>{},native=false,d
    if(closed||signal?.aborted)return Promise.reject(signal?.reason??unavailable());
    detach();release(slot);
    const s={abort:new AbortController(),released:false,url:null,bytes:null};slot=s;observe(1);
-   const owner=signal?AbortSignal.any([signal,s.abort.signal]):s.abort.signal;
+   const owner=signal?anyPreviewSignal([signal,s.abort.signal]):s.abort.signal;
    const start=work.catch(()=>{}).then(async()=>{
     if(owner.aborted||slot!==s)throw owner.reason??unavailable();
     if(direct){const url=new URL(media.url,location.href);if(url.origin!==location.origin||!url.pathname.includes('/mira-2/')||url.protocol!==location.protocol)throw Error('Unapproved native media URL');return {...media,url:url.href,direct:true,release:()=>release(s)};}

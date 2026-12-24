@@ -1,3 +1,4 @@
+import {anyPreviewSignal} from './abort-compat.mjs';
 import {preferSystemVoice} from '../../src/ai/web-voice-preference.mjs';
 import {streamLocalPiper} from '../../src/ai/local-piper.js';
 import {voiceContext} from '../../src/ai/speech-level.js';
@@ -89,7 +90,7 @@ function wait(ms,signal){
 export async function playPreviewPiper({text,cast,voiceStyle,signal,base,level,think,listen,caption,canvas,getVideo,portrait,onGain,onVoice}){
   let pending=[],wake,done=false,fail,current,buffer,receipt;
   const lease=leaseFor(signal),turnAbort=new AbortController();
-  const activeSignal=AbortSignal.any([signal,turnAbort.signal]);
+  const activeSignal=anyPreviewSignal([signal,turnAbort.signal]);
   const ping=()=>{wake?.();wake=null;};
   const synth=(async()=>{
     if(!await preparePreviewVoice(base,signal)||activeSignal.aborted)return;

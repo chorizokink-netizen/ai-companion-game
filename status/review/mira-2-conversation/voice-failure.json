@@ -1,0 +1,9 @@
+{
+  "fixture": "Compact media initialized; desktop voice policy simulated after greeting; 503 only on local Piper assets",
+  "subtitlesPreference": false,
+  "captionForced": true,
+  "caption": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою.",
+  "voiceAssetFailures": 4,
+  "returnedToListen": true,
+  "errors": []
+}

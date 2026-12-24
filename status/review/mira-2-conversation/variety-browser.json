@@ -1,0 +1,106 @@
+{
+  "url": "http://127.0.0.1:4301/ai-companion-game/",
+  "browser": "140.0.7339.186",
+  "device": "iPhone 13 emulated",
+  "physicalDevice": false,
+  "recognitionFixture": true,
+  "rows": [
+    {
+      "input": "Привіт!",
+      "clip": "hello",
+      "caption": "Привіт!",
+      "revision": "v3",
+      "pcm": {
+        "nonzero": 26969,
+        "context": "running",
+        "sampleRate": 48000
+      },
+      "returnedToListen": true
+    },
+    {
+      "input": "Привіт!",
+      "clip": "hi",
+      "caption": "Вітаю!",
+      "revision": "v3",
+      "pcm": {
+        "nonzero": 37254,
+        "context": "running",
+        "sampleRate": 48000
+      },
+      "returnedToListen": true
+    },
+    {
+      "input": "Мені сумно.",
+      "clip": "rich-mira-sadness-01",
+      "caption": "Мені шкода, що тобі так сумно. Хочеш побути з цим у розмові?",
+      "revision": "v3",
+      "pcm": {
+        "nonzero": 181800,
+        "context": "running",
+        "sampleRate": 48000
+      },
+      "returnedToListen": true
+    },
+    {
+      "input": "Мені сумно.",
+      "clip": "sorry",
+      "caption": "Мені шкода.",
+      "revision": "v3",
+      "pcm": {
+        "nonzero": 46680,
+        "context": "running",
+        "sampleRate": 48000
+      },
+      "returnedToListen": true
+    },
+    {
+      "input": "Я втомилася.",
+      "clip": "rich-mira-tired-01",
+      "caption": "Схоже, день забрав чимало сил. Можна нічого не вирішувати цієї миті.",
+      "revision": "v3",
+      "pcm": {
+        "nonzero": 210500,
+        "context": "running",
+        "sampleRate": 48000
+      },
+      "returnedToListen": true
+    },
+    {
+      "input": "Можемо поговорити?",
+      "clip": "of-course",
+      "caption": "Звісно.",
+      "revision": "v3",
+      "pcm": {
+        "nonzero": 33718,
+        "context": "running",
+        "sampleRate": 48000
+      },
+      "returnedToListen": true
+    },
+    {
+      "input": "Дякую!",
+      "clip": "please",
+      "caption": "Будь ласка.",
+      "revision": "v3",
+      "pcm": {
+        "nonzero": 41800,
+        "context": "running",
+        "sampleRate": 48000
+      },
+      "returnedToListen": true
+    },
+    {
+      "input": "На добраніч!",
+      "clip": "good-night",
+      "caption": "На добраніч.",
+      "revision": "v3",
+      "pcm": {
+        "nonzero": 46302,
+        "context": "running",
+        "sampleRate": 48000
+      },
+      "returnedToListen": true
+    }
+  ],
+  "faults": []
+}

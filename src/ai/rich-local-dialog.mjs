@@ -97,13 +97,14 @@ const questions={
 const petSleep=/(?:кіт|котик|кошеня|киця|кішка|пес|собака|цуценя)(?:\s+\p{L}+){0,3}\s+(?:спить|заснув|заснула|заснуло|засинає|задрімав|задрімала)(?!\p{L})/iu;
 const robotBuild=/(?:зібра|збудува|змайструва|сконструюва|запрограмува|полагоди)\p{L}*(?:\s+\p{L}+){0,3}\s+робота(?!\p{L})/iu;
 
-export function createRichLocalDialogue(gender,storage,enabled=true,{initialFacts=[],now=()=>Date.now()}={}){
+export function createRichLocalDialogue(gender,storage,enabled=true,{initialFacts=[],now=()=>Date.now(),speechAlternatives=null}={}){
  const sex=getEnabledCompanionSex(gender);
  const cast=sex==='male'?'marko':'mira',copy=questions[cast],pool=richCorpora[cast],used=new Set();
  const legacy=createLocalDialogue(sex,null,false);
  let factsChanged=false,name='',asking=false,facts=recentBrainFacts(initialFacts,now()).slice(0,5),lastIntent='',lastSpoken=[],turn=0,lastRecall=-8;
  if(enabled)try{const saved=storage?.getItem(localNameSlot);if(validName(saved))name=saved}catch{}
- const fresh=text=>!!text&&!used.has(uniqueKey(text));
+ const spokenKey=text=>speechAlternatives?.reuseKey?.(text)??uniqueKey(text);
+ const fresh=text=>!!text&&!used.has(spokenKey(text));
  const choice=(lines=[])=>lines.find(fresh);
  const fill=(lines,key,value)=>lines.map(text=>text.replace(key,()=>value));
  const tone=(intent,text,moodOverride)=>{
@@ -111,10 +112,10 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
    return {mood,voiceStyle:piperStyleForMood(mood),gesture:gestureFor[intent]??'nod',...(intent==='joke'?{humor:true}:{})};
  };
  const emit=(intent,options,moodOverride)=>{
-   let text=choice(options)??choice(pool[intent])??choice(pool.general)??choice(pool.clarify);
+   let text=choice(options)??choice(speechAlternatives?.prefer?.(intent))??choice(pool[intent])??choice(pool.general)??choice(pool.clarify);
    if(!text)text=choice(Object.entries(pool).filter(([key])=>['wellbeing','general','clarify','greeting'].includes(key)).flatMap(([,lines])=>lines));
    if(!text)return {text:'',intent,reaction:tone('general','')}; // The caller can let a saturated dialogue pause.
-   used.add(uniqueKey(text));
+   used.add(spokenKey(text));
    lastSpoken=[...lastSpoken.slice(-1),{role:'assistant',content:text}];
    return {text,intent,factsChanged,reaction:tone(intent,text,moodOverride)};
  };
@@ -161,7 +162,8 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
        return {...emit('general',options),factual:true};
      }
      const raw=input.trim(),normalized=normalize(raw);
-     const detected=softBye.test(raw)?'goodbye':identityQuestion.test(raw)?'persona':detectRichIntent(raw);
+     const originalIntent=softBye.test(raw)?'goodbye':identityQuestion.test(raw)?'persona':detectRichIntent(raw);
+     const detected=speechAlternatives?.classify?.(raw,originalIntent)??originalIntent;
      const declared=extractProfile(raw).find(value=>value.kind==='name')?.text;
      const bare=raw.replace(/[.!?…]+$/u,'');
      if(validName(declared)||(asking&&detected==='general'&&commonBareName.test(bare)&&validName(bare))){
@@ -260,6 +262,7 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
        if(!genericReply.test(prior.text)&&!skipThread.test(raw))options=[prior.text];
      }
      if(intent==='goodbye')lastIntent='';
+     if(!options.length)options=speechAlternatives?.direct?.(raw,intent)??[];
      const humanMood=callReaction(raw).mood;
      return emit(intent,options,!moodFor[intent]&&humanMood!=='neutral'?humanMood:undefined);
    }
