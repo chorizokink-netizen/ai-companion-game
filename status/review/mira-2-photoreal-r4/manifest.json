@@ -1,0 +1,200 @@
+{
+  "scope": "Mira 2 only; review candidates; not shipped",
+  "main_baseline": "d1bbcc213dabc66c3a6b9e4af607d64346cb8909",
+  "sources": {
+    "portrait": "avatars-neural:status/review/neural-v2/portraits/mira-2.jpg",
+    "teeth_donor": "main:status/review/neural-v5/clips/mira-2-late-yawn.mp4 frame 27",
+    "listening": "main:assets-src/neural-video/neural-packs/v4/mira-2/state-listen.mp4",
+    "speech": "main:assets-src/neural-video/verified-v3-speech/mira-2/say-*.mp4 with matching AAC sidecars"
+  },
+  "portrait_sha256": "e27d653d599e47e35a09eead34a61f9c4f1ec1511b67eca22dda747533d0ae46",
+  "donor_frame_sha256": "a731ed8ad8e555a22257c05d6d122478a619007d633b595b354a8f74e0fba4fd",
+  "face_landmarker_model_sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  "listen": {
+    "source_sha256": "c8964a45f2b3fe76f66f6685a1ada48746065720bccbf9f243b22a5cd4c2e4ec",
+    "candidate_sha256": "5784d0c8f6a21b5316f27804d37e1ea0ecd853a94a83dc78e7d106b029de430b",
+    "video_pts_equal": true,
+    "source": [
+      {
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "25/1",
+        "duration": "3.840000"
+      }
+    ],
+    "candidate": [
+      {
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "25/1",
+        "duration": "3.840000",
+        "nb_frames": "96"
+      }
+    ]
+  },
+  "speech": [
+    {
+      "source_sha256": "5e0ec2c27833e06671a865c989497f1069eb251b184bd4e48a6036b762339250",
+      "candidate_sha256": "f6f8d1bf5d4b5f242d7e055b48a8ec102eef0a74a42a4dd3243ecc7a9279f460",
+      "video_pts_equal": true,
+      "source": [
+        {
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "25/1",
+          "duration": "0.880000",
+          "nb_frames": "22"
+        }
+      ],
+      "candidate": [
+        {
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "25/1",
+          "duration": "0.880000",
+          "nb_frames": "22"
+        },
+        {
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "0.880000",
+          "nb_frames": "42"
+        }
+      ],
+      "sidecar_sha256": "c65132a5ed4d62309925a3594871d575e6da38bfed264a51e8f8d007d5848be3",
+      "original_audio_packets_equal": true,
+      "phrase": "aha",
+      "restored_tooth_bands": 27,
+      "level": {
+        "source_median_screen_eye_line_deg": -0.03320017200310425,
+        "camera_rotation_deg": 0,
+        "scale": 1.0,
+        "not_3d_head_pose_edit": true
+      }
+    },
+    {
+      "source_sha256": "fb31509768da4be58d797575788c822e2cd89b8df94eafe081a6c1327d70d062",
+      "candidate_sha256": "f3da11357441f41d1eb94b91f4328535c9521e893b34839f3a0a60e4428e77f0",
+      "video_pts_equal": true,
+      "source": [
+        {
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "25/1",
+          "duration": "1.120000",
+          "nb_frames": "28"
+        }
+      ],
+      "candidate": [
+        {
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "25/1",
+          "duration": "1.120000",
+          "nb_frames": "28"
+        },
+        {
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "1.120000",
+          "nb_frames": "53"
+        }
+      ],
+      "sidecar_sha256": "cc254e4fa41dcb42174c11d8e74976d7d373f0c604ff5878b441d0032227320c",
+      "original_audio_packets_equal": true,
+      "phrase": "of-course",
+      "restored_tooth_bands": 40,
+      "level": {
+        "source_median_screen_eye_line_deg": 0.18229811876926216,
+        "camera_rotation_deg": 0,
+        "scale": 1.0,
+        "not_3d_head_pose_edit": true
+      }
+    },
+    {
+      "source_sha256": "c439d65e9f64118113227dc143dd76ed6d690a78c0ac0c0c93c51a5f164987aa",
+      "candidate_sha256": "47875aef0ce977ce116f0e598d66ff9c39011a064f86212129cf2bcb39f0ec18",
+      "video_pts_equal": true,
+      "source": [
+        {
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "25/1",
+          "duration": "1.400000",
+          "nb_frames": "35"
+        }
+      ],
+      "candidate": [
+        {
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "25/1",
+          "duration": "1.400000",
+          "nb_frames": "35"
+        },
+        {
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "1.400000",
+          "nb_frames": "66"
+        }
+      ],
+      "sidecar_sha256": "2791c6b6fa65b15acc839f453d6a2b2185ed47ff8ac80013de0a805c8ddec626",
+      "original_audio_packets_equal": true,
+      "phrase": "sorry",
+      "restored_tooth_bands": 31,
+      "level": {
+        "source_median_screen_eye_line_deg": 0.1479889880064498,
+        "camera_rotation_deg": 0,
+        "scale": 1.0,
+        "not_3d_head_pose_edit": true
+      }
+    }
+  ],
+  "v6_review": {
+    "source_sha256": "620af3488227369bfa866fb87acdb8c94e5538a2d12dd15ed72aced6d0534138",
+    "candidate_sha256": "ddf40b3c58d5dda6cdfe87ca84cbd7f0c2d81ef5a0d1aa7d9fe8133489c18793",
+    "video_pts_equal": true,
+    "source": [
+      {
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "25/1",
+        "duration": "12.000000",
+        "nb_frames": "300"
+      }
+    ],
+    "candidate": [
+      {
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "25/1",
+        "duration": "12.000000",
+        "nb_frames": "300"
+      }
+    ],
+    "full_original_sha256": "548906fc6995d5c4be94e93cdef36ec9de9b656a269c439424b53e3a4d4785ea",
+    "source_interval_seconds": [
+      20,
+      32
+    ],
+    "zero_eye_gate_frames": 9,
+    "minimum_gate_frame": 147,
+    "level": {
+      "source_median_screen_eye_line_deg": -0.3129934214691018,
+      "camera_rotation_deg": -0.28169407932219165,
+      "scale": 1.0107283040662052,
+      "not_3d_head_pose_edit": true
+    }
+  }
+}
