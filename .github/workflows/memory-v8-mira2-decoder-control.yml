@@ -1,0 +1,65 @@
+name: Mira 2 matched GStreamer native decoder attribution (diagnostic only)
+on:
+  push:
+    branches: [memory-v8-mira2-decoder-control]
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-24.04
+    container:
+      image: node:24-trixie
+      options: --shm-size=1g
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: 'iPhone SE'
+            label: iphone-se
+          - device: 'iPhone 13'
+            label: iphone13
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      V8_NATIVE_DIRECT: '1'
+      V8_SOAK_SECONDS: '60'
+      DEVICE: ${{ matrix.device }}
+      REPORT: status/review/memory-v8-call/mira2-decoder-${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: |
+          npx playwright install --with-deps webkit
+          apt-get install -y --no-install-recommends gstreamer1.0-libav gstreamer1.0-gl gstreamer1.0-plugins-bad gstreamer1.0-tools ffmpeg
+          mkdir -p "$REPORT"
+          gst-inspect-1.0 avdec_h264 > "$REPORT/avdec-inspect.txt"
+          gst-inspect-1.0 openh264dec > "$REPORT/openh264-inspect.txt"
+      - run: node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
+      - name: Same native MP4s, fresh browsers and selected decoder traces, no release gate substitution
+        shell: bash
+        run: |
+          rc=0
+          for decoder in default openh264; do
+            if [ "$decoder" = openh264 ]; then export GST_PLUGIN_FEATURE_RANK='openh264dec:512,avdec_h264:0'; else unset GST_PLUGIN_FEATURE_RANK; fi
+            for mode in bare-loop preview-switch; do
+              folder="$REPORT/$decoder/$mode"
+              mkdir -p "$folder"
+              GST_DEBUG_NO_COLOR=1 GST_DEBUG='GST_ELEMENT_FACTORY:4' GST_DEBUG_FILE="$PWD/$folder/gst.log" V8_SEGMENT_CONTROL="$mode" node scripts/review-memory-v8-native-decoder-control.mjs "$RUNNER_TEMP/native" "$DEVICE" "$folder" after || rc=1
+              grep -Ei 'creating element.*(avdec_h264|openh264dec)|factory.*(avdec_h264|openh264dec)' "$folder/gst.log" > "$folder/decoder-factory.log" || true
+              if [ -f "$folder/gst.log" ]; then rm "$folder/gst.log"; fi
+              node scripts/plot-memory-v8-call.mjs "$folder" || true
+              sleep 2
+            done
+          done
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-decoder-${{ matrix.label }}
+          path: ${{ env.REPORT }}
+          if-no-files-found: warn
