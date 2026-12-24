@@ -1,4 +1,4 @@
-import argparse, csv, json, os, pathlib, shutil, subprocess, time, sys, statistics
+import argparse, csv, json, os, pathlib, shutil, subprocess, time, sys, statistics, platform
 from peak_gate import full_call_peak
 
 p=argparse.ArgumentParser()
@@ -77,7 +77,8 @@ finally:
  wrong_paths=sorted({r['source'] for r in server_media if expected_path not in r['source'] or '/mira-2/' not in r['source']})
  fps=result['frameCallbacks']/result['elapsed'] if result else None
  ui=result['uiCallbacks']/result['elapsed'] if result else None
- summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fullCallCoverage=full,fps=fps,uiFps=ui,peakActivePaths=peak_paths,wrongTierPaths=wrong_paths,result=result,ended=ended,error=error,runIsAcceptance=a.seconds==1200)
+ native_launch=next((x for x in rows if x['kind']=='native_launch'),None)
+ summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,hostArchitecture=platform.machine(),nativeLaunch=native_launch,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fullCallCoverage=full,fps=fps,uiFps=ui,peakActivePaths=peak_paths,wrongTierPaths=wrong_paths,result=result,ended=ended,error=error,runIsAcceptance=a.seconds==1200)
  (out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary),flush=True)
  if error:sys.exit(1)
  if result['elapsed']<a.seconds or result['turns']<(100 if a.seconds==1200 else max(2,a.seconds//12-3)):sys.exit(2)

@@ -5,8 +5,9 @@ types=json.loads(cmd('list','devicetypes','-j'))['devicetypes']
 matches=[x for x in types if x['name']==name]
 if len(matches)!=1:raise SystemExit('Exact simulator device type unavailable: '+name)
 runtimes=json.loads(cmd('list','runtimes','-j'))['runtimes']
-matched=[x for x in runtimes if x.get('isAvailable') and x.get('identifier','').startswith('com.apple.CoreSimulator.SimRuntime.iOS-') and x.get('version') in ('26.4','26.4.1')]
-if not matched:raise SystemExit('Pinned iOS 26.4 / 26.4.1 runtime unavailable')
+expected=os.environ.get('MIRA_IOS_RUNTIME','26.4,26.4.1').split(',')
+matched=[x for x in runtimes if x.get('isAvailable') and x.get('identifier','').startswith('com.apple.CoreSimulator.SimRuntime.iOS-') and x.get('version') in expected]
+if not matched:raise SystemExit('Pinned iOS runtime unavailable: '+','.join(expected)+'')
 runtime=sorted(matched,key=lambda x:x['version'],reverse=True)[0]['identifier']
 devices=json.loads(cmd('list','devices','available','-j'))['devices'].get(runtime,[])
 existing=[d for d in devices if d.get('name')==name and d.get('deviceTypeIdentifier')==matches[0]['identifier'] and d.get('isAvailable')]
