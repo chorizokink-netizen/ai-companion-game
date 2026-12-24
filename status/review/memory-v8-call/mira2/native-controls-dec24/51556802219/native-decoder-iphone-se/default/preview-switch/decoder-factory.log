@@ -1,0 +1,8 @@
+0:00:00.461645223  4494 0x7f9cf4001980 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element "avdec_h264"
+0:00:04.128727868  4494 0x7f9cf4000b70 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element "avdec_h264"
+0:00:08.281619065  4494 0x7f9cf4001c40 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element "avdec_h264"
+0:00:13.142174599  4494 0x7f9cf4002720 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element "avdec_h264"
+0:00:20.427490508  4494 0x7f9cf4001c40 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element "avdec_h264"
+0:00:21.283607852  4494 0x7f9cf4002720 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element "avdec_h264"
+0:00:56.457828136  4494 0x7f9cf4001c40 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element "avdec_h264"
+0:00:57.288226360  4494 0x7f9cf4002720 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element "avdec_h264"

@@ -1,0 +1,86 @@
+{
+  "device": "iPhone SE",
+  "probeAudio": false,
+  "peakDeltaBytes": 211922944,
+  "memoryDeltaBytes": 203796480,
+  "renderedFrames": 1758,
+  "recordedStarts": 1,
+  "clipProgress": {
+    "state-night-listen.mp4": 8.733333,
+    "say-rich-mira-joy-01.mp4": 4.166666,
+    "state-night-smile.mp4": 0.7
+  },
+  "dialogueEvidence": [
+    {
+      "t": 4491,
+      "intent": "greeting",
+      "text": "Не спиться? Як до тебе звертатися?",
+      "exact": true,
+      "clip": "intro-night",
+      "night": true
+    },
+    {
+      "t": 8942,
+      "intent": "joy",
+      "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+      "exact": true,
+      "clip": "rich-mira-joy-01",
+      "night": true
+    },
+    {
+      "t": 20835,
+      "intent": "joke",
+      "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 32903,
+      "intent": "joy",
+      "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 44852.00000000001,
+      "intent": "joke",
+      "text": "Мій уявний будильник звучить як дуже оптимістична порада, яку щоранку відхиляють.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 56921,
+      "intent": "joy",
+      "text": "Чудово!",
+      "exact": false,
+      "clip": null,
+      "night": true
+    }
+  ],
+  "maxSlots": 1,
+  "maxVideo": 1,
+  "maxLiveUrls": 0,
+  "peakActivePaths": 1,
+  "failure": "AssertionError [ERR_ASSERTION]: Exact recorded greeting did not show full speech at native presentation",
+  "turns": 5,
+  "crash": false,
+  "muxAudioProof": {
+    "say-rich-mira-joy-01.mp4": {
+      "callbacks": 127,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 0,
+      "nonzero": false
+    }
+  },
+  "actualElapsed": 60.124057933,
+  "nativeFPS": 29.239543378110795,
+  "acceptanceRun": false,
+  "candidate": "96cb17d5d5e9e9ab593517224534bc688991608d",
+  "run": 51559552620
+}

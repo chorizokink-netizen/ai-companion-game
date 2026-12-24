@@ -1,0 +1,1 @@
+0:00:00.124811045  4392 0x7fc84c0013a0 INFO     GST_ELEMENT_FACTORY gstelementfactory.c:489:gst_element_factory_create_with_properties: creating element "avdec_h264"

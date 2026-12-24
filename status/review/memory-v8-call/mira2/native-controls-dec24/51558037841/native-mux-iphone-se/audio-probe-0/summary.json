@@ -1,0 +1,37 @@
+{
+  "run": "51558037841",
+  "arm": "native-mux-iphone-se/audio-probe-0",
+  "device": "iPhone SE",
+  "elapsed": 60.13,
+  "peak_MB": 102.68,
+  "end_MB": 79.43,
+  "fps_timebase_planned": 29.35,
+  "fps_actual_elapsed": 29.28,
+  "turns": 5,
+  "max_video": 1,
+  "max_clip_slots": 1,
+  "max_live_blob": 0,
+  "max_concurrent_media_paths": 1,
+  "startup_pss_MB": 363.49,
+  "recorded_starts": 1,
+  "clipProgress": {
+    "state-night-listen.mp4": 8.733333,
+    "say-rich-mira-joy-01.mp4": 4.166666,
+    "state-night-smile.mp4": 0.7
+  },
+  "muxAudioProof": {
+    "say-rich-mira-joy-01.mp4": {
+      "callbacks": 126,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 0,
+      "nonzero": false
+    }
+  },
+  "crash": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Exact recorded greeting did not show full speech at native presentation",
+  "decoderRank": null,
+  "probeAudio": false
+}

@@ -1,0 +1,145 @@
+Factory Details:
+  Rank                     primary (256)
+  Long-name                libav H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 decoder
+  Klass                    Codec/Decoder/Video
+  Description              libav h264 decoder
+  Author                   Wim Taymans <wim.taymans@gmail.com>, Ronald Bultje <rbultje@ronald.bitfreak.net>, Edward Hervey <bilboed@bilboed.com>
+  Documentation            https://gstreamer.freedesktop.org/documentation/libav/avdec_h264.html
+
+Plugin Details:
+  Name                     libav
+  Description              All libav codecs and formats (system install)
+  Filename                 /usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstlibav.so
+  Version                  1.26.2
+  License                  LGPL
+  Source module            gst-libav
+  Documentation            https://gstreamer.freedesktop.org/documentation/libav/
+  Source release date      2025-05-29
+  Binary package           GStreamer libav Plugins (Debian)
+  Origin URL               https://tracker.debian.org/pkg/gst-libav1.0
+
+GObject
+ +----GInitiallyUnowned
+       +----GstObject
+             +----GstElement
+                   +----GstVideoDecoder
+                         +----GstFFMpegVidDec
+                               +----avdec_h264
+
+Element Flags:
+
+Pad Templates:
+  SINK template: 'sink'
+    Availability: Always
+    Capabilities:
+      video/x-h264
+              alignment: au
+          stream-format: { (string)avc, (string)byte-stream }
+      video/x-h264
+              alignment: nal
+          stream-format: byte-stream
+  
+  SRC template: 'src'
+    Availability: Always
+    Capabilities:
+      video/x-raw
+                 format: { (string)I420, (string)YUY2, (string)RGB, (string)BGR, (string)Y42B, (string)Y444, (string)YUV9, (string)Y41B, (string)GRAY8, (string)RGB8P, (string)I420, (string)Y42B, (string)Y444, (string)UYVY, (string)NV12, (string)NV21, (string)ARGB, (string)RGBA, (string)ABGR, (string)BGRA, (string)GRAY16_BE, (string)GRAY16_LE, (string)A420, (string)RGB16, (string)RGB15, (string)I420_10BE, (string)I420_10LE, (string)I422_10BE, (string)I422_10LE, (string)Y444_10BE, (string)Y444_10LE, (string)GBR, (string)GBR_10BE, (string)GBR_10LE, (string)A420_10BE, (string)A420_10LE, (string)A422_10BE, (string)A422_10LE, (string)A444_10BE, (string)A444_10LE, (string)GBRA, (string)xRGB, (string)RGBx, (string)xBGR, (string)BGRx, (string)I420_12BE, (string)I420_12LE, (string)I422_12BE, (string)I422_12LE, (string)Y444_12BE, (string)Y444_12LE, (string)GBR_12BE, (string)GBR_12LE, (string)P010_10LE, (string)GBRA_12BE, (string)GBRA_12LE, (string)GBRA_10BE, (string)GBRA_10LE, (string)GRAY10_LE16, (string)VUYA, (string)P012_LE, (string)Y212_LE, (string)Y410, (string)Y412_LE }
+      video/x-raw(format:Interlaced)
+                 format: { (string)I420, (string)YUY2, (string)RGB, (string)BGR, (string)Y42B, (string)Y444, (string)YUV9, (string)Y41B, (string)GRAY8, (string)RGB8P, (string)I420, (string)Y42B, (string)Y444, (string)UYVY, (string)NV12, (string)NV21, (string)ARGB, (string)RGBA, (string)ABGR, (string)BGRA, (string)GRAY16_BE, (string)GRAY16_LE, (string)A420, (string)RGB16, (string)RGB15, (string)I420_10BE, (string)I420_10LE, (string)I422_10BE, (string)I422_10LE, (string)Y444_10BE, (string)Y444_10LE, (string)GBR, (string)GBR_10BE, (string)GBR_10LE, (string)A420_10BE, (string)A420_10LE, (string)A422_10BE, (string)A422_10LE, (string)A444_10BE, (string)A444_10LE, (string)GBRA, (string)xRGB, (string)RGBx, (string)xBGR, (string)BGRx, (string)I420_12BE, (string)I420_12LE, (string)I422_12BE, (string)I422_12LE, (string)Y444_12BE, (string)Y444_12LE, (string)GBR_12BE, (string)GBR_12LE, (string)P010_10LE, (string)GBRA_12BE, (string)GBRA_12LE, (string)GBRA_10BE, (string)GBRA_10LE, (string)GRAY10_LE16, (string)VUYA, (string)P012_LE, (string)Y212_LE, (string)Y410, (string)Y412_LE }
+         interlace-mode: alternate
+
+Element has no clocking capabilities.
+Element has no URI handling capabilities.
+
+Pads:
+  SINK: 'sink'
+    Pad Template: 'sink'
+  SRC: 'src'
+    Pad Template: 'src'
+
+Element Properties:
+
+  automatic-request-sync-point-flags: Flags to use when automatically requesting sync points
+                        flags: readable, writable
+                        Flags "GstVideoDecoderRequestSyncPointFlags" Default: 0x00000003, "corrupt-output+discard-input"
+                           (0x00000001): discard-input    - GST_VIDEO_DECODER_REQUEST_SYNC_POINT_DISCARD_INPUT
+                           (0x00000002): corrupt-output   - GST_VIDEO_DECODER_REQUEST_SYNC_POINT_CORRUPT_OUTPUT
+  
+  automatic-request-sync-points: Automatically request sync points when it would be useful
+                        flags: readable, writable
+                        Boolean. Default: false
+  
+  debug-mv            : Whether to print motion vectors on top of the image (deprecated, non-functional)
+                        flags: readable, writable, deprecated
+                        Boolean. Default: false
+  
+  direct-rendering    : Enable direct rendering
+                        flags: readable, writable
+                        Boolean. Default: true
+  
+  discard-corrupted-frames: Discard frames marked as corrupted instead of outputting them
+                        flags: readable, writable
+                        Boolean. Default: false
+  
+  lowres              : At which resolution to decode images
+                        flags: readable, writable
+                        Enum "GstLibAVVidDecLowres" Default: 0, "full"
+                           (0): full             - 0
+                           (1): 1/2-size         - 1
+                           (2): 1/4-size         - 2
+  
+  max-errors          : Max consecutive decoder errors before returning flow error
+                        flags: readable, writable
+                        Integer. Range: -1 - 2147483647 Default: -1 
+  
+  max-threads         : Maximum number of worker threads to spawn. (0 = auto)
+                        flags: readable, writable
+                        Integer. Range: 0 - 2147483647 Default: 0 
+  
+  min-force-key-unit-interval: Minimum interval between force-keyunit requests in nanoseconds
+                        flags: readable, writable
+                        Unsigned Integer64. Range: 0 - 18446744073709551615 Default: 0 
+  
+  name                : The name of the object
+                        flags: readable, writable
+                        String. Default: "avdec_h264-0"
+  
+  output-corrupt      : Whether libav should output frames even if corrupted
+                        flags: readable, writable
+                        Boolean. Default: true
+  
+  parent              : The parent of the object
+                        flags: readable, writable
+                        Object of type "GstObject"
+  
+  qos                 : Handle Quality-of-Service events from downstream
+                        flags: readable, writable
+                        Boolean. Default: true
+  
+  skip-frame          : Which types of frames to skip during decoding
+                        flags: readable, writable
+                        Enum "GstLibAVVidDecSkipFrame" Default: 0, "default"
+                           (0): default          - Discard useless packets like 0 size packets in avi
+                           (8): non-ref          - Discard all non reference
+                           (16): bidir            - Discard all bidirectional frames
+                           (24): non-intra        - Discard all non intra frames
+                           (32): non-key          - Discard all frames except keyframes
+                           (48): all              - Discard all
+  
+  std-compliance      : Standard compliance mode to use
+                        flags: readable, writable
+                        Enum "GstAvCodecCompliance" Default: 2147483647, "auto"
+                           (2147483647): auto             - The decoder automatically decides. If the pipeline is live, it will use `normal` mode, and `strict` otherwise.
+                           (2): very-strict      - VeryStrict: Strictly conform to an older more strict version of the spec or reference software
+                           (1): strict           - Strict: Strictly conform to all the things in the spec no matter what consequences
+                           (0): normal           - Normal
+                           (-1): unofficial       - Unofficial: Allow unofficial extensions (decoder will not differentiate this with "normal")
+                           (-2): experimental     - Experimental: Allow nonstandardized experimental things (decoder will not differentiate this with "normal")
+  
+  thread-type         : Multithreading methods to use
+                        flags: readable, writable
+                        Flags "GstLibAVVidDecThreadType" Default: 0x00000000, "auto"
+                           (0x00000000): auto             - Auto
+                           (0x00000001): frame            - Frame
+                           (0x00000002): slice            - Slice
+  

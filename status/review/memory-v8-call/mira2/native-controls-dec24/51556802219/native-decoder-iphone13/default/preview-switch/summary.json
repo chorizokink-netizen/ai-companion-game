@@ -1,0 +1,35 @@
+{
+  "run": "51556802219",
+  "arm": "native-decoder-iphone13/default/preview-switch",
+  "device": "iPhone 13",
+  "elapsed": 60.03,
+  "peak_MB": 96.89,
+  "end_MB": 81.08,
+  "fps_timebase_planned": 26.88,
+  "fps_actual_elapsed": 26.87,
+  "turns": 5,
+  "max_video": 1,
+  "max_clip_slots": 1,
+  "max_live_blob": 0,
+  "max_concurrent_media_paths": 1,
+  "startup_pss_MB": 475.22,
+  "recorded_starts": 2,
+  "clipProgress": null,
+  "muxAudioProof": null,
+  "crash": false,
+  "failure": null,
+  "decoderRank": "default",
+  "probeAudio": null,
+  "segmentsSpeech": [
+    {
+      "source": "/media-v8-1080/neural-packs/v8/mira-2/say-intro-day.mp4",
+      "lastMedia": 3.1,
+      "callbacks": 94
+    },
+    {
+      "source": "/media-v8-1080/neural-packs/v8/mira-2/say-rich-mira-joy-01.mp4",
+      "lastMedia": 0.3,
+      "callbacks": 7
+    }
+  ]
+}

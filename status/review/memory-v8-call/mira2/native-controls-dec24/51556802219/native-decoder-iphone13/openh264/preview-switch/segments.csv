@@ -1,0 +1,10 @@
+generation,src,callbacks,firstAtMs,lastAtMs,lastMedia,wraps,presentedFrameDelta
+1,/media-v8-1080/neural-packs/v8/mira-2/state-listen.mp4,1,882,882,0,0,0
+3,/media-v8-1080/neural-packs/v8/mira-2/say-intro-day.mp4,4,1970,2117,0.166666,0,5
+5,/media-v8-1080/neural-packs/v8/mira-2/state-listen.mp4,104,6351,10870,0.933333,1,136
+7,/media-v8-1080/neural-packs/v8/mira-2/say-rich-mira-joy-01.mp4,6,11209,11358,0.166666,0,5
+9,/media-v8-1080/neural-packs/v8/mira-2/state-listen.mp4,191,16634,22962,2.733333,1,191
+11,/media-v8-1080/neural-packs/v8/mira-2/state-empathy.mp4,21,23254,23924,0.666666,0,20
+13,/media-v8-1080/neural-packs/v8/mira-2/state-listen.mp4,683,24280,47034,1.666666,3,686
+15,/media-v8-1080/neural-packs/v8/mira-2/state-smile.mp4,21,47326,48025,0.7,0,21
+17,/media-v8-1080/neural-packs/v8/mira-2/state-listen.mp4,583,48318,68882,8.2,2,619

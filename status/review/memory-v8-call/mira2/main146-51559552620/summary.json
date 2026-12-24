@@ -1,0 +1,368 @@
+[
+  {
+    "device": "iPhone SE",
+    "probeAudio": true,
+    "peakDeltaBytes": 288731136,
+    "memoryDeltaBytes": 266055680,
+    "renderedFrames": 1755,
+    "recordedStarts": 1,
+    "clipProgress": {
+      "state-night-listen.mp4": 8.733333,
+      "say-rich-mira-joy-01.mp4": 4,
+      "state-night-smile.mp4": 0.733333
+    },
+    "dialogueEvidence": [
+      {
+        "t": 4221,
+        "intent": "greeting",
+        "text": "Не спиться? Як до тебе звертатися?",
+        "exact": true,
+        "clip": "intro-night",
+        "night": true
+      },
+      {
+        "t": 8594,
+        "intent": "joy",
+        "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+        "exact": true,
+        "clip": "rich-mira-joy-01",
+        "night": true
+      },
+      {
+        "t": 20497,
+        "intent": "joke",
+        "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+        "exact": false,
+        "clip": null,
+        "night": true
+      },
+      {
+        "t": 32573.999999999996,
+        "intent": "joy",
+        "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+        "exact": false,
+        "clip": null,
+        "night": true
+      },
+      {
+        "t": 44467,
+        "intent": "joke",
+        "text": "Мій уявний будильник звучить як дуже оптимістична порада, яку щоранку відхиляють.",
+        "exact": false,
+        "clip": null,
+        "night": true
+      },
+      {
+        "t": 56511,
+        "intent": "joy",
+        "text": "Чудово!",
+        "exact": false,
+        "clip": null,
+        "night": true
+      }
+    ],
+    "maxSlots": 1,
+    "maxVideo": 1,
+    "maxLiveUrls": 0,
+    "peakActivePaths": 1,
+    "failure": "AssertionError [ERR_ASSERTION]: Exact recorded greeting did not show full speech at native presentation",
+    "turns": 5,
+    "crash": false,
+    "muxAudioProof": {
+      "say-rich-mira-joy-01.mp4": {
+        "callbacks": 122,
+        "trackCount": 1,
+        "hasAudio": false,
+        "decodedBytes": 0,
+        "unmuted": true,
+        "audioSamples": 121,
+        "nonzero": true
+      }
+    },
+    "actualElapsed": 60.02572790699999,
+    "nativeFPS": 29.237463021174595,
+    "acceptanceRun": false,
+    "candidate": "96cb17d5d5e9e9ab593517224534bc688991608d",
+    "run": 51559552620
+  },
+  {
+    "device": "iPhone SE",
+    "probeAudio": false,
+    "peakDeltaBytes": 211922944,
+    "memoryDeltaBytes": 203796480,
+    "renderedFrames": 1758,
+    "recordedStarts": 1,
+    "clipProgress": {
+      "state-night-listen.mp4": 8.733333,
+      "say-rich-mira-joy-01.mp4": 4.166666,
+      "state-night-smile.mp4": 0.7
+    },
+    "dialogueEvidence": [
+      {
+        "t": 4491,
+        "intent": "greeting",
+        "text": "Не спиться? Як до тебе звертатися?",
+        "exact": true,
+        "clip": "intro-night",
+        "night": true
+      },
+      {
+        "t": 8942,
+        "intent": "joy",
+        "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+        "exact": true,
+        "clip": "rich-mira-joy-01",
+        "night": true
+      },
+      {
+        "t": 20835,
+        "intent": "joke",
+        "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+        "exact": false,
+        "clip": null,
+        "night": true
+      },
+      {
+        "t": 32903,
+        "intent": "joy",
+        "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+        "exact": false,
+        "clip": null,
+        "night": true
+      },
+      {
+        "t": 44852.00000000001,
+        "intent": "joke",
+        "text": "Мій уявний будильник звучить як дуже оптимістична порада, яку щоранку відхиляють.",
+        "exact": false,
+        "clip": null,
+        "night": true
+      },
+      {
+        "t": 56921,
+        "intent": "joy",
+        "text": "Чудово!",
+        "exact": false,
+        "clip": null,
+        "night": true
+      }
+    ],
+    "maxSlots": 1,
+    "maxVideo": 1,
+    "maxLiveUrls": 0,
+    "peakActivePaths": 1,
+    "failure": "AssertionError [ERR_ASSERTION]: Exact recorded greeting did not show full speech at native presentation",
+    "turns": 5,
+    "crash": false,
+    "muxAudioProof": {
+      "say-rich-mira-joy-01.mp4": {
+        "callbacks": 127,
+        "trackCount": 1,
+        "hasAudio": false,
+        "decodedBytes": 0,
+        "unmuted": true,
+        "audioSamples": 0,
+        "nonzero": false
+      }
+    },
+    "actualElapsed": 60.124057933,
+    "nativeFPS": 29.239543378110795,
+    "acceptanceRun": false,
+    "candidate": "96cb17d5d5e9e9ab593517224534bc688991608d",
+    "run": 51559552620
+  },
+  {
+    "device": "iPhone 13",
+    "probeAudio": true,
+    "peakDeltaBytes": 75005952,
+    "memoryDeltaBytes": 50249728,
+    "renderedFrames": 1766,
+    "recordedStarts": 2,
+    "clipProgress": {
+      "state-listen.mp4": 8.733333,
+      "say-intro-day.mp4": 3,
+      "say-rich-mira-joy-01.mp4": 4.1,
+      "state-empathy.mp4": 0.666666,
+      "state-smile.mp4": 0.7
+    },
+    "dialogueEvidence": [
+      {
+        "t": 2024,
+        "intent": "greeting",
+        "text": "Привіт! Як до тебе звертатися?",
+        "exact": true,
+        "clip": "intro-day",
+        "night": false
+      },
+      {
+        "t": 10208,
+        "intent": "joy",
+        "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+        "exact": true,
+        "clip": "rich-mira-joy-01",
+        "night": false
+      },
+      {
+        "t": 22125,
+        "intent": "sadness",
+        "text": "Мені шкода, що тобі так сумно. Хочеш побути з цим у розмові?",
+        "exact": false,
+        "clip": null,
+        "night": false
+      },
+      {
+        "t": 34039,
+        "intent": "general",
+        "text": "Що в цій історії для тебе найважливіше?",
+        "exact": false,
+        "clip": null,
+        "night": false
+      },
+      {
+        "t": 46156,
+        "intent": "joke",
+        "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+        "exact": false,
+        "clip": null,
+        "night": false
+      },
+      {
+        "t": 58093,
+        "intent": "joy",
+        "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+        "exact": false,
+        "clip": null,
+        "night": false
+      }
+    ],
+    "maxSlots": 1,
+    "maxVideo": 1,
+    "maxLiveUrls": 0,
+    "peakActivePaths": 1,
+    "failure": "AssertionError [ERR_ASSERTION]: Native presentation below near-real-time 30fps (day) or night profile source cadence",
+    "turns": 5,
+    "crash": false,
+    "muxAudioProof": {
+      "say-intro-day.mp4": {
+        "callbacks": 90,
+        "trackCount": 1,
+        "hasAudio": false,
+        "decodedBytes": 0,
+        "unmuted": true,
+        "audioSamples": 89,
+        "nonzero": true
+      },
+      "say-rich-mira-joy-01.mp4": {
+        "callbacks": 124,
+        "trackCount": 1,
+        "hasAudio": false,
+        "decodedBytes": 0,
+        "unmuted": true,
+        "audioSamples": 124,
+        "nonzero": true
+      }
+    },
+    "actualElapsed": 60.182056991,
+    "nativeFPS": 29.34429443420484,
+    "acceptanceRun": false,
+    "candidate": "96cb17d5d5e9e9ab593517224534bc688991608d",
+    "run": 51559552620
+  },
+  {
+    "device": "iPhone 13",
+    "probeAudio": false,
+    "peakDeltaBytes": 38756352,
+    "memoryDeltaBytes": 13672448,
+    "renderedFrames": 1759,
+    "recordedStarts": 2,
+    "clipProgress": {
+      "state-listen.mp4": 8.733333,
+      "say-intro-day.mp4": 3.1,
+      "say-rich-mira-joy-01.mp4": 4.166666,
+      "state-empathy.mp4": 0.7,
+      "state-smile.mp4": 0.7
+    },
+    "dialogueEvidence": [
+      {
+        "t": 2367,
+        "intent": "greeting",
+        "text": "Привіт! Як до тебе звертатися?",
+        "exact": true,
+        "clip": "intro-day",
+        "night": false
+      },
+      {
+        "t": 10624,
+        "intent": "joy",
+        "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+        "exact": true,
+        "clip": "rich-mira-joy-01",
+        "night": false
+      },
+      {
+        "t": 22645,
+        "intent": "sadness",
+        "text": "Мені шкода, що тобі так сумно. Хочеш побути з цим у розмові?",
+        "exact": false,
+        "clip": null,
+        "night": false
+      },
+      {
+        "t": 34545,
+        "intent": "general",
+        "text": "Що в цій історії для тебе найважливіше?",
+        "exact": false,
+        "clip": null,
+        "night": false
+      },
+      {
+        "t": 46491,
+        "intent": "joke",
+        "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+        "exact": false,
+        "clip": null,
+        "night": false
+      },
+      {
+        "t": 58626,
+        "intent": "joy",
+        "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+        "exact": false,
+        "clip": null,
+        "night": false
+      }
+    ],
+    "maxSlots": 1,
+    "maxVideo": 1,
+    "maxLiveUrls": 0,
+    "peakActivePaths": 1,
+    "failure": "AssertionError [ERR_ASSERTION]: Native presentation below near-real-time 30fps (day) or night profile source cadence",
+    "turns": 5,
+    "crash": false,
+    "muxAudioProof": {
+      "say-intro-day.mp4": {
+        "callbacks": 89,
+        "trackCount": 1,
+        "hasAudio": false,
+        "decodedBytes": 0,
+        "unmuted": true,
+        "audioSamples": 0,
+        "nonzero": false
+      },
+      "say-rich-mira-joy-01.mp4": {
+        "callbacks": 122,
+        "trackCount": 1,
+        "hasAudio": false,
+        "decodedBytes": 0,
+        "unmuted": true,
+        "audioSamples": 0,
+        "nonzero": false
+      }
+    },
+    "actualElapsed": 60.128640014,
+    "nativeFPS": 29.253946199189684,
+    "acceptanceRun": false,
+    "candidate": "96cb17d5d5e9e9ab593517224534bc688991608d",
+    "run": 51559552620
+  }
+]

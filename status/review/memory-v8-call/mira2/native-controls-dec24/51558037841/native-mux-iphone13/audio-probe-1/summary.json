@@ -1,0 +1,48 @@
+{
+  "run": "51558037841",
+  "arm": "native-mux-iphone13/audio-probe-1",
+  "device": "iPhone 13",
+  "elapsed": 60.02,
+  "peak_MB": 165.63,
+  "end_MB": 126.78,
+  "fps_timebase_planned": 29.6,
+  "fps_actual_elapsed": 29.59,
+  "turns": 5,
+  "max_video": 1,
+  "max_clip_slots": 1,
+  "max_live_blob": 0,
+  "max_concurrent_media_paths": 1,
+  "startup_pss_MB": 533.3,
+  "recorded_starts": 2,
+  "clipProgress": {
+    "state-listen.mp4": 8.733333,
+    "say-intro-day.mp4": 3,
+    "say-rich-mira-joy-01.mp4": 4.066666,
+    "state-empathy.mp4": 0.7,
+    "state-smile.mp4": 0.7
+  },
+  "muxAudioProof": {
+    "say-intro-day.mp4": {
+      "callbacks": 90,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 89,
+      "nonzero": true
+    },
+    "say-rich-mira-joy-01.mp4": {
+      "callbacks": 122,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 122,
+      "nonzero": true
+    }
+  },
+  "crash": false,
+  "failure": null,
+  "decoderRank": null,
+  "probeAudio": true
+}

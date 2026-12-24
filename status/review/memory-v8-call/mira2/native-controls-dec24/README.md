@@ -1,0 +1,3 @@
+# Dec 24 native controls and main #146 integration
+
+Review-only evidence; no production approval. Runs 51556195610 (continuity), 51556802219 (decoder), 51558037841 (native AAC co-clock), 51555705309 (iOS launch), 51559552620 (main #146 plus source-mouth). Exact source media remain immutable. Full report JSON, CSV, graphs and captured viewport screenshots in corresponding directories. iPhone SE exact intro-night matched but did not present; 13 full intro/rich but native 29.3–29.4 FPS and PSS peaks >30 MB. No 1200s acceptance run passed. Actual iOS launch diagnostic 51558266700 cancelled before a usable report.

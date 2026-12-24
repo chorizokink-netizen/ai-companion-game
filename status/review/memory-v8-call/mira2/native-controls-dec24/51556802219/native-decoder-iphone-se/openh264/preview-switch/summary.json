@@ -1,0 +1,30 @@
+{
+  "run": "51556802219",
+  "arm": "native-decoder-iphone-se/openh264/preview-switch",
+  "device": "iPhone SE",
+  "elapsed": 60.15,
+  "peak_MB": 113.18,
+  "end_MB": 112.22,
+  "fps_timebase_planned": 29.28,
+  "fps_actual_elapsed": 29.21,
+  "turns": 5,
+  "max_video": 1,
+  "max_clip_slots": 1,
+  "max_live_blob": 0,
+  "max_concurrent_media_paths": 1,
+  "startup_pss_MB": 332.83,
+  "recorded_starts": 1,
+  "clipProgress": null,
+  "muxAudioProof": null,
+  "crash": false,
+  "failure": null,
+  "decoderRank": "openh264dec:512,avdec_h264:0",
+  "probeAudio": null,
+  "segmentsSpeech": [
+    {
+      "source": "/media-v8-1080/neural-packs/v8/mira-2/say-rich-mira-joy-01.mp4",
+      "lastMedia": 4.166666,
+      "callbacks": 126
+    }
+  ]
+}

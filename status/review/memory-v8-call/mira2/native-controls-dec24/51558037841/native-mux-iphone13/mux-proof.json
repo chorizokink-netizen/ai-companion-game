@@ -1,0 +1,71 @@
+[
+  {
+    "id": "intro-day",
+    "sourceVideoSha256": "b48073c4f064dc90905827179594183b98a707434b8f50ae7cd10cd24afc775e",
+    "sourceAudioSha256": "c3d91df25b066eb7e114293f3febad1efc2bfda748dbcfe93696a763a31e221e",
+    "videoPacketHash": "SHA256=06db5727ef82167a9ef22b4887bd821a13a22beb1d6b8b6d02f3490c416230dd",
+    "audioPacketHash": "SHA256=d24141c8a96b881f36bb82af472bf22bc5e9bd34f5b92850177dea93b57233e4",
+    "muxVideoPacketHash": "SHA256=06db5727ef82167a9ef22b4887bd821a13a22beb1d6b8b6d02f3490c416230dd",
+    "muxAudioPacketHash": "SHA256=d24141c8a96b881f36bb82af472bf22bc5e9bd34f5b92850177dea93b57233e4",
+    "muxSha256": "107ef321bc1322be50f40d47063c7c0769c2368fc88dc54a85f4bbe5e6f3858d",
+    "streams": [
+      {
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": "30/1",
+        "duration": "3.133333"
+      },
+      {
+        "codec": "aac",
+        "duration": "3.120000"
+      }
+    ]
+  },
+  {
+    "id": "intro-night",
+    "sourceVideoSha256": "5b6d150355adab3090fde843f25933a1872cc75ead96a1a4d045034cc9c9b61f",
+    "sourceAudioSha256": "0adadcdd33cb2ca89095bef6ccccbdba1ab1ee4328846dfb4b42f2cbc078f779",
+    "videoPacketHash": "SHA256=e97a0f44d05744dba0fd68912c7737f4a51e374467cb2ccabdb37377196357aa",
+    "audioPacketHash": "SHA256=3e629890df537e2058758d5a76dabe7f0ec7da21083526627d63372161e96ecb",
+    "muxVideoPacketHash": "SHA256=e97a0f44d05744dba0fd68912c7737f4a51e374467cb2ccabdb37377196357aa",
+    "muxAudioPacketHash": "SHA256=3e629890df537e2058758d5a76dabe7f0ec7da21083526627d63372161e96ecb",
+    "muxSha256": "49847defbc56720c9df5971c80e275d966450a57a47d4957ca004f282f5172c8",
+    "streams": [
+      {
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": "30/1",
+        "duration": "3.200000"
+      },
+      {
+        "codec": "aac",
+        "duration": "3.200000"
+      }
+    ]
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "sourceVideoSha256": "bf878e52c2b0505f7fdbba69f9ba9ac25fb2e34067083778928a89bad9028bd7",
+    "sourceAudioSha256": "4341f315f30142c1684544963f679ee2882973e5ee67cc4bf022b1b380969d0f",
+    "videoPacketHash": "SHA256=6c88a4716fdca556d0e691abce1f4f347a9b46b9911ed01f8423b10196555b33",
+    "audioPacketHash": "SHA256=4a775b9037172802945130cdb89fefeda4ae408b7b027579692f6f3de125bbb4",
+    "muxVideoPacketHash": "SHA256=6c88a4716fdca556d0e691abce1f4f347a9b46b9911ed01f8423b10196555b33",
+    "muxAudioPacketHash": "SHA256=4a775b9037172802945130cdb89fefeda4ae408b7b027579692f6f3de125bbb4",
+    "muxSha256": "becb1aa3e5707e7f8ed767c7a0f7ce7be06323248794eb14005b408a6d9f432d",
+    "streams": [
+      {
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": "30/1",
+        "duration": "4.200000"
+      },
+      {
+        "codec": "aac",
+        "duration": "4.200000"
+      }
+    ]
+  }
+]
