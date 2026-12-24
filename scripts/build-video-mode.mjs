@@ -1,5 +1,6 @@
 import {ACTIVE_HEROINE,heroinePackSource,heroineManifestPath,heroineSpeechRoot} from '../shared/heroine-config.mjs';
 import {build} from 'esbuild';
+import {heroineRuntimeProfile} from '../preview/neural/heroine-runtime-profile.mjs';
 import {createHash} from 'node:crypto';
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
@@ -135,7 +136,14 @@ const companionCorpusPlugin={name:'enabled-companion-corpora',setup(builder){
  builder.onResolve({filter:/local-dialog[/]marko[.]json$/},()=>({path:'marko',namespace:'disabled-companion-corpus'}));
  builder.onLoad({filter:/.*/,namespace:'disabled-companion-corpus'},()=>({contents:'{}',loader:'json'}));
 }};
-await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,plugins:[companionCorpusPlugin],
+const dialogueRuntimePlugin={name:'configured-dialogue-runtime',setup(builder){
+ // This projection is calculated from the selected, validated profile at build
+ // time, preventing duplicate raw inventory and sorting/validation allocations
+ // in the parent and iframe. The source/dev preview uses the same projection.
+ builder.onResolve({filter:/^\.\/heroine-runtime-profile[.]mjs$/},()=>({path:'dialogue',namespace:'heroine-dialogue-runtime'}));
+ builder.onLoad({filter:/.*/,namespace:'heroine-dialogue-runtime'},()=>({contents:`const profile=${JSON.stringify(heroineRuntimeProfile())};for(const key of ['signed','direct','additional','scenario']){for(const lines of Object.values(profile[key]))Object.freeze(lines);Object.freeze(profile[key]);}Object.freeze(profile.preferred);Object.freeze(profile);export function heroineRuntimeProfile(){return profile;}`,loader:'js'}));
+}};
+await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,plugins:[companionCorpusPlugin,dialogueRuntimePlugin],
   define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540),'__MOBILE_720_RELEASE__':JSON.stringify(mobile720)},outfile:join(output,'preview.js')});
 await buildVideoSelfies(output,ids);
 const hash=createHash('sha256');

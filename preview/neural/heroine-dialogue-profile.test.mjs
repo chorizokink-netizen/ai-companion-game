@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {ACTIVE_HEROINE,heroineVoiceFiles} from '../../shared/heroine-config.mjs';
 import {heroineDialogueProfile} from '../../shared/heroine-dialogue-profile.mjs';
+import {heroineRuntimeProfile} from './heroine-runtime-profile.mjs';
 import {previewDialogue} from './dialogue-v3.js';
 import {selectPreviewDialogueClip,previewDialogueReuseKey} from './preview-missing-lines-match.mjs';
 import mira from '../../src/ai/local-dialog/mira.json' with {type:'json'};
@@ -39,7 +40,15 @@ test('63 new scenarios selectable in one real preview planner with remembered na
 });
 
 test('natural alternate formulations route to the exact new scenario bank without weakening old signed phrases',()=>{
- for(const [input,key] of [['Як твій день?','heroineDay'],['Що ти сьогодні робила?','heroineDay'],['Як проходить твій день?','heroineDay'],['Сьогодні був поганий день','badDay'],['Я самотня ввечері','lonelyEvening'],['Я самотній цього вечора','lonelyEvening'],['Привіт, доброго ранку','morningGreeting'],['Я хвилююся перед співбесідою','importantEvent']]){
+ for(const [input,key] of [['Як твій день?','heroineDay'],['Що ти сьогодні робила?','heroineDay'],['Як проходить твій день?','heroineDay'],['Сьогодні був поганий день','badDay'],['Я самотня ввечері','lonelyEvening'],['Я самотній цього вечора','lonelyEvening'],['Привіт, доброго ранку','morningGreeting'],['Я хвилююся перед співбесідою','importantEvent'],['Усе сьогодні пішло шкереберть.','badDay'],['Увечері повертаюся в порожню квартиру, і мені самотньо.','lonelyEvening'],['А твій день як минув?','heroineDay'],['Завтра в мене співбесіда, і я хвилююся.','importantEvent'],['Я вже йду спати. На добраніч.','nightGoodbye']]){
   const d=previewDialogue(ACTIVE_HEROINE.id);d.greeting(false);assert(profile.scenario[key].includes(d.reply(input).text),input);
  }
+});
+
+
+test('runtime projection contains the configured text choices without raw review inventory or IDs',()=>{
+ const {id,signed,direct,additional,scenario,preferred,fixedIdentity}=profile;
+ assert.deepEqual(heroineRuntimeProfile(),{id,signed,direct,additional,scenario,preferred,fixedIdentity});
+ assert(!Object.hasOwn(heroineRuntimeProfile(),'entries'));
+ assert(!Object.hasOwn(heroineRuntimeProfile(),'byId'));
 });

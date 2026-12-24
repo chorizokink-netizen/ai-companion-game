@@ -267,6 +267,8 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
      }
      if(newest?.kind==='call_interview'){
        lastIntent='work';keepTopic(lastIntent);
+       const scenario=speechAlternatives?.scenario?.(raw)==='importantEvent'?speechAlternatives.direct?.(raw,'work'):null;
+       if(scenario?.length)return emit('work',scenario);
        return emit('work',cast==='mira'?['Як ти перед співбесідою: більше хвилюєшся чи вже просто хочеш, щоб вона відбулася?']:['Співбесіда попереду. Поговоримо про те, що хвилює, чи краще трохи відволіктися?']);
      }
      let intent=detected, options=[];

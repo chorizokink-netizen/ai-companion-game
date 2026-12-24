@@ -1,4 +1,4 @@
 // Compatibility views generated from the one configured dialogue inventory.
-import {heroineDialogueProfile} from '../../shared/heroine-dialogue-profile.mjs';
-export const additionalHeroineDialogue=heroineDialogueProfile().additional;
-export const scenarioHeroineDialogue=heroineDialogueProfile().scenario;
+import {heroineRuntimeProfile} from './heroine-runtime-profile.mjs';
+export const additionalHeroineDialogue=heroineRuntimeProfile().additional;
+export const scenarioHeroineDialogue=heroineRuntimeProfile().scenario;
