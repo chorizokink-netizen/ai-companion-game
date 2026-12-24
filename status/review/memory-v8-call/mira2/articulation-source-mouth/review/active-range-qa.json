@@ -1,0 +1,17 @@
+[
+  {
+    "id": "intro-day",
+    "speechActiveAreaCorrelation": 0.6649235334947745,
+    "speechActiveHeightCorrelation": 0.3988321628451832
+  },
+  {
+    "id": "intro-night",
+    "speechActiveAreaCorrelation": 0.5880226694412681,
+    "speechActiveHeightCorrelation": 0.5831192992559672
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "speechActiveAreaCorrelation": 0.7837614793342453,
+    "speechActiveHeightCorrelation": 0.5303013850224503
+  }
+]
