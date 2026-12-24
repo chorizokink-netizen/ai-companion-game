@@ -319,6 +319,8 @@ function buildVideoMode(){
       const script=resolve(config.root,'scripts/build-video-mode.mjs');
       const target=resolve(config.root,config.build.outDir,'video-mode');
       await promisify(execFile)(process.execPath,[script,target],{cwd:config.root,maxBuffer:2_000_000});
+      // Report only the completed media inventory; never count a planned clip.
+      await promisify(execFile)(process.execPath,[resolve(config.root,'scripts/build-status-page.mjs'),resolve(config.root,config.build.outDir)],{cwd:config.root,maxBuffer:2_000_000});
     }};
 }
 // Add renderer switches at build time without forking TalkingHead's

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Стан героїні, кількість реплік та останні перевірки гри Тихо вдома.">
+  <title>Стан гри · Тихо вдома</title>
+  <style>
+    :root{font:17px/1.6 system-ui,sans-serif;color-scheme:light dark;--paper:#f9f5ef;--panel:#fff;--ink:#27211b;--muted:#6b6258;--accent:#215d47;--edge:#dbd0c4;--pending:#804415}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}main{max-width:760px;margin:0 auto;padding:24px 20px 56px}header{margin-bottom:28px}h1{font-size:clamp(2rem,7vw,2.7rem);line-height:1.15;margin:12px 0 6px}h2{font-size:1.25rem;margin:0 0 12px}.lead,.muted{color:var(--muted)}p{margin:8px 0}a{color:var(--accent);font-weight:600;text-underline-offset:.2em}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.panel{padding:20px;margin:16px 0;border:1px solid var(--edge);background:var(--panel);border-radius:16px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}.stat{border-top:1px solid var(--edge);padding-top:12px}.big{display:block;color:var(--accent);font-size:2rem;font-weight:700;line-height:1.2}.badge{display:inline-block;padding:3px 10px;border:1px solid currentColor;border-radius:20px;font-size:.86rem;font-weight:700}.pending{color:var(--pending)}.ready{color:var(--accent)}dl{margin:0}dt{font-weight:700}dd{margin:0 0 16px}.row{display:flex;gap:14px;align-items:baseline;justify-content:space-between;margin:9px 0;border-bottom:1px solid var(--edge);padding-bottom:8px}.row strong{white-space:nowrap}ul{padding-left:1.2em;margin-bottom:0}li{margin:7px 0}footer{margin-top:24px;font-size:.9rem;color:var(--muted)}@media(prefers-color-scheme:dark){:root{--paper:#1c1b19;--panel:#282725;--ink:#f7f0e7;--muted:#d0c6b8;--accent:#9ee6bf;--edge:#514b43;--pending:#ffca91}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="../">← Відкрити гру</a>
+    <h1>Поточний стан</h1>
+    <p class="lead">Тихо вдома · Стан пакета цієї збірки та задокументовані виміри</p>
+  </header>
+  <section class="panel" aria-labelledby="heroine-heading">
+    <h2 id="heroine-heading">Активна героїня</h2>
+    <span class="badge ready">У грі</span>
+    <p class="big">{{HEROINE_NAME}}</p>
+    <p class="muted">ID: <code>{{HEROINE_ID}}</code> · {{WIDTH}} × {{HEIGHT}} · Голос: {{VOICE}}</p>
+    <p>Одна активна співрозмовниця. Інші портрети недоступні для перемикання.</p>
+  </section>
+  <section class="panel" aria-labelledby="speech-heading">
+    <h2 id="speech-heading">Жива розмова</h2>
+    <div class="stats">
+      <div class="stat"><strong class="big">{{RECORDED}}</strong> Унікальні записані репліки з аудіо та відео</div>
+      <div class="stat"><strong class="big">{{ADDITIONAL_TEXT}}</strong> Додаткові текстові варіанти без окремого запису</div>
+      <div class="stat"><strong class="big">80</strong> Ціль записаних реплік</div>
+    </div>
+    <p><span class="badge {{GOAL_CLASS}}">{{GOAL_STATUS}}</span> {{GOAL_DETAIL}}</p>
+    <p class="muted">Текстові варіанти не є записаними кліпами. Їхнє озвучення залежить від доступного в браузері голосового шляху; за його відсутності залишаються субтитри. Кількість записаних реплік визначено за маніфестом активної героїні та наявністю відповідних файлів у цій збірці.</p>
+  </section>
+  <section class="panel" aria-labelledby="performance-heading">
+    <h2 id="performance-heading">FPS та пам’ять</h2>
+    {{CURRENT_PERFORMANCE}}
+    <dl>
+      <dt>23.12.2026 · FPS, резервний 3D-режим</dt>
+      <dd>
+        <p class="row"><span>Профіль iPhone SE</span><strong>{{FPS_RANGE}} FPS</strong></p>
+        <p class="muted">Чотири середні за 3 секунди на локальному Chromium 140, програмний SwiftShader. Не мінімум FPS і не вимірювання відеодзвінка на фізичному телефоні.</p>
+        <a href="https://github.com/chorizokink-netizen/ai-companion-game/blob/dfd169c5fe8818fc6846569c8d03ac2fa1c591cc/status/review/phone-eye-level/fps-audit.json">Журнал вимірювання FPS</a>
+      </dd>
+      <dt>21.12.2026 · Пам’ять, архівний Video-режим</dt>
+      <dd>
+        <p class="row"><span>Профіль iPhone 13 · 20 хв</span><strong>{{MEMORY_13}}</strong></p>
+        <p class="row"><span>Профіль iPhone SE · 20 хв</span><strong>{{MEMORY_SE}}</strong></p>
+        <p class="muted">Зміна PSS від початку до кінця та окремо пік: iPhone 13 {{PEAK_13}}, iPhone SE {{PEAK_SE}}. WebKit/WPE 26.0, холодні запуски на емульованій 4G; у кожному профілі 44/44 тестові репліки. Архівні портрети, не вимір поточної активної героїні.</p>
+        <a href="https://github.com/chorizokink-netizen/ai-companion-game/blob/22faafa9612b36798850c8f9cff37d3f07e92dbe/status/review/long-call/README.md">Журнал пам’яті</a>
+      </dd>
+    </dl>
+    <p class="muted">Фізичний iPhone та новий 20-хвилинний тест поточного пакета не підтверджені цими архівними журналами.</p>
+  </section>
+  <section class="panel" aria-labelledby="work-heading">
+    <h2 id="work-heading">У роботі</h2>
+    <ul>
+      <li>Власник обирає зовнішність; нову героїню підготує Леонід. До рішення поточний портрет залишається в грі.</li>
+      <li>Конвеєр заміни готовий. Перед увімкненням нового портрета потрібен PASS для кліпів 1080 × 1920, голосу, синхронізації губ, розміру та пам’яті.</li>
+      <li>Розвиваємо природну довгу розмову, ім’я й теми, уточнення та різноманіття реплік.</li>
+      <li>{{VOICE_WORK}}</li>
+    </ul>
+  </section>
+  <footer>Дані сформовані з активного конфігу й готового пакета медіа під час збірки. Архівні виміри не є поточними показниками FPS або пам’яті.</footer>
+</main>
+</body>
+</html>

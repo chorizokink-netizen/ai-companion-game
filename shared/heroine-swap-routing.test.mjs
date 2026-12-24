@@ -10,7 +10,7 @@ test('isolated non-mira ID goes through parent, iframe, manifest and signed dial
   const tmp=await mkdtemp(join(tmpdir(),'heroine-routing-fixture-'));t.after(()=>rm(tmp,{recursive:true,force:true}));
   for(const name of ['shared','src','server'])await cp(resolve(name),join(tmp,name),{recursive:true});
   await mkdir(join(tmp,'preview/neural'),{recursive:true});
-  for(const name of ['game-embed.js','dialogue-v3.js','heroine-signed-dialogue.mjs','preview-missing-lines-match.mjs'])await cp(resolve('preview/neural',name),join(tmp,'preview/neural',name));
+  for(const name of ['game-embed.js','dialogue-v3.js','heroine-signed-dialogue.mjs','heroine-conversation-options.mjs','preview-missing-lines-match.mjs'])await cp(resolve('preview/neural',name),join(tmp,'preview/neural',name));
   await writeFile(join(tmp,'package.json'),'{"type":"module"}');
   const source=await readFile(join(tmp,'shared/heroine-config.mjs'),'utf8');
   const replacement={...ACTIVE_HEROINE,id:'heroine-routingfixture',mode:'validated-master',assetRoot:'assets-src/heroine-candidates/heroine-routingfixture',manifest:'master/manifest.json',runtime:{width:1080,height:1920,assetLayout:'validated-master',selfies:true}};
@@ -45,6 +45,10 @@ assert.equal(embeddedGame(host).face,id);location.searchParams.set('face','mira-
 location.searchParams.set('face','heroine-unknown');assert.equal(embeddedGame(host).face,null);
 const d=previewDialogue(id);d.greeting(false);
 assert.equal(d.reply('Привіт!').text,'Привіт!');assert.equal(d.reply('Привіт!').text,'Вітаю!');
+assert.equal(d.reply('Сьогодні важко на роботі.').intent,'work');
+assert.match(d.reply('Що ще?').text,/справу|головне/u);
+assert.match(d.reply('Про що ми говорили?').text,/роботу/u);
+for(let i=0;i<3;i++)assert.match(d.reply('Ти ШІ?').text,/ШІ.*не людина/u);
 `);
   const outcome=spawnSync(process.execPath,[join(tmp,'check.mjs')],{cwd:tmp,encoding:'utf8'});
   assert.equal(outcome.status,0,outcome.stderr);assert.notEqual(ACTIVE_HEROINE.id,'heroine-routingfixture');

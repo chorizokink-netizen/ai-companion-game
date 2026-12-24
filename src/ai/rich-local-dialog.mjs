@@ -101,7 +101,7 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
  const sex=getEnabledCompanionSex(gender);
  const cast=sex==='male'?'marko':'mira',copy=questions[cast],pool=richCorpora[cast],used=new Set();
  const legacy=createLocalDialogue(sex,null,false);
- let factsChanged=false,name='',asking=false,facts=recentBrainFacts(initialFacts,now()).slice(0,5),lastIntent='',lastSpoken=[],turn=0,lastRecall=-8;
+ let factsChanged=false,name='',asking=false,facts=recentBrainFacts(initialFacts,now()).slice(0,5),lastIntent='',lastTopic='',lastSpoken=[],turn=0,lastRecall=-8;
  if(enabled)try{const saved=storage?.getItem(localNameSlot);if(validName(saved))name=saved}catch{}
  const spokenKey=text=>speechAlternatives?.reuseKey?.(text)??uniqueKey(text);
  const fresh=text=>!!text&&!used.has(spokenKey(text));
@@ -112,13 +112,22 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
    return {mood,voiceStyle:piperStyleForMood(mood),gesture:gestureFor[intent]??'nod',...(intent==='joke'?{humor:true}:{})};
  };
  const emit=(intent,options,moodOverride)=>{
-   let text=choice(options)??choice(speechAlternatives?.prefer?.(intent))??choice(pool[intent])??choice(pool.general)??choice(pool.clarify);
+   let text=choice(options)??choice(speechAlternatives?.prefer?.(intent))??choice(pool[intent])??choice(speechAlternatives?.fallback?.(intent))??choice(pool.general)??choice(pool.clarify);
    if(!text)text=choice(Object.entries(pool).filter(([key])=>['wellbeing','general','clarify','greeting'].includes(key)).flatMap(([,lines])=>lines));
    if(!text)return {text:'',intent,reaction:tone('general','')}; // The caller can let a saturated dialogue pause.
    used.add(spokenKey(text));
    lastSpoken=[...lastSpoken.slice(-1),{role:'assistant',content:text}];
    return {text,intent,factsChanged,reaction:tone(intent,text,moodOverride)};
  };
+ const fixed=(intent,text,moodOverride)=>{
+   used.add(spokenKey(text));
+   lastSpoken=[...lastSpoken.slice(-1),{role:'assistant',content:text}];
+   return {text,intent,factual:true,reaction:tone(intent,text,moodOverride)};
+ };
+ // A topic label is only in this call's closure: no new storage or profile
+ // data is created, and turning off additional memory still works normally.
+ const topics=new Set(['sadness','loneliness','tired','joy','work','study','relationships','weather','food','sleep','joke','wellbeing']);
+ const keepTopic=intent=>{if(topics.has(intent))lastTopic=intent;};
  const remember=input=>{
    const time=now(),newFacts=brainFactsFrom(input,time);
    if(!newFacts.length)return;
@@ -133,7 +142,7 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
    facts:()=>facts.slice(),
    clearFacts(){facts=[];factsChanged=false;},
    pickFacts:selected,
-   clear(){name='';facts=[];asking=false;lastIntent='';try{storage?.removeItem(localNameSlot)}catch{}},
+   clear(){name='';facts=[];asking=false;lastIntent='';lastTopic='';try{storage?.removeItem(localNameSlot)}catch{}},
    greeting(storedFact){
      asking=!name;
      const prior=storedFact?.kind!=='name'?recallCallFact(storedFact,'uk',now()):'';
@@ -154,7 +163,9 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
    reply(input){
      if(typeof input!=='string')return emit('clarify',[]);
      ++turn;factsChanged=false;
-     if(richRequestsQuiet(input)){asking=false;lastIntent='';return choice(copy.quiet)?emit('general',copy.quiet):{text:'',intent:'general',reaction:tone('general','')};}
+     if(richRequestsQuiet(input)){asking=false;lastIntent='';lastTopic='';return choice(copy.quiet)?emit('general',copy.quiet):{text:'',intent:'general',reaction:tone('general','')};}
+     const direct=speechAlternatives?.fixed?.(input);
+     if(direct?.text){asking=false;return fixed(direct.intent,direct.text);}
      if(isNameQuestion(input)||nameRecall.test(input.trim())){
        asking=!name;
        const options=name?copy.name.map(start=>start+name+'.'):copy.noName;
@@ -169,29 +180,32 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
      if(validName(declared)||(asking&&detected==='general'&&commonBareName.test(bare)&&validName(bare))){
        name=capital(declared||bare);asking=false;
        if(enabled)try{storage?.setItem(localNameSlot,name)}catch{}
-       return {...emit('greeting',fill(copy.meet,'{address}',addressed(name)),'happy'),factual:true};
+       const address=addressed(name),personal=speechAlternatives?.meet?.(name,address)??[];
+       const options=personal.length?personal:fill(copy.meet,'{address}',address);
+       if(speechAlternatives&&!choice(options))return fixed('greeting',options[0],'happy');
+       return {...emit('greeting',options,'happy'),factual:true};
      }
      asking=false;
-     if(noMore.test(normalized)||stopTopic.test(raw)||noWork.test(raw)){lastIntent='';return emit('general',copy.stop);}
+     if(noMore.test(normalized)||stopTopic.test(raw)||noWork.test(raw)){lastIntent='';lastTopic='';return emit('general',copy.stop);}
      if(detected!=='persona'&&enjoyedJoke.test(raw)&&lastIntent==='joke'&&!jokeRequest.test(raw))return emit('joke',copy.laughed,'happy');
      if(lateGreeting.test(raw))return emit('greeting',cast==='mira'?['Привіт. Якщо тобі зручно, можемо поговорити тихенько.']:['Привіт. Говори тихіше, якщо не хочеш нікого розбудити.']);
      if(reconciled.test(raw)){
-       lastIntent='relationships';
+       lastIntent='relationships';keepTopic(lastIntent);
        return emit('joy',cast==='mira'?['Добре, що ви змогли поговорити. З чого вдалося почати?','Схоже, тепер трохи легше. Мабуть, варто хоч хвильку цьому порадіти.']:['Нарешті розмова замість сварки. Як вдалося не з’їхати на старі рейки?','Здається, можна видихнути. Приємно, що у вас вийшло.']);
      }
      if(soaked.test(raw)&&lastIntent==='weather'){
        return emit('weather',cast==='mira'?['Ох, коли вже промокнеш, мрієш тільки про сухий одяг. Ти вже вдома?']:['Парасоля виявилася потрібнішою, ніж обіцяло небо. Ти вже в сухому?','У мокрих шкарпетках навіть жарти звучать гірше. Добре, якщо вже можна зігрітися.']);
      }
      if(basicIngredients.test(raw)&&/(?:макарон|паст)/iu.test(raw)){
-       lastIntent='food';
+       lastIntent='food';keepTopic(lastIntent);
        return emit('food',cast==='mira'?['Макарони із сиром звучать як вечеря, яку не треба довго вигадувати. Хочеш щось просте й тепле?']:['Макарони й сир уже майже вечеря. Ще хвилина, і називатимемо це критично важливою пастою.']);
      }
      if(achievement.test(raw)){
-       lastIntent='joy';remember(raw);
+       lastIntent='joy';keepTopic(lastIntent);remember(raw);
        return emit('joy',copy.celebrate);
      }
      if(studiedEnough.test(raw)&&['study','sleep','tired'].includes(lastIntent)){
-       lastIntent='study';
+       lastIntent='study';keepTopic(lastIntent);
        return emit('study',copy.break,'thinking');
      }
      if(/як ти розумієш.*слухаєш/iu.test(raw))return emit('persona',copy.hears);
@@ -214,6 +228,11 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
      }
      const collected=selected(raw);
      const resolved=naturalRecall(recallBrainFact(raw,collected));
+     const topic=speechAlternatives?.topicRecall?.(raw,lastTopic);
+     // A complete explicit question about this call's topic is different
+     // from a named stored fact. Prefer the actual active subject even when
+     // a generic recent-detail lookup returned an older pet/event.
+     if(topic){lastRecall=turn;return fixed('clarify',topic,'thinking');}
      if(resolved||recallCue.test(raw)){
        lastRecall=turn;
        const fact=collected[0];
@@ -223,7 +242,8 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
        if(resolved&&!choice(options))return {text:resolved,intent:'clarify',factual:true,reaction:tone('clarify',resolved,'thinking')};
        return {...emit('clarify',options,'thinking'),factual:true};
      }
-     if(!['greeting','goodbye','clarify','sadness','loneliness','tired'].includes(detected)&&turn-lastRecall>=4&&!/(?:не хочу|не зараз|не треба).*(?:про|репетир)/iu.test(raw)){
+     const continuation=speechAlternatives?.continuation?.(raw,lastTopic);
+     if(!continuation&&!['greeting','goodbye','clarify','sadness','loneliness','tired'].includes(detected)&&turn-lastRecall>=4&&!/(?:не хочу|не зараз|не треба).*(?:про|репетир)/iu.test(raw)){
        const focus=memoryFocus(collected,raw,lastSpoken);
        if(focus){
          const options=factCopy(focus);
@@ -242,26 +262,31 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
      }
      if(newest?.kind==='call_bike')return emit('general',cast==='mira'?[`Колір велосипеда запам’ятала: ${newest.text}. Де любиш кататися?`]:[`Отже, велосипед ${newest.text}. Куди на ньому найчастіше їздиш?`]);
      if(newest?.kind==='call_dessert'){
-       lastIntent='food';
+       lastIntent='food';keepTopic(lastIntent);
        return emit('food',cast==='mira'?[`Улюблений десерт — ${newest.text}. Є місце, де його роблять саме так, як ти любиш?`]:[`Улюблений десерт — ${newest.text}. Це любов із першого шматка чи з часом?`]);
      }
      if(newest?.kind==='call_interview'){
-       lastIntent='work';
+       lastIntent='work';keepTopic(lastIntent);
        return emit('work',cast==='mira'?['Як ти перед співбесідою: більше хвилюєшся чи вже просто хочеш, щоб вона відбулася?']:['Співбесіда попереду. Поговоримо про те, що хвилює, чи краще трохи відволіктися?']);
      }
      let intent=detected, options=[];
+     if(continuation&&(intent==='general'||intent==='clarify')){
+       intent=continuation;options=speechAlternatives?.followup?.(raw,lastTopic)??[];
+     }
      if(lastIntent==='joke'&&anotherJoke.test(raw))intent='joke';
      if(lastIntent&&(intent==='general'||intent==='clarify')&&(shortFollowUp[lastIntent]?.test(raw)||shortChoice.test(normalized)||thirdPartyContinuation.test(raw)))intent=lastIntent;
      if(intent!=='greeting'&&intent!=='goodbye'&&intent!=='clarify')lastIntent=intent;
+     keepTopic(intent);
+     if(intent==='general'&&!shortChoice.test(normalized)&&!continuation&&!skipThread.test(raw))lastTopic='';
      if(petSleep.test(raw)&&!/(?:я не можу|мені важко|не можу заснути|я не сплю)/iu.test(raw)){
        return emit('general',copy.pet);
      }
      if(robotBuild.test(raw)||/(?<!\p{L})робот(?:а|ом|ові)?(?!\p{L})/iu.test(raw)&&/намалюва|створи|зроби|конструкц|купив|купила/iu.test(raw))return emit('general',copy.robot);
-     if(intent==='general'&&specific.test(raw)){
+     if(!options.length&&intent==='general'&&specific.test(raw)){
        const prior=legacy.reply(raw);
        if(!genericReply.test(prior.text)&&!skipThread.test(raw))options=[prior.text];
      }
-     if(intent==='goodbye')lastIntent='';
+     if(intent==='goodbye'){lastIntent='';lastTopic='';}
      if(!options.length)options=speechAlternatives?.direct?.(raw,intent)??[];
      const humanMood=callReaction(raw).mood;
      return emit(intent,options,!moodFor[intent]&&humanMood!=='neutral'?humanMood:undefined);
