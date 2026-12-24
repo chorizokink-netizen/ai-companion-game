@@ -56,3 +56,17 @@ test('native direct clock is established before src/play, with no redundant sett
  p.show(clip('state'),{loop:true,playbackRate:1});await tick();
  assert.deepEqual(rateWrites.slice(2),[['default',1,''],['rate',1,'']]);p.reset();
 });
+
+test('native release boundary frees source immediately and waits for emptied task',async()=>{
+ const v=new Video(),a=[];
+ const p=createSingleNeuralPlayer(v,{releaseBoundary:true,onReleaseBoundary:r=>a.push(r)});
+ p.show({url:'https://game.test/mira-2/listen.mp4',direct:true},{loop:true});
+ await tick();
+ const retired=p.reset();
+ assert.equal(v.src,'');
+ assert.equal(v.calls.at(-1),'load');
+ let resolved=false;retired.then(()=>resolved=true);
+ await tick();assert.equal(resolved,false);
+ v.dispatchEvent(new Event('emptied'));await retired;
+ assert.equal(resolved,true);assert.equal(a[0].event,'emptied');assert.equal(a[0].src,'');assert.equal(p.reset(),retired);
+});

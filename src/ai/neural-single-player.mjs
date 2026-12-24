@@ -1,18 +1,38 @@
 // Memory-budget player: no back decoder or retained inactive media URL.
-export function createSingleNeuralPlayer(video,{onFrame,onEmpty,timeoutMs=2200}={}){
-  let active;
+export function createSingleNeuralPlayer(video,{onFrame,onEmpty,timeoutMs=2200,releaseBoundary=false,onReleaseBoundary=()=>{}}={}){
+  let active,retired=Promise.resolve();
   function retire(){
     const t=active;active=null;
-    if(!t)return;
+    if(!t)return retired;
     clearTimeout(t.timer);clearTimeout(t.tail);clearTimeout(t.probe);
     if(t.frame!=null)video.cancelVideoFrameCallback?.(t.frame);
     for(const [event,callback] of t.events)video.removeEventListener(event,callback);
     t.signal?.removeEventListener('abort',t.cancel);
+    // Native source removal is immediate; wait for its media-task boundary before
+    // acquiring a replacement so WebKit has a chance to finish old pipeline teardown.
+    if(releaseBoundary&&t.clip.direct){
+      const start=performance.now();
+      retired=new Promise(resolve=>{
+        let timer,finished=false;
+        const emptied=()=>finish('emptied');
+        const finish=why=>{
+          if(finished)return;finished=true;clearTimeout(timer);video.removeEventListener('emptied',emptied);
+          // One subsequent media/compositor task; never hide an unbounded delay.
+          let done=false,fall;
+          const ready=()=>{if(done)return;done=true;clearTimeout(fall);onReleaseBoundary({event:why,elapsedMs:performance.now()-start,readyState:video.readyState,src:video.getAttribute?.('src')??video.src??'',networkState:video.networkState??null});resolve();};
+          fall=setTimeout(ready,38);
+          if(typeof requestAnimationFrame==='function')requestAnimationFrame(ready);else setTimeout(ready,0);
+        };
+        video.addEventListener('emptied',emptied,{once:true});
+        timer=setTimeout(()=>finish('timeout'),80);
+      });
+    }
     video.pause();
     video.dataset.front='false';video.dataset.ready='false';
     video.removeAttribute('src');video.load();
     t.clip.release?.();
     onEmpty?.();
+    return retired;
   }
   function level({volume=1,muted=false}={}){
     video.volume=Math.max(0,Math.min(1,volume));video.muted=!active?.audible||muted||video.volume===0;

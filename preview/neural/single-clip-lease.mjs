@@ -8,10 +8,11 @@ export function singleClipLease({fetchBytes,detach,observe=()=>{},native=false,d
  return {
   acquire(media,signal){
    if(closed||signal?.aborted)return Promise.reject(signal?.reason??unavailable());
-   detach();release(slot);
+   const detached=detach();release(slot);
    const s={abort:new AbortController(),released:false,url:null,bytes:null};slot=s;observe(1);
    const owner=signal?anyPreviewSignal([signal,s.abort.signal]):s.abort.signal;
    const start=work.catch(()=>{}).then(async()=>{
+    if(direct&&detached&&typeof detached.then==='function')await detached;
     if(owner.aborted||slot!==s)throw owner.reason??unavailable();
     if(direct){const url=new URL(media.url,location.href);if(url.origin!==location.origin||!url.pathname.includes('/mira-2/')||url.protocol!==location.protocol)throw Error('Unapproved native media URL');return {...media,url:url.href,direct:true,release:()=>release(s)};}
     const bytes=await fetchBytes(media,owner);

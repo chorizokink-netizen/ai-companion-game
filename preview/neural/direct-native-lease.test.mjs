@@ -9,3 +9,13 @@ test('direct URL lease detaches prior source, rejects another portrait and never
  await assert.rejects(other.acquire({url:'https://game.test/pack/mira-1/listen.mp4'}));await assert.rejects(other.acquire({url:'https://evil.test/mira-2/listen.mp4'}));other.close();
  delete globalThis.location;
 });
+
+test('direct lease does not acquire replacement URL until release barrier completes',async()=>{
+ Object.defineProperty(globalThis,'location',{configurable:true,value:new URL('https://game.test/v8.html')});
+ let done;let blocked=false,detaches=0;
+ const lease=singleClipLease({direct:true,native:true,detach:()=>{detaches++;if(detaches===2)return new Promise(r=>done=r);}});
+ const a=await lease.acquire({url:'https://game.test/pack/mira-2/listen.mp4'});
+ const next=lease.acquire({url:'https://game.test/pack/mira-2/smile.mp4'}).then(x=>{blocked=true;return x});
+ await Promise.resolve();await Promise.resolve();assert.equal(blocked,false);done();
+ const b=await next;assert.equal(b.direct,true);a.release();b.release();lease.close();delete globalThis.location;
+});

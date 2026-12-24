@@ -1,7 +1,7 @@
-name: Mira 2 cold first recorded greeting, one native media handoff diagnostic
+name: Mira 2 matched native teardown boundary screen with phoneme-timed exact pairs
 on:
   push:
-    branches: [memory-v8-mira2-greeting-first]
+    branches: [memory-v8-mira2-release-boundary]
 permissions:
   contents: read
 jobs:
@@ -17,8 +17,16 @@ jobs:
         include:
           - device: 'iPhone 13'
             label: iphone13
+            boundary: '0'
+          - device: 'iPhone 13'
+            label: iphone13-boundary
+            boundary: '1'
           - device: 'iPhone SE'
             label: iphone-se
+            boundary: '0'
+          - device: 'iPhone SE'
+            label: iphone-se-boundary
+            boundary: '1'
     env:
       ONNXRUNTIME_NODE_INSTALL: skip
       LIBGL_ALWAYS_SOFTWARE: '1'
@@ -27,10 +35,12 @@ jobs:
       V8_NATIVE_DIRECT: '1'
       V8_MUX_EXACT_AUDIO: '1'
       V8_SOURCE_MOUTH_DIAGNOSTIC: '1'
+      V8_PHONEME_DIAGNOSTIC: '1'
+      V8_RELEASE_BOUNDARY: ${{ matrix.boundary }}
       V8_SMOKE_PEAK_GATE: '1'
       V8_SOAK_SECONDS: '60'
       DEVICE: ${{ matrix.device }}
-      REPORT: status/review/memory-v8-call/mira2-greeting-first-${{ matrix.label }}
+      REPORT: status/review/memory-v8-call/mira2-release-boundary-${{ matrix.label }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -44,7 +54,7 @@ jobs:
           node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
           mkdir -p "$REPORT"
           cp "$RUNNER_TEMP/native/mux-proof.json" "$REPORT/"
-      - name: Native greeting first, no extra analyzer; strict 60s diagnostics only
+      - name: Matched isolated native pipeline teardown, strict 60s gate
         shell: bash
         run: |
           rc=0
@@ -57,6 +67,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: greeting-first-${{ matrix.label }}
+          name: release-boundary-${{ matrix.label }}
           path: ${{ env.REPORT }}
           if-no-files-found: warn
