@@ -1,7 +1,7 @@
 name: Adaptive SE same-identity WPE control (not actual iOS)
 on:
   push:
-    branches: [memory-v8-mira2-adaptive-loop-recovery]
+    branches: [memory-v8-mira2-adaptive-loop-reload]
 permissions:
   contents: read
 jobs:

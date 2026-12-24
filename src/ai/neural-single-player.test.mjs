@@ -70,3 +70,32 @@ test('native release boundary frees source immediately and waits for emptied tas
  v.dispatchEvent(new Event('emptied'));await retired;
  assert.equal(resolved,true);assert.equal(a[0].event,'emptied');assert.equal(a[0].src,'');assert.equal(p.reset(),retired);
 });
+
+test('failed native loop seek may reload the same URL only after verified empty boundary',async()=>{
+ const v=new Video(),actions=[];let recover;
+ v.load=function(){assert.equal(this.src,'');this.readyState=0;this.calls.push('load');};
+ const play=v.play.bind(v);v.play=()=>{v.readyState=2;return play();};
+ const p=createSingleNeuralPlayer(v,{releaseBoundary:true,loopRecovery:true,
+  createLoopWatch:o=>{recover=o.recover;return {sample(){}}},onLoopRecovery:r=>actions.push(r.action)});
+ let releases=0;const clip={url:'https://game.test/mira-2/listen.mp4',direct:true,release(){releases++;}};
+ p.show(clip,{loop:true});await tick();assert.equal(v.src,clip.url);
+ recover({action:'seek',target:1/30});assert.equal(v.src,clip.url);
+ recover({action:'reload'});assert.equal(v.src,'');assert.equal(releases,0);
+ await tick();assert.equal(v.src,'');
+ v.dispatchEvent(new Event('emptied'));await new Promise(r=>setTimeout(r,10));
+ assert.equal(v.src,clip.url);assert.equal(v.dataset.front,'true');assert.equal(releases,0);
+ const stopped=p.reset();v.dispatchEvent(new Event('emptied'));await stopped;assert.equal(releases,1);
+ assert.deepEqual(actions,['seek','reload']);
+});
+
+test('native loop reload cannot resurrect a clip retired during its empty boundary',async()=>{
+ const v=new Video();let recover,releases=0;
+ v.load=function(){this.readyState=0;this.calls.push('load');};
+ const p=createSingleNeuralPlayer(v,{releaseBoundary:true,loopRecovery:true,
+  createLoopWatch:o=>{recover=o.recover;return {sample(){}}}});
+ p.show({url:'https://game.test/mira-2/listen.mp4',direct:true,release(){releases++;}},{loop:true});
+ await tick();recover({action:'reload'});const barrier=p.reset();
+ assert.equal(v.src,'');assert.equal(releases,1);
+ v.dispatchEvent(new Event('emptied'));await barrier;await tick();assert.equal(v.src,'');
+ assert.equal(v.calls.filter(c=>c==='play').length,1);
+});
