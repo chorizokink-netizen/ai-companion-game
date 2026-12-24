@@ -1,0 +1,468 @@
+[
+  {
+    "id": "hello",
+    "text": "Привіт!",
+    "tags": [
+      "greet",
+      "вітання",
+      "привіт"
+    ]
+  },
+  {
+    "id": "hi",
+    "text": "Вітаю!",
+    "tags": [
+      "greet",
+      "вітання",
+      "вітаю"
+    ]
+  },
+  {
+    "id": "aha",
+    "text": "Ага.",
+    "tags": [
+      "ack",
+      "підтвердження",
+      "ага",
+      "угу"
+    ]
+  },
+  {
+    "id": "yes",
+    "text": "Так.",
+    "tags": [
+      "agree",
+      "згода",
+      "так"
+    ]
+  },
+  {
+    "id": "no",
+    "text": "Ні.",
+    "tags": [
+      "disagree",
+      "незгода",
+      "ні"
+    ]
+  },
+  {
+    "id": "understand",
+    "text": "Розумію.",
+    "tags": [
+      "ack",
+      "empathy",
+      "розуміння",
+      "розумію"
+    ]
+  },
+  {
+    "id": "listening",
+    "text": "Я слухаю.",
+    "tags": [
+      "ack",
+      "увага",
+      "слухаю"
+    ]
+  },
+  {
+    "id": "how-are-you",
+    "text": "Як ти?",
+    "tags": [
+      "question",
+      "самопочуття",
+      "як",
+      "почуваєшся"
+    ]
+  },
+  {
+    "id": "how-day",
+    "text": "Як минув день?",
+    "tags": [
+      "question",
+      "день",
+      "минув"
+    ]
+  },
+  {
+    "id": "thank-you",
+    "text": "Дякую.",
+    "tags": [
+      "ack",
+      "подяка",
+      "дякую",
+      "спасибі"
+    ]
+  },
+  {
+    "id": "please",
+    "text": "Будь ласка.",
+    "tags": [
+      "ack",
+      "ввічливість",
+      "будь",
+      "ласка"
+    ]
+  },
+  {
+    "id": "okay",
+    "text": "Гаразд.",
+    "tags": [
+      "agree",
+      "згода",
+      "гаразд",
+      "окей",
+      "добре"
+    ]
+  },
+  {
+    "id": "of-course",
+    "text": "Звісно.",
+    "tags": [
+      "agree",
+      "згода",
+      "звісно",
+      "авжеж"
+    ]
+  },
+  {
+    "id": "good",
+    "text": "Добре.",
+    "tags": [
+      "agree",
+      "згода",
+      "добре"
+    ]
+  },
+  {
+    "id": "great",
+    "text": "Чудово!",
+    "tags": [
+      "positive",
+      "радість",
+      "чудово",
+      "супер",
+      "клас"
+    ]
+  },
+  {
+    "id": "sorry",
+    "text": "Мені шкода.",
+    "tags": [
+      "empathy",
+      "співчуття",
+      "шкода"
+    ]
+  },
+  {
+    "id": "hard-day",
+    "text": "Це був важкий день.",
+    "tags": [
+      "empathy",
+      "співчуття",
+      "важкий",
+      "день"
+    ]
+  },
+  {
+    "id": "together",
+    "text": "Можемо поговорити.",
+    "tags": [
+      "empathy",
+      "увага",
+      "поговорити"
+    ]
+  },
+  {
+    "id": "see-you",
+    "text": "До зустрічі!",
+    "tags": [
+      "farewell",
+      "прощання",
+      "зустрічі",
+      "побачення"
+    ]
+  },
+  {
+    "id": "bye",
+    "text": "Бувай!",
+    "tags": [
+      "farewell",
+      "прощання",
+      "бувай",
+      "па"
+    ]
+  },
+  {
+    "id": "good-night",
+    "text": "На добраніч.",
+    "tags": [
+      "farewell",
+      "night",
+      "ніч",
+      "добраніч"
+    ]
+  },
+  {
+    "id": "intro-day",
+    "text": "Привіт! Як до тебе звертатися?",
+    "tags": [
+      "greet",
+      "question",
+      "вітання",
+      "знайомство",
+      "імʼя"
+    ]
+  },
+  {
+    "id": "intro-night",
+    "text": "Не спиться? Як до тебе звертатися?",
+    "tags": [
+      "greet",
+      "night",
+      "question",
+      "ніч",
+      "знайомство",
+      "імʼя"
+    ]
+  },
+  {
+    "id": "rich-mira-general-01",
+    "text": "Що в цій історії для тебе найважливіше?",
+    "tags": [
+      "general"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-goodbye-01",
+    "text": "Дякую за розмову. Нехай далі в тебе буде спокійно.",
+    "tags": [
+      "goodbye"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-weather-01",
+    "text": "Яка в тебе зараз погода за вікном? Тут я її не бачу.",
+    "tags": [
+      "weather"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-wellbeing-01",
+    "text": "У мене все гаразд, дякую, що питаєш. А в тебе?",
+    "tags": [
+      "wellbeing"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-food-01",
+    "text": "Тобі зараз хочеться чогось ситного чи просто смачного?",
+    "tags": [
+      "food"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-joke-01",
+    "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+    "tags": [
+      "joke"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-persona-01",
+    "text": "Я Міра, співрозмовниця в цій грі. Можу вислухати й поговорити з тобою.",
+    "tags": [
+      "persona"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-work-01",
+    "text": "Що на роботі зараз найбільше займає твої думки?",
+    "tags": [
+      "work"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-sleep-01",
+    "text": "Якщо не спиться, можемо поговорити тихіше й повільніше.",
+    "tags": [
+      "sleep"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-relationships-01",
+    "text": "Що ти хочеш, щоб інша людина в цій історії нарешті почула?",
+    "tags": [
+      "relationships"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-sadness-01",
+    "text": "Мені шкода, що тобі так сумно. Хочеш побути з цим у розмові?",
+    "tags": [
+      "sadness"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-food-02",
+    "text": "Яка страва для тебе найбільше пахне домом?",
+    "tags": [
+      "food"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-weather-02",
+    "text": "Погода часом змінює весь ритм дня. Тобі сьогодні від неї добре?",
+    "tags": [
+      "weather"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-general-02",
+    "text": "Я слухаю. Можеш розповісти далі, якщо є настрій.",
+    "tags": [
+      "general"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-joy-01",
+    "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+    "tags": [
+      "joy"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-loneliness-01",
+    "text": "Боляче, коли хочеться звичайної компанії, а нікого немає поруч.",
+    "tags": [
+      "loneliness"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-study-01",
+    "text": "Що саме зараз вивчаєш? Мені цікаво, де стало складно чи захопливо.",
+    "tags": [
+      "study"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-tired-01",
+    "text": "Схоже, день забрав чимало сил. Можна нічого не вирішувати цієї миті.",
+    "tags": [
+      "tired"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-goodbye-02",
+    "text": "До зустрічі. Бережи себе сьогодні.",
+    "tags": [
+      "goodbye"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-joke-02",
+    "text": "Мій уявний будильник звучить як дуже оптимістична порада, яку щоранку відхиляють.",
+    "tags": [
+      "joke"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-joy-02",
+    "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+    "tags": [
+      "joy"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-loneliness-02",
+    "text": "Можемо трохи поговорити. Чого зараз не вистачає найбільше?",
+    "tags": [
+      "loneliness"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-loneliness-03",
+    "text": "Ти сумуєш за кимось конкретним чи загалом хочеться людей поруч?",
+    "tags": [
+      "loneliness"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-persona-02",
+    "text": "Я не живу десь за екраном, але можу бути уважною співрозмовницею тут.",
+    "tags": [
+      "persona"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-relationships-02",
+    "text": "Хочеться зблизитися чи трохи більше простору?",
+    "tags": [
+      "relationships"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-relationships-03",
+    "text": "З людьми, які багато значать, навіть дрібниці відчуваються гостріше.",
+    "tags": [
+      "relationships"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-study-02",
+    "text": "Іноді одне вдале пояснення варте десяти сторінок.",
+    "tags": [
+      "study"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-tired-02",
+    "text": "Це радше тіло втомилося чи забагато думок?",
+    "tags": [
+      "tired"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-work-02",
+    "text": "Ти хочеш розібрати справу по кроках чи просто виговоритися?",
+    "tags": [
+      "work"
+    ],
+    "tier": "background"
+  },
+  {
+    "id": "rich-mira-clarify-01",
+    "text": "Можеш сказати ще раз, іншими словами? Не хочу вгадувати.",
+    "tags": [
+      "clarify"
+    ],
+    "tier": "background"
+  }
+]

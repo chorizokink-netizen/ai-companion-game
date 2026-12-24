@@ -1,3 +1,4 @@
+import {knownPortraitIds} from '../shared/heroine-config.mjs';
 import http from 'node:http';
 import path from 'node:path';
 import {readFile,mkdir,readdir,writeFile} from 'node:fs/promises';
@@ -296,7 +297,7 @@ try{
  await page.locator('[data-persona="female"]').tap();
  await expect(page.locator(sel.frame)).toBeVisible({timeout:20000});
  let frame=installedFrame(page),call=frame.locator('#call');
- await expect(call).toHaveAttribute('data-portrait','mira-2');
+ await expect(call).toHaveAttribute('data-portrait',SINGLE_MIRA_PORTRAIT);
  await expect(call).toHaveAttribute('data-screen','incoming');
  await shot(page,'iphone13-incoming');
  // Give incoming warmup a chance; no rich background clips can load here.
@@ -349,12 +350,12 @@ try{
  await page.goto(new URL('?video=0',url).href);
  await await3D(page);
  await page.goto(new URL('?video=1',url).href);
- await expect(installedFrame(page).locator('#call')).toHaveAttribute('data-portrait','mira-2',{timeout:20000});
- evidence.profiles.push({device:'iPhone 13',defaultVideo:true,microphoneFixture:true,face:'mira-2',pixels:px,photo:true,sharedGameMemory:true,queryOverrides:true,parentStillGame:true,forgedParentMessageIgnored:true,packVersion:4,unverifiedPcPairingDisabled:true,newCachedReply:true,noBackgroundClipsWhileRinging:true});
+ await expect(installedFrame(page).locator('#call')).toHaveAttribute('data-portrait',SINGLE_MIRA_PORTRAIT,{timeout:20000});
+ evidence.profiles.push({device:'iPhone 13',defaultVideo:true,microphoneFixture:true,face:SINGLE_MIRA_PORTRAIT,pixels:px,photo:true,sharedGameMemory:true,queryOverrides:true,parentStillGame:true,forgedParentMessageIgnored:true,packVersion:4,unverifiedPcPairingDisabled:true,newCachedReply:true,noBackgroundClipsWhileRinging:true});
  await context.close();
 
  const small=await profile('iPhone SE',23), se=await small.newPage();
- const seSex='female', seFace='mira-2';
+ const seSex='female', seFace=SINGLE_MIRA_PORTRAIT;
  await se.goto(new URL('?video=1',url).href);
  await se.locator('#entry-yes').tap();
  await se.locator('[data-persona="'+seSex+'"]').tap();
@@ -396,7 +397,7 @@ try{
    });
    await bad.goto(new URL('?video=1',url).href);
    await expect(bad.locator(sel.frame)).toHaveAttribute('src',
-      /face=mira-2(?:&|$)/u,{timeout:20000});
+      new RegExp('face='+SINGLE_MIRA_PORTRAIT+'(?:&|$)','u'),{timeout:20000});
    await await3D(bad);
    evidence.packFailureFallback=true;
    await shot(bad,'iphonese-automatic-3d-fallback');
@@ -406,7 +407,7 @@ try{
  await small.close();
  // Archived portrait state checks remain in the standalone function; verify that no archived face is fetched in this release.
  expect(requests.filter(uri=>isDisabledCompanionAsset(new URL(uri).pathname))).toEqual([]);
- for(const id of ['mira-1','mira-3','marko-1','marko-2','marko-3']){
+ for(const id of knownPortraitIds.filter(isDisabledCompanionAsset)){
    const response=await fetch(new URL('video-mode/portraits/'+id+'.webp',url));
    expect(response.status).toBe(404);
  }

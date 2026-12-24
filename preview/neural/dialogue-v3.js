@@ -5,7 +5,8 @@ import {browserCallFact,recallCallFact} from '../../shared/call-life.mjs';
 import {nightOpening} from '../../src/night-call.js';
 import {safetyFor,safetyRegion} from '../../src/ai/companion.js';
 import {dialogueIntent} from '../../server/dialogue-copy.mjs';
-import {mira2VoicedDialogue} from './mira-2-voiced-dialogue.mjs';
+import {ACTIVE_HEROINE,isConfiguredHeroine} from '../../shared/heroine-config.mjs';
+import {signedUkrainianDialogue} from './heroine-signed-dialogue.mjs';
 
 const previewPrefix='tykho-preview:dialogue:';
 const storage=(prefix)=>({
@@ -25,7 +26,7 @@ export function previewDialogue(portrait,{game=false}={}){
   function refresh(){
     if(!dialogue||remembered!==browser()||(game&&details!==enabled())){
       remembered=browser();details=enabled();
-      dialogue=createRichLocalDialogue(gender,state,remembered,{initialFacts:details?readBrainFacts(state):[],speechAlternatives:portrait==='mira-2'?mira2VoicedDialogue:null});
+      dialogue=createRichLocalDialogue(gender,state,remembered,{initialFacts:details?readBrainFacts(state):[],speechAlternatives:isConfiguredHeroine(portrait)&&ACTIVE_HEROINE.speech.dialogue==='signed-uk'?signedUkrainianDialogue:null});
     }
     return dialogue;
   }

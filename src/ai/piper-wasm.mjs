@@ -1,9 +1,10 @@
+import {ACTIVE_HEROINE} from '../../shared/heroine-config.mjs';
 import * as ort from 'onnxruntime-web/wasm';
 import {piperStyle,trimPiperLead} from './piper-style.mjs';
 
-export const PIPER_STEM='uk_UA-ukrainian_tts-medium';
+export const PIPER_STEM=ACTIVE_HEROINE.voice.model;
 export const PIPER_MODEL=PIPER_STEM+'-q8.onnx';
-export const PIPER_RUNTIME='ort-wasm-simd-threaded';
+export const PIPER_RUNTIME=ACTIVE_HEROINE.voice.runtime;
 
 export function piperInputIds(text,map){
   // This voice is trained on lowercase, NFD Unicode codepoints, not eSpeak.
@@ -23,7 +24,7 @@ export function piperInputIds(text,map){
 
 export async function createPiperSession({model,config,wasm,mjs,wasmBinary}){
   if(config.phoneme_type!=='text'||config.audio.sample_rate!==22050||
-     config.speaker_id_map?.lada!==0||config.speaker_id_map?.mykyta!==1)
+     config.speaker_id_map?.[ACTIVE_HEROINE.voice.speaker]!==ACTIVE_HEROINE.voice.speakerId||config.speaker_id_map?.mykyta!==1)
     throw new Error('Unexpected Ukrainian voice model');
   ort.env.wasm.numThreads=globalThis.crossOriginIsolated ? Math.max(1,Math.min(4,globalThis.navigator?.hardwareConcurrency??2)) : 1;
   ort.env.wasm.proxy=false; // This process already runs in a dedicated Worker.
@@ -64,7 +65,7 @@ const tensor64=(values,dims)=>new ort.Tensor('int64',BigInt64Array.from(values,B
 export async function synthesizePiper(engine,text,gender,isCanceled=()=>false,{style='neutral',trimLead=false}={}){
   const {session,config}=engine;
   const profile=piperStyle(style);
-  const sid=gender==='male'?config.speaker_id_map.mykyta:config.speaker_id_map.lada;
+  const sid=gender==='male'?config.speaker_id_map.mykyta:config.speaker_id_map[ACTIVE_HEROINE.voice.speaker];
   const sampleRate=config.audio.sample_rate;
   const parts=sentences(text);
   if(!parts.length||parts.length>10||text.length>650)throw new Error('Invalid Ukrainian speech length');

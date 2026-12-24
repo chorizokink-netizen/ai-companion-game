@@ -1,4 +1,4 @@
-import {MARKO_ENABLED} from '../shared/companions.mjs';
+import {MARKO_ENABLED,SINGLE_MIRA_PORTRAIT} from '../shared/companions.mjs';
 import {videoCompanionIds as faces} from './video-companion-output.mjs';
 import {devices,expect} from '@playwright/test';
 import {createHash} from 'node:crypto';
@@ -11,7 +11,7 @@ import {videoSelfieFiles,videoSelfieMaxBytes,videoSelfieScenes} from '../src/cal
 import {continuitySelfieFiles} from '../src/call-selfie-continuity.js';
 
 const ffmpeg=promisify(execFile), hash=buffer=>createHash('sha256').update(buffer).digest('hex');
-const sePortrait=MARKO_ENABLED?'marko-3':'mira-2';
+const sePortrait=MARKO_ENABLED?'marko-3':SINGLE_MIRA_PORTRAIT;
 const toggle='input[data-call-video-handheld]';
 const img='[data-call-photo-peek="selfie"] img';
 const key='tykho:video-handheld-v1';
@@ -22,7 +22,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
   const summary={engine:browser.version(),physicalDevice:false,entry:url,profiles:[],allSelfies:{}};
   const shots=async (page,name)=>sharp(await page.screenshot()).resize({width:390}).webp({quality:79}).toFile(path.join(out,name+'.webp'));
   async function profile(device,id,reducedMotion='no-preference'){
-    const gender=id.startsWith('mira')?'female':'male';
+    const gender=id.startsWith('marko')?'male':'female';
     const context=await browser.newContext({...devices[device],locale:'uk-UA',reducedMotion});
     await context.addInitScript(({id,gender,reaction})=>{
       if(location.pathname.endsWith('/video-mode/')){
@@ -209,7 +209,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
           await call.evaluate(()=>window.advancePhotoCooldown());
         }
       }
-      if(process.env.HANDHELD_VERIFY_LOCATION_REACTION==='1'&&id==='mira-2'){
+      if(process.env.HANDHELD_VERIFY_LOCATION_REACTION==='1'&&id===SINGLE_MIRA_PORTRAIT){
         result.reactionsAfterPhotos=[];
         const reactions=[
           ['Мені сумно, я сьогодні дуже втомилася','empathy'],
@@ -237,7 +237,7 @@ export async function reviewVideoHandheld(browser,url,{record=false}={}){
     }finally{await context.close();}
   }
 
-  summary.profiles.push(await profile('iPhone 13','mira-2'),await profile('iPhone SE',sePortrait));
+  summary.profiles.push(await profile('iPhone 13',SINGLE_MIRA_PORTRAIT),await profile('iPhone SE',sePortrait));
   summary.profiles.push(await profile('iPhone SE',sePortrait,'reduce'));
 
   const hashes=new Set(),tiles=[];

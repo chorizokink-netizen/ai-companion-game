@@ -1,3 +1,4 @@
+import {ACTIVE_HEROINE,heroineVoiceFiles} from '../../shared/heroine-config.mjs';
 import {anyPreviewSignal} from './abort-compat.mjs';
 import {preferSystemVoice} from '../../src/ai/web-voice-preference.mjs';
 import {streamLocalPiper} from '../../src/ai/local-piper.js';
@@ -21,7 +22,7 @@ function leaseFor(signal){
   return lease;
 }
 
-const files=['uk_UA-ukrainian_tts-medium-q8.onnx','uk_UA-ukrainian_tts-medium.onnx.json','ort-wasm-simd-threaded.wasm','ort-wasm-simd-threaded.mjs'];
+const files=heroineVoiceFiles;
 let readiness;
 export async function preparePreviewVoice(base,signal){
   if(preferSystemVoice())return false;
@@ -42,7 +43,7 @@ export async function preparePreviewVoice(base,signal){
   return true;
 }
 
-const points={'mira-1':[87,122,19,10],'mira-2':[91,112,19,11],'mira-3':[90,111,19,10],'marko-1':[94,120,19,10],'marko-2':[91,120,19,10],'marko-3':[89,115,19,10]};
+const points={'mira-1':[87,122,19,10],'mira-3':[90,111,19,10],'marko-1':[94,120,19,10],'marko-2':[91,120,19,10],'marko-3':[89,115,19,10],[ACTIVE_HEROINE.id]:ACTIVE_HEROINE.mouthRegion};
 export function mouthLayer(canvas,getVideo,id,sample,signal){
   if(!canvas||!points[id]||matchMedia('(prefers-reduced-motion: reduce)').matches)return ()=>{};
   const ctx=canvas.getContext('2d');

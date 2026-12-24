@@ -1,3 +1,4 @@
+import {ACTIVE_HEROINE} from '../shared/heroine-config.mjs';
 import {MARKO_ENABLED} from '../shared/companions.mjs';
 import {assertVideoCompanionsClean,videoCompanionIds as portraits} from './video-companion-output.mjs';
 import assert from 'node:assert/strict';
@@ -27,14 +28,14 @@ for(const id of portraits){
   const bytes=await readFile(join(dir,'manifest.json'));
   const pack=readNeuralManifest(JSON.parse(bytes),id,new URL('https://example.test/'),4,bytes.length);
   const leonid=Object.values(pack.assets).filter(x=>x.source==='leonid-v4');
-  assert.equal(leonid.length,id.endsWith('-1')?6:0);
+  assert.equal(leonid.length,ACTIVE_HEROINE.mode==='legacy'&&id.endsWith('-1')?6:0);
   const extra=pack.phrases.filter(x=>x.tier==='background');
   assert.equal(extra.length,30);
   for(const clip of [...Object.values(pack.assets),...pack.phrases]){
     const body=await readFile(join(dir,clip.file));
     assert.equal(body.length,clip.bytes);
     assert.equal(createHash('sha256').update(body).digest('hex'),clip.sha256);
-    if(clip.text)assert((await stat(join(dir,clip.file.replace(/\.mp4$/,'.m4a')))).size>=1024);
+    if(clip.text){const audio=await readFile(join(dir,clip.file.replace(/\.mp4$/,'.m4a')));assert(audio.length>=1024);if(ACTIVE_HEROINE.mode==='validated-master'){assert.equal(audio.length,clip.audio?.bytes);assert.equal(createHash('sha256').update(audio).digest('hex'),clip.audio?.sha256);}}
     if(clip.tier==='background')lines.add(clip.text);
   }
   for(const file of [...videoSelfieFiles(id),...continuitySelfieFiles(id)]){
@@ -80,8 +81,8 @@ if(graded.length){
     }
    }
    assert.equal(await size(dir),bytes,'Unexpected graded video payload: '+id);
-   assert(bytes<=graphicsBudget(id),'Graded pack exceeds +20%: '+id+' / '+width);
-   graphicsPackBytes[width][id]={bytes,baseline:graphicsBaselineBytes[id]};
+   assert(bytes<=(ACTIVE_HEROINE.mode==='legacy'?graphicsBudget(id):12_000_000),'Handset pack exceeds cap: '+id+' / '+width);
+   graphicsPackBytes[width][id]={bytes,baseline:ACTIVE_HEROINE.mode==='legacy'?graphicsBaselineBytes[id]:null};
   }
  }
 }

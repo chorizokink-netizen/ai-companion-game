@@ -1,3 +1,4 @@
+import {ACTIVE_HEROINE,heroineVoiceFiles} from './shared/heroine-config.mjs';
 import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
 import sharp from 'sharp';
@@ -273,11 +274,11 @@ function offlineRelease() {
       }
       // Optional, large voice files are fetched on demand, never a condition
       // for installing the PWA shell or opening a call.
-      await rm(resolve(out,'voice/uk_UA-ukrainian_tts-medium.onnx'),{force:true}); // FP32 is for maintaining the Q8 asset, not Pages.
+      await rm(resolve(out,'voice',ACTIVE_HEROINE.voice.model+'.onnx'),{force:true}); // FP32 is for maintaining the Q8 asset, not Pages.
       const voiceFiles=(await readdir(resolve(out,'voice')).catch(error=>{
         if(error.code==='ENOENT')return [];
         throw error;
-      })).sort().filter(name=>/^(?:greeting-(?:female|male)-(?:day|night|aha|understand|bye|hello|photo|mira-farewell|marko-farewell)\.wav|ack-(?:female|male)-(?:mm|aha|understand|interesting|hear|listening|yes|okay)\.wav|ort-wasm-simd-threaded\.(?:mjs|wasm)|uk_UA-ukrainian_tts-medium(?:-q8\.onnx|\.onnx\.json))$/.test(name));
+      })).sort().filter(name=>heroineVoiceFiles.includes(name)||/^(?:greeting-(?:female|male)-(?:day|night|aha|understand|bye|hello|photo|mira-farewell|marko-farewell)\.wav|ack-(?:female|male)-(?:mm|aha|understand|interesting|hear|listening|yes|okay)\.wav)$/.test(name));
       const voiceAssets=Object.fromEntries(await Promise.all(voiceFiles.map(async name=>{
         const file='voice/'+name;
         return [file,digest(await readFile(resolve(out,file)))];

@@ -1,3 +1,4 @@
+import {heroineVoiceFiles} from '../../shared/heroine-config.mjs';
 import {MARKO_ENABLED} from '../../shared/companions.mjs';
 import {disabledCompanionMedia} from './companion-media.mjs';
 
@@ -5,7 +6,7 @@ const root=new URL('./',location.href), key='tykho-preview:shell:'+root.pathname
 const files=__SHELL__;
 const urls=new Set(files.map(x=>new URL(x,root).href));
 const voice='tykho-preview:voice-v3:'+root.pathname;
-const voiceFiles=new Set(['uk_UA-ukrainian_tts-medium-q8.onnx','uk_UA-ukrainian_tts-medium.onnx.json','ort-wasm-simd-threaded.wasm','ort-wasm-simd-threaded.mjs'].map(x=>new URL('voice/'+x,root).href));
+const voiceFiles=new Set(heroineVoiceFiles.map(x=>new URL('voice/'+x,root).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(key).then(cache=>cache.addAll([...urls].map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
   for(const name of await caches.keys()){

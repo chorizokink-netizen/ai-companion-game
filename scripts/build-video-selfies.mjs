@@ -1,3 +1,4 @@
+import {ACTIVE_HEROINE} from '../shared/heroine-config.mjs';
 import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {dirname,join} from 'node:path';
@@ -9,18 +10,19 @@ import {continuitySelfieFiles} from '../src/call-selfie-continuity.js';
 import {getEnabledPortraitIds} from '../shared/companions.mjs';
 import {videoCompanionSourceIds} from './video-companion-output.mjs';
 
-const root='assets-src/neural-video';
+const root=ACTIVE_HEROINE.assetRoot;
 const filesFor=ids=>ids.flatMap(id=>[...videoSelfieFiles(id),...continuitySelfieFiles(id)]);
 export async function buildVideoSelfies(output,portraits){
   portraits=getEnabledPortraitIds(portraits);
-  const files=filesFor(portraits), sourceFiles=filesFor(videoCompanionSourceIds);
+  const sourceIds=ACTIVE_HEROINE.mode==='legacy'?videoCompanionSourceIds:portraits;
+  const files=filesFor(portraits), sourceFiles=filesFor(sourceIds);
   const revisions=[...new Set(files.map(file=>Number(file.split('/')[0].slice(9))))];
   const manifests=new Map(await Promise.all(revisions.map(async version=>{
     const folder='selfies-v'+version;
     const manifest=JSON.parse(await readFile(join(root,folder,'checks.json'),'utf8'));
     if(manifest.version!==version||manifest.metric!=='OpenCV SFace cosine'||
       Object.keys(manifest.files??{}).length!==sourceFiles.filter(file=>file.startsWith(folder+'/')).length||
-      Object.keys(manifest.referenceFiles??{}).length!==videoCompanionSourceIds.length||
+      Object.keys(manifest.referenceFiles??{}).length!==sourceIds.length||
       !portraits.every(id=>/^[0-9a-f]{64}$/.test(manifest.referenceFiles[id]??''))){
       throw Error('Invalid video selfie verification manifest: '+folder);
     }
