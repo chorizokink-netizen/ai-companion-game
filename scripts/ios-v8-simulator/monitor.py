@@ -1,4 +1,4 @@
-import argparse, csv, json, os, pathlib, shutil, subprocess, time, sys
+import argparse, csv, json, os, pathlib, shutil, subprocess, time, sys, statistics
 
 p=argparse.ArgumentParser()
 p.add_argument('--udid',required=True);p.add_argument('--app',required=True);p.add_argument('--footprint',required=True)
@@ -9,10 +9,10 @@ def run(*cmd): return subprocess.check_output(cmd,text=True,stderr=subprocess.ST
 run('xcrun','simctl','install',a.udid,a.app)
 container=pathlib.Path(run('xcrun','simctl','get_app_container',a.udid,bundle,'data'))
 probe=container/'Documents'/'probe.jsonl'
-launch=run('xcrun','simctl','launch',a.udid,bundle,'http://127.0.0.1:8765/','night' if 'SE' in a.device else 'day',str(a.seconds))
-print('SIMULATOR', a.device, a.udid, 'LAUNCH', launch, flush=True)
+launch_log=(out/'simctl-launch.log').open('w');launch_proc=subprocess.Popen(['xcrun','simctl','launch',a.udid,bundle,'http://127.0.0.1:8765/','night' if 'SE' in a.device else 'day',str(a.seconds)],stdout=launch_log,stderr=subprocess.STDOUT)
+print('SIMULATOR',a.device,a.udid,'LAUNCH_ASYNC',flush=True)
 samples=[];rows=[];screens=[];active=None;incoming=None;result=None;ended=None;error=None
-deadline=time.monotonic()+a.seconds+110
+deadline=time.monotonic()+a.seconds+240
 try:
  while time.monotonic()<deadline:
   now=time.time()*1000; processes=[]
@@ -36,9 +36,12 @@ try:
      result=r
      screens.append(subprocess.Popen(['xcrun','simctl','io',a.udid,'screenshot',str(out/'end.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
     if r['kind']=='ended':ended=r
+  if launch_proc.poll() not in (None,0) and not rows:error='simctl launch exited with code '+str(launch_proc.returncode)
   if error or ended:break
   time.sleep(0.5)
 finally:
+ if launch_proc.poll() is None:launch_proc.terminate()
+ launch_log.close()
  if probe.exists():shutil.copyfile(probe,out/'probe.jsonl')
  for proc in screens:
   try:proc.wait(timeout=10)
@@ -58,9 +61,15 @@ finally:
  delta=(max(s['physical'] for s in active_samples)-active_samples[0]['physical']) if valid_memory else None
  enddelta=(active_samples[-1]['physical']-active_samples[0]['physical']) if valid_memory else None
  startup=[s for s in samples if incoming and active and incoming['receivedAtMs']<=s['t']<=active['receivedAtMs']]
+ answer=next((x for x in rows if x['kind']=='answer'),None)
+ pre=[s for s in startup if answer and s['t']<answer['receivedAtMs'] and any('WebKit.WebContent' in x['path'] for x in s['processes']) and any('/MiraDiag.app/MiraDiag' in x['path'] for x in s['processes'])]
+ initial_pre=statistics.median(s['physical'] for s in pre) if len(pre)>=2 else None
+ full_window=[s for s in samples if answer and s['t']>=answer['receivedAtMs'] and (result_time is None or s['t']<=result_time)]
+ pre_peak=max((s['physical'] for s in full_window),default=None)
+ full_delta=pre_peak-initial_pre if pre_peak is not None and initial_pre is not None else None
  fps=result['frameCallbacks']/result['elapsed'] if result else None
  ui=result['uiCallbacks']/result['elapsed'] if result else None
- summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),fps=fps,uiFps=ui,result=result,ended=ended,error=error,runIsAcceptance=False)
+ summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fps=fps,uiFps=ui,result=result,ended=ended,error=error,runIsAcceptance=False)
  (out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary),flush=True)
  if error:sys.exit(1)
  if result['elapsed']<a.seconds or result['turns']<max(2,a.seconds//12-3):sys.exit(2)

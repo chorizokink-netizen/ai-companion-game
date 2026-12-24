@@ -71,7 +71,7 @@ if(window===parent){
   const stats=()=>frame.contentWindow.memoryV8Probe.stats();
   send('incoming',{stats:stats(),viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio}});
   // Give the native pre-answer process sampler time to observe the incoming screen.
-  await sleep(1000);
+  await sleep(3000);
   frame.contentDocument.querySelector('#answer').click();
   send('answer');
   while(performance.now()<deadline+20000){
