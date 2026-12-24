@@ -59,7 +59,7 @@ const browser=await webkit.launch({executablePath:process.env.V8_WEBKIT_EXECUTAB
 const context=await browser.newContext({...devices[deviceName],locale:'uk-UA'});
 const page=await context.newPage();
 const hits=new Map(), appErrors=[];
-let crash=false, epoch, failure=null, end;
+let crash=false, epoch, failure=null, end, cameraEvidence;
 const samples=[], observed=new Set(), networkFailures=[];
 let turns=0,maxVideo=0,maxLiveUrls=0,renderedFrames=0,framesStart=0,displayFrames=0,displayStart=0,recordedStarts=0;let startup=[],startupTimer;const transports=new Set();let maxSlots=0;
 page.on('crash',()=>{crash=true;});
@@ -67,8 +67,8 @@ page.on('pageerror',e=>appErrors.push(String(e)));
 page.on('requestfailed',r=>{if(new URL(r.url()).pathname.endsWith('.mp4')&&networkFailures.length<20)networkFailures.push(r.failure()?.errorText??'unknown network failure');});
 page.on('response',r=>{const p=new URL(r.url()).pathname;if(p.endsWith('.mp4')&&r.ok())hits.set(p,(hits.get(p)??0)+1);});
 try{
- await page.addInitScript(({night,probeAudio})=>{
-  if(window===parent){localStorage.setItem('tykho:age','true');localStorage.setItem('tykho:call-memory-browser','off');return;}
+ await page.addInitScript(({night,probeAudio,handheldOff})=>{
+  if(window===parent){localStorage.setItem('tykho:age','true');localStorage.setItem('tykho:call-memory-browser','off');if(handheldOff)localStorage.setItem('tykho:video-handheld-v1','off');return;}
   Date.prototype.getHours=()=>night?23:12;
   let mic,index=0,peak=0,videoFrames=0,rafFrames=0,videoGeneration=0,decodedAudios=0,audioNonzero=false,recordedStarts=0;const live=new Set(), mediaEvents=[], progress=new Map(), muxProof={}, dialogueEvidence=[];let contextRef,analyser,mediaSource,pcm,probeError;
   const AC=window.AudioContext||window.webkitAudioContext;
@@ -113,7 +113,7 @@ try{
     const canvas=c.querySelector('canvas.film[data-renderer="h264-wasm"]');
     const activeCanvas=canvas?.dataset.front==='true'&&canvas?.dataset.ready==='true'?canvas:null;
     const media=activeCanvas??v;
-    return {screen:c.dataset.screen,portrait:c.dataset.portrait,clip:c.dataset.clip,audio:c.dataset.audio,w:media?.videoWidth??0,h:media?.videoHeight??0,time:media?.currentTime??0,frames:videoFrames,displayFrames:rafFrames,recordedStarts,decodedAudios,audioNonzero,clipProgress:Object.fromEntries(progress),muxProof,probeError,releaseBoundaries:JSON.parse(c.dataset.diagnosticReleaseBoundaries||'[]'),dialogueEvidence,speechRevision:c.dataset.speechRevision,preload:v?.preload??null,canvasWidth:canvas?.width??0,canvasHeight:canvas?.height??0,heap:Number(canvas?.dataset.decoderHeap||0),
+    return {screen:c.dataset.screen,portrait:c.dataset.portrait,handheld:c.dataset.videoHandheld,clip:c.dataset.clip,audio:c.dataset.audio,w:media?.videoWidth??0,h:media?.videoHeight??0,time:media?.currentTime??0,frames:videoFrames,displayFrames:rafFrames,recordedStarts,decodedAudios,audioNonzero,clipProgress:Object.fromEntries(progress),muxProof,probeError,releaseBoundaries:JSON.parse(c.dataset.diagnosticReleaseBoundaries||'[]'),dialogueEvidence,speechRevision:c.dataset.speechRevision,preload:v?.preload??null,canvasWidth:canvas?.width??0,canvasHeight:canvas?.height??0,heap:Number(canvas?.dataset.decoderHeap||0),
      transport:activeCanvas?'wasm-i420':v?.currentSrc.includes('/__verified-v8-video/')?'verified-range':v?.currentSrc.startsWith('blob:')?'blob':v?.currentSrc?'url':'none',slots:Number(c.dataset.videoSlots||0),live:live.size,peak,videoSources:videos.filter(v=>v.getAttribute('src')||v.srcObject).length,mic:!!mic};
    },
    speak(text){
@@ -124,7 +124,7 @@ try{
     mic.onresult({resultIndex:index-1,results});mic.onspeechend?.();return true;
    }
   };
- },{night:deviceName==='iPhone SE',probeAudio});
+ },{night:deviceName==='iPhone SE',probeAudio,handheldOff:process.env.V8_HANDHELD_OFF_CONTROL==='1'});
  await page.goto(`http://127.0.0.1:${server.address().port}/`,{waitUntil:'domcontentloaded'});
  const frame=page.frameLocator('iframe'), call=frame.locator('#call');
  const stats=()=>call.evaluate(()=>window.memoryV8Probe.stats());
@@ -142,7 +142,7 @@ try{
  const checkpoints=[300,600];
  epoch=performance.now();
  clearInterval(startupTimer);startupTimer=null;const start=pss();
- const initial=await stats();framesStart=initial.frames;displayStart=initial.displayFrames;
+ cameraEvidence=await call.evaluate(c=>({handheld:c.dataset.videoHandheld,cameraTransform:getComputedStyle(document.querySelector('#video-camera-shift')).transform,driftTransform:getComputedStyle(document.querySelector('#video-camera-drift')).transform,cameraScale:getComputedStyle(document.querySelector('#video-camera-shift')).scale}));assert.equal(cameraEvidence.handheld,process.env.V8_HANDHELD_OFF_CONTROL==='1'?'off':'on');const initial=await stats();framesStart=initial.frames;displayStart=initial.displayFrames;
  samples.push({t:0,...start,...initial});
  const reactions=['Нарешті вдалося!','Сьогодні мені дуже сумно','Ого, це несподівано!','Розкажи жарт'];
  let next=2500, lastSample=0;
@@ -199,7 +199,7 @@ finally{
  let cgroupMemoryEvents;
  try{cgroupMemoryEvents=readFileSync('/sys/fs/cgroup/memory.events','utf8').trim();}catch{}
  const report={decoder,networkFailures,cgroupMemoryEvents,device:deviceName,arm,physicalDevice:false,browser:browser.version(),fixture:'Diagnostic packet-copy mux of exact existing 30fps video and AAC, immutable source hashes, one native video/audio clock. Optional analyzer arm explicitly labeled; no separate audio buffer decode from app. Not production approval.',
-  seconds,releaseBoundary:process.env.V8_RELEASE_BOUNDARY==='1',releaseBoundaryEvidence:end?.releaseBoundaries??samples.at(-1)?.releaseBoundaries,easedDiagnostic:process.env.V8_EASED_PHONEME_DIAGNOSTIC==='1',acceptanceRun:seconds===1200,limit:30_000_000,turns,useWasm,nativeDirect,sourceFps:30,probeAudio,muxAudioProof:end?.muxProof??samples.at(-1)?.muxProof,probeError:end?.probeError??samples.at(-1)?.probeError,dialogueEvidence:end?.dialogueEvidence??samples.at(-1)?.dialogueEvidence,displayFrames,recordedStarts,clipProgress:end?.clipProgress??samples.at(-1)?.clipProgress,peakActivePaths,startup,mediaEventsServer,peakDeltaBytes:samples.length?Math.max(...samples.map(s=>s.bytes))-samples[0].bytes:null,renderedFrames:renderedFrames-framesStart,maxLiveUrls,maxVideo,maxSlots,transports:[...transports],observed:[...observed],hits:Object.fromEntries(hits),appErrors,crash,failure,
+  seconds,releaseBoundary:process.env.V8_RELEASE_BOUNDARY==='1',releaseBoundaryEvidence:end?.releaseBoundaries??samples.at(-1)?.releaseBoundaries,easedDiagnostic:process.env.V8_EASED_PHONEME_DIAGNOSTIC==='1',handheld2D:process.env.V8_HANDHELD_2D_DIAGNOSTIC==='1',handheldOffControl:process.env.V8_HANDHELD_OFF_CONTROL==='1',cameraEvidence,acceptanceRun:seconds===1200,limit:30_000_000,turns,useWasm,nativeDirect,sourceFps:30,probeAudio,muxAudioProof:end?.muxProof??samples.at(-1)?.muxProof,probeError:end?.probeError??samples.at(-1)?.probeError,dialogueEvidence:end?.dialogueEvidence??samples.at(-1)?.dialogueEvidence,displayFrames,recordedStarts,clipProgress:end?.clipProgress??samples.at(-1)?.clipProgress,peakActivePaths,startup,mediaEventsServer,peakDeltaBytes:samples.length?Math.max(...samples.map(s=>s.bytes))-samples[0].bytes:null,renderedFrames:renderedFrames-framesStart,maxLiveUrls,maxVideo,maxSlots,transports:[...transports],observed:[...observed],hits:Object.fromEntries(hits),appErrors,crash,failure,
   memoryDeltaBytes:end?samples.at(-1).bytes-samples[0].bytes:null,samples};
  await writeFile(join(out,arm+'.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({...report,samples:undefined}));
