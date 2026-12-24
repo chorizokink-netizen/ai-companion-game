@@ -1,0 +1,15 @@
+# Mira 2 — R4 photoreal source restoration
+
+Only the active Mira 2. Current baseline `d1bbcc213dabc66c3a6b9e4af607d64346cb8909` (#144) already selects Mira 2 and excludes all other portraits; **no runtime, roster, other portrait, or voice files changed in this review**. Existing public same-identity portrait, V4/verified V3 paired clips and V6 footage only.
+
+## New review sheets, same frame time / 100% decoded pixels
+
+- [Skin and eyes](listen-skin-eyes-100pct.webp): V4 pre-grade listening source compared with R4 restored texture, natural source iris detail, and more centered eye direction. Fine pores and uneven pigmentation are from the same existing portrait, not synthetic grain or a new identity. Fixed camera correction +0.407°, not a 3D pose change. Frame 91 explicitly shows existing source crossfade ghosting: do not approve this short 3.84-second loop as fully photoreal.
+- [Mouth and teeth](speech-mouth-teeth-100pct.webp): three additional voiced V3 source phrases (aha, of-course, sorry). Local lip texture plus independent upper/lower enamel bands from the same Mira 2's existing yawning clip (frame 27), gated by visible enamel. No teeth painted into a dark cavity and no fabricated tongue. All three original AAC packet hashes and PTS, and all video PTS, are exact; the 720×1280 frame geometry/timing remains 25 fps. This is not a new phoneme alignment / perfect lip-sync claim.
+- [Blink and camera-facing gaze](v6-real-blink-100pct.webp): new 12-second excerpt at 20–32s from the existing 60-second Mira 2 V6 listening source. The eye replacement gate is effectively zero on nine frames; the visible closed eyelids, return gaze, and natural motion are preserved. This source is a candidate for a longer listening performance, not the current production loop. No novel-view or head-pose reconstruction; gaze is a 2D image-space adjustment.
+
+## Verification and release
+
+- `manifest.json`: source/donor/model and candidate SHA-256, frame counts, timings, exact AAC verification and blink receipt. Three new spoken samples and two silent samples. `r3_restore.py`, `r3_level.py`, `donor-scan.py`, and `sheets.py` reproduce the review. The model weights are not added to the repository.
+- Earlier [Mira 2 browser BEFORE/AFTER](https://github.com/chorizokink-netizen/ai-companion-game/blob/d5fc495a393acb90304291939f1befbff27dbc84/status/review/mira-photoreal/r3/browser-qa/mira-2-browser-r3-before-after.webp) shows the R3 candidate in the locally mirrored actual UI, not this new R4; the main [single-portrait receipt](../mira-2-only/checks.json) confirms Chromium iPhone profiles, only Mira 2 and nonzero decoded audio, not physical iPhone playback.
+- **Review only, not production**. The pre-grade and V6 sources are not the current deployed media; the reviewed images must not be interpreted as physical iPhone screenshots or a live update. The short loop's ghosting and lack of full blink, remaining tongue and tooth quality, 3D head pose and exact lip-to-voice correspondence still need stronger source footage. No deployment, no merge. Voiced and silent clips stay private; only requested static review sheets and provenance are committed.
