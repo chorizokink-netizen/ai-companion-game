@@ -1,0 +1,28 @@
+{
+  "checkedAtUTC": "2026-12-24T11:30:00Z",
+  "commit": "19b51c5fff3790d458ac994d75911538b8826e12",
+  "run": {
+    "id": 51572203233,
+    "name": "Mira 2 exact SE native modern macOS 26 runner and iOS 26.4 diagnostic",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_number": 3,
+    "jobs_url": "https://api.github.com/repos/chorizokink-netizen/ai-companion-game/actions/runs/51572203233/jobs",
+    "logs_url": "https://api.github.com/repos/chorizokink-netizen/ai-companion-game/actions/runs/51572203233/logs",
+    "workflow_id": 466720798
+  },
+  "job": {
+    "id": 159393370649,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "logs_url": null,
+    "steps": null
+  },
+  "artifacts": [],
+  "previousQueueChecks": [
+    "2026-12-24T11:10:00Z",
+    "2026-12-24T11:20:00Z"
+  ],
+  "validMeasurements": false,
+  "reason": "Exact free Apple SE runner did not execute corrected readiness harness; no job steps/logs/artifacts."
+}
