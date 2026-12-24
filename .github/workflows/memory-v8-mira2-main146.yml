@@ -1,7 +1,7 @@
-name: Mira 2 merged main reliability + source-mouth native mux smoke (strict diagnostics)
+name: Mira 2 cold first recorded greeting, one native media handoff diagnostic
 on:
   push:
-    branches: [memory-v8-mira2-main146-candidate]
+    branches: [memory-v8-mira2-greeting-first]
 permissions:
   contents: read
 jobs:
@@ -30,7 +30,7 @@ jobs:
       V8_SMOKE_PEAK_GATE: '1'
       V8_SOAK_SECONDS: '60'
       DEVICE: ${{ matrix.device }}
-      REPORT: status/review/memory-v8-call/mira2-main146-${{ matrix.label }}
+      REPORT: status/review/memory-v8-call/mira2-greeting-first-${{ matrix.label }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -44,11 +44,11 @@ jobs:
           node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
           mkdir -p "$REPORT"
           cp "$RUNNER_TEMP/native/mux-proof.json" "$REPORT/"
-      - name: Native audible media without extra graph; separate analyzer verification, strict 60s diagnostics only
+      - name: Native greeting first, no extra analyzer; strict 60s diagnostics only
         shell: bash
         run: |
           rc=0
-          for probe in 0 1; do
+          for probe in 0; do
             folder="$REPORT/audio-probe-$probe"
             V8_MUX_AUDIO_PROBE="$probe" node scripts/review-memory-v8-main146.mjs "$RUNNER_TEMP/native" "$DEVICE" "$folder" after || rc=1
             node scripts/plot-memory-v8-call.mjs "$folder" || true
@@ -57,6 +57,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: main146-source-mouth-${{ matrix.label }}
+          name: greeting-first-${{ matrix.label }}
           path: ${{ env.REPORT }}
           if-no-files-found: warn

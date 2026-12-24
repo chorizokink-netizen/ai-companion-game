@@ -84,7 +84,7 @@ try{
     const v=event.target;
     if(!(v instanceof HTMLVideoElement))return;
     if(mediaEvents.length>=25)mediaEvents.shift();
-    mediaEvents.push({name,source:v.currentSrc.startsWith('blob:')?'blob':v.currentSrc?'url':'none',
+    mediaEvents.push({name,clip:v.currentSrc?new URL(v.currentSrc,location.href).pathname.split('/').at(-1):null,time:v.currentTime,rate:v.playbackRate,muted:v.muted,source:v.currentSrc.startsWith('blob:')?'blob':v.currentSrc?'url':'none',
      width:v.videoWidth,height:v.videoHeight,ready:v.readyState,network:v.networkState,
      error:v.error?{code:v.error.code,message:v.error.message}:null});
    },true);
@@ -194,7 +194,7 @@ try{
 }catch(e){failure=String(e);await page.screenshot({path:join(out,arm+'-failure.png'),scale:'device'}).catch(()=>{});}
 finally{
  clearInterval(startupTimer);
- const decoder=failure?await page.frames()[1]?.evaluate(()=>window.memoryV8Probe?.diagnostics()).catch(()=>null):undefined;
+ const decoder=await page.frames()[1]?.evaluate(()=>window.memoryV8Probe?.diagnostics()).catch(()=>null);
  let cgroupMemoryEvents;
  try{cgroupMemoryEvents=readFileSync('/sys/fs/cgroup/memory.events','utf8').trim();}catch{}
  const report={decoder,networkFailures,cgroupMemoryEvents,device:deviceName,arm,physicalDevice:false,browser:browser.version(),fixture:'Diagnostic packet-copy mux of exact existing 30fps video and AAC, immutable source hashes, one native video/audio clock. Optional analyzer arm explicitly labeled; no separate audio buffer decode from app. Not production approval.',

@@ -555,7 +555,7 @@ async function speak(s,result){
     // permit the already-primed context to resume while the current listening clip stays visible.
     if((nativeExact||legacyExact)&&!modeMuted&&voiceLevel(s).volume>0&&!result.blocked&&!result.renderedPhoto){
       triedRecorded=true;
-      try{if(await localSay(s,match.clip,{boundedStart:true,startupBudgetMs:nativeExact&&result.intent==='greeting'?2200:undefined})){recordedPresented=true;return;}}catch{}
+      try{if(await localSay(s,match.clip,{boundedStart:true,startupBudgetMs:nativeExact&&result.intent==='greeting'?(match.clip.nativeMux&&$('call').dataset.diagnosticOpening==='native-greeting-first'?5200:2200):undefined})){recordedPresented=true;return;}}catch{}
       if(session!==s||s.abort.signal.aborted)return;
       void startState(s,'listen',true);
     }
@@ -825,8 +825,17 @@ $('answer').onclick=()=>{
   setScreen('active');status(s.cached?packStatus(s.data):'Офлайн-кліпи');
   if(s.micSuspensions.size)s.resumeMic=true;else s.mic.start();
   void s.ready.then(async()=>{
-    if(session!==s||!s.data||!await gameOpeningLoop(s)||session!==s)return;
-    void speak(s,s.dialogue.greeting(s.night));
+    if(session!==s||!s.data)return;
+    const greeting=s.dialogue.greeting(s.night);
+    const match=selectPreviewDialogueClip(s.data,warmMicClarification(greeting?.text,'uk'));
+    const directGreeting=Boolean(v8Diagnostic?.nativeDirect&&match?.exact&&match.clip.nativeMux&&!modeMuted&&voiceLevel(s).volume>0);
+    // Cold exact AAC greeting is the first native clip; opening listen first
+    // creates a second decoder handshake during the opening. The poster
+    // keeps the same face visible until the initial video frame arrives.
+    if(!directGreeting&&!await gameOpeningLoop(s))return;
+    if(session!==s)return;
+    if(v8Diagnostic)$('call').dataset.diagnosticOpening=directGreeting?'native-greeting-first':'listen-first';
+    void speak(s,greeting);
     // Keep the first visible clip ahead of the optional model download.
     if(!preferSystemVoice())void preparePreviewVoice(base,s.abort.signal).then(ready=>{if(ready&&session===s)$('call').dataset.voiceCache='ready';},()=>{});
   });
