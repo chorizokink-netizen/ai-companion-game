@@ -23,6 +23,7 @@ import WebKit
             .replacingOccurrences(of: "__MIRA_NIGHT__", with: night ? "true" : "false")
             .replacingOccurrences(of: "__MIRA_SECONDS__", with: String(seconds))
             .replacingOccurrences(of: "__MIRA_SE_WIDTH__", with: String(compactWidth))
+            .replacingOccurrences(of: "__MIRA_FLAT__", with: args.contains("flat") ? "true" : "false")
         config.userContentController.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: false))
         let view = WKWebView(frame: .zero, configuration: config)
         view.navigationDelegate = self

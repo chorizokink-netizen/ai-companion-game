@@ -63,7 +63,7 @@ if(process.env.V8_ADAPTIVE_SE==='1'){
  low={path:lowPath,pack:lowPack,releaseBoundary:process.env.V8_SE_RELEASE_BOUNDARY==='1'||process.env.V8_RELEASE_BOUNDARY==='1',loopRecovery:process.env.V8_SE_LOOP_RECOVERY==='1'};
 }
 const nativeDirect=process.env.V8_NATIVE_DIRECT==='1';const wasm=!nativeDirect&&process.env.V8_WASM_CANDIDATE==='1';
-await build({entryPoints:[join(src,'preview/neural/entry.js')],bundle:true,format:'esm',target:'safari17',minify:true,define:{'import.meta.env.BASE_URL':'"./"',__VERIFIED_V3_RELEASE__:'null',__MOBILE_540_RELEASE__:'null',__MOBILE_720_RELEASE__:'null',__MIRA2_V8_DIAGNOSTIC__:JSON.stringify({wasm,nativeDirect,releaseBoundary:process.env.V8_RELEASE_BOUNDARY==='1',path,pack,low})},outfile:join(root,'preview.js')});
+await build({entryPoints:[join(src,'preview/neural/entry.js')],bundle:true,format:'esm',target:'safari17',minify:true,define:{'import.meta.env.BASE_URL':'"./"',__VERIFIED_V3_RELEASE__:'null',__MOBILE_540_RELEASE__:'null',__MOBILE_720_RELEASE__:'null',__MIRA2_V8_DIAGNOSTIC__:JSON.stringify({wasm,nativeDirect,releaseBoundary:process.env.V8_RELEASE_BOUNDARY==='1',loopRecovery:process.env.V8_NATIVE_LOOP_RECOVERY==='1',path,pack,low})},outfile:join(root,'preview.js')});
 await cp(join(src,'preview/neural/index.html'),join(root,'v8.html'));
 const styles=await Promise.all(['preview/neural/preview.css','preview/neural/handheld-v1.css','src/call-photos.css','preview/neural/photos-v3.css'].map(p=>readFile(join(src,p),'utf8')));await writeFile(join(root,'preview.css'),styles.join('\n'));
 await sharp(join(src,'status/review/neural-v8-bases/portraits/mira-2.png')).resize(540,960).webp({quality:86}).toFile(join(root,'portraits-v8/mira-2.webp'));

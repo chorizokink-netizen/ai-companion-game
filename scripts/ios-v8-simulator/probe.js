@@ -1,6 +1,6 @@
 // iOS Simulator diagnostic: same app fixture, synthetic recognition/system voice, native video.
 (({night})=>{
-  if(window===parent){localStorage.setItem('tykho:age','true');localStorage.setItem('tykho:call-memory-browser','off');return;}
+  if(window===parent){localStorage.setItem('tykho:age','true');localStorage.setItem('tykho:call-memory-browser','off');localStorage.setItem('tykho:video-handheld-v1',__MIRA_FLAT__?'off':'on');return;}
   Date.prototype.getHours=()=>night?23:12;
   const diag=(kind,data={})=>{try{window.webkit.messageHandlers.probe.postMessage({kind,wallMs:Date.now(),...data});}catch{}};
   addEventListener('error',e=>diag('page_diagnostic',{event:'error',message:String(e.message||e.target?.src||e.target?.href||''),line:e.lineno||0}),true);
@@ -45,7 +45,7 @@
     const canvas=c.querySelector('canvas.film[data-renderer="h264-wasm"]');
     const activeCanvas=canvas?.dataset.front==='true'&&canvas?.dataset.ready==='true'?canvas:null;
     const media=activeCanvas??v;
-    return {screen:c.dataset.screen,portrait:c.dataset.portrait,clip:c.dataset.clip,audio:c.dataset.audio,w:media?.videoWidth??0,h:media?.videoHeight??0,time:media?.currentTime??0,seeking:media?.seeking??false,paused:media?.paused??true,readyState:media?.readyState??0,loopRecoveries:JSON.parse(c.dataset.diagnosticLoopRecovery||'[]'),frames:videoFrames,displayFrames:rafFrames,recordedStarts,decodedAudios,audioNonzero,clipProgress:Object.fromEntries(progress),muxProof,speechRevision:c.dataset.speechRevision,preload:v?.preload??null,canvasWidth:canvas?.width??0,canvasHeight:canvas?.height??0,heap:Number(canvas?.dataset.decoderHeap||0),
+    return {screen:c.dataset.screen,portrait:c.dataset.portrait,clip:c.dataset.clip,handheld:c.dataset.videoHandheld,audio:c.dataset.audio,w:media?.videoWidth??0,h:media?.videoHeight??0,time:media?.currentTime??0,seeking:media?.seeking??false,paused:media?.paused??true,readyState:media?.readyState??0,loopRecoveries:JSON.parse(c.dataset.diagnosticLoopRecovery||'[]'),frames:videoFrames,displayFrames:rafFrames,recordedStarts,decodedAudios,audioNonzero,clipProgress:Object.fromEntries(progress),muxProof,speechRevision:c.dataset.speechRevision,preload:v?.preload??null,canvasWidth:canvas?.width??0,canvasHeight:canvas?.height??0,heap:Number(canvas?.dataset.decoderHeap||0),
      transport:activeCanvas?'wasm-i420':v?.currentSrc.includes('/__verified-v8-video/')?'verified-range':v?.currentSrc.startsWith('blob:')?'blob':v?.currentSrc?'url':'none',slots:Number(c.dataset.videoSlots||0),live:live.size,peak,videoSources:videos.filter(v=>v.getAttribute('src')||v.srcObject).length,mic:!!mic};
    },
    speak(text){
@@ -107,7 +107,7 @@ if(window===parent){
    await sleep(100);
   }
   const end=stats(),elapsed=(performance.now()-epoch)/1000;
-  send('result',{elapsed,seconds,turns,width,height,fpsWindows,frameCallbacks:end.frames-initial.frames,uiCallbacks:end.displayFrames-initial.displayFrames,maxSlots,maxVideo,maxBlob,seen:[...seen],recordedStarts:end.recordedStarts,clipProgress:end.clipProgress,muxProof:end.muxProof,audioNonzero:end.audioNonzero,decodedAudios:end.decodedAudios,stats:end});
+  send('result',{elapsed,seconds,turns,width,height,fpsWindows,frameCallbacks:end.frames-initial.frames,uiCallbacks:end.displayFrames-initial.displayFrames,maxSlots,maxVideo,maxBlob,handheld:end.handheld,seen:[...seen],recordedStarts:end.recordedStarts,clipProgress:end.clipProgress,muxProof:end.muxProof,audioNonzero:end.audioNonzero,decodedAudios:end.decodedAudios,stats:end});
   frame.contentDocument.querySelector('#end').click();await sleep(2000);send('ended',{stats:stats()});
  }
  addEventListener('DOMContentLoaded',()=>run().catch(e=>send('error',{error:String(e),stack:String(e.stack)})),{once:true});

@@ -556,9 +556,11 @@ async function speak(s,result){
     // permit the already-primed context to resume while the current listening clip stays visible.
     if((nativeExact||legacyExact)&&!modeMuted&&voiceLevel(s).volume>0&&!result.blocked&&!result.renderedPhoto){
       triedRecorded=true;
-      try{if(await localSay(s,match.clip,{boundedStart:true,startupBudgetMs:nativeExact&&result.intent==='greeting'?(match.clip.nativeMux&&$('call').dataset.diagnosticOpening==='native-greeting-first'?5200:2200):undefined})){recordedPresented=true;return;}}catch{}
+      try{if(await localSay(s,match.clip,{boundedStart:true,startupBudgetMs:nativeExact&&match.clip.nativeMux?5200:undefined})){recordedPresented=true;return;}}catch{}
       if(session!==s||s.abort.signal.aborted)return;
-      void startState(s,'listen',true);
+      // A native speech timeout can be immediately followed by a reaction.
+      // Do not open a speculative listening decoder that finally supersedes.
+      if(!nativeExact)void startState(s,'listen',true);
     }
     if(system){
       if(session!==s||s.abort.signal.aborted)return;

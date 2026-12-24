@@ -10,7 +10,7 @@ def run(*cmd): return subprocess.check_output(cmd,text=True,stderr=subprocess.ST
 run('xcrun','simctl','install',a.udid,a.app)
 container=pathlib.Path(run('xcrun','simctl','get_app_container',a.udid,bundle,'data'))
 probe=container/'Documents'/'probe.jsonl'
-launch_log=(out/'simctl-launch.log').open('w');launch_proc=subprocess.Popen(['xcrun','simctl','launch',a.udid,bundle,'http://127.0.0.1:8765/','night' if 'SE' in a.device else 'day',str(a.seconds),'se-width='+os.environ.get('V8_SE_WIDTH','360')],stdout=launch_log,stderr=subprocess.STDOUT)
+launch_log=(out/'simctl-launch.log').open('w');launch_proc=subprocess.Popen(['xcrun','simctl','launch',a.udid,bundle,'http://127.0.0.1:8765/','night' if 'SE' in a.device else 'day',str(a.seconds),'se-width='+os.environ.get('V8_SE_WIDTH','360'),'flat' if os.environ.get('V8_DIAG_FLAT')=='1' else 'handheld'],stdout=launch_log,stderr=subprocess.STDOUT)
 print('SIMULATOR',a.device,a.udid,'LAUNCH_ASYNC',flush=True)
 samples=[];rows=[];screens=[];active=None;incoming=None;result=None;ended=None;error=None
 deadline=time.monotonic()+a.seconds+300
@@ -73,16 +73,18 @@ finally:
  media_log=out/'server-media.jsonl'
  server_media=[json.loads(line) for line in media_log.read_text().splitlines()] if media_log.exists() else []
  peak_paths=max((r['activePaths'] for r in server_media),default=0)
+ final_paths=server_media[-1]['activePaths'] if server_media else None
  expected_path='/media-v8-'+os.environ.get('V8_SE_WIDTH','360')+'/' if 'SE' in a.device else '/media-v8-1080/'
  wrong_paths=sorted({r['source'] for r in server_media if expected_path not in r['source'] or '/mira-2/' not in r['source']})
  fps=result['frameCallbacks']/result['elapsed'] if result else None
  ui=result['uiCallbacks']/result['elapsed'] if result else None
  native_launch=next((x for x in rows if x['kind']=='native_launch'),None)
- summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,hostArchitecture=platform.machine(),nativeLaunch=native_launch,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fullCallCoverage=full,fps=fps,uiFps=ui,peakActivePaths=peak_paths,wrongTierPaths=wrong_paths,result=result,ended=ended,error=error,runIsAcceptance=a.seconds==1200)
+ summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,hostArchitecture=platform.machine(),nativeLaunch=native_launch,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fullCallCoverage=full,fps=fps,uiFps=ui,peakActivePaths=peak_paths,finalActivePaths=final_paths,requestedHandheld='off' if os.environ.get('V8_DIAG_FLAT')=='1' else 'on',wrongTierPaths=wrong_paths,result=result,ended=ended,error=error,runIsAcceptance=a.seconds==1200)
  (out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary),flush=True)
  if error:sys.exit(1)
  if result['elapsed']<a.seconds or result['turns']<(100 if a.seconds==1200 else max(2,a.seconds//12-3)):sys.exit(2)
- if result['maxSlots']!=1 or result['maxVideo']!=1 or result['maxBlob']!=0 or peak_paths!=1 or wrong_paths:sys.exit(3)
+ if result['maxSlots']!=1 or result['maxVideo']!=1 or result['maxBlob']!=0 or peak_paths!=1 or final_paths!=0 or wrong_paths:sys.exit(3)
+ if result.get('handheld')!=('off' if os.environ.get('V8_DIAG_FLAT')=='1' else 'on'):sys.exit(8)
  if ended['stats']['videoSources']!=0 or ended['stats']['slots']!=0:sys.exit(4)
  intro='say-intro-night.mp4' if 'SE' in a.device else 'say-intro-day.mp4'
  if result['recordedStarts']<2 or result.get('decodedAudios',-1)!=0:sys.exit(5)
