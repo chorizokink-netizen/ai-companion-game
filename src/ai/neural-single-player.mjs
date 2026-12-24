@@ -1,10 +1,11 @@
+import {nativeLoopStall} from './native-loop-stall.mjs';
 // Memory-budget player: no back decoder or retained inactive media URL.
-export function createSingleNeuralPlayer(video,{onFrame,onEmpty,timeoutMs=2200,releaseBoundary=false,onReleaseBoundary=()=>{}}={}){
+export function createSingleNeuralPlayer(video,{onFrame,onEmpty,timeoutMs=2200,releaseBoundary=false,onReleaseBoundary=()=>{},loopRecovery=false,onLoopRecovery=()=>{}}={}){
   let active,retired=Promise.resolve();
   function retire(){
     const t=active;active=null;
     if(!t)return retired;
-    clearTimeout(t.timer);clearTimeout(t.tail);clearTimeout(t.probe);
+    clearTimeout(t.timer);clearTimeout(t.tail);clearTimeout(t.probe);clearInterval(t.loopWatch);
     if(t.frame!=null)video.cancelVideoFrameCallback?.(t.frame);
     for(const [event,callback] of t.events)video.removeEventListener(event,callback);
     t.signal?.removeEventListener('abort',t.cancel);
@@ -62,6 +63,19 @@ export function createSingleNeuralPlayer(video,{onFrame,onEmpty,timeoutMs=2200,r
       if(!loop&&Number.isFinite(duration)&&duration>0)
         t.tail=setTimeout(ended,Math.min(15000,Math.max(0,duration-video.currentTime*1000))+950);
       onFrame?.(clip);onStart?.(video,{warmedFrame:false});
+      if(loop&&clip.direct&&loopRecovery){
+        const watch=nativeLoopStall({recover:info=>{
+          if(!valid())return;
+          onLoopRecovery(info);
+          // Seek the same already-owned clip just past its first frame and resume.
+          // No preload, URL change, detach or secondary decoder.
+          try{video.currentTime=info.target;Promise.resolve(video.play()).catch(()=>{});}catch{}
+        }});
+        t.loopWatch=setInterval(()=>{
+          if(!valid())return;
+          watch.sample({time:video.currentTime,duration:video.duration,hidden:globalThis.document?.hidden===true,seeking:video.seeking===true});
+        },250);
+      }
     }
     try{
       video.dataset.dissolve='false';

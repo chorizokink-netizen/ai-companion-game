@@ -729,8 +729,8 @@ function choose(id){
   if(compact&&decoded)s.aacDecoder=createWasmAacDecoder(openCore);
   if(!compact)s.player=createNeuralPackPlayer(videos,view);
   else{
-    const releaseRows=[];
-    const legacy=createSingleNeuralPlayer(videos[0],{...view,releaseBoundary:v8Diagnostic?.releaseBoundary===true,onReleaseBoundary:row=>{if(releaseRows.length>=128)releaseRows.shift();releaseRows.push(row);$('call').dataset.diagnosticReleaseBoundaries=JSON.stringify(releaseRows)}}),optimized=decoded?createPersistentH264Player(h264Canvas,view):null;
+    const releaseRows=[],loopRecoveryRows=[];
+    const legacy=createSingleNeuralPlayer(videos[0],{...view,releaseBoundary:v8Diagnostic?.releaseBoundary===true,loopRecovery:v8Diagnostic?.loopRecovery===true,onLoopRecovery:row=>{if(loopRecoveryRows.length>=128)loopRecoveryRows.shift();loopRecoveryRows.push(row);$('call').dataset.diagnosticLoopRecovery=JSON.stringify(loopRecoveryRows)},onReleaseBoundary:row=>{if(releaseRows.length>=128)releaseRows.shift();releaseRows.push(row);$('call').dataset.diagnosticReleaseBoundaries=JSON.stringify(releaseRows)}}),optimized=decoded?createPersistentH264Player(h264Canvas,view):null;
     function directBlobClip(clip){
       if(!clip.trackData)return clip;
       const url=URL.createObjectURL(new Blob([clip.trackData],{type:'video/mp4'}));

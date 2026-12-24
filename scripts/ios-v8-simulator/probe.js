@@ -45,7 +45,7 @@
     const canvas=c.querySelector('canvas.film[data-renderer="h264-wasm"]');
     const activeCanvas=canvas?.dataset.front==='true'&&canvas?.dataset.ready==='true'?canvas:null;
     const media=activeCanvas??v;
-    return {screen:c.dataset.screen,portrait:c.dataset.portrait,clip:c.dataset.clip,audio:c.dataset.audio,w:media?.videoWidth??0,h:media?.videoHeight??0,time:media?.currentTime??0,frames:videoFrames,displayFrames:rafFrames,recordedStarts,decodedAudios,audioNonzero,clipProgress:Object.fromEntries(progress),muxProof,speechRevision:c.dataset.speechRevision,preload:v?.preload??null,canvasWidth:canvas?.width??0,canvasHeight:canvas?.height??0,heap:Number(canvas?.dataset.decoderHeap||0),
+    return {screen:c.dataset.screen,portrait:c.dataset.portrait,clip:c.dataset.clip,audio:c.dataset.audio,w:media?.videoWidth??0,h:media?.videoHeight??0,time:media?.currentTime??0,seeking:media?.seeking??false,paused:media?.paused??true,readyState:media?.readyState??0,loopRecoveries:JSON.parse(c.dataset.diagnosticLoopRecovery||'[]'),frames:videoFrames,displayFrames:rafFrames,recordedStarts,decodedAudios,audioNonzero,clipProgress:Object.fromEntries(progress),muxProof,speechRevision:c.dataset.speechRevision,preload:v?.preload??null,canvasWidth:canvas?.width??0,canvasHeight:canvas?.height??0,heap:Number(canvas?.dataset.decoderHeap||0),
      transport:activeCanvas?'wasm-i420':v?.currentSrc.includes('/__verified-v8-video/')?'verified-range':v?.currentSrc.startsWith('blob:')?'blob':v?.currentSrc?'url':'none',slots:Number(c.dataset.videoSlots||0),live:live.size,peak,videoSources:videos.filter(v=>v.getAttribute('src')||v.srcObject).length,mic:!!mic};
    },
    speak(text){

@@ -60,7 +60,7 @@ if(process.env.V8_ADAPTIVE_SE==='1'){
  const lowPack={...pack,width,height,assets:lowAssets,phrases:lowPhrases};
  await writeFile(join(lowFolder,'manifest.json'),JSON.stringify(lowPack));
  await writeFile(join(root,'adaptive-tier-proof.json'),JSON.stringify(receipts,null,2));
- low={path:lowPath,pack:lowPack,releaseBoundary:process.env.V8_SE_RELEASE_BOUNDARY==='1'||process.env.V8_RELEASE_BOUNDARY==='1'};
+ low={path:lowPath,pack:lowPack,releaseBoundary:process.env.V8_SE_RELEASE_BOUNDARY==='1'||process.env.V8_RELEASE_BOUNDARY==='1',loopRecovery:process.env.V8_SE_LOOP_RECOVERY==='1'};
 }
 const nativeDirect=process.env.V8_NATIVE_DIRECT==='1';const wasm=!nativeDirect&&process.env.V8_WASM_CANDIDATE==='1';
 await build({entryPoints:[join(src,'preview/neural/entry.js')],bundle:true,format:'esm',target:'safari17',minify:true,define:{'import.meta.env.BASE_URL':'"./"',__VERIFIED_V3_RELEASE__:'null',__MOBILE_540_RELEASE__:'null',__MOBILE_720_RELEASE__:'null',__MIRA2_V8_DIAGNOSTIC__:JSON.stringify({wasm,nativeDirect,releaseBoundary:process.env.V8_RELEASE_BOUNDARY==='1',path,pack,low})},outfile:join(root,'preview.js')});
