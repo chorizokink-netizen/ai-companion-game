@@ -1,0 +1,264 @@
+{
+  "device": "iPhone SE",
+  "easedDiagnostic": true,
+  "handheld2D": false,
+  "handheldOffControl": true,
+  "cameraEvidence": {
+    "handheld": "off",
+    "cameraTransform": "none",
+    "driftTransform": "none",
+    "cameraScale": "1"
+  },
+  "peakDeltaBytes": 168820736,
+  "memoryDeltaBytes": 153358336,
+  "renderedFrames": 1759,
+  "recordedStarts": 2,
+  "clipProgress": {
+    "say-intro-night.mp4": 3.166666,
+    "state-night-listen.mp4": 8.7,
+    "say-rich-mira-joy-01.mp4": 4.166666,
+    "state-night-smile.mp4": 0.7
+  },
+  "dialogueEvidence": [
+    {
+      "t": 654,
+      "intent": "greeting",
+      "text": "Не спиться? Як до тебе звертатися?",
+      "exact": true,
+      "clip": "intro-night",
+      "night": true
+    },
+    {
+      "t": 9577,
+      "intent": "joy",
+      "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+      "exact": true,
+      "clip": "rich-mira-joy-01",
+      "night": true
+    },
+    {
+      "t": 21456,
+      "intent": "joke",
+      "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 33516,
+      "intent": "joy",
+      "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 45380,
+      "intent": "joke",
+      "text": "Мій уявний будильник звучить як дуже оптимістична порада, яку щоранку відхиляють.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 57484,
+      "intent": "joy",
+      "text": "Чудово!",
+      "exact": false,
+      "clip": null,
+      "night": true
+    }
+  ],
+  "maxSlots": 1,
+  "maxVideo": 1,
+  "maxLiveUrls": 0,
+  "peakActivePaths": 1,
+  "failure": "AssertionError [ERR_ASSERTION]: Final PSS growth exceeds 30 MB",
+  "turns": 5,
+  "crash": false,
+  "muxAudioProof": {
+    "say-intro-night.mp4": {
+      "callbacks": 97,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 0,
+      "nonzero": false
+    },
+    "say-rich-mira-joy-01.mp4": {
+      "callbacks": 126,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 0,
+      "nonzero": false
+    }
+  },
+  "actualElapsed": 60.043531123,
+  "nativeFPS": 29.29541229673292,
+  "acceptanceRun": false,
+  "candidate": "0954255e4673b393374a1aee9f46cd2f43f34ca4",
+  "run": 51568918448,
+  "startupDeltaBytes": 357573632,
+  "peakProcessPss": [
+    {
+      "pid": 4487,
+      "name": "MiniBrowser",
+      "bytes": 92691456,
+      "metrics": {
+        "Pss": 92691456,
+        "Pss_Anon": 34525184,
+        "Pss_File": 56712192,
+        "Pss_Shmem": 1454080,
+        "Private_Clean": 15228928,
+        "Private_Dirty": 34525184,
+        "Shared_Clean": 99024896,
+        "Shared_Dirty": 2908160,
+        "Rss": 151687168,
+        "Anonymous": 34525184
+      }
+    },
+    {
+      "pid": 4503,
+      "name": "WPENetworkProce",
+      "bytes": 49491968,
+      "metrics": {
+        "Pss": 49491968,
+        "Pss_Anon": 24260608,
+        "Pss_File": 25231360,
+        "Pss_Shmem": 0,
+        "Private_Clean": 7454720,
+        "Private_Dirty": 24260608,
+        "Shared_Clean": 51453952,
+        "Shared_Dirty": 0,
+        "Rss": 83169280,
+        "Anonymous": 24260608
+      }
+    },
+    {
+      "pid": 4504,
+      "name": "WPEWebProcess",
+      "bytes": 744005632,
+      "metrics": {
+        "Pss": 744005632,
+        "Pss_Anon": 582750208,
+        "Pss_File": 159801344,
+        "Pss_Shmem": 1454080,
+        "Private_Clean": 115273728,
+        "Private_Dirty": 582750208,
+        "Shared_Clean": 105148416,
+        "Shared_Dirty": 2908160,
+        "Rss": 806080512,
+        "Anonymous": 582750208
+      }
+    }
+  ],
+  "baselineProcessPss": [
+    {
+      "pid": 4487,
+      "name": "MiniBrowser",
+      "bytes": 102484992,
+      "metrics": {
+        "Pss": 102484992,
+        "Pss_Anon": 44318720,
+        "Pss_File": 56712192,
+        "Pss_Shmem": 1454080,
+        "Private_Clean": 1695744,
+        "Private_Dirty": 57851904,
+        "Shared_Clean": 13570048,
+        "Shared_Dirty": 88363008,
+        "Rss": 161480704,
+        "Anonymous": 44318720
+      }
+    },
+    {
+      "pid": 4503,
+      "name": "WPENetworkProce",
+      "bytes": 40378368,
+      "metrics": {
+        "Pss": 40378368,
+        "Pss_Anon": 15147008,
+        "Pss_File": 25231360,
+        "Pss_Shmem": 0,
+        "Private_Clean": 6029312,
+        "Private_Dirty": 16572416,
+        "Shared_Clean": 16769024,
+        "Shared_Dirty": 34684928,
+        "Rss": 74055680,
+        "Anonymous": 15147008
+      }
+    },
+    {
+      "pid": 4504,
+      "name": "WPEWebProcess",
+      "bytes": 574504960,
+      "metrics": {
+        "Pss": 574504960,
+        "Pss_Anon": 415150080,
+        "Pss_File": 157900800,
+        "Pss_Shmem": 1454080,
+        "Private_Clean": 11055104,
+        "Private_Dirty": 517468160,
+        "Shared_Clean": 18272256,
+        "Shared_Dirty": 89784320,
+        "Rss": 636579840,
+        "Anonymous": 415150080
+      }
+    }
+  ],
+  "endProcessPss": [
+    {
+      "pid": 4487,
+      "name": "MiniBrowser",
+      "bytes": 92589056,
+      "metrics": {
+        "Pss": 92589056,
+        "Pss_Anon": 34422784,
+        "Pss_File": 56712192,
+        "Pss_Shmem": 1454080,
+        "Private_Clean": 15228928,
+        "Private_Dirty": 34422784,
+        "Shared_Clean": 99024896,
+        "Shared_Dirty": 2908160,
+        "Rss": 151584768,
+        "Anonymous": 34422784
+      }
+    },
+    {
+      "pid": 4503,
+      "name": "WPENetworkProce",
+      "bytes": 40529920,
+      "metrics": {
+        "Pss": 40529920,
+        "Pss_Anon": 15298560,
+        "Pss_File": 25231360,
+        "Pss_Shmem": 0,
+        "Private_Clean": 7454720,
+        "Private_Dirty": 15298560,
+        "Shared_Clean": 51453952,
+        "Shared_Dirty": 0,
+        "Rss": 74207232,
+        "Anonymous": 15298560
+      }
+    },
+    {
+      "pid": 4504,
+      "name": "WPEWebProcess",
+      "bytes": 737607680,
+      "metrics": {
+        "Pss": 737607680,
+        "Pss_Anon": 576352256,
+        "Pss_File": 159801344,
+        "Pss_Shmem": 1454080,
+        "Private_Clean": 115273728,
+        "Private_Dirty": 576352256,
+        "Shared_Clean": 105148416,
+        "Shared_Dirty": 2908160,
+        "Rss": 799682560,
+        "Anonymous": 576352256
+      }
+    }
+  ]
+}
