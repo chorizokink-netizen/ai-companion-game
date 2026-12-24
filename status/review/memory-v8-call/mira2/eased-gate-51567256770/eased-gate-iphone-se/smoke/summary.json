@@ -1,0 +1,256 @@
+{
+  "device": "iPhone SE",
+  "easedDiagnostic": true,
+  "peakDeltaBytes": 163897344,
+  "memoryDeltaBytes": 159129600,
+  "renderedFrames": 1765,
+  "recordedStarts": 2,
+  "clipProgress": {
+    "say-intro-night.mp4": 3.166666,
+    "state-night-listen.mp4": 8.7,
+    "say-rich-mira-joy-01.mp4": 4.166666,
+    "state-night-smile.mp4": 0.7
+  },
+  "dialogueEvidence": [
+    {
+      "t": 439,
+      "intent": "greeting",
+      "text": "Не спиться? Як до тебе звертатися?",
+      "exact": true,
+      "clip": "intro-night",
+      "night": true
+    },
+    {
+      "t": 9114,
+      "intent": "joy",
+      "text": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+      "exact": true,
+      "clip": "rich-mira-joy-01",
+      "night": true
+    },
+    {
+      "t": 21072,
+      "intent": "joke",
+      "text": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 33168,
+      "intent": "joy",
+      "text": "Можеш трохи побути в цьому відчутті, нікуди не треба бігти.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 45126,
+      "intent": "joke",
+      "text": "Мій уявний будильник звучить як дуже оптимістична порада, яку щоранку відхиляють.",
+      "exact": false,
+      "clip": null,
+      "night": true
+    },
+    {
+      "t": 57072,
+      "intent": "joy",
+      "text": "Чудово!",
+      "exact": false,
+      "clip": null,
+      "night": true
+    }
+  ],
+  "maxSlots": 1,
+  "maxVideo": 1,
+  "maxLiveUrls": 0,
+  "peakActivePaths": 1,
+  "failure": "AssertionError [ERR_ASSERTION]: Final PSS growth exceeds 30 MB",
+  "turns": 5,
+  "crash": false,
+  "muxAudioProof": {
+    "say-intro-night.mp4": {
+      "callbacks": 96,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 0,
+      "nonzero": false
+    },
+    "say-rich-mira-joy-01.mp4": {
+      "callbacks": 126,
+      "trackCount": 1,
+      "hasAudio": false,
+      "decodedBytes": 0,
+      "unmuted": true,
+      "audioSamples": 0,
+      "nonzero": false
+    }
+  },
+  "actualElapsed": 60.112599292,
+  "nativeFPS": 29.36156514254895,
+  "acceptanceRun": false,
+  "candidate": "1d01843a00905a1abc98c60d50f3ac2bfded7477",
+  "run": 51567256770,
+  "startupDeltaBytes": 436748288,
+  "peakProcessPss": [
+    {
+      "pid": 4489,
+      "name": "MiniBrowser",
+      "bytes": 80478208,
+      "metrics": {
+        "Pss": 80478208,
+        "Pss_Anon": 34373632,
+        "Pss_File": 44650496,
+        "Pss_Shmem": 1454080,
+        "Private_Clean": 3538944,
+        "Private_Dirty": 34373632,
+        "Shared_Clean": 98324480,
+        "Shared_Dirty": 2908160,
+        "Rss": 139145216,
+        "Anonymous": 34373632
+      }
+    },
+    {
+      "pid": 4505,
+      "name": "WPENetworkProce",
+      "bytes": 40495104,
+      "metrics": {
+        "Pss": 40495104,
+        "Pss_Anon": 15138816,
+        "Pss_File": 25356288,
+        "Pss_Shmem": 0,
+        "Private_Clean": 7491584,
+        "Private_Dirty": 15138816,
+        "Shared_Clean": 51675136,
+        "Shared_Dirty": 0,
+        "Rss": 74305536,
+        "Anonymous": 15138816
+      }
+    },
+    {
+      "pid": 4506,
+      "name": "WPEWebProcess",
+      "bytes": 821405696,
+      "metrics": {
+        "Pss": 821405696,
+        "Pss_Anon": 659079168,
+        "Pss_File": 160872448,
+        "Pss_Shmem": 1454080,
+        "Private_Clean": 116764672,
+        "Private_Dirty": 659079168,
+        "Shared_Clean": 104341504,
+        "Shared_Dirty": 2908160,
+        "Rss": 883093504,
+        "Anonymous": 659079168
+      }
+    }
+  ],
+  "baselineProcessPss": [
+    {
+      "pid": 4489,
+      "name": "MiniBrowser",
+      "bytes": 90521600,
+      "metrics": {
+        "Pss": 90521600,
+        "Pss_Anon": 44417024,
+        "Pss_File": 44650496,
+        "Pss_Shmem": 1454080,
+        "Private_Clean": 3407872,
+        "Private_Dirty": 44548096,
+        "Shared_Clean": 61104128,
+        "Shared_Dirty": 40128512,
+        "Rss": 149188608,
+        "Anonymous": 44417024
+      }
+    },
+    {
+      "pid": 4505,
+      "name": "WPENetworkProce",
+      "bytes": 40433664,
+      "metrics": {
+        "Pss": 40433664,
+        "Pss_Anon": 15077376,
+        "Pss_File": 25356288,
+        "Pss_Shmem": 0,
+        "Private_Clean": 7225344,
+        "Private_Dirty": 15343616,
+        "Shared_Clean": 46190592,
+        "Shared_Dirty": 5484544,
+        "Rss": 74244096,
+        "Anonymous": 15077376
+      }
+    },
+    {
+      "pid": 4506,
+      "name": "WPEWebProcess",
+      "bytes": 647526400,
+      "metrics": {
+        "Pss": 647526400,
+        "Pss_Anon": 487165952,
+        "Pss_File": 158906368,
+        "Pss_Shmem": 1454080,
+        "Private_Clean": 66015232,
+        "Private_Dirty": 535949312,
+        "Shared_Clean": 66260992,
+        "Shared_Dirty": 40988672,
+        "Rss": 709214208,
+        "Anonymous": 487165952
+      }
+    }
+  ],
+  "endProcessPss": [
+    {
+      "pid": 4489,
+      "name": "MiniBrowser",
+      "bytes": 80543744,
+      "metrics": {
+        "Pss": 80543744,
+        "Pss_Anon": 34439168,
+        "Pss_File": 44650496,
+        "Pss_Shmem": 1454080,
+        "Private_Clean": 3538944,
+        "Private_Dirty": 34439168,
+        "Shared_Clean": 98324480,
+        "Shared_Dirty": 2908160,
+        "Rss": 139210752,
+        "Anonymous": 34439168
+      }
+    },
+    {
+      "pid": 4505,
+      "name": "WPENetworkProce",
+      "bytes": 40724480,
+      "metrics": {
+        "Pss": 40724480,
+        "Pss_Anon": 15368192,
+        "Pss_File": 25356288,
+        "Pss_Shmem": 0,
+        "Private_Clean": 7491584,
+        "Private_Dirty": 15368192,
+        "Shared_Clean": 51675136,
+        "Shared_Dirty": 0,
+        "Rss": 74534912,
+        "Anonymous": 15368192
+      }
+    },
+    {
+      "pid": 4506,
+      "name": "WPEWebProcess",
+      "bytes": 816343040,
+      "metrics": {
+        "Pss": 816343040,
+        "Pss_Anon": 653950976,
+        "Pss_File": 160937984,
+        "Pss_Shmem": 1454080,
+        "Private_Clean": 116830208,
+        "Private_Dirty": 653950976,
+        "Shared_Clean": 104341504,
+        "Shared_Dirty": 2908160,
+        "Rss": 878030848,
+        "Anonymous": 653950976
+      }
+    }
+  ]
+}
