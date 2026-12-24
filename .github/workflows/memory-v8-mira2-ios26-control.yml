@@ -34,7 +34,8 @@ jobs:
           node-version: '24'
       - run: npm ci
       - run: |
-          command -v ffmpeg
+          if ! command -v ffmpeg; then HOMEBREW_NO_AUTO_UPDATE=1 brew install ffmpeg; fi
+          ffmpeg -version | head -1
           node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
           mkdir -p "$REPORT"
           cp "$RUNNER_TEMP/native/mux-proof.json" "$REPORT/"
