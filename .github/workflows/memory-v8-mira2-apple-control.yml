@@ -1,0 +1,48 @@
+name: Mira 2 alternate Apple WebKit decoder diagnostic (not iOS acceptance)
+on:
+  push:
+    branches: [memory-v8-mira2-apple-native-control]
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: macos-15
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: iPhone SE
+            label: iphone-se
+          - device: iPhone 13
+            label: iphone13
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+      V8_NATIVE_DIRECT: '1'
+      V8_SOAK_SECONDS: '90'
+      DEVICE: ${{ matrix.device }}
+      REPORT: status/review/memory-v8-call/mira2-apple-${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npx playwright install webkit
+      - run: node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
+      - name: Apple decoder and distinct browser processes with matched fixture, viewport emulation only
+        shell: bash
+        run: |
+          rc=0
+          for mode in bare-loop preview-loop preview-switch; do
+            V8_SEGMENT_CONTROL="$mode" node scripts/review-memory-v8-apple-segment.mjs "$RUNNER_TEMP/native" "$DEVICE" "$REPORT/$mode" after || rc=1
+          done
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apple-webkit-segment-${{ matrix.label }}
+          path: ${{ env.REPORT }}
+          if-no-files-found: warn
