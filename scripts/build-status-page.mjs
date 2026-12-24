@@ -4,6 +4,8 @@ import {lstat,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {ACTIVE_HEROINE} from '../shared/heroine-config.mjs';
+import {heroineSourceFingerprint} from './heroine-status-fingerprint.mjs';
+import {heroineDialogueProfile} from '../shared/heroine-dialogue-profile.mjs';
 
 const sourceRoot=fileURLToPath(new URL('../',import.meta.url));
 const fileName=/^[a-z0-9][a-z0-9-]{0,55}\.mp4$/;
@@ -55,7 +57,8 @@ export async function collectHistoricalEvidence(root){
 // Only a complete, explicitly matching receipt can add measurements for the
 // active portrait. Keep the page available (unverified) on branches/heroine
 // replacements without a new short-call receipt.
-export function parseCurrentEvidence(r,config){
+export function parseCurrentEvidence(r,config,expectedSourceDigest){
+  if(expectedSourceDigest&&(!r?.release||r.release.sourceDigest!==expectedSourceDigest||!['packDigest','bundleDigest'].every(key=>/^[a-f0-9]{64}$/u.test(r.release[key]??''))||!r.release.packPath?.endsWith('/neural-packs/v4/'+config.id+'/manifest.json')))return null;
   if(!r||r.activeHeroine!==config.id||r.fatal!==null||r.noVoice!==false||r.physicalDevice!==false||r.recognitionFixture!==true||r.systemSpeechFixture!==true||r.generatedAudio!==false||
      !Array.isArray(r.rows)||r.rows.length!==21||!r.rows.every(row=>row.returnedToListen===true)||
      !Array.isArray(r.errors)||r.errors.length!==0||!Array.isArray(r.disabledRequests)||r.disabledRequests.length!==0||
@@ -82,8 +85,11 @@ export function parseCurrentEvidence(r,config){
 }
 
 export async function collectCurrentEvidence(root,config){
-  try{return parseCurrentEvidence(await readJson(join(root,'status/review/heroine-conversation-long/long-checks.json')),config);}
-  catch{return null;}
+  let digest;try{digest=await heroineSourceFingerprint(root,config);}catch{return null;}
+  for(const path of ['status/review/heroine-dialogue-profile/benchmark-candidate.json','status/review/heroine-conversation-long/long-checks.json']){
+    try{const parsed=parseCurrentEvidence(await readJson(join(root,path)),config,digest);if(parsed)return {...parsed,source:path};}catch{}
+  }
+  return null;
 }
 
 function renderCurrentEvidence(config,current){
@@ -98,18 +104,19 @@ function renderCurrentEvidence(config,current){
     <p class="row"><span>PSS · пік серед вимірів</span><strong>${escapeHtml(mib(pss.peakMiB))}</strong></p>
     <p class="row"><span>PSS · зміна за ${escapeHtml(pss.seconds)} с</span><strong>${escapeHtml(growth)}</strong></p>
     <p class="muted">${current.turns}/21 відповідей повернулися до слухання. Локальний production-кандидат, Chromium ${escapeHtml(current.browser)}, емульований профіль iPhone, синтетичний мікрофон. ${current.cachedTurns} відповідей із реальним PCM наявних кліпів, ${current.systemFixtureTurns} текстових відповідей через імітований системний голос без генерації звуку. PSS суми процесів Chromium, не JS-heap; цей короткий прогін не є 20-хвилинним тестом витоку пам’яті чи фізичним тестом iPhone.</p>
-    <p><a href="https://github.com/chorizokink-netizen/ai-companion-game/blob/main/status/review/heroine-conversation-long/long-checks.json">Журнал короткого тесту</a></p></div>`;
+    <p><a href="https://github.com/chorizokink-netizen/ai-companion-game/blob/main/${escapeHtml(current.source??'status/review/heroine-conversation-long/long-checks.json')}">Журнал короткого тесту</a></p></div>`;
 }
 
 export function renderStatusPage(template,config,inventory,evidence,current=null){
   const heroineName=/^mira-[0-9]+$/u.test(config.id)?'Міра '+config.id.slice(5):config.id;
-  const missing=Math.max(0,80-inventory.recorded);
+  const goal=config.speech.recordedGoal;
+  const missing=Math.max(0,goal-inventory.recorded);
   const fields={
     HEROINE_NAME:heroineName,HEROINE_ID:config.id,WIDTH:config.runtime.width,HEIGHT:config.runtime.height,
     VOICE:config.voice.speaker==='lada'?'Лада':config.voice.speaker,
-    RECORDED:inventory.recorded,ADDITIONAL_TEXT:inventory.additionalText,
+    RECORDED:inventory.recorded,ADDITIONAL_TEXT:inventory.additionalText,RECORDED_GOAL:goal,
     GOAL_CLASS:missing?'pending':'ready',GOAL_STATUS:missing?'У роботі':'Досягнуто',
-    GOAL_DETAIL:missing?`До цілі ще ${missing} записаних реплік.`:'Підписаний пакет містить щонайменше 80 унікальних записаних реплік.',
+    GOAL_DETAIL:missing?`До цілі ще ${missing} записаних реплік.`:`Підписаний пакет містить щонайменше ${goal} унікальних записаних реплік.`,
     FPS_RANGE:evidence.fpsRange.map(n=>number(n)).join('–'),MEMORY_13:change(evidence.phone13.growthMB),MEMORY_SE:change(evidence.phoneSE.growthMB),
     PEAK_13:change(evidence.phone13.peakGrowthMB),PEAK_SE:change(evidence.phoneSE.peakGrowthMB),
     VOICE_WORK:missing?'Потрібні додаткові записи з голосом і синхронними кліпами; нові текстові варіанти не зараховуються як аудіозаписи.':'Ціль записаних реплік досягнута; далі перевірка різноманіття та довгих дзвінків.',
@@ -122,7 +129,7 @@ export function renderStatusPage(template,config,inventory,evidence,current=null
 }
 
 export async function buildStatusPage(out,root=sourceRoot,config=ACTIVE_HEROINE,additionalDialogue){
-  const options=additionalDialogue??(await import('../preview/neural/heroine-conversation-options.mjs')).additionalHeroineDialogue;
+  const options=additionalDialogue??{configured:heroineDialogueProfile(config).entries.filter(row=>row.kind==='text').map(row=>row.text)};
   const [template,inventory,evidence,current]=await Promise.all([
     readFile(join(root,'status/index.html'),'utf8'),collectSpeechInventory(out,config,options),collectHistoricalEvidence(root),collectCurrentEvidence(root,config),
   ]);

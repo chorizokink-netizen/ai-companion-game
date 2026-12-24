@@ -243,7 +243,7 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
        return {...emit('clarify',options,'thinking'),factual:true};
      }
      const continuation=speechAlternatives?.continuation?.(raw,lastTopic);
-     if(!continuation&&!['greeting','goodbye','clarify','sadness','loneliness','tired'].includes(detected)&&turn-lastRecall>=4&&!/(?:не хочу|не зараз|не треба).*(?:про|репетир)/iu.test(raw)){
+     if(!continuation&&!speechAlternatives?.scenario?.(raw)&&!['greeting','goodbye','clarify','sadness','loneliness','tired'].includes(detected)&&turn-lastRecall>=4&&!/(?:не хочу|не зараз|не треба).*(?:про|репетир)/iu.test(raw)){
        const focus=memoryFocus(collected,raw,lastSpoken);
        if(focus){
          const options=factCopy(focus);

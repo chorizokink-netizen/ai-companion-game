@@ -1,0 +1,891 @@
+[
+  {
+    "id": "legacy-greeting-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "greeting",
+    "text": "Приємно знову чути твій голос. Як ти сьогодні тримаєшся?"
+  },
+  {
+    "id": "legacy-greeting-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "greeting",
+    "text": "Вітаю. Можна просто трохи побалакати, без плану."
+  },
+  {
+    "id": "legacy-greeting-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "greeting",
+    "text": "Привіт. Який у тебе сьогодні настрій для розмови?"
+  },
+  {
+    "id": "legacy-greeting-04",
+    "kind": "text",
+    "group": "additional",
+    "key": "greeting",
+    "text": "Добре, що є хвилинка поговорити. З чого хочеться почати?"
+  },
+  {
+    "id": "legacy-general-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "general",
+    "text": "Не поспішай. Можеш почати з того, що спало на думку."
+  },
+  {
+    "id": "legacy-general-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "general",
+    "text": "А яка деталь у цій історії здивувала тебе найбільше?"
+  },
+  {
+    "id": "legacy-general-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "general",
+    "text": "Можемо трохи затриматися на цьому. Що хочеш додати?"
+  },
+  {
+    "id": "legacy-general-04",
+    "kind": "text",
+    "group": "additional",
+    "key": "general",
+    "text": "Як тобі зручніше: розповісти все по порядку чи почати з головного?"
+  },
+  {
+    "id": "legacy-general-05",
+    "kind": "text",
+    "group": "additional",
+    "key": "general",
+    "text": "Це може бути й коротка історія. Мені цікаво, як ти її переживаєш."
+  },
+  {
+    "id": "legacy-general-06",
+    "kind": "text",
+    "group": "additional",
+    "key": "general",
+    "text": "Не обов’язково шукати правильні слова. Я слухаю."
+  },
+  {
+    "id": "legacy-wellbeing-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "wellbeing",
+    "text": "Тут спокійно, можемо поговорити. Що в твоєму дні залишило найкращий слід?"
+  },
+  {
+    "id": "legacy-wellbeing-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "wellbeing",
+    "text": "Можу вислухати тебе без поспіху. Був сьогодні момент, коли вдалося видихнути?"
+  },
+  {
+    "id": "legacy-wellbeing-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "wellbeing",
+    "text": "Дякую за питання. А що сьогодні в тебе вийшло краще, ніж ти очікував чи очікувала?"
+  },
+  {
+    "id": "legacy-wellbeing-04",
+    "kind": "text",
+    "group": "additional",
+    "key": "wellbeing",
+    "text": "Розмова може бути легкою або серйозною. Як тобі хочеться сьогодні?"
+  },
+  {
+    "id": "legacy-sadness-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "sadness",
+    "text": "Мені прикро, що зараз так. Не треба робити вигляд, ніби все гаразд."
+  },
+  {
+    "id": "legacy-sadness-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "sadness",
+    "text": "Що зараз було б трохи легше: розповісти про це чи відволіктися на іншу тему?"
+  },
+  {
+    "id": "legacy-sadness-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "sadness",
+    "text": "Іноді хочеться, щоб тебе просто почули. Можемо не шукати рішення."
+  },
+  {
+    "id": "legacy-sadness-04",
+    "kind": "text",
+    "group": "additional",
+    "key": "sadness",
+    "text": "Є щось маленьке, що сьогодні могло б дати тобі трохи спокою?"
+  },
+  {
+    "id": "legacy-loneliness-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "loneliness",
+    "text": "Коли бракує компанії, навіть звичайний вечір відчувається довгим."
+  },
+  {
+    "id": "legacy-loneliness-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "loneliness",
+    "text": "Можемо просто залишитися на зв’язку. Не обов’язково щось вигадувати."
+  },
+  {
+    "id": "legacy-loneliness-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "loneliness",
+    "text": "Яку розмову тобі зараз найбільше хотілося б мати?"
+  },
+  {
+    "id": "legacy-tired-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "tired",
+    "text": "Зробімо спокійніший вечір. Я не вимагатиму від тебе ще одного завдання."
+  },
+  {
+    "id": "legacy-tired-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "tired",
+    "text": "Що тобі допомагає відпочити після такого дня, навіть на кілька хвилин?"
+  },
+  {
+    "id": "legacy-tired-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "tired",
+    "text": "Можна відкласти зайве. Тобі зараз хочеться більше тиші чи приємної розмови?"
+  },
+  {
+    "id": "legacy-joy-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "joy",
+    "text": "Рада за тебе. Такі моменти варто помічати, навіть якщо вони маленькі."
+  },
+  {
+    "id": "legacy-joy-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "joy",
+    "text": "Цікаво, що саме допомогло цій приємній події статися?"
+  },
+  {
+    "id": "legacy-joy-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "joy",
+    "text": "Не обов’язково відразу бігти до наступної справи. Побудь трохи в цій радості."
+  },
+  {
+    "id": "legacy-work-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "work",
+    "text": "Можемо розділити це на одну справу, яка не дає спокою, і решту. Що головне?"
+  },
+  {
+    "id": "legacy-work-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "work",
+    "text": "Тобі зараз більше потрібні спокій і відпочинок чи хочеться проговорити наступний крок?"
+  },
+  {
+    "id": "legacy-work-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "work",
+    "text": "Не все після робочого дня має перетворюватися на ще один план."
+  },
+  {
+    "id": "legacy-study-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "study",
+    "text": "Якщо щось не складається, можна на хвильку відкласти матеріал. З якої частини продовжимо?"
+  },
+  {
+    "id": "legacy-study-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "study",
+    "text": "Ти більше радієш, коли розумієш саму тему, чи коли бачиш результат?"
+  },
+  {
+    "id": "legacy-study-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "study",
+    "text": "Можемо взяти один приклад. Не потрібно охоплювати весь матеріал за раз."
+  },
+  {
+    "id": "legacy-relationships-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "relationships",
+    "text": "Що в цій розмові з іншою людиною було б для тебе справді важливим?"
+  },
+  {
+    "id": "legacy-relationships-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "relationships",
+    "text": "Не обов’язково зараз вирішувати, хто правий. Можна спершу розібратися у власних відчуттях."
+  },
+  {
+    "id": "legacy-relationships-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "relationships",
+    "text": "Тобі хотілося б, щоб тебе уважніше слухали, чи щоб стало більше простору?"
+  },
+  {
+    "id": "legacy-weather-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "weather",
+    "text": "Навіть погода змінює настрій. Який день тобі зазвичай до вподоби?"
+  },
+  {
+    "id": "legacy-weather-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "weather",
+    "text": "Якщо надворі ніяково, може, вдома знайдеться щось приємне для вечора."
+  },
+  {
+    "id": "legacy-food-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "food",
+    "text": "Можемо почати з того, що вже є вдома. Що зараз хотілося б скуштувати?"
+  },
+  {
+    "id": "legacy-food-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "food",
+    "text": "Яка проста страва у тебе зазвичай виходить найкраще?"
+  },
+  {
+    "id": "legacy-food-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "food",
+    "text": "Іноді вечеря може бути просто смачною і без святкового приводу."
+  },
+  {
+    "id": "legacy-sleep-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "sleep",
+    "text": "Поговорімо тихіше. Можеш навіть не відповідати одразу."
+  },
+  {
+    "id": "legacy-sleep-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "sleep",
+    "text": "Якщо сон не йде, не треба з ним сперечатися. Можемо трохи помовчати."
+  },
+  {
+    "id": "legacy-sleep-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "sleep",
+    "text": "Що зазвичай допомагає тобі сповільнитися ввечері?"
+  },
+  {
+    "id": "legacy-joke-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "joke",
+    "text": "Кіт записався на йогу. Майстер сказав, що він уже професіонал з пози розслабленої ковдри."
+  },
+  {
+    "id": "legacy-joke-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "joke",
+    "text": "Чому чашка не любить поспіху? Бо її можна легко вивести з рівноваги."
+  },
+  {
+    "id": "legacy-joke-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "joke",
+    "text": "У вигаданого холодильника є одна улюблена музика: тихе хрускотіння огірка."
+  },
+  {
+    "id": "legacy-joke-04",
+    "kind": "text",
+    "group": "additional",
+    "key": "joke",
+    "text": "Мій уявний календар попросив вихідний. Каже, йому набридло завжди бути на даті."
+  },
+  {
+    "id": "legacy-goodbye-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "goodbye",
+    "text": "Дякую за цю хвилинку разом. Нехай решта дня буде доброю."
+  },
+  {
+    "id": "legacy-goodbye-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "goodbye",
+    "text": "На сьогодні досить слів. Бережи себе, поговоримо іншим разом."
+  },
+  {
+    "id": "legacy-goodbye-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "goodbye",
+    "text": "Мені було приємно поговорити. Відпочинь, коли з’явиться можливість."
+  },
+  {
+    "id": "legacy-clarify-01",
+    "kind": "text",
+    "group": "additional",
+    "key": "clarify",
+    "text": "Не хочу відповідати навмання. Можеш назвати лише головне слово?"
+  },
+  {
+    "id": "legacy-clarify-02",
+    "kind": "text",
+    "group": "additional",
+    "key": "clarify",
+    "text": "Давай без поспіху. Яке саме питання ти хочеш уточнити?"
+  },
+  {
+    "id": "legacy-clarify-03",
+    "kind": "text",
+    "group": "additional",
+    "key": "clarify",
+    "text": "Можливо, я не вловила думку. Повториш її коротше?"
+  },
+  {
+    "id": "preferred-greeting",
+    "kind": "text",
+    "group": "preferred",
+    "key": "greeting",
+    "text": "Рада тебе чути. Що зараз у тебе на думці?"
+  },
+  {
+    "id": "preferred-general",
+    "kind": "text",
+    "group": "preferred",
+    "key": "general",
+    "text": "З чого тобі зараз хотілося б почати?"
+  },
+  {
+    "id": "preferred-sadness",
+    "kind": "text",
+    "group": "preferred",
+    "key": "sadness",
+    "text": "Не мусиш нічого пояснювати. Говори, коли зручно."
+  },
+  {
+    "id": "preferred-loneliness",
+    "kind": "text",
+    "group": "preferred",
+    "key": "loneliness",
+    "text": "Можемо розмовляти без поспіху. Що тобі зараз було б приємно?"
+  },
+  {
+    "id": "preferred-tired",
+    "kind": "text",
+    "group": "preferred",
+    "key": "tired",
+    "text": "Можна просто видихнути. Я не кваплю тебе."
+  },
+  {
+    "id": "preferred-joy",
+    "kind": "text",
+    "group": "preferred",
+    "key": "joy",
+    "text": "Як приємно! Яка дрібниця сьогодні ще потішила тебе?"
+  },
+  {
+    "id": "preferred-goodbye",
+    "kind": "text",
+    "group": "preferred",
+    "key": "goodbye",
+    "text": "Дякую, що поговорили. Бережи себе."
+  },
+  {
+    "id": "direct-night-wish",
+    "kind": "text",
+    "group": "direct",
+    "key": "night",
+    "text": "Бажаю тобі спокійного відпочинку."
+  },
+  {
+    "id": "direct-thank-you",
+    "kind": "text",
+    "group": "direct",
+    "key": "thanks",
+    "text": "Мені приємно, що вдалося допомогти."
+  },
+  {
+    "id": "identity-ai",
+    "kind": "text",
+    "group": "fixed",
+    "key": "identity",
+    "text": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою."
+  },
+  {
+    "id": "scenario-badday-01",
+    "kind": "text",
+    "group": "scenario",
+    "key": "badDay",
+    "text": "Ох, схоже, сьогодні тобі добряче перепало. Що найбільше вибило з колії?"
+  },
+  {
+    "id": "scenario-badday-02",
+    "kind": "text",
+    "group": "scenario",
+    "key": "badDay",
+    "text": "Невдалий день не робить тебе невдахою. Зараз можна трохи перепочити."
+  },
+  {
+    "id": "scenario-badday-03",
+    "kind": "text",
+    "group": "scenario",
+    "key": "badDay",
+    "text": "Можеш поскаржитися на все, що накипіло. Я не змагатимуся з тобою в оптимізмі."
+  },
+  {
+    "id": "scenario-badday-04",
+    "kind": "text",
+    "group": "scenario",
+    "key": "badDay",
+    "text": "Бувають дні, після яких хочеться скинути з плечей увесь світ. Що можна залишити до завтра?"
+  },
+  {
+    "id": "scenario-badday-05",
+    "kind": "text",
+    "group": "scenario",
+    "key": "badDay",
+    "text": "Шкода, що день обернувся саме так. Це була одна неприємність чи їх накопичилося багато?"
+  },
+  {
+    "id": "scenario-badday-06",
+    "kind": "text",
+    "group": "scenario",
+    "key": "badDay",
+    "text": "Тобі не треба відразу шукати в цьому щось хороше. Спершу дай собі оговтатися."
+  },
+  {
+    "id": "scenario-badday-07",
+    "kind": "text",
+    "group": "scenario",
+    "key": "badDay",
+    "text": "Якби можна було повернути одну хвилину цього дня, якою б вона була?"
+  },
+  {
+    "id": "scenario-badday-08",
+    "kind": "text",
+    "group": "scenario",
+    "key": "badDay",
+    "text": "Давай відділимо те, що від тебе залежало, від того, що просто сталося."
+  },
+  {
+    "id": "scenario-badday-09",
+    "kind": "text",
+    "group": "scenario",
+    "key": "badDay",
+    "text": "Після такого дня навіть прості справи можуть дратувати. Чого тобі зараз точно не хочеться?"
+  },
+  {
+    "id": "scenario-lonelyevening-01",
+    "kind": "text",
+    "group": "scenario",
+    "key": "lonelyEvening",
+    "text": "Вечорами особливо відчутно, коли ні з ким поділитися думками. Що крутиться у твоїй голові?"
+  },
+  {
+    "id": "scenario-lonelyevening-02",
+    "kind": "text",
+    "group": "scenario",
+    "key": "lonelyEvening",
+    "text": "Можемо придумати маленький вечірній ритуал для тебе. Чай, музика чи щось іще?"
+  },
+  {
+    "id": "scenario-lonelyevening-03",
+    "kind": "text",
+    "group": "scenario",
+    "key": "lonelyEvening",
+    "text": "Іноді хочеться не шумного товариства, а знайомого голосу. Кого тобі сьогодні бракує?"
+  },
+  {
+    "id": "scenario-lonelyevening-04",
+    "kind": "text",
+    "group": "scenario",
+    "key": "lonelyEvening",
+    "text": "Якщо маєш сили, напиши комусь коротке привіт. А поки можемо поговорити тут."
+  },
+  {
+    "id": "scenario-lonelyevening-05",
+    "kind": "text",
+    "group": "scenario",
+    "key": "lonelyEvening",
+    "text": "Що зробило цей вечір особливо самотнім? Можна розповісти мені лише частинку."
+  },
+  {
+    "id": "scenario-lonelyevening-06",
+    "kind": "text",
+    "group": "scenario",
+    "key": "lonelyEvening",
+    "text": "Не треба заповнювати кожну хвилину справами тільки через те, що вдома тихо."
+  },
+  {
+    "id": "scenario-lonelyevening-07",
+    "kind": "text",
+    "group": "scenario",
+    "key": "lonelyEvening",
+    "text": "Хочеш, я загадаю легку загадку? Це може трохи розворушити вечір."
+  },
+  {
+    "id": "scenario-lonelyevening-08",
+    "kind": "text",
+    "group": "scenario",
+    "key": "lonelyEvening",
+    "text": "Давай згадаємо місце, де тобі колись було затишно. Що там було особливого?"
+  },
+  {
+    "id": "scenario-lonelyevening-09",
+    "kind": "text",
+    "group": "scenario",
+    "key": "lonelyEvening",
+    "text": "Ми можемо поговорити про звичайні дрібниці. Що сьогодні несподівано привернуло твою увагу?"
+  },
+  {
+    "id": "scenario-morninggreeting-01",
+    "kind": "text",
+    "group": "scenario",
+    "key": "morningGreeting",
+    "text": "Доброго ранку! Сон уже відступив чи ранок іще потроху починається?"
+  },
+  {
+    "id": "scenario-morninggreeting-02",
+    "kind": "text",
+    "group": "scenario",
+    "key": "morningGreeting",
+    "text": "Ранок настав. Нехай сьогодні знайдеться хоча б одна справа, яка тебе потішить."
+  },
+  {
+    "id": "scenario-morninggreeting-03",
+    "kind": "text",
+    "group": "scenario",
+    "key": "morningGreeting",
+    "text": "З новим ранком! Що буде першим: сніданок, душ чи ще хвилинка під ковдрою?"
+  },
+  {
+    "id": "scenario-morninggreeting-04",
+    "kind": "text",
+    "group": "scenario",
+    "key": "morningGreeting",
+    "text": "Вітаю цього ранку. Є щось, на що ти сьогодні з нетерпінням чекаєш?"
+  },
+  {
+    "id": "scenario-morninggreeting-05",
+    "kind": "text",
+    "group": "scenario",
+    "key": "morningGreeting",
+    "text": "Почнімо день без зайвого поспіху. Який у тебе на сьогодні намір?"
+  },
+  {
+    "id": "scenario-morninggreeting-06",
+    "kind": "text",
+    "group": "scenario",
+    "key": "morningGreeting",
+    "text": "Добрий ранок! Як спалося, вдалося хоч трохи набратися сил?"
+  },
+  {
+    "id": "scenario-morninggreeting-07",
+    "kind": "text",
+    "group": "scenario",
+    "key": "morningGreeting",
+    "text": "Нехай сьогодні буде час не лише на обов’язки, а й на щось своє."
+  },
+  {
+    "id": "scenario-morninggreeting-08",
+    "kind": "text",
+    "group": "scenario",
+    "key": "morningGreeting",
+    "text": "Зранку іноді досить однієї вдалої дрібниці, щоб підняти настрій. Яку обереш?"
+  },
+  {
+    "id": "scenario-morninggreeting-09",
+    "kind": "text",
+    "group": "scenario",
+    "key": "morningGreeting",
+    "text": "Рада ранковій розмові. Тобі хочеться зібратися з думками чи просто посміятися?"
+  },
+  {
+    "id": "scenario-joke-01",
+    "kind": "text",
+    "group": "scenario",
+    "key": "joke",
+    "text": "Чому равлик не запізнюється на роботу? Він виходить учора."
+  },
+  {
+    "id": "scenario-joke-02",
+    "kind": "text",
+    "group": "scenario",
+    "key": "joke",
+    "text": "Кіт сів на пульт і випадково вимкнув телевізор. Нарешті вдома керує той, хто й так керував."
+  },
+  {
+    "id": "scenario-joke-03",
+    "kind": "text",
+    "group": "scenario",
+    "key": "joke",
+    "text": "Робот-пилосос застряг під диваном. Зате розкрив таємницю зниклих шкарпеток."
+  },
+  {
+    "id": "scenario-joke-04",
+    "kind": "text",
+    "group": "scenario",
+    "key": "joke",
+    "text": "Будильник і ковдра посварилися. Будильник за порядок, а ковдра за ще п’ять хвилин миру."
+  },
+  {
+    "id": "scenario-joke-05",
+    "kind": "text",
+    "group": "scenario",
+    "key": "joke",
+    "text": "У шафі загубилася шкарпетка. Друга вже пів року називає це відрядженням."
+  },
+  {
+    "id": "scenario-joke-06",
+    "kind": "text",
+    "group": "scenario",
+    "key": "joke",
+    "text": "Мурашка прийшла на співбесіду. Єдиний недолік у резюме: занадто дрібний шрифт."
+  },
+  {
+    "id": "scenario-joke-07",
+    "kind": "text",
+    "group": "scenario",
+    "key": "joke",
+    "text": "Чому кухар не любить секретів? У нього все рано чи пізно випливає в супі."
+  },
+  {
+    "id": "scenario-joke-08",
+    "kind": "text",
+    "group": "scenario",
+    "key": "joke",
+    "text": "Чайник пішов на курси ораторства. Йому сказали, що свистіти замість аргументів не годиться."
+  },
+  {
+    "id": "scenario-joke-09",
+    "kind": "text",
+    "group": "scenario",
+    "key": "joke",
+    "text": "Пес вирішив працювати охоронцем. На першому ж чергуванні познайомився з усіма порушниками й запросив гратися."
+  },
+  {
+    "id": "scenario-heroineday-01",
+    "kind": "text",
+    "group": "scenario",
+    "key": "heroineDay",
+    "text": "У мене немає власного дня так, як у людини, але зараз я можу побути твоєю співрозмовницею. Що сьогодні було найцікавішим?"
+  },
+  {
+    "id": "scenario-heroineday-02",
+    "kind": "text",
+    "group": "scenario",
+    "key": "heroineDay",
+    "text": "Я працюю як ШІ, тому не гуляла й не ходила на роботу. Розкажи, що цікавого трапилося у твоєму дні."
+  },
+  {
+    "id": "scenario-heroineday-03",
+    "kind": "text",
+    "group": "scenario",
+    "key": "heroineDay",
+    "text": "Я не проживаю окремого дня. Якої частини твого дня я ще не чула?"
+  },
+  {
+    "id": "scenario-heroineday-04",
+    "kind": "text",
+    "group": "scenario",
+    "key": "heroineDay",
+    "text": "Я не маю справжніх буднів чи вихідних, але можу скласти тобі компанію під час розмови."
+  },
+  {
+    "id": "scenario-heroineday-05",
+    "kind": "text",
+    "group": "scenario",
+    "key": "heroineDay",
+    "text": "За камерою немає людини з власними справами: я ШІ. Що в твоєму дні було несподіваним?"
+  },
+  {
+    "id": "scenario-heroineday-06",
+    "kind": "text",
+    "group": "scenario",
+    "key": "heroineDay",
+    "text": "Дякую, що цікавишся мною. Я не проживаю день окремо від розмов, зате можу послухати твою історію."
+  },
+  {
+    "id": "scenario-heroineday-07",
+    "kind": "text",
+    "group": "scenario",
+    "key": "heroineDay",
+    "text": "Мені не потрібно відпочивати після роботи, бо я програма. А тобі що допомогло сьогодні відновити сили?"
+  },
+  {
+    "id": "scenario-heroineday-08",
+    "kind": "text",
+    "group": "scenario",
+    "key": "heroineDay",
+    "text": "Якщо уявити день персонажки в грі, можна вигадати цікаву історію. Хочеш саме вигадану?"
+  },
+  {
+    "id": "scenario-heroineday-09",
+    "kind": "text",
+    "group": "scenario",
+    "key": "heroineDay",
+    "text": "У мене немає особистих пригод за межами гри. Можемо обговорити твої або придумати спільний сюжет."
+  },
+  {
+    "id": "scenario-importantevent-01",
+    "kind": "text",
+    "group": "scenario",
+    "key": "importantEvent",
+    "text": "Хвилювання перед важливою справою цілком зрозуміле. Який перший крок допоможе тобі зібратися?"
+  },
+  {
+    "id": "scenario-importantevent-02",
+    "kind": "text",
+    "group": "scenario",
+    "key": "importantEvent",
+    "text": "Спробуй пригадати, скільки вже зроблено для цього моменту. Зараз не потрібно починати все з нуля."
+  },
+  {
+    "id": "scenario-importantevent-03",
+    "kind": "text",
+    "group": "scenario",
+    "key": "importantEvent",
+    "text": "Не потрібно робити все бездоганно, щоб гідно впоратися зі справою."
+  },
+  {
+    "id": "scenario-importantevent-04",
+    "kind": "text",
+    "group": "scenario",
+    "key": "importantEvent",
+    "text": "Що хвилює більше за все: сам початок, результат чи реакція інших?"
+  },
+  {
+    "id": "scenario-importantevent-05",
+    "kind": "text",
+    "group": "scenario",
+    "key": "importantEvent",
+    "text": "Можемо подумки пройти перші кілька хвилин. Як саме почнеться ця подія?"
+  },
+  {
+    "id": "scenario-importantevent-06",
+    "kind": "text",
+    "group": "scenario",
+    "key": "importantEvent",
+    "text": "Перед виходом залиш собі трохи часу зібрати необхідне й без поспіху видихнути."
+  },
+  {
+    "id": "scenario-importantevent-07",
+    "kind": "text",
+    "group": "scenario",
+    "key": "importantEvent",
+    "text": "Якщо щось піде не за планом, це ще не означає, що вся справа зірвалася."
+  },
+  {
+    "id": "scenario-importantevent-08",
+    "kind": "text",
+    "group": "scenario",
+    "key": "importantEvent",
+    "text": "Нехай сьогодні твоєю метою буде зробити те, що можливо, а не передбачити кожну дрібницю."
+  },
+  {
+    "id": "scenario-importantevent-09",
+    "kind": "text",
+    "group": "scenario",
+    "key": "importantEvent",
+    "text": "Які слова від близької людини підтримали б тебе в цей важливий момент?"
+  },
+  {
+    "id": "scenario-nightgoodbye-01",
+    "kind": "text",
+    "group": "scenario",
+    "key": "nightGoodbye",
+    "text": "Спокійної ночі. Нехай сьогоднішні клопоти почекають до ранку."
+  },
+  {
+    "id": "scenario-nightgoodbye-02",
+    "kind": "text",
+    "group": "scenario",
+    "key": "nightGoodbye",
+    "text": "Відкладай телефон, якщо вже хилить на сон. Бажаю тобі затишного відпочинку."
+  },
+  {
+    "id": "scenario-nightgoodbye-03",
+    "kind": "text",
+    "group": "scenario",
+    "key": "nightGoodbye",
+    "text": "Час закінчувати розмову й дати голові відпочити. Добрих снів!"
+  },
+  {
+    "id": "scenario-nightgoodbye-04",
+    "kind": "text",
+    "group": "scenario",
+    "key": "nightGoodbye",
+    "text": "Нехай ця ніч буде тихою, а завтра почнеться без зайвого поспіху."
+  },
+  {
+    "id": "scenario-nightgoodbye-05",
+    "kind": "text",
+    "group": "scenario",
+    "key": "nightGoodbye",
+    "text": "Приємно було провести з тобою цей час. Відпочивай у своєму темпі."
+  },
+  {
+    "id": "scenario-nightgoodbye-06",
+    "kind": "text",
+    "group": "scenario",
+    "key": "nightGoodbye",
+    "text": "Зараз нічого більше не треба доводити чи вирішувати. Дозволь собі заснути, коли прийде сон."
+  },
+  {
+    "id": "scenario-nightgoodbye-07",
+    "kind": "text",
+    "group": "scenario",
+    "key": "nightGoodbye",
+    "text": "Добраніч. Нехай у пам’яті залишиться хоча б одна приємна мить цього дня."
+  },
+  {
+    "id": "scenario-nightgoodbye-08",
+    "kind": "text",
+    "group": "scenario",
+    "key": "nightGoodbye",
+    "text": "Дякую за вечірню бесіду. Бажаю прокинутися з новими силами."
+  },
+  {
+    "id": "scenario-nightgoodbye-09",
+    "kind": "text",
+    "group": "scenario",
+    "key": "nightGoodbye",
+    "text": "До наступної розмови. Хай тобі буде тепло й спокійно цієї ночі."
+  }
+]

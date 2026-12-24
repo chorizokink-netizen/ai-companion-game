@@ -1,64 +1,38 @@
 import {previewDialogueReuseKey} from './preview-missing-lines-match.mjs';
 import {additionalHeroineDialogue} from './heroine-conversation-options.mjs';
 
-// The signed Ukrainian dialogue profile opts into these priorities. The exact strings below
-// correspond to existing authored V4 speech pairs; they are not new media.
-// Keep the full existing topic-specific opening responses first. Short signed
-// phrases then give the real video/audio path more useful follow-up turns.
-export const mira2SignedOptions=Object.freeze({
-  greeting:Object.freeze(['Привіт!','Вітаю!','Як ти?','Як минув день?']),
-  general:Object.freeze([
-    'Що в цій історії для тебе найважливіше?', 'Я слухаю. Можеш розповісти далі, якщо є настрій.',
-    'Я слухаю.','Можемо поговорити.','Як ти?','Як минув день?'
-  ]),
-  sadness:Object.freeze([
-    'Мені шкода, що тобі так сумно. Хочеш побути з цим у розмові?',
-    'Мені шкода.','Я слухаю.','Можемо поговорити.'
-  ]),
-  loneliness:Object.freeze([
-    'Боляче, коли хочеться звичайної компанії, а нікого немає поруч.',
-    'Можемо трохи поговорити. Чого зараз не вистачає найбільше?',
-    'Ти сумуєш за кимось конкретним чи загалом хочеться людей поруч?',
-    'Можемо поговорити.','Я слухаю.'
-  ]),
-  tired:Object.freeze([
-    'Схоже, день забрав чимало сил. Можна нічого не вирішувати цієї миті.',
-    'Це радше тіло втомилося чи забагато думок?',
-    'Розумію.','Я слухаю.','Можемо поговорити.'
-  ]),
-  joy:Object.freeze([
-    'Ой, як гарно це чути! Що в цьому для тебе найприємніше?',
-    'Можеш трохи побути в цьому відчутті, нікуди не треба бігти.', 'Чудово!'
-  ]),
-  goodbye:Object.freeze([
-    'Дякую за розмову. Нехай далі в тебе буде спокійно.',
-    'До зустрічі. Бережи себе сьогодні.','До зустрічі!','Бувай!'
-  ]),
-});
-// These additional responses are text only. If selected, the app already routes
-// them to its own voice fallback; never substitute a differently worded movie.
-export const mira2RuntimeOptions=Object.freeze({
-  greeting:'Рада тебе чути. Що зараз у тебе на думці?',
-  general:'З чого тобі зараз хотілося б почати?',
-  sadness:'Не мусиш нічого пояснювати. Говори, коли зручно.',
-  loneliness:'Можемо розмовляти без поспіху. Що тобі зараз було б приємно?',
-  tired:'Можна просто видихнути. Я не кваплю тебе.',
-  joy:'Як приємно! Яка дрібниця сьогодні ще потішила тебе?',
-  goodbye:'Дякую, що поговорили. Бережи себе.',
-});
+// Both playback and authored replies resolve through ACTIVE_HEROINE.speech.dialogue.
+import {heroineDialogueProfile} from '../../shared/heroine-dialogue-profile.mjs';
+const profile=heroineDialogueProfile();
+export const mira2SignedOptions=profile.signed;
+export const mira2RuntimeOptions=profile.preferred;
 const normalize=input=>input.normalize('NFC').toLocaleLowerCase('uk').replace(/\u0301/gu,'').trim().replace(/[.!?… ,]+$/gu,'');
 const hardDay=/^(?:(?:у мене|в мене) (?:сьогодні )?)?(?:(?:сьогодні|це був|був) )?(?:(?:дуже|такий) )?(?:важкий|поганий|складний) день$/u;
 // Match complete direct identity questions, not mentions of other people, bots
 // or AI projects. Polite prefixes and Ukrainian word-order variants are common.
 const directAI=/^(?:(?:а |слухай[, ]+|мір[оа][, ]+|скажи(?: мені)?(?:,? чесно|,? будь ласка|,? правду)?[, ]+|можна запитати[, :]+))*(?:чи )?(?:справді |насправді )?(?:ти (?:ж |справді |насправді |взагалі |просто )?(?:є )?(?:не )?(?:ші|ai|штучний інтелект|бот|чат-?бот|робот|(?:справжня |реальна |жива )?людина|(?:реальна|справжня))|хто ти (?:насправді|таки)|ти хто(?: насправді)?|за камерою (?:справжня |реальна |жива )?людина)(?:,? чи (?:ші|ai|штучний інтелект|бот|чат-?бот|робот|(?:справжня |реальна |жива )?людина))?(?:,? мір[оа])?$/u;
-const explicitAI='Я ШІ-співрозмовниця в цій грі, а не людина за камерою.';
+const explicitAI=profile.fixedIdentity;
 const topicPhrase={sadness:'про непростий настрій',loneliness:'про те, що бракує компанії',tired:'про втому й відпочинок',joy:'про приємні моменти',work:'про роботу',study:'про навчання',relationships:'про стосунки',weather:'про погоду',food:'про їжу та вечерю',sleep:'про сон і відпочинок',joke:'про жарти',wellbeing:'про самопочуття та день'};
 const topicRecall=/^(?:(?:а|і) )?(?:(?:нагадай|нагадаєш|пам[’'ʼ]?ятаєш)[, ]+)?(?:про що ми (?:щойно |зараз )?(?:говорили|розмовляли|балакали)|що ми (?:щойно )?обговорювали)$/u;
 const keepTalking=/^(?:(?:а|і|ну|давай) )?(?:розкажи ще|скажи ще|а далі|що далі|що ще|ще трохи|продовжуй|продовжимо|можемо продовжити|мені цікаво|поговорімо ще|давай далі)$/u;
+// Specific new situations do not replace the known signed short-response
+// regressions. Use a full phrase or bounded intent, not arbitrary keywords.
+const scenarios=[
+ {key:'badDay',intent:'sadness',match:/^(?:(?:у|в) мене (?:сьогодні )?(?:був )?поганий день|сьогодні (?:(?:у|в) мене )?(?:був )?поганий день|(?:сьогодні )?день (?:не вдався|був жахливим|пішов шкереберть)|сьогодні все (?:пішло не так|було погано))$/u},
+ {key:'lonelyEvening',intent:'loneliness',match:/^(?:(?:мені |мені дуже |мені так )?самотньо (?:сьогодні )?ввечері|сьогодні ввечері (?:мені )?самотньо|(?:я )?самотньо почуваюся ввечері|я самотн(?:ій|я) (?:ввечері|сьогодні ввечері|цього вечора)|вечір[, ]+і мені самотньо|вечір (?:такий )?самотній|ввечері (?:мені )?немає з ким поговорити)$/u},
+ {key:'morningGreeting',intent:'greeting',match:/^(?:привіт[, ]+)?(?:доброго ранку|добрий ранок|привіт зранку)(?:[, ]+мір[оа])?$/u},
+ {key:'joke',intent:'joke',match:/^(?:(?:розкажи|скажи|вигадай)(?: мені)? (?:новий|інший|ще один) жарт|пожартуй інакше|ще новий жарт)$/u},
+ {key:'heroineDay',intent:'wellbeing',match:/^(?:(?:мір[оа][, ]+)?як (?:(?:минув|пройшов|проходить|минає) )?(?:твій день|(?:у|в) тебе день)|(?:мір[оа][, ]+)?що ти (?:(?:робила|встигла) сьогодні|сьогодні (?:робила|встигла))|як у тебе сьогодні день|розкажи про свій день)(?:[, ]+мір[оа])?$/u},
+ {key:'importantEvent',intent:'work',match:/^(?:підтримай мене перед (?:важливою справою|важливою подією|виступом|іспитом|співбесідою)|(?:я )?хвилююся перед (?:важливою справою|важливою подією|виступом|іспитом|співбесідою)|(?:мені )?страшно перед (?:важливою справою|важливою подією|виступом|іспитом|співбесідою))$/u},
+ {key:'nightGoodbye',intent:'goodbye',match:/^(?:(?:доброї ночі|спокійної ночі|солодких снів)(?:[, ]+мір[оа])?|прощавай до ранку|поговоримо завтра,? доброї ночі)$/u},
+];
+function matchedScenario(input){return scenarios.find(row=>row.match.test(normalize(input)))??null;}
 function classifyMira2(input,intent){
   const text=normalize(input);
-  if(intent==='general'&&hardDay.test(text))return 'sadness';
   if(directAI.test(text))return 'persona';
+  const scenario=matchedScenario(input);
+  if(scenario)return scenario.intent;
+  if(intent==='general'&&hardDay.test(text))return 'sadness';
   return intent;
 }
 
@@ -69,27 +43,30 @@ export function mira2DirectOptions(input,intent){
   const text=normalize(input);
   if(intent==='persona'&&directAI.test(text))
     return [explicitAI];
+  const scenario=matchedScenario(input);
+  if(scenario&&scenario.intent===intent)return profile.scenario[scenario.key];
   if(intent==='goodbye'&&/^(?:на добраніч|добраніч|доброї ночі)(?:,? мір[оа])?$/u.test(text))
-    return ['На добраніч.','До зустрічі. Бережи себе сьогодні.','Бажаю тобі спокійного відпочинку.'];
+    return profile.direct.night;
   if(intent==='general'&&/^(?:дякую|спасибі)(?: (?:тобі|дуже|щиро|за розмову|за підтримку|за допомогу))?$/u.test(text))
-    return ['Будь ласка.','Мені приємно, що вдалося допомогти.'];
+    return profile.direct.thanks;
   if(intent==='general'&&/^(?:(?:можемо|можна) (?:трохи |ще )?(?:поговорити|побалакати)|давай (?:трохи |ще )?поговоримо|хочеш поговорити)$/u.test(text))
-    return ['Звісно.','Можемо поговорити.','Гаразд.','Добре.'];
+    return profile.direct.talk;
   if(intent==='sadness'&&hardDay.test(text))
-    return [mira2SignedOptions.sadness[0],'Це був важкий день.','Мені шкода.'];
+    return profile.direct.hardDay;
   return [];
 }
 
 export const signedUkrainianDialogue=Object.freeze({
   prefer(intent){return mira2SignedOptions[intent]?[...mira2SignedOptions[intent],mira2RuntimeOptions[intent]]:[];},
   classify:classifyMira2,
+  scenario(input){return matchedScenario(input)?.key??null;},
   direct:mira2DirectOptions,
   reuseKey:previewDialogueReuseKey,
   // Truthful disclosure is a factual response: it must never be displaced
   // by anti-repetition or an unrelated recorded line. Existing caption and
   // runtime voice paths use exactly the same authored text.
   fixed(input){return directAI.test(normalize(input))?{intent:'persona',text:explicitAI}:null;},
-  fallback(intent){return additionalHeroineDialogue[intent]??[];},
+  fallback(intent){return intent==='joke'?[...(additionalHeroineDialogue.joke??[]),...profile.scenario.joke]:additionalHeroineDialogue[intent]??[];},
   continuation(input,topic){return keepTalking.test(normalize(input))&&Object.hasOwn(topicPhrase,topic)?topic:null;},
   followup(input,topic){return this.continuation(input,topic)?additionalHeroineDialogue[topic]??[]:[];},
   topicRecall(input,topic){return topicRecall.test(normalize(input))&&Object.hasOwn(topicPhrase,topic)?`Ми говорили ${topicPhrase[topic]}. Хочеш продовжити цю тему?`:null;},

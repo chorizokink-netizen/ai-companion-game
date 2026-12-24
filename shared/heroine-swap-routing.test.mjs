@@ -17,7 +17,8 @@ test('isolated non-mira ID goes through parent, iframe, manifest and signed dial
   const config=source.replace(/export const ACTIVE_HEROINE = Object\.freeze\(\{[\s\S]*?\}\);/u,'export const ACTIVE_HEROINE = Object.freeze('+JSON.stringify(replacement)+');');
   assert.notEqual(config,source);await writeFile(join(tmp,'shared/heroine-config.mjs'),config);
   await writeFile(join(tmp,'check.mjs'),`import assert from 'node:assert/strict';
-import {ACTIVE_HEROINE} from './shared/heroine-config.mjs';
+import {ACTIVE_HEROINE,heroineVoiceFiles} from './shared/heroine-config.mjs';
+import {heroineDialogueProfile} from './shared/heroine-dialogue-profile.mjs';
 import {isDisabledCompanionAsset} from './shared/companions.mjs';
 import {readCallVideoPrefs,callVideoPortrait,callVideoUrl,videoFaces} from './src/call-video-mode.js';
 import {neuralPortraitFor,readNeuralManifest} from './src/ai/neural-pack-v1.js';
@@ -44,6 +45,8 @@ const host={location,parent,localStorage:{getItem:k=>k==='tykho:age'?'true':null
 assert.equal(embeddedGame(host).face,id);location.searchParams.set('face','mira-2');assert.equal(embeddedGame(host).face,id);
 location.searchParams.set('face','heroine-unknown');assert.equal(embeddedGame(host).face,null);
 const d=previewDialogue(id);d.greeting(false);
+assert.equal(heroineDialogueProfile().entries.length,180);assert.equal(heroineVoiceFiles.length,4);
+assert(heroineDialogueProfile().scenario.morningGreeting.includes(d.reply('Доброго ранку!').text));
 assert.equal(d.reply('Привіт!').text,'Привіт!');assert.equal(d.reply('Привіт!').text,'Вітаю!');
 assert.equal(d.reply('Сьогодні важко на роботі.').intent,'work');
 assert.match(d.reply('Що ще?').text,/справу|головне/u);
