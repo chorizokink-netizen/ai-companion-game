@@ -7,7 +7,7 @@ p.add_argument('--device',required=True);p.add_argument('--out',required=True);p
 a=p.parse_args();out=pathlib.Path(a.out);out.mkdir(parents=True,exist_ok=True)
 bundle='design.lppl.miradiag'
 bare=os.environ.get('V8_BARE_MODE','')
-if bare not in ('','loop','switch'): raise ValueError('unsupported bare mode')
+if bare not in ('','loop','switch','detach'): raise ValueError('unsupported bare mode')
 launch_url='http://127.0.0.1:8765/' if not bare else 'http://127.0.0.1:8765/bare-native.html?mode='+bare+'&seconds='+str(a.seconds)
 def run(*cmd): return subprocess.check_output(cmd,text=True,stderr=subprocess.STDOUT,timeout=60).strip()
 run('xcrun','simctl','install',a.udid,a.app)
@@ -89,7 +89,7 @@ finally:
   if result['elapsed']<a.seconds or result.get('bareMode')!=bare or result['width']!=1080 or result['height']!=1920:sys.exit(2)
   if result['maxSlots']!=1 or result['maxVideo']!=1 or result['maxBlob']!=0 or peak_paths!=1 or final_paths!=0 or wrong_paths:sys.exit(3)
   if ended['stats']['videoSources']!=0 or ended['stats']['slots']!=0:sys.exit(4)
-  if result['recordedStarts']<(2 if bare=='switch' else 1) or result['turns']<(a.seconds//12-3 if bare=='switch' else 0):sys.exit(5)
+  if result['recordedStarts']<(2 if bare in ('switch','detach') else 1) or result['turns']<(a.seconds//12-3 if bare in ('switch','detach') else 0):sys.exit(5)
   if fps<29.5 or full_delta is None or full_delta>30000000:sys.exit(6)
   if min((w['fps'] for w in result.get('fpsWindows',[])),default=0)<28.5:sys.exit(7)
   sys.exit(0)

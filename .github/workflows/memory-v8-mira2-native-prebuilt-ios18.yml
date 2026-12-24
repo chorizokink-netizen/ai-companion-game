@@ -1,7 +1,7 @@
-name: Mira 2 Apple bare native loop versus serial transitions
+name: Mira 2 Apple same video element detach and reattach control
 on:
   push:
-    branches: [memory-v8-mira2-native-bare-pair]
+    branches: [memory-v8-mira2-native-detach-pair]
 permissions:
   contents: read
 env:
@@ -90,32 +90,32 @@ jobs:
           xcrun swiftc -parse-as-library -target arm64-apple-ios17.0-simulator -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" -framework UIKit -framework WebKit scripts/ios-v8-simulator/MiraDiag.swift -o "$RUNNER_TEMP/MiraDiag.app/MiraDiag"
           codesign --force --sign - "$RUNNER_TEMP/MiraDiag.app"
           xcrun clang -O2 scripts/ios-v8-simulator/footprint.c -o "$RUNNER_TEMP/footprint"
-      - name: iPhone 13 bare greeting then continuous native loop
-        id: loop
-        continue-on-error: true
-        shell: bash
-        env:
-          V8_DIAG_FLAT: '1'
-          V8_BARE_MODE: loop
-        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone 13" 420 "$REPORT/bare-loop"
-      - name: iPhone 13 bare native serial transitions same footage
-        id: switch
+      - name: iPhone 13 serial release baseline
+        id: serial
         continue-on-error: true
         shell: bash
         env:
           V8_DIAG_FLAT: '1'
           V8_BARE_MODE: switch
-        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone 13" 420 "$REPORT/bare-switch"
+        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone 13" 360 "$REPORT/serial"
+      - name: iPhone 13 serial release and detach same element only
+        id: detach
+        continue-on-error: true
+        shell: bash
+        env:
+          V8_DIAG_FLAT: '1'
+          V8_BARE_MODE: detach
+        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone 13" 360 "$REPORT/detach"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: matched-iphone13-bare
+          name: matched-iphone13-detach
           path: ${{ env.REPORT }}
           if-no-files-found: warn
       - name: Diagnostic targets only, never production acceptance
         if: always()
         shell: bash
         run: |
-          echo "420-second bare controls only, never production acceptance"
-          test "${{ steps.loop.outcome }}" = success
-          test "${{ steps.switch.outcome }}" = success
+          echo "360-second bare controls only, never production acceptance"
+          test "${{ steps.serial.outcome }}" = success
+          test "${{ steps.detach.outcome }}" = success
