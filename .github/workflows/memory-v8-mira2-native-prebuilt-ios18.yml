@@ -39,7 +39,8 @@ jobs:
           node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
           mkdir -p "$RUNNER_TEMP/fixture"
           tar -C "$RUNNER_TEMP/native" -czf "$RUNNER_TEMP/fixture/fixture.tgz" .
-          git rev-parse HEAD > "$RUNNER_TEMP/fixture/revision.txt"
+          git -c safe.directory="$GITHUB_WORKSPACE" rev-parse HEAD > "$RUNNER_TEMP/fixture/revision.txt"
+          test "$(cat "$RUNNER_TEMP/fixture/revision.txt")" = "$GITHUB_SHA"
           cd "$RUNNER_TEMP/fixture"
           sha256sum fixture.tgz > fixture.sha256
           sha256sum -c fixture.sha256
