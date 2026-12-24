@@ -1,0 +1,87 @@
+name: Mira 2 adaptive SE and iPhone 13 native Apple 20-minute gate
+on:
+  push:
+    branches: [memory-v8-mira2-adaptive-ios]
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: 'iPhone SE (3rd generation)'
+            label: iphone-se
+          - device: 'iPhone 13'
+            label: iphone13
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+      V8_NATIVE_DIRECT: '1'
+      V8_ADAPTIVE_SE: '1'
+      V8_MUX_EXACT_AUDIO: '1'
+      V8_SOURCE_MOUTH_DIAGNOSTIC: '1'
+      V8_PHONEME_DIAGNOSTIC: '1'
+      V8_EASED_PHONEME_DIAGNOSTIC: '1'
+      V8_RELEASE_BOUNDARY: '0'
+      DEVICE: ${{ matrix.device }}
+      REPORT: status/review/memory-v8-call/mira2-adaptive-ios-${{ matrix.label }}
+      DEVELOPER_DIR: /Applications/Xcode_26.4.1.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: |
+          if ! command -v ffmpeg; then HOMEBREW_NO_AUTO_UPDATE=1 brew install ffmpeg; fi
+          ffmpeg -version | head -1
+          node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
+          mkdir -p "$REPORT"
+          cp "$RUNNER_TEMP/native/"{mux-proof,adaptive-tier-proof}.json "$REPORT/"
+      - name: Pin Xcode 26.4.1 and exact iOS 26.4 simulator
+        shell: bash
+        run: |
+          test -d "$DEVELOPER_DIR"
+          xcodebuild -version
+          xcrun simctl list runtimes
+          python3 scripts/ios-v8-simulator/select-device.py "$DEVICE"
+      - name: Build unsigned diagnostic WKWebView simulator app and native footprint sampler
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/MiraDiag.app" "$REPORT"
+          cp scripts/ios-v8-simulator/{Info.plist,probe.js} "$RUNNER_TEMP/MiraDiag.app/"
+          xcrun swiftc -parse-as-library -target arm64-apple-ios17.0-simulator -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" -framework UIKit -framework WebKit scripts/ios-v8-simulator/MiraDiag.swift -o "$RUNNER_TEMP/MiraDiag.app/MiraDiag"
+          codesign --force --sign - "$RUNNER_TEMP/MiraDiag.app"
+          xcrun clang -O2 scripts/ios-v8-simulator/footprint.c -o "$RUNNER_TEMP/footprint"
+      - name: Actual Apple WKWebView 1200s/100-turn gate
+        shell: bash
+        run: |
+          xcrun simctl boot "$MIRA_UDID" || xcrun simctl list devices booted | grep -F "$MIRA_UDID"
+          xcrun simctl bootstatus "$MIRA_UDID" -b
+          xcrun simctl list devices booted -j > "$REPORT/booted-devices.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); ids=[x["udid"] for xs in d["devices"].values() for x in xs if x.get("state")=="Booted"]; assert ids==[sys.argv[2]], f"Expected only exact simulator, got {ids}"' "$REPORT/booted-devices.json" "$MIRA_UDID"
+          node scripts/ios-v8-simulator/server.mjs "$RUNNER_TEMP/native" 8765 "$REPORT/server-media.jsonl" > "$REPORT/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          python3 scripts/ios-v8-simulator/monitor.py --udid "$MIRA_UDID" --app "$RUNNER_TEMP/MiraDiag.app" --footprint "$RUNNER_TEMP/footprint" --device "$DEVICE" --out "$REPORT" --seconds 1200
+      - name: Plot native physical footprint without conflating RSS and PSS
+        if: always()
+        run: python3 scripts/ios-v8-simulator/plot.py "$REPORT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adaptive-ios-simulator-${{ matrix.label }}
+          path: ${{ env.REPORT }}
+          if-no-files-found: warn
+      - name: Remove only ephemeral created diagnostic simulator
+        if: always()
+        run: |
+          if [ -n "${MIRA_UDID:-}" ]; then
+            xcrun simctl shutdown "$MIRA_UDID" || true
+            if [ "${MIRA_CREATED:-0}" = "1" ]; then xcrun simctl delete "$MIRA_UDID" || true; fi
+          fi

@@ -69,13 +69,18 @@ finally:
  full_window=[s for s in samples if answer and s['t']>=answer['receivedAtMs'] and (result_time is None or s['t']<=result_time)]
  pre_peak=max((s['physical'] for s in full_window),default=None)
  full_delta=pre_peak-initial_pre if pre_peak is not None and initial_pre is not None else None
+ media_log=out/'server-media.jsonl'
+ server_media=[json.loads(line) for line in media_log.read_text().splitlines()] if media_log.exists() else []
+ peak_paths=max((r['activePaths'] for r in server_media),default=0)
+ expected_path='/media-v8-360/' if 'SE' in a.device else '/media-v8-1080/'
+ wrong_paths=sorted({r['source'] for r in server_media if expected_path not in r['source'] or '/mira-2/' not in r['source']})
  fps=result['frameCallbacks']/result['elapsed'] if result else None
  ui=result['uiCallbacks']/result['elapsed'] if result else None
- summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fps=fps,uiFps=ui,result=result,ended=ended,error=error,runIsAcceptance=False)
+ summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fps=fps,uiFps=ui,peakActivePaths=peak_paths,wrongTierPaths=wrong_paths,result=result,ended=ended,error=error,runIsAcceptance=a.seconds==1200)
  (out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary),flush=True)
  if error:sys.exit(1)
- if result['elapsed']<a.seconds or result['turns']<max(2,a.seconds//12-3):sys.exit(2)
- if result['maxSlots']!=1 or result['maxVideo']!=1 or result['maxBlob']!=0:sys.exit(3)
+ if result['elapsed']<a.seconds or result['turns']<(100 if a.seconds==1200 else max(2,a.seconds//12-3)):sys.exit(2)
+ if result['maxSlots']!=1 or result['maxVideo']!=1 or result['maxBlob']!=0 or peak_paths!=1 or wrong_paths:sys.exit(3)
  if ended['stats']['videoSources']!=0 or ended['stats']['slots']!=0:sys.exit(4)
  intro='say-intro-night.mp4' if 'SE' in a.device else 'say-intro-day.mp4'
  if result['recordedStarts']<2 or result.get('decodedAudios',-1)!=0:sys.exit(5)
@@ -85,3 +90,4 @@ finally:
   if not(q.get('unmuted') and (q.get('trackCount',0)>0 or q.get('hasAudio') or q.get('decodedBytes',0)>0)):sys.exit(5)
  # Keep target evidence explicit; a 90-second simulator diagnostic is never acceptance.
  if fps<(24 if 'SE' in a.device else 29.5) or delta>30000000 or enddelta>30000000:sys.exit(6)
+ if 'SE' not in a.device and (len(result.get('fpsWindows',[]))<a.seconds//10-1 or min(w['fps'] for w in result['fpsWindows'])<28.5):sys.exit(7)

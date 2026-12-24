@@ -60,7 +60,8 @@
 if(window===parent){
  const send=(kind,data={})=>window.webkit.messageHandlers.probe.postMessage({kind,wallMs:Date.now(),...data});
  const seconds=__MIRA_SECONDS__;
- let epoch,initial,turns=0,next=2500,last=0,stopped=false,seen=new Set(),maxSlots=0,maxVideo=0,maxBlob=0,frame,call;
+ const width=__MIRA_NIGHT__?360:1080,height=__MIRA_NIGHT__?640:1920;
+ let epoch,initial,turns=0,next=2500,last=0,windowStart=0,windowFrames=0,fpsWindows=[],stopped=false,seen=new Set(),maxSlots=0,maxVideo=0,maxBlob=0,frame,call;
  const reactions=['Нарешті вдалося!','Сьогодні мені дуже сумно','Ого, це несподівано!','Розкажи жарт'];
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  async function run(){
@@ -84,18 +85,19 @@ if(window===parent){
   send('answer');
   const frameDeadline=performance.now()+65000;let lastFrameLog=0;
   while(performance.now()<frameDeadline){
-   const p=stats();if(p.screen==='active'&&p.w===1080&&p.h===1920&&p.mic){initial=p;break;}
+   const p=stats();if(p.screen==='active'&&p.w===width&&p.h===height&&p.mic){initial=p;break;}
    if(performance.now()-lastFrameLog>=3000){send('first_frame_wait',{stats:p,diagnostics:frame.contentWindow.memoryV8Probe.diagnostics()});lastFrameLog=performance.now();}
    await sleep(200);
   }
-  if(!initial)throw Error('No first native 1080 frame after initialized answer');
-  epoch=performance.now();send('active',{stats:initial});
+  if(!initial)throw Error('No first native tier frame after initialized answer');
+  epoch=performance.now();windowFrames=initial.frames;send('active',{stats:initial});
   while(performance.now()-epoch<seconds*1000){
    const elapsed=performance.now()-epoch,p=stats();
    if(p.screen!=='active'||p.portrait!=='mira-2')throw Error('Unexpected screen/portrait');
    maxSlots=Math.max(maxSlots,p.slots);maxVideo=Math.max(maxVideo,p.videoSources);maxBlob=Math.max(maxBlob,p.peak);
    if(p.slots>1||p.videoSources>1||p.peak>0||p.canvasWidth||p.canvasHeight)throw Error('Multiple, blob, or canvas media');
-   if(p.w>0){if(p.w!==1080||p.h!==1920||p.preload!=='metadata'||p.transport!=='url')throw Error('Incorrect native source');seen.add(p.clip);}
+   if(p.w>0){if(p.w!==width||p.h!==height||p.preload!=='metadata'||p.transport!=='url')throw Error('Incorrect native source');seen.add(p.clip);}
+   if(elapsed-windowStart>=10000){fpsWindows.push({start:windowStart/1000,end:elapsed/1000,fps:(p.frames-windowFrames)*1000/(elapsed-windowStart)});windowStart=elapsed;windowFrames=p.frames;}
    if(elapsed-last>=1000){send('sample',{t:elapsed/1000,stats:p});last=elapsed;}
    if(elapsed>=next&&p.clip===(true&&__MIRA_NIGHT__?'night-listen':'listen')&&p.audio==='idle'){
     if(frame.contentWindow.memoryV8Probe.speak(__MIRA_NIGHT__?reactions[turns%2===0?0:3]:reactions[turns%reactions.length])){turns++;next+=12000;}
@@ -103,7 +105,7 @@ if(window===parent){
    await sleep(100);
   }
   const end=stats(),elapsed=(performance.now()-epoch)/1000;
-  send('result',{elapsed,seconds,turns,frameCallbacks:end.frames-initial.frames,uiCallbacks:end.displayFrames-initial.displayFrames,maxSlots,maxVideo,maxBlob,seen:[...seen],recordedStarts:end.recordedStarts,clipProgress:end.clipProgress,muxProof:end.muxProof,audioNonzero:end.audioNonzero,decodedAudios:end.decodedAudios,stats:end});
+  send('result',{elapsed,seconds,turns,width,height,fpsWindows,frameCallbacks:end.frames-initial.frames,uiCallbacks:end.displayFrames-initial.displayFrames,maxSlots,maxVideo,maxBlob,seen:[...seen],recordedStarts:end.recordedStarts,clipProgress:end.clipProgress,muxProof:end.muxProof,audioNonzero:end.audioNonzero,decodedAudios:end.decodedAudios,stats:end});
   frame.contentDocument.querySelector('#end').click();await sleep(2000);send('ended',{stats:stats()});
  }
  addEventListener('DOMContentLoaded',()=>run().catch(e=>send('error',{error:String(e),stack:String(e.stack)})),{once:true});

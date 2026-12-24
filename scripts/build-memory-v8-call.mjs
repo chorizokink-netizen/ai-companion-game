@@ -32,10 +32,38 @@ for(const spec of speech.portraits[portrait].phrases){if(spec.fps!==30||spec.sou
  await writeFile(join(folder,file),delivery);await writeFile(join(folder,audioFile),audio);phrases.push({file,id:spec.id,text:spec.text,tags:spec.tags,bytes:delivery.length,sha256:sha(delivery),nativeMux:mux,durationMs:spec.durationMs,audio:{file:audioFile,bytes:spec.audioBytes,sha256:spec.audioSha256}});}
 if(phrases.length!==3)throw Error('Three recorded diagnostic pairs required');if(mux)await writeFile(join(root,'mux-proof.json'),JSON.stringify(muxReceipts,null,2));
 const pack={version:8,portraitId:portrait,actor:'mira',width:1080,height:1920,fps:30,assets,phrases};await writeFile(join(folder,'manifest.json'),JSON.stringify(pack));
+// Adaptive derivative is source-bound: the full-size reviewed frames stay immutable.
+// Compact H.264 requires 1/9 of decoded pixel storage and copies the original AAC.
+let low=null;
+if(process.env.V8_ADAPTIVE_SE==='1'){
+ if(!mux)throw Error('Adaptive tier requires exact AAC mux');
+ const lowPath='media-v8-360/neural-packs/v8/mira-2/',lowFolder=join(root,lowPath);
+ await mkdir(lowFolder,{recursive:true});
+ const receipts=[],converted=new Map();
+ async function reduce(asset,audio){
+  if(converted.has(asset.file))return converted.get(asset.file);
+  const input=join(folder,asset.file),output=join(lowFolder,asset.file);
+  execFileSync('ffmpeg',['-v','error','-i',input,'-map','0:v:0',...(audio?['-map','0:a:0','-c:a','copy']:['-an']),'-vf','scale=360:640:flags=lanczos','-c:v','libx264','-preset','fast','-crf','20','-maxrate','850k','-bufsize','850k','-profile:v','baseline','-level','3.0','-pix_fmt','yuv420p','-bf','0','-refs','1','-g','30','-keyint_min','30','-sc_threshold','0','-threads','2','-movflags','+faststart',output]);
+  const inspect=f=>JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-of','json',f],{encoding:'utf8'})).streams;
+  const before=inspect(input).find(v=>v.codec_type==='video'),after=inspect(output).find(v=>v.codec_type==='video');
+  if(after.width!==360||after.height!==640||after.r_frame_rate!=='30/1'||before.nb_frames!==after.nb_frames||Math.abs(Number(before.duration)-Number(after.duration))>.001)throw Error('Compact rendition changed timing: '+asset.file);
+  const sourceAudio=audio?packetHash(input,'0:a:0'):null,compactAudio=audio?packetHash(output,'0:a:0'):null;
+  if(sourceAudio!==compactAudio)throw Error('Compact AAC changed');
+  const bytes=await readFile(output),reduced={...asset,bytes:bytes.length,sha256:sha(bytes)};
+  receipts.push({file:asset.file,sourceSha256:asset.sha256,compactSha256:reduced.sha256,sourceBytes:asset.bytes,compactBytes:bytes.length,width:360,height:640,fps:30,frames:Number(after.nb_frames),duration:after.duration,sourceAudio,compactAudio});
+  converted.set(asset.file,reduced);return reduced;
+ }
+ const lowAssets={};for(const [id,a] of Object.entries(assets))lowAssets[id]=await reduce(a,false);
+ const lowPhrases=[];for(const a of phrases){const reduced=await reduce(a,true);await cp(join(folder,a.audio.file),join(lowFolder,a.audio.file));lowPhrases.push(reduced);}
+ const lowPack={...pack,width:360,height:640,assets:lowAssets,phrases:lowPhrases};
+ await writeFile(join(lowFolder,'manifest.json'),JSON.stringify(lowPack));
+ await writeFile(join(root,'adaptive-tier-proof.json'),JSON.stringify(receipts,null,2));
+ low={path:lowPath,pack:lowPack};
+}
 const nativeDirect=process.env.V8_NATIVE_DIRECT==='1';const wasm=!nativeDirect&&process.env.V8_WASM_CANDIDATE==='1';
-await build({entryPoints:[join(src,'preview/neural/entry.js')],bundle:true,format:'esm',target:'safari17',minify:true,define:{'import.meta.env.BASE_URL':'"./"',__VERIFIED_V3_RELEASE__:'null',__MOBILE_540_RELEASE__:'null',__MOBILE_720_RELEASE__:'null',__MIRA2_V8_DIAGNOSTIC__:JSON.stringify({wasm,nativeDirect,releaseBoundary:process.env.V8_RELEASE_BOUNDARY==='1',path,pack})},outfile:join(root,'preview.js')});
+await build({entryPoints:[join(src,'preview/neural/entry.js')],bundle:true,format:'esm',target:'safari17',minify:true,define:{'import.meta.env.BASE_URL':'"./"',__VERIFIED_V3_RELEASE__:'null',__MOBILE_540_RELEASE__:'null',__MOBILE_720_RELEASE__:'null',__MIRA2_V8_DIAGNOSTIC__:JSON.stringify({wasm,nativeDirect,releaseBoundary:process.env.V8_RELEASE_BOUNDARY==='1',path,pack,low})},outfile:join(root,'preview.js')});
 await cp(join(src,'preview/neural/index.html'),join(root,'v8.html'));
 const styles=await Promise.all(['preview/neural/preview.css','preview/neural/handheld-v1.css','src/call-photos.css','preview/neural/photos-v3.css'].map(p=>readFile(join(src,p),'utf8')));await writeFile(join(root,'preview.css'),styles.join('\n'));
 await sharp(join(src,'status/review/neural-v8-bases/portraits/mira-2.png')).resize(540,960).webp({quality:86}).toFile(join(root,'portraits-v8/mira-2.webp'));
 if(wasm)for(const file of ['h264-packed-core.mjs','h264-packed-core.wasm'])await cp(join(src,'preview/neural/ffmpeg-wasm/runtime',file),join(root,file));
-await writeFile(join(root,'index.html'),'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}iframe{display:block;width:100vw;height:100dvh;border:0}</style><iframe src="./v8.html?game=1&face=mira-2" allow="autoplay;microphone"></iframe>');
+await writeFile(join(root,'index.html'),'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}iframe{display:block;width:100vw;height:100dvh;border:0}</style><script>localStorage.setItem("tykho:age","true");localStorage.removeItem("tykho:ageDenied");</script><iframe src="./v8.html?game=1&face=mira-2" allow="autoplay;microphone"></iframe>');

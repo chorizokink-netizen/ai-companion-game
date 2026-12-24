@@ -10,6 +10,7 @@ const [site,deviceName,dest,arm='after']=process.argv.slice(2);
 assert(site&&dest&&['iPhone 13','iPhone SE'].includes(deviceName)&&['before','after'].includes(arm));
 const useWasm=false;const nativeDirect=true;const probeAudio=process.env.V8_MUX_AUDIO_PROBE==='1';
 const seconds=Number(process.env.V8_SOAK_SECONDS??1200);
+const width=process.env.V8_ADAPTIVE_SE==='1'&&deviceName==='iPhone SE'?360:1080,height=width===360?640:1920;
 assert(Number.isInteger(seconds)&&seconds>=25);
 const root=resolve(site), out=resolve(dest);
 await mkdir(out,{recursive:true});
@@ -132,7 +133,7 @@ try{
  startup.push({t:0,...pss(),...await stats()});const started=performance.now();startupTimer=setInterval(()=>{try{startup.push({t:(performance.now()-started)/1000,...pss()});}catch{}},250);
  await frame.locator('#answer').tap();
  await expect(call).toHaveAttribute('data-screen','active',{timeout:15000});
- await expect.poll(async()=>{const p=await stats();return [p.clip,p.w,p.h,p.mic];},{timeout:20000}).toEqual([listen,1080,1920,true]);
+ await expect.poll(async()=>{const p=await stats();return [p.clip,p.w,p.h,p.mic];},{timeout:20000}).toEqual([listen,width,height,true]);
  const profiling=process.env.V8_PROFILING==='1';
  const take=profiling?startMemoryProfiler(page,call,out,arm,pss):null;
  if(take){
@@ -153,7 +154,7 @@ try{
   assert(!crash,'WebKit page crashed');
   renderedFrames=Math.max(renderedFrames,p.frames);
   maxLiveUrls=Math.max(maxLiveUrls,p.peak);maxVideo=Math.max(maxVideo,p.videoSources);
-  if(p.w>0){assert.equal(p.preload,'metadata');assert.equal(p.w,1080);assert.equal(p.h,1920);observed.add(p.clip);transports.add(p.transport);maxSlots=Math.max(maxSlots,p.slots);}
+  if(p.w>0){assert.equal(p.preload,'metadata');assert.equal(p.w,width);assert.equal(p.h,height);observed.add(p.clip);transports.add(p.transport);maxSlots=Math.max(maxSlots,p.slots);}
   if(elapsed-lastSample>=1000){
    samples.push({t:elapsed/1000,...pss(),...p});lastSample=elapsed;
   }
@@ -165,10 +166,10 @@ try{
  }
  end={t:(performance.now()-epoch)/1000,...pss(),...await stats()};samples.push(end);renderedFrames=end.frames;displayFrames=end.displayFrames-displayStart;recordedStarts=end.recordedStarts;
  if(take)await take(seconds);
- assert(observed.has(listen)&&observed.size>=2,'No real listening-to-reaction transitions at 1080');
+ assert(observed.has(listen)&&observed.size>=2,'No real listening-to-reaction transitions at selected native tier');
  assert(turns>=(seconds===1200?100:Math.max(2,Math.floor(seconds/12)-3)),'The call did not exercise enough turns');
  assert.equal(appErrors.length,0,appErrors.join('\n'));
- assert([...hits.keys()].every(p=>p.includes('/mira-2/')),'Disabled portrait video request');
+ assert([...hits.keys()].every(p=>p.includes('/mira-2/')&&(width!==360||p.includes('media-v8-360/'))),'Disabled portrait video request');
  await page.screenshot({path:join(out,arm+'-end-viewport.png'),scale:'device'});
  const endButton=frame.locator('#end');
  if(!await endButton.isVisible())await frame.locator('#surface').tap();
@@ -199,7 +200,7 @@ finally{
  let cgroupMemoryEvents;
  try{cgroupMemoryEvents=readFileSync('/sys/fs/cgroup/memory.events','utf8').trim();}catch{}
  const report={decoder,networkFailures,cgroupMemoryEvents,device:deviceName,arm,physicalDevice:false,browser:browser.version(),fixture:'Diagnostic packet-copy mux of exact existing 30fps video and AAC, immutable source hashes, one native video/audio clock. Optional analyzer arm explicitly labeled; no separate audio buffer decode from app. Not production approval.',
-  seconds,releaseBoundary:process.env.V8_RELEASE_BOUNDARY==='1',releaseBoundaryEvidence:end?.releaseBoundaries??samples.at(-1)?.releaseBoundaries,easedDiagnostic:process.env.V8_EASED_PHONEME_DIAGNOSTIC==='1',acceptanceRun:seconds===1200,limit:30_000_000,turns,useWasm,nativeDirect,sourceFps:30,probeAudio,muxAudioProof:end?.muxProof??samples.at(-1)?.muxProof,probeError:end?.probeError??samples.at(-1)?.probeError,dialogueEvidence:end?.dialogueEvidence??samples.at(-1)?.dialogueEvidence,displayFrames,recordedStarts,clipProgress:end?.clipProgress??samples.at(-1)?.clipProgress,peakActivePaths,startup,mediaEventsServer,peakDeltaBytes:samples.length?Math.max(...samples.map(s=>s.bytes))-samples[0].bytes:null,renderedFrames:renderedFrames-framesStart,maxLiveUrls,maxVideo,maxSlots,transports:[...transports],observed:[...observed],hits:Object.fromEntries(hits),appErrors,crash,failure,
+  seconds,width,height,releaseBoundary:process.env.V8_RELEASE_BOUNDARY==='1',releaseBoundaryEvidence:end?.releaseBoundaries??samples.at(-1)?.releaseBoundaries,easedDiagnostic:process.env.V8_EASED_PHONEME_DIAGNOSTIC==='1',acceptanceRun:seconds===1200,limit:30_000_000,turns,useWasm,nativeDirect,sourceFps:30,probeAudio,muxAudioProof:end?.muxProof??samples.at(-1)?.muxProof,probeError:end?.probeError??samples.at(-1)?.probeError,dialogueEvidence:end?.dialogueEvidence??samples.at(-1)?.dialogueEvidence,displayFrames,recordedStarts,clipProgress:end?.clipProgress??samples.at(-1)?.clipProgress,peakActivePaths,startup,mediaEventsServer,peakDeltaBytes:samples.length?Math.max(...samples.map(s=>s.bytes))-samples[0].bytes:null,renderedFrames:renderedFrames-framesStart,maxLiveUrls,maxVideo,maxSlots,transports:[...transports],observed:[...observed],hits:Object.fromEntries(hits),appErrors,crash,failure,
   memoryDeltaBytes:end?samples.at(-1).bytes-samples[0].bytes:null,samples};
  await writeFile(join(out,arm+'.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({...report,samples:undefined}));

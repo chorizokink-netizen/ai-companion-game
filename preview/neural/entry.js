@@ -1,3 +1,4 @@
+import {v8DeviceTier} from './v8-device-tier.mjs';
 import {singleClipLease} from './single-clip-lease.mjs';
 import {anyPreviewSignal} from './abort-compat.mjs';
 import {waitRecordedVoiceEnd} from './recorded-voice-tail.mjs';
@@ -38,7 +39,7 @@ const $=id=>document.getElementById(id);
 const base=new URL('./',location.href);
 const ids=getEnabledPortraitIds(['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3']);
 const game=embeddedGame();
-const v8Diagnostic=typeof __MIRA2_V8_DIAGNOSTIC__==='undefined'?null:__MIRA2_V8_DIAGNOSTIC__;
+const v8Diagnostic=v8DeviceTier(typeof __MIRA2_V8_DIAGNOSTIC__==='undefined'?null:__MIRA2_V8_DIAGNOSTIC__);
 if(v8Diagnostic&&(!game.enabled||game.face!=='mira-2'||SINGLE_MIRA_PORTRAIT!=='mira-2'))throw Error('Mira 2 diagnostic only');
 const names=id=>(MARKO_ENABLED&&id.startsWith('marko')?'Марко':'Міра')+(game.enabled||SINGLE_MIRA_PORTRAIT?'':' '+id.at(-1));
 const poster=id=>new URL((v8Diagnostic?'portraits-v8/':'portraits/')+id+'.webp',base).href;
