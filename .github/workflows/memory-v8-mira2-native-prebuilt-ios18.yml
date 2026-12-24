@@ -1,0 +1,112 @@
+name: Mira 2 prebuilt exact video fixture, sequential Apple iOS18.5 native gates
+on:
+  push:
+    branches: [memory-v8-mira2-native-prebuilt-ios18]
+permissions:
+  contents: read
+env:
+  ONNXRUNTIME_NODE_INSTALL: skip
+  V8_NATIVE_DIRECT: '1'
+  V8_ADAPTIVE_SE: '1'
+  V8_SE_WIDTH: '270'
+  V8_SE_RELEASE_BOUNDARY: '1'
+  V8_SE_LOOP_RECOVERY: '1'
+  V8_NATIVE_LOOP_RECOVERY: '1'
+  V8_RELEASE_BOUNDARY: '1'
+  V8_DIAG_FLAT: '1'
+  MIRA_IOS_RUNTIME: '18.5'
+  V8_MUX_EXACT_AUDIO: '1'
+  V8_SOURCE_MOUTH_DIAGNOSTIC: '1'
+  V8_PHONEME_DIAGNOSTIC: '1'
+  V8_EASED_PHONEME_DIAGNOSTIC: '1'
+  REPORT: status/review/memory-v8-call/mira2-native-prebuilt-ios18
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: node:24-trixie
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: node --test scripts/ios-v8-simulator/native-request-ledger.test.mjs src/ai/native-loop-stall.test.mjs src/ai/neural-single-player.test.mjs preview/neural/direct-native-lease.test.mjs preview/neural/single-clip-lease.test.mjs preview/neural/v8-device-tier.test.mjs preview/neural/native-recorded-pair.test.mjs preview/neural/recorded-voice-tail.test.mjs
+      - name: Build source-bound fixture only; no native simulator on Linux
+        shell: bash
+        run: |
+          if ! command -v ffmpeg; then apt-get update && apt-get install -y --no-install-recommends ffmpeg; fi
+          node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
+          mkdir -p "$RUNNER_TEMP/fixture"
+          tar -C "$RUNNER_TEMP/native" -czf "$RUNNER_TEMP/fixture/fixture.tgz" .
+          git rev-parse HEAD > "$RUNNER_TEMP/fixture/revision.txt"
+          cd "$RUNNER_TEMP/fixture"
+          sha256sum fixture.tgz > fixture.sha256
+          sha256sum -c fixture.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mira2-v8-fixture
+          path: ${{ runner.temp }}/fixture
+          if-no-files-found: error
+          retention-days: 7
+  simulator:
+    needs: prepare
+    runs-on: macos-15
+    timeout-minutes: 65
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mira2-v8-fixture
+          path: ${{ runner.temp }}/fixture
+      - name: Verify identical source revision and archive SHA; unpack exact fixture without FFmpeg
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/fixture"
+          test "$(cat revision.txt)" = "$GITHUB_SHA"
+          shasum -a 256 -c fixture.sha256
+          mkdir -p "$RUNNER_TEMP/native"
+          tar -xzf fixture.tgz -C "$RUNNER_TEMP/native"
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p "$REPORT" "$RUNNER_TEMP/MiraDiag.app"
+          cp "$RUNNER_TEMP/fixture/revision.txt" "$RUNNER_TEMP/fixture/fixture.sha256" "$RUNNER_TEMP/native/mux-proof.json" "$RUNNER_TEMP/native/adaptive-tier-proof.json" "$REPORT/"
+      - run: cd scripts/ios-v8-simulator && python3 -m unittest test_peak_gate.py
+      - name: Compile only the pinned Apple WKWebView diagnostic and sampler
+        shell: bash
+        run: |
+          test -d "$DEVELOPER_DIR"
+          xcodebuild -version
+          xcrun simctl list runtimes
+          cp scripts/ios-v8-simulator/{Info.plist,probe.js} "$RUNNER_TEMP/MiraDiag.app/"
+          xcrun swiftc -parse-as-library -target arm64-apple-ios17.0-simulator -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" -framework UIKit -framework WebKit scripts/ios-v8-simulator/MiraDiag.swift -o "$RUNNER_TEMP/MiraDiag.app/MiraDiag"
+          codesign --force --sign - "$RUNNER_TEMP/MiraDiag.app"
+          xcrun clang -O2 scripts/ios-v8-simulator/footprint.c -o "$RUNNER_TEMP/footprint"
+      - name: Exact SE full 1200 seconds (first in same standard ARM job)
+        id: se
+        continue-on-error: true
+        shell: bash
+        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone SE (3rd generation)" 1200 "$REPORT/iphone-se-full"
+      - name: Exact iPhone 13 full 1200 seconds after SE (independent case)
+        id: full13
+        continue-on-error: true
+        shell: bash
+        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone 13" 1200 "$REPORT/iphone13-full"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-prebuilt-ios18
+          path: ${{ env.REPORT }}
+          if-no-files-found: warn
+      - name: Do not greenlight unless both exact full native gates passed
+        if: always()
+        shell: bash
+        run: |
+          test "${{ steps.se.outcome }}" = success
+          test "${{ steps.full13.outcome }}" = success
