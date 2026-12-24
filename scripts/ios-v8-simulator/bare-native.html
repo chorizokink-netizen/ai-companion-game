@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Native bare media control</title>
+<style>html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}video{display:block;width:100%;height:100%;object-fit:contain}</style></head>
+<body><video id="film" playsinline preload="metadata"></video>
+<script>
+(async()=>{
+ const q=new URLSearchParams(location.search),mode=q.get('mode'),seconds=Number(q.get('seconds'));
+ const v=document.getElementById('film'), send=(kind,data={})=>window.webkit.messageHandlers.probe.postMessage({kind,wallMs:Date.now(),...data});
+ if(!['loop','switch'].includes(mode)||!Number.isFinite(seconds)||seconds<20)throw Error('invalid diagnostic parameters');
+ const base='/media-v8-1080/neural-packs/v8/mira-2/',listen='state-listen.mp4',greeting='say-intro-day.mp4',rich='say-rich-mira-joy-01.mp4';
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const timeout=async(fn,ms)=>{const end=performance.now()+ms;while(performance.now()<end){if(fn())return true;await sleep(25);}return false;};
+ let gen=0,frames=0,rafFrames=0,turns=0,recordedStarts=0,source='',busy=false,finished=false,fatal=null,lastFrame=performance.now(),recoveredAt=0,loopRecoveries=[],clipProgress={},muxProof={},fpsWindows=[];
+ function ui(){if(!finished){rafFrames++;requestAnimationFrame(ui);}}requestAnimationFrame(ui);
+ function watch(id,name){const tick=(now,m)=>{if(id!==gen||finished||!v.getAttribute('src'))return;frames++;lastFrame=performance.now();clipProgress[name]=Math.max(clipProgress[name]||0,Number(m.mediaTime)||0);
+ if(name.startsWith('say-')){const p=muxProof[name]??={callbacks:0,trackCount:0,hasAudio:false,decodedBytes:0,unmuted:false};p.callbacks++;p.trackCount=Math.max(p.trackCount,v.audioTracks?.length??0);p.hasAudio||=v.webkitHasAudio===true;p.decodedBytes=Math.max(p.decodedBytes,Number(v.webkitAudioDecodedByteCount)||0);p.unmuted||=!v.muted&&v.volume>0;}
+ v.requestVideoFrameCallback(tick);};v.requestVideoFrameCallback(tick);}
+ function stats(){const slots=v.hasAttribute('src')?1:0;return {screen:finished?'ended':slots?'active':'incoming',portrait:'mira-2',clip:source,handheld:'off',audio:source.startsWith('say-')?'playing':'idle',w:v.videoWidth,h:v.videoHeight,time:v.currentTime,paused:v.paused,seeking:v.seeking,readyState:v.readyState,frames,displayFrames:rafFrames,slots,videoSources:slots,peak:0,live:0,transport:slots?'url':'none',preload:v.preload,canvasWidth:0,canvasHeight:0,recordedStarts,decodedAudios:0,audioNonzero:false,clipProgress,muxProof,loopRecoveries};}
+ async function release(){++gen;v.pause();v.loop=false;v.removeAttribute('src');v.load();source='';if(!await timeout(()=>v.readyState===0&&!v.hasAttribute('src'),3000))throw Error('native release failed');await sleep(100);}
+ async function start(name,loop){await release();source=name;v.loop=loop;v.muted=!name.startsWith('say-');v.src=base+name;lastFrame=performance.now();watch(gen,name);await Promise.race([v.play(),sleep(18000).then(()=>{throw Error('play timeout')})]);if(!await timeout(()=>v.videoWidth===1080&&v.videoHeight===1920&&v.readyState>=2,15000))throw Error('missing exact native frame');if(name.startsWith('say-'))recordedStarts++;}
+ async function transition(name){if(busy||finished)return;busy=true;try{await start(name,false);if(!await timeout(()=>v.ended,18000))throw Error('finite clip not completed: '+name);await start(listen,true);}catch(e){fatal=String(e)}finally{busy=false;}}
+ send('incoming',{stats:stats()});await sleep(5000);send('answer');await sleep(100);
+ busy=true;await start(greeting,false);const initial=stats(),epoch=performance.now();send('active',{stats:initial});
+ (async()=>{try{if(!await timeout(()=>v.ended,18000))throw Error('greeting not completed');await start(listen,true);}catch(e){fatal=String(e)}finally{busy=false;}})();
+ let next=2500,last=0,windowStart=0,windowFrames=initial.frames,maxSlots=1;
+ while(performance.now()-epoch<seconds*1000){const elapsed=performance.now()-epoch,p=stats();if(fatal)throw Error(fatal);
+ if(mode==='switch'&&!busy&&source===listen&&elapsed>=next){const name=turns===0?rich:turns%2===0?'state-smile.mp4':'state-empathy.mp4';turns++;next+=12000;void transition(name);}
+ if(!busy&&source===listen&&Number.isFinite(v.duration)&&v.duration>0&&v.currentTime>v.duration-.3&&performance.now()-lastFrame>1000&&performance.now()-recoveredAt>2000){recoveredAt=performance.now();loopRecoveries.push({action:'seek',at:elapsed/1000});v.currentTime=1/30;void v.play().catch(e=>{fatal=String(e)});}
+ if(p.w&& (p.w!==1080||p.h!==1920))throw Error('wrong resolution');
+ if(elapsed-windowStart>=10000){fpsWindows.push({start:windowStart/1000,end:elapsed/1000,fps:(p.frames-windowFrames)*1000/(elapsed-windowStart)});windowStart=elapsed;windowFrames=p.frames;}
+ if(elapsed-last>=1000){send('sample',{t:elapsed/1000,stats:p});last=elapsed;}
+ await sleep(100);}
+ // If a serial switch has just begun, wait for the in-flight action rather than overlapping release; measure entire elapsed time.
+ if(busy&&!await timeout(()=>!busy,20000))throw Error('pending serial transition did not finish');
+ if(fatal)throw Error(fatal);const end=stats(),elapsed=(performance.now()-epoch)/1000;
+ send('result',{bareMode:mode,elapsed,seconds,turns,width:1080,height:1920,fpsWindows,frameCallbacks:end.frames-initial.frames,uiCallbacks:end.displayFrames-initial.displayFrames,maxSlots,maxVideo:1,maxBlob:0,handheld:'off',recordedStarts,clipProgress,muxProof,audioNonzero:false,decodedAudios:0,stats:end});
+ await release();finished=true;await sleep(2000);send('ended',{stats:stats()});
+})().catch(e=>{window.webkit.messageHandlers.probe.postMessage({kind:'error',wallMs:Date.now(),error:String(e),stack:String(e.stack)})});
+</script></body></html>

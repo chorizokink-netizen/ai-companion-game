@@ -6,11 +6,14 @@ p.add_argument('--udid',required=True);p.add_argument('--app',required=True);p.a
 p.add_argument('--device',required=True);p.add_argument('--out',required=True);p.add_argument('--seconds',type=int,default=90)
 a=p.parse_args();out=pathlib.Path(a.out);out.mkdir(parents=True,exist_ok=True)
 bundle='design.lppl.miradiag'
+bare=os.environ.get('V8_BARE_MODE','')
+if bare not in ('','loop','switch'): raise ValueError('unsupported bare mode')
+launch_url='http://127.0.0.1:8765/' if not bare else 'http://127.0.0.1:8765/bare-native.html?mode='+bare+'&seconds='+str(a.seconds)
 def run(*cmd): return subprocess.check_output(cmd,text=True,stderr=subprocess.STDOUT,timeout=60).strip()
 run('xcrun','simctl','install',a.udid,a.app)
 container=pathlib.Path(run('xcrun','simctl','get_app_container',a.udid,bundle,'data'))
 probe=container/'Documents'/'probe.jsonl'
-launch_log=(out/'simctl-launch.log').open('w');launch_proc=subprocess.Popen(['xcrun','simctl','launch',a.udid,bundle,'http://127.0.0.1:8765/','night' if 'SE' in a.device else 'day',str(a.seconds),'se-width='+os.environ.get('V8_SE_WIDTH','360'),'flat' if os.environ.get('V8_DIAG_FLAT')=='1' else 'handheld'],stdout=launch_log,stderr=subprocess.STDOUT)
+launch_log=(out/'simctl-launch.log').open('w');launch_proc=subprocess.Popen(['xcrun','simctl','launch',a.udid,bundle,launch_url,'night' if 'SE' in a.device else 'day',str(a.seconds),'se-width='+os.environ.get('V8_SE_WIDTH','360'),'flat' if os.environ.get('V8_DIAG_FLAT')=='1' else 'handheld'],stdout=launch_log,stderr=subprocess.STDOUT)
 print('SIMULATOR',a.device,a.udid,'LAUNCH_ASYNC',flush=True)
 samples=[];rows=[];screens=[];active=None;incoming=None;result=None;ended=None;error=None
 deadline=time.monotonic()+a.seconds+300
@@ -79,9 +82,17 @@ finally:
  fps=result['frameCallbacks']/result['elapsed'] if result else None
  ui=result['uiCallbacks']/result['elapsed'] if result else None
  native_launch=next((x for x in rows if x['kind']=='native_launch'),None)
- summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,hostArchitecture=platform.machine(),nativeLaunch=native_launch,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fullCallCoverage=full,fps=fps,uiFps=ui,peakActivePaths=peak_paths,finalActivePaths=final_paths,requestedHandheld='off' if os.environ.get('V8_DIAG_FLAT')=='1' else 'on',wrongTierPaths=wrong_paths,result=result,ended=ended,error=error,fullDurationDiagnostic=a.seconds==1200,runIsAcceptance=False,diagnosticOnly=True)
+ summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,hostArchitecture=platform.machine(),nativeLaunch=native_launch,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fullCallCoverage=full,fps=fps,uiFps=ui,peakActivePaths=peak_paths,finalActivePaths=final_paths,requestedHandheld='off' if os.environ.get('V8_DIAG_FLAT')=='1' else 'on',wrongTierPaths=wrong_paths,result=result,ended=ended,error=error,fullDurationDiagnostic=a.seconds==1200,runIsAcceptance=False,diagnosticOnly=True,bareMode=bare or None)
  (out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary),flush=True)
  if error:sys.exit(1)
+ if bare:
+  if result['elapsed']<a.seconds or result.get('bareMode')!=bare or result['width']!=1080 or result['height']!=1920:sys.exit(2)
+  if result['maxSlots']!=1 or result['maxVideo']!=1 or result['maxBlob']!=0 or peak_paths!=1 or final_paths!=0 or wrong_paths:sys.exit(3)
+  if ended['stats']['videoSources']!=0 or ended['stats']['slots']!=0:sys.exit(4)
+  if result['recordedStarts']<(2 if bare=='switch' else 1) or result['turns']<(a.seconds//12-3 if bare=='switch' else 0):sys.exit(5)
+  if fps<29.5 or full_delta is None or full_delta>30000000:sys.exit(6)
+  if min((w['fps'] for w in result.get('fpsWindows',[])),default=0)<28.5:sys.exit(7)
+  sys.exit(0)
  if result['elapsed']<a.seconds or result['turns']<(100 if a.seconds==1200 else max(2,a.seconds//12-3)):sys.exit(2)
  if result['maxSlots']!=1 or result['maxVideo']!=1 or result['maxBlob']!=0 or peak_paths!=1 or final_paths!=0 or wrong_paths:sys.exit(3)
  if result.get('handheld')!=('off' if os.environ.get('V8_DIAG_FLAT')=='1' else 'on'):sys.exit(8)

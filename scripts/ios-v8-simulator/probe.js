@@ -1,3 +1,4 @@
+if (!location.pathname.endsWith('/bare-native.html')) {
 // iOS Simulator diagnostic: same app fixture, synthetic recognition/system voice, native video.
 (({night})=>{
   if(window===parent){localStorage.setItem('tykho:age','true');localStorage.setItem('tykho:call-memory-browser','off');localStorage.setItem('tykho:video-handheld-v1',__MIRA_FLAT__?'off':'on');return;}
@@ -111,4 +112,6 @@ if(window===parent){
   frame.contentDocument.querySelector('#end').click();await sleep(2000);send('ended',{stats:stats()});
  }
  addEventListener('DOMContentLoaded',()=>run().catch(e=>send('error',{error:String(e),stack:String(e.stack)})),{once:true});
+}
+
 }
