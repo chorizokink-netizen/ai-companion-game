@@ -1,0 +1,130 @@
+{
+  "run_id": 51662283119,
+  "head": "032e733b30faa77b709fb7ac3c732079f5df5f66",
+  "verified_archive_sha256": "7e31da718f87c08eca4fca9f7286cebf1260fdcfb716f68708c569c4139c8ab5",
+  "cases": [
+    {
+      "mode": "serial",
+      "device": "iPhone 13",
+      "runtime": "iOS 18.5 arm64 simulator",
+      "elapsed_s": 360.07,
+      "fps": 25.681117560474352,
+      "worst_fps": {
+        "start": 0,
+        "end": 10.011,
+        "fps": 9.689341724103485
+      },
+      "ui_fps": 58.98297553253534,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "turns": 30,
+      "recorded_starts": 2,
+      "audio_pcm_proven": false,
+      "baseline_MB": 48.8272,
+      "observed_full_peak_delta_MB": 811.18816,
+      "full_coverage_valid": false,
+      "peak_absolute_MB": 860.01536,
+      "active_peak_MB": 771.218944,
+      "active_end_MB": 31.163328,
+      "peak_gpu_MB": 805.648576,
+      "peak_time_after_active_s": 150.85559912109375,
+      "full_coverage": {
+        "gpu": {
+          "sampleCount": 533,
+          "distinctProcessCount": 1
+        },
+        "content": {
+          "sampleCount": 533,
+          "distinctProcessCount": 1
+        },
+        "networking": {
+          "sampleCount": 533,
+          "distinctProcessCount": 1
+        },
+        "app": {
+          "sampleCount": 533,
+          "distinctProcessCount": 1
+        }
+      },
+      "full_samples": 529,
+      "sampling_gaps": [
+        {
+          "after_active_s": 0.497,
+          "duration_s": 3.56
+        },
+        {
+          "after_active_s": 9.864,
+          "duration_s": 3.823
+        }
+      ],
+      "max_slots": 1,
+      "max_video": 1,
+      "max_http_paths": 1,
+      "max_blobs": 0,
+      "end_sources": 0,
+      "end_slots": 0,
+      "end_paths": 0,
+      "error": "Invalid pre-answer or full-call footprint coverage: sampling gap over 3 seconds",
+      "acceptance": false
+    },
+    {
+      "mode": "detach",
+      "device": "iPhone 13",
+      "runtime": "iOS 18.5 arm64 simulator",
+      "elapsed_s": 360.058,
+      "fps": 24.540490698720763,
+      "worst_fps": {
+        "start": 30.073,
+        "end": 40.089000000000006,
+        "fps": 11.581469648562292
+      },
+      "ui_fps": 59.107143849046544,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "turns": 30,
+      "recorded_starts": 2,
+      "audio_pcm_proven": false,
+      "baseline_MB": 49.883904,
+      "observed_full_peak_delta_MB": 546.297984,
+      "full_coverage_valid": true,
+      "peak_absolute_MB": 596.181888,
+      "active_peak_MB": 508.794432,
+      "active_end_MB": 39.224128,
+      "peak_gpu_MB": 539.668864,
+      "peak_time_after_active_s": 106.0654443359375,
+      "full_coverage": {
+        "gpu": {
+          "sampleCount": 532,
+          "distinctProcessCount": 1
+        },
+        "content": {
+          "sampleCount": 532,
+          "distinctProcessCount": 1
+        },
+        "networking": {
+          "sampleCount": 532,
+          "distinctProcessCount": 1
+        },
+        "app": {
+          "sampleCount": 532,
+          "distinctProcessCount": 1
+        }
+      },
+      "full_samples": 525,
+      "sampling_gaps": [],
+      "max_slots": 1,
+      "max_video": 1,
+      "max_http_paths": 1,
+      "max_blobs": 0,
+      "end_sources": 0,
+      "end_slots": 0,
+      "end_paths": 0,
+      "error": null,
+      "acceptance": false
+    }
+  ]
+}
