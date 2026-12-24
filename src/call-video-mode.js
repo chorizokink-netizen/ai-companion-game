@@ -1,3 +1,4 @@
+import {femalePortraitIds,ARCHIVED_MALE_IDS} from '../shared/heroine-config.mjs';
 import {getEnabledCompanionSex,getEnabledPortraitIds,MARKO_ENABLED,SINGLE_MIRA_PORTRAIT} from '../shared/companions.mjs';
 
 export const callVideoPreferenceKey='tykho:call-video-v1';
@@ -9,8 +10,8 @@ export function webCallVideoAvailable(host=globalThis.window){
   catch{return false;}
 }
 const knownVideoFaces=Object.freeze({
-  female:Object.freeze(['mira-1','mira-2','mira-3']),
-  male:Object.freeze(['marko-1','marko-2','marko-3']),
+  female:femalePortraitIds,
+  male:ARCHIVED_MALE_IDS,
 });
 // Keep disabled preferences for re-enabling, but never render or request the archived cast.
 export const videoFaces=Object.freeze({female:Object.freeze(getEnabledPortraitIds(knownVideoFaces.female)),...(MARKO_ENABLED?{male:knownVideoFaces.male}:{})});
@@ -33,7 +34,7 @@ function normalized(prefs){
 export function readCallVideoPrefs(storage,previousGender){
   try{
     const prefs=normalized(JSON.parse(storage?.getItem(callVideoPreferenceKey)??'null'));
-    // The single-portrait release pins both fresh and returning callers to Mira 2.
+    // The single-portrait release pins both fresh and returning callers to the active heroine.
     // The legacy migration still applies when the single-portrait flag is cleared.
     if(!MARKO_ENABLED&&previousGender==='male'&&!prefs.faces.female&&prefs.faces.male)
       prefs.faces.female=videoFaces.female[0];

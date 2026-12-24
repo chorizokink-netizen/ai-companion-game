@@ -1,3 +1,5 @@
+import {ACTIVE_HEROINE} from '../../shared/heroine-config.mjs';
+const activeId=ACTIVE_HEROINE.id;
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {MARKO_ENABLED} from '../../shared/companions.mjs';
@@ -10,11 +12,11 @@ test('legacy Marko embed is mapped before a call or poster request',()=>{
  const host={location,parent,localStorage:{getItem:key=>key==='tykho:age'?'true':null}};
  const game=embeddedGame(host);
  assert.equal(game.authorized,true);
- assert.equal(game.face,MARKO_ENABLED?'marko-3':'mira-2');
+ assert.equal(game.face,MARKO_ENABLED?'marko-3':activeId);
  assert.equal(game.fallback3D,false);
- location.searchParams.set('face','mira-2');
- assert.equal(embeddedGame(host).face,'mira-2');
- for(const id of ['mira-1','mira-3']){location.searchParams.set('face',id);assert.equal(embeddedGame(host).face,'mira-2');}
+ location.searchParams.set('face',activeId);
+ assert.equal(embeddedGame(host).face,activeId);
+ for(const id of ['mira-1','mira-3']){location.searchParams.set('face',id);assert.equal(embeddedGame(host).face,activeId);}
  location.searchParams.set('face','unknown');
  assert.equal(embeddedGame(host).face,null);
 });

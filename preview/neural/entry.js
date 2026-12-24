@@ -1,6 +1,7 @@
 import {anyPreviewSignal} from './abort-compat.mjs';
 import {waitRecordedVoiceEnd} from './recorded-voice-tail.mjs';
 import {warmMicClarification} from '../../shared/call-mic-clarification.mjs';
+import {knownPortraitIds,heroineCaptionFor} from '../../shared/heroine-config.mjs';
 import {getEnabledPortraitIds,MARKO_ENABLED,SINGLE_MIRA_PORTRAIT} from '../../shared/companions.mjs';
 import {disabledCompanionMedia} from './companion-media.mjs';
 import {videoDeviceScreen,videoMediaReleases} from './mobile-media-release.mjs';
@@ -33,7 +34,7 @@ import {verifiedV3Meta,readVerifiedV3Speech,verifiedV3Clip} from './verified-v3-
 
 const $=id=>document.getElementById(id);
 const base=new URL('./',location.href);
-const ids=getEnabledPortraitIds(['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3']);
+const ids=getEnabledPortraitIds(knownPortraitIds);
 const game=embeddedGame();
 const names=id=>(MARKO_ENABLED&&id.startsWith('marko')?'Марко':'Міра')+(game.enabled||SINGLE_MIRA_PORTRAIT?'':' '+id.at(-1));
 const poster=id=>new URL('portraits/'+id+'.webp',base).href;
@@ -436,7 +437,7 @@ async function localSay(s,phrase,{boundedStart=false}={}){
       gate?.started();
       $('call').dataset.audio=voice&&!modeMuted?'playing':'muted';
       $('call').dataset.speechRevision=phrase.revision??'r5';
-      $('call').dataset.reply='cached';started=true;caption(phrase.text);
+      $('call').dataset.reply='cached';started=true;caption(heroineCaptionFor(phrase));
     }});
     // The picture can finish fractionally before the Web Audio clock. Keep
     // the already-dispatched signed audio to its own end, without starting
@@ -454,7 +455,7 @@ async function startPeer(s){
   const selected=pair;
   s.connecting=selected;status('Під’єднуємо ПК…');
   try{
-    const peer=await connectNeural(selected,s.id.startsWith('mira')?'mira':'mark',{
+    const peer=await connectNeural(selected,s.id.startsWith('marko')?'mark':'mira',{
       signal:s.abort.signal,
       onLost(){if(session===s&&pair===selected){s.peer=null;clearRemote();s.remote?.(false);status('ПК недоступний · офлайн');}},
       onFirstFrame({id}){if(s.remoteId===id)s.remote?.(true);},

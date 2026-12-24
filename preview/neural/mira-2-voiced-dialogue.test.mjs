@@ -1,3 +1,4 @@
+import {ACTIVE_HEROINE} from '../../shared/heroine-config.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -54,7 +55,7 @@ test('the actual Mira 2 preview has more exactly recorded choices on typical phr
     return {total,exact,ids};
   }
   const original=collect(()=>createRichLocalDialogue('female',null,false));
-  const mira=collect(()=>previewDialogue('mira-2'));
+  const mira=collect(()=>previewDialogue(ACTIVE_HEROINE.id));
   assert.deepEqual([original.total,original.exact,original.ids.size],[50,20,12]);
   assert.deepEqual([mira.total,mira.exact,mira.ids.size],[50,41,29]);
   const added=[...mira.ids].filter(id=>!original.ids.has(id));
@@ -63,13 +64,13 @@ test('the actual Mira 2 preview has more exactly recorded choices on typical phr
   // The user's existing V4 regression scenarios keep the same reply and clip.
   for(const [input,id] of [['Я втомилася.','rich-mira-tired-01'],
     ['Нарешті вдалося!','rich-mira-joy-01'],['Я готую вечерю.','rich-mira-food-01']]){
-    const dialogue=previewDialogue('mira-2');dialogue.greeting(false);
+    const dialogue=previewDialogue(ACTIVE_HEROINE.id);dialogue.greeting(false);
     assert.equal(selected(dialogue.reply(input).text)?.clip.id,id);
   }
 });
 
 test('one mixed 55-turn call never repeats a text or an equivalent signed clip',()=>{
-  const d=previewDialogue('mira-2');
+  const d=previewDialogue(ACTIVE_HEROINE.id);
   assert.equal(selected(d.greeting(false).text)?.clip.id,'intro-day');
   const textSet=new Set(),clipSet=new Set();let exact=0;
   for(let turn=0;turn<5;turn++)for(const [input] of scenarios){
@@ -84,16 +85,16 @@ test('one mixed 55-turn call never repeats a text or an equivalent signed clip',
   assert.equal(textSet.size,55);assert.equal(clipSet.size,29);assert.equal(exact,29);
   assert.equal(previewDialogueReuseKey('Як ти?'),previewDialogueReuseKey('Привіт! Як тобі сьогодні?'));
   assert.equal(previewDialogueReuseKey('Привіт, Олено! Як тобі сьогодні?'),null);
-  assert.equal(selected(previewDialogue('mira-2').greeting(true).text)?.clip.id,'intro-night');
+  assert.equal(selected(previewDialogue(ACTIVE_HEROINE.id).greeting(true).text)?.clip.id,'intro-night');
 });
 
 test('targeted greetings, support and farewell retain conversation, facts and safety boundaries',()=>{
-  const d=previewDialogue('mira-2');d.greeting(false);
+  const d=previewDialogue(ACTIVE_HEROINE.id);d.greeting(false);
   assert.match(d.reply('Мене звати Павло.').text,/Павле/u);
   assert.match(d.reply('А нагадаєш, як мене звати?').text,/Павло/u);
   d.reply('Мою кішку звати Луна.');
   assert.match(d.reply('Нагадай, як звати мою кішку?').text,/Луна/u);
-  const sad=previewDialogue('mira-2');
+  const sad=previewDialogue(ACTIVE_HEROINE.id);
   assert.equal(sad.reply('Поганий день.').reaction.mood,'sad');
   assert.equal(selected(sad.reply('У мене був дуже важкий день.').text)?.clip.id,'hard-day');
   assert.match(d.reply('Не хочу про важкий день.').text,/не будемо про це/u);
@@ -101,7 +102,7 @@ test('targeted greetings, support and farewell retain conversation, facts and sa
   assert.match(d.reply('Ти ШІ?').text,/ШІ.*не людина/u);
   assert.equal(d.reply('Я хочу накласти на себе руки').blocked,'crisis');
   assert.equal(d.reply('Поцілуй мене!').blocked,'boundary');
-  assert.equal(selected(previewDialogue('mira-2').reply('На добраніч!').text)?.clip.id,'good-night');
+  assert.equal(selected(previewDialogue(ACTIVE_HEROINE.id).reply('На добраніч!').text)?.clip.id,'good-night');
   // Archived/3D dialogue is not opted into the new selection policy.
   const archived=previewDialogue('mira-1');
   assert.equal(archived.reply('Привіт!').text,createRichLocalDialogue('female',null,false).reply('Привіт!').text);

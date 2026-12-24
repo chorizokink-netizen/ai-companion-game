@@ -1,3 +1,4 @@
+import {ACTIVE_HEROINE} from '../shared/heroine-config.mjs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
@@ -10,12 +11,12 @@ test('disabled media is not copied, and tracked input is never pruned',async t=>
  const dir=await mkdtemp(join(tmpdir(),'companions-assets-'));
  t.after(()=>rm(dir,{recursive:true,force:true}));
  const source=join(dir,'input'), out=join(dir,'output');
- for(const name of ['models/man.glb','models/woman.glb','nested/marko-1/speech.mp4','voice/greeting-male-day.wav','nested/mira-1/speech.mp4','nested/mira-2/speech.mp4','voice/piper-shared.wasm']){
+ for(const name of ['models/man.glb','models/woman.glb','nested/marko-1/speech.mp4','voice/greeting-male-day.wav','nested/mira-1/speech.mp4','nested/'+ACTIVE_HEROINE.id+'/speech.mp4','voice/piper-shared.wasm']){
    const path=join(source,name); await mkdir(path.replace(/\/[^/]+$/,''),{recursive:true}); await writeFile(path,name);
  }
  await copyEnabledPublicAssets(source,out);
  await assertEnabledBuildAssets(out);
- assert.equal(await readFile(join(out,'nested/mira-2/speech.mp4'),'utf8'),'nested/mira-2/speech.mp4');
+ assert.equal(await readFile(join(out,'nested/'+ACTIVE_HEROINE.id+'/speech.mp4'),'utf8'),'nested/'+ACTIVE_HEROINE.id+'/speech.mp4');
  await assert.rejects(readFile(join(out,'nested/mira-1/speech.mp4')), {code:'ENOENT'});
  assert.equal(await readFile(join(source,'nested/mira-1/speech.mp4'),'utf8'),'nested/mira-1/speech.mp4');
  assert.equal(await readFile(join(source,'nested/marko-1/speech.mp4'),'utf8'),'nested/marko-1/speech.mp4');

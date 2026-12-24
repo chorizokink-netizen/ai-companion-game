@@ -1,3 +1,4 @@
+import {isKnownPortrait} from '../shared/heroine-config.mjs';
 export const videoHandheldKey='tykho:video-handheld-v1';
 export function readVideoHandheld(storage){
   try{return storage?.getItem(videoHandheldKey)!=='off';}catch{return true;}
@@ -16,7 +17,7 @@ const selfiePhotoPlaces=Object.freeze({'cafe-new':'cafe'});
 export const videoSelfieScenes=Object.freeze(Object.keys(selfieSceneVersions));
 export const videoSelfieMaxBytes=60_000;
 export function videoSelfieFiles(portrait){
-  return /^(?:mira|marko)-[1-3]$/u.test(portrait)?videoSelfieScenes.map(scene=>'selfies-v'+selfieSceneVersions[scene]+'/'+portrait+'/'+(selfiePhotoPlaces[scene]??scene)+'.jpg'):[];
+  return isKnownPortrait(portrait)?videoSelfieScenes.map(scene=>'selfies-v'+selfieSceneVersions[scene]+'/'+portrait+'/'+(selfiePhotoPlaces[scene]??scene)+'.jpg'):[];
 }
 export function selfieOrder(count,previous=-1){
   if(count<1)return [];

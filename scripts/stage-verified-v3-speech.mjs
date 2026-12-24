@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {copyFile,lstat,mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {readVerifiedV3Speech} from '../preview/neural/verified-v3-speech.js';
+import {parseVerifiedV3Inventory} from '../preview/neural/verified-v3-speech.js';
 
 import {videoCompanionIds as ids, videoCompanionSourceIds} from './video-companion-output.mjs';
 
@@ -22,7 +22,7 @@ async function checked(path,bytes,digest){
   return data.length;
 }
 
-export async function planVerifiedV3Speech(output,source=v3Root){
+export async function planVerifiedV3Speech(output,source=v3Root,selectedIds=ids){
   // Source is optional on branches before V3. A partially staged release fails.
   try{await lstat(source);}catch(e){if(e.code==='ENOENT')return null;throw e;}
   const proofBytes=await readFile(join(source,'audit.json'));
@@ -30,9 +30,9 @@ export async function planVerifiedV3Speech(output,source=v3Root){
   const score=proof.score;
   if(score?.releaseScorePass!==true||score.events!==3480||!Number.isInteger(score.matches)||
      score.matches<2436||score.matches>3480||!same(Object.keys(proof.portraits??{}).sort(),[...videoCompanionSourceIds].sort()))fail('independent audit missing');
-  const path='media-r6-v3-'+sha(Buffer.concat([proofBytes,Buffer.from(JSON.stringify(ids))])).slice(0,16)+'/';
+  const path='media-r6-v3-'+sha(Buffer.concat([proofBytes,Buffer.from(JSON.stringify(selectedIds))])).slice(0,16)+'/';
   const portraits={},totals={};
-  for(const id of ids){
+  for(const id of selectedIds){
     const src=join(source,id),dst=join(output,path,id);
     const oldRoot=join(output,'media-r5','neural-packs','v4',id);
     const old=await readJson(join(oldRoot,'manifest.json'));
@@ -73,7 +73,7 @@ export async function planVerifiedV3Speech(output,source=v3Root){
     if(!same((await readdir(src)).sort(),['manifest.json',...files].sort()))fail('extra source media '+id);
     if(audit.totalBytes!==manifestBytes.length+auditStateBytes+mediaBytes||audit.totalBytes>12_000_000)fail('pack exceeds audited size '+id);
     const raw={schema:1,portrait:id,rows};
-    readVerifiedV3Speech(raw,id,'https://audit.invalid/');
+    parseVerifiedV3Inventory(raw,id,'https://audit.invalid/');
     const data=JSON.stringify(raw)+'\n';
     const total=Buffer.byteLength(data)+stateBytes+mediaBytes;
     if(total>12_000_000)fail('published pack exceeds 12 MB '+id);

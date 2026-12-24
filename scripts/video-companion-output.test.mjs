@@ -1,3 +1,4 @@
+import {ACTIVE_HEROINE,knownPortraitIds} from '../shared/heroine-config.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,readFile,rm,writeFile} from 'node:fs/promises';
@@ -10,7 +11,7 @@ test('reusing a six-companion media tree emits only enabled portraits and revisi
  const root=await mkdtemp(join(tmpdir(),'video-companion-output-'));
  t.after(()=>rm(root,{recursive:true,force:true}));
  const source=join(root,'source'),output=join(root,'output');
- for(const id of videoCompanionSourceIds){
+ for(const id of knownPortraitIds){
    for(const version of [1,2,4]){
      const dir=join(source,'media-r5','neural-packs','v'+version,id);
      await mkdir(dir,{recursive:true});
@@ -21,7 +22,7 @@ test('reusing a six-companion media tree emits only enabled portraits and revisi
  }
  await reuseLegacyVideoCompanions(source,output);
  await assertVideoCompanionsClean(output);
- for(const id of videoCompanionSourceIds){
+ for(const id of knownPortraitIds){
    const poster=readFile(join(output,'portraits',id+'.webp'),'utf8');
    if(videoCompanionIds.includes(id))assert.equal(await poster,id);
    else await assert.rejects(poster,error=>error.code==='ENOENT');
@@ -39,7 +40,7 @@ test('public voice and photos do not reintroduce disabled assets into the nested
  const root=await mkdtemp(join(tmpdir(),'video-shared-assets-'));
  t.after(()=>rm(root,{recursive:true,force:true}));
  const source=join(root,'source'),output=join(root,'output');
- const keep=['voice/greeting-female-day.wav','voice/ack-female-yes.wav','voice/uk_UA-ukrainian_tts-medium-q8.onnx','photos/book.webp','photos/mira-2.webp'];
+ const keep=['voice/greeting-female-day.wav','voice/ack-female-yes.wav','voice/uk_UA-ukrainian_tts-medium-q8.onnx','photos/book.webp','photos/'+ACTIVE_HEROINE.id+'.webp'];
  const disabled=['voice/greeting-male-day.wav','voice/ack-male-yes.wav','photos/marko-1.webp','photos/mira-1.webp','photos/mira-3.webp','photos/male/living-room.webp'];
  const oversized='voice/uk_UA-ukrainian_tts-medium.onnx';
  for(const file of [...keep,...disabled,oversized]){

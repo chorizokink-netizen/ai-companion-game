@@ -1,8 +1,8 @@
+import {isKnownPortrait} from '../shared/heroine-config.mjs';
 import {selfieOrder,selfiePlaceRequest} from './call-video-handheld.js';
 
 export const continuityPlaces=Object.freeze(['park','library','kitchen','window','street','cafe','office','gym']);
 const times=Object.freeze(['day','dusk']);
-const portraitPattern=/^(?:mira|marko)-[1-3]$/u;
 const timeQualifiers=Object.freeze({
   dusk:/(?<!\p{L})(?:ввечері|увечері|після\s+заходу\s+сонця|вночі|at\s+night|in\s+the\s+evening|after\s+(?:dark|sunset)|evening(?=\s+photo)|wieczorem|po\s+zmroku|w\s+nocy)(?!\p{L})/giu,
   day:/(?<!\p{L})(?:вдень|удень|денн(?:е|ий|а)\s+(?:селфі|фото)|(?:during\s+the\s+day|in\s+daylight|daytime)|w\s+dzień|za\s+dnia)(?!\p{L})/giu,
@@ -11,7 +11,7 @@ const negatedTime=/(?:^|[\s,])(?:не|not|nie)\s+$/iu;
 const normalizeTime=time=>time==='dusk'?'dusk':'day';
 
 export function continuitySelfieFiles(portrait,time){
-  if(!portraitPattern.test(portrait))return [];
+  if(!isKnownPortrait(portrait))return [];
   return (time===undefined?times:[normalizeTime(time)]).flatMap(period=>
     continuityPlaces.map(place=>'selfies-v5/'+portrait+'/'+period+'-'+place+'.jpg'));
 }
@@ -37,7 +37,7 @@ export function continuitySelfieRequest(input){
 }
 
 export function orderedContinuitySelfies(portrait,continuity,request=null){
-  if(!portraitPattern.test(portrait)||request?.conflictingTimes)return [];
+  if(!isKnownPortrait(portrait)||request?.conflictingTimes)return [];
   const previousTime=normalizeTime(continuity?.time);
   const unavailable=new Set(request?.deniedTimes??[]);
   let time=request?.time??previousTime;

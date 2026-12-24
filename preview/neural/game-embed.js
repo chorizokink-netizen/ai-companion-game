@@ -1,3 +1,4 @@
+import {isKnownPortrait} from '../../shared/heroine-config.mjs';
 import {getEnabledPortraitIds,DEFAULT_MIRA_PORTRAIT} from '../../shared/companions.mjs';
 
 /** The public preview is standalone, even with query params, unless the
@@ -11,7 +12,7 @@ export function embeddedGame(host=window){
   let authorized=false;
   try{authorized=host.localStorage.getItem('tykho:age')==='true'&&host.localStorage.getItem('tykho:ageDenied')!=='true';}catch{}
   const requested=search.get('face');
-  const known=/^(?:mira|marko)-[1-3]$/u.test(requested??'');
+  const known=isKnownPortrait(requested);
   const face=known?(getEnabledPortraitIds([requested])[0]??DEFAULT_MIRA_PORTRAIT):null;
   return {
     enabled:true,authorized,face,fallback3D:authorized&&search.get('fallback')==='3d',

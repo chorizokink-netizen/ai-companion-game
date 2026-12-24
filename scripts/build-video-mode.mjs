@@ -1,3 +1,4 @@
+import {ACTIVE_HEROINE,heroinePackSource,heroineManifestPath,heroineSpeechRoot} from '../shared/heroine-config.mjs';
 import {build} from 'esbuild';
 import {createHash} from 'node:crypto';
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -33,20 +34,28 @@ await writeFile(join(output,'preview.css'),css.join('\n'));
 await copyEnabledSharedVideoAssets('public/photos-v2',join(output,'photos-v2'));
 await cp('assets-src/neural-video/REAL-ESRGAN-LICENSE.txt',join(output,'REAL-ESRGAN-LICENSE.txt'));
 shell.push(...['book','cup','dinner','guitar','window'].map(name=>'photos-v2/'+name+'.webp'));
-await copyEnabledSharedVideoAssets('public/voice',join(output,'voice'),{exclude:file=>file.endsWith('uk_UA-ukrainian_tts-medium.onnx')});
+await copyEnabledSharedVideoAssets('public/voice',join(output,'voice'),{exclude:file=>file.endsWith(ACTIVE_HEROINE.voice.model+'.onnx')});
 const tasks=[],packs=[];
 const media=(...args)=>exec('ffmpeg',['-hide_banner','-loglevel','error','-y','-threads','2','-filter_threads','1',...args],{maxBuffer:1_000_000});
 const paintedStates={listen:'listen',think:'think',smile:'smile',empathy:'empathy',greet:'hello',farewell:'goodbye'};
 const leonidFaces=new Set(['mira-1','marko-1']);
 const existingMedia=process.env.NEURAL_PREVIEW_REUSE_MEDIA;
+let speechV3,mobile540,mobile720;
+if(ACTIVE_HEROINE.mode==='validated-master'){
+ if(existingMedia)throw Error('Legacy media reuse is forbidden for a replacement heroine');
+ const {stageValidatedHeroine}=await import('./stage-heroine-release.mjs');
+ const staged=await stageValidatedHeroine(output);
+ ({speechV3,mobile540,mobile720}=staged);shell.push(staged.poster);
+}else{
+ if(ACTIVE_HEROINE.mode!=='legacy')throw Error('Unknown heroine release mode');
 if(existingMedia){
  await reuseLegacyVideoCompanions(resolve(existingMedia),output);
  shell.push(...ids.map(id=>'portraits/'+id+'.webp'));
 }else{
 for(const version of [1,2,4])for(const id of ids){
- const root=join('assets-src','neural-video','neural-packs','v'+version,id);
+ const root=heroinePackSource(version,id);
  const dir=join(output,'media-r5','neural-packs','v'+version,id);
- const manifest=JSON.parse(await readFile(join(root,'manifest.json')));
+ const manifest=JSON.parse(await readFile(version===4&&id===ACTIVE_HEROINE.id?heroineManifestPath():join(root,'manifest.json')));
  await mkdir(dir,{recursive:true});
  const clips=[...Object.values(manifest.assets),...manifest.phrases];
  for(const p of clips)tasks.push(async()=>{
@@ -82,7 +91,7 @@ for(const version of [1,2,4])for(const id of ids){
      // ignore the edit list. The authored track itself begins at zero.
      // copyinkf also preserves non-key AAC packets in these fragments.
      // Older HD files use the matching (packet-identical) SD AAC track.
-     const from=version===4?src:join('assets-src','neural-video','neural-packs','v1',id,p.file);
+     const from=version===4?src:join(heroinePackSource(1,id),p.file);
      const audio=dst.replace(/\.mp4$/,'.m4a');
      await media(...editList,'-i',from,'-map','0:a:0','-vn','-c:a','copy',...(version===4?['-copyinkf']:[]),'-movflags','+faststart',audio);
      if((await readFile(audio)).length<1024)throw Error('Missing AAC: '+id+'/'+p.file);
@@ -107,11 +116,11 @@ for(const {manifest,clips,dir,id} of packs){
  }
 }
 }
-const speechV3=await planVerifiedV3Speech(output);
+speechV3=await planVerifiedV3Speech(output,heroineSpeechRoot());
 const grade=process.env.NEURAL_GRAPHICS_V1!=='0';
-const mobile540=process.env.NEURAL_MOBILE_540!=='0'?
+mobile540=process.env.NEURAL_MOBILE_540!=='0'?
   (grade?await stageGraphics(output,speechV3,540):await stageMobile540(output,speechV3)):null;
-const mobile720=grade?await stageGraphics(output,speechV3,720):null;
+mobile720=grade?await stageGraphics(output,speechV3,720):null;
 if(mobile720){
   // Match the incoming poster to the corrected listening frame.
   for(const id of ids){
@@ -119,6 +128,7 @@ if(mobile720){
     const authored=JSON.parse(await readFile(join(dir,'manifest.json'),'utf8')).assets.listen;
     await media('-i',join(dir,authored.file),'-frames:v','1','-vf','scale=360:640','-c:v','libwebp','-quality','85',join(output,'portraits',id+'.webp'));
   }
+}
 }
 const companionCorpusPlugin={name:'enabled-companion-corpora',setup(builder){
  if(MARKO_ENABLED)return;

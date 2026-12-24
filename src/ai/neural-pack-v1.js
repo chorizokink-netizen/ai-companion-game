@@ -1,10 +1,10 @@
+import {ACTIVE_HEROINE,isKnownPortrait} from '../../shared/heroine-config.mjs';
 import {getEnabledCompanionSex,isDisabledCompanionAsset,DEFAULT_MIRA_PORTRAIT} from '../../shared/companions.mjs';
 const versions={1:{width:360,height:640,limit:10*1024*1024},2:{width:720,height:1280,limit:8_000_000},3:{width:720,height:1280,limit:8_000_000},4:{width:720,height:1280,limit:32_000_000}};
 const packPath=version=>'neural-packs/v'+version+'/';
 const messageFor=version=>'NEURAL_PACK_PREFETCH_V'+version;
 const modes=['listen','think','smile','empathy','greet','farewell'];
-const portraitId=/^(?:mira|marko)-[123]$/;
-const enabledPortrait=id=>portraitId.test(id)&&!isDisabledCompanionAsset(id);
+const enabledPortrait=id=>isKnownPortrait(id)&&!isDisabledCompanionAsset(id);
 const mediaName=/^[a-z0-9][a-z0-9-]{0,55}\.mp4$/;
 const digest=/^[a-f0-9]{64}$/;
 export const neuralCacheSlot='tykho:video-cache-v1';
@@ -26,7 +26,7 @@ export function neuralPortraitFor(gender,search=globalThis.location?.search){
   const prefix=getEnabledCompanionSex(gender)==='male'?'marko':'mira';
   // An explicit preview can select any candidate. Never saves the owner's choice.
   const override=new URLSearchParams(search??'').get('portrait');
-  return override&&enabledPortrait(override)&&override.startsWith(prefix+'-')?override:(prefix==='mira'?DEFAULT_MIRA_PORTRAIT:prefix+'-1');
+  return override&&enabledPortrait(override)&&(prefix==='mira'? !override.startsWith('marko-'):override.startsWith('marko-'))?override:(prefix==='mira'?DEFAULT_MIRA_PORTRAIT:prefix+'-1');
 }
 export function neuralPackRevision(search=globalThis.location?.search){
   const quality=new URLSearchParams(search??'').get('pack');
@@ -47,7 +47,7 @@ function clip(raw,root){
 export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,variant='standard'){
   const mobile=variant==='mobile-540'||variant==='mobile-720';
   if(variant!=='standard'&&(!mobile||version!==4))throw Error('Unknown neural pack variant');
-  const shape=mobile?(variant==='mobile-720'?{width:720,height:1280,limit:12_000_000}:{width:540,height:960,limit:12_000_000}):versions[version];
+  const shape=mobile?(variant==='mobile-720'?{width:720,height:1280,limit:12_000_000}:{width:540,height:960,limit:12_000_000}):version===4&&id===ACTIVE_HEROINE.id?{...versions[4],width:ACTIVE_HEROINE.runtime.width,height:ACTIVE_HEROINE.runtime.height}:versions[version];
   if(!Object.hasOwn(versions,version)||!data||data.version!==version||!enabledPortrait(id)||data.portraitId!==id||
      data.actor!==(id.startsWith('marko')?'mark':'mira')||
      data.width!==shape.width||data.height!==shape.height||
@@ -64,14 +64,14 @@ export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,varian
     if(version===4&&((index<23&&raw.tier!==undefined)||(index>=23&&raw.tier!=='background')))
       throw Error('Bad neural phrase tier');
     let audio;
-    if(mobile&&(raw.audio!==undefined||variant==='mobile-720')){
+    if((mobile||id===ACTIVE_HEROINE.id&&ACTIVE_HEROINE.mode==='validated-master')&&(raw.audio!==undefined||variant==='mobile-720')){
       const {bytes,sha256}=raw.audio??{};
       if(!Number.isSafeInteger(bytes)||bytes<1024||bytes>2*1024*1024||typeof sha256!=='string'||!digest.test(sha256))
         throw Error('Bad neural audio');
-      audio={url:new URL(String(raw.file).replace(/\.mp4$/,'.m4a'),root).href,bytes,sha256,type:'audio/mp4'};
+      audio={url:new URL(String(raw.file).replace(/\.mp4$/,'.m4a'),root).href,bytes,sha256,...(ACTIVE_HEROINE.mode==='validated-master'&&id===ACTIVE_HEROINE.id?{hash:sha256}:{}),type:'audio/mp4'};
     }
     return {...clip(raw,root),id:raw.id,text:raw.text,tags:raw.tags,
-      ...(mobile?{revision:'v3',mobile:true,...(audio?{audio}:{})}:{}),
+      ...(mobile?{revision:'v3',mobile:true,...(audio?{audio}:{})}:audio?{audio}:{}),
       ...(version===4&&raw.tier==='background'?{tier:raw.tier}:{})};
   });
   const list=[...Object.values(assets),...phrases];

@@ -1,9 +1,10 @@
+import {LEGACY_PORTRAIT_IDS,knownPortraitIds} from '../shared/heroine-config.mjs';
 import {cp,mkdir,readdir} from 'node:fs/promises';
 import {join,relative,resolve} from 'node:path';
 import {getEnabledPortraitIds,isDisabledCompanionAsset} from '../shared/companions.mjs';
 
-export const videoCompanionSourceIds=Object.freeze(['mira-1','mira-2','mira-3','marko-1','marko-2','marko-3']);
-export const videoCompanionIds=Object.freeze(getEnabledPortraitIds(videoCompanionSourceIds));
+export const videoCompanionSourceIds=LEGACY_PORTRAIT_IDS;
+export const videoCompanionIds=Object.freeze(getEnabledPortraitIds(knownPortraitIds));
 
 export function copyEnabledSharedVideoAssets(source,output,{exclude=()=>false}={}){
  source=resolve(source);
