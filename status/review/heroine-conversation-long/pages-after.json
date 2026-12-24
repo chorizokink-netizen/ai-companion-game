@@ -1,0 +1,423 @@
+{
+  "url": "https://chorizokink-netizen.github.io/ai-companion-game/?audit=148",
+  "activeHeroine": "mira-2",
+  "testedAt": "2026-12-24T16:28:36.588Z",
+  "device": "iPhone 13",
+  "browser": "140.0.7339.186",
+  "physicalDevice": false,
+  "recognitionFixture": true,
+  "systemSpeechFixture": true,
+  "generatedAudio": false,
+  "noVoice": false,
+  "shortCallPss": {
+    "seconds": 70,
+    "startMiB": 295.87890625,
+    "endMiB": 296.7578125,
+    "peakMiB": 303.9892578125,
+    "growthMiB": 0.87890625
+  },
+  "rows": [
+    {
+      "input": "Привіт!",
+      "caption": "Привіт!",
+      "check": null,
+      "reply": "cached",
+      "clip": "hello",
+      "recordedPcm": [
+        {
+          "nonzero": 26969,
+          "ms": 737,
+          "duration": 0.96
+        }
+      ],
+      "systemFixture": [],
+      "displayedFps": 24.2,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 294.09765625,
+      "returnedToListen": true
+    },
+    {
+      "input": "Мене звати Олена.",
+      "caption": "Приємно познайомитися, Олено! Як минув твій день?",
+      "check": "name",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Приємно познайомитися, Олено! Як минув твій день?",
+          "lang": "uk-UA",
+          "at": 9363.399999999907
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 297.5341796875,
+      "returnedToListen": true
+    },
+    {
+      "input": "Я втомилася.",
+      "caption": "Схоже, день забрав чимало сил. Можна нічого не вирішувати цієї миті.",
+      "check": null,
+      "reply": "cached",
+      "clip": "rich-mira-tired-01",
+      "recordedPcm": [
+        {
+          "nonzero": 210500,
+          "ms": 1072,
+          "duration": 5.04
+        }
+      ],
+      "systemFixture": [],
+      "displayedFps": 24.9,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 298.4716796875,
+      "returnedToListen": true
+    },
+    {
+      "input": "Я сьогодні мала важкий день.",
+      "caption": "Що в цій історії для тебе найважливіше?",
+      "check": null,
+      "reply": "cached",
+      "clip": "rich-mira-general-01",
+      "recordedPcm": [
+        {
+          "nonzero": 126173,
+          "ms": 1027,
+          "duration": 3.08
+        }
+      ],
+      "systemFixture": [],
+      "displayedFps": 24.7,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 300.7041015625,
+      "returnedToListen": true
+    },
+    {
+      "input": "Мою кішку звати Луна.",
+      "caption": "О, Луна! Як ви познайомилися?",
+      "check": null,
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "О, Луна! Як ви познайомилися?",
+          "lang": "uk-UA",
+          "at": 24115.5
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 301.4619140625,
+      "returnedToListen": true
+    },
+    {
+      "input": "Нагадай, як звати мою кішку?",
+      "caption": "Твого улюбленця звати Луна.",
+      "check": "pet",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Твого улюбленця звати Луна.",
+          "lang": "uk-UA",
+          "at": 26031.399999999907
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 303.7001953125,
+      "returnedToListen": true
+    },
+    {
+      "input": "А нагадаєш, як мене звати?",
+      "caption": "Тебе звати Олена.",
+      "check": "nameRecall",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Тебе звати Олена.",
+          "lang": "uk-UA",
+          "at": 27870.699999999953
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 303.9892578125,
+      "returnedToListen": true
+    },
+    {
+      "input": "Розкажи жарт.",
+      "caption": "Кіт знайшов роботу мрії: віддалено контролює теплі місця на дивані.",
+      "check": null,
+      "reply": "cached",
+      "clip": "rich-mira-joke-01",
+      "recordedPcm": [
+        {
+          "nonzero": 189957,
+          "ms": 982,
+          "duration": 4.36
+        }
+      ],
+      "systemFixture": [],
+      "displayedFps": 24.8,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 302.9609375,
+      "returnedToListen": true
+    },
+    {
+      "input": "Ще один.",
+      "caption": "Мій уявний будильник звучить як дуже оптимістична порада, яку щоранку відхиляють.",
+      "check": null,
+      "reply": "cached",
+      "clip": "rich-mira-joke-02",
+      "recordedPcm": [
+        {
+          "nonzero": 240710,
+          "ms": 1008,
+          "duration": 5.44
+        }
+      ],
+      "systemFixture": [],
+      "displayedFps": 24.8,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 294.9736328125,
+      "returnedToListen": true
+    },
+    {
+      "input": "Ти ШІ?",
+      "caption": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою.",
+      "check": "identity",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою.",
+          "lang": "uk-UA",
+          "at": 43976.69999999995
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 296.0986328125,
+      "returnedToListen": true
+    },
+    {
+      "input": "Ти ШІ?",
+      "caption": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою.",
+      "check": "identity",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою.",
+          "lang": "uk-UA",
+          "at": 45867.30000000005
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 296.4541015625,
+      "returnedToListen": true
+    },
+    {
+      "input": "Ти ШІ?",
+      "caption": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою.",
+      "check": "identity",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою.",
+          "lang": "uk-UA",
+          "at": 47824
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 296.7578125,
+      "returnedToListen": true
+    },
+    {
+      "input": "Скажи чесно, ти ШІ?",
+      "caption": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою.",
+      "check": "identity",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою.",
+          "lang": "uk-UA",
+          "at": 49737.39999999991
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 297.12109375,
+      "returnedToListen": true
+    },
+    {
+      "input": "Чи ти бот?",
+      "caption": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою.",
+      "check": "identity",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою.",
+          "lang": "uk-UA",
+          "at": 51651.5
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 293.203125,
+      "returnedToListen": true
+    },
+    {
+      "input": "Я зробила робота.",
+      "caption": "О, розкажи про робота. Що він уміє робити?",
+      "check": "notIdentity",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "О, розкажи про робота. Що він уміє робити?",
+          "lang": "uk-UA",
+          "at": 53508.89999999991
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 294.18359375,
+      "returnedToListen": true
+    },
+    {
+      "input": "Сьогодні важко на роботі.",
+      "caption": "Що на роботі зараз найбільше займає твої думки?",
+      "check": null,
+      "reply": "cached",
+      "clip": "rich-mira-work-01",
+      "recordedPcm": [
+        {
+          "nonzero": 140987,
+          "ms": 1046,
+          "duration": 3.36
+        }
+      ],
+      "systemFixture": [],
+      "displayedFps": 24.8,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 291.63671875,
+      "returnedToListen": true
+    },
+    {
+      "input": "Що ще?",
+      "caption": "Можемо розділити це на одну справу, яка не дає спокою, і решту. Що головне?",
+      "check": "topic",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Можемо розділити це на одну справу, яка не дає спокою, і решту. Що головне?",
+          "lang": "uk-UA",
+          "at": 60860.5
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 293.359375,
+      "returnedToListen": true
+    },
+    {
+      "input": "Про що ми говорили?",
+      "caption": "Ми говорили про роботу. Хочеш продовжити цю тему?",
+      "check": "topicRecall",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Ми говорили про роботу. Хочеш продовжити цю тему?",
+          "lang": "uk-UA",
+          "at": 62800.89999999991
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 295.609375,
+      "returnedToListen": true
+    },
+    {
+      "input": "Я дуже рада.",
+      "caption": "Ой, як гарно це чути! Що в цьому для тебе найприємніше?",
+      "check": null,
+      "reply": "cached",
+      "clip": "rich-mira-joy-01",
+      "recordedPcm": [
+        {
+          "nonzero": 173591,
+          "ms": 1052,
+          "duration": 4.2
+        }
+      ],
+      "systemFixture": [],
+      "displayedFps": 24.8,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 294.8095703125,
+      "returnedToListen": true
+    },
+    {
+      "input": "Мені хочеться тиші.",
+      "caption": "Добре, побудьмо тихо.",
+      "check": null,
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Добре, побудьмо тихо.",
+          "lang": "uk-UA",
+          "at": 71091.80000000005
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 294.93359375,
+      "returnedToListen": true
+    },
+    {
+      "input": "На добраніч.",
+      "caption": "На добраніч.",
+      "check": "bye",
+      "reply": "cached",
+      "clip": "good-night",
+      "recordedPcm": [
+        {
+          "nonzero": 46302,
+          "ms": 947,
+          "duration": 1.4
+        }
+      ],
+      "systemFixture": [],
+      "displayedFps": 24.4,
+      "jsHeapBytes": 31200000,
+      "browserPssMiB": 296.7578125,
+      "returnedToListen": true
+    }
+  ],
+  "errors": [],
+  "disabledRequests": [],
+  "fatal": null
+}
