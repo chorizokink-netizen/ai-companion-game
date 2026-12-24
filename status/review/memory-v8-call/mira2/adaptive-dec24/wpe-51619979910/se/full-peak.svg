@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="390" viewBox="0 0 800 390">
+<rect width="800" height="390" fill="#121721"/><text x="24" y="30" fill="#fff" font-family="sans-serif" font-size="17">WPE SE — Answer-to-end PSS increase (MB, not iOS)</text>
+<text x="65" y="51" fill="#8da0b5" font-family="sans-serif" font-size="12">Start: 332.77 MB; peak increase: 272.86 MB</text>
+<path d="M65 70V325H755" fill="none" stroke="#8292a5"/><path d="M65 299.51H755" stroke="#ff6969" stroke-dasharray="6 4"/>
+<text x="68" y="294.51" fill="#ff6969" font-size="12" font-family="sans-serif">30 MB</text>
+<path d="M212.8 65V325" stroke="#8da0b5" stroke-dasharray="4 4"/><text x="216.8" y="67" font-size="12" fill="#8da0b5" font-family="sans-serif">active baseline</text>
+<polyline points="65.0,325.0 73.2,198.8 81.5,146.4 89.6,146.7 97.9,147.5 106.1,147.5 114.3,147.6 122.5,147.6 130.7,147.6 138.9,147.3 147.1,147.3 155.4,147.5 163.6,147.6 171.8,147.2 180.0,147.3 188.2,147.5 196.4,147.1 204.6,127.2 212.8,125.2 212.8,134.8 249.5,143.6 285.3,142.6 321.5,121.0 357.8,137.8 393.8,136.5 429.4,135.4 465.8,135.0 501.8,114.4 537.7,112.5 573.6,110.0 609.8,108.0 646.4,106.7 682.1,105.6 718.1,101.3 755.0,93.2" stroke="#65d6b3" stroke-width="2" fill="none"/>
+<text x="65" y="345" font-size="12" fill="#cfe2ef">0 s</text><text x="710" y="345" font-size="12" fill="#cfe2ef">21.0 s</text>
+<text x="65" y="370" font-size="12" fill="#f2bc63" font-family="sans-serif">Aborted after two turns</text></svg>
