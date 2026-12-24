@@ -1,0 +1,19 @@
+{
+  "run": "51507485135",
+  "name": "native-se-flat-control-loop",
+  "planned_s": 90,
+  "observed_s": 90.08,
+  "peak_MB": 74.96,
+  "end_MB": 52.94,
+  "native_frames": 2252,
+  "native_fps_per_planned_s": 25.02,
+  "UI_rAF_per_planned_s": 62.08,
+  "max_video": 1,
+  "max_clip_slots": 1,
+  "max_live_blob": 0,
+  "max_concurrent_media_paths": 1,
+  "crash": false,
+  "failure": null,
+  "startup_pss_MB": 341.03,
+  "recorded_starts": null
+}

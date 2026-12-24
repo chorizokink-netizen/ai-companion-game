@@ -1,0 +1,19 @@
+{
+  "run": "51506128770",
+  "name": "native-profile-iphone13",
+  "planned_s": 1200,
+  "observed_s": 183.82,
+  "peak_MB": 101.31,
+  "end_MB": null,
+  "native_frames": 4519,
+  "native_fps_per_planned_s": null,
+  "UI_rAF_per_planned_s": null,
+  "max_video": 1,
+  "max_clip_slots": 1,
+  "max_live_blob": 0,
+  "max_concurrent_media_paths": 1,
+  "crash": true,
+  "failure": "Error: locator.evaluate: Target page, context or browser has been closed\nCall log:\n  - waiting for locator('iframe').contentFrame().locator('#call')\n",
+  "startup_pss_MB": 402.32,
+  "recorded_starts": null
+}

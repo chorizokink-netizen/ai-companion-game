@@ -1,0 +1,19 @@
+{
+  "run": "51506128770",
+  "name": "native-smoke-iphone-se",
+  "planned_s": 60,
+  "observed_s": 60.0,
+  "peak_MB": 86.88,
+  "end_MB": 80.53,
+  "native_frames": 1469,
+  "native_fps_per_planned_s": 24.48,
+  "UI_rAF_per_planned_s": 61.92,
+  "max_video": 1,
+  "max_clip_slots": 1,
+  "max_live_blob": 0,
+  "max_concurrent_media_paths": 1,
+  "crash": false,
+  "failure": null,
+  "startup_pss_MB": 290.84,
+  "recorded_starts": null
+}

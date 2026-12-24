@@ -1,0 +1,19 @@
+{
+  "run": "51507353450",
+  "name": "native30-smoke-iphone13",
+  "planned_s": 60,
+  "observed_s": 60.01,
+  "peak_MB": 0.0,
+  "end_MB": -64.45,
+  "native_frames": 1603,
+  "native_fps_per_planned_s": 26.72,
+  "UI_rAF_per_planned_s": 60.83,
+  "max_video": 1,
+  "max_clip_slots": 1,
+  "max_live_blob": 0,
+  "max_concurrent_media_paths": 1,
+  "crash": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Native presentation below near-real-time 30fps (day) or night profile source cadence",
+  "startup_pss_MB": 513.54,
+  "recorded_starts": 1
+}
