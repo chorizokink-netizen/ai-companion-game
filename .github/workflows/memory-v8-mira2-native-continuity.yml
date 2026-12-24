@@ -1,0 +1,109 @@
+name: Mira 2 exact native speech and reaction continuity (strict diagnostics)
+on:
+  push:
+    branches: [memory-v8-mira2-native-continuity]
+permissions:
+  contents: read
+concurrency:
+  group: mira2-native-continuity-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    container:
+      image: node:24-trixie
+      options: --shm-size=1g
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        device: ['iPhone 13', 'iPhone SE']
+        include:
+          - device: 'iPhone 13'
+            label: iphone13
+          - device: 'iPhone SE'
+            label: iphone-se
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      V8_NATIVE_DIRECT: '1'
+      V8_SOAK_SECONDS: '60'
+      DEVICE: ${{ matrix.device }}
+      REPORT: status/review/memory-v8-call/mira2-native-continuity-smoke-${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: node --test preview/neural/single-clip-lease.test.mjs src/ai/neural-single-player.test.mjs preview/neural/direct-native-lease.test.mjs preview/neural/native-recorded-pair.test.mjs preview/neural/native-reaction-policy.test.mjs
+      - run: |
+          npx playwright install --with-deps webkit
+          apt-get install -y --no-install-recommends gstreamer1.0-libav gstreamer1.0-gl ffmpeg
+      - name: Verify derivative source dimensions and frame rate without decoding frames
+        run: |
+          for f in status/review/memory-v8-call/mira2/voiced30-derivative/{state30,output}/*.mp4; do
+            test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$f")" = '1080,1920,30/1'
+          done
+        shell: bash
+      - run: node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
+      - name: 60-second readiness check, never production acceptance
+        run: node scripts/review-memory-v8-native-clock.mjs "$RUNNER_TEMP/native" "$DEVICE" "$REPORT" after
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-continuity-smoke-${{ matrix.label }}
+          path: ${{ env.REPORT }}
+          if-no-files-found: warn
+  gate:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    container:
+      image: node:24-trixie
+      options: --shm-size=1g
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [gate, profile]
+        device: ['iPhone 13', 'iPhone SE']
+        include:
+          - device: 'iPhone 13'
+            label: iphone13
+          - device: 'iPhone SE'
+            label: iphone-se
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      V8_NATIVE_DIRECT: '1'
+      V8_PROFILING: ${{ matrix.mode == 'profile' && '1' || '0' }}
+      DEVICE: ${{ matrix.device }}
+      REPORT: status/review/memory-v8-call/mira2-native-continuity-${{ matrix.mode }}-${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: |
+          npx playwright install --with-deps webkit
+          apt-get install -y --no-install-recommends gstreamer1.0-libav gstreamer1.0-gl ffmpeg
+      - name: Verify derivative source dimensions and frame rate without decoding frames
+        run: |
+          for f in status/review/memory-v8-call/mira2/voiced30-derivative/{state30,output}/*.mp4; do
+            test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$f")" = '1080,1920,30/1'
+          done
+        shell: bash
+      - run: node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
+      - name: 1200-second direct native peak and endpoint gate
+        run: node scripts/review-memory-v8-native-clock.mjs "$RUNNER_TEMP/native" "$DEVICE" "$REPORT" after
+      - run: node scripts/plot-memory-v8-call.mjs "$REPORT"
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-continuity-${{ matrix.mode }}-${{ matrix.label }}
+          path: ${{ env.REPORT }}
+          if-no-files-found: warn

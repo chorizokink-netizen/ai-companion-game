@@ -19,6 +19,7 @@ import {mobileWebKit,preferPairedVoice,preferSystemVoice} from '../../src/ai/web
 import {hasLocalUkrainianVoice,playSystemVoice,primeSystemVoice} from './system-voice.mjs';
 import {recordedStart} from './recorded-start.mjs';
 import {prepareNativeRecordedPair} from './native-recorded-pair.mjs';
+import {allowNativeReaction} from './native-reaction-policy.mjs';
 import {preparePreviewVoice,playPreviewPiper} from './voice-v3.js';
 import {createPreviewPhotos} from './photos-v3.js';
 import {selectPreviewDialogueClip} from './preview-missing-lines-match.mjs';
@@ -422,12 +423,12 @@ function setMute(muted){
   }
   syncOutput(muted);
 }
-async function localSay(s,phrase,{boundedStart=false}={}){
-  const gate=boundedStart?recordedStart(s.abort.signal):null;
+async function localSay(s,phrase,{boundedStart=false,startupBudgetMs}={}){
+  const gate=boundedStart?recordedStart(s.abort.signal,startupBudgetMs):null;
   const signal=gate?.signal??(phrase.revision==='v3'&&!phrase.mobile?AbortSignal.any([s.abort.signal,AbortSignal.timeout(1800)]):undefined);
   let clip,audio,voice,started=false;
   try{
-    const pair=v8Diagnostic?.nativeDirect?prepareNativeRecordedPair({audio:()=>audioReady(s,phrase,signal),clip:()=>clipReady(s,phrase,signal),signal:signal??s.abort.signal}):Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
+    const pair=v8Diagnostic?.nativeDirect?prepareNativeRecordedPair({audio:async()=>{const ctx=voiceContext();if(!ctx)throw Error('Missing audio context');if(ctx.state!=='running')await ctx.resume();if(signal?.aborted||s.abort.signal.aborted)throw signal?.reason??s.abort.signal.reason;return audioReady(s,phrase,signal);},clip:()=>clipReady(s,phrase,signal),signal:signal??s.abort.signal}):Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
     [clip,audio]=await (gate?gate.wait(pair):pair);
     const ok=await display(s,clip,{signal:gate?.signal,playbackRate:voiceLevel(s).rateScale,onStart(video){
       if(session!==s||gate?.signal.aborted)return;
@@ -525,6 +526,7 @@ async function speak(s,result){
   const reaction=result.intent==='goodbye'?'farewell':mood==='happy'?'smile':mood==='sad'?'empathy':null;
   const eligibleReaction=Boolean(reaction&&result.intent!=='greeting'&&!result.blocked);
   const turn=eligibleReaction?reactionTurn(s,reaction):null;
+  let recordedPresented=false;
   const system=preferSystemVoice();
   const pairedFirst=system&&!modeMuted&&voiceLevel(s).volume>0&&preferPairedVoice()&&Boolean(s.peer)&&!result.blocked;
   try{
@@ -537,11 +539,14 @@ async function speak(s,result){
     // this face. Prefer only the exact, verified mobile video + AAC pair.
     // Keep explicitly selected PC audio first and never hide a new model download.
     let triedRecorded=false;
-    if(system&&compact&&match?.exact&&match.clip.mobile&&(match.clip.revision==='v3'||(v8Diagnostic&&match.clip.revision==='v8'))&&
-      !modeMuted&&voiceLevel(s).volume>0&&!result.blocked&&!result.renderedPhoto&&
-      hasLocalUkrainianVoice()&&voiceContext()?.state==='running'){
+    const nativeExact=Boolean(v8Diagnostic?.nativeDirect&&match?.exact&&match.clip.mobile&&match.clip.revision==='v8');
+    const legacyExact=system&&compact&&match?.exact&&match.clip.mobile&&(match.clip.revision==='v3'||(v8Diagnostic&&match.clip.revision==='v8'))&&
+      hasLocalUkrainianVoice()&&voiceContext()?.state==='running';
+    // The existing recorded V8 pair needs no installed system voice. At the cold first greeting,
+    // permit the already-primed context to resume while the current listening clip stays visible.
+    if((nativeExact||legacyExact)&&!modeMuted&&voiceLevel(s).volume>0&&!result.blocked&&!result.renderedPhoto){
       triedRecorded=true;
-      try{if(await localSay(s,match.clip,{boundedStart:true}))return;}catch{}
+      try{if(await localSay(s,match.clip,{boundedStart:true,startupBudgetMs:nativeExact&&result.intent==='greeting'?2200:undefined})){recordedPresented=true;return;}}catch{}
       if(session!==s||s.abort.signal.aborted)return;
       void startState(s,'listen',true);
     }
@@ -603,7 +608,7 @@ async function speak(s,result){
     // Never use a silent motion asset in place of speech. Once the actual
     // recorded/Piper/PC audio finishes, use a short same-face reaction.
     turn?.close();
-    if(session===s&&eligibleReaction&&(s.data?.assets[reaction]?.source==='leonid-v4'||v8Diagnostic&&s.data?.assets[reaction]?.source==='leonid-v8')){
+    if(session===s&&eligibleReaction&&(!v8Diagnostic?.nativeDirect||allowNativeReaction({reaction,recordedPresented,previous:s.lastNativeReaction,now:performance.now()}))&&(s.data?.assets[reaction]?.source==='leonid-v4'||v8Diagnostic&&s.data?.assets[reaction]?.source==='leonid-v8')){
       const notify=globalThis.__tykhoReactionProbe;
       const probe=observeNeuralReaction({
         notify:typeof notify==='function'?row=>notify({...row,...turn?.details()}):null,portrait:s.id,clip:reaction,
@@ -615,6 +620,7 @@ async function speak(s,result){
       try{
         shown=await startState(s,reaction,true,probe,turn?.enabled===true&&!document.hidden&&!gamePaused&&!photos.isOpen(),budget);
         if(shown){
+          if(v8Diagnostic?.nativeDirect)s.lastNativeReaction={key:reaction,at:performance.now()};
           budget.started();
           await new Promise(resolve=>{
             const finish=()=>{clearTimeout(timer);budget.signal.removeEventListener('abort',finish);resolve();};
