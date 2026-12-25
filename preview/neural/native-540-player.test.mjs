@@ -73,3 +73,11 @@ test('432 decoder releases image source during video, uses exact requested width
  p.show(clip('small'),{loop:true});await tick();v.next();assert.equal(poster.hidden,true);assert.equal(attrs.has('src'),false);
  p.hold();assert.equal(attrs.get('src'),'poster.jpg');p.reset();assert.equal(attrs.has('src'),false);assert.equal(poster.hidden,true);
 });
+
+test('reports explicit playback quality before src retirement resets counters',async()=>{
+ const v=new Video();let quality;
+ v.getVideoPlaybackQuality=()=>({totalVideoFrames:v.src?121:0,droppedVideoFrames:v.src?2:0,corruptedVideoFrames:0});
+ const p=createNative540Player(v,{loadClip:async()=>new Blob(),urls:{createObjectURL:()=> 'blob:one',revokeObjectURL(){}}});
+ p.show(clip('quality'),{onEnd:info=>quality=info.quality});await tick();v.next();v.dispatchEvent(new Event('ended'));
+ assert.equal(v.src,'');assert.deepEqual(quality,{totalVideoFrames:121,droppedVideoFrames:2,corruptedVideoFrames:0});
+});

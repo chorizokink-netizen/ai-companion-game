@@ -44,6 +44,7 @@ function clip(raw,root){
   if(durationMs!==undefined&&(durationMs<100||durationMs>15_000))throw Error('Bad neural duration');
   return {file:raw.file,url:new URL(raw.file,root).href,bytes:raw.bytes,sha256:raw.sha256,durationMs};
 }
+export const isVerifiedSilentMotion=clip=>clip?.source==='leonid-v4'||clip?.validatedSilentMotion===true;
 export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,variant='standard'){
   const mobile=['mobile-432','mobile-540','mobile-720'].includes(variant);
   if(variant!=='standard'&&(!mobile||version!==4))throw Error('Unknown neural pack variant');
@@ -56,7 +57,12 @@ export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,varian
     if(version===4&&data.assets?.[key]?.tier!==undefined)throw Error('Bad neural state tier');
     const asset=data.assets?.[key];
     const visual=version===4&&['mira-1','marko-1'].includes(id)&&asset?.source==='leonid-v4'&&asset.voiced===false;
-    return [key,{...clip(asset,root),id:key,...(visual?{source:'leonid-v4'}:{})}];
+    // Only the configured master, passed through strict signed intake and the
+    // build-pinned manifest, can enable the six candidate motion slots. Do not
+    // trust arbitrary source labels or a manifest-supplied runtime marker.
+    const validated=version===4&&id===ACTIVE_HEROINE.id&&ACTIVE_HEROINE.mode==='validated-master';
+    if(validated&&(asset?.voiced!==false||asset.audio!==undefined))throw Error('Bad validated silent state');
+    return [key,{...clip(asset,root),id:key,...(visual?{source:'leonid-v4'}:{}),...(validated?{validatedSilentMotion:true}:{})}];
   }));
   const phrases=data.phrases.map((raw,index)=>{
     if(typeof raw?.id!=='string'||!/^[a-z][a-z0-9-]{0,40}$/.test(raw.id)||!shortText(raw.text)||

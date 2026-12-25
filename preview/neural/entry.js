@@ -8,7 +8,7 @@ import {videoDeviceScreen,videoMediaReleases} from './mobile-media-release.mjs';
 import {prefetchToCache} from './prefetch-to-cache.mjs';
 import {listeningBytes} from './listening-bytes.mjs';
 import {createWasmAacDecoder} from './wasm-mp4-audio.mjs';
-import {loadNeuralManifest,neuralPackRevision} from '../../src/ai/neural-pack-v1.js';
+import {loadNeuralManifest,neuralPackRevision,isVerifiedSilentMotion} from '../../src/ai/neural-pack-v1.js';
 import {createNeuralPackPlayer} from '../../src/ai/neural-pack-player.js';
 import {observeNeuralReaction} from '../../src/ai/neural-reaction-observer.js';
 import {connectNeural,parseNeuralPairing} from '../../src/ai/neural-stream.js';
@@ -538,7 +538,7 @@ function reactionTurn(s,key){
   let voiceAt=null,audioState=null,closed=false,timer;
   const startedAt=performance.now();
   const enabled=!compact&&globalThis.__tykhoDisableReactionPrime!==true&&!navigator.connection?.saveData;
-  if(!media||media.source!=='leonid-v4'||(!enabled&&typeof globalThis.__tykhoReactionProbe!=='function'))return null;
+  if(!isVerifiedSilentMotion(media)||(!enabled&&typeof globalThis.__tykhoReactionProbe!=='function'))return null;
   const eligible=()=>!closed&&session===s&&s.data===data&&!s.abort.signal.aborted&&!gamePaused&&!document.hidden&&!photos.isOpen()&&node.dataset.screen==='active';
   const observer=new MutationObserver(()=>{
     const state=node.dataset.audio;
@@ -635,7 +635,7 @@ async function speak(s,result){
     // Never use a silent motion asset in place of speech. Once the actual
     // recorded/Piper/PC audio finishes, use a short same-face reaction.
     turn?.close();
-    if(session===s&&eligibleReaction&&s.data?.assets[reaction]?.source==='leonid-v4'){
+    if(session===s&&eligibleReaction&&isVerifiedSilentMotion(s.data?.assets[reaction])){
       const notify=globalThis.__tykhoReactionProbe;
       const probe=observeNeuralReaction({
         notify:typeof notify==='function'?row=>notify({...row,...turn?.details()}):null,portrait:s.id,clip:reaction,
@@ -808,7 +808,7 @@ if(!game.enabled)for(const id of ids){
 }
 async function gameOpeningLoop(s){
   if(!game.enabled)return true;
-  if(s.data?.assets.greet.source==='leonid-v4'&&await startState(s,'greet'))return session===s;
+  if(isVerifiedSilentMotion(s.data?.assets.greet)&&await startState(s,'greet'))return session===s;
   if(await startState(s,'listen'))return session===s;
   if(session!==s)return false;
   // A verified 720 manifest can still point at an unavailable opening clip.

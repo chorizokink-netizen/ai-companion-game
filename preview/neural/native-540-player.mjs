@@ -82,7 +82,9 @@ export function createNative540Player(video,{poster,onFrame,onEmpty,onPresented,
   }
   function ended(){
    if(!valid()||loop||!t.started)return;
-   retire();onEnd?.();
+   const q=video.getVideoPlaybackQuality?.();
+   const quality=q?{totalVideoFrames:q.totalVideoFrames,droppedVideoFrames:q.droppedVideoFrames,corruptedVideoFrames:q.corruptedVideoFrames}:null;
+   retire();onEnd?.({quality});
   }
   function dimensionsOK(){return video.videoWidth===dimensions.width&&video.videoHeight===dimensions.height;}
   function schedule(){

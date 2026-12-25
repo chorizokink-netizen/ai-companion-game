@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {MARKO_ENABLED} from '../../shared/companions.mjs';
 import {
   loadBestNeuralManifest,neuralCacheRequested,neuralPackRevision,neuralPortraitFor,neuralPackMessage,pickNeuralClip,
-  prefetchNeuralPack,readNeuralManifest,
+  prefetchNeuralPack,readNeuralManifest,isVerifiedSilentMotion,
 } from './neural-pack-v1.js';
 
 const clip=file=>({file,bytes:1000,sha256:'a'.repeat(64),durationMs:1400});
@@ -207,4 +207,15 @@ test('432 phone tier requires exact v4 dimensions and signed AAC',()=>{
  assert.equal(readNeuralManifest(paired,activeId,path,4,0,'mobile-432').width,432);
  assert.throws(()=>readNeuralManifest(small,activeId,path,4,0,'mobile-432'),/Bad neural audio/);
  assert.throws(()=>readNeuralManifest(paired,activeId,path,4,0,'mobile-540'),/Bad neural manifest/);
+});
+
+// A runtime result marker is never taken from untrusted JSON or from legacy
+// text/metadata. Mira 2 retains its existing opening and reaction behavior.
+test('legacy pack cannot enable candidate silent motion with supplied markers',()=>{
+ const raw=extendedData();
+ raw.assets.greet={...raw.assets.greet,voiced:false,source:'leonid-v4',validatedSilentMotion:true};
+ raw.phrases[0].validatedSilentMotion=true;
+ const pack=readNeuralManifest(raw,activeId,path,4);
+ assert.equal(isVerifiedSilentMotion(pack.assets.greet),false);
+ assert.equal(isVerifiedSilentMotion(pack.phrases[0]),false);
 });

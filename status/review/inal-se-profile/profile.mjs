@@ -27,10 +27,10 @@ const html=`<!doctype html><meta charset=utf-8><meta name=viewport content="widt
 import {createNative540Player} from '/preview/neural/native-540-player.mjs';
 import {createNeuralPackPlayer} from '/src/ai/neural-pack-player.js';
 const vs=[...document.querySelectorAll('video')], poster=document.getElementById('poster'), btn=document.getElementById('start');
-let calls=0, recorder, player, frames, current, liveUrls=new Set(), urlCreated=0,urlRevoked=0, blobMap=new Map(), attachCount=0,maxAttached=0,posterVisibleDuringVideo=false,maxWidth=0,maxHeight=0,measureId;
+let calls=0, recorder, player, frames, current, lastQuality=null, liveUrls=new Set(), urlCreated=0,urlRevoked=0, blobMap=new Map(), attachCount=0,maxAttached=0,posterVisibleDuringVideo=false,maxWidth=0,maxHeight=0,measureId;
 const create=URL.createObjectURL.bind(URL), revoke=URL.revokeObjectURL.bind(URL); URL.createObjectURL=b=>{let u=create(b);liveUrls.add(u);urlCreated++;return u}; URL.revokeObjectURL=u=>{if(liveUrls.delete(u))urlRevoked++;revoke(u)};
 const inspect=()=>{let n=vs.filter(v=>v.getAttribute('src')).length;maxAttached=Math.max(n,maxAttached);if(vs.some(v=>v.dataset.ready==='true'&&v.dataset.front==='true')&&!poster.hidden)posterVisibleDuringVideo=true;};
-const observe=(v,now,meta)=>{if(!frames||!meta)return;frames.push({now,presented:meta.presentedFrames,mediaTime:meta.mediaTime});maxWidth=Math.max(maxWidth,v.videoWidth);maxHeight=Math.max(maxHeight,v.videoHeight);inspect();};
+const observe=(v,now,meta)=>{if(!frames||!meta)return;frames.push({now,presented:meta.presentedFrames,mediaTime:meta.mediaTime});if('${mode}'==='before'){const q=v.getVideoPlaybackQuality?.();if(q)lastQuality={totalVideoFrames:q.totalVideoFrames,droppedVideoFrames:q.droppedVideoFrames,corruptedVideoFrames:q.corruptedVideoFrames};}maxWidth=Math.max(maxWidth,v.videoWidth);maxHeight=Math.max(maxHeight,v.videoHeight);inspect();};
 if('${mode}'==='after')player=createNative540Player(vs[0],{poster,onPresented:observe,width:Number('${tier}')});
 else player=createNeuralPackPlayer(vs,{});
 async function loadOld(row){
@@ -53,7 +53,7 @@ window.begin=()=>{if('${control}'==='audio'||'${control}'==='audio-only'){if('${
 btn.onclick=()=>window.begin();
 window.runClip=async row=>{
  if('${experiment}'==='replace'&&calls++){player.reset();const next=document.createElement('video');next.playsInline=true;next.muted=true;vs[0].replaceWith(next);vs[0]=next;player=createNative540Player(next,{poster,onPresented:observe,width:Number('${tier}'),posterUrl:'${'/'+poster}'});await new Promise(r=>setTimeout(r,120));}
- frames=[];current=null;const start=performance.now();
+ frames=[];current=null;lastQuality=null;const start=performance.now();
  const input='${mode}'==='before'?await loadOld(row):row;
  let started=false,quality=null;
  return new Promise((resolve,reject)=>{
@@ -61,9 +61,11 @@ window.runClip=async row=>{
   const done=(error)=>{clearTimeout(timer);if(current&&measureId!=null)current.cancelVideoFrameCallback(measureId);current=null;
    if(error)return reject(Error(error));const data=frames;frames=null;
    const first=data[0],last=data.at(-1),elapsed=last?.now-first?.now,presentedFPS=elapsed>0?(last.presented-first.presented)*1000/elapsed:0;
-   resolve({id:row.id,started,callbacks:data.length,presentedFPS,elapsed,wallMs:performance.now()-start,frameDelta:last?.presented-first?.presented,uniqueMediaTimes:new Set(data.map(x=>x.mediaTime)).size,quality,width:maxWidth,height:maxHeight});
+   const uniqueMediaTimes=new Set(data.map(x=>x.mediaTime)).size;
+   const distinctMediaFPS=elapsed>0?(uniqueMediaTimes-1)*1000/elapsed:0;
+   resolve({id:row.id,started,callbacks:data.length,presentedFPS,distinctMediaFPS,elapsed,wallMs:performance.now()-start,frameDelta:last?.presented-first?.presented,uniqueMediaTimes,quality,width:maxWidth,height:maxHeight});
   };
-  if(!player.show(input,{onStart(v){started=true;current=v;if('${control}'==='audio')playAudio();if('${mode}'==='before')scan(v);},onEnd(){quality=current?.getVideoPlaybackQuality?.();done();},onFail(e){done(e?.reason||'failed '+row.id)}}))done('show false');
+  if(!player.show(input,{onStart(v){started=true;current=v;if('${control}'==='audio')playAudio();if('${mode}'==='before')scan(v);},onEnd(info){quality=info?.quality??lastQuality;done();},onFail(e){done(e?.reason||'failed '+row.id)}}))done('show false');
  });
 };
 window.metrics=()=>({audioBytes,decodedBytes,audioActive:Boolean(source),elementPlayed,elementTime:element?.currentTime??null,cachedExpressions:performance.getEntriesByType('resource').filter(x=>x.name.includes('/reference/frames/')).length,attached:vs.filter(v=>v.getAttribute('src')).length,maxAttached,posterVisibleDuringVideo,maxWidth,maxHeight,videoCount:vs.length,canvasCount:document.querySelectorAll('canvas').length,preloads:vs.map(v=>v.preload),blobMap:blobMap.size,liveUrls:liveUrls.size,urlCreated,urlRevoked,images:[...document.images].filter(x=>x.hasAttribute('src')).length});
