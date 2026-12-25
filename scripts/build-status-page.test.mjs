@@ -135,8 +135,11 @@ test('current status rejects a stale measurement even with the same heroine ID a
 
 test('A/B status cannot mark slower same-source candidate PASS',()=>{
  const sha='a'.repeat(64),a={fpsMedian:24.8,growthMiB:22,endMiB:323,peakMiB:332},b={fpsMedian:24.8,growthMiB:25,endMiB:326,peakMiB:333};
- const receipt={sourceDigest:sha,physicalDevice:false,sameInputsCaptionsPCM:true,generatedAudio:false,median:{baseline:a,lazyFinal:b},runs:{baseline:[a,a,a],lazyFinal:[b,b,b]},se:{pass:true},pass:false};
+ const receipt={sourceDigest:sha,physicalDevice:false,sameInputsCaptionsPCM:true,generatedAudio:false,method:'interleaved-3x2-no-screenshots',median:{baseline:a,candidate:b},runs:{baseline:[a,a,a],candidate:[b,b,b]},se:{median:{baseline:a,candidate:a},runs:{baseline:[a,a,a],candidate:[a,a,a]}},pass:false};
  assert.equal(parseBenchmarkComparison(receipt,sha).pass,false);
  assert.equal(parseBenchmarkComparison({...receipt,pass:true},sha),null);
  assert.equal(parseBenchmarkComparison(receipt,'b'.repeat(64)),null);
+ assert.equal(parseBenchmarkComparison({...receipt,se:{...receipt.se,median:{baseline:a,candidate:b}}},sha),null);
+ const green={...receipt,median:{baseline:a,candidate:a},runs:{baseline:[a,a,a],candidate:[a,a,a]},pass:true};
+ assert.equal(parseBenchmarkComparison(green,sha).pass,true);
 });

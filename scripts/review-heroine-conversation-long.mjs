@@ -26,6 +26,7 @@ await mkdir(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.HEROINE_LONG_CHROMIUM,proxy:remote?{server:process.env.HTTPS_PROXY}:undefined,args:['--no-sandbox','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--autoplay-policy=no-user-gesture-required']});
 const device=process.env.HEROINE_LONG_DEVICE||'iPhone 13';
 const noVoice=process.env.HEROINE_LONG_NO_VOICE==='1';
+const screenshots=process.env.HEROINE_LONG_NO_SCREENSHOTS!=='1';
 const ctx=await browser.newContext({...devices[device],locale:'uk-UA',ignoreHTTPSErrors:remote,permissions:['microphone']});
 const requests=[],errors=[],rows=[];
 const sourceDigest=process.env.HEROINE_LONG_SOURCE_ROOT?await heroineSourceFingerprint(resolve(process.env.HEROINE_LONG_SOURCE_ROOT)):null;
@@ -80,7 +81,7 @@ try{
   if(check?.startsWith('scenario:')){expect(heroineDialogueProfile().scenario[check.slice(9)]).toContain(caption);expect(reply).toBe('system');}
   if(check==='identity')expect(caption).toMatch(/ШІ|штучн(?:ий|ого|им) інтелект/iu);if(check==='topicRecall')expect(caption).toMatch(/робот/iu);if(check==='notIdentity')expect(caption).not.toMatch(/Я ШІ-співрозмовниця/iu);if(check==='name')expect(caption).toMatch(/Олен/iu);if(check==='nameRecall')expect(caption).toMatch(/Олена/iu);if(check==='pet')expect(caption).toMatch(/Лун/iu);if(check==='bye')expect(caption).toMatch(/ніч|зустріч|бувай|бережи|відпочин/iu);
   const speech=await f.locator('body').evaluate((_,b)=>qa.speech.slice(b.speech).filter(x=>x.text),before);if(noVoice){expect(speech).toEqual([]);await expect(f.locator('#state')).toContainText('субтитри працюють');}else if(reply==='system')expect(speech.at(-1)?.text).toBe(caption);
-  if((newScenarios?[1,6,7,8,9,10,11,12,16,19,23,26,28]:[1,5,9,13,17]).includes(rows.length))await sharp(await page.screenshot({scale:'css'})).webp({quality:86}).toFile(join(out,`long-${device.replaceAll(' ','-')}-${rows.length+1}.webp`));
+  if(screenshots&&(newScenarios?[1,6,7,8,9,10,11,12,16,19,23,26,28]:[1,5,9,13,17]).includes(rows.length))await sharp(await page.screenshot({scale:'css'})).webp({quality:86}).toFile(join(out,`long-${device.replaceAll(' ','-')}-${rows.length+1}.webp`));
   await expect(call).toHaveAttribute('data-audio','idle',{timeout:22000});await expect(call).toHaveAttribute('data-clip','listen',{timeout:10000});
   const data=await f.locator('body').evaluate((_,b)=>({pcm:qa.pcm.slice(b.pcm).filter(x=>x.nonzero>1000),speech:qa.speech.slice(b.speech),frames:qa.frames.slice(b.frames),heap:performance.memory?.usedJSHeapSize??null,inputAt:qa.turnStart}),before);
   const frames=data.frames.filter(x=>x.clip===clip&&x.displayed!==null&&x.at>=data.inputAt),span=frames.length>1?(frames.at(-1).at-frames[0].at)/1000:0;
@@ -100,7 +101,7 @@ try{
  }
 }catch(e){fatal=String(e.stack||e);console.error(fatal);process.exitCode=1;}
 finally{
- const evidence={url,newScenarios,release,activeHeroine:ACTIVE_HEROINE.id,testedAt:new Date().toISOString(),device,browser:browser.version(),physicalDevice:false,recognitionFixture:true,systemSpeechFixture:true,generatedAudio:false,noVoice,shortCallPss:{seconds:startAt===null?null:Math.round((Date.now()-startAt)/1000),startMiB:startPss,endMiB:pss.at(-1)??null,peakMiB:startPss===null?null:Math.max(startPss,...pss.filter(Number.isFinite)),growthMiB:startPss===null||pss.at(-1)==null?null:pss.at(-1)-startPss},rows,errors,disabledRequests:requests.filter(u=>isDisabledCompanionAsset(new URL(u).pathname)),fatal};
+ const evidence={url,newScenarios,release,activeHeroine:ACTIVE_HEROINE.id,testedAt:new Date().toISOString(),device,browser:browser.version(),physicalDevice:false,screenshots,recognitionFixture:true,systemSpeechFixture:true,generatedAudio:false,noVoice,shortCallPss:{seconds:startAt===null?null:Math.round((Date.now()-startAt)/1000),startMiB:startPss,endMiB:pss.at(-1)??null,peakMiB:startPss===null?null:Math.max(startPss,...pss.filter(Number.isFinite)),growthMiB:startPss===null||pss.at(-1)==null?null:pss.at(-1)-startPss},rows,errors,disabledRequests:requests.filter(u=>isDisabledCompanionAsset(new URL(u).pathname)),fatal};
  await writeFile(join(out,'long-checks.json'),JSON.stringify(evidence,null,2)+'\n');
  const report=['# Розмова з Мірою 2', '',`Сторінка: ${url}`,`Chromium ${evidence.browser}, профіль ${device}. Короткі відтворені підписані кліпи/PCM — реальні наявні медіа. Нові текстові репліки перевірено через інструментований системний голос (точний текст dispatch, звук не генерується); синтетичний мікрофон, не фізичний телефон.`, '',...rows.flatMap((r,i)=>[`${i+1}. **Гравець:** ${r.input}`,`   **Міра:** ${r.caption} (${r.reply==='cached'?'підписаний кліп '+r.clip:noVoice?'лише субтитри, голос недоступний':'точна репліка системного тестового голосу'})`]),'',fatal?'Перевірка не завершена: '+fatal.split('\n')[0]:`Пройдено ${rows.length}/${turns.length}; заборонених запитів 0.`];
  await writeFile(join(out,'long-transcript.md'),report.join('\n')+'\n');await ctx.close();await browser.close();server?.close();

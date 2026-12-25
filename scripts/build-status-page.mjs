@@ -86,11 +86,19 @@ export function parseCurrentEvidence(r,config,expectedSourceDigest){
 
 export function parseBenchmarkComparison(r,sourceDigest){
   if(!r||r.sourceDigest!==sourceDigest||r.physicalDevice!==false||r.sameInputsCaptionsPCM!==true||r.generatedAudio!==false)return null;
-  const a=r.median?.baseline,b=r.median?.lazyFinal,keys=['fpsMedian','growthMiB','endMiB','peakMiB'];
-  if(!a||!b||!keys.every(k=>Number.isFinite(a[k])&&Number.isFinite(b[k]))||r.runs?.baseline?.length!==3||r.runs?.lazyFinal?.length!==3)return null;
-  const pass13=b.fpsMedian>=a.fpsMedian&&b.growthMiB<=a.growthMiB&&b.endMiB<=a.endMiB&&b.peakMiB<=a.peakMiB;
-  if(!r.se||typeof r.se.pass!=='boolean'||r.pass!==(pass13&&r.se.pass))return null;
-  return {pass:r.pass,pass13,passSE:r.se.pass,baseline:a,candidate:b};
+  const keys=['fpsMedian','growthMiB','endMiB','peakMiB'];
+  const good=row=>row&&keys.every(k=>Number.isFinite(row[k]));
+  const median=(runs,key)=>runs.map(row=>row[key]).sort((a,b)=>a-b)[1];
+  function compare(runs,baseline,candidate){
+    if(!good(baseline)||!good(candidate)||runs?.baseline?.length!==3||runs?.candidate?.length!==3||![...runs.baseline,...runs.candidate].every(good))return null;
+    if(!keys.every(k=>Math.abs(median(runs.baseline,k)-baseline[k])<.00001&&Math.abs(median(runs.candidate,k)-candidate[k])<.00001))return null;
+    return candidate.fpsMedian>=baseline.fpsMedian&&candidate.growthMiB<=baseline.growthMiB&&candidate.endMiB<=baseline.endMiB&&candidate.peakMiB<=baseline.peakMiB;
+  }
+  if(r.method!=='interleaved-3x2-no-screenshots')return null;
+  const a=r.median?.baseline,b=r.median?.candidate;
+  const pass13=compare(r.runs,a,b),passSE=compare(r.se?.runs,r.se?.median?.baseline,r.se?.median?.candidate);
+  if(pass13===null||passSE===null||r.pass!==(pass13&&passSE))return null;
+  return {pass:r.pass,pass13,passSE,baseline:a,candidate:b,seBaseline:r.se.median.baseline,seCandidate:r.se.median.candidate};
 }
 export async function collectCurrentEvidence(root,config){
   let digest;try{digest=await heroineSourceFingerprint(root,config);}catch{return null;}
@@ -107,7 +115,7 @@ function renderCurrentEvidence(config,current){
   if(!current)return '<p><span class="badge pending">Поточна героїня: новий вимір потрібен</span></p>';
   const {pss}=current, mib=n=>`${number(n,2)} МіБ`, growth=`${pss.growthMiB>=0?'+':''}${mib(pss.growthMiB)}`;
   const date=current.testedAt?`${escapeHtml(current.testedAt)} UTC · `:'Дата не записана · ';
-  const c=current.comparison,comparison=c?`<p><span class="badge ${c.pass?'ready':'pending'}">A/B: ${c.pass?'PASS':'FAIL'}</span> Три однакові короткі дзвінки iPhone 13: медіанний FPS ${escapeHtml(number(c.baseline.fpsMedian,2))} → ${escapeHtml(number(c.candidate.fpsMedian,2))}; приріст PSS ${escapeHtml(mib(c.baseline.growthMiB))} → ${escapeHtml(mib(c.candidate.growthMiB))}. Окремий парний тест SE: ${c.passSE?'PASS':'FAIL'}. <a href="https://github.com/chorizokink-netizen/ai-companion-game/blob/main/status/review/heroine-dialogue-profile/benchmark-summary.json">Порівняння</a>.</p>`:'';
+  const c=current.comparison,comparison=c?`<p><span class="badge ${c.pass?'ready':'pending'}">A/B: ${c.pass?'PASS':'FAIL'}</span> Три однакові короткі дзвінки iPhone 13: медіанний FPS ${escapeHtml(number(c.baseline.fpsMedian,2))} → ${escapeHtml(number(c.candidate.fpsMedian,2))}; приріст PSS ${escapeHtml(mib(c.baseline.growthMiB))} → ${escapeHtml(mib(c.candidate.growthMiB))}. Три парні тести SE: FPS ${escapeHtml(number(c.seBaseline.fpsMedian,2))} → ${escapeHtml(number(c.seCandidate.fpsMedian,2))}; приріст PSS ${escapeHtml(mib(c.seBaseline.growthMiB))} → ${escapeHtml(mib(c.seCandidate.growthMiB))} (${c.passSE?'PASS':'FAIL'}). <a href="https://github.com/chorizokink-netizen/ai-companion-game/blob/main/status/review/heroine-dialogue-profile/benchmark-summary.json">Порівняння</a>.</p>`:'';
   return `<div><p><span class="badge ready">Короткий тест поточної героїні</span></p>
     <p><strong>${date}${escapeHtml(config.id)} · ${escapeHtml(current.device)}</strong></p>
     <p class="row"><span>Кадри видимого записаного відео</span><strong>${escapeHtml(current.fpsRange.map(n=>number(n)).join('–'))} FPS</strong></p>
@@ -131,7 +139,7 @@ export function renderStatusPage(template,config,inventory,evidence,current=null
     GOAL_DETAIL:missing?`До цілі ще ${missing} записаних реплік.`:`Підписаний пакет містить щонайменше ${goal} унікальних записаних реплік.`,
     FPS_RANGE:evidence.fpsRange.map(n=>number(n)).join('–'),MEMORY_13:change(evidence.phone13.growthMB),MEMORY_SE:change(evidence.phoneSE.growthMB),
     PEAK_13:change(evidence.phone13.peakGrowthMB),PEAK_SE:change(evidence.phoneSE.peakGrowthMB),
-    VOICE_WORK:missing?'Потрібні додаткові записи з голосом і синхронними кліпами; нові текстові варіанти не зараховуються як аудіозаписи.':'Ціль записаних реплік досягнута; далі перевірка різноманіття та довгих дзвінків.',
+    VOICE_WORK:missing?'Окремий етап: додаткові записи з голосом і синхронними кліпами. Для записів потрібен Sound; текстові варіанти не зараховуються як аудіозаписи.':'Ціль записаних реплік досягнута; далі перевірка різноманіття та довгих дзвінків.',
   };
   return template.replace(/\{\{([A-Z_0-9]+)\}\}/g,(_,name)=>{
     if(name==='CURRENT_PERFORMANCE')return renderCurrentEvidence(config,current);

@@ -143,10 +143,11 @@ const dialogueRuntimePlugin={name:'configured-dialogue-runtime',setup(builder){
  builder.onResolve({filter:/^\.\/heroine-runtime-profile[.]mjs$/},()=>({path:'dialogue',namespace:'heroine-dialogue-runtime'}));
  builder.onLoad({filter:/.*/,namespace:'heroine-dialogue-runtime'},()=>{
   const {scenario,...base}=heroineRuntimeProfile();
-  // New situations are not parsed or allocated until the first matching turn;
-  // existing signed/ordinary replies retain their compact runtime path.
-  const contents=`const profile=${JSON.stringify(base)};const freezeBank=bank=>{for(const lines of Object.values(bank))Object.freeze(lines);return Object.freeze(bank);};for(const key of ['signed','direct','additional'])freezeBank(profile[key]);Object.freeze(profile.preferred);let selectedScenarios;Object.defineProperty(profile,'scenario',{enumerable:true,get(){return selectedScenarios??=freezeBank(JSON.parse(${JSON.stringify(JSON.stringify(scenario))}));}});Object.freeze(profile);export function heroineRuntimeProfile(){return profile;}`;
-  return {contents,loader:'js'};
+  // Serialize each of the seven groups independently. No startup or cross-
+  // group parse, and no decoded arrays retained between turns.
+  const packed=Object.fromEntries(Object.entries(scenario).map(([key,lines])=>[key,JSON.stringify(lines)]));
+  const contents=`import {transientScenarioBank} from './heroine-scenario-bank.mjs';const profile=${JSON.stringify(base)};const freezeBank=bank=>{for(const lines of Object.values(bank))Object.freeze(lines);return Object.freeze(bank);};for(const key of ['signed','direct','additional'])freezeBank(profile[key]);Object.freeze(profile.preferred);profile.scenario=transientScenarioBank(${JSON.stringify(packed)});Object.freeze(profile);export function heroineRuntimeProfile(){return profile;}`;
+  return {contents,loader:'js',resolveDir:resolve('preview/neural')};
  });
 }};
 await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',charset:'utf8',minify:true,plugins:[companionCorpusPlugin,dialogueRuntimePlugin],

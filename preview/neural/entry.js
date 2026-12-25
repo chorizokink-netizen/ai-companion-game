@@ -6,6 +6,7 @@ import {getEnabledPortraitIds,MARKO_ENABLED,SINGLE_MIRA_PORTRAIT} from '../../sh
 import {disabledCompanionMedia} from './companion-media.mjs';
 import {videoDeviceScreen,videoMediaReleases} from './mobile-media-release.mjs';
 import {prefetchToCache} from './prefetch-to-cache.mjs';
+import {listeningBytes} from './listening-bytes.mjs';
 import {createWasmAacDecoder} from './wasm-mp4-audio.mjs';
 import {loadNeuralManifest,neuralPackRevision} from '../../src/ai/neural-pack-v1.js';
 import {createNeuralPackPlayer} from '../../src/ai/neural-pack-player.js';
@@ -256,8 +257,14 @@ async function foregroundBytes(url,{type,bytes,hash,signal}){
  return data;
 }
 function clipReady(s,clip,signal){
-  if(s.codedVideo)return foregroundBytes(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:signal??s.abort.signal})
-    .then(trackData=>({...clip,trackData}));
+  if(s.codedVideo){
+    const load=()=>foregroundBytes(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:signal??s.abort.signal});
+    // Reopening the exact same listening loop after each turn should not
+    // reread packets from CacheStorage or allocate a duplicate sample table.
+    // All spoken media are fetched on demand and released by the player.
+    const idle=clip.id==='listen'&&!clip.text;
+    return (idle?s.listenBytes.get(clip.url,load):load()).then(trackData=>({...clip,trackData,hotState:idle}));
+  }
   if(compact)return cached(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:signal??s.abort.signal})
     .then(r=>r.blob()).then(blob=>({...clip,blob}));
   if(!s.blobs.has(clip.url)){
@@ -275,23 +282,25 @@ function decodeAudio(raw,signal){
   let limit;
   return Promise.race([voiceContext().decodeAudioData(raw),new Promise((_,reject)=>{limit=setTimeout(()=>reject(Error('Audio decode timeout')),2200);})]).finally(()=>clearTimeout(limit));
 }
-function audioReady(s,clip,signal){
-  if(!s.audio.has(clip.url)){
-    const url=clip.audio?.url??audioURL(clip);
-    const owner=signal??s.abort.signal;
-    const rawBytes=compact?foregroundBytes(url,{...clip.audio,type:'audio/mp4',signal:owner}):cached(url,{...clip.audio,signal:owner}).then(r=>r.arrayBuffer());
-    s.audio.set(clip.url,rawBytes.then(async raw=>{
-      if(s.aacDecoder){
-        try{return await s.aacDecoder.decode(raw,voiceContext(),{signal:signal??s.abort.signal});}
-        catch(error){
-          if(s.abort.signal.aborted||signal?.aborted)throw error;
-          s.aacDecoder.close();s.aacDecoder=null;
-        }
-      }
-      const buffer=await decodeAudio(raw,signal??s.abort.signal);return {buffer,duration:buffer.duration};
-    }).catch(error=>{s.audio.delete(clip.url);throw error}));
+async function audioReady(s,clip,signal){
+  const url=clip.audio?.url??audioURL(clip),owner=signal??s.abort.signal;
+  const raw=await (compact?foregroundBytes(url,{...clip.audio,type:'audio/mp4',signal:owner}):cached(url,{...clip.audio,signal:owner}).then(r=>r.arrayBuffer()));
+  if(owner.aborted)throw owner.reason;
+  if(s.aacDecoder){
+    try{return await s.aacDecoder.decode(raw,voiceContext(),{signal:owner});}
+    catch(error){
+      if(owner.aborted||s.abort.signal.aborted)throw error;
+      s.aacDecoder.close();s.aacDecoder=null;
+    }
   }
-  return s.audio.get(clip.url);
+  const buffer=await decodeAudio(raw,owner);
+  if(owner.aborted)throw owner.reason;
+  return {buffer,duration:buffer.duration};
+}
+function releaseSpokenBlob(s,url){
+  const pending=s.blobs.get(url);
+  s.blobs.delete(url);
+  void pending?.then(v=>URL.revokeObjectURL(v.url),()=>{});
 }
 const packLabel=data=>data?.version>1?'HD':'SD';
 const packStatus=data=>packLabel(data)+' · офлайн готовий';
@@ -425,7 +434,8 @@ async function localSay(s,phrase,{boundedStart=false}={}){
   const playbackAbort=new AbortController();
   const playbackSignal=anyPreviewSignal([gate?.signal??s.abort.signal,playbackAbort.signal]);
   try{
-    const pair=Promise.all([clipReady(s,phrase,signal),audioReady(s,phrase,signal)]);
+    const mediaSignal=anyPreviewSignal([signal??s.abort.signal,playbackAbort.signal]);
+    const pair=Promise.all([clipReady(s,phrase,mediaSignal),audioReady(s,phrase,mediaSignal)]);
     [clip,audio]=await (gate?gate.wait(pair):pair);
     const ok=await display(s,clip,{signal:playbackSignal,onStart(video){
       if(session!==s||gate?.signal.aborted)return;
@@ -447,7 +457,7 @@ async function localSay(s,phrase,{boundedStart=false}={}){
       await waitRecordedVoiceEnd(ended,s.abort.signal,remaining);
     }
     return started&&(ok||Boolean(voice));
-  }finally{playbackAbort.abort();gate?.stop();voice?.cancel();voice=null;audio=null;s.gain=null;s.audio.delete(phrase.url);}
+  }finally{playbackAbort.abort();gate?.stop();voice?.cancel();voice=null;audio=null;clip=null;s.gain=null;releaseSpokenBlob(s,phrase.url);}
 }
 async function startPeer(s){
   if(SINGLE_MIRA_PORTRAIT)return;
@@ -569,13 +579,6 @@ async function speak(s,result){
       const v3=verifiedV3Clip(s.v3Speech,hit);
       if(v3){
         try{if(await localSay(s,v3))return;}catch{}
-        finally{
-          // Keep the checked disk-cache pair for offline use, not a second
-          // set of live video blobs and decoded buffers for the whole call.
-          const pending=s.blobs.get(v3.url);
-          s.blobs.delete(v3.url);s.audio.delete(v3.url);
-          void pending?.then(v=>URL.revokeObjectURL(v.url),()=>{});
-        }
         if(session!==s||s.abort.signal.aborted)return;
       }
       try{if(await localSay(s,hit))return;}catch{}
@@ -640,7 +643,7 @@ function stop(){
   const s=session;session=null;if(!s)return;
   s.ring?.();s.mic?.stop();s.abort.abort();s.aacDecoder?.close();s.aacDecoder=null;s.markFirstFrame?.();s.markListeningFrame?.();s.peer?.close();s.player.reset();
   for(const p of s.blobs.values())void p.then(v=>URL.revokeObjectURL(v.url),()=>{});
-  s.blobs.clear();s.audio.clear();
+  s.blobs.clear();s.listenBytes.clear();
   if(game.enabled)releaseVoiceContext();
   clearRemote();
   delete $('call').dataset.motionSource;delete $('call').dataset.audioCodec;
@@ -692,7 +695,7 @@ function choose(id){
   stop();photos.reset();primeVoiceContext();
   const hour=new Date().getHours();
   const micSuspensions=new Set([...document.hidden?['hidden']:[],...gamePaused?['parent']:[]]);
-  const s={id,abort:new AbortController(),blobs:new Map(),audio:new Map(),night:isNightCall(hour),selfie:{time:isNightCall(hour)?'dusk':'day',scene:null},selfieWarmTimes:new Set(),micSuspensions,dialogue:previewDialogue(id,{game:game.enabled})};
+  const s={id,abort:new AbortController(),blobs:new Map(),listenBytes:listeningBytes(),night:isNightCall(hour),selfie:{time:isNightCall(hour)?'dusk':'day',scene:null},selfieWarmTimes:new Set(),micSuspensions,dialogue:previewDialogue(id,{game:game.enabled})};
   s.firstFrame=new Promise(resolve=>{s.markFirstFrame=resolve;});
   s.listeningFrame=new Promise(resolve=>{s.markListeningFrame=resolve;});
   if(compact){
@@ -729,7 +732,7 @@ function choose(id){
         if(!s.codedVideo||!clip.trackData)return legacy.show(directBlobClip(clip),options);
         if(stream.srcObject)clearRemote();
         return optimized.show(clip,{...options,onFail(error){
-          s.codedVideo=false;optimized.reset();
+          s.codedVideo=false;s.listenBytes.clear();optimized.reset();
           if(!error.started&&session===s&&!options.signal?.aborted&&legacy.show(directBlobClip(clip),options))return;
           options.onFail?.(error);
         }});
