@@ -1,0 +1,137 @@
+{
+  "run": 51761573573,
+  "candidate": "5db7372fa34bd2f46a056f3a8b9e3ed09e4dc06b",
+  "artifactSha256": "8aecc869bac023f81f40f185736678bab5b63eca0603a66ff65ebc02195d720d",
+  "iphone13": {
+    "elapsedSeconds": 99.577,
+    "uniquePresentedFrames": 1576,
+    "fps": 15.82694798999769,
+    "worst10sFps": 11.970074812967576,
+    "observedFullPeakDeltaMB": 39.469056,
+    "activePeakDeltaMB": 20.430848,
+    "activeEndDeltaMB": 15.29856,
+    "fullCoverageValid": false,
+    "samplingGapsSeconds": [
+      [
+        9.53,
+        12.805
+      ],
+      [
+        79.47,
+        83.49
+      ]
+    ],
+    "nativeCompletedLeases": [
+      {
+        "seq": 1,
+        "name": "say-intro-day",
+        "clipFrames": 94,
+        "clipUnique": 33,
+        "lastIndex": 77
+      },
+      {
+        "seq": 2,
+        "name": "state-listen",
+        "clipFrames": 264,
+        "clipUnique": 159,
+        "lastIndex": 263
+      },
+      {
+        "seq": 3,
+        "name": "say-rich-mira-joy-01",
+        "clipFrames": 126,
+        "clipUnique": 61,
+        "lastIndex": 107
+      },
+      {
+        "seq": 4,
+        "name": "state-listen",
+        "clipFrames": 264,
+        "clipUnique": 122,
+        "lastIndex": 249
+      },
+      {
+        "seq": 5,
+        "name": "state-empathy",
+        "clipFrames": 102,
+        "clipUnique": 79,
+        "lastIndex": 101
+      },
+      {
+        "seq": 6,
+        "name": "state-listen",
+        "clipFrames": 264,
+        "clipUnique": 176,
+        "lastIndex": 263
+      },
+      {
+        "seq": 7,
+        "name": "state-smile",
+        "clipFrames": 103,
+        "clipUnique": 53,
+        "lastIndex": 102
+      },
+      {
+        "seq": 8,
+        "name": "state-listen",
+        "clipFrames": 264,
+        "clipUnique": 165,
+        "lastIndex": 263
+      },
+      {
+        "seq": 9,
+        "name": "state-empathy",
+        "clipFrames": 102,
+        "clipUnique": 97,
+        "lastIndex": 101
+      },
+      {
+        "seq": 10,
+        "name": "state-listen",
+        "clipFrames": 264,
+        "clipUnique": 185,
+        "lastIndex": 257
+      },
+      {
+        "seq": 11,
+        "name": "state-smile",
+        "clipFrames": 103,
+        "clipUnique": 80,
+        "lastIndex": 102
+      },
+      {
+        "seq": 12,
+        "name": "state-listen",
+        "clipFrames": 264,
+        "clipUnique": 137,
+        "lastIndex": 263
+      },
+      {
+        "seq": 13,
+        "name": "state-empathy",
+        "clipFrames": 102,
+        "clipUnique": 86,
+        "lastIndex": 101
+      },
+      {
+        "seq": 14,
+        "name": "state-listen",
+        "clipFrames": 264,
+        "clipUnique": 144,
+        "lastIndex": 242
+      }
+    ],
+    "allLeasesCleared": true,
+    "leaseFrameFailures": 14,
+    "recordedStarts": 2,
+    "peakMediaPaths": 1,
+    "finalMediaPaths": 0,
+    "independentPcmVerified": false
+  },
+  "se": {
+    "nativeLaunch": true,
+    "incoming": false,
+    "noMeasurement": true,
+    "reason": "WKWebView navigation request timed out; frame load interrupted"
+  }
+}
