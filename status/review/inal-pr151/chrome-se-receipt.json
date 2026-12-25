@@ -1,0 +1,1496 @@
+{
+  "device": "iPhone SE",
+  "engine": "chromium",
+  "browser": "140.0.7339.186",
+  "physicalDevice": false,
+  "isolatedReviewPlayer": true,
+  "mutedPlayback": true,
+  "actualGameCandidate": false,
+  "playbackCycles": 2,
+  "rows": [
+    {
+      "cycle": 1,
+      "file": "listen-review.mp4",
+      "duration": 5.041667,
+      "videoWidth": 1080,
+      "videoHeight": 1920,
+      "callbackCount": 119,
+      "presentedFramesSpan": 118,
+      "presentedFps": 24.000813586901252,
+      "callbackFps": 24.000813586901252,
+      "totalVideoFrames": 121,
+      "droppedVideoFrames": 0,
+      "mediaTimeSpan": 4.916667
+    },
+    {
+      "cycle": 1,
+      "file": "speak-review.mp4",
+      "duration": 5.041667,
+      "videoWidth": 1080,
+      "videoHeight": 1920,
+      "callbackCount": 121,
+      "presentedFramesSpan": 120,
+      "presentedFps": 23.53033452292247,
+      "callbackFps": 23.53033452292247,
+      "totalVideoFrames": 121,
+      "droppedVideoFrames": 0,
+      "mediaTimeSpan": 5
+    },
+    {
+      "cycle": 1,
+      "file": "smile-laugh-review.mp4",
+      "duration": 5.041667,
+      "videoWidth": 1080,
+      "videoHeight": 1920,
+      "callbackCount": 120,
+      "presentedFramesSpan": 119,
+      "presentedFps": 24.122273574961493,
+      "callbackFps": 24.122273574961493,
+      "totalVideoFrames": 121,
+      "droppedVideoFrames": 0,
+      "mediaTimeSpan": 4.958333
+    },
+    {
+      "cycle": 1,
+      "file": "empathy-review.mp4",
+      "duration": 5.041667,
+      "videoWidth": 1080,
+      "videoHeight": 1920,
+      "callbackCount": 120,
+      "presentedFramesSpan": 120,
+      "presentedFps": 23.921537357467514,
+      "callbackFps": 23.722191212821954,
+      "totalVideoFrames": 121,
+      "droppedVideoFrames": 0,
+      "mediaTimeSpan": 5
+    },
+    {
+      "cycle": 1,
+      "file": "surprise-review.mp4",
+      "duration": 5.041667,
+      "videoWidth": 1080,
+      "videoHeight": 1920,
+      "callbackCount": 121,
+      "presentedFramesSpan": 120,
+      "presentedFps": 23.92106050034885,
+      "callbackFps": 23.92106050034885,
+      "totalVideoFrames": 121,
+      "droppedVideoFrames": 1,
+      "mediaTimeSpan": 5
+    },
+    {
+      "cycle": 1,
+      "file": "think-glance-review.mp4",
+      "duration": 5.041667,
+      "videoWidth": 1080,
+      "videoHeight": 1920,
+      "callbackCount": 120,
+      "presentedFramesSpan": 119,
+      "presentedFps": 24.041375409107463,
+      "callbackFps": 24.041375409107463,
+      "totalVideoFrames": 121,
+      "droppedVideoFrames": 0,
+      "mediaTimeSpan": 4.958333
+    },
+    {
+      "cycle": 2,
+      "file": "listen-review.mp4",
+      "duration": 5.041667,
+      "videoWidth": 1080,
+      "videoHeight": 1920,
+      "callbackCount": 121,
+      "presentedFramesSpan": 120,
+      "presentedFps": 24.000960038401555,
+      "callbackFps": 24.000960038401555,
+      "totalVideoFrames": 121,
+      "droppedVideoFrames": 0,
+      "mediaTimeSpan": 5
+    },
+    {
+      "cycle": 2,
+      "file": "speak-review.mp4",
+      "duration": 5.041667,
+      "videoWidth": 1080,
+      "videoHeight": 1920,
+      "callbackCount": 119,
+      "presentedFramesSpan": 119,
+      "presentedFps": 23.880716822861277,
+      "callbackFps": 23.680038530232192,
+      "totalVideoFrames": 121,
+      "droppedVideoFrames": 0,
+      "mediaTimeSpan": 4.958333
+    },
+    {
+      "cycle": 2,
+      "file": "smile-laugh-review.mp4",
+      "duration": 5.041667,
+      "videoWidth": 1080,
+      "videoHeight": 1920,
+      "callbackCount": 120,
+      "presentedFramesSpan": 119,
+      "presentedFps": 23.960535588442564,
+      "callbackFps": 23.960535588442564,
+      "totalVideoFrames": 121,
+      "droppedVideoFrames": 0,
+      "mediaTimeSpan": 4.958333
+    },
+    {
+      "cycle": 2,
+      "file": "empathy-review.mp4",
+      "duration": 5.041667,
+      "videoWidth": 1080,
+      "videoHeight": 1920,
+      "callbackCount": 120,
+      "presentedFramesSpan": 119,
+      "presentedFps": 24.041375409107463,
+      "callbackFps": 24.041375409107463,
+      "totalVideoFrames": 121,
+      "droppedVideoFrames": 0,
+      "mediaTimeSpan": 4.958333
+    },
+    {
+      "cycle": 2,
+      "file": "surprise-review.mp4",
+      "duration": 5.041667,
+      "videoWidth": 1080,
+      "videoHeight": 1920,
+      "callbackCount": 120,
+      "presentedFramesSpan": 119,
+      "presentedFps": 23.960535588442564,
+      "callbackFps": 23.960535588442564,
+      "totalVideoFrames": 121,
+      "droppedVideoFrames": 0,
+      "mediaTimeSpan": 4.958333
+    },
+    {
+      "cycle": 2,
+      "file": "think-glance-review.mp4",
+      "duration": 5.041667,
+      "videoWidth": 1080,
+      "videoHeight": 1920,
+      "callbackCount": 120,
+      "presentedFramesSpan": 119,
+      "presentedFps": 24.041861122896314,
+      "callbackFps": 24.041861122896314,
+      "totalVideoFrames": 121,
+      "droppedVideoFrames": 0,
+      "mediaTimeSpan": 4.958333
+    }
+  ],
+  "samples": [
+    {
+      "ms": 0,
+      "phase": "baseline",
+      "pssMiB": 153.26171875
+    },
+    {
+      "ms": 283,
+      "phase": "baseline",
+      "pssMiB": 163.14453125
+    },
+    {
+      "ms": 540,
+      "phase": "baseline",
+      "pssMiB": 163.14453125
+    },
+    {
+      "ms": 796,
+      "phase": "baseline",
+      "pssMiB": 163.14453125
+    },
+    {
+      "ms": 1051,
+      "phase": "baseline",
+      "pssMiB": 163.23046875
+    },
+    {
+      "ms": 1308,
+      "phase": "baseline",
+      "pssMiB": 163.23046875
+    },
+    {
+      "ms": 1565,
+      "phase": "baseline",
+      "pssMiB": 163.23046875
+    },
+    {
+      "ms": 1823,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 239.9853515625
+    },
+    {
+      "ms": 2098,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 260.9375
+    },
+    {
+      "ms": 2354,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 260.90625
+    },
+    {
+      "ms": 2610,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 261.234375
+    },
+    {
+      "ms": 2866,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 261.2890625
+    },
+    {
+      "ms": 3125,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 260.52734375
+    },
+    {
+      "ms": 3381,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 260.8203125
+    },
+    {
+      "ms": 3638,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 261.015625
+    },
+    {
+      "ms": 3895,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 261.20703125
+    },
+    {
+      "ms": 4152,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 260.45703125
+    },
+    {
+      "ms": 4409,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 260.0703125
+    },
+    {
+      "ms": 4665,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 260.23828125
+    },
+    {
+      "ms": 4923,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 260.45703125
+    },
+    {
+      "ms": 5179,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 260.3642578125
+    },
+    {
+      "ms": 5449,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 260.3720703125
+    },
+    {
+      "ms": 5704,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 260.1806640625
+    },
+    {
+      "ms": 5962,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 260.2041015625
+    },
+    {
+      "ms": 6225,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 259.7978515625
+    },
+    {
+      "ms": 6482,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 259.7978515625
+    },
+    {
+      "ms": 6738,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 259.8095703125
+    },
+    {
+      "ms": 6996,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 196.7490234375
+    },
+    {
+      "ms": 7253,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 261.1796875
+    },
+    {
+      "ms": 7515,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 282.359375
+    },
+    {
+      "ms": 7772,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 282.48046875
+    },
+    {
+      "ms": 8036,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 282.40625
+    },
+    {
+      "ms": 8307,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 283.49609375
+    },
+    {
+      "ms": 8566,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 283.37109375
+    },
+    {
+      "ms": 8831,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 283.38671875
+    },
+    {
+      "ms": 9093,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 283.3203125
+    },
+    {
+      "ms": 9383,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 283.1484375
+    },
+    {
+      "ms": 9642,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 283.01171875
+    },
+    {
+      "ms": 9900,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 282.84765625
+    },
+    {
+      "ms": 10156,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 282.5703125
+    },
+    {
+      "ms": 10411,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 282.390625
+    },
+    {
+      "ms": 10667,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 282.09765625
+    },
+    {
+      "ms": 10927,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 281.953125
+    },
+    {
+      "ms": 11182,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 281.7890625
+    },
+    {
+      "ms": 11438,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 281.6953125
+    },
+    {
+      "ms": 11694,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 281.48046875
+    },
+    {
+      "ms": 11949,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 281.30859375
+    },
+    {
+      "ms": 12207,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 281.33203125
+    },
+    {
+      "ms": 12462,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 212.8671875
+    },
+    {
+      "ms": 12717,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 285.375
+    },
+    {
+      "ms": 12973,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 286.5703125
+    },
+    {
+      "ms": 13229,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 286.9609375
+    },
+    {
+      "ms": 13485,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 287.1796875
+    },
+    {
+      "ms": 13740,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 287.6484375
+    },
+    {
+      "ms": 13997,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 287.640625
+    },
+    {
+      "ms": 14255,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 287.84375
+    },
+    {
+      "ms": 14511,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 288.31640625
+    },
+    {
+      "ms": 14768,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 288.15234375
+    },
+    {
+      "ms": 15025,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 287.60546875
+    },
+    {
+      "ms": 15284,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 287.1796875
+    },
+    {
+      "ms": 15546,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 287.109375
+    },
+    {
+      "ms": 15806,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 287.1328125
+    },
+    {
+      "ms": 16076,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 287.265625
+    },
+    {
+      "ms": 16339,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 287.140625
+    },
+    {
+      "ms": 16598,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 287.0234375
+    },
+    {
+      "ms": 16868,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 286.7734375
+    },
+    {
+      "ms": 17139,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 286.5625
+    },
+    {
+      "ms": 17401,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 286.57421875
+    },
+    {
+      "ms": 17664,
+      "phase": "1:smile-laugh-review.mp4",
+      "pssMiB": 239.50390625
+    },
+    {
+      "ms": 17928,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 244.49609375
+    },
+    {
+      "ms": 18199,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 296.5830078125
+    },
+    {
+      "ms": 18462,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 297.3642578125
+    },
+    {
+      "ms": 18726,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 297.7236328125
+    },
+    {
+      "ms": 18984,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 298.3955078125
+    },
+    {
+      "ms": 19250,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 297.9267578125
+    },
+    {
+      "ms": 19519,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 298.0634765625
+    },
+    {
+      "ms": 19776,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 298.5439453125
+    },
+    {
+      "ms": 20043,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 298.5205078125
+    },
+    {
+      "ms": 20306,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 298.6962890625
+    },
+    {
+      "ms": 20586,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 298.6845703125
+    },
+    {
+      "ms": 20846,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 297.9814453125
+    },
+    {
+      "ms": 21103,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 297.5244140625
+    },
+    {
+      "ms": 21377,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 297.4580078125
+    },
+    {
+      "ms": 21635,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 297.1376953125
+    },
+    {
+      "ms": 21893,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 297.0166015625
+    },
+    {
+      "ms": 22149,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 296.7666015625
+    },
+    {
+      "ms": 22410,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 296.4931640625
+    },
+    {
+      "ms": 22667,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 296.5048828125
+    },
+    {
+      "ms": 22928,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 296.5048828125
+    },
+    {
+      "ms": 23192,
+      "phase": "1:empathy-review.mp4",
+      "pssMiB": 248.8486328125
+    },
+    {
+      "ms": 23454,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 284.8681640625
+    },
+    {
+      "ms": 23744,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 305.2158203125
+    },
+    {
+      "ms": 24017,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 304.7861328125
+    },
+    {
+      "ms": 24275,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 304.4267578125
+    },
+    {
+      "ms": 24537,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 304.5634765625
+    },
+    {
+      "ms": 24813,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 306.2119140625
+    },
+    {
+      "ms": 25078,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 306.5986328125
+    },
+    {
+      "ms": 25338,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 307.4931640625
+    },
+    {
+      "ms": 25598,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 307.7353515625
+    },
+    {
+      "ms": 25859,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 308.1103515625
+    },
+    {
+      "ms": 26126,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 306.4306640625
+    },
+    {
+      "ms": 26385,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 306.2158203125
+    },
+    {
+      "ms": 26646,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 306.0048828125
+    },
+    {
+      "ms": 26903,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 306.0869140625
+    },
+    {
+      "ms": 27161,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 306.4423828125
+    },
+    {
+      "ms": 27418,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 305.6845703125
+    },
+    {
+      "ms": 27687,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 305.2978515625
+    },
+    {
+      "ms": 27948,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 308.1689453125
+    },
+    {
+      "ms": 28216,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 307.9384765625
+    },
+    {
+      "ms": 28475,
+      "phase": "1:surprise-review.mp4",
+      "pssMiB": 307.9306640625
+    },
+    {
+      "ms": 28734,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 240.9501953125
+    },
+    {
+      "ms": 29005,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 312.1923828125
+    },
+    {
+      "ms": 29265,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 312.7197265625
+    },
+    {
+      "ms": 29530,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 313.0556640625
+    },
+    {
+      "ms": 29803,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 314.240234375
+    },
+    {
+      "ms": 30074,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 314.513671875
+    },
+    {
+      "ms": 30337,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 315.306640625
+    },
+    {
+      "ms": 30607,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 315.806640625
+    },
+    {
+      "ms": 30867,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 316.408203125
+    },
+    {
+      "ms": 31170,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 316.994140625
+    },
+    {
+      "ms": 31426,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 317.091796875
+    },
+    {
+      "ms": 31681,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 317.091796875
+    },
+    {
+      "ms": 31937,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 316.841796875
+    },
+    {
+      "ms": 32197,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 316.763671875
+    },
+    {
+      "ms": 32458,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 316.333984375
+    },
+    {
+      "ms": 32716,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 316.279296875
+    },
+    {
+      "ms": 32972,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 315.927734375
+    },
+    {
+      "ms": 33230,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 315.505859375
+    },
+    {
+      "ms": 33503,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 315.099609375
+    },
+    {
+      "ms": 33761,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 315.099609375
+    },
+    {
+      "ms": 34018,
+      "phase": "1:think-glance-review.mp4",
+      "pssMiB": 251.974609375
+    },
+    {
+      "ms": 34278,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 312.279296875
+    },
+    {
+      "ms": 34539,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 327.833984375
+    },
+    {
+      "ms": 34795,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 327.873046875
+    },
+    {
+      "ms": 35053,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 328.173828125
+    },
+    {
+      "ms": 35312,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 328.341796875
+    },
+    {
+      "ms": 35572,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 328.400390625
+    },
+    {
+      "ms": 35827,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 327.634765625
+    },
+    {
+      "ms": 36114,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 327.755859375
+    },
+    {
+      "ms": 36371,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 327.986328125
+    },
+    {
+      "ms": 36627,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 328.091796875
+    },
+    {
+      "ms": 36885,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 328.267578125
+    },
+    {
+      "ms": 37142,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 327.943359375
+    },
+    {
+      "ms": 37399,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 327.693359375
+    },
+    {
+      "ms": 37657,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 327.564453125
+    },
+    {
+      "ms": 37914,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 327.517578125
+    },
+    {
+      "ms": 38171,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 327.310546875
+    },
+    {
+      "ms": 38428,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 327.326171875
+    },
+    {
+      "ms": 38685,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 326.916015625
+    },
+    {
+      "ms": 38942,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 326.732421875
+    },
+    {
+      "ms": 39199,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 326.744140625
+    },
+    {
+      "ms": 39458,
+      "phase": "2:listen-review.mp4",
+      "pssMiB": 263.154296875
+    },
+    {
+      "ms": 39713,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 337.2607421875
+    },
+    {
+      "ms": 39971,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 338.4716796875
+    },
+    {
+      "ms": 40228,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 338.9326171875
+    },
+    {
+      "ms": 40485,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 338.4599609375
+    },
+    {
+      "ms": 40741,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 339.2724609375
+    },
+    {
+      "ms": 41008,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 339.2451171875
+    },
+    {
+      "ms": 41266,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 339.1943359375
+    },
+    {
+      "ms": 41523,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 339.1591796875
+    },
+    {
+      "ms": 41812,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 339.1865234375
+    },
+    {
+      "ms": 42069,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 338.8310546875
+    },
+    {
+      "ms": 42329,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 338.7216796875
+    },
+    {
+      "ms": 42590,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 338.4326171875
+    },
+    {
+      "ms": 42853,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 338.2412109375
+    },
+    {
+      "ms": 43132,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 338.1083984375
+    },
+    {
+      "ms": 43392,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 337.802734375
+    },
+    {
+      "ms": 43656,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 337.712890625
+    },
+    {
+      "ms": 43919,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 337.525390625
+    },
+    {
+      "ms": 44185,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 337.388671875
+    },
+    {
+      "ms": 44445,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 337.400390625
+    },
+    {
+      "ms": 44706,
+      "phase": "2:speak-review.mp4",
+      "pssMiB": 268.783203125
+    },
+    {
+      "ms": 44972,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 268.4609375
+    },
+    {
+      "ms": 45234,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 341.4013671875
+    },
+    {
+      "ms": 45497,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 342.5224609375
+    },
+    {
+      "ms": 45762,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 342.7294921875
+    },
+    {
+      "ms": 46024,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 343.4326171875
+    },
+    {
+      "ms": 46287,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 343.6943359375
+    },
+    {
+      "ms": 46545,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 344.2373046875
+    },
+    {
+      "ms": 46813,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 344.517578125
+    },
+    {
+      "ms": 47075,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 344.2021484375
+    },
+    {
+      "ms": 47334,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 344.4404296875
+    },
+    {
+      "ms": 47598,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 343.3818359375
+    },
+    {
+      "ms": 47859,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 343.2373046875
+    },
+    {
+      "ms": 48172,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 343.2685546875
+    },
+    {
+      "ms": 48441,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 343.4130859375
+    },
+    {
+      "ms": 48707,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 343.2724609375
+    },
+    {
+      "ms": 48962,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 343.3310546875
+    },
+    {
+      "ms": 49227,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 342.9248046875
+    },
+    {
+      "ms": 49484,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 342.6865234375
+    },
+    {
+      "ms": 49741,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 342.6865234375
+    },
+    {
+      "ms": 50001,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 342.6787109375
+    },
+    {
+      "ms": 50257,
+      "phase": "2:smile-laugh-review.mp4",
+      "pssMiB": 295.3896484375
+    },
+    {
+      "ms": 50516,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 348.8623046875
+    },
+    {
+      "ms": 50776,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 350.4326171875
+    },
+    {
+      "ms": 51033,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 351.0341796875
+    },
+    {
+      "ms": 51289,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 351.6865234375
+    },
+    {
+      "ms": 51545,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 351.9365234375
+    },
+    {
+      "ms": 51807,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 351.5224609375
+    },
+    {
+      "ms": 52066,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 351.7177734375
+    },
+    {
+      "ms": 52323,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 351.4130859375
+    },
+    {
+      "ms": 52581,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 351.5966796875
+    },
+    {
+      "ms": 52839,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 351.8193359375
+    },
+    {
+      "ms": 53102,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 351.4013671875
+    },
+    {
+      "ms": 53362,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 350.7060546875
+    },
+    {
+      "ms": 53618,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 350.4326171875
+    },
+    {
+      "ms": 53875,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 350.4248046875
+    },
+    {
+      "ms": 54132,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 350.4052734375
+    },
+    {
+      "ms": 54389,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 350.1904296875
+    },
+    {
+      "ms": 54648,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 349.9716796875
+    },
+    {
+      "ms": 54910,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 349.6826171875
+    },
+    {
+      "ms": 55167,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 349.6982421875
+    },
+    {
+      "ms": 55428,
+      "phase": "2:empathy-review.mp4",
+      "pssMiB": 349.6904296875
+    },
+    {
+      "ms": 55684,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 287.62890625
+    },
+    {
+      "ms": 55943,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 357.11328125
+    },
+    {
+      "ms": 56199,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 358.375
+    },
+    {
+      "ms": 56457,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 358.53515625
+    },
+    {
+      "ms": 56714,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 358.76171875
+    },
+    {
+      "ms": 56972,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 358.94921875
+    },
+    {
+      "ms": 57228,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 360.1953125
+    },
+    {
+      "ms": 57488,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 360.96484375
+    },
+    {
+      "ms": 57747,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 361.3671875
+    },
+    {
+      "ms": 58006,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 360.828125
+    },
+    {
+      "ms": 58266,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 360.953125
+    },
+    {
+      "ms": 58531,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 361.14453125
+    },
+    {
+      "ms": 58788,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 361.1015625
+    },
+    {
+      "ms": 59050,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 360.8984375
+    },
+    {
+      "ms": 59307,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 357.31640625
+    },
+    {
+      "ms": 59564,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 356.515625
+    },
+    {
+      "ms": 59822,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 355.6328125
+    },
+    {
+      "ms": 60090,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 348.046875
+    },
+    {
+      "ms": 60346,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 347.92578125
+    },
+    {
+      "ms": 60602,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 347.9326171875
+    },
+    {
+      "ms": 60859,
+      "phase": "2:surprise-review.mp4",
+      "pssMiB": 300.5927734375
+    },
+    {
+      "ms": 61118,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 333.4365234375
+    },
+    {
+      "ms": 61377,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 357.3349609375
+    },
+    {
+      "ms": 61633,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 357.7060546875
+    },
+    {
+      "ms": 61891,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 358.2138671875
+    },
+    {
+      "ms": 62148,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 356.9912109375
+    },
+    {
+      "ms": 62403,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 357.3818359375
+    },
+    {
+      "ms": 62661,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 357.9365234375
+    },
+    {
+      "ms": 62926,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 358.2216796875
+    },
+    {
+      "ms": 63190,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 358.2177734375
+    },
+    {
+      "ms": 63449,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 358.5107421875
+    },
+    {
+      "ms": 63709,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 358.7373046875
+    },
+    {
+      "ms": 63971,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 353.4833984375
+    },
+    {
+      "ms": 64231,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 353.7255859375
+    },
+    {
+      "ms": 64490,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 354.0068359375
+    },
+    {
+      "ms": 64747,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 353.8662109375
+    },
+    {
+      "ms": 65006,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 353.5498046875
+    },
+    {
+      "ms": 65275,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 352.6552734375
+    },
+    {
+      "ms": 65533,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 352.6826171875
+    },
+    {
+      "ms": 65793,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 352.6943359375
+    },
+    {
+      "ms": 66051,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 352.5966796875
+    },
+    {
+      "ms": 66307,
+      "phase": "2:think-glance-review.mp4",
+      "pssMiB": 290.5615234375
+    },
+    {
+      "ms": 66564,
+      "phase": "released",
+      "pssMiB": 290.5615234375
+    },
+    {
+      "ms": 66823,
+      "phase": "released",
+      "pssMiB": 290.5615234375
+    },
+    {
+      "ms": 67081,
+      "phase": "released",
+      "pssMiB": 289.5263671875
+    },
+    {
+      "ms": 67338,
+      "phase": "released",
+      "pssMiB": 289.4208984375
+    },
+    {
+      "ms": 67596,
+      "phase": "released",
+      "pssMiB": 289.4208984375
+    },
+    {
+      "ms": 67868,
+      "phase": "released",
+      "pssMiB": 289.4208984375
+    }
+  ],
+  "baselinePssMiB": 163.14453125,
+  "absolutePeakPssMiB": 361.3671875,
+  "peakGrowthPssMiB": 198.22265625,
+  "peakLimitMiB": 30,
+  "peakGrowthPass": false,
+  "fpsTarget": 30,
+  "allClipsFpsPass": false,
+  "fatal": null,
+  "errors": []
+}

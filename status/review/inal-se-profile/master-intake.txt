@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "pass": false,
+  "checks": [
+    {
+      "name": "manifest",
+      "pass": false,
+      "error": "ENOENT: no such file or directory, lstat '/tmp/inal-se/assets-src/heroine-candidates/heroine-006/master/manifest.json'"
+    }
+  ]
+}
+FAIL

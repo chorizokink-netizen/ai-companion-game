@@ -1,0 +1,25 @@
+✔ valid injected future-heroine contract: all clips, audio, reviews, bounds, 2 profiles (267.763437ms)
+✔ old 720p, missing transition, reordered phrases, subtitle mismatch, unsafe tag fail closed (76.669054ms)
+✔ generated QA skeleton cannot pass or masquerade as an independent review/measurement (137.156295ms)
+✔ config identity and speaker cannot silently differ (60.79422ms)
+✔ declared per-file, startup and unlisted payload budgets (56.047597ms)
+✔ manifest lies about source size: ffprobe 720p rejected before decode (134.225724ms)
+✔ frozen frames and unexpected silent-state AAC track rejected (131.861812ms)
+✔ clip hash, missing audio, wrong embedded vs sidecar AAC rejected (180.962108ms)
+✔ zero PCM, clipped PCM and excessive A/V drift rejected (171.774312ms)
+✔ stale evidence, failed/missing manual lipsync and changed heard text cannot pass (336.692782ms)
+✔ memory over budget, missing process sample, wrong candidate hash, missing iPhone cannot pass (305.092569ms)
+✔ missing QA file and symlink payload fail; CLI returns a clear FAIL code (303.752359ms)
+✔ real existing full-HD fixture decodes using actual tools (no new media) (2300.822764ms)
+✔ current descriptor and exact signed dialogue/voice remain the published profile (118.29814ms)
+✔ active portrait is the sole route, unknown candidates never serve or enable (1.440581ms)
+✔ replacement descriptor validates shape but cannot activate by a query or environment (1.568854ms)
+✔ isolated non-mira ID goes through parent, iframe, manifest and signed dialogue; live selection stays untouched (710.616361ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4701.166386

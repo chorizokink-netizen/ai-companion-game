@@ -61,7 +61,9 @@ if(graded.length){
  assert.equal(graded.length,1);
  const mobile=(await readdir(video)).filter(path=>/^media-mobile-540-[a-f0-9]{16}$/.test(path));
  assert.equal(mobile.length,1);
- for(const [width,release] of [[540,mobile[0]],[720,graded[0]]]){
+ const small=(await readdir(video)).filter(path=>/^media-mobile-432-[a-f0-9]{16}$/.test(path));
+ assert.equal(small.length,ACTIVE_HEROINE.mode==='validated-master'?1:0);
+ for(const [width,release] of [...(small.length?[[432,small[0]]]:[]),[540,mobile[0]],[720,graded[0]]]){
   graphicsPackBytes[width]={};
   for(const id of portraits){
    const dir=join(video,release,'neural-packs','v4',id);

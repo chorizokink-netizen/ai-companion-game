@@ -1,0 +1,113 @@
+{
+  "sourceManifest": "status/review/heroine-006/30fps/phone-media.json",
+  "clips": [
+    {
+      "path": "status/review/inal-se-360/review-360/listen-review.mp4",
+      "bytes": 133657,
+      "sha256": "b53c87802fa4deae964aa09500378f84de9a99635b7373d223246a7bd066fb40",
+      "duration": 5.033333,
+      "width": 360,
+      "height": 640,
+      "fps": 30,
+      "fpsKind": "interpolated-24-to-30-not-native",
+      "sourceSha256": "7caf9a41364937b2b8eb98d0ad71c812066e559480b2afa30f79b299fe2eafd9",
+      "frames": 151
+    },
+    {
+      "path": "status/review/inal-se-360/review-360/speak-review.mp4",
+      "bytes": 127758,
+      "sha256": "8233666429627e27c045d9553eebf8252e9ea3f3e2554e9db24eec0d5b690a6a",
+      "duration": 5.033333,
+      "width": 360,
+      "height": 640,
+      "fps": 30,
+      "fpsKind": "interpolated-24-to-30-not-native",
+      "sourceSha256": "99c632395ee08ec68e7adebc4482b54ca9841a0b5e2d4150bf2536b356362bcd",
+      "frames": 151
+    },
+    {
+      "path": "status/review/inal-se-360/review-360/smile-laugh-review.mp4",
+      "bytes": 137771,
+      "sha256": "77cbf157050dadbd560b9ffd45c5b0b0a185cff5a65c45152be27d980d769d00",
+      "duration": 5.033333,
+      "width": 360,
+      "height": 640,
+      "fps": 30,
+      "fpsKind": "interpolated-24-to-30-not-native",
+      "sourceSha256": "f2d7d0cad96923f0a294ccf81a22821553c8591f89985ba749029874550f6a0b",
+      "frames": 151
+    },
+    {
+      "path": "status/review/inal-se-360/review-360/empathy-review.mp4",
+      "bytes": 136534,
+      "sha256": "066fe603617b35a235d73d142773db552d2b102edb994d8bb521da6b91b5617d",
+      "duration": 5.033333,
+      "width": 360,
+      "height": 640,
+      "fps": 30,
+      "fpsKind": "interpolated-24-to-30-not-native",
+      "sourceSha256": "299d03839993ef4e6a0801c45d3daf41ad5cc5956717056bf53ad898436037fe",
+      "frames": 151
+    },
+    {
+      "path": "status/review/inal-se-360/review-360/surprise-review.mp4",
+      "bytes": 122613,
+      "sha256": "13f7e837a1e18619f7677355aec4633639b0eef562870e2f8020872fa4aab309",
+      "duration": 5.033333,
+      "width": 360,
+      "height": 640,
+      "fps": 30,
+      "fpsKind": "interpolated-24-to-30-not-native",
+      "sourceSha256": "9d7e65a5afb5ffa45b1000c59dcd4e953b8af9bbdec2d4c2b89c909245d72811",
+      "frames": 151
+    },
+    {
+      "path": "status/review/inal-se-360/review-360/think-glance-review.mp4",
+      "bytes": 127809,
+      "sha256": "e89735736f88dfd0296edb4568646ed1815b566cab23ba1f3ceaec8f8acd027e",
+      "duration": 5.033333,
+      "width": 360,
+      "height": 640,
+      "fps": 30,
+      "fpsKind": "interpolated-24-to-30-not-native",
+      "sourceSha256": "40cbf71e68b452d913bcdf94363bb953504dc3daacbcf41d9b0787a7f889e2e3",
+      "frames": 151
+    },
+    {
+      "path": "status/review/inal-se-360/review-360/farewell-wave.mp4",
+      "bytes": 199881,
+      "sha256": "2a1a0080d26c4a24404696cc0fdc0ca0f6729040ca829be74b9f902fb67a608d",
+      "duration": 5.033333,
+      "width": 360,
+      "height": 640,
+      "fps": 30,
+      "fpsKind": "interpolated-24-to-30-not-native",
+      "sourceSha256": "c4abd3e6e830a0f08dd2a793a910e5471775a00cacdb6c32937fda8afa123192",
+      "frames": 151
+    },
+    {
+      "path": "status/review/inal-se-360/review-360/quiet-laugh.mp4",
+      "bytes": 150511,
+      "sha256": "d59b729cadab7e648cae076109ea4e6dae120f50cf346e150180bedf84e0d264",
+      "duration": 5.033333,
+      "width": 360,
+      "height": 640,
+      "fps": 30,
+      "fpsKind": "interpolated-24-to-30-not-native",
+      "sourceSha256": "a0c753238c503a28de8f7725e8674c5f972d30cb702891e0de592adb075ed1e3",
+      "frames": 151
+    },
+    {
+      "path": "status/review/inal-se-360/review-360/touched.mp4",
+      "bytes": 139199,
+      "sha256": "e6169b3b870be4859ab1d2f04d7aaee52f84655ae1dce832cdc12094c5a61b9e",
+      "duration": 5.033333,
+      "width": 360,
+      "height": 640,
+      "fps": 30,
+      "fpsKind": "interpolated-24-to-30-not-native",
+      "sourceSha256": "6d4c4f5cd671c013b101019b2a34754c959aeeb62d6b10ea1df1ea32db95c6a1",
+      "frames": 151
+    }
+  ]
+}

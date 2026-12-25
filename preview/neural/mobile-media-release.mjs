@@ -27,10 +27,18 @@ export function videoDeviceScreen(host=globalThis.window){
   return local;
 }
 
-export function videoMediaReleases({compact,hd,sd,nav,screen,dpr,gradeOnly=false}){
+export function videoMediaReleases({native540=false,compact,hd,sd,se,phone360=false,nav,screen,dpr,gradeOnly=false}){
   const high=pathFor(hd,720)?{release:hd,variant:'mobile-720',grade:true}:null;
   const low=pathFor(sd,540)?{release:sd,variant:'mobile-540',grade:sd.graded===true}:null;
   const eligible=(...tiers)=>tiers.filter(tier=>tier&&(!gradeOnly||tier.grade));
+  // Validated replacements never request a 720p or master decoder.
+  if(native540){
+    const width=phone360?360:432;
+    const small=pathFor(se,width)?{release:se,variant:'mobile-'+width,grade:se.graded===true}:null;
+    // Conservative native decode: SE/unknown handset must never silently
+    // fall back to a bigger decoder. Desktop/modern iPhone may use 540.
+    return capableIPhoneScreen(nav,screen,dpr)?(low?[low]:[]):(small?[small]:[]);
+  }
   if (!compact) return gradeOnly?eligible(high,low):eligible(high);
   if (capableIPhoneScreen(nav,screen,dpr)) return eligible(high,low);
   return eligible(low);

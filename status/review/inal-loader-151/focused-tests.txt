@@ -1,0 +1,22 @@
+✔ iPhone 13 and 13 mini choose 720 with 540 fallback, also landscape (2.374442ms)
+✔ all SE configurations stay 540; unknown compact devices do too (0.457168ms)
+✔ desktop stays 720; malformed paths never become origins (0.357458ms)
+✔ same-origin Video frame uses the phone screen, not the WebKit iframe viewport (0.328334ms)
+✔ cross-origin parent never controls the chosen tier (0.229035ms)
+✔ automatic no-WebGL Video can prefer a graded 540 fallback on desktop, never ungraded (0.315074ms)
+✔ fetches only selected clip, releases previous decoder before fetch, poster out of frame (146.609217ms)
+✔ superseded fetch cannot attach stale URL; abort frees source and pending frame (3.37332ms)
+✔ rejects unexpected dimensions, never exposes or continues decoder (2.564258ms)
+✔ exact signed 540 review file accepted; wrong checksum rejected before object URL (38.856346ms)
+✔ candidate routing allows only 540 and no fallback to 720 even on desktop (0.660935ms)
+✔ switches with one decoder, unloads before revoking, and releases on abort (1.967891ms)
+✔ releases the media on ended before reporting completion (0.508986ms)
+✔ stale readiness and a failed replacement cannot reveal a removed clip (0.350007ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 333.561708

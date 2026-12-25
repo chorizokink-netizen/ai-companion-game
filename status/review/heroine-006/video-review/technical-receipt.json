@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "stage": "review-only",
+  "physicalDevice": false,
+  "fullHumanAVAttestation": false,
+  "method": "ffprobe stream/container metadata; ffmpeg full decode 72x128 framemd5 for nonidentity, not natural motion or lip-sync proof",
+  "signedAudio": {
+    "referenceSha256": "c3d91df25b066eb7e114293f3febad1efc2bfda748dbcfe93696a763a31e221e",
+    "referencePacketCount": 147,
+    "referenceDecodedSamples": 150528,
+    "referenceDecodedPcmSha256": "a45169b67b0dede89952f8a59ad67ef5d2a00c55c69bf02c7eaab9b645be41c8"
+  },
+  "clips": [
+    {
+      "file": "listen-review.mp4",
+      "bytes": 7072229,
+      "sha256": "bf2460053f69c97a282801e47c21b1575301e83d42d569dfadec3ac3aa6727bd",
+      "video": {
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "pixelFormat": "yuv420p",
+        "sampleAspectRatio": "1:1",
+        "fps": "24/1",
+        "rFrameRate": "24/1",
+        "durationSeconds": 5.041667,
+        "decodedFrameCount": 121,
+        "uniqueFramesAt72x128": 121
+      },
+      "audioTracks": 0,
+      "audio": [],
+      "containerDurationSeconds": 5.041667,
+      "meetsReviewDimensionsDuration": true,
+      "hasNonidenticalFrames": true
+    },
+    {
+      "file": "speak-review.mp4",
+      "bytes": 6059637,
+      "sha256": "cb8987c12a2a8ca3020d9c9a043e229301edcb7bc8616c829a1c134fb7f43ed9",
+      "video": {
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "pixelFormat": "yuv420p",
+        "sampleAspectRatio": null,
+        "fps": "24/1",
+        "rFrameRate": "24/1",
+        "durationSeconds": 5.041667,
+        "decodedFrameCount": 121,
+        "uniqueFramesAt72x128": 121
+      },
+      "audioTracks": 1,
+      "audio": [
+        {
+          "codec": "aac",
+          "sampleRate": "48000",
+          "channels": 1,
+          "durationSeconds": 3.12,
+          "decodedSamples": 150528,
+          "decodedPcmSha256": "a45169b67b0dede89952f8a59ad67ef5d2a00c55c69bf02c7eaab9b645be41c8",
+          "packetCount": 147
+        }
+      ],
+      "containerDurationSeconds": 5.041667,
+      "meetsReviewDimensionsDuration": true,
+      "hasNonidenticalFrames": true,
+      "signedAudioComparison": {
+        "exactPacketHashSequence": true,
+        "exactDecodedPCM": true,
+        "referenceSequenceIsPrefix": true
+      }
+    },
+    {
+      "file": "smile-laugh-review.mp4",
+      "bytes": 5903811,
+      "sha256": "74d01af4d9a2c507bec610705bd04a5d4edd45b2a5d24d4508b0c7ea161b84cc",
+      "video": {
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "pixelFormat": "yuv420p",
+        "sampleAspectRatio": "1:1",
+        "fps": "24/1",
+        "rFrameRate": "24/1",
+        "durationSeconds": 5.041667,
+        "decodedFrameCount": 121,
+        "uniqueFramesAt72x128": 121
+      },
+      "audioTracks": 0,
+      "audio": [],
+      "containerDurationSeconds": 5.041667,
+      "meetsReviewDimensionsDuration": true,
+      "hasNonidenticalFrames": true
+    },
+    {
+      "file": "empathy-review.mp4",
+      "bytes": 6363791,
+      "sha256": "a66afe5c680ff8722c17d615804eb6bef67bca6fc004bdc553a72c71348a77dc",
+      "video": {
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "pixelFormat": "yuv420p",
+        "sampleAspectRatio": "1:1",
+        "fps": "24/1",
+        "rFrameRate": "24/1",
+        "durationSeconds": 5.041667,
+        "decodedFrameCount": 121,
+        "uniqueFramesAt72x128": 121
+      },
+      "audioTracks": 0,
+      "audio": [],
+      "containerDurationSeconds": 5.041667,
+      "meetsReviewDimensionsDuration": true,
+      "hasNonidenticalFrames": true
+    },
+    {
+      "file": "surprise-review.mp4",
+      "bytes": 6316272,
+      "sha256": "9710ab7397c1d67dd3e0db0bb60cb062167168d6bc1a3e6b89f34fb86a7d052c",
+      "video": {
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "pixelFormat": "yuv420p",
+        "sampleAspectRatio": "1:1",
+        "fps": "24/1",
+        "rFrameRate": "24/1",
+        "durationSeconds": 5.041667,
+        "decodedFrameCount": 121,
+        "uniqueFramesAt72x128": 121
+      },
+      "audioTracks": 0,
+      "audio": [],
+      "containerDurationSeconds": 5.041667,
+      "meetsReviewDimensionsDuration": true,
+      "hasNonidenticalFrames": true
+    },
+    {
+      "file": "think-glance-review.mp4",
+      "bytes": 5369420,
+      "sha256": "ffcd3d322e7df139b5952faff1028de89a57ed3af4f4ea2c4b88416416f6db2c",
+      "video": {
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "pixelFormat": "yuv420p",
+        "sampleAspectRatio": "1:1",
+        "fps": "24/1",
+        "rFrameRate": "24/1",
+        "durationSeconds": 5.041667,
+        "decodedFrameCount": 121,
+        "uniqueFramesAt72x128": 121
+      },
+      "audioTracks": 0,
+      "audio": [],
+      "containerDurationSeconds": 5.041667,
+      "meetsReviewDimensionsDuration": true,
+      "hasNonidenticalFrames": true
+    }
+  ]
+}

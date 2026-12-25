@@ -16,3 +16,9 @@
 :root:not([data-video-mode="game"]) .row:has(> #game-rockets) { display:none; }
 :root[data-video-mode="game"] #poster { object-position:center 42%; }
 :root[data-video-mode="game"] #call[data-call-light="night"][data-screen="incoming"] #poster { filter:brightness(.86); }
+
+/* Validated candidates: native compositor only; hide the poster completely
+   while the one video is presenting. No video layer blending or filters. */
+#call[data-native540=true] .film{opacity:1;filter:none;animation:none;transition:none}
+#call[data-native540=true] #poster:not([hidden]){z-index:3;pointer-events:none}
+#call[data-native540=true] #poster[hidden]{display:none!important}

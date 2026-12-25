@@ -1,0 +1,57 @@
+{
+  "profile": "heroine-006-phone-first",
+  "source1080pRequired": false,
+  "pass": false,
+  "checks": [
+    {
+      "name": "540p and 360p verified phone source",
+      "pass": true,
+      "detail": {
+        "count": 18,
+        "source1080pRequired": false,
+        "signedAACBytes": 22210
+      }
+    },
+    {
+      "name": "seMuted",
+      "pass": false,
+      "detail": {
+        "growthBytes": 32432128,
+        "memoryPass": false,
+        "fpsPass": true,
+        "pass": false
+      }
+    },
+    {
+      "name": "seAAC",
+      "pass": false,
+      "detail": {
+        "growthBytes": 33864704,
+        "memoryPass": false,
+        "fpsPass": true,
+        "pass": false
+      }
+    },
+    {
+      "name": "seMixed",
+      "pass": false,
+      "detail": {
+        "growthBytes": 44241920,
+        "memoryPass": false,
+        "fpsPass": true,
+        "pass": false
+      }
+    },
+    {
+      "name": "iphone13",
+      "pass": true,
+      "detail": {
+        "growthBytes": 79596544,
+        "memoryPass": true,
+        "fpsPass": true,
+        "pass": true
+      }
+    }
+  ]
+}
+FAIL

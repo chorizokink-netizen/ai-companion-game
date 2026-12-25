@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "candidateId": "heroine-006",
+  "displayName": null,
+  "ownerSelection": {
+    "date": "2026-12-25",
+    "option": 6,
+    "source": "Fifth casting, sheet 5–8, top right"
+  },
+  "releaseStatus": "phone-first-review-memory-gate-pending",
+  "activationAllowed": false,
+  "fallbackPortraitId": "mira-2",
+  "reference": "reference/portrait.png",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920,
+    "generatedWidth": 941,
+    "generatedHeight": 1672,
+    "deliveryTransform": "single Lanczos resize"
+  },
+  "plannedActiveDescriptor": {
+    "id": "heroine-006",
+    "mode": "validated-phone",
+    "assetRoot": "assets-src/heroine-candidates/heroine-006",
+    "manifest": "phone/manifest.json",
+    "speech": {
+      "dialogue": "signed-uk",
+      "subtitles": "phrase.text"
+    },
+    "voice": {
+      "model": "uk_UA-ukrainian_tts-medium",
+      "speaker": "lada",
+      "speakerId": 0,
+      "runtime": "ort-wasm-simd-threaded"
+    },
+    "mouthRegion": [
+      82,
+      140,
+      35,
+      16
+    ],
+    "runtime": {
+      "width": 540,
+      "height": 960,
+      "assetLayout": "validated-phone",
+      "selfies": true
+    },
+    "phoneIntake": "status/review/inal-se-360/intake.json"
+  },
+  "mouthRegionStatus": "provisional estimate from reference at 180x320; verify on actual clips",
+  "requiredBeforeActivation": [
+    "phone-first 540×960 H.264 silent clips and 360×640 SE derivatives",
+    "exact signed Ukrainian dialogue and truthful separate audio, no fabricated lip-sync",
+    "independent playback, actual SE <=30 MB PSS, iPhone 13 30 distinct presented FPS",
+    "phone intake PASS and exact green release CI"
+  ],
+  "visemes": {
+    "viseme-01": "MBP: sealed lips",
+    "viseme-02": "A: open jaw",
+    "viseme-03": "E/И: horizontally spread",
+    "viseme-04": "I: narrower spread",
+    "viseme-05": "O: round opening",
+    "viseme-06": "U: narrow protruding rounded lips",
+    "viseme-07": "FV: lower lip contacts upper incisors",
+    "viseme-08": "S/Z/TS: teeth near closed"
+  },
+  "referenceFrames": "reference/frames",
+  "referenceManifest": "reference/frame-manifest.json",
+  "referenceFrameResolution": {
+    "width": 617,
+    "height": 617,
+    "generatedSheetWidth": 1254,
+    "generatedSheetHeight": 1254,
+    "deliveryTransform": "native tile crop with no upscaling"
+  },
+  "reviewSheet": "status/review/heroine-006/expressions.webp",
+  "videoReview": {
+    "path": "status/review/heroine-006/video-review/",
+    "clipCount": 6,
+    "nativeVideoWidth": 1080,
+    "nativeVideoHeight": 1920,
+    "fps": 24,
+    "releaseIntakeReady": false
+  },
+  "phoneReleaseProfile": {
+    "ownerDecision": "2026-12-25 13:44 UTC",
+    "master1080Required": false,
+    "source": "status/review/heroine-006/30fps/phone-media.json",
+    "seWidth": 360,
+    "seHeight": 640,
+    "iphone13Width": 540,
+    "iphone13Height": 960,
+    "fps": 30,
+    "peakGrowthBytes": 30000000,
+    "aac": "signed sidecar media element",
+    "validation": "scripts/validate-heroine-phone.mjs",
+    "activationAllowed": false
+  }
+}

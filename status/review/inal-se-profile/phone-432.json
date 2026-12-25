@@ -1,0 +1,70 @@
+{
+  "clips": [
+    {
+      "path": "status/review/inal-se-profile/review-432/empathy-review.mp4",
+      "bytes": 184107,
+      "sha256": "766a66a0a4f6343ebd003f584f5f16e83d91bb89c88ca444ec67ac80dd6eea95",
+      "duration": 5.041667,
+      "width": 432,
+      "height": 768,
+      "fps": 24,
+      "sourceSha256": "2a0d9dcc8ee9fd97dab1310b18e678bffcd48ffd3a079dbc22b3bb0a03839169",
+      "frames": 121
+    },
+    {
+      "path": "status/review/inal-se-profile/review-432/listen-review.mp4",
+      "bytes": 180487,
+      "sha256": "1b9501d3762a16cfc80272949cf3c529dab6d439b818998d6758bab56bd1b436",
+      "duration": 5.041667,
+      "width": 432,
+      "height": 768,
+      "fps": 24,
+      "sourceSha256": "4c5d18e8545f8a3ad5eb8575559b3984303327177ba0d9d95cf751b2b29c70d4",
+      "frames": 121
+    },
+    {
+      "path": "status/review/inal-se-profile/review-432/smile-laugh-review.mp4",
+      "bytes": 182621,
+      "sha256": "9c7b919f0b2ee9d6d76b57cf6466c8e84b6bd7b053ad2def93a78e09eda5e3f3",
+      "duration": 5.041667,
+      "width": 432,
+      "height": 768,
+      "fps": 24,
+      "sourceSha256": "6fba5bcaebe53ecb93368721b50fdf9a5b417f967cff473f083b1003310a6e1e",
+      "frames": 121
+    },
+    {
+      "path": "status/review/inal-se-profile/review-432/speak-review.mp4",
+      "bytes": 170908,
+      "sha256": "a78e85282347e88b1ec46ab8b0a3fbb3074c7840185cc5ef2b6504ffb8f34598",
+      "duration": 5.041667,
+      "width": 432,
+      "height": 768,
+      "fps": 24,
+      "sourceSha256": "6e7ffff9912ceb8ed0c56be89e8148ce292753ad87c2ce8a322c55b0ea40ba6c",
+      "frames": 121
+    },
+    {
+      "path": "status/review/inal-se-profile/review-432/surprise-review.mp4",
+      "bytes": 161565,
+      "sha256": "f921b8bf0f514350b54085025c2db66389d6e08bb7ae8233d0e2ef5bc1099061",
+      "duration": 5.041667,
+      "width": 432,
+      "height": 768,
+      "fps": 24,
+      "sourceSha256": "3cac2e192ca6801736343a45b23520ed9bb719175cb0cd58d58d3691c2724b4f",
+      "frames": 121
+    },
+    {
+      "path": "status/review/inal-se-profile/review-432/think-glance-review.mp4",
+      "bytes": 170355,
+      "sha256": "d0e69b28978074761a5ab0f8ff9a7b0aaf27f3bf2dad86d477f51237e0478382",
+      "duration": 5.041667,
+      "width": 432,
+      "height": 768,
+      "fps": 24,
+      "sourceSha256": "692c6d5064569e72aad0f71b82ed7015b44738d1b5d1c554fe5c83d4a8322d8e",
+      "frames": 121
+    }
+  ]
+}

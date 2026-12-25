@@ -22,9 +22,9 @@ async function verify(file){
 // must still run #147 intake independently; this returns no activation flag.
 export function candidateVoiceDescriptor(visual,h=handoff){
  assert.equal(h.activationAllowed,false);assert.equal(h.candidateId,'heroine-006');
- assert.equal(visual.id,h.candidateId);assert.equal(visual.mode,'validated-master');
+ assert.equal(visual.id,h.candidateId);assert.ok(['validated-master','validated-phone'].includes(visual.mode));
  assert.equal(visual.assetRoot,'assets-src/heroine-candidates/heroine-006');
- assert.equal(visual.manifest,'master/manifest.json');
+ assert.equal(visual.manifest,visual.mode==='validated-phone'?'phone/manifest.json':'master/manifest.json');
  if(visual.voice) same(visual.voice,h.voice);
  if(visual.speech) for(const [key,value] of Object.entries(visual.speech)) assert.equal(value,h.speech[key]);
  return assertHeroineConfig({...visual,speech:{...h.speech},voice:{...h.voice}});

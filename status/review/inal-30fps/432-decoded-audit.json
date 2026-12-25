@@ -1,0 +1,65 @@
+[
+  {
+    "path": "status/review/inal-se-profile/review-432-30fps/listen-review.mp4",
+    "sha256": "f3bbe6f9d6b9d846e795881ea55d249b589cc2dda77c07a0bb73d42a2a77050f",
+    "decodedFrames": 151,
+    "uniqueRasterHashes": 151,
+    "adjacentDuplicateRaster": 0
+  },
+  {
+    "path": "status/review/inal-se-profile/review-432-30fps/speak-review.mp4",
+    "sha256": "cec71e6a87f4af0e0dce98a3a241bd622dcd6668037d5f2dae263266120ebc85",
+    "decodedFrames": 151,
+    "uniqueRasterHashes": 151,
+    "adjacentDuplicateRaster": 0
+  },
+  {
+    "path": "status/review/inal-se-profile/review-432-30fps/smile-laugh-review.mp4",
+    "sha256": "84971df4d3745e92a0b576c11fdc57ebde31c4ca38510fc09c1182572dd1210d",
+    "decodedFrames": 151,
+    "uniqueRasterHashes": 151,
+    "adjacentDuplicateRaster": 0
+  },
+  {
+    "path": "status/review/inal-se-profile/review-432-30fps/empathy-review.mp4",
+    "sha256": "9b9d1fe6bdecf80d5764ba133add4bfec4f56b6e55152508f83329f11b781312",
+    "decodedFrames": 151,
+    "uniqueRasterHashes": 149,
+    "adjacentDuplicateRaster": 2
+  },
+  {
+    "path": "status/review/inal-se-profile/review-432-30fps/surprise-review.mp4",
+    "sha256": "651ff8e0a20b95da9e2b3970a91d63ff5f4d074f07c54a01f08102a593920bbd",
+    "decodedFrames": 151,
+    "uniqueRasterHashes": 151,
+    "adjacentDuplicateRaster": 0
+  },
+  {
+    "path": "status/review/inal-se-profile/review-432-30fps/think-glance-review.mp4",
+    "sha256": "e4303ab30bde5bcac55925393f3b0647f09850167aacf1e22929218d3f1256a6",
+    "decodedFrames": 151,
+    "uniqueRasterHashes": 151,
+    "adjacentDuplicateRaster": 0
+  },
+  {
+    "path": "status/review/inal-se-profile/review-432-30fps/farewell-wave.mp4",
+    "sha256": "bb3370977096efdbd6b23b2a66d41a238e8ad5522bbe5b4c918a0593b3e23878",
+    "decodedFrames": 151,
+    "uniqueRasterHashes": 151,
+    "adjacentDuplicateRaster": 0
+  },
+  {
+    "path": "status/review/inal-se-profile/review-432-30fps/quiet-laugh.mp4",
+    "sha256": "66169371370e460a4b1b515e4d79be35a4463a0a720ef8aa7d585b29f4c70d3d",
+    "decodedFrames": 151,
+    "uniqueRasterHashes": 151,
+    "adjacentDuplicateRaster": 0
+  },
+  {
+    "path": "status/review/inal-se-profile/review-432-30fps/touched.mp4",
+    "sha256": "92e5be92b98382575311d29554f2821f5b36f022fb4daa3f06903da2dcbe9ed7",
+    "decodedFrames": 151,
+    "uniqueRasterHashes": 151,
+    "adjacentDuplicateRaster": 0
+  }
+]

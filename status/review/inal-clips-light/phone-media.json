@@ -1,0 +1,321 @@
+{
+  "sourceCommit": "a610aabd570210a1c04843252ecd535b1de34e7b",
+  "phoneMedia": {
+    "clips": [
+      {
+        "path": "status/review/heroine-006/video-review/clips/empathy-review.mp4",
+        "bytes": 527640,
+        "sha256": "2a0d9dcc8ee9fd97dab1310b18e678bffcd48ffd3a079dbc22b3bb0a03839169",
+        "codec": "h264",
+        "width": 540,
+        "height": 960,
+        "fps": 24,
+        "videoBitrate": 833530,
+        "audioTracks": 0,
+        "duration": 5.041667,
+        "frames": 121,
+        "sourceSha256": "a66afe5c680ff8722c17d615804eb6bef67bca6fc004bdc553a72c71348a77dc",
+        "sourceBytes": 6363791
+      },
+      {
+        "path": "status/review/heroine-006/video-review/clips/listen-review.mp4",
+        "bytes": 508216,
+        "sha256": "4c5d18e8545f8a3ad5eb8575559b3984303327177ba0d9d95cf751b2b29c70d4",
+        "codec": "h264",
+        "width": 540,
+        "height": 960,
+        "fps": 24,
+        "videoBitrate": 802734,
+        "audioTracks": 0,
+        "duration": 5.041667,
+        "frames": 121,
+        "sourceSha256": "bf2460053f69c97a282801e47c21b1575301e83d42d569dfadec3ac3aa6727bd",
+        "sourceBytes": 7072229
+      },
+      {
+        "path": "status/review/heroine-006/video-review/clips/smile-laugh-review.mp4",
+        "bytes": 530398,
+        "sha256": "6fba5bcaebe53ecb93368721b50fdf9a5b417f967cff473f083b1003310a6e1e",
+        "codec": "h264",
+        "width": 540,
+        "height": 960,
+        "fps": 24,
+        "videoBitrate": 837932,
+        "audioTracks": 0,
+        "duration": 5.041667,
+        "frames": 121,
+        "sourceSha256": "74d01af4d9a2c507bec610705bd04a5d4edd45b2a5d24d4508b0c7ea161b84cc",
+        "sourceBytes": 5903811
+      },
+      {
+        "path": "status/review/heroine-006/video-review/clips/speak-review.mp4",
+        "bytes": 511163,
+        "sha256": "6e7ffff9912ceb8ed0c56be89e8148ce292753ad87c2ce8a322c55b0ea40ba6c",
+        "codec": "h264",
+        "width": 540,
+        "height": 960,
+        "fps": 24,
+        "videoBitrate": 807412,
+        "audioTracks": 0,
+        "duration": 5.041667,
+        "frames": 121,
+        "sourceSha256": "cb8987c12a2a8ca3020d9c9a043e229301edcb7bc8616c829a1c134fb7f43ed9",
+        "sourceBytes": 6059637
+      },
+      {
+        "path": "status/review/heroine-006/video-review/clips/surprise-review.mp4",
+        "bytes": 531402,
+        "sha256": "3cac2e192ca6801736343a45b23520ed9bb719175cb0cd58d58d3691c2724b4f",
+        "codec": "h264",
+        "width": 540,
+        "height": 960,
+        "fps": 24,
+        "videoBitrate": 839500,
+        "audioTracks": 0,
+        "duration": 5.041667,
+        "frames": 121,
+        "sourceSha256": "9710ab7397c1d67dd3e0db0bb60cb062167168d6bc1a3e6b89f34fb86a7d052c",
+        "sourceBytes": 6316272
+      },
+      {
+        "path": "status/review/heroine-006/video-review/clips/think-glance-review.mp4",
+        "bytes": 528655,
+        "sha256": "692c6d5064569e72aad0f71b82ed7015b44738d1b5d1c554fe5c83d4a8322d8e",
+        "codec": "h264",
+        "width": 540,
+        "height": 960,
+        "fps": 24,
+        "videoBitrate": 835179,
+        "audioTracks": 0,
+        "duration": 5.041667,
+        "frames": 121,
+        "sourceSha256": "ffcd3d322e7df139b5952faff1028de89a57ed3af4f4ea2c4b88416416f6db2c",
+        "sourceBytes": 5369420
+      }
+    ],
+    "posters": [
+      {
+        "path": "status/review/heroine-006/video-review/clips/empathy-review.jpg",
+        "bytes": 101734,
+        "sha256": "781e37633abf8b53cbe8a431d0ad2c084494878e9da156cfb8773a1cfa645564",
+        "width": 540,
+        "height": 960,
+        "sourceVideo": "status/review/heroine-006/video-review/clips/empathy-review.mp4"
+      },
+      {
+        "path": "status/review/heroine-006/video-review/clips/listen-review.jpg",
+        "bytes": 102007,
+        "sha256": "be43569abb24ed2563e6f922c8dd25f67a48ce049930f411262a7824e2cf589a",
+        "width": 540,
+        "height": 960,
+        "sourceVideo": "status/review/heroine-006/video-review/clips/listen-review.mp4"
+      },
+      {
+        "path": "status/review/heroine-006/video-review/clips/smile-laugh-review.jpg",
+        "bytes": 90446,
+        "sha256": "9c1bff103ba42ce17ca88d27583eb9bfff0f50bac95e66602f8805d54f032462",
+        "width": 540,
+        "height": 960,
+        "sourceVideo": "status/review/heroine-006/video-review/clips/smile-laugh-review.mp4"
+      },
+      {
+        "path": "status/review/heroine-006/video-review/clips/speak-review.jpg",
+        "bytes": 95945,
+        "sha256": "78b9a171ceb7e4b9cf7fe584bf5ecac44ecc00eb26fb55681bee69eeb9affe81",
+        "width": 540,
+        "height": 960,
+        "sourceVideo": "status/review/heroine-006/video-review/clips/speak-review.mp4"
+      },
+      {
+        "path": "status/review/heroine-006/video-review/clips/surprise-review.jpg",
+        "bytes": 105087,
+        "sha256": "c727aab16313c328e2b0960b76edb1361709e8a7b3152599f73346821d29c67a",
+        "width": 540,
+        "height": 960,
+        "sourceVideo": "status/review/heroine-006/video-review/clips/surprise-review.mp4"
+      },
+      {
+        "path": "status/review/heroine-006/video-review/clips/think-glance-review.jpg",
+        "bytes": 97878,
+        "sha256": "854f9cd4137ebfaccb93468058d83b49768b542e6ae0830423bcd63c8a6e516a",
+        "width": 540,
+        "height": 960,
+        "sourceVideo": "status/review/heroine-006/video-review/clips/think-glance-review.mp4"
+      }
+    ],
+    "expressions": [
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/blink-recovery.jpg",
+        "bytes": 106329,
+        "sha256": "cd92393a321d8da0454c787a4ae2e5c60f1a62214b332c63d02c7baec992fd67",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/blink-recovery.png",
+        "sourceSha256": "4443c075d3448ce3e10a91a27468cff4673b045a8f4e5ed9d1c6afbfaeb8a645"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/blink.jpg",
+        "bytes": 105010,
+        "sha256": "de005132c332443cc59f905c7a0b94d2556b9253f0736d14341d2f85348c40d5",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/blink.png",
+        "sourceSha256": "ed1440eceb7d55358caaacaa5265626c928a7a03244b070d39e277a30f72368a"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/empathy.jpg",
+        "bytes": 104025,
+        "sha256": "01db95b6cd63970d2a9ac1564626a5b99d2761c27e94bd23a10af4ca6d4ff369",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/empathy.png",
+        "sourceSha256": "c951c5148cde99c5da4d260712ae7fb883fd6d53121751851139489ef536afac"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/laugh.jpg",
+        "bytes": 104957,
+        "sha256": "3f33a8f7246264a4f89b26bc30335617ce35437b75b02e85887d4ca79776591a",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/laugh.png",
+        "sourceSha256": "6fa791620379fc4fa770867f991dbbda5a1776d7fa992d8c48bcebc728e18213"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/neutral.jpg",
+        "bytes": 104817,
+        "sha256": "5c771f889fb7212a9d6359f1a149ea97e3ed44239dc2d13c328c81c14ebd1686",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/neutral.png",
+        "sourceSha256": "5ec1f8a3bb6ae4efb9bc186d718010c0038ceaa9f49edb953b72b2490ac941d0"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/side-glance.jpg",
+        "bytes": 105958,
+        "sha256": "1dc2558c70b79802739b447d08b23804c909272471ace328990ed5757b1444c9",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/side-glance.png",
+        "sourceSha256": "adebb699d0e9cda9f861164b9793a4e4f9f1b1cdd52710e028a9467247a26400"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/smile.jpg",
+        "bytes": 105210,
+        "sha256": "a327be7ff4a3bb3eaf010419ec6ce48bff71151bcfa967a8e1ded00adaee95c7",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/smile.png",
+        "sourceSha256": "bd6307c7653d99760bc5b3cabc5f64c37852bd5b1283c0b52b5b4a246b455964"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/surprise.jpg",
+        "bytes": 106081,
+        "sha256": "0bac0ae8ca0ea61f363f9ca384c7d40ecc689b1ace7b6f96a6934b5f6928bc21",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/surprise.png",
+        "sourceSha256": "d730af77848c79ae4a8f16c4c9fc94ce37dd38a0a2fb9579e9014b96e57cc497"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-01.jpg",
+        "bytes": 107706,
+        "sha256": "3b29c1a941703a3c6f08a9d6f5ef1d1466b59127ed0d7acb0637a7326b5dc242",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-01.png",
+        "sourceSha256": "f6e476f696b63d0fb925a707527a46da5efe685699ea1b4035020028d83f9888"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-02.jpg",
+        "bytes": 107064,
+        "sha256": "8e9fabac6cd595156f476e94b233f4e27027547ddcc72edba58f67c90d33c3ec",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-02.png",
+        "sourceSha256": "13b43b19597450330a87ff1798ec622f6851f414572d341adee8b63ee5ac71ef"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-03.jpg",
+        "bytes": 107543,
+        "sha256": "38063ac7fa2fe38720f8d94406b04920df3c14a5c3f62202134669e3bd12685c",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-03.png",
+        "sourceSha256": "5eb7a90d4b8920cdd007fa192fe39d663f2763e2daf7f2f76521aa6f79dfba54"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-04.jpg",
+        "bytes": 106575,
+        "sha256": "f5a2e9ec8088a8887d7499295ce2114dd99560901926ae3535bc167b65d6b2ad",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-04.png",
+        "sourceSha256": "50ed71d8a0896e18b67f4fa5c835f4661c2ab2169698d900ff0ed818364d8eae"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-05.jpg",
+        "bytes": 103821,
+        "sha256": "24b736c8a895afecc2f1992b1e429c6c7e4b73316fa1625ba8deb44be38a28be",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-05.png",
+        "sourceSha256": "ce2b95e9a4aceda263563c70c2d46bc071ec1d7761694acdc4e6b0ba954c7b89"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-06.jpg",
+        "bytes": 102594,
+        "sha256": "b4a1384f0882bf21edd261ebdc9e9af5717edb1abdc3ea5f713ea5a40dbf6aac",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-06.png",
+        "sourceSha256": "808602af0ddffed67cc88786588aa51a82b8ce172105631631ca8378a0a14e61"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-07.jpg",
+        "bytes": 102795,
+        "sha256": "f5f348a0b65e8c4e497f93a01bdcbd4bc6ba756d578675566f815f5f54cffb2a",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-07.png",
+        "sourceSha256": "6d590afb142d88e507e3ad2b65a36fa56ca4295f92a1eca60e0c71816cdafb91"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-08.jpg",
+        "bytes": 102269,
+        "sha256": "454d7375c79e85403c7811c3a5d9c3540e90705c34a69e10be10c8d75f044345",
+        "width": 540,
+        "height": 540,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-08.png",
+        "sourceSha256": "54bd587259f95077d2dfcca6a4512b65d29009f03fe8f88596af7a363de34642"
+      },
+      {
+        "path": "assets-src/heroine-candidates/heroine-006/reference/portrait.jpg",
+        "bytes": 208193,
+        "sha256": "deefef5f3d49821e124f289a621be3074f6804012fd515ecb85647db6402632f",
+        "width": 540,
+        "height": 960,
+        "source": "assets-src/heroine-candidates/heroine-006/reference/portrait.png",
+        "sourceSha256": "75d222b7f61442254a695562bf789546fc8f0cf11da89c00c771fbad49819e27"
+      }
+    ],
+    "voice": {
+      "path": "status/review/heroine-006/video-review/clips/speak-review.m4a",
+      "bytes": 22210,
+      "sha256": "3c048af41b52b67fd094ed28edc25726d44a22097100e876bb9fc842dd9b87e2",
+      "codec": "aac",
+      "packets": 147,
+      "packetHashesIdentical": true,
+      "duration": 3.12,
+      "source": "speak-review.mp4 signed intro-day stream; copy, no re-encode"
+    },
+    "totalBytes": 5643728
+  },
+  "verification": {
+    "all6FullDecode": true,
+    "noFrameInterpolation": true,
+    "noSkinRetouch": true,
+    "originalReferencePngsUnchanged": true,
+    "excludedFromPhoneBudget": "original PNG source references and historical review evidence, retained as archival authoring assets, not to load",
+    "releaseIntakeReady": false
+  }
+}

@@ -35,7 +35,7 @@ export const heroineVoiceFiles=Object.freeze([ACTIVE_HEROINE.voice.model+'-q8.on
 // replacement fails closed, instead of falling back to somebody else's face.
 const relativePath=value=>typeof value==='string'&&value.length<=240&&/^[a-zA-Z0-9_{}./-]+$/u.test(value)&&!value.startsWith('/')&&!value.split('/').some(part=>!part||part==='.'||part==='..');
 export function assertHeroineConfig(config){
-  if(!config||!isHeroineId(config.id)||!['legacy','validated-master'].includes(config.mode))throw Error('Invalid active heroine id/mode');
+  if(!config||!isHeroineId(config.id)||!['legacy','validated-master','validated-phone'].includes(config.mode))throw Error('Invalid active heroine id/mode');
   if(!relativePath(config.assetRoot)||!relativePath(config.manifest)||!config.assetRoot.startsWith('assets-src/'))throw Error('Invalid heroine asset path');
   if(config.speech?.dialogue!=='signed-uk'||config.speech?.subtitles!=='phrase.text'||!Number.isInteger(config.speech.recordedGoal)||config.speech.recordedGoal<53)throw Error('Unsupported heroine dialogue/subtitle profile');
   // The shipped Ukrainian model is the explicit approved fallback; a
@@ -48,6 +48,8 @@ export function assertHeroineConfig(config){
   if(config.mode==='legacy'){
     if(!ARCHIVED_FEMALE_IDS.includes(config.id)||config.runtime.assetLayout!=='legacy'||config.runtime.width!==720||config.runtime.height!==1280||
       ![1,2,4].every(n=>relativePath(config.packs?.[n]))||!relativePath(config.speech.audit)||!relativePath(config.speech.manifest))throw Error('Invalid legacy heroine layout');
+  }else if(config.mode==='validated-phone'){
+    if(config.id!=='heroine-006'||config.runtime.assetLayout!=='validated-phone'||config.runtime.width!==540||config.runtime.height!==960||!relativePath(config.phoneIntake))throw Error('Invalid owner-authorized phone layout');
   }else if(config.runtime.assetLayout!=='validated-master'||config.runtime.width!==1080||config.runtime.height!==1920||
     !config.id.startsWith('heroine-')&&!/^mira-[4-9][0-9]*$|^mira-[1-9][0-9]+$/u.test(config.id)||ARCHIVED_FEMALE_IDS.includes(config.id))throw Error('Invalid validated heroine layout');
   return config;

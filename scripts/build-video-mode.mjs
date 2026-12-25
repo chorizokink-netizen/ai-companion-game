@@ -41,12 +41,19 @@ const media=(...args)=>exec('ffmpeg',['-hide_banner','-loglevel','error','-y','-
 const paintedStates={listen:'listen',think:'think',smile:'smile',empathy:'empathy',greet:'hello',farewell:'goodbye'};
 const leonidFaces=new Set(['mira-1','marko-1']);
 const existingMedia=process.env.NEURAL_PREVIEW_REUSE_MEDIA;
-let speechV3,mobile540,mobile720;
+let speechV3,mobile432=null,mobile540,mobile720;
+if(ACTIVE_HEROINE.mode==='validated-phone'){
+ const {validatePhoneIntake}=await import('./validate-heroine-phone.mjs');
+ const {readFile}=await import('node:fs/promises');
+ const gate=await validatePhoneIntake(JSON.parse(await readFile(ACTIVE_HEROINE.phoneIntake,'utf8')));
+ if(!gate.pass)throw Error('Heroine phone intake failed; activation blocked');
+ throw Error('Phone motion intake passed; signed dialogue/runtime staging still required');
+}
 if(ACTIVE_HEROINE.mode==='validated-master'){
  if(existingMedia)throw Error('Legacy media reuse is forbidden for a replacement heroine');
  const {stageValidatedHeroine}=await import('./stage-heroine-release.mjs');
  const staged=await stageValidatedHeroine(output);
- ({speechV3,mobile540,mobile720}=staged);shell.push(staged.poster);
+ ({speechV3,mobile432,mobile540,mobile720}=staged);shell.push(staged.poster);
 }else{
  if(ACTIVE_HEROINE.mode!=='legacy')throw Error('Unknown heroine release mode');
 if(existingMedia){
@@ -151,7 +158,7 @@ const dialogueRuntimePlugin={name:'configured-dialogue-runtime',setup(builder){
  });
 }};
 await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',charset:'utf8',minify:true,plugins:[companionCorpusPlugin,dialogueRuntimePlugin],
-  define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540),'__MOBILE_720_RELEASE__':JSON.stringify(mobile720)},outfile:join(output,'preview.js')});
+  define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_432_RELEASE__':JSON.stringify(mobile432),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540),'__MOBILE_720_RELEASE__':JSON.stringify(mobile720)},outfile:join(output,'preview.js')});
 await buildVideoSelfies(output,ids);
 const hash=createHash('sha256');
 for(const name of shell)hash.update(await readFile(join(output,name)));

@@ -23,7 +23,7 @@ import {ACTIVE_HEROINE,heroineVoiceFiles} from './shared/heroine-config.mjs';
 import {heroineDialogueProfile} from './shared/heroine-dialogue-profile.mjs';
 import {isDisabledCompanionAsset} from './shared/companions.mjs';
 import {readCallVideoPrefs,callVideoPortrait,callVideoUrl,videoFaces} from './src/call-video-mode.js';
-import {neuralPortraitFor,readNeuralManifest} from './src/ai/neural-pack-v1.js';
+import {neuralPortraitFor,readNeuralManifest,isVerifiedSilentMotion} from './src/ai/neural-pack-v1.js';
 import words from './shared/heroine-signed-uk.json' with {type:'json'};
 import {embeddedGame} from './preview/neural/game-embed.js';
 import {previewDialogue} from './preview/neural/dialogue-v3.js';
@@ -36,8 +36,20 @@ for(const old of ['mira-1','mira-2','mira-3','marko-1']){
 }
 assert.equal(neuralPortraitFor('female','?portrait=heroine-unselected'),id);
 const clip=file=>({file,bytes:1024,sha256:'a'.repeat(64),durationMs:1200});
-const manifest={version:4,portraitId:id,actor:'mira',width:1080,height:1920,assets:Object.fromEntries(['listen','think','smile','empathy','greet','farewell'].map(n=>[n,clip(n+'.mp4')])),phrases:words.map((p,i)=>({...p,...clip('line-'+i+'.mp4'),audio:{bytes:1500,sha256:'b'.repeat(64)}}))};
-assert.equal(readNeuralManifest(manifest,id,'https://game.test/',4).width,1080);
+const manifest={version:4,portraitId:id,actor:'mira',width:1080,height:1920,assets:Object.fromEntries(['listen','think','smile','empathy','greet','farewell'].map(n=>[n,{...clip(n+'.mp4'),voiced:false}])),phrases:words.map((p,i)=>({...p,...clip('line-'+i+'.mp4'),audio:{bytes:1500,sha256:'b'.repeat(64)}}))};
+const parsed=readNeuralManifest(manifest,id,'https://game.test/',4);
+assert.equal(parsed.width,1080);
+assert.deepEqual(['greet','smile','empathy','farewell','listen'].map(key=>isVerifiedSilentMotion(parsed.assets[key])),[true,true,true,true,true]);
+assert.equal(isVerifiedSilentMotion(parsed.phrases[0]),false);
+for(const variant of ['mobile-432','mobile-540']){
+ const width=variant==='mobile-432'?432:540;
+ const mobile=readNeuralManifest({...manifest,width,height:width*16/9},id,'https://game.test/',4,0,variant);
+ assert(['greet','smile','empathy','farewell','listen'].every(key=>isVerifiedSilentMotion(mobile.assets[key])));
+ assert(mobile.phrases.every(p=>p.audio?.sha256==='b'.repeat(64)&&p.audio.hash===p.audio.sha256));
+}
+for(const bad of [{voiced:true},{voiced:undefined},{audio:{bytes:2000,sha256:'c'.repeat(64)}}]){
+ assert.throws(()=>readNeuralManifest({...manifest,assets:{...manifest.assets,greet:{...manifest.assets.greet,...bad}}},id,'https://game.test/',4),/silent state/);
+}
 assert.throws(()=>readNeuralManifest({...manifest,width:720,height:1280},id,'https://game.test/',4));
 
 assert(isDisabledCompanionAsset('portraits/heroine-unselected.webp'));

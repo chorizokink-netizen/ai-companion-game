@@ -1,4 +1,4 @@
-import {knownPortraitIds} from '../shared/heroine-config.mjs';
+import {ACTIVE_HEROINE,knownPortraitIds} from '../shared/heroine-config.mjs';
 import http from 'node:http';
 import path from 'node:path';
 import {readFile,mkdir,readdir,writeFile} from 'node:fs/promises';
@@ -14,14 +14,14 @@ const live=!!process.env.VIDEO_MODE_URL;
 const mediaPaths=live?[]:await readdir(path.join(root,'video-mode')).catch(()=>[]);
 const grade=process.env.NEURAL_GRAPHICS_V1==='1'||mediaPaths.some(name=>/^media-mobile-720-[a-f0-9]{16}$/.test(name));
 const compact=process.env.NEURAL_MOBILE_540==='1'||(grade&&process.env.NEURAL_MOBILE_540!=='0')||mediaPaths.some(name=>/^media-mobile-540-[a-f0-9]{16}$/.test(name));
-const expectedPixels=device=>compact&&(!grade||device==='iPhone SE')?[540,960]:[720,1280];
+const expectedPixels=device=>ACTIVE_HEROINE.mode==='validated-master'?(device==='iPhone SE'?[432,768]:[540,960]):compact&&(!grade||device==='iPhone SE')?[540,960]:[720,1280];
 await mkdir(out,{recursive:true});
 const types={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpeg':'image/jpeg','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.glb':'model/gltf-binary','.mp4':'video/mp4','.m4a':'audio/mp4','.wav':'audio/wav','.wasm':'application/wasm','.onnx':'application/octet-stream','.webmanifest':'application/manifest+json'};
 let blockPacks=false;
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://127.0.0.1');
  if(!url.pathname.startsWith(prefix)){res.writeHead(404).end();return}
- if(blockPacks&&(url.pathname.startsWith(prefix+'video-mode/media-r5/')||/^media-mobile-(540|720)-/.test(url.pathname.slice((prefix+'video-mode/').length)))&&url.pathname.endsWith('/manifest.json')){setTimeout(()=>res.writeHead(503).end(),350);return;}
+ if(blockPacks&&(url.pathname.startsWith(prefix+'video-mode/media-r5/')||/^media-mobile-(432|540|720)-/.test(url.pathname.slice((prefix+'video-mode/').length)))&&url.pathname.endsWith('/manifest.json')){setTimeout(()=>res.writeHead(503).end(),350);return;}
  const name=url.pathname.slice(prefix.length)+(url.pathname.endsWith('/')?'index.html':'');
  try{const data=await readFile(path.join(root,name));res.writeHead(200,{'content-type':types[path.extname(name)]??'application/octet-stream'}).end(data);}
  catch{res.writeHead(404).end();}

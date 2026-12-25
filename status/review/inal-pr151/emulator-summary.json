@@ -1,0 +1,40 @@
+{
+  "browser": "Google Chrome for Testing headless-shell 140.0.7339.186",
+  "mode": "native H264 review playback, muted; independent isolated mobile browser profiles, 2 cycles 6 each, browser-tree PSS sampled about 250 ms, screenshot phase excluded",
+  "physicalDevice": false,
+  "candidateFullGame": false,
+  "profiles": {
+    "se": {
+      "profile": "iPhone SE",
+      "completePlays": 12,
+      "framesDecodedTotal": 1452,
+      "droppedReported": 1,
+      "fpsMedian": 23.980674587671906,
+      "fpsMin": 23.53033452292247,
+      "fpsMax": 24.122273574961493,
+      "baselinePssMiB": 163.14453125,
+      "peakPssMiB": 361.3671875,
+      "peakGrowthPssMiB": 198.22265625,
+      "sampleCount": 261,
+      "PssLimitMiB": 30,
+      "peakPass": false,
+      "fpsPass": false
+    },
+    "13": {
+      "profile": "iPhone 13",
+      "completePlays": 12,
+      "framesDecodedTotal": 1452,
+      "droppedReported": 2,
+      "fpsMedian": 24.041132562025602,
+      "fpsMin": 23.607641006472434,
+      "fpsMax": 24.242913998262583,
+      "baselinePssMiB": 164.0283203125,
+      "peakPssMiB": 372.5927734375,
+      "peakGrowthPssMiB": 208.564453125,
+      "sampleCount": 260,
+      "PssLimitMiB": 30,
+      "peakPass": false,
+      "fpsPass": false
+    }
+  }
+}
