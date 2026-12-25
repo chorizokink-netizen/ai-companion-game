@@ -1,0 +1,48 @@
+{
+  "result": "VOICE_HANDOFF_PASS",
+  "candidateId": "heroine-006",
+  "activationAllowed": false,
+  "reserve": "mira-2",
+  "voice": {
+    "model": "uk_UA-ukrainian_tts-medium",
+    "speaker": "lada",
+    "speakerId": 0,
+    "runtime": "ort-wasm-simd-threaded"
+  },
+  "recordings": 53,
+  "recordingBytes": 1117872,
+  "authoredTexts": 127,
+  "newScenarioTexts": 63,
+  "goalUnrecorded": 60,
+  "profile": "signed-uk",
+  "prospectiveDescriptor": {
+    "id": "heroine-006",
+    "mode": "validated-master",
+    "assetRoot": "assets-src/heroine-candidates/heroine-006",
+    "manifest": "master/manifest.json",
+    "speech": {
+      "dialogue": "signed-uk",
+      "subtitles": "phrase.text",
+      "recordedGoal": 113
+    },
+    "voice": {
+      "model": "uk_UA-ukrainian_tts-medium",
+      "speaker": "lada",
+      "speakerId": 0,
+      "runtime": "ort-wasm-simd-threaded"
+    },
+    "mouthRegion": [
+      82,
+      140,
+      35,
+      16
+    ],
+    "runtime": {
+      "width": 1080,
+      "height": 1920,
+      "assetLayout": "validated-master",
+      "selfies": true
+    },
+    "activationAllowed": false
+  }
+}
