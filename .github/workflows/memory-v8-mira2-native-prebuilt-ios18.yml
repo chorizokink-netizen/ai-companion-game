@@ -1,7 +1,7 @@
-name: Mira 2 persistent native media source preflight
+name: Mira 2 persistent native media source preflight, alternate Intel pool
 on:
   push:
-    branches: [memory-v8-mira2-native-mse-grid]
+    branches: [memory-v8-mira2-native-mse-grid-intel]
 permissions:
   contents: read
 env:
@@ -14,12 +14,12 @@ env:
   V8_NATIVE_LOOP_RECOVERY: '1'
   V8_RELEASE_BOUNDARY: '1'
   V8_DIAG_FLAT: '1'
-  MIRA_IOS_RUNTIME: '18.5'
+  MIRA_IOS_RUNTIME: '26.4,26.4.1'
   V8_MUX_EXACT_AUDIO: '1'
   V8_SOURCE_MOUTH_DIAGNOSTIC: '1'
   V8_PHONEME_DIAGNOSTIC: '1'
   V8_EASED_PHONEME_DIAGNOSTIC: '1'
-  REPORT: status/review/memory-v8-call/mira2-native-mse-grid
+  REPORT: status/review/memory-v8-call/mira2-native-mse-grid-intel
 jobs:
   prepare:
     runs-on: ubuntu-24.04
@@ -54,10 +54,10 @@ jobs:
           retention-days: 7
   simulator:
     needs: prepare
-    runs-on: macos-15
+    runs-on: macos-26-intel
     timeout-minutes: 45
     env:
-      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_26.4.1.app/Contents/Developer
     steps:
       - uses: actions/checkout@v6
         with:
@@ -88,7 +88,7 @@ jobs:
           xcodebuild -version
           xcrun simctl list runtimes
           cp scripts/ios-v8-simulator/{Info.plist,probe.js} "$RUNNER_TEMP/MiraDiag.app/"
-          xcrun swiftc -parse-as-library -target arm64-apple-ios17.0-simulator -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" -framework UIKit -framework WebKit scripts/ios-v8-simulator/MiraDiag.swift -o "$RUNNER_TEMP/MiraDiag.app/MiraDiag"
+          xcrun swiftc -parse-as-library -target "$(uname -m)-apple-ios17.0-simulator" -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" -framework UIKit -framework WebKit scripts/ios-v8-simulator/MiraDiag.swift -o "$RUNNER_TEMP/MiraDiag.app/MiraDiag"
           codesign --force --sign - "$RUNNER_TEMP/MiraDiag.app"
           xcrun clang -O2 scripts/ios-v8-simulator/footprint.c -o "$RUNNER_TEMP/footprint"
       - name: SE 270x480 native persistent media source 90-second preflight
@@ -110,7 +110,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-mse-grid
+          name: native-mse-grid-intel
           path: ${{ env.REPORT }}
           if-no-files-found: warn
       - name: Strict diagnostic target only, never production acceptance
