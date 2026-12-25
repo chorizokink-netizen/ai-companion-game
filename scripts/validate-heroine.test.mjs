@@ -137,3 +137,11 @@ test('real existing full-HD fixture decodes using actual tools (no new media)',a
   const frames=await inspectHeroineMedia.frames(existing);assert.equal(frames.count,270);assert.ok(frames.unique>1);
   const audio=await inspectHeroineMedia.audio(existing);assert.ok(audio.samples>0);assert.ok(audio.packets.length>0);assert.ok(audio.nonzero>0);
 });
+
+test('new native 30 fps is verified explicitly without changing legacy default',async t=>{
+ const f=await fixture(t);f.manifest.fps=30;await f.save();
+ const tools={...inspect,probe:async path=>{const r=await inspect.probe(path);for(const stream of r.streams)if(stream.codec_type==='video'){stream.avg_frame_rate='30/1';stream.r_frame_rate='30/1';}return r;},frames:async(path,fps)=>{assert.equal(fps,30);return {count:36,unique:34};}};
+ const result=await f.validate({inspect:tools});assert.equal(result.pass,true,JSON.stringify(result));assert.equal(result.checks[0].detail.fps,30);
+ failure(await f.validate(),'state:idle',/expected 30 fps/);
+ f.manifest.fps=60;await f.save();failure(await f.validate(),'manifest',/30 fps/);
+});

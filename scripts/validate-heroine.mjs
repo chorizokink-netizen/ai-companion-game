@@ -41,7 +41,7 @@ async function command(exe,args,{encoding='utf8',timeout=120_000,maxBuffer=16*10
 async function probe(path){
   return JSON.parse(await command('ffprobe',['-v','error','-show_streams','-show_format','-of','json',path]));
 }
-async function frames(path){
+async function frames(path,fps=heroineBudget.fps){
   // Decode every input frame, never render a replacement. Scale only the
   // diagnostic checksums for cheap freeze detection, not the source pixels.
   const data=await command('ffmpeg',['-hide_banner','-v','error','-xerror','-threads','2','-copyts','-i',path,
@@ -51,7 +51,7 @@ async function frames(path){
   const numerator=Number(timeBase[1]),denominator=Number(timeBase[2]);
   const rows=data.split(/\r?\n/u).filter(line=>/^\d+\s*,/u.test(line)).map(line=>line.split(',').map(s=>s.trim()));
   requireThat(rows.length>=2,'fewer than two decoded frames');
-  for(const [i,row] of rows.entries())requireThat(Number(row[2])*numerator*heroineBudget.fps===i*denominator&&Number(row[3])*numerator*heroineBudget.fps===denominator&&/^[a-f0-9]{32}$/u.test(row[5]),'non-contiguous 40ms decoded frame timeline');
+  for(const [i,row] of rows.entries())requireThat(Number(row[2])*numerator*fps===i*denominator&&Number(row[3])*numerator*fps===denominator&&/^[a-f0-9]{32}$/u.test(row[5]),'non-contiguous decoded frame timeline at '+fps+' fps');
   return {count:rows.length,unique:new Set(rows.map(r=>r[5])).size};
 }
 async function audio(path){
@@ -72,18 +72,18 @@ async function audio(path){
   return {packets,packetPts,pcmSha256:sha(pcm),samples:pcm.length/4,peak,rms:Math.sqrt(energy/(pcm.length/4)),nonzero,clipped};
 }
 export const inspectHeroineMedia = Object.freeze({probe,frames,audio});
-function checkVideo(data,decoded,clip){
+function checkVideo(data,decoded,clip,fps=heroineBudget.fps){
   const video=data.streams?.filter(s=>s.codec_type==='video')??[];
   const aud=data.streams?.filter(s=>s.codec_type==='audio')??[];
   requireThat(video.length===1&&data.streams.length===1+aud.length,'expected exactly one video track and no auxiliary streams');
   requireThat((data.format?.format_name??'').split(',').includes('mp4'),'expected MP4 container');
   const v=video[0];
   requireThat(v.codec_name==='h264'&&v.width===heroineBudget.width&&v.height===heroineBudget.height&&v.pix_fmt==='yuv420p'&&v.sample_aspect_ratio==='1:1','expected H.264 yuv420p square-pixel 1080x1920, not rescaled metadata');
-  requireThat(v.avg_frame_rate==='25/1'&&v.r_frame_rate==='25/1','expected 25 fps');
+  requireThat(v.avg_frame_rate===fps+'/1'&&v.r_frame_rate===fps+'/1','expected '+fps+' fps');
   requireThat(!(v.side_data_list??[]).some(s=>s.rotation), 'rotation metadata would change portrait orientation');
   requireThat(close(Number(v.start_time),0,0.001),'video must start at zero');
   requireThat(close(Number(v.duration)*1000,clip.durationMs,40),'declared video duration does not match ffprobe');
-  requireThat(int(decoded.count)&&int(decoded.unique)&&decoded.count===Math.round(clip.durationMs/40)&&decoded.unique>=2&&decoded.unique<=decoded.count,'bad decoded frame count or frozen video');
+  requireThat(int(decoded.count)&&int(decoded.unique)&&decoded.count===Math.round(clip.durationMs*fps/1000)&&decoded.unique>=2&&decoded.unique<=decoded.count,'bad decoded frame count or frozen video');
   requireThat(close(Number(data.format?.duration)*1000,clip.durationMs,80),'container duration mismatch');
   if(clip.voiced){
     requireThat(aud.length===1,'voiced clip must include exactly one AAC track');
@@ -105,6 +105,7 @@ export function inspectManifest(value,expected){
   requireThat(plain(value)&&Number.isSafeInteger(value.version)&&value.version>=4,'expected candidate pack manifest version >=4');
   requireThat(typeof value.portraitId==='string'&&value.portraitId.length<=48&&safePortrait.test(value.portraitId)&&value.actor==='mira','candidate must use heroine-<lowercase alnum> or mira-N portraitId and the Mira persona');
   requireThat(value.width===heroineBudget.width&&value.height===heroineBudget.height,'candidate must declare 1080x1920');
+  const fps=value.fps??heroineBudget.fps;requireThat([25,30].includes(fps),'expected explicit 30 fps or legacy 25 fps master');
   const voice=value.voiceProfile;
   requireThat(plain(voice)&&text(voice.model)&&text(voice.speaker)&&int(voice.sid),'voiceProfile.model/speaker/sid required');
   if(expected){
@@ -133,7 +134,7 @@ export function inspectManifest(value,expected){
   for(const row of rows){
     const {clip,key,voiced}=row;
     requireThat(plain(clip)&&typeof clip.file==='string'&&safeMovie.test(clip.file)&&typeof clip.sha256==='string'&&digest.test(clip.sha256)&&int(clip.bytes)&&clip.bytes>=24&&clip.bytes<=heroineBudget.fileBytes,'bad signed video descriptor '+key);
-    requireThat(clip.voiced===voiced&&int(clip.durationMs)&&clip.durationMs>=120&&clip.durationMs<=15_000&&clip.durationMs%40===0,'invalid duration/voice flag '+key);
+    requireThat(clip.voiced===voiced&&int(clip.durationMs)&&clip.durationMs>=120&&clip.durationMs<=15_000&&Math.abs(Math.round(clip.durationMs*fps/1000)*1000/fps-clip.durationMs)<=0.5,'invalid duration/voice flag '+key);
     requireThat(!files.has(clip.file)&&!videoHashes.has(clip.sha256),'duplicate video file or identical video payload '+key);files.add(clip.file);videoHashes.add(clip.sha256);
     if(voiced){
       const a=clip.audio;
@@ -141,7 +142,7 @@ export function inspectManifest(value,expected){
       files.add(a.file);
     }else requireThat(clip.audio===undefined&&clip.text===undefined&&clip.subtitle===undefined,'silent clip declares speech '+key);
   }
-  return {rows,files};
+  return {rows,files,fps};
 }
 async function fileBody(path,max){
   const info=await lstat(path);
@@ -155,15 +156,15 @@ async function signedFile(dir,entry){
   requireThat(sha(body)===entry.sha256,'SHA-256 mismatch: '+entry.file);
   return {path,bytes:body.length};
 }
-async function checkMedia(dir,row,inspect){
+async function checkMedia(dir,row,inspect,fps){
   const {clip}=row;
   const video=await signedFile(dir,clip);
   const meta=await inspect.probe(video.path);
   // Resolution, topology and timing first: no expensive decode of a bad pack.
   const vd=meta.streams?.find(s=>s.codec_type==='video');
   requireThat(vd?.width===heroineBudget.width&&vd?.height===heroineBudget.height,'ffprobe: video is not 1080x1920');
-  const decoded=await inspect.frames(video.path);
-  checkVideo(meta,decoded,clip);
+  const decoded=await inspect.frames(video.path,fps);
+  checkVideo(meta,decoded,clip,fps);
   const result={bytes:video.bytes,frames:decoded.count,uniqueFrames:decoded.unique,videoSha256:clip.sha256};
   if(row.voiced){
     const side=await signedFile(dir,clip.audio);
@@ -256,10 +257,10 @@ export async function validateHeroine(manifestPath,{evidencePath=join(dirname(re
     return inspectManifest(manifest,expected);
   });
   if(!inventory)return {schema:1,pass:false,checks};
-  const {rows,files}=inventory;
+  const {rows,files,fps}=inventory;
   // Keep the summary serializable and small; inventory internal Set is not a
   // public receipt; each signed media result is emitted by its own check.
-  checks[0].detail={portraitId:manifest.portraitId,manifestSha256:manifestSha,clips:rows.length,voiced:manifest.phrases.length,files:files.size};
+  checks[0].detail={portraitId:manifest.portraitId,manifestSha256:manifestSha,fps,clips:rows.length,voiced:manifest.phrases.length,files:files.size};
   await add('inventory and declared size',async()=>{
     let total=rawBytes,startup=rawBytes;
     for(const row of rows){const bytes=row.clip.bytes+(row.voiced?row.clip.audio.bytes:0);total+=bytes;if(row.startup)startup+=bytes;}
@@ -278,7 +279,7 @@ export async function validateHeroine(manifestPath,{evidencePath=join(dirname(re
   if(checks.at(-1).pass){
     let total=rawBytes,startup=rawBytes,allMedia=true;
     for(const row of rows){
-      const checked=await add(row.key,()=>checkMedia(dir,row,inspect));
+      const checked=await add(row.key,()=>checkMedia(dir,row,inspect,fps));
       if(!checked){allMedia=false;continue;}
       total+=checked.bytes;if(row.startup)startup+=checked.bytes;
     }
