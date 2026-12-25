@@ -1,0 +1,61 @@
+{
+  "method": "single interleaved comparison on two matching profiles; byte-identical complete production output",
+  "physicalDevice": false,
+  "candidateIsInactive": true,
+  "generatedAudio": false,
+  "strictMeasuredPssNonRegression": false,
+  "runtimeByteIdentity": true,
+  "profiles": {
+    "13": {
+      "sameInputCaptionClipPcm": true,
+      "baseline": {
+        "seconds": 70,
+        "startMiB": 298.986328125,
+        "endMiB": 319.939453125,
+        "peakMiB": 329.3544921875,
+        "growthMiB": 20.953125,
+        "fpsMedian": 24.8,
+        "fpsMin": 24.2,
+        "fpsMax": 24.9,
+        "turns": 21
+      },
+      "handoff": {
+        "seconds": 72,
+        "startMiB": 298.404296875,
+        "endMiB": 325.705078125,
+        "peakMiB": 330.083984375,
+        "growthMiB": 27.30078125,
+        "fpsMedian": 24.8,
+        "fpsMin": 24.4,
+        "fpsMax": 25,
+        "turns": 21
+      }
+    },
+    "se": {
+      "sameInputCaptionClipPcm": true,
+      "baseline": {
+        "seconds": 70,
+        "startMiB": 280.509765625,
+        "endMiB": 308.861328125,
+        "peakMiB": 312.7509765625,
+        "growthMiB": 28.3515625,
+        "fpsMedian": 24.8,
+        "fpsMin": 24.4,
+        "fpsMax": 24.9,
+        "turns": 21
+      },
+      "handoff": {
+        "seconds": 72,
+        "startMiB": 280.212890625,
+        "endMiB": 310.435546875,
+        "peakMiB": 316.9560546875,
+        "growthMiB": 30.22265625,
+        "fpsMedian": 24.8,
+        "fpsMin": 24.2,
+        "fpsMax": 25,
+        "turns": 21
+      }
+    }
+  },
+  "interpretation": "Runtime artifacts are byte-identical (826/826); this smoke comparison measures normal run-to-run variation, not a population performance effect. Both raw single-run PSS growth values were larger in the handoff run; do not claim a new no-regression benchmark or improvement. Candidate 006 is not active and has no independent AV/PSS validation."
+}

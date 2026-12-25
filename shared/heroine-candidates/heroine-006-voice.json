@@ -1,0 +1,567 @@
+{
+  "schema": 1,
+  "candidateId": "heroine-006",
+  "activationAllowed": false,
+  "fallbackPortraitId": "mira-2",
+  "readiness": "voice-and-dialogue-prepared-only",
+  "ownerSelection": {
+    "option": 6,
+    "date": "2026-12-25"
+  },
+  "speech": {
+    "dialogue": "signed-uk",
+    "subtitles": "phrase.text",
+    "recordedGoal": 113
+  },
+  "voice": {
+    "model": "uk_UA-ukrainian_tts-medium",
+    "speaker": "lada",
+    "speakerId": 0,
+    "runtime": "ort-wasm-simd-threaded"
+  },
+  "recordingVoiceProfile": {
+    "speaker": "Lada",
+    "sid": 0,
+    "lengthScale": 0.94,
+    "pitchSemitones": 0.85,
+    "intent": "lighter, brisk"
+  },
+  "sourceRevision": "86fd1c53219bd858fc3f88e13a3ef6d452323b3b",
+  "catalog": {
+    "recorded": 53,
+    "text": 127,
+    "newScenarioTexts": 63,
+    "unrecordedNewGoal": 60,
+    "signed": {
+      "path": "shared/heroine-signed-uk.json",
+      "bytes": 10384,
+      "sha256": "2d6e5f2aab9f89eb0c66da386e7bf8a5e50c1dc7b0e039271615f229e8b07301"
+    },
+    "authored": {
+      "path": "shared/heroine-dialogue-text-uk.json",
+      "bytes": 32278,
+      "sha256": "6c66d25ee26bf62b0bb297af233cbc8600644529e033551cd01fd4144f15faee"
+    }
+  },
+  "voiceAssets": [
+    {
+      "path": "public/voice/uk_UA-ukrainian_tts-medium-q8.onnx",
+      "bytes": 20221344,
+      "sha256": "1d7666f9c25c6494838edbdf3a98552eaa8cf90978dbb9b042f5bfc5d87606e0"
+    },
+    {
+      "path": "public/voice/uk_UA-ukrainian_tts-medium.onnx.json",
+      "bytes": 2002,
+      "sha256": "4e96e72917ca9b94edc77d6ccfee03a73f450ba2fc1ca93c2e562bc014e5aa55"
+    },
+    {
+      "path": "public/voice/ort-wasm-simd-threaded.wasm",
+      "bytes": 11210254,
+      "sha256": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4"
+    },
+    {
+      "path": "public/voice/ort-wasm-simd-threaded.mjs",
+      "bytes": 20856,
+      "sha256": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8"
+    },
+    {
+      "path": "public/voice/MODEL_CARD",
+      "bytes": 267,
+      "sha256": "ce09d0c9d1d90cdc98d1ea8a4ecbdeb5e937d44593876e4194302c5eabbaad9d"
+    },
+    {
+      "path": "public/voice/Piper-voices-README.md",
+      "bytes": 497,
+      "sha256": "33e93643fce5180886300f9f0070eeeab8af148efb8e84361f8904def80fd9fb"
+    }
+  ],
+  "recordingManifest": {
+    "path": "assets-src/neural-video/verified-v3-speech/mira-2/manifest.json",
+    "bytes": 26435,
+    "sha256": "350f2c37d96b4d53b9d66d579b4d0e6781fbb0ca0491f72d19554c403f3eed8f"
+  },
+  "recordings": [
+    {
+      "id": "hello",
+      "durationMs": 960,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-hello.m4a",
+        "bytes": 5896,
+        "sha256": "6ca8989e5c84e04abbd5a82423c255024acf0da54afc722b68355af03c838b42"
+      }
+    },
+    {
+      "id": "hi",
+      "durationMs": 1200,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-hi.m4a",
+        "bytes": 7416,
+        "sha256": "d9c8c636e324a14a90b8c7b2b8356958a28a723f6e2d7f540689ce9d33be28da"
+      }
+    },
+    {
+      "id": "aha",
+      "durationMs": 880,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-aha.m4a",
+        "bytes": 5158,
+        "sha256": "c65132a5ed4d62309925a3594871d575e6da38bfed264a51e8f8d007d5848be3"
+      }
+    },
+    {
+      "id": "yes",
+      "durationMs": 920,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-yes.m4a",
+        "bytes": 5571,
+        "sha256": "7c386fdbaecb97d2c8132da4dc265423dac6c8b79f98a37f30a0958c9a651ff4"
+      }
+    },
+    {
+      "id": "no",
+      "durationMs": 840,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-no.m4a",
+        "bytes": 4581,
+        "sha256": "99742044af5b31d3e15780a241042e0ec2bcc972c4f5fc95e65d0f2b0aeaadb4"
+      }
+    },
+    {
+      "id": "understand",
+      "durationMs": 1160,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-understand.m4a",
+        "bytes": 7331,
+        "sha256": "a248cdbea7ff1569c40412c08f6934523bf81abe9d9f4058f2968d1e0cb90876"
+      }
+    },
+    {
+      "id": "listening",
+      "durationMs": 1360,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-listening.m4a",
+        "bytes": 8675,
+        "sha256": "1e6072aba670a0c3d2304c8a05c608655b3f00ce46a531d08809d6525aac98f8"
+      }
+    },
+    {
+      "id": "how-are-you",
+      "durationMs": 1120,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-how-are-you.m4a",
+        "bytes": 7036,
+        "sha256": "8f229c8aff8867993f31b6facb3ed8f20f9e57bee107aa069c470ff3685aed99"
+      }
+    },
+    {
+      "id": "how-day",
+      "durationMs": 1520,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-how-day.m4a",
+        "bytes": 10176,
+        "sha256": "9635bf918e332cd2a591ebb103eb8237fc10a2dc75301dd1d2a4c23c3cb8a6a9"
+      }
+    },
+    {
+      "id": "thank-you",
+      "durationMs": 1200,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-thank-you.m4a",
+        "bytes": 7563,
+        "sha256": "99ae2743c72910b4bdb165382e5fb8c48db2958953d2331ec723740f447aed6d"
+      }
+    },
+    {
+      "id": "please",
+      "durationMs": 1320,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-please.m4a",
+        "bytes": 10028,
+        "sha256": "2ed8697994da84537b2fda4beb589609c19f8832e9c4206e0da9a6a1817c972a"
+      }
+    },
+    {
+      "id": "okay",
+      "durationMs": 1040,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-okay.m4a",
+        "bytes": 6140,
+        "sha256": "8a4a5169149a931f164a2f46045c87449d2613256063979f8f3c679496ecedef"
+      }
+    },
+    {
+      "id": "of-course",
+      "durationMs": 1120,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-of-course.m4a",
+        "bytes": 7158,
+        "sha256": "cc254e4fa41dcb42174c11d8e74976d7d373f0c604ff5878b441d0032227320c"
+      }
+    },
+    {
+      "id": "good",
+      "durationMs": 1040,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-good.m4a",
+        "bytes": 7657,
+        "sha256": "1e4889d4ba00b85bde0a387d9a65501663d9e5b14b693c59543dbe1542f28d76"
+      }
+    },
+    {
+      "id": "great",
+      "durationMs": 1040,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-great.m4a",
+        "bytes": 6116,
+        "sha256": "83d75206c813135080e3a8095bf19f236b4fd8485668f4bc671bc8c6809b93a2"
+      }
+    },
+    {
+      "id": "sorry",
+      "durationMs": 1400,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-sorry.m4a",
+        "bytes": 8876,
+        "sha256": "2791c6b6fa65b15acc839f453d6a2b2185ed47ff8ac80013de0a805c8ddec626"
+      }
+    },
+    {
+      "id": "hard-day",
+      "durationMs": 1600,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-hard-day.m4a",
+        "bytes": 10812,
+        "sha256": "350064cb0e898f3e5fb6b2e5f5f22553f6640c9b9f20b442f9a9fab906c9d955"
+      }
+    },
+    {
+      "id": "together",
+      "durationMs": 1720,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-together.m4a",
+        "bytes": 11632,
+        "sha256": "e5ddece196415355ae79a7c0f6d732ba8a779d9aed05f5b2a85390446e24da69"
+      }
+    },
+    {
+      "id": "see-you",
+      "durationMs": 1560,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-see-you.m4a",
+        "bytes": 10253,
+        "sha256": "dbe9023a006519fa8ee09673bdafff3d17d89b34a719468afb1a5aed89f6ebb6"
+      }
+    },
+    {
+      "id": "bye",
+      "durationMs": 1080,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-bye.m4a",
+        "bytes": 6425,
+        "sha256": "072e62ccaadd2f662766765d122738d3c6333b10e287f3b22eb87ec5bdef41b5"
+      }
+    },
+    {
+      "id": "good-night",
+      "durationMs": 1400,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-good-night.m4a",
+        "bytes": 9017,
+        "sha256": "2cb73a181c92007a0b1f3ffe5de8b4be4e9b35c6e25e818d3e2e304bddd86ac0"
+      }
+    },
+    {
+      "id": "intro-day",
+      "durationMs": 3120,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-intro-day.m4a",
+        "bytes": 22210,
+        "sha256": "c3d91df25b066eb7e114293f3febad1efc2bfda748dbcfe93696a763a31e221e"
+      }
+    },
+    {
+      "id": "intro-night",
+      "durationMs": 3200,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-intro-night.m4a",
+        "bytes": 22663,
+        "sha256": "0adadcdd33cb2ca89095bef6ccccbdba1ab1ee4328846dfb4b42f2cbc078f779"
+      }
+    },
+    {
+      "id": "rich-mira-general-01",
+      "durationMs": 3080,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-general-01.m4a",
+        "bytes": 22776,
+        "sha256": "ad11ec49552c8446a024a5a41a75b062c1f8d783c02290cdd30d20c58cc87c72"
+      }
+    },
+    {
+      "id": "rich-mira-goodbye-01",
+      "durationMs": 3720,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-goodbye-01.m4a",
+        "bytes": 26733,
+        "sha256": "d36a9eb267f38387b0fcb536d318f2fa9a5ab0127e519fa724e700c40a59c370"
+      }
+    },
+    {
+      "id": "rich-mira-weather-01",
+      "durationMs": 4080,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-weather-01.m4a",
+        "bytes": 29795,
+        "sha256": "1d7e4fa444ce821822203517c20b554902ee8c5ccd1bceddd36cd3a2a2a4b641"
+      }
+    },
+    {
+      "id": "rich-mira-wellbeing-01",
+      "durationMs": 3600,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-wellbeing-01.m4a",
+        "bytes": 25806,
+        "sha256": "6f12d17bc8690e6f81a91c6d77e4885d73384026e318dce5753726451354ae7c"
+      }
+    },
+    {
+      "id": "rich-mira-food-01",
+      "durationMs": 3400,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-food-01.m4a",
+        "bytes": 25606,
+        "sha256": "59ea2b8e137b7e4bfaa70835a7a808c3b964c3b378eeee8c2b866bd75f11c052"
+      }
+    },
+    {
+      "id": "rich-mira-joke-01",
+      "durationMs": 4360,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-joke-01.m4a",
+        "bytes": 34237,
+        "sha256": "252c240ae39136f10377f934e891658e06b9022630b58cfc44a1492b2a56ae16"
+      }
+    },
+    {
+      "id": "rich-mira-persona-01",
+      "durationMs": 4960,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-persona-01.m4a",
+        "bytes": 37199,
+        "sha256": "380f7c96e678e75696f9d775d5ab16d5bf4add0d9af1da5f0072980a5c7bf3a7"
+      }
+    },
+    {
+      "id": "rich-mira-work-01",
+      "durationMs": 3360,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-work-01.m4a",
+        "bytes": 25248,
+        "sha256": "e24e06abfe691930e8c46ac09c29e45bbbadf49ea03b0ad1dd3f8599a54ea99f"
+      }
+    },
+    {
+      "id": "rich-mira-sleep-01",
+      "durationMs": 3960,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-sleep-01.m4a",
+        "bytes": 29887,
+        "sha256": "0d55503ce71ba26c3c8e81681aa37e8756703f2ecd69860ef71ccb9fbe8bdfcf"
+      }
+    },
+    {
+      "id": "rich-mira-relationships-01",
+      "durationMs": 4080,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-relationships-01.m4a",
+        "bytes": 31503,
+        "sha256": "e3e80db2e2ff9974212c9503b59bcde8e84e4728a954499e81342366353c3250"
+      }
+    },
+    {
+      "id": "rich-mira-sadness-01",
+      "durationMs": 4360,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-sadness-01.m4a",
+        "bytes": 32440,
+        "sha256": "e064eb59ee815b4fbe7bd8dcd4b84df3e0f018ec68f0c50bb87d539ad47e10ad"
+      }
+    },
+    {
+      "id": "rich-mira-food-02",
+      "durationMs": 3000,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-food-02.m4a",
+        "bytes": 22081,
+        "sha256": "77b24feb74cbd5319dbf165997bb0c0c7d095fb9b62ab59bdc95e4117ee92c49"
+      }
+    },
+    {
+      "id": "rich-mira-weather-02",
+      "durationMs": 4480,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-weather-02.m4a",
+        "bytes": 33222,
+        "sha256": "e19ac792bbd9d0715cf5a38b06b4dcac556bd2412f9ad82fc32f1c7f76199c29"
+      }
+    },
+    {
+      "id": "rich-mira-general-02",
+      "durationMs": 4040,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-general-02.m4a",
+        "bytes": 29638,
+        "sha256": "b5ce877ab5de8c9829814708a433809a5b4823f759024de6290394fcac770a77"
+      }
+    },
+    {
+      "id": "rich-mira-joy-01",
+      "durationMs": 4200,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-joy-01.m4a",
+        "bytes": 31661,
+        "sha256": "4341f315f30142c1684544963f679ee2882973e5ee67cc4bf022b1b380969d0f"
+      }
+    },
+    {
+      "id": "rich-mira-loneliness-01",
+      "durationMs": 4480,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-loneliness-01.m4a",
+        "bytes": 33926,
+        "sha256": "513311400c46a6c2bec5bfff676453e4c9e8d393fa15c0e6719642aa47b52002"
+      }
+    },
+    {
+      "id": "rich-mira-study-01",
+      "durationMs": 4840,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-study-01.m4a",
+        "bytes": 36165,
+        "sha256": "773187561a86a3095c3ab0d3c82db486270a47533017e6bd5e16e6f063439952"
+      }
+    },
+    {
+      "id": "rich-mira-tired-01",
+      "durationMs": 5040,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-tired-01.m4a",
+        "bytes": 37763,
+        "sha256": "0a19d5ded54fc34ef184de2aff954d68ef5e5f56bd578ef209a0dfb57ef8f08f"
+      }
+    },
+    {
+      "id": "rich-mira-goodbye-02",
+      "durationMs": 3080,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-goodbye-02.m4a",
+        "bytes": 21710,
+        "sha256": "925e6d54f05ec1256d021ff5e74b0e3f2243256a15ec6afb191d3fd44487828b"
+      }
+    },
+    {
+      "id": "rich-mira-joke-02",
+      "durationMs": 5440,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-joke-02.m4a",
+        "bytes": 42895,
+        "sha256": "6bdb5774bb5edbede35754b0f13c97947493205183162990096368ec13622e73"
+      }
+    },
+    {
+      "id": "rich-mira-joy-02",
+      "durationMs": 4000,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-joy-02.m4a",
+        "bytes": 31221,
+        "sha256": "43098c148a4e2e3fbe59bc38bb63d67cf48ea3ef51c31c5f036a1890e58ff9a3"
+      }
+    },
+    {
+      "id": "rich-mira-loneliness-02",
+      "durationMs": 4480,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-loneliness-02.m4a",
+        "bytes": 33512,
+        "sha256": "5637201e4a3b543231b6d4dc1ca940ecc3540f44b17818738a3a44fab11b7468"
+      }
+    },
+    {
+      "id": "rich-mira-loneliness-03",
+      "durationMs": 4040,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-loneliness-03.m4a",
+        "bytes": 31437,
+        "sha256": "300feffbad22fc275797b2eff47f82a74eab7825272661680223ae6f628c18e4"
+      }
+    },
+    {
+      "id": "rich-mira-persona-02",
+      "durationMs": 4440,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-persona-02.m4a",
+        "bytes": 34337,
+        "sha256": "ef63e03744890bd4465cd0946d93e3ddb20ee9d269506f3f54c29d2b4e38b250"
+      }
+    },
+    {
+      "id": "rich-mira-relationships-02",
+      "durationMs": 3160,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-relationships-02.m4a",
+        "bytes": 23652,
+        "sha256": "3b8dfa5e6658a8ff9723b4a8677797afe611391908d845355b8221059ae285ee"
+      }
+    },
+    {
+      "id": "rich-mira-relationships-03",
+      "durationMs": 4520,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-relationships-03.m4a",
+        "bytes": 34812,
+        "sha256": "faf98bf23a5f399d14d9d061e30f294e984a837850580b82bdd49f5b6899eea6"
+      }
+    },
+    {
+      "id": "rich-mira-study-02",
+      "durationMs": 3480,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-study-02.m4a",
+        "bytes": 26550,
+        "sha256": "9cb232ebf9b3562cf6647d53b76a22d831785f2420568b4e5f14616b623fe66f"
+      }
+    },
+    {
+      "id": "rich-mira-tired-02",
+      "durationMs": 2840,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-tired-02.m4a",
+        "bytes": 20980,
+        "sha256": "ec632b9c692347467f77e7816cd63186c3dee61cb7b53bd8ac94bf8fa455cb61"
+      }
+    },
+    {
+      "id": "rich-mira-work-02",
+      "durationMs": 4080,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-work-02.m4a",
+        "bytes": 31179,
+        "sha256": "d8186adada84d2dd763253513fff07e00cf3595a77b7e7797fbe6fec45ebc6d2"
+      }
+    },
+    {
+      "id": "rich-mira-clarify-01",
+      "durationMs": 4280,
+      "audio": {
+        "path": "assets-src/neural-video/verified-v3-speech/mira-2/say-rich-mira-clarify-01.m4a",
+        "bytes": 31511,
+        "sha256": "71c755999fd5e0b98571117e191514c6cda181027a3c9af2ba4a130a3fd10841"
+      }
+    }
+  ],
+  "recordingAudit": {
+    "path": "assets-src/neural-video/verified-v3-speech/audit.json",
+    "bytes": 88490,
+    "sha256": "02fbf3fffdd5b9c69ce2c28956ce19a90981c7f0fce76f5428257ca3f433eea3"
+  }
+}

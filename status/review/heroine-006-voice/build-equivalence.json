@@ -1,0 +1,15 @@
+{
+  "baselineCommit": "86fd1c53219bd858fc3f88e13a3ef6d452323b3b",
+  "candidateTree": "51c46740569ed825c743dfe450ae3543b8544d63",
+  "baselineFiles": 826,
+  "candidateFiles": 826,
+  "identical": 826,
+  "differences": [],
+  "mediaCount": 763,
+  "mediaDifferences": [],
+  "runtimeBundleSha256": {
+    "baseline": "652b5e3545d16d9363a1360e137a331b9c38ea04e8e32bdde9e573f08f61b66c",
+    "candidate": "652b5e3545d16d9363a1360e137a331b9c38ea04e8e32bdde9e573f08f61b66c"
+  },
+  "generatedAudio": false
+}

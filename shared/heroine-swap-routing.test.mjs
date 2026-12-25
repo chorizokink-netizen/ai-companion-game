@@ -5,15 +5,17 @@ import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {ACTIVE_HEROINE} from './heroine-config.mjs';
+import {candidateVoiceDescriptor} from '../scripts/validate-heroine-voice-handoff.mjs';
+const selectedVoiceFixture=candidateVoiceDescriptor({id:'heroine-006',mode:'validated-master',assetRoot:'assets-src/heroine-candidates/heroine-006',manifest:'master/manifest.json',mouthRegion:[82,140,35,16],runtime:{width:1080,height:1920,assetLayout:'validated-master',selfies:true}});
 
-test('isolated non-mira ID goes through parent, iframe, manifest and signed dialogue; live selection stays untouched',async t=>{
+for(const id of ['heroine-routingfixture','heroine-006'])test(`isolated ${id} routes parent, iframe, manifest and signed dialogue without changing release selection`,async t=>{
   const tmp=await mkdtemp(join(tmpdir(),'heroine-routing-fixture-'));t.after(()=>rm(tmp,{recursive:true,force:true}));
   for(const name of ['shared','src','server'])await cp(resolve(name),join(tmp,name),{recursive:true});
   await mkdir(join(tmp,'preview/neural'),{recursive:true});
   for(const name of ['game-embed.js','dialogue-v3.js','heroine-signed-dialogue.mjs','heroine-conversation-options.mjs','heroine-runtime-profile.mjs','heroine-scenario-bank.mjs','preview-missing-lines-match.mjs'])await cp(resolve('preview/neural',name),join(tmp,'preview/neural',name));
   await writeFile(join(tmp,'package.json'),'{"type":"module"}');
   const source=await readFile(join(tmp,'shared/heroine-config.mjs'),'utf8');
-  const replacement={...ACTIVE_HEROINE,id:'heroine-routingfixture',mode:'validated-master',assetRoot:'assets-src/heroine-candidates/heroine-routingfixture',manifest:'master/manifest.json',runtime:{width:1080,height:1920,assetLayout:'validated-master',selfies:true}};
+  const replacement=id==='heroine-006'?selectedVoiceFixture:{...ACTIVE_HEROINE,id,mode:'validated-master',assetRoot:'assets-src/heroine-candidates/'+id,manifest:'master/manifest.json',runtime:{width:1080,height:1920,assetLayout:'validated-master',selfies:true}};
   const config=source.replace(/export const ACTIVE_HEROINE = Object\.freeze\(\{[\s\S]*?\}\);/u,'export const ACTIVE_HEROINE = Object.freeze('+JSON.stringify(replacement)+');');
   assert.notEqual(config,source);await writeFile(join(tmp,'shared/heroine-config.mjs'),config);
   await writeFile(join(tmp,'check.mjs'),`import assert from 'node:assert/strict';
@@ -25,7 +27,7 @@ import {neuralPortraitFor,readNeuralManifest} from './src/ai/neural-pack-v1.js';
 import words from './shared/heroine-signed-uk.json' with {type:'json'};
 import {embeddedGame} from './preview/neural/game-embed.js';
 import {previewDialogue} from './preview/neural/dialogue-v3.js';
-const id='heroine-routingfixture';
+const id=${JSON.stringify(id)};
 assert.deepEqual(videoFaces.female,[id]);assert.equal(ACTIVE_HEROINE.id,id);
 for(const old of ['mira-1','mira-2','mira-3','marko-1']){
  const p=readCallVideoPrefs({getItem:()=>JSON.stringify({faces:{female:old}})});assert.equal(callVideoPortrait(p,null,'female'),id);
