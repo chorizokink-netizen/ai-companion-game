@@ -1,0 +1,10 @@
+{
+  "reference": "local #152 preparation build from exact source tree 51c4674; previous release identical to its main baseline",
+  "branch": "PR151 merged main tree 584240d6ba82cf029acfb61705ff4c19e403da20",
+  "baselineFiles": 826,
+  "reviewFiles": 826,
+  "identicalFiles": 826,
+  "differences": [],
+  "mediaCount": 763,
+  "mediaDifferences": []
+}

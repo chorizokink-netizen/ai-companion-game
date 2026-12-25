@@ -1,0 +1,452 @@
+{
+  "device": "iPhone SE",
+  "engine": "webkit",
+  "browser": "26.0",
+  "physicalDevice": false,
+  "isolatedReviewPlayer": true,
+  "mutedPlayback": true,
+  "actualGameCandidate": false,
+  "playbackCycles": 2,
+  "rows": [],
+  "samples": [
+    {
+      "ms": 0,
+      "phase": "baseline",
+      "pssMiB": 235.4443359375
+    },
+    {
+      "ms": 279,
+      "phase": "baseline",
+      "pssMiB": 292.2822265625
+    },
+    {
+      "ms": 548,
+      "phase": "baseline",
+      "pssMiB": 296.0712890625
+    },
+    {
+      "ms": 811,
+      "phase": "baseline",
+      "pssMiB": 303.9814453125
+    },
+    {
+      "ms": 1068,
+      "phase": "baseline",
+      "pssMiB": 303.9541015625
+    },
+    {
+      "ms": 1326,
+      "phase": "baseline",
+      "pssMiB": 303.9541015625
+    },
+    {
+      "ms": 1594,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 307.373046875
+    },
+    {
+      "ms": 1853,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 330.3974609375
+    },
+    {
+      "ms": 2112,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 356.7470703125
+    },
+    {
+      "ms": 2375,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 343.8076171875
+    },
+    {
+      "ms": 2633,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 403.8740234375
+    },
+    {
+      "ms": 2892,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 396.4833984375
+    },
+    {
+      "ms": 3151,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 416.8974609375
+    },
+    {
+      "ms": 3412,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 422.4521484375
+    },
+    {
+      "ms": 3671,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1201171875
+    },
+    {
+      "ms": 3930,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1357421875
+    },
+    {
+      "ms": 4190,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1279296875
+    },
+    {
+      "ms": 4446,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1279296875
+    },
+    {
+      "ms": 4703,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1240234375
+    },
+    {
+      "ms": 4966,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.0986328125
+    },
+    {
+      "ms": 5224,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1240234375
+    },
+    {
+      "ms": 5481,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1279296875
+    },
+    {
+      "ms": 5739,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1279296875
+    },
+    {
+      "ms": 6005,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1318359375
+    },
+    {
+      "ms": 6261,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1240234375
+    },
+    {
+      "ms": 6518,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1279296875
+    },
+    {
+      "ms": 6778,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1279296875
+    },
+    {
+      "ms": 7048,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1318359375
+    },
+    {
+      "ms": 7307,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.09765625
+    },
+    {
+      "ms": 7569,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1318359375
+    },
+    {
+      "ms": 7827,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1318359375
+    },
+    {
+      "ms": 8089,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1240234375
+    },
+    {
+      "ms": 8347,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1083984375
+    },
+    {
+      "ms": 8608,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1201171875
+    },
+    {
+      "ms": 8871,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1240234375
+    },
+    {
+      "ms": 9154,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1240234375
+    },
+    {
+      "ms": 9412,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1279296875
+    },
+    {
+      "ms": 9670,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1279296875
+    },
+    {
+      "ms": 9927,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1083984375
+    },
+    {
+      "ms": 10184,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1201171875
+    },
+    {
+      "ms": 10441,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1279296875
+    },
+    {
+      "ms": 10699,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1279296875
+    },
+    {
+      "ms": 10956,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1279296875
+    },
+    {
+      "ms": 11213,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1240234375
+    },
+    {
+      "ms": 11471,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1123046875
+    },
+    {
+      "ms": 11728,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1123046875
+    },
+    {
+      "ms": 11986,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1279296875
+    },
+    {
+      "ms": 12244,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1240234375
+    },
+    {
+      "ms": 12501,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.1279296875
+    },
+    {
+      "ms": 12760,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.9794921875
+    },
+    {
+      "ms": 13021,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.9638671875
+    },
+    {
+      "ms": 13281,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.5546875
+    },
+    {
+      "ms": 13537,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.5546875
+    },
+    {
+      "ms": 13797,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.5546875
+    },
+    {
+      "ms": 14054,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.5546875
+    },
+    {
+      "ms": 14312,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.5546875
+    },
+    {
+      "ms": 14568,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.5546875
+    },
+    {
+      "ms": 14831,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.9140625
+    },
+    {
+      "ms": 15094,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.87890625
+    },
+    {
+      "ms": 15351,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.86328125
+    },
+    {
+      "ms": 15608,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.86328125
+    },
+    {
+      "ms": 15865,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.86328125
+    },
+    {
+      "ms": 16122,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.86328125
+    },
+    {
+      "ms": 16380,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.86328125
+    },
+    {
+      "ms": 16639,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.86328125
+    },
+    {
+      "ms": 16899,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.86328125
+    },
+    {
+      "ms": 17156,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.86328125
+    },
+    {
+      "ms": 17414,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.86328125
+    },
+    {
+      "ms": 17671,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.86328125
+    },
+    {
+      "ms": 17938,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.86328125
+    },
+    {
+      "ms": 18198,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.86328125
+    },
+    {
+      "ms": 18457,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.86328125
+    },
+    {
+      "ms": 18717,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.86328125
+    },
+    {
+      "ms": 18980,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.859375
+    },
+    {
+      "ms": 19253,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.859375
+    },
+    {
+      "ms": 19511,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.859375
+    },
+    {
+      "ms": 19768,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.859375
+    },
+    {
+      "ms": 20029,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.859375
+    },
+    {
+      "ms": 20293,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.859375
+    },
+    {
+      "ms": 20634,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.859375
+    },
+    {
+      "ms": 21054,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.859375
+    },
+    {
+      "ms": 21395,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.859375
+    },
+    {
+      "ms": 21668,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.859375
+    },
+    {
+      "ms": 21955,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.859375
+    },
+    {
+      "ms": 22266,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.859375
+    },
+    {
+      "ms": 22575,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 424.859375
+    }
+  ],
+  "baselinePssMiB": 303.9541015625,
+  "absolutePeakPssMiB": 425.1357421875,
+  "peakGrowthPssMiB": 121.181640625,
+  "peakLimitMiB": 30,
+  "peakGrowthPass": false,
+  "fpsTarget": 30,
+  "allClipsFpsPass": false,
+  "fatal": "page.evaluate: Error: playback timed out {\"time\":0.357107424,\"duration\":5.042,\"ready\":2,\"network\":2,\"paused\":false,\"frames\":6}\n    at /tmp/tyho-heroine006/status/review/inal-pr151/review-six-clips.mjs:23:1760",
+  "errors": []
+}

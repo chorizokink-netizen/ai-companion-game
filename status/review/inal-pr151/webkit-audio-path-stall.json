@@ -1,0 +1,581 @@
+{
+  "device": "iPhone SE",
+  "engine": "webkit",
+  "browser": "26.0",
+  "physicalDevice": false,
+  "isolatedReviewPlayer": true,
+  "actualGameCandidate": false,
+  "playbackCycles": 2,
+  "rows": [
+    {
+      "cycle": 1,
+      "file": "listen-review.mp4",
+      "duration": 5.042,
+      "videoWidth": 1080,
+      "videoHeight": 1920,
+      "callbackCount": 115,
+      "presentedFramesSpan": 115,
+      "presentedFps": 24.008350730688935,
+      "callbackFps": 23.79958246346555,
+      "totalVideoFrames": 113,
+      "droppedVideoFrames": 0,
+      "mediaTimeSpan": 4.7916669999999995
+    }
+  ],
+  "samples": [
+    {
+      "ms": 0,
+      "phase": "baseline",
+      "pssMiB": 231.7080078125
+    },
+    {
+      "ms": 288,
+      "phase": "baseline",
+      "pssMiB": 289.84765625
+    },
+    {
+      "ms": 550,
+      "phase": "baseline",
+      "pssMiB": 295.6953125
+    },
+    {
+      "ms": 810,
+      "phase": "baseline",
+      "pssMiB": 302.9921875
+    },
+    {
+      "ms": 1067,
+      "phase": "baseline",
+      "pssMiB": 305.23046875
+    },
+    {
+      "ms": 1326,
+      "phase": "baseline",
+      "pssMiB": 305.203125
+    },
+    {
+      "ms": 1582,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 307.037109375
+    },
+    {
+      "ms": 1865,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 334.126953125
+    },
+    {
+      "ms": 2138,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 355.8955078125
+    },
+    {
+      "ms": 2399,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 351.208984375
+    },
+    {
+      "ms": 2661,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 412.189453125
+    },
+    {
+      "ms": 2931,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 401.962890625
+    },
+    {
+      "ms": 3197,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 417.396484375
+    },
+    {
+      "ms": 3462,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 417.205078125
+    },
+    {
+      "ms": 3720,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 420.134765625
+    },
+    {
+      "ms": 3987,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 426.142578125
+    },
+    {
+      "ms": 4249,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 426.271484375
+    },
+    {
+      "ms": 4512,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.849609375
+    },
+    {
+      "ms": 4771,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.978515625
+    },
+    {
+      "ms": 5038,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.951171875
+    },
+    {
+      "ms": 5309,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.513671875
+    },
+    {
+      "ms": 5571,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.998046875
+    },
+    {
+      "ms": 5834,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 425.869140625
+    },
+    {
+      "ms": 6093,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 426.130859375
+    },
+    {
+      "ms": 6381,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 426.134765625
+    },
+    {
+      "ms": 6639,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 436.517578125
+    },
+    {
+      "ms": 6899,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 436.513671875
+    },
+    {
+      "ms": 7161,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 436.240234375
+    },
+    {
+      "ms": 7428,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 436.138671875
+    },
+    {
+      "ms": 7686,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 436.025390625
+    },
+    {
+      "ms": 7952,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 430.400390625
+    },
+    {
+      "ms": 8213,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 435.361328125
+    },
+    {
+      "ms": 8474,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 453.048828125
+    },
+    {
+      "ms": 8733,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 455.630859375
+    },
+    {
+      "ms": 8997,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.400390625
+    },
+    {
+      "ms": 9255,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.142578125
+    },
+    {
+      "ms": 9511,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.142578125
+    },
+    {
+      "ms": 9775,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.142578125
+    },
+    {
+      "ms": 10033,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.142578125
+    },
+    {
+      "ms": 10290,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.142578125
+    },
+    {
+      "ms": 10547,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.142578125
+    },
+    {
+      "ms": 10806,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.142578125
+    },
+    {
+      "ms": 11065,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.142578125
+    },
+    {
+      "ms": 11322,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.142578125
+    },
+    {
+      "ms": 11581,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.142578125
+    },
+    {
+      "ms": 11841,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.142578125
+    },
+    {
+      "ms": 12098,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.142578125
+    },
+    {
+      "ms": 12357,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.142578125
+    },
+    {
+      "ms": 12614,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.142578125
+    },
+    {
+      "ms": 12873,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 463.099609375
+    },
+    {
+      "ms": 13148,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 13406,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 13664,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 13923,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 14181,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 14438,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 14697,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 14955,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 15212,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 15471,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 15728,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 15987,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 16247,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 16507,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 16766,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 17030,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 17291,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 17549,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 17810,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 18069,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.759765625
+    },
+    {
+      "ms": 18332,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.697265625
+    },
+    {
+      "ms": 18591,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.583984375
+    },
+    {
+      "ms": 18851,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.583984375
+    },
+    {
+      "ms": 19111,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5888671875
+    },
+    {
+      "ms": 19370,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 19627,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 19888,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 20149,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 20407,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 20665,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 20924,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 21180,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 21441,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 21703,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 21961,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 22219,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 22480,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 22744,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 23002,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 23262,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 23520,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 23779,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 24036,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 24298,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5966796875
+    },
+    {
+      "ms": 24558,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5732421875
+    },
+    {
+      "ms": 24825,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5732421875
+    },
+    {
+      "ms": 25083,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.5732421875
+    },
+    {
+      "ms": 25342,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.9365234375
+    },
+    {
+      "ms": 25600,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.8623046875
+    },
+    {
+      "ms": 25858,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.8544921875
+    },
+    {
+      "ms": 26116,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.8544921875
+    },
+    {
+      "ms": 26376,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.8544921875
+    },
+    {
+      "ms": 26637,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.8544921875
+    },
+    {
+      "ms": 26899,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.8544921875
+    },
+    {
+      "ms": 27158,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.8544921875
+    },
+    {
+      "ms": 27417,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.8544921875
+    },
+    {
+      "ms": 27680,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.8544921875
+    },
+    {
+      "ms": 27940,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.8544921875
+    },
+    {
+      "ms": 28197,
+      "phase": "1:speak-review.mp4",
+      "pssMiB": 462.8544921875
+    }
+  ],
+  "baselinePssMiB": 302.9921875,
+  "absolutePeakPssMiB": 463.400390625,
+  "peakGrowthPssMiB": 160.408203125,
+  "peakLimitMiB": 30,
+  "peakGrowthPass": false,
+  "fpsTarget": 30,
+  "allClipsFpsPass": false,
+  "fatal": "page.evaluate: Error: playback timed out {\"time\":0.304976244,\"duration\":5.042,\"ready\":2,\"network\":2,\"paused\":false,\"frames\":8}\n    at /tmp/tyho-heroine006/status/review/inal-pr151/review-six-clips.mjs:23:1781",
+  "errors": []
+}

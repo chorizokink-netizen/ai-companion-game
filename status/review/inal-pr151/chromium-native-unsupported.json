@@ -1,0 +1,58 @@
+{
+  "device": "iPhone SE",
+  "browser": "140.0.7339.186",
+  "physicalDevice": false,
+  "isolatedReviewPlayer": true,
+  "actualGameCandidate": false,
+  "playbackCycles": 2,
+  "rows": [],
+  "samples": [
+    {
+      "ms": 0,
+      "phase": "baseline",
+      "pssMiB": 151.564453125
+    },
+    {
+      "ms": 272,
+      "phase": "baseline",
+      "pssMiB": 159.2421875
+    },
+    {
+      "ms": 526,
+      "phase": "baseline",
+      "pssMiB": 159.2421875
+    },
+    {
+      "ms": 784,
+      "phase": "baseline",
+      "pssMiB": 159.2421875
+    },
+    {
+      "ms": 1055,
+      "phase": "baseline",
+      "pssMiB": 159.3291015625
+    },
+    {
+      "ms": 1313,
+      "phase": "baseline",
+      "pssMiB": 159.3291015625
+    },
+    {
+      "ms": 1569,
+      "phase": "1:listen-review.mp4",
+      "pssMiB": 160.6572265625
+    }
+  ],
+  "baselinePssMiB": 159.2421875,
+  "absolutePeakPssMiB": 160.6572265625,
+  "peakGrowthPssMiB": 1.4150390625,
+  "peakLimitMiB": 30,
+  "peakGrowthPass": false,
+  "fpsTarget": 30,
+  "allClipsFpsPass": false,
+  "fatal": "page.evaluate: NotSupportedError: Failed to load because no supported source was found.\n    at /tmp/tyho-heroine006/status/review/inal-pr151/review-six-clips.mjs:22:104",
+  "errors": [
+    "DEMUXER_ERROR_NO_SUPPORTED_STREAMS: FFmpegDemuxer: no supported streams"
+  ],
+  "interpretation": "No video decoded; peak is not an acceptance measurement."
+}
