@@ -1,0 +1,121 @@
+{
+  "run": 51765973341,
+  "candidate": "a39fc86ba4670b460f6799fb0ceaba766c382ee5",
+  "artifactSha256": "affb9a29939544c7c2be0d240d713f77a34f6ca5b3079f0e7c60697650566512",
+  "host": "Apple arm64 iOS26.4.1 simulator, not physical",
+  "SE": {
+    "result": "updateend timeout, no valid playback or baseline; one media request, final 0",
+    "fps": null,
+    "peakDeltaBytes": null
+  },
+  "iphone13": {
+    "elapsedSeconds": 98.80300000000001,
+    "uniquePresentedFrames": 2107,
+    "fps": 21.325263402933107,
+    "worst10sFps": 3.8621509209744502,
+    "observedFullPeakDeltaMB": 44.728704,
+    "activePeakDeltaMB": null,
+    "coverageValid": false,
+    "samplingGapsSeconds": [
+      [
+        7.22,
+        16.803
+      ],
+      [
+        16.803,
+        20.89
+      ]
+    ],
+    "nativeCompletedLeases": [
+      {
+        "seq": 1,
+        "name": "say-intro-day",
+        "clipFrames": 94,
+        "clipUnique": 39,
+        "lastIndex": 88
+      },
+      {
+        "seq": 2,
+        "name": "state-listen",
+        "clipFrames": 264,
+        "clipUnique": 254,
+        "lastIndex": 263
+      },
+      {
+        "seq": 3,
+        "name": "say-rich-mira-joy-01",
+        "clipFrames": 126,
+        "clipUnique": 117,
+        "lastIndex": 125
+      },
+      {
+        "seq": 4,
+        "name": "state-listen",
+        "clipFrames": 264,
+        "clipUnique": 261,
+        "lastIndex": 263
+      },
+      {
+        "seq": 5,
+        "name": "state-empathy",
+        "clipFrames": 102,
+        "clipUnique": 100,
+        "lastIndex": 101
+      },
+      {
+        "seq": 6,
+        "name": "state-listen",
+        "clipFrames": 264,
+        "clipUnique": 243,
+        "lastIndex": 263
+      },
+      {
+        "seq": 7,
+        "name": "state-smile",
+        "clipFrames": 103,
+        "clipUnique": 102,
+        "lastIndex": 102
+      },
+      {
+        "seq": 8,
+        "name": "state-listen",
+        "clipFrames": 264,
+        "clipUnique": 262,
+        "lastIndex": 263
+      },
+      {
+        "seq": 9,
+        "name": "state-empathy",
+        "clipFrames": 102,
+        "clipUnique": 101,
+        "lastIndex": 101
+      },
+      {
+        "seq": 10,
+        "name": "state-listen",
+        "clipFrames": 264,
+        "clipUnique": 263,
+        "lastIndex": 263
+      },
+      {
+        "seq": 11,
+        "name": "state-smile",
+        "clipFrames": 103,
+        "clipUnique": 102,
+        "lastIndex": 102
+      },
+      {
+        "seq": 12,
+        "name": "state-listen",
+        "clipFrames": 264,
+        "clipUnique": 263,
+        "lastIndex": 263
+      }
+    ],
+    "leaseFrameFailures": 7,
+    "recordedStarts": 2,
+    "peakMediaPaths": 1,
+    "finalMediaPaths": 0,
+    "independentPcmVerified": false
+  }
+}
