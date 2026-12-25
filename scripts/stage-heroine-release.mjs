@@ -91,7 +91,7 @@ export async function stageValidatedHeroine(output){
     await writePack({master,source,dir:join(output,'media-r5','neural-packs','v'+version,id),version,width,height,native:version===4});
   }
   const releases={};
-  for(const width of [540,720]){
+  for(const width of [432,540,720]){
     const path='media-mobile-'+width+'-'+sha(Buffer.concat([manifestBytes,Buffer.from(String(width))])).slice(0,16)+'/';
     const proof=await writePack({master,source,dir:join(output,path,'neural-packs','v4',id),version:4,width,height:width*16/9,variant:'mobile-'+width});
     releases[width]={path,portraits:{[id]:{bytes:proof.bytes,sha256:proof.sha256}}};
@@ -99,5 +99,5 @@ export async function stageValidatedHeroine(output){
   const poster=join(output,'portraits',id+'.webp');
   await mkdir(dirname(poster),{recursive:true});
   await media('-i',join(output,releases[720].path,'neural-packs','v4',id,master.assets.listen.file),'-frames:v','1','-vf','scale=360:640','-c:v','libwebp','-quality','85',poster);
-  return {speechV3:null,mobile540:releases[540],mobile720:releases[720],poster:'portraits/'+id+'.webp'};
+  return {speechV3:null,mobile432:releases[432],mobile540:releases[540],mobile720:releases[720],poster:'portraits/'+id+'.webp'};
 }

@@ -1,20 +1,27 @@
 import {readH264Track} from './h264-track.mjs';
 
 export const native540Dimensions=Object.freeze({width:540,height:960});
+export function nativePhoneDimensions(width=540){
+ if(width!==432&&width!==540)throw Error('Unsupported phone tier');
+ return {width,height:width*16/9};
+}
 const cap=2*1024*1024;
 const hashPattern=/^[a-f0-9]{64}$/u;
 
 // Signed, transient bytes only. Validate the track BEFORE a browser decoder
 // sees it, not simply after setting CSS width. No worker, canvas, MSE, cache
 // warmup or persistent blob map is needed.
-export async function fetchNative540Clip(clip,{signal,fetcher=globalThis.fetch,cryptoImpl=globalThis.crypto}={}){
+export async function fetchNative540Clip(clip,{signal,fetcher=globalThis.fetch,cryptoImpl=globalThis.crypto,width=540}={}){
+ const dimensions=nativePhoneDimensions(width);
  if(!clip?.url||!Number.isSafeInteger(clip.bytes)||clip.bytes<64||clip.bytes>cap||!hashPattern.test(clip.sha256??''))throw Error('Unsigned mobile clip');
  if(signal?.aborted)throw signal.reason;
  const response=await fetcher(clip.url,{signal,cache:'no-store',credentials:'same-origin',redirect:'error'});
  if(response.status!==200)throw Error('Missing mobile clip');
  const declared=response.headers?.get?.('content-length');
  if(declared!==null&&declared!==undefined&&Number(declared)!==clip.bytes)throw Error('Unexpected mobile size');
- const raw=await response.arrayBuffer();
+ const blob=await response.blob();
+ if(blob.size!==clip.bytes)throw Error('Unexpected mobile size');
+ const raw=await blob.arrayBuffer();
  if(signal?.aborted)throw signal.reason;
  if(raw.byteLength!==clip.bytes)throw Error('Unexpected mobile size');
  const digest=Array.from(new Uint8Array(await cryptoImpl.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');
@@ -23,9 +30,10 @@ export async function fetchNative540Clip(clip,{signal,fetcher=globalThis.fetch,c
  // This parser requires exactly one AVC track and no embedded audio. Verify
  // container dimensions before decoder allocation; signed build also checks
  // actual bitstream dimensions via ffprobe. No sample table survives return.
- const {config}=readH264Track(raw);
- if(config.codedWidth!==540||config.codedHeight!==960)throw Error('Only 540x960 is allowed');
- return new Blob([raw],{type:'video/mp4'});
+ const {config}=readH264Track(raw,{phone432:width===432,metadataOnly:true});
+ if(config.codedWidth!==dimensions.width||config.codedHeight!==dimensions.height)throw Error('Only '+dimensions.width+'x'+dimensions.height+' is allowed');
+ // Reuse the fetched Blob; avoid another full encoded-packet copy.
+ return blob.type==='video/mp4'?blob:blob.slice(0,blob.size,'video/mp4');
 }
 
 // A single element owns one generation, one transient URL, and at most one
@@ -33,10 +41,16 @@ export async function fetchNative540Clip(clip,{signal,fetcher=globalThis.fetch,c
 // Replacing/ending/aborting always releases the former decoder before any
 // subsequent fetch. Poster is a separate sibling, never a video overlay.
 export function createNative540Player(video,{poster,onFrame,onEmpty,onPresented,timeoutMs=6500,loadClip=fetchNative540Clip,
- urls=globalThis.URL,raf=globalThis.requestAnimationFrame?.bind(globalThis),caf=globalThis.cancelAnimationFrame?.bind(globalThis)}={}){
+ width=540,posterUrl,urls=globalThis.URL,raf=globalThis.requestAnimationFrame?.bind(globalThis),caf=globalThis.cancelAnimationFrame?.bind(globalThis)}={}){
+ const dimensions=nativePhoneDimensions(width);
  let active=null,releasedAt=-Infinity;
+ // Keep only the URL string, not an image or decoded bitmap. Hidden images
+ // otherwise remain attached and can retain their decoded surfaces.
+ let posterSource=posterUrl;
+ const releasePoster=()=>{if(poster){poster.hidden=true;poster.removeAttribute?.('src');}};
+ const restorePoster=()=>{if(!poster)return;posterSource??=poster.getAttribute?.('src');if(posterSource&&poster.getAttribute?.('src')!==posterSource)poster.setAttribute?.('src',posterSource);poster.hidden=false;};
  video.preload='none';video.playsInline=true;video.muted=true;video.removeAttribute('poster');
- const front=value=>{video.dataset.ready=video.dataset.front=String(value);if(poster)poster.hidden=value;};
+ const front=value=>{video.dataset.ready=video.dataset.front=String(value);if(value){posterSource??=poster?.getAttribute?.('src');releasePoster();}else restorePoster();};
  const cancelFrame=t=>{
   if(t.frame==null)return;
   if(t.useVideoFrame)video.cancelVideoFrameCallback?.(t.frame);else caf?.(t.frame);
@@ -70,7 +84,7 @@ export function createNative540Player(video,{poster,onFrame,onEmpty,onPresented,
    if(!valid()||loop||!t.started)return;
    retire();onEnd?.();
   }
-  function dimensionsOK(){return video.videoWidth===540&&video.videoHeight===960;}
+  function dimensionsOK(){return video.videoWidth===dimensions.width&&video.videoHeight===dimensions.height;}
   function schedule(){
    if(!valid()||t.frame!=null||(!t.useVideoFrame&&!raf))return;
    t.frame=t.useVideoFrame?video.requestVideoFrameCallback(frame):raf(now=>frame(now,null));
@@ -113,7 +127,7 @@ export function createNative540Player(video,{poster,onFrame,onEmpty,onPresented,
      const timer=setTimeout(wake,delay);t.owner.signal.addEventListener('abort',wake,{once:true});
     });
     if(!valid())return;
-    const blob=await loadClip(clip,{signal:t.owner.signal});
+    const blob=await loadClip(clip,{signal:t.owner.signal,width});
     if(!valid())return;
     t.url=urls.createObjectURL(blob);
     video.src=t.url;
@@ -124,5 +138,5 @@ export function createNative540Player(video,{poster,onFrame,onEmpty,onPresented,
   })();
   return true;
  }
- return {show,hold:retire,reset:retire,level,prepareSilent(){return false;}};
+ return {show,hold:retire,reset(){retire();releasePoster();},level,prepareSilent(){return false;}};
 }

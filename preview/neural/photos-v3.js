@@ -83,7 +83,7 @@ export async function captureNeuralSelfie(getVideo,index=0,signal){
   }catch{return null;}
 }
 
-export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVideo,getSelfie}){
+export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVideo,getSelfie,lowMemory=false}){
   let items=[],peek=null,viewer=null,timer,serial=0,selfieSerial=0,pending=null,last=-Infinity,swipe,previousFocus;
   const panel=make('figure','call-photo-peek preview-photo-peek');
   panel.hidden=true;
@@ -136,8 +136,9 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
     else if(viewer==='history')renderViewer();
     archiveLabel();
   }
+  const releaseImages=node=>{if(lowMemory)for(const img of node.querySelectorAll('img')){img.onerror=null;img.removeAttribute('src');}};
   function hidePeek(){
-    clearTimeout(timer);peek=null;panel.hidden=true;panel.replaceChildren();
+    releaseImages(panel);clearTimeout(timer);peek=null;panel.hidden=true;panel.replaceChildren();
     delete panel.dataset.callPhotoPeek;
   }
   function showPeek(photo,loaded){
@@ -155,6 +156,7 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
     closer.focus({preventScroll:true});
   }
   function closed(){
+    if(lowMemory){releaseImages(dialog);dialog.replaceChildren();}
     viewer=null;swipe=null;
     if(previousFocus?.isConnected&&!previousFocus.closest('[hidden]'))previousFocus.focus?.({preventScroll:true});
     else if(call.dataset.screen==='active')call.querySelector('#surface')?.focus({preventScroll:true});
@@ -172,7 +174,7 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
     heading.id='preview-photo-title';header.append(heading);
     if(photo)header.append(button('▦',()=>open('history'),label.archive));
     const closer=button('×',close,label.close);
-    header.append(closer);dialog.replaceChildren(header);
+    header.append(closer);releaseImages(dialog);dialog.replaceChildren(header);
     if(photo){
       const full=make('figure','call-photo-full-content');
       full.dataset.photoFull=photo.key;
@@ -196,7 +198,8 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
       if(!items.length)history.append(make('p','',label.empty));
       for(const saved of items){
         const figure=make('figure'),tile=button('',()=>open(saved.id),label.open+': '+title(saved));
-        tile.append(image(saved,false),make('span','',title(saved)));
+        if(!lowMemory)tile.append(image(saved,false));
+        tile.append(make('span','',title(saved)));
         figure.append(tile);appendCredit(figure,saved);history.append(figure);
       }
       dialog.append(history);
@@ -226,6 +229,7 @@ export function createPreviewPhotos({call,menu,hideMenu=()=>{},getSession,getVid
       if(!valid())return null;
       if(!result?.blob&&!result?.bytes)return intent.ask?line('fail'):null;
       src=result.bytes?cachedSelfieImage(result.bytes):URL.createObjectURL(result.blob);
+      if(lowMemory)hidePeek();
       const timeout=AbortSignal.timeout(2500);
       const loaded=await loadPhoto(src,signal?anyPreviewSignal([signal,timeout]):timeout);
       if(!valid())return null;

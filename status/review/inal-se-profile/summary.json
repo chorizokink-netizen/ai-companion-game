@@ -1,0 +1,580 @@
+{
+  "432-element-audio": {
+    "backingStoragePeakGrowthBytes": 194412,
+    "cleanup": {
+      "attached": 0,
+      "audioActive": false,
+      "audioBytes": 22210,
+      "blobMap": 0,
+      "cachedExpressions": 0,
+      "canvasCount": 0,
+      "decodedBytes": 0,
+      "elementPlayed": true,
+      "elementTime": null,
+      "images": 0,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 768,
+      "maxWidth": 432,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 2,
+      "urlRevoked": 2,
+      "videoCount": 1
+    },
+    "expressionRequests": 0,
+    "faults": [],
+    "frameFPS": 23.960535588442564,
+    "jsHeapPeakGrowthBytes": 1122868,
+    "metrics": {
+      "attached": 0,
+      "audioActive": false,
+      "audioBytes": 22210,
+      "blobMap": 0,
+      "cachedExpressions": 0,
+      "canvasCount": 0,
+      "decodedBytes": 0,
+      "elementPlayed": true,
+      "elementTime": null,
+      "images": 0,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 768,
+      "maxWidth": 432,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 2,
+      "urlRevoked": 2,
+      "videoCount": 1
+    },
+    "peakAbsoluteBytes": 216815616,
+    "peakGrowthBytes": 39241728,
+    "peakRoleDeltaBytes": {
+      "browser": -1215488,
+      "gpu-process": 1299456,
+      "renderer": 24733696,
+      "utility": 16500736,
+      "zygote": -2076672
+    },
+    "plays": 1,
+    "profile": "iPhone SE",
+    "sampleError": null,
+    "samples": 30,
+    "validPssSamples": 30
+  },
+  "432-lowref-twelve": {
+    "backingStoragePeakGrowthBytes": 2419123,
+    "cleanup": {
+      "attached": 0,
+      "blobMap": 0,
+      "canvasCount": 0,
+      "images": 0,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 768,
+      "maxWidth": 432,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 12,
+      "urlRevoked": 12,
+      "videoCount": 1
+    },
+    "expressionRequests": 0,
+    "faults": [],
+    "frameFPS": 24.040889714943763,
+    "jsHeapPeakGrowthBytes": 1356712,
+    "metrics": {
+      "attached": 0,
+      "blobMap": 0,
+      "canvasCount": 0,
+      "images": 0,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 768,
+      "maxWidth": 432,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 12,
+      "urlRevoked": 12,
+      "videoCount": 1
+    },
+    "peakAbsoluteBytes": 246711296,
+    "peakGrowthBytes": 68924416,
+    "peakRoleDeltaBytes": {
+      "browser": 1861632,
+      "gpu-process": 2636800,
+      "renderer": 64773120,
+      "utility": -285696,
+      "zygote": -61440
+    },
+    "plays": 12,
+    "profile": "iPhone SE",
+    "sampleError": null,
+    "samples": 256,
+    "validPssSamples": 256
+  },
+  "432-one": {
+    "backingStoragePeakGrowthBytes": 181359,
+    "cleanup": {
+      "attached": 0,
+      "blobMap": 0,
+      "canvasCount": 0,
+      "images": 0,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 768,
+      "maxWidth": 432,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 1,
+      "urlRevoked": 1,
+      "videoCount": 1
+    },
+    "expressionRequests": 0,
+    "faults": [],
+    "frameFPS": 23.800952038081522,
+    "jsHeapPeakGrowthBytes": 1096944,
+    "metrics": {
+      "attached": 0,
+      "blobMap": 0,
+      "canvasCount": 0,
+      "images": 0,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 768,
+      "maxWidth": 432,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 1,
+      "urlRevoked": 1,
+      "videoCount": 1
+    },
+    "peakAbsoluteBytes": 205057024,
+    "peakGrowthBytes": 26719232,
+    "peakRoleDeltaBytes": {
+      "browser": 675840,
+      "gpu-process": 2357248,
+      "renderer": 23994368,
+      "utility": -261120,
+      "zygote": -47104
+    },
+    "plays": 1,
+    "profile": "iPhone SE",
+    "sampleError": null,
+    "samples": 30,
+    "validPssSamples": 30
+  },
+  "432-replace-twelve": {
+    "backingStoragePeakGrowthBytes": 1051885,
+    "cleanup": {
+      "attached": 0,
+      "blobMap": 0,
+      "canvasCount": 0,
+      "images": 0,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 768,
+      "maxWidth": 432,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 12,
+      "urlRevoked": 12,
+      "videoCount": 1
+    },
+    "expressionRequests": 0,
+    "faults": [],
+    "frameFPS": 23.960053155075904,
+    "jsHeapPeakGrowthBytes": 1299780,
+    "metrics": {
+      "attached": 0,
+      "blobMap": 0,
+      "canvasCount": 0,
+      "images": 0,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 768,
+      "maxWidth": 432,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 12,
+      "urlRevoked": 12,
+      "videoCount": 1
+    },
+    "peakAbsoluteBytes": 244413440,
+    "peakGrowthBytes": 64411648,
+    "peakRoleDeltaBytes": {
+      "browser": -1467392,
+      "gpu-process": 2445312,
+      "renderer": 63712256,
+      "utility": -218112,
+      "zygote": -60416
+    },
+    "plays": 12,
+    "profile": "iPhone SE",
+    "sampleError": null,
+    "samples": 257,
+    "validPssSamples": 257
+  },
+  "432-twelve": {
+    "backingStoragePeakGrowthBytes": 1051780,
+    "cleanup": {
+      "attached": 0,
+      "blobMap": 0,
+      "canvasCount": 0,
+      "images": 0,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 768,
+      "maxWidth": 432,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 12,
+      "urlRevoked": 12,
+      "videoCount": 1
+    },
+    "expressionRequests": 0,
+    "faults": [],
+    "frameFPS": 24.041375409107424,
+    "jsHeapPeakGrowthBytes": 1297256,
+    "metrics": {
+      "attached": 0,
+      "blobMap": 0,
+      "canvasCount": 0,
+      "images": 0,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 768,
+      "maxWidth": 432,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 12,
+      "urlRevoked": 12,
+      "videoCount": 1
+    },
+    "peakAbsoluteBytes": 238772224,
+    "peakGrowthBytes": 59208704,
+    "peakRoleDeltaBytes": {
+      "browser": -1509376,
+      "gpu-process": 2495488,
+      "renderer": 58638336,
+      "utility": -312320,
+      "zygote": -103424
+    },
+    "plays": 12,
+    "profile": "iPhone SE",
+    "sampleError": null,
+    "samples": 256,
+    "validPssSamples": 256
+  },
+  "432-web-audio": {
+    "backingStoragePeakGrowthBytes": 172129,
+    "cleanup": {
+      "attached": 0,
+      "audioActive": false,
+      "audioBytes": 22210,
+      "blobMap": 0,
+      "cachedExpressions": 0,
+      "canvasCount": 0,
+      "decodedBytes": 550364,
+      "images": 0,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 768,
+      "maxWidth": 432,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 1,
+      "urlRevoked": 1,
+      "videoCount": 1
+    },
+    "expressionRequests": 0,
+    "faults": [],
+    "frameFPS": 24.1227625630942,
+    "jsHeapPeakGrowthBytes": 1141168,
+    "metrics": {
+      "attached": 0,
+      "audioActive": false,
+      "audioBytes": 22210,
+      "blobMap": 0,
+      "cachedExpressions": 0,
+      "canvasCount": 0,
+      "decodedBytes": 550364,
+      "images": 0,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 768,
+      "maxWidth": 432,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 1,
+      "urlRevoked": 1,
+      "videoCount": 1
+    },
+    "peakAbsoluteBytes": 218924032,
+    "peakGrowthBytes": 40221696,
+    "peakRoleDeltaBytes": {
+      "browser": -807936,
+      "gpu-process": 1007616,
+      "renderer": 26046464,
+      "utility": 16124928,
+      "zygote": -2149376
+    },
+    "plays": 1,
+    "profile": "iPhone SE",
+    "sampleError": null,
+    "samples": 30,
+    "validPssSamples": 30
+  },
+  "540-iphone13-web-audio": {
+    "backingStoragePeakGrowthBytes": 512395,
+    "cleanup": {
+      "attached": 0,
+      "audioActive": false,
+      "audioBytes": 22210,
+      "blobMap": 0,
+      "cachedExpressions": 0,
+      "canvasCount": 0,
+      "decodedBytes": 550364,
+      "images": 0,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 960,
+      "maxWidth": 540,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 1,
+      "urlRevoked": 1,
+      "videoCount": 1
+    },
+    "expressionRequests": 0,
+    "faults": [],
+    "frameFPS": 24.041861122896332,
+    "jsHeapPeakGrowthBytes": 1140848,
+    "metrics": {
+      "attached": 0,
+      "audioActive": false,
+      "audioBytes": 22210,
+      "blobMap": 0,
+      "cachedExpressions": 0,
+      "canvasCount": 0,
+      "decodedBytes": 550364,
+      "images": 0,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 960,
+      "maxWidth": 540,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 1,
+      "urlRevoked": 1,
+      "videoCount": 1
+    },
+    "peakAbsoluteBytes": 227607552,
+    "peakGrowthBytes": 47813632,
+    "peakRoleDeltaBytes": {
+      "browser": -1263616,
+      "gpu-process": 2150400,
+      "renderer": 32995328,
+      "utility": 16051200,
+      "zygote": -2119680
+    },
+    "plays": 1,
+    "profile": "iPhone 13",
+    "sampleError": null,
+    "samples": 30,
+    "validPssSamples": 30
+  },
+  "540-one": {
+    "backingStoragePeakGrowthBytes": 509032,
+    "cleanup": {
+      "attached": 0,
+      "blobMap": 0,
+      "canvasCount": 0,
+      "images": 1,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 960,
+      "maxWidth": 540,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 1,
+      "urlRevoked": 1,
+      "videoCount": 1
+    },
+    "expressionRequests": 0,
+    "faults": [],
+    "frameFPS": 23.880716822861274,
+    "jsHeapPeakGrowthBytes": 1105672,
+    "metrics": {
+      "attached": 0,
+      "blobMap": 0,
+      "canvasCount": 0,
+      "images": 1,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 960,
+      "maxWidth": 540,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 1,
+      "urlRevoked": 1,
+      "videoCount": 1
+    },
+    "peakAbsoluteBytes": 214549504,
+    "peakGrowthBytes": 36047872,
+    "peakRoleDeltaBytes": {
+      "browser": 779264,
+      "gpu-process": 3178496,
+      "renderer": 32339968,
+      "utility": -189440,
+      "zygote": -60416
+    },
+    "plays": 1,
+    "profile": "iPhone SE",
+    "sampleError": null,
+    "samples": 30,
+    "validPssSamples": 30
+  },
+  "540-poster-only": {
+    "backingStoragePeakGrowthBytes": 495,
+    "cleanup": {
+      "attached": 0,
+      "blobMap": 0,
+      "canvasCount": 0,
+      "images": 1,
+      "liveUrls": 0,
+      "maxAttached": 0,
+      "maxHeight": 0,
+      "maxWidth": 0,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 0,
+      "urlRevoked": 0,
+      "videoCount": 1
+    },
+    "expressionRequests": 0,
+    "faults": [],
+    "frameFPS": null,
+    "jsHeapPeakGrowthBytes": 877920,
+    "metrics": {
+      "attached": 0,
+      "blobMap": 0,
+      "canvasCount": 0,
+      "images": 1,
+      "liveUrls": 0,
+      "maxAttached": 0,
+      "maxHeight": 0,
+      "maxWidth": 0,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 0,
+      "urlRevoked": 0,
+      "videoCount": 1
+    },
+    "peakAbsoluteBytes": 187164672,
+    "peakGrowthBytes": 7241728,
+    "peakRoleDeltaBytes": {
+      "browser": -741376,
+      "gpu-process": 513024,
+      "renderer": 7487488,
+      "utility": -14336,
+      "zygote": -3072
+    },
+    "plays": 0,
+    "profile": "iPhone SE",
+    "sampleError": null,
+    "samples": 33,
+    "validPssSamples": 33
+  },
+  "540-same-six": {
+    "backingStoragePeakGrowthBytes": 3050642,
+    "cleanup": {
+      "attached": 0,
+      "blobMap": 0,
+      "canvasCount": 0,
+      "images": 1,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 960,
+      "maxWidth": 540,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 6,
+      "urlRevoked": 6,
+      "videoCount": 1
+    },
+    "expressionRequests": 0,
+    "faults": [],
+    "frameFPS": 23.88071682286127,
+    "jsHeapPeakGrowthBytes": 1323476,
+    "metrics": {
+      "attached": 0,
+      "blobMap": 0,
+      "canvasCount": 0,
+      "images": 1,
+      "liveUrls": 0,
+      "maxAttached": 1,
+      "maxHeight": 960,
+      "maxWidth": 540,
+      "posterVisibleDuringVideo": false,
+      "preloads": [
+        "none"
+      ],
+      "urlCreated": 6,
+      "urlRevoked": 6,
+      "videoCount": 1
+    },
+    "peakAbsoluteBytes": 232522752,
+    "peakGrowthBytes": 52178944,
+    "peakRoleDeltaBytes": {
+      "browser": 1857536,
+      "gpu-process": 3217408,
+      "renderer": 47411200,
+      "utility": -238592,
+      "zygote": -68608
+    },
+    "plays": 6,
+    "profile": "iPhone SE",
+    "sampleError": null,
+    "samples": 133,
+    "validPssSamples": 133
+  }
+}

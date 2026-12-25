@@ -199,3 +199,12 @@ test('checked graded 720×1280 pairs require a valid hashed AAC sidecar',()=>{
  assert.throws(()=>readNeuralManifest({...paired,phrases:paired.phrases.map(reply=>({...reply,audio:{bytes:100,sha256}}))},
    activeId,path,4,0,'mobile-720'),/Bad neural audio/);
 });
+
+test('432 phone tier requires exact v4 dimensions and signed AAC',()=>{
+ const audio={bytes:2048,sha256:'d'.repeat(64)};
+ const small={...extendedData(),width:432,height:768};
+ const paired={...small,phrases:small.phrases.map(reply=>({...reply,audio}))};
+ assert.equal(readNeuralManifest(paired,activeId,path,4,0,'mobile-432').width,432);
+ assert.throws(()=>readNeuralManifest(small,activeId,path,4,0,'mobile-432'),/Bad neural audio/);
+ assert.throws(()=>readNeuralManifest(paired,activeId,path,4,0,'mobile-540'),/Bad neural manifest/);
+});

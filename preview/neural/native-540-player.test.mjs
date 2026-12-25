@@ -56,8 +56,20 @@ test('exact signed 540 review file accepted; wrong checksum rejected before obje
  assert.ok(avc>0);higher.writeUInt16BE(720,avc+28);higher.writeUInt16BE(1280,avc+30);
  await assert.rejects(fetchNative540Clip({...data,sha256:createHash('sha256').update(higher).digest('hex')},{fetcher:async()=>new Response(higher),cryptoImpl:webcrypto}),/540x960/);
 });
-test('candidate routing allows only 540 and no fallback to 720 even on desktop',()=>{
+test('candidate routing selects signed 432 on SE and 540 on iPhone 13 without larger fallback',()=>{
  const hd={path:'media-mobile-720-1234567890abcdef/'},sd={path:'media-mobile-540-1234567890abcdef/'};
- assert.deepEqual(videoMediaReleases({native540:true,compact:false,hd,sd}).map(x=>x.variant),['mobile-540']);
- assert.deepEqual(videoMediaReleases({native540:true,compact:false,hd}),[]);
+ const se={path:'media-mobile-432-1234567890abcdef/'};
+ const nav={userAgent:'Mozilla iPhone'},screen={width:390,height:844},dpr=3;
+ assert.deepEqual(videoMediaReleases({native540:true,compact:false,hd,sd,se,nav,screen,dpr}).map(x=>x.variant),['mobile-540']);
+ assert.deepEqual(videoMediaReleases({native540:true,compact:true,hd,sd,se,nav,screen:{width:375,height:667},dpr:2}).map(x=>x.variant),['mobile-432']);
+ assert.deepEqual(videoMediaReleases({native540:true,compact:true,hd,sd}),[]);
+ assert.deepEqual(videoMediaReleases({native540:true,hd,se,nav,screen,dpr}),[]);
+});
+
+test('432 decoder releases image source during video, uses exact requested width, and drops poster on reset',async()=>{
+ const v=new Video();v.videoWidth=432;v.videoHeight=768;const attrs=new Map([['src','poster.jpg']]);
+ const poster={hidden:false,getAttribute:k=>attrs.get(k),setAttribute:(k,value)=>attrs.set(k,value),removeAttribute:k=>attrs.delete(k)};
+ const p=createNative540Player(v,{width:432,poster,loadClip:async(_c,{width})=>{assert.equal(width,432);return new Blob()},urls:{createObjectURL:()=> 'blob:one',revokeObjectURL(){}}});
+ p.show(clip('small'),{loop:true});await tick();v.next();assert.equal(poster.hidden,true);assert.equal(attrs.has('src'),false);
+ p.hold();assert.equal(attrs.get('src'),'poster.jpg');p.reset();assert.equal(attrs.has('src'),false);assert.equal(poster.hidden,true);
 });

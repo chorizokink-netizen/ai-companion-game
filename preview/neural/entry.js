@@ -43,13 +43,15 @@ const poster=id=>new URL('portraits/'+id+'.webp',base).href;
 const storageKey='tykho-preview:neural-media-graded-r5:'+base.pathname;
 const mediaBase=new URL('./media-r5/',base);
 const verifiedV3Release=typeof __VERIFIED_V3_RELEASE__==='undefined'?null:__VERIFIED_V3_RELEASE__;
+const mobile432=typeof __MOBILE_432_RELEASE__==='undefined'?null:__MOBILE_432_RELEASE__;
 const mobile540=typeof __MOBILE_540_RELEASE__==='undefined'?null:__MOBILE_540_RELEASE__;
 const mobile720=typeof __MOBILE_720_RELEASE__==='undefined'?null:__MOBILE_720_RELEASE__;
-// A future validated heroine always uses the signed 540 tier, even on a
-// larger/unknown screen. This does not select or enable an incomplete candidate.
+// A future validated heroine uses the signed 432 tier on SE/unknown
+// screens and signed 540 on capable iPhones. This does not select or enable an incomplete candidate.
 const native540=ACTIVE_HEROINE.mode==='validated-master';
 const wantsCompact=game.enabled&&mobileWebKit();
-const mediaChoices=videoMediaReleases({native540,compact:wantsCompact,hd:mobile720,sd:mobile540,screen:videoDeviceScreen(),gradeOnly:game.fallback3D});
+const mediaChoices=videoMediaReleases({native540,compact:wantsCompact,hd:mobile720,sd:mobile540,se:mobile432,screen:videoDeviceScreen(),gradeOnly:game.fallback3D});
+const nativeWidth=mediaChoices[0]?.variant==='mobile-432'?432:540;
 const compact=native540||wantsCompact&&mediaChoices.length>0;
 let session,pair,pendingPairCode,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
 const micLabels={off:'Мікрофон вимкнено',starting:'Браузер запитує доступ до мікрофона…',listening:'Мікрофон увімкнено · українська',denied:'Немає доступу до мікрофона. Дозволь його в браузері або натисни «Написати».',unsupported:'Цей браузер не підтримує голосове розпізнавання. Натисни «Написати».',unavailable:'Голосове розпізнавання недоступне. Спробуй ще раз або натисни «Написати».'};
@@ -151,11 +153,15 @@ if(h264Canvas){
 }
 const frontVideo=()=>h264Canvas?.dataset.front==='true'?h264Canvas:videos.find(v=>v.dataset.front==='true'&&v.dataset.ready==='true');
 const photos=createPreviewPhotos({call:$('call'),menu:document.querySelector('#controls .bottom'),
-  hideMenu:()=>menu(false),getSession:()=>session,getVideo:()=>stream.srcObject&&stream.dataset.ready==='true'?stream:frontVideo(),getSelfie:game.enabled?gameSelfie:null});
+  hideMenu:()=>menu(false),getSession:()=>session,getVideo:()=>stream.srcObject&&stream.dataset.ready==='true'?stream:frontVideo(),getSelfie:game.enabled||native540?gameSelfie:null,lowMemory:native540});
 photos.bindLongPress($('surface'),text=>{if(session){primeVoiceContext();void reply(session,text);}});
 function status(text){$('state').textContent=text;}
 function setScreen(screen){
   $('choose').hidden=game.enabled||screen!=='pick';$('call').hidden=screen==='pick';
+  if(native540)for(const img of $('faces').querySelectorAll('img')){
+    if(screen==='pick'&&img.dataset.posterSrc)img.src=img.dataset.posterSrc;
+    else img.removeAttribute('src');
+  }
   $('call').dataset.screen=screen;
   $('ring').hidden=screen!=='incoming';$('surface').hidden=screen!=='active';
   syncCaption();$('ended').hidden=screen!=='ended';
@@ -167,16 +173,20 @@ function mediaFetch(url,signal,persistentCache=false){
   const timeout=AbortSignal.timeout(6000);
   return fetch(url,{cache:persistentCache?'no-store':'default',credentials:'same-origin',redirect:'error',signal:signal?anyPreviewSignal([signal,timeout]):timeout});
 }
-async function validatedMedia(r,{type,bytes,hash}){
+async function validatedBytes(r,{bytes,hash}){
   if(r.status!==200)throw Error('Missing media');
-  if(!bytes)return r;
   const data=await r.arrayBuffer();
   if(data.byteLength!==bytes)throw Error('Bad media size');
   if(hash){
     const hex=[...new Uint8Array(await crypto.subtle.digest('SHA-256',data))].map(x=>x.toString(16).padStart(2,'0')).join('');
     if(hex!==hash)throw Error('Bad media checksum');
   }
-  return new Response(data,{headers:{'content-type':type}});
+  return data;
+}
+async function validatedMedia(r,{type,bytes,hash}){
+  if(r.status!==200)throw Error('Missing media');
+  if(!bytes)return r;
+  return new Response(await validatedBytes(r,{bytes,hash}),{headers:{'content-type':type}});
 }
 async function cached(url,{type,bytes,hash,signal,background=false}={}){
  if(disabledCompanionMedia(url))throw Error('Companion media is disabled');
@@ -195,13 +205,13 @@ const selfieUrl=path=>new URL(path,base).href;
 async function readSelfieBytes(file,signal){
   const url=selfieUrl(file);
   if(disabledCompanionMedia(url))return null;
-  const store=await cache();
+  const store=native540?null:await cache();
   let response=await store?.match(url);
   const fromNetwork=!response;
   if(fromNetwork){
     if(navigator.onLine===false)return null;
     const timeout=AbortSignal.timeout(6000);
-    response=await fetch(url,{credentials:'same-origin',redirect:'error',
+    response=await fetch(url,{cache:native540?'no-store':'default',credentials:'same-origin',redirect:'error',
       signal:signal?anyPreviewSignal([signal,timeout]):timeout});
   }
   if(response.status!==200||response.headers.get('content-type')?.split(';',1)[0]!=='image/jpeg')return null;
@@ -266,7 +276,7 @@ async function foregroundBytes(url,{type,bytes,hash,signal}){
 }
 function clipReady(s,clip,signal){
   if(native540){
-    if(s.data?.width!==540||s.data?.height!==960||disabledCompanionMedia(clip.url)||signal?.aborted)throw Error('Invalid 540p media');
+    if(s.data?.width!==nativeWidth||s.data?.height!==nativeWidth*16/9||disabledCompanionMedia(clip.url)||signal?.aborted)throw Error('Invalid phone media');
     // The single player retires its previous clip before fetching these bytes.
     return Promise.resolve(clip);
   }
@@ -298,7 +308,7 @@ function decodeAudio(raw,signal){
 async function audioReady(s,clip,signal){
   const url=clip.audio?.url??audioURL(clip),owner=signal??s.abort.signal;
   if(native540&&(!clip.audio?.bytes||!/^[a-f0-9]{64}$/.test(clip.audio?.sha256??'')))throw Error('Missing signed AAC');
-  const raw=await (native540?mediaFetch(url,owner,true).then(r=>validatedMedia(r,{...clip.audio,type:'audio/mp4',hash:clip.audio?.sha256})).then(r=>r.arrayBuffer()):compact?foregroundBytes(url,{...clip.audio,type:'audio/mp4',signal:owner}):cached(url,{...clip.audio,signal:owner}).then(r=>r.arrayBuffer()));
+  const raw=await (native540?mediaFetch(url,owner,true).then(r=>validatedBytes(r,{...clip.audio,hash:clip.audio?.sha256})):compact?foregroundBytes(url,{...clip.audio,type:'audio/mp4',signal:owner}):cached(url,{...clip.audio,signal:owner}).then(r=>r.arrayBuffer()));
   if(owner.aborted)throw owner.reason;
   if(s.aacDecoder){
     try{return await s.aacDecoder.decode(raw,voiceContext(),{signal:owner});}
@@ -664,7 +674,7 @@ function stop(){
   delete $('call').dataset.motionSource;delete $('call').dataset.audioCodec;
   delete $('call').dataset.cache;delete $('call').dataset.firstFrame;delete $('call').dataset.clip;delete $('call').dataset.audio;
   for(const key of ['pack','packVersion','videoResolution','reply','voiceCache','thinkStarted','voiceStarted','speechRevision'])delete $('call').dataset[key];
-  if(native540)$('poster').hidden=false;
+  if(native540){$('poster').hidden=true;$('poster').removeAttribute('src');}
   else $('mouth-motion').hidden=true;
   caption('');
 }
@@ -678,18 +688,18 @@ function gameSettings(){
   composer(false);photos.dismiss();game.send('settings');
 }
 async function loadPack(s,version,skipVariant){
-  if(native540&&version!==4)throw Error('Only validated 540p pack is allowed');
+  if(native540&&version!==4)throw Error('Only validated phone pack is allowed');
   if(version===4)for(const {release,variant,grade} of mediaChoices){
     if(variant===skipVariant)continue;
     const proof=release.portraits?.[s.id];
     if(!proof||!/^[a-f0-9]{64}$/.test(proof.sha256)||!Number.isSafeInteger(proof.bytes)||proof.bytes<24||proof.bytes>48*1024)continue;
     try{
       const data=await loadNeuralManifest(s.id,{version,variant,base:new URL(release.path,base).href,
-        fetcher:url=>cached(url.href,{bytes:proof.bytes,hash:proof.sha256,type:'application/json',signal:s.abort.signal})});
+        transient:native540,fetcher:url=>native540?mediaFetch(url.href,s.abort.signal,true).then(r=>validatedMedia(r,{bytes:proof.bytes,hash:proof.sha256,type:'application/json'})):cached(url.href,{bytes:proof.bytes,hash:proof.sha256,type:'application/json',signal:s.abort.signal})});
       return {...data,grade,variant};
     }catch(error){if(s.abort.signal.aborted)throw error;}
   }
-  if(native540)throw Error('Missing validated 540p pack');
+  if(native540)throw Error('Missing validated phone pack');
   if(game.fallback3D)throw Error('Missing graded fallback media');
   // If neither signed handset tier can load, let the existing ladder go
   // to SD. Do not silently give an SE the ungraded 720p pack.
@@ -737,7 +747,7 @@ function choose(id){
   }};
   s.codedVideo=decoded;
   if(compact&&decoded)s.aacDecoder=createWasmAacDecoder(openCore);
-  if(native540)s.player=createNative540Player(videos[0],{...view,poster:$('poster')});
+  if(native540)s.player=createNative540Player(videos[0],{...view,poster:$('poster'),posterUrl:poster(id),width:nativeWidth});
   else if(!compact)s.player=createNeuralPackPlayer(videos,view);
   else{
     const legacy=createSingleNeuralPlayer(videos[0],view),optimized=decoded?createPersistentH264Player(h264Canvas,view):null;
@@ -763,7 +773,7 @@ function choose(id){
       prepareSilent(){return false;},
     };
   }
-  session=s;void warmSelfies(s);$('poster').src=poster(id);$('ring-name').textContent=$('call-name').textContent=names(id);
+  session=s;void warmSelfies(s);$('poster').src=poster(id);if(native540)$('poster').hidden=false;$('ring-name').textContent=$('call-name').textContent=names(id);
   $('call').dataset.portrait=id;$('call').dataset.callLight=s.night?'night':'normal';setScreen('incoming');
   s.ring=startIncomingRing();
   s.mic=previewMic({onState:micState,onWords:text=>reply(s,text),shouldIgnore:text=>s.playing||s.photoBusy||photos.isOpen()||$('memory-panel').open||performance.now()<(s.quietUntil??0)||!$('say').hidden||$('pairing').open||isRecentPreviewEcho(text,s.lastSpoken,s.quietUntil)});
@@ -792,7 +802,7 @@ function choose(id){
 if(!game.enabled&&SINGLE_MIRA_PORTRAIT){$('choose').querySelector('h1').textContent='Міра';$('choose').querySelector('header p:nth-of-type(2)').textContent='Відеодзвінок з Мірою · 18+.';}
 if(!game.enabled)for(const id of ids){
   const btn=document.createElement('button');btn.className='face';btn.dataset.face=id;
-  const photo=document.createElement('img');photo.src=poster(id);photo.alt='';
+  const photo=document.createElement('img');photo.src=poster(id);photo.alt='';if(native540){photo.loading='lazy';photo.dataset.posterSrc=photo.src;}
   const label=document.createElement('span');label.textContent=names(id);
   btn.append(photo,label);btn.onclick=()=>choose(id);$('faces').append(btn);
 }
