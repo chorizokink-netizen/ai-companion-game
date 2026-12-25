@@ -11,15 +11,21 @@ const {chromium,devices}=require(process.env.PLAYWRIGHT_MODULE||'@playwright/tes
 const [profile,mode,outArg,control='all',tier='540',experiment='normal']=process.argv.slice(2);
 if(!['iPhone SE','iPhone 13'].includes(profile)||!['before','after'].includes(mode)||!outArg)throw Error('profile, before|after, output required');
 const output=resolve(outArg);await mkdir(output,{recursive:true});
-const manifest=JSON.parse(await readFile('status/review/inal-clips-light/phone-media.json'));
+const historicalPath='status/review/inal-clips-light/phone-media.json';
+const manifestPath=process.env.REVIEW_MEDIA_MANIFEST??historicalPath;
+const historical=JSON.parse(await readFile(historicalPath));
+const manifest=JSON.parse(await readFile(manifestPath));
 const clips=tier==='432'?JSON.parse(await readFile(process.env.REVIEW_432_MANIFEST??'status/review/inal-se-profile/phone-432.json')).clips:manifest.phoneMedia.clips;const media=new Map();
-const voice=manifest.phoneMedia.voice;
-for(const f of [...clips,...manifest.phoneMedia.posters,voice,...manifest.phoneMedia.expressions]){
+// The independent AAC and archival expressions are unchanged and verified
+// against their historical hashes. Never use historical hashes for new MP4s.
+const voice=historical.phoneMedia.voice;
+const smallPoster=process.env.REVIEW_POSTER_MANIFEST?JSON.parse(await readFile(process.env.REVIEW_POSTER_MANIFEST)):null;
+for(const f of [...clips,...manifest.phoneMedia.posters,voice,...historical.phoneMedia.expressions,...(smallPoster?[smallPoster]:[])]){
  const bytes=await readFile(f.path);if(bytes.length!==f.bytes||createHash('sha256').update(bytes).digest('hex')!==f.sha256)throw Error('Signed input mismatch: '+f.path);
- media.set('/'+f.path,{path:f.path,type:f.path.endsWith('.mp4')?'video/mp4':f.path.endsWith('.m4a')?'audio/mp4':'image/jpeg',bytes:f.bytes});
+ media.set('/'+f.path,{path:f.path,type:f.path.endsWith('.mp4')?'video/mp4':f.path.endsWith('.m4a')?'audio/mp4':f.path.endsWith('.webp')?'image/webp':'image/jpeg',bytes:f.bytes});
 }
 const initial=clips.find(x=>x.path.includes('listen-review'));
-const poster=manifest.phoneMedia.clips.find(x=>x.path.includes('listen-review')).path.replace(/\.mp4$/,'.jpg');
+const poster=smallPoster?.path??manifest.phoneMedia.clips.find(x=>x.path.includes('listen-review')).path.replace(/\.mp4$/,'.jpg');
 const rows=clips.map(x=>({id:x.path.split('/').at(-1).replace(/\.mp4$/,''),url:'/'+x.path,bytes:x.bytes,sha256:x.sha256,durationMs:x.duration*1000}));
 const moduleFiles=new Set(['/preview/neural/native-540-player.mjs','/preview/neural/h264-track.mjs','/preview/neural/mp4-track-table.mjs','/src/ai/neural-pack-player.js']);
 const html=`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#221f1c}video,img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}video{opacity:0}video[data-ready=true]{opacity:1}video[data-front=true]{z-index:2}img[hidden]{display:none}#start{position:absolute;bottom:16px;z-index:3;left:8px;min-height:44px}</style>
@@ -129,7 +135,8 @@ try{
  const valid=samples.filter(x=>x.valid);const peak=Math.max(...valid.map(x=>x.bytes));const firstEnd=receipts[0]?.wallMs??6000;
  const firstPeak=Math.max(...valid.filter(x=>x.ms<firstEnd).map(x=>x.bytes));
  const fps=receipts.map(x=>x.presentedFPS).sort((a,b)=>a-b);
- const result={profile,mode,engine:'Chromium '+browser.version(),physicalDevice:false,scope:'same six signed review MP4, isolated native video loader only; muted, no full game',baselineBytes:baseline.bytes,absolutePeakBytes:peak,peakGrowthBytes:peak-baseline.bytes,firstClipPeakBytes:firstPeak,memoryPass:peak-baseline.bytes<=30000000,medianFPS:fps.length?fps[Math.floor(fps.length/2)]:null,fpsPass:fps.length>0&&fps[Math.floor(fps.length/2)]>=30,control,tier,experiment,receipts,metrics,cleanup,requestsBeforeStart:beforeRequests,requests,faults,sampleError:samples.some(x=>!x.valid)?'incomplete PSS sample(s)':sampleError,samples};
+ const distinctFps=receipts.map(x=>x.distinctMediaFPS).sort((a,b)=>a-b);
+ const result={profile,mode,engine:'Chromium '+browser.version(),physicalDevice:false,scope:'isolated native video loader only; '+(control==='audio'||control==='audio-only'?'signed AAC control':'muted')+', no full game',manifestPath,posterPath:poster,sourceFpsKinds:[...new Set(clips.map(c=>c.fpsKind??'native-review-24'))],clipCount:clips.length,baselineBytes:baseline.bytes,absolutePeakBytes:peak,peakGrowthBytes:peak-baseline.bytes,firstClipPeakBytes:firstPeak,memoryPass:peak-baseline.bytes<=30000000,medianFPS:fps.length?fps[Math.floor(fps.length/2)]:null,medianDistinctFPS:distinctFps.length?distinctFps[Math.floor(distinctFps.length/2)]:null,fpsPass:fps.length>0&&fps[Math.floor(fps.length/2)]>=30&&distinctFps[Math.floor(distinctFps.length/2)]>=30,control,tier,experiment,receipts,metrics,cleanup,requestsBeforeStart:beforeRequests,requests,faults,sampleError:samples.some(x=>!x.valid)?'incomplete PSS sample(s)':sampleError,samples};
  await writeFile(join(output,'receipt.json'),JSON.stringify(result,null,2)+'\n');
  // Screenshots strictly outside timed interval.
  if(control!=='poster'){await page.evaluate(row=>{void window.runClip(row)},initial?rows.find(x=>x.id==='listen-review'):rows[0]);await page.waitForTimeout(1300);}

@@ -22,16 +22,21 @@ export async function fetchNative540Clip(clip,{signal,fetcher=globalThis.fetch,c
  const blob=await response.blob();
  if(blob.size!==clip.bytes)throw Error('Unexpected mobile size');
  const raw=await blob.arrayBuffer();
- if(signal?.aborted)throw signal.reason;
- if(raw.byteLength!==clip.bytes)throw Error('Unexpected mobile size');
- const digest=Array.from(new Uint8Array(await cryptoImpl.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');
- if(signal?.aborted)throw signal.reason;
- if(digest!==clip.sha256)throw Error('Mobile clip checksum mismatch');
- // This parser requires exactly one AVC track and no embedded audio. Verify
- // container dimensions before decoder allocation; signed build also checks
- // actual bitstream dimensions via ffprobe. No sample table survives return.
- const {config}=readH264Track(raw,{phone432:width===432,metadataOnly:true});
- if(config.codedWidth!==dimensions.width||config.codedHeight!==dimensions.height)throw Error('Only '+dimensions.width+'x'+dimensions.height+' is allowed');
+ try{
+  if(signal?.aborted)throw signal.reason;
+  if(raw.byteLength!==clip.bytes)throw Error('Unexpected mobile size');
+  const digest=Array.from(new Uint8Array(await cryptoImpl.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');
+  if(signal?.aborted)throw signal.reason;
+  if(digest!==clip.sha256)throw Error('Mobile clip checksum mismatch');
+  // The parser still validates the full signed MP4 packet layout and AVC
+  // container dimensions before decoder allocation.
+  const {config}=readH264Track(raw,{phone432:width===432,metadataOnly:true});
+  if(config.codedWidth!==dimensions.width||config.codedHeight!==dimensions.height)throw Error('Only '+dimensions.width+'x'+dimensions.height+' is allowed');
+ }finally{
+  // The original immutable Blob is already the decoder source; the checksum
+  // copy need not wait for GC. Older browsers retain the previous behavior.
+  if(typeof raw.transfer==='function')raw.transfer(0);
+ }
  // Reuse the fetched Blob; avoid another full encoded-packet copy.
  return blob.type==='video/mp4'?blob:blob.slice(0,blob.size,'video/mp4');
 }

@@ -81,3 +81,17 @@ test('reports explicit playback quality before src retirement resets counters',a
  p.show(clip('quality'),{onEnd:info=>quality=info.quality});await tick();v.next();v.dispatchEvent(new Event('ended'));
  assert.equal(v.src,'');assert.deepEqual(quality,{totalVideoFrames:121,droppedVideoFrames:2,corruptedVideoFrames:0});
 });
+
+test('temporary checksum buffer is released on validated and rejected media without modifying original Blob',async()=>{
+ const raw=await readFile(new URL('../../status/review/heroine-006/video-review/clips/listen-review.mp4',import.meta.url));
+ const sha256=createHash('sha256').update(raw).digest('hex');
+ const clip={url:'https://test.invalid/listen.mp4',bytes:raw.length,sha256};
+ let checked;
+ const cryptoImpl={subtle:{digest(algorithm,buffer){checked=buffer;return webcrypto.subtle.digest(algorithm,buffer)}}};
+ const fetcher=async()=>new Response(raw,{headers:{'Content-Type':'video/mp4'}});
+ const blob=await fetchNative540Clip(clip,{fetcher,cryptoImpl});
+ assert.equal(createHash('sha256').update(Buffer.from(await blob.arrayBuffer())).digest('hex'),sha256);
+ if(typeof ArrayBuffer.prototype.transfer==='function')assert.equal(checked.byteLength,0);
+ await assert.rejects(fetchNative540Clip({...clip,sha256:'0'.repeat(64)},{fetcher,cryptoImpl}),/checksum/);
+ if(typeof ArrayBuffer.prototype.transfer==='function')assert.equal(checked.byteLength,0);
+});
