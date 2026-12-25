@@ -20,6 +20,7 @@ test('reference stage refuses activation and incorrect bytes, always leaves Mira
  const d={schema:1,portraitId:'heroine-006',stage:'static-reference-only',mediaGate:'NOT_READY',portrait,frames};await writeFile(join(dir,'frame-manifest.json'),JSON.stringify(d));
  const config={candidateId:'heroine-006',ownerSelection:{option:6},releaseStatus:'reference-only',activationAllowed:false,fallbackPortraitId:'mira-2'};const save=()=>writeFile(join(root,'candidate-config.json'),JSON.stringify(config));await save();
  const proof=await inspectReference(root,{inspect:async()=>{}});assert.equal(proof.verifiedFiles,17);assert.equal(proof.releaseApproved,false);assert.equal(proof.activationAllowed,false);assert.equal(ACTIVE_HEROINE.id,'mira-2');
+ config.releaseStatus='reference-and-review-clips-only';config.videoReview={releaseIntakeReady:false,fps:24,clipCount:6};await save();assert.equal((await inspectReference(root,{inspect:async()=>{}})).verifiedFiles,17);config.videoReview.releaseIntakeReady=true;await save();await assert.rejects(inspectReference(root,{inspect:async()=>{}}),/non-release/);config.videoReview.releaseIntakeReady=false;
  config.activationAllowed=true;await save();await assert.rejects(inspectReference(root,{inspect:async()=>{}}),/inactive/);config.activationAllowed=false;await save();
  await writeFile(join(dir,'frames','viseme-03.png'),'tampered');await assert.rejects(inspectReference(root,{inspect:async()=>{}}),/SHA/);
 });

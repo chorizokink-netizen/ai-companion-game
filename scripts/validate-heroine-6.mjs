@@ -47,7 +47,8 @@ export async function inspectReference(root,{inspect=probeImage}={}){
  const manifest=await regular(join(dir,'frame-manifest.json'),64*1024),data=JSON.parse(manifest);
  check(data.schema===1&&data.portraitId===selection.portraitId&&data.stage==='static-reference-only'&&data.mediaGate==='NOT_READY','invalid reference stage');
  const config=JSON.parse(await regular(join(root,'candidate-config.json'),64*1024));
- check(config.candidateId===selection.portraitId&&config.ownerSelection?.option===6&&config.releaseStatus==='reference-only'&&config.activationAllowed===false&&config.fallbackPortraitId==='mira-2','reference must remain inactive');
+ check(config.candidateId===selection.portraitId&&config.ownerSelection?.option===6&&['reference-only','reference-and-review-clips-only'].includes(config.releaseStatus)&&config.activationAllowed===false&&config.fallbackPortraitId==='mira-2','reference must remain inactive');
+ if(config.releaseStatus==='reference-and-review-clips-only')check(config.videoReview?.releaseIntakeReady===false&&config.videoReview?.fps===24&&config.videoReview?.clipCount===6,'review clips must remain non-release and explicitly 24fps');
  const expressions=['neutral','smile','laugh','empathy','surprise','side-glance','blink','blink-recovery'];
  const visemes=Array.from({length:8},(_,i)=>'viseme-0'+(i+1));
  const expected=[...expressions,...visemes];
