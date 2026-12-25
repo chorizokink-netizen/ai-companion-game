@@ -1,0 +1,190 @@
+{
+  "method": "interleaved-3x2-no-screenshots",
+  "baselineCommit": "f28034fc4d976bf46e6af449ba78d605b0097e8c",
+  "candidateCommit": "2e8c08402fbe11f0b0c45054be78a00107bd3174",
+  "sourceDigest": "a1c035d39cbc1db98b634867c6370db0866f66e50c41e829caf4501c79a90bf3",
+  "browser": "140.0.7339.186",
+  "physicalDevice": false,
+  "sameInputsCaptionsPCM": true,
+  "generatedAudio": false,
+  "pass": true,
+  "runs": {
+    "baseline": [
+      {
+        "seconds": 67,
+        "startMiB": 300.5322265625,
+        "endMiB": 325.37890625,
+        "peakMiB": 331.6962890625,
+        "growthMiB": 24.8466796875,
+        "fpsMin": 24.3,
+        "fpsMedian": 24.8,
+        "fpsMax": 24.9
+      },
+      {
+        "seconds": 68,
+        "startMiB": 299.6923828125,
+        "endMiB": 323.609375,
+        "peakMiB": 332.2822265625,
+        "growthMiB": 23.9169921875,
+        "fpsMin": 24.3,
+        "fpsMedian": 24.8,
+        "fpsMax": 24.9
+      },
+      {
+        "seconds": 68,
+        "startMiB": 299.3486328125,
+        "endMiB": 324.23828125,
+        "peakMiB": 331.37890625,
+        "growthMiB": 24.8896484375,
+        "fpsMin": 24.2,
+        "fpsMedian": 24.8,
+        "fpsMax": 24.9
+      }
+    ],
+    "candidate": [
+      {
+        "seconds": 67,
+        "startMiB": 299.7509765625,
+        "endMiB": 322.541015625,
+        "peakMiB": 328.03125,
+        "growthMiB": 22.7900390625,
+        "fpsMin": 24.4,
+        "fpsMedian": 24.8,
+        "fpsMax": 24.9
+      },
+      {
+        "seconds": 67,
+        "startMiB": 300.0625,
+        "endMiB": 322.111328125,
+        "peakMiB": 329.212890625,
+        "growthMiB": 22.048828125,
+        "fpsMin": 24.4,
+        "fpsMedian": 24.8,
+        "fpsMax": 24.9
+      },
+      {
+        "seconds": 67,
+        "startMiB": 297.3828125,
+        "endMiB": 322.0009765625,
+        "peakMiB": 328.5791015625,
+        "growthMiB": 24.6181640625,
+        "fpsMin": 24.2,
+        "fpsMedian": 24.8,
+        "fpsMax": 24.9
+      }
+    ]
+  },
+  "median": {
+    "baseline": {
+      "seconds": 68,
+      "startMiB": 299.6923828125,
+      "endMiB": 324.23828125,
+      "peakMiB": 331.6962890625,
+      "growthMiB": 24.8466796875,
+      "fpsMin": 24.3,
+      "fpsMedian": 24.8,
+      "fpsMax": 24.9
+    },
+    "candidate": {
+      "seconds": 67,
+      "startMiB": 299.7509765625,
+      "endMiB": 322.111328125,
+      "peakMiB": 328.5791015625,
+      "growthMiB": 22.7900390625,
+      "fpsMin": 24.4,
+      "fpsMedian": 24.8,
+      "fpsMax": 24.9
+    }
+  },
+  "se": {
+    "runs": {
+      "baseline": [
+        {
+          "seconds": 66,
+          "startMiB": 279.6611328125,
+          "endMiB": 307.7109375,
+          "peakMiB": 315.275390625,
+          "growthMiB": 28.0498046875,
+          "fpsMin": 24.3,
+          "fpsMedian": 24.8,
+          "fpsMax": 24.9
+        },
+        {
+          "seconds": 66,
+          "startMiB": 281.2001953125,
+          "endMiB": 309.9892578125,
+          "peakMiB": 315.7626953125,
+          "growthMiB": 28.7890625,
+          "fpsMin": 24.3,
+          "fpsMedian": 24.8,
+          "fpsMax": 24.9
+        },
+        {
+          "seconds": 67,
+          "startMiB": 281.7392578125,
+          "endMiB": 308.0009765625,
+          "peakMiB": 316.6455078125,
+          "growthMiB": 26.26171875,
+          "fpsMin": 24.3,
+          "fpsMedian": 24.85,
+          "fpsMax": 24.9
+        }
+      ],
+      "candidate": [
+        {
+          "seconds": 67,
+          "startMiB": 280.8017578125,
+          "endMiB": 305.298828125,
+          "peakMiB": 314.84765625,
+          "growthMiB": 24.4970703125,
+          "fpsMin": 24.2,
+          "fpsMedian": 24.8,
+          "fpsMax": 24.9
+        },
+        {
+          "seconds": 67,
+          "startMiB": 278.8330078125,
+          "endMiB": 305.7265625,
+          "peakMiB": 314.8134765625,
+          "growthMiB": 26.8935546875,
+          "fpsMin": 24.2,
+          "fpsMedian": 24.8,
+          "fpsMax": 24.9
+        },
+        {
+          "seconds": 66,
+          "startMiB": 280.8486328125,
+          "endMiB": 309.40625,
+          "peakMiB": 315.94921875,
+          "growthMiB": 28.5576171875,
+          "fpsMin": 24.3,
+          "fpsMedian": 24.8,
+          "fpsMax": 24.9
+        }
+      ]
+    },
+    "median": {
+      "baseline": {
+        "seconds": 66,
+        "startMiB": 281.2001953125,
+        "endMiB": 308.0009765625,
+        "peakMiB": 315.7626953125,
+        "growthMiB": 28.0498046875,
+        "fpsMin": 24.3,
+        "fpsMedian": 24.8,
+        "fpsMax": 24.9
+      },
+      "candidate": {
+        "seconds": 67,
+        "startMiB": 280.8017578125,
+        "endMiB": 305.7265625,
+        "peakMiB": 314.84765625,
+        "growthMiB": 26.8935546875,
+        "fpsMin": 24.2,
+        "fpsMedian": 24.8,
+        "fpsMax": 24.9
+      }
+    },
+    "pass": true
+  }
+}
