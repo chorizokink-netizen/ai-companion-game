@@ -1,7 +1,7 @@
-name: Mira 2 Apple same video element detach and reattach control
+name: Mira 2 persistent native media source preflight
 on:
   push:
-    branches: [memory-v8-mira2-native-detach-pair]
+    branches: [memory-v8-mira2-native-mse-preflight]
 permissions:
   contents: read
 env:
@@ -19,7 +19,7 @@ env:
   V8_SOURCE_MOUTH_DIAGNOSTIC: '1'
   V8_PHONEME_DIAGNOSTIC: '1'
   V8_EASED_PHONEME_DIAGNOSTIC: '1'
-  REPORT: status/review/memory-v8-call/mira2-native-bare-pair
+  REPORT: status/review/memory-v8-call/mira2-native-mse-preflight
 jobs:
   prepare:
     runs-on: ubuntu-24.04
@@ -35,9 +35,10 @@ jobs:
       - name: Build source-bound fixture only; no native simulator on Linux
         shell: bash
         run: |
-          if ! command -v ffmpeg; then apt-get update && apt-get install -y --no-install-recommends ffmpeg; fi
+          if ! command -v ffmpeg || ! command -v python3; then apt-get update && apt-get install -y --no-install-recommends ffmpeg python3; fi
           node scripts/build-memory-v8-call.mjs . "$RUNNER_TEMP/native"
-          cp scripts/ios-v8-simulator/bare-native.html "$RUNNER_TEMP/native/"
+          python3 scripts/ios-v8-simulator/build-mse.py "$RUNNER_TEMP/native"
+          cp scripts/ios-v8-simulator/mse-native.html "$RUNNER_TEMP/native/"
           mkdir -p "$RUNNER_TEMP/fixture"
           tar -C "$RUNNER_TEMP/native" -czf "$RUNNER_TEMP/fixture/fixture.tgz" .
           git -c safe.directory="$GITHUB_WORKSPACE" rev-parse HEAD > "$RUNNER_TEMP/fixture/revision.txt"
@@ -78,7 +79,7 @@ jobs:
           tar -xzf fixture.tgz -C "$RUNNER_TEMP/native"
           cd "$GITHUB_WORKSPACE"
           mkdir -p "$REPORT" "$RUNNER_TEMP/MiraDiag.app"
-          cp "$RUNNER_TEMP/fixture/revision.txt" "$RUNNER_TEMP/fixture/fixture.sha256" "$RUNNER_TEMP/native/mux-proof.json" "$RUNNER_TEMP/native/adaptive-tier-proof.json" "$REPORT/"
+          cp "$RUNNER_TEMP/fixture/revision.txt" "$RUNNER_TEMP/fixture/fixture.sha256" "$RUNNER_TEMP/native/mux-proof.json" "$RUNNER_TEMP/native/adaptive-tier-proof.json" "$RUNNER_TEMP/native/mse-remux-proof.json" "$REPORT/"
       - run: cd scripts/ios-v8-simulator && python3 -m unittest test_peak_gate.py
       - name: Compile only the pinned Apple WKWebView diagnostic and sampler
         shell: bash
@@ -90,32 +91,32 @@ jobs:
           xcrun swiftc -parse-as-library -target arm64-apple-ios17.0-simulator -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" -framework UIKit -framework WebKit scripts/ios-v8-simulator/MiraDiag.swift -o "$RUNNER_TEMP/MiraDiag.app/MiraDiag"
           codesign --force --sign - "$RUNNER_TEMP/MiraDiag.app"
           xcrun clang -O2 scripts/ios-v8-simulator/footprint.c -o "$RUNNER_TEMP/footprint"
-      - name: iPhone 13 serial release baseline
-        id: serial
+      - name: SE 270x480 native persistent media source 180-second preflight
+        id: se
         continue-on-error: true
         shell: bash
         env:
           V8_DIAG_FLAT: '1'
-          V8_BARE_MODE: switch
-        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone 13" 360 "$REPORT/serial"
-      - name: iPhone 13 serial release and detach same element only
-        id: detach
+          V8_BARE_MODE: mse
+        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone SE (3rd generation)" 180 "$REPORT/se-mse"
+      - name: iPhone 13 1080x1920 native persistent media source 180-second preflight
+        id: full
         continue-on-error: true
         shell: bash
         env:
           V8_DIAG_FLAT: '1'
-          V8_BARE_MODE: detach
-        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone 13" 360 "$REPORT/detach"
+          V8_BARE_MODE: mse
+        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone 13" 180 "$REPORT/iphone13-mse"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: matched-iphone13-detach
+          name: native-mse-preflight
           path: ${{ env.REPORT }}
           if-no-files-found: warn
-      - name: Diagnostic targets only, never production acceptance
+      - name: Strict diagnostic target only, never production acceptance
         if: always()
         shell: bash
         run: |
-          echo "360-second bare controls only, never production acceptance"
-          test "${{ steps.serial.outcome }}" = success
-          test "${{ steps.detach.outcome }}" = success
+          echo "180-second MSE platform preflight, not production release acceptance"
+          test "${{ steps.se.outcome }}" = success
+          test "${{ steps.full.outcome }}" = success

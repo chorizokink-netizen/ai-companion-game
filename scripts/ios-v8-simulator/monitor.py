@@ -7,12 +7,13 @@ p.add_argument('--device',required=True);p.add_argument('--out',required=True);p
 a=p.parse_args();out=pathlib.Path(a.out);out.mkdir(parents=True,exist_ok=True)
 bundle='design.lppl.miradiag'
 bare=os.environ.get('V8_BARE_MODE','')
-if bare not in ('','loop','switch','detach'): raise ValueError('unsupported bare mode')
+if bare not in ('','loop','switch','detach','mse'): raise ValueError('unsupported bare mode')
 launch_url='http://127.0.0.1:8765/' if not bare else 'http://127.0.0.1:8765/bare-native.html?mode='+bare+'&seconds='+str(a.seconds)
 def run(*cmd): return subprocess.check_output(cmd,text=True,stderr=subprocess.STDOUT,timeout=60).strip()
 run('xcrun','simctl','install',a.udid,a.app)
 container=pathlib.Path(run('xcrun','simctl','get_app_container',a.udid,bundle,'data'))
 probe=container/'Documents'/'probe.jsonl'
+if bare=='mse':launch_url='http://127.0.0.1:8765/mse-native.html?width='+('270' if 'SE' in a.device else '1080')+'&seconds='+str(a.seconds)
 launch_log=(out/'simctl-launch.log').open('w');launch_proc=subprocess.Popen(['xcrun','simctl','launch',a.udid,bundle,launch_url,'night' if 'SE' in a.device else 'day',str(a.seconds),'se-width='+os.environ.get('V8_SE_WIDTH','360'),'flat' if os.environ.get('V8_DIAG_FLAT')=='1' else 'handheld'],stdout=launch_log,stderr=subprocess.STDOUT)
 print('SIMULATOR',a.device,a.udid,'LAUNCH_ASYNC',flush=True)
 samples=[];rows=[];screens=[];active=None;incoming=None;result=None;ended=None;error=None
@@ -85,6 +86,16 @@ finally:
  summary=dict(device=a.device,physicalDevice=False,actualIOSSimulator=True,hostArchitecture=platform.machine(),nativeLaunch=native_launch,measurement='summed process physical footprint, not Linux PSS',requestedSeconds=a.seconds,peakDeltaBytes=delta,endDeltaBytes=enddelta,startupAbsolutePeakBytes=max((s['physical'] for s in startup),default=None),preAnswerMedianPhysicalBytes=initial_pre,preAnswerSamples=len(pre),fullPeakDeltaFromPreAnswerBytes=full_delta,fullCallCoverage=full,fps=fps,uiFps=ui,peakActivePaths=peak_paths,finalActivePaths=final_paths,requestedHandheld='off' if os.environ.get('V8_DIAG_FLAT')=='1' else 'on',wrongTierPaths=wrong_paths,result=result,ended=ended,error=error,fullDurationDiagnostic=a.seconds==1200,runIsAcceptance=False,diagnosticOnly=True,bareMode=bare or None)
  (out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary),flush=True)
  if error:sys.exit(1)
+ if bare=='mse':
+  width=270 if 'SE' in a.device else 1080
+  if result['elapsed']<a.seconds or result.get('bareMode')!='mse' or (result['width'],result['height'])!=(width,width*16//9):sys.exit(2)
+  if result['maxSlots']!=1 or result['maxVideo']!=1 or result['maxBlob']!=0 or peak_paths!=1 or final_paths!=0 or wrong_paths or result.get('peakNet')!=1 or result.get('peakURL')!=1:sys.exit(3)
+  if ended['stats']['videoSources']!=0 or ended['stats']['slots']!=0 or ended['stats'].get('objectURLLive')!=0 or ended['stats'].get('bufferSeconds')!=0:sys.exit(4)
+  if result['recordedStarts']<2 or result.get('transitions',0)<2:sys.exit(5)
+  # A release boundary may not hide missed presented frames; diagnostic only regardless of outcome.
+  if full_delta is None or full_delta>30000000 or delta is None or delta>30000000 or enddelta is None or enddelta>30000000:sys.exit(6)
+  if result['frameCallbacks']+1<int(result['elapsed']*30) or any(w['fps']<29.9 for w in result.get('fpsWindows',[])):sys.exit(7)
+  sys.exit(0)
  if bare:
   if result['elapsed']<a.seconds or result.get('bareMode')!=bare or result['width']!=1080 or result['height']!=1920:sys.exit(2)
   if result['maxSlots']!=1 or result['maxVideo']!=1 or result['maxBlob']!=0 or peak_paths!=1 or final_paths!=0 or wrong_paths:sys.exit(3)

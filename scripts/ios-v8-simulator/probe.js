@@ -1,4 +1,4 @@
-if (!location.pathname.endsWith('/bare-native.html')) {
+if (!location.pathname.endsWith('/bare-native.html') && !location.pathname.endsWith('/mse-native.html')) {
 // iOS Simulator diagnostic: same app fixture, synthetic recognition/system voice, native video.
 (({night})=>{
   if(window===parent){localStorage.setItem('tykho:age','true');localStorage.setItem('tykho:call-memory-browser','off');localStorage.setItem('tykho:video-handheld-v1',__MIRA_FLAT__?'off':'on');return;}
