@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 import {ACTIVE_HEROINE} from '../shared/heroine-config.mjs';
 import {additionalHeroineDialogue} from '../preview/neural/heroine-conversation-options.mjs';
-import {buildStatusPage,collectSpeechInventory,collectHistoricalEvidence,collectCurrentEvidence,parseCurrentEvidence,renderStatusPage} from './build-status-page.mjs';
+import {buildStatusPage,collectSpeechInventory,collectHistoricalEvidence,collectCurrentEvidence,parseCurrentEvidence,parseBenchmarkComparison,renderStatusPage} from './build-status-page.mjs';
 
 const sourceRoot=fileURLToPath(new URL('../',import.meta.url));
 const config=ACTIVE_HEROINE;
@@ -40,7 +40,7 @@ test('status page counts distinct matching recording pairs separately from addit
   assert(html.includes(config.id));
   assert.match(html,/2<\/strong> Унікальні записані репліки/);
   assert.match(html,/2<\/strong> Додаткові текстові варіанти/);
-  assert.match(html,/До цілі ще 78 записаних реплік/);
+  assert.match(html,/До цілі ще 111 записаних реплік/);
   assert.match(html,/34,3–57,3 FPS/);
   assert.match(html,/\+12,19 МБ/);
   assert.match(html,/\+28,44 МБ/);
@@ -65,7 +65,7 @@ test('status records the actual distinct text bank and goal crossing without cla
   assert(Object.values(additionalHeroineDialogue).flat().length>=27);
   const template=await readFile(join(sourceRoot,'status/index.html'),'utf8');
   const evidence=await collectHistoricalEvidence(sourceRoot);
-  const html=renderStatusPage(template,config,{recorded:80,clips:80,additionalText:27},evidence);
+  const html=renderStatusPage(template,config,{recorded:113,clips:113,additionalText:27},evidence);
   assert.match(html,/badge ready">Досягнуто/);
   assert.match(html,/27<\/strong> Додаткові текстові варіанти без окремого запису/);
   assert.match(html,/Текстові варіанти не є записаними кліпами/);
@@ -120,4 +120,26 @@ test('missing, failed, incomplete, unverified or stale-heroine receipt never cla
   const template=await readFile(join(sourceRoot,'status/index.html'),'utf8');
   const evidence=await collectHistoricalEvidence(sourceRoot);
   assert.match(renderStatusPage(template,config,{recorded:53,clips:53,additionalText:54},evidence,null),/Поточна героїня: новий вимір потрібен/);
+});
+
+
+test('current status rejects a stale measurement even with the same heroine ID after profile/media source changes',()=>{
+ const r=currentReceipt(),sha='a'.repeat(64);
+ const bound={...r,release:{sourceDigest:sha,packPath:'/video-mode/media-mobile-720-x/neural-packs/v4/'+config.id+'/manifest.json',packDigest:'b'.repeat(64),bundleDigest:'c'.repeat(64)}};
+ assert(parseCurrentEvidence(bound,config,sha));
+ assert.equal(parseCurrentEvidence(r,config,sha),null);
+ assert.equal(parseCurrentEvidence(bound,config,'d'.repeat(64)),null);
+ assert.equal(parseCurrentEvidence({...bound,release:{...bound.release,packDigest:'wrong'}},config,sha),null);
+});
+
+
+test('A/B status cannot mark slower same-source candidate PASS',()=>{
+ const sha='a'.repeat(64),a={fpsMedian:24.8,growthMiB:22,endMiB:323,peakMiB:332},b={fpsMedian:24.8,growthMiB:25,endMiB:326,peakMiB:333};
+ const receipt={sourceDigest:sha,physicalDevice:false,sameInputsCaptionsPCM:true,generatedAudio:false,method:'interleaved-3x2-no-screenshots',median:{baseline:a,candidate:b},runs:{baseline:[a,a,a],candidate:[b,b,b]},se:{median:{baseline:a,candidate:a},runs:{baseline:[a,a,a],candidate:[a,a,a]}},pass:false};
+ assert.equal(parseBenchmarkComparison(receipt,sha).pass,false);
+ assert.equal(parseBenchmarkComparison({...receipt,pass:true},sha),null);
+ assert.equal(parseBenchmarkComparison(receipt,'b'.repeat(64)),null);
+ assert.equal(parseBenchmarkComparison({...receipt,se:{...receipt.se,median:{baseline:a,candidate:b}}},sha),null);
+ const green={...receipt,median:{baseline:a,candidate:a},runs:{baseline:[a,a,a],candidate:[a,a,a]},pass:true};
+ assert.equal(parseBenchmarkComparison(green,sha).pass,true);
 });

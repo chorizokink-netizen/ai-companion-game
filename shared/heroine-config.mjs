@@ -8,7 +8,8 @@ export const ACTIVE_HEROINE = Object.freeze({
   assetRoot:'assets-src/neural-video',
   manifest:'neural-packs/v4/{id}/manifest.json',
   packs:Object.freeze({1:'neural-packs/v1/{id}',2:'neural-packs/v2/{id}',4:'neural-packs/v4/{id}'}),
-  speech:Object.freeze({manifest:'verified-v3-speech/{id}/manifest.json',audit:'verified-v3-speech/audit.json',dialogue:'signed-uk',subtitles:'phrase.text'}),
+  // The dialogue profile is loaded only by the call/player and status builder.
+  speech:Object.freeze({manifest:'verified-v3-speech/{id}/manifest.json',audit:'verified-v3-speech/audit.json',dialogue:'signed-uk',subtitles:'phrase.text',recordedGoal:113}),
   voice:Object.freeze({model:'uk_UA-ukrainian_tts-medium',speaker:'lada',speakerId:0,runtime:'ort-wasm-simd-threaded'}),
   mouthRegion:Object.freeze([91,112,19,11]),
   runtime:Object.freeze({width:720,height:1280,assetLayout:'legacy',selfies:true}),
@@ -36,7 +37,7 @@ const relativePath=value=>typeof value==='string'&&value.length<=240&&/^[a-zA-Z0
 export function assertHeroineConfig(config){
   if(!config||!isHeroineId(config.id)||!['legacy','validated-master'].includes(config.mode))throw Error('Invalid active heroine id/mode');
   if(!relativePath(config.assetRoot)||!relativePath(config.manifest)||!config.assetRoot.startsWith('assets-src/'))throw Error('Invalid heroine asset path');
-  if(config.speech?.dialogue!=='signed-uk'||config.speech?.subtitles!=='phrase.text')throw Error('Unsupported heroine dialogue/subtitle profile');
+  if(config.speech?.dialogue!=='signed-uk'||config.speech?.subtitles!=='phrase.text'||!Number.isInteger(config.speech.recordedGoal)||config.speech.recordedGoal<53)throw Error('Unsupported heroine dialogue/subtitle profile');
   // The shipped Ukrainian model is the explicit approved fallback; a
   // different voice model also requires matching licensed runtime assets.
   if(config.voice?.model!=='uk_UA-ukrainian_tts-medium'||config.voice?.runtime!=='ort-wasm-simd-threaded'||

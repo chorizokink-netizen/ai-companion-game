@@ -243,7 +243,7 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
        return {...emit('clarify',options,'thinking'),factual:true};
      }
      const continuation=speechAlternatives?.continuation?.(raw,lastTopic);
-     if(!continuation&&!['greeting','goodbye','clarify','sadness','loneliness','tired'].includes(detected)&&turn-lastRecall>=4&&!/(?:не хочу|не зараз|не треба).*(?:про|репетир)/iu.test(raw)){
+     if(!continuation&&!speechAlternatives?.scenario?.(raw)&&!['greeting','goodbye','clarify','sadness','loneliness','tired'].includes(detected)&&turn-lastRecall>=4&&!/(?:не хочу|не зараз|не треба).*(?:про|репетир)/iu.test(raw)){
        const focus=memoryFocus(collected,raw,lastSpoken);
        if(focus){
          const options=factCopy(focus);
@@ -267,6 +267,8 @@ export function createRichLocalDialogue(gender,storage,enabled=true,{initialFact
      }
      if(newest?.kind==='call_interview'){
        lastIntent='work';keepTopic(lastIntent);
+       const scenario=speechAlternatives?.scenario?.(raw)==='importantEvent'?speechAlternatives.direct?.(raw,'work'):null;
+       if(scenario?.length)return emit('work',scenario);
        return emit('work',cast==='mira'?['Як ти перед співбесідою: більше хвилюєшся чи вже просто хочеш, щоб вона відбулася?']:['Співбесіда попереду. Поговоримо про те, що хвилює, чи краще трохи відволіктися?']);
      }
      let intent=detected, options=[];

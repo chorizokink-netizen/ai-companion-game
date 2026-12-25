@@ -10,14 +10,15 @@ test('isolated non-mira ID goes through parent, iframe, manifest and signed dial
   const tmp=await mkdtemp(join(tmpdir(),'heroine-routing-fixture-'));t.after(()=>rm(tmp,{recursive:true,force:true}));
   for(const name of ['shared','src','server'])await cp(resolve(name),join(tmp,name),{recursive:true});
   await mkdir(join(tmp,'preview/neural'),{recursive:true});
-  for(const name of ['game-embed.js','dialogue-v3.js','heroine-signed-dialogue.mjs','heroine-conversation-options.mjs','preview-missing-lines-match.mjs'])await cp(resolve('preview/neural',name),join(tmp,'preview/neural',name));
+  for(const name of ['game-embed.js','dialogue-v3.js','heroine-signed-dialogue.mjs','heroine-conversation-options.mjs','heroine-runtime-profile.mjs','heroine-scenario-bank.mjs','preview-missing-lines-match.mjs'])await cp(resolve('preview/neural',name),join(tmp,'preview/neural',name));
   await writeFile(join(tmp,'package.json'),'{"type":"module"}');
   const source=await readFile(join(tmp,'shared/heroine-config.mjs'),'utf8');
   const replacement={...ACTIVE_HEROINE,id:'heroine-routingfixture',mode:'validated-master',assetRoot:'assets-src/heroine-candidates/heroine-routingfixture',manifest:'master/manifest.json',runtime:{width:1080,height:1920,assetLayout:'validated-master',selfies:true}};
   const config=source.replace(/export const ACTIVE_HEROINE = Object\.freeze\(\{[\s\S]*?\}\);/u,'export const ACTIVE_HEROINE = Object.freeze('+JSON.stringify(replacement)+');');
   assert.notEqual(config,source);await writeFile(join(tmp,'shared/heroine-config.mjs'),config);
   await writeFile(join(tmp,'check.mjs'),`import assert from 'node:assert/strict';
-import {ACTIVE_HEROINE} from './shared/heroine-config.mjs';
+import {ACTIVE_HEROINE,heroineVoiceFiles} from './shared/heroine-config.mjs';
+import {heroineDialogueProfile} from './shared/heroine-dialogue-profile.mjs';
 import {isDisabledCompanionAsset} from './shared/companions.mjs';
 import {readCallVideoPrefs,callVideoPortrait,callVideoUrl,videoFaces} from './src/call-video-mode.js';
 import {neuralPortraitFor,readNeuralManifest} from './src/ai/neural-pack-v1.js';
@@ -44,6 +45,8 @@ const host={location,parent,localStorage:{getItem:k=>k==='tykho:age'?'true':null
 assert.equal(embeddedGame(host).face,id);location.searchParams.set('face','mira-2');assert.equal(embeddedGame(host).face,id);
 location.searchParams.set('face','heroine-unknown');assert.equal(embeddedGame(host).face,null);
 const d=previewDialogue(id);d.greeting(false);
+assert.equal(heroineDialogueProfile().entries.length,180);assert.equal(heroineVoiceFiles.length,4);
+assert(heroineDialogueProfile().scenario.morningGreeting.includes(d.reply('Доброго ранку!').text));
 assert.equal(d.reply('Привіт!').text,'Привіт!');assert.equal(d.reply('Привіт!').text,'Вітаю!');
 assert.equal(d.reply('Сьогодні важко на роботі.').intent,'work');
 assert.match(d.reply('Що ще?').text,/справу|головне/u);

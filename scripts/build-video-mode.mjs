@@ -1,5 +1,6 @@
 import {ACTIVE_HEROINE,heroinePackSource,heroineManifestPath,heroineSpeechRoot} from '../shared/heroine-config.mjs';
 import {build} from 'esbuild';
+import {heroineRuntimeProfile} from '../preview/neural/heroine-runtime-profile.mjs';
 import {createHash} from 'node:crypto';
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
@@ -135,7 +136,21 @@ const companionCorpusPlugin={name:'enabled-companion-corpora',setup(builder){
  builder.onResolve({filter:/local-dialog[/]marko[.]json$/},()=>({path:'marko',namespace:'disabled-companion-corpus'}));
  builder.onLoad({filter:/.*/,namespace:'disabled-companion-corpus'},()=>({contents:'{}',loader:'json'}));
 }};
-await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',minify:true,plugins:[companionCorpusPlugin],
+const dialogueRuntimePlugin={name:'configured-dialogue-runtime',setup(builder){
+ // This projection is calculated from the selected, validated profile at build
+ // time, preventing duplicate raw inventory and sorting/validation allocations
+ // in the parent and iframe. The source/dev preview uses the same projection.
+ builder.onResolve({filter:/^\.\/heroine-runtime-profile[.]mjs$/},()=>({path:'dialogue',namespace:'heroine-dialogue-runtime'}));
+ builder.onLoad({filter:/.*/,namespace:'heroine-dialogue-runtime'},()=>{
+  const {scenario,...base}=heroineRuntimeProfile();
+  // Serialize each of the seven groups independently. No startup or cross-
+  // group parse, and no decoded arrays retained between turns.
+  const packed=Object.fromEntries(Object.entries(scenario).map(([key,lines])=>[key,JSON.stringify(lines)]));
+  const contents=`import {transientScenarioBank} from './heroine-scenario-bank.mjs';const profile=${JSON.stringify(base)};const freezeBank=bank=>{for(const lines of Object.values(bank))Object.freeze(lines);return Object.freeze(bank);};for(const key of ['signed','direct','additional'])freezeBank(profile[key]);Object.freeze(profile.preferred);profile.scenario=transientScenarioBank(${JSON.stringify(packed)});Object.freeze(profile);export function heroineRuntimeProfile(){return profile;}`;
+  return {contents,loader:'js',resolveDir:resolve('preview/neural')};
+ });
+}};
+await build({entryPoints:['preview/neural/entry.js'],bundle:true,format:'esm',target:'safari17',charset:'utf8',minify:true,plugins:[companionCorpusPlugin,dialogueRuntimePlugin],
   define:{'import.meta.env.BASE_URL':'"./"','__VERIFIED_V3_RELEASE__':JSON.stringify(speechV3),'__MOBILE_540_RELEASE__':JSON.stringify(mobile540),'__MOBILE_720_RELEASE__':JSON.stringify(mobile720)},outfile:join(output,'preview.js')});
 await buildVideoSelfies(output,ids);
 const hash=createHash('sha256');
