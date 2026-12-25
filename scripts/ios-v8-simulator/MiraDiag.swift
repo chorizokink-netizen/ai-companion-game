@@ -36,7 +36,7 @@ import WebKit
         window = w
         webView = view
         append(["kind":"native_launch", "os": UIDevice.current.systemVersion, "screenWidth": UIScreen.main.bounds.width, "screenHeight": UIScreen.main.bounds.height, "nativeScale": UIScreen.main.nativeScale])
-        view.load(URLRequest(url: url))
+        view.load(URLRequest(url: url, timeoutInterval: 180))
         return true
     }
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {

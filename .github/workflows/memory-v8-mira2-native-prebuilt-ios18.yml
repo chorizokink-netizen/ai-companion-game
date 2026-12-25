@@ -1,7 +1,7 @@
-name: Mira 2 persistent native media source preflight, alternate Intel pool
+name: Mira 2 persistent native media source preflight, ARM iOS26.4 pool
 on:
   push:
-    branches: [memory-v8-mira2-native-mse-grid-intel]
+    branches: [memory-v8-mira2-native-mse-grid-arm26]
 permissions:
   contents: read
 env:
@@ -19,7 +19,7 @@ env:
   V8_SOURCE_MOUTH_DIAGNOSTIC: '1'
   V8_PHONEME_DIAGNOSTIC: '1'
   V8_EASED_PHONEME_DIAGNOSTIC: '1'
-  REPORT: status/review/memory-v8-call/mira2-native-mse-grid-intel
+  REPORT: status/review/memory-v8-call/mira2-native-mse-grid-arm26
 jobs:
   prepare:
     runs-on: ubuntu-24.04
@@ -54,7 +54,7 @@ jobs:
           retention-days: 7
   simulator:
     needs: prepare
-    runs-on: macos-26-intel
+    runs-on: macos-26
     timeout-minutes: 45
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.4.1.app/Contents/Developer
@@ -110,7 +110,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-mse-grid-intel
+          name: native-mse-grid-arm26
           path: ${{ env.REPORT }}
           if-no-files-found: warn
       - name: Strict diagnostic target only, never production acceptance
