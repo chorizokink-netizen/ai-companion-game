@@ -1,0 +1,42 @@
+[
+  {
+    "file": "iphone-se-full-active.webp",
+    "dimensions": [
+      750,
+      1334
+    ],
+    "originalScreenshotSha256": "565d208d0a79125d9d8d931c70392b874808d99d37efad48b3053bbd300702b0",
+    "webpSha256": "85c7a8a7a44c699feef40b227adae6585228eff3692a1522d0ba43206a994aa9",
+    "bytes": 60288
+  },
+  {
+    "file": "iphone-se-full-end.webp",
+    "dimensions": [
+      750,
+      1334
+    ],
+    "originalScreenshotSha256": "6632a60dfdd1c3446bac4492e1cad6304f780d2e36db6d3a73165860a69ee58c",
+    "webpSha256": "662aa77e9cb0d2a23db184f48e67916a107126d58abd0248dd973cdd3babf2c8",
+    "bytes": 57944
+  },
+  {
+    "file": "iphone13-full-active.webp",
+    "dimensions": [
+      1170,
+      2532
+    ],
+    "originalScreenshotSha256": "57253861919b60b960204b4f8d83d2d3a7a0267d1a89243a4ab3d98c27e4f660",
+    "webpSha256": "504f580a0ec7cad01c3b780f30a95ba5e10558387ca7187881fe6b2d3eee597d",
+    "bytes": 336454
+  },
+  {
+    "file": "iphone13-full-end.webp",
+    "dimensions": [
+      1170,
+      2532
+    ],
+    "originalScreenshotSha256": "84c0e9d8d5990e62532f938c0dd107332c2f7295d8b9be4e27f1e2f0116cb7ce",
+    "webpSha256": "3e8dfff8b5ba3a9c35593ef06787944e11008c96a12dc98ef9f06ef004f03b11",
+    "bytes": 110996
+  }
+]
