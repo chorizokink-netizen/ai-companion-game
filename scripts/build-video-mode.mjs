@@ -42,6 +42,13 @@ const paintedStates={listen:'listen',think:'think',smile:'smile',empathy:'empath
 const leonidFaces=new Set(['mira-1','marko-1']);
 const existingMedia=process.env.NEURAL_PREVIEW_REUSE_MEDIA;
 let speechV3,mobile432=null,mobile540,mobile720;
+if(ACTIVE_HEROINE.mode==='validated-phone'){
+ const {validatePhoneIntake}=await import('./validate-heroine-phone.mjs');
+ const {readFile}=await import('node:fs/promises');
+ const gate=await validatePhoneIntake(JSON.parse(await readFile(ACTIVE_HEROINE.phoneIntake,'utf8')));
+ if(!gate.pass)throw Error('Heroine phone intake failed; activation blocked');
+ throw Error('Phone motion intake passed; signed dialogue/runtime staging still required');
+}
 if(ACTIVE_HEROINE.mode==='validated-master'){
  if(existingMedia)throw Error('Legacy media reuse is forbidden for a replacement heroine');
  const {stageValidatedHeroine}=await import('./stage-heroine-release.mjs');

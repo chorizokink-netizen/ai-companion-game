@@ -7,7 +7,7 @@
     "option": 6,
     "source": "Fifth casting, sheet 5–8, top right"
   },
-  "releaseStatus": "reference-and-review-clips-only",
+  "releaseStatus": "phone-first-review-memory-gate-pending",
   "activationAllowed": false,
   "fallbackPortraitId": "mira-2",
   "reference": "reference/portrait.png",
@@ -20,9 +20,9 @@
   },
   "plannedActiveDescriptor": {
     "id": "heroine-006",
-    "mode": "validated-master",
+    "mode": "validated-phone",
     "assetRoot": "assets-src/heroine-candidates/heroine-006",
-    "manifest": "master/manifest.json",
+    "manifest": "phone/manifest.json",
     "speech": {
       "dialogue": "signed-uk",
       "subtitles": "phrase.text"
@@ -40,21 +40,19 @@
       16
     ],
     "runtime": {
-      "width": 1080,
-      "height": 1920,
-      "assetLayout": "validated-master",
+      "width": 540,
+      "height": 960,
+      "assetLayout": "validated-phone",
       "selfies": true
-    }
+    },
+    "phoneIntake": "status/review/inal-se-360/intake.json"
   },
   "mouthRegionStatus": "provisional estimate from reference at 180x320; verify on actual clips",
   "requiredBeforeActivation": [
-    "native 1080x1920 H.264 silent states and transitions",
-    "53 exact signed Ukrainian voiced clips and AAC sidecars",
-    "26 identity-matched selfie slots with checks.json",
-    "independent full-playback AV review and matching subtitles",
-    "WebKit iPhone 13 and SE 600-second/45-turn PSS evidence",
-    "npm run validate:heroine PASS",
-    "owner approval of full candidate and green release CI"
+    "phone-first 540×960 H.264 silent clips and 360×640 SE derivatives",
+    "exact signed Ukrainian dialogue and truthful separate audio, no fabricated lip-sync",
+    "independent playback, actual SE <=30 MB PSS, iPhone 13 30 distinct presented FPS",
+    "phone intake PASS and exact green release CI"
   ],
   "visemes": {
     "viseme-01": "MBP: sealed lips",
@@ -83,5 +81,19 @@
     "nativeVideoHeight": 1920,
     "fps": 24,
     "releaseIntakeReady": false
+  },
+  "phoneReleaseProfile": {
+    "ownerDecision": "2026-12-25 13:44 UTC",
+    "master1080Required": false,
+    "source": "status/review/heroine-006/30fps/phone-media.json",
+    "seWidth": 360,
+    "seHeight": 640,
+    "iphone13Width": 540,
+    "iphone13Height": 960,
+    "fps": 30,
+    "peakGrowthBytes": 30000000,
+    "aac": "signed sidecar media element",
+    "validation": "scripts/validate-heroine-phone.mjs",
+    "activationAllowed": false
   }
 }

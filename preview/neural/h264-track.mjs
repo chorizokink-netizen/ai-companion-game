@@ -1,12 +1,12 @@
 import {inspectCompactMp4} from './mp4-track-table.mjs';
 
-export function readH264Track(raw,{phone432=false,metadataOnly=false}={}){
+export function readH264Track(raw,{phone432=false,phone360=false,metadataOnly=false}={}){
  const t=inspectCompactMp4(raw,'vide'),{entry,bytes,w,u,times,samples}=t;
  if(!['avc1','avc3'].includes(entry.name))throw Error('Unrecognized H.264 track');
  const avc=t.need(entry,'avcC',78),description=bytes.slice(avc.start,avc.end);
  if(description.length<7||description.length>1024||description[0]!==1)throw Error('Invalid H.264 configuration');
  const codedWidth=w(entry.start+24),codedHeight=w(entry.start+26);
- if(!((codedWidth===540&&codedHeight===960)||(codedWidth===720&&codedHeight===1280)||(phone432&&codedWidth===432&&codedHeight===768)))throw Error('Unexpected mobile media dimensions');
+ if(!((codedWidth===540&&codedHeight===960)||(codedWidth===720&&codedHeight===1280)||(phone432&&codedWidth===432&&codedHeight===768)||(phone360&&codedWidth===360&&codedHeight===640)))throw Error('Unexpected mobile media dimensions');
  const hex=Array.from(description.subarray(1,4),n=>n.toString(16).padStart(2,'0')).join('');
  const config={codec:entry.name+'.'+hex,description,codedWidth,codedHeight,optimizeForLatency:true};
  const composition=t.ctts?t.runs(t.ctts):null,offsets=[];

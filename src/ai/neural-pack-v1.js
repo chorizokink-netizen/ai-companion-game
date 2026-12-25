@@ -46,9 +46,9 @@ function clip(raw,root){
 }
 export const isVerifiedSilentMotion=clip=>clip?.source==='leonid-v4'||clip?.validatedSilentMotion===true;
 export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,variant='standard'){
-  const mobile=['mobile-432','mobile-540','mobile-720'].includes(variant);
+  const mobile=['mobile-360','mobile-432','mobile-540','mobile-720'].includes(variant);
   if(variant!=='standard'&&(!mobile||version!==4))throw Error('Unknown neural pack variant');
-  const shape=mobile?(variant==='mobile-720'?{width:720,height:1280,limit:12_000_000}:variant==='mobile-432'?{width:432,height:768,limit:12_000_000}:{width:540,height:960,limit:12_000_000}):version===4&&id===ACTIVE_HEROINE.id?{...versions[4],width:ACTIVE_HEROINE.runtime.width,height:ACTIVE_HEROINE.runtime.height}:versions[version];
+  const shape=mobile?(variant==='mobile-720'?{width:720,height:1280,limit:12_000_000}:variant==='mobile-360'?{width:360,height:640,limit:12_000_000}:variant==='mobile-432'?{width:432,height:768,limit:12_000_000}:{width:540,height:960,limit:12_000_000}):version===4&&id===ACTIVE_HEROINE.id?{...versions[4],width:ACTIVE_HEROINE.runtime.width,height:ACTIVE_HEROINE.runtime.height}:versions[version];
   if(!Object.hasOwn(versions,version)||!data||data.version!==version||!enabledPortrait(id)||data.portraitId!==id||
      data.actor!==(id.startsWith('marko')?'mark':'mira')||
      data.width!==shape.width||data.height!==shape.height||
@@ -60,7 +60,7 @@ export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,varian
     // Only the configured master, passed through strict signed intake and the
     // build-pinned manifest, can enable the six candidate motion slots. Do not
     // trust arbitrary source labels or a manifest-supplied runtime marker.
-    const validated=version===4&&id===ACTIVE_HEROINE.id&&ACTIVE_HEROINE.mode==='validated-master';
+    const validated=version===4&&id===ACTIVE_HEROINE.id&&['validated-master','validated-phone'].includes(ACTIVE_HEROINE.mode);
     if(validated&&(asset?.voiced!==false||asset.audio!==undefined))throw Error('Bad validated silent state');
     return [key,{...clip(asset,root),id:key,...(visual?{source:'leonid-v4'}:{}),...(validated?{validatedSilentMotion:true}:{})}];
   }));
@@ -70,11 +70,11 @@ export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,varian
     if(version===4&&((index<23&&raw.tier!==undefined)||(index>=23&&raw.tier!=='background')))
       throw Error('Bad neural phrase tier');
     let audio;
-    if((mobile||id===ACTIVE_HEROINE.id&&ACTIVE_HEROINE.mode==='validated-master')&&(raw.audio!==undefined||variant==='mobile-720'||variant==='mobile-432')){
+    if((mobile||id===ACTIVE_HEROINE.id&&['validated-master','validated-phone'].includes(ACTIVE_HEROINE.mode))&&(raw.audio!==undefined||variant==='mobile-720'||variant==='mobile-432'||variant==='mobile-360')){
       const {bytes,sha256}=raw.audio??{};
       if(!Number.isSafeInteger(bytes)||bytes<1024||bytes>2*1024*1024||typeof sha256!=='string'||!digest.test(sha256))
         throw Error('Bad neural audio');
-      audio={url:new URL(String(raw.file).replace(/\.mp4$/,'.m4a'),root).href,bytes,sha256,...(ACTIVE_HEROINE.mode==='validated-master'&&id===ACTIVE_HEROINE.id?{hash:sha256}:{}),type:'audio/mp4'};
+      audio={url:new URL(String(raw.file).replace(/\.mp4$/,'.m4a'),root).href,bytes,sha256,...(['validated-master','validated-phone'].includes(ACTIVE_HEROINE.mode)&&id===ACTIVE_HEROINE.id?{hash:sha256}:{}),type:'audio/mp4'};
     }
     return {...clip(raw,root),id:raw.id,text:raw.text,tags:raw.tags,
       ...(mobile?{revision:'v3',mobile:true,...(audio?{audio}:{})}:audio?{audio}:{}),

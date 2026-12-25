@@ -2,7 +2,7 @@ import {readH264Track} from './h264-track.mjs';
 
 export const native540Dimensions=Object.freeze({width:540,height:960});
 export function nativePhoneDimensions(width=540){
- if(width!==432&&width!==540)throw Error('Unsupported phone tier');
+ if(width!==360&&width!==432&&width!==540)throw Error('Unsupported phone tier');
  return {width,height:width*16/9};
 }
 const cap=2*1024*1024;
@@ -30,7 +30,7 @@ export async function fetchNative540Clip(clip,{signal,fetcher=globalThis.fetch,c
   if(digest!==clip.sha256)throw Error('Mobile clip checksum mismatch');
   // The parser still validates the full signed MP4 packet layout and AVC
   // container dimensions before decoder allocation.
-  const {config}=readH264Track(raw,{phone432:width===432,metadataOnly:true});
+  const {config}=readH264Track(raw,{phone360:width===360,phone432:width===432,metadataOnly:true});
   if(config.codedWidth!==dimensions.width||config.codedHeight!==dimensions.height)throw Error('Only '+dimensions.width+'x'+dimensions.height+' is allowed');
  }finally{
   // The original immutable Blob is already the decoder source; the checksum
@@ -46,7 +46,7 @@ export async function fetchNative540Clip(clip,{signal,fetcher=globalThis.fetch,c
 // Replacing/ending/aborting always releases the former decoder before any
 // subsequent fetch. Poster is a separate sibling, never a video overlay.
 export function createNative540Player(video,{poster,onFrame,onEmpty,onPresented,timeoutMs=6500,loadClip=fetchNative540Clip,
- width=540,posterUrl,urls=globalThis.URL,raf=globalThis.requestAnimationFrame?.bind(globalThis),caf=globalThis.cancelAnimationFrame?.bind(globalThis)}={}){
+ width=540,posterUrl,retainSmallPoster=false,urls=globalThis.URL,raf=globalThis.requestAnimationFrame?.bind(globalThis),caf=globalThis.cancelAnimationFrame?.bind(globalThis)}={}){
  const dimensions=nativePhoneDimensions(width);
  let active=null,releasedAt=-Infinity;
  // Keep only the URL string, not an image or decoded bitmap. Hidden images
@@ -55,7 +55,7 @@ export function createNative540Player(video,{poster,onFrame,onEmpty,onPresented,
  const releasePoster=()=>{if(poster){poster.hidden=true;poster.removeAttribute?.('src');}};
  const restorePoster=()=>{if(!poster)return;posterSource??=poster.getAttribute?.('src');if(posterSource&&poster.getAttribute?.('src')!==posterSource)poster.setAttribute?.('src',posterSource);poster.hidden=false;};
  video.preload='none';video.playsInline=true;video.muted=true;video.removeAttribute('poster');
- const front=value=>{video.dataset.ready=video.dataset.front=String(value);if(value){posterSource??=poster?.getAttribute?.('src');releasePoster();}else restorePoster();};
+ const front=value=>{video.dataset.ready=video.dataset.front=String(value);if(value){posterSource??=poster?.getAttribute?.('src');if(retainSmallPoster&&poster)poster.hidden=true;else releasePoster();}else restorePoster();};
  const cancelFrame=t=>{
   if(t.frame==null)return;
   if(t.useVideoFrame)video.cancelVideoFrameCallback?.(t.frame);else caf?.(t.frame);

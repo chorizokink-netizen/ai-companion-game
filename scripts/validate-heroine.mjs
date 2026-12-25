@@ -304,8 +304,15 @@ export async function validateHeroine(manifestPath,{evidencePath=join(dirname(re
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try{
     const [manifest,flag,evidence,...extra]=process.argv.slice(2);
-    requireThat(manifest&&(!flag||(flag==='--evidence'&&evidence&&!extra.length)),'usage: node scripts/validate-heroine.mjs <manifest.json> [--evidence <qa.json>]');
-    const result=await validateHeroine(manifest,evidence?{evidencePath:evidence}:undefined);
+    let result;
+    if(manifest==='--phone'){
+      requireThat(flag&&!evidence&&!extra.length,'usage: node scripts/validate-heroine.mjs --phone <phone-intake.json>');
+      const {validatePhoneIntake}=await import('./validate-heroine-phone.mjs');
+      result=await validatePhoneIntake(JSON.parse(await readFile(flag,'utf8')));
+    }else{
+      requireThat(manifest&&(!flag||(flag==='--evidence'&&evidence&&!extra.length)),'usage: node scripts/validate-heroine.mjs <manifest.json> [--evidence <qa.json>]');
+      result=await validateHeroine(manifest,evidence?{evidencePath:evidence}:undefined);
+    }
     console.log(JSON.stringify(result,null,2));
     console.log(result.pass?'PASS':'FAIL');
     process.exitCode=result.pass?0:1;

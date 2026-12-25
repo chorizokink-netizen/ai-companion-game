@@ -1,0 +1,10 @@
+{
+  "source": "status/review/heroine-006/30fps/phone-media.json",
+  "tier360": "status/review/inal-se-360/phone-360.json",
+  "evidence": {
+    "seMuted": "status/review/inal-se-360/se-muted.json.gz",
+    "seAAC": "status/review/inal-se-360/se-single.json.gz",
+    "seMixed": "status/review/inal-se-360/se-mixed.json.gz",
+    "iphone13": "status/review/inal-30fps/iphone13-experiment.json.gz"
+  }
+}

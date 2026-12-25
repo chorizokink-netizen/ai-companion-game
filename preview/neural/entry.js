@@ -15,6 +15,7 @@ import {connectNeural,parseNeuralPairing} from '../../src/ai/neural-stream.js';
 import {createStreamingWasmPlayer as createPersistentH264Player,openCore} from './streaming-wasm-av.mjs';
 import {createSingleNeuralPlayer} from '../../src/ai/neural-single-player.mjs';
 import {createNative540Player} from './native-540-player.mjs';
+import {fetchPhoneAAC,startPhoneAAC} from './phone-aac.mjs';
 import {voiceContext,primeVoiceContext,releaseVoiceContext} from '../../src/ai/speech-level.js';
 import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
 import {previewMic,isRecentPreviewEcho} from './recognition.js';
@@ -39,7 +40,7 @@ const base=new URL('./',location.href);
 const ids=getEnabledPortraitIds(knownPortraitIds);
 const game=embeddedGame();
 const names=id=>(MARKO_ENABLED&&id.startsWith('marko')?'Марко':'Міра')+(game.enabled||SINGLE_MIRA_PORTRAIT?'':' '+id.at(-1));
-const poster=id=>new URL('portraits/'+id+'.webp',base).href;
+const poster=id=>new URL('portraits/'+id+(phone360&&nativeWidth===360?'-se':'')+'.webp',base).href;
 const storageKey='tykho-preview:neural-media-graded-r5:'+base.pathname;
 const mediaBase=new URL('./media-r5/',base);
 const verifiedV3Release=typeof __VERIFIED_V3_RELEASE__==='undefined'?null:__VERIFIED_V3_RELEASE__;
@@ -48,10 +49,11 @@ const mobile540=typeof __MOBILE_540_RELEASE__==='undefined'?null:__MOBILE_540_RE
 const mobile720=typeof __MOBILE_720_RELEASE__==='undefined'?null:__MOBILE_720_RELEASE__;
 // A future validated heroine uses the signed 432 tier on SE/unknown
 // screens and signed 540 on capable iPhones. This does not select or enable an incomplete candidate.
-const native540=ACTIVE_HEROINE.mode==='validated-master';
+const phone360=ACTIVE_HEROINE.mode==='validated-phone';
+const native540=phone360||ACTIVE_HEROINE.mode==='validated-master';
 const wantsCompact=game.enabled&&mobileWebKit();
-const mediaChoices=videoMediaReleases({native540,compact:wantsCompact,hd:mobile720,sd:mobile540,se:mobile432,screen:videoDeviceScreen(),gradeOnly:game.fallback3D});
-const nativeWidth=mediaChoices[0]?.variant==='mobile-432'?432:540;
+const mediaChoices=videoMediaReleases({native540,compact:wantsCompact,hd:mobile720,sd:mobile540,se:mobile432,phone360,screen:videoDeviceScreen(),gradeOnly:game.fallback3D});
+const nativeWidth=mediaChoices[0]?.variant==='mobile-360'?360:mediaChoices[0]?.variant==='mobile-432'?432:540;
 const compact=native540||wantsCompact&&mediaChoices.length>0;
 let session,pair,pendingPairCode,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
 const micLabels={off:'Мікрофон вимкнено',starting:'Браузер запитує доступ до мікрофона…',listening:'Мікрофон увімкнено · українська',denied:'Немає доступу до мікрофона. Дозволь його в браузері або натисни «Написати».',unsupported:'Цей браузер не підтримує голосове розпізнавання. Натисни «Написати».',unavailable:'Голосове розпізнавання недоступне. Спробуй ще раз або натисни «Написати».'};
@@ -308,7 +310,8 @@ function decodeAudio(raw,signal){
 async function audioReady(s,clip,signal){
   const url=clip.audio?.url??audioURL(clip),owner=signal??s.abort.signal;
   if(native540&&(!clip.audio?.bytes||!/^[a-f0-9]{64}$/.test(clip.audio?.sha256??'')))throw Error('Missing signed AAC');
-  const raw=await (native540?mediaFetch(url,owner,true).then(r=>validatedBytes(r,{...clip.audio,hash:clip.audio?.sha256})):compact?foregroundBytes(url,{...clip.audio,type:'audio/mp4',signal:owner}):cached(url,{...clip.audio,signal:owner}).then(r=>r.arrayBuffer()));
+  if(native540)return {elementBlob:await fetchPhoneAAC(await mediaFetch(url,owner,true),clip.audio,owner),duration:clip.durationMs/1000};
+  const raw=await (compact?foregroundBytes(url,{...clip.audio,type:'audio/mp4',signal:owner}):cached(url,{...clip.audio,signal:owner}).then(r=>r.arrayBuffer()));
   if(owner.aborted)throw owner.reason;
   if(s.aacDecoder){
     try{return await s.aacDecoder.decode(raw,voiceContext(),{signal:owner});}
@@ -454,7 +457,7 @@ function setMute(muted){
 async function localSay(s,phrase,{boundedStart=false}={}){
   const gate=boundedStart?recordedStart(s.abort.signal):null;
   const signal=gate?.signal??(phrase.revision==='v3'&&!phrase.mobile?anyPreviewSignal([s.abort.signal,AbortSignal.timeout(1800)]):undefined);
-  let clip,audio,voice,started=false,voiceEnded,rate=1;
+  let clip,audio,voice,started=false,voiceEnded,rate=1,voiceStart=null;
   const ended=new Promise(resolve=>voiceEnded=resolve);
   const playbackAbort=new AbortController();
   const playbackSignal=anyPreviewSignal([gate?.signal??s.abort.signal,playbackAbort.signal]);
@@ -467,18 +470,29 @@ async function localSay(s,phrase,{boundedStart=false}={}){
       remoteVisible(false);
       const level=voiceLevel(s);rate=level.rateScale;video.playbackRate=rate;
       $('call').dataset.audioCodec=audio.software?'aac-wasm':'browser';
+      const markStarted=()=>{
+        if(playbackSignal.aborted||session!==s)return;
+        gate?.started();
+        $('call').dataset.audio=voice&&!modeMuted?'playing':'muted';
+        $('call').dataset.speechRevision=phrase.revision??'r5';
+        $('call').dataset.reply='cached';started=true;caption(heroineCaptionFor(phrase));
+      };
+      if(audio.elementBlob){
+        if(level.volume===0){markStarted();return;}
+        voice=startPhoneAAC(audio.elementBlob,{...level,signal:playbackSignal,onEnd:voiceEnded,onLevel:set=>{s.gain=set;}});
+        voiceStart=voice.ready.then(markStarted,()=>{playbackAbort.abort();gate?.stop();});
+        return;
+      }
       voice=startNeuralVoice(audio.buffer,{...level,duration:audio.duration,onEnd:voiceEnded,onLevel:set=>{s.gain=set;},clearSourceBuffer:true});
       if(!voice&&level.volume>0){playbackAbort.abort();gate?.stop();return;}
-      gate?.started();
-      $('call').dataset.audio=voice&&!modeMuted?'playing':'muted';
-      $('call').dataset.speechRevision=phrase.revision??'r5';
-      $('call').dataset.reply='cached';started=true;caption(heroineCaptionFor(phrase));
+      markStarted();
     }});
     // The picture can finish fractionally before the Web Audio clock. Keep
     // the already-dispatched signed audio to its own end, without starting
     // another fallback if playback had begun.
+    if(voiceStart)await voiceStart;
     if(voice&&started){
-      const remaining=1000*(audio.duration-voice.clock())/rate;
+      const remaining=1000*((Number.isFinite(voice.duration)?voice.duration:audio.duration)-voice.clock())/rate;
       await waitRecordedVoiceEnd(ended,s.abort.signal,remaining);
     }
     return started&&(ok||Boolean(voice));
@@ -747,7 +761,7 @@ function choose(id){
   }};
   s.codedVideo=decoded;
   if(compact&&decoded)s.aacDecoder=createWasmAacDecoder(openCore);
-  if(native540)s.player=createNative540Player(videos[0],{...view,poster:$('poster'),posterUrl:poster(id),width:nativeWidth});
+  if(native540)s.player=createNative540Player(videos[0],{...view,poster:$('poster'),posterUrl:poster(id),width:nativeWidth,retainSmallPoster:phone360&&nativeWidth===360});
   else if(!compact)s.player=createNeuralPackPlayer(videos,view);
   else{
     const legacy=createSingleNeuralPlayer(videos[0],view),optimized=decoded?createPersistentH264Player(h264Canvas,view):null;
