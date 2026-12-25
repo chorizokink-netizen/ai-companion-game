@@ -7,7 +7,7 @@
     "option": 6,
     "source": "Fifth casting, sheet 5–8, top right"
   },
-  "releaseStatus": "reference-only",
+  "releaseStatus": "reference-and-review-clips-only",
   "activationAllowed": false,
   "fallbackPortraitId": "mira-2",
   "reference": "reference/portrait.png",
@@ -75,5 +75,13 @@
     "generatedSheetHeight": 1254,
     "deliveryTransform": "native tile crop with no upscaling"
   },
-  "reviewSheet": "status/review/heroine-006/expressions.webp"
+  "reviewSheet": "status/review/heroine-006/expressions.webp",
+  "videoReview": {
+    "path": "status/review/heroine-006/video-review/",
+    "clipCount": 6,
+    "nativeVideoWidth": 1080,
+    "nativeVideoHeight": 1920,
+    "fps": 24,
+    "releaseIntakeReady": false
+  }
 }
