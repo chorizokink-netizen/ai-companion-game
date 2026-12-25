@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "stage": "static-reference-only",
+  "portraitId": "heroine-006",
+  "displayName": null,
+  "portrait": {
+    "file": "assets-src/heroine-candidates/heroine-006/reference/portrait.png",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 3505998,
+    "sha256": "75d222b7f61442254a695562bf789546fc8f0cf11da89c00c771fbad49819e27"
+  },
+  "selectedSourceCrop": {
+    "file": "status/review/heroine-006/selection-6-reference.png",
+    "width": 649,
+    "height": 592,
+    "bytes": 661620,
+    "sha256": "3e8c8e7fa43be6d616b0f4bf6934d9785f929a877651c383e2f77ccc920bb788"
+  },
+  "reviewSheet": {
+    "file": "status/review/heroine-006/expressions.webp",
+    "width": 2548,
+    "height": 2804,
+    "bytes": 6977204,
+    "sha256": "375fe84b6681d6f3906142c23e9a5b00ab3b239f85ced41ac144b03a038e992d"
+  },
+  "framingControl": {
+    "file": "status/review/heroine-006/framing-control-390x844-dpr3.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 3005496,
+    "sha256": "3d86b503611d30cb004d225726507de23c0ab0ef292dee8c7b1cc0494df0faea"
+  },
+  "frames": [
+    {
+      "id": "neutral",
+      "kind": "expression",
+      "label": "Neutral",
+      "sheetTile": {
+        "row": 1,
+        "column": 1
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/neutral.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 668493,
+      "sha256": "5ec1f8a3bb6ae4efb9bc186d718010c0038ceaa9f49edb953b72b2490ac941d0"
+    },
+    {
+      "id": "smile",
+      "kind": "expression",
+      "label": "Light smile",
+      "sheetTile": {
+        "row": 1,
+        "column": 2
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/smile.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 670761,
+      "sha256": "bd6307c7653d99760bc5b3cabc5f64c37852bd5b1283c0b52b5b4a246b455964"
+    },
+    {
+      "id": "laugh",
+      "kind": "expression",
+      "label": "Laugh",
+      "sheetTile": {
+        "row": 1,
+        "column": 3
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/laugh.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 669672,
+      "sha256": "6fa791620379fc4fa770867f991dbbda5a1776d7fa992d8c48bcebc728e18213"
+    },
+    {
+      "id": "empathy",
+      "kind": "expression",
+      "label": "Empathy / serious",
+      "sheetTile": {
+        "row": 1,
+        "column": 4
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/empathy.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 667182,
+      "sha256": "c951c5148cde99c5da4d260712ae7fb883fd6d53121751851139489ef536afac"
+    },
+    {
+      "id": "surprise",
+      "kind": "expression",
+      "label": "Surprise",
+      "sheetTile": {
+        "row": 2,
+        "column": 1
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/surprise.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 673134,
+      "sha256": "d730af77848c79ae4a8f16c4c9fc94ce37dd38a0a2fb9579e9014b96e57cc497"
+    },
+    {
+      "id": "side-glance",
+      "kind": "expression",
+      "label": "Side glance",
+      "sheetTile": {
+        "row": 2,
+        "column": 2
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/side-glance.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 674403,
+      "sha256": "adebb699d0e9cda9f861164b9793a4e4f9f1b1cdd52710e028a9467247a26400"
+    },
+    {
+      "id": "blink",
+      "kind": "expression",
+      "label": "Closed eyelids",
+      "sheetTile": {
+        "row": 2,
+        "column": 3
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/blink.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 670307,
+      "sha256": "ed1440eceb7d55358caaacaa5265626c928a7a03244b070d39e277a30f72368a"
+    },
+    {
+      "id": "blink-recovery",
+      "kind": "expression",
+      "label": "Eyelids reopening",
+      "sheetTile": {
+        "row": 2,
+        "column": 4
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/blink-recovery.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 675534,
+      "sha256": "4443c075d3448ce3e10a91a27468cff4673b045a8f4e5ed9d1c6afbfaeb8a645"
+    },
+    {
+      "id": "viseme-01",
+      "kind": "viseme",
+      "label": "MBP: sealed lips",
+      "sheetTile": {
+        "row": 3,
+        "column": 1
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-01.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 678690,
+      "sha256": "f6e476f696b63d0fb925a707527a46da5efe685699ea1b4035020028d83f9888"
+    },
+    {
+      "id": "viseme-02",
+      "kind": "viseme",
+      "label": "A: open jaw",
+      "sheetTile": {
+        "row": 3,
+        "column": 2
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-02.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 675113,
+      "sha256": "13b43b19597450330a87ff1798ec622f6851f414572d341adee8b63ee5ac71ef"
+    },
+    {
+      "id": "viseme-03",
+      "kind": "viseme",
+      "label": "E/И: horizontally spread",
+      "sheetTile": {
+        "row": 3,
+        "column": 3
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-03.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 677665,
+      "sha256": "5eb7a90d4b8920cdd007fa192fe39d663f2763e2daf7f2f76521aa6f79dfba54"
+    },
+    {
+      "id": "viseme-04",
+      "kind": "viseme",
+      "label": "I: narrower spread",
+      "sheetTile": {
+        "row": 3,
+        "column": 4
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-04.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 674625,
+      "sha256": "50ed71d8a0896e18b67f4fa5c835f4661c2ab2169698d900ff0ed818364d8eae"
+    },
+    {
+      "id": "viseme-05",
+      "kind": "viseme",
+      "label": "O: round opening",
+      "sheetTile": {
+        "row": 4,
+        "column": 1
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-05.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 657827,
+      "sha256": "ce2b95e9a4aceda263563c70c2d46bc071ec1d7761694acdc4e6b0ba954c7b89"
+    },
+    {
+      "id": "viseme-06",
+      "kind": "viseme",
+      "label": "U: narrow protruding rounded lips",
+      "sheetTile": {
+        "row": 4,
+        "column": 2
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-06.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 655382,
+      "sha256": "808602af0ddffed67cc88786588aa51a82b8ce172105631631ca8378a0a14e61"
+    },
+    {
+      "id": "viseme-07",
+      "kind": "viseme",
+      "label": "FV: lower lip contacts upper incisors",
+      "sheetTile": {
+        "row": 4,
+        "column": 3
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-07.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 655877,
+      "sha256": "6d590afb142d88e507e3ad2b65a36fa56ca4295f92a1eca60e0c71816cdafb91"
+    },
+    {
+      "id": "viseme-08",
+      "kind": "viseme",
+      "label": "S/Z/TS: teeth near closed",
+      "sheetTile": {
+        "row": 4,
+        "column": 4
+      },
+      "file": "assets-src/heroine-candidates/heroine-006/reference/frames/viseme-08.png",
+      "width": 617,
+      "height": 617,
+      "bytes": 653024,
+      "sha256": "54bd587259f95077d2dfcca6a4512b65d29009f03fe8f88596af7a363de34642"
+    }
+  ],
+  "mediaGate": "NOT_READY",
+  "notes": [
+    "No video/audio or timed visemes",
+    "Reference 1080x1920 delivered via single resize from generated 941x1672 source",
+    "Frames are native 617x617 crops of four 1254x1254 generated sheets",
+    "Review contact sheet stored lossless WebP, pixel-identical to delivered PNG",
+    "Framing control is a static viewport crop at 390x844 CSS / DPR 3, not a browser capture or running game"
+  ]
+}
