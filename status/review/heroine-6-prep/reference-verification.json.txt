@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "scope": "reference-only",
+  "portraitId": "heroine-006",
+  "activePortrait": "mira-2",
+  "mira2Reserved": true,
+  "pass": true,
+  "releaseApproved": false,
+  "checks": [
+    {
+      "name": "static reference hashes/dimensions, eight expressions and eight visemes",
+      "pass": true,
+      "detail": {
+        "referenceManifestSha256": "1eeba269bc17409d11f1249267be963543eb5cd42f3f516f8d9cfc9c5962abc1",
+        "portraitSha256": "75d222b7f61442254a695562bf789546fc8f0cf11da89c00c771fbad49819e27",
+        "verifiedFiles": 17,
+        "portrait": [
+          1080,
+          1920
+        ],
+        "poseDimensions": [
+          617,
+          617
+        ],
+        "expressions": 8,
+        "visemes": 8,
+        "activationAllowed": false,
+        "releaseApproved": false,
+        "visualReviewRequired": true
+      }
+    }
+  ],
+  "config": null
+}
+REFERENCE PASS (static only)

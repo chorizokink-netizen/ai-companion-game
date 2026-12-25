@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "scope": "candidate-intake",
+  "portraitId": "heroine-006",
+  "activePortrait": "mira-2",
+  "mira2Reserved": true,
+  "pass": false,
+  "releaseApproved": false,
+  "checks": [
+    {
+      "name": "face #6 portrait and 8 source mouth poses",
+      "pass": false,
+      "error": "ENOENT: no such file or directory, lstat '<repo>/assets-src/heroine-candidates/heroine-006/source'"
+    },
+    {
+      "name": "PR147 signed 1080x1920 30fps master and independent AV/WebKit intake",
+      "pass": false,
+      "error": "source not approved"
+    }
+  ],
+  "config": null,
+  "master": null
+}
+FAIL

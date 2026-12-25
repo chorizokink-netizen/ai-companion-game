@@ -5,7 +5,7 @@ import {intakeHeroine6,HEROINE6_ROOT} from './validate-heroine-6.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex'),check=(x,msg)=>{if(!x)throw Error(msg);};
 const digest=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s),commit=s=>typeof s==='string'&&/^[a-f0-9]{40}$/.test(s),number=n=>Number.isFinite(n),integer=n=>Number.isSafeInteger(n)&&n>=0;
 export function verifyRuntimeReceipt(r,{manifestSha256,sourceManifestSha256,head}){
- check(r?.schema===1&&r.portraitId==='heroine-6'&&r.manifestSha256===manifestSha256&&r.sourceManifestSha256===sourceManifestSha256&&r.head===head&&commit(head),'runtime evidence not bound to exact candidate/commit');
+ check(r?.schema===1&&r.portraitId==='heroine-006'&&r.manifestSha256===manifestSha256&&r.sourceManifestSha256===sourceManifestSha256&&r.head===head&&commit(head),'runtime evidence not bound to exact candidate/commit');
  check(['native','web'].includes(r.kind)&&['iPhone SE','iPhone 13'].includes(r.profile),'incorrect endpoint');
  check(r.kind==='native'?(r.actualIOS===true&&typeof r.os==='string'&&(r.physicalDevice===true||r.actualIOSSimulator===true)):r.engine==='webkit','wrong test engine/device');
  check(r.scope==='production-game'&&r.handheld==='on'&&r.mira2Inactive===true&&r.errors===0&&r.crashes===0&&r.stalls===0,'not a complete production game run');

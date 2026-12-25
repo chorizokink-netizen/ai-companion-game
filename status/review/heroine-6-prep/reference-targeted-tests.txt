@@ -1,0 +1,33 @@
+✔ schema fixture proves strict computation, not actual release (3.752838ms)
+✔ reject stable-looking endpoint but peak exceeds budget (3.762802ms)
+✔ reject duplicate callbacks, missing window, wrong resolution or manifest (1.466242ms)
+✔ reject silent shim, early-only recorded, overlaps, bad sample coverage (2.578719ms)
+✔ SE may use deliberate lower tier; peak remains 30 MB (1.267327ms)
+✔ prepared single descriptor uses measured mouth region, exact ID, and leaves Mira 2 active (39.025271ms)
+✔ missing, duplicate, or stale pose rejected (6.858573ms)
+✔ wrong identity, unreviewed face, or guessed/invalid mouth ROI rejected (3.894197ms)
+✔ hash and stray source file fail; real tool cannot mistake inert fixture for media (128.132175ms)
+✔ missing source/master cannot be PASS or release approved (2.435342ms)
+✔ reference stage refuses activation and incorrect bytes, always leaves Mira 2 active (17.794835ms)
+✔ valid injected future-heroine contract: all clips, audio, reviews, bounds, 2 profiles (131.950871ms)
+✔ old 720p, missing transition, reordered phrases, subtitle mismatch, unsafe tag fail closed (46.086468ms)
+✔ generated QA skeleton cannot pass or masquerade as an independent review/measurement (70.609941ms)
+✔ config identity and speaker cannot silently differ (27.887434ms)
+✔ declared per-file, startup and unlisted payload budgets (33.009954ms)
+✔ manifest lies about source size: ffprobe 720p rejected before decode (44.536704ms)
+✔ frozen frames and unexpected silent-state AAC track rejected (83.251763ms)
+✔ clip hash, missing audio, wrong embedded vs sidecar AAC rejected (322.64433ms)
+✔ zero PCM, clipped PCM and excessive A/V drift rejected (95.290167ms)
+✔ stale evidence, failed/missing manual lipsync and changed heard text cannot pass (134.539732ms)
+✔ memory over budget, missing process sample, wrong candidate hash, missing iPhone cannot pass (123.814481ms)
+✔ missing QA file and symlink payload fail; CLI returns a clear FAIL code (222.234981ms)
+✔ real existing full-HD fixture decodes using actual tools (no new media) (1678.922188ms)
+✔ new native 30 fps is verified explicitly without changing legacy default (124.413619ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3298.306823

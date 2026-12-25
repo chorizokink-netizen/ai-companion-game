@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "candidateId": "heroine-006",
+  "displayName": null,
+  "ownerSelection": {
+    "date": "2026-12-25",
+    "option": 6,
+    "source": "Fifth casting, sheet 5–8, top right"
+  },
+  "releaseStatus": "reference-only",
+  "activationAllowed": false,
+  "fallbackPortraitId": "mira-2",
+  "reference": "reference/portrait.png",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920,
+    "generatedWidth": 941,
+    "generatedHeight": 1672,
+    "deliveryTransform": "single Lanczos resize"
+  },
+  "plannedActiveDescriptor": {
+    "id": "heroine-006",
+    "mode": "validated-master",
+    "assetRoot": "assets-src/heroine-candidates/heroine-006",
+    "manifest": "master/manifest.json",
+    "speech": {
+      "dialogue": "signed-uk",
+      "subtitles": "phrase.text"
+    },
+    "voice": {
+      "model": "uk_UA-ukrainian_tts-medium",
+      "speaker": "lada",
+      "speakerId": 0,
+      "runtime": "ort-wasm-simd-threaded"
+    },
+    "mouthRegion": [
+      82,
+      140,
+      35,
+      16
+    ],
+    "runtime": {
+      "width": 1080,
+      "height": 1920,
+      "assetLayout": "validated-master",
+      "selfies": true
+    }
+  },
+  "mouthRegionStatus": "provisional estimate from reference at 180x320; verify on actual clips",
+  "requiredBeforeActivation": [
+    "native 1080x1920 H.264 silent states and transitions",
+    "53 exact signed Ukrainian voiced clips and AAC sidecars",
+    "26 identity-matched selfie slots with checks.json",
+    "independent full-playback AV review and matching subtitles",
+    "WebKit iPhone 13 and SE 600-second/45-turn PSS evidence",
+    "npm run validate:heroine PASS",
+    "owner approval of full candidate and green release CI"
+  ],
+  "visemes": {
+    "viseme-01": "MBP: sealed lips",
+    "viseme-02": "A: open jaw",
+    "viseme-03": "E/И: horizontally spread",
+    "viseme-04": "I: narrower spread",
+    "viseme-05": "O: round opening",
+    "viseme-06": "U: narrow protruding rounded lips",
+    "viseme-07": "FV: lower lip contacts upper incisors",
+    "viseme-08": "S/Z/TS: teeth near closed"
+  },
+  "referenceFrames": "reference/frames",
+  "referenceManifest": "reference/frame-manifest.json",
+  "referenceFrameResolution": {
+    "width": 617,
+    "height": 617,
+    "generatedSheetWidth": 1254,
+    "generatedSheetHeight": 1254,
+    "deliveryTransform": "native tile crop with no upscaling"
+  },
+  "reviewSheet": "status/review/heroine-006/expressions.webp"
+}
