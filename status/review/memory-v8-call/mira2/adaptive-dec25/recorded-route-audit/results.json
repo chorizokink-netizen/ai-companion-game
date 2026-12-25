@@ -1,0 +1,71 @@
+{
+  "kind": "offline route selection only",
+  "nativePlayback": false,
+  "audibleOutput": false,
+  "cases": [
+    {
+      "tier": "SE",
+      "positive": false,
+      "greeting": {
+        "intent": "greeting",
+        "clip": "intro-night"
+      },
+      "exactRecordedSelections": [
+        {
+          "turn": 1,
+          "intent": "joy",
+          "clip": "rich-mira-joy-01"
+        }
+      ],
+      "fallbackTurns": 99
+    },
+    {
+      "tier": "iPhone 13",
+      "positive": false,
+      "greeting": {
+        "intent": "greeting",
+        "clip": "intro-day"
+      },
+      "exactRecordedSelections": [
+        {
+          "turn": 1,
+          "intent": "joy",
+          "clip": "rich-mira-joy-01"
+        }
+      ],
+      "fallbackTurns": 99
+    },
+    {
+      "tier": "SE",
+      "positive": true,
+      "greeting": {
+        "intent": "greeting",
+        "clip": "intro-night"
+      },
+      "exactRecordedSelections": [
+        {
+          "turn": 1,
+          "intent": "joy",
+          "clip": "rich-mira-joy-01"
+        }
+      ],
+      "fallbackTurns": 99
+    },
+    {
+      "tier": "iPhone 13",
+      "positive": true,
+      "greeting": {
+        "intent": "greeting",
+        "clip": "intro-day"
+      },
+      "exactRecordedSelections": [
+        {
+          "turn": 1,
+          "intent": "joy",
+          "clip": "rich-mira-joy-01"
+        }
+      ],
+      "fallbackTurns": 99
+    }
+  ]
+}
