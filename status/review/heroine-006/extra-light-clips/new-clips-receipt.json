@@ -1,0 +1,138 @@
+{
+  "profile": "H.264 libx264 slow grain 2-pass target 800 kbps, max 900k, buffer 1800k, GOP48, face ROI qoffset -0.10 (bit allocation only), Lanczos to 540x960, passthrough native 24fps, no audio, faststart; no image edit",
+  "clips": [
+    {
+      "id": "farewell-wave",
+      "source": {
+        "sha256": "061706071de31e1a56680436431cd48f0da16ac423fc55778cb469fdd817a5bc",
+        "bytes": 29325893,
+        "codec": "hevc",
+        "width": 1080,
+        "height": 1920,
+        "pixelFormat": "yuv420p10le",
+        "fps": "24/1",
+        "frames": 121,
+        "duration": 5.041667,
+        "videoBitrate": 46471505,
+        "audioTracks": 0
+      },
+      "phone": {
+        "sha256": "94ce9a3e56b75259da5f1001c0e61b2e7d9e18a9893a3acc6657c076477337fe",
+        "bytes": 507345,
+        "codec": "h264",
+        "width": 540,
+        "height": 960,
+        "pixelFormat": "yuv420p",
+        "fps": "24/1",
+        "frames": 121,
+        "duration": 5.041667,
+        "videoBitrate": 801312,
+        "audioTracks": 0
+      },
+      "poster": {
+        "bytes": 109703,
+        "sha256": "aeacbd0a222286e4a515eb201ff905d2cb5df64e04ef69420d6c0768a299462d"
+      },
+      "generator": "Seedance 2.6",
+      "jobId": "2ff035c8-1f81-46ef-9680-42561002d384",
+      "sourcePtsEqualPhone": true,
+      "distinctDecodedDiagnosticHashes": 121,
+      "sceneCutFlagsAtThreshold0_30": 0,
+      "fullyDecoded": true,
+      "phoneRepoPath": "status/review/heroine-006/extra-light-clips/clips/farewell-wave.mp4",
+      "posterRepoPath": "status/review/heroine-006/extra-light-clips/clips/farewell-wave.jpg"
+    },
+    {
+      "id": "quiet-laugh",
+      "source": {
+        "sha256": "4bb333ba801cfd835d2f020653b57c215937cc64efa9866cdea0ec6ac2a43baf",
+        "bytes": 23251515,
+        "codec": "hevc",
+        "width": 1080,
+        "height": 1920,
+        "pixelFormat": "yuv420p10le",
+        "fps": "24/1",
+        "frames": 121,
+        "duration": 5.041667,
+        "videoBitrate": 36832765,
+        "audioTracks": 0
+      },
+      "phone": {
+        "sha256": "a12221d233c51089037b6251e5148dba2d0861cb954b96eb6876c24a3870bd75",
+        "bytes": 500350,
+        "codec": "h264",
+        "width": 540,
+        "height": 960,
+        "pixelFormat": "yuv420p",
+        "fps": "24/1",
+        "frames": 121,
+        "duration": 5.041667,
+        "videoBitrate": 790225,
+        "audioTracks": 0
+      },
+      "poster": {
+        "bytes": 108791,
+        "sha256": "ca6cc68cb0ec033222d80d3a2754f853cff0b5cef61e2baafa8265830110fbc9"
+      },
+      "generator": "Seedance 2.6",
+      "jobId": "e9882958-26ec-48d6-9827-1cb929941dde",
+      "sourcePtsEqualPhone": true,
+      "distinctDecodedDiagnosticHashes": 121,
+      "sceneCutFlagsAtThreshold0_30": 0,
+      "fullyDecoded": true,
+      "phoneRepoPath": "status/review/heroine-006/extra-light-clips/clips/quiet-laugh.mp4",
+      "posterRepoPath": "status/review/heroine-006/extra-light-clips/clips/quiet-laugh.jpg"
+    },
+    {
+      "id": "touched",
+      "source": {
+        "sha256": "21e0c62a28a65749cfa4fbfb76f066e8190c0aca73e2700a5893bc1fd77030e0",
+        "bytes": 26724041,
+        "codec": "hevc",
+        "width": 1080,
+        "height": 1920,
+        "pixelFormat": "yuv420p10le",
+        "fps": "24/1",
+        "frames": 121,
+        "duration": 5.041667,
+        "videoBitrate": 42343005,
+        "audioTracks": 0
+      },
+      "phone": {
+        "sha256": "f3b04e3d2f5340bfa43b716ac4e57e4c39e0f1915edb7a4cf3647c25fad15f9c",
+        "bytes": 500829,
+        "codec": "h264",
+        "width": 540,
+        "height": 960,
+        "pixelFormat": "yuv420p",
+        "fps": "24/1",
+        "frames": 121,
+        "duration": 5.041667,
+        "videoBitrate": 790986,
+        "audioTracks": 0
+      },
+      "poster": {
+        "bytes": 124860,
+        "sha256": "7f79185d0c6edf7fb3d6ea8599ffcca355b2d443fbb2aaf282eb91d487cc5ced"
+      },
+      "generator": "Seedance 2.6",
+      "jobId": "67a86b3f-1b86-44eb-adfb-ed2e4e07ade4",
+      "sourcePtsEqualPhone": true,
+      "distinctDecodedDiagnosticHashes": 121,
+      "sceneCutFlagsAtThreshold0_30": 0,
+      "fullyDecoded": true,
+      "phoneRepoPath": "status/review/heroine-006/extra-light-clips/clips/touched.mp4",
+      "posterRepoPath": "status/review/heroine-006/extra-light-clips/clips/touched.jpg"
+    }
+  ],
+  "referencePortraitSha256": "75d222b7f61442254a695562bf789546fc8f0cf11da89c00c771fbad49819e27",
+  "reference": "Same already-approved Seedance reference media used for PR #151; no new portrait generation.",
+  "controlSheetSha256": "bcb433a006087e569ac9f70f2d54a3eee342459797cf781eba8ffb06135f8134",
+  "sampleFrameIndexInFaceSheet": [
+    66,
+    60,
+    78
+  ],
+  "totalBytes": 1508524,
+  "visualReview": "20 sampled frames per clip examined for motion, followed by final 540p decoded frames and matching source facial crops; visual assessment, not biometrics or physical-device certification."
+}

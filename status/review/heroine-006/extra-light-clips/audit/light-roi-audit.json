@@ -1,0 +1,510 @@
+{
+  "auditVersion": 1,
+  "scope": "review-only; no active roster or production changes",
+  "auditedHead": "92eb280d232f1f49bdeaddeb5b250ec49bf09c21",
+  "nativeSourceCommit": "a610aabd570210a1c04843252ecd535b1de34e7b",
+  "acceptedPortraitRepoPath": "assets-src/heroine-candidates/heroine-006/reference/portrait.png",
+  "nativeFramesPerClip": 121,
+  "frameSampleIndices": [
+    5,
+    24,
+    49,
+    60,
+    84,
+    108,
+    116
+  ],
+  "nativeCloseUpSampleIndices": [
+    5,
+    49,
+    60,
+    108,
+    116
+  ],
+  "additionalMotionGridIndices": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120
+  ],
+  "targetEncoding": {
+    "codec": "H264 libx264",
+    "size": [
+      540,
+      960
+    ],
+    "fps": "24/1 original cadence",
+    "targetVideoBitrate": 800000,
+    "maxRate": 900000,
+    "bufferSize": 1800000,
+    "preset": "slow",
+    "tune": "grain",
+    "gop": 48,
+    "passes": 2,
+    "threads": 3,
+    "audioStreams": 0,
+    "roi": {
+      "x": 137,
+      "y": 116,
+      "width": 304,
+      "height": 480,
+      "qoffset": -0.1
+    },
+    "filter": "scale=540:960:flags=lanczos,addroi=x=137:y=116:w=304:h=480:qoffset=-0.10",
+    "command": "ffmpeg -i SOURCE -an -vf FILTER -c:v libx264 -preset slow -tune grain -b:v 800k -maxrate 900k -bufsize 1800k -g 48 -pix_fmt yuv420p -threads 3 -pass 1 -passlogfile STEM -f null /dev/null; ffmpeg -i SOURCE -an -vf FILTER -c:v libx264 -preset slow -tune grain -b:v 800k -maxrate 900k -bufsize 1800k -g 48 -pix_fmt yuv420p -threads 3 -pass 2 -passlogfile STEM -movflags +faststart OUTPUT"
+  },
+  "findings": "All six prior light clips show localized compression-related loss of freckles, fine pore/eye/hair structure and mild wax-like softness versus same-size downscaled native source. Intended identity, stable clothing, window light and expressions are visually consistent; no studio-gloss/altered pose introduced by encoder. Source video is generated, not verified footage; native resolution reduction still limits smallest pores; the source keeps a somewhat composed centered pose. New encode improves face ROI at cost of slight whole-frame metric decline; no skincare, synthetic sharpening or new frames applied.",
+  "metricsScope": "Full 121-frame averages, compare source Lanczos-scaled to exact same 540x960, ROI x137 y116 w304 h480; objective fidelity only, not a proof of identity or photorealism.",
+  "fullyDecodedOldFrames": 726,
+  "fullyDecodedNewFrames": 726,
+  "clips": [
+    {
+      "basename": "empathy-review.mp4",
+      "sourceSha256": "a66afe5c680ff8722c17d615804eb6bef67bca6fc004bdc553a72c71348a77dc",
+      "oldSha256": "2a0d9dcc8ee9fd97dab1310b18e678bffcd48ffd3a079dbc22b3bb0a03839169",
+      "newSha256": "89d192aad519b4aaf90c3f20226f736f1588ccaa727511d8b4a2274aee371947",
+      "oldProfile": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "duration": "5.041667",
+        "nb_read_frames": "121",
+        "bit_rate": "833530",
+        "audio_streams": 0,
+        "bytes": 527640
+      },
+      "newProfile": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "duration": "5.041667",
+        "nb_read_frames": "121",
+        "bit_rate": "795254",
+        "audio_streams": 0,
+        "bytes": 503519
+      },
+      "metrics": {
+        "oldGlobal": {
+          "ssimAll": 0.972243,
+          "psnrAverage": 39.288826
+        },
+        "newGlobal": {
+          "ssimAll": 0.968769,
+          "psnrAverage": 38.686889
+        },
+        "oldFaceROI": {
+          "ssimAll": 0.965007,
+          "psnrAverage": 39.411998
+        },
+        "newFaceROI": {
+          "ssimAll": 0.975775,
+          "psnrAverage": 41.436377
+        }
+      },
+      "newFullDecodeOk": true,
+      "repoPath": "status/review/heroine-006/extra-light-clips/audit/replacements/empathy-review.mp4",
+      "poster": {
+        "repoPath": "status/review/heroine-006/extra-light-clips/audit/replacements/empathy-review.jpg",
+        "sha256": "3f898bbc4e6e4429bd7d8a77eea11b8bf6e7eb8bcd65886531763d4fa3b396fc",
+        "bytes": 160939,
+        "dimensions": [
+          540,
+          960
+        ],
+        "decodedFrame": 48,
+        "timeSeconds": 2.0,
+        "jpegQuality": 92,
+        "chromaSubsampling": "4:4:4",
+        "replacesRepoPath": "status/review/heroine-006/video-review/clips/empathy-review.jpg"
+      },
+      "faststart": true,
+      "replacesRepoPath": "status/review/heroine-006/video-review/clips/empathy-review.mp4"
+    },
+    {
+      "basename": "listen-review.mp4",
+      "sourceSha256": "bf2460053f69c97a282801e47c21b1575301e83d42d569dfadec3ac3aa6727bd",
+      "oldSha256": "4c5d18e8545f8a3ad5eb8575559b3984303327177ba0d9d95cf751b2b29c70d4",
+      "newSha256": "b9e5b1449bc3d14d4977d0f6577149120b128fa6e313a15ba60126ca4545799f",
+      "oldProfile": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "duration": "5.041667",
+        "nb_read_frames": "121",
+        "bit_rate": "802734",
+        "audio_streams": 0,
+        "bytes": 508216
+      },
+      "newProfile": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "duration": "5.041667",
+        "nb_read_frames": "121",
+        "bit_rate": "771362",
+        "audio_streams": 0,
+        "bytes": 488446
+      },
+      "metrics": {
+        "oldGlobal": {
+          "ssimAll": 0.970716,
+          "psnrAverage": 39.179759
+        },
+        "newGlobal": {
+          "ssimAll": 0.966713,
+          "psnrAverage": 38.570657
+        },
+        "oldFaceROI": {
+          "ssimAll": 0.96569,
+          "psnrAverage": 39.56716
+        },
+        "newFaceROI": {
+          "ssimAll": 0.976165,
+          "psnrAverage": 41.525202
+        }
+      },
+      "newFullDecodeOk": true,
+      "repoPath": "status/review/heroine-006/extra-light-clips/audit/replacements/listen-review.mp4",
+      "poster": {
+        "repoPath": "status/review/heroine-006/extra-light-clips/audit/replacements/listen-review.jpg",
+        "sha256": "2920505ff606d3186dd75fbdedd050da1071c9c0952a8cc4986fdc495eae4a73",
+        "bytes": 162516,
+        "dimensions": [
+          540,
+          960
+        ],
+        "decodedFrame": 48,
+        "timeSeconds": 2.0,
+        "jpegQuality": 92,
+        "chromaSubsampling": "4:4:4",
+        "replacesRepoPath": "status/review/heroine-006/video-review/clips/listen-review.jpg"
+      },
+      "faststart": true,
+      "replacesRepoPath": "status/review/heroine-006/video-review/clips/listen-review.mp4"
+    },
+    {
+      "basename": "smile-laugh-review.mp4",
+      "sourceSha256": "74d01af4d9a2c507bec610705bd04a5d4edd45b2a5d24d4508b0c7ea161b84cc",
+      "oldSha256": "6fba5bcaebe53ecb93368721b50fdf9a5b417f967cff473f083b1003310a6e1e",
+      "newSha256": "75051c32ff10dda51353e918f76e5e688d199dae32bea460a141e227ba687015",
+      "oldProfile": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "duration": "5.041667",
+        "nb_read_frames": "121",
+        "bit_rate": "837932",
+        "audio_streams": 0,
+        "bytes": 530398
+      },
+      "newProfile": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "duration": "5.041667",
+        "nb_read_frames": "121",
+        "bit_rate": "801071",
+        "audio_streams": 0,
+        "bytes": 507169
+      },
+      "metrics": {
+        "oldGlobal": {
+          "ssimAll": 0.971157,
+          "psnrAverage": 39.703336
+        },
+        "newGlobal": {
+          "ssimAll": 0.967451,
+          "psnrAverage": 39.134086
+        },
+        "oldFaceROI": {
+          "ssimAll": 0.966676,
+          "psnrAverage": 39.986476
+        },
+        "newFaceROI": {
+          "ssimAll": 0.977236,
+          "psnrAverage": 42.014818
+        }
+      },
+      "newFullDecodeOk": true,
+      "repoPath": "status/review/heroine-006/extra-light-clips/audit/replacements/smile-laugh-review.mp4",
+      "poster": {
+        "repoPath": "status/review/heroine-006/extra-light-clips/audit/replacements/smile-laugh-review.jpg",
+        "sha256": "bcd85700c718aa778def1326a3a316c2f9aa55fc8b1767a18774011905d35e2e",
+        "bytes": 146724,
+        "dimensions": [
+          540,
+          960
+        ],
+        "decodedFrame": 48,
+        "timeSeconds": 2.0,
+        "jpegQuality": 92,
+        "chromaSubsampling": "4:4:4",
+        "replacesRepoPath": "status/review/heroine-006/video-review/clips/smile-laugh-review.jpg"
+      },
+      "faststart": true,
+      "replacesRepoPath": "status/review/heroine-006/video-review/clips/smile-laugh-review.mp4"
+    },
+    {
+      "basename": "speak-review.mp4",
+      "sourceSha256": "cb8987c12a2a8ca3020d9c9a043e229301edcb7bc8616c829a1c134fb7f43ed9",
+      "oldSha256": "6e7ffff9912ceb8ed0c56be89e8148ce292753ad87c2ce8a322c55b0ea40ba6c",
+      "newSha256": "f9483d9be99f4fd883fbfd3e3e9bd5f437673e5a5b5e7ac851dddb86618c9f70",
+      "oldProfile": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "duration": "5.041667",
+        "nb_read_frames": "121",
+        "bit_rate": "807412",
+        "audio_streams": 0,
+        "bytes": 511163
+      },
+      "newProfile": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "duration": "5.041667",
+        "nb_read_frames": "121",
+        "bit_rate": "775110",
+        "audio_streams": 0,
+        "bytes": 490806
+      },
+      "metrics": {
+        "oldGlobal": {
+          "ssimAll": 0.97295,
+          "psnrAverage": 39.852232
+        },
+        "newGlobal": {
+          "ssimAll": 0.970346,
+          "psnrAverage": 39.324017
+        },
+        "oldFaceROI": {
+          "ssimAll": 0.969984,
+          "psnrAverage": 40.801253
+        },
+        "newFaceROI": {
+          "ssimAll": 0.979177,
+          "psnrAverage": 42.739561
+        }
+      },
+      "newFullDecodeOk": true,
+      "repoPath": "status/review/heroine-006/extra-light-clips/audit/replacements/speak-review.mp4",
+      "poster": {
+        "repoPath": "status/review/heroine-006/extra-light-clips/audit/replacements/speak-review.jpg",
+        "sha256": "4da1518805d71f57e982f19a2b73f350b1c545d252c477277ec0ecee10d99007",
+        "bytes": 154885,
+        "dimensions": [
+          540,
+          960
+        ],
+        "decodedFrame": 48,
+        "timeSeconds": 2.0,
+        "jpegQuality": 92,
+        "chromaSubsampling": "4:4:4",
+        "replacesRepoPath": "status/review/heroine-006/video-review/clips/speak-review.jpg"
+      },
+      "faststart": true,
+      "replacesRepoPath": "status/review/heroine-006/video-review/clips/speak-review.mp4"
+    },
+    {
+      "basename": "surprise-review.mp4",
+      "sourceSha256": "9710ab7397c1d67dd3e0db0bb60cb062167168d6bc1a3e6b89f34fb86a7d052c",
+      "oldSha256": "3cac2e192ca6801736343a45b23520ed9bb719175cb0cd58d58d3691c2724b4f",
+      "newSha256": "a3802423f55ebc42c4d0fd6edb59f117dc58da93e83150f691f254a471c0b460",
+      "oldProfile": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "duration": "5.041667",
+        "nb_read_frames": "121",
+        "bit_rate": "839500",
+        "audio_streams": 0,
+        "bytes": 531402
+      },
+      "newProfile": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "duration": "5.041667",
+        "nb_read_frames": "121",
+        "bit_rate": "799424",
+        "audio_streams": 0,
+        "bytes": 506146
+      },
+      "metrics": {
+        "oldGlobal": {
+          "ssimAll": 0.972998,
+          "psnrAverage": 39.35661
+        },
+        "newGlobal": {
+          "ssimAll": 0.969641,
+          "psnrAverage": 38.758651
+        },
+        "oldFaceROI": {
+          "ssimAll": 0.968038,
+          "psnrAverage": 39.782213
+        },
+        "newFaceROI": {
+          "ssimAll": 0.977865,
+          "psnrAverage": 41.805313
+        }
+      },
+      "newFullDecodeOk": true,
+      "repoPath": "status/review/heroine-006/extra-light-clips/audit/replacements/surprise-review.mp4",
+      "poster": {
+        "repoPath": "status/review/heroine-006/extra-light-clips/audit/replacements/surprise-review.jpg",
+        "sha256": "831b7d0a3b0db7daaf3922808f0d00d9ad520d7ceb8729295b18b920ff214cce",
+        "bytes": 165164,
+        "dimensions": [
+          540,
+          960
+        ],
+        "decodedFrame": 48,
+        "timeSeconds": 2.0,
+        "jpegQuality": 92,
+        "chromaSubsampling": "4:4:4",
+        "replacesRepoPath": "status/review/heroine-006/video-review/clips/surprise-review.jpg"
+      },
+      "faststart": true,
+      "replacesRepoPath": "status/review/heroine-006/video-review/clips/surprise-review.mp4"
+    },
+    {
+      "basename": "think-glance-review.mp4",
+      "sourceSha256": "ffcd3d322e7df139b5952faff1028de89a57ed3af4f4ea2c4b88416416f6db2c",
+      "oldSha256": "692c6d5064569e72aad0f71b82ed7015b44738d1b5d1c554fe5c83d4a8322d8e",
+      "newSha256": "a1681706e2c83259083a155af05a4263d88f4c05726ec9356ada37a8a84d6e6f",
+      "oldProfile": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "duration": "5.041667",
+        "nb_read_frames": "121",
+        "bit_rate": "835179",
+        "audio_streams": 0,
+        "bytes": 528655
+      },
+      "newProfile": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "duration": "5.041667",
+        "nb_read_frames": "121",
+        "bit_rate": "800911",
+        "audio_streams": 0,
+        "bytes": 507059
+      },
+      "metrics": {
+        "oldGlobal": {
+          "ssimAll": 0.972663,
+          "psnrAverage": 39.944539
+        },
+        "newGlobal": {
+          "ssimAll": 0.968758,
+          "psnrAverage": 39.280269
+        },
+        "oldFaceROI": {
+          "ssimAll": 0.967045,
+          "psnrAverage": 40.129876
+        },
+        "newFaceROI": {
+          "ssimAll": 0.976959,
+          "psnrAverage": 42.075892
+        }
+      },
+      "newFullDecodeOk": true,
+      "repoPath": "status/review/heroine-006/extra-light-clips/audit/replacements/think-glance-review.mp4",
+      "poster": {
+        "repoPath": "status/review/heroine-006/extra-light-clips/audit/replacements/think-glance-review.jpg",
+        "sha256": "c0c9ab22c5506f8c3ca3a0e7e2c12915d4320f0ecf8b3104df6187577065321d",
+        "bytes": 156372,
+        "dimensions": [
+          540,
+          960
+        ],
+        "decodedFrame": 48,
+        "timeSeconds": 2.0,
+        "jpegQuality": 92,
+        "chromaSubsampling": "4:4:4",
+        "replacesRepoPath": "status/review/heroine-006/video-review/clips/think-glance-review.jpg"
+      },
+      "faststart": true,
+      "replacesRepoPath": "status/review/heroine-006/video-review/clips/think-glance-review.mp4"
+    }
+  ],
+  "priorVideoBytes": 3137474,
+  "newVideoBytes": 3003145,
+  "priorPosterBytes": 593097,
+  "newPosterBytes": 946600,
+  "oldSixClipPhonePackageBytes": 5643728,
+  "projectedSixClipPhonePackageBytes": 5862902,
+  "unchanged": "Original AAC sidecar 3.120 s, PNG, prior historical receipts, active Mira 2; 5.041667 s video timeline and prior AV gap not resolved."
+}
