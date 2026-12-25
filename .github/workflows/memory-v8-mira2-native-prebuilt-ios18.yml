@@ -1,7 +1,7 @@
 name: Mira 2 persistent native media source preflight
 on:
   push:
-    branches: [memory-v8-mira2-native-mse-monotonic]
+    branches: [memory-v8-mira2-native-mse-grid]
 permissions:
   contents: read
 env:
@@ -19,7 +19,7 @@ env:
   V8_SOURCE_MOUTH_DIAGNOSTIC: '1'
   V8_PHONEME_DIAGNOSTIC: '1'
   V8_EASED_PHONEME_DIAGNOSTIC: '1'
-  REPORT: status/review/memory-v8-call/mira2-native-mse-monotonic
+  REPORT: status/review/memory-v8-call/mira2-native-mse-grid
 jobs:
   prepare:
     runs-on: ubuntu-24.04
@@ -110,7 +110,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-mse-monotonic
+          name: native-mse-grid
           path: ${{ env.REPORT }}
           if-no-files-found: warn
       - name: Strict diagnostic target only, never production acceptance

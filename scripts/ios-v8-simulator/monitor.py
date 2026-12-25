@@ -9,8 +9,8 @@ bundle='design.lppl.miradiag'
 bare=os.environ.get('V8_BARE_MODE','')
 if bare not in ('','loop','switch','detach','mse'): raise ValueError('unsupported bare mode')
 launch_url='http://127.0.0.1:8765/' if not bare else 'http://127.0.0.1:8765/bare-native.html?mode='+bare+'&seconds='+str(a.seconds)
-def run(*cmd): return subprocess.check_output(cmd,text=True,stderr=subprocess.STDOUT,timeout=60).strip()
-run('xcrun','simctl','install',a.udid,a.app)
+def run(*cmd,timeout=60): return subprocess.check_output(cmd,text=True,stderr=subprocess.STDOUT,timeout=timeout).strip()
+run('xcrun','simctl','install',a.udid,a.app,timeout=180)
 container=pathlib.Path(run('xcrun','simctl','get_app_container',a.udid,bundle,'data'))
 probe=container/'Documents'/'probe.jsonl'
 if bare=='mse':launch_url='http://127.0.0.1:8765/mse-native.html?width='+('270' if 'SE' in a.device else '1080')+'&seconds='+str(a.seconds)

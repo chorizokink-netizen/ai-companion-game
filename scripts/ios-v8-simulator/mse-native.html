@@ -14,7 +14,7 @@
  if(manifest.width!==width||manifest.height!==width*16/9||!manifest.diagnosticOnly)throw Error('wrong fixture');
  const C=window.ManagedMediaSource||window.MediaSource;
  if(!C||!C.isTypeSupported(manifest.mime))throw Error('native MSE unavailable: '+manifest.mime);
- let ms=new C(),sb=null,url='',urlLive=0,current='',clipLease=0,net=0,peakSlots=0,peakNet=0,peakURL=0,frames=0,rafFrames=0,turns=0,recordedStarts=0,done=false,finished=false,err=null,bufferSeconds=0,peakBuffered=0,lastPresented=0,clipProgress={},fpsWindows=[],muxProof={},seq=0,transitions=0,offset=0,clipStart=0,clipFrames=0,lastIndex=-1,rawCallbacks=0,clipUnique=0,phase='idle',leaseFrameFailures=0;
+ let ms=new C(),sb=null,url='',urlLive=0,current='',clipLease=0,net=0,peakSlots=0,peakNet=0,peakURL=0,frames=0,rafFrames=0,turns=0,recordedStarts=0,done=false,finished=false,err=null,bufferSeconds=0,peakBuffered=0,lastPresented=0,clipProgress={},fpsWindows=[],muxProof={},seq=0,transitions=0,offset=0,timelineFrames=0,clipStart=0,clipFrames=0,lastIndex=-1,rawCallbacks=0,clipUnique=0,phase='idle',leaseFrameFailures=0;
  function ui(){if(!finished){rafFrames++;requestAnimationFrame(ui)}}requestAnimationFrame(ui);
  function watch(_,m){if(finished)return;if(current&&clipLease){rawCallbacks++;const mediaTime=Number(m.mediaTime)-clipStart;const index=Math.round(mediaTime*30);if(phase==='playing'&&Number.isFinite(mediaTime)&&index>=0&&index<clipFrames&&index>lastIndex){lastIndex=index;frames++;clipUnique++;lastPresented=mediaTime;clipProgress[current]=Math.max(clipProgress[current]||0,lastPresented);if(current.startsWith('say-')){const p=muxProof[current]??={callbacks:0,trackCount:0,hasAudio:false,decodedBytes:0,unmuted:false};p.callbacks++;p.trackCount=Math.max(p.trackCount,v.audioTracks?.length??0);p.hasAudio||=v.webkitHasAudio===true;p.decodedBytes=Math.max(p.decodedBytes,Number(v.webkitAudioDecodedByteCount)||0);p.unmuted||=!v.muted&&v.volume>0}}}
  v.requestVideoFrameCallback(watch)}
@@ -28,7 +28,7 @@
  clipLease=0;current='';lastPresented=0;phase='idle';send('release_clip',{before,after:buffered(),seq,ms:performance.now()-began,offset});}
  async function play(name){if(clipLease||net||sb.buffered.length)throw Error('next clip requested before previous release');
  const asset=manifest.clips[name];if(!asset)throw Error('missing clip '+name);
- current=name;seq++;clipStart=offset;clipFrames=Math.round(asset.duration*30);lastIndex=-1;clipUnique=0;phase='fetch';net=1;peakNet=Math.max(peakNet,net);let bytes=null;const fetchStart=performance.now();
+ current=name;seq++;clipStart=timelineFrames/30;clipFrames=asset.frameCount;if(!asset.exactVideoGrid||!Number.isInteger(clipFrames)||clipFrames<1)throw Error('fixture lacks exact 30fps timestamp proof');lastIndex=-1;clipUnique=0;phase='fetch';net=1;peakNet=Math.max(peakNet,net);let bytes=null;const fetchStart=performance.now();
  try {const response=await fetch(base+asset.file,{cache:'no-store'});if(!response.ok)throw Error('clip HTTP '+response.status);bytes=await response.arrayBuffer();if(bytes.byteLength!==asset.bytes)throw Error('clip size wrong');}
  finally{net=0}send('phase',{seq,name,phase:'fetch',ms:performance.now()-fetchStart});
  clipLease=1;peakSlots=Math.max(peakSlots,clipLease);
@@ -37,14 +37,14 @@
  if(!(buffered()>0&&buffered()<=asset.mediaDuration+.15))throw Error('unexpected buffer span');
  if(ms.readyState!=='open')throw Error('media source not open');
  ms.endOfStream(); // native ended event is the single clip-completion boundary.
- const actualStart=sb.buffered.start(0),actualEnd=sb.buffered.end(sb.buffered.length-1);if(Math.abs(actualStart-clipStart)>.15)throw Error('wrong append timestamp');
+ const actualStart=sb.buffered.start(0),actualEnd=sb.buffered.end(sb.buffered.length-1);if(Math.abs(actualStart-clipStart)>.001||Math.abs(actualEnd-(timelineFrames+clipFrames)/30)>.001)throw Error('actual buffer not on exact frame grid');
  const seekStart=performance.now();phase='playing';v.currentTime=actualStart;v.muted=!name.startsWith('say-');
  const e=once(v,'ended',Math.max(22000,(asset.mediaDuration+15)*1000));
  await v.play();if(!await timeout(()=>v.videoWidth===width&&v.videoHeight===width*16/9&&v.readyState>=2,8000))throw Error('wrong native video dimensions');
  send('phase',{seq,name,phase:'play',ms:performance.now()-seekStart,actualStart,actualEnd});if(name.startsWith('say-'))recordedStarts++;
  if(!done){done=true;send('first_frame',{stats:stats()})}
  await e;
- if(!v.ended)throw Error('clip failed to complete');send('native_clip_end',{seq,name,clipStart,actualEnd,clipFrames,clipUnique,lastIndex,nativeTime:v.currentTime});if(clipUnique<clipFrames-1||lastIndex<clipFrames-2)leaseFrameFailures++;offset=actualEnd;transitions++;await clear();
+ if(!v.ended)throw Error('clip failed to complete');send('native_clip_end',{seq,name,clipStart,actualEnd,clipFrames,clipUnique,lastIndex,nativeTime:v.currentTime});if(clipUnique<clipFrames-1||lastIndex<clipFrames-2)leaseFrameFailures++;timelineFrames+=clipFrames;offset=timelineFrames/30;transitions++;await clear();
  }
  send('incoming',{stats:stats(),mime:manifest.mime});await sleep(5000);send('answer');await sleep(100);
  const opened=once(ms,'sourceopen');url=URL.createObjectURL(ms);urlLive=1;peakURL=1;v.src=url;await opened;URL.revokeObjectURL(url);urlLive=0;
