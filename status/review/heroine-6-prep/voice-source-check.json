@@ -1,0 +1,18 @@
+{
+  "sourceRevision": "f52d4f55e4b69af81d9abfd00eb4efb11bd68d41",
+  "candidateId": "heroine-006",
+  "activationAllowed": false,
+  "exactVerifiedGitFiles": 62,
+  "actualExistingRecordings": 53,
+  "actualExistingRecordingBytes": 1117872,
+  "startupAudioBytes": 208390,
+  "targetRecordedGoal": 113,
+  "newDeferredRecordings": 60,
+  "voice": {
+    "model": "uk_UA-ukrainian_tts-medium",
+    "speaker": "lada",
+    "speakerId": 0,
+    "runtime": "ort-wasm-simd-threaded"
+  },
+  "scope": "read-only voice source handoff verification; not release or rendered motion"
+}

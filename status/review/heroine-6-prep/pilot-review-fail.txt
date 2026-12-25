@@ -1,0 +1,140 @@
+{
+  "scope": "two-clip technical preflight only",
+  "portraitId": "heroine-006",
+  "activationAllowed": false,
+  "releaseIntakePass": false,
+  "pilotTechnicalPass": false,
+  "budgetPlanningOnly": {
+    "startupVideoSlots": 35,
+    "startupAudioBytes": 208390,
+    "manifestUpperBoundBytes": 49152,
+    "remainingForOther33VideoSlotsBytes": -1389408,
+    "indicativeOtherSlotMeanBytes": -42104,
+    "fullStartupBudgetVerified": false
+  },
+  "checks": [
+    {
+      "name": "inactive exact signed Lada handoff",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "source signed AAC SHA256/size",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "signed greeting length",
+      "pass": true,
+      "detail": 3.12
+    },
+    {
+      "name": "listen one video",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "listen square-pixel native H264 1080x1920",
+      "pass": true,
+      "detail": "1:1"
+    },
+    {
+      "name": "listen exact 30fps timeline and real frame progression",
+      "pass": false,
+      "detail": {
+        "fps": "24/1",
+        "frames": 121,
+        "uniqueFullResolutionFrames": 121
+      }
+    },
+    {
+      "name": "listen per-file 2MiB cap",
+      "pass": false,
+      "detail": 7072229
+    },
+    {
+      "name": "listen duration declared on 30fps grid",
+      "pass": false,
+      "detail": 5.041667
+    },
+    {
+      "name": "listen no audio",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "intro-day one video",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "intro-day square-pixel native H264 1080x1920",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "name": "intro-day exact 30fps timeline and real frame progression",
+      "pass": false,
+      "detail": {
+        "fps": "24/1",
+        "frames": 121,
+        "uniqueFullResolutionFrames": 121
+      }
+    },
+    {
+      "name": "intro-day per-file 2MiB cap",
+      "pass": false,
+      "detail": 6059637
+    },
+    {
+      "name": "intro-day duration declared on 30fps grid",
+      "pass": false,
+      "detail": 5.041667
+    },
+    {
+      "name": "intro-day one mono48k AAC",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "intro-day exact signed packets timestamps and PCM",
+      "pass": true,
+      "detail": {
+        "packets": 147,
+        "samples": 150528
+      }
+    },
+    {
+      "name": "intro-day A/V duration difference <=80ms",
+      "pass": false,
+      "detail": {
+        "audioSeconds": 3.12,
+        "videoSeconds": 5.041667,
+        "differenceMs": 1921.667
+      }
+    },
+    {
+      "name": "two clips plus exact startup AAC fit 12MB bound",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "name": "independent native 30fps source provenance and AV review (not inferred)",
+      "pass": false,
+      "detail": null
+    }
+  ],
+  "clips": {
+    "listen": {
+      "sha256": "bf2460053f69c97a282801e47c21b1575301e83d42d569dfadec3ac3aa6727bd",
+      "bytes": 7072229,
+      "durationSeconds": 5.041667
+    },
+    "intro-day": {
+      "sha256": "cb8987c12a2a8ca3020d9c9a043e229301edcb7bc8616c829a1c134fb7f43ed9",
+      "bytes": 6059637,
+      "durationSeconds": 5.041667
+    }
+  }
+}
+PILOT FAIL
