@@ -1,0 +1,42 @@
+{
+  "run": 51754659606,
+  "candidate": "846facffa187a8ff46600858426fe19feb356bba",
+  "artifactSha256": "93c75831f62a2dd881d7d9876f4028032f1cf67fc25c8bb7bbca4d9473be05c2",
+  "iphone13": {
+    "secondsAnswerToError": 43.92678198242187,
+    "observedFullPeakDeltaMB": 57.147968,
+    "activePeakDeltaMB": 7.307328,
+    "activeEndDeltaMB": 6.635584,
+    "fullCoverageValid": false,
+    "nativeCompletedLeases": [
+      {
+        "seq": 1,
+        "name": "say-intro-day",
+        "clipFrames": 94,
+        "clipUnique": 90,
+        "lastIndex": 93
+      },
+      {
+        "seq": 2,
+        "name": "state-listen",
+        "clipFrames": 264,
+        "clipUnique": 258,
+        "lastIndex": 263
+      },
+      {
+        "seq": 3,
+        "name": "say-rich-mira-joy-01",
+        "clipFrames": 126,
+        "clipUnique": 121,
+        "lastIndex": 125
+      }
+    ],
+    "lease4StalledAtEnd": true,
+    "fps": null,
+    "oneActivePath": true,
+    "audiblePcmVerified": false
+  },
+  "se": {
+    "result": "no measurement: simctl install timed out after 60s"
+  }
+}

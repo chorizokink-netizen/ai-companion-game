@@ -1,0 +1,14 @@
+{
+  "active": {
+    "width": 1170,
+    "height": 2532,
+    "sourcePngSha256": "d1d050fb422e6bf186bc27568aadecba3031c415e199e64a2b7adf1025e617aa",
+    "webpSha256": "b36f4d08800422817821aeb59233f4495bf9aa706947167c092bae248e99ae7c"
+  },
+  "failure": {
+    "width": 1170,
+    "height": 2532,
+    "sourcePngSha256": "ce67393db040e9bbe256df0e8967081de43b38bae99efd6d7640c71165c9d60f",
+    "webpSha256": "2c042a59053731d769e929a4131b0d5884fbd5ebec87aef8fdf9957b4b380ffd"
+  }
+}

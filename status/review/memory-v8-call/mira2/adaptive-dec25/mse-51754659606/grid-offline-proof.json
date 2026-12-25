@@ -1,0 +1,178 @@
+[
+  {
+    "width": 270,
+    "name": "say-intro-day",
+    "frames": 94,
+    "oldMediaDuration": 3.133333,
+    "newMediaDuration": 3.133333,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": true
+  },
+  {
+    "width": 270,
+    "name": "say-intro-night",
+    "frames": 96,
+    "oldMediaDuration": 3.2,
+    "newMediaDuration": 3.2,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": true
+  },
+  {
+    "width": 270,
+    "name": "say-rich-mira-joy-01",
+    "frames": 126,
+    "oldMediaDuration": 4.2,
+    "newMediaDuration": 4.2,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": true
+  },
+  {
+    "width": 270,
+    "name": "state-listen",
+    "frames": 264,
+    "oldMediaDuration": 8.821354,
+    "newMediaDuration": 8.8,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": null
+  },
+  {
+    "width": 270,
+    "name": "state-night-listen",
+    "frames": 263,
+    "oldMediaDuration": 8.788021,
+    "newMediaDuration": 8.766667,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": null
+  },
+  {
+    "width": 270,
+    "name": "state-empathy",
+    "frames": 102,
+    "oldMediaDuration": 3.421354,
+    "newMediaDuration": 3.4,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": null
+  },
+  {
+    "width": 270,
+    "name": "state-smile",
+    "frames": 103,
+    "oldMediaDuration": 3.454688,
+    "newMediaDuration": 3.433333,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": null
+  },
+  {
+    "width": 270,
+    "name": "state-night-smile",
+    "frames": 102,
+    "oldMediaDuration": 3.421354,
+    "newMediaDuration": 3.4,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": null
+  },
+  {
+    "width": 1080,
+    "name": "say-intro-day",
+    "frames": 94,
+    "oldMediaDuration": 3.133333,
+    "newMediaDuration": 3.133333,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": true
+  },
+  {
+    "width": 1080,
+    "name": "say-intro-night",
+    "frames": 96,
+    "oldMediaDuration": 3.2,
+    "newMediaDuration": 3.2,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": true
+  },
+  {
+    "width": 1080,
+    "name": "say-rich-mira-joy-01",
+    "frames": 126,
+    "oldMediaDuration": 4.2,
+    "newMediaDuration": 4.2,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": true
+  },
+  {
+    "width": 1080,
+    "name": "state-listen",
+    "frames": 264,
+    "oldMediaDuration": 8.821354,
+    "newMediaDuration": 8.8,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": null
+  },
+  {
+    "width": 1080,
+    "name": "state-night-listen",
+    "frames": 263,
+    "oldMediaDuration": 8.788021,
+    "newMediaDuration": 8.766667,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": null
+  },
+  {
+    "width": 1080,
+    "name": "state-empathy",
+    "frames": 102,
+    "oldMediaDuration": 3.421354,
+    "newMediaDuration": 3.4,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": null
+  },
+  {
+    "width": 1080,
+    "name": "state-smile",
+    "frames": 103,
+    "oldMediaDuration": 3.454688,
+    "newMediaDuration": 3.433333,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": null
+  },
+  {
+    "width": 1080,
+    "name": "state-night-smile",
+    "frames": 102,
+    "oldMediaDuration": 3.421354,
+    "newMediaDuration": 3.4,
+    "gridVerified": true,
+    "sourceIdentical": true,
+    "videoPacketsIdentical": true,
+    "recordedAudioPacketsIdentical": null
+  }
+]
