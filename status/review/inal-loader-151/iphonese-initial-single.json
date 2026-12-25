@@ -1,0 +1,1977 @@
+{
+  "profile": "iPhone SE",
+  "mode": "after",
+  "engine": "Chromium 140.0.7339.186",
+  "physicalDevice": false,
+  "scope": "same six signed review MP4, isolated native video loader only; muted, no full game",
+  "baselineBytes": 178627584,
+  "absolutePeakBytes": 242357248,
+  "peakGrowthBytes": 63729664,
+  "firstClipPeakBytes": 214507520,
+  "memoryPass": false,
+  "medianFPS": 23.960535588442564,
+  "fpsPass": false,
+  "receipts": [
+    {
+      "id": "empathy-review",
+      "started": true,
+      "callbacks": 120,
+      "presentedFPS": 24.04137540910744,
+      "elapsed": 4949.799999999999,
+      "wallMs": 5057.200000000186,
+      "frameDelta": 119,
+      "uniqueMediaTimes": 120,
+      "quality": {},
+      "width": 540,
+      "height": 960
+    },
+    {
+      "id": "listen-review",
+      "started": true,
+      "callbacks": 120,
+      "presentedFPS": 23.960535588442564,
+      "elapsed": 4966.5,
+      "wallMs": 5045.0999999996275,
+      "frameDelta": 119,
+      "uniqueMediaTimes": 120,
+      "quality": {},
+      "width": 540,
+      "height": 960
+    },
+    {
+      "id": "smile-laugh-review",
+      "started": true,
+      "callbacks": 120,
+      "presentedFPS": 23.960535588442564,
+      "elapsed": 4966.5,
+      "wallMs": 5061.299999999814,
+      "frameDelta": 119,
+      "uniqueMediaTimes": 120,
+      "quality": {},
+      "width": 540,
+      "height": 960
+    },
+    {
+      "id": "speak-review",
+      "started": true,
+      "callbacks": 120,
+      "presentedFPS": 24.041375409107435,
+      "elapsed": 4949.800000000001,
+      "wallMs": 5047.200000000186,
+      "frameDelta": 119,
+      "uniqueMediaTimes": 120,
+      "quality": {},
+      "width": 540,
+      "height": 960
+    },
+    {
+      "id": "surprise-review",
+      "started": true,
+      "callbacks": 120,
+      "presentedFPS": 23.960535588442564,
+      "elapsed": 4966.5,
+      "wallMs": 5046,
+      "frameDelta": 119,
+      "uniqueMediaTimes": 120,
+      "quality": {},
+      "width": 540,
+      "height": 960
+    },
+    {
+      "id": "think-glance-review",
+      "started": true,
+      "callbacks": 120,
+      "presentedFPS": 23.961018041237107,
+      "elapsed": 4966.4000000000015,
+      "wallMs": 5045.399999999441,
+      "frameDelta": 119,
+      "uniqueMediaTimes": 120,
+      "quality": {},
+      "width": 540,
+      "height": 960
+    },
+    {
+      "id": "empathy-review",
+      "started": true,
+      "callbacks": 120,
+      "presentedFPS": 23.960535588442564,
+      "elapsed": 4966.5,
+      "wallMs": 5046.299999999814,
+      "frameDelta": 119,
+      "uniqueMediaTimes": 120,
+      "quality": {},
+      "width": 540,
+      "height": 960
+    },
+    {
+      "id": "listen-review",
+      "started": true,
+      "callbacks": 120,
+      "presentedFPS": 23.960535588442564,
+      "elapsed": 4966.5,
+      "wallMs": 5043.799999999814,
+      "frameDelta": 119,
+      "uniqueMediaTimes": 120,
+      "quality": {},
+      "width": 540,
+      "height": 960
+    },
+    {
+      "id": "smile-laugh-review",
+      "started": true,
+      "callbacks": 120,
+      "presentedFPS": 23.880716822861277,
+      "elapsed": 4983.0999999999985,
+      "wallMs": 5046.5999999996275,
+      "frameDelta": 119,
+      "uniqueMediaTimes": 120,
+      "quality": {},
+      "width": 540,
+      "height": 960
+    },
+    {
+      "id": "speak-review",
+      "started": true,
+      "callbacks": 120,
+      "presentedFPS": 23.961018041237107,
+      "elapsed": 4966.4000000000015,
+      "wallMs": 5048,
+      "frameDelta": 119,
+      "uniqueMediaTimes": 120,
+      "quality": {},
+      "width": 540,
+      "height": 960
+    },
+    {
+      "id": "surprise-review",
+      "started": true,
+      "callbacks": 120,
+      "presentedFPS": 24.041375409107424,
+      "elapsed": 4949.800000000003,
+      "wallMs": 5045.799999999814,
+      "frameDelta": 119,
+      "uniqueMediaTimes": 120,
+      "quality": {},
+      "width": 540,
+      "height": 960
+    },
+    {
+      "id": "think-glance-review",
+      "started": true,
+      "callbacks": 120,
+      "presentedFPS": 23.880716822861242,
+      "elapsed": 4983.100000000006,
+      "wallMs": 5047.5,
+      "frameDelta": 119,
+      "uniqueMediaTimes": 120,
+      "quality": {},
+      "width": 540,
+      "height": 960
+    }
+  ],
+  "metrics": {
+    "attached": 0,
+    "maxAttached": 1,
+    "posterVisibleDuringVideo": false,
+    "maxWidth": 540,
+    "maxHeight": 960,
+    "videoCount": 1,
+    "canvasCount": 0,
+    "preloads": [
+      "none"
+    ],
+    "blobMap": 0
+  },
+  "cleanup": {
+    "attached": 0,
+    "maxAttached": 1,
+    "posterVisibleDuringVideo": false,
+    "maxWidth": 540,
+    "maxHeight": 960,
+    "videoCount": 1,
+    "canvasCount": 0,
+    "preloads": [
+      "none"
+    ],
+    "blobMap": 0
+  },
+  "requestsBeforeStart": 0,
+  "requests": [
+    {
+      "path": "/status/review/heroine-006/video-review/clips/listen-review.jpg",
+      "range": null,
+      "at": 1889.893352
+    },
+    {
+      "path": "/status/review/heroine-006/video-review/clips/empathy-review.mp4",
+      "range": null,
+      "at": 1895.168459
+    },
+    {
+      "path": "/status/review/heroine-006/video-review/clips/listen-review.mp4",
+      "range": null,
+      "at": 6956.882096
+    },
+    {
+      "path": "/status/review/heroine-006/video-review/clips/smile-laugh-review.mp4",
+      "range": null,
+      "at": 12006.527396
+    },
+    {
+      "path": "/status/review/heroine-006/video-review/clips/speak-review.mp4",
+      "range": null,
+      "at": 17071.5926
+    },
+    {
+      "path": "/status/review/heroine-006/video-review/clips/surprise-review.mp4",
+      "range": null,
+      "at": 22122.23844
+    },
+    {
+      "path": "/status/review/heroine-006/video-review/clips/think-glance-review.mp4",
+      "range": null,
+      "at": 27172.318722
+    },
+    {
+      "path": "/status/review/heroine-006/video-review/clips/empathy-review.mp4",
+      "range": null,
+      "at": 32221.142738
+    },
+    {
+      "path": "/status/review/heroine-006/video-review/clips/listen-review.mp4",
+      "range": null,
+      "at": 37272.716498
+    },
+    {
+      "path": "/status/review/heroine-006/video-review/clips/smile-laugh-review.mp4",
+      "range": null,
+      "at": 42319.637457
+    },
+    {
+      "path": "/status/review/heroine-006/video-review/clips/speak-review.mp4",
+      "range": null,
+      "at": 47369.210925
+    },
+    {
+      "path": "/status/review/heroine-006/video-review/clips/surprise-review.mp4",
+      "range": null,
+      "at": 52420.357022
+    },
+    {
+      "path": "/status/review/heroine-006/video-review/clips/think-glance-review.mp4",
+      "range": null,
+      "at": 57467.753591
+    }
+  ],
+  "faults": [],
+  "samples": [
+    {
+      "ms": 0,
+      "bytes": 178627584,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 300,
+      "bytes": 212992000,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 550,
+      "bytes": 213487616,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 801,
+      "bytes": 213590016,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 1050,
+      "bytes": 213688320,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 1300,
+      "bytes": 213790720,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 1551,
+      "bytes": 213889024,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 1801,
+      "bytes": 214118400,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 2050,
+      "bytes": 214167552,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 2301,
+      "bytes": 214220800,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 2550,
+      "bytes": 214257664,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 2801,
+      "bytes": 214265856,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 3051,
+      "bytes": 214278144,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 3300,
+      "bytes": 214286336,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 3550,
+      "bytes": 214294528,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 3801,
+      "bytes": 214384640,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 4051,
+      "bytes": 214440960,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 4301,
+      "bytes": 214491136,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 4551,
+      "bytes": 214495232,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 4802,
+      "bytes": 214503424,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 5052,
+      "bytes": 214507520,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 5301,
+      "bytes": 218293248,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 5551,
+      "bytes": 219132928,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 5801,
+      "bytes": 219173888,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 6052,
+      "bytes": 219251712,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 6302,
+      "bytes": 219321344,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 6552,
+      "bytes": 219350016,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 6802,
+      "bytes": 219460608,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 7052,
+      "bytes": 219583488,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 7303,
+      "bytes": 219599872,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 7553,
+      "bytes": 219644928,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 7802,
+      "bytes": 219661312,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 8052,
+      "bytes": 219976704,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 8302,
+      "bytes": 219980800,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 8552,
+      "bytes": 219984896,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 8802,
+      "bytes": 219522048,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 9052,
+      "bytes": 219526144,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 9303,
+      "bytes": 219530240,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 9553,
+      "bytes": 219595776,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 9803,
+      "bytes": 219612160,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 10052,
+      "bytes": 219616256,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 10303,
+      "bytes": 221910016,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 10552,
+      "bytes": 222290944,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 10803,
+      "bytes": 222336000,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 11053,
+      "bytes": 222397440,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 11303,
+      "bytes": 222417920,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 11554,
+      "bytes": 222426112,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 11804,
+      "bytes": 222536704,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 12055,
+      "bytes": 222147584,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 12304,
+      "bytes": 222192640,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 12554,
+      "bytes": 222143488,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 12805,
+      "bytes": 222163968,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 13055,
+      "bytes": 222168064,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 13306,
+      "bytes": 222209024,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 13556,
+      "bytes": 222209024,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 13806,
+      "bytes": 222225408,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 14056,
+      "bytes": 222184448,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 14307,
+      "bytes": 222188544,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 14556,
+      "bytes": 222192640,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 14806,
+      "bytes": 222196736,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 15057,
+      "bytes": 222204928,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 15306,
+      "bytes": 221697024,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 15556,
+      "bytes": 224629760,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 15807,
+      "bytes": 224674816,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 16056,
+      "bytes": 224723968,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 16307,
+      "bytes": 224773120,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 16556,
+      "bytes": 224187392,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 16807,
+      "bytes": 224199680,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 17056,
+      "bytes": 224404480,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 17307,
+      "bytes": 224416768,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 17557,
+      "bytes": 224703488,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 17807,
+      "bytes": 224704512,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 18057,
+      "bytes": 224724992,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 18307,
+      "bytes": 224737280,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 18557,
+      "bytes": 224753664,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 18808,
+      "bytes": 224761856,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 19058,
+      "bytes": 224772096,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 19307,
+      "bytes": 224780288,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 19557,
+      "bytes": 224784384,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 19808,
+      "bytes": 224788480,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 20058,
+      "bytes": 224792576,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 20308,
+      "bytes": 226189312,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 20559,
+      "bytes": 228708352,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 20810,
+      "bytes": 228757504,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 21060,
+      "bytes": 228794368,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 21310,
+      "bytes": 228298752,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 21559,
+      "bytes": 228483072,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 21809,
+      "bytes": 228638720,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 22059,
+      "bytes": 228626432,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 22309,
+      "bytes": 228630528,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 22559,
+      "bytes": 228667392,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 22809,
+      "bytes": 228679680,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 23060,
+      "bytes": 228683776,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 23309,
+      "bytes": 228691968,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 23559,
+      "bytes": 228704256,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 23809,
+      "bytes": 228724736,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 24059,
+      "bytes": 228720640,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 24309,
+      "bytes": 228728832,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 24559,
+      "bytes": 228728832,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 24810,
+      "bytes": 228741120,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 25060,
+      "bytes": 228757504,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 25310,
+      "bytes": 228761600,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 25560,
+      "bytes": 231370752,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 25810,
+      "bytes": 231673856,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 26060,
+      "bytes": 232013824,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 26310,
+      "bytes": 232525824,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 26561,
+      "bytes": 232263680,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 26810,
+      "bytes": 232271872,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 27060,
+      "bytes": 232472576,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 27311,
+      "bytes": 232517632,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 27562,
+      "bytes": 232517632,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 27813,
+      "bytes": 232566784,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 28064,
+      "bytes": 232570880,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 28314,
+      "bytes": 232595456,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 28564,
+      "bytes": 232599552,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 28814,
+      "bytes": 232599552,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 29064,
+      "bytes": 227024896,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 29315,
+      "bytes": 227024896,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 29565,
+      "bytes": 227037184,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 29816,
+      "bytes": 226627584,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 30065,
+      "bytes": 226639872,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 30316,
+      "bytes": 226643968,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 30566,
+      "bytes": 228704256,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 30816,
+      "bytes": 229056512,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 31066,
+      "bytes": 229109760,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 31317,
+      "bytes": 229146624,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 31567,
+      "bytes": 229203968,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 31818,
+      "bytes": 229212160,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 32068,
+      "bytes": 229306368,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 32319,
+      "bytes": 229437440,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 32569,
+      "bytes": 229462016,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 32819,
+      "bytes": 229466112,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 33069,
+      "bytes": 229474304,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 33320,
+      "bytes": 229482496,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 33569,
+      "bytes": 229486592,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 33819,
+      "bytes": 229490688,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 34069,
+      "bytes": 229478400,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 34320,
+      "bytes": 229511168,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 34569,
+      "bytes": 229601280,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 34820,
+      "bytes": 229605376,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 35070,
+      "bytes": 229617664,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 35320,
+      "bytes": 229617664,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 35570,
+      "bytes": 229863424,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 35820,
+      "bytes": 230686720,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 36071,
+      "bytes": 230719488,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 36321,
+      "bytes": 230739968,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 36571,
+      "bytes": 230793216,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 36820,
+      "bytes": 230809600,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 37071,
+      "bytes": 230907904,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 37321,
+      "bytes": 231010304,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 37572,
+      "bytes": 231022592,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 37822,
+      "bytes": 231034880,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 38072,
+      "bytes": 231047168,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 38321,
+      "bytes": 231346176,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 38571,
+      "bytes": 231358464,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 38821,
+      "bytes": 231358464,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 39071,
+      "bytes": 231370752,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 39322,
+      "bytes": 230895616,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 39572,
+      "bytes": 230895616,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 39822,
+      "bytes": 230907904,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 40073,
+      "bytes": 230912000,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 40322,
+      "bytes": 230916096,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 40572,
+      "bytes": 230880256,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 40822,
+      "bytes": 232330240,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 41073,
+      "bytes": 232371200,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 41323,
+      "bytes": 232399872,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 41572,
+      "bytes": 232465408,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 41823,
+      "bytes": 232502272,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 42073,
+      "bytes": 232616960,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 42323,
+      "bytes": 232739840,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 42572,
+      "bytes": 232768512,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 42822,
+      "bytes": 232788992,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 43072,
+      "bytes": 232797184,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 43322,
+      "bytes": 232805376,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 43572,
+      "bytes": 232838144,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 43822,
+      "bytes": 232838144,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 44073,
+      "bytes": 232850432,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 44323,
+      "bytes": 232862720,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 44574,
+      "bytes": 232870912,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 44824,
+      "bytes": 232875008,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 45074,
+      "bytes": 232879104,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 45325,
+      "bytes": 232883200,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 45575,
+      "bytes": 233436160,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 45825,
+      "bytes": 236344320,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 46074,
+      "bytes": 236368896,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 46325,
+      "bytes": 236389376,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 46574,
+      "bytes": 236426240,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 46825,
+      "bytes": 236459008,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 47075,
+      "bytes": 236463104,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 47324,
+      "bytes": 236135424,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 47574,
+      "bytes": 236135424,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 47825,
+      "bytes": 236446720,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 48075,
+      "bytes": 236418048,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 48324,
+      "bytes": 236430336,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 48574,
+      "bytes": 236446720,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 48824,
+      "bytes": 236463104,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 49074,
+      "bytes": 236467200,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 49324,
+      "bytes": 236418048,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 49575,
+      "bytes": 236426240,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 49824,
+      "bytes": 236434432,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 50074,
+      "bytes": 236438528,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 50325,
+      "bytes": 236438528,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 50575,
+      "bytes": 224769024,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 50825,
+      "bytes": 238203904,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 51075,
+      "bytes": 238193664,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 51325,
+      "bytes": 238277632,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 51575,
+      "bytes": 238310400,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 51826,
+      "bytes": 238330880,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 52075,
+      "bytes": 238355456,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 52325,
+      "bytes": 238064640,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 52575,
+      "bytes": 238072832,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 52825,
+      "bytes": 238113792,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 53075,
+      "bytes": 238121984,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 53325,
+      "bytes": 238126080,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 53575,
+      "bytes": 238130176,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 53825,
+      "bytes": 238142464,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 54075,
+      "bytes": 238154752,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 54325,
+      "bytes": 238093312,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 54576,
+      "bytes": 238097408,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 54825,
+      "bytes": 238101504,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 55075,
+      "bytes": 238105600,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 55326,
+      "bytes": 238113792,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 55576,
+      "bytes": 238117888,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 55826,
+      "bytes": 240772096,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 56076,
+      "bytes": 241632256,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 56327,
+      "bytes": 241976320,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 56577,
+      "bytes": 242025472,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 56828,
+      "bytes": 242070528,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 57077,
+      "bytes": 242078720,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 57328,
+      "bytes": 242152448,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 57577,
+      "bytes": 242275328,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 57827,
+      "bytes": 242295808,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 58078,
+      "bytes": 242357248,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 58327,
+      "bytes": 242357248,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 58577,
+      "bytes": 241955840,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 58827,
+      "bytes": 241964032,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 59077,
+      "bytes": 237228032,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 59327,
+      "bytes": 237232128,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 59577,
+      "bytes": 237322240,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 59828,
+      "bytes": 237338624,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 60079,
+      "bytes": 237355008,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 60329,
+      "bytes": 237363200,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 60578,
+      "bytes": 237363200,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    },
+    {
+      "ms": 60674,
+      "bytes": 219615232,
+      "processes": 6,
+      "measured": 6,
+      "valid": true
+    }
+  ]
+}

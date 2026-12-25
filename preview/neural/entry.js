@@ -1,7 +1,7 @@
 import {anyPreviewSignal} from './abort-compat.mjs';
 import {waitRecordedVoiceEnd} from './recorded-voice-tail.mjs';
 import {warmMicClarification} from '../../shared/call-mic-clarification.mjs';
-import {knownPortraitIds,heroineCaptionFor} from '../../shared/heroine-config.mjs';
+import {ACTIVE_HEROINE,knownPortraitIds,heroineCaptionFor} from '../../shared/heroine-config.mjs';
 import {getEnabledPortraitIds,MARKO_ENABLED,SINGLE_MIRA_PORTRAIT} from '../../shared/companions.mjs';
 import {disabledCompanionMedia} from './companion-media.mjs';
 import {videoDeviceScreen,videoMediaReleases} from './mobile-media-release.mjs';
@@ -14,6 +14,7 @@ import {observeNeuralReaction} from '../../src/ai/neural-reaction-observer.js';
 import {connectNeural,parseNeuralPairing} from '../../src/ai/neural-stream.js';
 import {createStreamingWasmPlayer as createPersistentH264Player,openCore} from './streaming-wasm-av.mjs';
 import {createSingleNeuralPlayer} from '../../src/ai/neural-single-player.mjs';
+import {createNative540Player} from './native-540-player.mjs';
 import {voiceContext,primeVoiceContext,releaseVoiceContext} from '../../src/ai/speech-level.js';
 import {startNeuralVoice} from '../../src/ai/neural-voice-clock.js';
 import {previewMic,isRecentPreviewEcho} from './recognition.js';
@@ -44,9 +45,12 @@ const mediaBase=new URL('./media-r5/',base);
 const verifiedV3Release=typeof __VERIFIED_V3_RELEASE__==='undefined'?null:__VERIFIED_V3_RELEASE__;
 const mobile540=typeof __MOBILE_540_RELEASE__==='undefined'?null:__MOBILE_540_RELEASE__;
 const mobile720=typeof __MOBILE_720_RELEASE__==='undefined'?null:__MOBILE_720_RELEASE__;
+// A future validated heroine always uses the signed 540 tier, even on a
+// larger/unknown screen. This does not select or enable an incomplete candidate.
+const native540=ACTIVE_HEROINE.mode==='validated-master';
 const wantsCompact=game.enabled&&mobileWebKit();
-const mediaChoices=videoMediaReleases({compact:wantsCompact,hd:mobile720,sd:mobile540,screen:videoDeviceScreen(),gradeOnly:game.fallback3D});
-const compact=wantsCompact&&mediaChoices.length>0;
+const mediaChoices=videoMediaReleases({native540,compact:wantsCompact,hd:mobile720,sd:mobile540,screen:videoDeviceScreen(),gradeOnly:game.fallback3D});
+const compact=native540||wantsCompact&&mediaChoices.length>0;
 let session,pair,pendingPairCode,modeMuted=false,gameOutput=null,menuTimeout,fallbackSent=false,gamePaused=false;
 const micLabels={off:'Мікрофон вимкнено',starting:'Браузер запитує доступ до мікрофона…',listening:'Мікрофон увімкнено · українська',denied:'Немає доступу до мікрофона. Дозволь його в браузері або натисни «Написати».',unsupported:'Цей браузер не підтримує голосове розпізнавання. Натисни «Написати».',unavailable:'Голосове розпізнавання недоступне. Спробуй ще раз або натисни «Написати».'};
 function micState(state){
@@ -86,13 +90,17 @@ if(!SINGLE_MIRA_PORTRAIT&&!game.enabled&&location.hash.startsWith('#neural=')){
 }
 let service;
 const startOfflineService=()=>service??=navigator.serviceWorker?.register('./offline.js',{updateViaCache:'none'}).catch(()=>null);
-if(!compact)void startOfflineService();
+if(!compact&&!native540)void startOfflineService();
 const videos=[...document.querySelectorAll('video.film:not(#stream)')];
 const pcElement=$('stream');
 const stream=compact?videos[0]:pcElement;
 if(compact){
   for(const node of videos.splice(1))node.remove();
   pcElement.remove();
+}
+if(native540){
+  $('call').dataset.native540='true';
+  $('mouth-motion').remove();
 }
 function remoteVisible(value){
   if(compact&&!stream.srcObject)return;
@@ -119,10 +127,10 @@ function attachRemote(s){
 }
 const callMedia=$('call');
 function syncHandheld(){
-  callMedia.dataset.videoHandheld=readVideoHandheld(callVideoStorage())?'on':'off';
+  callMedia.dataset.videoHandheld=!native540&&readVideoHandheld(callVideoStorage())?'on':'off';
   callMedia.dataset.cameraPaused=String(document.hidden||gamePaused);
 }
-if(game.enabled){
+if(game.enabled&&!native540){
   const shift=document.createElement('div'),drift=document.createElement('div');
   shift.id='video-camera-shift';drift.id='video-camera-drift';
   shift.setAttribute('aria-hidden','true');
@@ -134,7 +142,7 @@ if(game.enabled){
 
 // A browser that requested the no-WebGL route must never try to create a
 // video GL renderer. Keep its known-good native video path.
-const decoded=compact&&!game.fallback3D&&typeof WebAssembly==='object';
+const decoded=compact&&!native540&&!game.fallback3D&&typeof WebAssembly==='object';
 const h264Canvas=decoded?document.createElement('canvas'):null;
 if(h264Canvas){
  h264Canvas.className='film';h264Canvas.dataset.h264='true';
@@ -228,7 +236,7 @@ async function gameSelfie(s,signal,placeRequest=null){
   return null;
 }
 async function warmSelfies(s,time=s.selfie.time){
-  if(!game.enabled||navigator.connection?.saveData||s.selfieWarmTimes.has(time))return;
+  if(native540||!game.enabled||navigator.connection?.saveData||s.selfieWarmTimes.has(time))return;
   s.selfieWarmTimes.add(time);
   await (compact?s.listeningFrame:s.firstFrame);
   for(const file of continuitySelfieFiles(s.id,time)){
@@ -257,6 +265,11 @@ async function foregroundBytes(url,{type,bytes,hash,signal}){
  return data;
 }
 function clipReady(s,clip,signal){
+  if(native540){
+    if(s.data?.width!==540||s.data?.height!==960||disabledCompanionMedia(clip.url)||signal?.aborted)throw Error('Invalid 540p media');
+    // The single player retires its previous clip before fetching these bytes.
+    return Promise.resolve(clip);
+  }
   if(s.codedVideo){
     const load=()=>foregroundBytes(clip.url,{type:'video/mp4',bytes:clip.bytes,hash:clip.sha256,signal:signal??s.abort.signal});
     // Reopening the exact same listening loop after each turn should not
@@ -284,7 +297,8 @@ function decodeAudio(raw,signal){
 }
 async function audioReady(s,clip,signal){
   const url=clip.audio?.url??audioURL(clip),owner=signal??s.abort.signal;
-  const raw=await (compact?foregroundBytes(url,{...clip.audio,type:'audio/mp4',signal:owner}):cached(url,{...clip.audio,signal:owner}).then(r=>r.arrayBuffer()));
+  if(native540&&(!clip.audio?.bytes||!/^[a-f0-9]{64}$/.test(clip.audio?.sha256??'')))throw Error('Missing signed AAC');
+  const raw=await (native540?mediaFetch(url,owner,true).then(r=>validatedMedia(r,{...clip.audio,type:'audio/mp4',hash:clip.audio?.sha256})).then(r=>r.arrayBuffer()):compact?foregroundBytes(url,{...clip.audio,type:'audio/mp4',signal:owner}):cached(url,{...clip.audio,signal:owner}).then(r=>r.arrayBuffer()));
   if(owner.aborted)throw owner.reason;
   if(s.aacDecoder){
     try{return await s.aacDecoder.decode(raw,voiceContext(),{signal:owner});}
@@ -305,6 +319,7 @@ function releaseSpokenBlob(s,url){
 const packLabel=data=>data?.version>1?'HD':'SD';
 const packStatus=data=>packLabel(data)+' · офлайн готовий';
 function cacheSelected(s,data,first){
+  if(native540)return; // No starter, reaction, or background preloading.
   const all=[...new Set([first,data.assets.listen,data.assets.think,...Object.values(data.assets),...data.phrases])].filter(Boolean);
   const isCurrent=()=>session===s&&!s.abort.signal.aborted&&s.data===data;
   const jobsFor=clips=>clips.flatMap(clip=>[
@@ -600,7 +615,7 @@ async function speak(s,result){
       think:()=>startState(s,'think',true),listen:()=>startState(s,'listen',true),
       // The visible photograph is the turn's primary visual. Keep the real
       // acknowledgment audio, but don't repeatedly copy frames from its video.
-      caption,canvas:result.renderedPhoto===true?null:$('mouth-motion'),getVideo:frontVideo,portrait:s.id,onGain:set=>s.gain=set,
+      caption,canvas:native540||result.renderedPhoto===true?null:$('mouth-motion'),getVideo:frontVideo,portrait:s.id,onGain:set=>s.gain=set,
       onVoice:()=>{if(session===s){$('call').dataset.audio=modeMuted?'muted':'playing';$('call').dataset.voiceStarted||=String(performance.now());}}
     });
     if(!voiced&&session===s){caption(text,{force:true});status('Голос ще недоступний · субтитри працюють');}
@@ -649,7 +664,9 @@ function stop(){
   delete $('call').dataset.motionSource;delete $('call').dataset.audioCodec;
   delete $('call').dataset.cache;delete $('call').dataset.firstFrame;delete $('call').dataset.clip;delete $('call').dataset.audio;
   for(const key of ['pack','packVersion','videoResolution','reply','voiceCache','thinkStarted','voiceStarted','speechRevision'])delete $('call').dataset[key];
-  $('mouth-motion').hidden=true;caption('');
+  if(native540)$('poster').hidden=false;
+  else $('mouth-motion').hidden=true;
+  caption('');
 }
 function gameFallback(s){
   if(!game.enabled||fallbackSent||(s&&session!==s))return;
@@ -661,6 +678,7 @@ function gameSettings(){
   composer(false);photos.dismiss();game.send('settings');
 }
 async function loadPack(s,version,skipVariant){
+  if(native540&&version!==4)throw Error('Only validated 540p pack is allowed');
   if(version===4)for(const {release,variant,grade} of mediaChoices){
     if(variant===skipVariant)continue;
     const proof=release.portraits?.[s.id];
@@ -671,6 +689,7 @@ async function loadPack(s,version,skipVariant){
       return {...data,grade,variant};
     }catch(error){if(s.abort.signal.aborted)throw error;}
   }
+  if(native540)throw Error('Missing validated 540p pack');
   if(game.fallback3D)throw Error('Missing graded fallback media');
   // If neither signed handset tier can load, let the existing ladder go
   // to SD. Do not silently give an SE the ungraded 720p pack.
@@ -684,7 +703,7 @@ function setPack(s,data){
   $('call').dataset.videoResolution=data.width+'x'+data.height;
 }
 async function loadFallbackPack(s,version){
-  for(const candidate of (game.fallback3D?[4]:compact?[4,1]:[4,2,1]).filter(n=>n<=version)){
+  for(const candidate of (native540?[4]:game.fallback3D?[4]:compact?[4,1]:[4,2,1]).filter(n=>native540||n<=version)){
     if(session!==s)break;
     try{return await loadPack(s,candidate);}catch{}
   }
@@ -698,7 +717,7 @@ function choose(id){
   const s={id,abort:new AbortController(),blobs:new Map(),listenBytes:listeningBytes(),night:isNightCall(hour),selfie:{time:isNightCall(hour)?'dusk':'day',scene:null},selfieWarmTimes:new Set(),micSuspensions,dialogue:previewDialogue(id,{game:game.enabled})};
   s.firstFrame=new Promise(resolve=>{s.markFirstFrame=resolve;});
   s.listeningFrame=new Promise(resolve=>{s.markListeningFrame=resolve;});
-  if(compact){
+  if(compact&&!native540){
     // A cold 3G first frame gets the link before the SW fetches optional
     // posters and shell assets. Existing offline caches remain available.
     const warmActive=()=>{if(session===s&&!s.abort.signal.aborted)return startOfflineService();};
@@ -718,7 +737,8 @@ function choose(id){
   }};
   s.codedVideo=decoded;
   if(compact&&decoded)s.aacDecoder=createWasmAacDecoder(openCore);
-  if(!compact)s.player=createNeuralPackPlayer(videos,view);
+  if(native540)s.player=createNative540Player(videos[0],{...view,poster:$('poster')});
+  else if(!compact)s.player=createNeuralPackPlayer(videos,view);
   else{
     const legacy=createSingleNeuralPlayer(videos[0],view),optimized=decoded?createPersistentH264Player(h264Canvas,view):null;
     function directBlobClip(clip){
@@ -783,7 +803,7 @@ async function gameOpeningLoop(s){
   if(session!==s)return false;
   // A verified 720 manifest can still point at an unavailable opening clip.
   // The no-WebGL route retries graded 540 instead of the legacy ungraded art.
-  const retries=game.fallback3D?(s.data?.variant==='mobile-720'?[4]:[]):(compact?[1]:[2,1]).filter(n=>n<s.data?.version);
+  const retries=native540?[]:game.fallback3D?(s.data?.variant==='mobile-720'?[4]:[]):(compact?[1]:[2,1]).filter(n=>n<s.data?.version);
   for(const revision of retries){
     try{
       const data=await loadPack(s,revision,game.fallback3D?s.data?.variant:undefined);
@@ -799,7 +819,7 @@ async function gameOpeningLoop(s){
 $('answer').onclick=()=>{
   const s=session;if(!s)return;
   s.ring?.();primeVoiceContext();s.answeredAt=performance.now();
-  setScreen('active');status(s.cached?packStatus(s.data):'Офлайн-кліпи');
+  setScreen('active');status(native540?'Кліпи за запитом':s.cached?packStatus(s.data):'Офлайн-кліпи');
   if(s.micSuspensions.size)s.resumeMic=true;else s.mic.start();
   void s.ready.then(async()=>{
     if(session!==s||!s.data||!await gameOpeningLoop(s)||session!==s)return;
@@ -887,7 +907,7 @@ if(game.enabled)addEventListener('message',event=>{
 });
 function releasePage(){
   stop();photos.reset();
-  const mouth=$('mouth-motion');mouth.width=0;mouth.height=0;
+  const mouth=$('mouth-motion');if(mouth){mouth.width=0;mouth.height=0;}
   if(game.enabled)releaseVoiceContext();
 }
 if(game.enabled)addEventListener('tykho:video-release',releasePage);

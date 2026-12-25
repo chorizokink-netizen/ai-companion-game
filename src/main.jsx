@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {ArrowRight} from 'lucide-react';
 import {enabledCompanionSexes,shellAvatar as selected,storedCompanionSex} from './shell-companion.js';
 import {getEnabledCompanionSex,MARKO_ENABLED,SINGLE_MIRA_PORTRAIT} from '../shared/companions.mjs';
+import {ACTIVE_HEROINE} from '../shared/heroine-config.mjs';
 import {portraitSource} from './call-poster.js';
 import {preloadSelection} from './startup-preloads.js';
 import {registerPwa,saveOfflineAvatar} from './pwa.js';
@@ -56,6 +57,8 @@ function App(){
  const showVideoSettings=useCallback(()=>setVideoSettings(true),[]);
  const closeVideoSettings=useCallback(()=>setVideoSettings(false),[]);
  const warmVideoFallback=useCallback(()=>{
+   // A validated 540p candidate must not compete with fallback asset fetching.
+   if(ACTIVE_HEROINE.mode==='validated-master')return;
    // Cache only the compressed fallback on disk, after Video has won the
    // first frame. Do not retain a parent ArrayBuffer or start Basis yet.
    if(gender&&!noWebGL)saveOfflineAvatar(selected(gender,lang,rocketbox),{warm:true,rocketbox});
