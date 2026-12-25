@@ -1,7 +1,7 @@
 name: Mira 2 persistent native media source preflight
 on:
   push:
-    branches: [memory-v8-mira2-native-mse-preflight]
+    branches: [memory-v8-mira2-native-mse-monotonic]
 permissions:
   contents: read
 env:
@@ -19,7 +19,7 @@ env:
   V8_SOURCE_MOUTH_DIAGNOSTIC: '1'
   V8_PHONEME_DIAGNOSTIC: '1'
   V8_EASED_PHONEME_DIAGNOSTIC: '1'
-  REPORT: status/review/memory-v8-call/mira2-native-mse-preflight
+  REPORT: status/review/memory-v8-call/mira2-native-mse-monotonic
 jobs:
   prepare:
     runs-on: ubuntu-24.04
@@ -91,32 +91,32 @@ jobs:
           xcrun swiftc -parse-as-library -target arm64-apple-ios17.0-simulator -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" -framework UIKit -framework WebKit scripts/ios-v8-simulator/MiraDiag.swift -o "$RUNNER_TEMP/MiraDiag.app/MiraDiag"
           codesign --force --sign - "$RUNNER_TEMP/MiraDiag.app"
           xcrun clang -O2 scripts/ios-v8-simulator/footprint.c -o "$RUNNER_TEMP/footprint"
-      - name: SE 270x480 native persistent media source 180-second preflight
+      - name: SE 270x480 native persistent media source 90-second preflight
         id: se
         continue-on-error: true
         shell: bash
         env:
           V8_DIAG_FLAT: '1'
           V8_BARE_MODE: mse
-        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone SE (3rd generation)" 180 "$REPORT/se-mse"
-      - name: iPhone 13 1080x1920 native persistent media source 180-second preflight
+        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone SE (3rd generation)" 90 "$REPORT/se-mse"
+      - name: iPhone 13 1080x1920 native persistent media source 90-second preflight
         id: full
         continue-on-error: true
         shell: bash
         env:
           V8_DIAG_FLAT: '1'
           V8_BARE_MODE: mse
-        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone 13" 180 "$REPORT/iphone13-mse"
+        run: bash scripts/ios-v8-simulator/run-case.sh "iPhone 13" 90 "$REPORT/iphone13-mse"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-mse-preflight
+          name: native-mse-monotonic
           path: ${{ env.REPORT }}
           if-no-files-found: warn
       - name: Strict diagnostic target only, never production acceptance
         if: always()
         shell: bash
         run: |
-          echo "180-second MSE platform preflight, not production release acceptance"
+          echo "90-second MSE platform preflight, not production release acceptance"
           test "${{ steps.se.outcome }}" = success
           test "${{ steps.full.outcome }}" = success

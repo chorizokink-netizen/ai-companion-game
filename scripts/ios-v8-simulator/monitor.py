@@ -94,7 +94,7 @@ finally:
   if result['recordedStarts']<2 or result.get('transitions',0)<2:sys.exit(5)
   # A release boundary may not hide missed presented frames; diagnostic only regardless of outcome.
   if full_delta is None or full_delta>30000000 or delta is None or delta>30000000 or enddelta is None or enddelta>30000000:sys.exit(6)
-  if result['frameCallbacks']+1<int(result['elapsed']*30) or any(w['fps']<29.9 for w in result.get('fpsWindows',[])):sys.exit(7)
+  if result.get('leaseFrameFailures',1)!=0 or result['frameCallbacks']+1<int(result['elapsed']*30) or len(result.get('fpsWindows',[]))<a.seconds//10-1 or any(w['fps']<29.9 for w in result.get('fpsWindows',[])):sys.exit(7)
   sys.exit(0)
  if bare:
   if result['elapsed']<a.seconds or result.get('bareMode')!=bare or result['width']!=1080 or result['height']!=1920:sys.exit(2)
