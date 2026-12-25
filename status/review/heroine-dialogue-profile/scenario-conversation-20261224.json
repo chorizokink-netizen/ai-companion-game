@@ -1,0 +1,620 @@
+{
+  "url": "http://127.0.0.1:32773/ai-companion-game/",
+  "newScenarios": true,
+  "release": {
+    "sourceDigest": "a724afe94d71e5c5d9fabd7e7c240b442913ca1dbd4f3d75e3786d8a24d47f71",
+    "packPath": "/ai-companion-game/video-mode/media-mobile-720-f535932f5129629b/neural-packs/v4/mira-2/manifest.json",
+    "packDigest": "33033c084e75883cfa780d9ec008bc0579e329aa9c134c235551ef393a5e2fd3",
+    "bundleDigest": "1b836c40e507e2848095af9b2b160aa0707240e2975257b439ea49d88f7426b8"
+  },
+  "activeHeroine": "mira-2",
+  "testedAt": "2026-12-24T17:03:15.423Z",
+  "device": "iPhone 13",
+  "browser": "140.0.7339.186",
+  "physicalDevice": false,
+  "recognitionFixture": true,
+  "systemSpeechFixture": true,
+  "generatedAudio": false,
+  "noVoice": false,
+  "shortCallPss": {
+    "seconds": 65,
+    "startMiB": 299.6943359375,
+    "endMiB": 321.796875,
+    "peakMiB": 327.3740234375,
+    "growthMiB": 22.1025390625
+  },
+  "rows": [
+    {
+      "input": "Привіт!",
+      "caption": "Привіт!",
+      "check": null,
+      "reply": "cached",
+      "clip": "hello",
+      "recordedPcm": [
+        {
+          "nonzero": 26969,
+          "ms": 727,
+          "duration": 0.96
+        }
+      ],
+      "systemFixture": [],
+      "displayedFps": 24.3,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 303.015625,
+      "returnedToListen": true
+    },
+    {
+      "input": "Мене звати Олена.",
+      "caption": "Приємно познайомитися, Олено! Як минув твій день?",
+      "check": "name",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Приємно познайомитися, Олено! Як минув твій день?",
+          "lang": "uk-UA",
+          "at": 8408.799999999814
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 300.4677734375,
+      "returnedToListen": true
+    },
+    {
+      "input": "Мою кішку звати Луна.",
+      "caption": "О, Луна! Як ви познайомилися?",
+      "check": null,
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "О, Луна! Як ви познайомилися?",
+          "lang": "uk-UA",
+          "at": 10279.299999999814
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 301.6279296875,
+      "returnedToListen": true
+    },
+    {
+      "input": "Сьогодні важко на роботі.",
+      "caption": "Що на роботі зараз найбільше займає твої думки?",
+      "check": null,
+      "reply": "cached",
+      "clip": "rich-mira-work-01",
+      "recordedPcm": [
+        {
+          "nonzero": 140987,
+          "ms": 700,
+          "duration": 3.36
+        }
+      ],
+      "systemFixture": [],
+      "displayedFps": 24.8,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 302.5888671875,
+      "returnedToListen": true
+    },
+    {
+      "input": "Що ще?",
+      "caption": "Можемо розділити це на одну справу, яка не дає спокою, і решту. Що головне?",
+      "check": "topic",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Можемо розділити це на одну справу, яка не дає спокою, і решту. Що головне?",
+          "lang": "uk-UA",
+          "at": 17657.5
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 303.40234375,
+      "returnedToListen": true
+    },
+    {
+      "input": "Про що ми говорили?",
+      "caption": "Ми говорили про роботу. Хочеш продовжити цю тему?",
+      "check": "topicRecall",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Ми говорили про роботу. Хочеш продовжити цю тему?",
+          "lang": "uk-UA",
+          "at": 19623.899999999907
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 303.771484375,
+      "returnedToListen": true
+    },
+    {
+      "input": "У мене був поганий день.",
+      "caption": "Ох, схоже, сьогодні тобі добряче перепало. Що найбільше вибило з колії?",
+      "check": "scenario:badDay",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Ох, схоже, сьогодні тобі добряче перепало. Що найбільше вибило з колії?",
+          "lang": "uk-UA",
+          "at": 21603.899999999907
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 304.1982421875,
+      "returnedToListen": true
+    },
+    {
+      "input": "Мені самотньо ввечері.",
+      "caption": "Вечорами особливо відчутно, коли ні з ким поділитися думками. Що крутиться у твоїй голові?",
+      "check": "scenario:lonelyEvening",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Вечорами особливо відчутно, коли ні з ким поділитися думками. Що крутиться у твоїй голові?",
+          "lang": "uk-UA",
+          "at": 23412.899999999907
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 304.9130859375,
+      "returnedToListen": true
+    },
+    {
+      "input": "Доброго ранку!",
+      "caption": "Доброго ранку! Сон уже відступив чи ранок іще потроху починається?",
+      "check": "scenario:morningGreeting",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Доброго ранку! Сон уже відступив чи ранок іще потроху починається?",
+          "lang": "uk-UA",
+          "at": 25341.19999999972
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 316.361328125,
+      "returnedToListen": true
+    },
+    {
+      "input": "Розкажи новий жарт.",
+      "caption": "Чому равлик не запізнюється на роботу? Він виходить учора.",
+      "check": "scenario:joke",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Чому равлик не запізнюється на роботу? Він виходить учора.",
+          "lang": "uk-UA",
+          "at": 27305.899999999907
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 326.349609375,
+      "returnedToListen": true
+    },
+    {
+      "input": "Як минув твій день, Міро?",
+      "caption": "У мене немає власного дня так, як у людини, але зараз я можу побути твоєю співрозмовницею. Що сьогодні було найцікавішим?",
+      "check": "scenario:heroineDay",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "У мене немає власного дня так, як у людини, але зараз я можу побути твоєю співрозмовницею. Що сьогодні було найцікавішим?",
+          "lang": "uk-UA",
+          "at": 29138.099999999627
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 327.3740234375,
+      "returnedToListen": true
+    },
+    {
+      "input": "Підтримай мене перед важливою справою.",
+      "caption": "Хвилювання перед важливою справою цілком зрозуміле. Який перший крок допоможе тобі зібратися?",
+      "check": "scenario:importantEvent",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Хвилювання перед важливою справою цілком зрозуміле. Який перший крок допоможе тобі зібратися?",
+          "lang": "uk-UA",
+          "at": 30991.599999999627
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 317.869140625,
+      "returnedToListen": true
+    },
+    {
+      "input": "Доброї ночі, Міро.",
+      "caption": "Спокійної ночі. Нехай сьогоднішні клопоти почекають до ранку.",
+      "check": "scenario:nightGoodbye",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Спокійної ночі. Нехай сьогоднішні клопоти почекають до ранку.",
+          "lang": "uk-UA",
+          "at": 32838.69999999972
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 319.142578125,
+      "returnedToListen": true
+    },
+    {
+      "input": "У мене був поганий день.",
+      "caption": "Невдалий день не робить тебе невдахою. Зараз можна трохи перепочити.",
+      "check": "scenario:badDay",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Невдалий день не робить тебе невдахою. Зараз можна трохи перепочити.",
+          "lang": "uk-UA",
+          "at": 34710.09999999963
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 320.0625,
+      "returnedToListen": true
+    },
+    {
+      "input": "Мені самотньо ввечері.",
+      "caption": "Можемо придумати маленький вечірній ритуал для тебе. Чай, музика чи щось іще?",
+      "check": "scenario:lonelyEvening",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Можемо придумати маленький вечірній ритуал для тебе. Чай, музика чи щось іще?",
+          "lang": "uk-UA",
+          "at": 36659.09999999963
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 320.640625,
+      "returnedToListen": true
+    },
+    {
+      "input": "Доброго ранку!",
+      "caption": "Ранок настав. Нехай сьогодні знайдеться хоча б одна справа, яка тебе потішить.",
+      "check": "scenario:morningGreeting",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Ранок настав. Нехай сьогодні знайдеться хоча б одна справа, яка тебе потішить.",
+          "lang": "uk-UA",
+          "at": 38568.89999999991
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 321.140625,
+      "returnedToListen": true
+    },
+    {
+      "input": "Розкажи новий жарт.",
+      "caption": "Кіт сів на пульт і випадково вимкнув телевізор. Нарешті вдома керує той, хто й так керував.",
+      "check": "scenario:joke",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Кіт сів на пульт і випадково вимкнув телевізор. Нарешті вдома керує той, хто й так керував.",
+          "lang": "uk-UA",
+          "at": 40482.69999999972
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 321.5625,
+      "returnedToListen": true
+    },
+    {
+      "input": "Як минув твій день, Міро?",
+      "caption": "Я працюю як ШІ, тому не гуляла й не ходила на роботу. Розкажи, що цікавого трапилося у твоєму дні.",
+      "check": "scenario:heroineDay",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Я працюю як ШІ, тому не гуляла й не ходила на роботу. Розкажи, що цікавого трапилося у твоєму дні.",
+          "lang": "uk-UA",
+          "at": 42303.89999999991
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 322.11328125,
+      "returnedToListen": true
+    },
+    {
+      "input": "Підтримай мене перед важливою справою.",
+      "caption": "Спробуй пригадати, скільки вже зроблено для цього моменту. Зараз не потрібно починати все з нуля.",
+      "check": "scenario:importantEvent",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Спробуй пригадати, скільки вже зроблено для цього моменту. Зараз не потрібно починати все з нуля.",
+          "lang": "uk-UA",
+          "at": 44214.19999999972
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 322.60546875,
+      "returnedToListen": true
+    },
+    {
+      "input": "Доброї ночі, Міро.",
+      "caption": "Відкладай телефон, якщо вже хилить на сон. Бажаю тобі затишного відпочинку.",
+      "check": "scenario:nightGoodbye",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Відкладай телефон, якщо вже хилить на сон. Бажаю тобі затишного відпочинку.",
+          "lang": "uk-UA",
+          "at": 46156.89999999991
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 323.19921875,
+      "returnedToListen": true
+    },
+    {
+      "input": "У мене був поганий день.",
+      "caption": "Можеш поскаржитися на все, що накипіло. Я не змагатимуся з тобою в оптимізмі.",
+      "check": "scenario:badDay",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Можеш поскаржитися на все, що накипіло. Я не змагатимуся з тобою в оптимізмі.",
+          "lang": "uk-UA",
+          "at": 47971.89999999991
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 323.2890625,
+      "returnedToListen": true
+    },
+    {
+      "input": "Мені самотньо ввечері.",
+      "caption": "Іноді хочеться не шумного товариства, а знайомого голосу. Кого тобі сьогодні бракує?",
+      "check": "scenario:lonelyEvening",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Іноді хочеться не шумного товариства, а знайомого голосу. Кого тобі сьогодні бракує?",
+          "lang": "uk-UA",
+          "at": 49924.19999999972
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 324.50390625,
+      "returnedToListen": true
+    },
+    {
+      "input": "Доброго ранку!",
+      "caption": "З новим ранком! Що буде першим: сніданок, душ чи ще хвилинка під ковдрою?",
+      "check": "scenario:morningGreeting",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "З новим ранком! Що буде першим: сніданок, душ чи ще хвилинка під ковдрою?",
+          "lang": "uk-UA",
+          "at": 51916.69999999972
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 325.14453125,
+      "returnedToListen": true
+    },
+    {
+      "input": "Розкажи новий жарт.",
+      "caption": "Робот-пилосос застряг під диваном. Зате розкрив таємницю зниклих шкарпеток.",
+      "check": "scenario:joke",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Робот-пилосос застряг під диваном. Зате розкрив таємницю зниклих шкарпеток.",
+          "lang": "uk-UA",
+          "at": 53856.5
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 325.38671875,
+      "returnedToListen": true
+    },
+    {
+      "input": "Як минув твій день, Міро?",
+      "caption": "Я не проживаю окремого дня. Якої частини твого дня я ще не чула?",
+      "check": "scenario:heroineDay",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Я не проживаю окремого дня. Якої частини твого дня я ще не чула?",
+          "lang": "uk-UA",
+          "at": 55787
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 325.7109375,
+      "returnedToListen": true
+    },
+    {
+      "input": "Підтримай мене перед важливою справою.",
+      "caption": "Не потрібно робити все бездоганно, щоб гідно впоратися зі справою.",
+      "check": "scenario:importantEvent",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Не потрібно робити все бездоганно, щоб гідно впоратися зі справою.",
+          "lang": "uk-UA",
+          "at": 57733.69999999972
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 326.1796875,
+      "returnedToListen": true
+    },
+    {
+      "input": "Доброї ночі, Міро.",
+      "caption": "Час закінчувати розмову й дати голові відпочити. Добрих снів!",
+      "check": "scenario:nightGoodbye",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Час закінчувати розмову й дати голові відпочити. Добрих снів!",
+          "lang": "uk-UA",
+          "at": 59719.59999999963
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 321.7607421875,
+      "returnedToListen": true
+    },
+    {
+      "input": "Нагадай, як звати мою кішку?",
+      "caption": "Твого улюбленця звати Луна.",
+      "check": "pet",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Твого улюбленця звати Луна.",
+          "lang": "uk-UA",
+          "at": 61638.39999999991
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 321.7734375,
+      "returnedToListen": true
+    },
+    {
+      "input": "А нагадаєш, як мене звати?",
+      "caption": "Тебе звати Олена.",
+      "check": "nameRecall",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Тебе звати Олена.",
+          "lang": "uk-UA",
+          "at": 63573
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 320.10546875,
+      "returnedToListen": true
+    },
+    {
+      "input": "Ти ШІ?",
+      "caption": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою.",
+      "check": "identity",
+      "reply": "system",
+      "clip": "listen",
+      "recordedPcm": [],
+      "systemFixture": [
+        {
+          "text": "Я ШІ-співрозмовниця в цій грі, а не людина за камерою.",
+          "lang": "uk-UA",
+          "at": 65468
+        }
+      ],
+      "displayedFps": null,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 320.50390625,
+      "returnedToListen": true
+    },
+    {
+      "input": "На добраніч.",
+      "caption": "На добраніч.",
+      "check": "bye",
+      "reply": "cached",
+      "clip": "good-night",
+      "recordedPcm": [
+        {
+          "nonzero": 46302,
+          "ms": 689,
+          "duration": 1.4
+        }
+      ],
+      "systemFixture": [],
+      "displayedFps": 24.6,
+      "jsHeapBytes": 33100000,
+      "browserPssMiB": 321.796875,
+      "returnedToListen": true
+    }
+  ],
+  "errors": [],
+  "disabledRequests": [],
+  "fatal": null
+}

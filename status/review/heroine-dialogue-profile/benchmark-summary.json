@@ -1,211 +1,190 @@
 {
-  "baselineCommit": "a46a787b10c437b4d597d5547a9213dc7afec274",
-  "baselineBuildLocal": true,
-  "candidateSourceTree": "3809abb898b1c41e421abf526b70ec6f38d97448",
-  "sourceDigest": "a724afe94d71e5c5d9fabd7e7c240b442913ca1dbd4f3d75e3786d8a24d47f71",
+  "method": "interleaved-3x2-no-screenshots",
+  "baselineCommit": "f28034fc4d976bf46e6af449ba78d605b0097e8c",
+  "candidateCommit": "2e8c08402fbe11f0b0c45054be78a00107bd3174",
+  "sourceDigest": "a1c035d39cbc1db98b634867c6370db0866f66e50c41e829caf4501c79a90bf3",
   "browser": "140.0.7339.186",
-  "device": "iPhone 13",
   "physicalDevice": false,
-  "syntheticRecognition": true,
-  "systemVoiceFixture": true,
-  "generatedAudio": false,
   "sameInputsCaptionsPCM": true,
+  "generatedAudio": false,
+  "pass": true,
   "runs": {
     "baseline": [
       {
-        "seconds": 68,
-        "startMiB": 302.513671875,
-        "endMiB": 323.70703125,
-        "peakMiB": 332.1044921875,
-        "growthMiB": 21.193359375,
-        "fpsMin": 24.4,
-        "fpsMedian": 24.8,
-        "fpsMax": 24.9
-      },
-      {
-        "seconds": 68,
-        "startMiB": 300.4326171875,
-        "endMiB": 323.1796875,
-        "peakMiB": 331.974609375,
-        "growthMiB": 22.7470703125,
-        "fpsMin": 24.4,
-        "fpsMedian": 24.75,
-        "fpsMax": 24.9
-      },
-      {
-        "seconds": 68,
-        "startMiB": 300.4052734375,
-        "endMiB": 323.97265625,
-        "peakMiB": 332.482421875,
-        "growthMiB": 23.5673828125,
-        "fpsMin": 24.2,
-        "fpsMedian": 24.8,
-        "fpsMax": 24.8
-      }
-    ],
-    "lazyFinal": [
-      {
-        "seconds": 69,
-        "startMiB": 297.88671875,
-        "endMiB": 325.6484375,
-        "peakMiB": 333.0361328125,
-        "growthMiB": 27.76171875,
+        "seconds": 67,
+        "startMiB": 300.5322265625,
+        "endMiB": 325.37890625,
+        "peakMiB": 331.6962890625,
+        "growthMiB": 24.8466796875,
         "fpsMin": 24.3,
         "fpsMedian": 24.8,
         "fpsMax": 24.9
       },
       {
         "seconds": 68,
-        "startMiB": 301.734375,
-        "endMiB": 327.4130859375,
-        "peakMiB": 336.279296875,
-        "growthMiB": 25.6787109375,
-        "fpsMin": 24,
-        "fpsMedian": 24.75,
+        "startMiB": 299.6923828125,
+        "endMiB": 323.609375,
+        "peakMiB": 332.2822265625,
+        "growthMiB": 23.9169921875,
+        "fpsMin": 24.3,
+        "fpsMedian": 24.8,
         "fpsMax": 24.9
       },
       {
-        "seconds": 69,
-        "startMiB": 300.3359375,
-        "endMiB": 325.4140625,
-        "peakMiB": 331.8701171875,
-        "growthMiB": 25.078125,
-        "fpsMin": 24.1,
+        "seconds": 68,
+        "startMiB": 299.3486328125,
+        "endMiB": 324.23828125,
+        "peakMiB": 331.37890625,
+        "growthMiB": 24.8896484375,
+        "fpsMin": 24.2,
         "fpsMedian": 24.8,
-        "fpsMax": 24.8
+        "fpsMax": 24.9
+      }
+    ],
+    "candidate": [
+      {
+        "seconds": 67,
+        "startMiB": 299.7509765625,
+        "endMiB": 322.541015625,
+        "peakMiB": 328.03125,
+        "growthMiB": 22.7900390625,
+        "fpsMin": 24.4,
+        "fpsMedian": 24.8,
+        "fpsMax": 24.9
+      },
+      {
+        "seconds": 67,
+        "startMiB": 300.0625,
+        "endMiB": 322.111328125,
+        "peakMiB": 329.212890625,
+        "growthMiB": 22.048828125,
+        "fpsMin": 24.4,
+        "fpsMedian": 24.8,
+        "fpsMax": 24.9
+      },
+      {
+        "seconds": 67,
+        "startMiB": 297.3828125,
+        "endMiB": 322.0009765625,
+        "peakMiB": 328.5791015625,
+        "growthMiB": 24.6181640625,
+        "fpsMin": 24.2,
+        "fpsMedian": 24.8,
+        "fpsMax": 24.9
       }
     ]
   },
   "median": {
     "baseline": {
       "seconds": 68,
-      "startMiB": 300.4326171875,
-      "endMiB": 323.70703125,
-      "peakMiB": 332.1044921875,
-      "growthMiB": 22.7470703125,
-      "fpsMin": 24.4,
-      "fpsMedian": 24.8,
-      "fpsMax": 24.9
-    },
-    "lazyFinal": {
-      "seconds": 69,
-      "startMiB": 300.3359375,
-      "endMiB": 325.6484375,
-      "peakMiB": 333.0361328125,
-      "growthMiB": 25.6787109375,
-      "fpsMin": 24.1,
-      "fpsMedian": 24.8,
-      "fpsMax": 24.9
-    },
-    "delta": {
-      "seconds": 1,
-      "startMiB": -0.09668,
-      "endMiB": 1.941406,
-      "peakMiB": 0.931641,
-      "growthMiB": 2.931641,
-      "fpsMin": -0.3,
-      "fpsMedian": 0.0,
-      "fpsMax": 0.0
-    }
-  },
-  "gates": {
-    "fpsMedianNotLower": true,
-    "pssMedianEndNotHigher": false,
-    "pssMedianPeakNotHigher": false,
-    "pssMedianGrowthNotHigher": false
-  },
-  "pass": false,
-  "representativeCandidateIndex": 2,
-  "notes": "Median across three short repeat runs; displayed FPS sample per recorded clip, not instantaneous minimum. PSS process subtree, sample peak and end distinct; not 20-minute leak or physical device test.",
-  "scenarios": {
-    "turns": 31,
-    "newScenarioTurns": 21,
-    "signedPcmTurns": 3,
-    "systemFixtureTurns": 28,
-    "fpsPssNotDirectlyMatched": {
-      "seconds": 65,
-      "startMiB": 299.6943359375,
-      "endMiB": 321.796875,
-      "peakMiB": 327.3740234375,
-      "growthMiB": 22.1025390625,
+      "startMiB": 299.6923828125,
+      "endMiB": 324.23828125,
+      "peakMiB": 331.6962890625,
+      "growthMiB": 24.8466796875,
       "fpsMin": 24.3,
-      "fpsMedian": 24.6,
-      "fpsMax": 24.8
-    }
-  },
-  "media": {
-    "files": 763,
-    "pathAndSha256Identical": true,
-    "sha256OfSortedInventory": "7167b709e299851df03b8319ac6184a817c30a7139fdcd23d33855d60a9a1f00",
-    "previewJsBytes": {
-      "baseline": 563371,
-      "preOptimization": 613275,
-      "compact": 592655,
-      "lazyFinal": 333799
-    }
-  },
-  "se": {
-    "device": "iPhone SE",
-    "baseline": {
-      "seconds": 67,
-      "startMiB": 282.59765625,
-      "endMiB": 309.50390625,
-      "peakMiB": 317.0048828125,
-      "growthMiB": 26.90625,
-      "fpsMin": 24.6,
       "fpsMedian": 24.8,
       "fpsMax": 24.9
     },
     "candidate": {
-      "seconds": 68,
-      "startMiB": 279.0576171875,
-      "endMiB": 307.52734375,
-      "peakMiB": 316.0263671875,
-      "growthMiB": 28.4697265625,
-      "fpsMin": 24.2,
-      "fpsMedian": 24.8,
-      "fpsMax": 24.9
-    },
-    "delta": {
-      "seconds": 1,
-      "startMiB": -3.540039,
-      "endMiB": -1.976562,
-      "peakMiB": -0.978516,
-      "growthMiB": 1.563477,
-      "fpsMin": -0.4,
-      "fpsMedian": 0.0,
-      "fpsMax": 0.0
-    },
-    "gates": {
-      "fpsMedianNotLower": true,
-      "pssEndNotHigher": true,
-      "pssPeakNotHigher": true,
-      "pssGrowthNotHigher": false
-    },
-    "pass": false,
-    "samplesPerBuild": 1,
-    "notes": "Single matched pair, short synthetic call; not a confidence interval. A 3.7-second local unit-test process overlapped part of the candidate SE call, so treat this single comparison as supplemental only. The independent triplicate iPhone 13 result already fails the strict gate."
-  },
-  "earlier": {
-    "preOptimizationMedian": {
-      "seconds": 68,
-      "startMiB": 300.9560546875,
-      "endMiB": 325.40625,
-      "peakMiB": 331.9765625,
-      "growthMiB": 25.6767578125,
-      "fpsMin": 24.3,
-      "fpsMedian": 24.8,
-      "fpsMax": 24.9
-    },
-    "compactMedian": {
-      "seconds": 69,
-      "startMiB": 301.4130859375,
-      "endMiB": 325.9697265625,
-      "peakMiB": 333.2421875,
-      "growthMiB": 26.0673828125,
-      "fpsMin": 24.3,
+      "seconds": 67,
+      "startMiB": 299.7509765625,
+      "endMiB": 322.111328125,
+      "peakMiB": 328.5791015625,
+      "growthMiB": 22.7900390625,
+      "fpsMin": 24.4,
       "fpsMedian": 24.8,
       "fpsMax": 24.9
     }
+  },
+  "se": {
+    "runs": {
+      "baseline": [
+        {
+          "seconds": 66,
+          "startMiB": 279.6611328125,
+          "endMiB": 307.7109375,
+          "peakMiB": 315.275390625,
+          "growthMiB": 28.0498046875,
+          "fpsMin": 24.3,
+          "fpsMedian": 24.8,
+          "fpsMax": 24.9
+        },
+        {
+          "seconds": 66,
+          "startMiB": 281.2001953125,
+          "endMiB": 309.9892578125,
+          "peakMiB": 315.7626953125,
+          "growthMiB": 28.7890625,
+          "fpsMin": 24.3,
+          "fpsMedian": 24.8,
+          "fpsMax": 24.9
+        },
+        {
+          "seconds": 67,
+          "startMiB": 281.7392578125,
+          "endMiB": 308.0009765625,
+          "peakMiB": 316.6455078125,
+          "growthMiB": 26.26171875,
+          "fpsMin": 24.3,
+          "fpsMedian": 24.85,
+          "fpsMax": 24.9
+        }
+      ],
+      "candidate": [
+        {
+          "seconds": 67,
+          "startMiB": 280.8017578125,
+          "endMiB": 305.298828125,
+          "peakMiB": 314.84765625,
+          "growthMiB": 24.4970703125,
+          "fpsMin": 24.2,
+          "fpsMedian": 24.8,
+          "fpsMax": 24.9
+        },
+        {
+          "seconds": 67,
+          "startMiB": 278.8330078125,
+          "endMiB": 305.7265625,
+          "peakMiB": 314.8134765625,
+          "growthMiB": 26.8935546875,
+          "fpsMin": 24.2,
+          "fpsMedian": 24.8,
+          "fpsMax": 24.9
+        },
+        {
+          "seconds": 66,
+          "startMiB": 280.8486328125,
+          "endMiB": 309.40625,
+          "peakMiB": 315.94921875,
+          "growthMiB": 28.5576171875,
+          "fpsMin": 24.3,
+          "fpsMedian": 24.8,
+          "fpsMax": 24.9
+        }
+      ]
+    },
+    "median": {
+      "baseline": {
+        "seconds": 66,
+        "startMiB": 281.2001953125,
+        "endMiB": 308.0009765625,
+        "peakMiB": 315.7626953125,
+        "growthMiB": 28.0498046875,
+        "fpsMin": 24.3,
+        "fpsMedian": 24.8,
+        "fpsMax": 24.9
+      },
+      "candidate": {
+        "seconds": 67,
+        "startMiB": 280.8017578125,
+        "endMiB": 305.7265625,
+        "peakMiB": 314.84765625,
+        "growthMiB": 26.8935546875,
+        "fpsMin": 24.2,
+        "fpsMedian": 24.8,
+        "fpsMax": 24.9
+      }
+    },
+    "pass": true
   }
 }
