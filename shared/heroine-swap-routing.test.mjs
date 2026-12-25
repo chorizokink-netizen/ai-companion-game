@@ -36,9 +36,12 @@ for(const old of ['mira-1','mira-2','mira-3','marko-1']){
 }
 assert.equal(neuralPortraitFor('female','?portrait=heroine-unselected'),id);
 const clip=file=>({file,bytes:1024,sha256:'a'.repeat(64),durationMs:1200});
-const manifest={version:4,portraitId:id,actor:'mira',width:1080,height:1920,assets:Object.fromEntries(['listen','think','smile','empathy','greet','farewell'].map(n=>[n,clip(n+'.mp4')])),phrases:words.map((p,i)=>({...p,...clip('line-'+i+'.mp4'),audio:{bytes:1500,sha256:'b'.repeat(64)}}))};
-assert.equal(readNeuralManifest(manifest,id,'https://game.test/',4).width,1080);
-assert.throws(()=>readNeuralManifest({...manifest,width:720,height:1280},id,'https://game.test/',4));
+const manifest={version:4,portraitId:id,actor:'mira',width:540,height:960,fps:30,nativeMuxed:true,assets:Object.fromEntries(['listen','think','smile','empathy','greet','farewell'].map(n=>[n,clip(n+'.mp4')])),phrases:words.map((p,i)=>({...p,...clip('line-'+i+'.mp4'),audio:{bytes:1500,sha256:'b'.repeat(64)}}))};
+assert.equal(readNeuralManifest(manifest,id,'https://game.test/',4,0,'mobile-540').width,540);
+assert.throws(()=>readNeuralManifest({...manifest,width:720,height:1280},id,'https://game.test/',4,0,'mobile-720'));
+assert.throws(()=>readNeuralManifest({...manifest,width:1080,height:1920},id,'https://game.test/',4));
+assert.throws(()=>readNeuralManifest({...manifest,fps:24},id,'https://game.test/',4,0,'mobile-540'));
+assert.throws(()=>readNeuralManifest({...manifest,nativeMuxed:false},id,'https://game.test/',4,0,'mobile-540'));
 
 assert(isDisabledCompanionAsset('portraits/heroine-unselected.webp'));
 const parent={location:new URL('https://game.test/'),postMessage(){}};

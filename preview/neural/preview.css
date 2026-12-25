@@ -16,3 +16,12 @@
 :root:not([data-video-mode="game"]) .row:has(> #game-rockets) { display:none; }
 :root[data-video-mode="game"] #poster { object-position:center 42%; }
 :root[data-video-mode="game"] #call[data-call-light="night"][data-screen="incoming"] #poster { filter:brightness(.86); }
+
+/* Validated replacement: no camera motion, blend, filter, copied mouth canvas,
+   or offscreen video layer. The native source itself is 540×960. */
+#call[data-bounded-heroine="true"]{isolation:auto;}
+#call[data-bounded-heroine="true"] .film,#call[data-bounded-heroine="true"] #poster{filter:none!important;transform:none!important;scale:1!important;transition:none!important;animation:none!important;will-change:auto!important;}
+#call[data-bounded-heroine="true"] .film{display:block;opacity:0;z-index:1;}
+#call[data-bounded-heroine="true"] .film:not([src]){display:none;}
+#call[data-bounded-heroine="true"] .film[data-front="true"][data-ready="true"]{display:block;opacity:1;}
+#call[data-bounded-heroine="true"] #poster{z-index:0;}

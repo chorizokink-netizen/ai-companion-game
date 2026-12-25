@@ -1,0 +1,42 @@
+name: Heroine 006 bounded runtime code-only preflight (not release)
+on:
+  push:
+    branches: [heroine-006-bounded-runtime]
+permissions:
+  contents: read
+jobs:
+  code-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: node --test
+      - name: Fetch pinned free Chromium test binary; no media edits
+        shell: bash
+        run: |
+          curl -fsSL --retry 2 https://storage.googleapis.com/chrome-for-testing-public/140.0.7339.186/linux64/chrome-headless-shell-linux64.zip -o "$RUNNER_TEMP/chrome.zip"
+          unzip -q "$RUNNER_TEMP/chrome.zip" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --version
+      - name: Actual raw 1080/24 clips must be rejected before media fetch, both emulated profiles
+        shell: bash
+        run: |
+          export HEROINE_LONG_CHROMIUM="$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell"
+          node scripts/review-heroine-bounded-chromium.mjs 'iPhone SE' bounded "$RUNNER_TEMP/preflight/se"
+          node scripts/review-heroine-bounded-chromium.mjs 'iPhone 13' bounded "$RUNNER_TEMP/preflight/iphone13"
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; import assert from "node:assert/strict"; for(const profile of ["se","iphone13"]){const r=JSON.parse(readFileSync(process.env.RUNNER_TEMP+"/preflight/"+profile+"/receipt.json")); assert.equal(r.requests,0); assert.equal(r.metrics.videoElements,1); assert.equal(r.metrics.canvasElements,0); assert.equal(r.metrics.activeSlots,0); assert.equal(r.metrics.callbacks,0);assert.equal(r.validPlayback,false);assert.equal(r.performancePass,false);assert.equal(r.fullReleasePass,false);assert.equal(r.rows.length,12);assert.equal(r.fatal,null);assert(r.rows.every(x=>!x.started));}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: heroine-006-code-only-preflight
+          path: ${{ runner.temp }}/preflight
+          if-no-files-found: warn
+      - name: No release acceptance from rejected review clips
+        run: echo 'Code-only test PASS does not authorize activation; actual 540x960/30 FPS media and complete runtime evidence are required.'

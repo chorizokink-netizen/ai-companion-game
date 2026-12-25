@@ -45,7 +45,9 @@ function clip(raw,root){
   return {file:raw.file,url:new URL(raw.file,root).href,bytes:raw.bytes,sha256:raw.sha256,durationMs};
 }
 export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,variant='standard'){
+  const bounded=ACTIVE_HEROINE.mode==='validated-master'&&id===ACTIVE_HEROINE.id;
   const mobile=variant==='mobile-540'||variant==='mobile-720';
+  if(bounded&&(variant!=='mobile-540'||version!==4||data?.fps!==30||data?.nativeMuxed!==true))throw Error('Replacement requires exact native 540/30 muxed pack');
   if(variant!=='standard'&&(!mobile||version!==4))throw Error('Unknown neural pack variant');
   const shape=mobile?(variant==='mobile-720'?{width:720,height:1280,limit:12_000_000}:{width:540,height:960,limit:12_000_000}):version===4&&id===ACTIVE_HEROINE.id?{...versions[4],width:ACTIVE_HEROINE.runtime.width,height:ACTIVE_HEROINE.runtime.height}:versions[version];
   if(!Object.hasOwn(versions,version)||!data||data.version!==version||!enabledPortrait(id)||data.portraitId!==id||
@@ -64,7 +66,7 @@ export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,varian
     if(version===4&&((index<23&&raw.tier!==undefined)||(index>=23&&raw.tier!=='background')))
       throw Error('Bad neural phrase tier');
     let audio;
-    if((mobile||id===ACTIVE_HEROINE.id&&ACTIVE_HEROINE.mode==='validated-master')&&(raw.audio!==undefined||variant==='mobile-720')){
+    if((mobile||id===ACTIVE_HEROINE.id&&ACTIVE_HEROINE.mode==='validated-master')&&(bounded||raw.audio!==undefined||variant==='mobile-720')){
       const {bytes,sha256}=raw.audio??{};
       if(!Number.isSafeInteger(bytes)||bytes<1024||bytes>2*1024*1024||typeof sha256!=='string'||!digest.test(sha256))
         throw Error('Bad neural audio');
@@ -77,9 +79,9 @@ export function readNeuralManifest(data,id,root,version=1,manifestBytes=0,varian
   const list=[...Object.values(assets),...phrases];
   if(new Set(list.map(x=>x.file)).size!==list.length||new Set(phrases.map(x=>x.id)).size!==phrases.length||
      list.reduce((sum,x)=>sum+x.bytes+(x.audio?.bytes??0),version>1?manifestBytes:0)>shape.limit)throw Error('Bad neural pack size');
-  if(version===4&&list.filter(x=>x.tier!=='background').reduce((sum,x)=>sum+x.bytes,manifestBytes)>12_000_000)
+  if(version===4&&list.filter(x=>x.tier!=='background').reduce((sum,x)=>sum+x.bytes+(bounded?x.audio?.bytes??0:0),manifestBytes)>12_000_000)
     throw Error('Bad neural startup pack size');
-  return {version,portraitId:id,actor:data.actor,width:data.width,height:data.height,assets,phrases};
+  return {version,portraitId:id,actor:data.actor,width:data.width,height:data.height,assets,phrases,...(bounded?{fps:data.fps,nativeMuxed:true,variant}: {})};
 }
 export function loadNeuralManifest(id,options={}){
   const version=options.version??1;

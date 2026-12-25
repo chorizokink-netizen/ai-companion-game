@@ -23,10 +23,13 @@ async function size(dir){
 await assertVideoCompanionsClean(root);
 const counts={}, lines=new Set(), selfieHashes=new Set();
 let selfieBytes=0;
+const bounded=ACTIVE_HEROINE.mode==='validated-master';
+const boundedDirs=(await readdir(video)).filter(path=>/^media-mobile-540-[a-f0-9]{16}$/.test(path));
+if(bounded){assert.equal(boundedDirs.length,1);assert(!(await readdir(video)).some(path=>path==='media-r5'||/^media-mobile-720-/.test(path)),'Replacement must ship only bounded runtime');}
 for(const id of portraits){
-  const dir=join(video,'media-r5','neural-packs','v4',id);
+  const dir=join(video,bounded?boundedDirs[0]:'media-r5','neural-packs','v4',id);
   const bytes=await readFile(join(dir,'manifest.json'));
-  const pack=readNeuralManifest(JSON.parse(bytes),id,new URL('https://example.test/'),4,bytes.length);
+  const pack=readNeuralManifest(JSON.parse(bytes),id,new URL('https://example.test/'),4,bytes.length,bounded?'mobile-540':'standard');
   const leonid=Object.values(pack.assets).filter(x=>x.source==='leonid-v4');
   assert.equal(leonid.length,ACTIVE_HEROINE.mode==='legacy'&&id.endsWith('-1')?6:0);
   const extra=pack.phrases.filter(x=>x.tier==='background');
